@@ -3,7 +3,6 @@ name vs.analyzer/rm-site
 source src/vs/analyzer.vs
 span sha256:ec67c4c0b50ad39414529b7e4076d701e07dda463a80b40d00d693fa3c1c63d7 1963
 module fn fn.wasm sha256:6808149516781b8b627b092d02072a47dea93fb99702753a6195d4a88e4310b9 5370 kind=1
-module meta meta.wasm sha256:2a62a1131c38fdbfbd09305cd2968c3d2b11e19f44c2829e65fa58137c0639d5 682 kind=0
 leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -51,22 +50,6 @@ leaf fn 43 "vs.analyzer/accumulator-2"
 leaf fn 44 "vs.analyzer/accumulator-3"
 leaf fn 45 "vs.analyzer/zh-guard"
 leaf fn 46 "let"
-leaf meta 0 "vs.analyzer/rm-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rm-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/rm-by-var
 inline vs.analyzer/rm-legal?
@@ -78,6 +61,9 @@ inline vs.analyzer/zh-sp-l5
 inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/rm-site vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,28 +2,8 @@ vs-record 1
 name eve.flat.chunk/register-type!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:47bbc72e1f5e292d1d88dbbdf8da37c7ab47a0ac93473d723495697eda861427 466
-module meta meta.wasm sha256:2072b9bad7a48fdc7bc36fda67148fb65bf4870114ebd4f18d9d639acfe85ddf 1154 kind=0
 module fn fn.wasm sha256:19fa1c1b076960e12f135ec97b794f5fd1302b959db966fa236aeebf3bd29fe9 505 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:a93dbb54c4bd347b6e9d6c63859aba6836b906366c9e714d3c88a3f7fc4b6802 760 kind=1 arity=67
-leaf meta 0 "eve.flat.chunk/register-type!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01register-type!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Register a type (its \"ns/Type\" key and layout fingerprint) as one\x0a   this reader has: its instances then read as records, not generic\x0a   records. The 3-arity also registers the type's generated sister\x0a   factory: its instances and batch rows then read as sisters.\x0a   Answers the [key fingerprint] pair."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tkey"
-leaf meta 12 "\x01fp"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01factory"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/register-type!"
 leaf fn.1 0 "vs.core/rt-win-open"
 leaf fn.1 1 "vs.core/rt-win-q1"
@@ -33,10 +13,11 @@ leaf fn.1 4 "lookup-value"
 leaf fn.1 5 "assoc"
 leaf fn.1 6 "vs.core/rt-vec-lit"
 leaf fn.1 7 "vs.core/prog-h-state-swap-stmt4"
-inline eve.flat.chunk/fp-key
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1] [:tuple t0 t1]] [[t2 t3 t4] [:tuple t2 t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/register-type!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

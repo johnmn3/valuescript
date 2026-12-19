@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/lazy-cell
 vs.core/lazy-seq*
 vs.core/prog--first
 vs.core/prog--rest
 vs.core/prog--seq
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

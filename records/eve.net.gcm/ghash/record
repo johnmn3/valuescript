@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.gcm/ghash
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:55bfdb0a2098c6e2572bd91df0177b71a3571f902d9ee4e0348dffc1e51fc221 156
-module meta meta.wasm sha256:838af890a8ee2cd932c2523689b9201a5b88c41c9db6b59468084ec13e8ccb61 801 kind=0
 module fn fn.wasm sha256:54a8973d11323094c14a652510fbabf34c4adcc3da773ae9269f429dda0db5e0 4036 kind=1 arity=66
-leaf meta 0 "eve.net.gcm/ghash"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.gcm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ghash"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01data"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.gcm/ZERO-BLOCK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -37,11 +19,10 @@ leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "vs.core/num-odd?"
 leaf fn 14 "eve.net.gcm/shift-right-1"
 leaf fn 15 "eve.net.gcm/R-BLOCK"
-inline eve.net.gcm/gf-mul
-inline eve.net.gcm/xor-bytes
 type 1 [:all [t0 t1] [] [:fn [[t0 [:vec t1]] [:any [:arity "mapv" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.gcm/ghash" ["h" "data"] [1 :loop [["i" [2 :const 0]] ["y" [3 :any "op var"]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :var "y"] [7 :recur [8 :op "+" ["raw" "raw"] [9 :var "i"] [10 :const 16]] [11 :call "eve.net.gcm/gf-mul" [12 :call "eve.net.gcm/xor-bytes" [13 :var "y"] [14 :any "no-axiom subvec"]] [15 :var "h"]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.gcm/ghash" ["h" "data"] [1 :loop [["i" [2 :const 0]] ["y" [3 :const "#'eve.net.gcm/ZERO-BLOCK"]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :var "y"] [7 :recur [8 :op "+" ["raw" "raw"] [9 :var "i"] [10 :const 16]] [11 :call "eve.net.gcm/gf-mul" [12 :call "eve.net.gcm/xor-bytes" [13 :var "y"] [14 :any "no-axiom subvec"]] [15 :var "h"]]]]]]
+cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

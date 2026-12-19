@@ -1,16 +1,10 @@
 clojure.core/aset
-clojure.core/merge
 eve.encoding/make-bytes
 eve.host/aset
 eve.host/unchecked-byte
 eve.net.bytes/fresh
-list
 vs.core/num-mod
 vs.core/num-quot
 vs.core/num-ubyte
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.analyzer/ty-install!
 source src/vs/analyzer.vs
 span sha256:30200cf6b8692420cbf9f1b97f896aa777f3c11771ae12e10716b1e92dedf6b9 239
 module fn fn.wasm sha256:237b533cbd6f8db0ceec0eb8dc41ef48eb260348f06e93fb89ffbd8253dea4aa 691 kind=1
-module meta meta.wasm sha256:8c3ad861c3f7b3a679f4fb3c3760a0ec8490bcea250a6682393ae3dc725d4af3 678 kind=0
 leaf fn 0 "vs.analyzer/ty-ver"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,22 +16,9 @@ leaf fn 9 "\x02:installed"
 leaf fn 10 "\x02:v"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "assoc"
-leaf meta 0 "vs.analyzer/ty-install!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-install!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "\x01text"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,33 +2,41 @@ vs-record 1
 name java.lang.Double/js-number-str
 source src/java/lang/Double.vs
 span sha256:52ca9046899a90c65f0f4a9e4b4ae421f002339bbaf1fc6bfdc0dad185b992b8 853
-module fn fn.wasm sha256:c55ae25fe23e4ccb29df8cd21e23b43633f60a986588aec74a6ea48dd6a039b6 4416 kind=1 arity=65
-leaf fn 0 "less-than"
+module fn fn.wasm sha256:591b9d0d98e51f2731e2e42ed9885d2acd0c2efa332b4581ee99de70581f9f87 8508 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "str"
 leaf fn 2 "e"
-leaf fn 3 "clojure.string/index-of"
+leaf fn 3 "vs.core/char-index-of"
 leaf fn 4 "E"
-leaf fn 5 "subs"
-leaf fn 6 "+"
-leaf fn 7 "clojure.string/starts-with?"
-leaf fn 8 "parse-long"
-leaf fn 9 "."
-leaf fn 10 "count"
-leaf fn 11 "0"
-leaf fn 12 "values-equal"
-leaf fn 13 "greater-than"
-leaf fn 14 "clojure.string/ends-with?"
-leaf fn 15 "-"
-leaf fn 16 ""
-leaf fn 17 "less-or-equal"
-leaf fn 18 "lookup-value"
-leaf fn 19 "repeat"
-leaf fn 20 "apply"
-leaf fn 21 "0."
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub :long t0 t3] [:Arith :sub :long t1 t2] [:Join t2 t1 t4] [:Join t3 t0 t1]] [:fn [[t0] :string]]]
-pipeline abi modules 106 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/js-number-str" ["x"] [1 :let "neg" [2 :any "no-axiom <"] [3 :let "a" [4 :if [5 :var "neg"] [6 :any "no-axiom -"] [7 :var "x"]] [8 :let "vec__0" [9 :call "java.lang.Double/shortest-digits" [10 :var "a"]] [11 :let "digs" [12 :any "no-axiom clojure.core/nth"] [13 :let "e" [14 :any "no-axiom clojure.core/nth"] [15 :let "k" [16 :any "no-axiom count"] [17 :let "np" [18 :any "no-axiom +"] [19 :any "str of other than a text and a raw number"]]]]]]]]]
-cost none :any 2
+leaf fn 5 "vs.core/rt-text-subs3"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/rt-text-subs2"
+leaf fn 8 "+"
+leaf fn 9 "vs.core/char-starts-with?"
+leaf fn 10 "parse-long"
+leaf fn 11 "."
+leaf fn 12 "vs.core/rt-str2-door"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "0"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/char-ends-with?"
+leaf fn 19 "-"
+leaf fn 20 ""
+leaf fn 21 "vs.core/num-le"
+leaf fn 22 "lookup-value"
+leaf fn 23 "vs.core/num-sub"
+leaf fn 24 "repeat"
+leaf fn 25 "apply"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "0."
+leaf fn 28 "vs.core/num-ge"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub :long t0 t3] [:Arith :sub :long t1 t2] [:Join t2 t1 t4] [:Join t3 t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/js-number-str" ["x"] [1 :let "neg" [2 :op "<" ["raw" "raw"] [3 :var "x"] [4 :const 0]] [5 :let "a" [6 :if [7 :var "neg"] [8 :op "-" ["raw" "raw"] [9 :const 0] [10 :var "x"]] [11 :var "x"]] [12 :let "vec__0" [13 :call "java.lang.Double/shortest-digits" [14 :var "a"]] [15 :let "digs" [16 :any "no-axiom clojure.core/nth"] [17 :let "e" [18 :any "no-axiom clojure.core/nth"] [19 :let "k" [20 :any "count-receiver"] [21 :let "np" [22 :any "op + on a non-number"] [23 :let "a__sdf482038386_1" [24 :if [25 :var "neg"] [26 :const :other] [27 :const :other]] [28 :let "b__sdf482038386_1" [29 :if [30 :let "and__0" [31 :any "no-axiom vs.core/num-le"] [32 :if [33 :var "and__0"] [34 :any "no-axiom vs.core/num-le"] [35 :var "and__0"]]] [36 :let "a__sdf482038386_2" [37 :var "digs"] [38 :let "b__sdf482038386_2" [39 :any "no-axiom apply"] [40 :any "str of other than a text and a raw number"]]] [41 :if [42 :let "and__0'1" [43 :op "<" ["raw" "raw"] [44 :const 0] [45 :var "np"]] [46 :if [47 :var "and__0'1"] [48 :any "no-axiom vs.core/num-le"] [49 :var "and__0'1"]]] [50 :any "no-axiom str"] [51 :if [52 :let "and__0'2" [53 :op "<" ["raw" "raw"] [54 :const -6] [55 :var "np"]] [56 :if [57 :var "and__0'2"] [58 :any "no-axiom vs.core/num-le"] [59 :var "and__0'2"]]] [60 :any "no-axiom str"] [61 :any "no-axiom str"]]]] [62 :any "str of other than a text and a raw number"]]]]]]]]]]]
+cost none :callee 13
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-mm-resolve
 source src/vs/core.vs
 span sha256:292d7bb4f078a4e2ee43c9ca7741462f6bf33c6f2faa80b00b5c7ff551932932 334
 module fn fn.wasm sha256:99f013652feae17b52758cf1bffb7ba49aa5982da1718f8ad931ce728b6bcdc3 811 kind=1
-module meta meta.wasm sha256:d2dbc4a894272ae9124c6aa10a5fa0336a96e19b926ab62ce4f309c5f0b8937f 677 kind=0
 leaf fn 0 "vs.core/prog-h-mm-best"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "No method in multimethod '"
@@ -17,22 +16,9 @@ leaf fn 9 "java.lang.IllegalArgumentException"
 leaf fn 10 "vs.core/rt-passoc"
 leaf fn 11 "\x02:message"
 leaf fn 12 "throw-error"
-leaf meta 0 "vs.core/prog-h-mm-resolve"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-mm-resolve"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/rt-seqat"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

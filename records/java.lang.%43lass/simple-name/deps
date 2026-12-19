@@ -1,5 +1,5 @@
-+
-clojure.string/last-index-of
 nil?
-subs
+vs.core/char-last-index-of
+vs.core/num-add
+vs.core/rt-text-subs2
 vs.macros/defn-core

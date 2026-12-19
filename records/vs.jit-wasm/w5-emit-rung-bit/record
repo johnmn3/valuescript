@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-bit
 source src/vs/jit_wasm.vs
 span sha256:0f651e681b6ff5929b0b8905c47c941c4b6f2cfa10dfc9c24ee6092ab06781c0 775
-module fn fn.wasm sha256:1a9126c3d8b669be1a346cf783c0d116bc170fe89e9896fab8df3ff490cdade9 5627 kind=1
-module meta meta.wasm sha256:6a980146e2e9776fca43d7f699fc2bc89276b6beb22474ff21090f6e7f1ada57 713 kind=0
+module fn fn.wasm sha256:52ae5c0cff6001e0c40b62b9e1b296aa760f16531b32e7e8cb1f72a3282ae93f 5783 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung-bit-operand"
@@ -14,27 +13,11 @@ leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/num-le"
-leaf meta 0 "vs.jit-wasm/w5-emit-rung-bit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-rung-bit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01op"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:or :keyword :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

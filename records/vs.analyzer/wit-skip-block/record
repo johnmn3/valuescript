@@ -3,7 +3,6 @@ name vs.analyzer/wit-skip-block
 source src/vs/analyzer.vs
 span sha256:e6a7bb4e25aca60a953ab9d856f518feada1be1673f0579b0f170164054f7dd9 422
 module fn fn.wasm sha256:9c39a93035a1bf17e28265323c0e5e08ab701bfc344b2d091722d803e0a13e4e 3935 kind=1
-module meta meta.wasm sha256:8e14f332b84425e721dd32fe5f8565b54384a8af6e2b11e0b4e8a1159a3697f1 709 kind=0
 leaf fn 0 "length"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -15,27 +14,12 @@ leaf fn 7 "js-nth"
 leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/wit-skip-block"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wit-skip-block"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01line"
-leaf meta 12 "\x01col"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t4] [:Arith :add t3 :long t5]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long,any,long>any fn$t0
 typed 1 any,double,any,double>any fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

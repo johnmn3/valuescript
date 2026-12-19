@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-lin-fn-call?
 source src/vs/analyzer.vs
 span sha256:4f1c79eaba718a4cf843f035d066a877edf5fe690b2400bc07b8e27e8a8d2f26 717
-module fn fn.wasm sha256:2b2481d0a008f764668f2181ffb46b12af48ffd382db6c4351729eedebbbc4ef 3991 kind=1
-module meta meta.wasm sha256:1a360da93ac7b847b805fee6a5e1376625ac5053e8227e8606a1feb5400dbe5e 681 kind=0
+module fn fn.wasm sha256:6c8705ee483f3d87b4cce496a73cbb00460794916c737d268b73270041871b8b 4147 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -22,24 +21,11 @@ leaf fn 14 "vs.core/num-sub"
 leaf fn 15 "/"
 leaf fn 16 "vs.core/num-gt"
 leaf fn 17 "vs.analyzer/__vs-nsReferMacro"
-leaf meta 0 "vs.analyzer/f6-lin-fn-call?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-lin-fn-call?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-ns-name?
 inline vs.analyzer/f6-direct-bound?
 inline vs.analyzer/ns-refer-macro
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

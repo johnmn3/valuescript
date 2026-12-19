@@ -3,11 +3,8 @@ name vs.analyzer/cost-cert-rows
 source src/vs/analyzer.vs
 span sha256:2f7bb91b1705118cfbb42f7ed28cc612b426182e5379ac8ad195b523fbe085ee 30
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
-module meta meta.wasm sha256:102915e873f67ef7a5875ba3c4d244cf383bc7674cf6eb6e4cbbf969bdfb28b8 416 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/cost-cert-rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:tuple]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

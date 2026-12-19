@@ -3,7 +3,6 @@ name vs.analyzer/f6-apar-lines?
 source src/vs/analyzer.vs
 span sha256:e59a7222fd394c1870ad916d8f88a303506da919ac6c8f759e02ef0ed716cbd0 328
 module fn fn.wasm sha256:5d96546eb55baac17af430a25c60bc54e71bab8d33f17a4e696aa4a1f8970a71 1935 kind=1
-module meta meta.wasm sha256:0ed3e1fbd0ce5c8b9876186f7d25398948991622777e37c317606350500593e8 684 kind=0
 leaf fn 0 "vs.analyzer/f6-walk-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,22 +15,9 @@ leaf fn 8 "vs.analyzer/make-vector"
 leaf fn 9 "vs.analyzer/f6-direct-split-lines-arg"
 leaf fn 10 "vs.analyzer/f1-purity"
 leaf fn 11 "pure"
-leaf meta 0 "vs.analyzer/f6-apar-lines?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-apar-lines?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rhs"
-leaf meta 10 "\x01bound"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-apar-lines-form?
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

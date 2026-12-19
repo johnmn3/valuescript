@@ -3,7 +3,6 @@ name vs.analyzer/auto-walk-has?
 source src/vs/analyzer.vs
 span sha256:bd9412f4f31c4af4d4a8532fe4bd60990d447cd2ba0faad20b8a4b4781c0e396 773
 module fn fn.wasm sha256:76ad251176ab84fb0e7f0ffaa25bec81ed2f13e9f7ef8f0809bc05d8ff14e9f4 3293 kind=1
-module meta meta.wasm sha256:b7de5d18060e2dce84448103c8408608bc5f56698cca846f2a8f5557906c6af6 669 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -14,20 +13,8 @@ leaf fn 6 "->>"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "->"
 leaf fn 9 "vs.analyzer/auto-walk-skip-head?"
-leaf meta 0 "vs.analyzer/auto-walk-has?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01auto-walk-has?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

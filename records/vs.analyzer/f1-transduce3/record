@@ -3,7 +3,6 @@ name vs.analyzer/f1-transduce3
 source src/vs/analyzer.vs
 span sha256:a268ebc5aa8174a3dc66c2363f42d5b6626e6b8165f151bf5bc305ce61bfc79d 1182
 module fn fn.wasm sha256:028cf5bbc1e05a6409a07383d954f1f6b798fb023a87534527c90392cc4ab9e1 2327 kind=1
-module meta meta.wasm sha256:098df9500b058fbf4d823825a4e3985444cf57568b2f2f887ae04e2cfa7bd3e6 694 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -22,23 +21,10 @@ leaf fn 14 "vs.analyzer/make-vector"
 leaf fn 15 "vs.analyzer/accumulator-3"
 leaf fn 16 "vs.analyzer/f1-emit-names-culprit"
 leaf fn 17 "vs.analyzer/f1-site"
-leaf meta 0 "vs.analyzer/f1-transduce3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-transduce3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-emit-names-ok?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f1-transduce3 vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

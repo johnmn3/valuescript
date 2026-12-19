@@ -3,24 +3,10 @@ name vs.core/prog--vs-core--num-mulx--1
 source src/vs/core.vs
 span sha256:0621135715a5a43d40087f39059083014f6e3e608ed0c413e4313b34da7bc87b 60
 module fn fn.wasm sha256:55f6eae0a02e15e00f8d5d4dd685c3a405a65fb3fb220f321e81f3d5697f8d1b 460 kind=1
-module meta meta.wasm sha256:271b28a00e79c28743330f7d4d481db3866861287e71c1995b37d859b51e3398 682 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/num-cast"
-leaf meta 0 "vs.core/prog--vs-core--num-mulx--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-mulx--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cast-number
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-cast"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

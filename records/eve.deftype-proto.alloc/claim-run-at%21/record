@@ -2,32 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/claim-run-at!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3397cfa9c614678bd9305810a97c2b61449a3b8b97259e062b76415b01fc1c36 829
-module meta meta.wasm sha256:a6e6e225756b56ebae0c2287dd3fecfb5f41c0fa950d8663c52e46df9da6983c 1298 kind=0
 module fn fn.wasm sha256:d087fd2c27f55ad4a9319ee83b6934e5e876de8457935ba3e8d951c8678a5e6c 7943 kind=1 arity=68
-leaf meta 0 "eve.deftype-proto.alloc/claim-run-at!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim-run-at!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Claim the run [s, s+n) in the bitmap at bm-off of bm-rgn, one CAS per\x0a        word. True when claimed; on a lost word, the words already claimed\x0a        are released and false is answered \xe2\x80\x94 no partial claim survives."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bm-rgn"
-leaf meta 12 "\x01bm-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01s"
-leaf meta 18 "\x01n"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-ptc-call2"
@@ -50,12 +25,10 @@ leaf fn 18 "vs.core/num-add"
 leaf fn 19 "vs.core/num-long"
 leaf fn 20 "vs.core/rt-drop-own"
 leaf fn 21 "next"
-inline eve.deftype-proto.alloc/claim-mask!
-inline eve.deftype-proto.alloc/release-mask!
-inline eve.deftype-proto.alloc/run-mask
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/claim-run-at!" ["bm-rgn" "bm-off" "s" "n"] [1 :loop [["bm-rgn'1" [2 :var "bm-rgn"]] ["bm-off'1" [3 :op "long" ["raw"] [4 :var "bm-off"]]] ["s'1" [5 :op "long" ["raw"] [6 :var "s"]]] ["n'1" [7 :op "long" ["raw"] [8 :var "n"]]]] [9 :let "e" [10 :op "+" ["raw" "raw"] [11 :var "s'1"] [12 :var "n'1"]] [13 :let "w0" [14 :any "no-axiom vs.core/num-ushr"] [15 :let "w1" [16 :any "no-axiom vs.core/num-ushr"] [17 :loop [["wi" [18 :var "w0"]] ["claimed" [19 :op "vector" []]]] [20 :if [21 :op ">" ["raw" "raw"] [22 :var "wi"] [23 :var "w1"]] [24 :const :true] [25 :let "mask" [26 :call "eve.deftype-proto.alloc/run-mask" [27 :var "s'1"] [28 :var "e"] [29 :op "*" ["box" "box"] [30 :var "wi"] [31 :const 32]]] [32 :if [33 :call "eve.deftype-proto.alloc/claim-mask!" [34 :var "bm-rgn'1"] [35 :op "+" ["box" "box"] [36 :var "bm-off'1"] [37 :op "*" ["box" "box"] [38 :const 4] [39 :var "wi"]]] [40 :var "mask"]] [41 :recur [42 :op "inc" ["raw"] [43 :var "wi"]] [44 :op "conj" ["any" "box"] [45 :var "claimed"] [46 :var "wi"]]] [47 :let "_" [48 :let "_'1" [49 :loop [["doseq__0" [50 :let "doseq-c__0" [51 :var "claimed"] [52 :if [53 :any "no-axiom vs.core/rt-kvec?"] [54 :if [55 :op "<" ["raw" "raw"] [56 :const 0] [57 :any "count-receiver"]] [58 :var "doseq-c__0"] [59 :const nil]] [60 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [61 :if [62 :any "no-axiom vs.core/rt-kvec?"] [63 :const 0] [64 :const -1]]] ["doseq-n__0" [65 :if [66 :op "<" ["raw" "raw"] [67 :var "doseq-i__0"] [68 :const 0]] [69 :const 0] [70 :any "count-receiver"]]]] [71 :if [72 :var "doseq__0"] [73 :let "cw" [74 :if [75 :op "<" ["raw" "raw"] [76 :var "doseq-i__0"] [77 :const 0]] [78 :any "no-axiom clojure.core/first"] [79 :any "dom nth"]] [80 :let "_'2" [81 :any "no-axiom vs.core/rt-drop-own"] [82 :recur [83 :if [84 :op "<" ["raw" "raw"] [85 :var "doseq-i__0"] [86 :const 0]] [87 :any "no-axiom clojure.core/next"] [88 :if [89 :op "<" ["raw" "raw"] [90 :op "+" ["raw" "raw"] [91 :var "doseq-i__0"] [92 :const 1]] [93 :var "doseq-n__0"]] [94 :var "doseq__0"] [95 :const nil]]] [96 :if [97 :op "<" ["raw" "raw"] [98 :var "doseq-i__0"] [99 :const 0]] [100 :const -1] [101 :op "+" ["raw" "raw"] [102 :var "doseq-i__0"] [103 :const 1]]] [104 :var "doseq-n__0"]]]] [105 :const nil]]] [106 :const nil]] [107 :const :false]]]]]]]]]]]
 cost none :any 14
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

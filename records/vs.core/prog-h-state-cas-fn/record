@@ -4,26 +4,14 @@ source src/vs/core.vs
 span sha256:affcbf4b5b7933605399b35952fe48abf2a01307402b43ebb0f767426d3f649f 202
 module fn fn.wasm sha256:b0af24719e09f89a2a910d041a6cab89d370373a2b7e2e274b4f20c2b8f4c288 588 kind=1
 module clo-e71f7ee560de88fa clo-e71f7ee560de88fa.wasm sha256:01e8828927a419950fdecd98ccc0c866f43d825070c28938a525b697bcb5f661 364 kind=1 cid=clo-e71f7ee560de88fa capc=0 argc=3
-module meta meta.wasm sha256:249f58467d1b418b80d92af6c9148b09b15bdb440ca604c3765899fd4d06a5c5 652 kind=0
 leaf fn 0 " vs-try-cas"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "clo-e71f7ee560de88fa"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf clo-e71f7ee560de88fa 0 "vs.core/prog-h-state-cas-once"
-leaf meta 0 "vs.core/prog-h-state-cas-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-state-cas-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

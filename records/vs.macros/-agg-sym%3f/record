@@ -3,23 +3,8 @@ name vs.macros/-agg-sym?
 source src/vs/macros.vs
 span sha256:0964d1a8ec286b8833587924ecfa4bf4b019b2154422db690f7e21412e460490 81
 module fn fn.wasm sha256:9845c4f116caabdaa0343d1be930d8adb4b1463d7b7913bac9ee10ce4042c051 580 kind=1
-module meta meta.wasm sha256:683f21a11f5df04150a9a0fcb1f8c42cb64d2c939a4d79eb0aaadc912c00eddb 711 kind=0
-leaf meta 0 "vs.macros/-agg-sym?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-sym?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

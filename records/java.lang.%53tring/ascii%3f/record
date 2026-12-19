@@ -1,14 +1,18 @@
 vs-record 1
 name java.lang.String/ascii?
 source src/java/lang/String.vs
-span sha256:969334fa4e2d976fb84e7d360db06bd9e5e297c1ea126996d849b385e600cb80 119
-module fn fn.wasm sha256:c81562bc266be7bce82380eaf3fbdf69ee00630db085eed704e1863d78f54d1d 489 kind=1 arity=66
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
-type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
-pipeline abi modules 132 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/ascii?" ["s" "us"] [1 :any "no-axiom ="]]
+span sha256:9ee9e41802415986da21bfcfc09624f774ea771ce2125aa1830019273dd381dd 132
+module fn fn.wasm sha256:f109b95c7835c73ba2baab23cfd9ac46dddf2a3536cd1e36bb3d39e87989a3cb 1059 kind=1 arity=66
+leaf fn 0 "vs.core/byte-count"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] :boolean]]]
+pipeline abi modules 129 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/ascii?" ["s" "us"] [1 :any "= of other than numbers and chars"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

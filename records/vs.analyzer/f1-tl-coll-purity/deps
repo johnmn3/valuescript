@@ -1,6 +1,4 @@
-clojure.core/merge
 form-nth
-list
 nil?
 vs.analyzer/f1-join
 vs.analyzer/f1-purity
@@ -8,8 +6,4 @@ vs.analyzer/f1-step-kind
 vs.analyzer/f1-step-pure?
 vs.analyzer/f1-thread-form?
 vs.analyzer/f1-thread-last-expand
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

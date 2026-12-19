@@ -3,7 +3,6 @@ name vs.core/prog-h-proto-supers
 source src/vs/core.vs
 span sha256:fc5d716348cbeb2906a809d838bca64490d96f440a201826c34ab26625efce4d 2203
 module fn fn.wasm sha256:1c1b38de7e23ad60de491a67ccff235cbc4c47b7ce1b75ae88759d2c42f93e3d 4885 kind=1
-module meta meta.wasm sha256:dc6a675bdb520cf0edfb220da5ef080c17ad42dcbc64eade0baeb3db77f62082 668 kind=0
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -65,22 +64,10 @@ leaf fn 57 "vs.core/rt-lix"
 leaf fn 58 "vs.core/rt-hof-len"
 leaf fn 59 "vs.core/rt-hof-at"
 leaf fn 60 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-proto-supers"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-proto-supers"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--into
 inline vs.core/prog-h-throwable?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

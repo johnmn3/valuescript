@@ -3,7 +3,6 @@ name vs.analyzer/zh-sp-helper-def
 source src/vs/analyzer.vs
 span sha256:a8389fe7a78d456008568f2cf18277f5bff807e9fbc62703f82050ab950774f3 652
 module fn fn.wasm sha256:12af4e93454d8de98df38d2fa944c412e31d360e2c109022663f2b320a929eda 7917 kind=1
-module meta meta.wasm sha256:25d25aef78c21dcf5dde4927ddf32a071305f5ed286e47c76187956d50745a1b 673 kind=0
 leaf fn 0 "rel"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -36,20 +35,8 @@ leaf fn 28 "count"
 leaf fn 29 "vs.analyzer/zh-sp-def-count"
 leaf fn 30 "last"
 leaf fn 31 "vs.analyzer/zh-sp-def-last"
-leaf meta 0 "vs.analyzer/zh-sp-helper-def"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-sp-helper-def"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kind"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

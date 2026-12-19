@@ -4,28 +4,15 @@ source src/vs/analyzer.vs
 span sha256:3d2a28d263d16355a746c7d261037f5e4c48dac54bb6d78829e5c561b4640181 183
 module fn fn.wasm sha256:989a6c0c448e90fabb8fb4acd5a2a37ea82b892cbfd4f08527417307f46265c5 456 kind=1
 module clo-eabf2cfb408cad14 clo-eabf2cfb408cad14.wasm sha256:7a712621cfdda11e25213529d9ca6f68b03a86b4fc4b1523c4a527a49f4cbdc3 1266 kind=1 cid=clo-eabf2cfb408cad14 capc=1 argc=2
-module meta meta.wasm sha256:5b5730484166d12f1b50fda1b85e0e6c9fa5f84ae4bfc7cd66ab0a8929f1e0d9 673 kind=0
 leaf fn 0 "clo-eabf2cfb408cad14"
 leaf fn 1 "vs.analyzer/ty-infer-src"
 leaf fn 2 "reduce"
 leaf clo-eabf2cfb408cad14 0 "nth"
 leaf clo-eabf2cfb408cad14 1 "vs.core/rt-lng-bits"
 leaf clo-eabf2cfb408cad14 2 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/ty-of-src"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-of-src"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "\x01name"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] [:or :nil t2]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-of-src vs.analyzer/ty-infer-src vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

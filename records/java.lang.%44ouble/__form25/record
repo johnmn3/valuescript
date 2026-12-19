@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Double/__form25
 source src/java/lang/Double.vs
-span sha256:70951a795efffdc814c21b47fbd46e599290f955323883ef4394e48f557f77fa 510
+span sha256:5309cd0e907e667c0f0d95d5352c60e152bb9ba245547329a1d79a0d277ea3ee 511
 module meta meta.wasm sha256:701b2fc73e17b2237e44d6a8a8fe5921749d07c6f38caf38301d1720f699c8d4 484 kind=0
 leaf meta 0 "java.lang.Double/toString"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 85 stream
+pipeline abi modules 80 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

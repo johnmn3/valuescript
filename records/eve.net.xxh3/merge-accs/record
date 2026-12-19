@@ -2,33 +2,30 @@ vs-record 1
 name eve.net.xxh3/merge-accs
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:601fc6a644d34b46c19a4256dcf1e00419a9e2ad9a92d1e8c7ea0e1c2e74c892 275
-module meta meta.wasm sha256:e2a0ebd2902f0a65ceea0668aa721dd6080c202bf5b3b61ba127fd98d51e35e0 829 kind=0
-module fn fn.wasm sha256:93a2a2d815cd5a4fa6b322184270aba755d0e1c56e020788004ff72ca5d50251 641 kind=1 arity=67
-leaf meta 0 "eve.net.xxh3/merge-accs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.xxh3"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01merge-accs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01acc"
-leaf meta 10 "\x01so"
-leaf meta 11 "\x01start"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-b2e44132394d4122"
-leaf fn 1 "range"
-leaf fn 2 "reduce"
-leaf fn 3 "eve.net.xxh3/avalanche"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t2] [:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Num t2] [:Num t3]] [:fn [[t0 t1 [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]]] [:tuple :long :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.xxh3/merge-accs" ["acc" "so" "start"] [1 :call "eve.net.xxh3/avalanche" [2 :any "no-axiom reduce"]]]
-cost none :any 2
+module fn fn.wasm sha256:54f4b92b9d66c76e66b621328ce929d9554b0ffefe549f0c32877600b8fb16ef 11505 kind=1 arity=67
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "eve.net.xxh3/SECRET"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "eve.net.u64/TWO32"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "identity"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "eve.net.u64/mul128"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "reduced?"
+leaf fn 16 "unreduced"
+leaf fn 17 "eve.net.xxh3/avalanche"
+leaf fn 18 "vs.core/num-inc"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t1 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Join [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t6 t7] [:Join t2 [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t6] [:Num t3] [:Num t4] [:Seqable t6 t8] [:Seqable t7 t9]] [:fn [[t0 t1 t2] [:tuple :long :long]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.xxh3/merge-accs" ["acc" "so" "start"] [1 :call "eve.net.xxh3/avalanche" [2 :let "init__f1" [3 :var "start"] [4 :loop [["i__f1" [5 :const 0]] ["acc__f1" [6 :var "init__f1"]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i__f1"] [10 :const 4]] [11 :let "r" [12 :var "acc__f1"] [13 :let "k" [14 :var "i__f1"] [15 :let "a__f1" [16 :call "eve.net.u64/add" [17 :var "r"] [18 :call "eve.net.xxh3/fold64" [19 :call "eve.net.u64/xor" [20 :any "dom nth"] [21 :call "eve.net.xxh3/s64" [22 :op "+" ["box" "box"] [23 :var "so"] [24 :op "*" ["box" "box"] [25 :const 16] [26 :var "k"]]]]] [27 :call "eve.net.u64/xor" [28 :any "dom nth"] [29 :call "eve.net.xxh3/s64" [30 :op "+" ["box" "box" "box"] [31 :var "so"] [32 :op "*" ["box" "box"] [33 :const 16] [34 :var "k"]] [35 :const 8]]]]]] [36 :if [37 :any "no-axiom clojure.core/reduced?"] [38 :any "no-axiom clojure.core/unreduced"] [39 :recur [40 :op "inc" ["raw"] [41 :var "i__f1"]] [42 :var "a__f1"]]]]]] [43 :var "acc__f1"]]]]]]
+cost none :any 20
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

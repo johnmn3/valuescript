@@ -3,7 +3,6 @@ name vs.meter.schedule/insert-by
 source src/vs/meter/schedule.vs
 span sha256:ba545f5152a8dde3af3f7b74d058548809ad4e7ba09dbda1d7963b6beca74b62 444
 module fn fn.wasm sha256:b6a5c7a01fbb2c58d49ade760c3db31eed1d617b7038543cff8f727dcb61904e 1166 kind=1
-module meta meta.wasm sha256:2e97321f14f3da3ab6e8c0071dfaae2140912a98b2601a6be91b613133e007cd 896 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,26 +10,8 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.meter.schedule/text-before?"
 leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
-leaf meta 0 "vs.meter.schedule/insert-by"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01insert-by"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "v, ordered by (kf item) under text-before?, with x put after every item whose key does not sort after x's"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01kf"
-leaf meta 12 "\x01v"
-leaf meta 13 "\x01x"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t3 t0 t6] [:Conj t4 t0 t5] [:Counted t1] [:Counted t2] [:Join [:tuple] t5 t4] [:Join t5 t6 t3] [:Seqable t2 t0]] [:fn [[[:fn [[t0] t1]] t2 t0] t3]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

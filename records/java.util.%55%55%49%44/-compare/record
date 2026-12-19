@@ -2,14 +2,21 @@ vs-record 1
 name java.util.UUID/-compare
 source src/java/util/UUID.vs
 span sha256:34a949966e2ec449f76f843268cfb1791fac0d4186c808680d966dc196081714 358
-module fn fn.wasm sha256:c1bb2f68b4b0b1d2afb7060de2628652cd143e827dd741e07b8d0576b66b5daf 2257 kind=1 arity=66
+module fn fn.wasm sha256:c25df48f8046fbe9b8bf823102cb15af4f658ae620e7cb86aaf0a6c38a0c508c 3367 kind=1 arity=66
 leaf fn 0 "java.util.UUID/-words"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :uuid] t2] [:Get t1 [:key :uuid] t3]] [:fn [[t0 t1] :long]]]
-pipeline abi modules 27 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 44 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.UUID/-compare" ["u" "v"] [1 :let "a" [2 :call "java.util.UUID/-words" [3 :var "u"]] [4 :let "b" [5 :call "java.util.UUID/-words" [6 :var "v"]] [7 :let "c" [8 :call "java.util.UUID/-cmp" [9 :call "java.util.UUID/-signed32" [10 :any "dom nth"]] [11 :call "java.util.UUID/-signed32" [12 :any "dom nth"]]] [13 :if [14 :any "no-axiom not"] [15 :var "c"] [16 :let "c'1" [17 :call "java.util.UUID/-cmp" [18 :any "dom nth"] [19 :any "dom nth"]] [20 :if [21 :any "no-axiom not"] [22 :var "c'1"] [23 :let "c'2" [24 :call "java.util.UUID/-cmp" [25 :call "java.util.UUID/-signed32" [26 :any "dom nth"]] [27 :call "java.util.UUID/-signed32" [28 :any "dom nth"]]] [29 :if [30 :any "no-axiom not"] [31 :var "c'2"] [32 :call "java.util.UUID/-cmp" [33 :any "dom nth"] [34 :any "dom nth"]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

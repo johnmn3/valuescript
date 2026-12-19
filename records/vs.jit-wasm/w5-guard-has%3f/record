@@ -3,28 +3,13 @@ name vs.jit-wasm/w5-guard-has?
 source src/vs/jit_wasm.vs
 span sha256:7e5ad720171c3853b22e9d2dc4c8cd8afca91fff9473917dcda6f2e7b4b32874 96
 module fn fn.wasm sha256:ed0ec713d1d5845a11ef0f6410db41de5f0e3f31586fe455df793141eb69aca7 1619 kind=1
-module meta meta.wasm sha256:5ba2acce0db224ef17df58668eaaf2986fa55e42271b2611884b8c8dc38cf05e 679 kind=0
 leaf fn 0 "vs.core/num-ge"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-guard-has?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-guard-has?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mask"
-leaf meta 10 "\x01p"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-bit
 type 1 [:all [t0] [] [:fn [[:long t0] :boolean]]]
 typed 0 long,any>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit.wasm-builder/import-mem
 source src/vs/jit/wasm_builder.vs
 span sha256:94082188da171fcee9f251361505b2452123ef6ea170c8db43ffbcaa985ee470 355
 module fn fn.wasm sha256:57e7b6e02b76a4af06921696c4014d1fd33a3ea4e28a1d6c94fbcb8b8c9a2ca0 3910 kind=1
-module meta meta.wasm sha256:ca24350645dc44196370691bc301446980fc8565c5e9da8815e17ac1ae35b9ab 745 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,28 +11,12 @@ leaf fn 4 "vs.core/rt-drop-own"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-bytes"
 leaf fn 6 "\x02:ok"
 leaf fn 7 "vs.core/num-bnot"
-leaf meta 0 "vs.jit.wasm-builder/import-mem"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01import-mem"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01mod-bytes"
-leaf meta 11 "\x01field-bytes"
-leaf meta 12 "\x01min"
-leaf meta 13 "\x01max"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-name
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Counted t2]] [:fn [[t0 t1 t2 :long :long] :keyword]]]
 typed 0 any,any,any,long,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/cost/infer.vs
 span sha256:bc4838b752a6534cfae3163da0112c84ff879506351b2d473037f78dbb6f7574 400
 module fn fn.wasm sha256:0e120397d2a1e6346481c6a38de99bb18f8698bb931c98a004d31989c9c00fcc 1011 kind=1
 module clo-9055e8966ccea087 clo-9055e8966ccea087.wasm sha256:d98e7232bd5ccd4c8ff60cd7af8114c877757a34fd4be38bd0d99bcf2a95c722 960 kind=1 cid=clo-9055e8966ccea087 capc=0 argc=1
-module meta meta.wasm sha256:13d57d876b106bad6e7532d2ca1e260e3301affc7d9f6da4016b5c41a2bae1fc 899 kind=0
 leaf fn 0 " "
 leaf fn 1 "vs.cost.infer/s-split"
 leaf fn 2 "nth"
@@ -28,25 +27,10 @@ leaf clo-9055e8966ccea087 5 "vs.core/num-equals"
 leaf clo-9055e8966ccea087 6 "vs.core/num-inc"
 leaf clo-9055e8966ccea087 7 "vs.core/rt-text-subs2"
 leaf clo-9055e8966ccea087 8 "vs.cost.infer/rat-of"
-leaf meta 0 "vs.cost.infer/lf-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lf-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a linear form's text -> the form. Its words by index, the kit's (MEASURED, pair P3 of ts/unit-7, 2026-12-14,\x0a   `(i/lf-of \"3\")` from a program, when they were (rest ws): RUN-TRIP vs.core/cons-cell)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-last-index
 inline vs.cost.infer/v-from
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t1 t2 t3] [:Counted t0] [:Counted t2] [:Counted t4] [:Counted t5] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t4] [:Join [:tuple] t3 t1] [:Seqable t1 t5] [:Seqable t4 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-var-split
 source src/vs/core.vs
 span sha256:25fb6e52999c030cb90f01df6690525070546cfccbb0a1a17b1a5b14da44a1a2 278
 module fn fn.wasm sha256:48cbbb99df09fbf89614c9779a51a73ead43bd69f1db2d2a959b49e5551b67af 1106 kind=1
-module meta meta.wasm sha256:98bf890136c6cae48ac6e3b9572785b3b3ea9d2715e4f08afec51e38be2bb488 662 kind=0
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
 leaf fn 2 "vs.core/rt-str-find"
@@ -15,20 +14,8 @@ leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.core/rt-ssub"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "vs.core/rt-strlen"
-leaf meta 0 "vs.core/prog-h-var-split"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-var-split"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-ssub"]] [:any [:no-summary "vs.core/rt-var-name"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

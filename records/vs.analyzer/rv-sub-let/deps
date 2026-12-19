@@ -1,8 +1,6 @@
-clojure.core/merge
 form-count
 form-nth
 js-nth
-list
 not
 vs.analyzer/form-mentions?
 vs.analyzer/make-list
@@ -12,8 +10,4 @@ vs.analyzer/reader-accum-push
 vs.analyzer/rv-sub
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

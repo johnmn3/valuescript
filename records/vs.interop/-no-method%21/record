@@ -2,9 +2,9 @@ vs-record 1
 name vs.interop/-no-method!
 source src/vs/interop.vs
 span sha256:72a0a5e04acb21467f938ff5465541986c7d5455ab623dad3c5c4eda78dc70d3 315
-module fn fn.wasm sha256:07508a7e400126898918301195fc9a555a5dd5d93a9b4d282dcbfbf1b4f76d0f 953 kind=1 arity=67
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
+module fn fn.wasm sha256:99292a6dfda5915ec8cf06b68050eea0713c6b8d8d1d1900c4e64436844a492f 1010 kind=1 arity=67
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
 leaf fn 2 "No matching field found: "
 leaf fn 3 " for class "
 leaf fn 4 "str"
@@ -19,8 +19,10 @@ leaf fn 12 " found taking "
 leaf fn 13 " args for class "
 type 1 [:all [t0] [[:Counted t0]] [:fn [[:string :string t0] :none]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/-no-method!" ["mname" "cn" "args"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :call "vs.interop/throw!" [7 :const :other] [8 :any "no-axiom str"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/-no-method!" ["mname" "cn" "args"] [1 :if [2 :any "= of other than numbers and chars"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :call "vs.interop/throw!" [7 :const :other] [8 :any "no-axiom str"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

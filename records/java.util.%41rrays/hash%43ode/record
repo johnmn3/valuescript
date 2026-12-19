@@ -6,9 +6,11 @@ module fn fn.wasm sha256:7a867a5599626099a19a79c9242287741312fded758e28d2059641c
 leaf fn 0 "vec"
 leaf fn 1 "java.util.AbstractCollection/-list-hash"
 type 1 [:all [t0 t1] [[:Seqable t0 [:or :nil t1]]] [:fn [[[:or :nil t0]] :long]]]
-pipeline abi modules 27 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 23 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Arrays/hashCode" ["a"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :call "java.util.AbstractCollection/-list-hash" [5 :any "no-axiom vec"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

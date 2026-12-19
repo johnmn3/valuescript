@@ -2,27 +2,7 @@ vs-record 1
 name eve.flat.chunk/pg-map-conj
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:968a838bc46e23ea6cf6671b2fb06b97f3e4f8ea6e88e045699bcad65c530fbd 358
-module meta meta.wasm sha256:a00a516b5f909351a9c2c3dba6487268da3b0c92039f30d1c17c991985575370 964 kind=0
 module fn fn.wasm sha256:91d28fb406c311b39c2858996b0a0070d78434fe7b1f6c2820c86af90c2984e6 1186 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/pg-map-conj"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pg-map-conj"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "conj onto a map handle, the proxy's cons shape: an entry or\x0a   two-element vector, a map, or a seq of entries."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01h"
-leaf meta 12 "\x01o"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vector?"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "=="
@@ -35,8 +15,9 @@ leaf fn 8 "clo-449ade7a79ba7c72"
 leaf fn 9 "reduce"
 leaf fn 10 "clo-d0ae977998c3ea1d"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/pg-map-conj" ["h" "o"] [1 :if [2 :let "and__0" [3 :any "no-axiom vector?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom =="] [7 :var "and__0"]]] [8 :call "eve.flat.chunk/assoc-flat" [9 :var "h"] [10 :any "dom nth"] [11 :any "dom nth"]] [12 :if [13 :any "no-axiom map?"] [14 :any "no-axiom reduce"] [15 :any "no-axiom reduce"]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

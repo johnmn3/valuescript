@@ -1,13 +1,19 @@
 vs-record 1
 name java.util.Random/-pow2
 source src/java/util/Random.vs
-span sha256:72ad7d072420d452781fcd29836e17315405951616185fa03583d415d3aa8fc4 170
-module fn fn.wasm sha256:910e0b1ff51b01f6d8e1430779abe8a781f783bc2fe2a280c1130d07b27d73f2 1052 kind=1 arity=65
-leaf fn 0 "values-equal"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t2] [:Arith :sub t3 :long t4] [:Join t0 t2 t1] [:Join t0 t4 t3]] [:fn [[t0] [:or :bigint :long :ratio]]]]
-pipeline abi modules 24 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Random/-pow2" ["n"] [1 :if [2 :any "no-axiom >="] [3 :loop [["r" [4 :const 1]] ["k" [5 :var "n"]]] [6 :if [7 :any "no-axiom ="] [8 :var "r"] [9 :recur [10 :any "no-axiom *"] [11 :any "no-axiom -"]]]] [12 :loop [["r'1" [13 :const 1]] ["k'1" [14 :var "n"]]] [15 :if [16 :any "no-axiom ="] [17 :var "r'1"] [18 :recur [19 :call "/" [20 :var "r'1"] [21 :const 2]] [22 :any "no-axiom +"]]]]]]
+span sha256:3646054063fa201d54acdfa4e8c5039425aa0344ca659d787758838451795c5b 191
+module fn fn.wasm sha256:3869c27570ba12ae9389e84b680974b9593ac274b798052e1507c103af5c3ec0 2077 kind=1 arity=65
+leaf fn 0 "vs.core/num-double"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t2] [:Arith :sub t3 :long t4] [:Join t0 t2 t1] [:Join t0 t4 t3]] [:fn [[t0] :double]]]
+pipeline abi modules 17 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Random/-pow2" ["n"] [1 :if [2 :any "no-axiom vs.core/num-ge"] [3 :loop [["r" [4 :const :other]] ["k" [5 :var "n"]]] [6 :if [7 :any "= of other than numbers and chars"] [8 :var "r"] [9 :recur [10 :op "*" ["raw" "raw"] [11 :var "r"] [12 :const :other]] [13 :op "-" ["raw" "raw"] [14 :var "k"] [15 :const 1]]]]] [16 :loop [["r'1" [17 :const :other]] ["k'1" [18 :var "n"]]] [19 :if [20 :any "= of other than numbers and chars"] [21 :var "r'1"] [22 :recur [23 :any "no-axiom vs.core/num-div"] [24 :op "+" ["raw" "raw"] [25 :var "k'1"] [26 :const 1]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

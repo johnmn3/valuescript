@@ -2,28 +2,7 @@ vs-record 1
 name eve.types/host-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:945ec04e981bd4caf5d6d2a600f64930309a639da525f2581505a2531a61230b 260
-module meta meta.wasm sha256:28fa19026ff3ef74c78f738fd72eabe640ec89ec55fc82eb74bdd1401c9ea851 936 kind=0
 module fn fn.wasm sha256:6feffe6ccb40d3edf8bc31c9f8e5c8acfc801268713c36182625280d68cc1d65 751 kind=1 arity=68
-leaf meta 0 "eve.types/host-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.types"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01host-type"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A plain type written with the JVM's names (host-deftype); its Object equals carried (with-equals)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01_env"
-leaf meta 12 "\x01type-name"
-leaf meta 13 "\x01fields"
-leaf meta 14 "\x01parsed"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01deftype"
 leaf fn 1 "list"
 leaf fn 2 "eve.types/translate-protos"
@@ -31,9 +10,11 @@ leaf fn 3 "eve.types/with-equals"
 leaf fn 4 "eve.deftype-proto.vocab/impls->forms"
 leaf fn 5 "concat"
 leaf fn 6 "seq"
-type 1 [:all [t0 t1 t2 t3] [[:Get t2 [:key :protocol] t3] [:Seqable t1 t2]] [:fn [[t0 :string :string t1] [:or :nil [:seq :string]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Assoc t2 [:key :protocol] :symbol t3] [:Get t2 [:key :protocol] t8] [:Get t4 [:key :methods] t5] [:Get t4 [:key :protocol] t9] [:Get t6 [:key :name] t7] [:Join :symbol t8 t10] [:Join [:lazy t13] t12 t14] [:Join [:map :keyword t15] t2 t4] [:Join [:map :keyword t16] t17 t6] [:Join [:tuple t2] :nil t18] [:Join [:tuple t3] :nil t11] [:Join t11 [:tuple t2] t12] [:Seqable t1 t2] [:Seqable t14 t19] [:Seqable t17 [:tuple :keyword t16]] [:Seqable t18 t13] [:Seqable t2 [:tuple :keyword t15]] [:Seqable t5 t17]] [:fn [[t0 :string :string t1] [:or :nil [:seq :string]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.types/host-type" ["_env" "type-name" "fields" "parsed"] [1 :any "no-axiom clojure.core/seq"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

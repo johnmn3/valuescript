@@ -2,30 +2,12 @@ vs-record 1
 name eve.thread.fold/into-chunk
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:d913a7aa12775c2b8ddc2aefec4043a8c97a10c57edc8477cb392ab40767cfae 116
-module meta meta.wasm sha256:c8a6fd7b4150f770722e15e4480f0706b391e32f6fd12487970a1148b20cab93 871 kind=0
 module fn fn.wasm sha256:efe2fc3de01b6ea5393fcba92eefd53eae242f22dd84fbc3eb5e58d3f554a717 464 kind=1 arity=66
-leaf meta 0 "eve.thread.fold/into-chunk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01into-chunk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "=>>'s chunk: what transducer xf makes of chunk, as a vector."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01xf"
-leaf meta 12 "\x01chunk"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "into"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "into" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/into-chunk" ["xf" "chunk"] [1 :any "no-axiom into"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

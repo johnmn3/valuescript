@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-ir-ctor-callee?
 source src/vs/jit_wasm.vs
 span sha256:a27dd154a0dd140b5469ddce00f6e068d320fe1aa4cb6be6b91e990246ff8ce3 721
 module fn fn.wasm sha256:513d41a399ef43b053e2dd9cd7ac956e9abdd793f6c1b6b8f8195dbff49560b0 3019 kind=1
-module meta meta.wasm sha256:b19ed9656d28288423e3fdff8f14c64fac551beeb30adcacb68acaa38175053f 677 kind=0
 leaf fn 0 "ir-throw-create"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "ir-js-await-create"
@@ -28,20 +27,7 @@ leaf fn 20 "ir-def-create"
 leaf fn 21 "ir-try-create"
 leaf fn 22 "ir-loop-create"
 leaf fn 23 "ir-catch-create"
-leaf meta 0 "vs.jit-wasm/w5-ir-ctor-callee?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-ir-ctor-callee?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

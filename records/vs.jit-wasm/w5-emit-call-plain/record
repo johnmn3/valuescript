@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-call-plain
 source src/vs/jit_wasm.vs
 span sha256:60b1e3939fcf4912870ba869be5e9ca90887d8d7f5f3e01f739f18c08d422d0e 163
-module fn fn.wasm sha256:2f698076573e6359d60fcd9ed2023e846e0c8422d83d1854667b47984588c6ff 968 kind=1
-module meta meta.wasm sha256:52e73f35f2a45e4bc590209b8e229964dbc48594d440b57902acbd754bf99e3c 704 kind=0
+module fn fn.wasm sha256:82744c9d10896033c81d3ac17fa5fde97729388138c01a5382308ff8693372ed 1280 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/num-equals"
@@ -13,24 +12,10 @@ leaf fn 5 "vs.jit-wasm/w5-emit-self-call"
 leaf fn 6 "vs.jit-wasm/-u5-core-name"
 leaf fn 7 "vs.jit-wasm/-wcnm"
 leaf fn 8 "vs.jit-wasm/w5-emit-call-cmp"
-leaf meta 0 "vs.jit-wasm/w5-emit-call-plain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-call-plain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-self-slot
 inline vs.jit-wasm/w5-emit-call
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-call-plain vs.jit-wasm/w5-emit-self-call vs.jit-wasm/w5-typed-self-fits? vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

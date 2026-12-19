@@ -2,10 +2,13 @@ vs-record 1
 name java.lang.StrictMath/-split
 source src/java/lang/StrictMath.vs
 span sha256:96cd91a2c44df3c8fe1636ea7c7f33df7dd48cf28c2b096128e1823db84c93d0 179
-module fn fn.wasm sha256:1a2c9ca52ed538074e184a35ea9f4a1ecbc0a177bcb096a82d41dcb7f2491985 634 kind=1 arity=65
+module fn fn.wasm sha256:96f11a742b6bcaf9dbbe2b5373c3f3857565bb3ef7ab522ec6bb92bfecf8437f 1221 kind=1 arity=65
+leaf fn 0 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mul :double t0 t3] [:Arith :sub t0 t1 t2] [:Arith :sub t3 t0 t4] [:Arith :sub t3 t4 t1]] [:fn [[t0] [:tuple t1 t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-split" ["a"] [1 :let "c" [2 :any "no-axiom *"] [3 :let "hi" [4 :any "no-axiom -"] [5 :any "vector-items"]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-split" ["a"] [1 :let "c" [2 :op "*" ["raw" "raw"] [3 :const :other] [4 :var "a"]] [5 :let "hi" [6 :op "-" ["raw" "raw"] [7 :var "c"] [8 :op "-" ["raw" "raw"] [9 :var "c"] [10 :var "a"]]] [11 :any "vector-items"]]]]
+cost none :any 11
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

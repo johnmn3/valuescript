@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-tiny-digits
 source src/vs/core.vs
 span sha256:8998788c03725f33e222ef9c10f4ef74d37978266703f9e45ad08948c459a187 317
-module fn fn.wasm sha256:f2cf36a89e2ada6c1e65d671872a3f4e8a28ecc030f1f518ce0784102d49da4b 2454 kind=1
+module fn fn.wasm sha256:a73dc060a43d8def4e51ba3996b0ceb27af87b43ad3afebe511cd6bec1972d10 2610 kind=1
 module meta meta.wasm sha256:11fe37ba59a271906876281098cc7698a96837adea9b32dd489b8356a1672bc6 674 kind=0
 leaf fn 0 "vs.core/rt-dbl-bits"
 leaf fn 1 "vs.core/num-le"
@@ -41,5 +41,7 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-radix
 inline vs.core/prog-h-fmt-strip0
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :double t2] [:Arith :mul t0 :double t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-accnew"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

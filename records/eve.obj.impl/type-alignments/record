@@ -3,7 +3,6 @@ name eve.obj.impl/type-alignments
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:0109031896e965dc5f13a562233eac20dd11e7d9fc88960046555a086f85ca08 213
 module value value.wasm sha256:9adac5a86b897644483f54ff70064794e398f4095a9e3072b7b67f027e7c4872 717 kind=2
-module meta meta.wasm sha256:38445c9b4e189f9538db14848925a2d3c5dc2fab7344baf0d8d647530c510e6a 773 kind=0
 leaf value 0 "eve.obj.impl/type-alignments"
 leaf value 1 "\x02:int8"
 leaf value 2 "\x02:uint8"
@@ -17,23 +16,10 @@ leaf value 9 "\x02:obj"
 leaf value 10 "\x02:array"
 leaf value 11 "zipmap"
 leaf value 12 "vs.core/rt-def-set!"
-leaf meta 0 "eve.obj.impl/type-alignments"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj.impl"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01type-alignments"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Alignment requirements for each type"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:named {:array :long :float32 :long :float64 :long :int16 :long :int32 :long :int8 :long :obj :long :uint16 :long :uint32 :long :uint8 :long}]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj.impl/type-alignments" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

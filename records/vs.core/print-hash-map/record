@@ -3,7 +3,6 @@ name vs.core/print-hash-map
 source src/vs/core.vs
 span sha256:c67399cdded22f8bce57b0a33cff332bd96aa0553b7e1f14d5a73d3f4e22111c 896
 module fn fn.wasm sha256:d88dac01689814d0bacf544e7ca75f11b5633a55eaf5759f3d3c603b1cbcad54 3916 kind=1
-module meta meta.wasm sha256:5bb96d4640f6b37d387fece540c2ec3d8e0c663e74656f18ba564bc339827d01 931 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/num-double"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -19,24 +18,8 @@ leaf fn 11 "vs.core/num-ge"
 leaf fn 12 "{"
 leaf fn 13 "}"
 leaf fn 14 ", "
-leaf meta 0 "vs.core/print-hash-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01print-hash-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Print a HAMT map body. `ks` is the `__vs-hmKeysArm` result (a JS\x0a   array of wrapped keys, non-empty). Pairs are\x0a   `(pr-str k) \" \" (pr-str v)` joined by `\", \"`, wrapped in `{}`\x0a   \xe2\x80\x94 Clojure's map print form."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01ks"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-ssub"]] t0] [:any [:no-summary "vs.core/__vs-strConcat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

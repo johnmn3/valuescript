@@ -3,27 +3,9 @@ name vs.wasm.backend/d-objmodel-emit-int-off
 source src/vs/wasm/backend.vs
 span sha256:20d0e08e883540e15dad0179796f17b637fa59b98864b333c0691715606d3a85 151
 module fn fn.wasm sha256:badbb8b853829be48718f44909517ded17ddf4de0fdd735d3159006a3d38efd5 403 kind=1
-module meta meta.wasm sha256:f7c1bf7cc0f3bbd6477a5dc66e483c36f4658dc7ce4120d11cc350c1d4e8592e 824 kind=0
 leaf fn 0 "vs.wasm.backend/d-w6k-emit-int-off"
-leaf meta 0 "vs.wasm.backend/d-objmodel-emit-int-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-objmodel-emit-int-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "objmodel-emit-int-off: the INT32 index block of arg 1"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

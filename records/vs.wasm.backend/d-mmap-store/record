@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-mmap-store
 source src/vs/wasm/backend.vs
 span sha256:7ffd497ed9c5663d4c3e3285b4a34614423852385d8b014c710cdfdb326d4d87 2417
-module fn fn.wasm sha256:a79b0e7c8c676bdc9cb18c03d2d3def30c7cc74f6c676a5245193ff72dda2f7b 8898 kind=1
-module meta meta.wasm sha256:0d2b91a0d3b1ca1c173c232abafef4eddfeb74edb24cdbd66383628fb8357bdf 876 kind=0
+module fn fn.wasm sha256:63c566f7b3dde51387e84f9b36e376d5ada41492f30cf9a9591550885d685f48 9054 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-op"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
@@ -70,25 +69,6 @@ leaf fn 62 "vs.compiler-utils/form-conj"
 leaf fn 63 "vs.wasm.backend/callee"
 leaf fn 64 "vs.compiler-utils/dsl-list*"
 leaf fn 65 "vs.compiler-utils/dsl-list5"
-leaf meta 0 "vs.wasm.backend/d-mmap-store"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-mmap-store"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-mmap-store: a store arm in value position, inline (jit_wasm.vs w5-mmap-store?) -> [form host-type]: the store, then nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-mmap-addr
 inline vs.wasm.backend/d-mmap-store-op
@@ -97,6 +77,8 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

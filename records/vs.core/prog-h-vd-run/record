@@ -3,30 +3,13 @@ name vs.core/prog-h-vd-run
 source src/vs/core.vs
 span sha256:2646b18b93abe6ff3e6d9ab6ec1a83dc0f6d021320dbca9984170336f4779da9 3291
 module fn fn.wasm sha256:c801689565ac1d4902a86ebe03e6b5059edbdbfe5db363487bc0ec28238fc7c6 3214 kind=1
-module meta meta.wasm sha256:8843465669baa83693eec7e18669ac32f38687a4085c2902af2d3e891259f944 1040 kind=0
 leaf fn 0 "vs.core/rt-addr"
 leaf fn 1 "vs.core/rt-memory-pages"
 leaf fn 2 "vs.core/num-long"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/prog-h-vd-run"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vd-run"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "v a kernel T_VEC root (the caller tested its root CID and tag), j a leaf ordinal (index >> 5) below\x0a  (count + 31) >> 5 (the tail is the last leaf): how many consecutive leaves from j are served \xe2\x80\x94 every slot on the\x0a  walk to the leaf and every element slot of it local, every element an INT32 box \xe2\x80\x94 up to 1,024 a call."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x01j"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

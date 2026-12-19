@@ -2,29 +2,7 @@ vs-record 1
 name eve.thread/=>>-step
 source vendor/eve/src/eve/thread.cljc
 span sha256:8dd738f648e441fa4703f931d02323a9c93c5a757ff4114a75f734e3a497a60f 1305
-module meta meta.wasm sha256:d07fc8296c969cf03aee53861420e9a148ece98e1eb110ad4a9aaa5008012ee6 977 kind=0
 module fn fn.wasm sha256:597014f9dd57182e99abea91a58769617e04183ea666ef13b2a3574cf29f1648 3207 kind=1 arity=65
-leaf meta 0 "eve.thread/=>>-step"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01=>>-step"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "One segment of =>>'s plan (eve.thread.fold/segments) as a ->> step."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x01kind"
-leaf meta 13 "\x01forms"
-leaf meta 14 "\x01keys"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "zipmap"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:kind"
@@ -71,8 +49,9 @@ leaf fn 42 "vs.core/prog--str--2"
 leaf fn 43 "vs.core/prog-h-throwable"
 leaf fn 44 "throw-error"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t1 [:key :forms] t2] [:Get t1 [:key :keys] t3] [:Get t1 [:key :kind] t4] [:Join [:map :keyword t5] t0 t1] [:Seqable t0 [:tuple :keyword t5]] [:Seqable t2 :string]] [:fn [[t0] [:or :nil :string [:seq :string] [:seq [:or :nil [:seq :string]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread/=>>-step" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "kind" [9 :any "dom get"] [10 :let "forms" [11 :any "dom get"] [12 :let "keys" [13 :any "dom get"] [14 :let "case__0" [15 :var "kind"] [16 :if [17 :any "= of other than numbers and chars"] [18 :any "no-axiom first"] [19 :if [20 :any "= of other than numbers and chars"] [21 :any "no-axiom clojure.core/seq"] [22 :if [23 :any "= of other than numbers and chars"] [24 :let "in" [25 :any "no-axiom gensym"] [26 :let "chunk" [27 :any "no-axiom gensym"] [28 :let "argsyms" [29 :any "no-axiom mapv"] [30 :let "binds" [31 :any "no-axiom mapcat"] [32 :let "xfs" [33 :any "no-axiom map"] [34 :let "spec" [35 :any "no-axiom mapv"] [36 :any "no-axiom clojure.core/seq"]]]]]]] [37 :any "op throw"]]]]]]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

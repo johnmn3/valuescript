@@ -2,28 +2,7 @@ vs-record 1
 name eve.flat.sister/typed-rep-of
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:5d4158dcbc940a140223da5dce35d7b57380c50741cc093665d0e5bbceb40336 608
-module meta meta.wasm sha256:fc87bddd5039867d3097f2fa284abeed4089f6fd1c0ccdfa74bf952b3def2524 1136 kind=0
 module fn fn.wasm sha256:add2bd71f29e805b29f86057a818edb8f5d4208af0dd49b329a798e42fc95887 948 kind=1 arity=67
-leaf meta 0 "eve.flat.sister/typed-rep-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01typed-rep-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The chunk writer's typed rep for type key at fingerprint over field\x0a      values (an array-map of keyword \xe2\x86\x92 plain value or handle): each\x0a      value converted by the writer's own to-rep. Nil when the chunk\x0a      is not loadable on this host."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-key"
-leaf meta 12 "\x01fingerprint"
-leaf meta 13 "\x01values"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01->TypedVal"
 leaf fn 1 "eve.flat.sister/chunk-var"
 leaf fn 2 "\x01to-rep"
@@ -33,8 +12,9 @@ leaf fn 5 "clo-32df52cf4c341931"
 leaf fn 6 "map"
 leaf fn 7 "into"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/typed-rep-of" ["type-key" "fingerprint" "values"] [1 :let "->TypedVal" [2 :call "eve.flat.sister/chunk-var" [3 :any "op quote"]] [4 :let "to-rep" [5 :call "eve.flat.sister/chunk-var" [6 :any "op quote"]] [7 :if [8 :let "and__0" [9 :var "->TypedVal"] [10 :if [11 :var "and__0"] [12 :var "to-rep"] [13 :var "and__0"]]] [14 :any "lcall"] [15 :const nil]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

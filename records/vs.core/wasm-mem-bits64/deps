@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/num-long
 vs.core/num-lt
 vs.core/num-mod
 vs.core/num-quot
 vs.core/num-subp
-vs.core/prog-h-def-meta!
 vs.core/rt-bigint?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/wasm-mem-two64
 vs.macros/defn-core

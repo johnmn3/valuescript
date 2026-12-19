@@ -1,0 +1,26 @@
+vs-record 1
+name clo-5859a45666bf12a3
+source vendor/eve/src/eve/jlog.cljc
+span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
+module clo-5859a45666bf12a3 clo-5859a45666bf12a3.wasm sha256:0f925b300f2cb4b313526cc67e423f372c7a66c3495f9f38fd29bce3abc47444 3237 kind=1 cid=clo-5859a45666bf12a3 capc=0 argc=1 arity=65
+leaf clo-5859a45666bf12a3 0 "transient"
+leaf clo-5859a45666bf12a3 1 "vs.core/rt-indexed?"
+leaf clo-5859a45666bf12a3 2 "vs.core/rt-count-raw"
+leaf clo-5859a45666bf12a3 3 "vs.core/char-count"
+leaf clo-5859a45666bf12a3 4 "vs.core/rt-lng-bits"
+leaf clo-5859a45666bf12a3 5 "vs.core/rt-nth-door"
+leaf clo-5859a45666bf12a3 6 "vs.core/prog--nth--2"
+leaf clo-5859a45666bf12a3 7 "nth"
+leaf clo-5859a45666bf12a3 8 "vs.core/rt-vec-lit"
+leaf clo-5859a45666bf12a3 9 "vs.core/rt-conj-door"
+leaf clo-5859a45666bf12a3 10 "vs.core/prog--conj!--2"
+leaf clo-5859a45666bf12a3 11 "reduced?"
+leaf clo-5859a45666bf12a3 12 "unreduced"
+leaf clo-5859a45666bf12a3 13 "vs.core/rt-range-parts"
+leaf clo-5859a45666bf12a3 14 "vs.core/num-long"
+leaf clo-5859a45666bf12a3 15 "seq"
+leaf clo-5859a45666bf12a3 16 "first"
+leaf clo-5859a45666bf12a3 17 "next"
+leaf clo-5859a45666bf12a3 18 "persistent!"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

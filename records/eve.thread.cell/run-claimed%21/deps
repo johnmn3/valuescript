@@ -1,5 +1,4 @@
 clojure.core/hash-map
-clojure.core/merge
 clojure.core/nth
 deref
 eve.thread-host/attempt
@@ -9,16 +8,11 @@ eve.thread.cell/find-pool
 eve.thread.cell/settle!
 eve.thread.cell/with-pool*
 eve.thread.task/run-work
-list
 pop-thread-bindings
 push-thread-bindings
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-var-of
-vs.core/rt-var-of-fn
 vs.macros/binding-core
 vs.macros/defn-core

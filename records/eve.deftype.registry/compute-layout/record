@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype.registry/compute-layout
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:ca5606ffedc51c03bf4dcc6e17f7f7bcbbb4cfca1f3847f2ca5acc5ae408da84 1148
-module meta meta.wasm sha256:f4347c9f8bd29545cc3847f00f3f973493296dac2ce1b25170011a5b7bbe6a27 995 kind=0
 module fn fn.wasm sha256:7fe45d46389ed8628aec5c1ea5bf48b0f0706c3bfcbdb90af46768c44930a09b 6235 kind=1 arity=65
-leaf meta 0 "eve.deftype.registry/compute-layout"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype.registry"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01compute-layout"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Given parsed field specs, compute byte offsets and total size.\x0a   Layout: [type-id:u8 + 3 pad][field0][field1]...\x0a   Returns {:fields [updated-field-specs] :total-size n}"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01parsed-fields"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "empty?"
 leaf fn 2 "persistent!"
@@ -55,10 +37,10 @@ leaf fn 30 "vs.core/num-add"
 leaf fn 31 "\x02:offset"
 leaf fn 32 "\x02:size"
 leaf fn 33 "assoc"
-inline eve.deftype.registry/field-size
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get [:or :nil t1] [:key :type-class] t2] [:Get [:or :nil t1] [:key :type-hint] t3] [:Join t0 [:seq t1] t4] [:Join t4 [:seq t1] t5] [:Seqable t5 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype.registry/compute-layout" ["parsed-fields"] [1 :loop [["fields" [2 :var "parsed-fields"]] ["offset" [3 :const 4]] ["result" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom empty?"] [7 :op "map" ["any" "any" "any" "raw"] [8 :const :kw] [9 :var "result"] [10 :const :kw] [11 :var "offset"]] [12 :if [13 :op "identical?" ["any" "any"] [14 :const :kw] [15 :any "dom get"]] [16 :recur [17 :any "no-axiom rest"] [18 :var "offset"] [19 :let "t__tdf1080195463_1" [20 :var "result"] [21 :let "x__tdf1080195463_1" [22 :any "no-axiom first"] [23 :op "conj" ["any" "box"] [24 :var "t__tdf1080195463_1"] [25 :var "x__tdf1080195463_1"]]]]] [26 :let "f" [27 :any "no-axiom first"] [28 :let "sz" [29 :if [30 :op "identical?" ["any" "any"] [31 :const :kw] [32 :any "dom get"]] [33 :const 4] [34 :call "eve.deftype.registry/field-size" [35 :any "dom get"]]] [36 :let "aligned-offset" [37 :if [38 :op "identical?" ["any" "any"] [39 :const :kw] [40 :any "dom get"]] [41 :let "r" [42 :any "no-axiom vs.core/num-mod"] [43 :if [44 :any "no-axiom vs.core/num-zero?"] [45 :var "offset"] [46 :op "+" ["raw" "raw"] [47 :var "offset"] [48 :op "-" ["raw" "raw"] [49 :const 8] [50 :var "r"]]]]] [51 :var "offset"]] [52 :recur [53 :any "no-axiom rest"] [54 :op "+" ["raw" "raw"] [55 :var "aligned-offset"] [56 :var "sz"]] [57 :let "t__tdf1080195463_5" [58 :var "result"] [59 :let "x__tdf1080195463_5" [60 :any "no-axiom assoc"] [61 :op "conj" ["any" "any"] [62 :var "t__tdf1080195463_5"] [63 :var "x__tdf1080195463_5"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype.registry/compute-layout" ["parsed-fields"] [1 :loop [["fields" [2 :var "parsed-fields"]] ["offset" [3 :const 4]] ["result" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom empty?"] [7 :op "map" ["any" "any" "any" "raw"] [8 :const ":fields"] [9 :var "result"] [10 :const ":total-size"] [11 :var "offset"]] [12 :if [13 :op "identical?" ["any" "any"] [14 :const ":host"] [15 :any "dom get"]] [16 :recur [17 :any "no-axiom rest"] [18 :var "offset"] [19 :let "t__tdf1080195463_1" [20 :var "result"] [21 :let "x__tdf1080195463_1" [22 :any "no-axiom first"] [23 :op "conj" ["any" "box"] [24 :var "t__tdf1080195463_1"] [25 :var "x__tdf1080195463_1"]]]]] [26 :let "f" [27 :any "no-axiom first"] [28 :let "sz" [29 :if [30 :op "identical?" ["any" "any"] [31 :const ":eve-type"] [32 :any "dom get"]] [33 :const 4] [34 :call "eve.deftype.registry/field-size" [35 :any "dom get"]]] [36 :let "aligned-offset" [37 :if [38 :op "identical?" ["any" "any"] [39 :const ":float64"] [40 :any "dom get"]] [41 :let "r" [42 :any "no-axiom vs.core/num-mod"] [43 :if [44 :any "no-axiom vs.core/num-zero?"] [45 :var "offset"] [46 :op "+" ["raw" "raw"] [47 :var "offset"] [48 :op "-" ["raw" "raw"] [49 :const 8] [50 :var "r"]]]]] [51 :var "offset"]] [52 :recur [53 :any "no-axiom rest"] [54 :op "+" ["raw" "raw"] [55 :var "aligned-offset"] [56 :var "sz"]] [57 :let "t__tdf1080195463_5" [58 :var "result"] [59 :let "x__tdf1080195463_5" [60 :any "no-axiom assoc"] [61 :op "conj" ["any" "any"] [62 :var "t__tdf1080195463_5"] [63 :var "x__tdf1080195463_5"]]]]]]]]]]]]
 cost none :any 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

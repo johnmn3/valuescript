@@ -2,28 +2,7 @@ vs-record 1
 name eve.hamt-util/shr64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:13c13d56500a492555bfb6fab138f4a419f00a3e7e2dacb69ce322dd0bd2a227 233
-module meta meta.wasm sha256:055d0b08e70202ce07eb34fe05fc25013c1436586ff6b97de8c990377b1e51f1 909 kind=0
-module fn fn.wasm sha256:3bf7a07eb91c3e224e1903901798befd3d3a4beb4203d03b5360a0aca25c13ba 2056 kind=1 arity=66
-leaf meta 0 "eve.hamt-util/shr64"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01shr64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Unsigned 64-bit shift right by n (0 <= n < 64)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01hi"
-leaf meta 12 "\x01lo"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01n"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:347605680b041e95454329bae45c11fd2ec519acc89a9c5a092fd6c54c185970 2212 kind=1 arity=66
 leaf fn 0 "nth"
 leaf fn 1 "eve.hamt-util/pow2-table"
 leaf fn 2 "lookup-value"
@@ -37,10 +16,11 @@ leaf fn 9 "vs.core/num-mul"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/num-sub"
-inline eve.hamt-util/pow2
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub :long t1 t2] [:Arith :sub t1 :long t3] [:Seqable t0 t4]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.hamt-util/shr64" ["p__0" "n"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "n"] [10 :const 32]] [11 :let "p" [12 :call "eve.hamt-util/pow2" [13 :var "n"]] [14 :let "q" [15 :call "eve.hamt-util/pow2" [16 :op "-" ["box" "box"] [17 :const 32] [18 :var "n"]]] [19 :any "vector-items"]]] [20 :any "vector-items"]]]]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

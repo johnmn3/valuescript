@@ -1,7 +1,7 @@
 (ns java.lang.Integer
   "java.lang.Integer — the JDK surface Clojure programs call (UP1 A6a; the clinj model, contract
    test/up1-conformance/A6-CONTRACT.md). An int collapses into java.lang.Long (vs.interop/class-name-of: every
-   ValueScript integer is a Long); the statics keep the JDK's 32-bit grammar, range and messages." {:vs/lang true}
+   ValueScript integer is a Long); the statics keep the JDK's 32-bit grammar, range and messages."
   (:require [vs.interop :as i]
             [java.lang.Number :as n]))
 

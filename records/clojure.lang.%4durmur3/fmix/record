@@ -1,12 +1,15 @@
 vs-record 1
 name clojure.lang.Murmur3/fmix
 source src/clojure/lang/Murmur3.vs
-span sha256:2e557d12cfbc818813462a95cfe20fb6743a822eeeb3220c513cca01f022711c 288
-module fn fn.wasm sha256:5c9c0c973f1f61839c79f47bbdae43db1b8f8291a19706c220b9346689a66038 779 kind=1 arity=66
+span sha256:edaa9323b14b69996ba9c3406616eccf0a0d6e112a8dc0d7d38a0739ea38f168 234
+module fn fn.wasm sha256:78e8883bacd20c87c26d4a124b2312b6f7391b2808d66c9f83dbca1a83a38de7 1370 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-bnot"
 type 1 [:fn [[:long :long] :long]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/fmix" ["h1" "length"] [1 :let "h1'1" [2 :any "no-axiom bit-xor"] [3 :let "h1'2" [4 :any "no-axiom bit-xor"] [5 :let "h1'3" [6 :call "clojure.lang.Murmur3/imul" [7 :var "h1'2"] [8 :const -2048144789]] [9 :let "h1'4" [10 :any "no-axiom bit-xor"] [11 :let "h1'5" [12 :call "clojure.lang.Murmur3/imul" [13 :var "h1'4"] [14 :const -1028477387]] [15 :any "no-axiom bit-xor"]]]]]]]
-cost none :any 2
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/fmix" ["h1" "length"] [1 :let "h1'1" [2 :op "bit-xor" ["raw" "raw"] [3 :var "h1"] [4 :var "length"]] [5 :let "h1'2" [6 :op "bit-xor" ["raw" "raw"] [7 :var "h1'1"] [8 :call "clojure.lang.Murmur3/ushr32" [9 :var "h1'1"] [10 :const 16]]] [11 :let "h1'3" [12 :call "clojure.lang.Murmur3/imul" [13 :var "h1'2"] [14 :const -2048144789]] [15 :let "h1'4" [16 :op "bit-xor" ["raw" "raw"] [17 :var "h1'3"] [18 :call "clojure.lang.Murmur3/ushr32" [19 :var "h1'3"] [20 :const 13]]] [21 :let "h1'5" [22 :call "clojure.lang.Murmur3/imul" [23 :var "h1'4"] [24 :const -1028477387]] [25 :op "bit-xor" ["raw" "raw"] [26 :var "h1'5"] [27 :call "clojure.lang.Murmur3/ushr32" [28 :var "h1'5"] [29 :const 16]]]]]]]]]
+cost none :callee 8
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

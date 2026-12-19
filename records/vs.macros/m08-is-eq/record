@@ -3,7 +3,6 @@ name vs.macros/m08-is-eq
 source src/vs/macros.vs
 span sha256:cd87a9e450faccb51a061fcbd1d7483b676a6ff7224f2418d3dc7a81034bae23 613
 module fn fn.wasm sha256:42d00b35068a7435dd4df95f4578bc38c643bae6a3c1593e19f7af0bd5232ea3 8255 kind=1
-module meta meta.wasm sha256:e9ee4fa3f28e8b6e3cfb5e7e37e0e28e642f676c247c3a59de5fa89a5c1bca15 669 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "expected__"
 leaf fn 2 "vs.macros/m-gensym"
@@ -31,26 +30,13 @@ leaf fn 23 "let"
 leaf fn 24 "vs.form-runtime/makeVector"
 leaf fn 25 "="
 leaf fn 26 "vs.macros/m08-report"
-leaf meta 0 "vs.macros/m08-is-eq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01m08-is-eq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01msg"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-truthy?
 inline vs.macros/-vec4
 inline vs.macros/m08-pr-str
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

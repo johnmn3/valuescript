@@ -2,29 +2,12 @@ vs-record 1
 name eve.types/extend-eve-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:026b27cfc059bb63f016f04d7f29c9bac576151849527fc084306c6c68b4d956 73
-module meta meta.wasm sha256:b8ca8a9847ffa39f88bf75fa0c2dc148ae965bf5ddb39849476e3f04cb15cb36 810 kind=0
 module fn fn.wasm sha256:87bc286dacba3538675935c8b2e2a85f8264beba8c2197e0932c5bae195fb4fc 466 kind=1 arity=65
-leaf meta 0 "eve.types/extend-eve-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.types"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01extend-eve-type"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "eve-extend-type."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.sio/extend-eve-type"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Get t1 :string t2] [:Get t10 [:key :name] :string] [:Get t10 [:key :offset] :string] [:Get t15 [:key :type-class] t16] [:Get t15 [:key :type-hint] t19] [:Get t17 [:key :type-class] t18] [:Get t17 [:key :type-hint] t20] [:Get t2 [:key :mutability] t9] [:Get t2 [:key :name] t11] [:Get t2 [:key :offset] :string] [:Get t2 [:key :type-class] t14] [:Get t3 [:key :args] [:seq [:any :apply-unknown]]] [:Get t3 [:key :body] t4] [:Get t3 [:key :name] [:seq [:any :apply-unknown]]] [:Get t5 [:key :field-map] t1] [:Get t5 [:key :fields] t6] [:Get t5 [:key :parsed-protos] t12] [:Get t5 [:key :type-name] :string] [:Get t7 [:key :methods] t8] [:Get t7 [:key :protocol] t13] [:Join [:map :keyword t21] t22 t7] [:Join [:map :keyword t23] t10 t17] [:Join [:map :keyword t24] t2 t15] [:Join [:map :keyword t25] t26 t3] [:Join [:map :keyword t27] t0 t5] [:Seqable t0 [:tuple :keyword t27]] [:Seqable t10 [:tuple :keyword t23]] [:Seqable t12 t22] [:Seqable t2 [:tuple :keyword t24]] [:Seqable t22 [:tuple :keyword t21]] [:Seqable t26 [:tuple :keyword t25]] [:Seqable t4 :nil] [:Seqable t6 t10] [:Seqable t8 t26]] [:fn [[t0] [:or :nil [:seq :string]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.types/extend-eve-type" ["ctx"] [1 :call "eve.deftype-proto.sio/extend-eve-type" [2 :var "ctx"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

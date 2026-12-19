@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/pl-let-source
 source src/vs/analyzer.vs
 span sha256:17f8a9e6f3d9be100ab698ed69e779b0b4f8d4f666e640cbb179dd7fe70f5509 2036
-module fn fn.wasm sha256:54cc6ffe924760215bb558b450a7db8d4f4d5eda849bf4ee215c8b24514429ec 10213 kind=1
-module meta meta.wasm sha256:90bb6f0178cfd0aa2de962ce024517f41c78dc162c7ccf123b80fee6488fe0b0 694 kind=0
+module fn fn.wasm sha256:0a9c624512d3f92c140f12f472d68b24ac3c173ba1c64f691a6732ff129b3c68 10369 kind=1
 leaf fn 0 "vs.analyzer/pl-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -46,22 +45,6 @@ leaf fn 38 "vs.analyzer/pl-off"
 leaf fn 39 "shared-source"
 leaf fn 40 "vs.core/rt-vec-lit"
 leaf fn 41 "vs.analyzer/pl-site-read?"
-leaf meta 0 "vs.analyzer/pl-let-source"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-let-source"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-chain-arg?
 inline vs.analyzer/pl-env
@@ -70,5 +53,8 @@ inline vs.analyzer/pl-off!
 inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-subst-arg
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-let-source vs.analyzer/pl-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

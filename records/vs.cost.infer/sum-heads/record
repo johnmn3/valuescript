@@ -3,7 +3,6 @@ name vs.cost.infer/sum-heads
 source src/vs/cost/infer.vs
 span sha256:deb6e533fd8d5d11048a1b7d0680434674255c459d9f2ca3b6b63fcc2776f019 764
 module value value.wasm sha256:70466501922a637001e850d14e39341b9ea5b677a3670288bfb12c44cf53c452 1421 kind=2
-module meta meta.wasm sha256:89ea6d85b0b6dd61936df8252eebe23971dbd382673320a24be20c790c4cb624 619 kind=0
 leaf value 0 "clojure.core/vector?"
 leaf value 1 "vs.core/char-count"
 leaf value 2 "vs.core/num-lt"
@@ -38,18 +37,7 @@ leaf value 30 "vs.core/rt-range-parts"
 leaf value 31 "clojure.core/reduce"
 leaf value 32 "reduce"
 leaf value 33 "zipmap"
-leaf meta 0 "vs.cost.infer/sum-heads"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sum-heads"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:map :string :long]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

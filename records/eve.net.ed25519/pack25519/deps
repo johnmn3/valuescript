@@ -1,4 +1,3 @@
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
@@ -7,7 +6,6 @@ eve.net.ed25519/P
 eve.net.ed25519/car
 eve.net.ed25519/fdiv
 eve.net.ed25519/select
-list
 mapcat
 reduce
 vec
@@ -17,11 +15,7 @@ vs.core/num-mod
 vs.core/num-sub
 vs.core/prog--conj!--2
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-conj-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

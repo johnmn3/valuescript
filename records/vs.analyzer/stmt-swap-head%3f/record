@@ -3,7 +3,6 @@ name vs.analyzer/stmt-swap-head?
 source src/vs/analyzer.vs
 span sha256:b8949b8ca9b2af17272770b374c399b4637a7139b2b205ebb9e5fec6ae0f7617 445
 module fn fn.wasm sha256:d2a928e00c070a59b932866912b50a82040d97cadc781e067fbb5e6bdb28d24e 1318 kind=1
-module meta meta.wasm sha256:738bbd8af27af7e6ee725e84187ddc0b9948030dc37e81d99a63a9aafb9704b4 700 kind=0
 leaf fn 0 "swap!"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "clojure.core"
@@ -12,22 +11,8 @@ leaf fn 4 "cljs.core"
 leaf fn 5 "vs.analyzer/local-head?"
 leaf fn 6 "vs.analyzer-scope/nsc-resolve"
 leaf fn 7 "vs.analyzer/core-var?"
-leaf meta 0 "vs.analyzer/stmt-swap-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01stmt-swap-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/core-var?"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/core-var?"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

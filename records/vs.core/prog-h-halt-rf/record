@@ -6,7 +6,6 @@ module fn fn.wasm sha256:96043faf4aaa1e515eb8409f1180dab53e6b21ad3c6ae816217919e
 module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
 module clo-61c5a1a52479fdd6 clo-61c5a1a52479fdd6.wasm sha256:507ca6f2d70be65c52ddb560acc67c5f1bfc1e3569d9cc99f7354b4205c49cae 683 kind=1 cid=clo-61c5a1a52479fdd6 capc=1 argc=1
 module clo-81f96b54f04b0587 clo-81f96b54f04b0587.wasm sha256:fd8650b21377206c927c81bc6779786ad699e6610b190eacb1357a613de38f13 923 kind=1 cid=clo-81f96b54f04b0587 capc=1 argc=2
-module meta meta.wasm sha256:4192c4afa9f18c8bf41511507352f56c357eddc99ccfc911a396696a1983f1ce 672 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "identity"
 leaf fn 2 "clo-ee2983d5dcad2f34"
@@ -30,22 +29,9 @@ leaf clo-81f96b54f04b0587 5 "vs.core/rt-nil?"
 leaf clo-81f96b54f04b0587 6 "vs.core/rt-call2"
 leaf clo-81f96b54f04b0587 7 "vs.core/rt-passoc"
 leaf clo-81f96b54f04b0587 8 "vs.core/frame-create"
-leaf meta 0 "vs.core/prog-h-halt-rf"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-halt-rf"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pv"
-leaf meta 10 "\x01rf"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--reduced--1
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-afn"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

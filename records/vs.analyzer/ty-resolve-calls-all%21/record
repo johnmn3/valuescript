@@ -5,7 +5,6 @@ span sha256:44c939a5d6d6c9da5e456155ba885a25cd0b6256cb958347ff6c206287e226c8 471
 module fn fn.wasm sha256:22a2a892f459643872bc0880685323b3caf6e47bf400824f5f4191143750e531 1989 kind=1
 module clo-bbecb33dca0f5e21 clo-bbecb33dca0f5e21.wasm sha256:400a9c42f25c630938920676a24063eee83de68c9a33b0ecc0688526afdc53b0 515 kind=1 cid=clo-bbecb33dca0f5e21 capc=0 argc=2
 module clo-19237d2653109c55 clo-19237d2653109c55.wasm sha256:333ccfb91e7ed8030dcc2197e1048f0a55845e151a346066f18cc7e4ed17ffa8 515 kind=1 cid=clo-19237d2653109c55 capc=0 argc=2
-module meta meta.wasm sha256:413057bd32d53acb36ab6a482e6b6ae8065025bdd80cf6339aed8cb0c4f1ef56 683 kind=0
 leaf fn 0 "vs.analyzer/ty-pend"
 leaf fn 1 "clo-bbecb33dca0f5e21"
 leaf fn 2 "reduce"
@@ -36,21 +35,9 @@ leaf clo-19237d2653109c55 0 "nth"
 leaf clo-19237d2653109c55 1 ":Call"
 leaf clo-19237d2653109c55 2 "vs.core/num-equals"
 leaf clo-19237d2653109c55 3 "conj"
-leaf meta 0 "vs.analyzer/ty-resolve-calls-all!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-resolve-calls-all!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mono"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-set-preds!
 type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

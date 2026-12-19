@@ -1,0 +1,12 @@
+vs-record 1
+name clo-fbd35925671d63b8
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-fbd35925671d63b8 clo-fbd35925671d63b8.wasm sha256:9d867c2956494392c149255cc6574891372b34757c2118915a7d9e12066bcff4 565 kind=1 cid=clo-fbd35925671d63b8 capc=0 argc=1 arity=65
+leaf clo-fbd35925671d63b8 0 "meta"
+leaf clo-fbd35925671d63b8 1 "\x02:macro"
+leaf clo-fbd35925671d63b8 2 "vs.core/rt-get-door"
+leaf clo-fbd35925671d63b8 3 "vs.core/prog--get--2"
+leaf clo-fbd35925671d63b8 4 "boolean"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

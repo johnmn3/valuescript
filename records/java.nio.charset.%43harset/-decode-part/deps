@@ -1,8 +1,3 @@
--
-<
-=
->=
-count
 java.nio.charset.Charset/-cp1252-hi
 java.nio.charset.Charset/-utf8-decode-part
 java.nio.charset.Charset/byte-decode
@@ -11,8 +6,15 @@ java.nio.charset.Charset/utf32-decode
 java.nio.charset.cjk/eucjp-decode
 java.nio.charset.cjk/iso2022jp-decode
 java.nio.charset.cjk/sjis-decode
-nth
 str
+vs.core/byte-count
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.interop/throw!
 vs.macros/cond-core
 vs.macros/defn-core

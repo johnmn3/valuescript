@@ -3,24 +3,14 @@ name vs.core/prog-h-rand-double
 source src/vs/core.vs
 span sha256:7ebc1ac71158e56aa286aae523b35e0c3b406f093ef4be84a765766dc4dce66a 214
 module fn fn.wasm sha256:662c8e0988b069b108bcac52524c57a9dc4138d8519b7c0c71ec0f997d85744e 904 kind=1
-module meta meta.wasm sha256:beee076470c0a4a1284580723e9dd9258e964716df75a606077fbac7721df166 650 kind=0
 leaf fn 0 "vs.core/prog-h-rand-next"
 leaf fn 1 "vs.core/prog--unsigned-bit-shift-right--2"
 leaf fn 2 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-rand-double"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rand-double"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :double]]
 typed 0 >double fn$t0
+caps wasi:clocks/monotonic-clock wasi:clocks/wall-clock
+caps-path wasi:clocks/monotonic-clock vs.core/prog-h-rand-double vs.core/prog-h-rand-next vs.core/prog-h-rand-seed System/nanoTime
+caps-path wasi:clocks/wall-clock vs.core/prog-h-rand-double vs.core/prog-h-rand-next vs.core/prog-h-rand-seed System/currentTimeMillis
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

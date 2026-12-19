@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-anode-ctor
 source src/vs/jit_wasm.vs
 span sha256:f14c51085af1be02e3d2df34666b8dc68379f0752fd8b2330596b3255c1fa985 23255
-module fn fn.wasm sha256:e6353c4ae0026b9a3b1b6701481cd16413a5528433f8f14a129183d704f28245 29757 kind=1
-module meta meta.wasm sha256:5e98b7c57705c58f9f6dadeb449eaf896db5159974fef792124c46d9fd2756a0 736 kind=0
+module fn fn.wasm sha256:0c8d140eea989fa13b2c5548d234a5cd0fd61fcaa3a2944e9e662f6b4dd9bcf3 29823 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "make-literal-node"
@@ -79,24 +78,7 @@ leaf fn 71 "vs.jit-wasm/anode-tk-loop"
 leaf fn 72 "vs.jit-wasm/w5-anode-push-i32n"
 leaf fn 73 "make-fn-multi-node"
 leaf fn 74 "vs.jit-wasm/emit-gap"
-leaf meta 0 "vs.jit-wasm/w5-emit-anode-ctor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-anode-ctor"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01name"
-leaf meta 13 "\x01acbase"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 75 "vs.core/num-double"
 inline vs.jit-wasm/anode-tk-call
 inline vs.jit-wasm/anode-tk-def
 inline vs.jit-wasm/anode-tk-do
@@ -120,7 +102,11 @@ inline vs.jit-wasm/w5-anode-push-i32
 inline vs.jit-wasm/w5-anode-push-ref-n
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w6-mt-host
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] [:any [:interop "_anodeCtorFi"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-anode-ctor vs.jit-wasm/w5-anode-push-field vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

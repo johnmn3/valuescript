@@ -3,7 +3,6 @@ name vs.macros/-list6
 source src/vs/macros.vs
 span sha256:ada1afd3c87f4b070083249ec0768cf2f6b894ff15b0e940816a7e328de91231 61
 module fn fn.wasm sha256:41111a30df7f50333a66e6f80aa45748102b67e086d6fc5bcfae884bc301354e 1544 kind=1
-module meta meta.wasm sha256:b40eab4490095ca0d3301c4d290aa396e533a346aab4771f5dbe78cf8f7d4aa1 767 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -13,29 +12,10 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.macros/-fnth"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/-list6"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-list6"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc6
 inline vs.macros/-make-list
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

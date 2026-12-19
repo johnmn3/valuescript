@@ -2,21 +2,24 @@ vs-record 1
 name java.lang.StrictMath/-kcos
 source src/java/lang/StrictMath.vs
 span sha256:249a21f3ae9892885e267e5a79590708c9ab98ebc328570efd6b65c7115336d6 917
-module fn fn.wasm sha256:e5ee030f9da1114a54556a50cc82e02b6dbf6c505331b5c19624f97c22f2ffec 4781 kind=1 arity=66
+module fn fn.wasm sha256:11476a6d47ae5b2e6f23b1ca54b05697bfcc0f87777d9ce6af2f26a03bc93f1a 6386 kind=1 arity=66
 leaf fn 0 "NaN?"
 leaf fn 1 "vs.core/rt-vec-lit"
-leaf fn 2 "values-equal"
-leaf fn 3 "less-than"
-leaf fn 4 "quot"
-leaf fn 5 "java.lang.StrictMath/-bexp"
-leaf fn 6 "nth"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "java.lang.StrictMath/-pow2"
-leaf fn 9 "java.lang.StrictMath/-nz"
-leaf fn 10 "lookup-value"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81] [[:Arith :add :double t11 t12] [:Arith :add :double t3 t4] [:Arith :add :double t5 t6] [:Arith :add :double t7 t8] [:Arith :add :double t9 t10] [:Arith :add t13 :long t14] [:Arith :add t15 t16 t17] [:Arith :div :long t0 t18] [:Arith :mul :double t19 t20] [:Arith :mul t0 t0 t19] [:Arith :mul t0 t1 t60] [:Arith :mul t14 :long t15] [:Arith :mul t16 :long t57] [:Arith :mul t19 :double t3] [:Arith :mul t19 t10 t11] [:Arith :mul t19 t12 t58] [:Arith :mul t19 t4 t5] [:Arith :mul t19 t58 t59] [:Arith :mul t19 t6 t7] [:Arith :mul t19 t8 t9] [:Arith :mul t21 :double t22] [:Arith :mul t22 :long t51] [:Arith :mul t23 :double t24] [:Arith :mul t25 :double t26] [:Arith :mul t27 :double t28] [:Arith :mul t29 :double t30] [:Arith :mul t31 :double t32] [:Arith :mul t33 :double t34] [:Arith :mul t35 :double t36] [:Arith :mul t37 :double t38] [:Arith :mul t39 :double t40] [:Arith :mul t41 :double t42] [:Arith :mul t43 :double t44] [:Arith :mul t43 :long t56] [:Arith :mul t45 :double t46] [:Arith :mul t47 :double t48] [:Arith :mul t49 :double t50] [:Arith :mul t52 :long t53] [:Arith :mul t54 :long t55] [:Arith :quot t51 :long t52] [:Arith :quot t55 :long t16] [:Arith :sub :double t61 t62] [:Arith :sub :long t0 t63] [:Arith :sub [:any [:arity "-" 1]] t68 t71] [:Arith :sub t13 :double t54] [:Arith :sub t20 [:any [:arity "-" 1]] t67] [:Arith :sub t20 t66 t61] [:Arith :sub t51 t53 t69] [:Arith :sub t55 t57 t70] [:Arith :sub t59 t60 t66] [:Arith :sub t64 :long t65] [:Arith :sub t67 t66 t68] [:Join :double t72 t2] [:Join [:tuple :long :long] t75 t76] [:Join [:tuple :long :long] t77 t78] [:Join [:tuple :long :long] t78 t79] [:Join [:tuple :long t21] [:tuple :long t73] t80] [:Join [:tuple :long t74] t80 t81] [:Join [:tuple t52 t69] [:tuple t17 t70] t75] [:Join [:tuple t65 t64] t76 t77] [:Join t22 t21 t23] [:Join t24 t23 t25] [:Join t26 t25 t29] [:Join t28 t27 t73] [:Join t30 t29 t37] [:Join t32 t31 t27] [:Join t34 t33 t74] [:Join t36 t35 t33] [:Join t38 t37 t43] [:Join t40 t39 t31] [:Join t42 t41 t35] [:Join t44 t43 t47] [:Join t46 t45 t39] [:Join t48 t47 t41] [:Join t50 t49 t45] [:Join t56 t43 t49] [:Join t62 t71 t72] [:Join t63 t0 t21] [:Seqable t76 t64] [:Seqable t79 :long] [:Seqable t81 t13]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-kcos" ["x" "y"] [1 :let "ix" [2 :any "no-axiom bit-and"] [3 :if [4 :any "no-axiom <"] [5 :const :other] [6 :let "z" [7 :any "no-axiom *"] [8 :let "r" [9 :any "no-axiom *"] [10 :if [11 :any "no-axiom <"] [12 :any "no-axiom -"] [13 :let "qx" [14 :if [15 :any "no-axiom >"] [16 :const :other] [17 :call "java.lang.StrictMath/-from-words" [18 :any "no-axiom -"] [19 :const 0]]] [20 :let "hz" [21 :any "no-axiom -"] [22 :let "a" [23 :any "no-axiom -"] [24 :any "no-axiom -"]]]]]]]]]]
-cost none :any 2
+leaf fn 2 "vs.core/rt-dbl"
+leaf fn 3 "vs.core/rt-litbits-hi"
+leaf fn 4 "vs.core/rt-litbits-lo"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/rt-dbl-bits"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add :double t11 t12] [:Arith :add :double t3 t4] [:Arith :add :double t5 t6] [:Arith :add :double t7 t8] [:Arith :add :double t9 t10] [:Arith :mul :double t13 t14] [:Arith :mul t0 t0 t13] [:Arith :mul t0 t1 t17] [:Arith :mul t13 :double t3] [:Arith :mul t13 t10 t11] [:Arith :mul t13 t12 t15] [:Arith :mul t13 t15 t16] [:Arith :mul t13 t4 t5] [:Arith :mul t13 t6 t7] [:Arith :mul t13 t8 t9] [:Arith :sub :double t18 t19] [:Arith :sub :double t20 t21] [:Arith :sub t14 :double t22] [:Arith :sub t14 t23 t18] [:Arith :sub t16 t17 t23] [:Arith :sub t22 t23 t20] [:Join :double t24 t2] [:Join t19 t21 t24]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-kcos" ["x" "y"] [1 :let "ix" [2 :op "bit-and" ["raw" "raw"] [3 :call "java.lang.StrictMath/-hi" [4 :var "x"]] [5 :const 2147483647]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "ix"] [9 :const 1044381696]] [10 :const :other] [11 :let "z" [12 :op "*" ["raw" "raw"] [13 :var "x"] [14 :var "x"]] [15 :let "r" [16 :op "*" ["raw" "raw"] [17 :var "z"] [18 :op "+" ["raw" "raw"] [19 :const :other] [20 :op "*" ["raw" "raw"] [21 :var "z"] [22 :op "+" ["raw" "raw"] [23 :const :other] [24 :op "*" ["raw" "raw"] [25 :var "z"] [26 :op "+" ["raw" "raw"] [27 :const :other] [28 :op "*" ["raw" "raw"] [29 :var "z"] [30 :op "+" ["raw" "raw"] [31 :const :other] [32 :op "*" ["raw" "raw"] [33 :var "z"] [34 :op "+" ["raw" "raw"] [35 :const :other] [36 :op "*" ["raw" "raw"] [37 :var "z"] [38 :const :other]]]]]]]]]]]] [39 :if [40 :op "<" ["raw" "raw"] [41 :var "ix"] [42 :const 1070805811]] [43 :op "-" ["raw" "raw"] [44 :const :other] [45 :op "-" ["raw" "raw"] [46 :op "*" ["raw" "raw"] [47 :const :other] [48 :var "z"]] [49 :op "-" ["raw" "raw"] [50 :op "*" ["raw" "raw"] [51 :var "z"] [52 :var "r"]] [53 :op "*" ["raw" "raw"] [54 :var "x"] [55 :var "y"]]]]] [56 :let "qx" [57 :if [58 :op ">" ["raw" "raw"] [59 :var "ix"] [60 :const 1072234496]] [61 :const :other] [62 :call "java.lang.StrictMath/-from-words" [63 :op "-" ["box" "box"] [64 :var "ix"] [65 :const 2097152]] [66 :const 0]]] [67 :let "hz" [68 :op "-" ["raw" "raw"] [69 :op "*" ["raw" "raw"] [70 :const :other] [71 :var "z"]] [72 :var "qx"]] [73 :let "a" [74 :op "-" ["raw" "raw"] [75 :const :other] [76 :var "qx"]] [77 :op "-" ["raw" "raw"] [78 :var "a"] [79 :op "-" ["raw" "raw"] [80 :var "hz"] [81 :op "-" ["raw" "raw"] [82 :op "*" ["raw" "raw"] [83 :var "z"] [84 :var "r"]] [85 :op "*" ["raw" "raw"] [86 :var "x"] [87 :var "y"]]]]]]]]]]]]]]
+cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

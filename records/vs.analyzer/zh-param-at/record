@@ -3,7 +3,6 @@ name vs.analyzer/zh-param-at
 source src/vs/analyzer.vs
 span sha256:2edf6660525f3e86b759409bcc0f0ad84a7f281cffc84a578f63bd06fd5f9711 691
 module fn fn.wasm sha256:73ad6f87db18fb8fdc46845a52036467820676d8dce69aeb0880bb65dd58d77b 7920 kind=1
-module meta meta.wasm sha256:97815f431b8c172e7be78b0bb64f63c8eb5014cc088dfba1dbf17fde4f660ab4 685 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -13,24 +12,10 @@ leaf fn 5 "vs.analyzer/reader-accum-new"
 leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.macros/add-binding-locals"
 leaf fn 8 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/zh-param-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-param-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ps"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01i"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-is?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "reader-symbol-name"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

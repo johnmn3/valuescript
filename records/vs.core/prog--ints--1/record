@@ -3,7 +3,6 @@ name vs.core/prog--ints--1
 source src/vs/core.vs
 span sha256:b2805ec2787614486da0e383e0d01fab777676997335ff038c73f0a80bb59493 280
 module fn fn.wasm sha256:4619c2932f6bf0ba4b07b9287eccd26a217ac8994de0b8ac95d714f1db5025e9 1131 kind=1
-module meta meta.wasm sha256:e985d316768f470fdfbb89fb3300bce9040b796239df7db8eeb5a4a253e61b5e 656 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-accnew"
@@ -17,21 +16,9 @@ leaf fn 9 "vs.core/rt-char-code"
 leaf fn 10 "vs.core/num-int"
 leaf fn 11 "vs.core/rt-accpush"
 leaf fn 12 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog--ints--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--ints--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--int--1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

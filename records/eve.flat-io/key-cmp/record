@@ -2,28 +2,7 @@ vs-record 1
 name eve.flat-io/key-cmp
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:a2863e8bdbe3d501f1ee65f4f4f36771928dd5dd1bb711710633d7c4fdcd075a 524
-module meta meta.wasm sha256:fe6418195813c3122a55aecb9ebd5f4db9ce5dc9dd0c5f0b6aa732de74be0a43 1041 kind=0
-module fn fn.wasm sha256:bfa1d8074ca8247713c47102a79b059ed9f81325602886ed6b31bd3bdafa4c89 11187 kind=1 arity=68
-leaf meta 0 "eve.flat-io/key-cmp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01key-cmp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "-1 / 0 / 1: the string key stored as utf-8 at [off, off+n) of chunk c against host string k, in eve's key-byte\x0a   order (eve.codec/encode-key: below 256 utf-8 bytes [0x05][len][bytes], from 256 [0x06][len u32 LE][bytes])."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01n"
-leaf meta 14 "\x01k"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:97f016871f6c12df442bdc115f1346d40b2a1f904ce45c25edcc666e7fed9b53 11823 kind=1 arity=68
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -51,12 +30,10 @@ leaf fn 23 "binary-ubyte"
 leaf fn 24 "binary?"
 leaf fn 25 "vs.core/num-double"
 leaf fn 26 "aget"
-inline eve.encoding/utf8-bytes
-inline eve.flat-io/bytes-cmp
-inline eve.flat-io/len-cmp
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long :long]] [:fn [[t0 t1 :long t2] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/key-cmp" ["c" "off" "n" "k"] [1 :let "kb" [2 :call "eve.encoding/utf8-bytes" [3 :var "k"]] [4 :let "kn" [5 :any "no-axiom alength"] [6 :let "sc" [7 :if [8 :op "<" ["raw" "raw"] [9 :var "n"] [10 :const 256]] [11 :const 5] [12 :const 6]] [13 :let "kc" [14 :if [15 :op "<" ["raw" "raw"] [16 :var "kn"] [17 :const 256]] [18 :const 5] [19 :const 6]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "sc"] [23 :var "kc"]] [24 :const -1] [25 :if [26 :op ">" ["raw" "raw"] [27 :var "sc"] [28 :var "kc"]] [29 :const 1] [30 :let "lc" [31 :call "eve.flat-io/len-cmp" [32 :var "n"] [33 :var "kn"]] [34 :if [35 :any "no-axiom vs.core/num-zero?"] [36 :call "eve.flat-io/bytes-cmp" [37 :var "c"] [38 :var "off"] [39 :var "n"] [40 :var "kb"] [41 :const 0] [42 :var "kn"]] [43 :var "lc"]]]]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

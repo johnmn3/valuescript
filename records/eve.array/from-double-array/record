@@ -2,28 +2,7 @@ vs-record 1
 name eve.array/from-double-array
 source vendor/eve/src/eve/array.cljc
 span sha256:f55f4632f241955f1e7fb1bac1b6ae20e679a9c0e6bfc1a96bafc6347d2d350a 372
-module meta meta.wasm sha256:b6e488c7e17a4e66ed66601060f3c973c78cd0436aaad8586f4a464aebd1e3f6 1014 kind=0
 module fn fn.wasm sha256:f13a9dfe29074c8b5020dfdf5383a0f208ff8fc06302d3273ceccc6663ce3654 8495 kind=1 arity=65
-leaf meta 0 "eve.array/from-double-array"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01from-double-array"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An eve :float64 array of the host double array's elements: a slab copy\x0a   in the running domain when one is bound, else the flat form."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01doubles"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "alength"
@@ -64,11 +43,11 @@ leaf fn 36 "clo-47e20ff3846e5fc5"
 leaf fn 37 "range"
 leaf fn 38 "mapv"
 leaf fn 39 "eve.array/flat-eve-array"
-inline eve.array/from-element-bytes
-inline eve.encoding/f64s->bytes-le
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.array/from-double-array" ["arr"] [1 :if [2 :any "op var"] [3 :call "eve.array/from-element-bytes" [4 :const :kw] [5 :any "no-axiom clojure.core/alength"] [6 :call "eve.encoding/f64s->bytes-le" [7 :var "arr"]]] [8 :call "eve.array/flat-eve-array" [9 :const :kw] [10 :any "no-axiom mapv"] [11 :const nil]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.array/from-double-array" ["arr"] [1 :if [2 :const "#'eve.deftype-proto.data/*domain-sio*"] [3 :call "eve.array/from-element-bytes" [4 :const ":float64"] [5 :any "no-axiom clojure.core/alength"] [6 :call "eve.encoding/f64s->bytes-le" [7 :var "arr"]]] [8 :call "eve.array/flat-eve-array" [9 :const ":float64"] [10 :any "no-axiom mapv"] [11 :const nil]]]]
+cost none :any 5
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

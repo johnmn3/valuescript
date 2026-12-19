@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-applyn
 source src/vs/core.vs
 span sha256:57588d9ece8d82cc54120336705af088846d7fc08e90d2b8a8ce19e4669ee1d8 857
-module fn fn.wasm sha256:0baa694ffa28e2dd237fa73cd2769591658dc52bdec59786cad2796b1990b307 6195 kind=1
-module meta meta.wasm sha256:f9b00cbf1a53b090b4ff1884781f588323c6aab7de1f9473e381e09a8d6689c0 718 kind=0
+module fn fn.wasm sha256:524009f563fbf056726b5534e04441894105de87d18c5fe71043a09b108eb62a 7287 kind=1
 leaf fn 0 "vs.core/rt-call1"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/rt-call2"
@@ -28,26 +27,10 @@ leaf fn 20 "vs.core/prog-h-hof-applyrest"
 leaf fn 21 "vs.core/rt-calln"
 leaf fn 22 "vs.core/rt-call0"
 leaf fn 23 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-hof-applyn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-applyn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01pre"
-leaf meta 11 "\x01pre?"
-leaf meta 12 "\x01it"
-leaf meta 13 "\x01n"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-applyall
 inline vs.core/prog-h-hof-pushn
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:or :boolean :nil] [:any [:no-summary "vs.core/rt-lix"]] [:any [:no-summary "vs.core/rt-hof-len"]]] [:any [:no-summary "vs.core/rt-call1"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

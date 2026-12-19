@@ -3,7 +3,6 @@ name vs.analyzer/pl-ctx
 source src/vs/analyzer.vs
 span sha256:d61fccd76d10cf738ad8af861f3701ea110d68d6722be7fb60fb9b234f960054 404
 module fn fn.wasm sha256:47b7103136d4b94038b966339dc3d74fa7dcebf5a81614782788a432ef13bfa2 2077 kind=1
-module meta meta.wasm sha256:a6d59317973007890ac09ee44da0260057d8f2920fc7195db5de5126f457d9c8 695 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "first--mark"
 leaf fn 2 "vs.core/num-equals"
@@ -23,26 +22,11 @@ leaf fn 15 "form-count"
 leaf fn 16 "vs.analyzer/f1-view-call?"
 leaf fn 17 "view-reduce"
 leaf fn 18 "reduce"
-leaf meta 0 "vs.analyzer/pl-ctx"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-ctx"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-first-mark?
 inline vs.analyzer/pl-into-site?
 inline vs.analyzer/pl-view?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

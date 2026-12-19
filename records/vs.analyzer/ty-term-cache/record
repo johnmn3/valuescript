@@ -3,12 +3,9 @@ name vs.analyzer/ty-term-cache
 source src/vs/analyzer.vs
 span sha256:301542efec3a425f9d48e52bae9378d8051fd645b6842ea0be5131037f58d7bf 29
 module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
-module meta meta.wasm sha256:5daafc3e192b2b58e8892527203de8dd8fc951e95eccda60734f36dce26fe00c 415 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
-leaf meta 0 "vs.analyzer/ty-term-cache"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

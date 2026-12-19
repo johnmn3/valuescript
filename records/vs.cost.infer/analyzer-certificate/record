@@ -8,7 +8,6 @@ module clo-f5dbbe4068d82a3c clo-f5dbbe4068d82a3c.wasm sha256:11a04e1dbbcda25831a
 module clo-d3d9d2997496cec9 clo-d3d9d2997496cec9.wasm sha256:a8440549c9886259cb3f39cfe5dab081ec1ae08004bb8884cf8f58b255db93c1 339 kind=1 cid=clo-d3d9d2997496cec9 capc=0 argc=1
 module clo-570c9da7ef03bb1b clo-570c9da7ef03bb1b.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-570c9da7ef03bb1b capc=0 argc=1
 module clo-57a688a3540fe5b8 clo-57a688a3540fe5b8.wasm sha256:a5c75969e2d80e7192fa5630e1fb4cac0d38c885bbb184c762c480c19588e857 340 kind=1 cid=clo-57a688a3540fe5b8 capc=2 argc=1
-module meta meta.wasm sha256:0edee992df13de3b3b0d6ba55384ead26902b51e91d7c16904158d29d28df8b3 1054 kind=0
 leaf fn 0 "clo-11b8ed0849bc703e"
 leaf fn 1 "vs.core/num-read-string"
 leaf fn 2 "vs.cost.infer/meta-map"
@@ -58,29 +57,10 @@ leaf clo-f5dbbe4068d82a3c 0 "vs.core/rt-vec-lit"
 leaf clo-d3d9d2997496cec9 0 "keyword?"
 leaf clo-570c9da7ef03bb1b 0 "nth"
 leaf clo-57a688a3540fe5b8 0 "assoc"
-leaf meta 0 "vs.cost.infer/analyzer-certificate"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01analyzer-certificate"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the certificate of a definition the analyzer is compiling (core: its typed core, nil for a shape cir-of does not\x0a   take), or nil when it declares no claim and its ns does not ask for certificates; throws the refusal (\xc2\xa72.2)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01qualified"
-leaf meta 12 "\x01core"
-leaf meta 13 "\x01name-meta-text"
-leaf meta 14 "\x01defn-meta-text"
-leaf meta 15 "\x01ns-meta-text"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/claims
 inline vs.cost.infer/s-find
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[:string [:or :nil t0] [:or :nil :string] [:or :nil :string] [:or :nil :string]] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

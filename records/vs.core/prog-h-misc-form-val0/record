@@ -3,7 +3,6 @@ name vs.core/prog-h-misc-form-val0
 source src/vs/core.vs
 span sha256:d70e93cbaac321a7553ff843debbfa2048097654571a3058167c0f82a896b829 970
 module fn fn.wasm sha256:858c33033c16a808c7a6c1e9d2f77b634d6e690280503da3546a86880a65b57e 3024 kind=1
-module meta meta.wasm sha256:4df5ba2f42d644ffa90f000556042c48158886daff219b0e00a9fba2d18da0b6 672 kind=0
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-kwblk?"
 leaf fn 2 "vs.core/rt-kw-text"
@@ -28,23 +27,11 @@ leaf fn 20 "vs.core/rt-accvec"
 leaf fn 21 "vs.core/rt-litkind"
 leaf fn 22 "vs.core/num-equals"
 leaf fn 23 "vs.core/rt-bigf-bign"
-leaf meta 0 "vs.core/prog-h-misc-form-val0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-misc-form-val0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-form-map
 inline vs.core/prog-h-misc-form-seq
 inline vs.core/prog-h-misc-form-set
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-fnth"]]] [:any :call-any]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

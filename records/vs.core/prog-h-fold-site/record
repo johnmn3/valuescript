@@ -8,7 +8,6 @@ module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:80a14d1e3b33be0fdeea5f09e39bb7952ffb261d5d5d7aa1b3a0241d00cf5ca5 752 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
 module clo-1e1c80fc8b551fd3 clo-1e1c80fc8b551fd3.wasm sha256:0d9ad6d679d85b4f112850bbca05995e7dd9ae5a3ee4fa46786bf2861d1dfe09 2978 kind=1 cid=clo-1e1c80fc8b551fd3 capc=2 argc=1
 module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:c1b527ce8c1ab96645bbbdcfd3f434a190e53d8f215919eb855c1916fcf9e4e8 391 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
-module meta meta.wasm sha256:7852b0cab6a3cc7d120d9cf23da8ed6dbaf901cab2751d82f0e64b273a0f2e9e 730 kind=0
 leaf fn 0 "clo-28c8901af02825a9"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/prog-h-fold-cache"
@@ -72,28 +71,15 @@ leaf clo-1e1c80fc8b551fd3 28 "vs.core/prog-h-state-swap-loop!"
 leaf clo-1e1c80fc8b551fd3 29 "vs.core/rt-vec-lit"
 leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
 leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog-h-fold-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fold-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rf"
-leaf meta 10 "\x01slice-fn"
-leaf meta 11 "\x01slices"
-leaf meta 12 "\x01init"
-leaf meta 13 "\x01rerun"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--get--2
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[[:any :recursive-type] [:any :recursive-type]] [:any :recursive-type]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] [:any :call-any] [:any :recursive-type] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

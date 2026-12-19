@@ -1,9 +1,9 @@
-=
-count
 first
 java.io.Reader/-check-range
 java.io.Reader/-fill-array!
 java.io.Reader/-read-chars
 nil?
+vs.core/char-count
+vs.core/num-equals
 vs.interop/invoke
 vs.macros/defn-core

@@ -2,34 +2,17 @@ vs-record 1
 name eve.net.u64/steps
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:46313d8ab30d7f3e05e9be468516b874252064086d72463ead71c5a19c253aec 424
-module meta meta.wasm sha256:3b654bf2bdc1232de7d7de33cf30063b52a814e55b923871715b6e57a08367ec 1130 kind=0
 module fn fn.wasm sha256:63f9089e98fb2535918cacc167a702eb51f976ad6dadd8630ab479e911c3aed0 681 kind=1 arity=67
-leaf meta 0 "eve.net.u64/steps"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.u64"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01steps"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "from, from+step, \xe2\x80\xa6 below to, as a seq \xe2\x80\x94 what (range from to step) answers, without it: clojerl 0.9's reduce over a\x0a   stepped range whose span is shorter than its step yields nothing ((reduce conj [] (range 160 161 32)) is [] there,\x0a   [160] elsewhere), and every map, mapv and reduce over one goes through that reduce"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01from"
-leaf meta 12 "\x01to"
-leaf meta 13 "\x01step"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-73051797f9c9019c"
 leaf fn 1 "clo-3a1efe12ebbd5d77"
 leaf fn 2 "iterate"
 leaf fn 3 "take-while"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 t2 t0]] [:fn [[t0 t1 t2] [:seq t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 453 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.u64/steps" ["from" "to" "step"] [1 :any "no-axiom take-while"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,4 @@
-clojure.core/merge
 get
-list
 nil?
 reset!
 vs.analyzer-scope/nsc-new
@@ -13,9 +11,5 @@ vs.analyzer/eo-ns
 vs.analyzer/eo-self
 vs.analyzer/eo-settle!
 vs.analyzer/eo-walk
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.cost.infer/def-cert
 source src/vs/cost/infer.vs
 span sha256:92bec78418fe713ced68a1738f4c47883a74d0b064fbcc866bbb8e20b5fd3103 923
 module fn fn.wasm sha256:26e6cf15f2978557a90eda4ad753056bde7de5c33ed4d1652279f14274b12541 1681 kind=1
-module meta meta.wasm sha256:b2afbba244d218ac65e1c6ac3291fafb7a443bdf36443456a43b68681f09e81d 982 kind=0
 leaf fn 0 "\x02:callees"
 leaf fn 1 "\x02:claims"
 leaf fn 2 "\x02:dom"
@@ -34,28 +33,8 @@ leaf fn 26 "vs.core/rt-vec-lit"
 leaf fn 27 "ex-info"
 leaf fn 28 "throw-error"
 leaf fn 29 "vs.core/rt-drop-own"
-leaf meta 0 "vs.cost.infer/def-cert"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01def-cert"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "def-certificate!'s work: [text c], c the certificate parsed (parse-cert, with the CIR it was written from); dm the\x0a   stated domain (doms), [] for none"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01qualified"
-leaf meta 12 "\x01cir"
-leaf meta 13 "\x01claims"
-leaf meta 14 "\x01callee-sigs"
-leaf meta 15 "\x01dm"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Seqable [:or :nil t0] [:any :loop-widen]] [:Seqable t1 t5] [:Seqable t3 t4] [:Seqable t4 :string]] [:fn [[:string [:or :nil t0] t1 t2 t3] [:tuple :string [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

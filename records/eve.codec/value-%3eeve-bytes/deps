@@ -85,6 +85,7 @@ vs.core/num-long
 vs.core/num-shr
 vs.core/num-ubyte
 vs.core/prog-h-def-meta!
+vs.core/rt-dbl-bits
 vs.core/rt-drop-own
 vs.core/rt-kvmap-own
 vs.core/rt-lng-bits

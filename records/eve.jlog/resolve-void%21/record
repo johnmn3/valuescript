@@ -2,28 +2,7 @@ vs-record 1
 name eve.jlog/resolve-void!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d4bf41cda78b1485bdf8fac0fb861de031819998fd747f4503f439fee588c480 711
-module meta meta.wasm sha256:8e39da4f303e07dee3c3b7dde65defd29b5c43a73d27f189be0292611fe0460f 1145 kind=0
 module fn fn.wasm sha256:7a017f4b2c45c89466e5ef3afeae4f6236ffc2633573279d5bdcdef102d62250 6462 kind=1 arity=67
-leaf meta 0 "eve.jlog/resolve-void!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01resolve-void!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Void hole H whose reserver is dead: win its owner word, run (FORCE!) \xe2\x80\x94 a whole-domain force: the dead writer's\x0a   published blocks are in the page cache, and the VOID lets later records' commits, which may reach them, become\x0a   durable \xe2\x80\x94 then write VOID and release the slot."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01log"
-leaf meta 12 "\x01h"
-leaf meta 13 "\x01force!"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -57,15 +36,11 @@ leaf fn 29 "vs.core/rt-drop-own"
 leaf fn 30 "vs.core/num-uint"
 leaf fn 31 "vs.core/num-long"
 leaf fn 32 "eve.mem/IMemRegion--vs-t--store-i32!"
-inline eve.int32/i32
-inline eve.jlog/release!
-inline eve.jlog/sowner-off
-inline eve.jlog/write-slot!
-inline eve.mem/-cas-i32!
-inline eve.mem/-load-i32
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :add :long t2 t3] [:Arith :add :long t4 t5] [:Arith :add t10 :long t11] [:Arith :add t12 t13 t14] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mul :long t11 t4] [:Arith :mul :long t15 t6] [:Arith :mul :long t16 t8] [:Arith :mul :long t17 t10] [:Arith :mul :long t7 t18] [:Arith :mul :long t9 t13] [:Get t0 [:key :mask] :long] [:Get t0 [:key :n] t2] [:Get t0 [:key :nonce] :long] [:Get t0 [:key :r] t23] [:Get t19 [:key :data-off] t12] [:Get t19 [:key :n] t16] [:Get t20 [:key :n] t15] [:Get t20 [:key :s] t22] [:Get t21 [:key :n] t17] [:Join [:map :keyword t24] t0 t20] [:Join [:map :keyword t25] t0 t19] [:Join [:map :keyword t26] t0 t21] [:Seqable t0 [:tuple :keyword t24]] [:Seqable t0 [:tuple :keyword t25]] [:Seqable t0 [:tuple :keyword t26]]] [:fn [[t0 :long [:fn [[] t1]]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/resolve-void!" ["log" "h" "force!"] [1 :let "r" [2 :any "dom get"] [3 :let "o" [4 :call "eve.jlog/sowner-off" [5 :var "log"] [6 :const 0] [7 :op "bit-and" ["box" "box"] [8 :var "h"] [9 :any "dom get"]]] [10 :let "w" [11 :call "eve.mem/-load-i32" [12 :var "r"] [13 :var "o"]] [14 :let "resolved" [15 :call "eve.int32/i32" [16 :op "bit-or" ["box" "box"] [17 :any "no-axiom vs.core/num-shl"] [18 :any "op var"]]] [19 :let "_" [20 :if [21 :let "and__0" [22 :any "no-axiom not"] [23 :if [24 :var "and__0"] [25 :any "no-axiom =="] [26 :var "and__0"]]] [27 :let "_'1" [28 :any "lcall"] [29 :let "_'2" [30 :any "no-axiom vs.core/rt-drop-own"] [31 :call "eve.jlog/release!" [32 :var "log"] [33 :var "h"]]]] [34 :const nil]] [35 :const nil]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/resolve-void!" ["log" "h" "force!"] [1 :let "r" [2 :any "dom get"] [3 :let "o" [4 :call "eve.jlog/sowner-off" [5 :var "log"] [6 :const 0] [7 :op "bit-and" ["box" "box"] [8 :var "h"] [9 :any "dom get"]]] [10 :let "w" [11 :call "eve.mem/-load-i32" [12 :var "r"] [13 :var "o"]] [14 :let "resolved" [15 :call "eve.int32/i32" [16 :op "bit-or" ["box" "box"] [17 :any "no-axiom vs.core/num-shl"] [18 :const "#'eve.jlog/OWNER_RESOLVED"]]] [19 :let "_" [20 :if [21 :let "and__0" [22 :any "no-axiom not"] [23 :if [24 :var "and__0"] [25 :any "no-axiom =="] [26 :var "and__0"]]] [27 :let "_'1" [28 :call "@force!"] [29 :let "_'2" [30 :any "no-axiom vs.core/rt-drop-own"] [31 :call "eve.jlog/release!" [32 :var "log"] [33 :var "h"]]]] [34 :const nil]] [35 :const nil]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,20 +1,31 @@
 vs-record 1
 name java.lang.Float/float-bits
 source src/java/lang/Float.vs
-span sha256:b4b72bb3e9a2f827d99ba5fb5b4523f5bea6f6376f471edd24c089bd54a49896 648
-module fn fn.wasm sha256:6a2b9ecea686626db53f958853607f14e28ae1c3a67b2d256de4f3188d6458a7 2949 kind=1 arity=65
+span sha256:7f7c6736e61a2a5e794a8745ed5a8c89caae1bdf51a787013af3381192794466 663
+module fn fn.wasm sha256:fe678e6b6aee2bb892a78ab870ed740da70481d7f79c1fe05aa0026657d2b910 10259 kind=1 arity=65
 leaf fn 0 "NaN?"
-leaf fn 1 "less-than"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "identity"
-leaf fn 5 "nth"
-leaf fn 6 "java.lang.Number/two31"
-leaf fn 7 "lookup-value"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :div :long t0 t1] [:Arith :div t2 :double t3] [:Arith :div t2 :long t8] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :mul t13 :long t14] [:Arith :mul t2 :double t11] [:Arith :mul t2 :long t12] [:Arith :mul t4 :double t9] [:Arith :mul t6 :double t10] [:Arith :sub :long t0 t15] [:Arith :sub t4 :long t13] [:Join [:tuple :long :long] t26 t27] [:Join [:tuple :long :long] t27 t28] [:Join [:tuple :long t14] [:tuple :long t6] t26] [:Join t15 t0 t16] [:Join t16 t10 t19] [:Join t16 t8 t17] [:Join t16 t9 t18] [:Join t17 t3 t20] [:Join t18 t5 t21] [:Join t19 t7 t23] [:Join t20 t12 t25] [:Join t21 t9 t22] [:Join t22 t5 t4] [:Join t23 t10 t24] [:Join t24 t7 t6] [:Join t25 t11 t2] [:Seqable t28 t29]] [:fn [[t0] [:any [:no-instance :Num ":nil"]]]]]
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Float/float-bits" ["f"] [1 :if [2 :any "no-axiom NaN?"] [3 :const 2143289344] [4 :let "neg" [5 :let "or__0" [6 :any "no-axiom <"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :call "java.lang.Double/neg-zero?" [11 :var "f"]]]] [12 :let "a" [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "f"]] [17 :let "vec__0" [18 :if [19 :any "no-axiom ="] [20 :op "vector" ["any" "any"] [21 :const 0] [22 :const 0]] [23 :if [24 :any "no-axiom ="] [25 :op "vector" ["any" "any"] [26 :const 255] [27 :const 0]] [28 :let "e" [29 :call "java.lang.Double/binary-exponent" [30 :var "a"]] [31 :if [32 :any "no-axiom >="] [33 :any "vector-items"] [34 :any "vector-items"]]]]] [35 :let "be" [36 :any "no-axiom clojure.core/nth"] [37 :let "mant" [38 :any "no-axiom clojure.core/nth"] [39 :let "v" [40 :any "no-axiom +"] [41 :if [42 :var "neg"] [43 :any "no-axiom -"] [44 :var "v"]]]]]]]]]]
+leaf fn 1 "vs.core/num-float?"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "vs.core/rt-dbl-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "nth"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "java.lang.Number/two31"
+leaf fn 15 "lookup-value"
+leaf fn 16 "=="
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Arith :div :double t0 t1] [:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :mul t11 :long t12] [:Arith :mul t2 :double t10] [:Arith :mul t4 :double t8] [:Arith :mul t6 :double t9] [:Arith :sub :long t0 t13] [:Arith :sub t4 :long t11] [:Join t13 t0 t14] [:Join t14 t3 t15] [:Join t14 t8 t16] [:Join t14 t9 t17] [:Join t15 t3 t18] [:Join t16 t5 t19] [:Join t17 t7 t21] [:Join t18 t10 t23] [:Join t19 t8 t20] [:Join t20 t5 t4] [:Join t21 t9 t22] [:Join t22 t7 t6] [:Join t23 t10 t2]] [:fn [[t0] [:any [:no-instance :Num ":nil"]]]]]
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Float/float-bits" ["f"] [1 :if [2 :any "no-axiom NaN?"] [3 :const 2143289344] [4 :let "neg" [5 :let "or__0" [6 :op "<" ["raw" "raw"] [7 :var "f"] [8 :const 0]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "java.lang.Double/neg-zero?" [13 :var "f"]]]] [14 :let "a" [15 :if [16 :op "<" ["raw" "raw"] [17 :var "f"] [18 :const 0]] [19 :op "-" ["raw" "raw"] [20 :const 0] [21 :var "f"]] [22 :var "f"]] [23 :let "vec__0" [24 :if [25 :any "no-axiom =="] [26 :op "vector" ["any" "any"] [27 :const 0] [28 :const 0]] [29 :if [30 :any "= of other than numbers and chars"] [31 :op "vector" ["any" "any"] [32 :const 255] [33 :const 0]] [34 :let "e" [35 :call "java.lang.Double/binary-exponent" [36 :var "a"]] [37 :if [38 :any "no-axiom vs.core/num-ge"] [39 :any "vector-items"] [40 :any "vector-items"]]]]] [41 :let "be" [42 :any "no-axiom clojure.core/nth"] [43 :let "mant" [44 :any "no-axiom clojure.core/nth"] [45 :let "v" [46 :any "op + on a non-number"] [47 :if [48 :var "neg"] [49 :op "-" ["raw" "raw"] [50 :var "v"] [51 :const "#'java.lang.Number/two31"]] [52 :var "v"]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

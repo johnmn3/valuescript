@@ -1,17 +1,11 @@
-clojure.core/merge
 form-count
 form-nth
 form-vector?
-list
 nil?
 vs.analyzer/par-light-form?
 vs.analyzer/par-light-kids?
 vs.core/num-add
 vs.core/num-gt
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/add-binding-locals
 vs.macros/defn-core

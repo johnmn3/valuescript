@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--take--2
 source src/vs/core.vs
 span sha256:1ac1d1f1e27854baf7309985c58d263fe615f73cc31cf5a6390ee089c667c6e7 141
-module fn fn.wasm sha256:3bd917e396593ff617957b263ea9f7bdc070e0dbee94e32d07e435c08cc9735f 2381 kind=1
+module fn fn.wasm sha256:625d4dc1260bf324441dde32777df93f23a16826b6092b7763e15ce9e55449f9 3029 kind=1
 module meta meta.wasm sha256:ce740c24d3e455cc3e0bcb21813458e95481eebeb132ed6c66bc118154a3e307 668 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -39,5 +39,7 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-async-iterable?
 inline vs.core/prog-h-lzcount
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

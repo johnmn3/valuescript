@@ -2,23 +2,7 @@ vs-record 1
 name eve.atom/try-free-retired!
 source vendor/eve/src/eve/atom.cljc
 span sha256:4ec9f2dc26e0e06452f77c8d8dae54488095a10f53e6bfbbdfc38b7db3e3ae83 385
-module meta meta.wasm sha256:daff8c508b2b4fe1597942e98292c56e2b8d8eb9f5b82aea9aa672755db0accf 772 kind=0
 module fn fn.wasm sha256:20ee9d3ab20bc006ad9a775e6b1c03eac36519f08d1898b4a370e860927d1ba4 3331 kind=1 arity=66
-leaf meta 0 "eve.atom/try-free-retired!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01try-free-retired!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01descriptor-idx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/retired-blocks-registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -56,10 +40,11 @@ leaf fn 33 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 34 "\x02:freed"
 leaf fn 35 "\x02:has-readers"
 leaf fn 36 "\x02:not-retired"
-inline eve.atom/get-min-active-epoch
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :root-r] t2]] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/try-free-retired!" ["env" "descriptor-idx"] [1 :let "if_let__0" [2 :any "dom get"] [3 :if [4 :var "if_let__0"] [5 :let "entry" [6 :var "if_let__0"] [7 :let "min-epoch" [8 :call "eve.atom/get-min-active-epoch" [9 :var "env"]] [10 :let "retired-epoch" [11 :any "dom get"] [12 :if [13 :let "or__0" [14 :any "no-axiom nil?"] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "op > on a non-number"]]] [19 :let "_" [20 :any "no-axiom vs.core/prog-h-state-swap-stmt3"] [21 :const :kw]] [22 :const :kw]]]]] [23 :const :kw]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/try-free-retired!" ["env" "descriptor-idx"] [1 :let "if_let__0" [2 :any "dom get"] [3 :if [4 :var "if_let__0"] [5 :let "entry" [6 :var "if_let__0"] [7 :let "min-epoch" [8 :call "eve.atom/get-min-active-epoch" [9 :var "env"]] [10 :let "retired-epoch" [11 :any "dom get"] [12 :if [13 :let "or__0" [14 :any "no-axiom nil?"] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "op > on a non-number"]]] [19 :let "_" [20 :any "no-axiom vs.core/prog-h-state-swap-stmt3"] [21 :const ":freed"]] [22 :const ":has-readers"]]]]] [23 :const ":not-retired"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

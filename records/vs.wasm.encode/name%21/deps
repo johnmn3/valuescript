@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 not
 pr-str
 str
@@ -9,11 +7,7 @@ vs.core/num-ge
 vs.core/num-inc
 vs.core/num-le
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-str-byte-at
-vs.core/rt-var-of-fn
 vs.jit.wasm-builder/wasm-buffer-byte
 vs.jit.wasm-builder/wasm-buffer-uleb
 vs.macros/and-core

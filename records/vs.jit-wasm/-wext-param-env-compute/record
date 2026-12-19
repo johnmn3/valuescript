@@ -3,7 +3,6 @@ name vs.jit-wasm/-wext-param-env-compute
 source src/vs/jit_wasm.vs
 span sha256:5ec3cde3ac9135bb1ef8c2da4b1cbbf714f03d80be789837f3327165baf64e16 742
 module fn fn.wasm sha256:38c984634b63a610f22fe5ff1637d87009078fa0225e3bc7645f68961189e32b 811 kind=1
-module meta meta.wasm sha256:f67e866bb7675c9810f3c18b3d8cb4fbd5bcf26802503772587d29980933e0f8 687 kind=0
 leaf fn 0 "vs.jit-wasm/whost-param-env"
 leaf fn 1 "vs.jit-wasm/w5-env-put"
 leaf fn 2 "vs.jit-wasm/body-uses-self-slot"
@@ -11,24 +10,12 @@ leaf fn 3 "selfSlot"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "body"
 leaf fn 6 "vs.jit-wasm/w5-demote-env"
-leaf meta 0 "vs.jit-wasm/-wext-param-env-compute"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wext-param-env-compute"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/w5-host-frame-key
 inline vs.jit-wasm/w6-mt-host
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

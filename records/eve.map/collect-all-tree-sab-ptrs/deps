@@ -2,8 +2,6 @@
 clojure.core/conj!
 clojure.core/deref
 clojure.core/first
-clojure.core/list
-clojure.core/merge
 clojure.core/next
 clojure.core/nth
 clojure.core/persistent!
@@ -11,7 +9,6 @@ clojure.core/seq
 clojure.core/transient
 clojure.core/volatile!
 clojure.core/vreset!
-clojure.core/with-meta
 deref
 eve.hamt-util/popcount32
 eve.host/conj!
@@ -34,14 +31,10 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-not-equals
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvec?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
 vs.core/rt-setof-own
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/doseq-core
 vs.macros/dotimes-core

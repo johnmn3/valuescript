@@ -1,17 +1,12 @@
 clojure.core/identical?
-clojure.core/merge
 get
-list
 nth
 some?
 string?
 vs.core/char-count
 vs.core/num-equals
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs2
-vs.core/rt-var-of-fn
 vs.cost.infer/lf
 vs.cost.infer/m-keys
 vs.cost.infer/s-starts?

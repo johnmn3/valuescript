@@ -1,6 +1,6 @@
-+
-bit-shift-left
-bit-shift-right
-bit-xor
 clojure.lang.Murmur3/int32
+vs.core/num-add
+vs.core/num-bxor
+vs.core/num-shl
+vs.core/num-shr
 vs.macros/defn-core

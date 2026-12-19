@@ -2,32 +2,16 @@ vs-record 1
 name eve.process/random-bytes
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:e56afe71f21f4a7505b1396e2fdce168a632d8b50e51b29f36da555443ff54b6 159
-module meta meta.wasm sha256:64259c7db9d8530025cedfc90deb983d5890470fd4b8b3b0da4ae6ab6277f2b8 873 kind=0
 module fn fn.wasm sha256:0e9769ca1f54d9a20eb5f805c31a02c9f607fd637e32e4ba4195e4f2daac3970 541 kind=1 arity=65
-leaf meta 0 "eve.process/random-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.process"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01random-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "n bytes of the language's generator (see the namespace doc), as a vector of 0..255."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-10c0f24fb8bcc0b9"
 leaf fn 1 "repeatedly"
 leaf fn 2 "vec"
 type 1 [:fn [[:long] [:vec [:any [:no-summary "rand-int"]]]]]
-pipeline abi modules 290 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 227 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.process/random-bytes" ["n"] [1 :any "no-axiom vec"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

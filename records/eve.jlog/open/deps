@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS
 eve.jlog/H_DATA_OFF
 eve.jlog/H_N
@@ -18,12 +17,8 @@ eve.jlog/pow2?
 eve.mem/-load-i32
 eve.region/open-mmap-region
 ex-info
-list
 not
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-not-core

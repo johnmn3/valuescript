@@ -2,33 +2,16 @@ vs-record 1
 name eve.region/add64
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:1f0917579ef828b6952fed66bbad7d598cb4a7db273a10fb9327424e6dafd4f7 108
-module meta meta.wasm sha256:dfd3f9f5af4d950b2a1615bd86efb957ccb32f5ad216d5f4b158ce39514f03fa 796 kind=0
 module fn fn.wasm sha256:63430c880d258abf6d9168877503460f15acaff2c1a15e64cfd510e7b31691f4 1811 kind=1 arity=66
-leaf meta 0 "eve.region/add64"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.region"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01add64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01d"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "mmap/cas-i64!"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "mmap/load-i64"
 type 1 [:all [t0 t1 t2] [[:Arith :add [:any [:no-summary "mmap/load-i64"]] t1 t2]] [:fn [[t0 t1] [:any [:no-summary "mmap/load-i64"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.region/add64" ["a" "d"] [1 :loop [] [2 :let "o" [3 :call "mmap/load-i64" [4 :var "a"]] [5 :if [6 :any "= of other than numbers and chars"] [7 :var "o"] [8 :recur]]]]]
 cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

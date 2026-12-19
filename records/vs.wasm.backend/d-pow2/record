@@ -2,30 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-pow2
 source src/vs/wasm/backend.vs
 span sha256:6e7d0421a7ca923e30b2b2e0e9abef66e9aaac32e59bfbf87e37d4f884354d68 168
-module fn fn.wasm sha256:42071d0a930f889a7a69e05ebf45cf43824c596309dde319b0fc0365985a4441 674 kind=1
-module meta meta.wasm sha256:30a2834db073309909f5091418e7372c2174ebb7b357669178e1ae0af4c24c8d 838 kind=0
+module fn fn.wasm sha256:bac07b6dea19e450976232d7ae9b3bfb78922e868fa1f2dbbe8d6b8a39495a25 830 kind=1
 leaf fn 0 "vs.jit-wasm/w5-guard-bit"
 leaf fn 1 "\x01wasm\x00shl"
 leaf fn 2 "vs.compiler-utils/dsl-list3"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.wasm.backend/d-pow2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-pow2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-pow2: the i64 2^k as a form \xe2\x80\x94 a constant below 2^31, else (wasm/shl 1 k)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01k"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/w5-guard-bit"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

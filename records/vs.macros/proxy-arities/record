@@ -3,7 +3,6 @@ name vs.macros/proxy-arities
 source src/vs/macros.vs
 span sha256:ddd69538cd1b6dda6bc5dc9d14d42a7c462c4d913d4fca56e5b905822b06a7d6 251
 module fn fn.wasm sha256:c1ba4027253873ae798efce6d93845c520e6fda213728548a8a983c19065f6f8 2145 kind=1
-module meta meta.wasm sha256:2324f43b389cbbc43acc1d5401aa5376dd5a76253824964099fbb18868313c15 674 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.macros/-fnth"
@@ -11,22 +10,9 @@ leaf fn 3 "vs.macros/-tail-of"
 leaf fn 4 "vs.macros/proxy-arity"
 leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "vs.core/num-lt"
-leaf meta 0 "vs.macros/proxy-arities"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01proxy-arities"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01acc"
-leaf meta 10 "\x01m"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,26 +4,14 @@ source src/vs/core.vs
 span sha256:737cbb783068f0f9871af6fb23cb3919f737e8cb620e1062eb6d13394c25db0e 209
 module fn fn.wasm sha256:d75a65676548539f5cd42b612e0c2d05fb4234959ffa78fdaf92c913000d860a 591 kind=1
 module clo-084a5c7ab0f7df3c clo-084a5c7ab0f7df3c.wasm sha256:b5c9b983fc3bf097cb4c1e135bbc5a8928f08e195cb1adff9b8a90c3961aab05 364 kind=1 cid=clo-084a5c7ab0f7df3c capc=0 argc=3
-module meta meta.wasm sha256:3b26b6c27dca063f0d8fa15709379ca30f1b349666644a0b637e73a0d8d4bb9d 658 kind=0
 leaf fn 0 " vs-try-notify"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "clo-084a5c7ab0f7df3c"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf clo-084a5c7ab0f7df3c 0 "vs.core/prog-h-state-notify-a"
-leaf meta 0 "vs.core/prog-h-state-notify-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-state-notify-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

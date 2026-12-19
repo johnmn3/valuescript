@@ -3,7 +3,6 @@ name vs.jit-wasm/w7i-rd-pre-self
 source src/vs/jit_wasm.vs
 span sha256:56cccd0035fc092d4aad2b8982463ad46766343a59089e6f5262bcfc274242fc 38
 module fn fn.wasm sha256:eb078bb51c73c4be879bd50978210798e53aafb9a5500cc1746c57a7f65c4139 2341 kind=1
-module meta meta.wasm sha256:d7aa2312b8f2d39593183eadb13681cbad74e27b4e4e00c1850622b0a0c857cc 668 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -11,21 +10,8 @@ leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.jit-wasm/emit-gap"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "nth"
-leaf meta 0 "vs.jit-wasm/w7i-rd-pre-self"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w7i-rd-pre-self"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,18 +2,30 @@ vs-record 1
 name java.util.zip.CRC32/-walk
 source src/java/util/zip/CRC32.vs
 span sha256:b686386cb887c95f92e705fc0791c2dd2bced02db253a88f605948e5801d7dd8 346
-module fn fn.wasm sha256:74bf37f1f8a8460a3ea38d353fb2fbd0908247f461dfdf42739b7fd8ad81dee7 2266 kind=1 arity=68
-leaf fn 0 "java.util.zip.CRC32/-table"
-leaf fn 1 "lookup-value"
-leaf fn 2 "mod"
-leaf fn 3 "aget"
-leaf fn 4 "nth"
-leaf fn 5 "quot"
-leaf fn 6 "java.util.zip.CRC32/-p32"
+module fn fn.wasm sha256:5157dc7048ea6cadd27dfbc5a02ed4ae488d64d23842aaf0efc9d7ad84bebf8a 4563 kind=1 arity=68
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "java.util.zip.CRC32/-table"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-mod"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/rt-long-of"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-quot"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "java.util.zip.CRC32/-p32"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-double"
+leaf fn 17 "vs.core/num-inc"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t2 t3 t5] [:Arith :mod t6 :long :long] [:Arith :quot t6 :long t7] [:Arith :sub :long t0 t8] [:Arith :sub :long t6 t4] [:Arith :sub t7 :long t9] [:Join t2 :long :long] [:Join t8 :long t6] [:Join t9 t7 :long]] [:fn [[t0 t1 t2 t3] t4]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.zip.CRC32/-walk" ["crc" "b" "off" "len"] [1 :let "end" [2 :any "no-axiom +"] [3 :loop [["c" [4 :any "no-axiom -"]] ["k" [5 :var "off"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :call "java.util.zip.CRC32/-xor" [10 :any "dom nth"] [11 :any "no-axiom quot"]] [12 :any "no-axiom inc"]] [13 :any "no-axiom -"]]]]]
-cost none :any 2
+pipeline abi modules 137 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.zip.CRC32/-walk" ["crc" "b" "off" "len"] [1 :let "end" [2 :op "+" ["raw" "raw"] [3 :var "off"] [4 :var "len"]] [5 :loop [["c" [6 :op "-" ["raw" "raw"] [7 :const 4294967295] [8 :var "crc"]]] ["k" [9 :var "off"]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "k"] [13 :var "end"]] [14 :recur [15 :call "java.util.zip.CRC32/-xor" [16 :any "dom nth"] [17 :op "quot" ["box" "box"] [18 :var "c"] [19 :const 256]]] [20 :op "inc" ["raw"] [21 :var "k"]]] [22 :op "-" ["raw" "raw"] [23 :const 4294967295] [24 :var "c"]]]]]]
+cost none :overflow 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

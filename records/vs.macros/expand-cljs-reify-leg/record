@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/expand-cljs-reify-leg
 source src/vs/macros.vs
 span sha256:53b6d744d55702ad33732104ee9b86f0d12624ffa51c18e6bdafdf57980e7deb 1453
-module fn fn.wasm sha256:59ba9b87b10a06f42b5aba18747c81017a9afbe21fdf673f04568eddd3139e77 17622 kind=1
-module meta meta.wasm sha256:f6614c8ab94682163503575eece576807e1d404ee5962a9de8c4ae3ec4484e7b 742 kind=0
+module fn fn.wasm sha256:59b5a6ca536e0e05fe8dd575653f83b3bf804467f2bac65e2f639fcaea141af8 17958 kind=1
 leaf fn 0 "reify__o"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -32,24 +31,6 @@ leaf fn 24 "when-not"
 leaf fn 25 "known-class?"
 leaf fn 26 "vs.cljs"
 leaf fn 27 "register-type!"
-leaf meta 0 "vs.macros/expand-cljs-reify-leg"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-cljs-reify-leg"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01key"
-leaf meta 10 "\x01cls"
-leaf meta 11 "\x01pitems"
-leaf meta 12 "\x01specs"
-leaf meta 13 "\x01hspecs"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
@@ -66,5 +47,7 @@ inline vs.macros/-sym
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

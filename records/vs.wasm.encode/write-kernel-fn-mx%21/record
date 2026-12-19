@@ -2,87 +2,88 @@ vs-record 1
 name vs.wasm.encode/write-kernel-fn-mx!
 source src/vs/wasm/encode.vs
 span sha256:b26d60b9f77da2a061576ebf8b826a4f804edc82c4ffcdea4d525f62dbf6c592 4158
-module fn fn.wasm sha256:a50017a21abe2530b491adf8b84af60ed068dce4bd1e18644f1b602d3207ac9e 28370 kind=1
-module clo-4e0e2d18c73cebb5 clo-4e0e2d18c73cebb5.wasm sha256:183c847e2f1a01f4e0deac69164582e3b2a8f5cb3f8c9970720d3cd605e3b179 389 kind=1 cid=clo-4e0e2d18c73cebb5 capc=0 argc=1
-module clo-e259348fc755b742 clo-e259348fc755b742.wasm sha256:c3a48ff40d4500ac024ba4ce9c7cefc05639fbfab819d03c768010eaf61ac0f7 358 kind=1 cid=clo-e259348fc755b742 capc=0 argc=1
-module clo-e837f04a08e07def clo-e837f04a08e07def.wasm sha256:2c2a0e928939ca64eaf39fbfb0e5ecdce1d437331791b1d466be01d586d84f5f 358 kind=1 cid=clo-e837f04a08e07def capc=0 argc=1
+module fn fn.wasm sha256:300b99d988ed34ba1e0340726f37d5ed44d51ea9c7a9e84e228ee31a8295909c 20872 kind=1
+module clo-4e0e2d18c73cebb5 clo-4e0e2d18c73cebb5.wasm sha256:cab3f053271a45a6783e166554ae872b5d8854691e27f4fb2743a8216f7cb247 389 kind=1 cid=clo-4e0e2d18c73cebb5 capc=0 argc=1
+module clo-e259348fc755b742 clo-e259348fc755b742.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1 cid=clo-e259348fc755b742 capc=0 argc=1
+module clo-e837f04a08e07def clo-e837f04a08e07def.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1 cid=clo-e837f04a08e07def capc=0 argc=1
 module meta meta.wasm sha256:07fb7550a12a4b0d35e6e3af56811c776843df5d91d80c10830faf5ee738dc0b 1060 kind=0
-leaf fn 0 "vs.form-runtime/formNth"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "map?"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "\x02:return"
-leaf fn 6 "get"
-leaf fn 7 "\x02:i32"
-leaf fn 8 "\x02:none"
-leaf fn 9 "identical?"
-leaf fn 10 "vs.wasm.encode/kparam-rows"
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.compiler-utils/form-nth-or"
+leaf fn 2 "map?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "\x02:return"
+leaf fn 5 "get"
+leaf fn 6 "\x02:i32"
+leaf fn 7 "\x02:none"
+leaf fn 8 "identical?"
+leaf fn 9 "vs.wasm.encode/kparam-rows"
+leaf fn 10 "vs.compiler-utils/form-count"
 leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.form-runtime/isList"
+leaf fn 13 "vs.compiler-utils/dsl-form?"
 leaf fn 14 "vs.core/num-gt"
 leaf fn 15 "\x01wasm\x00let"
 leaf fn 16 "vs.wasm.encode/klet-rows"
-leaf fn 17 "vs.core/rt-flist0"
+leaf fn 17 "vs.compiler-utils/dsl-list0"
 leaf fn 18 "\x02:raw-memory"
 leaf fn 19 "\x01KS_ON_G"
 leaf fn 20 "vs.core/num-ge"
 leaf fn 21 "vs.core/rt-vec-lit"
 leaf fn 22 "atom"
-leaf fn 23 "vs.wasm.encode/ks-walk!"
-leaf fn 24 "deref"
-leaf fn 25 "vs.kernel-collections/reader_accum_new"
-leaf fn 26 "vs.wasm.encode/klet-collect"
-leaf fn 27 "vs.form-runtime/makeList"
-leaf fn 28 "vs.wasm.encode/klet-dedup"
-leaf fn 29 "some?"
-leaf fn 30 "clo-4e0e2d18c73cebb5"
-leaf fn 31 "nth"
-leaf fn 32 "vs.kernel-collections/reader_accum_push"
-leaf fn 33 "identity"
-leaf fn 34 "vs.wasm.encode/ks-has-load?"
-leaf fn 35 "\x01__ksp"
-leaf fn 36 "vs.core/rt-flist3"
-leaf fn 37 "clo-e259348fc755b742"
-leaf fn 38 "clo-e837f04a08e07def"
-leaf fn 39 "vs.core/rt-flist2"
-leaf fn 40 "vs.compiler-utils/form-nth"
-leaf fn 41 "vs.jit.wasm-builder/wasm-buffer-uleb"
-leaf fn 42 "\x02:f64"
-leaf fn 43 "\x02:i64"
-leaf fn 44 "\x02:f32"
-leaf fn 45 "\x02:v128"
-leaf fn 46 "value type "
-leaf fn 47 "str"
-leaf fn 48 "vs.wasm.backend/gap-mode"
-leaf fn 49 "lookup-value"
-leaf fn 50 "vs.wasm.backend/gap-why?"
-leaf fn 51 "UNI-GAP vs.wasm.encode:"
-leaf fn 52 "println"
-leaf fn 53 "vs.jit-wasm/emit-gap"
-leaf fn 54 "\x02:encode"
-leaf fn 55 "vs.wasm.encode: "
-leaf fn 56 "vs.core/rt-kvmap-own"
-leaf fn 57 "throw-error"
-leaf fn 58 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 59 "symbol?"
-leaf fn 60 "vector?"
-leaf fn 61 "vs.form-runtime/isVector"
-leaf fn 62 "vs.wasm.encode/ftype"
-leaf fn 63 "vs.core/rt-flist1"
-leaf fn 64 "vs.wasm.encode/bt-byte"
-leaf fn 65 "vs.wasm.encode/number-form?"
-leaf fn 66 "vs.wasm.encode/enc!"
-leaf fn 67 "vs.wasm.encode/b!"
-leaf fn 68 "vs.wasm.encode/local-index"
-leaf fn 69 "vs.wasm.encode/uleb!"
-leaf fn 70 "vs.wasm.encode/kbody!"
-leaf fn 71 "\x02:emitted"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.wasm.encode/ks-walk!"
+leaf fn 25 "deref"
+leaf fn 26 "vs.compiler-utils/acc"
+leaf fn 27 "vs.wasm.encode/klet-collect"
+leaf fn 28 "vs.compiler-utils/acc-list"
+leaf fn 29 "vs.compiler-utils/form-index-of"
+leaf fn 30 "vs.compiler-utils/form-conj"
+leaf fn 31 "vs.compiler-utils/acc+"
+leaf fn 32 "some?"
+leaf fn 33 "clo-4e0e2d18c73cebb5"
+leaf fn 34 "nth"
+leaf fn 35 "vs.compiler-utils/form-map"
+leaf fn 36 "vs.compiler-utils/form-concat"
+leaf fn 37 "vs.wasm.encode/ks-has-load?"
+leaf fn 38 "\x01__ksp"
+leaf fn 39 "vs.compiler-utils/dsl-list3"
+leaf fn 40 "clo-e259348fc755b742"
+leaf fn 41 "clo-e837f04a08e07def"
+leaf fn 42 "vs.compiler-utils/dsl-list2"
+leaf fn 43 "vs.compiler-utils/dsl-list*"
+leaf fn 44 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 45 "\x02:f64"
+leaf fn 46 "\x02:i64"
+leaf fn 47 "\x02:f32"
+leaf fn 48 "\x02:v128"
+leaf fn 49 "value type "
+leaf fn 50 "str"
+leaf fn 51 "vs.wasm.backend/gap-mode"
+leaf fn 52 "lookup-value"
+leaf fn 53 "vs.wasm.backend/gap-why?"
+leaf fn 54 "UNI-GAP vs.wasm.encode:"
+leaf fn 55 "println"
+leaf fn 56 "vs.jit-wasm/emit-gap"
+leaf fn 57 "\x02:encode"
+leaf fn 58 "vs.wasm.encode: "
+leaf fn 59 "vs.core/rt-kvmap-own"
+leaf fn 60 "throw-error"
+leaf fn 61 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 62 "symbol?"
+leaf fn 63 "vs.compiler-utils/vec-form?"
+leaf fn 64 "vs.wasm.encode/ftype"
+leaf fn 65 "vs.compiler-utils/dsl-list1"
+leaf fn 66 "vs.wasm.encode/bt-byte"
+leaf fn 67 "vs.jit-wasm/rt-pos-enter"
+leaf fn 68 "vs.wasm.encode/enc-form!"
+leaf fn 69 "vs.jit-wasm/rt-pos-leave"
+leaf fn 70 "local "
+leaf fn 71 "vs.wasm.encode/kbody!"
+leaf fn 72 "\x02:emitted"
 leaf clo-4e0e2d18c73cebb5 0 "nth"
-leaf clo-4e0e2d18c73cebb5 1 "vs.core/rt-flist3"
-leaf clo-e259348fc755b742 0 "vs.form-runtime/formNth"
-leaf clo-e837f04a08e07def 0 "vs.form-runtime/formNth"
+leaf clo-4e0e2d18c73cebb5 1 "vs.compiler-utils/dsl-list3"
+leaf clo-e259348fc755b742 0 "vs.compiler-utils/form-nth"
+leaf clo-e837f04a08e07def 0 "vs.compiler-utils/form-nth"
 leaf meta 0 "vs.wasm.encode/write-kernel-fn-mx!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -105,27 +106,18 @@ leaf meta 18 "list"
 leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-list
-inline vs.compiler-utils/dsl-list*
-inline vs.compiler-utils/dsl-list0
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/form-concat
-inline vs.compiler-utils/form-conj
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-map
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-nth-or
 inline vs.wasm.encode/b!
+inline vs.wasm.encode/enc!
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/kernel-fn-ret
+inline vs.wasm.encode/klet-dedup
 inline vs.wasm.encode/ks-on-g?
+inline vs.wasm.encode/local-index
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/uleb!
 inline vs.wasm.encode/vt-byte
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 [:or :nil t3] t4 t5] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

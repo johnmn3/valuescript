@@ -1,0 +1,32 @@
+vs-record 1
+name clo-35a4a99689c655aa
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
+module clo-35a4a99689c655aa clo-35a4a99689c655aa.wasm sha256:d022001aa3ec288410a62be6a93cbbdfd0c0ef60d4df11f72f813792f21b4673 2914 kind=1 cid=clo-35a4a99689c655aa capc=4 argc=0 arity=68
+leaf clo-35a4a99689c655aa 0 "assoc"
+leaf clo-35a4a99689c655aa 1 "lookup-value"
+leaf clo-35a4a99689c655aa 2 "deref"
+leaf clo-35a4a99689c655aa 3 "seq?"
+leaf clo-35a4a99689c655aa 4 "seq-to-map-for-destructuring"
+leaf clo-35a4a99689c655aa 5 "\x02:futs"
+leaf clo-35a4a99689c655aa 6 "vs.core/rt-get-door"
+leaf clo-35a4a99689c655aa 7 "vs.core/prog--get--2"
+leaf clo-35a4a99689c655aa 8 "\x02:more"
+leaf clo-35a4a99689c655aa 9 "vs.core/rt-count-raw"
+leaf clo-35a4a99689c655aa 10 "vs.core/char-count"
+leaf clo-35a4a99689c655aa 11 "some?"
+leaf clo-35a4a99689c655aa 12 "seq"
+leaf clo-35a4a99689c655aa 13 "first"
+leaf clo-35a4a99689c655aa 14 "nth"
+leaf clo-35a4a99689c655aa 15 "eve.thread.pool/submit"
+leaf clo-35a4a99689c655aa 16 "conj"
+leaf clo-35a4a99689c655aa 17 "rest"
+leaf clo-35a4a99689c655aa 18 "swap!"
+leaf clo-35a4a99689c655aa 19 "vs.core/rt-lng-bits"
+leaf clo-35a4a99689c655aa 20 "clo-c714b86ca71f5eec"
+leaf clo-35a4a99689c655aa 21 "cons"
+leaf clo-35a4a99689c655aa 22 "vs.core/num-add"
+leaf clo-35a4a99689c655aa 23 "vs.core/num-le"
+leaf clo-35a4a99689c655aa 24 "vs.core/num-inc"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

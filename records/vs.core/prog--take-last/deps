@@ -1,16 +1,10 @@
-clojure.core/merge
-list
 vs.core/num-sub
 vs.core/prog--drop--2
 vs.core/prog--seq
-vs.core/prog-h-def-meta!
 vs.core/prog-h-seq-count
 vs.core/rt-idx
 vs.core/rt-items
-vs.core/rt-kvmap-own
 vs.core/rt-lix
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

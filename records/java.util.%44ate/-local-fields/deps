@@ -1,5 +1,7 @@
-get
 java.util.TimeZone/-fields
 java.util.TimeZone/-offset-at
 java.util.TimeZone/getDefault
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/defn-core

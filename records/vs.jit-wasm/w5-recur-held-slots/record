@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-recur-held-slots
 source src/vs/jit_wasm.vs
 span sha256:602eb0122ca63e2431cca41584658796248f7123f92528be4509540e039336ba 270
-module fn fn.wasm sha256:25ebcc5e068613252470e477d453f0c6a1bbbd37dcb39e32963518b8baa2c5c6 14192 kind=1
+module fn fn.wasm sha256:e5a3f9156a4bd8401a9fa186ed6a84752bc6edea117c734715db6ddd49fd9fc6 14348 kind=1
 module meta meta.wasm sha256:ebceed322cb4e3f74422a617b07b50cfd32a910c86a3c6a4b10212bab5a08d38 736 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
@@ -43,5 +43,7 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-holdmark
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t2 t5] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t6] [:Seqable [:or :nil t3] t7]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3] t4] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

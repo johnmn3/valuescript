@@ -3,7 +3,6 @@ name vs.analyzer/quote-meta-wrap
 source src/vs/analyzer.vs
 span sha256:7bab7843a99c53426e4648ff0d96d7ca400ea42107fcb5c76e27ba672627d78d 1655
 module fn fn.wasm sha256:b76ede7a35a67b72bfb22597c98284ace29290251c6faddd650f3cad0d8fd9b8 3762 kind=1
-module meta meta.wasm sha256:018e52adb846a736e2bd8e7a110c3d8b9e1720dc02ed3ee623e973767106b766 685 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs.analyzer/quote-meta-nested?"
@@ -22,23 +21,10 @@ leaf fn 14 "vs.analyzer/accumulator-2"
 leaf fn 15 "vs.analyzer/make-list"
 leaf fn 16 "vs.analyzer/accumulator-3"
 leaf fn 17 "vs.analyzer/reader-form-meta-form"
-leaf meta 0 "vs.analyzer/quote-meta-wrap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01quote-meta-wrap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01datum"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/quote-meta-coll?
 inline vs.analyzer/user-def-meta?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

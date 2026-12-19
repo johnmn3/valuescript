@@ -3,31 +3,12 @@ name vs.wasm.backend/dcall-form
 source src/vs/wasm/backend.vs
 span sha256:d186a16f4be2dfcbe194ca577ad78db8644c2e0bce8a2116fa3f093582baa048 198
 module fn fn.wasm sha256:d0a48fb81bf61f380507ace0150868d573d52c46888540c1e4468e49a446c491 439 kind=1
-module meta meta.wasm sha256:7e7cd55aa47c061a7160588cb14e1913664089f6265759a8f547f6a397c51286 874 kind=0
 leaf fn 0 "vs.compiler-utils/form-conj"
 leaf fn 1 "vs.wasm.backend/callee"
 leaf fn 2 "vs.compiler-utils/dsl-list*"
-leaf meta 0 "vs.wasm.backend/dcall-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01dcall-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-dcall after its operands: the call of funcidx fi over the arg forms with the name offset noff pushed last"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01args"
-leaf meta 13 "\x01noff"
-leaf meta 14 "\x01fi"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

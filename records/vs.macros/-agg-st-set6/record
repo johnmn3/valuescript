@@ -3,26 +3,10 @@ name vs.macros/-agg-st-set6
 source src/vs/macros.vs
 span sha256:9089b6d023e87c679e55b1c90ada316c0b374ed81ab42602f7858808bee66a06 120
 module fn fn.wasm sha256:35818e1687f17c361f95c77b8810baff4b6b91861d0de88ac90c27dd19b70fb3 469 kind=1
-module meta meta.wasm sha256:6762b5a69add51083e201111a13ce42a07fb30821992d510a173174bd49ad97f 730 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-agg-st7"
-leaf meta 0 "vs.macros/-agg-st-set6"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-st-set6"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

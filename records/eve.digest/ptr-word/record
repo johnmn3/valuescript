@@ -2,24 +2,7 @@ vs-record 1
 name eve.digest/ptr-word
 source vendor/eve/src/eve/digest.cljc
 span sha256:7be418c06085c5104db0cea21c306119f3e9245ce3ae9ff94d9b3c55dd12d20a 87
-module meta meta.wasm sha256:94e8ac3379601f455a22b0f6455c71026ef1ccb061d2c1adec3b13c9907576e6 792 kind=0
 module fn fn.wasm sha256:8a27831b3200c6254bb7c10afcdff3859191f3c5e9fb970318484daebc89a655 1531 kind=1 arity=65
-leaf meta 0 "eve.digest/ptr-word"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.digest"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ptr-word"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01row"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-nth-door"
 leaf fn 2 "vs.core/prog--nth--2"
@@ -29,10 +12,11 @@ leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "mmap/load-i32"
 leaf fn 7 "mmap/i32"
 leaf fn 8 "eve.mem/-load-i32"
-inline eve.slab-io/region-load-i32
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.digest/ptr-word" ["row"] [1 :call "eve.slab-io/region-load-i32" [2 :any "dom nth"] [3 :any "dom nth"]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,17 +1,21 @@
 vs-record 1
 name eve.map/EveHashMap-type-id
 source vendor/eve/src/eve/map.cljc
-span sha256:1a83282e3ace4111d05385e922d637a1fe0c814e84e0fd58e545acf4fbdd50b1 29
-module value value.wasm sha256:1802b6c5c0bf3df18d94161b6ddab787fb3b60f68a3dc9096d737e6ee306dbe7 465 kind=2
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module value value.wasm sha256:8369b2c8c9d9009fe02d2eb5cf47fbf1b34cb2028ea3ba0bd8de88fb6ac2688b 465 kind=2
 module meta meta.wasm sha256:c8bb552bdf1c4048470165168359f68b40e99b1d22ea5abec3d27c02b549b3dc 491 kind=0
+module value.1 value.1.wasm sha256:1802b6c5c0bf3df18d94161b6ddab787fb3b60f68a3dc9096d737e6ee306dbe7 465 kind=2
 leaf value 0 "eve.map/EveHashMap-type-id"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/EveHashMap-type-id"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "eve.map/EveHashMap-type-id"
+leaf value.1 1 "vs.core/rt-def-set!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/EveHashMap-type-id" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

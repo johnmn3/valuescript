@@ -2,15 +2,20 @@ vs-record 1
 name vs.base.bin/slice
 source src/vs/base/bin.vs
 span sha256:85214d530350b1243b83de8de36621c8c59399517f4d10a4d97d757ab0e03969 317
-module fn fn.wasm sha256:c37a69f0648afe1f4e9b0c1dd4b94d83ebfab6ca2dc0950031c96f1e6fa21b20 673 kind=1 arity=67
+module fn fn.wasm sha256:89c0050b39aa02b5b57217130638d0319e4414eafd911f29a85f59a9ae38e86c 1172 kind=1 arity=67
 leaf fn 0 "vs.base.bin/bin"
-leaf fn 1 "count"
-leaf fn 2 "min"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
 leaf fn 3 "binary"
-leaf fn 4 "vs.core/rt-bin-sub"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-bin-sub"
+leaf fn 6 "vs.core/num-min"
+leaf fn 7 "vs.core/num-le"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :min t2 :long t3] [:Seqable t0 :long]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "binary"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.bin/slice" ["b" "from" "to"] [1 :let "b'1" [2 :call "vs.base.bin/bin" [3 :var "b"]] [4 :let "to'1" [5 :any "no-axiom min"] [6 :if [7 :any "no-axiom <="] [8 :any "no-axiom binary"] [9 :any "no-axiom vs.core/rt-bin-sub"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.bin/slice" ["b" "from" "to"] [1 :let "b'1" [2 :call "vs.base.bin/bin" [3 :var "b"]] [4 :let "to'1" [5 :any "no-axiom vs.core/num-min"] [6 :if [7 :any "no-axiom vs.core/num-le"] [8 :any "no-axiom binary"] [9 :any "no-axiom vs.core/rt-bin-sub"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

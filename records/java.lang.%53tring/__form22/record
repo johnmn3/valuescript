@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.String/__form22
 source src/java/lang/String.vs
-span sha256:62562f3552774d8ad04384ea81d48b1378f7c802b170f735f0105030d541f904 482
+span sha256:415460be0a8f7bf7901e8fa5940e6e8fa5fa6b54dfef7b6e3d3d2ab784c926e2 495
 module meta meta.wasm sha256:de4fdef786ac559f5dba3c3b2a1d892a06b368991f343d618ee02137a730353f 483 kind=0
 leaf meta 0 "java.lang.String/trim-by"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 137 stream
+pipeline abi modules 134 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/mx-defmacro-expansion
 source src/vs/analyzer.vs
 span sha256:78e11b1f967f659277e1875f01648b583443560d55f36b37e8911a6b480eb0a1 1279
 module fn fn.wasm sha256:8731c8f7b1c737d980277a955e9d8de463c0a76eed3e317fb9368552d35422b0 4997 kind=1
-module meta meta.wasm sha256:b4a8f1368014f6108d541ca75ca4b99406333bc03ab5ae1215ff1306aba59cf1 680 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -25,20 +24,6 @@ leaf fn 17 "vs.analyzer/reader-symbol"
 leaf fn 18 "do"
 leaf fn 19 "."
 leaf fn 20 "setMacro"
-leaf meta 0 "vs.analyzer/mx-defmacro-expansion"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-defmacro-expansion"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -47,5 +32,7 @@ inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-list-from
 inline vs.analyzer/mx-string?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

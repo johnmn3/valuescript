@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 mmap/i32
 mmap/i64
 mmap/load-i32
@@ -14,10 +12,6 @@ vs.core/num-mul
 vs.core/num-shl
 vs.core/num-shr
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-addr
-vs.core/rt-kvmap-own
 vs.core/rt-memory-pages
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

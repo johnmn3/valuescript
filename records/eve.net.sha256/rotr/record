@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.sha256/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:bd4dda8c4ca05a847f3a54b3d20735f533386322a823395eea1142b849fba67c 40
-module meta meta.wasm sha256:58892461a10051956b6b57e3045082859e5ed03406503224fd5510f6eefc9e5b 802 kind=0
 module fn fn.wasm sha256:2e0a7eed7381529a46f8ac0fb824d725c03de2adf338b517ba289dfa08cd9059 1538 kind=1 arity=66
-leaf meta 0 "eve.net.sha256/rotr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.sha256"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rotr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.u64/POW2"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -33,10 +15,11 @@ leaf fn 8 "vs.core/num-quot"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "eve.net.u64/TWO32"
 leaf fn 11 "vs.core/num-sub"
-inline eve.net.u64/rotl32
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t3 t4 t5] [:Arith :mod t0 [:any [:no-summary "vs.core/prog--nth--2"]] t6] [:Arith :mod t5 :long t2] [:Arith :mul t6 [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Arith :quot t0 [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Arith :sub :long t1 t7] [:Arith :sub :long t7 t8]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.sha256/rotr" ["x" "n"] [1 :call "eve.net.u64/rotl32" [2 :var "x"] [3 :op "-" ["box" "box"] [4 :const 32] [5 :var "n"]]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

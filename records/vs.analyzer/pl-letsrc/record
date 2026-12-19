@@ -3,11 +3,8 @@ name vs.analyzer/pl-letsrc
 source src/vs/analyzer.vs
 span sha256:d9e62bee0c24b520e66ebed52b05f9d79f259700f15f66929f3a24d8ab8e2ec6 26
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:7db6dfd34f7148e6ace88e1257588d81ff8f383247b0e0512fa65f236e058e6b 411 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/pl-letsrc"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

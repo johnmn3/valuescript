@@ -1,0 +1,19 @@
+vs-record 1
+name clo-c4ac8e9bbff0d335
+source src/java/io/Reader.vs
+span sha256:af03ebdc433161610638b6591ee305d32eade66c8f9ddc41d8f1dd4cbd630280 767
+module clo-c4ac8e9bbff0d335 clo-c4ac8e9bbff0d335.wasm sha256:467f91a3ae3ec12cdf54f878dc1bfb22bebbe6e75293d423f0d8a587ff7b3648 860 kind=1 cid=clo-c4ac8e9bbff0d335 capc=0 argc=2 arity=66
+leaf clo-c4ac8e9bbff0d335 0 "\x02:st"
+leaf clo-c4ac8e9bbff0d335 1 "vs.core/rt-get-door"
+leaf clo-c4ac8e9bbff0d335 2 "vs.core/prog--get--2"
+leaf clo-c4ac8e9bbff0d335 3 "deref"
+leaf clo-c4ac8e9bbff0d335 4 "\x02:closed"
+leaf clo-c4ac8e9bbff0d335 5 "\x02:vs-type"
+leaf clo-c4ac8e9bbff0d335 6 "java.io.IOException"
+leaf clo-c4ac8e9bbff0d335 7 "\x02:message"
+leaf clo-c4ac8e9bbff0d335 8 "Stream closed"
+leaf clo-c4ac8e9bbff0d335 9 "\x02:cause"
+leaf clo-c4ac8e9bbff0d335 10 "vs.core/rt-kvmap-own"
+leaf clo-c4ac8e9bbff0d335 11 "throw-error"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

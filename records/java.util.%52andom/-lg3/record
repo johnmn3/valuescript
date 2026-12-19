@@ -2,19 +2,23 @@ vs-record 1
 name java.util.Random/-lg3
 source src/java/util/Random.vs
 span sha256:2098145a18a00045533c3b9341a4fa393c076c933a9065fb7a3072e206f46273 48
-module value value.wasm sha256:aadc7270998a1dde21b46ac099c9f14e15a80b0594c45db0e0594c512d09e4e3 1177 kind=2
+module value value.wasm sha256:816a8b5234f7c03e4622f88bedab0652a39cd0266ba71bc8c9d1fc72bb5a5e66 1410 kind=2
 leaf value 0 "java.util.Random/-lg3"
-leaf value 1 "quot"
-leaf value 2 "mod"
-leaf value 3 "java.util.Random/-p32"
-leaf value 4 "lookup-value"
-leaf value 5 "values-equal"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/num-quot"
+leaf value 3 "vs.core/num-mod"
+leaf value 4 "java.util.Random/-p32"
+leaf value 5 "lookup-value"
+leaf value 6 "vs.core/num-mul"
+leaf value 7 "vs.core/num-add"
+leaf value 8 "vs.core/num-double"
+leaf value 9 "vs.core/rt-def-set!"
 inline java.util.Random/-bits->double
-type 1 [:or :bigint :long :ratio]
-pipeline abi modules 21 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 :double
+pipeline abi modules 16 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Random/-lg3" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

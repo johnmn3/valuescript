@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/__form18
 source src/java/util/AbstractCollection.vs
 span sha256:99e4a4e7787e56ec92fecd9abe4d7b183df90c92af2bdba9e60dfd2dca94ed0a 638
-module meta meta.wasm sha256:2133b8da2fb08a73facb35803e0ec91d4db31d68a42998ac639c9bda08a41498 1221 kind=0
+module meta meta.wasm sha256:392c353b82c18c50858fcfbc5ad37304909e2422635a28526cf9bb5b78383b54 1221 kind=0
 leaf meta 0 "java.util.AbstractCollection"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -12,9 +12,9 @@ leaf meta 5 "java.util.Collection"
 leaf meta 6 "java.lang.Iterable"
 leaf meta 7 "vs.core/rt-vec-lit"
 leaf meta 8 "isEmpty"
-leaf meta 9 "clo-2ac30866ea93a753"
+leaf meta 9 "clo-21d9eec715bcba62"
 leaf meta 10 "size"
-leaf meta 11 "clo-447b8d645454368e"
+leaf meta 11 "clo-8a0ad215beb5431f"
 leaf meta 12 "contains"
 leaf meta 13 "clo-7d17190c6bc7a32f"
 leaf meta 14 "containsAll"
@@ -22,7 +22,7 @@ leaf meta 15 "clo-d153fe10e30ad68c"
 leaf meta 16 "iterator"
 leaf meta 17 "clo-9c0b0fdefaa55179"
 leaf meta 18 "forEach"
-leaf meta 19 "clo-db0b7efc66b7c65b"
+leaf meta 19 "clo-c98615f2fe91e9d0"
 leaf meta 20 "toString"
 leaf meta 21 "clo-f1b25657f878f24c"
 leaf meta 22 "vs.core/rt-kvmap-own"
@@ -34,4 +34,4 @@ inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
 pipeline abi modules 6 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

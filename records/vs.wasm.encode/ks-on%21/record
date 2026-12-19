@@ -2,36 +2,17 @@ vs-record 1
 name vs.wasm.encode/ks-on!
 source src/vs/wasm/encode.vs
 span sha256:dfc49c2ff3ad3d53e21dbbcc9ee4aaa2fc1dcf03498571a36ae45a26f333fbbe 126
-module fn fn.wasm sha256:3228c7dd4ee4edddd624411bbe03176d1e2114d6b3d571599e9f6809405a3f04 589 kind=1
-module meta meta.wasm sha256:233c29a5aeaf9a6953a09cacc3704a2dc09c56ba13518ba61f14b740b491f9c2 773 kind=0
+module fn fn.wasm sha256:eaabc4fd434f0d561100b893402423525af82da5e56c47730b6939f07108ffa3 560 kind=1
 leaf fn 0 "\x01KS_ON_G"
 leaf fn 1 "global"
 leaf fn 2 "vs.wasm.encode/mx-row"
 leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 5 "vs.form-runtime/formNth"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-uleb"
-leaf meta 0 "vs.wasm.encode/ks-on!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ks-on!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "global.get KS_ON_G"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-nth
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-uleb"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/uleb!
-type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-uleb"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

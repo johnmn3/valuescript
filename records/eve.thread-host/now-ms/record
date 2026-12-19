@@ -2,27 +2,14 @@ vs-record 1
 name eve.thread-host/now-ms
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:e17758aea57de935349d8e272e795f6cd9d3c241431ae4863bccdbf82ea3dda6 44
-module meta meta.wasm sha256:66980edb95b4e68f7d201e357366e3af9dbb9165be4d49737e7ac95fc87f2ed4 780 kind=0
 module fn fn.wasm sha256:ae326aa592a55fe929aa82b4474dcbaf7236e8180f5354da82e022c9fd1df2fc 431 kind=1 arity=64
-leaf meta 0 "eve.thread-host/now-ms"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread-host"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01now-ms"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 type 1 [:fn [[] [:any [:no-summary "System/currentTimeMillis"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread-host/now-ms" [] [1 :call "System/currentTimeMillis"]]
 cost none :callee 1
+caps wasi:clocks/wall-clock
+caps-direct wasi:clocks/wall-clock System/currentTimeMillis
+caps-path wasi:clocks/wall-clock eve.thread-host/now-ms System/currentTimeMillis
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

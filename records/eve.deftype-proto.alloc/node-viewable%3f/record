@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/node-viewable?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:823efe71b3ff7205fde7e83d6e711b2fec706155bb92de1a9707d070057f67f7 221
-module meta meta.wasm sha256:586c7d2d6f11043843675d3a2bc86e56ddc5965cd70bbfe49a8a762be7520eda 950 kind=0
 module fn fn.wasm sha256:e603908d0280cb081deb68780f7961d4fa3d63f948b4a1fedc4daf8d4a06904f 1901 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.alloc/node-viewable?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01node-viewable?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Does node-view resolve nodes in sio (a JvmSlabCtx under its wrappers)? The\x0a   same test node-view makes, without building a view."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.deftype-proto.alloc/JvmSlabCtx"
 leaf fn 2 "lookup-value"
@@ -32,10 +14,10 @@ leaf fn 7 "vs.core/rt-slot-ref"
 leaf fn 8 "\x02:inner"
 leaf fn 9 "vs.core/rt-field"
 leaf fn 10 "some?"
-inline eve.deftype-proto.alloc/node-ctx*
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/node-viewable?" ["sio"] [1 :let "or__0" [2 :any "= of other than numbers and chars"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom some?"]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

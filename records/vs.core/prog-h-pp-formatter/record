@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:887cfe8335554739910c9ee7cb8cf598ca919511d15b2f621fd4e49444d97fa2 193
 module fn fn.wasm sha256:f1d9adccba786ef68fad3a056af8484d342caea734caafba04b6d13f80a87119 414 kind=1
 module clo-2f2004e4a5ed75b8 clo-2f2004e4a5ed75b8.wasm sha256:a66065a0b62df4ea1af7f0bc128ec2bd7a9899e2b81ab7f326c2978a5f232ca7 969 kind=1 cid=clo-2f2004e4a5ed75b8 capc=1 argc=1
-module meta meta.wasm sha256:7eb647f056b716a4c5fb1c7bc07f912d031ddb9e77ae7f7f6ab8b559515e4c60 670 kind=0
 leaf fn 0 "clo-2f2004e4a5ed75b8"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-2f2004e4a5ed75b8 0 "vs.core/rt-seqat"
@@ -20,21 +19,12 @@ leaf clo-2f2004e4a5ed75b8 9 "vs.core/rt-nil?"
 leaf clo-2f2004e4a5ed75b8 10 "vs.core/num-equals"
 leaf clo-2f2004e4a5ed75b8 11 "vs.core/rt-nil"
 leaf clo-2f2004e4a5ed75b8 12 "vs.core/prog-h-pp-to"
-leaf meta 0 "vs.core/prog-h-pp-formatter"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pp-formatter"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fmt"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-pprint--cl-format--&
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-vfn"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-pp-formatter vs.core/prog--clojure-pprint--cl-format--& vs.core/prog-h-pp-to vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-pp-formatter vs.core/prog--clojure-pprint--cl-format--& vs.core/prog-h-pp-to vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-pp-formatter vs.core/prog--clojure-pprint--cl-format--& vs.core/prog-h-pp-to vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

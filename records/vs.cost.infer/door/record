@@ -4,7 +4,6 @@ source src/vs/cost/infer.vs
 span sha256:35b3af4aba6a0e5dd2df00c1ad168404145612021c53618ba7f3065c37ecc228 864
 module fn fn.wasm sha256:c29770ac2fce01195e115da225a7b7249d1e6d36c7efbd66cb6aa5af5748750b 2696 kind=1
 module clo-6019c4cc44ddbe34 clo-6019c4cc44ddbe34.wasm sha256:a91c2a3a2237e68469597858ec632071ce1ac4c59359809568316ccf07d1d4a4 506 kind=1 cid=clo-6019c4cc44ddbe34 capc=1 argc=1
-module meta meta.wasm sha256:80647756ee0e06931ef5344e3317d0fa0f3ed95e46235a68cb1d7ceb8104867d 938 kind=0
 leaf fn 0 "second"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -29,25 +28,9 @@ leaf fn 20 "vs.core/rt-supersede"
 leaf clo-6019c4cc44ddbe34 0 "nth"
 leaf clo-6019c4cc44ddbe34 1 "second"
 leaf clo-6019c4cc44ddbe34 2 "vs.core/num-equals"
-leaf meta 0 "vs.cost.infer/door"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01door"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the as-written call of a door node n, [:let [[slot name type (door \xe2\x80\xa6)]] (if (rt-same? \xe2\x80\xa6) (miss \xe2\x80\xa6) r)], else nil (a\x0a   get's door takes nil, its not-found, third: the two-argument get)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/v-take
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

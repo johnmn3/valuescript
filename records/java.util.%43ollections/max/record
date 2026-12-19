@@ -7,9 +7,10 @@ module fn.1 fn.1.wasm sha256:5a8d5e6b9a2eae471eb2bc703eed08fa7b2968f1e6006efb24a
 leaf fn 0 "java.util.Collections/-extreme"
 leaf fn.1 0 "java.util.Collections/-extreme"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t3] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t4] [:Join :long t2 t5] [:Join :long t5 t6] [:Join [:or :nil t0] [:vec t7] t8] [:Join [:or :nil t1] [:vec t9] t10] [:Join [:tuple] t11 t12] [:Join [:tuple] t13 t14] [:Join [:vec [:any :apply-unknown]] t10 t16] [:Join [:vec [:any :apply-unknown]] t15 t11] [:Join [:vec [:any :apply-unknown]] t16 t13] [:Join [:vec [:any :apply-unknown]] t8 t15] [:Seqable [:or :nil t0] t7] [:Seqable [:or :nil t1] t9] [:Seqable t12 [:any :recursive-type]] [:Seqable t14 [:any :recursive-type]]] [:fn [[[:or :nil t0]] [:any :recursive-type]] [[[:or :nil t1] [:or :nil [:fn [[[:any :recursive-type] [:any :recursive-type]] t2]]]] [:any :recursive-type]]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/max" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

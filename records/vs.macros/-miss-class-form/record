@@ -3,7 +3,6 @@ name vs.macros/-miss-class-form
 source src/vs/macros.vs
 span sha256:b2de9a26624f885f854948048cd37e6095920f069597b0e67dddce61629caf8b 2036
 module fn fn.wasm sha256:9f81fe2a44d06e4989cf1c8b571a18135d51cb8ec058176a9fdd0a5c23c4c5a6 26587 kind=1
-module meta meta.wasm sha256:473bc3c4ad2337a2c7d2229e05ec0bfa49c00fa8e80d69da570111065c0de5ad 728 kind=0
 leaf fn 0 "vt__"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "i__"
@@ -68,22 +67,6 @@ leaf fn 60 "vs.core"
 leaf fn 61 "vs.macros/-vec2"
 leaf fn 62 "vs.macros/-make-list"
 leaf fn 63 "vs.macros/-list3"
-leaf meta 0 "vs.macros/-miss-class-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-miss-class-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01this"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
@@ -98,5 +81,7 @@ inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

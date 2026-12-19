@@ -1,6 +1,4 @@
-clojure.core/merge
 conj
-list
 nil?
 not
 nth
@@ -26,11 +24,7 @@ vs.core/num-gt
 vs.core/num-inc
 vs.core/num-le
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-supersede
-vs.core/rt-var-of-fn
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
 vs.jit-wasm/body-has-anode-ctor

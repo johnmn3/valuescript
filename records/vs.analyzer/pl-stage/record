@@ -3,7 +3,6 @@ name vs.analyzer/pl-stage
 source src/vs/analyzer.vs
 span sha256:b827de45e5bdfd3d8a99f33480350d0a82019cd877c35c54f8039d77d4f25eda 684
 module fn fn.wasm sha256:deb4789021b7e89a2869f8dd811252960d74d1b038ff0b18cb3b0d3183e6b4ad 1489 kind=1
-module meta meta.wasm sha256:cad2461afa2eb7db1fdf47aee3745672c5a523b82d78d58b42cc7f5c616bb738 715 kind=0
 leaf fn 0 "map"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "map-indexed"
@@ -24,26 +23,10 @@ leaf fn 16 "row"
 leaf fn 17 "keep-indexed"
 leaf fn 18 "vs.analyzer/pl-call-row"
 leaf fn 19 "vs.analyzer/pl-row-form"
-leaf meta 0 "vs.analyzer/pl-stage"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-stage"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kind"
-leaf meta 10 "\x01g"
-leaf meta 11 "\x01guard"
-leaf meta 12 "\x01locals"
-leaf meta 13 "\x01ns"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pl-k
 inline vs.analyzer/pl-stage-arity
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 [:or :nil t4]] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

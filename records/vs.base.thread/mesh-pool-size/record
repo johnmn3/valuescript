@@ -2,12 +2,46 @@ vs-record 1
 name vs.base.thread/mesh-pool-size
 source src/vs/base/thread.vs
 span sha256:b1cd76dd9aabf961942353b981862d8fc8be246b4ea820999c5ba10d8fac411d 42
-module fn fn.wasm sha256:14bfe0c567748a039205f8280e5e217a118fb3fe8c8bddca354206be7a16d74b 437 kind=1 arity=64
+module meta meta.wasm sha256:068fcf1f524bec3beb7ce237fde22934b7e77711bc334660b92f0cf3b11d84c9 734 kind=0
+module value value.wasm sha256:2ae2010c2b5b2c2dbc96885040a522cb57b74ef416c86d810b91403f549ec6e1 524 kind=2
+module meta.1 meta.1.wasm sha256:de732b951ad861be81dd72d1150fd12df4978452940eb64d42e1ca36dcf37d7a 710 kind=0
+module fn fn.wasm sha256:cabb23c721d14e99e2456a36a9f31b6d05c4283c98c0c5edb6e1ba4bb9e38d9f 487 kind=1 arity=64
+leaf meta 0 "vs.base.thread/mesh-pool-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.base.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mesh-pool-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "vs.base.thread/mesh-pool-size"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "vs.base.thread/mesh-pool-size"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "vs.base.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01mesh-pool-size"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.base.thread/mesh-pool-size*"
+leaf fn 1 "lookup-value"
 type 1 [:fn [[] :long]]
-pipeline abi modules 142 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 151 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.thread/mesh-pool-size" [] [1 :call "vs.base.thread/mesh-pool-size*"]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

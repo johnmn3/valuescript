@@ -2,23 +2,7 @@ vs-record 1
 name eve.flat-io/buf-varint
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:efb79fa8a1406ce0a4b7b30359ae6b7d95a221b894b2591759a4cd3dbd6b1029 166
-module meta meta.wasm sha256:4a92306a72124eb531e3f3b41d79861a0ffe6132d31327b0ab784d45ae40c7f4 749 kind=0
-module fn fn.wasm sha256:93fd2f1b1549cab96b4fe878471445d42a1a27fe7925ab05ae0f26d55692f99b 8038 kind=1 arity=66
-leaf meta 0 "eve.flat-io/buf-varint"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01buf-varint"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01w"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:727ba182c9b47aaf514f1936becececa6f4c280334cd9af143e8b7e4c17a4952 8197 kind=1 arity=66
 leaf fn 0 "\x02:p"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -41,10 +25,10 @@ leaf fn 18 "vs.core/rt-reset-door"
 leaf fn 19 "vs.core/prog--reset!--2"
 leaf fn 20 "vs.core/num-ubyte"
 leaf fn 21 "vs.core/num-bnot"
-inline eve.flat-io/buf-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :p] [:atom :long]] [:Join t1 :long :long]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/buf-varint" ["w" "v"] [1 :loop [["v'1" [2 :var "v"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "v'1"] [6 :const 128]] [7 :call "eve.flat-io/buf-u8" [8 :var "w"] [9 :var "v'1"]] [10 :let "_" [11 :call "eve.flat-io/buf-u8" [12 :var "w"] [13 :op "bit-or" ["box" "box"] [14 :op "bit-and" ["box" "box"] [15 :var "v'1"] [16 :const 127]] [17 :const 128]]] [18 :recur [19 :any "no-axiom vs.core/num-ushr"]]]]]]
 cost none :callee 7
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

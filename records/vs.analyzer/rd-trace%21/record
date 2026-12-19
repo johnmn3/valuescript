@@ -3,7 +3,6 @@ name vs.analyzer/rd-trace!
 source src/vs/analyzer.vs
 span sha256:04b3aaa58b2d53a1a3abac58d35a9192e65cb799b4c8c3a8129c0bb38eb87c59 81
 module fn fn.wasm sha256:8ee322f177f66d41a9acd9545f9b28809d97d32e350f067e5c6e7b76fec0d346 1490 kind=1
-module meta meta.wasm sha256:d6975a8d6439d07ca37087a48e72814af66234427242acd447079009b345ae07 658 kind=0
 leaf fn 0 "vs.analyzer/rd-trace-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,21 +15,10 @@ leaf fn 8 "reset!"
 leaf fn 9 "VS_ROW_TRACE "
 leaf fn 10 "str"
 leaf fn 11 "println"
-leaf meta 0 "vs.analyzer/rd-trace!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-trace!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01msg"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-trace?
 type 1 [:fn [[:string] :nil]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,26 +2,7 @@ vs-record 1
 name eve.digest/latched?
 source vendor/eve/src/eve/digest.cljc
 span sha256:6a39a1b84abdf93aa7517d37c9616d5ff5451584e90a905ced1104263ec162fb 94
-module meta meta.wasm sha256:fc12b988db219215ba04b80e41d9e3ab079ec43ae17ecfd2ac92f62a226a5c3c 821 kind=0
 module fn fn.wasm sha256:8542e948977540bcb818b1a2a445f7ff4a9e985b5c4cb1d7c0a54376f1a0aad7 3501 kind=1 arity=67
-leaf meta 0 "eve.digest/latched?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.digest"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01latched?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01blk"
-leaf meta 11 "\x01flag"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/F_FLAGS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
@@ -31,10 +12,11 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "mmap/load-i32"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long :long] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.digest/latched?" ["sio" "blk" "flag"] [1 :any "no-axiom not"]]
 cost none :any 1
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

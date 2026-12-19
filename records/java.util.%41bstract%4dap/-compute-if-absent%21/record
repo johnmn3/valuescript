@@ -2,38 +2,23 @@ vs-record 1
 name java.util.AbstractMap/-compute-if-absent!
 source src/java/util/AbstractMap.vs
 span sha256:8a7b42974080173e0d0ca82cc10f05664c07ca049ec18e92fb9f8be5f5bededf 195
-module fn fn.wasm sha256:68450e34a11c12dfc24a231b8560750a558ff1a7e214203ac8bfea39ad0f86a5 2968 kind=1 arity=67
+module fn fn.wasm sha256:b4efd117875a908c480caea10935ac9f3d08848151f6843d2e846c10a0ef1096 1178 kind=1 arity=67
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:sorted"
-leaf fn 4 "true?"
-leaf fn 5 "\x02:es"
-leaf fn 6 "\x02:cmp"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "count"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "quot"
-leaf fn 16 "nth"
-leaf fn 17 "first"
-leaf fn 18 "compare"
-leaf fn 19 "fn?"
-leaf fn 20 "false?"
-leaf fn 21 "vs.interop/invoke"
-leaf fn 22 "second"
-leaf fn 23 "\x02:m"
-leaf fn 24 "contains?"
-leaf fn 25 "apply"
-leaf fn 26 "java.util.AbstractMap/-put!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted t3] [:Counted t4] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t7]] [:Get t10 [:or :nil t1] t14] [:Get t5 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t6]]]] [:Get t5 [:key :es] t3] [:Get t5 [:key :m] t9] [:Get t5 [:key :sorted] t11] [:Get t7 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t8]]]] [:Get t7 [:key :es] t4] [:Get t7 [:key :m] t10] [:Get t7 [:key :sorted] t12] [:Get t9 [:or :nil t1] t13] [:Join :long t15 t17] [:Join :long t16 t18] [:Join :long t6 t15] [:Join :long t8 t16] [:Join [:tuple [:or :nil t1] t13] :nil t23] [:Join [:tuple [:or :nil t1] t14] :nil t25] [:Join t19 :nil t20] [:Join t20 t23 t24] [:Join t21 :nil t22] [:Join t22 t25 t26] [:Seqable t19 t1] [:Seqable t21 t1] [:Seqable t3 t19] [:Seqable t4 t21]] [:fn [[t0 [:or :nil t1] [:fn [[[:or :nil t1]] t2]]] [:any :ambiguous]]]]
-pipeline abi modules 8 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "java.util.AbstractMap/-find"
+leaf fn 5 "second"
+leaf fn 6 "fn?"
+leaf fn 7 "apply"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "java.util.AbstractMap/-put!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Counted t2] [:Counted t3] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t8]] [:Get t10 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t11]]]] [:Get t10 [:key :es] t3] [:Get t10 [:key :m] t6] [:Get t10 [:key :sorted] t13] [:Get t4 [:any [:no-summary "vs.core/prog--nth--2"]] t5] [:Get t6 [:any [:no-summary "vs.core/prog--nth--2"]] t7] [:Get t8 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t9]]]] [:Get t8 [:key :es] t2] [:Get t8 [:key :m] t4] [:Get t8 [:key :sorted] t12] [:Join :long t11 t15] [:Join :long t14 t16] [:Join :long t15 t17] [:Join :long t9 t14] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t5] :nil t18] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t7] :nil t19]] [:fn [[t0 [:any [:no-summary "vs.core/prog--nth--2"]] [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]]] t1]]] [:any :ambiguous]]]]
+pipeline abi modules 6 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-compute-if-absent!" ["this" "k" "f"] [1 :let "old" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom nil?"] [5 :let "nv" [6 :call "java.util.AbstractCollection/-fn1" [7 :var "f"] [8 :var "k"] [9 :const :other]] [10 :if [11 :any "no-axiom nil?"] [12 :const nil] [13 :let "_" [14 :call "java.util.AbstractMap/-put!" [15 :var "this"] [16 :var "k"] [17 :var "nv"]] [18 :var "nv"]]]] [19 :var "old"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

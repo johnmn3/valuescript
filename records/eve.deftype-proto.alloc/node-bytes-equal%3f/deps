@@ -1,9 +1,6 @@
 ==
 clojure.core/aget
 clojure.core/alength
-clojure.core/list
-clojure.core/merge
-clojure.core/with-meta
 eve.deftype-proto.alloc/JvmSlabCtx
 eve.deftype-proto.alloc/node-at
 eve.deftype-proto.alloc/node-ctx*
@@ -18,12 +15,8 @@ vs.core/num-equals
 vs.core/num-inc
 vs.core/num-int
 vs.core/num-long
-vs.core/prog-h-def-meta!
 vs.core/prog-h-type-key
 vs.core/prog-h-vs-type
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-core

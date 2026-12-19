@@ -2,27 +2,7 @@ vs-record 1
 name eve.list/write-list-header!
 source vendor/eve/src/eve/list.cljc
 span sha256:578f80ce388382ecf90dd697a8ef1b6c877a458bfc7529ccea4df9582c5fcbba 316
-module meta meta.wasm sha256:223ea05558d81c78c7f2f05de8ba98977a950747fd3124a9fddfc0dd96b4279c 885 kind=0
 module fn fn.wasm sha256:6e3a9e1b266674e2e9c7f6e72b0baf5bfd2d11d91a7cd255d62430be36b93cbe 8707 kind=1 arity=67
-leaf meta 0 "eve.list/write-list-header!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.list"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-list-header!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Allocate and write a list header. Returns slab offset."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01cnt"
-leaf meta 13 "\x01head-off"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.list/LIST_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
@@ -45,12 +25,11 @@ leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 19 "eve.list/LIST_HEAD_OFFSET"
 leaf fn 20 "mmap/u8!"
 leaf fn 21 "vs.core/num-uint"
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-i32!
-inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.list/write-list-header!" ["sio" "cnt" "head-off"] [1 :let "hdr" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :any "op var"]] [5 :let "_" [6 :call "eve.slab-io/write-u8!" [7 :var "sio"] [8 :var "hdr"] [9 :const 0] [10 :any "op var"]] [11 :let "_'1" [12 :call "eve.slab-io/write-i32!" [13 :var "sio"] [14 :var "hdr"] [15 :any "op var"] [16 :var "cnt"]] [17 :let "_'2" [18 :call "eve.slab-io/write-i32!" [19 :var "sio"] [20 :var "hdr"] [21 :any "op var"] [22 :var "head-off"]] [23 :var "hdr"]]]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.list/write-list-header!" ["sio" "cnt" "head-off"] [1 :let "hdr" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :const "#'eve.list/LIST_HEADER_SIZE"]] [5 :let "_" [6 :call "eve.slab-io/write-u8!" [7 :var "sio"] [8 :var "hdr"] [9 :const 0] [10 :const "#'eve.list/SabList-type-id"]] [11 :let "_'1" [12 :call "eve.slab-io/write-i32!" [13 :var "sio"] [14 :var "hdr"] [15 :const "#'eve.list/LIST_CNT_OFFSET"] [16 :var "cnt"]] [17 :let "_'2" [18 :call "eve.slab-io/write-i32!" [19 :var "sio"] [20 :var "hdr"] [21 :const "#'eve.list/LIST_HEAD_OFFSET"] [22 :var "head-off"]] [23 :var "hdr"]]]]]]
+cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

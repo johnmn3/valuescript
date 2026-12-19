@@ -2,11 +2,11 @@ vs-record 1
 name vs.interop/array-component-name
 source src/vs/interop.vs
 span sha256:350895b665a57a9b053f42b1a7ba866771ba0fc9e698ab9710635f87a5447bdc 522
-module fn fn.wasm sha256:a0b990c27762a179e7efb37cdeaaa49b825670987f70f7ec523e7d1eb9d07101 1739 kind=1 arity=65
+module fn fn.wasm sha256:537298318ac81320f48d628da25e10fd9ae2247f22f10355d046757290d04e21 1929 kind=1 arity=65
 leaf fn 0 "vs.interop/array-descriptor?"
-leaf fn 1 "subs"
+leaf fn 1 "vs.core/rt-text-subs2"
 leaf fn 2 "B"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "byte"
 leaf fn 5 "S"
 leaf fn 6 "short"
@@ -23,12 +23,17 @@ leaf fn 16 "char"
 leaf fn 17 "Z"
 leaf fn 18 "boolean"
 leaf fn 19 "["
-leaf fn 20 "clojure.string/starts-with?"
-leaf fn 21 "count"
-type 1 [:fn [[:string] [:or :nil :string]]]
-pipeline abi modules 3 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/array-component-name" ["n"] [1 :if [2 :call "vs.interop/array-descriptor?" [3 :var "n"]] [4 :let "c" [5 :any "no-axiom subs"] [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :if [16 :any "no-axiom ="] [17 :const :other] [18 :if [19 :any "no-axiom ="] [20 :const :other] [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :if [25 :any "no-axiom ="] [26 :const :other] [27 :if [28 :any "no-axiom ="] [29 :const :other] [30 :if [31 :call "clojure.string/starts-with?" [32 :var "c"] [33 :const :other]] [34 :var "c"] [35 :any "no-axiom subs"]]]]]]]]]]] [36 :const nil]]]
+leaf fn 20 "vs.core/char-starts-with?"
+leaf fn 21 "vs.core/rt-count-raw"
+leaf fn 22 "vs.core/char-count"
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "vs.core/rt-text-subs3"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-text-subs2"]]] [:any [:no-summary "vs.core/rt-text-subs2"]]]]
+pipeline abi modules 2 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/array-component-name" ["n"] [1 :if [2 :call "vs.interop/array-descriptor?" [3 :var "n"]] [4 :let "c" [5 :any "no-axiom vs.core/rt-text-subs2"] [6 :if [7 :any "= of other than numbers and chars"] [8 :const :other] [9 :if [10 :any "= of other than numbers and chars"] [11 :const :other] [12 :if [13 :any "= of other than numbers and chars"] [14 :const :other] [15 :if [16 :any "= of other than numbers and chars"] [17 :const :other] [18 :if [19 :any "= of other than numbers and chars"] [20 :const :other] [21 :if [22 :any "= of other than numbers and chars"] [23 :const :other] [24 :if [25 :any "= of other than numbers and chars"] [26 :const :other] [27 :if [28 :any "= of other than numbers and chars"] [29 :const :other] [30 :if [31 :any "no-axiom vs.core/char-starts-with?"] [32 :var "c"] [33 :any "no-axiom vs.core/rt-text-subs3"]]]]]]]]]]] [34 :const nil]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

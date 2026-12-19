@@ -3,31 +3,12 @@ name vs.compiler-utils/form-nth-or
 source src/vs/compiler_utils.vs
 span sha256:1022ec9a43eb4e7587da80177408a7fafe52954b04e01b66fd86ed27081cc9bc 176
 module fn fn.wasm sha256:095200d75a1fc1b72221ac0c2fda74b730c3b1409c1c211a8c70a0f865b5422b 728 kind=1
-module meta meta.wasm sha256:b76d91ff4a5253e8d2ef462569b0c1f911aa7726654a4c93d105d625a0bdb670 842 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.form-runtime/formNth"
-leaf meta 0 "vs.compiler-utils/form-nth-or"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.compiler-utils"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01form-nth-or"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "element i of f, dflt past its end (`(nth form i nil)` throws past a list form's end, MEASURED)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01i"
-leaf meta 13 "\x01dflt"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/form-count
 inline vs.compiler-utils/form-nth
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

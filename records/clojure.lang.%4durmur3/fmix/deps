@@ -1,4 +1,4 @@
-bit-xor
 clojure.lang.Murmur3/imul
-unsigned-bit-shift-right
+clojure.lang.Murmur3/ushr32
+vs.core/num-bxor
 vs.macros/defn-core

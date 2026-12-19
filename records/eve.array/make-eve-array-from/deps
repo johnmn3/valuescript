@@ -1,6 +1,5 @@
 clojure.core/double-array
 clojure.core/int-array
-clojure.core/merge
 eve.array/HEADER_SIZE
 eve.array/alloc-eve-region
 eve.array/make-eve-array
@@ -13,7 +12,6 @@ eve.encoding/i32s->bytes-le
 eve.host/double-array
 eve.host/int-array
 eve.slab-io/write-bytes!
-list
 vec
 vs.core/char-count
 vs.core/num-equals
@@ -22,12 +20,8 @@ vs.core/num-int
 vs.core/num-lt
 vs.core/num-zero?
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/case-core
 vs.macros/defn-core
 vs.macros/dotimes-core

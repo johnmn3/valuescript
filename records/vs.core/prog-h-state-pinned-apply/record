@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-pinned-apply
 source src/vs/core.vs
 span sha256:0f4d71acac04866d30be54de032f37cae61f0ad463aea63c74912c66680222aa 437
-module fn fn.wasm sha256:61d3a7a7c44434f1f406ab11586e016016f9cf2fd5a551fe725e787e14960f3a 1453 kind=1
-module meta meta.wasm sha256:ad984f3f0119c75e285fe7823c8171ee6ca48872d2f1683bb923f60bc03cab07 780 kind=0
+module fn fn.wasm sha256:c2c15e3bcb611a1020a7c622f84fdbca7dcea1503ef85c9a3898acb1d6cdd64c 1609 kind=1
 leaf fn 0 "vs.core/prog-h-state-guarded-apply"
 leaf fn 1 "vs.core/rt-thrown?"
 leaf fn 2 "validator"
@@ -14,26 +13,11 @@ leaf fn 6 "vs.core/rt-try2"
 leaf fn 7 "vs.core/rt-epoch-unpin"
 leaf fn 8 "vs.core/rt-rethrow"
 leaf fn 9 "vs.core/num-ge"
-leaf meta 0 "vs.core/prog-h-state-pinned-apply"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-state-pinned-apply"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01old"
-leaf meta 13 "\x01x"
-leaf meta 14 "\x01y"
-leaf meta 15 "\x01n"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-epoch-pin"]] [:any [:no-summary "vs.core/rt-var-put-absent!"]] [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-passoc"]]]] [:any [:no-summary "vs.core/rt-atom-peek"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :long] [:any [:no-summary "vs.core/rt-rethrow"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.cost.infer/i32-lit?
 source src/vs/cost/infer.vs
 span sha256:80ca3b7cc504201cbb964e3dc590bdf9e9fd6e0ad330dd8bafb594eaa2215e50 125
-module fn fn.wasm sha256:c369c5b9bc581ef619ce4185ca4dcb86b42f077fd364aba6f3b9e17ba9642ac2 929 kind=1
-module meta meta.wasm sha256:b0593c0d3b2755cea52ab0aab09dfd85bae2598e65a2ffdbbe069f891721924f 717 kind=0
+module fn fn.wasm sha256:00c1290e5d1951f83519390771df0080f3f04dd309e8522146ea779a1b9ba04d 962 kind=1
 leaf fn 0 "\x02:lit"
 leaf fn 1 "first"
 leaf fn 2 "identical?"
@@ -12,23 +11,9 @@ leaf fn 4 "second"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "nth"
 leaf fn 7 "vs.core/num-integer?"
-leaf fn 8 "vs.core/num-le"
-leaf meta 0 "vs.cost.infer/i32-lit?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01i32-lit?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 8 "vs.core/rt-dbl-bits"
+leaf fn 9 "vs.core/num-le"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

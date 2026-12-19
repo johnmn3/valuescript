@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/-f6-range-lits?
 source src/vs/macros.vs
 span sha256:5a24c6c1fd58f228e3f8781e5718fb6e4b12d2f999b5300def0b62b226f96c85 321
-module fn fn.wasm sha256:9e48fa2ef7b0f8fa7b7cc2f7bad9994f513931ebe53b9b1170934423b73b0219 2544 kind=1
-module meta meta.wasm sha256:925777d6e8de6425a2317f7273301783a34fcac98c561e60fa8f75e1636e81db 725 kind=0
+module fn fn.wasm sha256:98af7e067e45a1a74187d0a19409c32a481693b9cf2b3eb96e666123d40f5811 2700 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "range"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -15,23 +14,9 @@ leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.macros/f6-long-lit"
 leaf fn 10 "vs.macros/-defined?"
-leaf meta 0 "vs.macros/-f6-range-lits?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-f6-range-lits?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

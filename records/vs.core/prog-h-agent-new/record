@@ -3,7 +3,6 @@ name vs.core/prog-h-agent-new
 source src/vs/core.vs
 span sha256:675b539173c42cb8d046788c33cb93dfea9bb8e0826b493b8032ad3f0d05dde7 753
 module fn fn.wasm sha256:c66e478cc46efa15d6c8cceaaf01eed616c56a416b5f8ac63e12a9e1c954768e 1802 kind=1
-module meta meta.wasm sha256:9da906e03ae7df476174f99256b12e12937184e1434253092f54395e39f58e76 676 kind=0
 leaf fn 0 "vs.core/rt-atom-new"
 leaf fn 1 "\x02:error-handler"
 leaf fn 2 "vs.core/rt-nil"
@@ -33,23 +32,10 @@ leaf fn 25 "java.lang.IllegalStateException"
 leaf fn 26 "Invalid reference state"
 leaf fn 27 "vs.core/prog-h-throwable"
 leaf fn 28 "throw-error"
-leaf meta 0 "vs.core/prog-h-agent-new"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-agent-new"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01kvs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-meta-opt
 inline vs.core/prog-h-ref-validate
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-atom-new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

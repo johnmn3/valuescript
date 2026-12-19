@@ -3,26 +3,13 @@ name vs.core/prog-h-assert-fail
 source src/vs/core.vs
 span sha256:60d7bcea70d0cfaddaec1909cfa6f18f0f7a08f8bd1c2a7a03db8821297f6ba8 127
 module fn fn.wasm sha256:601983153358aecf87079129b2b2ffefca707d87a567fb39c39fa49e529c0f06 456 kind=1
-module meta meta.wasm sha256:9f2b61b9c4fe25303687b056a41a48b970dd3e0c9b48dff69a8c3f084254210f 669 kind=0
 leaf fn 0 "java.lang.AssertionError"
 leaf fn 1 "Assert failed: "
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
-leaf meta 0 "vs.core/prog-h-assert-fail"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-assert-fail"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01what"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

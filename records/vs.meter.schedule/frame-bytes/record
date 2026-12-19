@@ -3,7 +3,6 @@ name vs.meter.schedule/frame-bytes
 source src/vs/meter/schedule.vs
 span sha256:9f0155b94ba3a249244aaada73f9dbd0a3ba96c358e25caaf58426836972b680 141
 module fn fn.wasm sha256:607607407cfe12d0ef4f0e6e8a5786425394708480fcc380de268b43e7de093d 1435 kind=1
-module meta meta.wasm sha256:31423687a4b168d533f797a50e5d22da34a54b5f5bc36dc153911e58781eac72 782 kind=0
 leaf fn 0 "vs.meter.schedule/sigma-v1"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:s2"
@@ -18,27 +17,11 @@ leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "nth"
 leaf fn 13 "vs.core/num-double"
-leaf meta 0 "vs.meter.schedule/frame-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01frame-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "frame-bytes-under \xcf\x83 v1"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01local-types"
-leaf meta 12 "\x01max-operand-bytes"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.meter.schedule/frame-bytes-under
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:any [:no-summary "vs.core/rt-kvmap-own"]] t1 t3] [:Arith :add t2 [:any [:no-summary "vs.core/rt-kvmap-own"]] t4] [:Join t3 t4 t2] [:Seqable t0 t5]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>double fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

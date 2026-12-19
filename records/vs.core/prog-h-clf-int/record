@@ -3,7 +3,6 @@ name vs.core/prog-h-clf-int
 source src/vs/core.vs
 span sha256:f2527fa6f784bb36f09234c051c8478a035d493e897c75de08d7dfb21b73dfa5 872
 module fn fn.wasm sha256:a5737dd3570673fe0c6c80ba093f76c17bcde9f82b69e9f08c58bb5e239d04d0 4256 kind=1
-module meta meta.wasm sha256:a0fa3a7d60c69a974e5cd0a5d95c6266a727ff4b7713c718ac5ea7ba6b5c09d3 729 kind=0
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-js-neg"
@@ -29,25 +28,6 @@ leaf fn 21 "+"
 leaf fn 22 "vs.core/rt-lng-bits"
 leaf fn 23 "vs.core/num-equals"
 leaf fn 24 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-clf-int"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-clf-int"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01r"
-leaf meta 11 "\x01group?"
-leaf meta 12 "\x01sign?"
-leaf meta 13 "\x01cc"
-leaf meta 14 "\x01iv"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-----1
 inline vs.core/prog--neg?
 inline vs.core/prog--quot--2
@@ -56,5 +36,7 @@ inline vs.core/prog--zero?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub [:any [:no-summary "vs.core/rt-strlen"]] t5 t6]] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3] t4 t5] [:any [:no-summary "vs.core/rt-scat"]]]]]
 typed 0 any,any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

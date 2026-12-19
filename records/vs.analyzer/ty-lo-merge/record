@@ -3,7 +3,6 @@ name vs.analyzer/ty-lo-merge
 source src/vs/analyzer.vs
 span sha256:3e2b9c9547d78210cacd46e3df25c93252d8e6c3da70ee9878452499a2911ae9 718
 module fn fn.wasm sha256:8f8694464d2aad13485be18b7b72634bbf1b919e85fe7b1357665f30ce3acec0 3316 kind=1
-module meta meta.wasm sha256:225b1264650c08011a03cad1707f9f522b7991b1c142877f01547b27b58eb8e7 688 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,22 +12,8 @@ leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/ty-lo-merge"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-lo-merge"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01lo"
-leaf meta 10 "\x01lh"
-leaf meta 11 "\x01add"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Conj t3 t4 t5] [:Conj t3 t6 t7] [:Counted t0] [:Counted t2] [:Join :long t4 t8] [:Join [:tuple] t5 t15] [:Join t1 :long t10] [:Join t10 :long t11] [:Join t11 :long t12] [:Join t12 :long t13] [:Join t13 :long t14] [:Join t14 :long t9] [:Join t15 t5 t16] [:Join t16 t3 t17] [:Join t17 t7 t18] [:Join t18 t5 t19] [:Join t19 t3 t26] [:Join t20 t24 t21] [:Join t21 t6 t22] [:Join t22 t24 t25] [:Join t23 t6 t24] [:Join t25 t24 t23] [:Join t26 t7 t3] [:Join t8 t4 t20] [:Join t9 :long :long] [:Seqable t0 t4] [:Seqable t2 t6]] [:fn [[t0 t1 t2] t3]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

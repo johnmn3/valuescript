@@ -3,7 +3,6 @@ name vs.core/prog-h-bit-of
 source src/vs/core.vs
 span sha256:4b7d2855a0e5aead93de68b4ebb46c200e38dc243688aa34d995a84599302810 116
 module fn fn.wasm sha256:16914c1df3619cc7b3fb13147da386e97d04c269c45de8288a607cfa4be834a0 1484 kind=1
-module meta meta.wasm sha256:b0a551f20625142dde4b331438bd51ab51297a8f31ea021ea04351d6c01ba92e 656 kind=0
 leaf fn 0 "vs.core/rt-bigint?"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "bit operation not supported for: "
@@ -18,22 +17,10 @@ leaf fn 10 "vs.core/rt-nil?"
 leaf fn 11 "java.lang.NullPointerException"
 leaf fn 12 "vs.core/rt-nil"
 leaf fn 13 "vs.core/num-bnot"
-leaf meta 0 "vs.core/prog-h-bit-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-bit-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bit-num
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

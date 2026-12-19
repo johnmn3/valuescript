@@ -1,0 +1,20 @@
+vs-record 1
+name clo-e2c63298066eb24d
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
+module clo-e2c63298066eb24d clo-e2c63298066eb24d.wasm sha256:03cbad20a1788a9e3dadbca48dfb31cdd7da8bf9cb05a48cb0acba76c1311412 3681 kind=1 cid=clo-e2c63298066eb24d capc=1 argc=0 arity=65
+leaf clo-e2c63298066eb24d 0 "vs.core/rt-indexed?"
+leaf clo-e2c63298066eb24d 1 "vs.core/rt-count-raw"
+leaf clo-e2c63298066eb24d 2 "vs.core/char-count"
+leaf clo-e2c63298066eb24d 3 "vs.core/rt-lng-bits"
+leaf clo-e2c63298066eb24d 4 "vs.core/rt-nth-door"
+leaf clo-e2c63298066eb24d 5 "vs.core/prog--nth--2"
+leaf clo-e2c63298066eb24d 6 "vs.core/num-int?"
+leaf clo-e2c63298066eb24d 7 "vs.core/num-long"
+leaf clo-e2c63298066eb24d 8 "vs.core/num-max"
+leaf clo-e2c63298066eb24d 9 "vs.core/rt-range-parts"
+leaf clo-e2c63298066eb24d 10 "seq"
+leaf clo-e2c63298066eb24d 11 "first"
+leaf clo-e2c63298066eb24d 12 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

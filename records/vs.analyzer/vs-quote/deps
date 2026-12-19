@@ -1,9 +1,7 @@
-clojure.core/merge
 form-list?
 form-map?
 form-nth
 form-vector?
-list
 make-quote-node
 nil?
 not
@@ -15,10 +13,6 @@ vs.analyzer/quote-meta-wrap
 vs.analyzer/sq-normalize
 vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-literal
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

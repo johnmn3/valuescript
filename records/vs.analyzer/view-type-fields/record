@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/view-type-fields
 source src/vs/analyzer.vs
 span sha256:d96ebadd00a737a29f4fde0a3f591e9d090c03a4ba10bf657afea7a4c725f4f0 317
-module fn fn.wasm sha256:0c2581c30b31d144b1288cbe816c6bb034a96c86a032f6938e18183b0174aadd 2510 kind=1
-module meta meta.wasm sha256:08a47a1d520208a2e63be371302ee15b0d1ea9fb9cb245691d09f42b4478ea6b 688 kind=0
+module fn fn.wasm sha256:e4698429ed41772ed1f71cf676594b8db0e6a2427d76ad46b63ebb37f74628d4 2822 kind=1
 leaf fn 0 "vs.analyzer/view-types"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,21 +12,7 @@ leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/view-type-fields"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01view-type-fields"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tname"
-leaf meta 10 "\x01nsn"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,28 +3,14 @@ name vs.jit-wasm/w5-spread-off
 source src/vs/jit_wasm.vs
 span sha256:718f1d16649f765e81d815c7f94dc16ff7dac70a5561a1f3b3cdcbc777877b93 224
 module fn fn.wasm sha256:f15e455934c399dfe4226915a72f601208e4663c720a44c3a6fa062c891649d9 584 kind=1
-module meta meta.wasm sha256:f63a31252b33adaf52b3bb57b85b813328010e730d3f33e9d6f07ae0afde4841 682 kind=0
 leaf fn 0 "vs.jit-wasm/uni-callee-name"
 leaf fn 1 ""
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 " &"
 leaf fn 4 "str"
 leaf fn 5 "vs.jit-wasm/wasm-intern-str"
-leaf meta 0 "vs.jit-wasm/w5-spread-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-spread-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01argc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

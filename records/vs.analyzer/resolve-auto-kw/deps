@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 name
 nil?
 str
@@ -9,10 +7,6 @@ vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer/auto-kw?
 vs.analyzer/vs-compile-error!
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/keyword
 vs.reader/keyword-ns

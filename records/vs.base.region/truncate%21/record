@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.region/truncate!
 source src/vs/base/region.vs
 span sha256:ed855b3e582628b35877e589346508830b32050406ef551647770817f12c924e 367
-module fn fn.wasm sha256:5f3dc888dee05bd84236a9053a9fe68ead0b0892516851535d16db0163768c72 1173 kind=1 arity=66
+module fn fn.wasm sha256:64e0b8fadc2161539f159bd84c8ca6194d4bddfa34c22ce58d72dd6a4ec2f097 1073 kind=1 arity=66
 leaf fn 0 "\x02:path"
 leaf fn 1 "get"
 leaf fn 2 "vs.base.region/OP_TRUNC"
@@ -10,18 +10,22 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "\x02:addr"
 leaf fn 5 "vs.base.region/request!"
 leaf fn 6 "number?"
-leaf fn 7 "less-than"
+leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.mmap: "
 leaf fn 9 "cannot truncate "
 leaf fn 10 ": errno "
-leaf fn 11 "str"
-leaf fn 12 "\x02:errno"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "str"
+leaf fn 13 "\x02:errno"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :addr] t2] [:Get t0 [:key :path] :string]] [:fn [[t0 t1] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/truncate!" ["w" "size"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :any "dom get"] [4 :call "vs.base.region/request!" [5 :any "op var"] [6 :any "dom get"] [7 :const 0] [8 :var "size"] [9 :const 0] [10 :const nil]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/truncate!" ["w" "size"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :any "dom get"] [4 :call "vs.base.region/request!" [5 :const "#'vs.base.region/OP_TRUNC"] [6 :any "dom get"] [7 :const 0] [8 :var "size"] [9 :const 0] [10 :const nil]]]]
 cost none :any 3
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/truncate! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

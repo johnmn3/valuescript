@@ -3,7 +3,6 @@ name vs.meter.schedule/instructions
 source src/vs/meter/schedule.vs
 span sha256:7b8f17e906d4ac41526cedb504b8031148a1bd8aeff7f008a75449167980e7fb 850
 module value value.wasm sha256:3900a61405abfa3b9ac08b50ad2fecfbda218d916fdec8ecd411d7d3642c4def 2006 kind=2
-module meta meta.wasm sha256:d89d998f82389b1a80b6e2213ad734d228f12d3017ff161c4fc3416871dfd07b 725 kind=0
 leaf value 0 "vs.meter.schedule/control"
 leaf value 1 "lookup-value"
 leaf value 2 "vs.meter.schedule/parametric-variable-table"
@@ -22,19 +21,7 @@ leaf value 14 "conj"
 leaf value 15 "vs.core/rt-supersede"
 leaf value 16 "vs.core/num-mul"
 leaf value 17 "vs.core/num-add"
-leaf meta 0 "vs.meter.schedule/instructions"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01instructions"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "every operator \xcf\x83 v1 defines, [key mnemonic] (op-key; the text format's name, `select_t` the typed select)"
-leaf meta 10 "zipmap"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:vec [:any [:no-instance :Seqable "[:tuple t0 t1 t2 t3 t4]"]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

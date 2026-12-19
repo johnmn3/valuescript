@@ -3,7 +3,6 @@ name vs.core/prog-h-hof-spreadkind
 source src/vs/core.vs
 span sha256:6ebe9b73bac75bc562a1f70731fc782a32b67e6639408e1c193def4163268cda 569
 module fn fn.wasm sha256:b668d392ace101ff30a56db3d8b0c0fd510f1a33815c9728f298d34ccc8eeab1 2791 kind=1
-module meta meta.wasm sha256:b1997e6813e7b792e45a9bc346019855584fc17f013d4c346e5e2eaa0e81f647 672 kind=0
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-str?"
@@ -27,22 +26,9 @@ leaf fn 19 "=="
 leaf fn 20 "not="
 leaf fn 21 "vs.core/num-not-equals"
 leaf fn 22 "vs.core/prog-h-hof-spreadkind2"
-leaf meta 0 "vs.core/prog-h-hof-spreadkind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-spreadkind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-numcmp?
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

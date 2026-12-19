@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-note-def!
 source src/vs/analyzer.vs
 span sha256:803c32424afff2c5efea571408b956b89c29bfa805c6ac27c268fce17cd8a6fb 313
-module fn fn.wasm sha256:cd847e684355fed5bfe4b1328695109f36b82a289cfa01cbc6de14702d8775c1 5911 kind=1
+module fn fn.wasm sha256:e6fcdc8d990107fdab2963a7b7c0633a3b59597ea07359844b87684276fc24ca 6223 kind=1
 module meta meta.wasm sha256:f6114f44d27d035661ad3b9881d628d76cca0722ba3d54841a3fe4e6bb610370 714 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
@@ -45,6 +45,8 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-add-fresh!
 inline vs.analyzer/lu-fresh-name?
-type 1 [:all [t0] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :nil]]]
+type 1 [:all [t0 t1] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:b5a3276af035baf7b7f83536c60402378aa8ff00a400d54e35b9021fe8a6f531 455
 module fn fn.wasm sha256:ecb14a589a4f8a34f48cc38decfcb782f786b4d67cf59cfa2db6ad5c231f6800 1539 kind=1
 module clo-7cd0002bffcf147e clo-7cd0002bffcf147e.wasm sha256:911a1eadc8830c23df0f1df74d45713692abbef7039a95dc5a1264cb8066788e 349 kind=1 cid=clo-7cd0002bffcf147e capc=1 argc=0
-module meta meta.wasm sha256:96136b0d47bd7ab80c9d005a24f161bf5f6e5fb3eadb3cea7ad962cd78331582 649 kind=0
 leaf fn 0 "vs.core/frame-create"
 leaf fn 1 "vs.core/rt-u1-lazy-off"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,20 +13,8 @@ leaf fn 5 "vs.core/rt-atom-new"
 leaf fn 6 "identity"
 leaf fn 7 "clo-7cd0002bffcf147e"
 leaf clo-7cd0002bffcf147e 0 "vs.core/lazy-force"
-leaf meta 0 "vs.core/lazy-seq*"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lazy-seq*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01thunk"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

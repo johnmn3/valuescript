@@ -3,7 +3,6 @@ name vs.wasm.backend/packed-body
 source src/vs/wasm/backend.vs
 span sha256:38d5f0d45d478b30875860af7591aa71ae02fa3683e517e323190d7093b56802 1758
 module fn fn.wasm sha256:4e0c942bb905e78b0c0be54c64edd6eb8e194122f397555d7c13ee941a87d98f 3023 kind=1
-module meta meta.wasm sha256:0381ba2d701142deef9392e9daed7ecf86223e4737e74d8988fa35c348f3faaf 1405 kind=0
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "l"
@@ -27,28 +26,12 @@ leaf fn 19 "vs.compiler-utils/dsl-list4"
 leaf fn 20 "vs.core/num-lt"
 leaf fn 21 "vs.core/num-sub"
 leaf fn 22 "vs.core/num-double"
-leaf meta 0 "vs.wasm.backend/packed-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01packed-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "invoke.d1's body for a fn of four to eight params (vs.wasm.encode/invoke-packed-body! writes these bytes, and says who\x0a   calls it): the CLO block b's capture count (+16) arity - 1 \xe2\x80\x94 THE SESSION'S CLOSURE called with one argument\x0a   (EVE-IN-LANDING-PLAN D6) \xe2\x80\x94 calls $entry with its captures (+24 + 4i), then a0; else a0 a pack of exactly arity args\x0a   (model-migration D0-32: program-runtime $calln's 'pak ' block, typekey @+0, count @+16, applied through clo-invoke1 \xe2\x80\x94\x0a   boot.vs $lk_rowfill's packed entry, register #59) calls $entry with them; anything else is an arity the fn has not\x0a   (`unreachable`, as the other entries)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arity"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/packed-arg
-type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

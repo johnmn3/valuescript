@@ -3,29 +3,13 @@ name vs.wasm.encode/conj-all
 source src/vs/wasm/encode.vs
 span sha256:30da90998fcbb7287d7bdcbaffe0d515824f9da202391ea0a7a55159bc9b5fb4 97
 module fn fn.wasm sha256:5bd144205ace319bc023de4325ce816bbcbe42f09f243fff0b9d1ae8de64606d 1042 kind=1
-module meta meta.wasm sha256:89e419a90eafb250bb9ec6ea47164f3098ea819b584036f0adf7a1eaf101380d 731 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
 leaf fn 4 "conj"
-leaf meta 0 "vs.wasm.encode/conj-all"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01conj-all"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01w"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t2 t3 t4] [:Counted t1] [:Join t0 t4 t2] [:Seqable t1 t3]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

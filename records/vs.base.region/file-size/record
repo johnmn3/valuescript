@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.region/file-size
 source src/vs/base/region.vs
 span sha256:d5d45af6308e82bbf568f6aa389cf243442fda71b113920e970bf6bbf042ebd2 93
-module fn fn.wasm sha256:fd4b86ebef01248446c98f8f7d80aea9d707c8d01cd8ad59c57a09a6044b7daa 1143 kind=1 arity=65
+module fn fn.wasm sha256:a8160e4bf56ba3203157409b47c42ccee2c24350a521b36cd7c7ecb0647226ef 1043 kind=1 arity=65
 leaf fn 0 "\x02:path"
 leaf fn 1 "get"
 leaf fn 2 "vs.base.region/OP_SIZE"
@@ -10,18 +10,22 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "\x02:addr"
 leaf fn 5 "vs.base.region/request!"
 leaf fn 6 "number?"
-leaf fn 7 "less-than"
+leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.mmap: "
 leaf fn 9 "cannot stat "
 leaf fn 10 ": errno "
-leaf fn 11 "str"
-leaf fn 12 "\x02:errno"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "str"
+leaf fn 13 "\x02:errno"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
 type 1 [:all [t0 t1] [[:Get t0 [:key :addr] t1] [:Get t0 [:key :path] :string]] [:fn [[t0] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/file-size" ["w"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :any "dom get"] [4 :call "vs.base.region/request!" [5 :any "op var"] [6 :any "dom get"] [7 :const 0] [8 :const 0] [9 :const 0] [10 :const nil]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/file-size" ["w"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :any "dom get"] [4 :call "vs.base.region/request!" [5 :const "#'vs.base.region/OP_SIZE"] [6 :any "dom get"] [7 :const 0] [8 :const 0] [9 :const 0] [10 :const nil]]]]
 cost none :any 3
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/file-size vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

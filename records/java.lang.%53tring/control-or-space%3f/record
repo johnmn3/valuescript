@@ -2,12 +2,13 @@ vs-record 1
 name java.lang.String/control-or-space?
 source src/java/lang/String.vs
 span sha256:2240f4a6c0dc8468490f71022159d42827c605c2e1a4772fd4a416268467f0b2 38
-module fn fn.wasm sha256:10196af3b43387c5e97c5f16c0840956215ea9140ceaa7f11179fcb96b302852 446 kind=1 arity=65
-leaf fn 0 "less-or-equal"
+module fn fn.wasm sha256:f69489f510a6b8202bbe92c69c8b211c55fe786ef5208ca16ee1a3d077e5c5a7 477 kind=1 arity=65
+leaf fn 0 "vs.core/num-le"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 137 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/control-or-space?" ["u"] [1 :any "no-axiom <="]]
+pipeline abi modules 133 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/control-or-space?" ["u"] [1 :any "no-axiom vs.core/num-le"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

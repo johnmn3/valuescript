@@ -2,28 +2,7 @@ vs-record 1
 name eve.list/list-seq
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
-module meta meta.wasm sha256:ba140da6267992b1fe57b2a8dd8e26f14d210fa525fd45de03a356656cd6549d 1348 kind=0
 module fn fn.wasm sha256:78bdd1c3003e8999c866563b16ec750c8e7d63700c156ba7b91ab30e42ff8153 930 kind=1 arity=67
-leaf meta 0 "eve.list/list-seq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.list"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01list-seq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A lazy host seq over the chain at off: one node read per step, and no\x0a   allocation in the list's domain. (EveVector's seq walks by index the\x0a   same way; a list walks by node offset.) An EveList is not its own seq:\x0a   the tail views next/more used to hand out each carried a fresh slab\x0a   header block, so every walk of an N-element list allocated N blocks\x0a   in its domain \xe2\x80\x94 a plain deref of a 50-element list took 50 blocks,\x0a   and a walk over a frozen view threw on the first step."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01remaining"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-pos?"
 leaf fn 1 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 2 "lookup-value"
@@ -31,8 +10,10 @@ leaf fn 3 "vs.core/num-not-equals"
 leaf fn 4 "clo-c363b26e44f4412e"
 leaf fn 5 "lazy-seq*"
 type 1 [:all [t0] [[:Num t0]] [:fn [[:nil :long t0] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.list/list-seq" ["sio" "off" "remaining"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-pos?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :any "no-axiom lazy-seq*"] [9 :const nil]]]
 cost none :any 3
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,4 @@
-clojure.core/merge
 js-string?
-list
 not
 vs.core/byte-count
 vs.core/byte-subs
@@ -8,12 +6,8 @@ vs.core/num-equals
 vs.core/num-gt
 vs.core/num-mul
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-dbl-bits
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-str-byte-at
-vs.core/rt-var-of-fn
 vs.jit.wasm-builder/wasm-buffer-pow2
 vs.macros/and-core
 vs.macros/cond-core

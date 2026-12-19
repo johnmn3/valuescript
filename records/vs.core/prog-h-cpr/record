@@ -49,5 +49,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cpr-leaf
 inline vs.core/prog-h-cpr-meta
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean] :long] [:any [:no-summary "vs.core/rt-scat"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

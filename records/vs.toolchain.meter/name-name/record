@@ -3,20 +3,8 @@ name vs.toolchain.meter/name-name
 source src/vs/toolchain/meter.vs
 span sha256:02ee5f270f9e47e81f1bd485079c8c841d457df824f0e309f35e11722e0b6896 42
 module value value.wasm sha256:ad0742e90f063cb287db0291122d126a95228bbb6282f72302c9a64ece077e97 367 kind=2
-module meta meta.wasm sha256:c1f57a34146e16cc05539275c53aebb9fe2e8607c4b8fd89c23d90fec3a23677 629 kind=0
 leaf value 0 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.toolchain.meter/name-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01name-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple :long :long :long :long]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

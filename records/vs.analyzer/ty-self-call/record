@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-self-call
 source src/vs/analyzer.vs
 span sha256:2ea2580cbc50151cbed4323f7e3ec928536dedd9348dbad2f81926df059f888d 666
-module fn fn.wasm sha256:bac04de86a83e40dcad5508ecf562e152ae305650a1e1c094a94831ff57dba7b 1516 kind=1
+module fn fn.wasm sha256:d971e3a20a9637dc0ce785436a9a059e98543377256eeab9aac94643b6165ef7 1672 kind=1
 module meta meta.wasm sha256:f1b6c58d14d0a19040cc2d097122abf0ca0d681d873c574e818fe16a2b76ca1d 677 kind=0
 leaf fn 0 "\x02:arities"
 leaf fn 1 "get"
@@ -47,5 +47,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Counted t2] [:Get t0 [:key :arities] [:or :nil t7]] [:Get t0 [:key :arity-shapes] t1] [:Get t0 [:key :monos] [:atom t3]] [:Get t0 [:key :schemes] [:atom t5]] [:Get t0 [:key :self-name] t8] [:Get t0 [:key :self-ty] :none] [:Get t3 :long t4] [:Get t5 :long [:or :nil t6]] [:Join [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]] [:tuple t6 [:tuple] [:tuple]] t9] [:Seqable t1 t10] [:Seqable t10 t2] [:Seqable t6 :none] [:Seqable t9 :none]] [:fn [[t0 :none] [:or :string [:tuple :string [:or :string [:tuple :string :string :long]]] [:tuple :string [:tuple :string :string :long]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

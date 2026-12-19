@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Long/valueOf
 source src/java/lang/Long.vs
 span sha256:adb53e01e211af44614d362da0dbc7f792538fae4ccf2356a6f803f84a828960 141
-module fn fn.wasm sha256:8a78ef14c0d4a0828e783102e8e670a913a333d497ddff8c96de900a6a1bf61b 1896 kind=1 arity=65
+module fn fn.wasm sha256:862e88a76244507257b5eb611a225fac3cc10c7bd94c095e26f52fa06aef31e7 2204 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:7dbf41280d9c8d5b1335b640f399f944235e746449a436f180a9a7b299797035 482 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "java.lang.Long/pos-hi"
@@ -28,15 +28,18 @@ leaf fn 20 "radix "
 leaf fn 21 " less than Character.MIN_RADIX"
 leaf fn 22 " greater than Character.MAX_RADIX"
 leaf fn 23 "java.lang.Number/parse-integral"
-leaf fn 24 "values-equal"
-leaf fn 25 "For input string: \""
-leaf fn 26 "\""
-leaf fn 27 "\" under radix "
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-equals"
+leaf fn 26 "For input string: \""
+leaf fn 27 "\""
+leaf fn 28 "\" under radix "
 leaf fn.1 0 "java.lang.Long/parseLong"
-type 1 [:fn [[[:or :nil :string]] [:or :nil :string]] [[[:or :nil :string] :string] :none]]
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:fn [[[:or :nil :string]] [:or :long :nil :string]] [[[:or :nil :string] :string] :long]]
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Long/valueOf" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

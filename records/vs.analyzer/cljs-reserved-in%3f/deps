@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 nil?
 not
 string-starts-with?
 vs.analyzer/reserved-name-message
 vs.analyzer/special-form-name?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

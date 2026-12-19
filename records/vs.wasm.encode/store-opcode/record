@@ -3,7 +3,6 @@ name vs.wasm.encode/store-opcode
 source src/vs/wasm/encode.vs
 span sha256:900b4d90c836e3a12509e2de3ded6f7e4a3e1d6baac4a05baa360b090193c134 483
 module fn fn.wasm sha256:7fa479acca11fc4259cb9f693f41f85a3ef4010dcda770a08d56112f9b598ba3 4729 kind=1
-module meta meta.wasm sha256:3efe669e7e47362fc3454d3e78a2089c9d58cdbcf8464b87167df9aec91e78d2 727 kind=0
 leaf fn 0 "\x01wasm\x00i32-store"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -15,23 +14,8 @@ leaf fn 7 "\x01wasm\x00i64-store32"
 leaf fn 8 "\x01wasm\x00f32-store"
 leaf fn 9 "\x01wasm\x00i64-store8"
 leaf fn 10 "\x01wasm\x00i64-store16"
-leaf meta 0 "vs.wasm.encode/store-opcode"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01store-opcode"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

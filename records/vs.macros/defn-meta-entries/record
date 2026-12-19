@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/defn-meta-entries
 source src/vs/macros.vs
 span sha256:45ed4162d28582b6806b348bd1d5212349d1e2f433f2f04293b878033015ac0b 1186
-module fn fn.wasm sha256:fdfc2ce5a9d9c3ccf6e398dfec412d6d81067560c495dcc36a7eb7307db96a0b 5986 kind=1
-module meta meta.wasm sha256:cef30dffae7366ae709daeb1562875262bcf69d6178a0e81881443b4d25be9a1 673 kind=0
+module fn fn.wasm sha256:4cd5286c39501bc413523bc8c7c2e618b95cedcbf00eb6c2966c31e71dc8e734 5702 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -17,26 +16,12 @@ leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/rt-scope-open-mark"
 leaf fn 11 "name"
 leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.core/rt-kw-text"
-leaf fn 14 "vs.core/prog--namespace--1"
-leaf fn 15 "vs.macros/-form-into"
-leaf meta 0 "vs.macros/defn-meta-entries"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01defn-meta-entries"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pieces"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 13 "vs.reader/keyword-ns"
+leaf fn 14 "vs.macros/-form-into"
 inline vs.macros/-vec0
 inline vs.macros/-vec2
-inline vs.reader/keyword-ns
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

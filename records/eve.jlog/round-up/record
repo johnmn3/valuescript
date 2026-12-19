@@ -2,31 +2,13 @@ vs-record 1
 name eve.jlog/round-up
 source vendor/eve/src/eve/jlog.cljc
 span sha256:58851b244ef142ccfc40e0ed1fe5e9fe478a5971060fb7d548618401791d6a11 51
-module meta meta.wasm sha256:0041d0528317036081f78e5183c162239e2592dae7a9b2b26e352b1283b0884a 798 kind=0
 module fn fn.wasm sha256:5f4af7c610c46e77bca7232004f8d33312b68eafc1b3b768fd327891d198a985 570 kind=1 arity=66
-leaf meta 0 "eve.jlog/round-up"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01round-up"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01m"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-dec"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-mul"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 t1 t3] [:Arith :mul t1 t4 t2] [:Arith :quot t3 t1 t4] [:Num t1]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/round-up" ["n" "m"] [1 :op "*" ["raw" "raw"] [2 :var "m"] [3 :op "quot" ["raw" "raw"] [4 :op "+" ["raw" "raw"] [5 :var "n"] [6 :op "dec" ["raw"] [7 :var "m"]]] [8 :var "m"]]]]
 cost lp c.1 0
 cost lp c.2 0
@@ -56,5 +38,6 @@ cost bound blocks 0
 cost bound c15 0
 cost bound sigma 192
 cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

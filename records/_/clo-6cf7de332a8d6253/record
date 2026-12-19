@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6cf7de332a8d6253
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:276d9631413d590d9a9bb0a8856053b24378af1da0749c47bdaff5288463b48e 581
+module clo-6cf7de332a8d6253 clo-6cf7de332a8d6253.wasm sha256:f39d4ade430a66bad235f48cd56f81f4dfe61ce4fa4a318aa7e21f10f8393d29 787 kind=1 cid=clo-6cf7de332a8d6253 capc=0 argc=2 arity=66
+leaf clo-6cf7de332a8d6253 0 "vs.core/num-int?"
+leaf clo-6cf7de332a8d6253 1 "vs.core/num-max"
+leaf clo-6cf7de332a8d6253 2 "vs.core/prog-h-fold-deopt!"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

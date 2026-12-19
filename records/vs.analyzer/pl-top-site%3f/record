@@ -3,29 +3,15 @@ name vs.analyzer/pl-top-site?
 source src/vs/analyzer.vs
 span sha256:47a1db6b32ddb78092ec53ac0b9ea9c059dcadc5d77f9d46aaba41d8ea916283 386
 module fn fn.wasm sha256:8d78d8f5484dfea72c8f6005542013a86149ca2e7c7ee2482471f4b01db0cdda 1532 kind=1
-module meta meta.wasm sha256:5be27d88ac0f6bbff22e030fec8ddec4973d89c15899155d4f5e7dd6f445b8af 692 kind=0
 leaf fn 0 "vs.analyzer/f1-site"
 leaf fn 1 "vs.analyzer/f1-reduce2"
 leaf fn 2 "vs.analyzer/f1-transduce3"
 leaf fn 3 "vs.analyzer/f1-into2"
 leaf fn 4 "vs.analyzer/f1-sink"
 leaf fn 5 "vs.analyzer/f1-into-form"
-leaf meta 0 "vs.analyzer/pl-top-site?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-top-site?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-top-site? vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

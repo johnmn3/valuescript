@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog-h-pmap-eager
 source src/vs/core.vs
 span sha256:75f591549637e0ddea707bb2f9623c3e1e00cbc490b1bbe3fc0f88866ef38d06 461
-module fn fn.wasm sha256:10c1409a1dd1307df473f040ef7023a26acd0d2e327f3422cfa28d14f6eea9fc 3268 kind=1
+module fn fn.wasm sha256:035ae51d0ee8f433d3e28f6cbb92375a7a8150bbef3610ccea116bbd3319075e 3424 kind=1
 module clo-3460088ab712e5c8 clo-3460088ab712e5c8.wasm sha256:7ae68fcaa1caba9e2a9ed30163d0d7c46ea7569c9ce83d2ef88a2f5ac11fcbc3 417 kind=1 cid=clo-3460088ab712e5c8 capc=1 argc=1
-module meta meta.wasm sha256:b442ae2482c608d7a3b4e197661b561eab5a128b5eb7179cb0fe6cea682dd24e 676 kind=0
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "clo-3460088ab712e5c8"
@@ -27,23 +26,10 @@ leaf fn 18 "vs.core/rt-accvec"
 leaf clo-3460088ab712e5c8 0 "vs.core/prog-h-jview"
 leaf clo-3460088ab712e5c8 1 "vs.core/prog-h-hof-each"
 leaf clo-3460088ab712e5c8 2 "vs.core/rt-accvec"
-leaf meta 0 "vs.core/prog-h-pmap-eager"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pmap-eager"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--mapv
 inline vs.core/prog-h-hof-cat
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

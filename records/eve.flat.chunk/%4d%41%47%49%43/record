@@ -3,7 +3,6 @@ name eve.flat.chunk/MAGIC
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ea69c42d6a9ef76e5a7932b71680ae99f60154dc5db11e59a310a368bc0431f4 449
 module value value.wasm sha256:4ddb6b50d8a9d428b33696addc3e966be7b4894251ec22e285cd50643f990454 4647 kind=2
-module meta meta.wasm sha256:e46bac07eaf0413c88aec242b204d5b1ecd9de0ee32515e9a55855b95fb031da 979 kind=0
 leaf value 0 "eve.flat.chunk/MAGIC"
 leaf value 1 "\x02:b"
 leaf value 2 "byte-array"
@@ -32,27 +31,14 @@ leaf value 24 "vs.core/num-ubyte"
 leaf value 25 "binary"
 leaf value 26 "identity"
 leaf value 27 "vs.core/rt-def-set!"
-leaf meta 0 "eve.flat.chunk/MAGIC"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01MAGIC"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Eve's two magic bytes, EE DB, as a host byte array (made through the\x0a   writer, so no host spells them). clojerl compiles a def's value into its module as a literal, which a heap\x0a   array is not: there it is held as eve.host's const array of the same bytes."
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline eve.flat-io/buf
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-u8
 inline eve.flat-io/chunk-bytes
 type 1 [:any [:no-summary "binary"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/MAGIC" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

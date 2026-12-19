@@ -3,7 +3,6 @@ name vs.reader/vs-anon-fn-form?
 source src/vs/reader.vs
 span sha256:72ade356d009c5294b55f24fc1dc1460421cdce5112ca533f959d796f034e908 821
 module fn fn.wasm sha256:d9551c5ae3c95ab63a62a70430431a51c1eafc3d38a6cbfa0f5f44bf65f5b4f2 3328 kind=1
-module meta meta.wasm sha256:2fb330fcac8c4e2fad00d80aa03a92b254f590c06505ab1d12a0e63103c89fb6 669 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -16,20 +15,8 @@ leaf fn 8 "str"
 leaf fn 9 "&"
 leaf fn 10 "vs.core/num-sub"
 leaf fn 11 "%&"
-leaf meta 0 "vs.reader/vs-anon-fn-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-anon-fn-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

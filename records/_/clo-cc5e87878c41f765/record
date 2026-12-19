@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cc5e87878c41f765
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:1ba9a880e9685efcce5a2b2aec547a311f6d4b4bfdc72c5ca294839d6d28525f 127
+module clo-cc5e87878c41f765 clo-cc5e87878c41f765.wasm sha256:8ce5f1d63768ca075935b7b4b4a186801aaedcbd449378bcdd48f5ea92786978 541 kind=1 cid=clo-cc5e87878c41f765 capc=0 argc=1 arity=65
+leaf clo-cc5e87878c41f765 0 "clo-272b77ff67d7c4e8"
+leaf clo-cc5e87878c41f765 1 "lazy-seq*"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

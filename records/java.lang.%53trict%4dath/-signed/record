@@ -1,14 +1,15 @@
 vs-record 1
 name java.lang.StrictMath/-signed
 source src/java/lang/StrictMath.vs
-span sha256:dc01226c420ddc9167deeae06ebe39e5f78ac65ea40f780f6e881f0e3307073f 134
-module fn fn.wasm sha256:cf63bd7e9ef588b38e94d21a1dfedd5f04292e110f7b0cf46612b1949e246f8e 708 kind=1 arity=66
-leaf fn 0 "values-equal"
+span sha256:36284ed54debf6140df0df2e10f922b77c26c8aa216fe9a06cbdd2214e2d5f51 135
+module fn fn.wasm sha256:b861531dbb8190ec3aa229a59409333735521a7b6f3bc55c146fb8645ea0acce 712 kind=1 arity=66
+leaf fn 0 "=="
 leaf fn 1 "java.lang.StrictMath/-nz"
 leaf fn 2 "lookup-value"
 type 1 [:all [t0 t1 t2] [[:Join :double t0 t2]] [:fn [[t0 [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-signed" ["r" "neg"] [1 :if [2 :let "and__0" [3 :var "neg"] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :any "op var"] [9 :var "r"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-signed" ["r" "neg"] [1 :if [2 :let "and__0" [3 :var "neg"] [4 :if [5 :var "and__0"] [6 :any "no-axiom =="] [7 :var "and__0"]]] [8 :const "#'java.lang.StrictMath/-nz"] [9 :var "r"]]]
 cost none :any 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

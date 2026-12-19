@@ -2,24 +2,7 @@ vs-record 1
 name eve.thread.pool/next-member
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:488909216bdc2d4913ed227a93eef67c56087f5354ae87c8df40d51d8909efdd 275
-module meta meta.wasm sha256:68af868dca64a184a3a0e53d6adcbb99eba1b32ee67aa364386a67a9d0f758d8 806 kind=0
 module fn fn.wasm sha256:836b8ee78e9bdd0f0a96bb1e66d712be15e4085b625fa5b67accbbb7a2032819 1176 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/next-member"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01next-member"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -44,8 +27,9 @@ leaf fn 20 "vs.core/num-mod"
 leaf fn 21 "vs.core/rt-nth-door"
 leaf fn 22 "vs.core/prog--nth--2"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mod t1 :long t2] [:Counted t3] [:Get t0 [:key :name] :string] [:Get t0 [:key :state] [:atom t4]] [:Get t4 [:key :members] t3] [:Get t4 [:key :rr] t1]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/next-member" ["p"] [1 :let "s" [2 :any "no-axiom swap!"] [3 :let "ms" [4 :any "dom get"] [5 :let "_" [6 :if [7 :any "no-axiom empty?"] [8 :any "op throw"] [9 :const nil]] [10 :any "dom nth"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

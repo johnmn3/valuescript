@@ -42,5 +42,8 @@ inline vs.jit-wasm/w5-rung-env
 inline vs.jit-wasm/w5-uni-sentinel
 inline vs.jit-wasm/w6-mt-host
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/-wuni-param-env-build vs.jit-wasm/w5-rng-door-env vs.jit-wasm/w5-f3r? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

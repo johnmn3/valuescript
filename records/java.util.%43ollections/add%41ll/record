@@ -2,21 +2,22 @@ vs-record 1
 name java.util.Collections/addAll
 source src/java/util/Collections.vs
 span sha256:725e33e12dd48e1ba1f28f363350fa4e8f043b35af6d1e29b3847f36e423e948 452
-module fn fn.wasm sha256:2b028b178379f9e82a3f9493a12b9cf6b5f72483e8159483314d8f34ccd034cb 1285 kind=1 arity=66 rest=1
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
+module fn fn.wasm sha256:58576de3d2aaa30f1114f5410949cf68d646d1d7d8a2f1bb92564e5291fec5d3 1349 kind=1 arity=66 rest=1
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
 leaf fn 2 "first"
 leaf fn 3 "map?"
 leaf fn 4 "vector?"
 leaf fn 5 "seq?"
 leaf fn 6 "vs.core/rt-arr-kind"
-leaf fn 7 "less-than"
+leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "clo-aea1fb2ac40fe094"
 leaf fn 9 "reduce"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join [:or :nil t1] [:or :nil [:seq t1]] t3] [:Seqable t3 t4]] [:fn [[[:or :nil t0] & t1] :boolean]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/addAll" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

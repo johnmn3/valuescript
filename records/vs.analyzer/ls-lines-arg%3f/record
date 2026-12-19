@@ -3,7 +3,6 @@ name vs.analyzer/ls-lines-arg?
 source src/vs/analyzer.vs
 span sha256:4cae99693515251d88c59ee9a5ae528d37f38de6c402d000c2def895164654ec 286
 module fn fn.wasm sha256:555775c525e5a6ce9d6d418054910762c260ab83e5469d8eb69de4bde0cac093 1714 kind=1
-module meta meta.wasm sha256:270038cc9ed000de65f84b2e09c1ae4b0b0d744cdff240b21003c66cbda7d603 693 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -11,23 +10,9 @@ leaf fn 3 "line-seq"
 leaf fn 4 "vs.analyzer/scope-local"
 leaf fn 5 "vs.analyzer-scope/nsc-resolve"
 leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
-leaf meta 0 "vs.analyzer/ls-lines-arg?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ls-lines-arg?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ls-core-name?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

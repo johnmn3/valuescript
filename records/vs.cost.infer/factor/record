@@ -3,7 +3,6 @@ name vs.cost.infer/factor
 source src/vs/cost/infer.vs
 span sha256:04e873d2e9e12de5ab9201a87aedb3558623d31804edf8ac88c48088fa1dbbe0 444
 module fn fn.wasm sha256:7160c7c219c1b688c1d8ff201539197ace8e4babac45c3806feb48de4af21f87 1781 kind=1
-module meta meta.wasm sha256:7bfb6687237ea13be8de68b394fa927ca8739dfb3861ebbafa26bfefca142460 928 kind=0
 leaf fn 0 "vs.core/rt-text-subs2"
 leaf fn 1 "vs.cost.infer/s-long"
 leaf fn 2 "\x02:xs"
@@ -22,26 +21,9 @@ leaf fn 14 "@"
 leaf fn 15 "\x02:callees"
 leaf fn 16 "\x02:r"
 leaf fn 17 "vs.cost.infer/fn-arg"
-leaf meta 0 "vs.cost.infer/factor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01factor"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a callee bound's factor at a call (cx {:xs :sizes :callees :r}): $j the size of argument j, @j the cost of a call of\x0a   argument j (fn-arg); nil when it has none"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01nm"
-leaf meta 12 "\x01cx"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t0] [:Get t1 [:key :callees] t5] [:Get t1 [:key :r] t3] [:Get t1 [:key :sizes] t9] [:Get t1 [:key :xs] t10] [:Get t2 t3 t4] [:Get t5 [:any [:no-summary "vs.core/rt-text-subs2"]] t2] [:Get t6 [:key :coef] t7] [:Get t6 [:key :const] t8] [:Join t4 :nil t6] [:Seqable t10 t11] [:Seqable t13 t14] [:Seqable t7 t13] [:Seqable t9 t12]] [:fn [[t0 t1] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

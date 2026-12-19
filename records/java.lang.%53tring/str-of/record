@@ -2,20 +2,23 @@ vs-record 1
 name java.lang.String/str-of
 source src/java/lang/String.vs
 span sha256:ffa2880ca38082418cc01be9a4923a500cbb5e8830cd7be2ab71c6bc240c2b65 370
-module fn fn.wasm sha256:77c98acc448eb7327441e4bbf2b2a7f713b7f8c58bf7974d3369d3fab1324e53 1103 kind=1 arity=65
+module fn fn.wasm sha256:262755ed8f7923d3eb7412291deb47d48624ba4f8c15d8a3af4310c51cc3b37a 1170 kind=1 arity=65
 leaf fn 0 "null"
 leaf fn 1 "string?"
 leaf fn 2 "number?"
 leaf fn 3 "map?"
 leaf fn 4 "\x02:vs-type"
-leaf fn 5 "get"
-leaf fn 6 "some?"
-leaf fn 7 "toString"
-leaf fn 8 "vs.interop/invoke"
-leaf fn 9 "str"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "some?"
+leaf fn 8 "toString"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "str"
 type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join :string t3 t1] [:Join [:or :nil t0] :string t3]] [:fn [[[:or :nil t0]] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/str-of" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom string?"] [6 :var "x"] [7 :if [8 :let "or__0" [9 :any "no-axiom number?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "and__0" [14 :any "no-axiom map?"] [15 :if [16 :var "and__0"] [17 :any "no-axiom some?"] [18 :var "and__0"]]]]] [19 :any "no-axiom str"] [20 :any "no-axiom str"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

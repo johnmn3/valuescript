@@ -2,7 +2,6 @@ vs-record 1
 name eve.list/empty-list
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-order 1
 module fn fn.wasm sha256:7d663ca8d3731dfcc44a8cd637d81e995356191c01e4ed09c08688fd0047cd31 786 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:e0a406c4105c8ee4bcaf662981e144c058036dd1310fc7436586912b4d7c9127 704 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
@@ -22,8 +21,10 @@ leaf fn.1 4 "\x02:vs-lay-466857137"
 leaf fn.1 5 "vs.core/rt-struct-alloc-t"
 leaf fn.1 6 "vs.core/rt-struct-set-mut"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.list/empty-list" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

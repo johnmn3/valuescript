@@ -1,0 +1,16 @@
+vs-record 1
+name clo-53789f0bdd78b6d9
+source src/java/lang/Object.vs
+span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
+module clo-53789f0bdd78b6d9 clo-53789f0bdd78b6d9.wasm sha256:d3a71841757f10d860e8a2bb8542b4fd5358839e5204bd74d3bc41658d84dd59 603 kind=1 cid=clo-53789f0bdd78b6d9 capc=0 argc=0 arity=64
+leaf clo-53789f0bdd78b6d9 0 "\x02:id"
+leaf clo-53789f0bdd78b6d9 1 "java.lang.Object/counter"
+leaf clo-53789f0bdd78b6d9 2 "lookup-value"
+leaf clo-53789f0bdd78b6d9 3 "vs.core/num-inc"
+leaf clo-53789f0bdd78b6d9 4 "swap!"
+leaf clo-53789f0bdd78b6d9 5 "vs.core/rt-kvmap-own"
+leaf clo-53789f0bdd78b6d9 6 "\x02:vs-type"
+leaf clo-53789f0bdd78b6d9 7 "java.lang.Object"
+leaf clo-53789f0bdd78b6d9 8 "assoc"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

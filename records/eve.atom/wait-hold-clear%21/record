@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/wait-hold-clear!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c31cb95a7672bb0b99323f3585d0a88d0f716ccefc78038a1ffebbab6062f9da 481
-module meta meta.wasm sha256:fcaaa34ae5ad128c0ccee955fd7c051757ee69afd567b447d77c5af894ec9a02 917 kind=0
 module fn fn.wasm sha256:515ab44a41b05070603c7deb97f4d0b9683694e732d4f756c766b2dc569801d6 2094 kind=1 arity=65
-leaf meta 0 "eve.atom/wait-hold-clear!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wait-hold-clear!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Spin, then sleep, until ROOT_HOLD is 0; a dead holder's hold is cleared."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn 2 "lookup-value"
@@ -48,14 +29,10 @@ leaf fn 22 "vs.core/rt-ptc-fn"
 leaf fn 23 "vs.core/rt-vec-lit"
 leaf fn 24 "apply"
 leaf fn 25 "Thread/sleep"
-inline eve.atom/hold-holder-stale?
-inline eve.mem/-cas-i32!
-inline eve.mem/-load-i32
-inline eve.process/now-ms
-inline eve.process/sleep-ms!
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/wait-hold-clear!" ["root-r"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "hold" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom not"] [11 :if [12 :let "and__0" [13 :op ">" ["raw" "raw"] [14 :var "i"] [15 :const 1000]] [16 :if [17 :var "and__0"] [18 :call "eve.atom/hold-holder-stale?" [19 :var "root-r"] [20 :var "hold"] [21 :op "-" ["box" "box"] [22 :call "eve.process/now-ms"] [23 :var "t0"]]] [24 :var "and__0"]]] [25 :call "eve.mem/-cas-i32!" [26 :var "root-r"] [27 :any "op var"] [28 :var "hold"] [29 :const 0]] [30 :let "_" [31 :if [32 :op ">" ["raw" "raw"] [33 :var "i"] [34 :const 100]] [35 :call "eve.process/sleep-ms!" [36 :const 1]] [37 :const nil]] [38 :recur [39 :op "inc" ["raw"] [40 :var "i"]]]]] [41 :const nil]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/wait-hold-clear!" ["root-r"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "hold" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :const "#'eve.deftype-proto.data/ROOT_HOLD_OFFSET"]] [9 :if [10 :any "no-axiom not"] [11 :if [12 :let "and__0" [13 :op ">" ["raw" "raw"] [14 :var "i"] [15 :const 1000]] [16 :if [17 :var "and__0"] [18 :call "eve.atom/hold-holder-stale?" [19 :var "root-r"] [20 :var "hold"] [21 :op "-" ["box" "box"] [22 :call "eve.process/now-ms"] [23 :var "t0"]]] [24 :var "and__0"]]] [25 :call "eve.mem/-cas-i32!" [26 :var "root-r"] [27 :const "#'eve.deftype-proto.data/ROOT_HOLD_OFFSET"] [28 :var "hold"] [29 :const 0]] [30 :let "_" [31 :if [32 :op ">" ["raw" "raw"] [33 :var "i"] [34 :const 100]] [35 :call "eve.process/sleep-ms!" [36 :const 1]] [37 :const nil]] [38 :recur [39 :op "inc" ["raw"] [40 :var "i"]]]]] [41 :const nil]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/vs-body
 source src/vs/analyzer.vs
 span sha256:98dede13fa538192d715f4029270912df9bef38e2c5aef0e67e1179a0e0abbad 515
-module fn fn.wasm sha256:b84d6c0a29cf7104fcf6c9a170bba9a95e597323584f38bc04e80766f0a97180 2469 kind=1
-module meta meta.wasm sha256:d6ff4db7feaad7736d1ea018a9aa1e89b1b1a48ab53c0ff315e5c4a28a4196d9 742 kind=0
+module fn fn.wasm sha256:67d3ca855e4a7f59d61e5dd5fa80e8a57e9c67ba5bf450dc9095441fa1e5a734 2781 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,27 +13,10 @@ leaf fn 6 "vs.analyzer/vs-analyze"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.analyzer/vs-analyze-stmts"
 leaf fn 9 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/vs-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nsc"
-leaf meta 12 "\x01opts"
-leaf meta 13 "\x01startidx"
-leaf meta 14 "\x01usechildopts"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
 typed 0 any,any,any,any,long,any>any fn$t0
 typed 1 any,any,any,any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

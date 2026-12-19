@@ -2,28 +2,7 @@ vs-record 1
 name eve.obj/assoc-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:dcbbddd614799ecca01c6689791c8e966db3c997b68f57679ad2aae72530e014 130
-module meta meta.wasm sha256:df35d5a633240f03584b4ead9265ae9de163a39f60ecf47a2625775ba70a8b86 876 kind=0
 module fn fn.wasm sha256:5d3b205ecaa1a0b906707e0e2f9d355179f74b03e75086a7c876c31f6602a643 1737 kind=1 arity=67
-leaf meta 0 "eve.obj/assoc-in!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01assoc-in!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Set field value at [idx field-key] in object array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01idx"
-leaf meta 13 "\x01k"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x01v"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -49,11 +28,11 @@ leaf fn 21 "vs.interop/java-str"
 leaf fn 22 "\x02:eve/index-out-of-bounds"
 leaf fn 23 "eve.array/IEveArray--vs-t--aset!"
 leaf fn 24 "vs.core/rt-ptc-call3"
-inline eve.array/aset!
-inline eve.obj/column!
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 t3]] [:fn [[t0 t1 t2] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj/assoc-in!" ["arr" "p__1" "v"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "idx" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "_" [8 :call "eve.array/aset!" [9 :call "eve.obj/column!" [10 :var "arr"] [11 :var "k"]] [12 :var "idx"] [13 :var "v"]] [14 :var "v"]]]]]]
 cost none :any 4
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

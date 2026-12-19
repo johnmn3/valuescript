@@ -1,7 +1,7 @@
 (ns java.util.Random
   "java.util.Random — the JDK's seeded generator, bit for bit (UP1 A6c; A6-CONTRACT.md §4). The 48-bit linear
    congruential state (seed * 0x5DEECE66D + 0xB mod 2^48, the seed scrambled by ^ 0x5DEECE66D) is computed EXACTLY
-   in ValueScript's doubles by splitting every operand into 24-bit halves (each partial product stays below 2^53);
+   over longs, every operand split into 24-bit halves (each partial product stays below 2^50, so no step wraps);
    next(bits) (-next!), nextInt, nextInt(bound) with its rejection loop, nextInt(origin, bound), nextLong, nextDouble,
    nextFloat, nextBoolean and nextGaussian (the polar method over StrictMath sqrt / log — this file's -sqrt is IEEE
    correctly rounded, its -log a port of fdlibm's e_log.c, the algorithm StrictMath names) follow the JDK's code.
@@ -11,11 +11,11 @@
    The instance is mutable: {:vs-type \"java.util.Random\" :state <atom {:seed :gauss}>}. Random() seeds from the
    nanoTime program-runtime arm mixed with a per-program uniquifier, as the JDK does.
 
-   nextLong is the JDK's long exactly, (next(32) << 32) + next(32) over the numeric tower's longs (UP1 A2 slice 6:
-   vs.core/num-mul · num-add; MEASURED on chain s6: (.nextLong (Random. 42)) answered -5025562857975150000, the
-   nearest double). Named limits: nextLong(bound) / nextLong(origin, bound) are refused; nextBytes and the streams
-   (ints, longs, doubles) are not carried. Once A6a's
-   java.lang.StrictMath lands, -sqrt / -log belong there (one implementation)." {:vs/lang true}
+   nextLong is the JDK's long exactly, (next(32) << 32) + next(32), wrapping as the JDK's add does (unit N: it was
+   the numeric tower's vs.core/num-mul · num-add, and (.nextLong (Random. 42)) answered -5025562857975150000, the
+   nearest double). nextDouble and nextFloat are doubles, never ratios. Named limits: nextLong(bound) /
+   nextLong(origin, bound) are refused; nextBytes and the streams (ints, longs, doubles) are not carried. Once A6a's
+   java.lang.StrictMath lands, -sqrt / -log belong there (one implementation)."
   (:require [vs.interop :as i]
             [System :as arm]))
 
@@ -84,19 +84,19 @@
 
 (defn -next-double! [this]
   (let [a (-next! this 26) b (-next! this 27)]
-    (/ (+ (* a 134217728) b) 9007199254740992)))
+    (/ (double (+ (* a 134217728) b)) 9007199254740992.0)))
 
 (defn -next-long! [this]
   (let [hi (-next! this 32) lo (-next! this 32)]
-    (vs.core/num-add (vs.core/num-mul hi 4294967296) lo)))
+    (unchecked-add (bit-shift-left hi 32) lo)))
 
 ;; ── StrictMath's sqrt and log, for nextGaussian ───────────────────────────────────────────────────────────────
 (defn -pow2
-  "2^n exactly"
+  "2^n exactly, as a double"
   [n]
   (if (>= n 0)
-    (loop [r 1 k n] (if (= k 0) r (recur (* r 2) (- k 1))))
-    (loop [r 1 k n] (if (= k 0) r (recur (/ r 2) (+ k 1))))))
+    (loop [r 1.0 k n] (if (= k 0) r (recur (* r 2.0) (- k 1))))
+    (loop [r 1.0 k n] (if (= k 0) r (recur (/ r 2.0) (+ k 1))))))
 
 (defn -bits->double
   "the double whose IEEE-754 bit pattern is hi:lo (two 32-bit words; a positive normal number)"
@@ -137,8 +137,8 @@
         f   (- (if big (/ m 2) m) 1)
         dk  k]
     (if (< (bit-and 0xfffff (+ 2 hx)) 3)
-      (if (= f 0)
-        (if (= k 0) 0 (+ (* dk -ln2-hi) (* dk -ln2-lo)))
+      (if (zero? f)
+        (if (= k 0) 0.0 (+ (* dk -ln2-hi) (* dk -ln2-lo)))
         (let [r (* f f (- 0.5 (* 0.33333333333333333 f)))]
           (if (= k 0) (- f r) (- (* dk -ln2-hi) (- (- r (* dk -ln2-lo)) f)))))
       (let [s  (/ f (+ 2 f))
@@ -193,7 +193,7 @@
         (let [v1 (- (* 2 (-next-double! this)) 1)
               v2 (- (* 2 (-next-double! this)) 1)
               s  (+ (* v1 v1) (* v2 v2))]
-          (if (or (>= s 1) (= s 0))
+          (if (or (>= s 1) (zero? s))
             (recur)
             (let [mul (-sqrt (/ (* -2 (-log s)) s))]
               (swap! a (fn [st] (assoc st :gauss (* v2 mul))))
@@ -209,7 +209,7 @@
   {:super "java.lang.Object"
    :interfaces ["java.util.random.RandomGenerator" "java.io.Serializable"]
    :ctor (fn
-           ([] (let [u (swap! -uniquifier (fn [x] (mod (* x 1181783497) -p48)))]
+           ([] (let [u (swap! -uniquifier (fn [x] (mod (unchecked-multiply x 1181783497) -p48)))]
                  (-new (+ (mod u -p32) (mod (arm/nanoTime) -p32)))))
            ([seed] (-new seed)))
    :methods
@@ -228,6 +228,6 @@
                     ([this] (-next-double! this))
                     ([this bound] (* (-next-double! this) bound))
                     ([this origin bound] (+ origin (* (-next-double! this) (- bound origin)))))
-    "nextFloat"   (fn [this] (/ (-next! this 24) 16777216))
+    "nextFloat"   (fn [this] (/ (double (-next! this 24)) 16777216.0))
     "nextBoolean" (fn [this] (not (= 0 (-next! this 1))))
     "nextGaussian" (fn [this] (-next-gaussian! this))}})

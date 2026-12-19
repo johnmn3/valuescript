@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-rng-mul
 source src/vs/jit_wasm.vs
 span sha256:9a6d3738d009d6666e4ab08f4b071916f01dbbff605c3d12eb11b14a6b373aac 344
 module fn fn.wasm sha256:3a6bd08908eef98727262f4d43e680e52c7a5bc654211b4c61d1729a071251b2 2467 kind=1
-module meta meta.wasm sha256:48ce7bc4164e293aabe9680db0ac1f4fecf0317fd1664d5163a181315061a296 670 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-ge"
@@ -12,25 +11,12 @@ leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.jit-wasm/w5-rng-mul"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-mul"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rng-max
 inline vs.jit-wasm/w5-rng-min
 inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-within?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :mul t3 t4 t5] [:Join [:tuple t5 t5] :nil t6] [:Join t6 :nil t2] [:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4] [:Seqable t0 t7] [:Seqable t1 t8]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

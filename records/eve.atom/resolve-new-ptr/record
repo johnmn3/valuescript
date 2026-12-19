@@ -2,29 +2,8 @@ vs-record 1
 name eve.atom/resolve-new-ptr
 source vendor/eve/src/eve/atom.cljc
 span sha256:60ec74c439f75463ed00ff1626317a3d2c53769a9b8e37e6139976d84b48cfd4 1775
-module meta meta.wasm sha256:69547c6ea2c82e114c24487cdc22d8e4f5412c4963bd37260dc7e826d3bffb59 1577 kind=0
 module fn fn.wasm sha256:225de4d89e74044643313b3bacaffbd4081934a45d41779c00a3db3615d94753 497 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:aa4a199f0d4077022d52ff812a3090c14f5278a6c1b1a566999dba31c459cd86 19527 kind=1 arity=67
-leaf meta 0 "eve.atom/resolve-new-ptr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01resolve-new-ptr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The slab offset a new root value lives at in sio: NIL for nil, the header\x0a   of a slab-backed value of this domain (its own pointer: shared, not copied), the result of\x0a   writing a plain collection, or a fresh scalar block. A slab-backed value of another domain\x0a   follows the receiving domain's foreign policy: :throw (the default, today's\x0a   error), :copy (materialized under the reader's pin, then written here) or\x0a   :zip (lane T1: detached and placed block for block by eve.flat.transfer,\x0a   no host collection built; under :zip a plain value holding foreign slab\x0a   values nested inside it has each one placed first, so the plain writers\x0a   never meet a foreign pointer)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01new-val"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01foreign-policy"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:throw"
 leaf fn 1 "eve.atom/resolve-new-ptr"
 leaf fn.1 0 "eve.deftype-proto.alloc/NIL_OFFSET"
@@ -93,13 +72,10 @@ leaf fn.1 62 "eve.deftype-proto.alloc/-sio-write-bytes!"
 leaf fn.1 63 "vs.core/num-add"
 leaf fn.1 64 "mmap/i32"
 leaf fn.1 65 "mmap/u8!"
-inline eve.atom/write-plain-collection!
-inline eve.deftype-proto.alloc/value->scalar-block!
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:or :nil t0] :long t2] [:Arith :add [:or :nil t1] :long t4] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5]] [:fn [[[:or :nil t0] [:or :nil :ratio]] [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]] [[[:or :nil t1] [:or :nil :ratio] :keyword] [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/resolve-new-ptr" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:fc2a44559e9e75fdf61511d11136cba0db8a3a39037342621da141e9ee516af9 380
 module fn fn.wasm sha256:995ee035797b84a58543b25af34348497007b4971c8c5b0149a538f0c13d376c 905 kind=1
 module clo-9d520c6f881a5165 clo-9d520c6f881a5165.wasm sha256:9b28ba74765fd2d7a6f256af015447829d2fef74cedd37e14a51e5d6e8d84c83 801 kind=1 cid=clo-9d520c6f881a5165 capc=1 argc=1
-module meta meta.wasm sha256:ff82d022792525329e3cb5b9411c17a8564f9c4890cf2eee663b93fe81a43ed0 706 kind=0
 leaf fn 0 "vs.analyzer/single-arity-shape"
 leaf fn 1 "identity"
 leaf fn 2 "fixed"
@@ -23,22 +22,9 @@ leaf clo-9d520c6f881a5165 4 "nth"
 leaf clo-9d520c6f881a5165 5 "vs.analyzer/accumulator-push"
 leaf clo-9d520c6f881a5165 6 "vs.analyzer/form-slice"
 leaf clo-9d520c6f881a5165 7 "vs.analyzer/expand-with-shape"
-leaf meta 0 "vs.analyzer/vs-build-single-arity"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-build-single-arity"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01params"
-leaf meta 10 "\x01body-forms"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-from-args
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/host-js-obj"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

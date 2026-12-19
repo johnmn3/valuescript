@@ -2,32 +2,21 @@ vs-record 1
 name eve.deftype-proto.serialize/ref-table
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:6cbc2ede875609de9673ed8f520b4be99b7ec7fc8ba9744b443613968680f4ac 70
-module meta meta.wasm sha256:bb1853a3f38501fa4d9ffc8cddd50901082c4bb70beecad3d8687c7996c4b4f3 810 kind=0
 module fn fn.wasm sha256:525dcf9131028d4c3db3013491fba9374dbef044385c9e9c16fe3fd927baad79 678 kind=1 arity=64
-leaf meta 0 "eve.deftype-proto.serialize/ref-table"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.serialize"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ref-table"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/refs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "clo-67d1f82c3ec8007f"
 leaf fn 4 "swap!"
 type 1 [:fn [[] [:any :ambiguous]]]
-pipeline abi modules 392 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 440 stream
+pipeline abi modules 322 stream
+pipeline abi modules 321 stream
+pipeline abi modules 322 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/ref-table" [] [1 :let "or__0" [2 :any "dom deref"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom swap!"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

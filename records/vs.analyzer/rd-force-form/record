@@ -3,7 +3,6 @@ name vs.analyzer/rd-force-form
 source src/vs/analyzer.vs
 span sha256:754b85f4779ff0eb4c6c9a79bd48a018ec01afe57d001923adea1edfcc4b557e 973
 module fn fn.wasm sha256:cf8b1b67d00d82c1ae5635315f9566e8fc3e099e8b0bc17113596d73798fd513 955 kind=1
-module meta meta.wasm sha256:0fd639fb327ddfdcf0a0085bc2105dd52af031659d7a5485f8189487a603d28a 679 kind=0
 leaf fn 0 "x__dfr"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "if"
@@ -21,26 +20,13 @@ leaf fn 13 "file-range?"
 leaf fn 14 "fr-materialise-lines"
 leaf fn 15 "vs.analyzer/accumulator-4"
 leaf fn 16 "vs.analyzer/accumulator-3"
-leaf meta 0 "vs.analyzer/rd-force-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-force-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01nsn"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-core
 inline vs.analyzer/f6-direct-l2
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

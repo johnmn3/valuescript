@@ -3,7 +3,6 @@ name vs.macros/f6-stage-veto
 source src/vs/macros.vs
 span sha256:c6506771d31b5049d9ec4669427c609ebcf64c083be258a628970b3539581a90 489
 module fn fn.wasm sha256:9fbce0d0ba619a71773378511933200e6c5f08468e5d7d6f5febfad469b21ff6 5309 kind=1
-module meta meta.wasm sha256:b69dbda0d77caa994edc969336426b7dbbd165f77ef8092528fa6423b0fa6072 664 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "take"
@@ -17,21 +16,9 @@ leaf fn 9 "vs.form-runtime/formCount"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.macros/f6-stage-veto"
 leaf fn 12 "vs.core/num-lt"
-leaf meta 0 "vs.macros/f6-stage-veto"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-stage-veto"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01stage"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:fn [[[:any [:interop "undefined"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

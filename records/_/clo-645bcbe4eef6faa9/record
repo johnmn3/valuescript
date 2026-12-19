@@ -1,0 +1,12 @@
+vs-record 1
+name clo-645bcbe4eef6faa9
+source src/java/util/Random.vs
+span sha256:f1f5363d5aee1c6a7de015c746f9081676c3a69c9f90cce6ef868b74e5ade727 1540
+module clo-645bcbe4eef6faa9 clo-645bcbe4eef6faa9.wasm sha256:98cc2fe7de1b685c7249ab7a50be7f4d37afbe06b829130b9576806adaf259de 835 kind=1 cid=clo-645bcbe4eef6faa9 capc=0 argc=2 arity=66
+leaf clo-645bcbe4eef6faa9 0 "java.util.Random/-next!"
+leaf clo-645bcbe4eef6faa9 1 "vs.core/num-mul"
+leaf clo-645bcbe4eef6faa9 2 "vs.core/num-add"
+leaf clo-645bcbe4eef6faa9 3 "double"
+leaf clo-645bcbe4eef6faa9 4 "vs.core/num-double"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

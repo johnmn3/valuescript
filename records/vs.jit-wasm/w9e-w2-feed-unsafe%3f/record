@@ -3,7 +3,6 @@ name vs.jit-wasm/w9e-w2-feed-unsafe?
 source src/vs/jit_wasm.vs
 span sha256:942bc7efadd37f14c47b7784ccb3573daa11e88854038c1993148374bb3fcf2a 855
 module fn fn.wasm sha256:6279eddef3bed476f5f5263b1f7857fe0d41e7310a54a6c07da46933787a5b17 13222 kind=1
-module meta meta.wasm sha256:2e01380c00a061c03f7aa8130793e52a8c0eb54ecdcc89f802330553bcd6957d 678 kind=0
 leaf fn 0 "vs.jit-wasm/w9e-w2-op-tail"
 leaf fn 1 "vs.jit-wasm/-ir-node-block?"
 leaf fn 2 "args"
@@ -22,25 +21,13 @@ leaf fn 14 "kind"
 leaf fn 15 "vs.jit-wasm/ir-get"
 leaf fn 16 "*"
 leaf fn 17 "/"
-leaf meta 0 "vs.jit-wasm/w9e-w2-feed-unsafe?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w9e-w2-feed-unsafe?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01arg"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w9e-w2-args-of
 inline vs.jit-wasm/w9e-w2-int-lit?
 inline vs.jit-wasm/w9e-w2-local?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

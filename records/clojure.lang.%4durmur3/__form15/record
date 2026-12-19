@@ -1,11 +1,11 @@
 vs-record 1
 name clojure.lang.Murmur3/__form15
 source src/clojure/lang/Murmur3.vs
-span sha256:6e56d22d78fda831166794c39b546ca9f95e3424c4bf68c85b78a7693ed8e0db 201
-module meta meta.wasm sha256:203f9b99c49d47cfd538b4940fe786c85311d7d540cb698647ac2d4a70bc8142 493 kind=0
-leaf meta 0 "clojure.lang.Murmur3/symbol-hasheq"
+span sha256:fdd1eed47294ae10b7df149244477acedc727130aa847b223a167dd50cce1bf1 238
+module meta meta.wasm sha256:bad5d36cc173f3377bbe4464d834a084bb0ddd0a24a633824319291873cecc59 492 kind=0
+leaf meta 0 "clojure.lang.Murmur3/hash-combine"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 107 stream
+pipeline abi modules 102 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

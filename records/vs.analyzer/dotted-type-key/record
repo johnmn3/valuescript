@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/dotted-type-key
 source src/vs/analyzer.vs
 span sha256:b9b47b07b1f67f15ac0ac619080f67a00faccb58a0f864d0bf8652b454ccc6a8 452
-module fn fn.wasm sha256:da305bba0a9a4a8ff87e306505f3870b2d81e80c96486fd32553036f79567b86 1359 kind=1
+module fn fn.wasm sha256:035f39b7966121c80ee62c63683dc40da458a4abac7600ee734d21f79de55229 1671 kind=1
 module meta meta.wasm sha256:3c3b7013cbd7da7e99e7147c2a9da18ba2b950940c900b6854995e6aab0a5d7e 668 kind=0
 leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "vs.core/num-lt"
@@ -31,5 +31,7 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

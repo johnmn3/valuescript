@@ -3,7 +3,6 @@ name vs.analyzer-scope/nsc-missing-public
 source src/vs/analyzer_scope.vs
 span sha256:2a2524d5554d6ffc50f9f1dd6e44cca6c668961266783ed324f0ef60dbba8d99 369
 module fn fn.wasm sha256:009eca7b14b5f3a1f2cb6c9bc154053d6fc9a07715d4324ab2cf5399df94cfa0 1827 kind=1
-module meta meta.wasm sha256:13f0d91f185ce4268d4c9041d4fd4473b0e7cfce857a7e6012613e280a1fd400 703 kind=0
 leaf fn 0 "vs.analyzer-scope/carried-publics"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -11,21 +10,8 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/rt-count-raw"
 leaf fn 5 "vs.core/char-count"
 leaf fn 6 "nth"
-leaf meta 0 "vs.analyzer-scope/nsc-missing-public"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01nsc-missing-public"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01names"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

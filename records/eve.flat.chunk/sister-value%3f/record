@@ -2,41 +2,24 @@ vs-record 1
 name eve.flat.chunk/sister-value?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5543f6d8efb3df2c3bad12bee815b21d86f2f4c3c5d3a79f3b7ffb7c339a5a4f 228
-module meta meta.wasm sha256:61db41251717cf21e0e1da3b328a2d6785aed17f833dbe50e4d25dc06026cb63 808 kind=0
-module fn fn.wasm sha256:45428ab31b079d5fc82c0fc6b76e784d4b1997ab282ce3362c309a62ffd5abc7 1421 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/sister-value?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sister-value?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:7300414e38da056b8765f2bd9449b50a67d85eb47edc4bc6da386a49c1e2a1e2 1443 kind=1 arity=65
 leaf fn 0 "eve.flat.source/ISister"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:name"
 leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "vs.interop/linearize"
 leaf fn 10 "empty?"
 leaf fn 11 "first"
 leaf fn 12 "rest"
-inline vs.interop/instance-of?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/sister-value?" ["x"] [1 :call "vs.interop/instance-of?" [2 :any "no-axiom vs.core/prog-h-type-object"] [3 :var "x"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

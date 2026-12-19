@@ -3,7 +3,6 @@ name vs.macros/-agg-barrier-census-ok?
 source src/vs/macros.vs
 span sha256:0258338ff78a992458b68f425597c2fd3408c42b0973e0842a9a507df784ad06 1008
 module fn fn.wasm sha256:a7f3967c5c43e502d047d534de1ae8f5553e3c132380e50098ff769d31341de8 14781 kind=1
-module meta meta.wasm sha256:bb1bc516dd1ad710312f4131fd881687ae42e5964ffc45dee9951483795f16da 878 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.macros/-fnth"
@@ -17,32 +16,12 @@ leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "binder"
 leaf fn 11 "identity"
 leaf fn 12 "vs.core/num-le"
-leaf meta 0 "vs.macros/-agg-barrier-census-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-barrier-census-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01entries"
-leaf meta 10 "\x01defs"
-leaf meta 11 "\x01qprefix"
-leaf meta 12 "\x01closure"
-leaf meta 13 "\x01gname"
-leaf meta 14 "\x01g-epoch"
-leaf meta 15 "\x01mark-epochs"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-find
 inline vs.macros/-agg-defs-index
 inline vs.macros/-agg-epochs-lookup
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 [:any [:interop "undefined"]] t2 t3 t4 [:or :nil t5]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

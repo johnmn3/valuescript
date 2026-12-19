@@ -31,5 +31,6 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-params-nil?
 inline vs.jit-wasm/ir-variadic?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

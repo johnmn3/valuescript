@@ -3,17 +3,14 @@ name eve.obj/obj
 source vendor/eve/src/eve/obj.cljc
 span sha256:0516f41b1ca7d5d8cabc8b321a33cbda27a41fd3b5deb68ae2745f289b20ecd7 18
 module value value.wasm sha256:a7f9f7f6286f32b23f74ed811619fe7887186de25421ef4f3a317f5c3184e8ae 492 kind=2
-module meta meta.wasm sha256:713869bb1e582e5835544c0e433a391ac44a91813594af6eaeeb4baed4b0dc83 476 kind=0
 leaf value 0 "eve.obj/obj"
 leaf value 1 "eve.obj.impl/obj"
 leaf value 2 "make-fn-value"
 leaf value 3 "vs.core/rt-def-set!"
-leaf meta 0 "eve.obj/obj"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t0 [:key :layout] t3] [:Get t1 [:key :layout] t4] [:Get t2 :nil t5] [:Join [:or :nil [:seq t10]] [:or :nil [:seq t11]] t12] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] t9] [:Join t5 :long t6] [:Seqable t0 t10] [:Seqable t1 t7] [:Seqable t10 t14] [:Seqable t11 t16] [:Seqable t12 t11] [:Seqable t7 t13] [:Seqable t8 t15] [:Seqable t9 t8]] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj/obj" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

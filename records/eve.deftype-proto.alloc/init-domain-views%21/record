@@ -2,34 +2,17 @@ vs-record 1
 name eve.deftype-proto.alloc/init-domain-views!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:074abbf1690c2da62478bf38cae8f2686b79d65775697f50fe5148d7d508ed2f 196
-module meta meta.wasm sha256:2020653f31587db55d6779d33e3331b8dd0261879835fec1abbdfbc0016bc140 920 kind=0
 module fn fn.wasm sha256:f0d7c22106e77e52723ed62c2ab52efa483c9b461ad03a687da97927d57196a4 737 kind=1 arity=64
-leaf meta 0 "eve.deftype-proto.alloc/init-domain-views!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01init-domain-views!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Ready the process slab's own views of a heap domain (nothing for a\x0a   JvmSlabCtx: values are read through it)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/host-slab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:init-domain-views!"
 leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
-inline eve.deftype-proto.alloc/host-op
 type 1 [:fn [[] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.alloc/init-domain-views!" [] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/host-op" [3 :const :kw]] [4 :if [5 :var "when_let__0"] [6 :let "f" [7 :var "when_let__0"] [8 :any "lcall"]] [9 :const nil]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.alloc/init-domain-views!" [] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/host-op" [3 :const ":init-domain-views!"]] [4 :if [5 :var "when_let__0"] [6 :let "f" [7 :var "when_let__0"] [8 :any "lcall"]] [9 :const nil]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

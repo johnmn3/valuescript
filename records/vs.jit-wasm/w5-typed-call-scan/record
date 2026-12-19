@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-typed-call-scan
 source src/vs/jit_wasm.vs
 span sha256:6fcea09609bd2b620f06447086bb87bb33198154f8afd358da299868c132f07b 480
 module fn fn.wasm sha256:de271921d4b0815299de4584e74fda5bdb8cdfb9390c201e3fbf71a2357cdd11 5073 kind=1
-module meta meta.wasm sha256:574752eccaf06968e5a2f8e2a7198c27928909ae52aca551a4325550109b69a7 691 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-typed-sigs-fn"
@@ -21,23 +20,10 @@ leaf fn 13 "identity"
 leaf fn 14 "vs.jit-wasm/ir-count"
 leaf fn 15 "vs.jit-wasm/w5-typed-call-scan"
 leaf fn 16 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-typed-call-scan"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-typed-call-scan"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01acc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-typed-sig-in?
 inline vs.jit-wasm/w5-typed-sigs
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :none] :none]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

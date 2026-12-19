@@ -3,7 +3,6 @@ name vs.analyzer/eo-target-data
 source src/vs/analyzer.vs
 span sha256:ee689a53827745573fb0b1ea88dc563c3382f5c66a2d5244758cd10d41fd380c 456
 module fn fn.wasm sha256:9e93782055674f0ec06599908783bba854655c3df1c61aeb442537ab6fcc492b 1964 kind=1
-module meta meta.wasm sha256:d5526bdb687031d949037eb26a9b9b98eb3e6aefbdf0b896a3c2c4e5206c4efc 666 kind=0
 leaf fn 0 "g:"
 leaf fn 1 "\x02:g"
 leaf fn 2 "vector"
@@ -20,21 +19,9 @@ leaf fn 12 "vs.analyzer/eo-int"
 leaf fn 13 "vs.core/rt-count-raw"
 leaf fn 14 "vs.core/char-count"
 leaf fn 15 "keyword"
-leaf meta 0 "vs.analyzer/eo-target-data"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-target-data"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-split
 type 1 [:fn [[:string] [:vec :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

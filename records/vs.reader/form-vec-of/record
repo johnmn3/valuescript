@@ -3,22 +3,9 @@ name vs.reader/form-vec-of
 source src/vs/reader.vs
 span sha256:f029e3a0052c41e00ed0a066398207cafbe6712291afa027d5b22dc23b16eca5 58
 module fn fn.wasm sha256:021d0b29a56d7f9b4d00f5b2434454b76762d52f35efb03789533c2989e244da 352 kind=1
-module meta meta.wasm sha256:768689b3fef6261977533fee59fb534bfd9af848d4abc216aaf65b6c74bf07ba 660 kind=0
 leaf fn 0 "vs.reader/make-vector"
-leaf meta 0 "vs.reader/form-vec-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01form-vec-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01items"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/make-vector"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

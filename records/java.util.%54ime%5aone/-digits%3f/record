@@ -2,17 +2,20 @@ vs-record 1
 name java.util.TimeZone/-digits?
 source src/java/util/TimeZone.vs
 span sha256:5286d1b747ec26bb471263938ac9caadb5b3a6e35b017f623d0ce3249046000e 254
-module fn fn.wasm sha256:b08d0f9e734512a925fdc354d036355a692a3aeff0e2646ada31b091ad178f7d 974 kind=1 arity=65
-leaf fn 0 "count"
-leaf fn 1 "greater-than"
-leaf fn 2 "nth"
-leaf fn 3 "int"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
-type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] :boolean]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-digits?" ["s"] [1 :let "and__0" [2 :any "no-axiom >"] [3 :if [4 :var "and__0"] [5 :loop [["k" [6 :const 0]]] [7 :if [8 :any "no-axiom >="] [9 :const :true] [10 :if [11 :let "c" [12 :any "no-axiom int"] [13 :let "and__0'1" [14 :any "no-axiom >="] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom <="] [18 :var "and__0'1"]]]] [19 :recur [20 :any "no-axiom +"]] [21 :const :false]]]] [22 :var "and__0"]]]]
-cost none :any 2
+module fn fn.wasm sha256:61215ad7f482138e1634cb4c5eec6a480671963f70d8b63ee2132bf6fe2c2e15 1221 kind=1 arity=65
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-int"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-le"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
+pipeline abi modules 26 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-digits?" ["s"] [1 :let "and__0" [2 :op ">" ["raw" "raw"] [3 :any "count-receiver"] [4 :const 0]] [5 :if [6 :var "and__0"] [7 :loop [["k" [8 :const 0]]] [9 :if [10 :any "no-axiom vs.core/num-ge"] [11 :const :true] [12 :if [13 :let "c" [14 :any "no-axiom vs.core/num-int"] [15 :let "and__0'1" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__0'1"] [19 :any "no-axiom vs.core/num-le"] [20 :var "and__0'1"]]]] [21 :recur [22 :op "+" ["raw" "raw"] [23 :var "k"] [24 :const 1]]] [25 :const :false]]]] [26 :var "and__0"]]]]
+cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

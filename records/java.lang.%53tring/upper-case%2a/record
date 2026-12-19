@@ -2,26 +2,36 @@ vs-record 1
 name java.lang.String/upper-case*
 source src/java/lang/String.vs
 span sha256:27d5d66440b2ef687b01a4031b3ef15f7b0c24182c21090eb7e2b2c0e8ed7432 278
-module fn fn.wasm sha256:787e5509c4de6de615b616b3c8ba967feda8634854353452c0245450ab6aeb8c 2000 kind=1 arity=65
+module fn fn.wasm sha256:2ec287a1a2443cb96baa1b7d7e80ebc390c7b2eb252c74e97ce7683fdaf0e8ef 2690 kind=1 arity=65
 leaf fn 0 "java.lang.String/units"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
-leaf fn 3 "clojure.string/upper-case"
-leaf fn 4 "str"
-leaf fn 5 "lookup-value"
-leaf fn 6 "clo-bea2e8ac322337f3"
-leaf fn 7 "transient"
-leaf fn 8 "persistent!"
-leaf fn 9 "nth"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "less-or-equal"
-leaf fn 12 "less-than"
-leaf fn 13 "conj!"
-leaf fn 14 "map"
-leaf fn 15 "apply"
+leaf fn 1 "vs.core/byte-count"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/char-upper-case"
+leaf fn 7 "str"
+leaf fn 8 "lookup-value"
+leaf fn 9 "clo-fb300a03e2454d11"
+leaf fn 10 "transient"
+leaf fn 11 "persistent!"
+leaf fn 12 "vs.core/rt-nth-door"
+leaf fn 13 "vs.core/prog--nth--2"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "vs.core/rt-conj-door"
+leaf fn 20 "vs.core/prog--conj!--2"
+leaf fn 21 "map"
+leaf fn 22 "apply"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/upper-case*" ["s"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :if [5 :call "java.lang.String/ascii?" [6 :var "s"] [7 :var "us"]] [8 :call "clojure.string/upper-case" [9 :var "s"]] [10 :any "no-axiom apply"]]]]
+pipeline abi modules 134 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/upper-case*" ["s"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :if [5 :call "java.lang.String/ascii?" [6 :var "s"] [7 :var "us"]] [8 :any "no-axiom vs.core/char-upper-case"] [9 :any "no-axiom apply"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

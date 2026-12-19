@@ -5,7 +5,7 @@ span sha256:4b0f28c76c2ff1593302c490a800b6a319702f682cf8e08a7ea7962f0661f6ed 124
 module meta meta.wasm sha256:e43842edb64b60edc4153e0c3921c2090d6531752c11228561e613c7276babb6 980 kind=0
 module value value.wasm sha256:388fdbd14ab487fb14d32c1eadccccddcaa055cdd720527b0e61f86507261443 525 kind=2
 module meta.1 meta.1.wasm sha256:769fc507474da36557b5f4537bf613f2377406f8cef145d97b647662d44e0e3d 712 kind=0
-module fn fn.wasm sha256:69143812132b3ad9868641f46415be55615a70853a9166abf32d8c1aebe661df 20625 kind=1 arity=67
+module fn fn.wasm sha256:dd16d54660f53d1c67891ab90553c59a243179c6294260d78808c833969cd324 20969 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/node-equiv-walk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -90,8 +90,9 @@ inline eve.flat.chunk/off-at
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 type 1 [:fn [[[:any [:open-protocol "eve.flat.chunk/IHandlePos"]] :long [:or :nil :ratio]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/node-equiv-walk" ["ctx" "off" "other"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]] ["other'1" [5 :var "other"]]] [6 :let "t" [7 :call "eve.flat.chunk/tag-at" [8 :var "ctx'1"] [9 :var "off'1"]] [10 :if [11 :let "or__0" [12 :any "no-axiom =="] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :any "no-axiom =="] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "or__2" [22 :any "no-axiom =="] [23 :if [24 :var "or__2"] [25 :var "or__2"] [26 :any "no-axiom =="]]]]]]] [27 :let "and__0" [28 :any "no-axiom sequential?"] [29 :if [30 :var "and__0"] [31 :let "and__1" [32 :any "no-axiom not"] [33 :if [34 :var "and__1"] [35 :let "and__2" [36 :any "no-axiom not"] [37 :if [38 :var "and__2"] [39 :let "and__3" [40 :any "no-axiom =="] [41 :if [42 :var "and__3"] [43 :loop [["i" [44 :const 0]] ["xs" [45 :any "no-axiom seq"]]] [46 :if [47 :any "no-axiom nil?"] [48 :const :true] [49 :if [50 :call "eve.flat.chunk/equiv-any" [51 :if [52 :any "no-axiom =="] [53 :call "eve.flat.chunk/row-handle" [54 :var "ctx'1"] [55 :var "off'1"] [56 :var "i"]] [57 :call "eve.flat.chunk/elem-at" [58 :var "ctx'1"] [59 :var "off'1"] [60 :var "i"]]] [61 :any "no-axiom first"]] [62 :recur [63 :any "op inc on a non-number"] [64 :any "no-axiom next"]] [65 :const :false]]]] [66 :var "and__3"]]] [67 :var "and__2"]]] [68 :var "and__1"]]] [69 :var "and__0"]]] [70 :if [71 :let "or__0'1" [72 :any "no-axiom =="] [73 :if [74 :var "or__0'1"] [75 :var "or__0'1"] [76 :any "no-axiom =="]]] [77 :let "and__0'1" [78 :any "no-axiom map?"] [79 :if [80 :var "and__0'1"] [81 :let "and__1'1" [82 :any "no-axiom =="] [83 :if [84 :var "and__1'1"] [85 :any "no-axiom every?"] [86 :var "and__1'1"]]] [87 :var "and__0'1"]]] [88 :if [89 :any "no-axiom =="] [90 :let "and__0'2" [91 :any "no-axiom set?"] [92 :if [93 :var "and__0'2"] [94 :let "vec__0" [95 :call "eve.flat.chunk/set-parts" [96 :var "ctx'1"] [97 :var "off'1"]] [98 :let "n" [99 :any "no-axiom clojure.core/nth"] [100 :let "ko" [101 :any "no-axiom clojure.core/nth"] [102 :let "and__0'3" [103 :any "no-axiom =="] [104 :if [105 :var "and__0'3"] [106 :loop [["i'1" [107 :const 0]]] [108 :if [109 :any "no-axiom =="] [110 :const :true] [111 :if [112 :any "no-axiom some"] [113 :recur [114 :op "inc" ["raw"] [115 :var "i'1"]]] [116 :const :false]]]] [117 :var "and__0'3"]]]]]] [118 :var "and__0'2"]]] [119 :if [120 :any "no-axiom =="] [121 :call "eve.flat.chunk/node-equiv" [122 :var "ctx'1"] [123 :call "eve.flat.chunk/off-at" [124 :any "no-axiom vs.core/rt-field"] [125 :op "+" ["box" "box"] [126 :var "off'1"] [127 :const 1]] [128 :any "no-axiom vs.core/rt-field"]] [129 :var "other'1"]] [130 :any "= of other than numbers and chars"]]]]]]]]
 cost none :callee 7
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

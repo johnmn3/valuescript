@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b8689ed7deaf61fe
+source src/clojure/lang/ASeq.vs
+span sha256:e99d2d9d103903fcc0e57e2731af20ac8965b2703ec59b24b2b9ecdc95cec8a7 964
+module clo-b8689ed7deaf61fe clo-b8689ed7deaf61fe.wasm sha256:e37d8e9d31c1e2916b2a3ce247fa1935a606277bcc40e2ebd08f48a1a9d5f70c 580 kind=1 cid=clo-b8689ed7deaf61fe capc=0 argc=2 arity=66
+leaf clo-b8689ed7deaf61fe 0 "clo-8c81814fe56d8ae9"
+leaf clo-b8689ed7deaf61fe 1 "some"
+leaf clo-b8689ed7deaf61fe 2 "some?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

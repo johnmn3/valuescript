@@ -3,7 +3,6 @@ name vs.analyzer/eo-thread
 source src/vs/analyzer.vs
 span sha256:65055109d49345f7f1032f038c180f1857c5f084c6542070600d03435f00f0e0 780
 module fn fn.wasm sha256:60a08baf4a4e6e9b4e42c1b43c2fe9eff6e2373b4d8fd0afbacdeab5c1937b64 2551 kind=1
-module meta meta.wasm sha256:7916c5a6d1c1e54a3d6476cd5962347cda049200e2965464c928001692363a4b 672 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
@@ -13,22 +12,9 @@ leaf fn 5 "vs.analyzer/reader-accum-new"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-list"
 leaf fn 8 "vs.analyzer/accumulator-2"
-leaf meta 0 "vs.analyzer/eo-thread"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-thread"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01last?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

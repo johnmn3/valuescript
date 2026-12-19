@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzhofstep
 source src/vs/core.vs
 span sha256:b5c5674c40ff89a5811ffc65afe2a9b9d15facdbec0abd09b3d9d1e8d7ed5ed7 1154
-module fn fn.wasm sha256:4a10fa86853e3074f97c38c006b517d27515f1744bcbeb363c2b0aa2049373a2 9270 kind=1
-module meta meta.wasm sha256:782acdf6aa9de804309a091cac2682b4dce3fbcbdfc4d50ff900b4ac9d044f56 701 kind=0
+module fn fn.wasm sha256:5d89a5f2cea7eb060298118437fc24ab51f72c833825cf966d739351bfa0c912 10206 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -31,23 +30,6 @@ leaf fn 23 "vs.core/num-long"
 leaf fn 24 "vs.core/rt-accpush"
 leaf fn 25 "vs.core/prog-h-lzhofix"
 leaf fn 26 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-lzhofstep"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lzhofstep"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01md"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01x0"
-leaf meta 12 "\x01i0"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzcall
 inline vs.core/prog-h-lzchunk
@@ -57,5 +39,7 @@ inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzst
 inline vs.core/prog-h-lzval
 type 1 [:all [t0] [[:Counted t0]] [:fn [[:long [:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any [:no-summary "vs.core/rt-cell-rest"]] :long] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

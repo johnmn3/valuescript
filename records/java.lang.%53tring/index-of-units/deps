@@ -1,8 +1,8 @@
-+
-<
-=
->
-count
 java.lang.String/match-at?
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-lt
 vs.macros/cond-core
 vs.macros/defn-core

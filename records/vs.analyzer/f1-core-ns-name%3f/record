@@ -3,25 +3,11 @@ name vs.analyzer/f1-core-ns-name?
 source src/vs/analyzer.vs
 span sha256:fa8f903c66a41fc7c3c30669a726dde05e938bbb243626321fb508c13c48e507 91
 module fn fn.wasm sha256:6daf12e350301d293c93444715b2b80f3e72b0928103ba539c015bf9dafb7fe4 631 kind=1
-module meta meta.wasm sha256:0a6eb215aa07425050ace8be628cfb012babe7ba0317a2aa5c0e59d9d3f5ebc5 670 kind=0
 leaf fn 0 "clojure.core"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "cljs.core"
 leaf fn 3 "cohost.core"
-leaf meta 0 "vs.analyzer/f1-core-ns-name?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-core-ns-name?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

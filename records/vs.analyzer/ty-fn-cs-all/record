@@ -5,13 +5,12 @@ span sha256:2917c82908394ea97c81723ee65463b53e7a6aff243c66fb90139b74d5144f7a 288
 module fn fn.wasm sha256:1fa027b55670238d12d1392fc4c62028458213e024de0d87b040ee5c47bfa40b 8879 kind=1
 module clo-0f7c6015eb231015 clo-0f7c6015eb231015.wasm sha256:805f2bc156d0dc4d34cf789f3d106ceb2f6d1475efc46f761bff0f6192c13943 2042 kind=1 cid=clo-0f7c6015eb231015 capc=0 argc=1
 module clo-f8aaf1d01f712c27 clo-f8aaf1d01f712c27.wasm sha256:5d3c1c200829b5a69294b5189dc526427098b4c6c315a988000b0a8836fc4e53 480 kind=1 cid=clo-f8aaf1d01f712c27 capc=0 argc=1
-module clo-5efe539f691ad6ad clo-5efe539f691ad6ad.wasm sha256:dc7d54516283a9a99583d4936906f1e13cb98431217cad0c09d68e316e8ef654 1098 kind=1 cid=clo-5efe539f691ad6ad capc=1 argc=2
+module clo-5efe539f691ad6ad clo-5efe539f691ad6ad.wasm sha256:b8d6196b2f5b46c1f2344a20f63e669bfba519c99dbfa8146aee10af04692e2c 1254 kind=1 cid=clo-5efe539f691ad6ad capc=1 argc=2
 module clo-6f3426b21b5fe281 clo-6f3426b21b5fe281.wasm sha256:49f970b8e09623995ad4b19d282610a1e15dd4ac0e96290c1b079a328c40bbec 351 kind=1 cid=clo-6f3426b21b5fe281 capc=1 argc=1
 module clo-311df24ed6239089 clo-311df24ed6239089.wasm sha256:6053d2b528013bdbf35b898c37424b91aabbd009f55bacb92c9b576f84c913c0 674 kind=1 cid=clo-311df24ed6239089 capc=1 argc=1
 module clo-a231fec43b27b0a4 clo-a231fec43b27b0a4.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-a231fec43b27b0a4 capc=0 argc=1
 module clo-6fd9f4a192fe6ef1 clo-6fd9f4a192fe6ef1.wasm sha256:e702176e3e9804e045306c919a5f5d902712a6649d995f9ca1eb8e497ce78756 354 kind=1 cid=clo-6fd9f4a192fe6ef1 capc=0 argc=2
 module clo-38e237219e5a8d89 clo-38e237219e5a8d89.wasm sha256:5a84457649e6f2a881e291320b12a1bed5333acb103d6fb294d3f0b02d16cae1 628 kind=1 cid=clo-38e237219e5a8d89 capc=0 argc=2
-module meta meta.wasm sha256:76b14d4cfc325bec44bd5343ec8a8ea3131fd662bb234837a302b05838d11a88 707 kind=0
 leaf fn 0 "clo-0f7c6015eb231015"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -128,23 +127,6 @@ leaf clo-38e237219e5a8d89 2 "lookup-value"
 leaf clo-38e237219e5a8d89 3 "deref"
 leaf clo-38e237219e5a8d89 4 "vs.analyzer/ty-zk"
 leaf clo-38e237219e5a8d89 5 "assoc"
-leaf meta 0 "vs.analyzer/ty-fn-cs-all"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-fn-cs-all"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01proto"
-leaf meta 12 "\x01ars"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-in?
 inline vs.analyzer/ty-kids
@@ -155,5 +137,8 @@ inline vs.analyzer/ty-take
 inline vs.analyzer/ty-vmap
 inline vs.analyzer/ty-zonk
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-fn-cs-all vs.analyzer/ty-settle! vs.analyzer/ty-solve! vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.io.BufferedReader/-mark
 source src/java/io/BufferedReader.vs
 span sha256:76c51b063325e2e61f226bf6b3af1432c54e7414da6f42164cf170664a0b67c6 253
-module fn fn.wasm sha256:f3e532b22f17548d25156cb221f0c7490e2b6923b07fac09139c7065861320f8 1872 kind=1 arity=66
+module fn fn.wasm sha256:5d34d8e5b6052f65836336d54c756b5f3025485f3d5ee1f8c9761def2880623f 3833 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -11,36 +11,42 @@ leaf fn 4 "\x02:cause"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "throw-error"
 leaf fn 7 "\x02:st"
-leaf fn 8 "get"
-leaf fn 9 "deref"
-leaf fn 10 "\x02:tb"
-leaf fn 11 "\x02:ts"
-leaf fn 12 "\x02:tp"
-leaf fn 13 "vs.core/prog-h-rd-pos"
-leaf fn 14 "assoc"
-leaf fn 15 "count"
-leaf fn 16 "vs.core/rt-ssub"
-leaf fn 17 "int"
-leaf fn 18 "lookup-value"
-leaf fn 19 "seq"
-leaf fn 20 "mapv"
-leaf fn 21 "\x02:cr"
-leaf fn 22 "\x02:lcr"
-leaf fn 23 "\x02:cb"
-leaf fn 24 "\x02:nx"
-leaf fn 25 "\x02:nc"
-leaf fn 26 "reset!"
-leaf fn 27 "\x02:closed"
-leaf fn 28 "java.io.IOException"
-leaf fn 29 "Stream closed"
-leaf fn 30 "\x02:lim"
-leaf fn 31 "\x02:mk"
-leaf fn 32 "\x02:mslf"
-leaf fn 33 "\x02:slf"
-type 1 [:all [t0 t1] [[:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0 t1] :nil]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/-mark" ["this" "limit"] [1 :let "_" [2 :if [3 :any "no-axiom <"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const :other]] [7 :const nil]] [8 :let "s" [9 :call "java.io.BufferedReader/ensure-open" [10 :call "java.io.BufferedReader/spill!" [11 :call "java.io.Reader/-st" [12 :var "this"]]]] [13 :let "_'1" [14 :any "dom reset!"] [15 :const nil]]]]]
-cost none :any 3
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "deref"
+leaf fn 11 "\x02:tb"
+leaf fn 12 "\x02:ts"
+leaf fn 13 "\x02:tp"
+leaf fn 14 "vs.core/prog-h-rd-pos"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/byte-count"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/rt-ssub"
+leaf fn 19 "vs.core/num-int"
+leaf fn 20 "lookup-value"
+leaf fn 21 "seq"
+leaf fn 22 "mapv"
+leaf fn 23 "\x02:cr"
+leaf fn 24 "\x02:lcr"
+leaf fn 25 "\x02:cb"
+leaf fn 26 "\x02:nx"
+leaf fn 27 "\x02:nc"
+leaf fn 28 "vs.core/char-count"
+leaf fn 29 "vs.core/rt-reset-door"
+leaf fn 30 "vs.core/prog--reset!--2"
+leaf fn 31 "\x02:closed"
+leaf fn 32 "java.io.IOException"
+leaf fn 33 "Stream closed"
+leaf fn 34 "\x02:lim"
+leaf fn 35 "\x02:mk"
+leaf fn 36 "\x02:mslf"
+leaf fn 37 "\x02:slf"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :st] [:atom t2]] [:Get t2 [:key :tb] t3] [:Get t2 [:key :ts] [:or :nil t4]]] [:fn [[t0 t1] :nil]]]
+pipeline abi modules 136 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/-mark" ["this" "limit"] [1 :let "_" [2 :if [3 :op "<" ["raw" "raw"] [4 :var "limit"] [5 :const 0]] [6 :call "vs.interop/throw!" [7 :const :other] [8 :const :other]] [9 :const nil]] [10 :let "s" [11 :call "java.io.BufferedReader/ensure-open" [12 :call "java.io.BufferedReader/spill!" [13 :call "java.io.Reader/-st" [14 :var "this"]]]] [15 :let "_'1" [16 :any "dom reset!"] [17 :const nil]]]]]
+cost none :callee 6
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

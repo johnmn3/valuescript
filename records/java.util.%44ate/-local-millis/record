@@ -2,15 +2,22 @@ vs-record 1
 name java.util.Date/-local-millis
 source src/java/util/Date.vs
 span sha256:a1636393e5b97ad844edbc8068659cb6b4871ecc70557a63a7f94cd06b654b11 403
-module fn fn.wasm sha256:3c75942382c74417d516be485dbb66ce6729f26854bfe83b935d483cc702e24a 2665 kind=1 arity=70
-leaf fn 0 "quot"
-leaf fn 1 "values-equal"
-leaf fn 2 "number-negative?"
-leaf fn 3 "mod"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add [:any [:arity "+" 3]] t13 t14] [:Arith :add t11 :long t12] [:Arith :add t6 :long t7] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mod t1 :long t6] [:Arith :mul :long t15 t9] [:Arith :mul t14 :long t18] [:Arith :mul t16 :long t17] [:Arith :mul t3 :long t19] [:Arith :mul t4 :long t20] [:Arith :mul t5 :long t21] [:Arith :quot t1 :long t16] [:Arith :quot t10 :long t11] [:Arith :sub t16 :long t22] [:Arith :sub t2 :long t13] [:Arith :sub t7 :long t23] [:Join t22 t16 t24] [:Join t23 t8 t15]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:arity "+" 4]]]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Date/-local-millis" ["y" "m" "d" "h" "mi" "s"] [1 :let "yy" [2 :any "no-axiom +"] [3 :let "mm" [4 :any "no-axiom mod"] [5 :let "local" [6 :any "no-axiom +"] [7 :var "local"]]]]]
-cost none :any 2
+module fn fn.wasm sha256:cecd2b749d6e73de5c49b65d6faa3d5eb34a13eb42e6eba883a781c65fe4c3d6 4596 kind=1 arity=70
+leaf fn 0 "vs.core/num-quot"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-neg?"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-mod"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add [:any [:arity "vs.core/num-add" 3]] t13 t14] [:Arith :add t11 :long t12] [:Arith :add t6 :long t7] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mod t1 :long t6] [:Arith :mul :long t15 t9] [:Arith :mul t14 :long t18] [:Arith :mul t16 :long t17] [:Arith :mul t3 :long t19] [:Arith :mul t4 :long t20] [:Arith :mul t5 :long t21] [:Arith :quot t1 :long t16] [:Arith :quot t10 :long t11] [:Arith :sub t16 :long t22] [:Arith :sub t2 :long t13] [:Arith :sub t7 :long t23] [:Join t22 t16 t24] [:Join t23 t8 t15]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:arity "vs.core/num-add" 4]]]]]
+pipeline abi modules 26 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Date/-local-millis" ["y" "m" "d" "h" "mi" "s"] [1 :let "yy" [2 :op "+" ["raw" "raw" "raw"] [3 :const 1900] [4 :var "y"] [5 :call "java.util.TimeZone/-floor-div" [6 :var "m"] [7 :const 12]]] [8 :let "mm" [9 :any "no-axiom vs.core/num-mod"] [10 :let "local" [11 :op "+" ["raw" "raw" "raw" "raw"] [12 :op "*" ["raw" "raw"] [13 :op "+" ["raw" "raw"] [14 :call "java.util.TimeZone/-days-from-civil" [15 :var "yy"] [16 :op "+" ["box" "box"] [17 :var "mm"] [18 :const 1]] [19 :const 1]] [20 :op "-" ["raw" "raw"] [21 :var "d"] [22 :const 1]]] [23 :const 86400000]] [24 :op "*" ["raw" "raw"] [25 :var "h"] [26 :const 3600000]] [27 :op "*" ["raw" "raw"] [28 :var "mi"] [29 :const 60000]] [30 :op "*" ["raw" "raw"] [31 :var "s"] [32 :const 1000]]] [33 :var "local"]]]]]
+cost none :callee 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

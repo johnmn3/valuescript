@@ -2,25 +2,7 @@ vs-record 1
 name eve.flat.chunk/typed-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:db032d778f414ed45f5eceb85c2c47bb70dbb1b6190ee7fd8ed58f8954a07e00 100
-module meta meta.wasm sha256:0a5a0d81242a029b3066a8c13bb92f3e46e229e85bb31fcfdb68dd0e8d4967ca 818 kind=0
 module fn fn.wasm sha256:a57b0d138b1b815b3baacdcec8b4f79812a55b8262f93ed3dd636ce1dfd968e5 1015 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/typed-index"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01typed-index"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cx"
-leaf meta 10 "\x01tv"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:types"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -31,10 +13,11 @@ leaf fn 6 "vs.core/rt-field"
 leaf fn 7 "identity"
 leaf fn 8 "\x02:fp"
 leaf fn 9 "vs.core/rt-vec-lit"
-inline eve.flat.chunk/fp-key
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :types] t3] [:Get t3 [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/typed-index" ["cx" "tv"] [1 :any "dom get"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

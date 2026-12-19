@@ -2,16 +2,17 @@ vs-record 1
 name vs.interop/class?*
 source src/vs/interop.vs
 span sha256:0daabaa420c5c68a5b9979fda2cb2cf1da84c1bd2ed85306056bce6b08fab0d2 306
-module fn fn.wasm sha256:65f192c2896b14130abf97485a11cace6a7b205fab91e052c566630c8921336a 603 kind=1 arity=65
+module fn fn.wasm sha256:b8b77da4cd92eeb793b5501727506e59db4d2e2158d5b9b9d4bc42e634417b4b 640 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
 leaf fn 3 "java.lang.Class"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 type 1 [:all [t0 t1] [[:Get t0 [:key :vs-type] t1]] [:fn [[t0] :boolean]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/class?*" ["x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/class?*" ["x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :any "= of other than numbers and chars"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

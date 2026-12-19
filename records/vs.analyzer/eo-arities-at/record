@@ -3,7 +3,6 @@ name vs.analyzer/eo-arities-at
 source src/vs/analyzer.vs
 span sha256:6640cd32d849696c3cc71c3c5d01bfd6d62db5c030a40415698c4a5eabe8c042 494
 module fn fn.wasm sha256:6dd6e2dbd0afba04b6356ff6124e5a17d93949296803b59ae633b8fd7eb18e09 3871 kind=1
-module meta meta.wasm sha256:031c30735bb5e44a5373faf4b2abda8f8090c58185ca0bc3d7f126d1c952fae9 676 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
@@ -13,23 +12,10 @@ leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/eo-arities-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-arities-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long t5] [:Arith :add t3 :long t4] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 t5]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t6] [:Join [:tuple] t6 t2] [:Join t1 t4 t3]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

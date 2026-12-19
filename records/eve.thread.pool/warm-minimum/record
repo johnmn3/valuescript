@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.pool/warm-minimum
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:b5b06d5e664d655914fe92a922c7274cf6bccf14977e052acad374234fa49275 399
-module meta meta.wasm sha256:34945347705384eb712f4bd65b5a74067af06f2eddec689eb804f0cc5a5927fb 1066 kind=0
 module fn fn.wasm sha256:831149a2170d18b328602097fcc4456997e10ae0696c2010a70f8b1c5001bd94 2084 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/warm-minimum"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01warm-minimum"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The threads a growing pool keeps: :core if given; else none where a thread starts in a few ms, and the host's\x0a   parallelism (bounded by :max) where a start costs more (P\xc2\xa72.2's Piscina row: a Node worker's 79.8 ms)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01opts"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:core"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -46,11 +27,11 @@ leaf fn 20 "vs.core/num-gt"
 leaf fn 21 "\x02:max"
 leaf fn 22 "vs.core/num-inc"
 leaf fn 23 "vs.core/num-min"
-inline eve.thread-host/driving
-inline eve.thread-host/parallelism
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :min t2 :long t3] [:Get t0 [:key :core] [:or :nil t4]] [:Get t0 [:key :max] [:or :nil t5]] [:Join t3 :long t6] [:Join t4 t6 t1] [:Join t5 :long t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/warm-minimum" ["opts"] [1 :let "or__0" [2 :any "dom get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "ms" [7 :any "dom get"] [8 :if [9 :let "and__0" [10 :var "ms"] [11 :if [12 :var "and__0"] [13 :any "op > on a non-number"] [14 :var "and__0"]]] [15 :any "no-axiom vs.core/num-min"] [16 :const 0]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

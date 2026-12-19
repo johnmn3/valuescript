@@ -2,28 +2,7 @@ vs-record 1
 name eve.deftype-proto.sio/jvm-rewrite-set!-forms
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:67cbddd37f472446390dbbf8f792ebcee9fab876e19f8e05264b5aa28064a107 3966
-module meta meta.wasm sha256:faa57422223c113164d9f5e960eb20cb07021866520fc33954e8318ce6551902 982 kind=0
 module fn fn.wasm sha256:3a83b495b31991c3bfe9a0f223e0e057cb0c2dde20e6cbbbaf041fa26a532b39 9433 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.sio/jvm-rewrite-set!-forms"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.sio"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jvm-rewrite-set!-forms"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Rewrite (set! field val) to JVM ISlabIO write operations."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01field-map"
-leaf meta 13 "\x01slab-off-expr"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "\x01set!"
 leaf fn 2 "first"
@@ -106,11 +85,10 @@ leaf fn 78 "mapv"
 leaf fn 79 "map?"
 leaf fn 80 "clo-0ac4e2013f9ad5f2"
 leaf fn 81 "into"
-inline eve.deftype-proto.sio/jvm-emit-field-write
-inline eve.deftype-proto.vocab/ref-kind
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Assoc t1 [:key :mutability] :keyword t2] [:Get t0 :string t1] [:Get t1 [:key :mutability] t3] [:Get t1 [:key :name] t4] [:Get t1 [:key :offset] :string] [:Get t1 [:key :pointer?] t5] [:Get t1 [:key :ref?] [:or :nil t6]] [:Get t1 [:key :ref?] [:or :nil t7]] [:Get t1 [:key :type-class] t8] [:Get t1 [:key :type-hint] t13] [:Get t11 [:key :type-class] t12] [:Get t11 [:key :type-hint] t15] [:Get t9 [:key :type-class] t10] [:Get t9 [:key :type-hint] t14] [:Join [:map :keyword t18] t2 t9] [:Join [:map :keyword t19] t2 t11] [:Join t6 t5 t16] [:Join t7 t5 t17] [:Seqable t2 [:tuple :keyword t18]] [:Seqable t2 [:tuple :keyword t19]]] [:fn [[:nil t0 :string] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.sio/jvm-rewrite-set!-forms" ["form" "field-map" "slab-off-expr"] [1 :if [2 :let "and__0" [3 :any "no-axiom seq?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "= of other than numbers and chars"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom symbol?"] [12 :if [13 :var "and__2"] [14 :any "no-axiom contains?"] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "field-spec" [19 :any "dom get"] [20 :let "val-expr" [21 :call "eve.deftype-proto.sio/jvm-rewrite-set!-forms" [22 :any "dom nth"] [23 :var "field-map"] [24 :var "slab-off-expr"]] [25 :let "write" [26 :any "no-axiom list"] [27 :let "_" [28 :if [29 :op "identical?" ["any" "any"] [30 :const :kw] [31 :any "dom get"]] [32 :any "op throw"] [33 :const nil]] [34 :let "if_let__0" [35 :call "eve.deftype-proto.vocab/ref-kind" [36 :var "field-spec"]] [37 :if [38 :var "if_let__0"] [39 :let "kind" [40 :var "if_let__0"] [41 :any "no-axiom list"]] [42 :var "write"]]]]]]] [43 :if [44 :let "and__0'1" [45 :any "no-axiom seq?"] [46 :if [47 :var "and__0'1"] [48 :let "and__1'1" [49 :any "= of other than numbers and chars"] [50 :if [51 :var "and__1'1"] [52 :let "and__2'1" [53 :any "no-axiom symbol?"] [54 :if [55 :var "and__2'1"] [56 :any "no-axiom contains?"] [57 :var "and__2'1"]]] [58 :var "and__1'1"]]] [59 :var "and__0'1"]]] [60 :let "field-spec'1" [61 :any "dom get"] [62 :let "_'1" [63 :if [64 :any "no-axiom clojure.core/not"] [65 :any "op throw"] [66 :const nil]] [67 :let "_'2" [68 :if [69 :op "identical?" ["any" "any"] [70 :const :kw] [71 :any "dom get"]] [72 :any "op throw"] [73 :const nil]] [74 :let "_'3" [75 :if [76 :any "no-axiom clojure.core/not"] [77 :any "op throw"] [78 :const nil]] [79 :let "expected-expr" [80 :call "eve.deftype-proto.sio/jvm-rewrite-set!-forms" [81 :any "dom nth"] [82 :var "field-map"] [83 :var "slab-off-expr"]] [84 :let "new-expr" [85 :call "eve.deftype-proto.sio/jvm-rewrite-set!-forms" [86 :any "dom nth"] [87 :var "field-map"] [88 :var "slab-off-expr"]] [89 :any "no-axiom list"]]]]]]] [90 :if [91 :any "no-axiom seq?"] [92 :any "no-axiom with-meta"] [93 :if [94 :any "no-axiom vector?"] [95 :any "no-axiom with-meta"] [96 :if [97 :any "no-axiom map?"] [98 :any "no-axiom with-meta"] [99 :var "form"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.sio/jvm-rewrite-set!-forms" ["form" "field-map" "slab-off-expr"] [1 :if [2 :let "and__0" [3 :any "no-axiom seq?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "= of other than numbers and chars"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom symbol?"] [12 :if [13 :var "and__2"] [14 :any "no-axiom contains?"] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "field-spec" [19 :any "dom get"] [20 :let "val-expr" [21 :call "eve.deftype-proto.sio/jvm-rewrite-set!-forms" [22 :any "dom nth"] [23 :var "field-map"] [24 :var "slab-off-expr"]] [25 :let "write" [26 :any "no-axiom list"] [27 :let "_" [28 :if [29 :op "identical?" ["any" "any"] [30 :const ":immutable"] [31 :any "dom get"]] [32 :any "op throw"] [33 :const nil]] [34 :let "if_let__0" [35 :call "eve.deftype-proto.vocab/ref-kind" [36 :var "field-spec"]] [37 :if [38 :var "if_let__0"] [39 :let "kind" [40 :var "if_let__0"] [41 :any "no-axiom list"]] [42 :var "write"]]]]]]] [43 :if [44 :let "and__0'1" [45 :any "no-axiom seq?"] [46 :if [47 :var "and__0'1"] [48 :let "and__1'1" [49 :any "= of other than numbers and chars"] [50 :if [51 :var "and__1'1"] [52 :let "and__2'1" [53 :any "no-axiom symbol?"] [54 :if [55 :var "and__2'1"] [56 :any "no-axiom contains?"] [57 :var "and__2'1"]]] [58 :var "and__1'1"]]] [59 :var "and__0'1"]]] [60 :let "field-spec'1" [61 :any "dom get"] [62 :let "_'1" [63 :if [64 :any "no-axiom clojure.core/not"] [65 :any "op throw"] [66 :const nil]] [67 :let "_'2" [68 :if [69 :op "identical?" ["any" "any"] [70 :const ":serialized"] [71 :any "dom get"]] [72 :any "op throw"] [73 :const nil]] [74 :let "_'3" [75 :if [76 :any "no-axiom clojure.core/not"] [77 :any "op throw"] [78 :const nil]] [79 :let "expected-expr" [80 :call "eve.deftype-proto.sio/jvm-rewrite-set!-forms" [81 :any "dom nth"] [82 :var "field-map"] [83 :var "slab-off-expr"]] [84 :let "new-expr" [85 :call "eve.deftype-proto.sio/jvm-rewrite-set!-forms" [86 :any "dom nth"] [87 :var "field-map"] [88 :var "slab-off-expr"]] [89 :any "no-axiom list"]]]]]]] [90 :if [91 :any "no-axiom seq?"] [92 :any "no-axiom with-meta"] [93 :if [94 :any "no-axiom vector?"] [95 :any "no-axiom with-meta"] [96 :if [97 :any "no-axiom map?"] [98 :any "no-axiom with-meta"] [99 :var "form"]]]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

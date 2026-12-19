@@ -2,39 +2,20 @@ vs-record 1
 name eve.map/collect-tree-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:4ab58fce36ecd8e3d93ef68a8c2fb229c608b645556ca2679b85f857581d4229 2435
-module meta meta.wasm sha256:4daa6d602805e9ebb1aebb30fb18bb3ed58ce48f3ea4aa66aed2b4107787839e 1004 kind=0
-module fn fn.wasm sha256:5d5e5427dbc3487506e41dbc53e20987dba1c9959cedb723ed6cbcb99adef45a 972 kind=1 arity=67
-leaf meta 0 "eve.map/collect-tree-diff-offsets"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01collect-tree-diff-offsets"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Like retire-tree-diff! but COLLECTS slab-qualified offsets instead of freeing.\x0a        Returns a vector of old-tree node offsets that differ from new-tree."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01old-root"
-leaf meta 13 "\x01new-root"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:2f9cc9e5cdc5c836548d5937b23240b133c7278c6533e196541adc78d9c3301b 972 kind=1 arity=67
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "=="
 leaf fn 3 "transient"
 leaf fn 4 "volatile!"
 leaf fn 5 "identity"
-leaf fn 6 "clo-0e2fb4278db0ee1a"
+leaf fn 6 "clo-8e31ee4757f3e156"
 leaf fn 7 "deref"
 leaf fn 8 "persistent!"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :none :nil] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/collect-tree-diff-offsets" ["sio" "old-root" "new-root"] [1 :if [2 :let "or__0" [3 :any "no-axiom =="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom =="]]] [8 :op "vector" []] [9 :let "result" [10 :any "no-axiom clojure.core/volatile!"] [11 :let "_" [12 :let "walk" [13 :fn []] [14 :any "lcall"]] [15 :any "no-axiom clojure.core/persistent!"]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

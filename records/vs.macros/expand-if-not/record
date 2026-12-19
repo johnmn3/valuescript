@@ -4,25 +4,10 @@ source src/vs/macros.vs
 span sha256:c43a3d99d2265dd986248fa06f4793137241f3d79f7f1bd3b04436d313bfc00a 104
 module fn fn.wasm sha256:63681885e3380ab964d2c53f61aa9f3a1a46b96039de713290c6d2db779a8bba 351 kind=1
 module fn.1 fn.1.wasm sha256:ee722599f74e91418cba385cf46795608a4ae28e23a03e8f6b9877c04a1b1bb2 353 kind=1
-module meta meta.wasm sha256:ab289da0b625dd9fe5a9ef82631bcdedb96629fd1d08cc85c02dd2f8c83b96b9 709 kind=0
 leaf fn 0 "vs.macros/-if-not2"
 leaf fn.1 0 "vs.macros/-if-not3"
-leaf meta 0 "vs.macros/expand-if-not"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-if-not"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01test"
-leaf meta 10 "\x01then"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x01else"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]] [[t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

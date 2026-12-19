@@ -3,7 +3,6 @@ name vs.meter.schedule/frame-bytes-under
 source src/vs/meter/schedule.vs
 span sha256:3f6de0b8018dd3856762a5e36d5f0df1b3c4eb404ae7ce9d138cf1ec72b58542 832
 module fn fn.wasm sha256:f46fe044fc0e145b2a7d02f216d3f0f8f2d2765fff7c8de4061b912afc237f16 1375 kind=1
-module meta meta.wasm sha256:9ee95ede40bd71dc8a10c4b29b40f2504f0e0c6a5799a56328b8e1b7ba542c9e 986 kind=0
 leaf fn 0 "\x02:s2"
 leaf fn 1 "get"
 leaf fn 2 "\x02:frame"
@@ -16,27 +15,10 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "nth"
 leaf fn 11 "vs.core/num-double"
-leaf meta 0 "vs.meter.schedule/frame-bytes-under"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01frame-bytes-under"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a callee's frame on the logical stack under \xcf\x83 sigma: the activation's bytes + the bytes of its params and locals\x0a   (value types, :i32 :i64 :f32 :f64 :v128 :ref) + its maximum operand stack's bytes"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sigma"
-leaf meta 12 "\x01local-types"
-leaf meta 13 "\x01max-operand-bytes"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t3 t6 t7] [:Arith :add t4 t2 t5] [:Get t0 [:key :s2] t11] [:Get t10 [:key :activation-bytes] t4] [:Get t10 [:key :value-bytes] t8] [:Get t11 [:key :frame] t10] [:Get t8 t9 t6] [:Join t5 t7 t3] [:Seqable t1 t9]] [:fn [[t0 t1 t2] t3]]]
 typed 0 any,any,long>long fn$t0
 typed 1 any,any,double>double fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/vs-quote
 source src/vs/analyzer.vs
 span sha256:4d2a5d9c0e8bd99ccf6162d468e989fb244fa2335b3f0e2509049171d68b99b7 547
 module fn fn.wasm sha256:77ea96313d65e53a8b8f8c11cd10f82a85006c740a002648f74050ae2b04b8d2 1711 kind=1
-module meta meta.wasm sha256:4126576d43c8943a709875caff623e84b8603bb6bbdd2d867a5f624b27afdd7e 701 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/quote-meta-wrap"
 leaf fn 2 "vs.analyzer/vs-analyze"
@@ -13,23 +12,8 @@ leaf fn 5 "vs.analyzer/vs-analyze-literal"
 leaf fn 6 "vs.analyzer/form-set?"
 leaf fn 7 "vs.analyzer/quote-built-num?"
 leaf fn 8 "vs.analyzer/quote-built"
-leaf meta 0 "vs.analyzer/vs-quote"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-quote"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-quote-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "make-quote-node"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

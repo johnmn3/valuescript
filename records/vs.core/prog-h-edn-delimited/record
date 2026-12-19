@@ -3,7 +3,6 @@ name vs.core/prog-h-edn-delimited
 source src/vs/core.vs
 span sha256:6fdddebe8a4b196ec5fe773a3e2c22951bd57972244bcc24e5d7e92963bc355e 366
 module fn fn.wasm sha256:acc67d09100e9e2af87fe3fb4f5081549c283f32239448618635d644497e1ab6 1732 kind=1
-module meta meta.wasm sha256:7981c84881749e30e0e511df4f8030f28984db382f02aa2407dd4842f82540bf 709 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-edn-read"
@@ -13,24 +12,9 @@ leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/rt-vec0"
 leaf fn 7 "vs.core/rt-vconj-lin"
 leaf fn 8 "vs.core/rt-accpush"
-leaf meta 0 "vs.core/prog-h-edn-delimited"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-edn-delimited"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01opts"
-leaf meta 12 "\x01d"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--2
 type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :default] t2] [:Get t1 [:key :readers] t3]] [:fn [[t0 :nil t1 :long] [:any :recursive-type]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

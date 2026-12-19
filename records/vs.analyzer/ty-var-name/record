@@ -3,26 +3,12 @@ name vs.analyzer/ty-var-name
 source src/vs/analyzer.vs
 span sha256:ab13318e8061c51ed1b4df6bdd7eee44066cb61865f9335f2bf83f45d02d47da 61
 module fn fn.wasm sha256:8ff0d0272e0eed5957b393d1b3c3d5c7a569e0f9ebd6a210bc7e4a8c3d742120 542 kind=1
-module meta meta.wasm sha256:9ae2dfaf5cdbdd84e11fb03daeb41a77ad48c92f2c570540f6c8892b1ca468db 660 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "op"
 leaf fn 2 "var"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "name"
-leaf meta 0 "vs.analyzer/ty-var-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-var-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "name"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

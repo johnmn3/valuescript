@@ -2,29 +2,7 @@ vs-record 1
 name eve.set/value-matches?
 source vendor/eve/src/eve/set.cljc
 span sha256:f2f0cdb0b5eab1ce47c495510be0f353b8cdbeac29a9b901ef33be7c219da563 242
-module meta meta.wasm sha256:76102a6c69b9395aa6e6f2bd32ad6c40c4a23fd3e3f329f24f126dbcce7a2bc4 919 kind=0
 module fn fn.wasm sha256:fd68d0bbd0be48974a57644e34c052039d2ce5762e1d0ef743e3f52a7d3528e2 8966 kind=1 arity=68
-leaf meta 0 "eve.set/value-matches?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01value-matches?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Check if value bytes at pos match vb."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01node-off"
-leaf meta 13 "\x01pos"
-leaf meta 14 "\x01vb"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/load-i32"
@@ -42,12 +20,11 @@ leaf fn 13 "vs.core/num-not-equals"
 leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "vs.core/num-add"
 leaf fn 16 "mmap/u8"
-inline eve.set/bytes-length
-inline eve.slab-io/bytes-equal-at?
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t3] [:Arith :add t1 :long t5] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/value-matches?" ["sio" "node-off" "pos" "vb"] [1 :let "stored-len" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "node-off"] [5 :var "pos"]] [6 :if [7 :any "no-axiom =="] [8 :call "eve.slab-io/bytes-equal-at?" [9 :var "sio"] [10 :var "node-off"] [11 :op "+" ["box" "box"] [12 :var "pos"] [13 :const 4]] [14 :var "vb"]] [15 :const nil]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,4 +1,3 @@
-clojure.core/merge
 eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY
 eve.deftype-proto.coalesc/DESC_DATA_LENGTH
 eve.deftype-proto.coalesc/DESC_LOCK_OWNER
@@ -12,14 +11,9 @@ eve.deftype-proto.coalesc/desc-store!
 eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR
 eve.host/long
 eve.slab-io/region-store-i32!
-list
 vs.core/num-bor
 vs.core/num-inc
 vs.core/num-long
 vs.core/num-mod
 vs.core/num-shl
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

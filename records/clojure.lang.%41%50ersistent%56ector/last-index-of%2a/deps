@@ -1,7 +1,9 @@
--
-<
-=
-count
-nth
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/cond-core
 vs.macros/defn-core

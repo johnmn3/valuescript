@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-band
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-shr
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit.wasm-builder/-WBU8-TK
 vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at
 vs.jit.wasm-builder/frame-create

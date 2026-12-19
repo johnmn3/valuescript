@@ -3,7 +3,6 @@ name vs.analyzer/caps-compile-check
 source src/vs/analyzer.vs
 span sha256:cc9215e249419008767468ce60d53af3520fa9b3b11367bc778c9fea95219e25 3671
 module fn fn.wasm sha256:85cc90810eda27151208d7de0c8a232e86fcb055854a3317655a905006e2dbfd 9232 kind=1
-module meta meta.wasm sha256:d65381b0a73b53445fb85f487bcc8708261ea336543fd45db4ff509052c01cbb 691 kind=0
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -106,25 +105,13 @@ leaf fn 98 "quote"
 leaf fn 99 "vs.reader-host/sym"
 leaf fn 100 "start!"
 leaf fn 101 "vs.analyzer/accumulator-2"
-leaf meta 0 "vs.analyzer/caps-compile-check"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-compile-check"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "\x01opts"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-def-form?
 inline vs.analyzer/caps-entry-prelude
 inline vs.analyzer/eo-ns-form-name
 inline vs.analyzer/parse-ns-form
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t1 :keyword [:or :nil t4]] [:Get t2 :keyword t3] [:Get t4 :string t2] [:Seqable t4 [:tuple :string t5]]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/caps-compile-check vs.analyzer/eo-note-arities! vs.analyzer/eo-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

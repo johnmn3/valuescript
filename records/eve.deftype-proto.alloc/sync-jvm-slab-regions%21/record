@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/sync-jvm-slab-regions!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:8534d9694da09ec2397a3e4448f41410b02a1e57978486abe14a0aefcb42c835 1365
-module meta meta.wasm sha256:7253bd1a154fc0c435d14fde28f126af950b13a899e453560a9683052e89e3f1 1518 kind=0
 module fn fn.wasm sha256:129ee38acbd32c06e7b51dfbf7b9894f3e66870c311985e8d6887f234b430054 12313 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sync-jvm-slab-regions!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Force every region the JVM slab ctx holds \xe2\x80\x94 the slab data regions,\x0a        the allocator bitmap regions and the three descriptor-column regions\x0a        (the table, the flags and the pointer columns: on an mmap domain the\x0a        last two are files of their own) \xe2\x80\x94 to durable storage\x0a        (eve.mem/sync-region!: a region that cannot force, a heap region,\x0a        answers nil). The whole-domain force: a batch journal flush,\x0a        eve.atom/sync! and every checkpoint. (H3, eve-mmap-journal-plan\x0a        \xc2\xa71.4: the flags and pointer columns were missing here, so a whole-\x0a        domain force left them in the page cache while sync-jvm-touched-\x0a        classes! forced them.)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"
@@ -82,11 +64,11 @@ leaf fn 57 "vs.core/rt-ptc-call1"
 leaf fn 58 "next"
 leaf fn 59 "vs.core/num-add"
 leaf fn 60 "mmap/i32"
-inline eve.mem/sync-region!
-inline eve.slab-io/domain-ctx
 type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/sync-jvm-slab-regions!" ["sio"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :var "sio"]] [4 :let "paths" [5 :call "eve.deftype-proto.alloc/ctx-file-paths" [6 :var "ctx"] [7 :any "no-axiom range"]] [8 :if [9 :any "no-axiom not"] [10 :let "_" [11 :loop [["doseq__0" [12 :let "doseq-c__0" [13 :any "vector-items"] [14 :if [15 :any "no-axiom vs.core/rt-kvec?"] [16 :if [17 :op "<" ["raw" "raw"] [18 :const 0] [19 :any "count-receiver"]] [20 :var "doseq-c__0"] [21 :const nil]] [22 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [23 :if [24 :any "no-axiom vs.core/rt-kvec?"] [25 :const 0] [26 :const -1]]] ["doseq-n__0" [27 :if [28 :op "<" ["raw" "raw"] [29 :var "doseq-i__0"] [30 :const 0]] [31 :const 0] [32 :any "count-receiver"]]]] [33 :if [34 :var "doseq__0"] [35 :let "arr" [36 :if [37 :op "<" ["raw" "raw"] [38 :var "doseq-i__0"] [39 :const 0]] [40 :any "no-axiom clojure.core/first"] [41 :any "dom nth"]] [42 :let "_'1" [43 :if [44 :var "arr"] [45 :loop [["doseq__1" [46 :let "doseq-c__1" [47 :var "arr"] [48 :if [49 :any "no-axiom vs.core/rt-kvec?"] [50 :if [51 :op "<" ["raw" "raw"] [52 :const 0] [53 :any "count-receiver"]] [54 :var "doseq-c__1"] [55 :const nil]] [56 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__1" [57 :if [58 :any "no-axiom vs.core/rt-kvec?"] [59 :const 0] [60 :const -1]]] ["doseq-n__1" [61 :if [62 :op "<" ["raw" "raw"] [63 :var "doseq-i__1"] [64 :const 0]] [65 :const 0] [66 :any "count-receiver"]]]] [67 :if [68 :var "doseq__1"] [69 :let "r" [70 :if [71 :op "<" ["raw" "raw"] [72 :var "doseq-i__1"] [73 :const 0]] [74 :any "no-axiom clojure.core/first"] [75 :any "dom nth"]] [76 :let "_'2" [77 :if [78 :var "r"] [79 :call "eve.mem/sync-region!" [80 :var "r"]] [81 :const nil]] [82 :recur [83 :if [84 :op "<" ["raw" "raw"] [85 :var "doseq-i__1"] [86 :const 0]] [87 :any "no-axiom clojure.core/next"] [88 :if [89 :op "<" ["raw" "raw"] [90 :op "+" ["raw" "raw"] [91 :var "doseq-i__1"] [92 :const 1]] [93 :var "doseq-n__1"]] [94 :var "doseq__1"] [95 :const nil]]] [96 :if [97 :op "<" ["raw" "raw"] [98 :var "doseq-i__1"] [99 :const 0]] [100 :const -1] [101 :op "+" ["raw" "raw"] [102 :var "doseq-i__1"] [103 :const 1]]] [104 :var "doseq-n__1"]]]] [105 :const nil]]] [106 :const nil]] [107 :recur [108 :if [109 :op "<" ["raw" "raw"] [110 :var "doseq-i__0"] [111 :const 0]] [112 :any "no-axiom clojure.core/next"] [113 :if [114 :op "<" ["raw" "raw"] [115 :op "+" ["raw" "raw"] [116 :var "doseq-i__0"] [117 :const 1]] [118 :var "doseq-n__0"]] [119 :var "doseq__0"] [120 :const nil]]] [121 :if [122 :op "<" ["raw" "raw"] [123 :var "doseq-i__0"] [124 :const 0]] [125 :const -1] [126 :op "+" ["raw" "raw"] [127 :var "doseq-i__0"] [128 :const 1]]] [129 :var "doseq-n__0"]]]] [130 :const nil]]] [131 :const nil]] [132 :const nil]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

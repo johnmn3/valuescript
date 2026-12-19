@@ -3,7 +3,6 @@ name vs.macros/binding-core
 source src/vs/macros.vs
 span sha256:905b5624d59a793815c1a03a14c69e0472f7ec7ca50e23a8ac6114351983dec7 1204
 module fn fn.wasm sha256:a1a7b98fc0a525b4de5d6d640ef47ac2bf41f445ec8a3c3aaceffda0acbf61ad 11696 kind=1
-module meta meta.wasm sha256:a5b75281cd7f6b2cbe00edcd2f78c0e710322717d709568df53618c4c6965732 680 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.core/num-bnot"
@@ -30,21 +29,6 @@ leaf fn 22 "try"
 leaf fn 23 "vs.macros/one-or-do"
 leaf fn 24 "finally"
 leaf fn 25 "pop-thread-bindings"
-leaf meta 0 "vs.macros/binding-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01binding-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "\x01body"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -57,5 +41,7 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

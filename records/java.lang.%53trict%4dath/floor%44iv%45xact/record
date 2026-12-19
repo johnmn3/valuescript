@@ -1,27 +1,33 @@
 vs-record 1
 name java.lang.StrictMath/floorDivExact
 source src/java/lang/StrictMath.vs
-span sha256:c7a8cc57bb16ea9219f7effb2792bcd0ca3a70c2a71bf442b8a15019d7e73d4d 128
-module fn fn.wasm sha256:e646e68f4c45fe92efc363a4eba62fb080715e4f5256e282785eafd29243f60e 1919 kind=1 arity=66
-leaf fn 0 "values-equal"
+span sha256:ab2f2c98881b160d7d1251d978534f483a55c1922b1f2c632306edef131f0d29 113
+module fn fn.wasm sha256:dfb4d7b8fd5669b700893dbd4847d22720d05e13b9f04f3b83ae3792d30c9c72 1778 kind=1 arity=66
+leaf fn 0 "=="
 leaf fn 1 "vs.core/num-integer?"
-leaf fn 2 "less-or-equal"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "java.lang.ArithmeticException"
-leaf fn 5 "\x02:message"
-leaf fn 6 "long overflow"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "floorDiv"
-leaf fn 11 "java.lang.StrictMath/-longs!"
-leaf fn 12 "/ by zero"
-leaf fn 13 "quot"
-leaf fn 14 "less-than"
-leaf fn 15 "values-not-equal"
+leaf fn 2 "java.lang.StrictMath/-long-min"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.ArithmeticException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "long overflow"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "floorDiv"
+leaf fn 13 "java.lang.StrictMath/-longs!"
+leaf fn 14 "/ by zero"
+leaf fn 15 "vs.core/num-quot"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/num-not-equals"
+leaf fn 18 "vs.core/num-mul"
+leaf fn 19 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul t3 t1 t4] [:Arith :quot t0 t1 t3] [:Arith :sub t3 :long t5] [:Join t0 t6 t2] [:Join t5 t3 t6]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/floorDivExact" ["x" "y"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-integer?"] [8 :if [9 :var "and__1"] [10 :any "no-axiom <="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "java.lang.StrictMath/-long-overflow!"] [14 :call "java.lang.StrictMath/floorDiv" [15 :var "x"] [16 :var "y"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/floorDivExact" ["x" "y"] [1 :if [2 :let "and__0" [3 :any "no-axiom =="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-integer?"] [8 :if [9 :var "and__1"] [10 :any "= of other than numbers and chars"] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "java.lang.StrictMath/-long-overflow!"] [14 :call "java.lang.StrictMath/floorDiv" [15 :var "x"] [16 :var "y"]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

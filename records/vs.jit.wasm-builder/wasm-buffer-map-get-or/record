@@ -2,32 +2,16 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-map-get-or
 source src/vs/jit/wasm_builder.vs
 span sha256:ac65e512c0a231d00db105bb23755968f8d7a856c64ee6c71af2e2f3bf1f8e3f 127
-module fn fn.wasm sha256:ec31d8fb692e24d5b0c285373a87ba7b1264885a1d74420d5f3aded7f3132368 3361 kind=1
-module meta meta.wasm sha256:c0972aa71fcfb35cd11dbcad919cd1ab44c444886474763c5a30c73fb71b4f67 725 kind=0
+module fn fn.wasm sha256:9e6df1f622a1e68744aaa2e5ba17b4a704298711540f2ea9ea397a90a302a614 3673 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "identity"
 leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-add"
-leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasm-buffer-map-get-or"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01dflt"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-map-find
 inline vs.jit.wasm-builder/wasm-buffer-map-val
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

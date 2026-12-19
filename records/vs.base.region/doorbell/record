@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.region/doorbell
 source src/vs/base/region.vs
 span sha256:9584f7f87e9642efc26b8ffac9957415269bc9094a6f31f54a75a1cdd88587a1 76
-module fn fn.wasm sha256:10aca1e3eb5ba8913bf5edc9a9279a111bdeca6a2fa5cb128f984e577299c4be 1393 kind=1 arity=64
+module fn fn.wasm sha256:c6d7a873d1fbc25d066092d89b332756e9cb8ea65aaeb2fa69cfe30815636336 1334 kind=1 arity=64
 leaf fn 0 "vs.base.region/-doorbell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,14 +13,17 @@ leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 leaf fn 9 "parse-long"
-leaf fn 10 "mmap/load-i32"
-leaf fn 11 "values-not-equal"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "mmap/load-i32"
 leaf fn 12 "vs.mmap: the doorbell is not served (version word is not 1)"
 leaf fn 13 "\x02:doorbell"
 leaf fn 14 "reset!"
 type 1 [:fn [[] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.region/doorbell" [] [1 :let "or__0" [2 :any "dom deref"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "dom reset!"]]]]
 cost none :any 2
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

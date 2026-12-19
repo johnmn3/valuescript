@@ -2,25 +2,7 @@ vs-record 1
 name eve.vec/clone-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:4aeace03772967125c78f8f77fb1f2ef6f6c24208c283a0d8aba81a9dee856ef 182
-module meta meta.wasm sha256:e5530330ac97628fee89590dd47302b712d922256a875346c91d8db280700410 810 kind=0
 module fn fn.wasm sha256:bad32cc551be5219845542f47731410330c9189974397a2206aba365b6194bb2 4312 kind=1 arity=66
-leaf meta 0 "eve.vec/clone-node!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01clone-node!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01src-off"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
@@ -37,11 +19,11 @@ leaf fn 12 "mmap/copy!"
 leaf fn 13 "eve.deftype-proto.alloc/-sio-copy-block!"
 leaf fn 14 "vs.core/num-add"
 leaf fn 15 "mmap/i32"
-inline eve.slab-io/alloc!
-inline eve.slab-io/copy-block!
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/clone-node!" ["sio" "src-off"] [1 :let "byte-size" [2 :op "*" ["raw" "raw"] [3 :any "op var"] [4 :const 4]] [5 :let "new-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :var "byte-size"]] [9 :let "_" [10 :call "eve.slab-io/copy-block!" [11 :var "sio"] [12 :var "new-off"] [13 :const 0] [14 :var "src-off"] [15 :const 0] [16 :var "byte-size"]] [17 :var "new-off"]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/clone-node!" ["sio" "src-off"] [1 :let "byte-size" [2 :op "*" ["raw" "raw"] [3 :const "#'eve.vec/NODE_SIZE"] [4 :const 4]] [5 :let "new-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :var "byte-size"]] [9 :let "_" [10 :call "eve.slab-io/copy-block!" [11 :var "sio"] [12 :var "new-off"] [13 :const 0] [14 :var "src-off"] [15 :const 0] [16 :var "byte-size"]] [17 :var "new-off"]]]]]
+cost none :callee 6
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

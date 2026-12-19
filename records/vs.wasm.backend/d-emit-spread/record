@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
 span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
-module fn fn.wasm sha256:dd3103b93432011c5e01677b16eef0b7d96c251b7019f11fa6af48a02ef39311 4034 kind=1
-module meta meta.wasm sha256:9bfe7b9bb7371865fc78283329bacdabef72f81fa72258af60cfb2f394986cf1 2528 kind=0
+module fn fn.wasm sha256:777216f1050b184f9d5cb416f8b0d33179a16f1e638d0f4583b5719329205157 4190 kind=1
 leaf fn 0 "vs.jit-wasm/w5-spread-off"
 leaf fn 1 "vs.compiler-utils/dsl-list0"
 leaf fn 2 "vs.wasm.backend/callee"
@@ -38,32 +37,12 @@ leaf fn 30 "vs.compiler-utils/dsl-list1"
 leaf fn 31 "vs.compiler-utils/form-conj"
 leaf fn 32 "vs.wasm.backend/host-type"
 leaf fn 33 "vs.compiler-utils/pair"
-leaf meta 0 "vs.wasm.backend/d-emit-spread"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-spread"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-spread: a call wider than the frame's call-direct slots \xe2\x80\x94 the arguments conj'd in order onto one kernel\x0a   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt].\x0a   Under THE SESSION's exec (a record it loads, and dumps for the program's link): `(apply S <the vector>)` \xe2\x80\x94 u.d2 of\x0a   `apply` over S's value read by its CONSTANT name, `(make-fn-value S)` through u.d1, the shape THE LINK reads as a fn\x0a   value by name (boot.vs $lk_dsite rule (2)). The session's runtime once answered the \"S &N\" leaf itself (program-runtime\x0a   $ld_spread, which stripped the suffix and read S's value from the COMPUTED name); a computed name reaching\x0a   prog:lookup-value/L made every mint downstream of its param untrusted, and THE LINK's core walk took the coarse fallback\x0a   \xe2\x80\x94 MEASURED (the macro lane's landing, 2026-11-17): `E 1482 32040 33554433 0` (reason 2, the mint's cid unknown), and with\x0a   $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such.\x0a   The text `make-fn-value` is cut from a constant that names no row (a trailing space; a space never occurs in a name):\x0a   the bare constant keys make-fn-value/1's closure row (THE LINK's rule (3)), so the core's walk took it for a cid a\x0a   closure can carry, made make-fn-value/1 an arm of invoke.d1, and every value a closure is invoked with became a name\x0a   fnval mints \xe2\x80\x94 MEASURED (2026-11-18, the path boot.vs now prints): pm_serve -> pm_ask -> pcall1 -> apply-value-1/2 ->\x0a   leg!not-callable -> pthrow_cast -> pstr1 -> cv_prstr -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 ->\x0a   clo-new, `E 1482 32040 33673601 0`. No other constant of the corpus had that text."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01vc"
-leaf meta 15 "\x01vj"
-leaf meta 16 "\x01d1"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

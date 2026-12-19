@@ -2,33 +2,16 @@ vs-record 1
 name eve.deftype-proto.serialize/process-private-kind?
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:ae16d41a6d3b5c74961ec3ad9d8f79edc678c04aba348dfbc80747cd1179807e 152
-module meta meta.wasm sha256:7c1b89e4d4f24e70380ebc609d682d1c72c4c143e95e4a1fd0289a1e582a5483 913 kind=0
 module fn fn.wasm sha256:840a7c37fb791e5f49648407c3c54d1f9b8c7154b28b2912376184cf37af0b2a 580 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.serialize/process-private-kind?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.serialize"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01process-private-kind?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "True for a block kind (header byte 0) a runtime keeps to its own process."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-int"
 leaf fn 1 "eve.deftype-proto.serialize/PROCESS_PRIVATE_KIND_MIN"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-ge"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 392 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 322 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/process-private-kind?" ["b"] [1 :any "no-axiom vs.core/num-ge"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-anode-ctor-callee?
 source src/vs/jit_wasm.vs
 span sha256:5c2cfd26287127fe53061d531347343bb20051c08cfc6d2caa9562b549c040ad 7602
 module fn fn.wasm sha256:7e4dfa18c734e71e92ad9266c6f0c1c07f0cfb7bbdd4ecf18e769ccff616aa33 4497 kind=1
-module meta meta.wasm sha256:de8e1fb267a159b1676b14450b30f36a38e4c72f82598dd2af2204abde1aefc0 683 kind=0
 leaf fn 0 "make-if-node"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "make-set-bang-node"
@@ -40,20 +39,7 @@ leaf fn 32 "make-try-node"
 leaf fn 33 "make-js-star-node"
 leaf fn 34 "make-interop-prop-symbol-node"
 leaf fn 35 "make-interop-method-symbol-node"
-leaf meta 0 "vs.jit-wasm/w5-anode-ctor-callee?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-anode-ctor-callee?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

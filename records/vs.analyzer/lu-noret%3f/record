@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/lu-noret?
 source src/vs/analyzer.vs
 span sha256:46723f6b21c658c5eedde8c59bf6edbfb31c991eb612c6072ae4ebe6ff23f618 374
-module fn fn.wasm sha256:92f52548a491f2abfd33cdf68fb0543a4230c0ea801e7376603453bf9cc8149f 1292 kind=1
-module meta meta.wasm sha256:bb90499b01d047676b38338a4ce0c5f3687db78305abc584fd0a5e80d85e0cee 680 kind=0
+module fn fn.wasm sha256:802780cadee698aae88d94beea505416bae56d20788eec41ca97cb56f8b30638 1448 kind=1
 leaf fn 0 "vs.analyzer/lu-noret"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,23 +14,9 @@ leaf fn 7 "vs.core/num-sub"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "js-nth"
 leaf fn 10 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/lu-noret?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-noret?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01i"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-noret-key
 type 1 [:fn [[:string :string :string] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

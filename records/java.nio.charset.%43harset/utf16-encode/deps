@@ -1,12 +1,12 @@
-+
--
-<
 apply
-bit-and
-bit-shift-right
 bytes
 concat
 java.nio.charset.Charset/-code-points
 java.nio.charset.Charset/u16-bytes
 map
+vs.core/num-add
+vs.core/num-band
+vs.core/num-lt
+vs.core/num-shr
+vs.core/num-sub
 vs.macros/defn-core

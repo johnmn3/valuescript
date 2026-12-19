@@ -1,0 +1,31 @@
+vs-record 1
+name clo-7937c9e23377b6f4
+source src/java/lang/Object.vs
+span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
+module clo-7937c9e23377b6f4 clo-7937c9e23377b6f4.wasm sha256:bcb38f1521b09eaef991493d0c37a96e358b388e59c8eedbd8bbf45e6042058a 1794 kind=1 cid=clo-7937c9e23377b6f4 capc=0 argc=1 arity=65
+leaf clo-7937c9e23377b6f4 0 "map?"
+leaf clo-7937c9e23377b6f4 1 "\x02:vs-type"
+leaf clo-7937c9e23377b6f4 2 "vs.core/rt-get-door"
+leaf clo-7937c9e23377b6f4 3 "vs.core/prog--get--2"
+leaf clo-7937c9e23377b6f4 4 "java.lang.Object"
+leaf clo-7937c9e23377b6f4 5 "vs.core/num-equals"
+leaf clo-7937c9e23377b6f4 6 "java.lang.Object@"
+leaf clo-7937c9e23377b6f4 7 "\x02:id"
+leaf clo-7937c9e23377b6f4 8 "str"
+leaf clo-7937c9e23377b6f4 9 "lookup-value"
+leaf clo-7937c9e23377b6f4 10 "list"
+leaf clo-7937c9e23377b6f4 11 "vs.core/num-quot"
+leaf clo-7937c9e23377b6f4 12 "vs.core/num-mul"
+leaf clo-7937c9e23377b6f4 13 "vs.core/num-sub"
+leaf clo-7937c9e23377b6f4 14 "0123456789abcdef"
+leaf clo-7937c9e23377b6f4 15 "vs.core/num-add"
+leaf clo-7937c9e23377b6f4 16 "vs.core/rt-text-subs3"
+leaf clo-7937c9e23377b6f4 17 "cons"
+leaf clo-7937c9e23377b6f4 18 "vs.core/rt-lng-bits"
+leaf clo-7937c9e23377b6f4 19 "apply"
+leaf clo-7937c9e23377b6f4 20 "vs.core/rt-str2-door"
+leaf clo-7937c9e23377b6f4 21 "vs.core/prog--str--2"
+leaf clo-7937c9e23377b6f4 22 "toString"
+leaf clo-7937c9e23377b6f4 23 "vs.interop/object-method"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

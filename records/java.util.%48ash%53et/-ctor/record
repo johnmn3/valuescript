@@ -2,20 +2,22 @@ vs-record 1
 name java.util.HashSet/-ctor
 source src/java/util/HashSet.vs
 span sha256:89519542e982e16d86d93494a21cebb31b6d3f78e39769211ab3d2eeb8e4b74e 307
-module fn fn.wasm sha256:e4b0de99651cdb4bd0afc02c0daa5841c517852057211bc5483a12a8697c9c1b 697 kind=1 arity=65
+module fn fn.wasm sha256:3edde139482c3c164095e2cd12f81b201b76d1a87e6337e5c47ab89ca749449b 697 kind=1 arity=65
 leaf fn 0 "clo-a19c568d38400419"
-leaf fn 1 "clo-2db0de9d3562e17a"
+leaf fn 1 "clo-af47e3fa284be975"
 leaf fn 2 "clo-7a5fd63abbcae110"
 leaf fn 3 "cons"
 leaf fn 4 "make-arity-fn"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0] [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[:string] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
-pipeline abi modules 114 stream
-cost v1 resources=blocks,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Counted t4] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t5] [:Join [:or :nil [:seq t12]] t8 t10] [:Join [:or :nil t1] [:vec t13] t14] [:Join [:tuple] t15 t4] [:Join [:vec [:any :apply-unknown]] t14 t16] [:Join [:vec [:any :apply-unknown]] t16 t15] [:Join t4 :nil t6] [:Join t6 [:or :nil [:seq t11]] t9] [:Join t7 :nil t8] [:Join t9 t10 [:or :nil t7]] [:Seqable [:or :nil t1] t13] [:Seqable t4 t11] [:Seqable t7 t12]] [:fn [[t0] [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil t1]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
+pipeline abi modules 110 stream
+cost v1 resources=blocks,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.HashSet/-ctor" ["fqcn"] [1 :fn []]]
 cost lp c.1 1
 cost lp s.1 136
 cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

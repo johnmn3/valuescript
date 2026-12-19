@@ -2,27 +2,7 @@ vs-record 1
 name eve.tally/hold!
 source vendor/eve/src/eve/tally.cljc
 span sha256:700b6575076cbe15a74677c32441eacf69b776d0f7bf995c0c7fbd0ace957aff 1110
-module meta meta.wasm sha256:b282036f80f84cbb8aa076044eb0ad79a0a702db8c41be042783a973a36c3d5b 990 kind=0
 module fn fn.wasm sha256:cd6028a08be4be7c9054347b4b64b93ddb8c2e0c62f646951322462bb6db148b 3326 kind=1 arity=67
-leaf meta 0 "eve.tally/hold!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hold!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A holder gains the block at off of kind, and through each block that hold makes counted, everything it\x0a   references (a worklist: no recursion depth bound on a long list or a deep tree)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01kind"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
@@ -42,10 +22,10 @@ leaf fn 15 "\x02:norow"
 leaf fn 16 "eve.tally/refs"
 leaf fn 17 "into"
 leaf fn 18 "vs.core/num-long"
-inline eve.tally/live?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Conj t5 [:any :ambiguous] t6] [:Join [:tuple [:tuple t1 t2]] t7 [:or :nil t5]] [:Join t6 t5 t7] [:Seqable [:or :nil t5] t9] [:Seqable [:or :nil t8] t10] [:Seqable t5 t8]] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.tally/hold!" ["sio" "off" "kind"] [1 :if [2 :call "eve.tally/live?" [3 :var "off"]] [4 :loop [["work" [5 :any "vector-items"]]] [6 :if [7 :any "no-axiom seq"] [8 :let "vec__0" [9 :any "no-axiom peek"] [10 :let "o" [11 :any "no-axiom clojure.core/nth"] [12 :let "k" [13 :any "no-axiom clojure.core/nth"] [14 :let "work'1" [15 :any "no-axiom pop"] [16 :let "leaf?" [17 :any "no-axiom not"] [18 :let "r" [19 :call "eve.tally/hold-one!" [20 :var "sio"] [21 :var "o"] [22 :var "leaf?"]] [23 :recur [24 :if [25 :let "and__0" [26 :any "no-axiom not"] [27 :if [28 :var "and__0"] [29 :let "or__0" [30 :op "identical?" ["any" "any"] [31 :var "r"] [32 :const :kw]] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :op "identical?" ["any" "any"] [37 :var "r"] [38 :const :kw]]]] [39 :var "and__0"]]] [40 :any "no-axiom into"] [41 :var "work'1"]]]]]]]]] [42 :const nil]]] [43 :const nil]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.tally/hold!" ["sio" "off" "kind"] [1 :if [2 :call "eve.tally/live?" [3 :var "off"]] [4 :loop [["work" [5 :any "vector-items"]]] [6 :if [7 :any "no-axiom seq"] [8 :let "vec__0" [9 :any "no-axiom peek"] [10 :let "o" [11 :any "no-axiom clojure.core/nth"] [12 :let "k" [13 :any "no-axiom clojure.core/nth"] [14 :let "work'1" [15 :any "no-axiom pop"] [16 :let "leaf?" [17 :any "no-axiom not"] [18 :let "r" [19 :call "eve.tally/hold-one!" [20 :var "sio"] [21 :var "o"] [22 :var "leaf?"]] [23 :recur [24 :if [25 :let "and__0" [26 :any "no-axiom not"] [27 :if [28 :var "and__0"] [29 :let "or__0" [30 :op "identical?" ["any" "any"] [31 :var "r"] [32 :const ":new"]] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :op "identical?" ["any" "any"] [37 :var "r"] [38 :const ":norow"]]]] [39 :var "and__0"]]] [40 :any "no-axiom into"] [41 :var "work'1"]]]]]]]]] [42 :const nil]]] [43 :const nil]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

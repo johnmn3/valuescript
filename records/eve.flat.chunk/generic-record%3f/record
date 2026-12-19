@@ -2,25 +2,7 @@ vs-record 1
 name eve.flat.chunk/generic-record?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:34aaff6ecd9603627e5dffe958c1a7326e0f6fd69613d09e9801657598d74516 135
-module meta meta.wasm sha256:fd8c15346609836d79d15606d16ac7b0b30f505d21de830215fbd4477a5606ac 872 kind=0
 module fn fn.wasm sha256:4a5dc3ed6549fd93cd72ccb2190413650cd23bfd6bc181ab3b442f4b65e07d14 2882 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/generic-record?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01generic-record?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Is h a generic record \xe2\x80\x94 a typed value this reader has no sister for?"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01h"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -58,10 +40,10 @@ leaf fn 33 "vs.core/prog-h-proto-find"
 leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
-inline eve.flat.chunk/IGenericRecord--vs-sat?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/generic-record?" ["h"] [1 :call "eve.flat.chunk/IGenericRecord--vs-sat?" [2 :var "h"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

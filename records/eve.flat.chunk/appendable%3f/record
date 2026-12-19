@@ -2,38 +2,17 @@ vs-record 1
 name eve.flat.chunk/appendable?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:aba16938dda4f54d3fa6496697aa668e6841319043cf7274426b1ddd3c236533 289
-module meta meta.wasm sha256:ba3ce3e2238e6eccde27ad4212494457564a1eff812c71a161da9ca99ea0b488 1067 kind=0
 module fn fn.wasm sha256:6b0090ba5bed8d187b261d3218fb03901c2f46cf58e2b0a3fe0a20d68d43e26d 851 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/appendable?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01appendable?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Can rep's nodes be appended to ctx's chunk? Every symbol it mentions\x0a   must already be tabled, and it may not need a new shape."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01rep"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/rep-has-map?"
 leaf fn 1 "clo-830fd59391556f87"
 leaf fn 2 "vs.core/rt-setof-own"
 leaf fn 3 "eve.flat.chunk/rep-symbols"
 leaf fn 4 "every?"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-field"]]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/appendable?" ["ctx" "rep"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :any "no-axiom every?"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

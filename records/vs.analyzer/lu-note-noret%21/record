@@ -3,7 +3,6 @@ name vs.analyzer/lu-note-noret!
 source src/vs/analyzer.vs
 span sha256:bc23f4e1c78700ef0b1bc74210f5df6a1daca8a6c6d0058832635ab6985bcd4c 801
 module fn fn.wasm sha256:d46dc0d068b6be51322736c8a14d90a00e61313d5686a968c07b87360b994258 4167 kind=1
-module meta meta.wasm sha256:fe2f110823f74756fc4a3cd50f7dd7d28294901672925ac86e151ccc5614aa09 710 kind=0
 leaf fn 0 "vs.analyzer/lu-noret"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,25 +22,10 @@ leaf fn 15 "vs.core/rt-lng-bits"
 leaf fn 16 "vs.core/num-ge"
 leaf fn 17 "vs.analyzer/lu-arity-notes!"
 leaf fn 18 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/lu-note-noret!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-note-noret!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01init"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01scope"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-noret-push!
-type 1 [:all [t0] [] [:fn [[:string :nil [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :nil]]]
+type 1 [:all [t0 t1] [] [:fn [[:string :nil [:or :nil t0] [:or :nil t1]] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

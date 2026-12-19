@@ -3,23 +3,9 @@ name vs.core/prog-h-fold-counted?
 source src/vs/core.vs
 span sha256:b4052b564cef63959320905ef9ffc4b87d94a4d4f51955c468faa2be9937d900 78
 module fn fn.wasm sha256:2db29b4f73d36cb5d3b490631faa6c22d7fe6f66ab4620f53060573b3eaa1e56 478 kind=1
-module meta meta.wasm sha256:60fdf7ae2ced4af422fc9b4659de5ec6dd74f3b9cf8a235f74051eedd323357f 670 kind=0
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/line-view?"
-leaf meta 0 "vs.core/prog-h-fold-counted?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fold-counted?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

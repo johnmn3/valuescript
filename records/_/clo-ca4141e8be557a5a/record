@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ca4141e8be557a5a
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-ca4141e8be557a5a clo-ca4141e8be557a5a.wasm sha256:d2b278760daa9dd45ccd10cf58e33b2e312f0f77bab7e714a0b69c99331005b1 511 kind=1 cid=clo-ca4141e8be557a5a capc=0 argc=1 arity=65
+leaf clo-ca4141e8be557a5a 0 "vs.core/rt-nth-door"
+leaf clo-ca4141e8be557a5a 1 "vs.core/prog--nth--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

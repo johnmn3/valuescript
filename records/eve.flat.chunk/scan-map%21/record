@@ -2,7 +2,6 @@ vs-record 1
 name eve.flat.chunk/scan-map!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-order 1
 module fn fn.wasm sha256:e258c49738c3ea127b2e8ab3e1f6ee6ba2c234449deffc8de793eb9abba2e4ee 2129 kind=1 arity=68
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/rt-count-raw"
@@ -24,8 +23,10 @@ leaf fn 16 "vs.interop/invoke"
 leaf fn 17 "put"
 leaf fn 18 "size"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] :nil t3] [:Get [:or :nil t0] [:key :vs-type] t4] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t5] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t6] [:Get [:or :nil t2] [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] t7]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/scan-map!" ["m" "counts" "shapes" "types"] [1 :let "_" [2 :let "_'1" [3 :loop [["doseq__0" [4 :let "doseq-c__0" [5 :var "m"] [6 :if [7 :any "no-axiom vs.core/rt-kvec?"] [8 :if [9 :op "<" ["raw" "raw"] [10 :const 0] [11 :any "count-receiver"]] [12 :var "doseq-c__0"] [13 :const nil]] [14 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [15 :if [16 :any "no-axiom vs.core/rt-kvec?"] [17 :const 0] [18 :const -1]]] ["doseq-n__0" [19 :if [20 :any "op < on a non-number"] [21 :const 0] [22 :any "count-receiver"]]]] [23 :if [24 :var "doseq__0"] [25 :let "vec__0" [26 :if [27 :any "op < on a non-number"] [28 :any "no-axiom clojure.core/first"] [29 :any "dom nth"]] [30 :let "k" [31 :any "no-axiom clojure.core/nth"] [32 :let "v" [33 :any "no-axiom clojure.core/nth"] [34 :let "_'2" [35 :let "_'3" [36 :call "eve.flat.chunk/scan!" [37 :var "k"] [38 :var "counts"] [39 :var "shapes"] [40 :var "types"] [41 :const :true]] [42 :call "eve.flat.chunk/scan!" [43 :var "v"] [44 :var "counts"] [45 :var "shapes"] [46 :var "types"] [47 :const :false]]] [48 :recur [49 :if [50 :any "op < on a non-number"] [51 :any "no-axiom clojure.core/next"] [52 :if [53 :op "<" ["raw" "raw"] [54 :any "op + on a non-number"] [55 :var "doseq-n__0"]] [56 :var "doseq__0"] [57 :const nil]]] [58 :if [59 :any "op < on a non-number"] [60 :const -1] [61 :any "op + on a non-number"]] [62 :var "doseq-n__0"]]]]]] [63 :const nil]]] [64 :const nil]] [65 :let "when_let__0" [66 :call "eve.flat.chunk/shaped-keys" [67 :var "m"]] [68 :if [69 :var "when_let__0"] [70 :let "ks" [71 :var "when_let__0"] [72 :if [73 :any "no-axiom not"] [74 :call "vs.interop/invoke" [75 :var "shapes"] [76 :const :other] [77 :op "vector" ["any" "any"] [78 :const nil] [79 :var "ks"]] [80 :call "vs.interop/invoke" [81 :var "shapes"] [82 :const :other]]] [83 :const nil]]] [84 :const nil]]]]]
 cost none :any 7
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

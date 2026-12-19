@@ -2,9 +2,9 @@
 vs-pos 1 relative
 b0+116 2 1 73 1 95 vs.core/prog-h-arr-default
 b0+184 2 1 52 1 96 vs.core/prog-h-coll-mkarr
-b0+795 2 1 30 1 99
-b0+801 0 0 0 0 0
-b0+802 2 1 73 1 95 vs.core/prog-h-arr-default
-b0+1720 2 1 52 1 96 vs.core/prog-h-coll-mkarr
-b0+2331 2 1 30 1 99
-b0+2337 0 0 0 0 0
+b0+951 2 1 30 1 99
+b0+957 0 0 0 0 0
+b0+958 2 1 73 1 95 vs.core/prog-h-arr-default
+b0+2188 2 1 52 1 96 vs.core/prog-h-coll-mkarr
+b0+2955 2 1 30 1 99
+b0+2961 0 0 0 0 0

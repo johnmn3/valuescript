@@ -2,27 +2,7 @@ vs-record 1
 name eve.mem/imr-bitmap-alloc-cas!
 source vendor/eve/src/eve/mem.cljc
 span sha256:1d6bb5ea6a24e0c41d8d12beca1991649be7631fc24a92fd49e24f189a554d05 678
-module meta meta.wasm sha256:126b4c3883d3d4b9f7309657133c791f1a949bc00e61055821f2977d0e4251dd 994 kind=0
 module fn fn.wasm sha256:42fc3aa05dfcd70bf8b71dc553e5cb6f8d8dc74814d1c031281f1ef08e02fd5d 2553 kind=1 arity=67
-leaf meta 0 "eve.mem/imr-bitmap-alloc-cas!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.mem"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01imr-bitmap-alloc-cas!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Atomically set bit-idx in the bitmap from 0\xe2\x86\x921 (mark block allocated).\x0a   Returns true on success, false if bit was already set (lost CAS race)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01region"
-leaf meta 12 "\x01bm-byte-offset"
-leaf meta 13 "\x01bit-idx"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-ptc-call2"
@@ -33,11 +13,10 @@ leaf fn 6 "vs.core/rt-vec-lit"
 leaf fn 7 "apply"
 leaf fn 8 "=="
 leaf fn 9 "vs.core/num-add"
-inline eve.mem/-cas-i32!
-inline eve.mem/-load-i32
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :long] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.mem/imr-bitmap-alloc-cas!" ["region" "bm-byte-offset" "bit-idx"] [1 :let "word-byte-off" [2 :op "+" ["raw" "raw"] [3 :var "bm-byte-offset"] [4 :op "*" ["raw" "raw"] [5 :any "no-axiom vs.core/num-ushr"] [6 :const 4]]] [7 :let "bit-mask" [8 :any "no-axiom vs.core/num-shl"] [9 :loop [] [10 :let "old-word" [11 :call "eve.mem/-load-i32" [12 :var "region"] [13 :var "word-byte-off"]] [14 :if [15 :any "no-axiom not"] [16 :const :false] [17 :let "new-word" [18 :op "bit-or" ["raw" "raw"] [19 :var "old-word"] [20 :var "bit-mask"]] [21 :if [22 :any "no-axiom =="] [23 :const :true] [24 :recur]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

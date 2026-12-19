@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/mx-lookup
 source src/vs/analyzer.vs
 span sha256:1bb337b1b91623efb85ee51efb1e5cf927256e8182bf12e191152d7a8d8feae5 349
-module fn fn.wasm sha256:d738b53315f76d2c36969455f92db8522397fcda2bd0ea09903745a17a204e0e 2256 kind=1
-module meta meta.wasm sha256:26baf1a2b43118724d1cd3f159967b3f52a53a41dbfed4dbea0e523ae88db110 660 kind=0
+module fn fn.wasm sha256:97f6e96389d6432dd28601baf02c6794c32bd5f6ba4063913146176a7526b3b0 2568 kind=1
 leaf fn 0 "vs.analyzer/mx-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,20 +12,7 @@ leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/mx-lookup"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-lookup"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qname"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/ty-members
 source src/vs/analyzer.vs
 span sha256:30615a7a76e199854e6b1415fb9b29896c735afc929a9856cb47d7ec6c57a38d 87
 module fn fn.wasm sha256:f7b547d4625672dd736408eb95e9137acacdd88cf75fda1e21c95c0f9d6dcbbe 1006 kind=1
-module meta meta.wasm sha256:25720e270dd0fb8b31f28a5e345c6349023b9b8e83114e66dc3a1e13d8776958 658 kind=0
 leaf fn 0 "vector?"
 leaf fn 1 "nth"
 leaf fn 2 ":or"
@@ -14,21 +13,9 @@ leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "conj"
 leaf fn 8 "vs.core/rt-supersede"
 leaf fn 9 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.analyzer/ty-members"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-members"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t2 t3 t4] [:Counted t0] [:Join [:tuple] t4 t2] [:Join t2 [:tuple t0] t1] [:Seqable t0 t3]] [:fn [[t0] t1]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

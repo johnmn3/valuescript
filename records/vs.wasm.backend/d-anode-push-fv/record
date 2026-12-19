@@ -3,7 +3,6 @@ name vs.wasm.backend/d-anode-push-fv
 source src/vs/wasm/backend.vs
 span sha256:a9fce19d9939c21d121caeaaeb720f4a64c37fbbc3a829fcabfba4d648b054bc 803
 module fn fn.wasm sha256:65e509918064dceacb03156be3fdd5842dafc1e3f3ae6aa2ee857d99bef83734 2128 kind=1
-module meta meta.wasm sha256:507bcd41ee0ba819910d840d86a9e60e45395c9cc9f18b5a7f4f4df60f7d8ba8 929 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
@@ -37,29 +36,12 @@ leaf fn 29 "vs.compiler-utils/dsl-list2"
 leaf fn 30 "\x02:offset"
 leaf fn 31 "vs.compiler-utils/dsl-list4"
 leaf fn 32 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-anode-push-fv"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-anode-push-fv"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-anode-push-fv: a FORM_VEC slot \xe2\x80\x94 a raw i32 as is, else the host offset discriminated on the box marker\x0a   (box -> payload @+16, else itself) through the derived scratch"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair-form"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

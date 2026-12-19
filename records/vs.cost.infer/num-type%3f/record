@@ -3,26 +3,10 @@ name vs.cost.infer/num-type?
 source src/vs/cost/infer.vs
 span sha256:ffb323ff1760a52e58e4a39a457e0e9b8e75cb8da4159716e5906374b0d68e7c 56
 module fn fn.wasm sha256:0a471c285ee4ad05b76354c3254c4cb0df34b770a90b4d428041d3ae26202a07 507 kind=1
-module meta meta.wasm sha256:dc0c49be9ff5f5b78189d76fd1de7f24ad1e6d0262431b710cb4c38315506d69 719 kind=0
 leaf fn 0 ":long"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 ":double"
-leaf meta 0 "vs.cost.infer/num-type?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-type?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

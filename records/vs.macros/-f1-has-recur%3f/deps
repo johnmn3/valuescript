@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 nil?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.form-runtime/formCount
 vs.macros/-coll-form?
 vs.macros/-fnth

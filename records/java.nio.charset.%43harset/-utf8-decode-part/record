@@ -1,24 +1,32 @@
 vs-record 1
 name java.nio.charset.Charset/-utf8-decode-part
 source src/java/nio/charset/Charset.vs
-span sha256:7f41accbe2f083d5b66283e1dc89a24cf2b79f4ae83cf637aa1c4b1801e5ba5b 783
-module fn fn.wasm sha256:edb6ec460d08576c7158e9c8513a812c2351e9d0fda2a4c667fe74363982e950 1468 kind=1 arity=67
-leaf fn 0 "count"
+span sha256:fbf2b583e81cde6699dc51a9b83534d7ea737e9ea52b8c95e40b0b3ef0c4f76f 848
+module fn fn.wasm sha256:573d3115edc19744883e84a9c3d459faed289b0a75178d9cf384b743fe749aef 3764 kind=1 arity=67
+leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "transient"
-leaf fn 2 "persistent!"
-leaf fn 3 "str"
-leaf fn 4 "lookup-value"
-leaf fn 5 "subs"
-leaf fn 6 "conj"
-leaf fn 7 "apply"
-leaf fn 8 "java.nio.charset.Charset/utf8-unit"
-leaf fn 9 "values-equal"
-leaf fn 10 "conj!"
-leaf fn 11 "\xef\xbf\xbd"
-type 1 [:all [t0 t1 t2] [[:Join t0 :long t2]] [:fn [[:string t0 [:or :nil t1]] [:tuple [:any :apply-unknown] :long]]]]
-pipeline abi modules 135 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.Charset/-utf8-decode-part" ["bs" "k" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["j" [4 :var "k"]] ["run" [5 :var "k"]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom >="] [9 :any "vector-items"] [10 :let "u" [11 :call "java.nio.charset.Charset/utf8-unit" [12 :var "bs"] [13 :var "j"] [14 :var "n"] [15 :var "eof?"]] [16 :if [17 :any "no-axiom >"] [18 :recur [19 :any "no-axiom +"] [20 :var "run"] [21 :var "out"]] [22 :if [23 :any "no-axiom ="] [24 :any "vector-items"] [25 :recur [26 :any "no-axiom -"] [27 :any "no-axiom -"] [28 :any "no-axiom clojure.core/conj!"]]]]]]]]]
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "persistent!"
+leaf fn 4 "str"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/byte-subs"
+leaf fn 8 "conj"
+leaf fn 9 "apply"
+leaf fn 10 "java.nio.charset.Charset/utf8-unit"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/rt-conj-door"
+leaf fn 17 "vs.core/prog--conj!--2"
+leaf fn 18 "\xef\xbf\xbd"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t4 :long t5] [:Arith :add t4 [:any [:arity "vs.core/num-sub" 1]] t6] [:Arith :sub [:any [:no-summary "vs.core/byte-count"]] t4 t8] [:Arith :sub t4 [:any [:arity "vs.core/num-sub" 1]] t7] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t9] [:Join [:tuple [:any :apply-unknown] [:any [:no-summary "vs.core/byte-count"]]] [:tuple [:any :apply-unknown] t4] t3] [:Join t1 t13 t12] [:Join t1 t6 t11] [:Join t11 t7 t4] [:Join t12 t7 t13] [:Join t9 :boolean t10] [:Num t4]] [:fn [[[:or :nil t0] t1 [:or :nil t2]] t3]]]
+pipeline abi modules 127 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.Charset/-utf8-decode-part" ["bs" "k" "eof?"] [1 :let "n" [2 :any "no-axiom vs.core/byte-count"] [3 :loop [["j" [4 :var "k"]] ["run" [5 :var "k"]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :any "vector-items"] [10 :let "u" [11 :call "java.nio.charset.Charset/utf8-unit" [12 :var "bs"] [13 :var "j"] [14 :var "n"] [15 :var "eof?"]] [16 :if [17 :op ">" ["raw" "raw"] [18 :var "u"] [19 :const 0]] [20 :recur [21 :op "+" ["raw" "raw"] [22 :var "j"] [23 :var "u"]] [24 :var "run"] [25 :var "out"]] [26 :if [27 :any "= of other than numbers and chars"] [28 :any "vector-items"] [29 :recur [30 :op "-" ["raw" "raw"] [31 :var "j"] [32 :var "u"]] [33 :op "-" ["raw" "raw"] [34 :var "j"] [35 :var "u"]] [36 :let "t__tdf256028414_0" [37 :if [38 :op "<" ["raw" "raw"] [39 :var "run"] [40 :var "j"]] [41 :let "t__tdf256028414_1" [42 :var "out"] [43 :let "x__tdf256028414_1" [44 :any "no-axiom vs.core/byte-subs"] [45 :op "conj" ["any" "any"] [46 :var "t__tdf256028414_1"] [47 :var "x__tdf256028414_1"]]]] [48 :var "out"]] [49 :let "x__tdf256028414_0" [50 :const :other] [51 :let "r__tdf256028414_0" [52 :any "no-axiom vs.core/rt-conj-door"] [53 :if [54 :any "no-axiom vs.core/rt-same?"] [55 :var "r__tdf256028414_0"] [56 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,25 +2,7 @@ vs-record 1
 name eve.jlog/check-syncable!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c1318b51fc5a1a68854105eb614cc82fef3a8ae968aa4d9675e91631d4a354e4 307
-module meta meta.wasm sha256:8fa9524d646aec40a29f3788cb97758cda7cffd4d1db6d31fece0a6afa7f6a6c 815 kind=0
 module fn fn.wasm sha256:38799c6287059095ad747e0d99696947c0d4f6dfa30b8f23df644d72b3f03675 1026 kind=1 arity=66
-leaf meta 0 "eve.jlog/check-syncable!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01check-syncable!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01path"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/ISyncableRegion"
 leaf fn 1 "lookup-value"
 leaf fn 2 "satisfies?"
@@ -33,8 +15,10 @@ leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/check-syncable!" ["r" "path"] [1 :if [2 :any "no-axiom not"] [3 :any "op throw"] [4 :const nil]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

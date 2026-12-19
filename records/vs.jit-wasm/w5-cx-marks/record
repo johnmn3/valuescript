@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-cx-marks
 source src/vs/jit_wasm.vs
 span sha256:aaa271b3e8f4a5ad248a25ec5d11d83e967385c9b0d13a52d72d13f803a0fdd1 175
-module fn fn.wasm sha256:d0f4515783bfff4daf24756f37f827a876bd5550410cf575ac11f66de6c04be0 10733 kind=1
-module meta meta.wasm sha256:380451116ff8c8629a80c36c3c66184eaf069ea6d6545319ffcb0919b1522ae2 691 kind=0
+module fn fn.wasm sha256:f0d6a437c8f79abc417318df86b69d810ce6a90b8730b088cac4d944cb4a5ca7 11357 kind=1
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -16,25 +15,11 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-sub"
 leaf fn 11 "vs.jit-wasm/w5-env-put"
-leaf meta 0 "vs.jit-wasm/w5-cx-marks"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-cx-marks"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01slots"
-leaf meta 11 "\x01ps"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-cxmark
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

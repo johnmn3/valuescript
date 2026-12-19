@@ -3,25 +3,12 @@ name vs.core/prog-h-print-text-seq?
 source src/vs/core.vs
 span sha256:4d264d59586952d9d1b40047c62db44be48fc33ddf7e1f95f88149d0264a4a92 155
 module fn fn.wasm sha256:e99a66c2f60e6d04780f2748b60fc3256b2f1de55613280c9b11c7b33e3b1abf 721 kind=1
-module meta meta.wasm sha256:1a6d8d2a78ad3c9c33678d3246519120aba07606ed3a0230507fd672dbe57e83 675 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog--first"
 leaf fn 2 "vs.core/prog-h-print-text?"
 leaf fn 3 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog-h-print-text-seq?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-print-text-seq?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s0"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

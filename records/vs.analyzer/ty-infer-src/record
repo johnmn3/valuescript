@@ -14,7 +14,6 @@ module clo-d3e796fd69cab7e5 clo-d3e796fd69cab7e5.wasm sha256:47dfe9e71a26ae9a60f
 module clo-6c804835c7a91023 clo-6c804835c7a91023.wasm sha256:e30832dddb9dc921f252f9bf3dbcf1123ba0835d76688c4a3444cb19c23bb394 470 kind=1 cid=clo-6c804835c7a91023 capc=0 argc=0
 module clo-1208777c4c5b6f62 clo-1208777c4c5b6f62.wasm sha256:d9641aae128a4c60114a403e5cfea74dc21ff690ccaef9938d6d1fb46de97eea 510 kind=1 cid=clo-1208777c4c5b6f62 capc=0 argc=1
 module clo-1ae15d73fd2c265e clo-1ae15d73fd2c265e.wasm sha256:4dbe1f5824e07313857eac0a97d7c79a4326445ac03a108bbd26b571ec6202ba 378 kind=1 cid=clo-1ae15d73fd2c265e capc=1 argc=2
-module meta meta.wasm sha256:fd20f39ad97bb04ce369016ac131acebacda8114a46a5008d9d6255c8fd37164 664 kind=0
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -96,24 +95,13 @@ leaf clo-1208777c4c5b6f62 2 "throw-error"
 leaf clo-1ae15d73fd2c265e 0 "get"
 leaf clo-1ae15d73fd2c265e 1 "\x02:text"
 leaf clo-1ae15d73fd2c265e 2 "conj"
-leaf meta 0 "vs.analyzer/ty-infer-src"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-infer-src"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/form-vec
 inline vs.analyzer/ty-form-name
 inline vs.analyzer/ty-ns-form?
 inline vs.analyzer/ty-refusal
 type 1 [:all [t0] [] [:fn [[t0] [:tuple]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-infer-src vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

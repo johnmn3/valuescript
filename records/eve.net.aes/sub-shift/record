@@ -2,30 +2,15 @@ vs-record 1
 name eve.net.aes/sub-shift
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:d000c6a4c1d6d6c276d6843ed93830bda2c8417a729928f7c5df2d71e30f0fc9 83
-module meta meta.wasm sha256:c900fa6da40b7558b06cb7bbbfb73e55141031b334fc0537ae356d8f238a0335 795 kind=0
 module fn fn.wasm sha256:df345c5032d524c5b3138e378326b95427272e712b85b5ab2bc32e205e553d67 541 kind=1 arity=65
-leaf meta 0 "eve.net.aes/sub-shift"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.aes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sub-shift"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-54b081fc358a9e2d"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
 type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.aes/sub-shift" ["st"] [1 :any "no-axiom mapv"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

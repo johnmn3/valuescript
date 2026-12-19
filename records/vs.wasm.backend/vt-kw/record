@@ -3,7 +3,6 @@ name vs.wasm.backend/vt-kw
 source src/vs/wasm/backend.vs
 span sha256:4f193c9a15919415cbb63c8f1d49bf7c971eeb88b01ed86046d356e34b7e813e 164
 module fn fn.wasm sha256:4deab5b3e9d5c316824041ed123eb50adccfb4ec83bc9c9d5efbaace505621e9 3728 kind=1
-module meta meta.wasm sha256:0274061de0097307848a6b72a120963f17ef6a5d55b38c24410ce65206086f6f 745 kind=0
 leaf fn 0 "\x02:i32"
 leaf fn 1 "\x02:f64"
 leaf fn 2 "\x02:i64"
@@ -22,24 +21,9 @@ leaf fn 14 "vs.jit-wasm/emit-gap"
 leaf fn 15 "\x02:dsl-gap"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
-leaf meta 0 "vs.wasm.backend/vt-kw"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vt-kw"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a valtype byte as the DSL's type keyword"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/gap!
 type 1 [:fn [[:string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

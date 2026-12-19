@@ -3,7 +3,6 @@ name vs.analyzer/par-slices
 source src/vs/analyzer.vs
 span sha256:b95d64268ab00c3fd18933a37640c0f25359e9bb34dc1b6cea361644dba8101f 588
 module fn fn.wasm sha256:e90f01f35ee949c65b7172076688e832d12b8d2de4bd703304dd417ecfd3e2c8 1045 kind=1
-module meta meta.wasm sha256:29aafdab9abe7fa8a9f6c726b9a3c393c40473772bf968813466c3019241475e 671 kind=0
 leaf fn 0 "par__"
 leaf fn 1 "sn"
 leaf fn 2 "str"
@@ -27,21 +26,6 @@ leaf fn 19 "<"
 leaf fn 20 "quot"
 leaf fn 21 "+"
 leaf fn 22 "-"
-leaf meta 0 "vs.analyzer/par-slices"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-slices"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ps"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/par-c
 inline vs.analyzer/par-l2
 inline vs.analyzer/par-l3
@@ -50,5 +34,7 @@ inline vs.analyzer/par-s
 inline vs.analyzer/par-t
 inline vs.analyzer/par-v
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

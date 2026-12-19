@@ -32,5 +32,10 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--ex-cause--1
 inline vs.core/prog-h-throwable?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog--clojure-repl--pst--1 vs.core/prog-h-repl-pst1 vs.core/prog-h-println vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog--clojure-repl--pst--1 vs.core/prog-h-repl-pst1 vs.core/prog-h-println vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog--clojure-repl--pst--1 vs.core/prog-h-repl-pst1 vs.core/prog-h-println vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

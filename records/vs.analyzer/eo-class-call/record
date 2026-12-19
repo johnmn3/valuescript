@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-class-call
 source src/vs/analyzer.vs
 span sha256:029558903152b84680ac116d7703baf9fbdf6951cd2256d8ce579c61f45861f0 6602
-module fn fn.wasm sha256:f7ecd5c8a6f834de4f808623e7c41821d7988eef1971bf6db27ff039e4b02d32 61846 kind=1
+module fn fn.wasm sha256:9de4263951279a20a6076c3975d86ea74def0ba3827e776d3fe89669e62acc04 62354 kind=1
 module meta meta.wasm sha256:dc7798e213a498aef937de7a84d35e0b0dd08c220be52ca9b1333e15d67038b4 703 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -101,5 +101,7 @@ inline vs.analyzer/eo-vals
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/lookup-macro
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:or :nil :string] :long [:any :ambiguous]] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

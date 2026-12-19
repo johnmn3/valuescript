@@ -3,41 +3,45 @@ name java.io.Reader/-read
 source src/java/io/Reader.vs
 span sha256:206800cd3266c2d151718f6843f58c61190fc2560780ec8efbd1140c3073959d 360
 module fn fn.wasm sha256:6847e15bbb75f23b3261b397b3b8f2b6efed03b74ddb98047e29ef43862605ed 650 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:d4cd0d323436ce7531eb19b106ae87b0338192305521b7d597d84a19d5738775 508 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:bcae0c65fad1e481ce150e68d73a5a61b2233f1700b755d0a55c0c8c202d244d 2091 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:b5beb401a8ba96f3ae9aecf13484187ca410016c09e2c9466de657e46cbffd3e 521 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:9d9dc977930be93882b71920f37ae6f70923f5905a54271fc296deee4d77839a 3748 kind=1 arity=68
 leaf fn 0 "-readChars"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "first"
 leaf fn.1 0 "read"
-leaf fn.1 1 "count"
+leaf fn.1 1 "vs.core/char-count"
 leaf fn.1 2 "vs.interop/invoke"
-leaf fn.2 0 "count"
-leaf fn.2 1 "less-than"
-leaf fn.2 2 "greater-than"
-leaf fn.2 3 "Range ["
-leaf fn.2 4 ", "
-leaf fn.2 5 " + "
-leaf fn.2 6 ") out of bounds for length "
-leaf fn.2 7 "str"
-leaf fn.2 8 "\x02:vs-type"
-leaf fn.2 9 "java.lang.IndexOutOfBoundsException"
-leaf fn.2 10 "\x02:message"
-leaf fn.2 11 "\x02:cause"
-leaf fn.2 12 "vs.core/rt-kvmap-own"
-leaf fn.2 13 "throw-error"
-leaf fn.2 14 "values-equal"
-leaf fn.2 15 "-readChars"
-leaf fn.2 16 "vs.interop/invoke"
-leaf fn.2 17 "vector?"
-leaf fn.2 18 "java.lang.UnsupportedOperationException"
-leaf fn.2 19 "a vector is not a mutable char array"
-leaf fn.2 20 "nth"
-leaf fn.2 21 "char"
-leaf fn.2 22 "aset"
+leaf fn.2 0 "vs.core/rt-count-raw"
+leaf fn.2 1 "vs.core/char-count"
+leaf fn.2 2 "vs.core/num-lt"
+leaf fn.2 3 "vs.core/num-add"
+leaf fn.2 4 "vs.core/rt-lng-bits"
+leaf fn.2 5 "vs.core/num-gt"
+leaf fn.2 6 "Range ["
+leaf fn.2 7 ", "
+leaf fn.2 8 " + "
+leaf fn.2 9 ") out of bounds for length "
+leaf fn.2 10 "str"
+leaf fn.2 11 "\x02:vs-type"
+leaf fn.2 12 "java.lang.IndexOutOfBoundsException"
+leaf fn.2 13 "\x02:message"
+leaf fn.2 14 "\x02:cause"
+leaf fn.2 15 "vs.core/rt-kvmap-own"
+leaf fn.2 16 "throw-error"
+leaf fn.2 17 "-readChars"
+leaf fn.2 18 "vs.interop/invoke"
+leaf fn.2 19 "vector?"
+leaf fn.2 20 "java.lang.UnsupportedOperationException"
+leaf fn.2 21 "a vector is not a mutable char array"
+leaf fn.2 22 "vs.core/rt-nth-door"
+leaf fn.2 23 "vs.core/prog--nth--2"
+leaf fn.2 24 "char"
+leaf fn.2 25 "aset"
+leaf fn.2 26 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t2] [:Counted t4] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t5] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t6] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t7]] [:fn [[[:or :nil t0]] [:any :ambiguous]] [[[:or :nil t1] t2] [:any :apply-unknown]] [[[:or :nil t3] t4 :string :string] :long]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.Reader/-read" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

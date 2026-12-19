@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.System/getProperty
 source src/java/lang/System.vs
 span sha256:51e97b6007d49149f5ff360a13d8e34e69469799dd511554bb692d1d003d5f2e 161
-module fn fn.wasm sha256:78b60ad2107f40e4aec04e4df8b452fca90ac9886076a35c1f1f7c272dc3d6a6 2009 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:10558727b39fea85cdd0a7ce8ea8e77d056a3befff163eec5a78dd0c51385521 2183 kind=1 arity=66
+module fn fn.wasm sha256:515d3c64fa058259bae969cba33d80b3c4550c0a9d74c2421cb4d1c06fd06100 3607 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:d4b62c593010a603fdc40c56f9d15636e2aa896b542a7263fe34ad3988dea0da 3928 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -18,21 +18,24 @@ leaf fn 10 " cannot be cast to class java.lang.String"
 leaf fn 11 "str"
 leaf fn 12 "java.lang.ClassCastException"
 leaf fn 13 ""
-leaf fn 14 "values-equal"
-leaf fn 15 "java.lang.IllegalArgumentException"
-leaf fn 16 "key can't be empty"
-leaf fn 17 "java.lang.System/overrides"
-leaf fn 18 "lookup-value"
-leaf fn 19 "deref"
-leaf fn 20 "contains?"
-leaf fn 21 "get"
-leaf fn 22 "user.home"
-leaf fn 23 "HOME"
-leaf fn 24 "java.lang.System/getenv"
-leaf fn 25 "/"
-leaf fn 26 "user.name"
-leaf fn 27 "USER"
-leaf fn 28 "java.lang.System/defaults"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "java.lang.IllegalArgumentException"
+leaf fn 17 "key can't be empty"
+leaf fn 18 "java.lang.System/overrides"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "contains?"
+leaf fn 22 "vs.core/rt-get-door"
+leaf fn 23 "vs.core/prog--get--2"
+leaf fn 24 "user.home"
+leaf fn 25 "HOME"
+leaf fn 26 "java.lang.System/getenv"
+leaf fn 27 "/"
+leaf fn 28 "user.name"
+leaf fn 29 "USER"
+leaf fn 30 "java.lang.System/defaults"
+leaf fn 31 "vs.core/rt-same?"
 leaf fn.1 0 "\x02:vs-type"
 leaf fn.1 1 "java.lang.NullPointerException"
 leaf fn.1 2 "\x02:message"
@@ -47,25 +50,31 @@ leaf fn.1 10 " cannot be cast to class java.lang.String"
 leaf fn.1 11 "str"
 leaf fn.1 12 "java.lang.ClassCastException"
 leaf fn.1 13 ""
-leaf fn.1 14 "values-equal"
-leaf fn.1 15 "java.lang.IllegalArgumentException"
-leaf fn.1 16 "key can't be empty"
-leaf fn.1 17 "java.lang.System/overrides"
-leaf fn.1 18 "lookup-value"
-leaf fn.1 19 "deref"
-leaf fn.1 20 "contains?"
-leaf fn.1 21 "get"
-leaf fn.1 22 "user.home"
-leaf fn.1 23 "HOME"
-leaf fn.1 24 "java.lang.System/getenv"
-leaf fn.1 25 "/"
-leaf fn.1 26 "user.name"
-leaf fn.1 27 "USER"
-leaf fn.1 28 "java.lang.System/defaults"
+leaf fn.1 14 "vs.core/rt-lng-bits"
+leaf fn.1 15 "vs.core/num-equals"
+leaf fn.1 16 "java.lang.IllegalArgumentException"
+leaf fn.1 17 "key can't be empty"
+leaf fn.1 18 "java.lang.System/overrides"
+leaf fn.1 19 "lookup-value"
+leaf fn.1 20 "deref"
+leaf fn.1 21 "contains?"
+leaf fn.1 22 "vs.core/rt-get-door"
+leaf fn.1 23 "vs.core/prog--get--2"
+leaf fn.1 24 "user.home"
+leaf fn.1 25 "HOME"
+leaf fn.1 26 "java.lang.System/getenv"
+leaf fn.1 27 "/"
+leaf fn.1 28 "user.name"
+leaf fn.1 29 "USER"
+leaf fn.1 30 "java.lang.System/defaults"
+leaf fn.1 31 "vs.core/rt-same?"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil t1] t2] [:any :ambiguous]]]]
 pipeline abi modules 138 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.System/getProperty" [] [1 :any "no typed core"]]
 cost none :any 1
+caps wasi:cli/environment
+caps-path wasi:cli/environment java.lang.System/getProperty java.lang.System/property java.lang.System/getenv System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

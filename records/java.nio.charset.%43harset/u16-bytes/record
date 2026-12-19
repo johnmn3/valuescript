@@ -1,14 +1,17 @@
 vs-record 1
 name java.nio.charset.Charset/u16-bytes
 source src/java/nio/charset/Charset.vs
-span sha256:f6f65b120be7a538df3cdf6d79b3645ee3207c9c8aa64e53d09c3681f7b903f5 128
-module fn fn.wasm sha256:129f3b60ba8b677cdab06f3059c732dc50bff5578e1183ad16af5064dffc12f5 727 kind=1 arity=66
-leaf fn 0 "byte"
-leaf fn 1 "bytes"
+span sha256:e0b89480eb4425386859a368abea2db54e66341aa8376a745ab2bc6bfef12766 136
+module fn fn.wasm sha256:a050b2f1492eba52ac0446b3bbbe32653c53ac9d754e3dd1056a7a1797464dc6 865 kind=1 arity=66
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "byte"
+leaf fn 3 "bytes"
 type 1 [:all [t0] [] [:fn [[:long [:or :nil t0]] [:any [:no-summary "bytes"]]]]]
-pipeline abi modules 130 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.Charset/u16-bytes" ["u" "be?"] [1 :if [2 :var "be?"] [3 :any "no-axiom bytes"] [4 :any "no-axiom bytes"]]]
-cost none :any 3
+pipeline abi modules 126 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.Charset/u16-bytes" ["u" "be?"] [1 :let "hi" [2 :any "no-axiom byte"] [3 :let "lo" [4 :any "no-axiom byte"] [5 :if [6 :var "be?"] [7 :any "no-axiom bytes"] [8 :any "no-axiom bytes"]]]]]
+cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

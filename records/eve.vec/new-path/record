@@ -2,26 +2,7 @@ vs-record 1
 name eve.vec/new-path
 source vendor/eve/src/eve/vec.cljc
 span sha256:c7e66d643a80cf277ff2e985ffcc7eba4462b73d233917ab3b00c99e59a6a777 212
-module meta meta.wasm sha256:4f1962ef020629131244310cf720cba913cd2d242224cd76d3d504917c9bac36 824 kind=0
 module fn fn.wasm sha256:9171ecf5d0a60a1ab9e4299e81d9bc14605fbf5c73eeab52c9defde9f1f433c8 8779 kind=1 arity=67
-leaf meta 0 "eve.vec/new-path"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01new-path"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01shift"
-leaf meta 11 "\x01leaf-offset"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
@@ -46,11 +27,11 @@ leaf fn 20 "eve.vec/new-path"
 leaf fn 21 "vs.core/num-zero?"
 leaf fn 22 "vs.core/num-add"
 leaf fn 23 "mmap/i32"
-inline eve.vec/alloc-node!
-inline eve.vec/node-set!
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :none t1] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/new-path" ["sio" "shift" "leaf-offset"] [1 :if [2 :any "no-axiom vs.core/num-zero?"] [3 :var "leaf-offset"] [4 :let "node-off" [5 :call "eve.vec/alloc-node!" [6 :var "sio"]] [7 :let "_" [8 :call "eve.vec/node-set!" [9 :var "sio"] [10 :var "node-off"] [11 :const 0] [12 :call "eve.vec/new-path" [13 :var "sio"] [14 :any "op - on a non-number"] [15 :var "leaf-offset"]]] [16 :var "node-off"]]]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/dec-limbs
 source src/vs/wasm/encode.vs
 span sha256:309335254af785ec1c7bcd20f16350f30b2e9a8577899dd52f2b9bbcad1dc5ce 1079
-module fn fn.wasm sha256:cabd7bc524b6252b7798b4f3f94f6473ce015b14cb030e857f50e980357d68d5 1933 kind=1
-module meta meta.wasm sha256:1bf5c3dc204a8f2d5ee46a4ee97d9ef35991bc5878c87998723d8f679cc53684 891 kind=0
+module fn fn.wasm sha256:9f0056fc6076411af10c8ab35a899c9f9253ff89a50231a7e0746f0f74ef7648 1897 kind=1
 leaf fn 0 "vs.core/rt-str-byte-at"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -12,33 +11,13 @@ leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.core/num-le"
 leaf fn 7 "vs.core/num-quot"
-leaf fn 8 "vs.kernel-collections/reader_accum_new"
-leaf fn 9 "vs.kernel-collections/reader_accum_push"
-leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 8 "vs.compiler-utils/acc"
+leaf fn 9 "vs.compiler-utils/acc+"
+leaf fn 10 "vs.compiler-utils/acc-list"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-add"
-leaf meta 0 "vs.wasm.encode/dec-limbs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01dec-limbs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the magnitude of the decimal integer text s (an optional leading -) as a list form of base-10,000 limbs, most\x0a   significant first"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-list
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.form-runtime/makeList"]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

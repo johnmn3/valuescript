@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:01bf3a35bfaeaa5e924a2be20d1180d48b188cc51e8e48ae54ba80efa2a20f14 2633
 module fn fn.wasm sha256:53683e36207fcde4c2fef575b092f2a120516d01682efefe6d1cfd283aaa0ab9 3338 kind=1
 module clo-504779a08560ed64 clo-504779a08560ed64.wasm sha256:a0bca1916c601db841fc9bec71a5234295bb99b3693b1f3c3562fc9884ae3187 455 kind=1 cid=clo-504779a08560ed64 capc=0 argc=2
-module meta meta.wasm sha256:5c15933fca17646561a1845190ee8b0650679c5b09fc4ed395ecdd28187518d7 688 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -46,24 +45,11 @@ leaf clo-504779a08560ed64 1 "clojure.core"
 leaf clo-504779a08560ed64 2 "vs.reader-host/sym"
 leaf clo-504779a08560ed64 3 "vs.analyzer/accumulator-3"
 leaf clo-504779a08560ed64 4 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/f1-reduce2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-reduce2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-emit-names-ok?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f1-reduce2 vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

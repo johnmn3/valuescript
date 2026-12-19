@@ -3,7 +3,6 @@ name vs.wasm.encode/f64-of-text
 source src/vs/wasm/encode.vs
 span sha256:8c6fb19243cd7320cc52c96f7828aeae2964af631b77a5a20f26e8c02a77ccc7 729
 module fn fn.wasm sha256:39ec2c1e65c554cae55092980d8accbad9c43453cb6e3e8275f6123b58b0afe6 4947 kind=1
-module meta meta.wasm sha256:5d10ce0c50acf937bd29a86edc84fd95ce59e0b39a9e86c2a748a9d02f4ceae0 908 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-pow2"
 leaf fn 1 "nan"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -20,24 +19,8 @@ leaf fn 12 "vs.wasm.encode/f64-of-text"
 leaf fn 13 "vs.core/rt-str-byte-at"
 leaf fn 14 "vs.wasm.encode/hexf-of-text"
 leaf fn 15 "vs.reader/vs-parse-float"
-leaf meta 0 "vs.wasm.encode/f64-of-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f64-of-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the double wabt reads an f64.const's text as: nan, inf, -inf, or a decimal (vs.reader/vs-parse-float, correctly\x0a   rounded); a number is itself"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/byte-subs"]]] [:any [:no-summary "vs.core/byte-subs"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

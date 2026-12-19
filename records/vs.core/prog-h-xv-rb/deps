@@ -1,11 +1,5 @@
-clojure.core/merge
-list
-vs.core/prog-h-def-meta!
 vs.core/rt-accpush
 vs.core/rt-afn
 vs.core/rt-hof-at
-vs.core/rt-kvmap-own
 vs.core/rt-nil
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

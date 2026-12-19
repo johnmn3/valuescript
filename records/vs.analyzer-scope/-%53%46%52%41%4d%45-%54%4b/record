@@ -3,10 +3,7 @@ name vs.analyzer-scope/-SFRAME-TK
 source src/vs/analyzer_scope.vs
 span sha256:6e92d99e7eb89dd945b7437dc6d94182df3add833e6580488e47742c6343391b 27
 module value value.wasm sha256:bd112d3428358fa059a7c92d4ba11742aab2eac6c40ec39d8551416ac4d834b1 319 kind=2
-module meta meta.wasm sha256:6e4454fca33efb32dbd6b12fc8cbf62c796b78be342c78e686e4abe3a3f923c5 418 kind=0
-leaf meta 0 "vs.analyzer-scope/-SFRAME-TK"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

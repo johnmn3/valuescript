@@ -6,7 +6,6 @@ module fn fn.wasm sha256:11393ff8919c04da6d48ba00a933d10582b8de7d52649c09f74e722
 module clo-131aefd9a8912a34 clo-131aefd9a8912a34.wasm sha256:d1f8f619686df3f69e5c0e463e79fa20abd6610353a488bf76a49dbd78fa5d29 367 kind=1 cid=clo-131aefd9a8912a34 capc=3 argc=1
 module clo-1656ece9a4da0c1c clo-1656ece9a4da0c1c.wasm sha256:5119c6b60e9c2963d99a3dc409950a2ebff52d11b0d5491b35c22ebb7ce267cd 2008 kind=1 cid=clo-1656ece9a4da0c1c capc=3 argc=1
 module clo-e2b5f4a8e1a8a1f9 clo-e2b5f4a8e1a8a1f9.wasm sha256:6ba68ce17925a79b7d2364e6c611b148e19348d3b1211219fd513de2e3227392 361 kind=1 cid=clo-e2b5f4a8e1a8a1f9 capc=2 argc=1
-module meta meta.wasm sha256:2a97e9fa7b24616e099f2c47238c53ee472d160b0f9b7d59bc2bfabf3cfebbc4 677 kind=0
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "identity"
 leaf fn 2 "vs.analyzer-scope/nsmod-from"
@@ -76,20 +75,6 @@ leaf clo-1656ece9a4da0c1c 2 "vs.core/num-lt"
 leaf clo-1656ece9a4da0c1c 3 "js-nth"
 leaf clo-1656ece9a4da0c1c 4 "vs.core/num-equals"
 leaf clo-e2b5f4a8e1a8a1f9 0 "vs.analyzer/vs-wit-fn-data"
-leaf meta 0 "vs.analyzer/vs-wit-module-forms"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-wit-module-forms"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01wm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-foreign-bytes
 inline vs.analyzer/vs-foreign-rename
@@ -97,5 +82,9 @@ inline vs.analyzer/vs-wit-lower-defn
 inline vs.analyzer/wm-export-of
 inline vs.analyzer/wm-sig
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:filesystem/preopens vs.analyzer/vs-wit-module-forms vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
+caps-path wasi:filesystem/types vs.analyzer/vs-wit-module-forms vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

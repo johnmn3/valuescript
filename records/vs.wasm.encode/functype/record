@@ -3,7 +3,6 @@ name vs.wasm.encode/functype
 source src/vs/wasm/encode.vs
 span sha256:2c69039525bc095df82044d683de3e25c85abe35f1dab1c6b67d0595946b000a 225
 module fn fn.wasm sha256:e72149978e8eb2cf12e1d583f399510c7fa678ecbdfb9e6fd9168766fadb474c 3809 kind=1
-module meta meta.wasm sha256:5d9ad5d4fc1d690e7abb1831384f79dc58bfbf71b091740eb7f19c4ef3bcbe0c 817 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
@@ -32,27 +31,11 @@ leaf fn 24 "vs.core/byte-count"
 leaf fn 25 "vs.core/num-add"
 leaf fn 26 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 27 "vs.wasm.encode/__vs-rt-strput"
-leaf meta 0 "vs.wasm.encode/functype"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01functype"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "sig [ps r]: ps a core vector of value types, r one or nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sig"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vt
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2] [:Seqable t0 [:or :nil t1]]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

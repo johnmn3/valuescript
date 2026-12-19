@@ -2,34 +2,42 @@ vs-record 1
 name java.util.AbstractMap/-find
 source src/java/util/AbstractMap.vs
 span sha256:a4708d01b1576bb0d08b8cb3e40a87922ae75f6ae9e7364db2a9e43ab0b586e7 258
-module fn fn.wasm sha256:ffecc9d74fd3455cfd2362761c69a55b6180e5cc1554745a927bf1ce3c0e2dfe 2437 kind=1 arity=66
+module fn fn.wasm sha256:d44eae40f363abd5bbc33b083c0c61ecd0d4a20a10376e26e9be4bc576e7d6b5 3442 kind=1 arity=66
 leaf fn 0 "\x02:sorted"
-leaf fn 1 "get"
-leaf fn 2 "true?"
-leaf fn 3 "\x02:es"
-leaf fn 4 "\x02:cmp"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "java.lang.NullPointerException"
-leaf fn 7 "\x02:message"
-leaf fn 8 "\x02:cause"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "throw-error"
-leaf fn 11 "count"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "quot"
-leaf fn 14 "nth"
-leaf fn 15 "first"
-leaf fn 16 "compare"
-leaf fn 17 "fn?"
-leaf fn 18 "false?"
-leaf fn 19 "vs.interop/invoke"
-leaf fn 20 "second"
-leaf fn 21 "\x02:m"
-leaf fn 22 "contains?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted t3] [:Get t0 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t6]]]] [:Get t0 [:key :es] t3] [:Get t0 [:key :m] t4] [:Get t0 [:key :sorted] t7] [:Get t4 [:or :nil t1] t5] [:Join :long t6 t8] [:Join :long t8 t9] [:Join [:tuple [:or :nil t1] t5] :nil t12] [:Join t10 :nil t11] [:Join t11 t12 t2] [:Seqable t10 t1] [:Seqable t3 t10]] [:fn [[t0 [:or :nil t1]] t2]]]
-pipeline abi modules 7 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "true?"
+leaf fn 4 "\x02:es"
+leaf fn 5 "\x02:cmp"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.NullPointerException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/num-quot"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
+leaf fn 19 "first"
+leaf fn 20 "compare"
+leaf fn 21 "fn?"
+leaf fn 22 "false?"
+leaf fn 23 "vs.interop/invoke"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "vs.core/num-gt"
+leaf fn 26 "second"
+leaf fn 27 "\x02:m"
+leaf fn 28 "contains?"
+leaf fn 29 "identity"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t1] [:Get t0 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t4]]]] [:Get t0 [:key :es] t1] [:Get t0 [:key :m] t2] [:Get t0 [:key :sorted] t5] [:Get t2 [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Join :long t4 t6] [:Join :long t6 t7] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t3] :nil t8]] [:fn [[t0 [:any [:no-summary "vs.core/prog--nth--2"]]] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+pipeline abi modules 6 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-find" ["st" "k"] [1 :if [2 :any "no-axiom true?"] [3 :let "r" [4 :call "java.util.AbstractMap/-bsearch" [5 :any "dom get"] [6 :any "dom get"] [7 :var "k"]] [8 :if [9 :any "no-axiom first"] [10 :any "dom nth"] [11 :const nil]]] [12 :let "m" [13 :any "dom get"] [14 :if [15 :any "no-axiom contains?"] [16 :any "vector-items"] [17 :const nil]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

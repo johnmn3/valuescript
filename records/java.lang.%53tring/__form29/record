@@ -6,18 +6,5 @@ module meta meta.wasm sha256:03c589a7b3b6a954b84c62923077708fcb013de86eb9e2ae80f
 leaf meta 0 "java.lang.String/equalsIgnoreCase*"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 141 stream
-pipeline abi modules 141 stream
-pipeline abi modules 214 stream
-pipeline abi modules 214 stream
-pipeline abi modules 208 stream
-pipeline abi modules 214 stream
-pipeline abi modules 136 stream
-pipeline abi modules 136 stream
-pipeline abi modules 189 stream
-pipeline abi modules 191 stream
-pipeline abi modules 191 stream
-pipeline abi modules 190 stream
-pipeline abi modules 171 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

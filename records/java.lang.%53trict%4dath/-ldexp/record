@@ -2,11 +2,17 @@ vs-record 1
 name java.lang.StrictMath/-ldexp
 source src/java/lang/StrictMath.vs
 span sha256:90b5890df69c3429567f10d8f4f74ae4f21d648c74d5e2f41d293ea7d5bda20e 178
-module fn fn.wasm sha256:26d1e5a12d67c0b0ae8c2c2af13c76c50b2ffb812f8202b9296ea18609b8ed37 801 kind=1 arity=66
-leaf fn 0 "java.lang.StrictMath/-pow2"
+module fn fn.wasm sha256:f1d3e090074728a10b9a4d25628a25abf307be71ebcbd98d2182b5cd87cd45ac 1836 kind=1 arity=66
+leaf fn 0 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "java.lang.StrictMath/-pow2"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t0 :double t2] [:Arith :mul t2 :double t3] [:Join t3 t2 t1]] [:fn [[t0 :none] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-ldexp" ["x" "k"] [1 :if [2 :any "no-axiom >"] [3 :any "no-axiom *"] [4 :any "no-axiom *"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-ldexp" ["x" "k"] [1 :if [2 :any "op > on a non-number"] [3 :op "*" ["raw" "raw"] [4 :op "*" ["raw" "raw"] [5 :var "x"] [6 :const :other]] [7 :call "java.lang.StrictMath/-pow2" [8 :any "op - on a non-number"]]] [9 :op "*" ["raw" "raw"] [10 :var "x"] [11 :call "java.lang.StrictMath/-pow2" [12 :var "k"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

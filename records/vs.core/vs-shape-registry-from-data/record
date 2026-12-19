@@ -3,25 +3,8 @@ name vs.core/vs-shape-registry-from-data
 source src/vs/core.vs
 span sha256:e398cb0743f0f49a6b73693ab60fd1451b8fc8696420738d15bba0a36c01dab8 152
 module fn fn.wasm sha256:f0ca0d366ebe096c63d4ed64e091bac3e2b288895191a6ca554234fd363cf789 363 kind=1
-module meta meta.wasm sha256:074665d805492977dca95998b108cdc8f7287fcbf4a2c633910f420b8b9a86ae 800 kind=0
 leaf fn 0 "vs.core/shape-registry-from-data"
-leaf meta 0 "vs.core/vs-shape-registry-from-data"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-shape-registry-from-data"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Rebuild the shape registry from a snapshot. Preserves shape ids."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01data"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/shape-registry-from-data"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

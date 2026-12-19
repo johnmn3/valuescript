@@ -2,30 +2,14 @@ vs-record 1
 name eve.array/int32-array-from
 source vendor/eve/src/eve/array.cljc
 span sha256:41276ea59fff8964eea408869dc9cd68c4eff8f6aac9ad6bca78df60002a5b21 138
-module meta meta.wasm sha256:c842cc0dd6caa1306f28cd45b56c5d6611cef90dc433d51da4dd03040225c3ad 872 kind=0
 module fn fn.wasm sha256:55e7e1146533a7747e3de46811e4091528999c486990ab1bd1dc369f2bb9a03a 463 kind=1 arity=65
-leaf meta 0 "eve.array/int32-array-from"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01int32-array-from"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create an int32 array from a collection. Alias for (eve-array :int32 coll)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01coll"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:int32"
 leaf fn 1 "eve.array/eve-array"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:vec t1] [:vec :char] t2] [:Join t0 :long t3] [:Join t0 [:or :double :long] t1] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.array/int32-array-from" ["coll"] [1 :call "eve.array/eve-array" [2 :const :kw] [3 :var "coll"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.array/int32-array-from" ["coll"] [1 :call "eve.array/eve-array" [2 :const ":int32"] [3 :var "coll"]]]
 cost none :callee 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

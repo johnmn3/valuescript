@@ -3,7 +3,6 @@ name vs.toolchain.sha256/hex-pairs
 source src/vs/toolchain/sha256.vs
 span sha256:aadb6e8449c4cfc0f7b624ab18bfe619758bd979bf9ce7526e7cf28c561568d4 466
 module value value.wasm sha256:1ef944403f3f7ad47e201b6bb8a45d7c0b20526fc0911b0697c3256846b49409 964 kind=2
-module meta meta.wasm sha256:e9ba6ae90660098f457ffb5a060fee57d478326a2160696d4d8ce354d7585f44 631 kind=0
 leaf value 0 "make-array"
 leaf value 1 "vs.toolchain.sha256/hex-digits"
 leaf value 2 "lookup-value"
@@ -13,18 +12,7 @@ leaf value 5 "str"
 leaf value 6 "vs.core/rt-store!"
 leaf value 7 "vs.core/rt-acc-set"
 leaf value 8 "aset"
-leaf meta 0 "vs.toolchain.sha256/hex-pairs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.sha256"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hex-pairs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:any [:no-summary "make-array"]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

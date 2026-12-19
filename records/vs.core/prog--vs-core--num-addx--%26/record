@@ -3,22 +3,8 @@ name vs.core/prog--vs-core--num-addx--&
 source src/vs/core.vs
 span sha256:9860b81eb64364809ada9e3ddbbbd7f36365c041b30a82055fee3db6a59270dc 53
 module fn fn.wasm sha256:488205b064d17ad4d568903281f20865bcdc9ea66d6c4ae5ee19b3318c6483fb 352 kind=1
-module meta meta.wasm sha256:e304cb3e36a3b0e2e1da6c6ff210f44f7a3c14852679805f032a1dbb04f1a6f3 682 kind=0
 leaf fn 0 "vs.core/num-foldx"
-leaf meta 0 "vs.core/prog--vs-core--num-addx--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-addx--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/num-negx"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

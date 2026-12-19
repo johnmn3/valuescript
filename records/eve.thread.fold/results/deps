@@ -1,6 +1,5 @@
 atom
 clojure.core/assoc
-clojure.core/merge
 clojure.core/nth
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -12,7 +11,6 @@ eve.thread.pool/lookahead
 eve.thread.pool/submit
 first
 lazy-seq*
-list
 rest
 seq
 some?
@@ -23,13 +21,10 @@ vs.core/num-inc
 vs.core/num-le
 vs.core/prog--get--2
 vs.core/prog--reset!--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-reset-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/expand-by-name

@@ -1,7 +1,7 @@
-<=
 atom
-clojure.string/includes?
 java.io.BufferedReader/tm-stream
+vs.core/char-includes?
+vs.core/num-le
 vs.core/rt-kvmap-own
 vs.interop/construct
 vs.interop/new-object

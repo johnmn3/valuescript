@@ -3,7 +3,6 @@ name vs.cost.infer/r+
 source src/vs/cost/infer.vs
 span sha256:3bfde5157b219bcc0de7bef561d3e03f4785c38166f7514ac994a8f277c3f362 114
 module fn fn.wasm sha256:b9b6939575207e8f4f30381a8655da8fd742ba896afc6d86fa7d9999313bb261 1052 kind=1
-module meta meta.wasm sha256:97c36e7f82ca6d0905afb3523f1749fcb129605f116dd2563e8ac5adea220e7b 759 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
@@ -21,26 +20,9 @@ leaf fn 13 "vs.core/rt-vec-lit"
 leaf fn 14 "zipmap"
 leaf fn 15 "ex-info"
 leaf fn 16 "throw-error"
-leaf meta 0 "vs.cost.infer/r+"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01r+"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x01c"
-leaf meta 13 "\x01d"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/rat
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:any [:no-instance :Num ":nil"]] [:any [:no-instance :Num ":nil"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

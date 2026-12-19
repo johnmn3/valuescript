@@ -1,8 +1,6 @@
 assoc
-clojure.core/merge
 conj
 get
-list
 nil?
 nth
 reduce
@@ -12,12 +10,9 @@ vs.core/num-equals
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-read-string
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs2
 vs.core/rt-text-subs3
-vs.core/rt-var-of-fn
 vs.cost.infer/cert-line
 vs.cost.infer/cert-lines
 vs.cost.infer/claim-of

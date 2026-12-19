@@ -3,7 +3,6 @@ name vs.reader/vs-read-char-uhex
 source src/vs/reader.vs
 span sha256:e9ca1dbe4419c47440881b536de6bd5a9b42ab9de197f4e499fad7ccbb86b51b 365
 module fn fn.wasm sha256:7a009b3becacc4f95c639e5c3f01f30f53903501b0dbfd2deb4295606dafdbde 1014 kind=1
-module meta meta.wasm sha256:cc5207a2bba9073519d14015f0a9fbe11a16dfbcfc21b2367b8089d8dcd671ac 673 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
 leaf fn 2 "vs.core/rt-drop-own"
@@ -11,21 +10,9 @@ leaf fn 3 "vs.reader/cursor-slice"
 leaf fn 4 "vs.reader/vs-parse-radix"
 leaf fn 5 "vs.core/num-long"
 leaf fn 6 "vs.core/rt-char-of-code"
-leaf meta 0 "vs.reader/vs-read-char-uhex"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-char-uhex"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-advance-n
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-char-of-code"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -46,5 +46,7 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-subst-from
 type 1 [:all [t0 t1] [[:Get t0 :none [:or :nil t1]]] [:fn [[:none t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

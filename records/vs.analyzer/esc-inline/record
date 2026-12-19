@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/esc-inline
 source src/vs/analyzer.vs
 span sha256:e054714657d8c1caf4bd15d201c0b39ed132299890efd78e25141761ba9aa092 1590
-module fn fn.wasm sha256:553590d0ecb5cb7f8cb9b18b0ddef8b1292fb75ae1aef9b44646447b3151c465 16851 kind=1
-module meta meta.wasm sha256:99fbf9fb005f1ff5c8de138e52623497a3f8463b4bfda08e31af5e3b4d873354 730 kind=0
+module fn fn.wasm sha256:f6a3129478b00049381d0ab34d2d7973d36347207e3d56bce44673a2a64f0fab 17007 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -37,31 +36,15 @@ leaf fn 29 "vs.analyzer/reader-accum-push"
 leaf fn 30 "vs.analyzer/make-list"
 leaf fn 31 "vs.analyzer/make-vector"
 leaf fn 32 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/esc-inline"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-inline"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01c"
-leaf meta 11 "\x01lets"
-leaf meta 12 "\x01scope"
-leaf meta 13 "\x01ns"
-leaf meta 14 "\x01depth"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 inline vs.analyzer/special-form-name?
 inline vs.analyzer/ua-hn
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] :none] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "form-nth"]] [:or :nil t1] [:or :nil t2] :none] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/esc-inline vs.analyzer/esc-trace? System/getenv
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

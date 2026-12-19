@@ -3,7 +3,6 @@ name vs.cost.infer/zh-local?
 source src/vs/cost/infer.vs
 span sha256:4d8dcece840fec8074002f8e847d961642600086bdc768fc7ede9eafc4c407d5 174
 module fn fn.wasm sha256:6d594b6459b9b17b7f93982d1c73020343a47483c1e477275f6b20255828e773 539 kind=1
-module meta meta.wasm sha256:0c05e190b8b2039e1f3c43eb3b56201f7769480ccd529b3286ad4b39e3b44214 849 kind=0
 leaf fn 0 "\x02:local"
 leaf fn 1 "first"
 leaf fn 2 "identical?"
@@ -11,25 +10,7 @@ leaf fn 3 "second"
 leaf fn 4 "get"
 leaf fn 5 "\x02:zh"
 leaf fn 6 "some?"
-leaf meta 0 "vs.cost.infer/zh-local?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-local?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "is core node x a loop local ZH bound to its transient (its env entry has :zh)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:any [:no-summary "second"]] t2] [:Get t2 [:key :zh] t3] [:Seqable t1 t4]] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

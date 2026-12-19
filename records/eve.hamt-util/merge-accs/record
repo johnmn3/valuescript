@@ -2,26 +2,7 @@ vs-record 1
 name eve.hamt-util/merge-accs
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:77bb713193528b514cf71a4a311e1c2fc9286f676ffed7198e660153c7dec6fc 717
-module meta meta.wasm sha256:63eaf8271cc51eae4c076bb3222808bdd7820c45a9a82c42ac6393689470d413 836 kind=0
 module fn fn.wasm sha256:a8df1869e4d987e944a2f4b87127fd59d7848220136865e9de2d2841e613fef8 31843 kind=1 arity=67
-leaf meta 0 "eve.hamt-util/merge-accs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01merge-accs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01acc"
-leaf meta 10 "\x01sec-off"
-leaf meta 11 "\x01start"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-nth-door"
 leaf fn 2 "vs.core/prog--nth--2"
@@ -42,13 +23,10 @@ leaf fn 16 "vs.core/num-sub"
 leaf fn 17 "eve.hamt-util/xxh3-avalanche"
 leaf fn 18 "vs.core/num-long"
 leaf fn 19 "vs.core/num-mul"
-inline eve.hamt-util/add64
-inline eve.hamt-util/mul128-fold64
-inline eve.hamt-util/s64
-inline eve.hamt-util/xor64
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Join t2 [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t6] [:Seqable t6 t7]] [:fn [[t0 t1 t2] [:tuple :long :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.hamt-util/merge-accs" ["acc" "sec-off" "start"] [1 :call "eve.hamt-util/xxh3-avalanche" [2 :loop [["i" [3 :const 0]] ["result" [4 :var "start"]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 4]] [9 :recur [10 :op "inc" ["raw"] [11 :var "i"]] [12 :call "eve.hamt-util/add64" [13 :var "result"] [14 :call "eve.hamt-util/mul128-fold64" [15 :call "eve.hamt-util/xor64" [16 :any "dom nth"] [17 :call "eve.hamt-util/s64" [18 :op "+" ["box" "box"] [19 :var "sec-off"] [20 :op "*" ["box" "box"] [21 :var "i"] [22 :const 16]]]]] [23 :call "eve.hamt-util/xor64" [24 :any "dom nth"] [25 :call "eve.hamt-util/s64" [26 :op "+" ["box" "box" "box"] [27 :var "sec-off"] [28 :op "*" ["box" "box"] [29 :var "i"] [30 :const 16]] [31 :const 8]]]]]]] [32 :var "result"]]]]]
 cost none :any 16
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

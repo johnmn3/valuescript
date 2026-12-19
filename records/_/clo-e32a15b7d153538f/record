@@ -1,0 +1,16 @@
+vs-record 1
+name clo-e32a15b7d153538f
+source src/java/nio/charset/Charset.vs
+span sha256:f3e34435474b993f7372fed1d6b43b832783e0b6935dab95cb6b05227446faa5 1236
+module clo-e32a15b7d153538f clo-e32a15b7d153538f.wasm sha256:11165605a6b162e19564e768b95e1149ee1c9d87fdbb7c372221f53dfb6a5b55 1868 kind=1 cid=clo-e32a15b7d153538f capc=0 argc=1 arity=65
+leaf clo-e32a15b7d153538f 0 "java.nio.charset.Charset/-cp1252-hi"
+leaf clo-e32a15b7d153538f 1 "lookup-value"
+leaf clo-e32a15b7d153538f 2 "vs.core/rt-lng-bits"
+leaf clo-e32a15b7d153538f 3 "vs.core/rt-nth-door"
+leaf clo-e32a15b7d153538f 4 "vs.core/prog--nth--2"
+leaf clo-e32a15b7d153538f 5 "vs.core/num-equals"
+leaf clo-e32a15b7d153538f 6 "vs.core/num-lt"
+leaf clo-e32a15b7d153538f 7 "vs.core/num-ge"
+leaf clo-e32a15b7d153538f 8 "vs.core/num-sub"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

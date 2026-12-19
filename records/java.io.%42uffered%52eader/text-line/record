@@ -1,38 +1,46 @@
 vs-record 1
 name java.io.BufferedReader/text-line
 source src/java/io/BufferedReader.vs
-span sha256:56acdd75e2c0572e46852da3d9dfe7d76d39bf07d5081cc487fa53ab6cf81f2d 1131
-module fn fn.wasm sha256:b3c20f8dc37d093f16fe9a3df1800fb2b1d5f7fefb44b318603cbb0ad995a537 3431 kind=1 arity=66
+span sha256:87ce89bc4ad6ffc0f491210669561a713f2ec6727dfaf5bc64e5d998a9ab744f 1157
+module fn fn.wasm sha256:246db9d52fb0ad5387cc7d84f08b626c82f20369c188222842a1f5f38a9e41df 8410 kind=1 arity=66
 leaf fn 0 "deref"
 leaf fn 1 "\x02:tb"
-leaf fn 2 "get"
-leaf fn 3 "\x02:tp"
-leaf fn 4 "count"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "\x02:rt"
-leaf fn 7 "\x02:in"
-leaf fn 8 "java.io.BufferedReader/-text-chunk"
-leaf fn 9 "lookup-value"
-leaf fn 10 "assoc"
-leaf fn 11 "\x02:cr"
-leaf fn 12 "\x02:lcr"
-leaf fn 13 "reset!"
-leaf fn 14 "values-equal"
-leaf fn 15 "identity"
-leaf fn 16 "some?"
-leaf fn 17 "greater-than"
-leaf fn 18 "vs.core/rt-str-byte-at"
-leaf fn 19 "\x02:slf"
-leaf fn 20 "\x0a"
-leaf fn 21 "vs.core/rt-str-find"
-leaf fn 22 "\x0d"
-leaf fn 23 "min"
-leaf fn 24 "vs.core/rt-ssub"
-leaf fn 25 "str"
-type 1 [:all [t0 t1 t2] [[:Join t0 :boolean t1] [:Join t1 :boolean [:or :nil t2]]] [:fn [[[:atom [:any [:arity "assoc" 5]]] t0] [:tuple [:any [:no-summary "vs.core/rt-ssub"]] :boolean]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/text-line" ["st" "omit0"] [1 :loop [["acc" [2 :const nil]] ["omit" [3 :var "omit0"]]] [4 :let "s" [5 :any "dom deref"] [6 :let "s'1" [7 :if [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom >="]]] [14 :call "java.io.BufferedReader/refill" [15 :var "st"] [16 :var "s"]] [17 :var "s"]] [18 :if [19 :any "no-axiom nil?"] [20 :any "vector-items"] [21 :let "tb" [22 :any "dom get"] [23 :let "n" [24 :any "no-axiom count"] [25 :let "tp" [26 :any "dom get"] [27 :let "p" [28 :if [29 :let "and__0" [30 :var "omit"] [31 :if [32 :var "and__0"] [33 :any "no-axiom ="] [34 :var "and__0"]]] [35 :any "no-axiom inc"] [36 :var "tp"]] [37 :if [38 :any "no-axiom >="] [39 :let "_" [40 :any "dom reset!"] [41 :recur [42 :var "acc"] [43 :const :false]]] [44 :let "nl" [45 :any "no-axiom vs.core/rt-str-find"] [46 :let "nl'1" [47 :if [48 :any "no-axiom nil?"] [49 :var "n"] [50 :var "nl"]] [51 :let "cr" [52 :call "java.io.BufferedReader/next-cr" [53 :var "s'1"] [54 :var "p"]] [55 :let "e" [56 :any "no-axiom min"] [57 :if [58 :any "no-axiom <"] [59 :let "line" [60 :any "no-axiom vs.core/rt-ssub"] [61 :let "_'1" [62 :any "dom reset!"] [63 :any "vector-items"]]] [64 :let "_'2" [65 :any "dom reset!"] [66 :recur [67 :if [68 :any "no-axiom nil?"] [69 :any "no-axiom vs.core/rt-ssub"] [70 :any "str of other than a text and a raw number"]] [71 :const :false]]]]]]]]]]]]]]]]]]
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "\x02:tp"
+leaf fn 5 "vs.core/byte-count"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "\x02:rt"
+leaf fn 8 "\x02:in"
+leaf fn 9 "java.io.BufferedReader/-text-chunk"
+leaf fn 10 "lookup-value"
+leaf fn 11 "assoc"
+leaf fn 12 "\x02:cr"
+leaf fn 13 "\x02:lcr"
+leaf fn 14 "vs.core/rt-reset-door"
+leaf fn 15 "vs.core/prog--reset!--2"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "identity"
+leaf fn 19 "some?"
+leaf fn 20 "vs.core/rt-count-raw"
+leaf fn 21 "vs.core/char-count"
+leaf fn 22 "vs.core/rt-str-byte-at"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "\x02:slf"
+leaf fn 25 "\x0a"
+leaf fn 26 "vs.core/rt-str-find"
+leaf fn 27 "\x0d"
+leaf fn 28 "vs.core/num-min"
+leaf fn 29 "vs.core/num-lt"
+leaf fn 30 "vs.core/rt-ssub"
+leaf fn 31 "vs.core/rt-str2-door"
+leaf fn 32 "vs.core/prog--str--2"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :in] t2] [:Get t0 [:key :rt] [:fn [[t2 :long] [:or :nil t3]]]] [:Get t0 [:key :tb] t4] [:Get t0 [:key :tp] t5] [:Join t1 :boolean t6] [:Join t6 :boolean [:or :nil t7]]] [:fn [[[:atom t0] t1] [:any :ambiguous]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/text-line" ["st" "omit0"] [1 :loop [["acc" [2 :const nil]] ["omit" [3 :var "omit0"]]] [4 :let "s" [5 :any "dom deref"] [6 :let "s'1" [7 :if [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom vs.core/num-ge"]]] [14 :call "java.io.BufferedReader/refill" [15 :var "st"] [16 :var "s"]] [17 :var "s"]] [18 :if [19 :any "no-axiom nil?"] [20 :any "vector-items"] [21 :let "tb" [22 :any "dom get"] [23 :let "n" [24 :any "no-axiom vs.core/byte-count"] [25 :let "tp" [26 :any "dom get"] [27 :let "p" [28 :if [29 :let "and__0" [30 :var "omit"] [31 :if [32 :var "and__0"] [33 :any "= of other than numbers and chars"] [34 :var "and__0"]]] [35 :op "inc" ["raw"] [36 :var "tp"]] [37 :var "tp"]] [38 :if [39 :any "no-axiom vs.core/num-ge"] [40 :let "_" [41 :any "dom reset!"] [42 :recur [43 :var "acc"] [44 :const :false]]] [45 :let "nl" [46 :any "no-axiom vs.core/rt-str-find"] [47 :let "nl'1" [48 :if [49 :any "no-axiom nil?"] [50 :var "n"] [51 :var "nl"]] [52 :let "cr" [53 :call "java.io.BufferedReader/next-cr" [54 :var "s'1"] [55 :var "p"]] [56 :let "e" [57 :any "no-axiom vs.core/num-min"] [58 :if [59 :op "<" ["raw" "raw"] [60 :var "e"] [61 :var "n"]] [62 :let "line" [63 :any "no-axiom vs.core/rt-ssub"] [64 :let "_'1" [65 :any "dom reset!"] [66 :any "vector-items"]]] [67 :let "_'2" [68 :any "dom reset!"] [69 :recur [70 :if [71 :any "no-axiom nil?"] [72 :any "no-axiom vs.core/rt-ssub"] [73 :let "a__sdf27950245_9" [74 :var "acc"] [75 :let "b__sdf27950245_9" [76 :any "no-axiom vs.core/rt-ssub"] [77 :any "str of other than a text and a raw number"]]]] [78 :const :false]]]]]]]]]]]]]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

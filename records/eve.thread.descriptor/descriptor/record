@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.descriptor/descriptor
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:08102c01f699779b84fa70ab89a8575e374ad57ca259e636596470929291298e 1034
-module meta meta.wasm sha256:cd95f333ed6fd398db0917a57544f83c0f46e2c2453c36b5027dc40aa280153c 1380 kind=0
 module fn fn.wasm sha256:10dc9ad50f943c323319d911fd1e3407a87fc17a863e677069c69f28d8874ece 2117 kind=1 arity=67
-leaf meta 0 "eve.thread.descriptor/descriptor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.descriptor"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01descriptor"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A new descriptor in :queued (a field with no value is absent: :owner, :claim, :value, :error, :ran-on, :claimed,\x0a   :done, :blocked-on, :cancel-requested, :scope, :after, :needs, :priority read nil). work: what runs (a closure in a local cell whose threads share a heap; data \xe2\x80\x94 a task\x0a   name or a form, materialized arguments, conveyed values \xe2\x80\x94 wherever it may cross one). opts: :pool (the pool's\x0a   name), :origin (the submitting thread), :retry (:never, the default, or :restart), :scope, :after, :needs,\x0a   :priority, :submitted (ms)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01id"
-leaf meta 12 "\x01work"
-leaf meta 13 "\x01opts"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:retry"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -44,8 +24,9 @@ leaf fn 17 "\x02:needs"
 leaf fn 18 "\x02:priority"
 leaf fn 19 "\x02:submitted"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Get t2 [:key :after] t3] [:Get t2 [:key :needs] t4] [:Get t2 [:key :origin] t5] [:Get t2 [:key :pool] t6] [:Get t2 [:key :priority] t7] [:Get t2 [:key :retry] [:or :nil t8]] [:Get t2 [:key :scope] t9] [:Get t2 [:key :submitted] t10] [:Join t8 :keyword t11] [:Seqable t3 t12] [:Seqable t4 t13]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.descriptor/descriptor" ["id" "work" "opts"] [1 :let "G__0" [2 :any "map-items"] [3 :let "G__0'1" [4 :if [5 :any "dom get"] [6 :any "no-axiom assoc"] [7 :var "G__0"]] [8 :let "G__0'2" [9 :if [10 :any "dom get"] [11 :any "no-axiom assoc"] [12 :var "G__0'1"]] [13 :let "G__0'3" [14 :if [15 :any "dom get"] [16 :any "no-axiom assoc"] [17 :var "G__0'2"]] [18 :let "G__0'4" [19 :if [20 :any "no-axiom seq"] [21 :any "no-axiom assoc"] [22 :var "G__0'3"]] [23 :let "G__0'5" [24 :if [25 :any "no-axiom seq"] [26 :any "no-axiom assoc"] [27 :var "G__0'4"]] [28 :let "G__0'6" [29 :if [30 :any "dom get"] [31 :any "no-axiom assoc"] [32 :var "G__0'5"]] [33 :if [34 :any "dom get"] [35 :any "no-axiom assoc"] [36 :var "G__0'6"]]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

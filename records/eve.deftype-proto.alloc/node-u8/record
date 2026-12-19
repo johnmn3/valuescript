@@ -2,29 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/node-u8
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:c3d71cf328d0234d6e208a97f4dddf0404901ed9fe4e0bbfdfb7183b129f45b2 875
-module meta meta.wasm sha256:e3227d5810920fd1a22bde7da54378077e83441ba158a5233dc42f64ec82317e 1049 kind=0
 module fn fn.wasm sha256:fccc6ba26fcc242417a8f4c0bc1d745e0dcfaa004127570d24c2e5e137bc685b 12258 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.alloc/node-u8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01node-u8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The unsigned byte at slab-off + field-off of a published node."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01slab-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01field-off"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -56,15 +34,10 @@ leaf fn 27 "vs.core/num-long"
 leaf fn 28 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u8"
 leaf fn 29 "vs.core/rt-ptc-call3"
 leaf fn 30 "vs.core/num-double"
-inline eve.deftype-proto.alloc/-sio-read-u8
-inline eve.deftype-proto.alloc/node-at
-inline eve.deftype-proto.alloc/node-ctx*
-inline eve.deftype-proto.alloc/node-heap-bytes
-inline eve.deftype-proto.alloc/node-region
-inline eve.mem/-plain-load-u8
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/num-ulong"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/node-u8" ["sio" "slab-off" "field-off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

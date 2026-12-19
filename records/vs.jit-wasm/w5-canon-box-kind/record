@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-canon-box-kind
 source src/vs/jit_wasm.vs
 span sha256:b193886e04f6054892391cebe19a234d023eeb0f84d700f7bfc07813d0272091 219
 module fn fn.wasm sha256:a68931094f7576ffbc1c1b367feb8d63e582b8577cdb88fcd932c01ddd52d4b9 2566 kind=1
-module meta meta.wasm sha256:c0c0bfdf45803d70c917007e61fd2a43a996cbffc1f36aa5ba863639750aab0b 703 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -11,23 +10,8 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.jit-wasm/boxnil-fi"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 6 "vs.jit-wasm/boxbool-fi"
-leaf meta 0 "vs.jit-wasm/w5-canon-box-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-canon-box-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01kind"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-nil-literal?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] :keyword]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

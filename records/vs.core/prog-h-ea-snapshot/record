@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ea-snapshot
 source src/vs/core.vs
 span sha256:4bc3ec9a7f08a48d866a50d7198690665db1f13da5b0058e81d23742e253c828 454
-module fn fn.wasm sha256:e70956d8278bbe4f928970ad0e957f94dcb200cb9b4b3483a2efc9a6fc9d992b 2552 kind=1
+module fn fn.wasm sha256:92da20865173e3a4ad4649a0878e0d4d656917a663ae4eef1d82786641bb6af0 2708 kind=1
 module meta meta.wasm sha256:19b5c6227bacdb122048e354a4cbbdc526a569315c263cec7b7d750540ede568 666 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
@@ -41,5 +41,7 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-fill!
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-acc-sized"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

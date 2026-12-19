@@ -3,7 +3,6 @@ name vs.macros/with-precision-core
 source src/vs/macros.vs
 span sha256:aecf95f81463beba76cb16059b5f1d47a1c3814de23c620c357cbb7298dd71cd 691
 module fn fn.wasm sha256:ea30175c03a2897ea3e241e2b2345e555d3447dc596a13034697c400b0f65534 5074 kind=1
-module meta meta.wasm sha256:e72aee4cb0186320b870318ed90a4d10d59d535990b57749c655d2afa4e46031 695 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.macros/-fnth"
@@ -26,21 +25,6 @@ leaf fn 18 "vs.core/num-lt"
 leaf fn 19 "vs.form-runtime/makeVector"
 leaf fn 20 "vs.macros/one-or-do"
 leaf fn 21 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/with-precision-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01with-precision-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01precision"
-leaf meta 10 "\x01rest"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
@@ -48,5 +32,7 @@ inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

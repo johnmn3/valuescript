@@ -3,7 +3,6 @@ name vs.analyzer/caps-record-lines
 source src/vs/analyzer.vs
 span sha256:1f9208993f89dc45348121e2d843ccc662bbc4db5007fe25621c2ed313b40ee9 1247
 module fn fn.wasm sha256:27ba90dccb13cc51eb877d3a49f65bfbeaca0bbe5ed00fa116e44f1c88789e8c 3056 kind=1
-module meta meta.wasm sha256:c41500d9aa1ccae34d18baf63ad391d61202d1cea7b5166920de5aa3814b968d 674 kind=0
 leaf fn 0 "caps"
 leaf fn 1 "keyword"
 leaf fn 2 "get"
@@ -26,21 +25,9 @@ leaf fn 18 "caps-path "
 leaf fn 19 "identity"
 leaf fn 20 "vs.core/rt-vec-lit"
 leaf fn 21 "into"
-leaf meta 0 "vs.analyzer/caps-record-lines"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-record-lines"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01row"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-sort-strs
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Conj t1 t2 t3] [:Conj t4 t1 t7] [:Conj t4 t5 t6] [:Conj t8 [:tuple t2 t2] t9] [:Conj t8 [:tuple t2] t10] [:Counted t11] [:Counted t12] [:Counted t13] [:Counted t2] [:Counted t5] [:Get t0 :keyword t14] [:Get t14 :string [:or :nil :string]] [:Join [:tuple] t3 t17] [:Join [:tuple] t7 t4] [:Join [:tuple] t9 t8] [:Join [:vec t2] t11 t11] [:Join [:vec t2] t5 t12] [:Join t10 t8 t15] [:Join t15 t19 t13] [:Join t16 t3 t1] [:Join t17 t3 t18] [:Join t18 t3 t16] [:Join t6 t4 t19] [:Seqable t11 t20] [:Seqable t12 :string] [:Seqable t13 t5] [:Seqable t14 t2] [:Seqable t5 t2]] [:fn [[t0] [:vec :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

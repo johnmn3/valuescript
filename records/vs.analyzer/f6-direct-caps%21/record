@@ -3,7 +3,6 @@ name vs.analyzer/f6-direct-caps!
 source src/vs/analyzer.vs
 span sha256:436fd48c3ecefe388535ab68d9ab8f2e4c6af7c45f9f9c7898d1211c137159e5 472
 module fn fn.wasm sha256:afe9fadaeab656254f19729f4ac6f1d7047bf2403f964710d809d465bc5f2b15 2765 kind=1
-module meta meta.wasm sha256:bd5d197dcc440de78c5f85b8024a928f19762b9dc924a3169796602c531d972d 684 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -17,23 +16,10 @@ leaf fn 9 "vs.analyzer/reader-accum-new"
 leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "vs.analyzer/make-vector"
 leaf fn 12 "reset!"
-leaf meta 0 "vs.analyzer/f6-direct-caps!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-direct-caps!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01vars"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-bound?
 inline vs.analyzer/f6-direct-pushv
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

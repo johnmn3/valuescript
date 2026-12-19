@@ -2,7 +2,6 @@ vs-record 1
 name eve.map/hash-map
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-order 1
 module fn fn.wasm sha256:7e44505924cc32656ab30826c5b2bc3e06e0254ae0a0acfae5e73bd5c5be0bc7 2090 kind=1 arity=65 rest=1
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
@@ -33,8 +32,9 @@ leaf fn 25 "\x02:vs-lay-184380227"
 leaf fn 26 "vs.core/rt-struct-alloc-t"
 leaf fn 27 "vs.core/rt-struct-set-mut"
 type 1 [:all [t0 t1 t2] [[:Join [:tuple [:or :nil t0] [:seq t0]] [:tuple :none [:or :nil [:seq t0]]] t1] [:Seqable t1 t2]] [:fn [[& t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/hash-map" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

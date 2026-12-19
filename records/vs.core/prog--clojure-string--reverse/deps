@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-lt
 vs.core/prog--cons
@@ -9,13 +7,9 @@ vs.core/prog--seq
 vs.core/prog-h-cs-acc-str
 vs.core/prog-h-cs-char-at
 vs.core/prog-h-cs-text
-vs.core/prog-h-def-meta!
 vs.core/rt-accnew
 vs.core/rt-accpush
-vs.core/rt-kvmap-own
 vs.core/rt-list0
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-strlen
-vs.core/rt-var-of-fn
 vs.macros/defn-core

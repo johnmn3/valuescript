@@ -3,23 +3,8 @@ name vs.analyzer/f6-c9-walked
 source src/vs/analyzer.vs
 span sha256:6228000a6681de807da2b0ea890b96731b7b10899e4f68a31632458344896932 78
 module fn fn.wasm sha256:b607c509614e9c7e6de8af77e4b27e0fe3f6d6ddbe253409d82579bca5a2ef45 524 kind=1
-module meta meta.wasm sha256:60eba1a2d65043471f05c82ae3c79c8d8f5c4711f81045513bb45e9cc8b20cf4 675 kind=0
 leaf fn 0 "vs.analyzer/f6-direct-walk"
-leaf meta 0 "vs.analyzer/f6-c9-walked"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-walked"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "form-nth"]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

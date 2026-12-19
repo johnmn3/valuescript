@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-local-dotted?
 source src/vs/analyzer.vs
 span sha256:30ed2bf63f7496883347f3cc88d9ae1965f5af14f091a4fd815226c2372e5c6d 344
-module fn fn.wasm sha256:95c01707306fe2bb92a4302f87527841c45d27b393a9327e62fc2294915f9e1d 2582 kind=1
+module fn fn.wasm sha256:5e3102ebc664baa023a03effc73f49ffc5398a0983ed46e664a573292af86f9c 2738 kind=1
 module meta meta.wasm sha256:2969747283fbf17a22d057cf8d5397e18cc3cb602c1fff2ded9039dc992b9060 691 kind=0
 leaf fn 0 "vs.core/num-lt"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -33,6 +33,8 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-dots
 inline vs.analyzer/scope-local
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

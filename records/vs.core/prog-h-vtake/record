@@ -3,24 +3,10 @@ name vs.core/prog-h-vtake
 source src/vs/core.vs
 span sha256:4b37de14ad19f63cba6ec8b28bd72bcfc66cc9762a88cdae7db236caca9783b6 60
 module fn fn.wasm sha256:0fa954337ac81d61ae764e8015af1a31b5fc0719dca17f6cf753663c13796bb9 384 kind=1
-module meta meta.wasm sha256:3aab9306541c5738cd4b54b03b356a832e613289801a49ee9027f6133a7bc0a0 666 kind=0
 leaf fn 0 "vs.core/prog--take--2"
 leaf fn 1 "vs.core/prog--vec--1"
-leaf meta 0 "vs.core/prog-h-vtake"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vtake"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01s"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

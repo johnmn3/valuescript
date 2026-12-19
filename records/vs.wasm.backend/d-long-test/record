@@ -3,7 +3,6 @@ name vs.wasm.backend/d-long-test
 source src/vs/wasm/backend.vs
 span sha256:e02fe21c707aae9232c01138a955e5f02d14d0c8a6826db5dd62707d42180846 2757
 module fn fn.wasm sha256:209d12dbf9434f229cb466de6f42cd6600ece3db8d5efb9440aaf04b49043d9f 1779 kind=1
-module meta meta.wasm sha256:f1c3cc9e3e01e4d6d968a128656be323d3dfd1512a338f064a1e4d2ff7fbf752 1009 kind=0
 leaf fn 0 "\x01wasm\x00f64-load"
 leaf fn 1 "\x02:offset"
 leaf fn 2 "vs.compiler-utils/dsl-list4"
@@ -32,25 +31,9 @@ leaf fn 24 "-9223372036854775808"
 leaf fn 25 "\x01wasm\x00<"
 leaf fn 26 "9223372036854775808"
 leaf fn 27 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-long-test"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-long-test"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-long-test: THE LONG TEST (U2 step 3) \xe2\x80\x94 i32 1 when the handle in local t is a Long in any representation (eve_core.vs\x0a   ec_nkind = 0: a raw scalar, an INT32 box, a LONG box by its mark, an unmarked FLOAT64 integral, not 0.0, in range), else 0;\x0a   the loads run only inside the slab"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01t"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

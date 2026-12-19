@@ -3,7 +3,6 @@ name vs.analyzer/cljs-def-value
 source src/vs/analyzer.vs
 span sha256:5141685264705347b04ca7c5cdfa34c02af323c0d7b71016e291668199b7f9e1 508
 module fn fn.wasm sha256:1ce3f14d3500ea2194913f05a16ae1eba97019e3bdbf49a75da8fcdeb0b33109 3737 kind=1
-module meta meta.wasm sha256:52cadc7c60c862d523d16da529dfa4a23f488c01c92448f73572762b82b70b33 681 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "def"
 leaf fn 2 "vs.core/num-equals"
@@ -18,24 +17,11 @@ leaf fn 10 "vs.analyzer/reader-accum-new"
 leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/cljs-def-value"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-def-value"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kind"
-leaf meta 10 "\x01d"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,10 +1,10 @@
-<=
 java.lang.StrictMath/-dbl
 java.lang.StrictMath/-dmin
 java.lang.StrictMath/-nomatch!
 not
 number?
 vs.core/num-float?
+vs.core/num-le
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

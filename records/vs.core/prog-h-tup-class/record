@@ -2,13 +2,14 @@ vs-record 1
 name vs.core/prog-h-tup-class
 source src/vs/core.vs
 span sha256:699e9e29f08d8f6dbef47317b1e6a64a5bef233fb000623d209495c40ac2e784 717
-module fn fn.wasm sha256:1cf6c7218bd123966dbe7914dbc857a694c62d633a0eba6f44602bb3a697cd0b 1871 kind=1
+module fn fn.wasm sha256:2c385780272d29678816f47d8690cddd58149babc8b453f78a4707513f6faec9 2081 kind=1
 module meta meta.wasm sha256:7d3c2f319cfc372ea1a149df78d74ac8f48b9797ec1b9aefec7d894d85e30b12 662 kind=0
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/rt-long?"
-leaf fn 4 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/num-lt"
 leaf meta 0 "vs.core/prog-h-tup-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +25,6 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

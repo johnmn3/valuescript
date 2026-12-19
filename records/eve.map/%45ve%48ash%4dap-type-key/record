@@ -3,16 +3,13 @@ name eve.map/EveHashMap-type-key
 source vendor/eve/src/eve/map.cljc
 span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module value value.wasm sha256:3529d068033c77894bd8c03f0f8e78be74d48cf046677de672dcf6a6db5e615a 487 kind=2
-module meta meta.wasm sha256:7ad4f69c1b91ef2a6e25337ddfaf6efbf39c1190b7a9fe59add22fcefeb2257b 492 kind=0
 leaf value 0 "eve.map/EveHashMap-type-key"
 leaf value 1 "eve.map/EveHashMap"
 leaf value 2 "vs.core/rt-def-set!"
-leaf meta 0 "eve.map/EveHashMap-type-key"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/EveHashMap-type-key" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

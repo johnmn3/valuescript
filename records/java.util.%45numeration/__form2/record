@@ -2,23 +2,23 @@ vs-record 1
 name java.util.Enumeration/__form2
 source src/java/util/Enumeration.vs
 span sha256:5a7a47542cc20146a755544a628bf0470e59b5027477ba539398c50901b71e9e 617
-module meta meta.wasm sha256:d2913f455b269068bd0cdf2815d8025ce7adf107f8df1d91a278d6aeeb0b1654 862 kind=0
+module meta meta.wasm sha256:908882f2fb87ab91547d9d95177369db9250d570e5b99eb0b0a684f4427652b7 862 kind=0
 leaf meta 0 "java.util.Enumeration"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
 leaf meta 3 "\x02:methods"
 leaf meta 4 "java.lang.Object"
 leaf meta 5 "hasMoreElements"
-leaf meta 6 "clo-2aa7194f1a4f903a"
+leaf meta 6 "clo-343ed1c14000e4d7"
 leaf meta 7 "nextElement"
-leaf meta 8 "clo-bb78969a3de19bd5"
+leaf meta 8 "clo-5d3c4a5bb42aa56f"
 leaf meta 9 "asIterator"
-leaf meta 10 "clo-839deb1347e6927b"
+leaf meta 10 "clo-e0d4ba05873bbec7"
 leaf meta 11 "vs.core/rt-kvmap-own"
 leaf meta 12 "zipmap"
 leaf meta 13 "vs.interop/register-class!"
 inline java.util.Iterator/-over
 inline vs.interop/throw!
-pipeline abi modules 114 stream
+pipeline abi modules 110 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

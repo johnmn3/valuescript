@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/desc-table-byte-size
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:9ba65c3172961c7eee1bdf141d71c1d3b3068a00e0e4798ab97f10d68bfb443e 403
-module meta meta.wasm sha256:70f8c5a67a82a9c7fb03c73440125781a7c7e6038f300f63993f3ed049fa8601 1080 kind=0
 module fn fn.wasm sha256:b3c50a18f0f53dfed3ffd331384fd66bee773ea1665b0da6d6ca943b942ba6fa 820 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.data/desc-table-byte-size"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.data"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01desc-table-byte-size"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The descriptor columns' bytes for n blocks in ONE buffer (a heap/SAB slab carries the COUNT, FLAGS\x0a   and POINTER columns between its bitmap and its data): 12 bytes a block, padded to 16 bytes (the\x0a   data region after it stays 16-aligned)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01total-blocks"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
 leaf fn 2 "lookup-value"
@@ -29,9 +11,49 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-quot"
 leaf fn 6 "vs.core/num-mul"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t3] [:Arith :mul t0 :long t2] [:Arith :mul t4 :long t1] [:Arith :quot t3 :long t4]] [:fn [[t0] t1]]]
-pipeline abi modules 171 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.data/desc-table-byte-size" ["total-blocks"] [1 :let "raw" [2 :op "*" ["raw" "raw"] [3 :var "total-blocks"] [4 :const 12]] [5 :op "*" ["raw" "raw"] [6 :op "quot" ["raw" "raw"] [7 :op "+" ["raw" "raw"] [8 :var "raw"] [9 :op "dec" ["raw"] [10 :any "op var"]]] [11 :any "op var"]] [12 :any "op var"]]]]
-cost none :any 10
+pipeline abi modules 170 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.data/desc-table-byte-size" ["total-blocks"] [1 :let "raw" [2 :op "*" ["raw" "raw"] [3 :var "total-blocks"] [4 :const 12]] [5 :op "*" ["raw" "raw"] [6 :op "quot" ["raw" "raw"] [7 :op "+" ["raw" "raw"] [8 :var "raw"] [9 :op "dec" ["raw"] [10 :const "#'eve.deftype-proto.data/BITMAP_ALIGNMENT"]]] [11 :const "#'eve.deftype-proto.data/BITMAP_ALIGNMENT"]] [12 :const "#'eve.deftype-proto.data/BITMAP_ALIGNMENT"]]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 0
+cost lp c.12 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp b.11 0
+cost lp b.12 0
+cost lp s.1 224
+cost lp s.2 24
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 64
+cost lp s.6 48
+cost lp s.7 32
+cost lp s.8 8
+cost lp s.9 16
+cost lp s.10 8
+cost lp s.11 8
+cost lp s.12 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 224
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

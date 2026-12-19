@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/rv-let-form
 source src/vs/analyzer.vs
 span sha256:9d4b5e40d5a1133e7bfbce3671da0d7da01dffe5bd6f1d4d2dbb5362ec68ed99 2668
-module fn fn.wasm sha256:171397d2a7683c1fa79375871bb82d378eb863313408eabf2a0c1bb13bdb58c0 7403 kind=1
-module meta meta.wasm sha256:dc8746fe2b51ae264a949538d3235f5b3aa14df0b695448d3878849a17d159d6 692 kind=0
+module fn fn.wasm sha256:c3705c3247a9c6b6bffc1a45df1f0a58260447be6d5e903a346b1dce92b68018 7559 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -32,27 +31,13 @@ leaf fn 24 "vs.analyzer/rv-sub-let"
 leaf fn 25 "vs.core/num-add"
 leaf fn 26 "vs.analyzer/form-mentions?"
 leaf fn 27 "vs.analyzer/accumulator-3"
-leaf meta 0 "vs.analyzer/rv-let-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rv-let-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rv-any-mentions?
 inline vs.analyzer/rv-binds
 inline vs.analyzer/rv-temps
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/rvm-find
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

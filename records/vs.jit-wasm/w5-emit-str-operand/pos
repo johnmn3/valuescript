@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+27 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
 b0+1332 2 2 3 4 35
 b0+1334 2 3 5 3 31 vs.jit-wasm/w1-emit-interned
-b0+1452 2 2 3 4 35
-b0+1453 2 4 5 4 34 vs.jit-wasm/w5-emit-as
-b0+1521 2 2 3 4 35
-b0+1522 0 0 0 0 0
+b0+1608 2 2 3 4 35
+b0+1609 2 4 5 4 34 vs.jit-wasm/w5-emit-as
+b0+1677 2 2 3 4 35
+b0+1678 0 0 0 0 0

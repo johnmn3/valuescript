@@ -1,0 +1,29 @@
+vs-record 1
+name clo-252e1655c26c1adf
+source src/java/util/Random.vs
+span sha256:f1f5363d5aee1c6a7de015c746f9081676c3a69c9f90cce6ef868b74e5ade727 1540
+module clo-252e1655c26c1adf clo-252e1655c26c1adf.wasm sha256:675151476387255b2e49978ad83ac81f30e7540a31040a5dc395cd526e8fbb6b 1924 kind=1 cid=clo-252e1655c26c1adf capc=0 argc=2 arity=66
+leaf clo-252e1655c26c1adf 0 "\x02:state"
+leaf clo-252e1655c26c1adf 1 "vs.core/rt-get-door"
+leaf clo-252e1655c26c1adf 2 "vs.core/prog--get--2"
+leaf clo-252e1655c26c1adf 3 "java.util.Random/-p48"
+leaf clo-252e1655c26c1adf 4 "lookup-value"
+leaf clo-252e1655c26c1adf 5 "vs.core/num-mod"
+leaf clo-252e1655c26c1adf 6 "java.util.Random/-p24"
+leaf clo-252e1655c26c1adf 7 "vs.core/num-quot"
+leaf clo-252e1655c26c1adf 8 "vs.core/num-mul"
+leaf clo-252e1655c26c1adf 9 "vs.core/num-sub"
+leaf clo-252e1655c26c1adf 10 "vs.core/num-bnot"
+leaf clo-252e1655c26c1adf 11 "java.util.Random/-mult-hi"
+leaf clo-252e1655c26c1adf 12 "vs.core/rt-lng-bits"
+leaf clo-252e1655c26c1adf 13 "java.util.Random/-mult-lo"
+leaf clo-252e1655c26c1adf 14 "vs.core/num-add"
+leaf clo-252e1655c26c1adf 15 "identity"
+leaf clo-252e1655c26c1adf 16 "\x02:seed"
+leaf clo-252e1655c26c1adf 17 "\x02:gauss"
+leaf clo-252e1655c26c1adf 18 "vs.core/rt-vec-lit"
+leaf clo-252e1655c26c1adf 19 "vs.core/rt-kvmap-own"
+leaf clo-252e1655c26c1adf 20 "vs.core/rt-reset-door"
+leaf clo-252e1655c26c1adf 21 "vs.core/prog--reset!--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

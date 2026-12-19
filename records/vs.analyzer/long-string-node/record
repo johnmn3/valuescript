@@ -3,7 +3,6 @@ name vs.analyzer/long-string-node
 source src/vs/analyzer.vs
 span sha256:4f666d32aca51927e316f68f5488cb735a4d0765a52861e838b69cab91e8c17e 638
 module fn fn.wasm sha256:4fe3311e2fc09f0206cb6154de623b1849881c1f7a6c7529ce4a4b8889e361b0 1875 kind=1
-module meta meta.wasm sha256:ba686160b0bed37cc6d5c8ff2f755c0106703db82e85a0bad33f4a3adcf2ce74 694 kind=0
 leaf fn 0 "vs.core/byte-subs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-quot"
@@ -17,23 +16,9 @@ leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/num-le"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-mul"
-leaf meta 0 "vs.analyzer/long-string-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01long-string-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/long-str-chunk
 type 1 [:all [t0] [] [:fn [[t0 :none :none] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

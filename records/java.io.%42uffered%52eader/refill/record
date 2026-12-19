@@ -1,25 +1,29 @@
 vs-record 1
 name java.io.BufferedReader/refill
 source src/java/io/BufferedReader.vs
-span sha256:c5ea696f8c10255beea28cfa533201bc92e833f3af61b12dda6b9d2207756b48 391
-module fn fn.wasm sha256:483c5536372b4d5c80cb8307236bc03f0d321b079971c750b79281cb65ea9609 1070 kind=1 arity=66
+span sha256:f5a4c01c6b7f7f66648cc552083571a97ef43afdd05f674d8b64fc7c42a410c2 404
+module fn fn.wasm sha256:8e104538663481fb0718c7cee424f74eacea612c3798774d754327a0187de0c1 1568 kind=1 arity=66
 leaf fn 0 "\x02:rt"
-leaf fn 1 "get"
-leaf fn 2 "\x02:in"
-leaf fn 3 "java.io.BufferedReader/-text-chunk"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x02:tb"
-leaf fn 6 "\x02:tp"
-leaf fn 7 "assoc"
-leaf fn 8 "\x02:cr"
-leaf fn 9 "\x02:lcr"
-leaf fn 10 "reset!"
-leaf fn 11 "count"
-leaf fn 12 "values-equal"
-type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get t0 [:key :in] t2] [:Get t0 [:key :rt] [:fn [[t2 :long] [:or :nil t1]]]]] [:fn [[[:atom [:any [:arity "assoc" 5]]] t0] [:any [:arity "assoc" 5]]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/refill" ["st" "s"] [1 :loop [["k" [2 :const 0]]] [3 :let "t" [4 :any "op call"] [5 :if [6 :any "no-axiom nil?"] [7 :let "_" [8 :any "dom reset!"] [9 :const nil]] [10 :if [11 :any "no-axiom ="] [12 :recur [13 :any "no-axiom inc"]] [14 :let "s2" [15 :any "no-axiom assoc"] [16 :let "_'1" [17 :any "dom reset!"] [18 :var "s2"]]]]]]]]
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:in"
+leaf fn 4 "java.io.BufferedReader/-text-chunk"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:tb"
+leaf fn 7 "\x02:tp"
+leaf fn 8 "assoc"
+leaf fn 9 "\x02:cr"
+leaf fn 10 "\x02:lcr"
+leaf fn 11 "vs.core/rt-reset-door"
+leaf fn 12 "vs.core/prog--reset!--2"
+leaf fn 13 "vs.core/byte-count"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :in] t2] [:Get t1 [:key :rt] [:fn [[t2 :long] [:or :nil t3]]]]] [:fn [[t0 t1] [:any [:arity "assoc" 5]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/refill" ["st" "s"] [1 :loop [["k" [2 :const 0]]] [3 :let "t" [4 :any "op call"] [5 :if [6 :any "no-axiom nil?"] [7 :let "_" [8 :any "dom reset!"] [9 :const nil]] [10 :if [11 :any "= of other than numbers and chars"] [12 :recur [13 :op "inc" ["raw"] [14 :var "k"]]] [15 :let "s2" [16 :any "no-axiom assoc"] [17 :let "_'1" [18 :any "dom reset!"] [19 :var "s2"]]]]]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,5 @@
-clojure.core/merge
 form-count
 form-nth
-list
 str
 vs.analyzer-scope/nsmod-bind
 vs.analyzer-scope/nsmod-from
@@ -24,9 +22,5 @@ vs.analyzer/wm-sig
 vs.analyzer/wm-types
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

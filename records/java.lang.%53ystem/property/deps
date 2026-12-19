@@ -1,10 +1,12 @@
-=
 contains?
 deref
-get
 java.lang.System/defaults
 java.lang.System/getenv
 java.lang.System/overrides
+vs.core/num-equals
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

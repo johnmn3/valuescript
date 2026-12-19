@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/flat-map-geom
 source src/vs/core.vs
 span sha256:54844eff3a7b36d439d234e8fb4accdbe781306d8c077b1544e838983a9eddfc 968
-module fn fn.wasm sha256:05a8fc5d06caed5f52bd684201b2f5743b207bcc3ac21d8dfecfa2c24802002d 3965 kind=1
-module meta meta.wasm sha256:1dc374d9452de9dda84337b09fee31350009a7ffa39baaf1c35c3451bd9dba77 657 kind=0
+module fn fn.wasm sha256:1c9a3a8a9f5434b3c274f53ba57668a270c879109aa24475ed0c72dfe017f919 4442 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-blob-off"
 leaf fn 2 "vs.core/num-add"
@@ -21,23 +20,11 @@ leaf fn 13 " vs-record "
 leaf fn 14 "vs.core/rt-scat"
 leaf fn 15 "vs.core/rt-var-find"
 leaf fn 16 "vs.core/rt-type-word"
-leaf meta 0 "vs.core/flat-map-geom"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-map-geom"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-off-at
 inline vs.core/flat-varint-at
 inline vs.core/flat-varint-len
 type 1 [:all [t0] [] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "mmap/u8"]] [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "vs.core/rt-blob-off"]] :long [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "mmap/u8"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]]]]]]
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

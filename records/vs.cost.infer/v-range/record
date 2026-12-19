@@ -3,29 +3,12 @@ name vs.cost.infer/v-range
 source src/vs/cost/infer.vs
 span sha256:b035260ed6a6b7336f3040a98d579095e2d5eaf626bfddd90f28895f0734bf89 297
 module fn fn.wasm sha256:19d0cb5b23b9ae5138651819438fb9c0011eeb063022db40bc69c9eefe1b2349 1335 kind=1
-module meta meta.wasm sha256:95130a7c70f9e04a688ef3d208c463fe25c2466b50e3c2a1c317b79d7afd52d4 944 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "conj"
 leaf fn 2 "vs.core/rt-supersede"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.cost.infer/v-range"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01v-range"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[0 1 \xe2\x80\xa6 n-1], each the numeric tower's (vs.core/num-add by name): the items escape, and a language namespace's raw\x0a   `+` escapes as a float box (C, mailbox 3:56 and 5:50 PM ET 2026-12-14)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:vec :long]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

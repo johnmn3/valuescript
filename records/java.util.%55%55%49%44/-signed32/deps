@@ -1,3 +1,4 @@
--
->=
+vs.core/num-ge
+vs.core/num-sub
+vs.core/rt-lng-bits
 vs.macros/defn-core

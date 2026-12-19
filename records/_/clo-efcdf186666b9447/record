@@ -1,0 +1,8 @@
+vs-record 1
+name clo-efcdf186666b9447
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-efcdf186666b9447 clo-efcdf186666b9447.wasm sha256:56e45fbd60f47d4bc1c9783a4d69853fe77671be790a34156ee772c94064c7a0 466 kind=1 cid=clo-efcdf186666b9447 capc=1 argc=1 arity=66
+leaf clo-efcdf186666b9447 0 "identical?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

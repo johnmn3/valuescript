@@ -3,7 +3,6 @@ name vs.analyzer/mx-defmacro-arities
 source src/vs/analyzer.vs
 span sha256:b4dbdaacbfb93b72f07d7e60345328674802c68088346b94fbc97bdfc2ed3114 560
 module fn fn.wasm sha256:511260763fd760d5cef2f95526f7fad5b456a2509ac454796ddfc7945b7352c8 2159 kind=1
-module meta meta.wasm sha256:128f1e2ac34ef3d52d572d002ce0f5e107a074c57c353a1d676dd23778458972 692 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -14,22 +13,9 @@ leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.analyzer/sq-normalize"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/mx-defmacro-arities"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-defmacro-arities"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-args2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

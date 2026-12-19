@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-call
 source src/vs/analyzer.vs
 span sha256:bcbbb0544a2dc51a652e6dc6f27a7ad8179a0506d5e57fcd4755c4dd434b8454 1028
-module fn fn.wasm sha256:b8daadf74c34286d2dbc0d13e2636d0deae8e93acc959a1ac3c9144b0515667f 10868 kind=1
-module meta meta.wasm sha256:867eecd98aec4c3a7c7e321e7a2c33c31c1242526ee2210ca3319647ed5fc913 764 kind=0
+module fn fn.wasm sha256:774c0d3f0f304e33f84227d5679c95a64acf4f468c3873db767f415cf56abb1c 11334 kind=1
 leaf fn 0 "vs.analyzer/lu-encl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -27,32 +26,15 @@ leaf fn 19 "vs.core/num-sub"
 leaf fn 20 "identity"
 leaf fn 21 "vs.analyzer/eo-borrowed-at?"
 leaf fn 22 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/lu-use-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-use-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01h"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01x"
-leaf meta 13 "\x01ns"
-leaf meta 14 "\x01scope"
-leaf meta 15 "\x01lp"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-noret?
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :nil] :long]]]
-typed 0 any,any,long,any,any,any,any>long fn$t0
-typed 1 any,any,double,any,any,any,any>long fn$t1
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long t0 [:or :nil t1] [:or :nil t2] :nil] :long]]]
+typed 0 any,any,long,any,any,any,any>any fn$t0
+typed 1 any,any,double,any,any,any,any>any fn$t1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/lu-use-call vs.analyzer/eo-borrowed-at? vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

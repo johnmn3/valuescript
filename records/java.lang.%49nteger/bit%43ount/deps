@@ -1,6 +1,6 @@
-+
-=
-count
 java.lang.Number/unsigned->string
-subs
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/rt-text-subs3
 vs.macros/defn-core

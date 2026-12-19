@@ -63,8 +63,9 @@ leaf fn 20 "vs.core/num-ubyte"
 leaf fn 21 "vs.core/num-bnot"
 inline eve.flat-io/buf-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :b] [:atom t1]] [:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :b] [:atom t6]] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :p] [:atom :long]]] [:fn [[t0 :long] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/emit-i32le" ["out" "v"] [1 :let "_" [2 :call "eve.flat-io/buf-u8" [3 :var "out"] [4 :op "bit-and" ["box" "box"] [5 :var "v"] [6 :const 255]]] [7 :let "_'1" [8 :call "eve.flat-io/buf-u8" [9 :var "out"] [10 :op "bit-and" ["box" "box"] [11 :any "no-axiom vs.core/num-shr"] [12 :const 255]]] [13 :let "_'2" [14 :call "eve.flat-io/buf-u8" [15 :var "out"] [16 :op "bit-and" ["box" "box"] [17 :any "no-axiom vs.core/num-shr"] [18 :const 255]]] [19 :call "eve.flat-io/buf-u8" [20 :var "out"] [21 :op "bit-and" ["box" "box"] [22 :any "no-axiom vs.core/num-shr"] [23 :const 255]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

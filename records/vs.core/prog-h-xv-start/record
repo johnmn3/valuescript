@@ -3,7 +3,6 @@ name vs.core/prog-h-xv-start
 source src/vs/core.vs
 span sha256:abd64a440dab9d743f76462aabb6f3ed43289ae54ed9388de9f3a86a9dff8f52 246
 module fn fn.wasm sha256:9ef897f4291fd6f09d3986b87366c1e74dc762b561c46541eb39c43a21a05695 782 kind=1
-module meta meta.wasm sha256:9feaf3636b5380c54dae09bd96c150a8b63b4492718388b338c83c842829cfd4 673 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/rt-nil?"
@@ -12,21 +11,8 @@ leaf fn 4 "vs.core/rt-hof-len"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/rt-list0"
 leaf fn 7 "vs.core/prog-h-xv-node"
-leaf meta 0 "vs.core/prog-h-xv-start"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xv-start"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-list0"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

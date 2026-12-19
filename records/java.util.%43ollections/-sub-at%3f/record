@@ -2,18 +2,19 @@ vs-record 1
 name java.util.Collections/-sub-at?
 source src/java/util/Collections.vs
 span sha256:1c31cc7e960a8567604cb09469622fab7351f0d12b1a2c70ce6f0203fe7a2165 122
-module fn fn.wasm sha256:3b7499592fed5172e3ae056c0378db7868741884fb7cbeec610d423038c431fd 678 kind=1 arity=67
+module fn fn.wasm sha256:97fd2861a282690a5dca89f57f64fce606a5e0d7508bd81814f078bcf53c2b6f 691 kind=1 arity=67
 leaf fn 0 "true?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-825ae72df15ab6ae"
-leaf fn 3 "count"
+leaf fn 2 "clo-c4d4792e3353194a"
+leaf fn 3 "vs.core/char-count"
 leaf fn 4 "range"
 leaf fn 5 "map"
 leaf fn 6 "every?"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long :long] [:Counted t1] [:Seqable t0 t3] [:Seqable t1 [:or :nil t4]]] [:fn [[t0 t1 t2] :boolean]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3] [:Counted t1]] [:fn [[t0 t1 t2] :boolean]]]
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/-sub-at?" ["xs" "ys" "k"] [1 :any "no-axiom every?"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

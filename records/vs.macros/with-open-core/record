@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/with-open-core
 source src/vs/macros.vs
 span sha256:465da6808717eed52a2bb1b52f527c3a3d2766c1acbd7fd65c735deaa9c169e8 551
-module fn fn.wasm sha256:378a5048ef39d7e83af3f8e172717fe3f54a3ef891dbf18b39e4cad98e8acae4 13274 kind=1
+module fn fn.wasm sha256:8d58dae8b8c8ce3346345e696a43447022cb31048cf40584a9a85c926027598f 13610 kind=1
 module meta meta.wasm sha256:b890a850eb256f79e23aa48583aa2c83a77a8ebfebe4e9ce21086d73c11f5211 684 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-lt"
@@ -47,5 +47,7 @@ inline vs.macros/-sym
 inline vs.macros/-vec1
 inline vs.macros/-vec2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

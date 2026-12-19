@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-call-mt
 source src/vs/jit_wasm.vs
 span sha256:4775325bab78dfd1e6f21726a35ae5fb49cfab1f7cc7ff1b82185cf7925e7889 759
-module fn fn.wasm sha256:a3dd063dd40ff1faf22b83a4926b834bce3e6f5a7368fbdd0254ffedd6cc832f 955 kind=1
+module fn fn.wasm sha256:b65164f0881b7ecd06d2c566a9ee47b1e3efba8a3995c0c28ff751db6bc17562 1267 kind=1
 module meta meta.wasm sha256:e78b28f9504fe5fc3090ef2e393e8778d3fdab502c58b92203ac7d027e3db405 675 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -31,5 +31,6 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/call-self-slot
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

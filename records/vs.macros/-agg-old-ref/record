@@ -3,7 +3,6 @@ name vs.macros/-agg-old-ref
 source src/vs/macros.vs
 span sha256:4ba5393aaa003187ebb961d36983ab07101c266adcf833a22b6099b9d0a799c9 338
 module fn fn.wasm sha256:83cf216d434160ecb7b3ad7fcbf2b87c3aff9a008e958fb79c5b34ef6690483d 2715 kind=1
-module meta meta.wasm sha256:6df8c963366ea319d127003d539ca0775a034382e242b6fe69977fd5fb103313 729 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,25 +12,10 @@ leaf fn 5 "vs.macros/-fnth"
 leaf fn 6 "nth"
 leaf fn 7 "vs.macros/-strict-eq"
 leaf fn 8 "vs.macros/-finite-num?"
-leaf meta 0 "vs.macros/-agg-old-ref"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-old-ref"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01s"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-head
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,20 +3,8 @@ name vs.toolchain.sha256/hex-digits
 source src/vs/toolchain/sha256.vs
 span sha256:d575f8c9375cd04b143d1d999b82a32a5d639d33ed50f914e2dada593c2186f9 45
 module value value.wasm sha256:50818f1b45a93f68413fb1d67d3e72b6e692da26457ed7d16c7d42910457fecc 335 kind=2
-module meta meta.wasm sha256:ea2099fd0a2ff5110b1e8a52c9d196641dc0dfd0be8bdb46868e7721c37865f1 633 kind=0
 leaf value 0 "0123456789abcdef"
-leaf meta 0 "vs.toolchain.sha256/hex-digits"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.sha256"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hex-digits"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

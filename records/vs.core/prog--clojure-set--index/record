@@ -3,7 +3,6 @@ name vs.core/prog--clojure-set--index
 source src/vs/core.vs
 span sha256:30e82903047848eead07c9baab412ac613bb6d2919a2c914fa22ec552855ae50 311
 module fn fn.wasm sha256:a2b94da24c314d59fdd1906f5ee164c1b463725ca69913c476258ec6be9dc1be 1443 kind=1
-module meta meta.wasm sha256:7a4c75ed815122d7d7b42c4bd10ea04021d97100658a690f7e10fafbe0db7c11 694 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs.core/rt-nil?"
@@ -25,24 +24,11 @@ leaf fn 17 "vs.core/-c2-get3"
 leaf fn 18 "vs.core/rt-call3"
 leaf fn 19 "vs.core/prog--conj"
 leaf fn 20 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog--clojure-set--index"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-set--index"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01xrel"
-leaf meta 10 "\x01ks"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--get--3
 inline vs.core/prog--hash-set--0
 inline vs.core/prog--select-keys--2
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]]] [:any :recursive-type]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

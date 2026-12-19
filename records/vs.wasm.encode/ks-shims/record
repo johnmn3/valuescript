@@ -3,7 +3,6 @@ name vs.wasm.encode/ks-shims
 source src/vs/wasm/encode.vs
 span sha256:801ace14e636b53b15382033135bad366cc9851a826a3d5dcfe91b59717341e8 432
 module fn fn.wasm sha256:d2df2f900ac877ac33de12da6f57f1aa49478bde4b60284619468da5a18d8eb0 897 kind=1
-module meta meta.wasm sha256:12d4f308c6720be930751b68df77efd4af0355604b980e903fad77331a0251f4 703 kind=0
 leaf fn 0 "\x01ks_load8"
 leaf fn 1 "\x02:i32"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -23,21 +22,8 @@ leaf fn 15 "\x01ks_store_f64"
 leaf fn 16 "\x01ks_store_f32"
 leaf fn 17 "\x01ks_copy"
 leaf fn 18 "\x01ks_fill"
-leaf meta 0 "vs.wasm.encode/ks-shims"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ks-shims"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword] :keyword] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword :keyword] :nil] [:tuple :string [:tuple :keyword :keyword :keyword] :nil]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

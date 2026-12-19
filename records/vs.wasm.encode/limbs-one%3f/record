@@ -2,40 +2,19 @@ vs-record 1
 name vs.wasm.encode/limbs-one?
 source src/vs/wasm/encode.vs
 span sha256:4d9f664d44efce041368fc45072813909b551ab2ba9d8a3346ed926c5f2996c7 155
-module fn fn.wasm sha256:c15c1a33ace3383fa7e9d4e03c61ba2068cf984ca041e9086f81a9e29a2d78a0 1842 kind=1
-module clo-223ebab19fe7fdcd clo-223ebab19fe7fdcd.wasm sha256:5742adf50dcf0a275e9b8fbb15ff0349b434060603f2426151ebb8ad1955a045 356 kind=1 cid=clo-223ebab19fe7fdcd capc=1 argc=1
-module meta meta.wasm sha256:858ad7515bb454f0529df6ac775f097f257da350620333eaac7b050749045564 724 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:d3d95df14470b50e79a264f887f740b7f8352d8cc8d8e9cd693e756a05d13d6a 1028 kind=1
+module clo-223ebab19fe7fdcd clo-223ebab19fe7fdcd.wasm sha256:a8d8405c797f8156b90a1a220e32d3b863f897e4b1cf5bd4d0b3906499c40c49 366 kind=1 cid=clo-223ebab19fe7fdcd capc=1 argc=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/num-sub"
-leaf fn 2 "vs.form-runtime/formNth"
+leaf fn 2 "vs.compiler-utils/form-nth"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "clo-223ebab19fe7fdcd"
-leaf fn 6 "vs.kernel-collections/reader_accum_new"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "vs.form-runtime/makeList"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "vs.wasm.encode/limbs-zero?"
-leaf clo-223ebab19fe7fdcd 0 "vs.form-runtime/formNth"
-leaf meta 0 "vs.wasm.encode/limbs-one?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01limbs-one?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ls"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-range
-type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+leaf fn 6 "vs.compiler-utils/form-range"
+leaf fn 7 "vs.wasm.encode/limbs-zero?"
+leaf clo-223ebab19fe7fdcd 0 "vs.compiler-utils/form-nth"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-every?"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

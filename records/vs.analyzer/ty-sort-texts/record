@@ -22,5 +22,7 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t2 t3 t4] [:Conj t2 t5 t8] [:Conj t5 t6 t7] [:Conj t9 [:tuple t6 t6] t10] [:Conj t9 [:tuple t6] t11] [:Counted t0] [:Counted t12] [:Counted t3] [:Counted t6] [:Join [:tuple] t10 t9] [:Join [:tuple] t7 t16] [:Join [:tuple] t8 t2] [:Join t0 t3 t1] [:Join t11 t9 t13] [:Join t13 t14 t12] [:Join t15 t7 t5] [:Join t16 t7 t17] [:Join t17 t7 t15] [:Join t4 t2 t14] [:Seqable t0 t6] [:Seqable t12 t3] [:Seqable t3 t6]] [:fn [[t0] t1]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

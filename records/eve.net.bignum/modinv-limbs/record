@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.bignum/modinv-limbs
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a6547f01f2e140243a4837ddc388efa040ed4fd8b381c844ff678dbdb5d27542 471
-module meta meta.wasm sha256:803fa280fe86cbb54e3a5205bacea3a43ab3b3f0ecd59ae7edb73fbc9b8f37b5 882 kind=0
 module fn fn.wasm sha256:1579b22fde647945d7c92e0da3fe368daaf8eb241ffb7b3208601dbe546b2c3d 6640 kind=1 arity=66
-leaf meta 0 "eve.net.bignum/modinv-limbs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bignum"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01modinv-limbs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a^-1 mod n, or nil: n odd (HAC 14.64), or n even with a odd (one division)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-nth-door"
@@ -61,13 +42,12 @@ leaf fn 35 "nth"
 leaf fn 36 "vs.core/num-lt"
 leaf fn 37 "vs.core/num-gt"
 leaf fn 38 "second"
-inline eve.net.bignum/mod-limbs
-inline eve.net.bignum/mul
-inline eve.net.bignum/odd?*
-inline eve.net.bignum/sub
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Arith :add t2 [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Arith :add t4 [:any [:no-summary "vs.core/prog--nth--2"]] t5] [:Arith :quot t10 :long t2] [:Arith :quot t11 :long t4] [:Arith :quot t6 :long t7] [:Arith :quot t8 :long t9] [:Counted t0] [:Counted t12] [:Counted t13] [:Counted t1] [:Join [:or :nil t22] t7 t6] [:Join [:or :nil t23] t9 t8] [:Join [:tuple [:tuple] t0] [:tuple [:vec :long] [:any :ambiguous]] t24] [:Join [:tuple [:tuple] t1] [:tuple [:vec :long] [:any :ambiguous]] t25] [:Join [:vec t3] t19 t19] [:Join [:vec t5] t21 t21] [:Join t0 [:vec :none] t16] [:Join t1 [:vec :none] t14] [:Join t14 t12 t15] [:Join t15 t19 t18] [:Join t16 t13 t17] [:Join t17 t21 t20] [:Join t18 t12 t12] [:Join t20 t13 t13] [:Seqable t0 t22] [:Seqable t1 t23] [:Seqable t12 t10] [:Seqable t13 t11] [:Seqable t19 t26] [:Seqable t21 t27]] [:fn [[t0 t1] [:or :nil [:vec :none] [:vec [:any :ambiguous]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bignum/modinv-limbs" ["a" "n"] [1 :if [2 :call "eve.net.bignum/odd?*" [3 :var "n"]] [4 :call "eve.net.bignum/modinv-odd" [5 :var "a"] [6 :var "n"]] [7 :if [8 :call "eve.net.bignum/odd?*" [9 :var "a"]] [10 :let "t" [11 :call "eve.net.bignum/modinv-odd" [12 :var "n"] [13 :var "a"]] [14 :if [15 :var "t"] [16 :let "vec__0" [17 :call "eve.net.bignum/divmod" [18 :call "eve.net.bignum/sub" [19 :call "eve.net.bignum/mul" [20 :var "t"] [21 :var "n"]] [22 :op "vector" ["any"] [23 :const 1]]] [24 :var "a"]] [25 :let "k" [26 :any "no-axiom clojure.core/nth"] [27 :let "_" [28 :any "no-axiom clojure.core/nth"] [29 :let "k'1" [30 :call "eve.net.bignum/mod-limbs" [31 :var "k"] [32 :var "n"]] [33 :if [34 :any "no-axiom empty?"] [35 :const nil] [36 :call "eve.net.bignum/sub" [37 :var "n"] [38 :var "k'1"]]]]]]] [39 :const nil]]] [40 :const nil]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

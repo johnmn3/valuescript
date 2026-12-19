@@ -3,21 +3,8 @@ name vs.jit-wasm/wu-fi-vc
 source src/vs/jit_wasm.vs
 span sha256:bd7a698826278910a244bf66b7347e48f68e02d923172d1d61b657b58ca35590 21
 module fn fn.wasm sha256:cfaa86a2a0b2d3453e8eb09446363ab6e2c9598b7335382011cee5640e7b94c1 337 kind=1
-module meta meta.wasm sha256:33762e34e9ba40487648b1fab498952728a3c2ccccb190195759c06ad3ee244c 638 kind=0
-leaf meta 0 "vs.jit-wasm/wu-fi-vc"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wu-fi-vc"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

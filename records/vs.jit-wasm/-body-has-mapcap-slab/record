@@ -3,25 +3,12 @@ name vs.jit-wasm/-body-has-mapcap-slab
 source src/vs/jit_wasm.vs
 span sha256:222920cf392996af2ed983a6e087403bff5662e8712d8ac1bb9cb3978aa95254 54
 module fn fn.wasm sha256:7ee312bfbd252e521d09fcff5df70f56fbd056026eb8f224e0e499bb5ed4ac71 394 kind=1
-module meta meta.wasm sha256:ea58cb6803ba80e6bee6dc2ecc9fc61faa2ddba2b6e253fc8a3b4d3c1910dcfa 683 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w9-walk"
-leaf meta 0 "vs.jit-wasm/-body-has-mapcap-slab"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-body-has-mapcap-slab"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w9-body
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

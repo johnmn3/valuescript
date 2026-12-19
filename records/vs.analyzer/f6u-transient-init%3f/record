@@ -3,28 +3,13 @@ name vs.analyzer/f6u-transient-init?
 source src/vs/analyzer.vs
 span sha256:071407fe88f0dabe432f7f50c765773f88ae8513c01f8dd040f06fe4e2a17e7e 488
 module fn fn.wasm sha256:321c07f2a24b24bcae2db528e132d73d815a9daa2dc53a6f99728c7b1f97767e 1456 kind=1
-module meta meta.wasm sha256:92354c6a08bd9123a6e16e99b277fb9823acf6e23876b74d2fb5055fcc4c6f43 709 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "transient"
 leaf fn 4 "vs.analyzer/f1-core-head?"
-leaf meta 0 "vs.analyzer/f6u-transient-init?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6u-transient-init?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01init"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

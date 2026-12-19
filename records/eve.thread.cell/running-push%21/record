@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.cell/running-push!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:a7af35875724b857b42a6a5e5200ce42c77cf60fe9bc64fbcd665382a2cf72ae 89
-module meta meta.wasm sha256:6072233fde320c878d4b445d36ad99de77e65a5d03a71c7dd062f605523dcb76 826 kind=0
 module fn fn.wasm sha256:e619b4f30b1177c5261b4abd43ff9ab22aaca447a313443e036ff8539a0e2fe5 911 kind=1 arity=66
-leaf meta 0 "eve.thread.cell/running-push!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01running-push!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01token"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:st"
@@ -32,10 +14,11 @@ leaf fn 7 "\x02:running"
 leaf fn 8 "conj"
 leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 "swap!"
-inline eve.thread.cell/st
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.cell/running-push!" ["e" "token"] [1 :if [2 :any "op var"] [3 :any "no-axiom swap!"] [4 :const nil]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.cell/running-push!" ["e" "token"] [1 :if [2 :const "#'eve.thread.cell/*loop*"] [3 :any "no-axiom swap!"] [4 :const nil]]]
+cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

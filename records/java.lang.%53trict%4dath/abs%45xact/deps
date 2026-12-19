@@ -1,7 +1,8 @@
--
-<
-<=
+java.lang.StrictMath/-long-min
 java.lang.StrictMath/-longs!
+vs.core/num-equals
+vs.core/num-lt
+vs.core/num-sub
 vs.interop/throw!
 vs.macros/cond-core
 vs.macros/defn-core

@@ -2,32 +2,34 @@ vs-record 1
 name java.io.BufferedReader/read1-buffered
 source src/java/io/BufferedReader.vs
 span sha256:8988fc4660884f565f873b3fc956fef143bdf671ee951b4dbc0e6ea7a47fad87 626
-module fn fn.wasm sha256:dada3e7ac535eb4a66dcf599794f293153f8ea12d4f6e53df259ccd4126975e2 2723 kind=1 arity=66
+module fn fn.wasm sha256:69eec26620b17d97f59cdb71f1ac9605b03ec9f6bc6a2616d218e16285bf92c8 3830 kind=1 arity=66
 leaf fn 0 "deref"
 leaf fn 1 "\x02:nx"
-leaf fn 2 "get"
-leaf fn 3 "\x02:nc"
-leaf fn 4 "\x02:slf"
-leaf fn 5 "assoc"
-leaf fn 6 "\x02:cb"
-leaf fn 7 "nth"
-leaf fn 8 "values-equal"
-leaf fn 9 "\x02:mk"
-leaf fn 10 "vs.core/rt-vec-lit"
-leaf fn 11 "\x02:lim"
-leaf fn 12 "subvec"
-leaf fn 13 "\x02:cap"
-leaf fn 14 "\x02:in"
-leaf fn 15 "-readChars"
-leaf fn 16 "vs.interop/invoke"
-leaf fn 17 "into"
-leaf fn 18 "count"
-leaf fn 19 "reset!"
-leaf fn 20 "min"
-type 1 [:all [t0 t1] [[:Arith :add :long t1 :long] [:Arith :min t0 [:any [:arity "assoc" 5]] t1]] [:fn [[[:atom [:any [:arity "assoc" 5]]] t0] [:any :ambiguous]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/read1-buffered" ["st" "len"] [1 :let "s" [2 :any "dom deref"] [3 :if [4 :any "no-axiom >="] [5 :const nil] [6 :let "s'1" [7 :if [8 :any "dom get"] [9 :let "s'2" [10 :any "no-axiom assoc"] [11 :if [12 :any "no-axiom ="] [13 :let "s'3" [14 :any "no-axiom assoc"] [15 :if [16 :any "no-axiom >="] [17 :call "java.io.BufferedReader/fill" [18 :var "s'3"]] [19 :var "s'3"]]] [20 :var "s'2"]]] [21 :var "s"]] [22 :if [23 :any "no-axiom >="] [24 :let "_" [25 :any "dom reset!"] [26 :const nil]] [27 :let "n" [28 :any "no-axiom min"] [29 :let "_'1" [30 :any "dom reset!"] [31 :any "no-axiom subvec"]]]]]]]]
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "\x02:nc"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "\x02:slf"
+leaf fn 7 "assoc"
+leaf fn 8 "\x02:cb"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "java.io.BufferedReader/fill"
+leaf fn 15 "vs.core/rt-reset-door"
+leaf fn 16 "vs.core/prog--reset!--2"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-min"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "subvec"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add :long t2 :long] [:Arith :min t1 [:any [:arity "assoc" 5]] t2] [:Assoc t0 [:key :slf] :boolean t3] [:Assoc t3 [:key :nx] t4 t5] [:Get t0 [:key :nc] t11] [:Get t0 [:key :nx] t12] [:Get t0 [:key :slf] t13] [:Get t3 [:key :cb] t7] [:Get t3 [:key :nx] t4] [:Get t5 [:key :cap] t6] [:Get t5 [:key :cb] [:vec t8]] [:Get t5 [:key :lim] t9] [:Get t5 [:key :mk] :long] [:Get t5 [:key :nc] t10] [:Get t5 [:key :nx] :long] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t8]] t15] [:Join [:tuple t5 :long [:tuple]] t15 t16] [:Join t6 t9 t14] [:Num t4] [:Seqable t16 t17]] [:fn [[[:atom t0] t1] [:any :ambiguous]]]]
+pipeline abi modules 136 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/read1-buffered" ["st" "len"] [1 :let "s" [2 :any "dom deref"] [3 :if [4 :any "no-axiom vs.core/num-ge"] [5 :const nil] [6 :let "s'1" [7 :if [8 :any "dom get"] [9 :let "s'2" [10 :any "no-axiom assoc"] [11 :if [12 :any "= of other than numbers and chars"] [13 :let "s'3" [14 :any "no-axiom assoc"] [15 :if [16 :any "no-axiom vs.core/num-ge"] [17 :call "java.io.BufferedReader/fill" [18 :var "s'3"]] [19 :var "s'3"]]] [20 :var "s'2"]]] [21 :var "s"]] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :let "_" [25 :any "dom reset!"] [26 :const nil]] [27 :let "n" [28 :any "no-axiom vs.core/num-min"] [29 :let "_'1" [30 :any "dom reset!"] [31 :any "no-axiom subvec"]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

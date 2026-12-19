@@ -1,38 +1,54 @@
 vs-record 1
 name java.lang.Double/exact-decimal
 source src/java/lang/Double.vs
-span sha256:4a4235ad9c4eca6db23b9ed2ecbc2e81b61b2c08bb3b8415baa0189993e4277f 681
-module fn fn.wasm sha256:32525ad46000c1daccdb5d8f451a62019bf5141f4654970ba2cff3fc82b3cb99 10799 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "0"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 "empty?"
-leaf fn 4 "quot"
-leaf fn 5 "less-than"
-leaf fn 6 "values-not-equal"
-leaf fn 7 "conj"
-leaf fn 8 "vs.core/rt-supersede"
-leaf fn 9 "rem"
-leaf fn 10 "repeat"
-leaf fn 11 "vec"
-leaf fn 12 "into"
-leaf fn 13 "transient"
-leaf fn 14 "count"
-leaf fn 15 "nth"
-leaf fn 16 "conj!"
-leaf fn 17 "persistent!"
-leaf fn 18 "identity"
-leaf fn 19 "str"
-leaf fn 20 "lookup-value"
-leaf fn 21 "java.lang.Double/limbs-trim"
-leaf fn 22 "first"
-leaf fn 23 "apply"
-leaf fn 24 "assoc"
-leaf fn 25 "cons"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34] [[:Arith :add t1 t2 t3] [:Arith :div t3 :long t11] [:Arith :div t4 :double t5] [:Arith :div t4 :long t8] [:Arith :div t6 :double t7] [:Arith :div t9 :long t10] [:Arith :mul [:or :long t19] :double t1] [:Arith :mul t15 :long t16] [:Arith :mul t17 :long t18] [:Arith :mul t4 :double t13] [:Arith :mul t4 :long t14] [:Arith :mul t6 :double t12] [:Arith :quot t10 :long t20] [:Arith :quot t11 :long t21] [:Arith :sub t20 :long t22] [:Arith :sub t21 :long t23] [:Arith :sub t3 t18 t25] [:Arith :sub t9 t16 t24] [:Conj t26 t24 t27] [:Join :long t17 t2] [:Join [:tuple :long] t26 t34] [:Join [:tuple] t27 t26] [:Join t0 t12 t30] [:Join t0 t8 t28] [:Join t22 t20 t15] [:Join t23 t21 t17] [:Join t28 t5 t29] [:Join t29 t14 t33] [:Join t30 t7 t31] [:Join t31 t12 t32] [:Join t32 t7 t6] [:Join t33 t13 t4] [:Join t6 t15 t9] [:Seqable t34 t19]] [:fn [[t0] [:tuple [:any :apply-unknown] [:any [:arity "-" 1]]]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/exact-decimal" ["a"] [1 :if [2 :any "no-axiom ="] [3 :op "vector" ["any" "any"] [4 :const :other] [5 :const 0]] [6 :let "e" [7 :call "java.lang.Double/binary-exponent" [8 :var "a"]] [9 :let "m" [10 :call "java.lang.Double/scale2" [11 :var "a"] [12 :any "no-axiom -"]] [13 :let "sh" [14 :any "no-axiom -"] [15 :let "ls" [16 :call "java.lang.Double/limbs-of" [17 :var "m"]] [18 :if [19 :any "no-axiom >="] [20 :any "vector-items"] [21 :let "s" [22 :any "no-axiom -"] [23 :let "ls'1" [24 :loop [["l" [25 :var "ls"]] ["k" [26 :var "s"]]] [27 :if [28 :any "no-axiom >="] [29 :recur [30 :call "java.lang.Double/limbs-mul-small" [31 :var "l"] [32 :const 1953125]] [33 :any "no-axiom -"]] [34 :var "l"]]] [35 :let "ls'2" [36 :loop [["l'1" [37 :var "ls'1"]] ["k'1" [38 :any "no-axiom rem"]]] [39 :if [40 :any "no-axiom >"] [41 :recur [42 :call "java.lang.Double/limbs-mul-small" [43 :var "l'1"] [44 :const 5]] [45 :any "no-axiom -"]] [46 :var "l'1"]]] [47 :any "vector-items"]]]]]]]]]]]
+span sha256:73d5fc1111add192715fac36399a0c0d1caeb2396ca1e506d35ee2d305ebc846 682
+module fn fn.wasm sha256:4f6a568a7cff1b26fd3d68b474b3e893bd9a72f25bd464bd2849984ed86478f2 22986 kind=1 arity=65
+leaf fn 0 "0"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-dbl-bits"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-double"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "empty?"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-quot"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "vs.core/num-rem"
+leaf fn 13 "repeat"
+leaf fn 14 "vec"
+leaf fn 15 "into"
+leaf fn 16 "transient"
+leaf fn 17 "vs.core/rt-count-raw"
+leaf fn 18 "vs.core/char-count"
+leaf fn 19 "vs.core/rt-nth-door"
+leaf fn 20 "vs.core/prog--nth--2"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "vs.core/num-sub"
+leaf fn 24 "vs.core/rt-conj-door"
+leaf fn 25 "vs.core/prog--conj!--2"
+leaf fn 26 "vs.core/num-gt"
+leaf fn 27 "persistent!"
+leaf fn 28 "identity"
+leaf fn 29 "str"
+leaf fn 30 "lookup-value"
+leaf fn 31 "java.lang.Double/limbs-trim"
+leaf fn 32 "first"
+leaf fn 33 "vs.core/num-equals"
+leaf fn 34 "apply"
+leaf fn 35 "assoc"
+leaf fn 36 "nth"
+leaf fn 37 "vs.core/rt-str2-door"
+leaf fn 38 "vs.core/prog--str--2"
+leaf fn 39 "cons"
+leaf fn 40 "=="
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :div t1 :double t2] [:Arith :div t3 :double t4] [:Arith :mul t1 :double t6] [:Arith :mul t3 :double t5] [:Join t0 t2 t7] [:Join t0 t5 t9] [:Join t10 t5 t11] [:Join t11 t4 t3] [:Join t12 t6 t1] [:Join t7 t2 t8] [:Join t8 t6 t12] [:Join t9 t4 t10]] [:fn [[t0] [:tuple [:any :apply-unknown] [:any [:arity "vs.core/num-sub" 1]]]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/exact-decimal" ["a"] [1 :if [2 :any "no-axiom =="] [3 :op "vector" ["any" "any"] [4 :const :other] [5 :const 0]] [6 :let "e" [7 :call "java.lang.Double/binary-exponent" [8 :var "a"]] [9 :let "m" [10 :call "java.lang.Double/scale2" [11 :var "a"] [12 :op "-" ["box" "box"] [13 :const 52] [14 :var "e"]]] [15 :let "sh" [16 :op "-" ["raw" "raw"] [17 :var "e"] [18 :const 52]] [19 :let "ls" [20 :call "java.lang.Double/limbs-of" [21 :var "m"]] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :any "vector-items"] [25 :let "s" [26 :op "-" ["raw"] [27 :var "sh"]] [28 :let "ls'1" [29 :loop [["l" [30 :var "ls"]] ["k" [31 :var "s"]]] [32 :if [33 :any "no-axiom vs.core/num-ge"] [34 :recur [35 :call "java.lang.Double/limbs-mul-small" [36 :var "l"] [37 :const 1953125]] [38 :op "-" ["raw" "raw"] [39 :var "k"] [40 :const 9]]] [41 :var "l"]]] [42 :let "ls'2" [43 :loop [["l'1" [44 :var "ls'1"]] ["k'1" [45 :op "rem" ["raw" "raw"] [46 :var "s"] [47 :const 9]]]] [48 :if [49 :op ">" ["raw" "raw"] [50 :var "k'1"] [51 :const 0]] [52 :recur [53 :call "java.lang.Double/limbs-mul-small" [54 :var "l'1"] [55 :const 5]] [56 :op "-" ["raw" "raw"] [57 :var "k'1"] [58 :const 1]]] [59 :var "l'1"]]] [60 :any "vector-items"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,6 @@ vs-record 1
 name eve.fast-proto/remembered
 source vendor/eve/src/eve/fast_proto.cljc
 span sha256:acda56c02703fdb462805c0188fa1f840706a7b1e3185d06b8b0c61d2a6047f7 560
-order 1
 module fn fn.wasm sha256:fc65559461258db19d501712368192c9d66e6b04569b7afeb6134933eed6b721 1683 kind=1 arity=66
 leaf fn 0 "\x02:impls"
 leaf fn 1 "vs.core/rt-get-door"
@@ -24,9 +23,11 @@ leaf fn 16 "put"
 leaf fn 17 "vs.core/rt-vec-lit"
 leaf fn 18 "object-array"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :impls] t2]] [:fn [[t0 t1] [:any :apply-unknown]]]]
-pipeline abi modules 163 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.fast-proto/remembered" ["p" "i"] [1 :let "impls" [2 :any "dom get"] [3 :let "e" [4 :if [5 :if [6 :op "rt-map?" ["any"] [7 :any "op var"]] [8 :any "dom get"] [9 :any "no-axiom vs.core/rt-var?"]] [10 :call "vs.interop/invoke" [11 :any "op var"] [12 :const :other] [13 :var "i"]] [14 :if [15 :any "no-axiom coll?"] [16 :any "dom get"] [17 :call "vs.interop/invoke" [18 :any "op var"] [19 :const :other] [20 :var "i"]]]] [21 :if [22 :let "and__0" [23 :var "e"] [24 :if [25 :var "and__0"] [26 :any "no-axiom identical?"] [27 :var "and__0"]]] [28 :any "dom aget"] [29 :let "m" [30 :call "vs.interop/construct" [31 :const :other]] [32 :let "_" [33 :call "vs.interop/invoke" [34 :any "op var"] [35 :const :other] [36 :var "i"] [37 :any "no-axiom object-array"]] [38 :var "m"]]]]]]]
+pipeline abi modules 167 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.fast-proto/remembered" ["p" "i"] [1 :let "impls" [2 :any "dom get"] [3 :let "e" [4 :if [5 :if [6 :op "rt-map?" ["any"] [7 :const "#'eve.fast-proto/answers"]] [8 :any "dom get"] [9 :any "no-axiom vs.core/rt-var?"]] [10 :call "vs.interop/invoke" [11 :const "#'eve.fast-proto/answers"] [12 :const :other] [13 :var "i"]] [14 :if [15 :any "no-axiom coll?"] [16 :any "dom get"] [17 :call "vs.interop/invoke" [18 :const "#'eve.fast-proto/answers"] [19 :const :other] [20 :var "i"]]]] [21 :if [22 :let "and__0" [23 :var "e"] [24 :if [25 :var "and__0"] [26 :any "no-axiom identical?"] [27 :var "and__0"]]] [28 :any "dom aget"] [29 :let "m" [30 :call "vs.interop/construct" [31 :const :other]] [32 :let "_" [33 :call "vs.interop/invoke" [34 :const "#'eve.fast-proto/answers"] [35 :const :other] [36 :var "i"] [37 :any "no-axiom object-array"]] [38 :var "m"]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

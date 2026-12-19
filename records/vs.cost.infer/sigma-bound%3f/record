@@ -3,7 +3,6 @@ name vs.cost.infer/sigma-bound?
 source src/vs/cost/infer.vs
 span sha256:6db2a88490076a95f9ddf5361144f83743eae6aaeef9dac976bbf399ebe9717f 434
 module fn fn.wasm sha256:4267f83d3f114c8d2ca53b01cc63bda6c7015b61fbf2925fc81d5e6538dae3b2 1105 kind=1
-module meta meta.wasm sha256:521356e0844b0ac53b02446236642f9ddbfc19cf09dc4d143d37012b4f4c9b44 923 kind=0
 leaf fn 0 "\x0a"
 leaf fn 1 "vs.cost.infer/s-split"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -13,24 +12,9 @@ leaf fn 5 "nth"
 leaf fn 6 "cost bound sigma "
 leaf fn 7 "vs.core/rt-text-subs3"
 leaf fn 8 "vs.core/num-equals"
-leaf meta 0 "vs.cost.infer/sigma-bound?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sigma-bound?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "\xc2\xa73 step 9: true when a certificate's text bounds \xcf\x83 (it has a `cost bound sigma` line), so its definition's module\x0a   is metered where it is emitted (vs.analyzer/cost-sigma-note!, vs.jit-wasm/def-meter!)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01text"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Counted t2] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

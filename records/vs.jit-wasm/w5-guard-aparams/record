@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-guard-aparams
 source src/vs/jit_wasm.vs
 span sha256:0c4089819252e440b7f2c5f2de34bb126f016601ce46fb508df7398aa3f39687 209
 module fn fn.wasm sha256:016d4cc742fff488bca364c9ae0fc0c0a5678d8cfd1c9742b2f2c3699da15c66 3488 kind=1
-module meta meta.wasm sha256:191dbeb3f714eddc99e2b02212e8b5c9b3adc9b051fa04bff1b28c6d3a0b9e26 702 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -14,25 +13,11 @@ leaf fn 6 "body"
 leaf fn 7 "vs.jit-wasm/w5-arr-scan"
 leaf fn 8 "vs.core/num-bnot"
 leaf fn 9 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-guard-aparams"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-guard-aparams"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn"
-leaf meta 10 "\x01mask"
-leaf meta 11 "\x01smask"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long :long] :long]]]
 typed 0 any,long,long>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-guard-aparams vs.jit-wasm/w5-arr-scan vs.jit-wasm/w5-arr-scan-mark vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

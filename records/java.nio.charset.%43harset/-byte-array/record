@@ -1,16 +1,18 @@
 vs-record 1
 name java.nio.charset.Charset/-byte-array
 source src/java/nio/charset/Charset.vs
-span sha256:ef56a36c77d20433e8b288d85807d428f60b8bb5b427aec45926ab645ef214c2 649
-module fn fn.wasm sha256:e8cc0208a134c40f48b6e8b20257b3e998fd133e1b82827fb290df14a0089b5f 588 kind=1 arity=65
-leaf fn 0 "clo-c895c64e0142da7a"
-leaf fn 1 "count"
+span sha256:9dadd66a729f9cd3ac23664f868926a9c3872c0ef1e6c8a66773a9c3d01c447d 662
+module fn fn.wasm sha256:1dcd0bdd95f61de39600c1ca3ac34121a6d28eacf5b8ae7029905ba6f9d79b6f 601 kind=1 arity=65
+leaf fn 0 "clo-a50ea1adee623bf6"
+leaf fn 1 "vs.core/byte-count"
 leaf fn 2 "range"
 leaf fn 3 "mapv"
 leaf fn 4 "byte-array"
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] [:array :long]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/-byte-array" ["bs"] [1 :any "no-axiom byte-array"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

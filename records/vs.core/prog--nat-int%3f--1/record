@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--nat-int?--1
 source src/vs/core.vs
 span sha256:5107dd076543c88263428b65d69937d0bb451e3819dcd20eb150e61059a8fdd1 159
-module fn fn.wasm sha256:fe6af9c3a5080187cebd6baeae93273e69355e5d02edc74806b7a262a8678df4 1842 kind=1
+module fn fn.wasm sha256:06553275d8301acd360296cb90fc32edb49e8e1b2fb105850928a4a18a565271 1998 kind=1
 module meta meta.wasm sha256:8b3646f6867eb00b28727bbb9a5d717c2d06e67af436479ff724fd3a945f58bd 664 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-float?"
@@ -27,5 +27,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-int?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

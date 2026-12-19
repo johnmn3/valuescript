@@ -1,4 +1,3 @@
-+
 apply
 char
 nil?
@@ -6,7 +5,8 @@ number?
 seq
 str
 string?
-subs
+vs.core/num-add
+vs.core/rt-text-subs3
 vs.interop/-pm-append
 vs.interop/throw!
 vs.macros/cond-core

@@ -3,27 +3,12 @@ name vs.jit-wasm/w5-emit-mmap-op-i32
 source src/vs/jit_wasm.vs
 span sha256:12e5c022aa2c577f7be5a98f5b7c8e196a67fe9d9b3387c818223cacc56e4a16 290
 module fn fn.wasm sha256:d083561ad1db40d9d22614f0b286c3440a2071bb4d3239a23e5ff90bef3b620c 1888 kind=1
-module meta meta.wasm sha256:c8c0f53b1d6b14565f55de6ec42b4134da42e0536c3fecd0b0be541a2df7073b 690 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-emit-mmap-op-i32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-mmap-op-i32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01op"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

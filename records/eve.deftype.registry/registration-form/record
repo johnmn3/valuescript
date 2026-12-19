@@ -2,27 +2,7 @@ vs-record 1
 name eve.deftype.registry/registration-form
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:8147f8befb387a66a12b1f5738851ad7ec02b9fe986aad505f7d3612593acdc0 319
-module meta meta.wasm sha256:f0ddcd945536366407324611e46a44db2f6b62f7a49585feb247cd45ff0768c3 1000 kind=0
 module fn fn.wasm sha256:4b3a9fecf730a16d597e0545ee69e45887a64776df9e96306e55e0c5c4ffd571 843 kind=1 arity=67
-leaf meta 0 "eve.deftype.registry/registration-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype.registry"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01registration-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Shared producer hook: all adapters receive a definition wrapped by this\x0a   load-time registration, regardless of their host type implementation."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01type-name"
-leaf meta 13 "\x01spec"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01eve.deftype.registry\x00register-host-type!"
 leaf fn 1 "\x02:ns"
 leaf fn 2 "\x02:name"
@@ -36,10 +16,11 @@ leaf fn 9 "name"
 leaf fn 10 "str"
 leaf fn 11 "\x01quote"
 leaf fn 12 "list"
-inline eve.deftype.registry/qualified-type-key
 type 1 [:all [t0] [] [:fn [[t0 :string :string] [:list :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype.registry/registration-form" ["env" "type-name" "spec"] [1 :any "no-axiom list"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

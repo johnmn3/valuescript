@@ -3,7 +3,6 @@ name vs.core/prog-h-rec-entries
 source src/vs/core.vs
 span sha256:7fa611a4b2890c80051ac862fa48d91c4d9eaa656ae697285facf26d77b499a2 572
 module fn fn.wasm sha256:5753c522ed595ce2de779c227f9fabf9bb40596f94024631e02fc3da87b792b5 2032 kind=1
-module meta meta.wasm sha256:d182ea39aab4257dae1e5220f191492913ba3a5021d8ecd0426031b978ada982 679 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-vec-in?"
 leaf fn 2 "vs.core/-c2-nth2"
@@ -18,22 +17,9 @@ leaf fn 10 "vs.core/prog--next"
 leaf fn 11 "\x02:vs-type"
 leaf fn 12 "identical?"
 leaf fn 13 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-rec-entries"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rec-entries"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01fs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rec-field?
 type 1 [:fn [[[:any :recursive-type] [:any :recursive-type]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

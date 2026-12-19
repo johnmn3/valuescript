@@ -3,7 +3,6 @@ name vs.macros/m08-report
 source src/vs/macros.vs
 span sha256:9584920510174f0a737c3a1d86e3872f9966990c69af1294afadcafce8a615d9 138
 module fn fn.wasm sha256:f6d5696c9a914b8a6c36daf19a689a5f453b29684bd60a3a815605a0a9f3afe1 3420 kind=1
-module meta meta.wasm sha256:1a5762d373dd8cc5b80d5474b16f842c3fb8f9cf813bbdb925f2210314e4ad91 675 kind=0
 leaf fn 0 "if"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "report-pass!"
@@ -17,25 +16,12 @@ leaf fn 9 "vs.macros/-fnth"
 leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.form-runtime/makeList"
 leaf fn 12 "report-fail!"
-leaf meta 0 "vs.macros/m08-report"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01m08-report"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01test"
-leaf meta 10 "\x01failstr"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list1
 inline vs.macros/-list2
 inline vs.macros/-list4
 inline vs.macros/-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

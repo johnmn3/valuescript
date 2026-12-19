@@ -2,25 +2,7 @@ vs-record 1
 name eve.atom/close-atom-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6e59f52fcfef52d6893a7b132647b6462b4743017be933611583d8160b54b81e 295
-module meta meta.wasm sha256:67f2596caa02bbb0de90d3fd2b7ed4be7f64e656f787119610b586210842abd8 906 kind=0
 module fn fn.wasm sha256:9a2607b8a56e994c9a9dc95e17dd9f8af3b573fe9e768b8a17c4c243cb7a7746 978 kind=1 arity=65
-leaf meta 0 "eve.atom/close-atom-domain!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01close-atom-domain!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Release the worker slot, stop the heartbeat, forget the domain. Atoms of\x0a   the domain are invalid after this."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01d"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "seq?"
@@ -33,10 +15,11 @@ leaf fn 8 "eve.atom/domain-cache"
 leaf fn 9 "lookup-value"
 leaf fn 10 "dissoc"
 leaf fn 11 "swap!"
-inline eve.atom/atom-domain-state
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/close-atom-domain!" ["d"] [1 :let "map__0" [2 :call "eve.atom/atom-domain-state" [3 :var "d"]] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "base-path" [10 :any "dom get"] [11 :let "ds" [12 :var "map__0'1"] [13 :let "_" [14 :call "eve.atom/release-domain!" [15 :var "ds"]] [16 :if [17 :var "base-path"] [18 :any "no-axiom swap!"] [19 :const nil]]]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

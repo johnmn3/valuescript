@@ -3,26 +3,12 @@ name vs.core/prog-h-reader
 source src/vs/core.vs
 span sha256:13d945d117f8031aae3c1214e9b270be466c1f135293607ac20e30ba0a1ea232 173
 module fn fn.wasm sha256:0cd2c16e93d12afc67dcbabc9d43993be08c48b91a90c717b845a6d89b36b7be 1301 kind=1
-module meta meta.wasm sha256:093d56df641ec6777746d45f8b4bf83e8e2eb0d5cfac6b75efe0d55261a8c692 656 kind=0
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/prog-h-cast-error"
-leaf meta 0 "vs.core/prog-h-reader"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-reader"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

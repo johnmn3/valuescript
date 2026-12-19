@@ -3,27 +3,11 @@ name vs.analyzer-scope/-sbind-new
 source src/vs/analyzer_scope.vs
 span sha256:142838566247c99c2ff6ce65ff05d71b66747106b9329657a1b83a6d96d1a1bf 237
 module fn fn.wasm sha256:0c98bb7f7c380e5c56a01b159ac395f74ed6a553185ce5f8b0661f3f289d1cd7 956 kind=1
-module meta meta.wasm sha256:067144463f1ba631c535d3e86f2a4012c69125da3bc5f1bf2ef1958d6acc123a 719 kind=0
 leaf fn 0 "vs.analyzer-scope/-SBIND-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.analyzer-scope/frame-create"
-leaf meta 0 "vs.analyzer-scope/-sbind-new"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-sbind-new"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01slot"
-leaf meta 10 "\x01type"
-leaf meta 11 "\x01rest"
-leaf meta 12 "\x01scope"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,42 @@
+vs-record 1
+name clo-fbf307a7503dd36d
+source vendor/eve/src/eve/map.cljc
+span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
+module clo-fbf307a7503dd36d clo-fbf307a7503dd36d.wasm sha256:b88fc1e1912d2fce289862ed53f571e091b2628af6feff1b38084bb7249bd67c 19329 kind=1 cid=clo-fbf307a7503dd36d capc=1 argc=2 arity=67
+leaf clo-fbf307a7503dd36d 0 "eve.map/NIL_OFFSET"
+leaf clo-fbf307a7503dd36d 1 "lookup-value"
+leaf clo-fbf307a7503dd36d 2 "vs.core/rt-lng-bits"
+leaf clo-fbf307a7503dd36d 3 "vs.core/num-not-equals"
+leaf clo-fbf307a7503dd36d 4 "number?"
+leaf clo-fbf307a7503dd36d 5 "mmap/u8"
+leaf clo-fbf307a7503dd36d 6 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-fbf307a7503dd36d 7 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-fbf307a7503dd36d 8 "=="
+leaf clo-fbf307a7503dd36d 9 "mmap/load-i32"
+leaf clo-fbf307a7503dd36d 10 "mmap/i32"
+leaf clo-fbf307a7503dd36d 11 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-fbf307a7503dd36d 12 "vs.core/num-bnot"
+leaf clo-fbf307a7503dd36d 13 "transient"
+leaf clo-fbf307a7503dd36d 14 "persistent!"
+leaf clo-fbf307a7503dd36d 15 "eve.map/NODE_HEADER_SIZE"
+leaf clo-fbf307a7503dd36d 16 "vs.core/num-add"
+leaf clo-fbf307a7503dd36d 17 "vs.core/num-long"
+leaf clo-fbf307a7503dd36d 18 "vs.core/rt-vec-lit"
+leaf clo-fbf307a7503dd36d 19 "conj!"
+leaf clo-fbf307a7503dd36d 20 "identity"
+leaf clo-fbf307a7503dd36d 21 "eve.slab-io/domains"
+leaf clo-fbf307a7503dd36d 22 "deref"
+leaf clo-fbf307a7503dd36d 23 "vs.core/rt-nth-door"
+leaf clo-fbf307a7503dd36d 24 "vs.core/prog--nth--2"
+leaf clo-fbf307a7503dd36d 25 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-fbf307a7503dd36d 26 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-fbf307a7503dd36d 27 "vs.core/rt-kvec?"
+leaf clo-fbf307a7503dd36d 28 "vs.core/rt-count-raw"
+leaf clo-fbf307a7503dd36d 29 "vs.core/char-count"
+leaf clo-fbf307a7503dd36d 30 "seq"
+leaf clo-fbf307a7503dd36d 31 "first"
+leaf clo-fbf307a7503dd36d 32 "nth"
+leaf clo-fbf307a7503dd36d 33 "clo-fbf307a7503dd36d"
+leaf clo-fbf307a7503dd36d 34 "next"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

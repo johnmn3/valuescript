@@ -3,7 +3,6 @@ name vs.core/set-task-host!
 source src/vs/core.vs
 span sha256:7b0ab612a1b8f5144867d86c208b1d1cedc724a81eb1a6a32430dd2ad33df222 300
 module fn fn.wasm sha256:9c32ba04a15f290d10ddf86a41cf3b4c65e9a72b60a9e28563ca7b7374a1ede0 788 kind=1
-module meta meta.wasm sha256:9f441180a50e915eda1630d4cd737008b633beff92f2e1cba8d9fd3763a52a94 928 kind=0
 leaf fn 0 " vs-task-host"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,25 +13,10 @@ leaf fn 6 "vs.core/-atom?"
 leaf fn 7 "vs.core/prog--reset!--2"
 leaf fn 8 "reset!"
 leaf fn 9 "vs.core/prog-h-iatom-reset"
-leaf meta 0 "vs.core/set-task-host!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01set-task-host!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a host's hooks for the task loop: {:pending? (fn []) \xe2\x80\x94 does the host still owe the program events; :wait (fn [ms]) \xe2\x80\x94\x0a   block up to ms (nil: until something arrives), delivering what arrives}; nil uninstalls them"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01hooks"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/reset!
 inline vs.core/task-host
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

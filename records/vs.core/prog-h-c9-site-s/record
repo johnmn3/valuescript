@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-c9-site-s
 source src/vs/core.vs
 span sha256:6f60c697efdbc078609399b3fcab7762fb64ed09f9e3b947852e3cb09e9b4045 1094
-module fn fn.wasm sha256:24c592872faf3835f7820c74f35617c3944f4b7da19df87c357ea701f2b1eed2 6848 kind=1
+module fn fn.wasm sha256:409af6719ac313b3464787592e453d73eb24cb908f45e95a981691645c278a35 7316 kind=1
 module clo-0bd2d94a901c0933 clo-0bd2d94a901c0933.wasm sha256:4e72e29ed9375fbd981bdbf1da226e2265d7a90cfa8c77848ec227252c35c1c9 405 kind=1 cid=clo-0bd2d94a901c0933 capc=2 argc=2
 module clo-f40913a41dc06f81 clo-f40913a41dc06f81.wasm sha256:29a5180e2a277f484d0d62437be87f5576bf303cc36d185d09a137221a5d23f2 406 kind=1 cid=clo-f40913a41dc06f81 capc=3 argc=1
 module clo-b2567b734658c0d3 clo-b2567b734658c0d3.wasm sha256:820c57f589dcb8dd06950e44e5ddcdeef5028f9b8bda9b091a39843a6a3b8a8a 2087 kind=1 cid=clo-b2567b734658c0d3 capc=4 argc=1
-module meta meta.wasm sha256:bc61516895b0d75b8d2057a1fa156070226bb6146b985b346b8334d2ae9b81a3 776 kind=0
 leaf fn 0 "vs.core/prog-h-c9-one-slice?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-fold-slices-of"
@@ -49,26 +48,6 @@ leaf clo-b2567b734658c0d3 13 "\x02:vs.fold/none--empty"
 leaf clo-b2567b734658c0d3 14 "vs.core/rt-ident?"
 leaf clo-b2567b734658c0d3 15 "vs.core/rt-vec0"
 leaf clo-b2567b734658c0d3 16 "vs.core/rt-vconj-lin"
-leaf meta 0 "vs.core/prog-h-c9-site-s"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-c9-site-s"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01rf"
-leaf meta 11 "\x01xf"
-leaf meta 12 "\x01init"
-leaf meta 13 "\x01coll"
-leaf meta 14 "\x01rerun"
-leaf meta 15 "\x01sl"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.core/file-slice-desc?
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-seed
@@ -76,5 +55,12 @@ inline vs.core/prog-h-c9-small?
 type 1 [:all [t0 t1 t2] [] [:fn [[:long [:any [:no-summary "vs.core/rt-nil"]] t0 t1 [:any [:no-summary "vs.core/rt-var-get"]] [:fn [[] :keyword]] t2] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 typed 0 long,any,any,any,any,any,any>any fn$t0
 typed 1 double,any,any,any,any,any,any>any fn$t1
+caps wasi:cli/stderr wasi:cli/stdout wasi:filesystem/preopens wasi:filesystem/types wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-c9-site-s vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-c9-site-s vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:filesystem/preopens vs.core/prog-h-c9-site-s vs.core/prog-h-c9-slice vs.core/prog-h-file-slice-fold vs.core/fr-open-stamped wasi/open
+caps-path wasi:filesystem/types vs.core/prog-h-c9-site-s vs.core/prog-h-c9-slice vs.core/prog-h-file-slice-fold vs.core/fr-open-stamped wasi/open
+caps-path wasi:io/streams vs.core/prog-h-c9-site-s vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

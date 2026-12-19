@@ -6,6 +6,5 @@ module meta meta.wasm sha256:0496923b7e06df2b26e59e7bd36c012fda1141044e8aa20766c
 leaf meta 0 "eve.deftype-proto.data/register-values-view!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 230 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

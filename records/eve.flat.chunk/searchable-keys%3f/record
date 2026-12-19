@@ -2,31 +2,7 @@ vs-record 1
 name eve.flat.chunk/searchable-keys?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c7ff8c1a984699e68e3e52b06e803c3ca2966571f656bf79cb2dbfaa3cf5556f 1291
-module meta meta.wasm sha256:0867fea577b34d047dd7e0c3cb61378151f4bb2680562101fd7b18afa937a078 1292 kind=0
-module fn fn.wasm sha256:71809049f80be046864149d054da2997134a77e9804bf0c77cc3772fbd75b8e1 15661 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/searchable-keys?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01searchable-keys?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Does the KMAP keys node at ko hold scalars only, so every key has its key\x0a   bytes in place or in its column? A COL without a validity bitmap (no nil\x0a   key), or a VEC whose every element is a SYM or a scalar node (no nil, no\x0a   collection). Asked once a node: the Ctx's plans keep the answer."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01ko"
-leaf meta 17 "\x01long"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:765a8a7807165aaf0dcc28f0a9a0856008e9ae264dee4ad25392a9694cf8b8d5 16347 kind=1 arity=66
 leaf fn 0 "\x02:eve.flat.chunk/searchable"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -61,15 +37,10 @@ leaf fn 30 "vs.core/rt-win-q2"
 leaf fn 31 "assoc"
 leaf fn 32 "lookup-value"
 leaf fn 33 "vs.core/prog-h-state-swap-stmt4"
-inline eve.flat-io/u8
-inline eve.flat.chunk/col-parts
-inline eve.flat.chunk/off-at
-inline eve.flat.chunk/seq-parts
-inline eve.flat.chunk/tag-at
-inline eve.flat.chunk/width-of
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.flat.chunk/searchable-keys?" ["ctx" "ko"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["ko'1" [3 :op "long" ["raw"] [4 :var "ko"]]]] [5 :let "pk" [6 :op "vector" ["any" "raw"] [7 :const :kw] [8 :var "ko'1"]] [9 :let "hit" [10 :let "c__gdf1060127567_1" [11 :any "dom deref"] [12 :let "k__gdf1060127567_1" [13 :var "pk"] [14 :let "r__gdf1060127567_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--3"] [19 :var "r__gdf1060127567_1"]]]]] [20 :if [21 :any "no-axiom not"] [22 :var "hit"] [23 :let "b" [24 :any "no-axiom vs.core/rt-field"] [25 :let "t" [26 :call "eve.flat.chunk/tag-at" [27 :var "ctx'1"] [28 :var "ko'1"]] [29 :let "r" [30 :if [31 :any "no-axiom =="] [32 :let "col" [33 :call "eve.flat.chunk/col-parts" [34 :var "ctx'1"] [35 :var "ko'1"]] [36 :let "and__0" [37 :any "no-axiom nil?"] [38 :if [39 :var "and__0"] [40 :any "no-axiom not"] [41 :var "and__0"]]]] [42 :if [43 :any "no-axiom =="] [44 :let "vec__0" [45 :call "eve.flat.chunk/seq-parts" [46 :var "ctx'1"] [47 :var "ko'1"]] [48 :let "n" [49 :any "no-axiom clojure.core/nth"] [50 :let "p" [51 :any "no-axiom clojure.core/nth"] [52 :let "w" [53 :call "eve.flat.chunk/width-of" [54 :var "ctx'1"]] [55 :loop [["i" [56 :const 0]]] [57 :if [58 :any "no-axiom =="] [59 :const :true] [60 :if [61 :let "et" [62 :call "eve.flat-io/u8" [63 :var "b"] [64 :call "eve.flat.chunk/off-at" [65 :var "b"] [66 :any "op + on a non-number"] [67 :any "no-axiom vs.core/rt-field"]]] [68 :let "or__0" [69 :any "no-axiom =="] [70 :if [71 :var "or__0"] [72 :var "or__0"] [73 :let "and__0'1" [74 :any "no-axiom vs.core/num-le"] [75 :if [76 :var "and__0'1"] [77 :any "no-axiom vs.core/num-le"] [78 :var "and__0'1"]]]]]] [79 :recur [80 :op "inc" ["raw"] [81 :var "i"]]] [82 :const :false]]]]]]]] [83 :const :false]]] [84 :let "_" [85 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [86 :var "r"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.flat.chunk/searchable-keys?" ["ctx" "ko"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["ko'1" [3 :op "long" ["raw"] [4 :var "ko"]]]] [5 :let "pk" [6 :op "vector" ["any" "raw"] [7 :const ":eve.flat.chunk/searchable"] [8 :var "ko'1"]] [9 :let "hit" [10 :let "c__gdf1060127567_1" [11 :any "dom deref"] [12 :let "k__gdf1060127567_1" [13 :var "pk"] [14 :let "r__gdf1060127567_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--3"] [19 :var "r__gdf1060127567_1"]]]]] [20 :if [21 :any "no-axiom not"] [22 :var "hit"] [23 :let "b" [24 :any "no-axiom vs.core/rt-field"] [25 :let "t" [26 :call "eve.flat.chunk/tag-at" [27 :var "ctx'1"] [28 :var "ko'1"]] [29 :let "r" [30 :if [31 :any "no-axiom =="] [32 :let "col" [33 :call "eve.flat.chunk/col-parts" [34 :var "ctx'1"] [35 :var "ko'1"]] [36 :let "and__0" [37 :any "no-axiom nil?"] [38 :if [39 :var "and__0"] [40 :any "no-axiom not"] [41 :var "and__0"]]]] [42 :if [43 :any "no-axiom =="] [44 :let "vec__0" [45 :call "eve.flat.chunk/seq-parts" [46 :var "ctx'1"] [47 :var "ko'1"]] [48 :let "n" [49 :any "no-axiom clojure.core/nth"] [50 :let "p" [51 :any "no-axiom clojure.core/nth"] [52 :let "w" [53 :call "eve.flat.chunk/width-of" [54 :var "ctx'1"]] [55 :loop [["i" [56 :const 0]]] [57 :if [58 :any "no-axiom =="] [59 :const :true] [60 :if [61 :let "et" [62 :call "eve.flat-io/u8" [63 :var "b"] [64 :call "eve.flat.chunk/off-at" [65 :var "b"] [66 :any "op + on a non-number"] [67 :any "no-axiom vs.core/rt-field"]]] [68 :let "or__0" [69 :any "no-axiom =="] [70 :if [71 :var "or__0"] [72 :var "or__0"] [73 :let "and__0'1" [74 :any "no-axiom vs.core/num-le"] [75 :if [76 :var "and__0'1"] [77 :any "no-axiom vs.core/num-le"] [78 :var "and__0'1"]]]]]] [79 :recur [80 :op "inc" ["raw"] [81 :var "i"]]] [82 :const :false]]]]]]]] [83 :const :false]]] [84 :let "_" [85 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [86 :var "r"]]]]]]]]]]
 cost none :no-axiom 6
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

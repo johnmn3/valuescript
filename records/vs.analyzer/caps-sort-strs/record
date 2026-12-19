@@ -3,22 +3,8 @@ name vs.analyzer/caps-sort-strs
 source src/vs/analyzer.vs
 span sha256:39c5627d32f5429d00906767821444492e22c0fc1e496b72d8127bef359e2729 43
 module fn fn.wasm sha256:9332f327782a4cd6021b94912be127be06eee5e3da50cf85ede2106ab634f503 356 kind=1
-module meta meta.wasm sha256:6678184ee13f21c7b1963b5fa58b16a217b05fefb277cca838cc6ea595555fc7 666 kind=0
 leaf fn 0 "vs.analyzer/ty-sort-texts"
-leaf meta 0 "vs.analyzer/caps-sort-strs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-sort-strs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t2 t3 t4] [:Conj t2 t5 t8] [:Conj t5 t6 t7] [:Conj t9 [:tuple t6 t6] t10] [:Conj t9 [:tuple t6] t11] [:Counted t0] [:Counted t12] [:Counted t3] [:Counted t6] [:Join [:tuple] t10 t9] [:Join [:tuple] t7 t16] [:Join [:tuple] t8 t2] [:Join t0 t3 t1] [:Join t11 t9 t13] [:Join t13 t14 t12] [:Join t15 t7 t5] [:Join t16 t7 t17] [:Join t17 t7 t15] [:Join t4 t2 t14] [:Seqable t0 t6] [:Seqable t12 t3] [:Seqable t3 t6]] [:fn [[t0] t1]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

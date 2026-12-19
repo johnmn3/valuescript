@@ -2,24 +2,27 @@ vs-record 1
 name java.io.Reader/-check-range
 source src/java/io/Reader.vs
 span sha256:9b1940dfd6ca3f365d60f1bd6dd4a71d7896c0334a976cfb52b8f889375bbf02 340
-module fn fn.wasm sha256:041641a956e1b8baa55ed9f2a81962c5f93f9ea1541e134e43fb0a2b412c566d 1213 kind=1 arity=67
-leaf fn 0 "less-than"
-leaf fn 1 "greater-than"
-leaf fn 2 "Range ["
-leaf fn 3 ", "
-leaf fn 4 " + "
-leaf fn 5 ") out of bounds for length "
-leaf fn 6 "str"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.IndexOutOfBoundsException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
+module fn fn.wasm sha256:c236fe4ee61a40c1aff677313901168abbb5cc178679445949dafebeb9615585 1157 kind=1 arity=67
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "Range ["
+leaf fn 4 ", "
+leaf fn 5 " + "
+leaf fn 6 ") out of bounds for length "
+leaf fn 7 "str"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.IndexOutOfBoundsException"
+leaf fn 10 "\x02:message"
+leaf fn 11 "\x02:cause"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
 type 1 [:fn [[:string :string :string] :nil]]
-pipeline abi modules 244 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.Reader/-check-range" ["off" "len" "length"] [1 :if [2 :let "or__0" [3 :any "no-axiom <"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom <"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :any "no-axiom >"]]]]] [13 :call "vs.interop/throw!" [14 :const :other] [15 :any "no-axiom str"]] [16 :const nil]]]
+pipeline abi modules 151 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.Reader/-check-range" ["off" "len" "length"] [1 :if [2 :let "or__0" [3 :any "op < on a non-number"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "op < on a non-number"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :any "op > on a non-number"]]]]] [13 :call "vs.interop/throw!" [14 :const :other] [15 :any "no-axiom str"]] [16 :const nil]]]
 cost none :any 3
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

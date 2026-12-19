@@ -1,6 +1,4 @@
-clojure.core/merge
 eve.host/lock-slot
-list
 mmap/cas-i32!
 mmap/i32
 mmap/i32!
@@ -12,10 +10,6 @@ vs.core/num-add
 vs.core/num-equals
 vs.core/num-inc
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

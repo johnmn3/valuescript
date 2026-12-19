@@ -1,0 +1,15 @@
+vs-record 1
+name clo-6d016dfa1ee532de
+source src/java/lang/System.vs
+span sha256:ec0e3868f71f7eb591b6555010c05f89142992a6840542f7f891c1281eb8f1dd 217
+module clo-6d016dfa1ee532de clo-6d016dfa1ee532de.wasm sha256:ccb7a4c80b6d27fd135ce420134cec9a396a49b261458187fe0f125316135748 1647 kind=1 cid=clo-6d016dfa1ee532de capc=0 argc=2 arity=66
+leaf clo-6d016dfa1ee532de 0 "vs.core/rt-count-raw"
+leaf clo-6d016dfa1ee532de 1 "vs.core/char-count"
+leaf clo-6d016dfa1ee532de 2 "vs.core/rt-lng-bits"
+leaf clo-6d016dfa1ee532de 3 "vs.core/rt-nth-door"
+leaf clo-6d016dfa1ee532de 4 "vs.core/prog--nth--2"
+leaf clo-6d016dfa1ee532de 5 "vs.core/rt-conj-door"
+leaf clo-6d016dfa1ee532de 6 "vs.core/prog--conj!--2"
+leaf clo-6d016dfa1ee532de 7 "reduced?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

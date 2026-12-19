@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-rung
 source src/vs/jit_wasm.vs
 span sha256:865b44c410eba547eb4e15f2cebbfc3386a6fbcd66f474a40029c24a73caea7e 403
-module fn fn.wasm sha256:e9f8bb4d24fa71b5b80a164ef00825641aed17a0397e2f45f724dd507e79432b 2173 kind=1
-module meta meta.wasm sha256:11a1df39c6450676eaed6902c900ee686ad54fc0845f4e3d099c485bb8c990e9 684 kind=0
+module fn fn.wasm sha256:f4df6eeecc1a1f3d5a7b8190443088131c65ae4f104493c9e9ff9dc4755cf8b0 2485 kind=1
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.core/num-lt"
@@ -32,23 +31,10 @@ leaf fn 24 "throw-error"
 leaf fn 25 "vs.jit-wasm/w5-emit-box-local-raw"
 leaf fn 26 "vs.core/rt-lng-bits"
 leaf fn 27 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-emit-box-rung"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-box-rung"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01et"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-s
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

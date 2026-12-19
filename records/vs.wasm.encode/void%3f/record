@@ -2,16 +2,15 @@ vs-record 1
 name vs.wasm.encode/void?
 source src/vs/wasm/encode.vs
 span sha256:16c222175bf8175bd2963a80b0b69aad2ad4aba600321440e172351b5c6182be 1252
-module fn fn.wasm sha256:577eb87b2ed099440c688c8c3fd84ef8efaa710d59b9ce7af80cb16411abc3b3 6296 kind=1
-module meta meta.wasm sha256:b347fc5d1ca83f40f2d218d43ed85c044c66fc5a002ad65203531ca8b7370d63 898 kind=0
-leaf fn 0 "vs.form-runtime/isList"
-leaf fn 1 "vs.form-runtime/formNth"
-leaf fn 2 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:77457eb8304ad72a5a70b138d7c06f197e50b482c369ee98e021ebe724aaa0bb 6074 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-nth"
+leaf fn 2 "vs.compiler-utils/form-count"
 leaf fn 3 "vs.wasm.encode/no-fall-through?"
 leaf fn 4 "\x01wasm\x00block"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-lt"
+leaf fn 7 "vs.compiler-utils/form-nth-or"
 leaf fn 8 "\x02:-"
 leaf fn 9 "identical?"
 leaf fn 10 "\x01wasm\x00when"
@@ -21,48 +20,27 @@ leaf fn 13 "vs.wasm.encode/if-type"
 leaf fn 14 "\x01wasm\x00loop"
 leaf fn 15 "vs.core/num-le"
 leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "vs.core/num-dec"
-leaf fn 18 "vs.wasm.encode/ftype"
-leaf fn 19 "\x01wasm\x00do"
-leaf fn 20 "vs.wasm.encode/void?"
-leaf fn 21 "\x01wasm\x00let"
-leaf fn 22 "\x01wasm\x00memory-fill"
-leaf fn 23 "\x01wasm\x00memory-copy"
-leaf fn 24 "\x01wasm\x00atomic-fence"
-leaf fn 25 "\x01wasm\x00cond"
-leaf fn 26 "vs.wasm.encode/cond-if"
-leaf fn 27 "\x01wasm\x00try-table"
-leaf fn 28 "symbol?"
-leaf fn 29 "vs.compiler-utils/form-nth"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/num-dec"
+leaf fn 19 "vs.wasm.encode/ftype"
+leaf fn 20 "\x01wasm\x00do"
+leaf fn 21 "vs.wasm.encode/void?"
+leaf fn 22 "\x01wasm\x00let"
+leaf fn 23 "\x01wasm\x00memory-fill"
+leaf fn 24 "\x01wasm\x00memory-copy"
+leaf fn 25 "\x01wasm\x00atomic-fence"
+leaf fn 26 "\x01wasm\x00cond"
+leaf fn 27 "vs.wasm.encode/cond-if"
+leaf fn 28 "\x01wasm\x00try-table"
+leaf fn 29 "symbol?"
 leaf fn 30 "vs.compiler-utils/form-index-of"
-leaf meta 0 "vs.wasm.encode/void?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01void?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "transpile.vs void?: the form pushes no value (a statement, an untyped block / if / loop, a do or let ending in one)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01form"
-leaf meta 13 "\x01hint"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-form?
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/fall-through-type
 inline vs.wasm.encode/fn-row
 inline vs.wasm.encode/tt-skip
 inline vs.wasm.encode/typed-type
 inline vs.wasm.encode/typed?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.form-runtime/formNth"]] [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:or :nil t1]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,10 +2,10 @@ vs-record 1
 name vs.interop/-jequals
 source src/vs/interop.vs
 span sha256:77d7a3810a300fda1c65d3c3327363718c3519faa0ee9684d4548c8b6117ba97 197
-module fn fn.wasm sha256:7083e8c7721168b2282516e04126b33c8aa46b345b4480ddc378af737633bfc7 1454 kind=1 arity=66
+module fn fn.wasm sha256:6ff77bfc2285e33a6908ea205a73465f9ebb23f8b70c958b82c6fcb8a13d0f56 1476 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IPersistentCollection"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.interop/linearize"
 leaf fn 4 "empty?"
 leaf fn 5 "first"
@@ -16,8 +16,10 @@ leaf fn 9 "equals"
 leaf fn 10 "boolean"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "boolean"]]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/-jequals" ["x" "o"] [1 :let "cn" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :let "e" [5 :let "or__0" [6 :call "vs.interop/-iface-method" [7 :var "x"] [8 :const :other] [9 :const :other]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :call "vs.interop/-own-method" [14 :var "cn"] [15 :const :other]]]] [16 :if [17 :any "no-axiom nil?"] [18 :const nil] [19 :any "no-axiom boolean"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

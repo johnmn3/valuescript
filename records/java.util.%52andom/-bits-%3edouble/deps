@@ -1,8 +1,9 @@
-*
-+
--
 java.util.Random/-p32
 java.util.Random/-pow2
-mod
-quot
+vs.core/num-add
+vs.core/num-mod
+vs.core/num-mul
+vs.core/num-quot
+vs.core/num-sub
+vs.core/rt-lng-bits
 vs.macros/defn-core

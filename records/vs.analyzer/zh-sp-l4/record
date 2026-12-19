@@ -3,27 +3,11 @@ name vs.analyzer/zh-sp-l4
 source src/vs/analyzer.vs
 span sha256:2cab3d270171866155ca6cce80e71df450ab4a65cb504e80cb8dc68669d2987c 56
 module fn fn.wasm sha256:9328c6b56ca754a3753df8a4cc5006619b85713dc4fd1d1e23fc50c72a205f4b 399 kind=1
-module meta meta.wasm sha256:94cc41ec36eb5668f56ddcac9b134891657884f6254a2bd5c8de3fcd039a5239 690 kind=0
 leaf fn 0 "vs.analyzer/accumulator-4"
 leaf fn 1 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/zh-sp-l4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-sp-l4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

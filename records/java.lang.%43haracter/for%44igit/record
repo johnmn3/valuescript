@@ -2,16 +2,19 @@ vs-record 1
 name java.lang.Character/forDigit
 source src/java/lang/Character.vs
 span sha256:6223983de9461f44c7024cd3b1f0c4603723f95112587ef2004dcdcc97e6a6b8 255
-module fn fn.wasm sha256:aaf951a390bf246234cc868725b425082f7992b453da6d809fa0af1c9ac8eb8b 972 kind=1 arity=66
-leaf fn 0 "less-than"
-leaf fn 1 "greater-than"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:966aedd4e7881c7cdc4496937c791d209cfcbec525db809916eb10e26cb38ef7 1078 kind=1 arity=66
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "char"
 leaf fn 4 "0123456789abcdefghijklmnopqrstuvwxyz"
-leaf fn 5 "nth"
-type 1 [:all [t0] [] [:fn [[:long t0] :char]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/forDigit" ["d" "radix"] [1 :if [2 :let "or__0" [3 :any "no-axiom <"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom >"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom <"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom >="]]]]]]] [18 :any "no-axiom char"] [19 :any "dom nth"]]]
-cost none :any 3
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+pipeline abi modules 78 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/forDigit" ["d" "radix"] [1 :if [2 :let "or__0" [3 :op "<" ["raw" "raw"] [4 :var "radix"] [5 :const 2]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :op ">" ["raw" "raw"] [11 :var "radix"] [12 :const 36]] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "or__2" [17 :op "<" ["raw" "raw"] [18 :var "d"] [19 :const 0]] [20 :if [21 :var "or__2"] [22 :var "or__2"] [23 :any "no-axiom vs.core/num-ge"]]]]]]] [24 :any "no-axiom char"] [25 :any "dom nth"]]]
+cost none :any 23
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

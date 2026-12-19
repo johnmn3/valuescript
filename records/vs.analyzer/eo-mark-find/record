@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-mark-find
 source src/vs/analyzer.vs
 span sha256:a5206e1a46e6ed105016dcd91bdccf86f5a022ca077d179b92988175ec410a14 488
-module fn fn.wasm sha256:a11287ea2d1eb2f79901333f580fe3d410de4e181990ea4617081506a7d27f23 3989 kind=1
-module meta meta.wasm sha256:77d0c0e7beb0c35ed105d2b5917461c8ff5aa1801f0656ba94cf14e6e811afa1 662 kind=0
+module fn fn.wasm sha256:d0cf6bdcedbcd2fcaba140ebd13d7fa20cce7802c2ab6c58316f0a26cdbda997 4301 kind=1
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,21 +14,8 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "pure"
 leaf fn 10 "impure"
-leaf meta 0 "vs.analyzer/eo-mark-find"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-mark-find"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bucket
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,22 +2,27 @@ vs-record 1
 name java.util.Arrays/-write!
 source src/java/util/Arrays.vs
 span sha256:69d390b53ff611113c8d48f3efc4e3fc8746bbcd7bda4956ace3cb8449a85e55 112
-module fn fn.wasm sha256:4bdd178344c47fdaae0311cec6a8eb87c98beeca6e490901fe5b365ad95c4c56 1408 kind=1 arity=67
+module fn fn.wasm sha256:c288f1c1fc9a65f2888294a0f50bd49d00a02e200b31164a0b13ff44427add4c 1604 kind=1 arity=67
 leaf fn 0 "vector"
 leaf fn 1 "lookup-value"
 leaf fn 2 "map-indexed"
 leaf fn 3 "vs.core/rt-kvec?"
-leaf fn 4 "count"
-leaf fn 5 "seq"
-leaf fn 6 "first"
-leaf fn 7 "nth"
-leaf fn 8 "second"
-leaf fn 9 "aset"
-leaf fn 10 "next"
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t2 t3]] [:fn [[t0 t1 t2] :nil]]]
-pipeline abi modules 25 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Arrays/-write!" ["a" "from" "xs"] [1 :let "_" [2 :let "_'1" [3 :loop [["doseq__0" [4 :let "doseq-c__0" [5 :any "no-axiom map-indexed"] [6 :if [7 :any "no-axiom vs.core/rt-kvec?"] [8 :if [9 :any "no-axiom clojure.core/<"] [10 :var "doseq-c__0"] [11 :const nil]] [12 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [13 :if [14 :any "no-axiom vs.core/rt-kvec?"] [15 :const 0] [16 :const -1]]] ["doseq-n__0" [17 :if [18 :any "no-axiom clojure.core/<"] [19 :const 0] [20 :any "no-axiom clojure.core/count"]]]] [21 :if [22 :var "doseq__0"] [23 :let "kx" [24 :if [25 :any "no-axiom clojure.core/<"] [26 :any "no-axiom clojure.core/first"] [27 :any "no-axiom clojure.core/nth"]] [28 :let "_'2" [29 :any "dom aset"] [30 :recur [31 :if [32 :any "no-axiom clojure.core/<"] [33 :any "no-axiom clojure.core/next"] [34 :if [35 :any "no-axiom clojure.core/<"] [36 :var "doseq__0"] [37 :const nil]]] [38 :if [39 :any "no-axiom clojure.core/<"] [40 :const -1] [41 :any "no-axiom clojure.core/+"]] [42 :var "doseq-n__0"]]]] [43 :const nil]]] [44 :const nil]] [45 :const nil]]]
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "seq"
+leaf fn 7 "first"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-nth-door"
+leaf fn 10 "vs.core/prog--nth--2"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "second"
+leaf fn 13 "aset"
+leaf fn 14 "next"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 [:any [:no-summary "vs.core/prog--nth--2"]] :long] [:Seqable t2 t3]] [:fn [[t0 t1 t2] :nil]]]
+pipeline abi modules 21 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Arrays/-write!" ["a" "from" "xs"] [1 :let "_" [2 :let "_'1" [3 :loop [["doseq__0" [4 :let "doseq-c__0" [5 :any "no-axiom map-indexed"] [6 :if [7 :any "no-axiom vs.core/rt-kvec?"] [8 :if [9 :op "<" ["raw" "raw"] [10 :const 0] [11 :any "count-receiver"]] [12 :var "doseq-c__0"] [13 :const nil]] [14 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [15 :if [16 :any "no-axiom vs.core/rt-kvec?"] [17 :const 0] [18 :const -1]]] ["doseq-n__0" [19 :if [20 :op "<" ["raw" "raw"] [21 :var "doseq-i__0"] [22 :const 0]] [23 :const 0] [24 :any "count-receiver"]]]] [25 :if [26 :var "doseq__0"] [27 :let "kx" [28 :if [29 :op "<" ["raw" "raw"] [30 :var "doseq-i__0"] [31 :const 0]] [32 :any "no-axiom clojure.core/first"] [33 :any "dom nth"]] [34 :let "_'2" [35 :any "dom aset"] [36 :recur [37 :if [38 :op "<" ["raw" "raw"] [39 :var "doseq-i__0"] [40 :const 0]] [41 :any "no-axiom clojure.core/next"] [42 :if [43 :op "<" ["raw" "raw"] [44 :op "+" ["raw" "raw"] [45 :var "doseq-i__0"] [46 :const 1]] [47 :var "doseq-n__0"]] [48 :var "doseq__0"] [49 :const nil]]] [50 :if [51 :op "<" ["raw" "raw"] [52 :var "doseq-i__0"] [53 :const 0]] [54 :const -1] [55 :op "+" ["raw" "raw"] [56 :var "doseq-i__0"] [57 :const 1]]] [58 :var "doseq-n__0"]]]] [59 :const nil]]] [60 :const nil]] [61 :const nil]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

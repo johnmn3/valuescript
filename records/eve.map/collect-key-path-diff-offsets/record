@@ -2,27 +2,7 @@ vs-record 1
 name eve.map/collect-key-path-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:b0079f4f4d7a7b9c569cc95a81c17e86f8e2520170b69995bd94de1a66473f9a 1480
-module meta meta.wasm sha256:78fc94352681195b002bf30416498338225f3001150955105bb3c4217197d796 1324 kind=0
 module fn fn.wasm sha256:857fea5875d9b9375296bfea78855cda8377ef8ece389dad5ba7fca7396c18e9 2565 kind=1 arity=67
-leaf meta 0 "eve.map/collect-key-path-diff-offsets"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01collect-key-path-diff-offsets"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The blocks map old-map holds that new-map does not, when new-map is old-map\x0a   with one key written (an assoc or a dissoc of the key whose bytes are kb):\x0a   a one-key write path-copies only the nodes on that key's hash path \xe2\x80\x94 a slot\x0a   split, a collapse and a collision node all sit on it \xe2\x80\x94 so the two paths are\x0a   stepped together to the first node they share; and the old header. Depth\x0a   reads, where the full walk reads every child slot of each node on the path."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01old-map"
-leaf meta 12 "\x01new-map"
-leaf meta 13 "\x01kb"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -48,11 +28,10 @@ leaf fn 21 "vs.core/num-add"
 leaf fn 22 "eve.map/SHIFT_STEP"
 leaf fn 23 "conj"
 leaf fn 24 "vs.core/rt-supersede"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
 type 1 [:all [t0 t1] [] [:fn [[t0 t0 t1] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/collect-key-path-diff-offsets" ["old-map" "new-map" "kb"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "kh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :var "kb"]] [7 :let "root-of" [8 :fn []] [9 :let "down" [10 :fn []] [11 :loop [["o" [12 :let "m" [13 :var "old-map"] [14 :call "eve.slab-io/read-i32" [15 :var "sio"] [16 :call "eve.deftype-proto.data/-root-header-off" [17 :var "m"]] [18 :any "op var"]]]] ["n" [19 :let "m'1" [20 :var "new-map"] [21 :call "eve.slab-io/read-i32" [22 :var "sio"] [23 :call "eve.deftype-proto.data/-root-header-off" [24 :var "m'1"]] [25 :any "op var"]]]] ["shift" [26 :const 0]] ["out" [27 :any "vector-items"]]] [28 :if [29 :let "or__0" [30 :any "no-axiom =="] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :any "no-axiom =="]]] [35 :var "out"] [36 :recur [37 :any "lcall"] [38 :any "lcall"] [39 :op "+" ["raw" "raw"] [40 :var "shift"] [41 :any "op var"]] [42 :op "conj" ["any" "box"] [43 :var "out"] [44 :var "o"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/collect-key-path-diff-offsets" ["old-map" "new-map" "kb"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "kh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :var "kb"]] [7 :let "root-of" [8 :fn []] [9 :let "down" [10 :fn []] [11 :loop [["o" [12 :let "m" [13 :var "old-map"] [14 :call "eve.slab-io/read-i32" [15 :var "sio"] [16 :call "eve.deftype-proto.data/-root-header-off" [17 :var "m"]] [18 :const "#'eve.map/SABMAPROOT_ROOT_OFF_OFFSET"]]]] ["n" [19 :let "m'1" [20 :var "new-map"] [21 :call "eve.slab-io/read-i32" [22 :var "sio"] [23 :call "eve.deftype-proto.data/-root-header-off" [24 :var "m'1"]] [25 :const "#'eve.map/SABMAPROOT_ROOT_OFF_OFFSET"]]]] ["shift" [26 :const 0]] ["out" [27 :any "vector-items"]]] [28 :if [29 :let "or__0" [30 :any "no-axiom =="] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :any "no-axiom =="]]] [35 :var "out"] [36 :recur [37 :any "lcall"] [38 :any "lcall"] [39 :op "+" ["raw" "raw"] [40 :var "shift"] [41 :const "#'eve.map/SHIFT_STEP"]] [42 :op "conj" ["any" "box"] [43 :var "out"] [44 :var "o"]]]]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

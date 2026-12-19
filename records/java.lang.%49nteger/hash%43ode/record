@@ -2,21 +2,18 @@ vs-record 1
 name java.lang.Integer/hashCode
 source src/java/lang/Integer.vs
 span sha256:6e88fb2b3bdd3fb97796d936c81b43777ce2a61ef9e30077558436b33e305dea 38
-module fn fn.wasm sha256:f6ee735b788c21760f33e681ae8fd1527c42cd3a331797cc36262137508fc3b2 2531 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "java.lang.Number/two32"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-litkind"
-leaf fn 4 "vs.core/rt-litbits-lo"
-leaf fn 5 "vs.core/rt-litbits-hi"
-leaf fn 6 "quot"
-leaf fn 7 "less-than"
-leaf fn 8 "values-not-equal"
-leaf fn 9 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub t0 t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[t0] [:any [:no-instance :Num ":nil"]]]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+module fn fn.wasm sha256:b17d90e607384cdb5d03ab0a703b0016775b6b756d4c617e87d22bc09de54a5e 1049 kind=1 arity=65
+leaf fn 0 "vs.core/num-float?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ushort"
+leaf fn 3 "vs.core/num-ubyte"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-uint"
+type 1 [:all [t0 t1] [[:Join :long t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/num-uint"]]]]]
+pipeline abi modules 101 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Integer/hashCode" ["x"] [1 :call "java.lang.Number/wrap-bits" [2 :var "x"] [3 :const 32]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

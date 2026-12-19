@@ -1,10 +1,7 @@
 ==
-clojure.core/list
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
-clojure.core/with-meta
 conj
 eve.flat-io/i64
 eve.flat-io/u8
@@ -17,11 +14,8 @@ vs.core/num-int
 vs.core/num-long
 vs.core/num-zero?
 vs.core/prog--conj!--2
-vs.core/prog-h-def-meta!
 vs.core/rt-conj-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/case-core
 vs.macros/defn-core

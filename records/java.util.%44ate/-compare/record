@@ -2,14 +2,18 @@ vs-record 1
 name java.util.Date/-compare
 source src/java/util/Date.vs
 span sha256:e3b78a481dc097a0814633da790f64d786826a9fabd89278cf7fc33d00887654 106
-module fn fn.wasm sha256:31df4b9b74c8c75a477873c4f856630efd45ed4ccfbaf98e829e7ca1f05e49cc 748 kind=1 arity=66
+module fn fn.wasm sha256:7d83cb725efb3f01765afd089fa4bcc47ddcdd8e7dbd668d92b48b92283aa7b9 950 kind=1 arity=66
 leaf fn 0 "\x02:millis"
-leaf fn 1 "get"
-leaf fn 2 "number?"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "number?"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-gt"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :millis] t2] [:Get t1 [:key :millis] t3] [:Join t1 t3 t4]] [:fn [[t0 t1] :long]]]
-pipeline abi modules 15 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Date/-compare" ["a" "b"] [1 :let "x" [2 :any "dom get"] [3 :let "y" [4 :call "java.util.Date/-millis-of" [5 :var "b"]] [6 :if [7 :any "no-axiom <"] [8 :const -1] [9 :if [10 :any "no-axiom >"] [11 :const 1] [12 :const 0]]]]]]
+pipeline abi modules 13 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Date/-compare" ["a" "b"] [1 :let "x" [2 :any "dom get"] [3 :let "y" [4 :call "java.util.Date/-millis-of" [5 :var "b"]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "x"] [9 :var "y"]] [10 :const -1] [11 :if [12 :op ">" ["raw" "raw"] [13 :var "x"] [14 :var "y"]] [15 :const 1] [16 :const 0]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

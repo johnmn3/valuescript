@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.future/outcome
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:5aed8969a4b77d719a09ac3288f97bc47878e2455c6888b7c84a5f64c1a67c40 545
-module meta meta.wasm sha256:696b9405b760db896d099f0cd54f9128924de211aa84f7eebe65a73f5c56fab2 997 kind=0
 module fn fn.wasm sha256:70662c44c160332cb86986f4cafad3210e081370b1d5ae88e100da080d32e9d6 1587 kind=1 arity=65
-leaf meta 0 "eve.thread.future/outcome"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.future"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01outcome"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A done descriptor's answer: its value, or a throw \xe2\x80\x94 cancelled (ex-data :eve.thread/cancelled), or the task's error\x0a   out of band (ex-data the error's {:class :message :data}, :eve.thread/failed true)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01dd"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cancelled"
 leaf fn 1 "\x02:state"
 leaf fn 2 "vs.core/rt-get-door"
@@ -45,10 +27,11 @@ leaf fn 20 "\x02:error"
 leaf fn 21 "\x02:message"
 leaf fn 22 "\x02:eve.thread/failed"
 leaf fn 23 "assoc"
-inline eve.thread.descriptor/cancelled?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Assoc t2 [:key :eve.thread/failed] :boolean [:map :keyword t3]] [:Get t0 [:key :cancel-requested] t5] [:Get t0 [:key :error] t2] [:Get t0 [:key :id] t6] [:Get t0 [:key :state] t7] [:Get t0 [:key :value] t1] [:Get t2 [:key :message] t4]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.future/outcome" ["dd"] [1 :if [2 :call "eve.thread.descriptor/cancelled?" [3 :var "dd"]] [4 :any "op throw"] [5 :if [6 :op "identical?" ["any" "any"] [7 :const :kw] [8 :any "dom get"]] [9 :any "dom get"] [10 :any "op throw"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.future/outcome" ["dd"] [1 :if [2 :call "eve.thread.descriptor/cancelled?" [3 :var "dd"]] [4 :any "op throw"] [5 :if [6 :op "identical?" ["any" "any"] [7 :const ":done"] [8 :any "dom get"]] [9 :any "dom get"] [10 :any "op throw"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.pool/broadcast!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:ce7daf7885d2f377a406faf9f7212a90838b6c2f6945d4dc3efd21ee10bbacfb 73
-module meta meta.wasm sha256:cdf611e2ca8776fe9f579419d597d8ac1283f0aadd110a43012bc287938c75ec 816 kind=0
 module fn fn.wasm sha256:e3639e6bbf5baa72e415d48f2fb32871f259ff47c45dd0edd6f9d9ea1ce38b6b 2176 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/broadcast!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01broadcast!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01m"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -49,10 +31,11 @@ leaf fn 24 "mmap/add-i32!"
 leaf fn 25 "mmap/notify!"
 leaf fn 26 "vs.core/rt-drop-own"
 leaf fn 27 "next"
-inline eve.thread-host/send!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t2] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :members] t2] [:Join [:or :nil [:seq t10]] t6 t8] [:Join t2 :nil t4] [:Join t4 [:or :nil [:seq t9]] t7] [:Join t5 :nil t6] [:Join t7 t8 [:or :nil t5]] [:Seqable t2 t9] [:Seqable t5 t10]] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/broadcast!" ["p" "m"] [1 :let "_" [2 :loop [["doseq__0" [3 :let "doseq-c__0" [4 :any "dom get"] [5 :if [6 :any "no-axiom vs.core/rt-kvec?"] [7 :if [8 :op "<" ["raw" "raw"] [9 :const 0] [10 :any "count-receiver"]] [11 :var "doseq-c__0"] [12 :const nil]] [13 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [14 :if [15 :any "no-axiom vs.core/rt-kvec?"] [16 :const 0] [17 :const -1]]] ["doseq-n__0" [18 :if [19 :op "<" ["raw" "raw"] [20 :var "doseq-i__0"] [21 :const 0]] [22 :const 0] [23 :any "count-receiver"]]]] [24 :if [25 :var "doseq__0"] [26 :let "a" [27 :if [28 :op "<" ["raw" "raw"] [29 :var "doseq-i__0"] [30 :const 0]] [31 :any "no-axiom clojure.core/first"] [32 :any "dom nth"]] [33 :let "_'1" [34 :any "no-axiom vs.core/rt-drop-own"] [35 :recur [36 :if [37 :op "<" ["raw" "raw"] [38 :var "doseq-i__0"] [39 :const 0]] [40 :any "no-axiom clojure.core/next"] [41 :if [42 :op "<" ["raw" "raw"] [43 :op "+" ["raw" "raw"] [44 :var "doseq-i__0"] [45 :const 1]] [46 :var "doseq-n__0"]] [47 :var "doseq__0"] [48 :const nil]]] [49 :if [50 :op "<" ["raw" "raw"] [51 :var "doseq-i__0"] [52 :const 0]] [53 :const -1] [54 :op "+" ["raw" "raw"] [55 :var "doseq-i__0"] [56 :const 1]]] [57 :var "doseq-n__0"]]]] [58 :const nil]]] [59 :const nil]]]
 cost none :any 4
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

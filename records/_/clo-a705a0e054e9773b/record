@@ -1,0 +1,13 @@
+vs-record 1
+name clo-a705a0e054e9773b
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
+module clo-a705a0e054e9773b clo-a705a0e054e9773b.wasm sha256:db6072f3139b2fdbbe546d1730131119885070b62d654a1bb62352206162ef75 1602 kind=1 cid=clo-a705a0e054e9773b capc=2 argc=2 arity=68
+leaf clo-a705a0e054e9773b 0 "vs.core/rt-lng-bits"
+leaf clo-a705a0e054e9773b 1 "vs.core/rt-nth-door"
+leaf clo-a705a0e054e9773b 2 "vs.core/prog--nth--2"
+leaf clo-a705a0e054e9773b 3 "vs.core/num-mul"
+leaf clo-a705a0e054e9773b 4 "vs.core/num-add"
+leaf clo-a705a0e054e9773b 5 "assoc"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,8 @@ vs-record 1
 name eve.obj.impl/obj
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:1e2d5f9b769a89b316107544741951a3dd0b63e364465baba6561b6851488259 511
-module meta meta.wasm sha256:679923756e240ea0c243cc85db32b7b1fb05d63c47bb122b92baf05718d081b8 1012 kind=0
 module fn fn.wasm sha256:7a0ccb4f9904b1f2f4dc7fdd73b4c7f42b3636a36f023a9e2bd6b12c71547040 493 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:156ae78755d9436f394fac955705269ff4c13dc9c9427a019f7e7eb63aa1e5cf 2966 kind=1 arity=66
-leaf meta 0 "eve.obj.impl/obj"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj.impl"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01obj"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A new typed object of a schema (or a field map) with initial values; fields\x0a   not given are 0. It lives in the running swap!'s domain; outside a context\x0a   (alloc/current-sio) throws."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01schema-or-field-map"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01init-values"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "eve.obj.impl/obj"
 leaf fn.1 0 "map?"
@@ -58,13 +39,11 @@ leaf fn.1 29 "eve.obj.impl/Obj--vs-shape"
 leaf fn.1 30 "\x02:vs-lay--96311099"
 leaf fn.1 31 "vs.core/rt-struct-alloc-t"
 leaf fn.1 32 "vs.core/rt-struct-set-mut"
-inline eve.deftype-proto.alloc/current-sio
-inline eve.obj.impl/->Obj
-inline eve.obj.impl/->schema
-inline eve.slab-io/read-u16
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t0 [:key :layout] t3] [:Get t1 [:key :layout] t4] [:Get t2 :nil t5] [:Join [:or :nil [:seq t10]] [:or :nil [:seq t11]] t12] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] t9] [:Join t5 :long t6] [:Seqable t0 t7] [:Seqable t1 t10] [:Seqable t10 t14] [:Seqable t11 t16] [:Seqable t12 t11] [:Seqable t7 t13] [:Seqable t8 t15] [:Seqable t9 t8]] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj.impl/obj" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,15 +2,19 @@ vs-record 1
 name java.lang.Character/in-ranges?
 source src/java/lang/Character.vs
 span sha256:1a9737981c22f20d914229693e00d8d9eeaec102fbfd94bd494d7ca4c5ba7661 234
-module fn fn.wasm sha256:a420e835358b61589dd56956eb46da94f4e837df96e6b738c99d4be2fd929177 913 kind=1 arity=66
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "less-or-equal"
-type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
-pipeline abi modules 84 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/in-ranges?" ["p" "rs"] [1 :loop [["k" [2 :const 0]]] [3 :if [4 :any "no-axiom >="] [5 :const :false] [6 :if [7 :let "and__0" [8 :any "no-axiom >="] [9 :if [10 :var "and__0"] [11 :any "no-axiom <="] [12 :var "and__0"]]] [13 :const :true] [14 :recur [15 :any "no-axiom +"]]]]]]
+module fn fn.wasm sha256:0e2204b24a0db676f688ef5e0e6fb2de4c94a5bd523e70fa4b08925143541509 1192 kind=1 arity=66
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] :boolean]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/in-ranges?" ["p" "rs"] [1 :loop [["k" [2 :const 0]]] [3 :if [4 :any "no-axiom vs.core/num-ge"] [5 :const :false] [6 :if [7 :let "and__0" [8 :any "no-axiom vs.core/num-ge"] [9 :if [10 :var "and__0"] [11 :any "no-axiom vs.core/num-le"] [12 :var "and__0"]]] [13 :const :true] [14 :recur [15 :op "+" ["raw" "raw"] [16 :var "k"] [17 :const 2]]]]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-ed870f00a7775c43
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-ed870f00a7775c43 clo-ed870f00a7775c43.wasm sha256:0ff4dd0b0712e3c122b39e6d0a8bae62c770b04476322e606a8173993a92ab2a 3662 kind=1 cid=clo-ed870f00a7775c43 capc=2 argc=0 arity=66
+leaf clo-ed870f00a7775c43 0 "clo-de9fc9472268eb05"
+leaf clo-ed870f00a7775c43 1 "vs.core/rt-indexed?"
+leaf clo-ed870f00a7775c43 2 "vs.core/rt-count-raw"
+leaf clo-ed870f00a7775c43 3 "vs.core/char-count"
+leaf clo-ed870f00a7775c43 4 "vs.core/rt-lng-bits"
+leaf clo-ed870f00a7775c43 5 "vs.core/rt-nth-door"
+leaf clo-ed870f00a7775c43 6 "vs.core/prog--nth--2"
+leaf clo-ed870f00a7775c43 7 "vs.core/rt-conj-door"
+leaf clo-ed870f00a7775c43 8 "vs.core/prog--conj!--2"
+leaf clo-ed870f00a7775c43 9 "reduced?"
+leaf clo-ed870f00a7775c43 10 "unreduced"
+leaf clo-ed870f00a7775c43 11 "vs.core/rt-range-parts"
+leaf clo-ed870f00a7775c43 12 "vs.core/num-long"
+leaf clo-ed870f00a7775c43 13 "vs.core/rt-same?"
+leaf clo-ed870f00a7775c43 14 "seq"
+leaf clo-ed870f00a7775c43 15 "first"
+leaf clo-ed870f00a7775c43 16 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

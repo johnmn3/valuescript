@@ -3,8 +3,8 @@ vs-pos 1 relative
 b0+116 2 1 69 1 77 vs.analyzer-scope/-nx
 b0+491 2 1 50 1 80
 b0+561 2 1 36 1 87 vs.analyzer-scope/-map-get-str
-b0+1963 0 0 0 0 0
-b0+1964 2 1 69 1 77 vs.analyzer-scope/-nx
-b0+2339 2 1 50 1 80
-b0+2409 2 1 36 1 87 vs.analyzer-scope/-map-get-str
-b0+3553 0 0 0 0 0
+b0+2119 0 0 0 0 0
+b0+2120 2 1 69 1 77 vs.analyzer-scope/-nx
+b0+2495 2 1 50 1 80
+b0+2565 2 1 36 1 87 vs.analyzer-scope/-map-get-str
+b0+3865 0 0 0 0 0

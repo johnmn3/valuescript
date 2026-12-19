@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
 span sha256:06e99e0c09b9758335a87daa6e407b21014c847d891acaf9c78c12a6a6eb795f 1791
-module fn fn.wasm sha256:c0d0cdc14cae0419ef76cd1e3f0122bc1b6373cc714f4be9fc5208b3f3b17419 3804 kind=1
-module meta meta.wasm sha256:215850360af367657890074c1c6fbf0cb9940c80d550c2d965bfe7bb75813263 700 kind=0
+module fn fn.wasm sha256:1018e649a02fa68e88595a330403f666fb6c6fec1f39768eaa178ec191308d4e 3960 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"
 leaf fn 2 "vs.analyzer/cvw-loop-form"
@@ -33,25 +32,11 @@ leaf fn 25 "vs.analyzer/loop-budget"
 leaf fn 26 "vs.core/num-bnot"
 leaf fn 27 "vs.analyzer/sbv-loop-form"
 leaf fn 28 "vs.analyzer/loop-destructure-form"
-leaf meta 0 "vs.analyzer/vs-loop"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-loop"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nsc"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-loop-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-loop-node"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/vs-loop vs.analyzer/sbv-loop-form vs.analyzer/sbv-loop-plan vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

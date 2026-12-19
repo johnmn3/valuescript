@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/line-view-past?
 source src/vs/core.vs
 span sha256:4c46e47b7f91a73e53091b0d4de8113dcea2b45a82d6c22ca9350ff632743bc4 181
-module fn fn.wasm sha256:c515f6c5f8ae33b297cf1736c7155218cae9776d9c940637a30a577e9b753e2c 1465 kind=1
-module meta meta.wasm sha256:6d17dee15c1a02db5e5a7e8337e4b5b6779acc628e15bf4a226f88856a97dbe7 705 kind=0
+module fn fn.wasm sha256:58bde5bd9dddb885b1a1b5f23444feeb189143cba178336267ae708de7525e7c 1777 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/num-lt"
@@ -11,25 +10,9 @@ leaf fn 3 "vs.core/rt-seqat"
 leaf fn 4 "vs.core/num-le"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.core/num-equals"
-leaf meta 0 "vs.core/line-view-past?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-view-past?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01offs"
-leaf meta 10 "\x01g"
-leaf meta 11 "\x01vlim"
-leaf meta 12 "\x01rlim"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-offs-count
 inline vs.core/line-view-offs-done?
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0]] [:fn [[t0 t1 t2 t3] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

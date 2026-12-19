@@ -3,7 +3,6 @@ name vs.core/prog-h-vfuture-read
 source src/vs/core.vs
 span sha256:6e683e7ed1e8b5eb06d5e8810fae94be43b6c860ccd607f0c37bda6c8c79ef81 529
 module fn fn.wasm sha256:350fbfc3bea3710700899c7a82c1b389d9dcd5d393c3f72148cf821553e184c1 2232 kind=1
-module meta meta.wasm sha256:73ec258a8af15e46beef29e81d7d938414d097364f70228fc188c9b12f22093b 669 kind=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -24,23 +23,11 @@ leaf fn 16 "java.util.concurrent.CancellationException"
 leaf fn 17 "future was cancelled"
 leaf fn 18 "java.lang.IllegalStateException"
 leaf fn 19 "deref: the future is still pending"
-leaf meta 0 "vs.core/prog-h-vfuture-read"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vfuture-read"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01vf"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-vfuture-cell
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-seqat"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

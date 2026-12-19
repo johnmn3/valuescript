@@ -3,7 +3,6 @@ name vs.analyzer/pl-laws
 source src/vs/analyzer.vs
 span sha256:4be2362c49d275ff041d92a620540c030b8259ebc46cb19c58af711d010356a8 4533
 module fn fn.wasm sha256:7431355dc1a3199b4107b6f4f5a7c4c9a0478c326da6313f10b756da8d367779 18392 kind=1
-module meta meta.wasm sha256:d2a1065bc812cd609f2c6cf8ac46d2f2d113dc7f49adce6cb0a5aea1617e15dd 787 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -80,32 +79,14 @@ leaf fn 72 "entry-elide"
 leaf fn 73 "identity"
 leaf fn 74 "kind"
 leaf fn 75 "cursor"
-leaf meta 0 "vs.analyzer/pl-laws"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-laws"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01cur"
-leaf meta 13 "\x01threaded"
-leaf meta 14 "\x01locals"
-leaf meta 15 "\x01ns"
-leaf meta 16 "\x01ss"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-first-mark?
 inline vs.analyzer/pl-exit
 inline vs.analyzer/pl-k
 inline vs.analyzer/pl-law0
 inline vs.analyzer/pl-law1
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join :string t3 t8]] [:fn [[t0 t1 t2 t3 [:or :nil t4] t5 [:or :nil t6] t7] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-laws vs.analyzer/pl-sink-kind vs.analyzer/pl-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/par-light!
 source src/vs/analyzer.vs
 span sha256:aac80b43321925e3fe7afa801b8cc357368479a92c4479702950065edc1fe294 490
-module fn fn.wasm sha256:a3ca3329c74f56aad3cf80734a0a1bc2e12eb0e3c4d666da5a119d0f3ece72ea 2639 kind=1
-module meta meta.wasm sha256:240c78b30a0023f0b1efd8a18f2f01e30319900bf72ff171d93324b7cfdbd49e 684 kind=0
+module fn fn.wasm sha256:8753676a4c4019410c6ff34a963076671746b1dc43d2c7a4fa52c41ab8e74576 2795 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -24,24 +23,10 @@ leaf fn 16 "vs.analyzer/accumulator-2"
 leaf fn 17 "vs.analyzer/make-vector"
 leaf fn 18 "vs.analyzer/make-list"
 leaf fn 19 "reset!"
-leaf meta 0 "vs.analyzer/par-light!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-light!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/par-light-find
 type 1 [:all [t0 t1 t2] [[:Join t1 :string t2]] [:fn [[t0 :string t1] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

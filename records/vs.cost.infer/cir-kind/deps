@@ -1,17 +1,11 @@
-clojure.core/merge
 get
-list
 nth
 second
 string?
 vs.core/char-count
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs2
-vs.core/rt-var-of-fn
 vs.cost.infer/in?
 vs.cost.infer/s-starts?
 vs.macros/and-core

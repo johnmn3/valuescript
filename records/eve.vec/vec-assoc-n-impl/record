@@ -2,7 +2,6 @@ vs-record 1
 name eve.vec/vec-assoc-n-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
-order 1
 module fn fn.wasm sha256:56f6c9385bdcc0a6d47b70f787ad756c6393f2b39d6851f6fe04e36aa633fb64 18042 kind=1 arity=72
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"
@@ -42,8 +41,10 @@ leaf fn 34 "vs.core/num-dec"
 leaf fn 35 "vs.core/num-ge"
 leaf fn 36 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:or :nil t0] :long t2] [:Arith :add t2 :long t3]] [:fn [[[:or :nil t0] :long :long :long :long t1 :long [:or :nil :ratio]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/vec-assoc-n-impl" ["sio" "cnt" "shift" "root" "tail" "tail-len" "n" "v"] [1 :let "val-bytes" [2 :call "eve.vec/serialize-element-bytes" [3 :var "sio"] [4 :var "v"]] [5 :let "val-off" [6 :call "eve.vec/make-value-block!" [7 :var "sio"] [8 :var "val-bytes"]] [9 :let "toff" [10 :call "eve.vec/tail-offset-calc" [11 :var "cnt"]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :let "new-tail" [15 :call "eve.vec/clone-node!" [16 :var "sio"] [17 :var "tail"]] [18 :let "_" [19 :call "eve.vec/node-set!" [20 :var "sio"] [21 :var "new-tail"] [22 :op "-" ["box" "box"] [23 :var "n"] [24 :var "toff"]] [25 :var "val-off"]] [26 :call "eve.vec/make-vec-impl" [27 :var "sio"] [28 :var "cnt"] [29 :var "shift"] [30 :var "root"] [31 :var "new-tail"] [32 :var "tail-len"]]]] [33 :let "new-root" [34 :call "eve.vec/do-assoc" [35 :var "sio"] [36 :var "shift"] [37 :var "root"] [38 :var "n"] [39 :var "val-off"]] [40 :call "eve.vec/make-vec-impl" [41 :var "sio"] [42 :var "cnt"] [43 :var "shift"] [44 :var "new-root"] [45 :var "tail"] [46 :var "tail-len"]]]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

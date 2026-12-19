@@ -3,7 +3,6 @@ name vs.macros/-explain-step?
 source src/vs/macros.vs
 span sha256:b17d9946ffdba2c7e4cb13ab33a3be4de7897751664249d31f4015c251327e70 238
 module fn fn.wasm sha256:ae2fb5ad374c30983cc052b19362ffc60adb566acb50b256e0235f19bc0509b5 2919 kind=1
-module meta meta.wasm sha256:bdc509e3221ed74e85a56853eeba98874130f3e1a64c35f690b7e9b16d2c7e94 721 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-last-segment"
@@ -15,24 +14,10 @@ leaf fn 7 "vs.macros/-strict-eq"
 leaf fn 8 "filter"
 leaf fn 9 "remove"
 leaf fn 10 "keep"
-leaf meta 0 "vs.macros/-explain-step?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-explain-step?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-form-head-name
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

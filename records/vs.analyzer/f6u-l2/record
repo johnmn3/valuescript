@@ -3,24 +3,10 @@ name vs.analyzer/f6u-l2
 source src/vs/analyzer.vs
 span sha256:b39e689a55d9debc3549898214897758a70ff5ecb90378e603c98f974bf8e24b 63
 module fn fn.wasm sha256:ce1fe0e4f4440665c9fe50b254eb098b301310b2f2e42ee9f3b1314742fe4a09 389 kind=1
-module meta meta.wasm sha256:3f42ba669dfff0ce71b6449e383150486ff35cc02abb5a561c6f5fdb94ec8a7c 662 kind=0
 leaf fn 0 "vs.analyzer/accumulator-2"
 leaf fn 1 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/f6u-l2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6u-l2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-f03058d5c1ea3eaa
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
+module clo-f03058d5c1ea3eaa clo-f03058d5c1ea3eaa.wasm sha256:c5cf27b4f64766672507edbf484f9af60294dbe097feaff61e5b38429ed71c2d 928 kind=1 cid=clo-f03058d5c1ea3eaa capc=1 argc=3 arity=68
+leaf clo-f03058d5c1ea3eaa 0 "vs.core/num-add"
+leaf clo-f03058d5c1ea3eaa 1 "eve.flat-io/buf-u16"
+leaf clo-f03058d5c1ea3eaa 2 "vs.core/num-bnot"
+leaf clo-f03058d5c1ea3eaa 3 "vs.core/rt-lng-bits"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

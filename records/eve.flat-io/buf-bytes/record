@@ -2,28 +2,7 @@ vs-record 1
 name eve.flat-io/buf-bytes
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:06c2dbb1135f438c66280e6a261bc1bc4adc14c5c710c1c73a5a7fd548fddbf9 273
-module meta meta.wasm sha256:323d48252996ab4c8af1d0ae0d6ad030b073fdb55f1666f5d03fd05ebc88231a 894 kind=0
 module fn fn.wasm sha256:5ea968725427e738f2c87cbd2116a46c05f4f59e19637f5c66645e7752a65ac0 7134 kind=1 arity=68
-leaf meta 0 "eve.flat-io/buf-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01buf-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Append n bytes of host bytes src (a binary or a byte-array) from off."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01w"
-leaf meta 12 "\x01src"
-leaf meta 13 "\x01off"
-leaf meta 14 "\x01n"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:p"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -49,11 +28,10 @@ leaf fn 21 "binary-ubyte"
 leaf fn 22 "vs.core/rt-long-of"
 leaf fn 23 "vs.core/num-ubyte"
 leaf fn 24 "vs.core/num-bnot"
-inline eve.flat-io/grow!
-inline eve.flat-io/hb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t2 :long :long] [:Arith :add t4 :long :long] [:Arith :add t4 t3 t5] [:Arith :max t5 :long t6] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :p] [:atom t4]]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/buf-bytes" ["w" "src" "off" "n"] [1 :let "p" [2 :any "dom deref"] [3 :let "_" [4 :call "eve.flat-io/grow!" [5 :var "w"] [6 :op "+" ["box" "box"] [7 :var "p"] [8 :var "n"]]] [9 :let "_'1" [10 :let "b" [11 :any "dom deref"] [12 :let "n__0" [13 :var "n"] [14 :loop [["i" [15 :const 0]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "n__0"]] [20 :let "_'2" [21 :any "dom aset"] [22 :recur [23 :op "inc" ["raw"] [24 :var "i"]]]] [25 :const nil]]]]] [26 :any "dom reset!"]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

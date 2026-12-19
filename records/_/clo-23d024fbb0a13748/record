@@ -1,0 +1,21 @@
+vs-record 1
+name clo-23d024fbb0a13748
+source src/vs/base/region.vs
+span sha256:e6cf59041980464d3d681caa2e9a3823579815cfe4f96f1ff917a330a21c650b 750
+module clo-23d024fbb0a13748 clo-23d024fbb0a13748.wasm sha256:0245aa48feadf5f534d7d1160f0d97360a882b0ad9d5e14f89b621ec8dabe5fb 2705 kind=1 cid=clo-23d024fbb0a13748 capc=1 argc=1 arity=66
+leaf clo-23d024fbb0a13748 0 "vs.core/rt-lng-bits"
+leaf clo-23d024fbb0a13748 1 "mmap/i64"
+leaf clo-23d024fbb0a13748 2 "identity"
+leaf clo-23d024fbb0a13748 3 "vs.core/num-add"
+leaf clo-23d024fbb0a13748 4 "vs.core/num-quot"
+leaf clo-23d024fbb0a13748 5 "transient"
+leaf clo-23d024fbb0a13748 6 "mmap/u8"
+leaf clo-23d024fbb0a13748 7 "conj!"
+leaf clo-23d024fbb0a13748 8 "persistent!"
+leaf clo-23d024fbb0a13748 9 "vs.core/num-lt"
+leaf clo-23d024fbb0a13748 10 "\x02:count"
+leaf clo-23d024fbb0a13748 11 "\x02:bits"
+leaf clo-23d024fbb0a13748 12 "vs.core/rt-vec-lit"
+leaf clo-23d024fbb0a13748 13 "vs.core/rt-kvmap-own"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

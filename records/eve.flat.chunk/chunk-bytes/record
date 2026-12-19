@@ -2,28 +2,7 @@ vs-record 1
 name eve.flat.chunk/chunk-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b6dbb3daf99c22151d3e0e7d1dab56331c91c5389eb6b176ac81a3ac34cdbf3e 240
-module meta meta.wasm sha256:9115530741bae2a9bd5ca82676e3af325092e02243812f2493928b1fa7684865 916 kind=0
-module fn fn.wasm sha256:fa5383ba3758f1f22f740e1aa742123db7500ff8b202a53b839beeef92aa859d 1860 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/chunk-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01chunk-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The bytes of the chunk a flat handle reads."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01h"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01bytes"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:75aa7980b7ad3b9a75274d76be7fcda409f1c6db4beb31fd86c4a7aa3dd651ac 1882 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/flat-handle?"
 leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -33,7 +12,7 @@ leaf fn 5 "map?"
 leaf fn 6 "\x02:vs-type"
 leaf fn 7 "get"
 leaf fn 8 "java.lang.Class"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "\x02:name"
 leaf fn 11 "vs.interop/class-name-of"
 leaf fn 12 "vs.interop/linearize"
@@ -47,11 +26,11 @@ leaf fn 19 "\x02:value"
 leaf fn 20 "vs.core/rt-kvmap-own"
 leaf fn 21 "ex-info"
 leaf fn 22 "throw-error"
-inline eve.flat.chunk/-chunk-bytes
-inline eve.flat.chunk/host-bytes?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:open-protocol "eve.flat.chunk/IFlatHandle"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/chunk-bytes" ["h"] [1 :if [2 :call "eve.flat.chunk/flat-handle?" [3 :var "h"]] [4 :call "eve.flat.chunk/-chunk-bytes" [5 :var "h"]] [6 :if [7 :call "eve.flat.chunk/host-bytes?" [8 :var "h"]] [9 :var "h"] [10 :any "op throw"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

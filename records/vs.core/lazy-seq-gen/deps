@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 vs.core/frame-create
 vs.core/frame-set-slot-int
 vs.core/frame-set-slot-offset
 vs.core/lazy-force
 vs.core/num-equals
 vs.core/num-int
-vs.core/prog-h-def-meta!
 vs.core/rt-atom-new
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-u1-lazy-off
-vs.core/rt-var-of-fn
 vs.macros/defn-core

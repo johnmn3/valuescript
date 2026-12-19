@@ -1,0 +1,13 @@
+vs-record 1
+name clo-fb300a03e2454d11
+source src/java/lang/String.vs
+span sha256:27d5d66440b2ef687b01a4031b3ef15f7b0c24182c21090eb7e2b2c0e8ed7432 278
+module clo-fb300a03e2454d11 clo-fb300a03e2454d11.wasm sha256:44f1194d28fe488d1ed4b0ddc2f9a70149b8abd8fb9963a5697887f5da61e297 1039 kind=1 cid=clo-fb300a03e2454d11 capc=0 argc=1 arity=65
+leaf clo-fb300a03e2454d11 0 "SS"
+leaf clo-fb300a03e2454d11 1 "java.lang.Character/upper-cp"
+leaf clo-fb300a03e2454d11 2 "char"
+leaf clo-fb300a03e2454d11 3 "str"
+leaf clo-fb300a03e2454d11 4 "vs.core/rt-lng-bits"
+leaf clo-fb300a03e2454d11 5 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

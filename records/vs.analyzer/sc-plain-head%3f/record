@@ -3,7 +3,6 @@ name vs.analyzer/sc-plain-head?
 source src/vs/analyzer.vs
 span sha256:7837e1be89096c63ea1a20b8f0a68857da995bb98a31fff2644472568c88e7d5 263
 module fn fn.wasm sha256:664678b9838b2bcb0060671e1ee1e8cf61d315b2c7bed3a30ec494594b96dec7 3456 kind=1
-module meta meta.wasm sha256:1bf17c259e228ca21d5575dabd7cc958c84e24d44e371fd8596d3945bc205bd8 696 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -15,23 +14,9 @@ leaf fn 7 "when-not"
 leaf fn 8 "cond"
 leaf fn 9 "let"
 leaf fn 10 "let*"
-leaf meta 0 "vs.analyzer/sc-plain-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sc-plain-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

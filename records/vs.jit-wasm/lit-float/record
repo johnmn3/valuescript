@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/lit-float
 source src/vs/jit_wasm.vs
 span sha256:5321e698a09dc761dfbfd6e798802074688719d59a614ccc34f11bd7b0d784ec 761
-module fn fn.wasm sha256:379950e88c6d758d1812fcd8f36d9574976c36358131129b39cbc638b30e44c3 3329 kind=1
+module fn fn.wasm sha256:66efbeca417a857b257ddb14111a273d3afb580d75281e88194295eba5f65c40 3641 kind=1
 module meta meta.wasm sha256:06d6c6784b5813e7315d3007155cd6fea6bc210bff6b54946d1627ce7d942d7c 659 kind=0
 leaf fn 0 "value"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -27,5 +27,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w9e-pow2
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/zh-walk-top
 source src/vs/analyzer.vs
 span sha256:df8a4c34b3f3ba8da3e02f11e9fba50bbf14facbcbab0ba6d4cc5e12603412cb 175
 module fn fn.wasm sha256:76f960e7686d5d892f3bde4fb2e785d391830a0e9d934d8b1c8582c98944be43 770 kind=1
-module meta meta.wasm sha256:78e5aaae86e3150f1bedc8e8a284cd02fa095201d522728393987edefe886706 676 kind=0
 leaf fn 0 "vs.analyzer/zh-site-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -13,22 +12,10 @@ leaf fn 5 "vs.analyzer/f1-top-name"
 leaf fn 6 "vs.analyzer/reader-accum-new"
 leaf fn 7 "vs.analyzer/make-vector"
 leaf fn 8 "vs.analyzer/zh-walk"
-leaf meta 0 "vs.analyzer/zh-walk-top"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-walk-top"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-locals0
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/zh-walk-top vs.analyzer/zh-walk vs.analyzer/zh-loop-site vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

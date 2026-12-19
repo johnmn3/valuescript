@@ -3,7 +3,6 @@ name vs.core/set-disj-deep-one
 source src/vs/core.vs
 span sha256:72c89e8e7b020aa6350e90ed5fbe9e9c8e35e393bd8f59a46f4e2dd4cc0ba34f 337
 module fn fn.wasm sha256:7525f8840dcad31a8e9c1d0b60b3d459e8691c01c1a349a27b33de680fb66337 2511 kind=1
-module meta meta.wasm sha256:998f686078cf51dcfe15c430c2315a8dcb77eae8843beb186bb9e91d7920bbb8 677 kind=0
 leaf fn 0 "vs.core/__vs-setSeqArm"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/rt-acc-sized"
@@ -16,21 +15,8 @@ leaf fn 8 "vs.core/rt-accpush"
 leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/rt-setof-own"
 leaf fn 11 "vs.core/conj-slab-arm"
-leaf meta 0 "vs.core/set-disj-deep-one"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01set-disj-deep-one"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/vector-nth-arm"]]] [:any [:no-summary "vs.core/conj-slab-arm"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

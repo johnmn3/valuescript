@@ -6,6 +6,6 @@ module meta meta.wasm sha256:c04205683606b20b3d69a7f639c15a146020311da4a87f2b9a6
 leaf meta 0 "vs.interop/linearize"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 2 stream
+pipeline abi modules 8 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

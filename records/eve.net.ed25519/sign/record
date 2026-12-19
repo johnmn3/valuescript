@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.ed25519/sign
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
-module meta meta.wasm sha256:162ad385537fb1e0355159958e1d5e6be8bac30d69cf4df8986ca351d8245ff0 890 kind=0
-module fn fn.wasm sha256:868b89104dc56cf4ed8c84194b9a8687ad18e682d6961fa49128e7931c4b7ce7 3031 kind=1 arity=66
-leaf meta 0 "eve.net.ed25519/sign"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sign"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the 64-byte signature R \xe2\x80\x96 S of the message under a 32-byte secret seed (RFC 8032 \xc2\xa75.1.6)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01seed"
-leaf meta 12 "\x01msg"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:262f62ae6649112a19466e5dbcf155750b7204b3667304ca97da504c9bc05716 3308 kind=1 arity=66
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -55,17 +36,15 @@ leaf fn 29 "eve.net.ed25519/pack25519"
 leaf fn 30 "vs.core/num-mul"
 leaf fn 31 "into"
 leaf fn 32 "eve.net.ed25519/mod-l"
-leaf fn 33 "clo-794c4d8e51647a3c"
+leaf fn 33 "clo-a705a0e054e9773b"
 leaf fn 34 "repeat"
-leaf fn 35 "range"
-leaf fn 36 "reduce"
-inline eve.net.ed25519/pack
-inline eve.net.ed25519/scalarbase
-inline eve.net.ed25519/seed-hash
-inline eve.net.sha512/sha512
+leaf fn 35 "reduced?"
+leaf fn 36 "unreduced"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.ed25519/sign" ["seed" "msg"] [1 :let "vec__0" [2 :call "eve.net.ed25519/seed-hash" [3 :var "seed"]] [4 :let "s" [5 :any "no-axiom clojure.core/nth"] [6 :let "prefix" [7 :any "no-axiom clojure.core/nth"] [8 :let "msg'1" [9 :any "no-axiom vec"] [10 :let "a" [11 :call "eve.net.ed25519/pack" [12 :call "eve.net.ed25519/scalarbase" [13 :var "s"]]] [14 :let "r" [15 :call "eve.net.ed25519/mod-l" [16 :call "eve.net.sha512/sha512" [17 :any "no-axiom into"]]] [18 :let "rr" [19 :call "eve.net.ed25519/pack" [20 :call "eve.net.ed25519/scalarbase" [21 :var "r"]]] [22 :let "k" [23 :call "eve.net.ed25519/mod-l" [24 :call "eve.net.sha512/sha512" [25 :any "no-axiom into"]]] [26 :let "x" [27 :any "no-axiom reduce"] [28 :any "no-axiom into"]]]]]]]]]]]
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.ed25519/sign" ["seed" "msg"] [1 :let "vec__0" [2 :call "eve.net.ed25519/seed-hash" [3 :var "seed"]] [4 :let "s" [5 :any "no-axiom clojure.core/nth"] [6 :let "prefix" [7 :any "no-axiom clojure.core/nth"] [8 :let "msg'1" [9 :any "no-axiom vec"] [10 :let "a" [11 :call "eve.net.ed25519/pack" [12 :call "eve.net.ed25519/scalarbase" [13 :var "s"]]] [14 :let "r" [15 :call "eve.net.ed25519/mod-l" [16 :call "eve.net.sha512/sha512" [17 :any "no-axiom into"]]] [18 :let "rr" [19 :call "eve.net.ed25519/pack" [20 :call "eve.net.ed25519/scalarbase" [21 :var "r"]]] [22 :let "k" [23 :call "eve.net.ed25519/mod-l" [24 :call "eve.net.sha512/sha512" [25 :any "no-axiom into"]]] [26 :let "x" [27 :let "g__f2_0" [28 :fn []] [29 :let "init__f2" [30 :any "no-axiom into"] [31 :loop [["i__f2" [32 :const 0]] ["acc__f2" [33 :var "init__f2"]]] [34 :if [35 :op "<" ["raw" "raw"] [36 :var "i__f2"] [37 :const 32]] [38 :let "a__f2" [39 :any "lcall"] [40 :if [41 :any "no-axiom clojure.core/reduced?"] [42 :any "no-axiom clojure.core/unreduced"] [43 :recur [44 :op "inc" ["raw"] [45 :var "i__f2"]] [46 :var "a__f2"]]]] [47 :var "acc__f2"]]]]] [48 :any "no-axiom into"]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

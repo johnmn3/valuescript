@@ -3,7 +3,6 @@ name vs.analyzer/vs-classify-result-param
 source src/vs/analyzer.vs
 span sha256:b814fed5b9d4a3edc337a979b53730fdf5343a452319fe0f65b90eb2c671998c 494
 module fn fn.wasm sha256:dc4e069ad95cfe2136f4c1b7eee50cbedcaaa39dd13243a11f9689df30f6574d 3355 kind=1
-module meta meta.wasm sha256:01750cbe86cc2d59ef0f0dc255b49735e123f372b480e1ec91056a2449995d24 697 kind=0
 leaf fn 0 "vs.analyzer/wit-type-or-bare"
 leaf fn 1 "void"
 leaf fn 2 "vs.analyzer/accumulator-1"
@@ -18,21 +17,8 @@ leaf fn 10 "vs.analyzer/wit-error-node"
 leaf fn 11 "result-prim"
 leaf fn 12 "vs.analyzer/accumulator-3"
 leaf fn 13 "other"
-leaf meta 0 "vs.analyzer/vs-classify-result-param"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-classify-result-param"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01type-or-pair"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-is-wit-primitive
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

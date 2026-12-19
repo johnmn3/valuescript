@@ -3,28 +3,14 @@ name vs.macros/fused-thread-first
 source src/vs/macros.vs
 span sha256:023f0fc1797bced1d4c0b19489b2d8db71d1329bd5c93b57a7b05e891718e74b 253
 module fn fn.wasm sha256:2c8f20b533d8088e83f65643ab4e8516d2a23f504b791bcb29a1826a163c05e4 1987 kind=1
-module meta meta.wasm sha256:2b8b7b708433bfea9faca42a57f0a056a510f9cf7191da31ba6a33eb4f7ef902 686 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "vs.macros/thread-last-head?"
 leaf fn 4 "vs.macros/path-step"
 leaf fn 5 "vs.core/num-lt"
-leaf meta 0 "vs.macros/fused-thread-first"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fused-thread-first"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01steps"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

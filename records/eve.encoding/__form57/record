@@ -6,6 +6,6 @@ module meta meta.wasm sha256:9b5ae7db3e8a0698e74c3ef1ebb68eaa52b52d4c6520272ca8a
 leaf meta 0 "eve.encoding/typed-array"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 452 stream
+pipeline abi modules 393 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

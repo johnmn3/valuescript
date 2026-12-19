@@ -1,5 +1,4 @@
 aset
-clojure.core/merge
 make-array
 str
 vs.core/num-add
@@ -7,11 +6,7 @@ vs.core/num-band
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-ushr
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs3
-vs.core/rt-var-of-fn
 vs.macros/dotimes-core
 vs.macros/when-core
 vs.toolchain.sha256/hex-digits

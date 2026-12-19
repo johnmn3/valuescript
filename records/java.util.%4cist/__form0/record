@@ -1,13 +1,13 @@
 vs-record 1
 name java.util.List/__form0
 source src/java/util/List.vs
-span sha256:dd16ef1ae22b90b217e6770546fc1d5025e15e26e50c781a0ee91df47bc342e3 451
+span sha256:7db5aa096a5ce7a6736e201bab5bf03872c03613e77e87ad92ea80a35bd140b3 435
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:e53400025fc3f87b9d02a7db290c0fae0369953a748370dc6b9f2933d37eea69 516 kind=0
 leaf meta.1 0 "java.util.List"
 leaf meta.1 1 "i vs.interop ac java.util.AbstractCollection"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
-pipeline abi modules 107 stream
+pipeline abi modules 102 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

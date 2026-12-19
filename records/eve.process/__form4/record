@@ -6,9 +6,6 @@ module meta meta.wasm sha256:7f7940d97c53ffeb43cf4e9653606575bbfdac53e7d520071f2
 leaf meta 0 "eve.process/start-timer!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 283 stream
-pipeline abi modules 283 stream
-pipeline abi modules 284 stream
-pipeline abi modules 283 stream
+pipeline abi modules 228 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

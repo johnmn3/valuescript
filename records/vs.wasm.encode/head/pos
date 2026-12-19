@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+25 2 1 21 1 37 vs.compiler-utils/dsl-form?
+b0+25 2 1 21 1 37
 b0+111 2 1 17 1 60
 b0+113 2 1 38 1 55 vs.wasm.encode/fnth-or
 b0+225 2 1 17 1 60

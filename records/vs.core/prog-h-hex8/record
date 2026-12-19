@@ -2,29 +2,15 @@ vs-record 1
 name vs.core/prog-h-hex8
 source src/vs/core.vs
 span sha256:e4812d31a53278a72e5187ea9574eca9971b7de1f51896b9e9461b58198e391f 74
-module fn fn.wasm sha256:234a889500f0d2138d19a43b43cbccc6ac0e82ae69257d6573b88d4fbcfd8eb2 830 kind=1
-module meta meta.wasm sha256:13fb5034f162841dc78bae51ab5c7695421a19802963368bb13559a09dc6f838 652 kind=0
+module fn fn.wasm sha256:bce9343def7eb54942c7fada2f69f66c1b76863496c2d68e90f2b98e222de05d 986 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/prog-h-fmt-hexw"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-hex8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hex8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01w"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Join t1 t0 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

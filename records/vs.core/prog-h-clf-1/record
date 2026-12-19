@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-1
 source src/vs/core.vs
 span sha256:87f38d6e48b065b1c1716330252bcc76d0c20689d92d91e179c80553dbe743cc 4365
-module fn fn.wasm sha256:d0e2a0f1cfb4ca0ff08473302767a19488684c63f3eb96f2e297fbf7b1b166cf 20476 kind=1
-module meta meta.wasm sha256:06d2a3d17ef805898ae87675b82a367ab5af5c6d30d9ce0d548f4fbb7213f675 706 kind=0
+module fn fn.wasm sha256:e03b09f1b6ebafc800ce44595f78c626543c27310cb74fa4cc6138896c26b4e5 21154 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-clf-params"
 leaf fn 2 "vs.core/rt-vcount"
@@ -110,24 +109,6 @@ leaf fn 102 "vs.core/prog-h-quot-finite"
 leaf fn 103 "vs.core/num-mul"
 leaf fn 104 "^"
 leaf fn 105 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.core/prog-h-clf-1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-clf-1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01d"
-leaf meta 11 "\x01out"
-leaf meta 12 "\x01av"
-leaf meta 13 "\x01ai"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--double--1
 inline vs.core/prog--format--&
 inline vs.core/prog--integer?--1
@@ -138,5 +119,7 @@ inline vs.core/prog-h-clf-unsupported
 inline vs.core/prog-h-pp-w
 inline vs.core/prog-h-pr1
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:tuple [:any [:no-summary "vs.core/rt-vec0"]] :boolean :boolean [:any [:no-summary "vs.core/rt-str-all"]] [:any [:no-summary "vs.core/rt-seqat"]]] :string [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:tuple [:any [:no-summary "vs.core/rt-scat"]] [:any [:no-summary "vs.core/rt-seqat"]] :long]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

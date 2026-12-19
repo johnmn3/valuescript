@@ -1,7 +1,5 @@
-clojure.core/merge
 eve.net.portable-crypto/sha256
 into
-list
 mapv
 repeat
 vec
@@ -9,8 +7,4 @@ vs.core/char-count
 vs.core/num-bxor
 vs.core/num-gt
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

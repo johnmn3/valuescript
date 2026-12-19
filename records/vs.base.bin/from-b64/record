@@ -2,14 +2,15 @@ vs-record 1
 name vs.base.bin/from-b64
 source src/vs/base/bin.vs
 span sha256:2f084d60a5fba90d8b7cf022093aea66f514971f883fe00ad24602ccd10da88e 162
-module fn fn.wasm sha256:56344acdb7e2d640b54915c42135c6a0615676013f64b6b60e951cdab813848b 751 kind=1 arity=65
+module fn fn.wasm sha256:f60242875ad4b93ab897887ab18f6d24a15442b2d68e864eb39e162c68641f67 773 kind=1 arity=65
 leaf fn 0 ""
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "binary"
 leaf fn 3 "vs.core/rt-b64-decode-bin"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "binary"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.bin/from-b64" ["s"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :any "no-axiom binary"] [9 :any "no-axiom vs.core/rt-b64-decode-bin"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.bin/from-b64" ["s"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "= of other than numbers and chars"]]] [8 :any "no-axiom binary"] [9 :any "no-axiom vs.core/rt-b64-decode-bin"]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

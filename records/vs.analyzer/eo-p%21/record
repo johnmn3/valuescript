@@ -3,7 +3,6 @@ name vs.analyzer/eo-p!
 source src/vs/analyzer.vs
 span sha256:f91964805e18485f76fb288dedde48763fb441200ddd18c1c20c2fecbc26da60 98
 module fn fn.wasm sha256:cc2fda96c8a4e66cc09e9af0a9dcd45de118993fde093b878f8bc5e276268d34 1967 kind=1
-module meta meta.wasm sha256:b56ed144e46a14b27b430967ec945e929e83b71dd9b24a4deef4aa62eb499821 660 kind=0
 leaf fn 0 "vs.analyzer/eo-rp"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,23 +15,10 @@ leaf fn 8 "conj"
 leaf fn 9 "vs.core/rt-supersede"
 leaf fn 10 "reset!"
 leaf fn 11 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/eo-p!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-p!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-vset
 type 1 [:all [t0] [[:Join [:tuple] [:list t0] :nil]] [:fn [[:long t0] :nil]]]
 typed 0 long,any>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

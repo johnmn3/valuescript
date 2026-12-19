@@ -3,7 +3,6 @@ name vs.wasm.backend/d-eq-emit-finish
 source src/vs/wasm/backend.vs
 span sha256:ecc25c048feb0c7da3be43fae810a3fac3720f97eb982dfda56dae3386941856 253
 module fn fn.wasm sha256:3bd4b3b0892197e48ed98d2bad7dc70be2df21c522bb26caf32dc8e41bdeac4d 758 kind=1
-module meta meta.wasm sha256:f0781e069e09be2782d20c9cf8f84c0ea8e8bfbf2662d56e65484b89c996cd3e 851 kind=0
 leaf fn 0 "\x01wasm\x00zero?"
 leaf fn 1 "vs.compiler-utils/dsl-list2"
 leaf fn 2 "vs.compiler-utils/form-nth"
@@ -11,28 +10,10 @@ leaf fn 3 "vs.jit-wasm/boxbool-fi"
 leaf fn 4 "vs.compiler-utils/dsl-list1"
 leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf meta 0 "vs.wasm.backend/d-eq-emit-finish"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-eq-emit-finish"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-eq-emit-finish over the native leg's value v: negate, then box unless raw?"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01v"
-leaf meta 13 "\x01negate"
-leaf meta 14 "\x01raw?"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

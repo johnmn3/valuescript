@@ -2,24 +2,32 @@ vs-record 1
 name java.lang.String/from-units
 source src/java/lang/String.vs
 span sha256:1f123bf5eac0e5335be33e3152b79c3c15bf18a791be8933615461230b03a56d 109
-module fn fn.wasm sha256:fcc099fe4329a9040cc31e4fb1807f916d32ae77fa059d2b21a0cd2179b22bd1 1744 kind=1 arity=65
+module fn fn.wasm sha256:faa874a04b574753f8501bc030f14b5be834bbe61b3bc40ab57ae9c34e2ba8d9 2044 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "char"
-leaf fn 3 "count"
-leaf fn 4 "transient"
-leaf fn 5 "persistent!"
-leaf fn 6 "nth"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "less-or-equal"
-leaf fn 9 "less-than"
-leaf fn 10 "conj!"
-leaf fn 11 "map"
-leaf fn 12 "apply"
-type 1 [:all [t0] [[:Counted t0] [:Seqable t0 [:any [:arity "+" 3]]]] [:fn [[t0] [:any :apply-unknown]]]]
-pipeline abi modules 131 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "transient"
+leaf fn 6 "persistent!"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-le"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/rt-conj-door"
+leaf fn 16 "vs.core/prog--conj!--2"
+leaf fn 17 "map"
+leaf fn 18 "apply"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :apply-unknown]]]]
+pipeline abi modules 128 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/from-units" ["us"] [1 :any "no-axiom apply"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.StrictMath/ceilDiv
 source src/java/lang/StrictMath.vs
-span sha256:c78b20575df63c87e60106f11cbb7f69f5de99a153be86a733c973dac3dee797 294
-module fn fn.wasm sha256:1ec0c37692d10fabbd42738bd3dc2adca5de147fea6817022dce04e9bfbcbd9d 1509 kind=1 arity=66
+span sha256:264ab3c318f9473a68c39b5787cfde08337c5c1590a8305435923512e1633844 280
+module fn fn.wasm sha256:b2011152a03dc1095365d6d9634d8849bbe8f849e6c1207a4315ca04c0dbabd9 1418 kind=1 arity=66
 leaf fn 0 "ceilDiv"
 leaf fn 1 "java.lang.StrictMath/-longs!"
-leaf fn 2 "values-equal"
+leaf fn 2 "=="
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "java.lang.ArithmeticException"
 leaf fn 5 "\x02:message"
@@ -13,13 +13,19 @@ leaf fn 6 "/ by zero"
 leaf fn 7 "\x02:cause"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "throw-error"
-leaf fn 10 "less-or-equal"
-leaf fn 11 "quot"
-leaf fn 12 "less-than"
-leaf fn 13 "values-not-equal"
+leaf fn 10 "java.lang.StrictMath/-long-min"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-quot"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-not-equals"
+leaf fn 17 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t3 :long t4] [:Arith :mul t3 t1 t5] [:Arith :quot t0 t1 t3] [:Join t0 t6 t2] [:Join t4 t3 t6]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/ceilDiv" ["x" "y"] [1 :let "_" [2 :call "java.lang.StrictMath/-longs!" [3 :const :other] [4 :var "x"] [5 :var "y"]] [6 :if [7 :any "no-axiom ="] [8 :call "java.lang.StrictMath/-div0!"] [9 :if [10 :let "and__0" [11 :any "no-axiom ="] [12 :if [13 :var "and__0"] [14 :any "no-axiom <="] [15 :var "and__0"]]] [16 :var "x"] [17 :let "q" [18 :any "no-axiom quot"] [19 :if [20 :let "and__0'1" [21 :any "no-axiom ="] [22 :if [23 :var "and__0'1"] [24 :any "no-axiom not="] [25 :var "and__0'1"]]] [26 :any "no-axiom +"] [27 :var "q"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/ceilDiv" ["x" "y"] [1 :let "_" [2 :call "java.lang.StrictMath/-longs!" [3 :const :other] [4 :var "x"] [5 :var "y"]] [6 :if [7 :any "no-axiom =="] [8 :call "java.lang.StrictMath/-div0!"] [9 :if [10 :let "and__0" [11 :any "no-axiom =="] [12 :if [13 :var "and__0"] [14 :any "= of other than numbers and chars"] [15 :var "and__0"]]] [16 :var "x"] [17 :let "q" [18 :op "quot" ["raw" "raw"] [19 :var "x"] [20 :var "y"]] [21 :if [22 :let "and__0'1" [23 :op "=" ["raw" "raw"] [24 :op "<" ["raw" "raw"] [25 :var "x"] [26 :const 0]] [27 :op "<" ["raw" "raw"] [28 :var "y"] [29 :const 0]]] [30 :if [31 :var "and__0'1"] [32 :any "no-axiom vs.core/num-not-equals"] [33 :var "and__0'1"]]] [34 :op "+" ["raw" "raw"] [35 :var "q"] [36 :const 1]] [37 :var "q"]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

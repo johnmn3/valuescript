@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--shuffle--1
 source src/vs/core.vs
 span sha256:456088b8e34a02ee94742a7888b0566d2db1226e397f8cf17f09961e7ae25414 1102
-module fn fn.wasm sha256:8b6f9ef2ca478b5c405b98f6bb2b0979ec128876a0ad794a88f6d41efaef8379 3983 kind=1
+module fn fn.wasm sha256:5b53a20d0513ce1ada9be56f407943c31b671bb561b314c3cdfd0f99bb4e4988 4139 kind=1
 module meta meta.wasm sha256:e64716e6a2c9c42b20066704c863f8521ece2f2a8cb98a23c7ad264741edb561 662 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
@@ -64,5 +64,8 @@ inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-accvec"]]]]
+caps wasi:clocks/monotonic-clock
+caps-path wasi:clocks/monotonic-clock vs.core/prog--shuffle--1 vs.core/prog--rand-int--1 vs.core/num-rand
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

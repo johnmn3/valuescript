@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0b9cafc4afe8236e
+source src/clojure/lang/Util.vs
+span sha256:547bafb5001d82517e632384034f650c8b3663afc9636fa0949c885152f1b80a 988
+module clo-0b9cafc4afe8236e clo-0b9cafc4afe8236e.wasm sha256:2b12ac5e5bfb22082a1bcc409d45f380fbcfec47479e691e032476184cc7eb29 665 kind=1 cid=clo-0b9cafc4afe8236e capc=0 argc=2 arity=66
+leaf clo-0b9cafc4afe8236e 0 "clojure.lang.Util/java-hash"
+leaf clo-0b9cafc4afe8236e 1 "vs.core/num-add"
+leaf clo-0b9cafc4afe8236e 2 "vs.core/num-uint"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

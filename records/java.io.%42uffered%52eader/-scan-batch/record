@@ -1,23 +1,28 @@
 vs-record 1
 name java.io.BufferedReader/-scan-batch
 source src/java/io/BufferedReader.vs
-span sha256:c1dd880190661ec9218615663415fed9bf3e9c8afff474384e757349834518f0 1347
-module fn fn.wasm sha256:598bf41eeb860130a5025a75498d00077edb92ff44fa121b9294b18f0f283976 2109 kind=1 arity=66
-leaf fn 0 "count"
+span sha256:b29551f3a8728514a241368d02b62ec0c4ba833985e8e9cc0c614d66de35ed02 1373
+module fn fn.wasm sha256:3e535fb5f68594da1fcd078887a765089cf3ae513f9c482120d4994bf7f829fd 3761 kind=1 arity=66
+leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-str-find"
 leaf fn 3 "\x0d"
-leaf fn 4 "min"
-leaf fn 5 "empty?"
-leaf fn 6 "vs.core/rt-vec-lit"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/rt-str-byte-at"
-leaf fn 9 "vs.core/rt-ssub"
-leaf fn 10 "conj"
-type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] [:any :ambiguous]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/-scan-batch" ["tb" "p"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["p'1" [4 :var "p"]] ["lines" [5 :op "vector" []]]] [6 :let "nl" [7 :any "no-axiom vs.core/rt-str-find"] [8 :let "nl'1" [9 :if [10 :any "no-axiom nil?"] [11 :var "n"] [12 :var "nl"]] [13 :let "cr" [14 :any "no-axiom vs.core/rt-str-find"] [15 :let "cr'1" [16 :if [17 :any "no-axiom nil?"] [18 :var "n"] [19 :var "cr"]] [20 :let "e" [21 :any "no-axiom min"] [22 :if [23 :any "no-axiom >="] [24 :if [25 :any "no-axiom empty?"] [26 :const nil] [27 :op "vector" ["any" "any" "any"] [28 :var "lines"] [29 :var "p'1"] [30 :var "n"]]] [31 :if [32 :any "no-axiom ="] [33 :if [34 :any "no-axiom ="] [35 :if [36 :any "no-axiom empty?"] [37 :const nil] [38 :op "vector" ["any" "any" "any"] [39 :var "lines"] [40 :var "p'1"] [41 :var "e"]]] [42 :if [43 :any "no-axiom ="] [44 :recur [45 :any "no-axiom +"] [46 :op "conj" ["any" "any"] [47 :var "lines"] [48 :any "no-axiom vs.core/rt-ssub"]]] [49 :recur [50 :any "no-axiom inc"] [51 :op "conj" ["any" "any"] [52 :var "lines"] [53 :any "no-axiom vs.core/rt-ssub"]]]]] [54 :recur [55 :any "no-axiom inc"] [56 :op "conj" ["any" "any"] [57 :var "lines"] [58 :any "no-axiom vs.core/rt-ssub"]]]]]]]]]]]]]
+leaf fn 4 "vs.core/num-min"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "empty?"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/rt-str-byte-at"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/rt-ssub"
+leaf fn 14 "conj"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :nil [:tuple [:vec [:any [:no-summary "vs.core/rt-ssub"]]] [:any [:no-summary "vs.core/byte-count"]] [:any [:no-summary "vs.core/byte-count"]]]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/-scan-batch" ["tb" "p"] [1 :let "n" [2 :any "no-axiom vs.core/byte-count"] [3 :loop [["p'1" [4 :var "p"]] ["lines" [5 :op "vector" []]]] [6 :let "nl" [7 :any "no-axiom vs.core/rt-str-find"] [8 :let "nl'1" [9 :if [10 :any "no-axiom nil?"] [11 :var "n"] [12 :var "nl"]] [13 :let "cr" [14 :any "no-axiom vs.core/rt-str-find"] [15 :let "cr'1" [16 :if [17 :any "no-axiom nil?"] [18 :var "n"] [19 :var "cr"]] [20 :let "e" [21 :any "no-axiom vs.core/num-min"] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :if [25 :any "no-axiom empty?"] [26 :const nil] [27 :op "vector" ["any" "any" "any"] [28 :var "lines"] [29 :var "p'1"] [30 :var "n"]]] [31 :if [32 :any "= of other than numbers and chars"] [33 :if [34 :any "= of other than numbers and chars"] [35 :if [36 :any "no-axiom empty?"] [37 :const nil] [38 :op "vector" ["any" "any" "any"] [39 :var "lines"] [40 :var "p'1"] [41 :var "e"]]] [42 :if [43 :any "= of other than numbers and chars"] [44 :recur [45 :op "+" ["raw" "raw"] [46 :var "e"] [47 :const 2]] [48 :op "conj" ["any" "any"] [49 :var "lines"] [50 :any "no-axiom vs.core/rt-ssub"]]] [51 :recur [52 :op "inc" ["raw"] [53 :var "e"]] [54 :op "conj" ["any" "any"] [55 :var "lines"] [56 :any "no-axiom vs.core/rt-ssub"]]]]] [57 :recur [58 :op "inc" ["raw"] [59 :var "e"]] [60 :op "conj" ["any" "any"] [61 :var "lines"] [62 :any "no-axiom vs.core/rt-ssub"]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

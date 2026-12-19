@@ -3,7 +3,6 @@ name vs.analyzer/eo-walk-top
 source src/vs/analyzer.vs
 span sha256:a4fc4b6dfb926667b8d8103ebc0d0349953f76418f1ce8a4d0d4967a7f5c5ce0 322
 module fn fn.wasm sha256:a10281e20010af1a268fcee84fac09a9137e0e2eecec8bbb4db69d5b620d9715 3163 kind=1
-module meta meta.wasm sha256:fc8432b31e247083378f5052454c105cfb0e57cf248e1abe50e2d0505aee5359 676 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.analyzer/eo-cand-let?"
@@ -23,23 +22,11 @@ leaf fn 15 "vs.analyzer/f1-top-name"
 leaf fn 16 "str"
 leaf fn 17 "VS_OWN_TRACE "
 leaf fn 18 "println"
-leaf meta 0 "vs.analyzer/eo-walk-top"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-walk-top"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-trace!
 inline vs.analyzer/eo-trace?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-walk-top vs.analyzer/eo-cand-let? vs.analyzer/eo-cand-init? vs.analyzer/eo-oc-cand? vs.analyzer/zh-fresh-call? vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.macros/-wc-longs
 source src/vs/macros.vs
 span sha256:281768203a1755ac63c6e3dae2913a89aa82073475c24d4c80e20175cb7accff 208
 module fn fn.wasm sha256:c23736141aaf22f43857dcc5f948208475dd7fd48f68ff69ba4a5e51b854c25c 1226 kind=1
-module meta meta.wasm sha256:74bfa7791b819ce7683e2a1b56f9d4f74c49d6398eeaf5b38e6d6dcf3ae8d8eb 712 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.form-runtime/formCount"
@@ -13,25 +12,11 @@ leaf fn 5 "l"
 leaf fn 6 "vs.macros/-kw-is?"
 leaf fn 7 "n"
 leaf fn 8 "vs.kernel-collections/reader_accum_push"
-leaf meta 0 "vs.macros/-wc-longs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wc-longs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ds"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-wc-long
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.kernel-collections/reader_accum_new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

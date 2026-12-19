@@ -3,7 +3,6 @@ name vs.analyzer/vs-synth-result-prim-fn
 source src/vs/analyzer.vs
 span sha256:43722ec08d6fda1e3d5c207653edcda0dd07937dbac8fe5201398db27eb355b6 1730
 module fn fn.wasm sha256:e9ba6e717da93fe577f7bb9cdcc0eb258c18d90e66a265bb59126bb75a51c044 2101 kind=1
-module meta meta.wasm sha256:238b17a276b30ef2bc1f2fa081d43e9b942bbf86ba0749d39d999b8376f01c66 774 kind=0
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -44,26 +43,9 @@ leaf fn 36 "wasm-memory-read-s32"
 leaf fn 37 "vs.analyzer/accumulator-concat"
 leaf fn 38 "let"
 leaf fn 39 "defn"
-leaf meta 0 "vs.analyzer/vs-synth-result-prim-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-synth-result-prim-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mk-list"
-leaf meta 10 "\x01mk-vec"
-leaf meta 11 "\x01sym-fn"
-leaf meta 12 "\x01f"
-leaf meta 13 "\x01inst-getter"
-leaf meta 14 "\x01shape"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-kw
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

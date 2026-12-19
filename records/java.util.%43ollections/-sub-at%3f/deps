@@ -1,9 +1,11 @@
-+
-count
 every?
 java.util.AbstractCollection/-java-equals
 map
-nth
 range
 true?
+vs.core/char-count
+vs.core/num-add
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/defn-core

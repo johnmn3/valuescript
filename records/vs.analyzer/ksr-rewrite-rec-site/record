@@ -3,7 +3,6 @@ name vs.analyzer/ksr-rewrite-rec-site
 source src/vs/analyzer.vs
 span sha256:4f6feb6dce9f6cf2cbbb755f69c97d153612187405d6e02075475df5e186b82c 8003
 module fn fn.wasm sha256:df530e53229b4f09d97a55e8f344901d3036f941823546fadfaa44f411e09825 24687 kind=1
-module meta meta.wasm sha256:646b1dfb52c66b69e2d4ca9b4917828faa43aec335b5a04aba7f7f7b4ff5be07 729 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-gt"
@@ -47,23 +46,6 @@ leaf fn 39 "recur"
 leaf fn 40 "loop"
 leaf fn 41 "if"
 leaf fn 42 "vs.analyzer/accumulator-4"
-leaf meta 0 "vs.analyzer/ksr-rewrite-rec-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-rewrite-rec-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "\x01ordinal"
-leaf meta 12 "\x01locals"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-acc-cat
 inline vs.analyzer/ksr-def-entry
 inline vs.analyzer/ksr-entry-chain
@@ -73,5 +55,7 @@ inline vs.analyzer/ksr-rec-init-arg?
 inline vs.analyzer/ksr-slots-dup?
 inline vs.analyzer/ksr-vec-has-sym?
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :string t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

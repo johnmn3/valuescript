@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:9faa8a8a42ee8768729123933e7b3350d6427340e786b40a4921900423c3d0b1 707
 module fn fn.wasm sha256:eadb360dea370033e027c0f96451a0b30b134005b44227d70c0ed60be54cf79a 4331 kind=1
 module clo-03e186fa84c10ab0 clo-03e186fa84c10ab0.wasm sha256:784af51bfb232de561e01d4611f5cedd4e5d58e9b5cd5bce04c3edf2994bdab1 358 kind=1 cid=clo-03e186fa84c10ab0 capc=0 argc=2
-module meta meta.wasm sha256:c2e7a0cfdaebffd972c871b73010a8992c7be0b43ec2fb4ed5608212bc3f5cbd 679 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
 leaf fn 2 "op"
@@ -32,23 +31,10 @@ leaf fn 23 "vs.analyzer/ty-str-lit"
 leaf fn 24 "vs.analyzer/ty-meta-flags"
 leaf fn 25 "assoc"
 leaf clo-03e186fa84c10ab0 0 "vs.analyzer/ty-root-flags"
-leaf meta 0 "vs.analyzer/ty-root-flags"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-root-flags"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n0"
-leaf meta 10 "\x01acc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]] [:any :ambiguous]] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

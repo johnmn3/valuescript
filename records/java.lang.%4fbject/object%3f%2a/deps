@@ -1,5 +1,7 @@
-=
-get
 map?
+vs.core/num-equals
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/and-core
 vs.macros/defn-core

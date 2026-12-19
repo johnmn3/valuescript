@@ -3,7 +3,6 @@ name vs.macros/-agg-splice-selfs
 source src/vs/macros.vs
 span sha256:002c31f9ad3d3de4681e1d93810d93a7dcf732dbff399d9bedd6b61d7ce9af47 362
 module fn fn.wasm sha256:b7d5cc8702ce7957370ec9224d04a766dfc0d3c7552c5c7e4c39e6f78add36bb 4019 kind=1
-module meta meta.wasm sha256:f46c53496fcdf01d6a24dc40087aa96da7a2a3f6c5467a2622a54e9ce93a97e3 730 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 ""
 leaf fn 2 "vs.form-runtime/isList"
@@ -17,26 +16,12 @@ leaf fn 9 "vs.form-runtime/isVector"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.form-runtime/makeVector"
-leaf meta 0 "vs.macros/-agg-splice-selfs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-splice-selfs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-head
 inline vs.macros/-val-eq
 inline vs.macros/-vec1
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

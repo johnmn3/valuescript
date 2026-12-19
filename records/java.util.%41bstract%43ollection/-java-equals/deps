@@ -1,6 +1,6 @@
-=
 java.util.AbstractCollection/-method
 nil?
 true?
+vs.core/num-equals
 vs.macros/cond-core
 vs.macros/defn-core

@@ -2,27 +2,7 @@ vs-record 1
 name eve.atom/write-heartbeat!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2f3b0bb940d029887a8fd2c61172f372d8f831c6997bdc58a2271ae232f19eed 607
-module meta meta.wasm sha256:7e504a0825f2649a194a7d3da9288ca6694e046d9826ddeee631e444c2fc66b2 1087 kind=0
 module fn fn.wasm sha256:3221615747ae16beb67dffc70cd548b63363e687e2719edf29d3ba17b4af51c6 2173 kind=1 arity=66
-leaf meta 0 "eve.atom/write-heartbeat!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-heartbeat!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Write the clock as a 64-bit millisecond timestamp in two i32 words.\x0a   hi is the quotient by 2^32 (on CLJS `(unsigned-bit-shift-right now 32)` is\x0a   `now >>> 0`: hi was lo and a Node slot never went stale \xe2\x80\x94 round 2, N3)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01slot-idx"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-quot"
@@ -38,13 +18,11 @@ leaf fn 11 "vs.core/num-long"
 leaf fn 12 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf fn 13 "vs.core/rt-ptc-call3"
 leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-inline eve.atom/worker-slot-offset
-inline eve.int32/i32
-inline eve.mem/-store-i32!
-inline eve.process/now-ms
 type 1 [:all [t0 t1 t2] [[:Arith :mul t1 :long t2]] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/write-heartbeat!" ["root-r" "slot-idx"] [1 :let "now" [2 :call "eve.process/now-ms"] [3 :let "hi" [4 :op "quot" ["raw" "raw"] [5 :var "now"] [6 :const 4294967296]] [7 :let "lo" [8 :op "-" ["raw" "raw"] [9 :var "now"] [10 :op "*" ["raw" "raw"] [11 :var "hi"] [12 :const 4294967296]]] [13 :let "_" [14 :call "eve.mem/-store-i32!" [15 :var "root-r"] [16 :call "eve.atom/worker-slot-offset" [17 :var "slot-idx"] [18 :any "op var"]] [19 :call "eve.int32/i32" [20 :var "lo"]]] [21 :call "eve.mem/-store-i32!" [22 :var "root-r"] [23 :call "eve.atom/worker-slot-offset" [24 :var "slot-idx"] [25 :any "op var"]] [26 :call "eve.int32/i32" [27 :var "hi"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/write-heartbeat!" ["root-r" "slot-idx"] [1 :let "now" [2 :call "eve.process/now-ms"] [3 :let "hi" [4 :op "quot" ["raw" "raw"] [5 :var "now"] [6 :const 4294967296]] [7 :let "lo" [8 :op "-" ["raw" "raw"] [9 :var "now"] [10 :op "*" ["raw" "raw"] [11 :var "hi"] [12 :const 4294967296]]] [13 :let "_" [14 :call "eve.mem/-store-i32!" [15 :var "root-r"] [16 :call "eve.atom/worker-slot-offset" [17 :var "slot-idx"] [18 :const "#'eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"]] [19 :call "eve.int32/i32" [20 :var "lo"]]] [21 :call "eve.mem/-store-i32!" [22 :var "root-r"] [23 :call "eve.atom/worker-slot-offset" [24 :var "slot-idx"] [25 :const "#'eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"]] [26 :call "eve.int32/i32" [27 :var "hi"]]]]]]]]
 cost none :callee 2
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.atom/write-heartbeat! eve.process/now-ms System/currentTimeMillis
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

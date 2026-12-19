@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-wide-method-call
 source src/vs/wasm/backend.vs
 span sha256:51f8bbb8ad92c27b2dd55cd1abf9a46575ce78bb5a4f3f03ee8b6e2d137d1589 1537
-module fn fn.wasm sha256:7b478a5d63632b93cabae868ec624a04ca9d86f32596b02d6f2ec04f9b69771b 6342 kind=1
+module fn fn.wasm sha256:441c697ac0070ad3e526b95d708ad004760bd62d61999d7f7638d1c40a821317 6654 kind=1
 module clo-8db74c0e04ff004c clo-8db74c0e04ff004c.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-8db74c0e04ff004c capc=3 argc=1
-module meta meta.wasm sha256:1ecdc4274bf4fa3e51095a458eebee836794bab611cf31d5ebb6617c82faee33 1143 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.jit-wasm/wu-fi-d5"
@@ -49,33 +48,14 @@ leaf fn 40 "vs.core/num-sub"
 leaf fn 41 "vs.core/num-double"
 leaf clo-8db74c0e04ff004c 0 "vs.jit-wasm/interop-arg"
 leaf clo-8db74c0e04ff004c 1 "vs.wasm.backend/d-host-operand-c"
-leaf meta 0 "vs.wasm.backend/d-w6-emit-wide-method-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6-emit-wide-method-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6-emit-wide-method-call (sim-fixes-2 F2): a method call of three or more arguments rides the call-direct ABI \xe2\x80\x94\x0a   target \xc2\xb7 the method's name \xc2\xb7 the arguments \xc2\xb7 the callee name vs.core/-host-method-call-<argc>, u.d<argc+2> (u.d5 /\x0a   u.d6, or u.d7 / u.d8 when the frame imported them) -> [form mt]; past the frame's slots it gaps"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01noff"
-leaf meta 15 "\x01argc"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:any [:no-summary "vs.jit-wasm/frame-count"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-w6noff"]] [:any [:no-summary "vs.jit-wasm/interop-argc"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

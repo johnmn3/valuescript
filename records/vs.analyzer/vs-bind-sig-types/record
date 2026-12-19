@@ -3,7 +3,6 @@ name vs.analyzer/vs-bind-sig-types
 source src/vs/analyzer.vs
 span sha256:27e9c77d1048f7b5d0ec3a064a52e47614cbd8f0526e4ebab60697c2ccbcb54c 582
 module fn fn.wasm sha256:c87d1ad500a29e17ff424ccaef6909e39fac02610dffe17dc74dadfec6f9a103 4404 kind=1
-module meta meta.wasm sha256:cff44f1f9ac559c78cbb066052398b6416653ab9dfcb69798113b6aced39443e 674 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/js-number?"
 leaf fn 2 "js-array?"
@@ -19,21 +18,9 @@ leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "none"
 leaf fn 13 "void"
 leaf fn 14 "vs.analyzer/accumulator-2"
-leaf meta 0 "vs.analyzer/vs-bind-sig-types"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-bind-sig-types"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sig"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-bind-sig-arity
 type 1 [:all [t0 t1] [[:Join t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

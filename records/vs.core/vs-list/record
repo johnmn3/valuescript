@@ -3,25 +3,8 @@ name vs.core/vs-list
 source src/vs/core.vs
 span sha256:01053a28a3571e89c09a265ba56acca7c6fb39a8b180f4186dd61fe04f98dc7e 209
 module fn fn.wasm sha256:ac311f422edba65d71be915c48a3537eb8aa20c9694360f6fe60be5491d01425 357 kind=1
-module meta meta.wasm sha256:56e8f20bb4d6c4e0c148501ba1b4733a1e24c8405fc52bb8cff88e57e048a57b 716 kind=0
 leaf fn 0 "vs.core/__vs-eveListRawArr"
-leaf meta 0 "vs.core/vs-list"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01vs-list"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01items"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/__vs-eveListRawArr"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

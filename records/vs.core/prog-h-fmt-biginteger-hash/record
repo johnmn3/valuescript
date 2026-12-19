@@ -3,28 +3,15 @@ name vs.core/prog-h-fmt-biginteger-hash
 source src/vs/core.vs
 span sha256:08e2073a6f04b900f1b90ba05c49f2edf1f2fbc152d9ef9d0edd160d030543bc 157
 module fn fn.wasm sha256:eeda2a66564398322a17b7768823e57c787cfb789fabac3f7f6e3d84c36df714 769 kind=1
-module meta meta.wasm sha256:ffd974ddb7f0024e5eea9653cd1e70d1584c0cc7557796daf6f83cd625a2531d 682 kind=0
 leaf fn 0 "vs.core/num-subp"
 leaf fn 1 "vs.core/prog-h-fmt-mag-hash"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/prog--bit-or--2"
 leaf fn 4 "vs.core/num-neg?"
-leaf meta 0 "vs.core/prog-h-fmt-biginteger-hash"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-biginteger-hash"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-i32
 type 1 [:fn [[:none] :long]]
 typed 0 any>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

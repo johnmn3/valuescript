@@ -2,13 +2,15 @@ vs-record 1
 name java.util.TimeZone/-month-length
 source src/java/util/TimeZone.vs
 span sha256:45967db9604945b34a6a46646a486cc258e01fb58522a24c2e80fbcef822e991 179
-module fn fn.wasm sha256:acd3fff84071303c938f2d5f59ce08ba5e85511f2dbbbf160b3aa19c0a7a5929 1388 kind=1 arity=66
-leaf fn 0 "values-equal"
-leaf fn 1 "mod"
+module fn fn.wasm sha256:8906233c37506aa1de09fee90cb80251291c2bb52447b85e3f8e39433899e60d 4678 kind=1 arity=66
+leaf fn 0 "vs.core/num-mod"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2] [[:Arith :mod t0 :long t2]] [:fn [[t0 t1] :long]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-month-length" ["y" "m"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :call "java.util.TimeZone/-leap-year?" [5 :var "y"]] [6 :const 29] [7 :const 28]] [8 :if [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom ="] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :any "no-axiom ="] [21 :if [22 :var "or__2"] [23 :var "or__2"] [24 :any "no-axiom ="]]]]]]] [25 :const 30] [26 :const 31]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-month-length" ["y" "m"] [1 :if [2 :any "= of other than numbers and chars"] [3 :if [4 :call "java.util.TimeZone/-leap-year?" [5 :var "y"]] [6 :const 29] [7 :const 28]] [8 :if [9 :let "or__0" [10 :any "= of other than numbers and chars"] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :any "= of other than numbers and chars"] [21 :if [22 :var "or__2"] [23 :var "or__2"] [24 :any "= of other than numbers and chars"]]]]]]] [25 :const 30] [26 :const 31]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

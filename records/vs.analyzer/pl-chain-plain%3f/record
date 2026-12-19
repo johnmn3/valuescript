@@ -3,7 +3,6 @@ name vs.analyzer/pl-chain-plain?
 source src/vs/analyzer.vs
 span sha256:5fccad8dcd8dc93eb743ea1297a2fc4c8010d1c57b66c9677fa3c7fde139dc95 543
 module fn fn.wasm sha256:49ce354c42a03a6397f7451fa83b5d3aff1cc7b119f8e00a0475bf7a5ac86f39 2609 kind=1
-module meta meta.wasm sha256:15bf5efb183d141281f1deed275773dc2ab9fd4bbcc5ed9fad2ffa1a407677f4 702 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -16,23 +15,9 @@ leaf fn 8 "vs.analyzer/pl-plain-leaf?"
 leaf fn 9 "range"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/pl-chain-plain?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-chain-plain?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01chain"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-any-thread-form?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,25 @@
+vs-record 1
+name clo-dad5fbce48284683
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+module clo-dad5fbce48284683 clo-dad5fbce48284683.wasm sha256:da8350ce227909f1723fce06b3a7aebddeb49c02ee57123dfdc552b6ce6dc7d0 1807 kind=1 cid=clo-dad5fbce48284683 capc=0 argc=2 arity=66
+leaf clo-dad5fbce48284683 0 "\x02:state"
+leaf clo-dad5fbce48284683 1 "vs.core/rt-get-door"
+leaf clo-dad5fbce48284683 2 "vs.core/prog--get--2"
+leaf clo-dad5fbce48284683 3 "deref"
+leaf clo-dad5fbce48284683 4 "java.util.AbstractMap/-entries"
+leaf clo-dad5fbce48284683 5 "vs.core/rt-kvec?"
+leaf clo-dad5fbce48284683 6 "vs.core/rt-count-raw"
+leaf clo-dad5fbce48284683 7 "vs.core/char-count"
+leaf clo-dad5fbce48284683 8 "seq"
+leaf clo-dad5fbce48284683 9 "first"
+leaf clo-dad5fbce48284683 10 "vs.core/rt-lng-bits"
+leaf clo-dad5fbce48284683 11 "vs.core/rt-nth-door"
+leaf clo-dad5fbce48284683 12 "vs.core/prog--nth--2"
+leaf clo-dad5fbce48284683 13 "second"
+leaf clo-dad5fbce48284683 14 "fn?"
+leaf clo-dad5fbce48284683 15 "accept"
+leaf clo-dad5fbce48284683 16 "vs.interop/invoke"
+leaf clo-dad5fbce48284683 17 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

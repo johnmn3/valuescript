@@ -5,7 +5,6 @@ span sha256:708a0601fa24242fed4ebde88e24a790ae76d585f23ac07d973eb384d8bd1c49 837
 module fn fn.wasm sha256:23cdaebe398bfee7f1c351a28038c93d25b6c8d4ba3bf7daf7fcb4233f8afbef 1132 kind=1
 module clo-ae180732b07ed3ed clo-ae180732b07ed3ed.wasm sha256:8527f553782953675c9349fc8346a684dfa411551d0e490f82d56e916d3d7f8b 1093 kind=1 cid=clo-ae180732b07ed3ed capc=2 argc=2
 module clo-badd61efc79eefed clo-badd61efc79eefed.wasm sha256:4f5252df4507166682813fe5588ffd209cf7e3e010762315a79129c94a3125e8 5349 kind=1 cid=clo-badd61efc79eefed capc=2 argc=2
-module meta meta.wasm sha256:0044ce5eed408e8219e82b2e2be29084439a943b0d670d681745de56f1f2a8de 687 kind=0
 leaf fn 0 "clo-ae180732b07ed3ed"
 leaf fn 1 "vector?"
 leaf fn 2 "nth"
@@ -51,25 +50,11 @@ leaf clo-badd61efc79eefed 16 ":Arith"
 leaf clo-badd61efc79eefed 17 "vs.analyzer/ty-rows"
 leaf clo-badd61efc79eefed 18 "vs.analyzer/ty-row-out"
 leaf clo-badd61efc79eefed 19 "conj"
-leaf meta 0 "vs.analyzer/ty-arith-out"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-arith-out"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01op"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-members
 inline vs.analyzer/ty-num-ground?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Counted t1] [:Counted t2] [:Join [:tuple] t5 t3] [:Join [:tuple] t8 t6] [:Join t3 [:tuple t2] t10] [:Join t6 [:tuple t1] t9] [:Seqable t1 t7] [:Seqable t10 [:any [:no-instance :Seqable "[:tuple]"]]] [:Seqable t2 t4] [:Seqable t9 [:any [:no-instance :Seqable "[:tuple]"]]]] [:fn [[t0 t1 t2] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

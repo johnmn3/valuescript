@@ -1,15 +1,9 @@
-clojure.core/merge
 identical?
-list
 nil?
 not
 vs.analyzer/f6-find-reduce
 vs.analyzer/f6-pb-hinted
 vs.analyzer/f6-subst-first
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/f6-on?

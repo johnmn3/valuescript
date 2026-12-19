@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Number/__form11
 source src/java/lang/Number.vs
-span sha256:5f1b5cd634e61028fe16fffd49936e19f0b360e0a26827bb26342584a3252b0b 677
+span sha256:9f51927a210346ed78bd9fb425199a790b5db5f202f3aa01f616edd936c7ecc1 610
 module meta meta.wasm sha256:7e9e0702ce82eb4099cc8859774f6f7e467e259c4088cca3bdea7e405bc0087c 483 kind=0
 leaf meta 0 "java.lang.Number/split64"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 85 stream
+pipeline abi modules 80 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

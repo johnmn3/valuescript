@@ -1,12 +1,16 @@
 vs-record 1
 name java.lang.StrictMath/-negz?
 source src/java/lang/StrictMath.vs
-span sha256:04305c8aad39e3603af9ca8aa21de5afcdf279ebc9bdd7b501b4ad46c6254924 79
-module fn fn.wasm sha256:fae2d839c9bbb6a248ad74bdc9b87dd79f994a09e1805fa335e8d9533aa28b50 680 kind=1 arity=65
-leaf fn 0 "values-equal"
-type 1 [:all [t0 t1] [[:Arith :div :long t0 t1]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-negz?" ["x"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
+span sha256:1ab9010901891d74148aad133667cc2498dd5b7b507f2c5b899451a76b082b6f 95
+module fn fn.wasm sha256:ec195498e58048f48e77345a1bf7d50fbd7c615c8afd42b0e6d482e4dcce8c98 752 kind=1 arity=65
+leaf fn 0 "vs.core/num-float?"
+leaf fn 1 "=="
+leaf fn 2 "vs.core/rt-dbl-bits"
+leaf fn 3 "vs.core/num-div"
+type 1 [:all [t0 t1] [[:Arith :div :double t0 t1]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-negz?" ["x"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-float?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom =="] [7 :if [8 :var "and__1"] [9 :any "no-axiom =="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

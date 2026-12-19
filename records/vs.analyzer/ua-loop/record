@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:768fcd56aaccf3424156f0fbc42a9282d954b2f9a9b85284b3f3825bc4535f67 6339
 module fn fn.wasm sha256:a272f04bc57374c4856d6a3baa075dfa332d94ce42d9a29ee13404263d870775 10873 kind=1
 module clo-bc158339f148e9e9 clo-bc158339f148e9e9.wasm sha256:8271398930cdcd7deb3ec70d528c74535db6b492a15a7cf18de4c17e292ceb58 436 kind=1 cid=clo-bc158339f148e9e9 capc=0 argc=3
-module meta meta.wasm sha256:0bbb0a7f7387ff3123fdf74824cc6e67a7b4214967f601f3d82f57be1a7eac69 728 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.core/num-gt"
@@ -55,25 +54,6 @@ leaf clo-bc158339f148e9e9 0 "if"
 leaf clo-bc158339f148e9e9 1 "vs.analyzer/reader-symbol"
 leaf clo-bc158339f148e9e9 2 "vs.analyzer/accumulator-4"
 leaf clo-bc158339f148e9e9 3 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/ua-loop"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ua-loop"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01rest"
-leaf meta 11 "\x01mods"
-leaf meta 12 "\x01names"
-leaf meta 13 "\x01scope"
-leaf meta 14 "\x01ns"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-bound-local?
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-loop-binds
@@ -81,6 +61,8 @@ inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-recur
 inline vs.analyzer/ua-sym
 inline vs.analyzer/ua-tuple
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :nil [:any [:no-summary "vs.analyzer/reader-accum-new"]] t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :nil [:any [:no-summary "vs.analyzer/reader-accum-new"]] t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

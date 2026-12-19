@@ -3,7 +3,6 @@ name vs.core/split
 source src/vs/core.vs
 span sha256:30601ed703f9c3f6d47954ec4da9eb133f0080b182577a9ced1a0c4135bda29f 2074
 module fn fn.wasm sha256:266e95095ef64e5af34ea9d97ef6c8ec75171dcc36294b85eba1857fea83d2ff 9939 kind=1
-module meta meta.wasm sha256:4aa7ac9384a927420afd3fb3864a11d6afe81277ef6f98768b50b51b6cd9b88d 1335 kind=0
 leaf fn 0 "vs.core/file-range?"
 leaf fn 1 "vs.core/file-slices"
 leaf fn 2 "vs.core/line-view?"
@@ -27,27 +26,11 @@ leaf fn 19 "vs.core/num-add"
 leaf fn 20 "vs.core/prog-h-coll-range"
 leaf fn 21 "vs.core/num-sub"
 leaf fn 22 "vs.core/num-double"
-leaf meta 0 "vs.core/split"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01split"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "F6c-1: a splittable source answers its slices of at most k elements, in order \xe2\x80\x94 a\x0a  vector by subvec; a Long range (the kind-1 generator carrier) arithmetically, each\x0a  slice a range of the same step; a line view by line-aligned subviews sharing the\x0a  parent's cache. An empty source answers one empty slice (the engine still seeds and\x0a  combines once); any other source answers one slice, itself, so a fold over it is the\x0a  W = 1 engine over the whole source. A string is not split: its elements are chars,\x0a  and the line-aligned slices belong to its line view, which is what the fold sites\x0a  hand the engine (F6a-5's seed route)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01coll"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--min--2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add :long t0 t3] [:Arith :add :long t1 t2] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t11 t12] [:Arith :add t2 :long t4] [:Arith :add t2 [:any [:no-summary "vs.core/rt-range-n"]] t7] [:Arith :add t2 t5 t6] [:Arith :add t4 [:any [:no-summary "vs.core/rt-range-n"]] t8] [:Arith :add t9 t0 t10] [:Arith :mul t13 :long t5] [:Arith :mul t9 :long t1] [:Arith :sub :long t9 t14] [:Join :long t0 t17] [:Join :long t10 t9] [:Join :long t15 :nil] [:Join :long t16 t11] [:Join :long t3 :long] [:Join t0 t14 t18] [:Join t0 t17 t16] [:Join t0 t19 t13] [:Join t14 t18 t19] [:Join t3 :long t15] [:Num t11]] [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

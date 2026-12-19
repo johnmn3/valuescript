@@ -2,27 +2,7 @@ vs-record 1
 name eve.mem/i32-pattern-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:7a901be634703567f56845629d65918597eb37be5f0aca1120ad81c566d23743 2736
-module meta meta.wasm sha256:bf24a1cc81fa6afe7cadb1b84450fd9d2e5a62109e26e3b3d4807c0359aa29ba 922 kind=0
 module fn fn.wasm sha256:67ba5876b5ce25fd5837d1c1ecbae7dfffac7cc5f38da7f3171f62ed04bd8845 4711 kind=1 arity=66
-leaf meta 0 "eve.mem/i32-pattern-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.mem"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01i32-pattern-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A byte array of SLOTS i32 slots, each holding VAL little-endian."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01slots"
-leaf meta 12 "\x01val"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "byte-array"
 leaf fn 2 "vs.core/num-bnot"
@@ -33,8 +13,9 @@ leaf fn 6 "aset"
 leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "vs.core/num-lt"
 type 1 [:all [t0 t1] [[:Arith :mul :long t0 t1]] [:fn [[t0 :long] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.mem/i32-pattern-bytes" ["slots" "val"] [1 :let "bs" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "b0" [4 :any "no-axiom vs.core/num-ubyte"] [5 :let "b1" [6 :any "no-axiom vs.core/num-ubyte"] [7 :let "b2" [8 :any "no-axiom vs.core/num-ubyte"] [9 :let "b3" [10 :any "no-axiom vs.core/num-ubyte"] [11 :let "_" [12 :loop [["i" [13 :const 0]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "slots"]] [18 :let "_'1" [19 :let "o" [20 :op "*" ["raw" "raw"] [21 :const 4] [22 :var "i"]] [23 :let "_'2" [24 :any "no-axiom clojure.core/aset"] [25 :let "_'3" [26 :any "no-axiom clojure.core/aset"] [27 :let "_'4" [28 :any "no-axiom clojure.core/aset"] [29 :any "no-axiom clojure.core/aset"]]]]] [30 :recur [31 :op "inc" ["raw"] [32 :var "i"]]]] [33 :const nil]]] [34 :var "bs"]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

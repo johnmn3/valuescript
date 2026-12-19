@@ -3,42 +3,50 @@ name java.util.Collections/binarySearch
 source src/java/util/Collections.vs
 span sha256:c4f69bd9a3c05ce6d4fa8f3aacecbfa0bff1be8aa6f19b0f5b2a95fb5502620c 457
 module fn fn.wasm sha256:be6ada444f929f55abb1b9169a13904c4cd554eb956eafd41c9cc2bfddaf0e2f 510 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:faefdc6e349720d7486bf5a7472228b0780ad2eeb31f91d8d6cedc9feb56d24a 3422 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:a7d6f34d6f147398077af1a76e9b017c20400762d21a423a652758429f3a74ca 4293 kind=1 arity=67
 leaf fn 0 "java.util.Collections/binarySearch"
 leaf fn.1 0 "map?"
 leaf fn.1 1 "\x02:vs-type"
-leaf fn.1 2 "get"
-leaf fn.1 3 "string?"
-leaf fn.1 4 "vs.interop/class-name-of"
-leaf fn.1 5 "#"
-leaf fn.1 6 "toArray"
-leaf fn.1 7 "str"
-leaf fn.1 8 "vs.interop/-methods"
-leaf fn.1 9 "lookup-value"
-leaf fn.1 10 "deref"
-leaf fn.1 11 "contains?"
-leaf fn.1 12 "vs.interop/find-method*"
-leaf fn.1 13 "vs.core/rt-win-open"
-leaf fn.1 14 "vs.core/rt-win-q1"
-leaf fn.1 15 "vs.core/rt-win-q2"
-leaf fn.1 16 "assoc"
-leaf fn.1 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 18 "vs.interop/invoke"
-leaf fn.1 19 "vec"
-leaf fn.1 20 "entrySet"
-leaf fn.1 21 "vector?"
-leaf fn.1 22 "seq"
-leaf fn.1 23 "count"
-leaf fn.1 24 "quot"
-leaf fn.1 25 "nth"
-leaf fn.1 26 "compare"
-leaf fn.1 27 "fn?"
-leaf fn.1 28 "true?"
-leaf fn.1 29 "false?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t5] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t6] [:Join :long t4 t7] [:Join :long t7 t8] [:Join [:or :nil t0] [:vec t9] t10] [:Join [:or :nil t2] [:vec t11] t12] [:Join [:tuple] t13 t14] [:Join [:tuple] t15 t16] [:Join [:vec [:any :apply-unknown]] t10 t17] [:Join [:vec [:any :apply-unknown]] t12 t18] [:Join [:vec [:any :apply-unknown]] t17 t13] [:Join [:vec [:any :apply-unknown]] t18 t15] [:Seqable [:or :nil t0] t9] [:Seqable [:or :nil t2] t11] [:Seqable t14 t1] [:Seqable t16 t3]] [:fn [[[:or :nil t0] t1] [:any [:arity "-" 1]]] [[[:or :nil t2] t3 [:or :nil [:fn [[t3 t3] t4]]]] [:any [:arity "-" 1]]]]]
-pipeline abi modules 116 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.1 2 "vs.core/rt-get-door"
+leaf fn.1 3 "vs.core/prog--get--2"
+leaf fn.1 4 "string?"
+leaf fn.1 5 "vs.interop/class-name-of"
+leaf fn.1 6 "#"
+leaf fn.1 7 "toArray"
+leaf fn.1 8 "str"
+leaf fn.1 9 "vs.interop/-methods"
+leaf fn.1 10 "lookup-value"
+leaf fn.1 11 "deref"
+leaf fn.1 12 "contains?"
+leaf fn.1 13 "get"
+leaf fn.1 14 "vs.interop/find-method*"
+leaf fn.1 15 "vs.core/rt-win-open"
+leaf fn.1 16 "vs.core/rt-win-q1"
+leaf fn.1 17 "vs.core/rt-win-q2"
+leaf fn.1 18 "assoc"
+leaf fn.1 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 20 "vs.interop/invoke"
+leaf fn.1 21 "vec"
+leaf fn.1 22 "entrySet"
+leaf fn.1 23 "vector?"
+leaf fn.1 24 "seq"
+leaf fn.1 25 "vs.core/rt-count-raw"
+leaf fn.1 26 "vs.core/char-count"
+leaf fn.1 27 "vs.core/rt-lng-bits"
+leaf fn.1 28 "vs.core/num-quot"
+leaf fn.1 29 "vs.core/rt-nth-door"
+leaf fn.1 30 "vs.core/prog--nth--2"
+leaf fn.1 31 "compare"
+leaf fn.1 32 "fn?"
+leaf fn.1 33 "true?"
+leaf fn.1 34 "false?"
+leaf fn.1 35 "vs.core/num-lt"
+leaf fn.1 36 "vs.core/num-gt"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t3] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t4] [:Join :long t2 t5] [:Join :long t5 t6] [:Join [:or :nil t0] [:vec t7] t8] [:Join [:or :nil t1] [:vec t9] t10] [:Join [:tuple] t11 t12] [:Join [:tuple] t13 t14] [:Join [:vec [:any :apply-unknown]] t10 t16] [:Join [:vec [:any :apply-unknown]] t15 t11] [:Join [:vec [:any :apply-unknown]] t16 t13] [:Join [:vec [:any :apply-unknown]] t8 t15] [:Seqable [:or :nil t0] t7] [:Seqable [:or :nil t1] t9] [:Seqable t12 t17] [:Seqable t14 t18]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.core/prog--nth--2"]]] [:any [:arity "vs.core/num-sub" 1]]] [[[:or :nil t1] [:any [:no-summary "vs.core/prog--nth--2"]] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t2]]]] [:any [:arity "vs.core/num-sub" 1]]]]]
+pipeline abi modules 113 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/binarySearch" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,32 +2,7 @@ vs-record 1
 name eve.map/make-child-and-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:555f091c0c4f17ee80a101db4f51fbf2acf1b558aaa1ef37e2ccb61eaf36c84a 675
-module meta meta.wasm sha256:33383f8148185d00fc1b98ed19a5c52a6655a89109fff950430c2eafa225941f 1028 kind=0
-module fn fn.wasm sha256:02967b57650de5d25ec0b2e51dc437bd83f250674ee0019321bcb8c84ff5f476 17961 kind=1 arity=71
-leaf meta 0 "eve.map/make-child-and-entry-node!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01make-child-and-entry-node!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create bitmap node with 1 data entry and 1 child."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01data-bm"
-leaf meta 13 "\x01node-bm"
-leaf meta 14 "\x01child-off"
-leaf meta 15 "\x01kh"
-leaf meta 16 "\x01kb"
-leaf meta 17 "\x01vb"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "zipmap"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:128a4191c84b6a5b6865365b562cad9b62d2dc07f485c3cdc7f7c5a09bc9772b 18327 kind=1 arity=71
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "eve.map/NODE_HEADER_SIZE"
@@ -53,15 +28,11 @@ leaf fn 21 "eve.map/write-kv!"
 leaf fn 22 "mmap/u8!"
 leaf fn 23 "mmap/u16!"
 leaf fn 24 "vs.core/num-uint"
-inline eve.map/calc-kv-size
-inline eve.map/kv-total-cache
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-i32!
-inline eve.slab-io/write-u16!
-inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t0 :long t7] [:Arith :add t7 :long t8]] [:fn [[t0 t1 t2 t3 t4 t5 t6] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/make-child-and-entry-node!" ["sio" "data-bm" "node-bm" "child-off" "kh" "kb" "vb"] [1 :let "kv-size" [2 :call "eve.map/calc-kv-size" [3 :var "kb"] [4 :var "vb"]] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box" "box" "box"] [9 :any "op var"] [10 :const 4] [11 :const 4] [12 :var "kv-size"]]] [13 :let "_" [14 :call "eve.slab-io/write-u8!" [15 :var "sio"] [16 :var "node-off"] [17 :const 0] [18 :any "op var"]] [19 :let "_'1" [20 :call "eve.slab-io/write-u8!" [21 :var "sio"] [22 :var "node-off"] [23 :const 1] [24 :const 0]] [25 :let "_'2" [26 :call "eve.slab-io/write-u16!" [27 :var "sio"] [28 :var "node-off"] [29 :const 2] [30 :call "eve.map/kv-total-cache" [31 :var "kv-size"]]] [32 :let "_'3" [33 :call "eve.slab-io/write-i32!" [34 :var "sio"] [35 :var "node-off"] [36 :const 4] [37 :var "data-bm"]] [38 :let "_'4" [39 :call "eve.slab-io/write-i32!" [40 :var "sio"] [41 :var "node-off"] [42 :const 8] [43 :var "node-bm"]] [44 :let "_'5" [45 :call "eve.slab-io/write-i32!" [46 :var "sio"] [47 :var "node-off"] [48 :any "op var"] [49 :var "child-off"]] [50 :let "_'6" [51 :call "eve.slab-io/write-i32!" [52 :var "sio"] [53 :var "node-off"] [54 :op "+" ["box" "box"] [55 :any "op var"] [56 :const 4]] [57 :var "kh"]] [58 :let "_'7" [59 :call "eve.map/write-kv!" [60 :var "sio"] [61 :var "node-off"] [62 :op "+" ["box" "box"] [63 :any "op var"] [64 :const 8]] [65 :var "kb"] [66 :var "vb"]] [67 :var "node-off"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/make-child-and-entry-node!" ["sio" "data-bm" "node-bm" "child-off" "kh" "kb" "vb"] [1 :let "kv-size" [2 :call "eve.map/calc-kv-size" [3 :var "kb"] [4 :var "vb"]] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box" "box" "box"] [9 :const "#'eve.map/NODE_HEADER_SIZE"] [10 :const 4] [11 :const 4] [12 :var "kv-size"]]] [13 :let "_" [14 :call "eve.slab-io/write-u8!" [15 :var "sio"] [16 :var "node-off"] [17 :const 0] [18 :const "#'eve.map/NODE_TYPE_BITMAP"]] [19 :let "_'1" [20 :call "eve.slab-io/write-u8!" [21 :var "sio"] [22 :var "node-off"] [23 :const 1] [24 :const 0]] [25 :let "_'2" [26 :call "eve.slab-io/write-u16!" [27 :var "sio"] [28 :var "node-off"] [29 :const 2] [30 :call "eve.map/kv-total-cache" [31 :var "kv-size"]]] [32 :let "_'3" [33 :call "eve.slab-io/write-i32!" [34 :var "sio"] [35 :var "node-off"] [36 :const 4] [37 :var "data-bm"]] [38 :let "_'4" [39 :call "eve.slab-io/write-i32!" [40 :var "sio"] [41 :var "node-off"] [42 :const 8] [43 :var "node-bm"]] [44 :let "_'5" [45 :call "eve.slab-io/write-i32!" [46 :var "sio"] [47 :var "node-off"] [48 :const "#'eve.map/NODE_HEADER_SIZE"] [49 :var "child-off"]] [50 :let "_'6" [51 :call "eve.slab-io/write-i32!" [52 :var "sio"] [53 :var "node-off"] [54 :op "+" ["box" "box"] [55 :const "#'eve.map/NODE_HEADER_SIZE"] [56 :const 4]] [57 :var "kh"]] [58 :let "_'7" [59 :call "eve.map/write-kv!" [60 :var "sio"] [61 :var "node-off"] [62 :op "+" ["box" "box"] [63 :const "#'eve.map/NODE_HEADER_SIZE"] [64 :const 8]] [65 :var "kb"] [66 :var "vb"]] [67 :var "node-off"]]]]]]]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

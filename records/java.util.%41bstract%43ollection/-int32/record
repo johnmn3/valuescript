@@ -2,12 +2,16 @@ vs-record 1
 name java.util.AbstractCollection/-int32
 source src/java/util/AbstractCollection.vs
 span sha256:27c4ead5f13d8849a49f9127436a59f0c525d53b931c6290b10c07bc9a13849c 66
-module fn fn.wasm sha256:f1d62240a590f7dc404517e4dcd9ceb99498388c50767343dc7aeaa8c3676954 662 kind=1 arity=65
-leaf fn 0 "mod"
+module fn fn.wasm sha256:a8abbd8207aff9eb54c58953468d411b50f632d4980dd75014e8c9abbcf7bfcb 580 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-mod"
+leaf fn 3 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :mod t2 :long t3] [:Arith :sub t3 :long t1]] [:fn [[t0] t1]]]
-pipeline abi modules 6 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractCollection/-int32" ["x"] [1 :any "no-axiom -"]]
-cost none :any 1
+pipeline abi modules 28 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractCollection/-int32" ["x"] [1 :op "-" ["raw" "raw"] [2 :any "no-axiom vs.core/num-mod"] [3 :const 2147483648]]]
+cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

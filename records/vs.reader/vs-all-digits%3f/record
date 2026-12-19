@@ -3,28 +3,15 @@ name vs.reader/vs-all-digits?
 source src/vs/reader.vs
 span sha256:f5ff2f1e9da0c88ba33d6d2e39d498b0d6baee49f5af60e70ca06b32aad73b54 237
 module fn fn.wasm sha256:952e0bf71886d6c3ac0f692d848a4a3f38a54955f2581f36f1557dda4eb42b14 1852 kind=1
-module meta meta.wasm sha256:e81e46f7672969fd5568f5fc3e842d0aa97d64f51beaf661d3c6279f55dceca2 662 kind=0
 leaf fn 0 "length"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/rt-scope-open-mark"
 leaf fn 4 "charCodeAt"
 leaf fn 5 "vs.core/num-lt"
-leaf meta 0 "vs.reader/vs-all-digits?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-all-digits?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

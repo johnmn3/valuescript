@@ -2,8 +2,7 @@ vs-record 1
 name eve.flat.chunk/field-class
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-order 1
-module fn fn.wasm sha256:e043c37ff9146a32941659d28e23437de70c3b91374e89071381dad52aa0e293 7254 kind=1 arity=66
+module fn fn.wasm sha256:4c81e545be2f7890551238b8f0981c76fd9c7f4b116ccaa19ffa527cf280a4d1 7236 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.flat.chunk/TypedVal"
 leaf fn 2 "lookup-value"
@@ -35,20 +34,21 @@ leaf fn 27 "java.lang/Double"
 leaf fn 28 "vs.core/prog-h-type-object"
 leaf fn 29 "map?"
 leaf fn 30 "java.lang.Class"
-leaf fn 31 "values-equal"
-leaf fn 32 "\x02:name"
-leaf fn 33 "vs.interop/class-name-of"
-leaf fn 34 "vs.interop/linearize"
-leaf fn 35 "empty?"
-leaf fn 36 "first"
-leaf fn 37 "rest"
-leaf fn 38 "java.lang/Float"
-leaf fn 39 "java.lang/Long"
-leaf fn 40 "java.lang/Integer"
-leaf fn 41 "java.lang/Boolean"
+leaf fn 31 "\x02:name"
+leaf fn 32 "vs.interop/class-name-of"
+leaf fn 33 "vs.interop/linearize"
+leaf fn 34 "empty?"
+leaf fn 35 "first"
+leaf fn 36 "rest"
+leaf fn 37 "java.lang/Float"
+leaf fn 38 "java.lang/Long"
+leaf fn 39 "java.lang/Integer"
+leaf fn 40 "java.lang/Boolean"
 type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Get [:or :nil t0] [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] t2]] [:fn [[[:any [:no-summary "vs.core/rt-field"]] [:or :nil t0]] [:tuple :keyword [:any :apply-unknown]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.flat.chunk/field-class" ["rep" "types"] [1 :if [2 :any "= of other than numbers and chars"] [3 :any "vector-items"] [4 :if [5 :any "= of other than numbers and chars"] [6 :op "vector" ["any" "any"] [7 :const :kw] [8 :const 1]] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "eve.flat.chunk/field-class" [12 :any "no-axiom vs.core/rt-field"] [13 :var "types"]] [14 :if [15 :any "no-axiom coll?"] [16 :op "vector" ["any" "any"] [17 :const :kw] [18 :const 0]] [19 :any "vector-items"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.flat.chunk/field-class" ["rep" "types"] [1 :if [2 :any "= of other than numbers and chars"] [3 :any "vector-items"] [4 :if [5 :any "= of other than numbers and chars"] [6 :op "vector" ["any" "any"] [7 :const ":prim"] [8 :const 1]] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "eve.flat.chunk/field-class" [12 :any "no-axiom vs.core/rt-field"] [13 :var "types"]] [14 :if [15 :any "no-axiom coll?"] [16 :op "vector" ["any" "any"] [17 :const ":ser"] [18 :const 0]] [19 :any "vector-items"]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

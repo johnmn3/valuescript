@@ -2,22 +2,7 @@ vs-record 1
 name eve.deftype-proto.macros.registry/compute-layout
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:9e3c7692795b96ec80b84132524c00399381ab9efcea302512e29dff7817eaff 939
-module meta meta.wasm sha256:d209fa8d0a4e104acd020f456281f8b581a5df85b7e376afb6088e2202c638e6 800 kind=0
 module fn fn.wasm sha256:bc68a7d4b30af4cb6c8d7bf34ad574a738d0697b6b4ecefa3fcc944eec9b0555 9110 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.macros.registry/compute-layout"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.macros.registry"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01compute-layout"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01parsed-fields"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "empty?"
 leaf fn 2 "persistent!"
@@ -54,12 +39,10 @@ leaf fn 32 "\x02:uint32"
 leaf fn 33 "\x02:float32"
 leaf fn 34 "\x02:float64"
 leaf fn 35 "\x02:serialized"
-inline eve.deftype-proto.macros.registry/align-offset
-inline eve.deftype-proto.macros.registry/field-alignment
-inline eve.deftype-proto.macros.registry/field-size
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get [:or :nil t1] [:key :cached?] t2] [:Get [:or :nil t1] [:key :type-class] t3] [:Get [:or :nil t1] [:key :type-hint] t4] [:Join t0 [:seq t1] t5] [:Join t5 [:seq t1] t6] [:Seqable t6 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.macros.registry/compute-layout" ["parsed-fields"] [1 :loop [["fields" [2 :var "parsed-fields"]] ["offset" [3 :const 4]] ["result" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom empty?"] [7 :any "map-items"] [8 :let "f" [9 :any "no-axiom first"] [10 :if [11 :any "dom get"] [12 :recur [13 :any "no-axiom rest"] [14 :var "offset"] [15 :let "t__tdf704466052_1" [16 :var "result"] [17 :let "x__tdf704466052_1" [18 :any "no-axiom assoc"] [19 :op "conj" ["any" "box"] [20 :var "t__tdf704466052_1"] [21 :var "x__tdf704466052_1"]]]]] [22 :let "sz" [23 :if [24 :op "identical?" ["any" "any"] [25 :const :kw] [26 :any "dom get"]] [27 :const 4] [28 :call "eve.deftype-proto.macros.registry/field-size" [29 :any "dom get"]]] [30 :let "alignment" [31 :if [32 :op "identical?" ["any" "any"] [33 :const :kw] [34 :any "dom get"]] [35 :const 4] [36 :call "eve.deftype-proto.macros.registry/field-alignment" [37 :any "dom get"]]] [38 :let "aligned-offset" [39 :call "eve.deftype-proto.macros.registry/align-offset" [40 :var "offset"] [41 :var "alignment"]] [42 :recur [43 :any "no-axiom rest"] [44 :op "+" ["raw" "raw"] [45 :var "aligned-offset"] [46 :var "sz"]] [47 :let "t__tdf704466052_6" [48 :var "result"] [49 :let "x__tdf704466052_6" [50 :any "no-axiom assoc"] [51 :op "conj" ["any" "any"] [52 :var "t__tdf704466052_6"] [53 :var "x__tdf704466052_6"]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.macros.registry/compute-layout" ["parsed-fields"] [1 :loop [["fields" [2 :var "parsed-fields"]] ["offset" [3 :const 4]] ["result" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom empty?"] [7 :any "map-items"] [8 :let "f" [9 :any "no-axiom first"] [10 :if [11 :any "dom get"] [12 :recur [13 :any "no-axiom rest"] [14 :var "offset"] [15 :let "t__tdf704466052_1" [16 :var "result"] [17 :let "x__tdf704466052_1" [18 :any "no-axiom assoc"] [19 :op "conj" ["any" "box"] [20 :var "t__tdf704466052_1"] [21 :var "x__tdf704466052_1"]]]]] [22 :let "sz" [23 :if [24 :op "identical?" ["any" "any"] [25 :const ":eve-type"] [26 :any "dom get"]] [27 :const 4] [28 :call "eve.deftype-proto.macros.registry/field-size" [29 :any "dom get"]]] [30 :let "alignment" [31 :if [32 :op "identical?" ["any" "any"] [33 :const ":eve-type"] [34 :any "dom get"]] [35 :const 4] [36 :call "eve.deftype-proto.macros.registry/field-alignment" [37 :any "dom get"]]] [38 :let "aligned-offset" [39 :call "eve.deftype-proto.macros.registry/align-offset" [40 :var "offset"] [41 :var "alignment"]] [42 :recur [43 :any "no-axiom rest"] [44 :op "+" ["raw" "raw"] [45 :var "aligned-offset"] [46 :var "sz"]] [47 :let "t__tdf704466052_6" [48 :var "result"] [49 :let "x__tdf704466052_6" [50 :any "no-axiom assoc"] [51 :op "conj" ["any" "any"] [52 :var "t__tdf704466052_6"] [53 :var "x__tdf704466052_6"]]]]]]]]]]]]]
 cost none :any 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

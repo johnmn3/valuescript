@@ -1,10 +1,4 @@
-clojure.core/merge
-list
 vs.core/char-code-at-0
 vs.core/num-inc
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs3
-vs.core/rt-var-of-fn
 vs.macros/defn-core

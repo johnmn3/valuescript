@@ -3,7 +3,6 @@ name vs.macros/-agg-pure-roster
 source src/vs/macros.vs
 span sha256:c2c7d315defac3bb7226dbc4038b6d6d148bf5c3dfdb67fd6bb20d67a6f8e0f7 776
 module fn fn.wasm sha256:94d5618887d56339d2d69f51018145cecd568480d0627bc18186defb31adbffd 2484 kind=1
-module meta meta.wasm sha256:21a8788f60f1b59442888c7ebcc761c05804d0abee4e0ed49e146f555beab78e 709 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "inc"
 leaf fn 2 "dec"
@@ -33,24 +32,11 @@ leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.form-runtime/isVector"
 leaf fn 27 "vs.form-runtime/isList"
 leaf fn 28 "vs.form-runtime/makeVector"
-leaf meta 0 "vs.macros/-agg-pure-roster"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-pure-roster"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:fn [[] [:any [:no-summary "vs.form-runtime/makeVector"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-num-runtime
 source src/vs/jit_wasm.vs
 span sha256:749daf0ab86318aebbe2e786ffcdeeb5ea4fc56810e4124efa576b079682b9d0 1554
-module fn fn.wasm sha256:1f3f701a04814dd151dd1f71ac4dac52c531bb65ca18feca952c82c52237a1cc 1265 kind=1
-module meta meta.wasm sha256:ae893f46c9258dd0d205d322e2567afcb5b8b945816ee032770621ceabc7a5e0 685 kind=0
+module fn fn.wasm sha256:0a9936004be439993c47a7e847b73969b068abd7a44d720e197755d34be7821a 1454 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.jit-wasm/wh-fi-box-f64"
@@ -13,29 +12,17 @@ leaf fn 5 "vs.jit.wasm-builder/local-set"
 leaf fn 6 "vs.jit.wasm-builder/local-get"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 8 "vs.jit.wasm-builder/f64-eq"
-leaf fn 9 "vs.jit.wasm-builder/f64-const"
-leaf fn 10 "vs.jit.wasm-builder/f64-ge"
-leaf fn 11 "vs.jit.wasm-builder/i32-and"
-leaf fn 12 "vs.jit.wasm-builder/f64-le"
-leaf fn 13 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 14 "vs.jit.wasm-builder/i32-trunc-f64-s"
-leaf fn 15 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf meta 0 "vs.jit-wasm/w5-emit-box-num-runtime"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-box-num-runtime"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 9 "vs.core/rt-dbl-bits"
+leaf fn 10 "vs.jit.wasm-builder/f64-const"
+leaf fn 11 "vs.jit.wasm-builder/f64-ge"
+leaf fn 12 "vs.jit.wasm-builder/i32-and"
+leaf fn 13 "vs.jit.wasm-builder/f64-le"
+leaf fn 14 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 15 "vs.jit.wasm-builder/i32-trunc-f64-s"
+leaf fn 16 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

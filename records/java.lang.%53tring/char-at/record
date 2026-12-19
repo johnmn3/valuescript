@@ -2,26 +2,29 @@ vs-record 1
 name java.lang.String/char-at
 source src/java/lang/String.vs
 span sha256:52418546b27610603b276f76e71f298cb830eec7f8b16f4f67fdaa64c5dee4a3 276
-module fn fn.wasm sha256:ef1ec9bf9bcd0ec85460f7b5306fd61737e34e83090d1a446079470365dfa344 999 kind=1 arity=66
+module fn fn.wasm sha256:2f5a208f49b0b9c42de548e9977387ed657cc49df99755fd78a986c76b68a245 1315 kind=1 arity=66
 leaf fn 0 "java.lang.String/units"
-leaf fn 1 "count"
-leaf fn 2 "less-than"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "Index "
-leaf fn 5 " out of bounds for length "
-leaf fn 6 "str"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "nth"
-leaf fn 14 "char"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "Index "
+leaf fn 7 " out of bounds for length "
+leaf fn 8 "str"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "\x02:cause"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-nth-door"
+leaf fn 16 "vs.core/prog--nth--2"
+leaf fn 17 "char"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0 :string] :char]]]
-pipeline abi modules 150 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/char-at" ["s" "k"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :any "no-axiom count"] [6 :if [7 :let "or__0" [8 :any "no-axiom <"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom >="]]] [13 :call "java.lang.String/sioobe!" [14 :any "no-axiom str"]] [15 :any "no-axiom char"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/char-at" ["s" "k"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :any "count-receiver"] [6 :if [7 :let "or__0" [8 :any "op < on a non-number"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom vs.core/num-ge"]]] [13 :call "java.lang.String/sioobe!" [14 :any "no-axiom str"]] [15 :any "no-axiom char"]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

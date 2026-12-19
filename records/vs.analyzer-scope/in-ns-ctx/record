@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/in-ns-ctx
 source src/vs/analyzer_scope.vs
 span sha256:8b74c3ddbf7bcb0127665980b7da3ac5a69c70d6275f29246dbe90614cd14ace 308
-module fn fn.wasm sha256:a627e600b4a755a4462bbebb4d144bd396518c3b06d1a29348173c7526c5105a 3950 kind=1
+module fn fn.wasm sha256:697b73035fecd6a81276a369ee3ad1b5000685e40b35ab14bc4aea224592571f 4106 kind=1
 module meta meta.wasm sha256:bddd79d812d0bec95684d4a7eefbf2541f5b6c42e63a2bbeb70c863d1465d7b6 671 kind=0
 leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.core/num-equals"
@@ -40,5 +40,7 @@ inline vs.analyzer-scope/nsc-register!
 inline vs.analyzer-scope/nsc-registered
 inline vs.analyzer-scope/quoted-form
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

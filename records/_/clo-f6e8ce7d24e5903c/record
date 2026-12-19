@@ -1,0 +1,38 @@
+vs-record 1
+name clo-f6e8ce7d24e5903c
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-f6e8ce7d24e5903c clo-f6e8ce7d24e5903c.wasm sha256:f056ee0827d40dcea011a7aaa26245390d96c65aa355483f3ba5f8929b1876e0 3561 kind=1 cid=clo-f6e8ce7d24e5903c capc=0 argc=1 arity=65
+leaf clo-f6e8ce7d24e5903c 0 "\x02:ctx"
+leaf clo-f6e8ce7d24e5903c 1 "vs.core/prog-h-raw-get"
+leaf clo-f6e8ce7d24e5903c 2 "\x02:off"
+leaf clo-f6e8ce7d24e5903c 3 "\x02:mm"
+leaf clo-f6e8ce7d24e5903c 4 "vs.core/rt-setof-own"
+leaf clo-f6e8ce7d24e5903c 5 "transient"
+leaf clo-f6e8ce7d24e5903c 6 "eve.flat.chunk/set-elements"
+leaf clo-f6e8ce7d24e5903c 7 "vs.core/rt-indexed?"
+leaf clo-f6e8ce7d24e5903c 8 "vs.core/rt-count-raw"
+leaf clo-f6e8ce7d24e5903c 9 "vs.core/char-count"
+leaf clo-f6e8ce7d24e5903c 10 "vs.core/rt-lng-bits"
+leaf clo-f6e8ce7d24e5903c 11 "vs.core/rt-nth-door"
+leaf clo-f6e8ce7d24e5903c 12 "vs.core/prog--nth--2"
+leaf clo-f6e8ce7d24e5903c 13 "eve.flat.chunk/flat-handle?"
+leaf clo-f6e8ce7d24e5903c 14 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf clo-f6e8ce7d24e5903c 15 "vs.core/rt-ptc-call1"
+leaf clo-f6e8ce7d24e5903c 16 "eve.flat.chunk/to-rep"
+leaf clo-f6e8ce7d24e5903c 17 "vs.core/rt-conj-door"
+leaf clo-f6e8ce7d24e5903c 18 "vs.core/prog--conj!--2"
+leaf clo-f6e8ce7d24e5903c 19 "vs.core/rt-range-parts"
+leaf clo-f6e8ce7d24e5903c 20 "vs.core/num-long"
+leaf clo-f6e8ce7d24e5903c 21 "seq"
+leaf clo-f6e8ce7d24e5903c 22 "first"
+leaf clo-f6e8ce7d24e5903c 23 "next"
+leaf clo-f6e8ce7d24e5903c 24 "persistent!"
+leaf clo-f6e8ce7d24e5903c 25 "some?"
+leaf clo-f6e8ce7d24e5903c 26 "eve.flat.chunk/MetaVal--vs-shape"
+leaf clo-f6e8ce7d24e5903c 27 "lookup-value"
+leaf clo-f6e8ce7d24e5903c 28 "\x02:vs-lay--249236041"
+leaf clo-f6e8ce7d24e5903c 29 "vs.core/rt-struct-alloc-t"
+leaf clo-f6e8ce7d24e5903c 30 "vs.core/rt-struct-set-mut"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

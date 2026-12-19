@@ -3,7 +3,6 @@ name vs.core/prog--clojure-string--capitalize
 source src/vs/core.vs
 span sha256:85670997524e51f41a75e7ecb5c16bf5a06404795bfbb6c63cc28a6d01a8667f 314
 module fn fn.wasm sha256:ff4d7a5bd57d5a1538d12b154c8ba75a5dad7435fae7f123fc072d27a9ef027f 1181 kind=1
-module meta meta.wasm sha256:f82bae7ad3eacc40e5e4e68658e2cd89722c5332cf6865ca19e0ef0c22b938b6 694 kind=0
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,21 +12,9 @@ leaf fn 5 "vs.core/rt-ssub"
 leaf fn 6 "vs.core/rt-first-char"
 leaf fn 7 "vs.core/prog-h-cs-case"
 leaf fn 8 "vs.core/rt-scat"
-leaf meta 0 "vs.core/prog--clojure-string--capitalize"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-string--capitalize"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cs-char-at
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

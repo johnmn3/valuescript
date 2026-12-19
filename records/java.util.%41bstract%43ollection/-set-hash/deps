@@ -1,5 +1,5 @@
-+
 java.util.AbstractCollection/-int32
 java.util.AbstractCollection/-java-hash
 reduce
+vs.core/num-add
 vs.macros/defn-core

@@ -3,24 +3,12 @@ name eve.jlog/STRIPE_STRIDE
 source vendor/eve/src/eve/jlog.cljc
 span sha256:65f2f8e625934d7b1331882ae4e788847d7b9aab935bdd47baeb4e3408e8e43c 30
 module value value.wasm sha256:dc5612a358ea01365703f0b063f5c338520c825571683ac35fa4598d4c7f2420 461 kind=2
-module meta meta.wasm sha256:057cd33871d906d122d1cc37e85b19cbd4909a8adb097b18a3ed7455e1a34d76 690 kind=0
 leaf value 0 "eve.jlog/STRIPE_STRIDE"
 leaf value 1 "vs.core/rt-def-set!"
-leaf meta 0 "eve.jlog/STRIPE_STRIDE"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01STRIPE_STRIDE"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:const"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/STRIPE_STRIDE" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

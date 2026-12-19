@@ -3,26 +3,12 @@ name vs.analyzer-scope/git-prefix?
 source src/vs/analyzer_scope.vs
 span sha256:9d9502278f250239d431fb68bfac36f4bd28847c9deb65ec70dbcbb7803c9c6e 131
 module fn fn.wasm sha256:4974d74ea2ff01491a4d7fae2c85f7e98c9520094eb0b04c8431ae22ce510c35 567 kind=1
-module meta meta.wasm sha256:c0a3a07882d16aaf7a45e99812fc3df001f5131021cd730450b26b6eca8cc655 684 kind=0
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-ssub"
 leaf fn 3 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer-scope/git-prefix?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01git-prefix?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01p"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

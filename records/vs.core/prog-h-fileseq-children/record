@@ -3,7 +3,6 @@ name vs.core/prog-h-fileseq-children
 source src/vs/core.vs
 span sha256:0040616070af14f50550b6b287138ac6fe352c6dc3169c64b6ab116d885d1f1f 911
 module fn fn.wasm sha256:b0e64e5bb99864b2d9244393f211966d2de68a423c0224b1ae1564c49f3d3691 4455 kind=1
-module meta meta.wasm sha256:09a070637b2952369607a1b36d5e7071706177cb8112b42cd8718802d45d5ffc 676 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "wasi/path-readdir"
@@ -23,21 +22,13 @@ leaf fn 15 "/"
 leaf fn 16 "vs.core/rt-accpush"
 leaf fn 17 "mmap/i64"
 leaf fn 18 "vs.core/num-le"
-leaf meta 0 "vs.core/prog-h-fileseq-children"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fileseq-children"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fileseq-join
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accnew"]]]]]
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-direct wasi:filesystem/preopens wasi/path-readdir
+caps-direct wasi:filesystem/types wasi/path-readdir
+caps-path wasi:filesystem/preopens vs.core/prog-h-fileseq-children wasi/path-readdir
+caps-path wasi:filesystem/types vs.core/prog-h-fileseq-children wasi/path-readdir
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

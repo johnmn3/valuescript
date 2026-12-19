@@ -2,28 +2,7 @@ vs-record 1
 name eve.flat.chunk/scalar-body
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a211a8f33e416604e7b52c6fb513dcb707401a5c3ed3ce95ba90d5e10df5c74b 1160
-module meta meta.wasm sha256:222433f0a63dfde9fc7ca13bc6eac2b3a42d444707380c63a18d1390801251ca 1267 kind=0
-module fn fn.wasm sha256:a8fcf6d545b59d74b671812f402d134d5f994d2dd1cb3c09a3dedb4c99a1d0ed 17849 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/scalar-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scalar-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x's Eve bytes without the magic prefix; nil is the single byte 0x00,\x0a   a host byte array the 0x28 node of \xc2\xa73. A reference (tag 0x15) is\x0a   refused. The bytes are the host codec's flat element\x0a   (flat-bytes-of-plain: value->eve-bytes, or on ClojureScript the JS\x0a   codec's serialize-flat-element \xe2\x80\x94 the same bytes on every host), so\x0a   scalar identity is Eve's existing cross-host contract."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01bytes"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:6014042b2ff3f3aaa7d1439f9c56d50e17736c9b2552af4410d0ab57c8983b1f 17855 kind=1 arity=65
 leaf fn 0 "byte-array"
 leaf fn 1 "[B"
 leaf fn 2 "vs.interop/for-name"
@@ -31,7 +10,7 @@ leaf fn 3 "map?"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "get"
 leaf fn 6 "java.lang.Class"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "\x02:name"
 leaf fn 9 "vs.interop/class-name-of"
 leaf fn 10 "vs.interop/linearize"
@@ -78,23 +57,11 @@ leaf fn 50 "\x02:eve.flat.chunk/unwritable"
 leaf fn 51 "\x02:value"
 leaf fn 52 "ex-info"
 leaf fn 53 "throw-error"
-inline eve.encoding/make-bytes
-inline eve.flat-io/buf
-inline eve.flat-io/buf-bytes
-inline eve.flat-io/buf-chunk
-inline eve.flat-io/buf-pos
-inline eve.flat-io/buf-u8
-inline eve.flat-io/chunk
-inline eve.flat-io/chunk-bytes
-inline eve.flat-io/chunk-len
-inline eve.flat-io/u8
-inline eve.flat.chunk/byte-len
-inline eve.flat.chunk/bytes-range
-inline eve.flat.chunk/flat-bytes-of-plain
-inline eve.flat.chunk/host-bytes?
 type 1 [:fn [[[:or :nil :ratio]] [:any [:no-summary "binary"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/scalar-body" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :call "eve.encoding/make-bytes" [4 :const 1]] [5 :if [6 :call "eve.flat.chunk/host-bytes?" [7 :var "x"]] [8 :let "n" [9 :call "eve.flat.chunk/byte-len" [10 :var "x"]] [11 :let "w" [12 :call "eve.flat-io/buf" [13 :const 4]] [14 :let "_" [15 :call "eve.flat-io/buf-u8" [16 :var "w"] [17 :const 40]] [18 :let "_'1" [19 :call "eve.flat-io/buf-varint" [20 :var "w"] [21 :var "n"]] [22 :let "_'2" [23 :call "eve.flat-io/buf-bytes" [24 :var "w"] [25 :var "x"] [26 :const 0] [27 :var "n"]] [28 :call "eve.flat-io/chunk-bytes" [29 :call "eve.flat-io/buf-chunk" [30 :var "w"] [31 :call "eve.flat-io/buf-pos" [32 :var "w"]]]]]]]]] [33 :let "bs" [34 :call "eve.flat.chunk/flat-bytes-of-plain" [35 :var "x"]] [36 :let "c" [37 :call "eve.flat-io/chunk" [38 :var "bs"]] [39 :let "n'1" [40 :call "eve.flat-io/chunk-len" [41 :var "c"]] [42 :let "strip" [43 :if [44 :let "and__0" [45 :op ">" ["raw" "raw"] [46 :var "n'1"] [47 :const 2]] [48 :if [49 :var "and__0"] [50 :let "and__1" [51 :any "no-axiom =="] [52 :if [53 :var "and__1"] [54 :any "no-axiom =="] [55 :var "and__1"]]] [56 :var "and__0"]]] [57 :const 2] [58 :const 0]] [59 :let "_'3" [60 :if [61 :let "and__0'1" [62 :op ">" ["raw" "raw"] [63 :var "n'1"] [64 :var "strip"]] [65 :if [66 :var "and__0'1"] [67 :any "no-axiom =="] [68 :var "and__0'1"]]] [69 :any "op throw"] [70 :const nil]] [71 :call "eve.flat.chunk/bytes-range" [72 :var "bs"] [73 :var "strip"] [74 :var "n'1"]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

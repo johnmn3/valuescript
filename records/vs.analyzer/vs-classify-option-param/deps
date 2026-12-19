@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 not
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
@@ -9,10 +7,6 @@ vs.analyzer/wit-kind
 vs.analyzer/wit-name
 vs.analyzer/wit-type-or-bare
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

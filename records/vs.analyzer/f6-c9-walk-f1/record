@@ -3,7 +3,6 @@ name vs.analyzer/f6-c9-walk-f1
 source src/vs/analyzer.vs
 span sha256:08336c56991a0512abf1061bb23c22527308890d870ca3663770b1bac04e4065 563
 module fn fn.wasm sha256:b2bc2d08ec2528254bb019f5b2b0a2f780dc40c7a11028ea8640b3c16425221b 2279 kind=1
-module meta meta.wasm sha256:5e5ea8d6153f4eb67a2e862938a80594470b2781dea5e0adf867b1d6dbfd772a 680 kind=0
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,22 +18,10 @@ leaf fn 11 "vs.analyzer/f1-sites"
 leaf fn 12 "vs.analyzer/f1-helpers"
 leaf fn 13 "js-nth"
 leaf fn 14 "vs.analyzer/f1-walk"
-leaf meta 0 "vs.analyzer/f6-c9-walk-f1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-walk-f1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-on?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f6-c9-walk-f1 vs.analyzer/f1-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

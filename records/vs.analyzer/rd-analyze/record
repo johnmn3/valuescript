@@ -5,7 +5,6 @@ span sha256:f7cfa8b278d555d23b3b49584280ddbd92562d2762c49a50052db7e50922c64d 237
 module fn fn.wasm sha256:15209baf31d82ad538e401279c747422083c5e8ef92ce1a3578e62a1a583b2b7 617 kind=1
 module clo-14ab126d9fd82337 clo-14ab126d9fd82337.wasm sha256:6918eb7ed476f317ce4d7ae206774f781ab3d7890cc6817893f0a6a8473562af 359 kind=1 cid=clo-14ab126d9fd82337 capc=4 argc=0
 module clo-e1d19d8cfb911b8b clo-e1d19d8cfb911b8b.wasm sha256:2a3ded9ab2876b4c17eb14455c080c2f2fe687b5ef467537d07e4c3652ed7878 447 kind=1 cid=clo-e1d19d8cfb911b8b capc=0 argc=0
-module meta meta.wasm sha256:3fe5ad7a4564bd28df1bb226671814b51e68bb567ae842038f4fda904d99ae1f 690 kind=0
 leaf fn 0 "vs.analyzer/rd-pending"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -20,22 +19,7 @@ leaf clo-e1d19d8cfb911b8b 0 "vs.analyzer/rd-busy"
 leaf clo-e1d19d8cfb911b8b 1 "lookup-value"
 leaf clo-e1d19d8cfb911b8b 2 "reset!"
 leaf clo-e1d19d8cfb911b8b 3 "vs.analyzer/rd-slurp-arm"
-leaf meta 0 "vs.analyzer/rd-analyze"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-analyze"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01scope"
-leaf meta 10 "\x01ns"
-leaf meta 11 "\x01opts"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

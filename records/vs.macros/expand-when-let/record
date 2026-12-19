@@ -3,26 +3,9 @@ name vs.macros/expand-when-let
 source src/vs/macros.vs
 span sha256:7ae9b47952305c1c8708b20969d08fbd8c04feebf69163274ac86a6fdf0aaf48 72
 module fn fn.wasm sha256:9ceca1a6a0ace31eb92cfd353520f438daefd32c98bdd49980f5c3035d55e3c5 356 kind=1
-module meta meta.wasm sha256:5302d17545551ea3b97bd9b1d5547969abe3845a5d7593215434b5f0b2187d29 754 kind=0
 leaf fn 0 "vs.macros/when-let-core"
-leaf meta 0 "vs.macros/expand-when-let"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.macros"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01expand-when-let"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bindings"
-leaf meta 12 "\x01&"
-leaf meta 13 "\x01body"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

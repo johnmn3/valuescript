@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.cell/route!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:dc8d2014a5a3d2b751bb51f211db355ceb6d18e57ec5a7d05fe59aad5a114839 779
-module meta meta.wasm sha256:ceae78743a734084a488b86993d7da9d8ecc0573330c3d56c56920a9e2782157 1278 kind=0
 module fn fn.wasm sha256:2d0693bff551ec3245f5fa50eab1fae4b6c2d75ca3110b4afa19e7fb03ffdfc3 4405 kind=1 arity=67
-leaf meta 0 "eve.thread.cell/route!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01route!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Send entry e's descriptor (queued, its work data) to member to, which runs it: claimed on to's behalf (:running,\x0a   owner to) and kept here until its result comes back. pool-desc: the pool as data, so to binds it (empty: to has\x0a   it). A routed descriptor lives in its home isolate, whose one thread is the only one that touches it \xe2\x80\x94 read and\x0a   reset here, no compare-and-set \xe2\x80\x94 and it is kept only once the send has gone (a refused send leaves nothing)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01e"
-leaf meta 12 "\x01to"
-leaf meta 13 "\x01pool-desc"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "deref"
 leaf fn 1 "System/currentTimeMillis"
 leaf fn 2 "eve.thread.descriptor/claim"
@@ -65,12 +45,12 @@ leaf fn 38 "mmap/notify!"
 leaf fn 39 "eve.thread.cell/routed"
 leaf fn 40 "swap!"
 leaf fn 41 "vs.core/num-mul"
-inline eve.thread-host/self
-inline eve.thread-host/send!
-inline eve.thread.cell/now
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :mul :long t1 t3] [:Get t0 [:key :attempts] t4] [:Get t0 [:key :state] t5] [:Num t4]] [:fn [[[:atom t0] t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/route!" ["e" "to" "pool-desc"] [1 :let "_" [2 :let "when_let__0" [3 :call "eve.thread.descriptor/claim" [4 :any "dom deref"] [5 :var "to"] [6 :call "eve.thread.cell/now"]] [7 :if [8 :var "when_let__0"] [9 :let "dd" [10 :var "when_let__0"] [11 :let "_'1" [12 :any "dom reset!"] [13 :let "_'2" [14 :let "m" [15 :any "map-items"] [16 :call "eve.thread-host/send!" [17 :var "to"] [18 :if [19 :any "no-axiom contains?"] [20 :any "no-axiom assoc"] [21 :var "m"]]]] [22 :any "no-axiom swap!"]]]] [23 :const nil]]] [24 :const nil]]]
 cost none :any 4
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.cell/route! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

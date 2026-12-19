@@ -2,13 +2,14 @@ vs-record 1
 name eve.list/jvm-write-list!
 source vendor/eve/src/eve/list.cljc
 span sha256:de730dc5088c873ca46c7d2b5c0739f011ccd8f2bb515ebb068c51dc7249e48d 576
-order 1
 module fn fn.wasm sha256:5d4c6c531b6b962c89dd4ddb2a4b2fa5daec6f090bec52631fe1090837c69b2f 534 kind=1 arity=67
 leaf fn 0 "\x02:list"
 leaf fn 1 "eve.codec/write-collection!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.list/jvm-write-list!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const :kw] [3 :var "sio"] [4 :var "coll"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.list/jvm-write-list!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const ":list"] [3 :var "sio"] [4 :var "coll"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

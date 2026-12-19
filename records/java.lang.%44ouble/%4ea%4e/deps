@@ -1,1 +1,4 @@
+vs.core/prog-h-def-var!
 vs.core/rt-dbl
+vs.core/rt-dbl-bits
+vs.core/rt-var-of

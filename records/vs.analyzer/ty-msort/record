@@ -3,29 +3,15 @@ name vs.analyzer/ty-msort
 source src/vs/analyzer.vs
 span sha256:88fd2e69c76cdb5fa93eb9c17247e39281579c1b89361221bf5a6ef7795ff8f2 452
 module fn fn.wasm sha256:9575ed829e86d2e0a72bb3213096eac31543706821381bed79d148fa2db66345 2064 kind=1
-module meta meta.wasm sha256:bfe93ac8ff1b50b0e47014978b5e75e09fd240d7733a676c46fab6ddf32b402e 667 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
 leaf fn 4 "conj"
 leaf fn 5 "vs.analyzer/ty-merge-runs"
-leaf meta 0 "vs.analyzer/ty-msort"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-msort"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01lt"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-merge-pass
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Conj t4 t5 t6] [:Conj t4 t7 t8] [:Conj t5 t1 t12] [:Conj t9 [:tuple t1 t1] t10] [:Conj t9 [:tuple t1] t11] [:Counted t0] [:Counted t13] [:Counted t7] [:Join [:tuple] t10 t9] [:Join [:tuple] t12 t16] [:Join [:tuple] t6 t4] [:Join t0 t7 t3] [:Join t11 t9 t14] [:Join t14 t18 t13] [:Join t15 t12 t5] [:Join t16 t12 t17] [:Join t17 t12 t15] [:Join t8 t4 t18] [:Seqable t0 t1] [:Seqable t13 t7] [:Seqable t7 t1]] [:fn [[t0 [:fn [[t1 t1] t2]]] t3]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

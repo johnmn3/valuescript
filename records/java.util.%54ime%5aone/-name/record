@@ -2,28 +2,34 @@ vs-record 1
 name java.util.TimeZone/-name
 source src/java/util/TimeZone.vs
 span sha256:64180975f07eb4adfba1ebacb651c04616fdf84c03216a858cdc57e445061e47 289
-module fn fn.wasm sha256:534d2f7a5b5b1dd5557762b45c80d0e9d90e0ac24b012826b2aa7c06c0254512 1683 kind=1 arity=67
+module fn fn.wasm sha256:0969024ed7e8ea57ac6cfe23d80959423fbd8b56acecdbfc00dc203d0e379da7 3761 kind=1 arity=67
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"
-leaf fn 2 "get"
-leaf fn 3 "java.util.TimeZone/-zones"
-leaf fn 4 "lookup-value"
-leaf fn 5 "java.util.TimeZone/-fixed"
-leaf fn 6 "java.util.TimeZone/-custom-offset"
-leaf fn 7 "GMT"
-leaf fn 8 "\x02:raw"
-leaf fn 9 "\x02:dst"
-leaf fn 10 "\x02:rule"
-leaf fn 11 "\x02:names"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "greater-than"
-leaf fn 15 "values-equal"
-leaf fn 16 "nth"
-type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :id] t3] [:Join t0 t3 :string]] [:fn [[t0 [:or :nil t1] t2] [:any :union-width]]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-name" ["z" "daylight?" "style"] [1 :let "info" [2 :call "java.util.TimeZone/-info" [3 :var "z"]] [4 :let "names" [5 :any "dom get"] [6 :let "dl" [7 :let "and__0" [8 :var "daylight?"] [9 :if [10 :var "and__0"] [11 :any "no-axiom >"] [12 :var "and__0"]]] [13 :any "dom nth"]]]]]
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "java.util.TimeZone/-zones"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "java.util.TimeZone/-fixed"
+leaf fn 8 "java.util.TimeZone/-custom-offset"
+leaf fn 9 "GMT"
+leaf fn 10 "\x02:raw"
+leaf fn 11 "\x02:dst"
+leaf fn 12 "\x02:rule"
+leaf fn 13 "\x02:names"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/rt-nth-door"
+leaf fn 19 "vs.core/prog--nth--2"
+leaf fn 20 "vs.core/num-equals"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t3] [:Get t0 [:key :id] t4] [:Join t0 t4 t3]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-name" ["z" "daylight?" "style"] [1 :let "info" [2 :call "java.util.TimeZone/-info" [3 :var "z"]] [4 :let "names" [5 :any "dom get"] [6 :let "dl" [7 :let "and__0" [8 :var "daylight?"] [9 :if [10 :var "and__0"] [11 :op ">" ["raw" "raw"] [12 :any "dom get"] [13 :const 0]] [14 :var "and__0"]]] [15 :any "dom nth"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.task/ordinal
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6aa4441dde294d607f556e4ffa863a3567188147a0981785975300cd6bd323b2 438
-module meta meta.wasm sha256:cf032cf548c47297f31dbd41ff23d91e2b9a508e80f7fde54c2b75fd2be07e31 1018 kind=0
-module fn fn.wasm sha256:a292689e67ef1668e2402bc6b54aa083658414892e33b165be806f602eae8f1b 2567 kind=1 arity=66
-leaf meta 0 "eve.thread.task/ordinal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.task"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ordinal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Strings compared by their UTF-16 units (a host's own string order is not everyone's: ClojureCLR's is culture-aware,\x0a   putting : before \" where the JVM's puts it after)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:364bbf5be1c7657a8eb3d2b28d4e7c4aacc4c65226fec318b19b8f677242231d 2891 kind=1 arity=66
 leaf fn 0 "seq"
 leaf fn 1 "transient"
 leaf fn 2 "first"
@@ -38,10 +18,10 @@ leaf fn 11 "vs.core/num-mod"
 leaf fn 12 "persistent!"
 leaf fn 13 "compare"
 leaf fn 14 "vs.core/num-zero?"
-inline eve.encoding/utf16-units
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] [:or :nil t7]] [:Seqable t0 t2] [:Seqable t1 t5] [:Seqable t4 t3] [:Seqable t7 t6]] [:fn [[t0 t1] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.task/ordinal" ["a" "b"] [1 :loop [["x" [2 :any "no-axiom seq"]] ["y" [3 :any "no-axiom seq"]]] [4 :if [5 :let "and__0" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom nil?"] [10 :var "and__0"]]] [11 :const 0] [12 :if [13 :any "no-axiom nil?"] [14 :const -1] [15 :if [16 :any "no-axiom nil?"] [17 :const 1] [18 :let "c" [19 :any "no-axiom compare"] [20 :if [21 :any "no-axiom vs.core/num-zero?"] [22 :recur [23 :any "no-axiom next"] [24 :any "no-axiom next"]] [25 :var "c"]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

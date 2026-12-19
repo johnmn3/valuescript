@@ -2,16 +2,22 @@ vs-record 1
 name java.nio.charset.cjk/cp->jis
 source src/java/nio/charset/cjk.vs
 span sha256:eb1f941640d7d7ca6857de85c0f8f5a2b91b4d38bf3dcd1f007a0115dafb3f1f 242
-module fn fn.wasm sha256:3d91c9775e16cd185baea5d40bda9f40470b1c4d8e6eafc3b9b72759a2cba69f 1221 kind=1 arity=65
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "less-or-equal"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 "zipmap"
-leaf fn 4 "get"
+module fn fn.wasm sha256:5cd217bd9db9303b7798f0b7c21ced5e2fb3f0f3399f54311c612edc87240903 1251 kind=1 arity=65
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "zipmap"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t2 t3] [:Arith :sub t0 :long t2] [:Join [:tuple :long t3] [:or :nil [:tuple :long :long]] t4] [:Join [:tuple :long t3] t4 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 123 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.cjk/cp->jis" ["c"] [1 :if [2 :let "and__0" [3 :any "no-axiom >="] [4 :if [5 :var "and__0"] [6 :any "no-axiom <="] [7 :var "and__0"]]] [8 :any "vector-items"] [9 :if [10 :let "and__0'1" [11 :any "no-axiom >="] [12 :if [13 :var "and__0'1"] [14 :any "no-axiom <="] [15 :var "and__0'1"]]] [16 :any "vector-items"] [17 :any "dom get"]]]]
+pipeline abi modules 120 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.cjk/cp->jis" ["c"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-le"] [7 :var "and__0"]]] [8 :any "vector-items"] [9 :if [10 :let "and__0'1" [11 :any "no-axiom vs.core/num-ge"] [12 :if [13 :var "and__0'1"] [14 :any "no-axiom vs.core/num-le"] [15 :var "and__0'1"]]] [16 :any "vector-items"] [17 :any "dom get"]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

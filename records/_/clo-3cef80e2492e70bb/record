@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3cef80e2492e70bb
+source src/java/nio/charset/Charset.vs
+span sha256:82972c5d4306c6f8e649f1afda4c0635159f42127246c07ecc17ab116bc6d849 1377
+module clo-3cef80e2492e70bb clo-3cef80e2492e70bb.wasm sha256:b7da8390871e4dc02c1dbe780ca43d000c81db75f8c9d47d80112c43ca1d2412 731 kind=1 cid=clo-3cef80e2492e70bb capc=2 argc=1 arity=67
+leaf clo-3cef80e2492e70bb 0 "vs.core/num-mul"
+leaf clo-3cef80e2492e70bb 1 "vs.core/num-inc"
+leaf clo-3cef80e2492e70bb 2 "vs.core/num-add"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

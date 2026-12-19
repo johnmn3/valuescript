@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.cell/push-q
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4f323584e74e5ce679cd7c255b0954ebdf4ddfb6cd82205402d50987881b5059 68
-module meta meta.wasm sha256:0a324e9fc19705fbe933c6f17bff1876958da4fc2d0c889f83ebb932c05e1fa8 808 kind=0
 module fn fn.wasm sha256:a3dbd1ebf7b51555c45940d94fbba8053ecf314f529088c914050a90b33231fa 700 kind=1 arity=66
-leaf meta 0 "eve.thread.cell/push-q"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01push-q"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01e"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:t"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -32,8 +14,9 @@ leaf fn 7 "vs.core/num-inc"
 leaf fn 8 "lookup-value"
 leaf fn 9 "update"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 :keyword t2] [:Get t0 [:key :t] t3] [:Num t2]] [:fn [[t0 t1] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/push-q" ["q" "e"] [1 :any "no-axiom update"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

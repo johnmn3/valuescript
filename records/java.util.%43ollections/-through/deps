@@ -1,6 +1,8 @@
-get
 into
 map
+vs.core/prog--get--2
+vs.core/rt-get-door
 vs.core/rt-kvmap-own
+vs.core/rt-same?
 vs.interop/invoke
 vs.macros/defn-core

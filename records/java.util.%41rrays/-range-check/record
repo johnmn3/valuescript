@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Arrays/-range-check
 source src/java/util/Arrays.vs
 span sha256:7a93bdebdb43fd35a89b77f59d0772cfb14526ded6a714c1ac57f9369a623f2f 228
-module fn fn.wasm sha256:0eb32f01d799b0ff337dae0d05b3bf1b80452b229ed738766dd2d6821a68476f 1024 kind=1 arity=67
+module fn fn.wasm sha256:d25d6b9a6d5ec3db7143fd00a6db7d724b1b9133bc5de585be56d863b4ea4867 2042 kind=1 arity=67
 leaf fn 0 "fromIndex("
 leaf fn 1 ") > toIndex("
 leaf fn 2 ")"
@@ -14,11 +14,19 @@ leaf fn 7 "\x02:cause"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "throw-error"
 leaf fn 10 "Array index out of range: "
-leaf fn 11 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 11 "vs.core/rt-str2-door-l"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 15 "vs.core/num-gt"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/rt-str2-door"
 type 1 [:all [t0] [] [:fn [[t0 :string :string] :nil]]]
-pipeline abi modules 25 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Arrays/-range-check" ["n" "from" "to"] [1 :if [2 :any "no-axiom >"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :if [7 :any "no-axiom <"] [8 :call "java.util.Arrays/-aioobe" [9 :var "from"]] [10 :if [11 :any "no-axiom >"] [12 :call "java.util.Arrays/-aioobe" [13 :var "to"]] [14 :const nil]]]]]
+pipeline abi modules 21 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Arrays/-range-check" ["n" "from" "to"] [1 :if [2 :any "op > on a non-number"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :if [7 :any "op < on a non-number"] [8 :call "java.util.Arrays/-aioobe" [9 :var "from"]] [10 :if [11 :any "op > on a non-number"] [12 :call "java.util.Arrays/-aioobe" [13 :var "to"]] [14 :const nil]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

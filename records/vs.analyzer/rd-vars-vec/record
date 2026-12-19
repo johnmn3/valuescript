@@ -3,25 +3,13 @@ name vs.analyzer/rd-vars-vec
 source src/vs/analyzer.vs
 span sha256:319b7a063003df6bbb7e9f0a427073ed2a3f1975f93f141a830d3a8b48c60288 126
 module fn fn.wasm sha256:c382033c56cf1b69a76c739e33852b978341330c3fbe8bf48037a9ed63828beb 617 kind=1
-module meta meta.wasm sha256:164e5e3fb03c3b36dd6a3928a2961d419ec31d6dbfd2cc589ba52d647e403ba7 644 kind=0
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/rd-vars-vec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-vars-vec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

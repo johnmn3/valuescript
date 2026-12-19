@@ -2,11 +2,11 @@ vs-record 1
 name vs.interop/-class-name
 source src/vs/interop.vs
 span sha256:bc38df83ad0cce9da8a7feae0e450bd4bff69dbce0c3dee043fe645edbd03ad0 507
-module fn fn.wasm sha256:a4a5eb0789c9e4f736f989f35dce0f780b6a4b39b468c9bbea0d05138b7e403f 1283 kind=1 arity=65
+module fn fn.wasm sha256:e5103d5c26be81691ec93c5df2322f218f3defab381ed95418fd5eabcc7f8a85 1298 kind=1 arity=65
 leaf fn 0 "L."
-leaf fn 1 "clojure.string/starts-with?"
+leaf fn 1 "vs.core/char-starts-with?"
 leaf fn 2 "clojure.lang."
-leaf fn 3 "subs"
+leaf fn 3 "vs.core/rt-text-subs2"
 leaf fn 4 "str"
 leaf fn 5 "J."
 leaf fn 6 "java.lang."
@@ -18,10 +18,12 @@ leaf fn 11 "R."
 leaf fn 12 "java.util.regex."
 leaf fn 13 "I."
 leaf fn 14 "java.io."
-type 1 [:fn [[:string] :string]]
-pipeline abi modules 1 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/-class-name" ["a"] [1 :if [2 :call "clojure.string/starts-with?" [3 :var "a"] [4 :const :other]] [5 :any "str of other than a text and a raw number"] [6 :if [7 :call "clojure.string/starts-with?" [8 :var "a"] [9 :const :other]] [10 :any "str of other than a text and a raw number"] [11 :if [12 :call "clojure.string/starts-with?" [13 :var "a"] [14 :const :other]] [15 :any "str of other than a text and a raw number"] [16 :if [17 :call "clojure.string/starts-with?" [18 :var "a"] [19 :const :other]] [20 :any "str of other than a text and a raw number"] [21 :if [22 :call "clojure.string/starts-with?" [23 :var "a"] [24 :const :other]] [25 :any "str of other than a text and a raw number"] [26 :if [27 :call "clojure.string/starts-with?" [28 :var "a"] [29 :const :other]] [30 :any "str of other than a text and a raw number"] [31 :var "a"]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :string t0 t2] [:Join :string t2 t3] [:Join :string t3 t6] [:Join :string t4 t5] [:Join :string t5 t1] [:Join :string t6 t4]] [:fn [[t0] t1]]]
+pipeline abi modules 2 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/-class-name" ["a"] [1 :if [2 :any "no-axiom vs.core/char-starts-with?"] [3 :any "str of other than a text and a raw number"] [4 :if [5 :any "no-axiom vs.core/char-starts-with?"] [6 :any "str of other than a text and a raw number"] [7 :if [8 :any "no-axiom vs.core/char-starts-with?"] [9 :any "str of other than a text and a raw number"] [10 :if [11 :any "no-axiom vs.core/char-starts-with?"] [12 :any "str of other than a text and a raw number"] [13 :if [14 :any "no-axiom vs.core/char-starts-with?"] [15 :any "str of other than a text and a raw number"] [16 :if [17 :any "no-axiom vs.core/char-starts-with?"] [18 :any "str of other than a text and a raw number"] [19 :var "a"]]]]]]]]
+cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

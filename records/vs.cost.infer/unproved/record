@@ -5,7 +5,6 @@ span sha256:d406f0bc65b870b4e320b46ae41c13d53ae96c81c858b204f78e120f0bfb44c0 837
 module fn fn.wasm sha256:ac61091f50721165a9b4678eb42bb48dbdbfab88866ef273a364412abdbe168e 6337 kind=1
 module clo-8ae3c81245e4e458 clo-8ae3c81245e4e458.wasm sha256:a619325ddd621f5aa7c19ebb34b069c4019803f720c49b757cfea89c0c80da3b 671 kind=1 cid=clo-8ae3c81245e4e458 capc=1 argc=0
 module clo-44109aada51f4513 clo-44109aada51f4513.wasm sha256:e56dca1f5f90e81f1def989907f7a0de6f9965b4627eb5df59bf22164eaf793c 662 kind=1 cid=clo-44109aada51f4513 capc=0 argc=1
-module meta meta.wasm sha256:df9ee3bffc22c661cf105cc14bbe55f23e098b7490aac0021b9425b5a5ab5eae 848 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:bound"
 leaf fn 2 "get"
@@ -54,28 +53,10 @@ leaf clo-44109aada51f4513 4 "box"
 leaf clo-44109aada51f4513 5 "vs.cost.infer/in?"
 leaf clo-44109aada51f4513 6 "\x02:exceeds"
 leaf clo-44109aada51f4513 7 "first"
-leaf meta 0 "vs.cost.infer/unproved"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unproved"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "nil when the certificate c proves the claim, else [why node]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01x"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/all-nodes
 inline vs.cost.infer/lf-zero?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Get t0 [:key :bound] [:or :nil t5]] [:Get t0 [:key :c15] t7] [:Get t0 [:key :cir] t12] [:Get t0 [:key :kept] t13] [:Get t0 [:key :none] t14] [:Get t0 [:key :sigma] t3] [:Get t3 [:key :coef] t4] [:Get t3 [:key :const] t9] [:Get t5 [:key :coef] t6] [:Get t5 [:key :const] t10] [:Get t7 [:key :coef] t8] [:Get t7 [:key :const] t11] [:Join [:or :nil [:tuple :keyword :long] [:tuple [:or :keyword :nil] :nil]] t16 t2] [:Join [:or :nil t15] [:or :nil [:tuple :keyword :long] [:tuple [:or :keyword :nil] :nil] [:tuple [:or :keyword :nil] [:or :long :nil]]] t16] [:Join t15 [:or :nil [:tuple :keyword :nil]] [:or :nil t15]] [:Seqable t1 t27] [:Seqable t10 t21] [:Seqable t11 t23] [:Seqable t12 [:any :loop-widen]] [:Seqable t14 t17] [:Seqable t18 t24] [:Seqable t20 t25] [:Seqable t22 t26] [:Seqable t4 t18] [:Seqable t6 t20] [:Seqable t8 t22] [:Seqable t9 t19]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

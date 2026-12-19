@@ -2,25 +2,7 @@ vs-record 1
 name eve.set/hamt-val-reduce
 source vendor/eve/src/eve/set.cljc
 span sha256:d87654562d616113494b9586a97f3e07160bdfbab7aa1f4db299070e1b9bfb95 1598
-module meta meta.wasm sha256:2c0662ba29724b1cff037ff51ac9409c18b9c94b18c755c218f4003879bcad18 787 kind=0
 module fn fn.wasm sha256:a23c0048cfb4052ef6772abd1935c7c5084c5b5919bf3b9a20d64f3b294e55e1 27841 kind=1 arity=68
-leaf meta 0 "eve.set/hamt-val-reduce"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hamt-val-reduce"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01root-off"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01init"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "=="
@@ -49,15 +31,10 @@ leaf fn 24 "eve.codec/eve-bytes->value"
 leaf fn 25 "eve.set/hamt-val-reduce"
 leaf fn 26 "eve.set/COLLISION_HEADER_SIZE"
 leaf fn 27 "vs.core/num-ge"
-inline eve.hamt-util/popcount32
-inline eve.set/deserialize-val-bytes
-inline eve.set/values-start-off
-inline eve.slab-io/read-bytes
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 t2 t4] [:Join t0 t3 t2] [:Join t2 t1 t0] [:Join t2 t4 t3]] [:fn [[:nil :long [:fn [[t0 [:any [:arity "vs.core/num-bor" 4]]] t1]] t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.set/hamt-val-reduce" ["sio" "root-off" "f" "init"] [1 :if [2 :any "no-axiom =="] [3 :var "init"] [4 :let "nt" [5 :call "eve.slab-io/read-u8" [6 :var "sio"] [7 :var "root-off"] [8 :const 0]] [9 :let "case__0" [10 :any "no-axiom vs.core/num-int"] [11 :if [12 :op "=" ["raw" "raw"] [13 :var "case__0"] [14 :const 1]] [15 :let "data-bm" [16 :call "eve.slab-io/read-i32" [17 :var "sio"] [18 :var "root-off"] [19 :const 4]] [20 :let "node-bm" [21 :call "eve.slab-io/read-i32" [22 :var "sio"] [23 :var "root-off"] [24 :const 8]] [25 :let "dc" [26 :call "eve.hamt-util/popcount32" [27 :var "data-bm"]] [28 :let "cc" [29 :call "eve.hamt-util/popcount32" [30 :var "node-bm"]] [31 :let "vs" [32 :call "eve.set/values-start-off" [33 :var "node-bm"]] [34 :let "acc" [35 :loop [["i" [36 :const 0]] ["pos" [37 :var "vs"]] ["acc'1" [38 :var "init"]]] [39 :if [40 :let "or__0" [41 :any "no-axiom vs.core/num-ge"] [42 :if [43 :var "or__0"] [44 :var "or__0"] [45 :any "no-axiom reduced?"]]] [46 :var "acc'1"] [47 :let "vlen" [48 :call "eve.slab-io/read-i32" [49 :var "sio"] [50 :var "root-off"] [51 :var "pos"]] [52 :let "vbs" [53 :call "eve.slab-io/read-bytes" [54 :var "sio"] [55 :var "root-off"] [56 :op "+" ["box" "box"] [57 :var "pos"] [58 :const 4]] [59 :var "vlen"]] [60 :let "v" [61 :call "eve.set/deserialize-val-bytes" [62 :var "vbs"] [63 :var "sio"]] [64 :recur [65 :op "inc" ["raw"] [66 :var "i"]] [67 :op "+" ["raw" "raw" "raw"] [68 :var "pos"] [69 :const 4] [70 :var "vlen"]] [71 :any "lcall"]]]]]]] [72 :if [73 :any "no-axiom reduced?"] [74 :var "acc"] [75 :loop [["i'1" [76 :const 0]] ["acc'2" [77 :var "acc"]]] [78 :if [79 :let "or__0'1" [80 :any "no-axiom vs.core/num-ge"] [81 :if [82 :var "or__0'1"] [83 :var "or__0'1"] [84 :any "no-axiom reduced?"]]] [85 :var "acc'2"] [86 :let "child-off" [87 :call "eve.slab-io/read-i32" [88 :var "sio"] [89 :var "root-off"] [90 :op "+" ["box" "box"] [91 :any "op var"] [92 :op "*" ["box" "box"] [93 :var "i'1"] [94 :const 4]]]] [95 :recur [96 :op "inc" ["raw"] [97 :var "i'1"]] [98 :call "eve.set/hamt-val-reduce" [99 :var "sio"] [100 :var "child-off"] [101 :var "f"] [102 :var "acc'2"]]]]]]]]]]]]] [103 :if [104 :op "=" ["raw" "raw"] [105 :var "case__0"] [106 :const 2]] [107 :let "cc'1" [108 :call "eve.slab-io/read-u8" [109 :var "sio"] [110 :var "root-off"] [111 :const 1]] [112 :loop [["i'2" [113 :const 0]] ["pos'1" [114 :any "op var"]] ["acc'3" [115 :var "init"]]] [116 :if [117 :let "or__0'2" [118 :any "no-axiom vs.core/num-ge"] [119 :if [120 :var "or__0'2"] [121 :var "or__0'2"] [122 :any "no-axiom reduced?"]]] [123 :var "acc'3"] [124 :let "vlen'1" [125 :call "eve.slab-io/read-i32" [126 :var "sio"] [127 :var "root-off"] [128 :var "pos'1"]] [129 :let "vbs'1" [130 :call "eve.slab-io/read-bytes" [131 :var "sio"] [132 :var "root-off"] [133 :op "+" ["box" "box"] [134 :var "pos'1"] [135 :const 4]] [136 :var "vlen'1"]] [137 :let "v'1" [138 :call "eve.set/deserialize-val-bytes" [139 :var "vbs'1"] [140 :var "sio"]] [141 :recur [142 :op "inc" ["raw"] [143 :var "i'2"]] [144 :op "+" ["raw" "raw" "raw"] [145 :var "pos'1"] [146 :const 4] [147 :var "vlen'1"]] [148 :any "lcall"]]]]]]]] [149 :var "init"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.set/hamt-val-reduce" ["sio" "root-off" "f" "init"] [1 :if [2 :any "no-axiom =="] [3 :var "init"] [4 :let "nt" [5 :call "eve.slab-io/read-u8" [6 :var "sio"] [7 :var "root-off"] [8 :const 0]] [9 :let "case__0" [10 :any "no-axiom vs.core/num-int"] [11 :if [12 :op "=" ["raw" "raw"] [13 :var "case__0"] [14 :const 1]] [15 :let "data-bm" [16 :call "eve.slab-io/read-i32" [17 :var "sio"] [18 :var "root-off"] [19 :const 4]] [20 :let "node-bm" [21 :call "eve.slab-io/read-i32" [22 :var "sio"] [23 :var "root-off"] [24 :const 8]] [25 :let "dc" [26 :call "eve.hamt-util/popcount32" [27 :var "data-bm"]] [28 :let "cc" [29 :call "eve.hamt-util/popcount32" [30 :var "node-bm"]] [31 :let "vs" [32 :call "eve.set/values-start-off" [33 :var "node-bm"]] [34 :let "acc" [35 :loop [["i" [36 :const 0]] ["pos" [37 :var "vs"]] ["acc'1" [38 :var "init"]]] [39 :if [40 :let "or__0" [41 :any "no-axiom vs.core/num-ge"] [42 :if [43 :var "or__0"] [44 :var "or__0"] [45 :any "no-axiom reduced?"]]] [46 :var "acc'1"] [47 :let "vlen" [48 :call "eve.slab-io/read-i32" [49 :var "sio"] [50 :var "root-off"] [51 :var "pos"]] [52 :let "vbs" [53 :call "eve.slab-io/read-bytes" [54 :var "sio"] [55 :var "root-off"] [56 :op "+" ["box" "box"] [57 :var "pos"] [58 :const 4]] [59 :var "vlen"]] [60 :let "v" [61 :call "eve.set/deserialize-val-bytes" [62 :var "vbs"] [63 :var "sio"]] [64 :recur [65 :op "inc" ["raw"] [66 :var "i"]] [67 :op "+" ["raw" "raw" "raw"] [68 :var "pos"] [69 :const 4] [70 :var "vlen"]] [71 :call "@f" [72 :var "acc'1"] [73 :var "v"]]]]]]]] [74 :if [75 :any "no-axiom reduced?"] [76 :var "acc"] [77 :loop [["i'1" [78 :const 0]] ["acc'2" [79 :var "acc"]]] [80 :if [81 :let "or__0'1" [82 :any "no-axiom vs.core/num-ge"] [83 :if [84 :var "or__0'1"] [85 :var "or__0'1"] [86 :any "no-axiom reduced?"]]] [87 :var "acc'2"] [88 :let "child-off" [89 :call "eve.slab-io/read-i32" [90 :var "sio"] [91 :var "root-off"] [92 :op "+" ["box" "box"] [93 :const "#'eve.set/NODE_HEADER_SIZE"] [94 :op "*" ["box" "box"] [95 :var "i'1"] [96 :const 4]]]] [97 :recur [98 :op "inc" ["raw"] [99 :var "i'1"]] [100 :call "eve.set/hamt-val-reduce" [101 :var "sio"] [102 :var "child-off"] [103 :var "f"] [104 :var "acc'2"]]]]]]]]]]]]] [105 :if [106 :op "=" ["raw" "raw"] [107 :var "case__0"] [108 :const 2]] [109 :let "cc'1" [110 :call "eve.slab-io/read-u8" [111 :var "sio"] [112 :var "root-off"] [113 :const 1]] [114 :loop [["i'2" [115 :const 0]] ["pos'1" [116 :const "#'eve.set/COLLISION_HEADER_SIZE"]] ["acc'3" [117 :var "init"]]] [118 :if [119 :let "or__0'2" [120 :any "no-axiom vs.core/num-ge"] [121 :if [122 :var "or__0'2"] [123 :var "or__0'2"] [124 :any "no-axiom reduced?"]]] [125 :var "acc'3"] [126 :let "vlen'1" [127 :call "eve.slab-io/read-i32" [128 :var "sio"] [129 :var "root-off"] [130 :var "pos'1"]] [131 :let "vbs'1" [132 :call "eve.slab-io/read-bytes" [133 :var "sio"] [134 :var "root-off"] [135 :op "+" ["box" "box"] [136 :var "pos'1"] [137 :const 4]] [138 :var "vlen'1"]] [139 :let "v'1" [140 :call "eve.set/deserialize-val-bytes" [141 :var "vbs'1"] [142 :var "sio"]] [143 :recur [144 :op "inc" ["raw"] [145 :var "i'2"]] [146 :op "+" ["raw" "raw" "raw"] [147 :var "pos'1"] [148 :const 4] [149 :var "vlen'1"]] [150 :call "@f" [151 :var "acc'3"] [152 :var "v'1"]]]]]]]]] [153 :var "init"]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -8,23 +8,23 @@ b0+796 2 4 5 10 18
 b0+798 2 6 9 6 26
 b0+894 2 5 7 10 17 cond
 b0+896 2 6 31 6 58 vs.jit-wasm/w5-arr-local?
-b0+1354 2 6 27 6 63
-b0+1362 2 5 7 10 17 cond
-b0+1363 2 7 9 7 26
-b0+1459 2 5 7 10 17 cond
-b0+1461 2 7 39 7 58 vs.jit-wasm/ir-call-argc
-b0+1622 2 7 36 7 61
-b0+1967 2 7 31 8 117 and
-b0+1973 2 7 77 7 99
-b0+1979 2 7 62 7 100 vs.jit-wasm/w5-aget-name?
-b0+2185 2 7 31 8 117 and
-b0+2271 2 8 54 8 71 vs.jit-wasm/call-arg
-b0+2316 2 8 36 8 76 vs.jit-wasm/w5-arr-local?
-b0+2696 2 7 31 8 117 and
-b0+2782 2 8 94 8 111 vs.jit-wasm/call-arg
-b0+2827 2 8 77 8 116 vs.jit-wasm/w5-rung-simple?
-b0+3363 2 7 31 8 117 and
-b0+3457 2 7 27 9 33
-b0+3465 2 5 7 10 17 cond
-b0+3470 2 2 3 10 19
-b0+3471 0 0 0 0 0
+b0+1510 2 6 27 6 63
+b0+1518 2 5 7 10 17 cond
+b0+1519 2 7 9 7 26
+b0+1615 2 5 7 10 17 cond
+b0+1617 2 7 39 7 58 vs.jit-wasm/ir-call-argc
+b0+1778 2 7 36 7 61
+b0+2123 2 7 31 8 117 and
+b0+2129 2 7 77 7 99
+b0+2135 2 7 62 7 100 vs.jit-wasm/w5-aget-name?
+b0+2341 2 7 31 8 117 and
+b0+2427 2 8 54 8 71 vs.jit-wasm/call-arg
+b0+2472 2 8 36 8 76 vs.jit-wasm/w5-arr-local?
+b0+3008 2 7 31 8 117 and
+b0+3094 2 8 94 8 111 vs.jit-wasm/call-arg
+b0+3139 2 8 77 8 116 vs.jit-wasm/w5-rung-simple?
+b0+3675 2 7 31 8 117 and
+b0+3769 2 7 27 9 33
+b0+3777 2 5 7 10 17 cond
+b0+3782 2 2 3 10 19
+b0+3783 0 0 0 0 0

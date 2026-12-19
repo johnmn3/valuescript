@@ -2,33 +2,15 @@ vs-record 1
 name eve.map/key-walk
 source vendor/eve/src/eve/map.cljc
 span sha256:d874236d06e1d6ddec673bae1c6f11c7c92c622b39f79b00dadc68ed773c2bbf 168
-module meta meta.wasm sha256:cbc34f9765b1512f998d222886785cb1bc05b44d98801d1125daa2a027fe6c3d 870 kind=0
 module fn fn.wasm sha256:7bd402aa908d5091bd016e14c1258284816c63ed328c24b2dced2bca8d8ae508 568 kind=1 arity=65
-leaf meta 0 "eve.map/key-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01key-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The walk of a one-key write of k: its hash path."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01k"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
 leaf fn 1 "identity"
 leaf fn 2 "clo-436a8a78b249c599"
-inline eve.map/serialize-key-bytes
 type 1 [:all [t0] [] [:fn [[[:or :nil :ratio]] [:fn [[t0 t0] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/key-walk" ["k"] [1 :let "kb" [2 :call "eve.map/serialize-key-bytes" [3 :var "k"]] [4 :fn []]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

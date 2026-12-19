@@ -1,13 +1,7 @@
-clojure.core/merge
 deref
-list
 reset!
 vs.analyzer/f1-walk
 vs.analyzer/pl-noting?
 vs.analyzer/pl-thread
 vs.analyzer/pl-top-site?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

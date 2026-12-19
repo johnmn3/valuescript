@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-hold-loop-slot?
 source src/vs/jit_wasm.vs
 span sha256:12f96d09565c55b701a9122cc328d7998759a8ea1a94c66190d6e278434e9306 126
-module fn fn.wasm sha256:ecd2722f5d0997fe1b023e84e019336ceb5989211f10e74c9eeb472731e62130 6703 kind=1
+module fn fn.wasm sha256:18f8050b639d19bcfa70ae000ceaf5a97256c67f47b06bad5979e50b1d7076dd 7171 kind=1
 module meta meta.wasm sha256:3d3645b211cd7bf4b23fc947cc3a130479c3cfb4716de1b2f81532e2a8c0c155 717 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
@@ -33,5 +33,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-hold-mt?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

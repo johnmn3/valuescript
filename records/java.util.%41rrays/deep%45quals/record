@@ -2,18 +2,19 @@ vs-record 1
 name java.util.Arrays/deepEquals
 source src/java/util/Arrays.vs
 span sha256:9bb97f368eebdf5405a58defbf839bdcb1314c5656cb966935bef36d669bd06a 267
-module fn fn.wasm sha256:4ea22b55c93fe876a4434bfdcf5ee3c7bb2d9deb46fda13b827f3481ceea9a5f 1338 kind=1 arity=66
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
+module fn fn.wasm sha256:f2761364f79130e08f31267c5eb439889e78fcab3983ccc996dfdb887d4f9dc3 1502 kind=1 arity=66
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
 leaf fn 2 "true?"
 leaf fn 3 "lookup-value"
 leaf fn 4 "clo-2dd8e3442184345a"
 leaf fn 5 "map"
 leaf fn 6 "every?"
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Counted t1]] [:fn [[[:or :nil t0] t1] :boolean]]]
-pipeline abi modules 29 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Arrays/deepEquals" ["a" "b"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom nil?"] [7 :var "and__0"]]] [8 :const :true] [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom nil?"]]] [16 :const :false] [17 :let "and__0'1" [18 :any "no-axiom ="] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom every?"] [22 :var "and__0'1"]]]]]]
+pipeline abi modules 22 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Arrays/deepEquals" ["a" "b"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom nil?"] [7 :var "and__0"]]] [8 :const :true] [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom nil?"]]] [16 :const :false] [17 :let "and__0'1" [18 :any "= of other than numbers and chars"] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom every?"] [22 :var "and__0'1"]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

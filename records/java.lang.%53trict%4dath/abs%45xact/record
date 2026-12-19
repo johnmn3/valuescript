@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.StrictMath/absExact
 source src/java/lang/StrictMath.vs
-span sha256:fba62c7d578a1f62c48bcff8081cedbb6fa43d89049639fe3a28eff64c59a462 237
-module fn fn.wasm sha256:cc50e1125a965a3021a5d599af5cbece64e33018f1fcdcafac7071f9aac7c99c 1082 kind=1 arity=65
+span sha256:532861014f73a17991cb6f6da7db91b2cbda68e977d2e638c9ffd8b620cc1dfd 219
+module fn fn.wasm sha256:5ed15be097813403b35101b1eb263e1b896892d65f2f28c2a9857b793ed5a3ff 2078 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "No matching method "
 leaf fn 2 "absExact"
@@ -15,11 +15,19 @@ leaf fn 8 "\x02:message"
 leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
-leaf fn 12 "java.lang.ArithmeticException"
-leaf fn 13 "Overflow to represent absolute value of Long.MIN_VALUE"
-type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/absExact" ["a"] [1 :let "_" [2 :call "java.lang.StrictMath/-longs!" [3 :const :other] [4 :var "a"]] [5 :if [6 :any "no-axiom <="] [7 :call "vs.interop/throw!" [8 :const :other] [9 :const :other]] [10 :if [11 :any "no-axiom <"] [12 :any "no-axiom -"] [13 :var "a"]]]]]
+leaf fn 12 "java.lang.StrictMath/-long-min"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "java.lang.ArithmeticException"
+leaf fn 17 "Overflow to represent absolute value of Long.MIN_VALUE"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/num-sub"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "vs.core/num-sub" 1]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/absExact" ["a"] [1 :let "_" [2 :call "java.lang.StrictMath/-longs!" [3 :const :other] [4 :var "a"]] [5 :if [6 :any "= of other than numbers and chars"] [7 :call "vs.interop/throw!" [8 :const :other] [9 :const :other]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "a"] [13 :const 0]] [14 :op "-" ["raw"] [15 :var "a"]] [16 :var "a"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

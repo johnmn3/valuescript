@@ -3,7 +3,6 @@ name vs.analyzer/ty-gz-amb
 source src/vs/analyzer.vs
 span sha256:7cc937c2c93081ecd933a9e13320b4c5320eff6502e560e36302a0d2f45dd3dd 300
 module fn fn.wasm sha256:6d24fb0d76292e56d740556fba0cb139825160a1156c0b6ad9b87ce64eac3aed 1965 kind=1
-module meta meta.wasm sha256:39d0e3b0abbb3e78a4df92296f1660c640546860b96e49f2e3d2b6a37b14f57a 700 kind=0
 leaf fn 0 "vs.analyzer/ty-exact-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,24 +18,10 @@ leaf fn 11 "nth"
 leaf fn 12 "vs.analyzer/ty-gz-amb?"
 leaf fn 13 "conj"
 leaf fn 14 "vs.analyzer/ty-gz-stuck"
-leaf meta 0 "vs.analyzer/ty-gz-amb"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-gz-amb"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ps0"
-leaf meta 10 "\x01kept"
-leaf meta 11 "\x01vl"
-leaf meta 12 "\x01occ"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t1] [:Counted t4] [:Counted t5] [:Get t2 :none t6] [:Get t3 :none t5] [:Seqable t0 t4] [:Seqable t1 :long] [:Seqable t4 :none]] [:fn [[t0 t1 t2 t3] [:vec :long]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-gz-amb vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

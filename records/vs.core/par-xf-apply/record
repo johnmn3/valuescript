@@ -5,7 +5,6 @@ span sha256:e784c5833dd533bd4e22b5fb5e629fa73c13adf9d751692bb342c885c08e1f14 147
 module fn fn.wasm sha256:4ec837f16a6b795de0c207d8b00192c8e94f29270c3c04a6c43f1bedda971b05 7173 kind=1
 module clo-1725d438423700f8 clo-1725d438423700f8.wasm sha256:f1ca260744b26270e049f49e2cc1fa109efc67ca5063d002fd06a6d776fa01a6 388 kind=1 cid=clo-1725d438423700f8 capc=1 argc=1
 module clo-801831cf7af4c2e2 clo-801831cf7af4c2e2.wasm sha256:f1ca260744b26270e049f49e2cc1fa109efc67ca5063d002fd06a6d776fa01a6 388 kind=1 cid=clo-801831cf7af4c2e2 capc=1 argc=1
-module meta meta.wasm sha256:0898b1dea1c841acf010b5f9b4c65ae272a42896e71c407851e84abe8025de4c 667 kind=0
 leaf fn 0 "vs.core/prog--empty?--1"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/rt-klist?"
@@ -45,25 +44,14 @@ leaf clo-1725d438423700f8 0 "vs.core/prog--sequence--2"
 leaf clo-1725d438423700f8 1 "vs.core/prog--vec--1"
 leaf clo-801831cf7af4c2e2 0 "vs.core/prog--sequence--2"
 leaf clo-801831cf7af4c2e2 1 "vs.core/prog--vec--1"
-leaf meta 0 "vs.core/par-xf-apply"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-xf-apply"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01xf"
-leaf meta 10 "\x01coll"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--sequence--1
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-kind-recipe
 inline vs.core/prog-h-xf-span
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:any :call-any]] [:any :call-any]]]
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:filesystem/preopens vs.core/par-xf-apply vs.core/prog-h-fold-apply-chunks vs.core/fr-materialise-lines vs.core/fr-materialise-text vs.core/fr-open-stamped wasi/open
+caps-path wasi:filesystem/types vs.core/par-xf-apply vs.core/prog-h-fold-apply-chunks vs.core/fr-materialise-lines vs.core/fr-materialise-text vs.core/fr-open-stamped wasi/open
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

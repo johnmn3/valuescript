@@ -2,31 +2,15 @@ vs-record 1
 name eve.thread-host/futex-of
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:4593f86186d18002c01b232638e26e357ff7988c46d953c71659deaf7f8273c2 47
-module meta meta.wasm sha256:eeda4a3c5aa7ea52fabdd19feaa288cfb1e59faf29e9c55200976b70b97eace5 803 kind=0
 module fn fn.wasm sha256:6a94a37676429fd0c9f692dc5016890059b6cf3f3c5b2aa0f347b96850bfd5d5 545 kind=1 arity=65
-leaf meta 0 "eve.thread-host/futex-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread-host"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01futex-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01addr"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/window"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
 type 1 [:all [t0 t1] [[:Arith :mul :long t0 t1]] [:fn [[t0] [:any [:arity "vs.core/num-add" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread-host/futex-of" ["addr"] [1 :op "+" ["raw" "raw" "raw"] [2 :any "op var"] [3 :const 8] [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :var "addr"]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread-host/futex-of" ["addr"] [1 :op "+" ["raw" "raw" "raw"] [2 :const "#'eve.thread-host/window"] [3 :const 8] [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :var "addr"]]]]
+cost none :no-axiom 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

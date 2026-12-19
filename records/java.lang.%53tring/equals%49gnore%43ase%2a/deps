@@ -1,8 +1,8 @@
-=
-count
 java.lang.String/compare-units
 java.lang.String/fold-case
 java.lang.String/units
 string?
+vs.core/char-count
+vs.core/num-equals
 vs.macros/and-core
 vs.macros/defn-core

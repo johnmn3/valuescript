@@ -2,34 +2,14 @@ vs-record 1
 name eve.net.portable-crypto/aes256-gcm-open
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:cb54b5f7d5cf5be262bd390130c177e651ce8db606be44ca4480eccc5a7c7fdf 175
-module meta meta.wasm sha256:21887da4903a7214913497ac4a85be17885848db4c1b924713bcb22807f35b6d 951 kind=0
 module fn fn.wasm sha256:efb6e40aca599e0f1eae7fdd776afdd386ae12df3a2e3c85ea9b6dc9f0b38f38 640 kind=1 arity=68
-leaf meta 0 "eve.net.portable-crypto/aes256-gcm-open"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.portable-crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01aes256-gcm-open"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the plaintext of AES-256-GCM ciphertext \xe2\x80\x96 tag, or nil when the tag does not verify"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01key"
-leaf meta 12 "\x01iv"
-leaf meta 13 "\x01aad"
-leaf meta 14 "\x01sealed"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.aes/aes256-ctr"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "eve.net.gcm/open"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t4 :long t5] [:Conj t5 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] t6] [:Conj t6 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] [:vec t7]] [:Join [:vec [:vec t9]] [:vec [:any [:arity "mapv" 3]]] [:vec t10]] [:Join [:vec t8] [:vec [:or :long t8]] t4] [:Seqable t0 t9] [:Seqable t1 t12] [:Seqable t10 t11] [:Seqable t2 t8] [:Seqable t3 :long]] [:fn [[t0 t1 t2 t3] [:or :nil [:vec :none]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.portable-crypto/aes256-gcm-open" ["key" "iv" "aad" "sealed"] [1 :call "eve.net.gcm/open" [2 :any "op var"] [3 :var "key"] [4 :var "iv"] [5 :var "aad"] [6 :var "sealed"]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.portable-crypto/aes256-gcm-open" ["key" "iv" "aad" "sealed"] [1 :call "eve.net.gcm/open" [2 :const "#'eve.net.aes/aes256-ctr"] [3 :var "key"] [4 :var "iv"] [5 :var "aad"] [6 :var "sealed"]]]
+cost none :callee 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

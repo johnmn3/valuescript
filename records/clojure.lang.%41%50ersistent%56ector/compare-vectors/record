@@ -2,15 +2,19 @@ vs-record 1
 name clojure.lang.APersistentVector/compare-vectors
 source src/clojure/lang/APersistentVector.vs
 span sha256:9f773d4588803a24d70f884668052aca726d71024dbc2c560e605a7e6fb507d0 400
-module fn fn.wasm sha256:ff1fca1f624cd4730e6730276eba5f1a30dae4b91d673cf757cb1373b79922d4 973 kind=1 arity=66
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "compare"
-leaf fn 3 "values-equal"
-type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] :long]]]
-pipeline abi modules 113 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.APersistentVector/compare-vectors" ["a" "b"] [1 :if [2 :any "no-axiom <"] [3 :const -1] [4 :if [5 :any "no-axiom >"] [6 :const 1] [7 :loop [["k" [8 :const 0]]] [9 :if [10 :any "no-axiom >="] [11 :const 0] [12 :let "c" [13 :any "no-axiom clojure.core/compare"] [14 :if [15 :any "no-axiom ="] [16 :recur [17 :any "no-axiom +"]] [18 :var "c"]]]]]]]]
-cost none :any 2
+module fn fn.wasm sha256:b58b0e95422acf0500c3d77b84f818cd114809d42fe5217dd54bb35c15f80dea 1800 kind=1 arity=66
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "compare"
+leaf fn 6 "vs.core/num-equals"
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :long]]]
+pipeline abi modules 109 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.APersistentVector/compare-vectors" ["a" "b"] [1 :if [2 :op "<" ["raw" "raw"] [3 :any "count-receiver"] [4 :any "count-receiver"]] [5 :const -1] [6 :if [7 :op ">" ["raw" "raw"] [8 :any "count-receiver"] [9 :any "count-receiver"]] [10 :const 1] [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "no-axiom vs.core/num-ge"] [15 :const 0] [16 :let "c" [17 :any "no-axiom clojure.core/compare"] [18 :if [19 :op "=" ["raw" "raw"] [20 :var "c"] [21 :const 0]] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "k"] [25 :const 1]]] [26 :var "c"]]]]]]]]
+cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

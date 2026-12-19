@@ -3,7 +3,6 @@ name vs.macros/some-chain
 source src/vs/macros.vs
 span sha256:10f26e16a3335426659190cd8f797238bb50835f7f1bc177719bc3bff408afbe 737
 module fn fn.wasm sha256:6acb437cc8d999e60bab86377afbe835d7ce1234d1b685d39162ce8db7d06e28 24580 kind=1
-module meta meta.wasm sha256:92c57fdff161ab7bb41da051dca15547fc7eb33d3ba824081b86402c1323dd93 694 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.macros/-fnth"
@@ -23,22 +22,6 @@ leaf fn 15 "vs.macros/-list-snoc"
 leaf fn 16 "let"
 leaf fn 17 "if"
 leaf fn 18 "nil?"
-leaf meta 0 "vs.macros/some-chain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01some-chain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01forms"
-leaf meta 11 "\x01thread-first?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
@@ -48,5 +31,7 @@ inline vs.macros/-vec2
 inline vs.macros/form-tail
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

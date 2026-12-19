@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 nth
 vs.core/char-count
 vs.core/num-add
 vs.core/num-ge
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.infer/s-split
 vs.cost.infer/s-starts?
 vs.macros/cond-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hexdigit?
 source src/vs/core.vs
 span sha256:ef43daf8c2253c467ef42655b51ef18f64ffc1b7a3008dc8790900d67614224b 141
-module fn fn.wasm sha256:3454f78b0cbbe19796b1f0c04d0ec73ff17c9a70f6ced5578e22f880c3b97e09 1226 kind=1
+module fn fn.wasm sha256:3360a897b91e2e6a5bb7c88c2559aa84d6e401e4cd5ab068a50c637138989e54 1700 kind=1
 module meta meta.wasm sha256:3bfc1b9482c7762d6c4a292cd5b2b7da45bc18cd5649457db0745ebe33eb64cd 662 kind=0
 leaf fn 0 "vs.core/num-ge"
 leaf fn 1 "vs.core/num-le"
@@ -21,5 +21,6 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

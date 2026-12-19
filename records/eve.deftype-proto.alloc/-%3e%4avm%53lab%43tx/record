@@ -9,8 +9,10 @@ leaf fn 1 "cons"
 leaf fn 2 "seq-rest"
 leaf fn 3 "eve.deftype-proto.alloc/JvmSlabCtx--vs-new"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/->JvmSlabCtx" ["regions" "bitmap-regions" "data-offsets" "bitmap-offsets" "total-blocks" "block-sizes" "file-paths" "bitmap-paths" "max-blocks" "desc-regions" "desc-flags-regions" "desc-pointer-regions" "desc-offsets" "mem-budget" "segment-bytes"] [1 :call "eve.deftype-proto.alloc/JvmSlabCtx--vs-new" [2 :var "regions"] [3 :var "bitmap-regions"] [4 :var "data-offsets"] [5 :var "bitmap-offsets"] [6 :var "total-blocks"] [7 :var "block-sizes"] [8 :var "file-paths"] [9 :var "bitmap-paths"] [10 :var "max-blocks"] [11 :var "desc-regions"] [12 :var "desc-flags-regions"] [13 :var "desc-pointer-regions"] [14 :var "desc-offsets"] [15 :var "mem-budget"] [16 :var "segment-bytes"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.macros/bound-fn-core
 source src/vs/macros.vs
 span sha256:35cf329f637a35be83893ac60b80d211866e03604e2d15ac0d76396f6861c093 111
 module fn fn.wasm sha256:2e3c1091dae9607c3db6f69f59e8619d1c2e686d57621654ee9efde0ab85583a 3159 kind=1
-module meta meta.wasm sha256:713faa1928c79282e89d889c5acd07cacd7d5b1510468ab72f0a595a9b4d0678 663 kind=0
 leaf fn 0 "bound-fn*"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "fn"
@@ -16,25 +15,13 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.form-runtime/isVector"
 leaf fn 10 "vs.form-runtime/isList"
 leaf fn 11 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/bound-fn-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bound-fn-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rest"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

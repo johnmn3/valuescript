@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-fnarg!
 source src/vs/analyzer.vs
 span sha256:0ec45ed21bfcb56acc708c9db3e07e7585efe7ddf5962e250c179baddd4e01f3 273
-module fn fn.wasm sha256:07be4060143347610da2d4ae48b2df865beb05a140804f88ca283608e7ca1fb2 3521 kind=1
-module meta meta.wasm sha256:0c8071e9514a90cafd789a8da8e7aca5a1c2b2d04ef9ed1b1a5731acb2018e5e 699 kind=0
+module fn fn.wasm sha256:018b4cfc2fb915ccb3121ae944272bc0cafffdd63d45da50efea46562ab4f482 3833 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -27,26 +26,11 @@ leaf fn 19 "vs.analyzer/eo-walk"
 leaf fn 20 "vs.analyzer/eo-hold!"
 leaf fn 21 "vs.analyzer/eo-fncall!"
 leaf fn 22 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/eo-fnarg!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-fnarg!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01all"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01hold"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-label!
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:or :nil [:list [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]] [:vec [:or [:tuple :long :long :string] [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]]] [:vec [:tuple :long :long :string]]] [:any :ambiguous] :long] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset--3
 source src/vs/core.vs
 span sha256:67a172c081bbd3bfa4486f32c08b363cf6d692c13bf95719b4712478cf8963a6 527
-module fn fn.wasm sha256:953934c4391144893f4fdd13499127f838a2d0eafa4469530ebd4730aaa85199 1239 kind=1
+module fn fn.wasm sha256:08e9d95d590479c1afbc6dae0e8a2e13db97d31db4ce9383ec821559daeaa121 1395 kind=1
 module meta meta.wasm sha256:458130950b5445fd4b92f165e4300ac24ae6e51c01ae1c1e305000fb168fcf86 680 kind=0
 leaf fn 0 "vs.core/rt-aset-door"
 leaf fn 1 "vs.core/rt-acc?"
@@ -39,5 +39,7 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-aset-coerce
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/rt-acc-set"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

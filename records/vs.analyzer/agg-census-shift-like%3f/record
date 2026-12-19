@@ -3,7 +3,6 @@ name vs.analyzer/agg-census-shift-like?
 source src/vs/analyzer.vs
 span sha256:437ff93e09672177476d606a60da97bfe6a780ccdc8839172f1279fd10a8d32e 324
 module fn fn.wasm sha256:3079de993956843993d1da56330e4a96a31d9626f604258286e8b08deaccb47c 1968 kind=1
-module meta meta.wasm sha256:df6e398c788714ff77c18bde494a93d3db92498f49a896f62f3674a98149776a 683 kind=0
 leaf fn 0 "ns"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "in-ns"
@@ -20,20 +19,7 @@ leaf fn 12 "alter-meta!"
 leaf fn 13 "intern"
 leaf fn 14 "create-ns"
 leaf fn 15 "ns-unmap"
-leaf meta 0 "vs.analyzer/agg-census-shift-like?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-census-shift-like?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -6,6 +6,6 @@ module meta meta.wasm sha256:2b873cd34e7267f802f3c2eaa10bffa41da3b613ab5d626dfe7
 leaf meta 0 "eve.deftype-proto.data/slab-desc-pointer-path"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 174 stream
+pipeline abi modules 170 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

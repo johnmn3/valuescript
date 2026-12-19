@@ -1,7 +1,7 @@
-=
 char?
 every?
 vector?
+vs.core/num-equals
 vs.core/rt-arr-kind
 vs.macros/and-core
 vs.macros/defn-core

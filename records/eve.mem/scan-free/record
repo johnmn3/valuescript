@@ -2,35 +2,15 @@ vs-record 1
 name eve.mem/scan-free
 source vendor/eve/src/eve/mem.cljc
 span sha256:d2f7ec939b23dc5d12fd759d6c8f49aa8669dbde52c5dd35c85252d6d1159263 1245
-module meta meta.wasm sha256:e0dc350e85f5829d74cdb18aa6962bb3c8fad84b866d41e3e18df7b1b952fb10 989 kind=0
 module fn fn.wasm sha256:5902e64e8bc5fd394da3da46508c20db650dfbbb35809d50ec7b1b9fe9c80e85 2377 kind=1 arity=67
-leaf meta 0 "eve.mem/scan-free"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.mem"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scan-free"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The first 0 bit at or after start-bit among total-bits, word i of the\x0a   bitmap being (word i); -1 when every bit is set."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01word"
-leaf meta 12 "\x01total-bits"
-leaf meta 13 "\x01start-bit"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-lt"
 type 1 [:all [t0] [[:Arith :add t0 :long :long]] [:fn [[[:fn [[:long] :long]] t0 :long] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.mem/scan-free" ["word" "total-bits" "start-bit"] [1 :let "word-count" [2 :any "no-axiom vs.core/num-ushr"] [3 :loop [["word-idx" [4 :any "no-axiom vs.core/num-ushr"]] ["bit-in-word" [5 :op "bit-and" ["raw" "raw"] [6 :var "start-bit"] [7 :const 31]]]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :const -1] [11 :let "inverted" [12 :op "bit-xor" ["raw" "raw"] [13 :any "lcall"] [14 :const -1]] [15 :let "masked" [16 :if [17 :any "no-axiom vs.core/num-pos?"] [18 :op "bit-and" ["raw" "raw"] [19 :var "inverted"] [20 :any "no-axiom vs.core/num-shl"]] [21 :var "inverted"]] [22 :if [23 :any "no-axiom not"] [24 :let "bit-pos" [25 :loop [["b" [26 :var "bit-in-word"]]] [27 :if [28 :any "no-axiom vs.core/num-ge"] [29 :const 32] [30 :if [31 :any "no-axiom not"] [32 :var "b"] [33 :recur [34 :op "inc" ["raw"] [35 :var "b"]]]]]] [36 :let "abs-bit" [37 :op "+" ["raw" "raw"] [38 :any "no-axiom vs.core/num-shl"] [39 :var "bit-pos"]] [40 :if [41 :op "<" ["raw" "raw"] [42 :var "abs-bit"] [43 :var "total-bits"]] [44 :var "abs-bit"] [45 :const -1]]]] [46 :recur [47 :op "inc" ["raw"] [48 :var "word-idx"]] [49 :const 0]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.mem/scan-free" ["word" "total-bits" "start-bit"] [1 :let "word-count" [2 :any "no-axiom vs.core/num-ushr"] [3 :loop [["word-idx" [4 :any "no-axiom vs.core/num-ushr"]] ["bit-in-word" [5 :op "bit-and" ["raw" "raw"] [6 :var "start-bit"] [7 :const 31]]]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :const -1] [11 :let "inverted" [12 :op "bit-xor" ["raw" "raw"] [13 :call "@word" [14 :var "word-idx"]] [15 :const -1]] [16 :let "masked" [17 :if [18 :any "no-axiom vs.core/num-pos?"] [19 :op "bit-and" ["raw" "raw"] [20 :var "inverted"] [21 :any "no-axiom vs.core/num-shl"]] [22 :var "inverted"]] [23 :if [24 :any "no-axiom not"] [25 :let "bit-pos" [26 :loop [["b" [27 :var "bit-in-word"]]] [28 :if [29 :any "no-axiom vs.core/num-ge"] [30 :const 32] [31 :if [32 :any "no-axiom not"] [33 :var "b"] [34 :recur [35 :op "inc" ["raw"] [36 :var "b"]]]]]] [37 :let "abs-bit" [38 :op "+" ["raw" "raw"] [39 :any "no-axiom vs.core/num-shl"] [40 :var "bit-pos"]] [41 :if [42 :op "<" ["raw" "raw"] [43 :var "abs-bit"] [44 :var "total-bits"]] [45 :var "abs-bit"] [46 :const -1]]]] [47 :recur [48 :op "inc" ["raw"] [49 :var "word-idx"]] [50 :const 0]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

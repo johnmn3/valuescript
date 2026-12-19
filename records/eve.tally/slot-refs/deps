@@ -1,5 +1,4 @@
 clojure.core/map?
-clojure.core/merge
 clojure.core/meta
 clojure.core/nil?
 clojure.core/persistent!
@@ -9,15 +8,10 @@ clojure.core/vector?
 conj
 eve.slab-io/read-i32
 eve.tally/live?
-list
 vs.core/num-ge
 vs.core/num-inc
 vs.core/num-mul
 vs.core/prog--conj!--2
-vs.core/prog-h-def-meta!
 vs.core/rt-conj-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

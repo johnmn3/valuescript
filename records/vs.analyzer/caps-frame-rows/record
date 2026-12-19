@@ -3,7 +3,6 @@ name vs.analyzer/caps-frame-rows
 source src/vs/analyzer.vs
 span sha256:241983390b8ce49ff4dd26bb64345383b20356f8a0bec3443c8574883d21a002 709
 module value value.wasm sha256:ac99cadff1d735efbcbe66ab28e9313a87e293ce5bb24f9d70c5debf6934edf8 1120 kind=2
-module meta meta.wasm sha256:7fc1abbc9c3e010caac8599738c4d5a6266430e73e21bd88121ec84a414d84e7 417 kind=0
 leaf value 0 "\x0aeval"
 leaf value 1 "vsx:eval"
 leaf value 2 "vs.core/rt-vec-lit"
@@ -30,9 +29,7 @@ leaf value 22 "vsx:threads"
 leaf value 23 "\x0atimer"
 leaf value 24 "wasi:clocks/monotonic-clock,wasi:clocks/wall-clock"
 leaf value 25 "\x0aworker"
-leaf meta 0 "vs.analyzer/caps-frame-rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

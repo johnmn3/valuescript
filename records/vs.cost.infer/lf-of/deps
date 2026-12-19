@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 nth
 vs.core/num-inc
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs2
 vs.core/rt-text-subs3
-vs.core/rt-var-of-fn
 vs.cost.infer/lf
 vs.cost.infer/m-of
 vs.cost.infer/rat-of

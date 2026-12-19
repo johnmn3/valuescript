@@ -2,23 +2,31 @@ vs-record 1
 name java.lang.Double/fmt-fixed
 source src/java/lang/Double.vs
 span sha256:facf5080f0cd997fad8ee9c77c0d78e1888fc3f1fdcdb67e63650232d94d875d 344
-module fn fn.wasm sha256:09e89d71ece85137675e6a4fef575b8eef150cb3d159f6bc500759c864038b45 1136 kind=1 arity=67
+module fn fn.wasm sha256:1d58b3bfbb0f69da7ae97796b12a810917f79db6793cd425a2afba15a43bc56d 2103 kind=1 arity=67
 leaf fn 0 "-"
 leaf fn 1 ""
-leaf fn 2 "values-equal"
-leaf fn 3 "str"
-leaf fn 4 "lookup-value"
-leaf fn 5 "count"
-leaf fn 6 "max"
+leaf fn 2 "str"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "0"
 leaf fn 8 "repeat"
 leaf fn 9 "apply"
-leaf fn 10 "subs"
-leaf fn 11 "."
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long t2] [:Arith :max :long t3 :long] [:Arith :sub :long t1 :long] [:Arith :sub t2 :long t3]] [:fn [[[:or :nil t0] [:any :apply-unknown] t1] :string]]]
-pipeline abi modules 94 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/fmt-fixed" ["neg" "r" "f"] [1 :any "str of other than a text and a raw number"]]
-cost none :any 1
+leaf fn 10 "vs.core/rt-str2-door"
+leaf fn 11 "vs.core/prog--str--2"
+leaf fn 12 "vs.core/rt-text-subs3"
+leaf fn 13 "."
+leaf fn 14 "vs.core/rt-text-subs2"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-max"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t2 :long t3] [:Arith :max :long t4 :long] [:Arith :sub :long t2 t5] [:Arith :sub t3 :long t4] [:Counted t1] [:Join t1 :string t6]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/fmt-fixed" ["neg" "r" "f"] [1 :let "a__sdf73773447_0" [2 :if [3 :var "neg"] [4 :const :other] [5 :const :other]] [6 :let "b__sdf73773447_0" [7 :if [8 :any "= of other than numbers and chars"] [9 :var "r"] [10 :let "r'1" [11 :let "a__sdf73773447_1" [12 :any "no-axiom apply"] [13 :let "b__sdf73773447_1" [14 :var "r"] [15 :any "str of other than a text and a raw number"]]] [16 :let "k" [17 :op "-" ["raw" "raw"] [18 :op "count-text" ["any"] [19 :var "r'1"]] [20 :var "f"]] [21 :any "no-axiom str"]]]] [22 :any "str of other than a text and a raw number"]]]]
+cost none :any 8
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

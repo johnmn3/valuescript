@@ -5,7 +5,6 @@ span sha256:73c6d1ee23ddb20d0f3c8eff019573ee6f530e84e7816247461b4be522078923 202
 module fn fn.wasm sha256:9e66a46cb9214661c6ac3bd3b05077a1cfd0370adfc5fd10f3ff334e86bf571d 1348 kind=1
 module clo-3b65c0f1af48af26 clo-3b65c0f1af48af26.wasm sha256:29afc0a1da4ada36e94e0503106b2314699c266017e38ff974b7138b72d59d93 1212 kind=1 cid=clo-3b65c0f1af48af26 capc=1 argc=2
 module clo-a45e01e279300aed clo-a45e01e279300aed.wasm sha256:b7437476f5867687ab1043485d9e7f1441a6f160aa3adf3aca1c855ab0db360e 351 kind=1 cid=clo-a45e01e279300aed capc=0 argc=2
-module meta meta.wasm sha256:0e05473304a5078bd7aae5df819229b923d0879d3adb5ea195226db3772212f7 743 kind=0
 leaf fn 0 "clo-3b65c0f1af48af26"
 leaf fn 1 "vs.cost.infer/zero"
 leaf fn 2 "lookup-value"
@@ -34,26 +33,10 @@ leaf clo-3b65c0f1af48af26 12 "throw-error"
 leaf clo-3b65c0f1af48af26 13 "vs.cost.infer/lf*"
 leaf clo-3b65c0f1af48af26 14 "vs.cost.infer/lf+"
 leaf clo-a45e01e279300aed 0 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.cost.infer/weigh"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01weigh"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01ws"
-leaf meta 11 "\x01sizes"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/none!
 inline vs.cost.infer/v-map2
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t1 t3] [:Seqable t2 t4]] [:fn [[t0 t1 t2] [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

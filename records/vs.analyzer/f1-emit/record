@@ -3,7 +3,6 @@ name vs.analyzer/f1-emit
 source src/vs/analyzer.vs
 span sha256:6ee9c25f2d82b116754e1a7d592211813a60ee2c7e7c3f859bcff349e418318f 8152
 module fn fn.wasm sha256:2fc6bea9944195276b9da72886e86baeb108588db05431af732d6d917dec7689 19321 kind=1
-module meta meta.wasm sha256:83c32669f869e91b6d443f1e2e4432ae84b40f38ec6135c892c0cda344067859 714 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/f1-first-mark?"
 leaf fn 2 "reduce2"
@@ -83,24 +82,6 @@ leaf fn 75 "do"
 leaf fn 76 "vs.analyzer/reader-symbol"
 leaf fn 77 "identity"
 leaf fn 78 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/f1-emit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-emit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01top"
-leaf meta 13 "\x01orig"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-walk-or
 inline vs.analyzer/pl-exit
@@ -109,5 +90,8 @@ inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-stepless?
 inline vs.analyzer/pl-why-off!
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string [:any [:no-summary "vs.analyzer/make-list"]]] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f1-emit vs.analyzer/pl-cursor vs.analyzer/pl-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

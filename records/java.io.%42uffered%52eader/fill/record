@@ -2,27 +2,34 @@ vs-record 1
 name java.io.BufferedReader/fill
 source src/java/io/BufferedReader.vs
 span sha256:de4ec721b9e0aa2225587851bf3bd632fb9fadc1f94ad39ce709be539d634c36 747
-module fn fn.wasm sha256:c681097479c436528fc43b366d486402459a3e96410ec54bcf1ca4f88c2de0d1 1633 kind=1 arity=65
+module fn fn.wasm sha256:765f587ff8638b0a0fd351d711d190d64afbffcdc6af8f1c28c8894f40acb6d2 1961 kind=1 arity=65
 leaf fn 0 "\x02:mk"
-leaf fn 1 "get"
-leaf fn 2 "\x02:nx"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "\x02:lim"
-leaf fn 5 "assoc"
-leaf fn 6 "\x02:cb"
-leaf fn 7 "subvec"
-leaf fn 8 "\x02:cap"
-leaf fn 9 "\x02:nc"
-leaf fn 10 "nth"
-leaf fn 11 "\x02:in"
-leaf fn 12 "-readChars"
-leaf fn 13 "vs.interop/invoke"
-leaf fn 14 "into"
-leaf fn 15 "count"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:nx"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "\x02:lim"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "assoc"
+leaf fn 10 "\x02:cb"
+leaf fn 11 "subvec"
+leaf fn 12 "\x02:cap"
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "\x02:nc"
+leaf fn 15 "nth"
+leaf fn 16 "\x02:in"
+leaf fn 17 "-readChars"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "into"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :cap] t1] [:Get t0 [:key :cb] [:vec t2]] [:Get t0 [:key :lim] t3] [:Get t0 [:key :mk] :long] [:Get t0 [:key :nx] :long] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t2]] t5] [:Join [:tuple t0 :long [:tuple]] t5 t6] [:Join t1 t3 t4] [:Seqable t6 t7]] [:fn [[t0] [:any [:arity "assoc" 5]]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/fill" ["s"] [1 :let "mk" [2 :any "dom get"] [3 :let "delta" [4 :any "no-axiom -"] [5 :let "vec__0" [6 :if [7 :any "no-axiom <"] [8 :any "vector-items"] [9 :if [10 :any "no-axiom >="] [11 :any "vector-items"] [12 :let "keep" [13 :any "no-axiom subvec"] [14 :let "cap" [15 :if [16 :any "no-axiom <="] [17 :any "dom get"] [18 :any "dom get"]] [19 :any "vector-items"]]]]] [20 :let "s'1" [21 :any "no-axiom clojure.core/nth"] [22 :let "dst" [23 :any "no-axiom clojure.core/nth"] [24 :let "base" [25 :any "no-axiom clojure.core/nth"] [26 :let "v" [27 :call "java.io.Reader/-read-chars" [28 :any "dom get"] [29 :any "no-axiom -"]] [30 :if [31 :any "no-axiom nil?"] [32 :var "s'1"] [33 :any "no-axiom assoc"]]]]]]]]]]
+pipeline abi modules 136 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/fill" ["s"] [1 :let "mk" [2 :any "dom get"] [3 :let "delta" [4 :op "-" ["raw" "raw"] [5 :any "dom get"] [6 :var "mk"]] [7 :let "vec__0" [8 :if [9 :op "<" ["raw" "raw"] [10 :var "mk"] [11 :const 0]] [12 :any "vector-items"] [13 :if [14 :any "no-axiom vs.core/num-ge"] [15 :any "vector-items"] [16 :let "keep" [17 :any "no-axiom subvec"] [18 :let "cap" [19 :if [20 :any "no-axiom vs.core/num-le"] [21 :any "dom get"] [22 :any "dom get"]] [23 :any "vector-items"]]]]] [24 :let "s'1" [25 :any "no-axiom clojure.core/nth"] [26 :let "dst" [27 :any "no-axiom clojure.core/nth"] [28 :let "base" [29 :any "no-axiom clojure.core/nth"] [30 :let "v" [31 :call "java.io.Reader/-read-chars" [32 :any "dom get"] [33 :any "op - on a non-number"]] [34 :if [35 :any "no-axiom nil?"] [36 :var "s'1"] [37 :any "no-axiom assoc"]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,24 +2,26 @@ vs-record 1
 name clo-001d9b662a496012
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:f2ed57f4d49c532bc7617930f334efdabe2474e4738e8aff4175616c636ec9b5 425
-module clo-001d9b662a496012 clo-001d9b662a496012.wasm sha256:8ad0bd5ec1903f49217990a0a80b4ad21c14b0dfff107661b38b6a528f170e91 1359 kind=1 cid=clo-001d9b662a496012 capc=0 argc=3 arity=67
+module clo-001d9b662a496012 clo-001d9b662a496012.wasm sha256:8131929dd700a26fb8ced6be0da23b533117963c1078d95dccda4fcc2a5fb705 1951 kind=1 cid=clo-001d9b662a496012 capc=0 argc=3 arity=67
 leaf clo-001d9b662a496012 0 "eve.region/file-backed"
 leaf clo-001d9b662a496012 1 "lookup-value"
 leaf clo-001d9b662a496012 2 "deref"
 leaf clo-001d9b662a496012 3 "contains?"
-leaf clo-001d9b662a496012 4 "vs.core/num-add"
-leaf clo-001d9b662a496012 5 "vs.base.region/OP_SYNC"
+leaf clo-001d9b662a496012 4 "vs.base.region/OP_SYNC"
+leaf clo-001d9b662a496012 5 "vs.core/rt-lng-bits"
 leaf clo-001d9b662a496012 6 "vs.base.region/request!"
 leaf clo-001d9b662a496012 7 "number?"
-leaf clo-001d9b662a496012 8 "less-than"
+leaf clo-001d9b662a496012 8 "vs.core/num-lt"
 leaf clo-001d9b662a496012 9 "vs.mmap: "
 leaf clo-001d9b662a496012 10 "cannot sync "
 leaf clo-001d9b662a496012 11 ": errno "
-leaf clo-001d9b662a496012 12 "str"
-leaf clo-001d9b662a496012 13 "\x02:errno"
-leaf clo-001d9b662a496012 14 "\x02:path"
-leaf clo-001d9b662a496012 15 "vs.core/rt-kvmap-own"
-leaf clo-001d9b662a496012 16 "ex-info"
-leaf clo-001d9b662a496012 17 "throw-error"
+leaf clo-001d9b662a496012 12 "vs.core/num-sub"
+leaf clo-001d9b662a496012 13 "str"
+leaf clo-001d9b662a496012 14 "\x02:errno"
+leaf clo-001d9b662a496012 15 "\x02:path"
+leaf clo-001d9b662a496012 16 "vs.core/rt-kvmap-own"
+leaf clo-001d9b662a496012 17 "ex-info"
+leaf clo-001d9b662a496012 18 "throw-error"
+leaf clo-001d9b662a496012 19 "vs.core/num-add"
 layout value collection
-minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f cutoff=fcd4192b7ff4b5b6eb5d6f51c066de7fd380ebf3d0df583b8421a8aa115e2584,8bb8317a73e4a3e6d8eef627681de5820b3dc437f48454f5251a503ee7139c8c,3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2,427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

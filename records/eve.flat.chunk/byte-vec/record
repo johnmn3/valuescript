@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat.chunk/byte-vec
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4923b02c52cbe88c23eb71c39dc8604e11b1a3eec118e79532daec708002d851 150
-module meta meta.wasm sha256:437801e243e99728b896024bd580efba982cec9e503bc55348a1aff4639598cf 873 kind=0
 module fn fn.wasm sha256:0929f92d0cad30927f9c42b99cdaa145be4d32c3b13f2e4e77537aa03b9dc3bd 714 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/byte-vec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01byte-vec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Host bytes bs as a vector of 0..255."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "binary?"
 leaf fn 1 "binary"
 leaf fn 2 "identity"
@@ -29,11 +10,11 @@ leaf fn 3 "clo-d5c69dc43da45134"
 leaf fn 4 "vs.core/char-count"
 leaf fn 5 "range"
 leaf fn 6 "mapv"
-inline eve.flat-io/chunk
-inline eve.flat-io/chunk-len
 type 1 [:all [t0] [] [:fn [[t0] [:vec :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/byte-vec" ["bs"] [1 :let "c" [2 :call "eve.flat-io/chunk" [3 :var "bs"]] [4 :any "no-axiom mapv"]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,25 +3,12 @@ name vs.jit-wasm/w5-f3-on-bit
 source src/vs/jit_wasm.vs
 span sha256:7010b8fbca550c90e3b0dd2d12b8f945b85c47d8f743a676abea49e462f247ab 66
 module fn fn.wasm sha256:33ccad20da0dbadd03e6e8de81cd89f5cc2ada227acae176bed21ca9b492e57e 503 kind=1
-module meta meta.wasm sha256:2c75faf48e17bb413474e143ef843dbc1e83cb005ce3edda94d9b88b46aac0f5 677 kind=0
 leaf fn 0 "System/getenv"
 leaf fn 1 "0"
 leaf fn 2 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-f3-on-bit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-f3-on-bit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01bit"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join :long t1 t2]] [:fn [[t0 t1] t2]]]
+caps wasi:cli/environment
+caps-direct wasi:cli/environment System/getenv
+caps-path wasi:cli/environment vs.jit-wasm/w5-f3-on-bit System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

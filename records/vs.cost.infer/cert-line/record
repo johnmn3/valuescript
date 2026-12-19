@@ -3,7 +3,6 @@ name vs.cost.infer/cert-line
 source src/vs/cost/infer.vs
 span sha256:d759b461c2322d81a1bbddcdb75a62c48870563ad329cf76cc1034f0088bdc64 548
 module fn fn.wasm sha256:e76f1ae842b139ef0a23dbcc527b20c25b4ccf5fc3e2044835db7da60ef89beb 2274 kind=1
-module meta meta.wasm sha256:179ace27bc020bf1cdba6d47ceb738fb7025301f1a98a8b82937e9b306ebb036 859 kind=0
 leaf fn 0 "cost "
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -16,26 +15,10 @@ leaf fn 8 "vs.core/num-le"
 leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-inc"
 leaf fn 11 "vs.core/rt-text-subs2"
-leaf meta 0 "vs.cost.infer/cert-line"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cert-line"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[k r] of a certificate line `cost <k> <r>` (k lowercase letters and digits, r not empty), else nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01line"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-code
 inline vs.cost.infer/s-starts?
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:or :nil [:tuple [:any [:no-summary "vs.core/rt-text-subs3"]] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

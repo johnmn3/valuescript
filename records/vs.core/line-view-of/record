@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-of
 source src/vs/core.vs
 span sha256:35985b399e30a4a08a4ffec21192e7acd5c93cb232e1195cbe231f2223f73ae8 255
-module fn fn.wasm sha256:2b1a42dfe3fb2532bc5b49d7f37969ac1ac1cde90910c0456b8f7f03ae9e122f 2296 kind=1
+module fn fn.wasm sha256:b667bb5f82b06b1d1844ff9ca115271adc59cddd843cde391146f82b21345235 2764 kind=1
 module meta meta.wasm sha256:a904a30441c755d01fc191cfd0b8f8861b67260959304cc15e2708992cf01d17 654 kind=0
 leaf fn 0 "vs.core/line-range-leaf?"
 leaf fn 1 "vs.core/rt-strlen"
@@ -34,5 +34,10 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-lim
 inline vs.core/line-view
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/line-view-of vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/line-view-of vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/line-view-of vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,29 +3,15 @@ name vs.analyzer-scope/sc-set-next-slot!
 source src/vs/analyzer_scope.vs
 span sha256:56e852ce18d3bb7e04262ad5cfe056685eceafee054626f50b4b8ba3050d3b51 72
 module fn fn.wasm sha256:02ffa19db316ec9658c95005bfbacc3d4e72d72c50f6a997e07edd27f890b2bb 1033 kind=1
-module meta meta.wasm sha256:4a7361efa1a3ac3a3d63bf52daf77dea0fd5b439ac7bbe3f8dddeb203797d985 696 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "sc: not a Scope (no SFRAME)"
 leaf fn 4 "ex-info"
 leaf fn 5 "throw-error"
-leaf meta 0 "vs.analyzer-scope/sc-set-next-slot!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sc-set-next-slot!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

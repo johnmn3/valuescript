@@ -3,7 +3,6 @@ name vs.analyzer/eo-bound-names
 source src/vs/analyzer.vs
 span sha256:748543bfbde7e939fa4caa8ffe981634f194d7c95f153191eb1370299db5ecae 1513
 module fn fn.wasm sha256:1eb01b0f8ff6ecddde57bfbeefd72d886d4ed0052e820d072b14ec53fca75c38 11378 kind=1
-module meta meta.wasm sha256:ba1941804754f02a6fc50b3cfbd4b0a1163713ee67b5fb026d894a595aa894d3 680 kind=0
 leaf fn 0 "vs.analyzer/eo-pattern-names"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -18,22 +17,9 @@ leaf fn 10 "fn*"
 leaf fn 11 "letfn"
 leaf fn 12 "identity"
 leaf fn 13 "quote"
-leaf meta 0 "vs.analyzer/eo-bound-names"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-bound-names"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01out"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

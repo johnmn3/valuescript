@@ -4,7 +4,6 @@ source src/vs/cost/infer.vs
 span sha256:3b305e8668402e1d45ffe9eca5a7587260c61e421370ef54bfade0f85039a7af 434
 module fn fn.wasm sha256:569e0a8f244c86fedccb0ce5d893e259de0c12bff2d3ba3e5a0bd8f129fcb681 2116 kind=1
 module clo-a2f2756ffa93c010 clo-a2f2756ffa93c010.wasm sha256:b9a6d49ce37799610365575b57d14d179d246dd76a6707e8f68577827384e5b9 377 kind=1 cid=clo-a2f2756ffa93c010 capc=4 argc=1
-module meta meta.wasm sha256:fccb054126a9cb04d750e6bd17cb76cbb04554d2b6c1be06175e2e23169e3404 1019 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "identity"
 leaf fn 2 "\x02:const"
@@ -24,32 +23,10 @@ leaf fn 15 "clo-a2f2756ffa93c010"
 leaf fn 16 "vs.cost.infer/v-every?"
 leaf clo-a2f2756ffa93c010 0 "conj"
 leaf clo-a2f2756ffa93c010 1 "vs.cost.infer/fresh-src?"
-leaf meta 0 "vs.cost.infer/fresh-src?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fresh-src?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "raw-result?'s test of one node: is it a number made in raw flight, a local judged by its sources in src (seen: the\x0a   locals on the way, a cycle through them adds nothing)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01src"
-leaf meta 13 "\x01seen"
-leaf meta 14 "\x01_"
-leaf meta 15 "\x01k"
-leaf meta 16 "\x01a"
-leaf meta 17 "\x01b"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "zipmap"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/scalar
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :axioms] t4] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2]] [:fn [[t0 t1 :none [:any [:no-instance :Seqable ":keyword"]]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

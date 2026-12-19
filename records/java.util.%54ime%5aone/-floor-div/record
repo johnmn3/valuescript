@@ -2,14 +2,17 @@ vs-record 1
 name java.util.TimeZone/-floor-div
 source src/java/util/TimeZone.vs
 span sha256:a70b6ac178a512c98bced434bea3939a32bf7ea2cfcbda1f17b70ba090ac50e7 158
-module fn fn.wasm sha256:9ed2e9fe31e6fd7eb06f8110f6de0b92c892ab4bedb76fb739359344097c047b 1071 kind=1 arity=66
-leaf fn 0 "quot"
-leaf fn 1 "values-equal"
-leaf fn 2 "number-negative?"
+module fn fn.wasm sha256:e39f337408f0b62875897e01dda77b5a839a42da785c25c96b5864c79055d86f 976 kind=1 arity=66
+leaf fn 0 "vs.core/num-quot"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-neg?"
+leaf fn 4 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :mul t3 t1 t4] [:Arith :quot t0 t1 t3] [:Arith :sub t3 :long t5] [:Join t5 t3 t2]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-floor-div" ["a" "b"] [1 :let "q" [2 :any "no-axiom quot"] [3 :if [4 :let "and__0" [5 :any "no-axiom not"] [6 :if [7 :var "and__0"] [8 :any "no-axiom not"] [9 :var "and__0"]]] [10 :any "no-axiom -"] [11 :var "q"]]]]
-cost none :any 2
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-floor-div" ["a" "b"] [1 :let "q" [2 :op "quot" ["raw" "raw"] [3 :var "a"] [4 :var "b"]] [5 :if [6 :let "and__0" [7 :any "no-axiom not"] [8 :if [9 :var "and__0"] [10 :any "no-axiom not"] [11 :var "and__0"]]] [12 :op "-" ["raw" "raw"] [13 :var "q"] [14 :const 1]] [15 :var "q"]]]]
+cost none :any 7
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

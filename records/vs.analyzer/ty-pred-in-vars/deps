@@ -1,6 +1,4 @@
-clojure.core/merge
 into
-list
 nil?
 not
 nth
@@ -10,9 +8,5 @@ vs.analyzer/ty-out-ix
 vs.analyzer/ty-vars
 vs.core/char-count
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

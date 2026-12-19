@@ -2,7 +2,6 @@ vs-record 1
 name eve.set/EveHashSet?
 source vendor/eve/src/eve/set.cljc
 span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
-order 1
 module fn fn.wasm sha256:4c571195a8a56705ac6d2f166b6799effb12fe3184ad6583d0368fb4894f8980 793 kind=1 arity=65
 leaf fn 0 "eve.set/EveHashSet"
 leaf fn 1 "eve.deftype-proto.data/ISabpType"
@@ -12,8 +11,9 @@ leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/EveHashSet?" ["x"] [1 :any "= of other than numbers and chars"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

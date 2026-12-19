@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 vs.analyzer/par-c
 vs.analyzer/par-l2
 vs.analyzer/par-l3
 vs.analyzer/par-l4
 vs.analyzer/par-s
 vs.analyzer/par-v
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

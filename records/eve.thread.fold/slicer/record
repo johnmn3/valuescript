@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.fold/slicer
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:5554733341c6de4083067f5f872191edc0fbca2682d8f68a0a80a7a9ce23a4e7 446
-module meta meta.wasm sha256:9b055aabcb6495c778bba92748dcfed8e3a848f98bf20f8f91576077e3addcb1 1017 kind=0
 module fn fn.wasm sha256:a95d0fa39b9d0785de1ce48de8dbe09d19119b76ff145d6780e4a6bb81d6c665 782 kind=1 arity=65
-leaf meta 0 "eve.thread.fold/slicer"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01slicer"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A cursor over items: (next-slice! k) answers the next k items as a vector (fewer at the end, [] after), the input\x0a   walked once \xe2\x80\x94 a vector by subvec, anything else by its seq."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01items"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vector?"
 leaf fn 1 "atom"
 leaf fn 2 "identity"
@@ -30,8 +11,9 @@ leaf fn 4 "clo-e311185d95118a52"
 leaf fn 5 "seq"
 leaf fn 6 "clo-f6abf5424c80c62c"
 type 1 [:all [t0 t1 t2] [[:Join [:or :nil [:seq t0]] [:or :nil [:seq t1]] [:or :nil t2]] [:Seqable [:or :nil t2] t1]] [:fn [[[:vec t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/slicer" ["items"] [1 :if [2 :any "no-axiom vector?"] [3 :let "i" [4 :any "no-axiom atom"] [5 :let "n" [6 :op "count" ["any"] [7 :var "items"]] [8 :fn []]]] [9 :let "s" [10 :any "no-axiom atom"] [11 :fn []]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

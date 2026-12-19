@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-slice-form
 source src/vs/analyzer.vs
 span sha256:958aa81aa4fabbd16f555dfcd158da474cfddc18feea18c1bbeb14d5ab97fb75 5064
-module fn fn.wasm sha256:a000d75d0a8020d887efaa4b8622b340f011977efb2aefbb9d62eb37e20f441e 9899 kind=1
-module meta meta.wasm sha256:0e0140abf80002f06d2fd9cf4736edf0ac576359b550078d632f4afec0a71d96 729 kind=0
+module fn fn.wasm sha256:ecc79c4bf935747cd75ec9ead74df1c14303c5732b4513ca0d73e45c446785a0 10211 kind=1
 leaf fn 0 "s--vs-c9s"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "env--vs-c9s"
@@ -44,26 +43,10 @@ leaf fn 36 "vs.analyzer/f6-c9-lo"
 leaf fn 37 "reduce"
 leaf fn 38 "vs.core/num-sub"
 leaf fn 39 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/f6-c9-slice-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-slice-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01ch"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01rf"
-leaf meta 13 "\x01ident"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-inb
 inline vs.analyzer/f6-c9-rebuild
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Seqable [:or :nil t4] t5] [:Seqable t4 t6]] [:fn [[t0 t1 t2 t3 [:or :nil t4]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

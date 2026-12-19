@@ -3,23 +3,9 @@ name vs.jit-wasm/def-store-funcidx
 source src/vs/jit_wasm.vs
 span sha256:6b23547b0242c738c5bc064af6c027bd8176820fba74f2b95efc558035758a97 92
 module fn fn.wasm sha256:41e6e59baf1515fab01344102729e550ccf86b0d085de0d2e135aa2d5941cb62 546 kind=1
-module meta meta.wasm sha256:4b722c6609c538438df23c8aa2a397530b8c17ea8c95cb11fa225b7cb8c69fde 673 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_defStoreFuncIdx"
-leaf meta 0 "vs.jit-wasm/def-store-funcidx"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01def-store-funcidx"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "_defStoreFuncIdx"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

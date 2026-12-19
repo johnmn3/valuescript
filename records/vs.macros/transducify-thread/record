@@ -3,7 +3,6 @@ name vs.macros/transducify-thread
 source src/vs/macros.vs
 span sha256:11c617af01750c42751c6706d33cc09733e5ec187ecf8b6d76317683ea514e48 587
 module fn fn.wasm sha256:f4c2196a0799b9d0f1f808a40e64c54b4bb661f8b935587d825fa4fbb9cb06b5 6250 kind=1
-module meta meta.wasm sha256:7b05c48ebea2e7dbab7bab0365df5660821e052013b83cb694cf0825fa2052fa 689 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -17,23 +16,10 @@ leaf fn 9 "vs.macros/is-transducible?"
 leaf fn 10 "vs.macros/-form-conj"
 leaf fn 11 "vs.macros/flush-par-xfs"
 leaf fn 12 "vs.macros/flush-xfs"
-leaf meta 0 "vs.macros/transducify-thread"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01transducify-thread"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01forms"
-leaf meta 10 "\x01par?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

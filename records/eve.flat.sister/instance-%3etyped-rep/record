@@ -2,25 +2,7 @@ vs-record 1
 name eve.flat.sister/instance->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:30429fdcb54bcb26f6ac51e77c1b5e9559ed64097d023eed48eaf2dca337c44b 1291
-module meta meta.wasm sha256:3e860392b73d4086820ec3ed4a887f363a1cf12b299d50c58c7306572bc3e79d 1084 kind=0
-module fn fn.wasm sha256:84ec93aa1bb11c319a224ff184f5c45208059f383a752b49fb781972f488877a 5712 kind=1 arity=65
-leaf meta 0 "eve.flat.sister/instance->typed-rep"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01instance->typed-rep"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A slab-backed eve-deftype instance, or a generated sister, as the\x0a      chunk writer's typed rep \xe2\x80\x94 by the type's generated sister\x0a      registration. Nil when the value is neither, or its type has no\x0a      sister registered (the writer then treats it as it does today)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:b9aba807c15a2aa5cd598add43f444a5c342a0a681a4bede8e421e41b38f3caa 5697 kind=1 arity=65
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "string?"
 leaf fn 2 "number?"
@@ -34,7 +16,7 @@ leaf fn 9 "map?"
 leaf fn 10 "\x02:vs-type"
 leaf fn 11 "get"
 leaf fn 12 "java.lang.Class"
-leaf fn 13 "values-equal"
+leaf fn 13 "vs.core/num-equals"
 leaf fn 14 "\x02:name"
 leaf fn 15 "vs.interop/class-name-of"
 leaf fn 16 "vs.interop/linearize"
@@ -44,9 +26,9 @@ leaf fn 19 "rest"
 leaf fn 20 "identity"
 leaf fn 21 "vs.core/prog-h-vs-type"
 leaf fn 22 "/"
-leaf fn 23 "clojure.string/includes?"
+leaf fn 23 "vs.core/char-includes?"
 leaf fn 24 "vs.core/rt-typed-kind"
-leaf fn 25 "less-than"
+leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.core/prog-h-struct?"
 leaf fn 27 "vs.core/rt-kvmap-own"
 leaf fn 28 "getName"
@@ -64,31 +46,26 @@ leaf fn 39 "satisfies?"
 leaf fn 40 "eve/ValueArray"
 leaf fn 41 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 42 "vs.core/rt-ptc-call1"
-leaf fn 43 "vs.core/num-equals"
-leaf fn 44 "\x01to-rep"
-leaf fn 45 "eve.flat.sister/chunk-var"
-leaf fn 46 "seq"
-leaf fn 47 "vec"
-leaf fn 48 "eve.flat.source/ISister"
-leaf fn 49 "eve.flat.source/ISister--vs-t--sister-type-key"
-leaf fn 50 "eve.flat.sister/descriptors"
-leaf fn 51 "\x02:fingerprint"
-leaf fn 52 "eve.flat.source/ISister--vs-t--sister-source"
-leaf fn 53 "eve.flat.source/IFieldSource--vs-t--field-map"
-leaf fn 54 "eve.flat.sister/typed-rep-of"
-leaf fn 55 "eve.deftype-proto.data/IEveSio"
-leaf fn 56 "eve.deftype-proto.data/IEveRoot"
-leaf fn 57 "eve.flat.sister/field-values"
-inline eve.deftype-proto.data/-sabp-type-key
-inline eve.flat.sister/descriptor
-inline eve.flat.sister/plain-value?
-inline eve.flat.source/-field-map
-inline eve.flat.source/-sister-source
-inline eve.flat.source/-sister-type-key
+leaf fn 43 "\x01to-rep"
+leaf fn 44 "eve.flat.sister/chunk-var"
+leaf fn 45 "seq"
+leaf fn 46 "vec"
+leaf fn 47 "eve.flat.source/ISister"
+leaf fn 48 "eve.flat.source/ISister--vs-t--sister-type-key"
+leaf fn 49 "eve.flat.sister/descriptors"
+leaf fn 50 "\x02:fingerprint"
+leaf fn 51 "eve.flat.source/ISister--vs-t--sister-source"
+leaf fn 52 "eve.flat.source/IFieldSource--vs-t--field-map"
+leaf fn 53 "eve.flat.sister/typed-rep-of"
+leaf fn 54 "eve.deftype-proto.data/IEveSio"
+leaf fn 55 "eve.deftype-proto.data/IEveRoot"
+leaf fn 56 "eve.flat.sister/field-values"
 type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any :call-any]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/instance->typed-rep" ["v"] [1 :if [2 :any "no-axiom not"] [3 :let "or__0" [4 :let "when_let__0" [5 :any "dom deref"] [6 :if [7 :var "when_let__0"] [8 :let "h" [9 :var "when_let__0"] [10 :any "lcall"]] [11 :const nil]]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :if [16 :let "and__0" [17 :any "no-axiom satisfies?"] [18 :if [19 :var "and__0"] [20 :any "= of other than numbers and chars"] [21 :var "and__0"]]] [22 :let "when_let__0'1" [23 :call "eve.flat.sister/chunk-var" [24 :any "op quote"]] [25 :if [26 :var "when_let__0'1"] [27 :let "to-rep" [28 :var "when_let__0'1"] [29 :any "lcall"]] [30 :const nil]]] [31 :if [32 :any "no-axiom satisfies?"] [33 :let "tkey" [34 :call "eve.flat.source/-sister-type-key" [35 :var "v"]] [36 :let "when_let__0'2" [37 :call "eve.flat.sister/descriptor" [38 :var "tkey"]] [39 :if [40 :var "when_let__0'2"] [41 :let "desc" [42 :var "when_let__0'2"] [43 :call "eve.flat.sister/typed-rep-of" [44 :var "tkey"] [45 :any "dom get"] [46 :call "eve.flat.source/-field-map" [47 :call "eve.flat.source/-sister-source" [48 :var "v"]]]]] [49 :const nil]]]] [50 :if [51 :let "and__0'1" [52 :any "no-axiom satisfies?"] [53 :if [54 :var "and__0'1"] [55 :let "and__1" [56 :any "no-axiom satisfies?"] [57 :if [58 :var "and__1"] [59 :any "no-axiom satisfies?"] [60 :var "and__1"]]] [61 :var "and__0'1"]]] [62 :let "tkey'1" [63 :call "eve.deftype-proto.data/-sabp-type-key" [64 :var "v"]] [65 :let "when_let__0'3" [66 :call "eve.flat.sister/descriptor" [67 :var "tkey'1"]] [68 :if [69 :var "when_let__0'3"] [70 :let "desc'1" [71 :var "when_let__0'3"] [72 :call "eve.flat.sister/typed-rep-of" [73 :var "tkey'1"] [74 :any "dom get"] [75 :call "eve.flat.sister/field-values" [76 :var "desc'1"] [77 :var "v"]]]] [78 :const nil]]]] [79 :const nil]]]]]] [80 :const nil]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

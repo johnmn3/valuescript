@@ -1,0 +1,14 @@
+vs-record 1
+name clojure.lang.Murmur3/__form22
+source src/clojure/lang/Murmur3.vs
+span sha256:e91f4e1d113a3f5e895751216995b3cddd2fc8f6c06b82fa62403e4be92cb074 85
+module meta meta.wasm sha256:c5966a1cb585b30f1e2c6e9ae24141d908cf9b41fa71edd48822eb76677d535e 550 kind=0
+leaf meta 0 "clojure.lang.Murmur3"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+pipeline abi modules 102 stream
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

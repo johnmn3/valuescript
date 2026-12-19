@@ -6,6 +6,6 @@ module meta meta.wasm sha256:9e430b501bb28a7a5dce3582a54abe2b7f3afaf2cccf3fb9a45
 leaf meta 0 "vs.base.thread/mesh-claim*"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 163 stream
+pipeline abi modules 152 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

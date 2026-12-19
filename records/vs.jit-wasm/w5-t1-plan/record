@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-t1-plan
 source src/vs/jit_wasm.vs
 span sha256:50d8f3dc55ce00deb485d626798adebcef070d13c447bd5710ea57a773db42f5 2401
-module fn fn.wasm sha256:62ecfb1367c14dc53968ef4fce73017ddd470e42be6a1a61202d6aed5381e1b2 53448 kind=1
+module fn fn.wasm sha256:5109c92671cc192a27916390d2805130869c3b2c805418e85a67b028a200fa80 59720 kind=1
 module clo-9c13c1eb9bb155b8 clo-9c13c1eb9bb155b8.wasm sha256:0e3bdae9b7434dbe0152e3e863353ca01cb33735f25be1bf41bdad6ea4baf17a 7682 kind=1 cid=clo-9c13c1eb9bb155b8 capc=3 argc=1
 module clo-a015441f07562610 clo-a015441f07562610.wasm sha256:bfcef5c4f16937436262f2c6ec56927118ed312e425ab70f1760d92473ec4f81 2400 kind=1 cid=clo-a015441f07562610 capc=2 argc=2
 module clo-94bcc009b4dd77af clo-94bcc009b4dd77af.wasm sha256:93b20bfe3b29501110f2cbb9f8137d8e1446d8363df7a35be7d3773b5c724af5 397 kind=1 cid=clo-94bcc009b4dd77af capc=1 argc=2
@@ -129,5 +129,8 @@ inline vs.jit-wasm/w5-t1-slot
 inline vs.jit-wasm/w5-t1-why
 inline vs.jit-wasm/w5-t1?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string] :long]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-t1-plan vs.jit-wasm/w5-t1? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

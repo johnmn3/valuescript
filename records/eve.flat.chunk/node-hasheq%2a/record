@@ -7,7 +7,7 @@ module value value.wasm sha256:0e0811045205ceee4773e83d1f7dad8a2614805bb7d031276
 module meta.1 meta.1.wasm sha256:48b801c0d0eb513e729c30c258eba12e44b9ab418fab92f8ae8473376e552311 706 kind=0
 module value.1 value.1.wasm sha256:0e0811045205ceee4773e83d1f7dad8a2614805bb7d031276529f9f2783c8432 522 kind=2
 module meta.2 meta.2.wasm sha256:48b801c0d0eb513e729c30c258eba12e44b9ab418fab92f8ae8473376e552311 706 kind=0
-module fn fn.wasm sha256:92985ba9650794efaa6acee8066cd945b0eab14bda61cb059badd073f260b557 26171 kind=1 arity=66
+module fn fn.wasm sha256:ada0d833f44bc242bc6cdb0de5f9df5a7322c46cf08d32d762871fa25db8c257 26844 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/node-hasheq*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -109,16 +109,15 @@ leaf fn 45 "some?"
 leaf fn 46 "eve.flat.chunk/node-hasheq*"
 leaf fn 47 "eve.flat.chunk/read-value"
 leaf fn 48 "vs.core/rt-typed-kind"
-leaf fn 49 "less-than"
-leaf fn 50 "map?"
-leaf fn 51 "\x02:vs-type"
-leaf fn 52 "get"
-leaf fn 53 "string?"
-leaf fn 54 "vs.core/prog-h-struct?"
-leaf fn 55 "vs.interop/class-name-of"
-leaf fn 56 "hashCode"
-leaf fn 57 "vs.interop/-own-method"
-leaf fn 58 "hash"
+leaf fn 49 "map?"
+leaf fn 50 "\x02:vs-type"
+leaf fn 51 "get"
+leaf fn 52 "string?"
+leaf fn 53 "vs.core/prog-h-struct?"
+leaf fn 54 "vs.interop/class-name-of"
+leaf fn 55 "hashCode"
+leaf fn 56 "vs.interop/-own-method"
+leaf fn 57 "hash"
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/map-parts
 inline eve.flat.chunk/node-hasheq
@@ -130,8 +129,9 @@ inline eve.flat.chunk/width-of
 inline eve.platform/hash-ordered
 inline eve.platform/hash-unordered
 type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.core/num-ulong"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/node-hasheq*" ["ctx" "off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

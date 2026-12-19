@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-apply-fn!
 source src/vs/analyzer.vs
 span sha256:d5125d240a32be9746e40c0c78db26e9a15615f1eadf983b11437fd61457c66c 705
-module fn fn.wasm sha256:dd54ace648113750862f63596a8af30e4484f86cb9356e8ba2ef902d7bd92236 2785 kind=1
+module fn fn.wasm sha256:cda616d2c2d11b8f6d04028d4f18c647363046c17b50d838fc0ddc9ba0478389 2941 kind=1
 module meta meta.wasm sha256:0354236437b95d6765693536e53ab6eee061f645f2285391cf2a99bb3bd8aa5c 690 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
@@ -56,5 +56,7 @@ inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-unify-all!
 inline vs.analyzer/ty-walk
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join :string t2 t3] [:Join :string t3 t1] [:Join [:tuple :string :string] t4 t2] [:Join [:tuple :string [:tuple :string t0 :long]] [:tuple :string :string] t4]] [:fn [[:none :none t0] t1]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

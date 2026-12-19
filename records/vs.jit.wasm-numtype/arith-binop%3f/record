@@ -3,25 +3,11 @@ name vs.jit.wasm-numtype/arith-binop?
 source src/vs/jit/wasm_numtype.vs
 span sha256:0e52db97df675cbd4e596eeea27607f6a33fba24a3d6de46eb21e749d18d7e0b 66
 module fn fn.wasm sha256:8bee06ae8e26b92b81cada8f940ab4e0f255a41f77d9e8051460d754629e92f7 562 kind=1
-module meta meta.wasm sha256:feafc98a7831c680e977252d718cde00affb0a40b83f07d5f6c090b7044dedc5 679 kind=0
 leaf fn 0 "\x02:+"
 leaf fn 1 "identical?"
 leaf fn 2 "\x02:-"
 leaf fn 3 "\x02:*"
-leaf meta 0 "vs.jit.wasm-numtype/arith-binop?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-numtype"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01arith-binop?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fk"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

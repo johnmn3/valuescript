@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Long/__form28
 source src/java/lang/Long.vs
-span sha256:aaf7b42df3d9acca57e905bfb6a7a1c0536c7d01107a62a46aae88ffc2d7fd6a 24
+span sha256:2c1ba2582c9726d1fc47c754785d935286702b99fc3ccb733d90a53014aff496 103
 module meta meta.wasm sha256:232f49f352045b693a779b617ae63dbed1e53cb6c87ad02527af5d38fe8daf14 477 kind=0
 leaf meta 0 "java.lang.Long/sum"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 94 stream
+pipeline abi modules 88 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

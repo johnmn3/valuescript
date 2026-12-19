@@ -3,7 +3,6 @@ name vs.analyzer/ksr-def-entry
 source src/vs/analyzer.vs
 span sha256:9beefcd7218a1e9102ed295eafa098cb677caaaf6f81f11e24475653f24d412a 262
 module fn fn.wasm sha256:758febc14d55a4143d2838d9c09cab7e88eee64eaa7b89a9c5bc87e00ce1e06d 3149 kind=1
-module meta meta.wasm sha256:cab37f182e7a060368c725b8b09e28002f204edb444f081a03a299dbdd3fa091 664 kind=0
 leaf fn 0 "vs.analyzer/ksr-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,20 +11,7 @@ leaf fn 4 "form-count"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/ksr-def-entry"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-def-entry"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

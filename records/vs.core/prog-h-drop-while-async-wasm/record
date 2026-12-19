@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:3eb0409e9be88a18e61ec4590744aecd0661a14d737990ecd9be31f7abb037bc 441
 module fn fn.wasm sha256:3d847e102c126aa632f4c14a154025b225daf60e89afee8e02c1b4c4a8a553ce 512 kind=1
 module clo-c8e6f62f8392a108 clo-c8e6f62f8392a108.wasm sha256:3d49f66fed6980e6183e96b11ea725772ef78854531a76ec402240a67ec2ffaf 985 kind=1 cid=clo-c8e6f62f8392a108 capc=2 argc=0
-module meta meta.wasm sha256:6d862ff0300ad55afedd09a4b6e5c61d6f0977da03ef9e614392500e3dda730e 704 kind=0
 leaf fn 0 "clo-c8e6f62f8392a108"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -22,25 +21,12 @@ leaf clo-c8e6f62f8392a108 7 "vs.core/prog-h-vfuture-settle!"
 leaf clo-c8e6f62f8392a108 8 "vs.core/rt-seqat"
 leaf clo-c8e6f62f8392a108 9 "vs.core/rt-call1"
 leaf clo-c8e6f62f8392a108 10 "vs.core/rt-truthy?"
-leaf meta 0 "vs.core/prog-h-drop-while-async-wasm"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-drop-while-async-wasm"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pred"
-leaf meta 10 "\x01coll"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-aiter
 inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-async-step
 inline vs.core/prog-h-vfuture-done
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

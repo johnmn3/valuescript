@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/do-wrap
 source src/vs/analyzer.vs
 span sha256:f685a8decf8464524c64e636e1b50aad7c3199e8d89df543cbf07d36e5575ea9 243
-module fn fn.wasm sha256:2bee9eb442d16443e2239475c6c6635379adbab631f137ab6002ff7055e9e7e8 2300 kind=1
+module fn fn.wasm sha256:97012d0bbe44ae3b9672e4b80249205d7998a39f79c2ee96c893fd30e62d0a25 2456 kind=1
 module meta meta.wasm sha256:b663abf6964f88304ee03358072da2a119b5e3ad23d17f2c4bcfa8045d790653 652 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "form-count"
@@ -26,5 +26,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

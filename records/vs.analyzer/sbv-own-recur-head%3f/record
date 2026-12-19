@@ -3,27 +3,13 @@ name vs.analyzer/sbv-own-recur-head?
 source src/vs/analyzer.vs
 span sha256:7cdc4b5fb9d0491b8ec8e5d74c013635943aa0c229b84449921185e7ea394f02 107
 module fn fn.wasm sha256:f2d54ddf2169d95917f75d9f1145176f8d2cf660d32486e50df715a9de08345f 826 kind=1
-module meta meta.wasm sha256:3cf1f24cc3c8e2780992cad4a41435956eeb5cd93fe7603d168b110a1001c99d 677 kind=0
 leaf fn 0 "loop"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "loop*"
 leaf fn 3 "fn"
 leaf fn 4 "fn*"
 leaf fn 5 "quote"
-leaf meta 0 "vs.analyzer/sbv-own-recur-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sbv-own-recur-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

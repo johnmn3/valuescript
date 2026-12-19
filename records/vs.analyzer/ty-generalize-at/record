@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/ty-generalize-at
 source src/vs/analyzer.vs
 span sha256:4e2cd3c6d6749650fd17e908a3ccde661b41d8930f9553549da0a9799bb501ee 3136
-module fn fn.wasm sha256:5d018c2d0cc95e36cd86b4d4a408be98e14f61841be5a735dab18fee5ab4476f 20050 kind=1
-module meta meta.wasm sha256:00d29d4d2e262740c08f7cd24fcfbc10f327da689808696f2316a88843622ca4 702 kind=0
+module fn fn.wasm sha256:b8cc18f18db40d4cccfcf2214ccff9029115114a8f6b7884fc026bc2c7677260 20386 kind=1
 leaf fn 0 "vs.analyzer/ty-gz-trie"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -52,22 +51,6 @@ leaf fn 44 "vs.analyzer/ty-pend"
 leaf fn 45 "vs.core/rt-vec-lit"
 leaf fn 46 "vs.core/num-sub"
 leaf fn 47 "vs.core/rt-drop-own"
-leaf meta 0 "vs.analyzer/ty-generalize-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-generalize-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01at"
-leaf meta 10 "\x01body"
-leaf meta 11 "\x01final"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-gz-asc
 inline vs.analyzer/ty-gz-body-levels
 inline vs.analyzer/ty-gz-kid-bv
@@ -79,5 +62,6 @@ inline vs.analyzer/ty-settled?
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0] [] [:fn [[:long [:any [:no-instance :Seqable "[:tuple]"]] [:or :nil t0]] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 typed 0 long,any,any>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

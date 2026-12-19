@@ -3,7 +3,6 @@ name eve.deftype-proto.proto-map/jvm->cljs
 source vendor/eve/src/eve/deftype_proto/proto_map.cljc
 span sha256:7071a7d3bb0dafef596f9a86628286a1a53aef989546844b681ef327b75e99be 13725
 module value value.wasm sha256:797eb4d6c0ebc834b3daef3c0af9a376b764c9c1c34a37f979dba4a4f6620571 8960 kind=2
-module meta meta.wasm sha256:1d14c6c9d7d54360adc1859b4951e0107c569ac01a83a1c01eda6be0d2e395fb 502 kind=0
 leaf value 0 "eve.deftype-proto.proto-map/jvm->cljs"
 leaf value 1 "{clojure.lang.Counted {:cljs-proto ICounted :methods {count {:cljs-name -count :arities [[_]]}}} clojure.lang.ILookup {:cljs-proto ILookup :methods {valAt {:cljs-name -lookup :arities [[_ k] [_ k nf]]}}} clojure.lang.Associative {:cljs-proto IAssociative :"
 leaf value 2 "methods {containsKey {:cljs-name -contains-key? :arities [[_ k]]} assoc {:cljs-name -assoc :arities [[_ k v]]}}} clojure.lang.IPersistentMap {:cljs-proto IMap :methods {without {:cljs-name -dissoc :arities [[_ k]]}}} clojure.lang.IPersistentCollection {:cl"
@@ -39,12 +38,10 @@ leaf value 31 "ljs-name nil :arities [[_ c]]} subList {:cljs-name nil :arities [
 leaf value 32 " addAll {:cljs-name nil :arities [[_ _] [_ _ _]]} removeAll {:cljs-name nil :arities [[_ _]]} retainAll {:cljs-name nil :arities [[_ _]]} clear {:cljs-name nil :arities [[_]]}}}}"
 leaf value 33 "vs--readq"
 leaf value 34 "vs.core/rt-def-set!"
-leaf meta 0 "eve.deftype-proto.proto-map/jvm->cljs"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:any [:refused "quote"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.proto-map/jvm->cljs" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

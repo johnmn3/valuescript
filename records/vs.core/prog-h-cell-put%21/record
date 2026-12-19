@@ -3,23 +3,9 @@ name vs.core/prog-h-cell-put!
 source src/vs/core.vs
 span sha256:75977745d80ede1f8ee34811fe72ef25c8bcd54a81f5cb3e53c0003ed35c5021 53
 module fn fn.wasm sha256:3da98c6454ee51efae0a3cd5f343d47edfafc340dcf6d08cf22ff62670c8bc20 359 kind=1
-module meta meta.wasm sha256:9b57605b34d8b3e08e75913c4ee6900feafbc81982070a8998878d01f6e3b395 674 kind=0
 leaf fn 0 "vs.core/prog--reset!--2"
-leaf meta 0 "vs.core/prog-h-cell-put!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-cell-put!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

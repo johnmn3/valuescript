@@ -3,11 +3,8 @@ name vs.analyzer/view-types
 source src/vs/analyzer.vs
 span sha256:7e183073703e5e30382c3879b8cdf0fa20c74ce74dd14b0cfffa330d58ea6a8a 27
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:eced4ed849f8a05ebf8da540b3bd837d913f74333f98e9f00ee02ec1123942f4 412 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/view-types"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

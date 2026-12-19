@@ -1,5 +1,4 @@
 assoc
-clojure.core/merge
 eve.encoding/utf16-units
 eve.net.bytes/B64
 range
@@ -7,12 +6,8 @@ reduce
 repeat
 vec
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/prog-h-lin-asis?
 vs.core/prog-h-lin-assoc
 vs.core/prog-h-lin-seal
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of

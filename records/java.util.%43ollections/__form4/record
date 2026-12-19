@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/__form4
 source src/java/util/Collections.vs
 span sha256:85985b87731100cc9e2b009f508516e5591304a241bd278db15b27c8718c86dd 737
-module meta meta.wasm sha256:4f87aed5ca07ea59a1629c7f44049b6a0f725eb778885f931816b3cadaca0439 1449 kind=0
+module meta meta.wasm sha256:4cd4607ca4b364d350b0256ceeed0f4d56133b4f2452a4297f76b2431b39e636 1449 kind=0
 leaf meta 0 "java.util.Collections$UnmodifiableList"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -40,13 +40,13 @@ leaf meta 33 "removeFirst"
 leaf meta 34 "removeLast"
 leaf meta 35 "java.util.Collections/-refuse"
 leaf meta 36 "iterator"
-leaf meta 37 "clo-2513f37b569771ce"
+leaf meta 37 "clo-be885d9a3abd202b"
 leaf meta 38 "listIterator"
 leaf meta 39 "vs.core/rt-kvmap-own"
 leaf meta 40 "merge"
 leaf meta 41 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
-pipeline abi modules 114 stream
+pipeline abi modules 112 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

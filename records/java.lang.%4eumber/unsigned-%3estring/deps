@@ -1,8 +1,8 @@
-+
-<
-=
 clojure.core/nth
 java.lang.Number/limbs->string
 java.lang.Number/split64
 java.lang.Number/two32
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
 vs.macros/defn-core

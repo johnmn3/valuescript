@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:a0f2b86eadafdcf82d76f7b8261c4f8c5439d9967b284fbc698d6cf9dc96d364 7459 kind=1 arity=66
 module value value.wasm sha256:ecc81a94c62c1c9e797d860d00a82b12e6f929aad42929c0a5f06ca47a19fe82 519 kind=2
 module meta meta.wasm sha256:b96ac6c07aceae46571f10a309d2a81be1aef6610c0dc56bc12d34240061b843 700 kind=0
-module meta.1 meta.1.wasm sha256:67f66786fdb54eaa72b5bb744274ea86cd7f4e0881ff610f33e6add2a1626b96 918 kind=0
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -61,28 +60,11 @@ leaf meta 8 "\x02:declared"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-leaf meta.1 0 "eve.atom/read-root-value"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.atom"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01read-root-value"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:doc"
-leaf meta.1 9 "The slab-backed value at ptr, read through sio. The caller pins."
-leaf meta.1 10 "\x02:arglists"
-leaf meta.1 11 "\x01sio"
-leaf meta.1 12 "\x01ptr"
-leaf meta.1 13 "vs.core/rt-vec-lit"
-leaf meta.1 14 "\x02:private"
-leaf meta.1 15 "zipmap"
-leaf meta.1 16 "list"
-leaf meta.1 17 "merge"
-leaf meta.1 18 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:nil :long] [:any [:arity "vs.core/num-bor" 4]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/read-root-value" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

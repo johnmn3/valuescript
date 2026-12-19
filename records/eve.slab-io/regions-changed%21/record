@@ -2,25 +2,7 @@ vs-record 1
 name eve.slab-io/regions-changed!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:b6e2fa30223b40e95d414c6d83d2bfab95481ece8145a9602583ada77daba994 180
-module meta meta.wasm sha256:00c9ea89b52a43087c5291a9bf0bfc86bbdd09c8795040f8725b4a304c98a417 864 kind=0
 module fn fn.wasm sha256:04895f397f69c553a996e0f224c4dea31edf444282a50aa65579a3482e38571a 5179 kind=1 arity=65
-leaf meta 0 "eve.slab-io/regions-changed!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.slab-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01regions-changed!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "ctx's regions were re-mapped (a class grew): its records follow."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.slab-io/domains"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -52,10 +34,11 @@ leaf fn 27 "vs.core/num-add"
 leaf fn 28 "mmap/i32!"
 leaf fn 29 "vs.core/num-lt"
 leaf fn 30 "next"
-inline eve.slab-io/sync-record!
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :block-sizes] t1] [:Get t0 [:key :data-offsets] t2] [:Get t0 [:key :regions] t3]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.slab-io/regions-changed!" ["ctx"] [1 :let "_" [2 :let "_'1" [3 :loop [["doseq__0" [4 :let "doseq-c__0" [5 :any "dom deref"] [6 :if [7 :any "no-axiom vs.core/rt-kvec?"] [8 :if [9 :op "<" ["raw" "raw"] [10 :const 0] [11 :any "count-receiver"]] [12 :var "doseq-c__0"] [13 :const nil]] [14 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [15 :if [16 :any "no-axiom vs.core/rt-kvec?"] [17 :const 0] [18 :const -1]]] ["doseq-n__0" [19 :if [20 :op "<" ["raw" "raw"] [21 :var "doseq-i__0"] [22 :const 0]] [23 :const 0] [24 :any "count-receiver"]]]] [25 :if [26 :var "doseq__0"] [27 :let "vec__0" [28 :if [29 :op "<" ["raw" "raw"] [30 :var "doseq-i__0"] [31 :const 0]] [32 :any "no-axiom clojure.core/first"] [33 :any "dom nth"]] [34 :let "c" [35 :any "no-axiom clojure.core/nth"] [36 :let "h" [37 :any "no-axiom clojure.core/nth"] [38 :let "_'2" [39 :if [40 :any "no-axiom identical?"] [41 :call "eve.slab-io/sync-record!" [42 :var "ctx"] [43 :var "h"]] [44 :const nil]] [45 :recur [46 :if [47 :op "<" ["raw" "raw"] [48 :var "doseq-i__0"] [49 :const 0]] [50 :any "no-axiom clojure.core/next"] [51 :if [52 :op "<" ["raw" "raw"] [53 :op "+" ["raw" "raw"] [54 :var "doseq-i__0"] [55 :const 1]] [56 :var "doseq-n__0"]] [57 :var "doseq__0"] [58 :const nil]]] [59 :if [60 :op "<" ["raw" "raw"] [61 :var "doseq-i__0"] [62 :const 0]] [63 :const -1] [64 :op "+" ["raw" "raw"] [65 :var "doseq-i__0"] [66 :const 1]]] [67 :var "doseq-n__0"]]]]]] [68 :const nil]]] [69 :const nil]] [70 :const nil]]]
 cost none :any 5
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

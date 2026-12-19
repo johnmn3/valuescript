@@ -3,7 +3,6 @@ name vs.wasm.backend/d-dbl-test
 source src/vs/wasm/backend.vs
 span sha256:9e852c8da3c6c88adcee590d567c9a006420f24dc02754661a95987814cee45c 1109
 module fn fn.wasm sha256:ae348cc778f723a79e0efd6b3efda7394aaea927e7dad3bad6486d3160343516 1462 kind=1
-module meta meta.wasm sha256:49bf68c8021e28ff4cf499f967eb7d2c5fca83b14bde03c432a4e6ba95b4dc33 935 kind=0
 leaf fn 0 "\x01wasm\x00if"
 leaf fn 1 "\x02:-"
 leaf fn 2 "\x02:i32"
@@ -23,25 +22,9 @@ leaf fn 15 "\x01wasm\x00bit-and"
 leaf fn 16 "\x02:offset"
 leaf fn 17 "vs.compiler-utils/dsl-list4"
 leaf fn 18 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-dbl-test"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-dbl-test"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-dbl-test: THE DOUBLE TEST (U2 step 3, the Double door) \xe2\x80\x94 i32 1 when the handle in local t is a FLOAT64 box inside the\x0a   slab that is not a LONG box by its mark, else 0; asked only after d-long-test answered 0"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01t"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

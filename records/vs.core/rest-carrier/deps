@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 nil?
 vs.core/carrier-head
 vs.core/coll-node?
 vs.core/coll-rest-empty
 vs.core/cons-rest
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/vs-rest
 vs.macros/defn-core

@@ -3,27 +3,14 @@ name vs.core/prog-h-fmt-long-hash
 source src/vs/core.vs
 span sha256:2b7ac4af9d500fe99d7f0d0c8bb335580eff40d80fdc8961b701ebcafdbf6edb 113
 module fn fn.wasm sha256:e4609e32a62b01c5e8fc82a813a95f1f46d92afd7f1324dbfdd1bda807e73a29 1265 kind=1
-module meta meta.wasm sha256:455631574a73b49326076f94e6ea3ab660b936ca7b5a3e23f8855b3ef85c26b4 670 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/prog--bit-or--2"
 leaf fn 2 "vs.core/prog--bit-xor--2"
 leaf fn 3 "vs.core/num-bnot"
-leaf meta 0 "vs.core/prog-h-fmt-long-hash"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-long-hash"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-halves-xor
 type 1 [:fn [[:long] :long]]
 typed 0 long>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

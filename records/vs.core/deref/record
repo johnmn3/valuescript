@@ -3,7 +3,6 @@ name vs.core/deref
 source src/vs/core.vs
 span sha256:52faeae7a4408b1095037b2c6f04b41d7e2bcfd1a643343064a53ebedef5ce0b 3327
 module fn fn.wasm sha256:2d9133d5d8a1c58c4c5846c9301acf410607c1e5a27b66fc4a3f2e57eb3f879b 2565 kind=1
-module meta meta.wasm sha256:7ac97b3b11a1644349a781bf18123fe26e4ad245883580436a43f5874931b634 1509 kind=0
 leaf fn 0 "vs.core/-atom-or-volatile?"
 leaf fn 1 "vs.core/rt-txn"
 leaf fn 2 "vs.core/rt-nil?"
@@ -36,23 +35,7 @@ leaf fn 28 "vs.core/prog-h-eve-deref-impl"
 leaf fn 29 "java.lang.ClassCastException"
 leaf fn 30 "deref: not an atom or volatile"
 leaf fn 31 "vs.core/rt-call1"
-leaf meta 0 "vs.core/deref"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01deref"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Read the current value of an atom or a volatile \xe2\x80\x94 both kernel ATOM\x0a   blocks, read by `runtime_deref` (the seqlocked 64-B slot's\x0a   inner-offset) \xe2\x80\x94 or force a delay (`prog-h-delay-force`), or call the\x0a   0-arg thunk a map carries under :vs-deref (a Java shim's Future \xe2\x80\x94 UP1\x0a   A6c's FutureTask / CompletableFuture: get's semantics), or read a VAR\x0a   (UP1 A5: `@#'x` is what a value read of x answers, program-runtime.wat\x0a   $var_get).\x0a   Anything else THROWS, as Clojure's deref throws a\x0a   ClassCastException: a THROWABLE of that class, vs.core's own raise (as coll-nth-oob).\x0a   Spelled `(js/Error. m)` it lowered to an ex-info that vs.core links no\x0a   row for, an uncatchable `RUN-TRIP form <k> ex-info` (MEASURED on the\x0a   chain-final builder and on BASE's: `(try (deref {:a 1}) (catch :default\x0a   e :threw))`)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01atm"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-atom-new"]]] [:any :call-any]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,23 +2,28 @@ vs-record 1
 name clojure.lang.Keyword/keyword-of
 source src/clojure/lang/Keyword.vs
 span sha256:7bcf354586e0cf20ed4c680961c9754eb509ceacf89f0141e2cc745151e5a0f1 262
-module fn fn.wasm sha256:b517b0339c62336e5ab625035e60548debb2a1ed68548d5359139641df225d4a 1195 kind=1 arity=65
+module fn fn.wasm sha256:1fec9a3a1de0643ad99069e7fbf112dbab0a2252fa679707e53559f46a6125a8 1573 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:f2efa934adc9ebf7bfacc28713ddf78a43aab403d975a51ced11895b1446f50a 465 kind=1 arity=66
 leaf fn 0 "symbol?"
 leaf fn 1 "namespace"
 leaf fn 2 "name"
 leaf fn 3 "keyword"
 leaf fn 4 "/"
-leaf fn 5 "clojure.string/index-of"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-vec-lit"
-leaf fn 8 "subs"
-leaf fn 9 "nth"
+leaf fn 5 "vs.core/char-index-of"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/rt-text-subs3"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/rt-text-subs2"
+leaf fn 12 "nth"
 leaf fn.1 0 "keyword"
-type 1 [:fn [[:string] :keyword] [[:string :string] :keyword]]
-pipeline abi modules 116 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2] [[:Join [:tuple :nil t0] [:tuple [:any [:no-summary "vs.core/rt-text-subs3"]] [:any [:no-summary "vs.core/rt-text-subs2"]]] t1] [:Seqable t1 t2]] [:fn [[t0] :keyword] [[:string :string] :keyword]]]
+pipeline abi modules 113 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.Keyword/keyword-of" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

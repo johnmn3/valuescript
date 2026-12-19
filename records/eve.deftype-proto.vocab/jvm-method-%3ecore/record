@@ -3,7 +3,6 @@ name eve.deftype-proto.vocab/jvm-method->core
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:590b9f73ca07337749d1f8eb810809c3d5bdd37461e5168ab2c27fbdfc60a441 964
 module value value.wasm sha256:74f4feb5d97989086c21b9acd4dc5eaea9e9644122a3135f8302ecdc8a783f31 1822 kind=2
-module meta meta.wasm sha256:0a78ec7d6c963b76fe7f33ce967ad9be569768fddbf3d52723434e89ae1d9fc3 785 kind=0
 leaf value 0 "eve.deftype-proto.vocab/jvm-method->core"
 leaf value 1 "\x01valAt"
 leaf value 2 "\x01nth"
@@ -66,22 +65,10 @@ leaf value 58 "\x01clojure.core\x00str"
 leaf value 59 "\x01clojure.core\x00rseq"
 leaf value 60 "zipmap"
 leaf value 61 "vs.core/rt-def-set!"
-leaf meta 0 "eve.deftype-proto.vocab/jvm-method->core"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.vocab"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jvm-method->core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "(.m x args...) of a JVM method \xe2\x86\x92 the clojure.core call it stands for."
-leaf meta 10 "zipmap"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:any [:refused "quote"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.vocab/jvm-method->core" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

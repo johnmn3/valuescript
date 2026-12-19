@@ -1,6 +1,3 @@
-*
-+
-bit-and
 clojure.lang.Murmur3/int32
-unsigned-bit-shift-right
+vs.core/num-mul
 vs.macros/defn-core

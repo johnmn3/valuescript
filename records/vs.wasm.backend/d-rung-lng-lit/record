@@ -3,7 +3,6 @@ name vs.wasm.backend/d-rung-lng-lit
 source src/vs/wasm/backend.vs
 span sha256:3623623e7320a96abf933c7ec5987ee747b18d3672422253e94ef1c92dcad12a 377
 module fn fn.wasm sha256:957fddc2fb15e0d8bf5df80d8462409ded257cf129394bd562c3ddb4125b8793 2258 kind=1
-module meta meta.wasm sha256:0fb1fa6f6ca0173d50a390e6f3ed08773559cfe87b3e369c4f60f79a984174b0 806 kind=0
 leaf fn 0 "\x01wasm\x00bit-or"
 leaf fn 1 "\x01wasm\x00shl"
 leaf fn 2 "\x01wasm\x00i64-extend-i32-u"
@@ -14,24 +13,8 @@ leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "\x01wasm\x00bit-xor"
 leaf fn 8 "vs.compiler-utils/dsl-list3"
 leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf meta 0 "vs.wasm.backend/d-rung-lng-lit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-lng-lit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-lng-lit: (vs.core/rt-lng-bits hi lo) \xe2\x80\x94 (hi << 32) | lo as one i64 form"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01node"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

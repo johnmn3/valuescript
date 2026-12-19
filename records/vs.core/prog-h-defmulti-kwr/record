@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:bff3b4f00485bf29cdd3545c6e0d53cc7a890bb4ef485db9dd7a039b2787a33d 288
 module fn fn.wasm sha256:56e51432a3ee90e5d1a61edcbd3b875a0f8b70f9ef23b7bea21bc715146cb6be 2001 kind=1
 module clo-069af16c5252cda2 clo-069af16c5252cda2.wasm sha256:a70b95696aa69c625a18d9f27554ee95591e102969a13c7bdaa084f3aa4d476f 351 kind=1 cid=clo-069af16c5252cda2 capc=0 argc=2
-module meta meta.wasm sha256:7004900d83a2d57081397648efb5ff69f0a121406b31d66a0e266462124b0c60 733 kind=0
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
 leaf fn 2 "vs.core/rt-nil?"
@@ -25,28 +24,14 @@ leaf fn 16 "vs.core/rt-nil"
 leaf fn 17 "vs.core/prog-h-state-commit-loop!"
 leaf fn 18 "vs.core/prog-h-state-swap-loop!"
 leaf clo-069af16c5252cda2 0 "vs.core/prog--conj"
-leaf meta 0 "vs.core/prog-h-defmulti-kwr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-defmulti-kwr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01d"
-leaf meta 12 "\x01dflt"
-leaf meta 13 "\x01h"
-leaf meta 14 "\x01kr"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--3
 inline vs.core/prog-h-defonce-rooted?
 inline vs.core/prog-h-mm-atom
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4 [:any [:no-summary "vs.core/rt-vslice"]]] [:any :multimethod]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-defmulti-kwr vs.core/prog--swap!--3 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-defmulti-kwr vs.core/prog--swap!--3 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-defmulti-kwr vs.core/prog--swap!--3 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

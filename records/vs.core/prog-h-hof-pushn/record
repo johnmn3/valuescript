@@ -3,27 +3,12 @@ name vs.core/prog-h-hof-pushn
 source src/vs/core.vs
 span sha256:1a791028b700781c8ed97afad7a41a69cdcc3c6be469ab2e66389ce44dc7f648 233
 module fn fn.wasm sha256:15a7df05c162640648fe008df31f20815aab7818f6356e6d2e280bbf8d20ad52 1422 kind=1
-module meta meta.wasm sha256:10e3c78708ae221100709af20e5bac6d3d4691406af252e0636280e9c429191b 687 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/rt-accpush"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-hof-pushn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-pushn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01o"
-leaf meta 10 "\x01it"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

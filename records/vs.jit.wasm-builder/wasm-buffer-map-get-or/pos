@@ -3,14 +3,14 @@ vs-pos 1 relative
 b0+118 2 2 11 2 37 vs.jit.wasm-builder/wasm-buffer-map-find
 b0+1255 2 2 3 3 49
 b0+1257 2 3 9 3 16
-b0+1347 2 3 5 3 48
-b0+1352 2 3 22 3 47 vs.jit.wasm-builder/wasm-buffer-map-val
-b0+1510 2 3 5 3 48
-b0+1513 0 0 0 0 0
-b0+1514 2 2 11 2 37 vs.jit.wasm-builder/wasm-buffer-map-find
-b0+2651 2 2 3 3 49
-b0+2653 2 3 9 3 16
-b0+2743 2 3 5 3 48
-b0+2748 2 3 22 3 47 vs.jit.wasm-builder/wasm-buffer-map-val
-b0+2906 2 3 5 3 48
-b0+2909 0 0 0 0 0
+b0+1503 2 3 5 3 48
+b0+1508 2 3 22 3 47 vs.jit.wasm-builder/wasm-buffer-map-val
+b0+1666 2 3 5 3 48
+b0+1669 0 0 0 0 0
+b0+1670 2 2 11 2 37 vs.jit.wasm-builder/wasm-buffer-map-find
+b0+2807 2 2 3 3 49
+b0+2809 2 3 9 3 16
+b0+3055 2 3 5 3 48
+b0+3060 2 3 22 3 47 vs.jit.wasm-builder/wasm-buffer-map-val
+b0+3218 2 3 5 3 48
+b0+3221 0 0 0 0 0

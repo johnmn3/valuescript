@@ -2,26 +2,7 @@ vs-record 1
 name eve.obj/get
 source vendor/eve/src/eve/obj.cljc
 span sha256:8d525c5f34c7fdf3c6cf9fca535c78a17daad61413856874678308dbcfbc79cc 80
-module meta meta.wasm sha256:502218137fad3c58380f0f1be9cec40d3b45ea476cd2f39bea81c698805212e5 801 kind=0
 module fn fn.wasm sha256:0e38762d50742a957462cd99fe7adf4550b30018a9a8a1ea1942598d06f0a978 1019 kind=1 arity=66
-leaf meta 0 "eve.obj/get"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01get"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Get field value from object."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01o"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "nth"
@@ -32,10 +13,11 @@ leaf fn 6 "\x02:offset"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "\x02:type"
 leaf fn 9 "eve.obj.impl/read-field"
-inline eve.obj.impl/field-value
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "mmap/u8"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj/get" ["o" "k"] [1 :call "eve.obj.impl/field-value" [2 :var "o"] [3 :var "k"] [4 :const nil]]]
 cost none :callee 1
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

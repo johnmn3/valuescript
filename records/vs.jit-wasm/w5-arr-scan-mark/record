@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-arr-scan-mark
 source src/vs/jit_wasm.vs
 span sha256:c0ca4ec885f2adbdab0283009524ce58bf0bf5e90c3cc65b4e8d6bbc950f07d6 638
 module fn fn.wasm sha256:32f5433e4ddda4db87ace357f40f4a10456c4c9af744c203bc9a244605baf54d 11162 kind=1
-module meta meta.wasm sha256:d0ba9bb35c193a72e784116850b418b434c199d4baa8b125f09f15479fe439d1 700 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -20,22 +19,6 @@ leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "vs.jit-wasm/w5-aset-name?"
 leaf fn 15 "vs.jit-wasm/w5-arr-num-node?"
-leaf meta 0 "vs.jit-wasm/w5-arr-scan-mark"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-arr-scan-mark"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01mask"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
@@ -45,5 +28,7 @@ inline vs.jit-wasm/w5-guard-param-local?
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1 :long] :long]]]
 typed 0 any,any,long>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-arr-scan-mark vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

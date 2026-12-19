@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Long/parseLong
 source src/java/lang/Long.vs
 span sha256:304b26bc5d97808ebe4612816d4a3b75a788ef746ab2941e223a739be9d5ad2e 272
-module fn fn.wasm sha256:d9ba25388500c8cf881a2601298d2757553a7be4eff22b31c9e9bbe4a84394c5 1791 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4b07d818c85992729eb82d91cab8905cb9705d2a1c59a750c9cebdc0c7f8bd46 1870 kind=1 arity=66
+module fn fn.wasm sha256:61ac193587785f5630ee41461d941949620173a444dfb007b221843fd271430a 2099 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9e630d4d2323e44f16f93abecc88ac81c851b8cb600e314255c4dda8d9e1c075 3702 kind=1 arity=66
 leaf fn 0 "java.lang.Long/pos-hi"
 leaf fn 1 "lookup-value"
 leaf fn 2 "java.lang.Long/pos-lo"
@@ -27,10 +27,11 @@ leaf fn 19 "radix "
 leaf fn 20 " less than Character.MIN_RADIX"
 leaf fn 21 " greater than Character.MAX_RADIX"
 leaf fn 22 "java.lang.Number/parse-integral"
-leaf fn 23 "values-equal"
-leaf fn 24 "For input string: \""
-leaf fn 25 "\""
-leaf fn 26 "\" under radix "
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "vs.core/num-equals"
+leaf fn 25 "For input string: \""
+leaf fn 26 "\""
+leaf fn 27 "\" under radix "
 leaf fn.1 0 "java.lang.Long/pos-hi"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "java.lang.Long/pos-lo"
@@ -54,14 +55,19 @@ leaf fn.1 19 "radix "
 leaf fn.1 20 " less than Character.MIN_RADIX"
 leaf fn.1 21 " greater than Character.MAX_RADIX"
 leaf fn.1 22 "java.lang.Number/parse-integral"
-leaf fn.1 23 "values-equal"
-leaf fn.1 24 "For input string: \""
-leaf fn.1 25 "\""
-leaf fn.1 26 "\" under radix "
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string]] t0] [[[:or :nil :string] :string] t1]]]
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.1 23 "vs.core/rt-lng-bits"
+leaf fn.1 24 "vs.core/num-equals"
+leaf fn.1 25 "For input string: \""
+leaf fn.1 26 "\""
+leaf fn.1 27 "\" under radix "
+leaf fn.1 28 "vs.core/num-lt"
+leaf fn.1 29 "vs.core/num-gt"
+type 1 [:fn [[[:or :nil :string]] :long] [[[:or :nil :string] :string] :long]]
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Long/parseLong" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

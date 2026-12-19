@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-new
 source src/vs/wasm/backend.vs
 span sha256:71a69fb8545188c164ec7ff52a194207770f5b3f27104890ffa2ca8cf3837f68 789
-module fn fn.wasm sha256:12779bca22be4272ebaae2a46abf68f4711ad59c8632637aa9b7b5ff030ba7c6 3924 kind=1
+module fn fn.wasm sha256:5ef8237a7da921c75e9fc262844f06efa19703d968dbb50c419384635dd6caac 4236 kind=1
 module clo-f85ba899f9e87c1b clo-f85ba899f9e87c1b.wasm sha256:8a7ffc95097346ac3f6c23e3b57e9a5a2e70e391469a9b2f1a55a7f47edff49f 422 kind=1 cid=clo-f85ba899f9e87c1b capc=3 argc=1
-module meta meta.wasm sha256:233669744cf73e433daec7a1c71aee6c749145ecbc17ac5e0777bff781776ba1 866 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/host-abi"
 leaf fn 2 "vs.wasm.backend/gap-mode"
@@ -39,29 +38,12 @@ leaf fn 30 "vs.wasm.backend/callee"
 leaf fn 31 "vs.compiler-utils/dsl-list*"
 leaf clo-f85ba899f9e87c1b 0 "vs.jit-wasm/new-arg"
 leaf clo-f85ba899f9e87c1b 1 "vs.wasm.backend/d-host-operand-c"
-leaf meta 0 "vs.wasm.backend/d-w6-emit-new"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6-emit-new"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6-emit-new: (new T \xe2\x80\xa6) under a host-ABI frame as h.n<argc> (class, args\xe2\x80\xa6); an unresolvable class is unreachable"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

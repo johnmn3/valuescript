@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-f1-subst
 source src/vs/macros.vs
 span sha256:6e5c9a8dd39327372a812f0853e36d78ebdec3435caf51b094880a2c8664a414 892
-module fn fn.wasm sha256:338d2b3ef7dcfa988870fc0f6ad38c2970a01ceb1ea78368f29d03feca1f9562 6476 kind=1
+module fn fn.wasm sha256:23df4b995d2d3da2a0ba0c1a49cc46c57dfd422afec81ea641c120235b172018 6632 kind=1
 module meta meta.wasm sha256:b388250dfa27aafca4b88e4effb53640cbd8ed570bc50258d12ba04e0f2a3c6c 739 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"
@@ -44,5 +44,7 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:any [:interop "undefined"]] t0 t1] [:any [:interop "undefined"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

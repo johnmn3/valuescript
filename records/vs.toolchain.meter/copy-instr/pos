@@ -12,30 +12,30 @@ b0+1452 2 3 5 5 30
 b0+1454 2 4 12 4 25
 b0+1462 2 4 7 4 62 vs.toolchain.meter/put
 b0+1464 2 4 40 4 57 vs.toolchain.meter/uleb
-b0+1811 2 4 33 4 60 vs.toolchain.meter/moved
-b0+1917 2 4 26 4 61 vs.toolchain.meter/enc-u
-b0+2179 2 4 7 4 62 vs.toolchain.meter/put
-b0+2434 2 3 5 5 30
-b0+2435 2 5 7 5 29 vs.toolchain.meter/put-range
-b0+2579 2 3 5 5 30
-b0+2580 0 0 0 0 0
-b0+2581 2 2 12 2 22
-b0+2589 2 2 3 5 31
-b0+2591 2 3 13 3 24
-b0+2938 2 3 9 3 49 or
-b0+2947 2 3 25 3 36
-b0+3294 2 3 9 3 49 or
-b0+3303 2 3 37 3 48
-b0+3651 2 3 9 3 49 or
-b0+3653 2 3 5 5 30
-b0+3655 2 4 12 4 25
-b0+3663 2 4 7 4 62 vs.toolchain.meter/put
-b0+3665 2 4 49 4 56
-b0+3675 2 4 40 4 57 vs.toolchain.meter/uleb
-b0+4020 2 4 33 4 60 vs.toolchain.meter/moved
-b0+4126 2 4 26 4 61 vs.toolchain.meter/enc-u
-b0+4388 2 4 7 4 62 vs.toolchain.meter/put
-b0+4643 2 3 5 5 30
-b0+4644 2 5 7 5 29 vs.toolchain.meter/put-range
-b0+4875 2 3 5 5 30
-b0+4876 0 0 0 0 0
+b0+1970 2 4 33 4 60 vs.toolchain.meter/moved
+b0+2076 2 4 26 4 61 vs.toolchain.meter/enc-u
+b0+2494 2 4 7 4 62 vs.toolchain.meter/put
+b0+2749 2 3 5 5 30
+b0+2750 2 5 7 5 29 vs.toolchain.meter/put-range
+b0+2894 2 3 5 5 30
+b0+2895 0 0 0 0 0
+b0+2896 2 2 12 2 22
+b0+2904 2 2 3 5 31
+b0+2906 2 3 13 3 24
+b0+3253 2 3 9 3 49 or
+b0+3262 2 3 25 3 36
+b0+3609 2 3 9 3 49 or
+b0+3618 2 3 37 3 48
+b0+3966 2 3 9 3 49 or
+b0+3968 2 3 5 5 30
+b0+3970 2 4 12 4 25
+b0+3978 2 4 7 4 62 vs.toolchain.meter/put
+b0+3980 2 4 49 4 56
+b0+3990 2 4 40 4 57 vs.toolchain.meter/uleb
+b0+4494 2 4 33 4 60 vs.toolchain.meter/moved
+b0+4600 2 4 26 4 61 vs.toolchain.meter/enc-u
+b0+5018 2 4 7 4 62 vs.toolchain.meter/put
+b0+5273 2 3 5 5 30
+b0+5274 2 5 7 5 29 vs.toolchain.meter/put-range
+b0+5505 2 3 5 5 30
+b0+5506 0 0 0 0 0

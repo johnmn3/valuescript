@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Float/valueOf
 source src/java/lang/Float.vs
 span sha256:302bbabba7750a54067888c81412eb3fa13f2c996739f89bf530d2e36b2ac28e 120
-module fn fn.wasm sha256:c9746241dfb6395190ed34bb95d7383167b6e1b33f39c4480466ff08e4042ce6 3818 kind=1 arity=65
+module fn fn.wasm sha256:c0bc69dc7fa57cbf5509fed337f8e3574ca23b437b7e601024f5b9a2e1773ca5 3642 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -17,38 +17,46 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "java.lang.Float/MAX_VALUE"
 leaf fn 13 "lookup-value"
-leaf fn 14 "less-than"
-leaf fn 15 "greater-than"
-leaf fn 16 "Value out of range for float: "
-leaf fn 17 "java.lang.Double/toString"
-leaf fn 18 "java.lang.IllegalArgumentException"
-leaf fn 19 "java.lang.Float/round-float"
-leaf fn 20 "java.lang.NullPointerException"
-leaf fn 21 "Cannot invoke \"String.trim()\" because \"in\" is null"
-leaf fn 22 "string?"
-leaf fn 23 "java.lang.String"
-leaf fn 24 "parse-double"
-leaf fn 25 "int"
-leaf fn 26 "mapv"
-leaf fn 27 "count"
-leaf fn 28 "nth"
-leaf fn 29 "less-or-equal"
-leaf fn 30 "values-equal"
-leaf fn 31 "char"
-leaf fn 32 "subvec"
-leaf fn 33 "map"
-leaf fn 34 "apply"
-leaf fn 35 ""
-leaf fn 36 "java.lang.NumberFormatException"
-leaf fn 37 "empty String"
-leaf fn 38 "java.lang.Double/parse-hex"
-leaf fn 39 "For input string: \""
-leaf fn 40 "\""
-leaf fn 41 "vs.core/rt-dbl"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "Value out of range for float: "
+leaf fn 18 "java.lang.Double/toString"
+leaf fn 19 "vs.core/rt-str2-door"
+leaf fn 20 "vs.core/prog--str--2"
+leaf fn 21 "java.lang.IllegalArgumentException"
+leaf fn 22 "java.lang.Float/round-float"
+leaf fn 23 "java.lang.NullPointerException"
+leaf fn 24 "Cannot invoke \"String.trim()\" because \"in\" is null"
+leaf fn 25 "string?"
+leaf fn 26 "java.lang.String"
+leaf fn 27 "vs.core/num-parse-double"
+leaf fn 28 "vs.core/num-int"
+leaf fn 29 "mapv"
+leaf fn 30 "vs.core/rt-count-raw"
+leaf fn 31 "vs.core/char-count"
+leaf fn 32 "vs.core/rt-lng-bits"
+leaf fn 33 "vs.core/rt-nth-door"
+leaf fn 34 "vs.core/prog--nth--2"
+leaf fn 35 "vs.core/num-le"
+leaf fn 36 "char"
+leaf fn 37 "subvec"
+leaf fn 38 "map"
+leaf fn 39 "apply"
+leaf fn 40 ""
+leaf fn 41 "vs.core/num-equals"
+leaf fn 42 "java.lang.NumberFormatException"
+leaf fn 43 "empty String"
+leaf fn 44 "java.lang.Double/parse-hex"
+leaf fn 45 "For input string: \""
+leaf fn 46 "\""
+leaf fn 47 "vs.core/rt-dbl"
 type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-dbl"]]]]
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Float/valueOf" ["x"] [1 :if [2 :any "no-axiom number?"] [3 :call "java.lang.Float/round-float" [4 :call "java.lang.Float/float-cast!" [5 :var "x"]]] [6 :call "java.lang.Float/parseFloat" [7 :var "x"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

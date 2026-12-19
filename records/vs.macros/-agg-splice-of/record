@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-of
 source src/vs/macros.vs
 span sha256:bf90d73169c7c3b4ff8e654e33bd1e2c1f534033892c1c525e51408268c8dac4 3064
-module fn fn.wasm sha256:8559b975c44d87065572867c73ce4ef9dc653fb3d0c1e954e249980a3f37c8b9 14685 kind=1
-module meta meta.wasm sha256:08a18dbf01373755b1e5f8ce029241d8c1e9b91b5de383717a573521ce8b53c3 803 kind=0
+module fn fn.wasm sha256:9e8ebb9d9dbe97625948fecd5c84cfd098fd6349355e8eafbecb7a60e5b9dceb 15153 kind=1
 leaf fn 0 "vs.macros/f5-splice-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -49,27 +48,6 @@ leaf fn 41 "vs.macros/-agg-splice-barrier?"
 leaf fn 42 "vs.macros/-agg-splice-closure-names"
 leaf fn 43 "vs.macros/-agg-splice-closure-forms"
 leaf fn 44 "vs.macros/-form-conj2"
-leaf meta 0 "vs.macros/-agg-splice-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-splice-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kinds"
-leaf meta 10 "\x01fns"
-leaf meta 11 "\x01wctx"
-leaf meta 12 "\x01locals"
-leaf meta 13 "\x01rf"
-leaf meta 14 "\x01poison"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc6
 inline vs.macros/-agg-defs-index
@@ -83,5 +61,8 @@ inline vs.macros/-vec4
 inline vs.macros/f5-splice-on?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t5 :boolean t6]] [:fn [[t0 t1 t2 t3 t4 [:or :nil t5]] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.macros/-agg-splice-of vs.macros/f5-splice-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

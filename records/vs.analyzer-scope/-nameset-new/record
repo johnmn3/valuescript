@@ -3,7 +3,6 @@ name vs.analyzer-scope/-nameset-new
 source src/vs/analyzer_scope.vs
 span sha256:b4af63569fd6b806246f64ee0b89deecf96af2abc1bd5b0f49ed317bf1b3998c 376
 module fn fn.wasm sha256:df10d3c43603a70fe09ae223f3e14281e159a17b9a31030bd706033af5318e4f 2481 kind=1
-module meta meta.wasm sha256:7424dc761a15e610dcb5dc4220daa386206a8f549c59d1b817ad1ad5a4d34021 896 kind=0
 leaf fn 0 "vs.analyzer-scope/-FORM-SET-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,25 +10,10 @@ leaf fn 3 "vs.analyzer-scope/frame-create"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-le"
 leaf fn 6 "vs.core/num-double"
-leaf meta 0 "vs.analyzer-scope/-nameset-new"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-nameset-new"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "an empty HASHED name set of cap slots (a power of two): a SET-form frame [count, cap name slots], every slot written\x0a   empty (0) \xe2\x80\x94 the builder writes what it hands out"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cap"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

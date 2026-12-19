@@ -2,22 +2,7 @@ vs-record 1
 name eve.encoding/i32s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5d93fcfd1735d09ca85e1727844420551a2b54ea7c0cf5200fd41adf9e561ed0 235
-module meta meta.wasm sha256:985a8786ba925d7fa0e61e4542922683b624dc10ed1a14d5968699753de850a8 747 kind=0
 module fn fn.wasm sha256:38d5acddf38b89ae14bfcfb6a9443303bd919649f50fe2739e3342221a8498b6 2427 kind=1 arity=65
-leaf meta 0 "eve.encoding/i32s->bytes-le"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01i32s->bytes-le"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ia"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "byte-array"
@@ -30,9 +15,10 @@ leaf fn 8 "vs.core/num-ubyte"
 leaf fn 9 "aset"
 leaf fn 10 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-pipeline abi modules 453 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 397 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/i32s->bytes-le" ["ia"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "b" [4 :any "no-axiom clojure.core/byte-array"] [5 :let "_" [6 :let "n__0" [7 :var "n"] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "n__0"]] [14 :let "_'1" [15 :let "v" [16 :any "no-axiom clojure.core/aget"] [17 :let "n__0'1" [18 :const 4] [19 :loop [["j" [20 :const 0]]] [21 :if [22 :op "<" ["raw" "raw"] [23 :var "j"] [24 :var "n__0'1"]] [25 :let "_'2" [26 :any "no-axiom clojure.core/aset"] [27 :recur [28 :op "inc" ["raw"] [29 :var "j"]]]] [30 :const nil]]]]] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]]]] [34 :const nil]]]] [35 :var "b"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

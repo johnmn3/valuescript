@@ -2,8 +2,7 @@ vs-record 1
 name eve.flat.chunk/plain-non-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f3ce97456aad8579bb8f18aa3ed4d31c0cdc4c6d378102fd79182f99ed840411 373
-order 1
-module fn fn.wasm sha256:53e097a524aae4813c8d1b051bed81fa79439ed618267c80478c6b149e6ee00b 3302 kind=1 arity=65
+module fn fn.wasm sha256:a3236237467f7d5b0317fbd2ef49f8201e5ea26d902b4731e1c7eaed8ef6ac13 3327 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "keyword?"
@@ -16,7 +15,7 @@ leaf fn 8 "map?"
 leaf fn 9 "\x02:vs-type"
 leaf fn 10 "get"
 leaf fn 11 "java.lang.Class"
-leaf fn 12 "values-equal"
+leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "\x02:name"
 leaf fn 14 "vs.interop/class-name-of"
 leaf fn 15 "vs.interop/linearize"
@@ -26,9 +25,9 @@ leaf fn 18 "rest"
 leaf fn 19 "identity"
 leaf fn 20 "vs.core/prog-h-vs-type"
 leaf fn 21 "/"
-leaf fn 22 "clojure.string/includes?"
+leaf fn 22 "vs.core/char-includes?"
 leaf fn 23 "vs.core/rt-typed-kind"
-leaf fn 24 "less-than"
+leaf fn 24 "vs.core/num-lt"
 leaf fn 25 "vs.core/prog-h-struct?"
 leaf fn 26 "vs.core/rt-kvmap-own"
 leaf fn 27 "getName"
@@ -40,8 +39,10 @@ leaf fn 32 "startsWith"
 leaf fn 33 "clojure.lang."
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "startsWith"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/plain-non-handle?" ["x"] [1 :let "or__0" [2 :any "no-axiom string?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom number?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom keyword?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom symbol?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom boolean?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom char?"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "and__0" [32 :call "vs.interop/instance-of?" [33 :any "no-axiom vs.core/prog-h-type-object"] [34 :var "x"]] [35 :if [36 :var "and__0"] [37 :let "java-o__" [38 :call "vs.interop/invoke" [39 :call "vs.interop/class-of" [40 :var "x"]] [41 :const :other]] [42 :if [43 :if [44 :op "rt-map?" ["any"] [45 :var "java-o__"]] [46 :any "dom get"] [47 :const :false]] [48 :call "vs.interop/invoke" [49 :var "java-o__"] [50 :const :other] [51 :const :other]] [52 :any "op interop"]]] [53 :var "and__0"]]]]]]]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

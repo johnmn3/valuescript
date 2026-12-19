@@ -1,6 +1,4 @@
-<
-=
->
+==
 NaN?
 java.lang.StrictMath/-dbl
 java.lang.StrictMath/-dmax
@@ -11,6 +9,8 @@ not
 number?
 str
 vs.core/num-float?
+vs.core/num-gt
+vs.core/num-lt
 vs.interop/throw!
 vs.macros/and-core
 vs.macros/cond-core

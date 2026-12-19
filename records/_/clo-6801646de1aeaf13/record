@@ -1,0 +1,11 @@
+vs-record 1
+name clo-6801646de1aeaf13
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-6801646de1aeaf13 clo-6801646de1aeaf13.wasm sha256:3a5604925845bb547ce84b4f6ac875126d8c5b71388a8121e026afb80c4209cc 573 kind=1 cid=clo-6801646de1aeaf13 capc=0 argc=1 arity=65
+leaf clo-6801646de1aeaf13 0 "java.util.Date/-local-fields"
+leaf clo-6801646de1aeaf13 1 "\x02:second"
+leaf clo-6801646de1aeaf13 2 "vs.core/rt-get-door"
+leaf clo-6801646de1aeaf13 3 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,29 +3,19 @@ name vs.core/prog--println--4
 source src/vs/core.vs
 span sha256:9dae1cf8ae1c93a4d69c92e66ac019b9fa2a0e8d39d626a3e362cb18caab5f20 107
 module fn fn.wasm sha256:23762298c49ed53bfa172ea174a149e64d6bbcb56a455d62b5bc5adcba40d273 465 kind=1
-module meta meta.wasm sha256:3e7fc6343a8cec84b54ef6183c2097a686987192f81f1279859a769c11be38f2 698 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "\x0a"
 leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 "vs.core/rt-write"
-leaf meta 0 "vs.core/prog--println--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--println--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-write"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-direct wasi:cli/stderr vs.core/rt-write
+caps-direct wasi:cli/stdout vs.core/rt-write
+caps-direct wasi:io/streams vs.core/rt-write
+caps-path wasi:cli/stderr vs.core/prog--println--4 vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog--println--4 vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog--println--4 vs.core/rt-write
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

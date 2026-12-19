@@ -2,24 +2,7 @@ vs-record 1
 name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:214d10a293f5c18986917f0f9532b66faccf5ac5d13c015ccd2b803058bc2201 370
-module meta meta.wasm sha256:276fcfc2466c86a49269502d73e12cb05ae0820aaaed6ae4a29dd8724e80e8f9 808 kind=0
-module fn fn.wasm sha256:48e4d8fcd15d43fd5b58378cd96ea11b1d3ccaed90e47b58c62e03749ef0403c 3449 kind=1 arity=65
-leaf meta 0 "eve.flat.sister/plain-value?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01plain-value?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:7a58c188fd8c0884049fb8b4cf6e3ebb65757aaf310c28c9047107683453ea1d 3474 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "keyword?"
@@ -32,7 +15,7 @@ leaf fn 8 "map?"
 leaf fn 9 "\x02:vs-type"
 leaf fn 10 "get"
 leaf fn 11 "java.lang.Class"
-leaf fn 12 "values-equal"
+leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "\x02:name"
 leaf fn 14 "vs.interop/class-name-of"
 leaf fn 15 "vs.interop/linearize"
@@ -42,9 +25,9 @@ leaf fn 18 "rest"
 leaf fn 19 "identity"
 leaf fn 20 "vs.core/prog-h-vs-type"
 leaf fn 21 "/"
-leaf fn 22 "clojure.string/includes?"
+leaf fn 22 "vs.core/char-includes?"
 leaf fn 23 "vs.core/rt-typed-kind"
-leaf fn 24 "less-than"
+leaf fn 24 "vs.core/num-lt"
 leaf fn 25 "vs.core/prog-h-struct?"
 leaf fn 26 "vs.core/rt-kvmap-own"
 leaf fn 27 "getName"
@@ -54,12 +37,12 @@ leaf fn 30 "vs.core/rt-get-door"
 leaf fn 31 "vs.core/prog--get--2"
 leaf fn 32 "startsWith"
 leaf fn 33 "clojure.lang."
-inline vs.interop/class-of
-inline vs.interop/instance-of?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "startsWith"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/plain-value?" ["x"] [1 :let "or__0" [2 :any "no-axiom nil?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom string?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom number?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom keyword?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom symbol?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom boolean?"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "or__6" [32 :any "no-axiom char?"] [33 :if [34 :var "or__6"] [35 :var "or__6"] [36 :let "and__0" [37 :call "vs.interop/instance-of?" [38 :any "no-axiom vs.core/prog-h-type-object"] [39 :var "x"]] [40 :if [41 :var "and__0"] [42 :let "java-o__" [43 :call "vs.interop/invoke" [44 :call "vs.interop/class-of" [45 :var "x"]] [46 :const :other]] [47 :if [48 :if [49 :op "rt-map?" ["any"] [50 :var "java-o__"]] [51 :any "dom get"] [52 :const :false]] [53 :call "vs.interop/invoke" [54 :var "java-o__"] [55 :const :other] [56 :const :other]] [57 :any "op interop"]]] [58 :var "and__0"]]]]]]]]]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

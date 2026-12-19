@@ -2,24 +2,7 @@ vs-record 1
 name eve.atom/fnv-1a-hash
 source vendor/eve/src/eve/atom.cljc
 span sha256:72b923a45b8fd8b845350c5e7e15177eca494b560329d810629a490bcc85a180 159
-module meta meta.wasm sha256:5354805cb39c94a9d8e5f6e531c5e9c887f911a111fdd1d514bb1f580a6e7164 792 kind=0
-module fn fn.wasm sha256:0f6a2e39291265a8d9b082c2f67136435c9c91531b3d99cf5726bca98ac0a42c 1365 kind=1 arity=65
-leaf meta 0 "eve.atom/fnv-1a-hash"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fnv-1a-hash"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:e48c904f946cb214bbf95429dac99a788ad1db3d540dfcd1b6034ef579909ae4 1527 kind=1 arity=65
 leaf fn 0 "clo-bfb61efe1d6d6f71"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "seq"
@@ -36,11 +19,10 @@ leaf fn 12 "vs.core/prog--conj!--2"
 leaf fn 13 "vs.core/num-mod"
 leaf fn 14 "persistent!"
 leaf fn 15 "reduce"
-inline eve.encoding/utf16-units
-inline eve.int32/i32
 type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/fnv-1a-hash" ["s"] [1 :any "no-axiom reduce"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

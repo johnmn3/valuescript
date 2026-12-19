@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-nth-total
 source src/vs/core.vs
 span sha256:7467380c3db37869fd95f4046509f947bc468c11c727bb8c76463888df088974 1668
-module fn fn.wasm sha256:b9bd9e7ee16c5db9301ec6a17db407f2aafdad46ba2f5a25330f187b3e3aeb88 8453 kind=1
+module fn fn.wasm sha256:f7b4f84f0f00d455e3b0501f224fdd357f6a95838ff072b4343ffd7fc2cd912e 8609 kind=1
 module meta meta.wasm sha256:7fb30bb1f56bbbed3d6a19fc77e5e76ce59e22fae1864d17f83fd46445ad1f1c 695 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/js-typeof"
@@ -58,7 +58,9 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 inline vs.core/consish?
-type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :long :nil] [:any :recursive-type]] [:any [:interop "charAt"]]]]]
+type 1 [:fn [[[:any :recursive-type] [:or :long :nil] [:any :recursive-type]] [:any [:interop "charAt"]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

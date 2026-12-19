@@ -2,12 +2,12 @@ vs-record 1
 name eve.flat.chunk/f32->host
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:43fbc7e276d6db784780fd662d5521534229256de95f025dddfbee2ab0a14cf2 382
-order 1
 module fn fn.wasm sha256:e9abe6ae34ecda3b8efe58a6f580c9c18d7bde99302d8dd1c4561a91b593b57a 434 kind=1 arity=65
 leaf fn 0 "float"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "float"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/f32->host" ["x"] [1 :any "no-axiom float"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

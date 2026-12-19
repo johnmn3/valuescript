@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/mx-macro-ref-for-head
 source src/vs/analyzer.vs
 span sha256:d8c7ff7656b46a365d538dedbbb826b45dbc51cdbbc062b8de8ac2576da4e173 656
-module fn fn.wasm sha256:44b208f31fae1d8e84b6f54ed2c1f2fe511480d32378f53aa6aaa671f59763b4 2433 kind=1
-module meta meta.wasm sha256:8753334fc13e9e030da53c36d6d7974bcffb21021e5074d30fed142e6da171de 693 kind=0
+module fn fn.wasm sha256:c7004c963255c1b08ede5afe42e774df847824e9fe5bc78d2194f898f777a07e 2589 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "/"
@@ -19,22 +18,9 @@ leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 13 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 14 "vs.analyzer/mx-macro-ref"
-leaf meta 0 "vs.analyzer/mx-macro-ref-for-head"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-macro-ref-for-head"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-lookup
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

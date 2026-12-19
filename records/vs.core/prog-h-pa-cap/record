@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pa-cap
 source src/vs/core.vs
 span sha256:9e3c589cb6c9d94b74ccebc0dd9e3a0586af450a2f3c774810e8fb616e7885e2 367
-module fn fn.wasm sha256:53082481e634bc2e1dda98fdfdf96d536f6dd011126904a33ed96a872a6c2b12 1173 kind=1
+module fn fn.wasm sha256:8fe2a79793fe2271a98016343255b231a6ac0c8da640ff76ce7c462c500da268 1539 kind=1
 module meta meta.wasm sha256:c9b01673efb0b4273cef8b8d3b98f2890cdd7c75508d7263586506f2ab639a01 656 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "Value out of range for int: "
@@ -12,7 +12,8 @@ leaf fn 4 "vs.core/prog-h-throwable"
 leaf fn 5 "throw-error"
 leaf fn 6 "Illegal Capacity: "
 leaf fn 7 "vs.core/num-gt"
-leaf fn 8 "vs.core/num-lt"
+leaf fn 8 "vs.core/rt-dbl-bits"
+leaf fn 9 "vs.core/num-lt"
 leaf meta 0 "vs.core/prog-h-pa-cap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +29,7 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

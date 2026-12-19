@@ -3,7 +3,6 @@ name vs.cost.infer/new-type
 source src/vs/cost/infer.vs
 span sha256:b021a9b91a94ae2cae3aa42c75263b7b7af4ba8bcc0d0fe61e92792bc553dec4 546
 module fn fn.wasm sha256:28909a23bbd358367c62f29bf850cc29ecd052c86792dcc8f8c6e22e4d6e269f 1806 kind=1
-module meta meta.wasm sha256:1419f844a9bed66fe5dbaf9baf21e45a7d4e068e35468c5ed8a8c121d0348b60 954 kind=0
 leaf fn 0 "\x02:call"
 leaf fn 1 "first"
 leaf fn 2 "identical?"
@@ -21,24 +20,8 @@ leaf fn 13 "lookup-value"
 leaf fn 14 "deref"
 leaf fn 15 "get"
 leaf fn 16 "nth"
-leaf meta 0 "vs.cost.infer/new-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01new-type"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the record type q whose constructor core node x calls, (R. a b) as [:call \"<q>--vs-new\" [a b]] (door-sub), when\x0a   the analyzer noted q (note-record-type!) and x passes each of its fields; else nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t1] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,12 +1,16 @@
 vs-record 1
 name clojure.lang.Murmur3/rotl
 source src/clojure/lang/Murmur3.vs
-span sha256:f055783bcee82914cbb3460b2c056118341a39de523213cb511bcb159b985c7a 85
-module fn fn.wasm sha256:82f5c2b1ff00bfda32a757a58548c54841f6e12961615d1e83b3033649a26ffc 692 kind=1 arity=66
-type 1 [:fn [[:long :long] :long]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/rotl" ["x" "r"] [1 :any "no-axiom bit-or"]]
-cost none :any 1
+span sha256:a051ceef29abd63bcbeb6dd2da07b256395fdc9b88523d41c6072989d55f4fe8 129
+module fn fn.wasm sha256:68854be120bba67c1944565d1f5bb794cdaa5bada3754c22d17cde500daa2459 1788 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/num-sub"
+type 1 [:fn [[:long :long] [:any [:no-summary "vs.core/num-uint"]]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/rotl" ["x" "r"] [1 :call "clojure.lang.Murmur3/int32" [2 :op "bit-or" ["box" "box"] [3 :any "no-axiom vs.core/num-shl"] [4 :call "clojure.lang.Murmur3/ushr32" [5 :var "x"] [6 :op "-" ["box" "box"] [7 :const 32] [8 :var "r"]]]]]]
+cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,33 +2,14 @@ vs-record 1
 name vs.wasm.encode/limbs-zero?
 source src/vs/wasm/encode.vs
 span sha256:e46a7b6afca63ceca4aaa83c9f677cfab8af8f552da68cb5a2da9f3fe6906880 61
-module fn fn.wasm sha256:bb7b54a8ed47f0b5ec6377f71e45d8881bae7239d6c4e3f3cff979de682a0866 1298 kind=1
+module fn fn.wasm sha256:dc8a5d55c7b7eb3c89c5ee72efd0fa0fb929a863e95feb145c0c66ab953781b9 439 kind=1
 module clo-38002054eb04465a clo-38002054eb04465a.wasm sha256:71e965e1e6ce3323c9f66ee23b6592a223d723e58df3b3164824cf6765ee9fda 749 kind=1 cid=clo-38002054eb04465a capc=0 argc=1
-module meta meta.wasm sha256:ba1c7b56aee6ccfd123980f96d8e9f6ce2640cd4a3a539f598c4b2703bb1ec9b 726 kind=0
 leaf fn 0 "clo-38002054eb04465a"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.form-runtime/formNth"
-leaf fn 4 "vs.core/num-lt"
+leaf fn 1 "vs.compiler-utils/form-every?"
 leaf clo-38002054eb04465a 0 "vs.core/rt-lng-bits"
 leaf clo-38002054eb04465a 1 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.encode/limbs-zero?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01limbs-zero?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ls"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-every?
-type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-every?"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

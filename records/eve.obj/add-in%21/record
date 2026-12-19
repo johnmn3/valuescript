@@ -2,25 +2,7 @@ vs-record 1
 name eve.obj/add-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:ab777f45ccc3deed731cbc5ffbf52638f2add2d2ec1ec5a7858999f70da7971f 73
-module meta meta.wasm sha256:079aa9d9cd42e25e538e4422993830b6e1d752b76ff2f24a8e4788a3b4f61b32 775 kind=0
 module fn fn.wasm sha256:cce41729c82f245d6e8e8f195c044631bf18ee91b486ce9e9d237f28528dfdce 1137 kind=1 arity=67
-leaf meta 0 "eve.obj/add-in!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01add-in!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01arr"
-leaf meta 10 "\x01idx"
-leaf meta 11 "\x01k"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01delta"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -36,10 +18,11 @@ leaf fn 11 "zipmap"
 leaf fn 12 "ex-info"
 leaf fn 13 "throw-error"
 leaf fn 14 "eve.array/add!"
-inline eve.obj/column!
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 t3]] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.array/IEveArray"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj/add-in!" ["arr" "p__1" "delta"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "idx" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :call "eve.array/add!" [8 :call "eve.obj/column!" [9 :var "arr"] [10 :var "k"]] [11 :var "idx"] [12 :var "delta"]]]]]]
 cost none :any 4
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

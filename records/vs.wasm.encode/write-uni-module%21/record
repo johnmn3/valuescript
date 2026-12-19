@@ -2,20 +2,19 @@ vs-record 1
 name vs.wasm.encode/write-uni-module!
 source src/vs/wasm/encode.vs
 span sha256:053f8606428f9fe8644d847f1e01ca1f0367219d3cb6d93bc2c6a1eeb3f5dc3a 6198
-module fn fn.wasm sha256:2b93b82acdce2f608555cf6043105d6e15dcb308a493799268d4dd1da8aab1ec 26427 kind=1
-module clo-e4166cff2bc74e3b clo-e4166cff2bc74e3b.wasm sha256:cb907cb499d04e2ea26a30e7a676298d15438c7ed8e40f7cc76506bfd370a2f3 391 kind=1 cid=clo-e4166cff2bc74e3b capc=1 argc=1
-module clo-5490de3edd5d028d clo-5490de3edd5d028d.wasm sha256:1db6e4f02e2def7fd5ce39b3cd6f896407fe641f4ac3302339a4c07ac7e763f3 601 kind=1 cid=clo-5490de3edd5d028d capc=1 argc=1
-module clo-552cb54de94a634e clo-552cb54de94a634e.wasm sha256:c57a9112da16cae52a717d3148d2d866a0f6c827739469dd814d0a40340fd34d 568 kind=1 cid=clo-552cb54de94a634e capc=1 argc=1
-module clo-34a32368d1b34365 clo-34a32368d1b34365.wasm sha256:1fe75bedece839c361bc901397d7c715cf865352e70db70661e4e8168931799c 568 kind=1 cid=clo-34a32368d1b34365 capc=1 argc=1
-module clo-1c79d91a77ad86af clo-1c79d91a77ad86af.wasm sha256:2c2a0e928939ca64eaf39fbfb0e5ecdce1d437331791b1d466be01d586d84f5f 358 kind=1 cid=clo-1c79d91a77ad86af capc=0 argc=1
-module clo-18bb4c11b3a993d4 clo-18bb4c11b3a993d4.wasm sha256:c20cf1dd3b8e49b1079623938aeee342c2fc4e860ccec47fe270d011f59df468 417 kind=1 cid=clo-18bb4c11b3a993d4 capc=1 argc=1
-module clo-28b31aa2d657306b clo-28b31aa2d657306b.wasm sha256:620a146e9681227ef1ab8ef6d43406ddcc2a5909fd56c9c2c90912b39090225c 457 kind=1 cid=clo-28b31aa2d657306b capc=0 argc=1
-module clo-ac53473c14e4bbfe clo-ac53473c14e4bbfe.wasm sha256:712f7a260ea7709c3fca1ba1488dd579bcac0acf316f1f3f41899b5d4938fdfe 2959 kind=1 cid=clo-ac53473c14e4bbfe capc=1 argc=1
-module meta meta.wasm sha256:05661c101a6f976164b6689e63956d15c78c41244fbaf1ff41a0bd035f5af962 822 kind=0
-leaf fn 0 "vs.form-runtime/isList"
-leaf fn 1 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:c743568ba971bae849b287f28d91f902ce8af3a0f693875848d9493459cc8839 11977 kind=1
+module clo-e4166cff2bc74e3b clo-e4166cff2bc74e3b.wasm sha256:3f199214682e18ed50c4b42d5f40431396806c657137c0ad9975b11be1b8a177 401 kind=1 cid=clo-e4166cff2bc74e3b capc=1 argc=1
+module clo-5490de3edd5d028d clo-5490de3edd5d028d.wasm sha256:9b128fc146247c368eead4062f9c1695421e5fade2b01ff45f26771383e2b4e5 440 kind=1 cid=clo-5490de3edd5d028d capc=1 argc=1
+module clo-552cb54de94a634e clo-552cb54de94a634e.wasm sha256:337e58fe560d9b81a98f0408b242e9db498189737f531078de307c247d7c5af9 411 kind=1 cid=clo-552cb54de94a634e capc=1 argc=1
+module clo-34a32368d1b34365 clo-34a32368d1b34365.wasm sha256:9af1809079bbe0af1e012a4122f2e9c90b82d65a931deb101b64d317ed8d25bf 411 kind=1 cid=clo-34a32368d1b34365 capc=1 argc=1
+module clo-1c79d91a77ad86af clo-1c79d91a77ad86af.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1 cid=clo-1c79d91a77ad86af capc=0 argc=1
+module clo-18bb4c11b3a993d4 clo-18bb4c11b3a993d4.wasm sha256:bf1c299c9ab8c0672bae8aa9e7f7af6114e6f5170f6fb77f5cae88af8fbe5165 429 kind=1 cid=clo-18bb4c11b3a993d4 capc=1 argc=1
+module clo-28b31aa2d657306b clo-28b31aa2d657306b.wasm sha256:b797bd12ee345cc681574b02b74ef0431e62b3e0e6dbe59c5bbac6553ed9c463 464 kind=1 cid=clo-28b31aa2d657306b capc=0 argc=1
+module clo-ac53473c14e4bbfe clo-ac53473c14e4bbfe.wasm sha256:894a57d50171f8c01bcb34f215f1f9b49d75fde3296c3aa48f2b57c8e470ea54 2969 kind=1 cid=clo-ac53473c14e4bbfe capc=1 argc=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/num-gt"
-leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "\x01wasm\x00module"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.wasm.backend/gap-mode"
@@ -40,82 +39,78 @@ leaf fn 24 "the memory import first"
 leaf fn 25 "vs.wasm.encode/entry-pos"
 leaf fn 26 "vs.wasm.encode/invoke-parts?"
 leaf fn 27 "clo-e4166cff2bc74e3b"
-leaf fn 28 "vs.kernel-collections/reader_accum_new"
-leaf fn 29 "vs.kernel-collections/reader_accum_push"
-leaf fn 30 "vs.form-runtime/makeList"
-leaf fn 31 "vs.core/num-lt"
-leaf fn 32 "identity"
-leaf fn 33 "vs.core/char-count"
-leaf fn 34 "vs.core/num-add"
-leaf fn 35 "\x01wasm\x00defn"
-leaf fn 36 "\x01entry"
-leaf fn 37 "the entry defn last"
-leaf fn 38 "vs.core/num-quot"
-leaf fn 39 "\x01wasm\x00let"
-leaf fn 40 "vs.core/rt-flist0"
-leaf fn 41 "clo-5490de3edd5d028d"
-leaf fn 42 "\x02:i32"
+leaf fn 28 "vs.compiler-utils/form-range-from"
+leaf fn 29 "identity"
+leaf fn 30 "vs.core/char-count"
+leaf fn 31 "vs.core/num-add"
+leaf fn 32 "\x01wasm\x00defn"
+leaf fn 33 "\x01entry"
+leaf fn 34 "the entry defn last"
+leaf fn 35 "vs.core/num-quot"
+leaf fn 36 "\x01wasm\x00let"
+leaf fn 37 "vs.compiler-utils/dsl-list0"
+leaf fn 38 "clo-5490de3edd5d028d"
+leaf fn 39 "vs.compiler-utils/form-range"
+leaf fn 40 "\x02:i32"
+leaf fn 41 "vs.compiler-utils/form-repeat"
+leaf fn 42 "vs.compiler-utils/form-concat"
 leaf fn 43 "clo-552cb54de94a634e"
 leaf fn 44 "clo-34a32368d1b34365"
 leaf fn 45 "clo-1c79d91a77ad86af"
-leaf fn 46 "clo-18bb4c11b3a993d4"
-leaf fn 47 "vs.core/rt-flist3"
-leaf fn 48 "vs.core/rt-flist5"
-leaf fn 49 "clo-28b31aa2d657306b"
-leaf fn 50 "a local with a non-zero init"
-leaf fn 51 "vs.jit.wasm-builder/header"
-leaf fn 52 "vs.jit.runtime-abi/wuni-type-section-t"
-leaf fn 53 "vs.jit.wasm-builder/wuni-import-section-begin"
-leaf fn 54 "env"
-leaf fn 55 "vs.wasm.encode/name!"
-leaf fn 56 "vs.core/rt-drop-own"
-leaf fn 57 "memory"
-leaf fn 58 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 59 "vs.jit.wasm-builder/wasm-buffer-uleb"
-leaf fn 60 "vs.wasm.encode/sig-typeidx"
-leaf fn 61 "vs.core/rt-count-raw"
-leaf fn 62 "vs.jit.runtime-abi/typed-call-imports!"
-leaf fn 63 "vs.jit.wasm-builder/wuni-import-section-end"
-leaf fn 64 "vs.core/rt-flist1"
-leaf fn 65 "vs.jit.runtime-abi/typed-fidx"
-leaf fn 66 "vs.jit.wasm-builder/func-section-many"
-leaf fn 67 "vs.compiler-utils/form-repeat"
-leaf fn 68 "vs.compiler-utils/dsl-list5"
-leaf fn 69 "vs.compiler-utils/dsl-list1"
-leaf fn 70 "vs.jit.runtime-abi/typed-export-section"
-leaf fn 71 "vs.wasm.encode/invoke-exports!"
-leaf fn 72 "vs.jit.wasm-builder/export-func-at"
-leaf fn 73 "vs.compiler-utils/form-count"
+leaf fn 46 "vs.compiler-utils/form-map"
+leaf fn 47 "vs.compiler-utils/form-conj"
+leaf fn 48 "clo-18bb4c11b3a993d4"
+leaf fn 49 "vs.compiler-utils/dsl-list3"
+leaf fn 50 "vs.compiler-utils/dsl-list5"
+leaf fn 51 "clo-28b31aa2d657306b"
+leaf fn 52 "vs.compiler-utils/form-some"
+leaf fn 53 "a local with a non-zero init"
+leaf fn 54 "vs.core/num-lt"
+leaf fn 55 "vs.jit.wasm-builder/header"
+leaf fn 56 "vs.jit.runtime-abi/wuni-type-section-t"
+leaf fn 57 "vs.jit.wasm-builder/wuni-import-section-begin"
+leaf fn 58 "env"
+leaf fn 59 "vs.wasm.encode/name!"
+leaf fn 60 "vs.core/rt-drop-own"
+leaf fn 61 "memory"
+leaf fn 62 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 63 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 64 "vs.wasm.encode/sig-typeidx"
+leaf fn 65 "vs.core/rt-count-raw"
+leaf fn 66 "vs.jit.runtime-abi/typed-call-imports!"
+leaf fn 67 "vs.jit.wasm-builder/wuni-import-section-end"
+leaf fn 68 "vs.compiler-utils/dsl-list1"
+leaf fn 69 "vs.jit.runtime-abi/typed-fidx"
+leaf fn 70 "vs.jit.wasm-builder/func-section-many"
+leaf fn 71 "vs.jit.runtime-abi/typed-export-section"
+leaf fn 72 "vs.wasm.encode/invoke-exports!"
+leaf fn 73 "vs.jit.wasm-builder/export-func-at"
 leaf fn 74 "clo-ac53473c14e4bbfe"
-leaf fn 75 "vs.compiler-utils/form-range-from"
-leaf fn 76 "vs.jit-wasm/wuni-code-begin"
-leaf fn 77 "vs.compiler-utils/dsl-list0"
-leaf fn 78 "vs.wasm.encode/do!"
-leaf fn 79 "vs.wasm.encode/enc!"
+leaf fn 75 "vs.jit-wasm/wuni-code-begin"
+leaf fn 76 "vs.wasm.encode/do!"
+leaf fn 77 "vs.jit-wasm/rt-pos-enter"
+leaf fn 78 "vs.wasm.encode/enc-form!"
+leaf fn 79 "vs.jit-wasm/rt-pos-leave"
 leaf fn 80 "vs.jit-wasm/wuni-code-end"
 leaf fn 81 "vs.wasm.encode/invoke-bodies!"
-leaf fn 82 "vs.compiler-utils/dsl-list3"
-leaf fn 83 "vs.wasm.encode/typed-bodies!"
-leaf fn 84 "\x02:emitted"
-leaf clo-e4166cff2bc74e3b 0 "vs.form-runtime/formNth"
+leaf fn 82 "vs.wasm.encode/typed-bodies!"
+leaf fn 83 "\x02:emitted"
+leaf clo-e4166cff2bc74e3b 0 "vs.compiler-utils/form-nth"
 leaf clo-e4166cff2bc74e3b 1 "vs.wasm.encode/import-row"
-leaf clo-5490de3edd5d028d 0 "vs.core/rt-lng-bits"
-leaf clo-5490de3edd5d028d 1 "vs.form-runtime/formNth"
-leaf clo-5490de3edd5d028d 2 "vs.core/num-mul"
-leaf clo-5490de3edd5d028d 3 "vs.core/num-add"
-leaf clo-552cb54de94a634e 0 "vs.core/rt-lng-bits"
-leaf clo-552cb54de94a634e 1 "vs.form-runtime/formNth"
-leaf clo-552cb54de94a634e 2 "vs.core/num-mul"
-leaf clo-34a32368d1b34365 0 "vs.core/rt-lng-bits"
-leaf clo-34a32368d1b34365 1 "vs.form-runtime/formNth"
-leaf clo-34a32368d1b34365 2 "vs.core/num-mul"
-leaf clo-1c79d91a77ad86af 0 "vs.form-runtime/formNth"
-leaf clo-18bb4c11b3a993d4 0 "vs.form-runtime/formNth"
-leaf clo-18bb4c11b3a993d4 1 "vs.core/rt-flist3"
-leaf clo-28b31aa2d657306b 0 "vs.form-runtime/formNth"
-leaf clo-28b31aa2d657306b 1 "vs.form-runtime/formCount"
+leaf clo-5490de3edd5d028d 0 "vs.core/num-mul"
+leaf clo-5490de3edd5d028d 1 "vs.core/num-add"
+leaf clo-5490de3edd5d028d 2 "vs.compiler-utils/form-nth"
+leaf clo-552cb54de94a634e 0 "vs.core/num-mul"
+leaf clo-552cb54de94a634e 1 "vs.compiler-utils/form-nth"
+leaf clo-34a32368d1b34365 0 "vs.core/num-mul"
+leaf clo-34a32368d1b34365 1 "vs.compiler-utils/form-nth"
+leaf clo-1c79d91a77ad86af 0 "vs.compiler-utils/form-nth"
+leaf clo-18bb4c11b3a993d4 0 "vs.compiler-utils/form-nth"
+leaf clo-18bb4c11b3a993d4 1 "vs.compiler-utils/dsl-list3"
+leaf clo-28b31aa2d657306b 0 "vs.compiler-utils/form-nth"
+leaf clo-28b31aa2d657306b 1 "vs.compiler-utils/form-count"
 leaf clo-28b31aa2d657306b 2 "vs.core/num-ge"
-leaf clo-ac53473c14e4bbfe 0 "vs.form-runtime/formNth"
+leaf clo-ac53473c14e4bbfe 0 "vs.compiler-utils/form-nth"
 leaf clo-ac53473c14e4bbfe 1 "\x02:i32"
 leaf clo-ac53473c14e4bbfe 2 "identical?"
 leaf clo-ac53473c14e4bbfe 3 "\x02:f64"
@@ -137,40 +132,12 @@ leaf clo-ac53473c14e4bbfe 18 "\x02:encode"
 leaf clo-ac53473c14e4bbfe 19 "vs.wasm.encode: "
 leaf clo-ac53473c14e4bbfe 20 "vs.core/rt-kvmap-own"
 leaf clo-ac53473c14e4bbfe 21 "throw-error"
-leaf meta 0 "vs.wasm.encode/write-uni-module!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-uni-module!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "write the backend's UNI-frame module form into the 'WBUF' record mb -> :emitted"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01mb"
-leaf meta 12 "\x01form"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list0
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list5
-inline vs.compiler-utils/form-concat
-inline vs.compiler-utils/form-conj
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-map
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-range
-inline vs.compiler-utils/form-range-from
-inline vs.compiler-utils/form-repeat
-inline vs.compiler-utils/form-some
+inline vs.wasm.encode/enc!
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/vt-byte
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

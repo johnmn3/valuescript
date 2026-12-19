@@ -2,34 +2,15 @@ vs-record 1
 name eve.flat-io/varint-next
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:d9dfe2cea4859ab13df2518288bfa0ce9c507951dec8cf477094c0f2181b2f9e 162
-module meta meta.wasm sha256:8ecf87de052d61d4e3b7b6fedeffb51cb3c4e63245172e4814a073e4eb9095e0 870 kind=0
 module fn fn.wasm sha256:e5c6404397c8ad8312da5980a5d2c3dc15b414fc4bbf0ad1162c0b5a9733e1cc 1041 kind=1 arity=66
-leaf meta 0 "eve.flat-io/varint-next"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01varint-next"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The position after the unsigned LEB128 at i (varint's second element)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01i"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-inc"
-inline eve.flat-io/u8
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/varint-next" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :call "eve.flat-io/u8" [6 :var "c"] [7 :var "i'1"]] [8 :const 128]] [9 :op "inc" ["raw"] [10 :var "i'1"]] [11 :recur [12 :op "inc" ["raw"] [13 :var "i'1"]]]]]]
 cost none :callee 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

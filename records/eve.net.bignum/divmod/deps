@@ -1,4 +1,3 @@
-clojure.core/merge
 empty?
 eve.net.bignum/add
 eve.net.bignum/bit-at
@@ -9,7 +8,6 @@ eve.net.bignum/shl1
 eve.net.bignum/sub
 ex-info
 into
-list
 not
 repeat
 update
@@ -24,11 +22,8 @@ vs.core/num-neg?
 vs.core/num-quot
 vs.core/num-sub
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

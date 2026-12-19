@@ -3,24 +3,11 @@ name vs.jit.wasm-builder/i32-shr-u
 source src/vs/jit/wasm_builder.vs
 span sha256:9438f2a46264405d7729b73fbad11e6d53ca99b2ef38022c4ac6491887a81555 56
 module fn fn.wasm sha256:a32d6d82b158f96937242c2cdaf7bd896af665a6afc6f0d880fa1f5562861060 418 kind=1
-module meta meta.wasm sha256:9e1957c41f8f483af514ad688b3cf1f88b1ad504fbeff57834af65ac125ba4e7 673 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
-leaf meta 0 "vs.jit.wasm-builder/i32-shr-u"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01i32-shr-u"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

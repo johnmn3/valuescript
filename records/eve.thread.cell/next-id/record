@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.cell/next-id
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:a62bb9bcd6e42519f4758fe8f5335fa864c491fda8420f002e54b862a515550c 183
-module meta meta.wasm sha256:33666734b20bcd555f0387813d3f14804c9b79ac0384b21042d32ceee4b26719 901 kind=0
 module fn fn.wasm sha256:e5143e41ab56e07282c14f3aca459bfa7c59066c39f163d24dca040789a4b415 1725 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/next-id"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01next-id"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A process-unique id: this thread's address and a counter (each isolate counts on its own; its address differs)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tag"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/*self*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.base.thread/worker-id*"
@@ -46,10 +28,11 @@ leaf fn 21 "eve.thread.cell/counter"
 leaf fn 22 "vs.core/num-inc"
 leaf fn 23 "swap!"
 leaf fn 24 "str"
-inline eve.thread-host/self
 type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/next-id" ["tag"] [1 :any "no-axiom str"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,13 @@ vs-record 1
 name eve.atom/illegal-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:53961dcd6ef4946973c6fb27c71e5b6fffce375f61511f25ae4d44db8fff43bb 301
-module meta meta.wasm sha256:606d503d92b694a48ce33d45b5c70320df5087e7de729d07c3cd5829ea198a75 798 kind=0
 module fn fn.wasm sha256:394852f2a14d91450f0d5dd5c7181ac4f315e4531468e3813b65c8af8056cd5b 488 kind=1 arity=65
-leaf meta 0 "eve.atom/illegal-state"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01illegal-state"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01msg"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "java.lang.IllegalStateException"
 leaf fn 1 "vs.interop/construct"
 type 1 [:all [t0] [] [:fn [[t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/illegal-state" ["msg"] [1 :call "vs.interop/construct" [2 :const :other] [3 :var "msg"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

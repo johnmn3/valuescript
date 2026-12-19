@@ -2,49 +2,25 @@ vs-record 1
 name vs.wasm.encode/do!
 source src/vs/wasm/encode.vs
 span sha256:f12da813107db7054aaebdde5ab2a84749a1691fa568d19b2d180968903b1a7f 469
-module fn fn.wasm sha256:4f1cb309ac20621fb1a2ae3692635356673b98c2dab585f7062f42059e21cae8 2714 kind=1
-module meta meta.wasm sha256:8f6e2c439efb53ae0512fca5bb9b74fbad5bfe2210a557da1f25a414a8bcfd50 939 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:ed696ddb8c68f12186eef9e779d28d32a7027abc7f2b645ec2743798fc0df5fd 2688 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "vs.wasm.encode/enc!"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.wasm.encode/void?"
-leaf fn 7 "vs.compiler-utils/form-nth"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 9 "vs.core/num-le"
-leaf fn 10 "\x02:i32"
-leaf fn 11 "vs.wasm.encode/no-fall-through?"
-leaf fn 12 "vs.core/num-dec"
-leaf fn 13 "vs.wasm.encode/ftype"
-leaf fn 14 "vs.core/num-inc"
-leaf meta 0 "vs.wasm.encode/do!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01do!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "form's elements from index start as vs-to-wat writes a `do`: a non-final one that pushes a value is dropped -> the\x0a   do's type"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01form"
-leaf meta 13 "\x01start"
-leaf meta 14 "\x01hint"
-leaf meta 15 "\x01labels"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "\x02:i32"
+leaf fn 10 "vs.wasm.encode/no-fall-through?"
+leaf fn 11 "vs.core/num-dec"
+leaf fn 12 "vs.wasm.encode/ftype"
+leaf fn 13 "vs.core/num-inc"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fall-through-type
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join :keyword t1 :string] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t2] [:Join [:or :nil :string] t2 t6] [:Join [:or :nil :string] t5 t4] [:Join [:or :nil t1] :nil [:or :nil :string]] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.form-runtime/formNth"]]] [:Join [:or :nil t1] t5 t7] [:Join t1 :nil t8] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t8 t5] [:Join t4 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 :string :long [:or :nil t1] [:any [:no-summary "vs.form-runtime/makeList"]]] t2]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join :keyword t2 t3] [:Join :nil [:or :nil t2] t4] [:Join :nil t4 t1] [:Join [:or :nil :string] t1 t7] [:Join [:or :nil t2] t6 t8] [:Join t2 :nil t5] [:Join t2 [:or :nil t2] [:or :nil t2]] [:Join t2 t5 t6]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] :long [:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/form-conj"]]] t1]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

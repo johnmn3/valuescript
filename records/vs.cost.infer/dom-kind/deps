@@ -1,14 +1,8 @@
-clojure.core/merge
 contains?
 deref
-list
 str
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs2
-vs.core/rt-var-of-fn
 vs.cost.infer/dom-kinds
 vs.cost.infer/record-types
 vs.cost.infer/s-starts?

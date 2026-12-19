@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-alter
 source src/vs/core.vs
 span sha256:ab746b59a76a40c16e1ac6b5428269ac1ed793918992171e4fe0eb0d0004c52f 171
-module fn fn.wasm sha256:5dbe9e126519cc917717102be1cee3ec7cca2b33464f8c39f0e77fc2a6974fe5 2701 kind=1
-module meta meta.wasm sha256:462391f0d81aee860ef4fb1e4a1c77443d6983cdc6dc208f2a75c36df852a456 681 kind=0
+module fn fn.wasm sha256:e8160db0733db5f931a5503f32b5f2a1c03e964d0270aa691777ae38e69d557e 2857 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -31,26 +30,15 @@ leaf fn 23 "vs.core/num-lt"
 leaf fn 24 "vs.core/rt-accpush"
 leaf fn 25 "vs.core/num-add"
 leaf fn 26 "vs.core/rt-acc-set"
-leaf meta 0 "vs.core/prog-h-alter"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-alter"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01args"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-cast
 inline vs.core/prog-h-txn-check
 inline vs.core/prog-h-txn-set
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-alter vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-alter vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-alter vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/__vs-listSeqArm
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-not-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/seq-count
 vs.core/seq-nth
 vs.core/vs-equal

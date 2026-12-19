@@ -2,28 +2,7 @@ vs-record 1
 name eve.type-readers/register!
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:6a230f074a333ecb3cc893216e0e09f55ad2b8eabc41f1ccb7f7cbe953d6fe33 2182
-module meta meta.wasm sha256:4bb62af093ee8726c2f732897dd8d2b78d361810804810d0b89e59522bbbe304 1073 kind=0
-module fn fn.wasm sha256:9d8280ac3dbe0019a402effdb78cfe5e1d3dc3475ad48bfe047d8c89807d0e91 1042 kind=1 arity=68
-leaf meta 0 "eve.type-readers/register!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.type-readers"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01register!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Install tag -> reader in the host registry (repeat loading replaces it).\x0a   clojure.edn uses default-data-readers; core read uses *data-readers*.\x0a   Updating roots preserves unrelated tags and current thread bindings."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-key"
-leaf meta 12 "\x01tag"
-leaf meta 13 "\x01read-fn"
-leaf meta 14 "\x01print-info"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:96315ffe8c64753242cfcdb8d574fac5d1ef081324e0c88d2b436d7643c575d5 1204 kind=1 arity=68
 leaf fn 0 "\x02:type-key"
 leaf fn 1 "\x02:type-io"
 leaf fn 2 "\x02:tag"
@@ -34,14 +13,17 @@ leaf fn 6 "eve.deftype.registry/register-type!"
 leaf fn 7 "*data-readers*"
 leaf fn 8 "hash-map"
 leaf fn 9 "vs.core/rt-var-of-root"
-leaf fn 10 "assoc"
-leaf fn 11 "lookup-value"
-leaf fn 12 "alter-var-root"
-leaf fn 13 "\x01default-data-readers"
-leaf fn 14 "resolve"
+leaf fn 10 "alter-var-root"
+leaf fn 11 "vs.core/admit-store!"
+leaf fn 12 "assoc"
+leaf fn 13 "lookup-value"
+leaf fn 14 "\x01default-data-readers"
+leaf fn 15 "resolve"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.type-readers/register!" ["type-key" "tag" "read-fn" "print-info"] [1 :let "_" [2 :call "eve.deftype.registry/register-type!" [3 :var "type-key"] [4 :any "map-items"]] [5 :let "_'1" [6 :let "_'2" [7 :any "no-axiom alter-var-root"] [8 :let "when_let__0" [9 :any "no-axiom resolve"] [10 :if [11 :var "when_let__0"] [12 :let "defaults" [13 :var "when_let__0"] [14 :any "no-axiom alter-var-root"]] [15 :const nil]]]] [16 :const nil]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.type-readers/register!" ["type-key" "tag" "read-fn" "print-info"] [1 :let "_" [2 :call "eve.deftype.registry/register-type!" [3 :var "type-key"] [4 :any "map-items"]] [5 :let "_'1" [6 :let "_'2" [7 :let "caps__v" [8 :any "no-axiom vs.core/rt-var-of-root"] [9 :let "_'3" [10 :any "no-axiom vs.core/admit-store!"] [11 :let "caps__v'1" [12 :var "caps__v"] [13 :let "_'4" [14 :any "no-axiom vs.core/admit-store!"] [15 :let "caps__v'2" [16 :var "caps__v'1"] [17 :let "_'5" [18 :any "no-axiom vs.core/admit-store!"] [19 :let "caps__v'3" [20 :var "caps__v'2"] [21 :let "_'6" [22 :any "no-axiom vs.core/admit-store!"] [23 :any "no-axiom alter-var-root"]]]]]]]]] [24 :let "when_let__0" [25 :any "no-axiom resolve"] [26 :if [27 :var "when_let__0"] [28 :let "defaults" [29 :var "when_let__0"] [30 :let "caps__v'4" [31 :var "defaults"] [32 :let "_'7" [33 :any "no-axiom vs.core/admit-store!"] [34 :let "caps__v'5" [35 :var "caps__v'4"] [36 :let "_'8" [37 :any "no-axiom vs.core/admit-store!"] [38 :let "caps__v'6" [39 :var "caps__v'5"] [40 :let "_'9" [41 :any "no-axiom vs.core/admit-store!"] [42 :let "caps__v'7" [43 :var "caps__v'6"] [44 :let "_'10" [45 :any "no-axiom vs.core/admit-store!"] [46 :any "no-axiom alter-var-root"]]]]]]]]]] [47 :const nil]]]] [48 :const nil]]]]
 cost none :any 4
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

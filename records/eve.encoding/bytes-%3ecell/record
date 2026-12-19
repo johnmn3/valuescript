@@ -2,26 +2,7 @@ vs-record 1
 name eve.encoding/bytes->cell
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:e2eb700448cd031fe6885d607402bb8e73d49d6a6c4bdf6bb3986603c555a852 155
-module meta meta.wasm sha256:412aa4cb2ad081c20129bf19b999605bec15901239ed33bb881b98f3b5432646 826 kind=0
 module fn fn.wasm sha256:775a90f8194981484d370681ee45f967759c6f08f96e57ec8dc09ddefc1f0646 6481 kind=1 arity=67
-leaf meta 0 "eve.encoding/bytes->cell"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bytes->cell"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -37,11 +18,11 @@ leaf fn 11 "aget"
 leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "mmap/u8!"
 leaf fn 14 "vs.core/num-lt"
-inline eve.encoding/cell
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long :long]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-pipeline abi modules 435 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 390 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/bytes->cell" ["b" "off" "n"] [1 :let "c" [2 :call "eve.encoding/cell"] [3 :let "_" [4 :loop [["i" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "_'1" [11 :call "mmap/u8!" [12 :op "+" ["box" "box"] [13 :var "c"] [14 :var "i"]] [15 :op "bit-and" ["box" "box"] [16 :any "no-axiom clojure.core/aget"] [17 :const 255]]] [18 :recur [19 :op "inc" ["raw"] [20 :var "i"]]]] [21 :const nil]]] [22 :var "c"]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

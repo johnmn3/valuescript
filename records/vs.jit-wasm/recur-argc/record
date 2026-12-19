@@ -3,26 +3,12 @@ name vs.jit-wasm/recur-argc
 source src/vs/jit_wasm.vs
 span sha256:7f180cab81bdb3cb318c9c99f9f8c492a66f1746b5b4e1ee4579864ced887943 79
 module fn fn.wasm sha256:2709777a5bbc6d7b02fa387b7e7fa0066d22eb7bb656a95685b1a4a6d85b1523 691 kind=1
-module meta meta.wasm sha256:8525c43dd31568c17d97e91fb5ac9659e5a91477d40fe143a1b7238c7b85e74d 661 kind=0
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
-leaf meta 0 "vs.jit-wasm/recur-argc"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01recur-argc"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

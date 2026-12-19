@@ -2,30 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/view-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ba32d733d5ab89e56d05a1e7fb38a49a58ecf507a56eeac5215bdbfde749991f 191
-module meta meta.wasm sha256:b9e73b3519e89ef365be5754b91a570cae0c3a1b5ea3efb1c3a7d1efbd5090c1 1036 kind=0
 module fn fn.wasm sha256:0f579cf17affa36a90e21a1955ce3985d6f6eeb35d829c368e79fc4be8d594d1 2656 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.alloc/view-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01view-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The len bytes at field-off of a node view, as a new byte array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01view"
-leaf meta 12 "\x01field-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01len"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-nth-door"
 leaf fn 2 "vs.core/rt-same?"
@@ -33,10 +10,10 @@ leaf fn 3 "vs.core/prog--nth--2"
 leaf fn 4 "vs.core/num-long"
 leaf fn 5 "eve.mem/IMemRegion--vs-t--read-bytes"
 leaf fn 6 "vs.core/rt-ptc-call3"
-inline eve.mem/-read-bytes
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/view-bytes" ["view" "field-off" "len"] [1 :loop [["view'1" [2 :var "view"]] ["field-off'1" [3 :op "long" ["raw"] [4 :var "field-off"]]] ["len'1" [5 :op "long" ["raw"] [6 :var "len"]]]] [7 :call "eve.mem/-read-bytes" [8 :any "dom nth"] [9 :op "+" ["box" "box"] [10 :op "long" ["box"] [11 :any "dom nth"]] [12 :var "field-off'1"]] [13 :var "len'1"]]]]
 cost none :any 8
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -5,7 +5,6 @@ span sha256:feafde5f2a63b935353e387d1da6fb046a15bb02272a8ea02d06e25a974604f5 664
 module fn fn.wasm sha256:cacd6f1f97e0bb1ad63a26238b868ae337f4d98d48c5ff07b35c5c84903e7290 1855 kind=1
 module clo-1a17d9bf5111e31f clo-1a17d9bf5111e31f.wasm sha256:ab0fa1b42dcba48b73ff797d57cf124ba9d8cf0b1d39e1bb078a245a615ca910 375 kind=1 cid=clo-1a17d9bf5111e31f capc=1 argc=1
 module clo-d1f35948d5b425f6 clo-d1f35948d5b425f6.wasm sha256:6283d6f5320d3d9bb4331a6782e1b71dbaa20d1e0a1bc78995353bd9e324e1a3 647 kind=1 cid=clo-d1f35948d5b425f6 capc=2 argc=1
-module meta meta.wasm sha256:57b543cf25b52573a690810d91a6a850096d660e5fd63f340c4c20137a63daf3 769 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:res"
 leaf fn 2 "\x02:params"
@@ -56,29 +55,12 @@ leaf clo-d1f35948d5b425f6 3 "str"
 leaf clo-d1f35948d5b425f6 4 "\x02:sol"
 leaf clo-d1f35948d5b425f6 5 "\x02:vs.cost.infer/absent"
 leaf clo-d1f35948d5b425f6 6 "identical?"
-leaf meta 0 "vs.cost.infer/pass-solved"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pass-solved"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01res"
-leaf meta 10 "\x01cir"
-leaf meta 11 "\x01table"
-leaf meta 12 "\x01cd"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/all-nodes
 inline vs.cost.infer/lf-zero?
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/none!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :c] :long] [:Get t0 [:key :c] :nil] [:Get t0 [:key :p] :nil] [:Get t3 [:key :callees] t4] [:Get t3 [:key :dom] t5] [:Seqable t1 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

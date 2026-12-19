@@ -3,12 +3,9 @@ clojure.core/aget
 clojure.core/alength
 clojure.core/assoc!
 clojure.core/conj!
-clojure.core/list
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
-clojure.core/with-meta
 eve.codec/frozen-ctor
 eve.codec/read-f64-le
 eve.codec/read-i32-le
@@ -49,11 +46,8 @@ vs.core/num-long
 vs.core/num-lt
 vs.core/num-shl
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-setof-own
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/condp-core
 vs.macros/defn-core

@@ -1,13 +1,7 @@
-clojure.core/merge
-list
-vs.core/prog-h-def-meta!
 vs.core/prog-h-misc-join
 vs.core/prog-h-pp-doc
 vs.core/prog-h-pp-render
 vs.core/prog-h-pp-st
 vs.core/rt-accnew
 vs.core/rt-accvec
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

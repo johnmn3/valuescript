@@ -3,7 +3,6 @@ name vs.core/prog--clojure-set--rename-keys
 source src/vs/core.vs
 span sha256:d2933f12a9b1a61413ab8e86bb485278b630625c448fff83194d47b38457a00a 587
 module fn fn.wasm sha256:f920f9e172d97f35fa3cf2cc2f2b7bcc117dfeec93c7fb422c2462ca5e19fba9 1587 kind=1
-module meta meta.wasm sha256:56b9543735e56784c4ede1c889b598bc12fcddeeed0e7b8df989956e14a2583e 705 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--next"
@@ -21,22 +20,9 @@ leaf fn 13 "vs.core/prog-h-iface-method"
 leaf fn 14 "vs.core/-c2-get3"
 leaf fn 15 "vs.core/rt-call3"
 leaf fn 16 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog--clojure-set--rename-keys"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-set--rename-keys"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01kmap"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--get--3
 type 1 [:fn [[[:any :recursive-type] [:any :call-any]] [:any :recursive-type]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

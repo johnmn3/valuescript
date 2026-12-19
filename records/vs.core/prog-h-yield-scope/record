@@ -3,22 +3,9 @@ name vs.core/prog-h-yield-scope
 source src/vs/core.vs
 span sha256:b845ae73f60d21ddd5db1516f9a4244ea6c480c7f4ad7690433875e34bdc22b3 68
 module fn fn.wasm sha256:bbeea450f0a48746dfa9c73b6b23b39c513f42f50cf9937d31f662863ef7be9e 371 kind=1
-module meta meta.wasm sha256:8eeb9d7f93fc11f55859e1d41dd4f23272202c80f72f7516b0465ca9c8cf2cbf 650 kind=0
 leaf fn 0 " vs-yield-scope"
 leaf fn 1 "vs.core/rt-var-find"
-leaf meta 0 "vs.core/prog-h-yield-scope"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-yield-scope"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-find"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

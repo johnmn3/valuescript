@@ -2,25 +2,7 @@ vs-record 1
 name eve.crypto-io/of-ints
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:7c156d90feb2e1232f1edce6e975b4c875e9cb5e149d2e7fe4dd17ed61e53ca5 280
-module meta meta.wasm sha256:a2b2f856bb793d6e36d46f3dfd997dad5f7c004a5c5926692fe8ed6006065de4 865 kind=0
 module fn fn.wasm sha256:15066775e41464dd427a00836d68b2f7b18af7ba4b68b8a0675ad62048644783 1718 kind=1 arity=65
-leaf meta 0 "eve.crypto-io/of-ints"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01of-ints"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The binary of the bytes xs (each 0..255): one copy into a fresh host byte array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01xs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -44,12 +26,11 @@ leaf fn 19 "throw-error"
 leaf fn 20 "\x02:view-bytes"
 leaf fn 21 "vs.core/rt-get-door"
 leaf fn 22 "vs.core/prog--get--2"
-inline eve.deftype-proto.serialize/bin-view
-inline eve.encoding/make-bytes
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :none]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 426 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto-io/of-ints" ["xs"] [1 :let "xs'1" [2 :any "no-axiom vec"] [3 :let "n" [4 :op "count" ["any"] [5 :var "xs'1"]] [6 :let "out" [7 :call "eve.encoding/make-bytes" [8 :var "n"]] [9 :let "_" [10 :loop [["i" [11 :const 0]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :let "_'1" [17 :any "no-axiom clojure.core/aset"] [18 :recur [19 :op "inc" ["raw"] [20 :var "i"]]]] [21 :const nil]]] [22 :call "eve.deftype-proto.serialize/bin-view" [23 :var "out"] [24 :const 0] [25 :var "n"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

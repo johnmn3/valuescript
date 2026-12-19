@@ -3,27 +3,14 @@ name vs.core/prog--assoc!--&
 source src/vs/core.vs
 span sha256:e2b39ff44b3756bc9f8b6efe6ad6f2b81ec92cdd674d7b19df8e8b15d296759b 267
 module fn fn.wasm sha256:ad22268796b6679ce8fa96495c804b4d55d19fd2460b04e9f219b73ee4ca313c 1453 kind=1
-module meta meta.wasm sha256:c383cdc8d55fb896d008417072524695314beceeae2d54e04b30978c36b50299 660 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/prog-h-assoc!"
 leaf fn 5 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--assoc!--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--assoc!--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :call-any]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

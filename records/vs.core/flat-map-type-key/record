@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/flat-map-type-key
 source src/vs/core.vs
 span sha256:505a6137135f31327a5793b961d2f1ba6b4bcb0c18bc5206644ddb86fc4909b0 269
-module fn fn.wasm sha256:f0ad5022685c180f0851f22dc15364164c6e45076447a188f5c7d93011180e5c 2673 kind=1
-module meta meta.wasm sha256:e980fd78e215cac6eeb61141fa3cac165d45408c138654d87eecdd4afdf43365 680 kind=0
+module fn fn.wasm sha256:95b12f49d7c36fa52b6c48c17e2aca0e6ed46e380ea2e923faf357451e6e505c 2994 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-ssub"
 leaf fn 2 "vs.core/rt-nil"
@@ -13,25 +12,12 @@ leaf fn 5 "mmap/i32"
 leaf fn 6 "mmap/u8"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-double"
-leaf meta 0 "vs.core/flat-map-type-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-map-type-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01chunk"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-varint-at
 inline vs.core/flat-varint-len
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t5] [:Arith :add t1 [:any [:no-summary "mmap/i32"]] t2] [:Arith :add t2 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-ssub"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

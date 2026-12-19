@@ -5,7 +5,7 @@
    holding a binary32 value: round-float rounds to the nearest one, ties to even, exactly.
 
    A double argument where the JDK takes a float passes Clojure's RT.floatCast first, as the compiler emits it:
-   IllegalArgumentException \"Value out of range for float: <x>\" past ±Float.MAX_VALUE." {:vs/lang true}
+   IllegalArgumentException \"Value out of range for float: <x>\" past ±Float.MAX_VALUE."
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Double :as d]))
@@ -32,7 +32,7 @@
         df (- m fl)]
     (cond (> df 0.5) (+ fl 1)
           (< df 0.5) fl
-          (= (rem fl 2) 0) fl
+          (== (rem fl 2) 0) fl
           :else (+ fl 1))))
 
 (def two128 (d/scale2 1.0 128))
@@ -43,7 +43,7 @@
   [x]
   (let [x (n/number-arg! x)]
     (cond (NaN? x) x
-          (or (= x ##Inf) (= x ##-Inf) (= x 0)) x
+          (or (= x ##Inf) (= x ##-Inf) (== x 0)) x
           :else (let [neg (< x 0)
                       a   (if neg (- 0 x) x)
                       e   (d/binary-exponent a)
@@ -81,12 +81,12 @@
     2143289344
     (let [neg (or (< f 0) (d/neg-zero? f))
           a   (if (< f 0) (- 0 f) f)
-          [be mant] (cond (= a 0) [0 0]
+          [be mant] (cond (== a 0) [0 0]
                           (= a ##Inf) [255 0]
                           :else (let [e (d/binary-exponent a)]
                                   (if (>= e -126)
-                                    [(+ e 127) (* (- (d/scale2 a (- 0 e)) 1) 8388608)]
-                                    [0 (d/scale2 a 149)])))
+                                    [(+ e 127) (long (* (- (d/scale2 a (- 0 e)) 1) 8388608))]
+                                    [0 (long (d/scale2 a 149))])))
           v   (+ (* be 8388608) mant)]
       (if neg (- v n/two31) v))))
 
@@ -109,13 +109,13 @@
       (let [u    (if (< n 0) (+ n n/two32) n)
             neg  (>= u n/two31)
             v    (if neg (- u n/two31) u)
-            be   (n/floor-num (/ v 8388608))
+            be   (quot v 8388608)
             mant (- v (* be 8388608))
             mag  (cond (= be 255) (if (= mant 0) ##Inf ##NaN)
                        (= be 0) (d/scale2 mant -149)
                        :else (d/scale2 (+ 8388608 mant) (- be 150)))]
         (cond (NaN? mag) mag
-              (and neg (= mag 0)) -0.0
+              (and neg (== mag 0)) -0.0
               neg (n/->double (- 0 mag))
               :else (n/->double mag))))))
 
@@ -125,7 +125,7 @@
   (if (<= (count digs) p)
     [digs e]
     (let [head (subs digs 0 p)]
-      (if (< (int (subs digs p (+ p 1))) 53)
+      (if (< (.charCodeAt digs p) 53)
         [head e]
         (let [t (str (+ (parse-long head) 1))]
           (if (> (count t) p) [(subs t 0 p) (+ e 1)] [t e]))))))
@@ -138,7 +138,7 @@
     (cond (NaN? f) "NaN"
           (= f ##Inf) "Infinity"
           (= f ##-Inf) "-Infinity"
-          (= f 0) (if (d/neg-zero? f) "-0.0" "0.0")
+          (== f 0) (if (d/neg-zero? f) "-0.0" "0.0")
           :else (let [neg (< f 0)
                       a   (if neg (- 0 f) f)
                       [digs e] (d/shortest-digits a)]
@@ -156,7 +156,7 @@
 
 (defn compare [a b] (d/compare-doubles a b))
 (defn hashCode [x] (floatToIntBits x))
-(defn sum [a b] (round-float (+ a b)))
+(defn sum [a b] (round-float (+ (double a) (double b))))
 (defn max [a b] (d/max a b))
 (defn min [a b] (d/min a b))
 

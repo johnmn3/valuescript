@@ -2,25 +2,7 @@ vs-record 1
 name eve.hamt-util/xxh3-len-129to240
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:178ead10b71de85439898810c635397b9ce7a2e97517d829b7960bf3a9a30ba7 943
-module meta meta.wasm sha256:0eb926d2bd28e71dd524ffbba2f9c3e9d85b70feea3c8fe5fb85ccf9048600d4 830 kind=0
 module fn fn.wasm sha256:48353ccbb9ac159ce44c21f92ed2957576876b47cbdafcb0143442552ff043f3 6815 kind=1 arity=66
-leaf meta 0 "eve.hamt-util/xxh3-len-129to240"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01xxh3-len-129to240"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01buf"
-leaf meta 10 "\x01len"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "eve.hamt-util/prime64-1"
 leaf fn 2 "lookup-value"
@@ -40,12 +22,10 @@ leaf fn 15 "vs.core/num-zero?"
 leaf fn 16 "vs.core/num-mod"
 leaf fn 17 "identity"
 leaf fn 18 "vs.core/num-le"
-inline eve.hamt-util/add64
-inline eve.hamt-util/mul64
-inline eve.hamt-util/neg64
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:tuple [:tuple [:any [:no-instance :Num ":nil"]] [:any [:no-instance :Num ":nil"]]] [:tuple :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.hamt-util/xxh3-len-129to240" ["buf" "len"] [1 :let "vec__0" [2 :loop [["i" [3 :const 32]] ["lo" [4 :call "eve.hamt-util/mul64" [5 :op "vector" ["any" "any"] [6 :const 0] [7 :var "len"]] [8 :any "op var"]]] ["hi" [9 :op "vector" ["any" "any"] [10 :const 0] [11 :const 0]]]] [12 :if [13 :any "op < on a non-number"] [14 :let "vec__0'1" [15 :call "eve.hamt-util/mix32b" [16 :var "lo"] [17 :var "hi"] [18 :var "buf"] [19 :any "op - on a non-number"] [20 :any "op - on a non-number"] [21 :any "op - on a non-number"]] [22 :let "lo'1" [23 :any "no-axiom clojure.core/nth"] [24 :let "hi'1" [25 :any "no-axiom clojure.core/nth"] [26 :recur [27 :any "op + on a non-number"] [28 :var "lo'1"] [29 :var "hi'1"]]]]] [30 :op "vector" ["any" "any"] [31 :var "lo"] [32 :var "hi"]]]] [33 :let "lo'2" [34 :any "no-axiom clojure.core/nth"] [35 :let "hi'2" [36 :any "no-axiom clojure.core/nth"] [37 :let "lo'3" [38 :call "eve.hamt-util/xxh3-avalanche" [39 :var "lo'2"]] [40 :let "hi'3" [41 :call "eve.hamt-util/xxh3-avalanche" [42 :var "hi'2"]] [43 :let "vec__0'2" [44 :loop [["i'1" [45 :const 160]] ["lo'4" [46 :var "lo'3"]] ["hi'4" [47 :var "hi'3"]]] [48 :if [49 :any "no-axiom vs.core/num-le"] [50 :let "vec__0'3" [51 :call "eve.hamt-util/mix32b" [52 :var "lo'4"] [53 :var "hi'4"] [54 :var "buf"] [55 :any "op - on a non-number"] [56 :any "op - on a non-number"] [57 :any "op - on a non-number"]] [58 :let "lo'5" [59 :any "no-axiom clojure.core/nth"] [60 :let "hi'5" [61 :any "no-axiom clojure.core/nth"] [62 :recur [63 :any "op + on a non-number"] [64 :var "lo'5"] [65 :var "hi'5"]]]]] [66 :op "vector" ["any" "any"] [67 :var "lo'4"] [68 :var "hi'4"]]]] [69 :let "lo'6" [70 :any "no-axiom clojure.core/nth"] [71 :let "hi'6" [72 :any "no-axiom clojure.core/nth"] [73 :let "vec__0'4" [74 :call "eve.hamt-util/mix32b" [75 :var "lo'6"] [76 :var "hi'6"] [77 :var "buf"] [78 :op "-" ["box" "box"] [79 :var "len"] [80 :const 16]] [81 :op "-" ["box" "box"] [82 :var "len"] [83 :const 32]] [84 :const 103]] [85 :let "lo'7" [86 :any "no-axiom clojure.core/nth"] [87 :let "hi'7" [88 :any "no-axiom clojure.core/nth"] [89 :let "h-lo" [90 :call "eve.hamt-util/add64" [91 :var "lo'7"] [92 :var "hi'7"]] [93 :let "h-hi" [94 :call "eve.hamt-util/add64" [95 :call "eve.hamt-util/add64" [96 :call "eve.hamt-util/mul64" [97 :var "lo'7"] [98 :any "op var"]] [99 :call "eve.hamt-util/mul64" [100 :var "hi'7"] [101 :any "op var"]]] [102 :call "eve.hamt-util/mul64" [103 :op "vector" ["any" "any"] [104 :const 0] [105 :var "len"]] [106 :any "op var"]]] [107 :any "vector-items"]]]]]]]]]]]]]]]
-cost none :any 8
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.hamt-util/xxh3-len-129to240" ["buf" "len"] [1 :let "vec__0" [2 :loop [["i" [3 :const 32]] ["lo" [4 :call "eve.hamt-util/mul64" [5 :op "vector" ["any" "any"] [6 :const 0] [7 :var "len"]] [8 :const "#'eve.hamt-util/prime64-1"]]] ["hi" [9 :op "vector" ["any" "any"] [10 :const 0] [11 :const 0]]]] [12 :if [13 :any "op < on a non-number"] [14 :let "vec__0'1" [15 :call "eve.hamt-util/mix32b" [16 :var "lo"] [17 :var "hi"] [18 :var "buf"] [19 :any "op - on a non-number"] [20 :any "op - on a non-number"] [21 :any "op - on a non-number"]] [22 :let "lo'1" [23 :any "no-axiom clojure.core/nth"] [24 :let "hi'1" [25 :any "no-axiom clojure.core/nth"] [26 :recur [27 :any "op + on a non-number"] [28 :var "lo'1"] [29 :var "hi'1"]]]]] [30 :op "vector" ["any" "any"] [31 :var "lo"] [32 :var "hi"]]]] [33 :let "lo'2" [34 :any "no-axiom clojure.core/nth"] [35 :let "hi'2" [36 :any "no-axiom clojure.core/nth"] [37 :let "lo'3" [38 :call "eve.hamt-util/xxh3-avalanche" [39 :var "lo'2"]] [40 :let "hi'3" [41 :call "eve.hamt-util/xxh3-avalanche" [42 :var "hi'2"]] [43 :let "vec__0'2" [44 :loop [["i'1" [45 :const 160]] ["lo'4" [46 :var "lo'3"]] ["hi'4" [47 :var "hi'3"]]] [48 :if [49 :any "no-axiom vs.core/num-le"] [50 :let "vec__0'3" [51 :call "eve.hamt-util/mix32b" [52 :var "lo'4"] [53 :var "hi'4"] [54 :var "buf"] [55 :any "op - on a non-number"] [56 :any "op - on a non-number"] [57 :any "op - on a non-number"]] [58 :let "lo'5" [59 :any "no-axiom clojure.core/nth"] [60 :let "hi'5" [61 :any "no-axiom clojure.core/nth"] [62 :recur [63 :any "op + on a non-number"] [64 :var "lo'5"] [65 :var "hi'5"]]]]] [66 :op "vector" ["any" "any"] [67 :var "lo'4"] [68 :var "hi'4"]]]] [69 :let "lo'6" [70 :any "no-axiom clojure.core/nth"] [71 :let "hi'6" [72 :any "no-axiom clojure.core/nth"] [73 :let "vec__0'4" [74 :call "eve.hamt-util/mix32b" [75 :var "lo'6"] [76 :var "hi'6"] [77 :var "buf"] [78 :op "-" ["box" "box"] [79 :var "len"] [80 :const 16]] [81 :op "-" ["box" "box"] [82 :var "len"] [83 :const 32]] [84 :const 103]] [85 :let "lo'7" [86 :any "no-axiom clojure.core/nth"] [87 :let "hi'7" [88 :any "no-axiom clojure.core/nth"] [89 :let "h-lo" [90 :call "eve.hamt-util/add64" [91 :var "lo'7"] [92 :var "hi'7"]] [93 :let "h-hi" [94 :call "eve.hamt-util/add64" [95 :call "eve.hamt-util/add64" [96 :call "eve.hamt-util/mul64" [97 :var "lo'7"] [98 :const "#'eve.hamt-util/prime64-1"]] [99 :call "eve.hamt-util/mul64" [100 :var "hi'7"] [101 :const "#'eve.hamt-util/prime64-4"]]] [102 :call "eve.hamt-util/mul64" [103 :op "vector" ["any" "any"] [104 :const 0] [105 :var "len"]] [106 :const "#'eve.hamt-util/prime64-2"]]] [107 :any "vector-items"]]]]]]]]]]]]]]]
+cost none :callee 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 nil?
 not
 str
@@ -10,10 +8,6 @@ vs.analyzer/link-word-free-in-ns?
 vs.analyzer/reserved-runtime-name
 vs.analyzer/special-form-name?
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/w5-intrinsic-callee?
 vs.macros/and-core
 vs.macros/cond-core

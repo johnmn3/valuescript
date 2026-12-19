@@ -3,22 +3,8 @@ name vs.analyzer/wit-file-name
 source src/vs/analyzer.vs
 span sha256:7d248e6261d98d3978db2a0c45fdef128ee0380767f860ee67978a2d949f40ec 69
 module fn fn.wasm sha256:b755bd3d8aa0e18a575fcdbb7113870e3b14b0b81f681190f21605a69fa91f3e 491 kind=1
-module meta meta.wasm sha256:8f2f4d58066907eb7020c34ab760288e2aeb15ad7fd9cc3e4873aaf35b6b1c61 671 kind=0
 leaf fn 0 "<wit>"
-leaf meta 0 "vs.analyzer/wit-file-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wit-file-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01filename"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Join :string t0 t1]] [:fn [[[:or :nil t0]] t1]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

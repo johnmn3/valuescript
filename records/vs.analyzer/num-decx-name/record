@@ -3,12 +3,9 @@ name vs.analyzer/num-decx-name
 source src/vs/analyzer.vs
 span sha256:e1548aad1ab18f9d43e9d4d1296c7cfc90a7e62f0e01ea26a24115e33bf5e3c6 51
 module value value.wasm sha256:48b3b1b7f9d8980f0ab0820ebc2af28987c52bc77255ac845bd9e13c64fcae57 383 kind=2
-module meta meta.wasm sha256:9340270e76200ac04d344a437f6e2e8f0f66452cfe70355a9906c5f81eb10d0f 415 kind=0
 leaf value 0 "vs.core/num-decx "
 leaf value 1 "vs.core/rt-text-subs3"
-leaf meta 0 "vs.analyzer/num-decx-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:any [:no-summary "vs.core/rt-text-subs3"]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-vfuture-run-here
 source src/vs/core.vs
 span sha256:794862bc92497f10f1c79fcdf9eb4ece55a861dce42402fe397f9424a760176a 266
 module fn fn.wasm sha256:66af255528143abab92ac9cc7da29f6b35a6ba31c99bc260a7cd07828c772c2a 883 kind=1
-module meta meta.wasm sha256:2ed16eba4d957ab8e8552e1c3345bd908564979b827a5b386d7e87204e3e76e9 676 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -19,22 +18,10 @@ leaf fn 11 "vs.core/rt-thrown-value"
 leaf fn 12 "vs.core/-c2-get3"
 leaf fn 13 "vs.core/rt-vec-lit"
 leaf fn 14 "vs.core/rt-atom-write!"
-leaf meta 0 "vs.core/prog-h-vfuture-run-here"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vfuture-run-here"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-new
 inline vs.core/prog-h-vfuture-settle!
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

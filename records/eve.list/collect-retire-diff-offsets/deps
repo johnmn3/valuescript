@@ -1,6 +1,5 @@
 ==
 clojure.core/conj!
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
@@ -13,15 +12,10 @@ eve.host/transient
 eve.list/eve-list?
 eve.list/read-list-header
 eve.list/read-node-next
-list
 vs.core/num-dec
 vs.core/num-not-equals
 vs.core/num-pos?
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-thread-chain
 vs.macros/defn-core

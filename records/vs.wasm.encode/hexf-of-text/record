@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/hexf-of-text
 source src/vs/wasm/encode.vs
 span sha256:1d994b9eb12970f446e6331a83604c44d1152c8f2f61bd20ce9c0b73040b2da2 979
-module fn fn.wasm sha256:e6f0cee90959745c64a843d0a2bcd5e5808506a6c959d1c11a17cdff1e107f15 4538 kind=1
-module meta meta.wasm sha256:673ff8039ddc2ed7034d1b8f16f918d94f31903db78db86d04f50b40aeb620f9 951 kind=0
+module fn fn.wasm sha256:5be3b5d954e34462eb3c2d96ef373169842b4efc0f5ada923ae602d14320716b 4853 kind=1
 leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-ge"
@@ -29,25 +28,9 @@ leaf fn 21 "vs.wasm.encode: "
 leaf fn 22 "vs.core/rt-kvmap-own"
 leaf fn 23 "throw-error"
 leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-pow2"
-leaf meta 0 "vs.wasm.encode/hexf-of-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hexf-of-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a hex float's text `0x<hex digits>p<signed decimal>` as wabt reads it: the digits' integer times 2^exponent (U4.4-S2:\x0a   program_runtime's `0x1p63`; exact while the digits fit 53 bits)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/refuse!
 type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-str-byte-at"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/-shuffle-list
 source src/java/util/Collections.vs
 span sha256:285448b9acfdeafa0257cfa83ad5e9153b9dbf06526179a78240fa754f164288 401
-module fn fn.wasm sha256:478b9551804caf700930c5217b148ee593d1089f19d3bf64b8f7adfe94407dee 6847 kind=1 arity=66
+module fn fn.wasm sha256:ffc465d4b859d358ed93869777e1d94e8058ed6c69374cf2966a8e59f843f339 7419 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -10,42 +10,48 @@ leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
 leaf fn 6 "map?"
-leaf fn 7 "get"
-leaf fn 8 "string?"
-leaf fn 9 "vs.interop/class-name-of"
-leaf fn 10 "#"
-leaf fn 11 "set"
-leaf fn 12 "str"
-leaf fn 13 "vs.interop/-methods"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.interop/find-method*"
-leaf fn 18 "vs.core/rt-win-open"
-leaf fn 19 "vs.core/rt-win-q1"
-leaf fn 20 "vs.core/rt-win-q2"
-leaf fn 21 "assoc"
-leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 23 "java.lang.UnsupportedOperationException"
-leaf fn 24 "toArray"
-leaf fn 25 "vs.interop/invoke"
-leaf fn 26 "vec"
-leaf fn 27 "entrySet"
-leaf fn 28 "vector?"
-leaf fn 29 "seq"
-leaf fn 30 "count"
-leaf fn 31 "nextInt"
-leaf fn 32 "nth"
-leaf fn 33 "vector"
-leaf fn 34 "map-indexed"
-leaf fn 35 "vs.core/rt-kvec?"
-leaf fn 36 "first"
-leaf fn 37 "second"
-leaf fn 38 "next"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Assoc t2 :long t3 t4] [:Assoc t4 :long t3 t5] [:Counted t6] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t7] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t8] [:Join [:or :nil t0] [:vec t9] t10] [:Join [:tuple] t11 t6] [:Join [:vec [:any :apply-unknown]] t10 t13] [:Join [:vec [:any :apply-unknown]] t13 t11] [:Join [:vec t12] t5 t2] [:Seqable [:or :nil t0] t9] [:Seqable t2 t3] [:Seqable t6 t12]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
-pipeline abi modules 114 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Collections/-shuffle-list" ["l" "rnd"] [1 :let "_" [2 :call "java.util.Collections/-writable!" [3 :var "l"]] [4 :let "v" [5 :loop [["v'1" [6 :any "no-axiom vec"]] ["k" [7 :any "no-axiom count"]]] [8 :if [9 :any "no-axiom >"] [10 :let "j" [11 :call "vs.interop/invoke" [12 :var "rnd"] [13 :const :other] [14 :var "k"]] [15 :let "a" [16 :any "dom nth"] [17 :let "b" [18 :any "dom nth"] [19 :recur [20 :any "no-axiom assoc"] [21 :any "no-axiom -"]]]]] [22 :var "v'1"]]] [23 :call "java.util.Collections/-write-all!" [24 :var "l"] [25 :var "v"]]]]]
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "string?"
+leaf fn 10 "vs.interop/class-name-of"
+leaf fn 11 "#"
+leaf fn 12 "set"
+leaf fn 13 "str"
+leaf fn 14 "vs.interop/-methods"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "contains?"
+leaf fn 18 "get"
+leaf fn 19 "vs.interop/find-method*"
+leaf fn 20 "vs.core/rt-win-open"
+leaf fn 21 "vs.core/rt-win-q1"
+leaf fn 22 "vs.core/rt-win-q2"
+leaf fn 23 "assoc"
+leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 25 "java.lang.UnsupportedOperationException"
+leaf fn 26 "toArray"
+leaf fn 27 "vs.interop/invoke"
+leaf fn 28 "vec"
+leaf fn 29 "entrySet"
+leaf fn 30 "vector?"
+leaf fn 31 "seq"
+leaf fn 32 "vs.core/rt-count-raw"
+leaf fn 33 "vs.core/char-count"
+leaf fn 34 "nextInt"
+leaf fn 35 "vs.core/rt-lng-bits"
+leaf fn 36 "vs.core/rt-nth-door"
+leaf fn 37 "vs.core/prog--nth--2"
+leaf fn 38 "vector"
+leaf fn 39 "map-indexed"
+leaf fn 40 "vs.core/rt-kvec?"
+leaf fn 41 "first"
+leaf fn 42 "second"
+leaf fn 43 "next"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Assoc t2 :long [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Assoc t3 [:any :apply-unknown] [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Counted t5] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t6] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t7] [:Join [:or :nil t0] [:vec t8] t9] [:Join [:tuple] t10 t5] [:Join [:vec [:any :apply-unknown]] t12 t10] [:Join [:vec [:any :apply-unknown]] t9 t12] [:Join [:vec t11] t4 t2] [:Seqable [:or :nil t0] t8] [:Seqable t2 t13] [:Seqable t5 t11]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
+pipeline abi modules 110 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Collections/-shuffle-list" ["l" "rnd"] [1 :let "_" [2 :call "java.util.Collections/-writable!" [3 :var "l"]] [4 :let "v" [5 :loop [["v'1" [6 :any "no-axiom vec"]] ["k" [7 :any "count-receiver"]]] [8 :if [9 :op ">" ["raw" "raw"] [10 :var "k"] [11 :const 1]] [12 :let "j" [13 :call "vs.interop/invoke" [14 :var "rnd"] [15 :const :other] [16 :var "k"]] [17 :let "a" [18 :any "dom nth"] [19 :let "b" [20 :any "dom nth"] [21 :recur [22 :any "no-axiom assoc"] [23 :op "-" ["raw" "raw"] [24 :var "k"] [25 :const 1]]]]]] [26 :var "v'1"]]] [27 :call "java.util.Collections/-write-all!" [28 :var "l"] [29 :var "v"]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

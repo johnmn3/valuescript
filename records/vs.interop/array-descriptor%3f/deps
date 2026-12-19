@@ -1,10 +1,11 @@
-=
->
 contains?
-count
-dec
 string?
-subs
+vs.core/char-count
+vs.core/num-dec
+vs.core/num-equals
+vs.core/num-gt
+vs.core/rt-text-subs2
+vs.core/rt-text-subs3
 vs.interop/known-class?
 vs.macros/and-core
 vs.macros/defn-core

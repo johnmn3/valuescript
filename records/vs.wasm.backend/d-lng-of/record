@@ -3,7 +3,6 @@ name vs.wasm.backend/d-lng-of
 source src/vs/wasm/backend.vs
 span sha256:4160cd3a6f7e8e80738f867e566a25598208766db00c9e0f648e06b7083f6798 1196
 module fn fn.wasm sha256:bcf07fbe74379e19d1bc13249dafc564ae9db52eb8c97348229b342140a2cae5 1366 kind=1
-module meta meta.wasm sha256:829a4d64f2fa8c6b456f36ab2192dd07077b0a4ce6af50a202845fcbe050c4d3 885 kind=0
 leaf fn 0 "\x01wasm\x00if"
 leaf fn 1 "\x02:-"
 leaf fn 2 "\x02:i64"
@@ -23,24 +22,8 @@ leaf fn 15 "\x01wasm\x00i64-load"
 leaf fn 16 "\x01wasm\x00i64-trunc-sat-f64-s"
 leaf fn 17 "\x01wasm\x00f64-load"
 leaf fn 18 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-lng-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-lng-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-lng-of: the long of the boxed number in local t ($lng_v) \xe2\x80\x94 a raw scalar, an INT32 box, a LONG box (its mark's two words),\x0a   else a FLOAT64's saturating truncation"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01t"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

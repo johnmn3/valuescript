@@ -3,7 +3,6 @@ name vs.macros/doseq-core
 source src/vs/macros.vs
 span sha256:61009e057229433d6b1da035043a7fac9717c8e8554955eb05b7f116628ad67d 226
 module fn fn.wasm sha256:de515f748da06721550997ed90acd11a24368b1450d38fadf4ef6b3db8bedac2 1961 kind=1
-module meta meta.wasm sha256:51affd251d2f62e9f38381348d5280728c697cf55a2e0cd649003b5b845fe46f 676 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "doseq requires a vector of bindings"
@@ -21,24 +20,11 @@ leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "vs.macros/-fnth"
 leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/doseq-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01doseq-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "\x01body"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-throw-err
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

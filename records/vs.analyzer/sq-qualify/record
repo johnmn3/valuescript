@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/sq-qualify
 source src/vs/analyzer.vs
 span sha256:b6b2424f6f6acddc1646b713aef723852458bd67bcd4f40afaf6ffe118958430 607
-module fn fn.wasm sha256:fe1966614376d70ed29427001b6daf8c86ce5e62f056a8db0badea3b8cf5f49c 4048 kind=1
-module meta meta.wasm sha256:f56245aa7ee1e7c706eb79e8b6c56d430edbdab7a3744bebd6d6781657a6e531 671 kind=0
+module fn fn.wasm sha256:2eafc0715514682bee487ce762253c83a93a73ba6331228124801207e09a3ae6 4360 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs.reader-host/sym"
@@ -24,24 +23,11 @@ leaf fn 16 "clojure.core"
 leaf fn 17 "vs."
 leaf fn 18 "vs.analyzer/cljs-lowering?"
 leaf fn 19 "vs.analyzer-scope/class-name-for"
-leaf meta 0 "vs.analyzer/sq-qualify"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sq-qualify"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/sq-core?
 inline vs.analyzer/sq-split-qualified
-type 1 [:all [t0] [] [:fn [[[:or :nil :string] t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

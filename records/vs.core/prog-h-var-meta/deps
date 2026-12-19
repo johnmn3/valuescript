@@ -1,12 +1,9 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
 vs.core/prog--list--1
 vs.core/prog--merge--2
 vs.core/prog-h-core-macro?
-vs.core/prog-h-def-meta!
 vs.core/prog-h-doc-meta-of
 vs.core/prog-h-misc-bidx
 vs.core/prog-h-misc-read1
@@ -23,6 +20,5 @@ vs.core/rt-var-cas-meta!
 vs.core/rt-var-find
 vs.core/rt-var-meta
 vs.core/rt-var-of
-vs.core/rt-var-of-fn
 vs.core/rt-var-text
 vs.macros/defn-core

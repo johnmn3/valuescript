@@ -2,7 +2,6 @@ vs-record 1
 name eve.set/hash-set-from-header
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
-order 1
 module fn fn.wasm sha256:90260038d01cd75870f7d4092e5e35d34b7734cd75deba27d2486beafce7140f 640 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"
@@ -10,8 +9,9 @@ leaf fn 2 "\x02:vs-lay-1936406032"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/hash-set-from-header" ["sio" "header-off"] [1 :call "eve.set/EveHashSet--vs-new" [2 :var "sio"] [3 :var "header-off"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,13 +2,15 @@ vs-record 1
 name java.util.TimeZone/-leap-year?
 source src/java/util/TimeZone.vs
 span sha256:80fef8986c31f53a9cdfcdc6f06f2dabd2d521efeb3aed9a67cc627f72342e98 93
-module fn fn.wasm sha256:9ac5e962f1c27d16cf5237dfcb10197ca0f9b91aa6652905b47a19fd1adedaaa 779 kind=1 arity=65
-leaf fn 0 "mod"
-leaf fn 1 "values-equal"
+module fn fn.wasm sha256:634fdd5a574efc6a02b281cf58df18f2d8e20e18fc8de01c28bfa489de2c2ce8 1611 kind=1 arity=65
+leaf fn 0 "vs.core/num-mod"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
 type 1 [:all [t0 t1] [[:Arith :mod t0 :long t1]] [:fn [[t0] :boolean]]]
-pipeline abi modules 15 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-leap-year?" ["y"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "or__0" [6 :any "no-axiom not"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom ="]]] [11 :var "and__0"]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-leap-year?" ["y"] [1 :let "and__0" [2 :any "= of other than numbers and chars"] [3 :if [4 :var "and__0"] [5 :let "or__0" [6 :any "no-axiom not"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "= of other than numbers and chars"]]] [11 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

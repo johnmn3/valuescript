@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Math/getExponent
 source src/java/lang/Math.vs
 span sha256:dbd3cf885edef1149d314621899b4280800fb864bec14b44d883e13aa4565ed6 41
-module fn fn.wasm sha256:e159332154beccbc820965940935e3645dd1c1c18b26b4b67635d35b3ba7d24b 1444 kind=1 arity=65
+module fn fn.wasm sha256:026901bfaa10f00a72ec3a15a2ae9bc5f4b4a7fdf749de5773dbbf33f2b6edc6 1823 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "No matching method "
 leaf fn 2 "getExponent"
@@ -16,12 +16,20 @@ leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "NaN?"
-leaf fn 13 "values-equal"
-leaf fn 14 "java.lang.StrictMath/-bexp"
-leaf fn 15 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Arith :mul t10 :double t11] [:Arith :mul t12 :double t13] [:Arith :mul t14 :double t15] [:Arith :mul t16 :double t17] [:Arith :mul t18 :double t19] [:Arith :mul t2 :double t3] [:Arith :mul t20 :double t21] [:Arith :mul t22 :double t23] [:Arith :mul t24 :double t25] [:Arith :mul t24 :long t32] [:Arith :mul t26 :double t27] [:Arith :mul t28 :double t29] [:Arith :mul t30 :double t31] [:Arith :mul t4 :double t5] [:Arith :mul t6 :double t7] [:Arith :mul t8 :double t9] [:Arith :sub :long t0 t33] [:Join :long t34 t35] [:Join :long t35 t1] [:Join [:tuple :long t2] [:tuple :long t36] t38] [:Join [:tuple :long t37] t38 t39] [:Join t11 t10 t18] [:Join t13 t12 t8] [:Join t15 t14 t37] [:Join t17 t16 t14] [:Join t19 t18 t24] [:Join t21 t20 t12] [:Join t23 t22 t16] [:Join t25 t24 t28] [:Join t27 t26 t20] [:Join t29 t28 t22] [:Join t3 t2 t4] [:Join t31 t30 t26] [:Join t32 t24 t30] [:Join t33 t0 t2] [:Join t5 t4 t6] [:Join t7 t6 t10] [:Join t9 t8 t36] [:Seqable t39 t34]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 13 "vs.core/rt-dbl-bits"
+leaf fn 14 "=="
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "java.lang.StrictMath/-bexp"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/rt-nth-door"
+leaf fn 21 "vs.core/prog--nth--2"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :mul t1 :double t2] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t17 :double t18] [:Arith :mul t19 :double t20] [:Arith :mul t21 :double t22] [:Arith :mul t3 :double t4] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Arith :sub :long t0 t23] [:Join [:tuple :long t1] [:tuple :long t24] t25] [:Join [:tuple :long t5] t25 t26] [:Join t10 t9 t15] [:Join t12 t11 t5] [:Join t14 t13 t11] [:Join t16 t15 t19] [:Join t18 t17 t13] [:Join t2 t1 t3] [:Join t20 t19 t21] [:Join t22 t21 t17] [:Join t23 t0 t1] [:Join t4 t3 t7] [:Join t6 t5 t24] [:Join t8 t7 t9]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/getExponent" ["d"] [1 :call "java.lang.StrictMath/getExponent" [2 :var "d"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

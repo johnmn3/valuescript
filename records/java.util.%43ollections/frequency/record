@@ -2,37 +2,40 @@ vs-record 1
 name java.util.Collections/frequency
 source src/java/util/Collections.vs
 span sha256:9b1214cdcdc090a03552ccae2011813eb35d96f1292ff004c085a392ede9de02 84
-module fn fn.wasm sha256:ae7259f1c17b9b0a292c061f677bd3ff2cd7d41dccbe8003033b0a0f15a19b19 2473 kind=1 arity=66
+module fn fn.wasm sha256:59746fe7e6e30cce537ae1b7975be5b0f17946d90e4c3b65c990e50dfab75f59 2587 kind=1 arity=66
 leaf fn 0 "clo-a8016f5729011441"
 leaf fn 1 "map?"
 leaf fn 2 "\x02:vs-type"
-leaf fn 3 "get"
-leaf fn 4 "string?"
-leaf fn 5 "vs.interop/class-name-of"
-leaf fn 6 "#"
-leaf fn 7 "toArray"
-leaf fn 8 "str"
-leaf fn 9 "vs.interop/-methods"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "contains?"
-leaf fn 13 "vs.interop/find-method*"
-leaf fn 14 "vs.core/rt-win-open"
-leaf fn 15 "vs.core/rt-win-q1"
-leaf fn 16 "vs.core/rt-win-q2"
-leaf fn 17 "assoc"
-leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 19 "vs.interop/invoke"
-leaf fn 20 "vec"
-leaf fn 21 "entrySet"
-leaf fn 22 "vector?"
-leaf fn 23 "seq"
-leaf fn 24 "filter"
-leaf fn 25 "count"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "string?"
+leaf fn 6 "vs.interop/class-name-of"
+leaf fn 7 "#"
+leaf fn 8 "toArray"
+leaf fn 9 "str"
+leaf fn 10 "vs.interop/-methods"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "contains?"
+leaf fn 14 "get"
+leaf fn 15 "vs.interop/find-method*"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "assoc"
+leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "vec"
+leaf fn 23 "entrySet"
+leaf fn 24 "vector?"
+leaf fn 25 "seq"
+leaf fn 26 "filter"
+leaf fn 27 "vs.core/char-count"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join [:or :nil t0] [:vec t3] t4] [:Join [:tuple] t5 t6] [:Join [:vec [:any :apply-unknown]] t4 t7] [:Join [:vec [:any :apply-unknown]] t7 t5] [:Seqable [:or :nil t0] t3] [:Seqable t6 t8]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Collections/frequency" ["c" "o"] [1 :any "no-axiom count"]]
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Collections/frequency" ["c" "o"] [1 :any "count-receiver"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

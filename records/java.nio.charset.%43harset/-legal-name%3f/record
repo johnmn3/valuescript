@@ -1,25 +1,26 @@
 vs-record 1
 name java.nio.charset.Charset/-legal-name?
 source src/java/nio/charset/Charset.vs
-span sha256:4fba8a1ed14484c85f87dfa895cf520ec1a512110d13c5f1b195015b3b3acc14 303
-module fn fn.wasm sha256:d87d5e8f7a4e4b8ff5795397fb33cf77c181a270a05755793ee589ffc0b546c0 2683 kind=1 arity=65
+span sha256:459dfffa8657fa334fedd5be6acca340cc86be3b45914b8c365527a745e2c5cb 329
+module fn fn.wasm sha256:e4f3db11399775a20d97baf98c3691264b94dbc4ddf9caf3eea06113f968c2cd 3200 kind=1 arity=65
 leaf fn 0 "string?"
-leaf fn 1 "count"
-leaf fn 2 "greater-than"
+leaf fn 1 "vs.core/byte-count"
+leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-map?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "get"
-leaf fn 8 "charCodeAt"
-leaf fn 9 "vs.interop/invoke"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "less-or-equal"
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 126 stream
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "vs.core/rt-map?"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "vs.core/rt-get-door"
+leaf fn 10 "vs.core/prog--get--2"
+leaf fn 11 "vs.interop/invoke"
+leaf fn 12 "vs.core/rt-long-of"
+type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.Charset/-legal-name?" ["nm"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom >"] [7 :if [8 :var "and__1"] [9 :loop [["k" [10 :const 0]]] [11 :if [12 :any "no-axiom ="] [13 :const :true] [14 :if [15 :call "java.nio.charset.Charset/legal-name-char?" [16 :if [17 :if [18 :op "rt-map?" ["any"] [19 :var "nm"]] [20 :any "no-axiom clojure.core/get"] [21 :const :false]] [22 :call "vs.interop/invoke" [23 :var "nm"] [24 :const :other] [25 :var "k"]] [26 :any "op interop"]] [27 :any "no-axiom ="]] [28 :recur [29 :any "no-axiom inc"]] [30 :const :false]]]] [31 :var "and__1"]]] [32 :var "and__0"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.Charset/-legal-name?" ["nm"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :op ">" ["raw" "raw"] [7 :any "no-axiom vs.core/byte-count"] [8 :const 0]] [9 :if [10 :var "and__1"] [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "= of other than numbers and chars"] [15 :const :true] [16 :if [17 :call "java.nio.charset.Charset/legal-name-char?" [18 :if [19 :if [20 :op "rt-map?" ["any"] [21 :var "nm"]] [22 :any "dom get"] [23 :const :false]] [24 :call "vs.interop/invoke" [25 :var "nm"] [26 :const :other] [27 :var "k"]] [28 :any "op interop"]] [29 :op "=" ["box" "box"] [30 :var "k"] [31 :const 0]]] [32 :recur [33 :op "inc" ["raw"] [34 :var "k"]]] [35 :const :false]]]] [36 :var "and__1"]]] [37 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

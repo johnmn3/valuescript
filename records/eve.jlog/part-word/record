@@ -2,32 +2,14 @@ vs-record 1
 name eve.jlog/part-word
 source vendor/eve/src/eve/jlog.cljc
 span sha256:27508be59a9859acd48256ab00785607da1e81f951bbc7927198e3edd83e418e 166
-module meta meta.wasm sha256:21b5e289240c1b6ba7fe10adf3297946c0f821742990682fadd1533905a3ece6 870 kind=0
-module fn fn.wasm sha256:6fa15e4adfc7515068bd8524051ba9b9ba707c439fe45dab87aa888ceb911925 1356 kind=1 arity=66
-leaf meta 0 "eve.jlog/part-word"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01part-word"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The header word of part IDX of a run of CNT slots (0: a record of one slot)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01idx"
-leaf meta 12 "\x01cnt"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:a00f30cbc46eeb51f26341a5960fd5ec7a4a98d1231c677a8b92f225bdc4bc14 1512 kind=1 arity=66
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-le"
 type 1 [:fn [[:long :long] :long]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/part-word" ["idx" "cnt"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :const 0] [4 :op "bit-or" ["raw" "raw"] [5 :any "no-axiom vs.core/num-shl"] [6 :var "cnt"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

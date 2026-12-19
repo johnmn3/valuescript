@@ -1,4 +1,3 @@
-clojure.core/merge
 eve.deftype-proto.alloc/-sio-alloc!
 eve.deftype-proto.alloc/-sio-alloc-run!
 eve.deftype-proto.alloc/CLASS_BLOCK_SIZES
@@ -7,19 +6,15 @@ eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX
 eve.deftype-proto.alloc/decode-block-idx
 eve.deftype-proto.alloc/encode-slab-offset
 ex-info
-list
 mapv
 range
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-zero?
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-core

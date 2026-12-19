@@ -2,7 +2,6 @@ vs-record 1
 name eve.vec/EveVector-type-id--dispose
 source vendor/eve/src/eve/vec.cljc
 span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
-order 1
 module fn fn.wasm sha256:534055ad749dbb16a65fb863dae49f3675735c055070bd281d1f3f6f0ecc237d 665 kind=1 arity=66
 leaf fn 0 "eve.vec/EveVector--vs-shape"
 leaf fn 1 "lookup-value"
@@ -11,8 +10,10 @@ leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "eve.vec/dispose!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/EveVector-type-id--dispose" ["sio__f338752446_13__auto__" "header-off__f338752446_14__auto__"] [1 :call "eve.vec/dispose!" [2 :call "eve.vec/vec-from-header" [3 :var "sio__f338752446_13__auto__"] [4 :var "header-off__f338752446_14__auto__"]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

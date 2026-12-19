@@ -1,10 +1,10 @@
 apply
 char
-clojure.string/lower-case
 java.lang.Character/lower-cp
 java.lang.String/ascii?
 java.lang.String/code-points
 java.lang.String/units
 map
 str
+vs.core/char-lower-case
 vs.macros/defn-core

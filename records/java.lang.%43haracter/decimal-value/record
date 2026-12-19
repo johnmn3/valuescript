@@ -2,18 +2,25 @@ vs-record 1
 name java.lang.Character/decimal-value
 source src/java/lang/Character.vs
 span sha256:16b983fac422f80dbe38d3b0929ed6ed42b4f5f17fdb703f85ef5c1c29a674aa 340
-module fn fn.wasm sha256:c13ebd9709c560b6c246a3f06977e53729f818bf793e6f3b40436f70e1faa39b 1478 kind=1 arity=65
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "less-or-equal"
-leaf fn 2 "java.lang.Character/digit-zeros"
-leaf fn 3 "lookup-value"
-leaf fn 4 "count"
-leaf fn 5 "values-equal"
-leaf fn 6 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub t0 :long t2] [:Arith :sub t0 [:any [:no-instance :Seqable "[:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]"]] t3] [:Join :long t3 t4] [:Join :long t4 t5] [:Join t2 t5 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 82 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/decimal-value" ["p"] [1 :if [2 :let "and__0" [3 :any "no-axiom >="] [4 :if [5 :var "and__0"] [6 :any "no-axiom <="] [7 :var "and__0"]]] [8 :any "no-axiom -"] [9 :if [10 :any "no-axiom <"] [11 :const -1] [12 :loop [["k" [13 :const 1]]] [14 :if [15 :any "no-axiom ="] [16 :const -1] [17 :let "z" [18 :any "dom nth"] [19 :if [20 :let "and__0'1" [21 :any "no-axiom >="] [22 :if [23 :var "and__0'1"] [24 :any "no-axiom <="] [25 :var "and__0'1"]]] [26 :any "no-axiom -"] [27 :recur [28 :any "no-axiom +"]]]]]]]]]
+module fn fn.wasm sha256:77c7e61e0d982db1d7bc07214fab27679854d1e17e42db024b06b7d170070b3c 2505 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "java.lang.Character/digit-zeros"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-le"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-lt"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub t0 :long t2] [:Arith :sub t0 [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Join :long t3 t4] [:Join :long t4 t5] [:Join t2 t5 t1]] [:fn [[t0] t1]]]
+pipeline abi modules 79 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/decimal-value" ["p"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-le"] [7 :var "and__0"]]] [8 :op "-" ["raw" "raw"] [9 :var "p"] [10 :const 48]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "p"] [14 :const 1632]] [15 :const -1] [16 :loop [["k" [17 :const 1]]] [18 :if [19 :any "= of other than numbers and chars"] [20 :const -1] [21 :let "z" [22 :any "dom nth"] [23 :if [24 :let "and__0'1" [25 :any "no-axiom vs.core/num-ge"] [26 :if [27 :var "and__0'1"] [28 :any "no-axiom vs.core/num-le"] [29 :var "and__0'1"]]] [30 :op "-" ["raw" "raw"] [31 :var "p"] [32 :var "z"]] [33 :recur [34 :op "+" ["raw" "raw"] [35 :var "k"] [36 :const 1]]]]]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

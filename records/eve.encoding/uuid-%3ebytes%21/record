@@ -2,24 +2,7 @@ vs-record 1
 name eve.encoding/uuid->bytes!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:b5b0e579a908a14eb4d7b50c98a3462060a7fa04f559cb9170b75a646f46569c 211
-module meta meta.wasm sha256:5d06fab9ce2e2d473d6c513723ebe26fa4784e4cc546191c42e6e8db5229cfc5 769 kind=0
 module fn fn.wasm sha256:4fdfe5a4be143449489095da862104aeb5d6b1972e26ff57cc77d647e6067f69 1984 kind=1 arity=67
-leaf meta 0 "eve.encoding/uuid->bytes!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uuid->bytes!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01u"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01off"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "str"
 leaf fn 1 "-"
 leaf fn 2 ""
@@ -34,11 +17,12 @@ leaf fn 10 "vs.core/num-sub"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-ubyte"
 leaf fn 13 "aset"
-inline eve.encoding/nibble
 type 1 [:all [t0 t1 t2] [[:Arith :add t2 :long :long]] [:fn [[t0 t1 t2] :nil]]]
-pipeline abi modules 426 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 389 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/uuid->bytes!" ["u" "b" "off"] [1 :let "h" [2 :any "no-axiom vs.core/char-replace"] [3 :let "n__0" [4 :const 16] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n__0"]] [11 :let "_" [12 :any "no-axiom clojure.core/aset"] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]]]] [16 :const nil]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

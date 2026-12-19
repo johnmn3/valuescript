@@ -3,7 +3,6 @@ name vs.analyzer/vs-foreign-init
 source src/vs/analyzer.vs
 span sha256:c55babf039235ab86d1580ebabb6e4fabb0f00161e515c9547d638961b75ba57 1143
 module fn fn.wasm sha256:a4fca5f2f738f104e1c6f2861c6be743c8c4b7adb8deded3ed293d49e766846c 3200 kind=1
-module meta meta.wasm sha256:215a73942a5c80cd7977b35bdf750855c5a01278bec3834c02ebed6d744ebe68 705 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -32,24 +31,10 @@ leaf fn 24 "wasm:"
 leaf fn 25 "vs.reader-host/sym"
 leaf fn 26 "vs.analyzer/accumulator-1"
 leaf fn 27 "vs.analyzer/accumulator-4"
-leaf meta 0 "vs.analyzer/vs-foreign-init"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-foreign-init"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01path"
-leaf meta 10 "\x01exports"
-leaf meta 11 "\x01forms"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-foreign-leaf
 inline vs.analyzer/wm-export-of
 type 1 [:all [t0 t1] [] [:fn [[:string t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

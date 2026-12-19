@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Number/parse-integral!
 source src/java/lang/Number.vs
 span sha256:9a665e265b9528fa27fb90df69ac7583a66d118bfb35016e18e708c543b4e98e 313
-module fn fn.wasm sha256:f5456fee72e613eac000391c3f0c15e9b1c24d89d31f9f8c691e47ca55248853 1870 kind=1 arity=70
+module fn fn.wasm sha256:52e84b17d17594261fff12cd8c8d9911c681b0cca388132dd3c42f0751374952 3670 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NumberFormatException"
 leaf fn 2 "\x02:message"
@@ -21,14 +21,19 @@ leaf fn 14 "radix "
 leaf fn 15 " less than Character.MIN_RADIX"
 leaf fn 16 " greater than Character.MAX_RADIX"
 leaf fn 17 "java.lang.Number/parse-integral"
-leaf fn 18 "values-equal"
-leaf fn 19 "For input string: \""
-leaf fn 20 "\""
-leaf fn 21 "\" under radix "
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t2 t0 t5] [:Join t3 t1 t6]] [:fn [[[:or :nil :string] :string t0 t1 t2 t3] t4]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "For input string: \""
+leaf fn 21 "\""
+leaf fn 22 "\" under radix "
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.core/num-gt"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t2 t0 t4] [:Join t3 t1 t5]] [:fn [[[:or :nil :string] :string t0 t1 t2 t3] :long]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Number/parse-integral!" ["s" "radix" "pos-hi" "pos-lo" "neg-hi" "neg-lo"] [1 :let "s'1" [2 :call "java.lang.Number/string-arg!" [3 :var "s"]] [4 :let "radix'1" [5 :call "java.lang.Number/radix!" [6 :var "radix"]] [7 :let "v" [8 :call "java.lang.Number/parse-integral" [9 :var "s'1"] [10 :var "radix'1"] [11 :var "pos-hi"] [12 :var "pos-lo"] [13 :var "neg-hi"] [14 :var "neg-lo"]] [15 :if [16 :any "no-axiom nil?"] [17 :call "java.lang.Number/nfe!" [18 :call "java.lang.Number/input-string" [19 :var "s'1"] [20 :var "radix'1"]]] [21 :var "v"]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,33 +3,15 @@ name vs.compiler-utils/form-index-of
 source src/vs/compiler_utils.vs
 span sha256:c8e5d9377429bf2aae520d4218e5fc013a37ce661a503e059485ad302eaa05de 407
 module fn fn.wasm sha256:7970943205dea19cbffcc03fe54823e693aaddb2aa6cc5c1282961c58c6959a3 2727 kind=1
-module meta meta.wasm sha256:99b0c98083fa24ff974c328489307fa7d627abf2ffc8b155678b53d568a6d9b9 1006 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/num-lt"
-leaf meta 0 "vs.compiler-utils/form-index-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.compiler-utils"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01form-index-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the index of the first element of xs equal to x, -1 when none \xe2\x80\x94 the lookup a member makes in place of a map built\x0a   key by key (`assoc` and `zipmap` trip there, and a map's keyword lookup costs ~260 B): keys in one list form, values\x0a   at the same index in another"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01xs"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/form-count
 inline vs.compiler-utils/form-nth
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,11 +2,17 @@ vs-record 1
 name vs.base.bin/read-i32le
 source src/vs/base/bin.vs
 span sha256:bb7e204db7db1e692ea92e5180bb13038dad044f9898dfd0b765b0ea737af37f 136
-module fn fn.wasm sha256:904c799974ba7f722a0ebd8c78a0940eee59931410439cd952008853aac1f6c0 973 kind=1 arity=66
+module fn fn.wasm sha256:284f37f70104bd5e70a545a102e719be6315cc10144b2c2c77db4202f6ee64e6 828 kind=1 arity=66
 leaf fn 0 "binary-ubyte"
-type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:arity "+" 4]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.bin/read-i32le" ["b" "off"] [1 :let "u" [2 :call "vs.base.bin/read-u32le" [3 :var "b"] [4 :var "off"]] [5 :if [6 :any "no-axiom >="] [7 :any "no-axiom -"] [8 :var "u"]]]]
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-sub"
+type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:arity "vs.core/num-add" 4]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.bin/read-i32le" ["b" "off"] [1 :let "u" [2 :call "vs.base.bin/read-u32le" [3 :var "b"] [4 :var "off"]] [5 :if [6 :any "no-axiom vs.core/num-ge"] [7 :op "-" ["raw" "raw"] [8 :var "u"] [9 :const 4294967296]] [10 :var "u"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

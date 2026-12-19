@@ -3,10 +3,7 @@ name vs.jit-wasm/-ACC-CAP0
 source src/vs/jit_wasm.vs
 span sha256:40f3b9b28714d64b88981434111dfa262a0bd372f1c2d05ddb32ad41af04a8a8 18
 module value value.wasm sha256:85ce13bb64325815c0a598f8c01bd2d0c183f306b8efe5ae18c34876293d97be 315 kind=2
-module meta meta.wasm sha256:4a63f8e6a4a16ebcdde73c3777f010bb993fd79d233422435562884d134de96f 411 kind=0
-leaf meta 0 "vs.jit-wasm/-ACC-CAP0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

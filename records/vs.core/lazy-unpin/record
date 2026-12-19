@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/lazy-unpin
 source src/vs/core.vs
 span sha256:1dd910d8ada300a292d0b728f8ce999c6099ca1b7d50825b6546dfb225f933ef 64
-module fn fn.wasm sha256:074d4e0e49ae1d51e641d018787097df151eb7c63bf4a3076db075eed67476f0 608 kind=1
+module fn fn.wasm sha256:fc2b72d3bd3f2b56408794d2251bd58f771f9cd2a2591c67b14cef7d7e75853e 764 kind=1
 module meta meta.wasm sha256:11e3f0bd215ce12b64a8d27b1569fdaaba7ea35bd10b2cd408857be5beac69a2 650 kind=0
 leaf fn 0 "vs.core/rt-epoch-unpin"
 leaf fn 1 "vs.core/num-ge"
@@ -21,5 +21,6 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-epoch-unpin"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

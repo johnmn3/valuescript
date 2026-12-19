@@ -1,19 +1,29 @@
 vs-record 1
 name java.lang.StrictMath/-nextDown
 source src/java/lang/StrictMath.vs
-span sha256:2b3f4e76d55876f5b4aa4e3011586e0520023f35b25989f0da6788162ff2b6f4 158
-module fn fn.wasm sha256:debf61e643d77dfb161307354e8a05aab0e2c444aee233c908fc39bc51338b9a 4188 kind=1 arity=65
+span sha256:a4f7135e4f0f70dfbe56df4f4ad9013cdd6cf34525126ee671e3a9784a770f7f 160
+module fn fn.wasm sha256:a5de8971220b22afe032d63c894707baaf5483a9d7503e479daa169a082876ae 8627 kind=1 arity=65
 leaf fn 0 "NaN?"
-leaf fn 1 "values-equal"
-leaf fn 2 "java.lang.StrictMath/-nz"
-leaf fn 3 "lookup-value"
-leaf fn 4 "java.lang.StrictMath/-bexp"
-leaf fn 5 "nth"
-leaf fn 6 "java.lang.StrictMath/-pow2"
-leaf fn 7 "greater-than"
-type 1 [:all [t0 t1] [[:Arith :div :long t0 t1]] [:fn [[t0] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-nextDown" ["d"] [1 :if [2 :let "or__0" [3 :any "no-axiom NaN?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :var "d"] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :call "java.lang.StrictMath/-neg" [13 :call "java.lang.StrictMath/-nextUp" [14 :call "java.lang.StrictMath/-neg" [15 :var "d"]]]]]]]
+leaf fn 1 "vs.core/rt-dbl-bits"
+leaf fn 2 "vs.core/num-float?"
+leaf fn 3 "java.lang.StrictMath/-nz"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "=="
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "java.lang.StrictMath/-bexp"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "java.lang.StrictMath/-pow2"
+leaf fn 15 "vs.core/num-add"
+type 1 [:all [t0 t1] [[:Arith :div :double t0 t1]] [:fn [[t0] [:any [:arity "vs.core/num-sub" 1]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-nextDown" ["d"] [1 :if [2 :let "or__0" [3 :any "no-axiom NaN?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom =="]]] [8 :var "d"] [9 :if [10 :any "no-axiom =="] [11 :const :other] [12 :call "java.lang.StrictMath/-neg" [13 :call "java.lang.StrictMath/-nextUp" [14 :call "java.lang.StrictMath/-neg" [15 :var "d"]]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

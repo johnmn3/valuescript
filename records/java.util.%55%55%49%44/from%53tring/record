@@ -2,32 +2,36 @@ vs-record 1
 name java.util.UUID/fromString
 source src/java/util/UUID.vs
 span sha256:28f671768fd560cd719a70568f76ef48fa00852fb96f787be325e6f5fe31fbf6 644
-module fn fn.wasm sha256:44d55d5bfc3b94cc2a6c5f3cbafd36862d3576567bf78b4027904936c013e19d 1450 kind=1 arity=65
+module fn fn.wasm sha256:d40aba40d2ef96d481ebc5b7ed8114356320ed54d21de54c188909cacf9c8091 2110 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
 leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
-leaf fn 6 "count"
-leaf fn 7 "java.lang.IllegalArgumentException"
-leaf fn 8 "UUID string too large"
-leaf fn 9 "-"
-leaf fn 10 "vs--regex"
-leaf fn 11 "clojure.string/split"
-leaf fn 12 "values-equal"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "UUID string too large"
+leaf fn 10 "-"
+leaf fn 11 "vs--regex"
+leaf fn 12 "clojure.string/split"
 leaf fn 13 "Invalid UUID string: "
-leaf fn 14 "str"
-leaf fn 15 "nth"
-leaf fn 16 "java.util.UUID/-parse-field"
-leaf fn 17 "clojure.string/join"
-leaf fn 18 "\x02:uuid"
-leaf fn 19 "java.util.UUID"
-leaf fn 20 "assoc"
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
-pipeline abi modules 23 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/fromString" ["name"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "_'1" [9 :if [10 :any "no-axiom >"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :const :other]] [14 :const nil]] [15 :let "parts" [16 :call "clojure.string/split" [17 :var "name"] [18 :const :other] [19 :const -1]] [20 :let "_'2" [21 :if [22 :any "no-axiom not"] [23 :call "vs.interop/throw!" [24 :const :other] [25 :any "str of other than a text and a raw number"]] [26 :const nil]] [27 :call "java.util.UUID/-of-text" [28 :call "clojure.string/join" [29 :const :other] [30 :any "vector-items"]]]]]]]]
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
+leaf fn 19 "java.util.UUID/-parse-field"
+leaf fn 20 "clojure.string/join"
+leaf fn 21 "\x02:uuid"
+leaf fn 22 "java.util.UUID"
+leaf fn 23 "assoc"
+type 1 [:all [t0] [[:Counted [:or :nil t0]]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+pipeline abi modules 19 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/fromString" ["name"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "_'1" [9 :if [10 :op ">" ["raw" "raw"] [11 :any "count-receiver"] [12 :const 36]] [13 :call "vs.interop/throw!" [14 :const :other] [15 :const :other]] [16 :const nil]] [17 :let "parts" [18 :call "clojure.string/split" [19 :var "name"] [20 :const :other] [21 :const -1]] [22 :let "_'2" [23 :if [24 :any "no-axiom not"] [25 :call "vs.interop/throw!" [26 :const :other] [27 :let "a__sdf1269226013_0" [28 :const :other] [29 :let "b__sdf1269226013_0" [30 :var "name"] [31 :any "str of other than a text and a raw number"]]]] [32 :const nil]] [33 :call "java.util.UUID/-of-text" [34 :call "clojure.string/join" [35 :const :other] [36 :any "vector-items"]]]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

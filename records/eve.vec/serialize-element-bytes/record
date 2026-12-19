@@ -2,30 +2,13 @@ vs-record 1
 name eve.vec/serialize-element-bytes
 source vendor/eve/src/eve/vec.cljc
 span sha256:856d3f42529a9bfe68de2e6e945b044a5c6961f49e1e4553f75ad3c0dbe29ccd 68
-module meta meta.wasm sha256:bfa136f4d4dff03e820fdc3dc6e56a1cdad8d0e12c4ece94f32af9ea8f0096df 828 kind=0
 module fn fn.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 arity=66
-leaf meta 0 "eve.vec/serialize-element-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01serialize-element-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
-inline eve.codec/encode-value
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :nil :ratio]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/serialize-element-bytes" ["sio" "v"] [1 :call "eve.codec/encode-value" [2 :var "sio"] [3 :var "v"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--drop--2
 source src/vs/core.vs
 span sha256:1258c8786b14b6ac1183ef7afb00e7a0556d00205062750af39963de77b5cfa7 386
-module fn fn.wasm sha256:e8a54ba8ad6ca885bcec273374bde611af1fcadc3b4d9e8eaf3d626d747d18a5 3363 kind=1
+module fn fn.wasm sha256:c17e45531ecc75be0bd38a02d151af017e44f636a8e2f2ba9082f433467a8d6e 4011 kind=1
 module clo-8fb0be657789a91a clo-8fb0be657789a91a.wasm sha256:d9bee3a4929adb7ccedb714f4567c09b49ac5b5376c64a9f91e8e53dd3ae64d5 1333 kind=1 cid=clo-8fb0be657789a91a capc=2 argc=0
 module meta meta.wasm sha256:a88e841fe3325b4c8f0e9255256711c0c4a07e4f522145270b78b8fc8fd70da3 669 kind=0
 leaf fn 0 "vs.core/rt-num?"
@@ -52,5 +52,7 @@ inline vs.core/prog-h-count-num
 inline vs.core/prog-h-lzcount
 inline vs.core/prog-h-lzdropstep
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

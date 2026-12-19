@@ -2,10 +2,9 @@ vs-record 1
 name vs.wasm.backend/d-emit-vector
 source src/vs/wasm/backend.vs
 span sha256:0f12ec0c9e2e542d763bad403605506ed691c6953ddf387961daa5f9fe7ecbfd 656
-module fn fn.wasm sha256:11a5edc9bf52732a6dde4e7a1612d2625b5f05e27f0b6cc41c20a2f6203a3c5c 2108 kind=1
+module fn fn.wasm sha256:c09410a39724cd9750b78412ede6cb282e26ff05ec4ec476941676c2cddc5cbb 2420 kind=1
 module clo-4a8af7b456c9ac3d clo-4a8af7b456c9ac3d.wasm sha256:a18506441bb20ba6d4c62bac173fdc350b5a3fc302e3cb34db949d33f4115208 423 kind=1 cid=clo-4a8af7b456c9ac3d capc=3 argc=1
 module clo-f51cac0cd98e23d8 clo-f51cac0cd98e23d8.wasm sha256:047da1ee6ea8f35b6add93c2184836c670da39df9c353374a6811fbe13fbd2b5 353 kind=1 cid=clo-f51cac0cd98e23d8 capc=1 argc=1
-module meta meta.wasm sha256:6fb96f99ed10ac3f2a90f7beec6c0a2702028b2b2ce6f3aa0a6bb8db3839da05 1014 kind=0
 leaf fn 0 "vs.jit-wasm/w5-vlit-n"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.jit-wasm/w5-vlit-off"
@@ -31,28 +30,11 @@ leaf fn 21 "vs.core/num-lt"
 leaf clo-4a8af7b456c9ac3d 0 "vs.jit-wasm/vec-item"
 leaf clo-4a8af7b456c9ac3d 1 "vs.wasm.backend/d-host-operand-c"
 leaf clo-f51cac0cd98e23d8 0 "vs.jit-wasm/vec-item"
-leaf meta 0 "vs.wasm.backend/d-emit-vector"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-vector"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "wuni-emit-vector: a vector literal \xe2\x80\x94 vec_create, then vec_conj_off per element; THE VECTOR LITERAL IN ONE CALL\x0a   (jit_wasm.vs): one to six items, none a temporary (jw/w5-vlit-n), as the arguments of vs.core/rt-vec-lit/<n> through\x0a   u.d<n>, the name leaf last"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/conj-all
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

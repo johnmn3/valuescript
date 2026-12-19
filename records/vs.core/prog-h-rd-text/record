@@ -3,24 +3,10 @@ name vs.core/prog-h-rd-text
 source src/vs/core.vs
 span sha256:003e296689d3131671ea06f37f21ae450a87ba05e3e6f002481ae6186f6507e4 93
 module fn fn.wasm sha256:62dc643c6a330bc53f3083319e19a538078095a8a5e042d2e70fe327f4f9f0ce 481 kind=1
-module meta meta.wasm sha256:984ca08e19a5e5d700b932467306c93ccffb7e1b1d5145d0d7c8d8c7be69881c 658 kind=0
 leaf fn 0 "vs.core/rt-stream-ref"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 ""
-leaf meta 0 "vs.core/prog-h-rd-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rd-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-stream-ref"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

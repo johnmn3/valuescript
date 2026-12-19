@@ -9,7 +9,6 @@ module clo-75e0a0b28f991fbc clo-75e0a0b28f991fbc.wasm sha256:d1c15d9525e12c3ceea
 module clo-bc48a5f516f5d049 clo-bc48a5f516f5d049.wasm sha256:1e5bad73dc5718b342956e814d37001eda0cb16a13c32ea81c4f943d152294c3 1660 kind=1 cid=clo-bc48a5f516f5d049 capc=0 argc=2
 module clo-68d0a9130ac4ae71 clo-68d0a9130ac4ae71.wasm sha256:f65a22ab0a3b4b88fbf41dc5f71a5d7ca6301fafc2a03e812194f44e0aab1c11 372 kind=1 cid=clo-68d0a9130ac4ae71 capc=1 argc=2
 module clo-72a3c502117fba58 clo-72a3c502117fba58.wasm sha256:a02e5f5edaec46efe48bb532bff9065dd4bbd7b3ea7e1ab7a0aec703c6aabfa3 1910 kind=1 cid=clo-72a3c502117fba58 capc=1 argc=1
-module meta meta.wasm sha256:a8e51573fba6f220748281b2e03da3c25806ef0a042cdab2da2f096fb5c71fe9 648 kind=0
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -154,19 +153,6 @@ leaf clo-72a3c502117fba58 20 "vs.analyzer/ty-print"
 leaf clo-72a3c502117fba58 21 "vs.analyzer/ty-env-text!"
 leaf clo-72a3c502117fba58 22 "next"
 leaf clo-72a3c502117fba58 23 "throw-error"
-leaf meta 0 "vs.analyzer/ty-close-now!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-close-now!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-cs-take
 inline vs.analyzer/ty-exact?
 inline vs.analyzer/ty-in?
@@ -177,5 +163,8 @@ inline vs.analyzer/ty-set-state!
 inline vs.analyzer/ty-settled?
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-close-now! vs.analyzer/ty-solve-entry vs.analyzer/ty-cs-take vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.meter.schedule/wasi-v1
 source src/vs/meter/schedule.vs
 span sha256:fdd0e6ec5a6762aba79681467f9c6124ddb8f4d3f040dd04cbf1501d9886021b 2607
 module value value.wasm sha256:6f0c43c96122e3a90548f1d17fd8c535b08384aad519941b192c0b854a0dae6d 2579 kind=2
-module meta meta.wasm sha256:8fde167c8b52da09994ea436fd8aa194f5bd49be34f99a6aa10d5829c44e2310 623 kind=0
 leaf value 0 "args_sizes_get"
 leaf value 1 "args_get"
 leaf value 2 "environ_sizes_get"
@@ -38,18 +37,7 @@ leaf value 30 "\x02:byte"
 leaf value 31 "\x02:param"
 leaf value 32 "\x02:u32-at"
 leaf value 33 "\x02:subscription"
-leaf meta 0 "vs.meter.schedule/wasi-v1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasi-v1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:map :string [:any :union-width]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.wasm.backend/d-coerce
 source src/vs/wasm/backend.vs
 span sha256:fd8150247a61652c35727f1c205c8ff418666619a9c5a16997a89bb13df79bb2 2629
 module fn fn.wasm sha256:432b09a397e346209f02dd8bf08fb3b69e655c37f2ec6a766aa3670409115627 24488 kind=1
-module meta meta.wasm sha256:27c2c9592d73ab8a9d3863e9ff56bf173b5b93bbf66b2c646e3402c0c1110acb 912 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.wasm.backend/gap-mode"
@@ -48,31 +47,13 @@ leaf fn 40 "vs.core/num-ge"
 leaf fn 41 "vs.wasm.backend/normalize-float-box-form"
 leaf fn 42 "w5-coerce "
 leaf fn 43 " (the current frame gaps)"
-leaf meta 0 "vs.wasm.backend/d-coerce"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-coerce"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-coerce: the form of machine type produced as machine type target (the UNI-frame cases; the host-call frame's\x0a   gap here, it is not this frame)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01form"
-leaf meta 13 "\x01produced"
-leaf meta 14 "\x01target"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/unbox-f64-inline-form
 inline vs.wasm.backend/unreachable-form?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

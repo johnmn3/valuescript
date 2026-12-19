@@ -2,12 +2,13 @@ vs-record 1
 name java.lang.Boolean/compare-booleans
 source src/java/lang/Boolean.vs
 span sha256:163ced90d8b056eb070caec44ae9f4f4889d6f2a6900debc684ed8ab5af98074 59
-module fn fn.wasm sha256:c88cafdd89c181aaf3c181cd1ca0a3dd7cf7b9ac03f2800e22702ded1d878263 650 kind=1 arity=66
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:3ec8f54f180e02fd5d7f184cf8aeb9b3d48480975ba061ca7821815626220471 956 kind=1 arity=66
+leaf fn 0 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :long]]]
-pipeline abi modules 109 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Boolean/compare-booleans" ["a" "b"] [1 :if [2 :any "no-axiom ="] [3 :const 0] [4 :if [5 :var "a"] [6 :const 1] [7 :const -1]]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Boolean/compare-booleans" ["a" "b"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const 0] [4 :if [5 :var "a"] [6 :const 1] [7 :const -1]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

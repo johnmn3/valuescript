@@ -3,7 +3,6 @@ name vs.macros/-agg-deopt-form
 source src/vs/macros.vs
 span sha256:ad178176cc0ffc82696057d5f7d8d2717f00f5d8a8ddf70d35c13246a83a3838 677
 module fn fn.wasm sha256:5e660f689025fa33b26dd6c935832be61dfa66101eafcdf83de051b1cb7e628d 9714 kind=1
-module meta meta.wasm sha256:f7f8a0481fae05b320f6703285a229705cf2cfd705a94a412dd9c1429c679241 810 kind=0
 leaf fn 0 "p__agg"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "let"
@@ -24,27 +23,6 @@ leaf fn 16 "persistent!"
 leaf fn 17 "reduce"
 leaf fn 18 "transient"
 leaf fn 19 "vs.macros/-agg-chain-form"
-leaf meta 0 "vs.macros/-agg-deopt-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-deopt-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01kinds"
-leaf meta 11 "\x01fns"
-leaf meta 12 "\x01tab"
-leaf meta 13 "\x01wrapped"
-leaf meta 14 "\x01remaining"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-promote-form
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -52,5 +30,7 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 [:or :nil t4] t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

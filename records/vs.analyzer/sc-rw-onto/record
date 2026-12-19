@@ -3,7 +3,6 @@ name vs.analyzer/sc-rw-onto
 source src/vs/analyzer.vs
 span sha256:ae1b21b2eb0c213cd7bc662c41427948884d33c9270b7c30b19dbee46578fd8f 203
 module fn fn.wasm sha256:8af0f5e8dbc6122868529d500a6bbb58533e269d20e97ace7b7d07e62eba7a07 1569 kind=1
-module meta meta.wasm sha256:5503776004af69cb5b23cfb0130f0dfb45a85c633dbaffec22ec4e1c85935a6a 730 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -11,25 +10,8 @@ leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/sc-rw"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/sc-rw-onto"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sc-rw-onto"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01acc"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01from"
-leaf meta 12 "\x01cx"
-leaf meta 13 "\x01locals"
-leaf meta 14 "\x01ns"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add [:or :nil t3] :long t4] [:Seqable t0 [:or :nil t3]]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]] :long t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

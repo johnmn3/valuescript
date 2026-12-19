@@ -3,25 +3,11 @@ name vs.analyzer/agg-macro-heads
 source src/vs/analyzer.vs
 span sha256:ee496fc0be85302147fad27645b238c990d301093fd20ec86aa35533e5685c74 122
 module fn fn.wasm sha256:0f274b4cd6b5b3c0c6507d551163d9d422db7f29547ff6900012f510e22045ff 436 kind=1
-module meta meta.wasm sha256:1deb96a2a27810fbdd85b14ec538f17a66c4fa7fd5990d6af39025d578b83a4d 684 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/agg-macro-heads-into"
 leaf fn 2 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/agg-macro-heads"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-macro-heads"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

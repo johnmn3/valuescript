@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mul-fits
 source src/vs/jit_wasm.vs
 span sha256:17d613c94cb05be37ec6cf7b60d9f0c8473e052dd806829e2bfc7caa520c3ffd 437
-module fn fn.wasm sha256:e49de4dddff48b1987d79ae82fd5f52f534bf01ac53724230ba0f0cb6e410553 3729 kind=1
-module meta meta.wasm sha256:cacc89f3904e3822c8cac29477ae3a8e8eb4f72934438421b005a68774d6472e 723 kind=0
+module fn fn.wasm sha256:6c8b27bffb525ecd3fc12c39f2bf8edb35d071fe3026aeff0c58b52d96f35e9c 3753 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,30 +13,13 @@ leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.core/num-sub"
 leaf fn 9 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-emit-mul-fits"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-mul-fits"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01s0"
-leaf meta 11 "\x01s1"
-leaf meta 12 "\x01ks"
-leaf meta 13 "\x01kv"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-pow2
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-mul-window
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub :long t2 t3] [:Join t3 t2 t4]] [:fn [[t0 :long :long t1 t2] :keyword]]]
-typed 0 any,long,long,any,long>any fn$t0
-typed 1 any,long,long,any,double>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t4 t5] [:Join t1 t2 t7] [:Join t5 t4 t6]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

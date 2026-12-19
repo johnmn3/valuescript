@@ -1,17 +1,11 @@
-clojure.core/merge
-list
 vs.core/num-ge
-vs.core/prog-h-def-meta!
 vs.core/prog-h-state-guarded-apply
 vs.core/prog-h-state-validate-fn
 vs.core/rt-atom-meta-get
 vs.core/rt-epoch-unpin
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-rethrow
 vs.core/rt-thrown?
 vs.core/rt-try2
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

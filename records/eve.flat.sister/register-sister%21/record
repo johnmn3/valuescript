@@ -2,31 +2,8 @@ vs-record 1
 name eve.flat.sister/register-sister!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:06e7b39e48dafb3ab3733dd21131fc3f35d3e126d5f565b19033239cd89a33ec 1291
-module meta meta.wasm sha256:8ac3b4656a44ebaae87fd879039cca724f2cd6dbcd40da7314c15d09b469ef69 1758 kind=0
 module fn fn.wasm sha256:92a38a3d6b0fd60fc1425c4405bd71b04013c43a7b984b1183e95b7ccf922106 545 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:2651de9afa9096b4d6ec707e56ced796df367bf363e728d0c5746485192f13b3 2362 kind=1 arity=68
-leaf meta 0 "eve.flat.sister/register-sister!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01register-sister!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "What eve-deftype's expansion calls for every type it defines:\x0a   (register-sister! type-key fields factory), fields the type's slab\x0a   fields as data ({:name :keyword :type-class :type-hint :mutability\x0a   :offset} in declaration order; ^:host fields are not among them \xe2\x80\x94\x0a   they are not written, FORMAT-V1 \xc2\xa76), factory the generated\x0a   Type__sister fn, or nil on a host that realizes no sister class.\x0a\x0a   The 4-arity takes the proto engine's options (plan \xc2\xa74, M2):\x0a   :generated-by names the emitting macro, and :cached-derivations\x0a   records a proto type's ^:cached derivations (plan \xc2\xa73(b)(i)) \xe2\x80\x94\x0a   {field-keyword fn}, the fns a sister's factory rebuilds the\x0a   cached values from the packed source with. Cached values are\x0a   not packed; the descriptor's :fields never carry them."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-key"
-leaf meta 12 "\x01fields"
-leaf meta 13 "\x01factory"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:keys"
-leaf meta 16 "\x01generated-by"
-leaf meta 17 "\x01cached-derivations"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+module fn.1 fn.1.wasm sha256:4a58a9f84aa8709fac923cd9ab8037c274cfc01a1994e4bb514d2f7d95b348ac 1399 kind=1 arity=68
 leaf fn 0 "eve.flat.sister/register-sister!"
 leaf fn.1 0 "seq?"
 leaf fn.1 1 "seq-to-map-for-destructuring"
@@ -45,28 +22,11 @@ leaf fn.1 13 "\x02:factory"
 leaf fn.1 14 "vs.core/rt-kvmap-own"
 leaf fn.1 15 "seq"
 leaf fn.1 16 "assoc"
-leaf fn.1 17 "vs.core/rt-setof-own"
-leaf fn.1 18 "\x02:keyword"
-leaf fn.1 19 "map"
-leaf fn.1 20 "into"
-leaf fn.1 21 "\x02:record?"
-leaf fn.1 22 "\x02:record-extmap__"
-leaf fn.1 23 "contains?"
-leaf fn.1 24 "\x02:record-meta__"
-leaf fn.1 25 "vs.core/rt-win-open"
-leaf fn.1 26 "vs.core/rt-win-q1"
-leaf fn.1 27 "vs.core/rt-win-q2"
-leaf fn.1 28 "eve.flat.sister/descriptors"
-leaf fn.1 29 "lookup-value"
-leaf fn.1 30 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 31 "eve.flat.sister/converter-registered"
-leaf fn.1 32 "deref"
-leaf fn.1 33 "\x01register-type!"
-leaf fn.1 34 "eve.flat.sister/chunk-var"
-inline eve.flat.sister/register-descriptor!
+leaf fn.1 17 "eve.flat.sister/register-descriptor!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Get t10 [:key :name] t11] [:Get t10 [:key :type-class] t14] [:Get t10 [:key :type-hint] t16] [:Get t12 [:key :name] t13] [:Get t12 [:key :type-class] t15] [:Get t12 [:key :type-hint] t17] [:Get t7 [:key :cached-derivations] [:or :nil t8]] [:Get t7 [:key :generated-by] [:or :nil t9]] [:Join [:map :keyword t19] t6 t7] [:Join t9 :keyword t18] [:Seqable [:or :nil t8] t20] [:Seqable t1 t10] [:Seqable t4 t12] [:Seqable t6 [:tuple :keyword t19]]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[t3 t4 t5 t6] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/register-sister!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

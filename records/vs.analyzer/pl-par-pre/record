@@ -3,7 +3,6 @@ name vs.analyzer/pl-par-pre
 source src/vs/analyzer.vs
 span sha256:7a7860f1c706fdea1e97faf6b1b9e5ec65d3f892d8c9a8dd26ccca452b17b25d 835
 module fn fn.wasm sha256:dbcb8d7082741e2c9442b7ce7bf0190a670a3046e28e1e82acf0005ac2bfc7bc 1315 kind=1
-module meta meta.wasm sha256:8dedde6b925b23d7516349b8d37018eff982f5f5a5bcd9fd6794f463bc0874ea 721 kind=0
 leaf fn 0 "if"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "<"
@@ -18,24 +17,6 @@ leaf fn 10 "prog-h-worker?"
 leaf fn 11 "vs.core"
 leaf fn 12 "vs.analyzer/accumulator-1"
 leaf fn 13 "prog--available-processors--0"
-leaf meta 0 "vs.analyzer/pl-par-pre"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-par-pre"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rav"
-leaf meta 10 "\x01rev"
-leaf meta 11 "\x01ra-lit"
-leaf meta 12 "\x01re-lit"
-leaf meta 13 "\x01mn"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/par-c
 inline vs.analyzer/par-l2
 inline vs.analyzer/par-l3
@@ -43,5 +24,7 @@ inline vs.analyzer/par-l4
 inline vs.analyzer/par-s
 inline vs.analyzer/par-v
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

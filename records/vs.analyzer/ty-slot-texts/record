@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:9a70c37a0e15505cab1c18d7d3dd127ab31969a823e6588022c6d68d1786727f 367
 module fn fn.wasm sha256:0d1757ed951072a5c46c1116dbdb0085dd55fb767fda492dca3302492f94771e 2001 kind=1
 module clo-93b39a5b1624aa16 clo-93b39a5b1624aa16.wasm sha256:da349cec4b9190378a635241c2e6f63c6a7dbe469198d3f6b8468f497a38b57e 689 kind=1 cid=clo-93b39a5b1624aa16 capc=0 argc=2
-module meta meta.wasm sha256:79f0c7fb5b3883a118d086f35f6facb3d5ee517abe4c7dc7c5ca212841ccff86 668 kind=0
 leaf fn 0 "clo-93b39a5b1624aa16"
 leaf fn 1 "reduce"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -20,22 +19,10 @@ leaf fn 11 "vs.core/rt-supersede"
 leaf fn 12 "vs.core/num-le"
 leaf clo-93b39a5b1624aa16 0 "nth"
 leaf clo-93b39a5b1624aa16 1 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/ty-slot-texts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-slot-texts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01slots"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-text
 inline vs.analyzer/ty-zonk
 type 1 [:all [t0 t1 t2] [[:Get t0 :long :nil] [:Join t1 :long :long] [:Seqable t0 t2] [:Seqable t2 t1]] [:fn [[t0] [:vec :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-type-is?
 source src/vs/core.vs
 span sha256:48587f88e94118d2b6d2acf9b59300dc3688e8c20834c6ef873e3abd3d796134 105
 module fn fn.wasm sha256:fdaa2cd645cef8ce3afacde09613c647740cda24062664a20fd83837fd7b5286 1642 kind=1
-module meta meta.wasm sha256:1a5d6b262e274264adfbc48e2185f1d88bcaaeaa0ef6fd9ea637c8eb002b8c10 672 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-set?"
@@ -19,22 +18,8 @@ leaf fn 11 "vs.core/rt-str-find"
 leaf fn 12 "vs.core/rt-nil?"
 leaf fn 13 "clojure.core/Delay"
 leaf fn 14 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-type-is?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-type-is?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01t"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-host-obj?
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

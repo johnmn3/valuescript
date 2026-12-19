@@ -2,7 +2,40 @@ vs-record 1
 name vs.base.thread/mesh-spawn*
 source src/vs/base/thread.vs
 span sha256:ef4d5d250daad27cea9b5718b6a0f914a84e55774b9b0eb9a9536fca30319d35 222
+module meta meta.wasm sha256:d6961779e53ce08028646fb984fb9834ac6aa4318df4628072ba2f90af174e32 744 kind=0
+module value value.wasm sha256:d00ed93d7d79f162471cb3f89d33a3c595a4ce9e70dac973298bff49277ed93d 521 kind=2
+module meta.1 meta.1.wasm sha256:6f78d99a718e6dccc849b1bb97ddbd3d6e032b76a5bca08355e38f8261117d29 704 kind=0
 module fn fn.wasm sha256:9de9aed111e0c050d38763466c65cdd3b85fda254ceed833af007912001e72ed 672 kind=1 arity=65
+leaf meta 0 "vs.base.thread/mesh-spawn*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.base.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mesh-spawn*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf value 0 "vs.base.thread/mesh-spawn*"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "vs.base.thread/mesh-spawn*"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "vs.base.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01mesh-spawn*"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-unit-begin"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-take"
@@ -12,9 +45,10 @@ leaf fn 5 "mesh-spawn: no worker mesh on this leg"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-pipeline abi modules 154 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 152 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.thread/mesh-spawn*" ["f"] [1 :let "_" [2 :any "no-axiom vs.core/rt-unit-end-hold"] [3 :any "op throw"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

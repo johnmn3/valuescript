@@ -1,12 +1,15 @@
 vs-record 1
 name java.lang.Long/abs
 source src/java/lang/Long.vs
-span sha256:45bf5165f2e67868e8525effdd38f7d04eed788fcb9e9cf045626ae72019ffc9 37
-module fn fn.wasm sha256:2ff2eace3379bae292e1ceaf918c919308c7c113decf84cc0c5b00c9c179206b 554 kind=1 arity=65
-type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 94 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Long/abs" ["a"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom -"] [4 :var "a"]]]
-cost none :any 2
+span sha256:6aebd76865733daca6a6a6b052081bc604edc2e8e2ae4008cf0f89648d775ac9 50
+module fn fn.wasm sha256:19bd4cd94026fc30d9f04471f6c153b35e8276696c7445cef3d08e0a36263e95 852 kind=1 arity=65
+leaf fn 0 "vs.core/num-uneg"
+leaf fn 1 "vs.core/num-lt"
+type 1 [:all [t0] [[:Num t0]] [:fn [[t0] t0]]]
+pipeline abi modules 89 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Long/abs" ["a"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "a"] [4 :const 0]] [5 :any "no-axiom vs.core/num-uneg"] [6 :var "a"]]]
+cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

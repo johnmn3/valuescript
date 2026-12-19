@@ -1,8 +1,5 @@
 clojure.core/aget
 clojure.core/alength
-clojure.core/list
-clojure.core/merge
-clojure.core/with-meta
 eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX
 eve.host/aget
 eve.host/alength
@@ -14,13 +11,9 @@ not
 some?
 vs.core/num-lt
 vs.core/prog--str--2
-vs.core/prog-h-def-meta!
 vs.core/rt-field
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-str2-door
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

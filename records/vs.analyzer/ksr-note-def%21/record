@@ -3,7 +3,6 @@ name vs.analyzer/ksr-note-def!
 source src/vs/analyzer.vs
 span sha256:a54247eef85c9cc81fb58f1646589eb6a8a88de502de6362e22c5acc0467d085 3066
 module fn fn.wasm sha256:a04482851a9a6e5ce7b74e962369989224a058704e32fad753ce4da78dcd0333 6743 kind=1
-module meta meta.wasm sha256:8cf40952838a3276ddb982bcb66d1236d4c19474452dcd2b321cc3c6c34565a8 680 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -31,24 +30,11 @@ leaf fn 23 "vs.analyzer/auto-walk-busy"
 leaf fn 24 "vs.analyzer/mx="
 leaf fn 25 "\x02:twice-defined"
 leaf fn 26 "vs.analyzer/accumulator-1"
-leaf meta 0 "vs.analyzer/ksr-note-def!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-note-def!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-def-entry
 inline vs.analyzer/ksr-qname
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

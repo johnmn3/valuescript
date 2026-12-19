@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/import-section-end
 source src/vs/jit/wasm_builder.vs
 span sha256:36e9fced3007acd5369b997b504277b6c28bbb8a4e122a43bdb828f04d22e1af 199
-module fn fn.wasm sha256:acbeabfa9ee6bb926568dc23c7d6fe1a9bfa9ac02a57ed7dee9c9385ddec5fb7 714 kind=1
-module meta meta.wasm sha256:9f0843d3acbd29ad1e3d6b10c434e10290516af417cdef1fbabe836258cedb20 711 kind=0
+module fn fn.wasm sha256:4d9e289f41ae607bbab87ae523209047a5842ea8421be395aa58f2c0671a439c 873 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-gt"
@@ -11,22 +10,8 @@ leaf fn 3 "\x02:overflow"
 leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
 leaf fn 5 "vs.core/rt-drop-own"
 leaf fn 6 "\x02:ok"
-leaf meta 0 "vs.jit.wasm-builder/import-section-end"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01import-section-end"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01positions"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-length
 type 1 [:all [t0 t1] [[:Seqable t1 :long]] [:fn [[t0 t1] :keyword]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

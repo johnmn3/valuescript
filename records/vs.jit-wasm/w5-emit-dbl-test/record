@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-dbl-test
 source src/vs/jit_wasm.vs
 span sha256:2b351a499053a5b57924a976107011ca524f09011fb77efd33a5b9eb31454ad9 1387
-module fn fn.wasm sha256:c76f02deabe4deaf2ff68f27aeb7883764ae8fc13cf70b16ee8aa285e9e95365 1230 kind=1
-module meta meta.wasm sha256:047b656fa1901f340cbef4c585ff3c4336f1ec72079161a9c796ffb16a28e451 683 kind=0
+module fn fn.wasm sha256:48eb89ec15b02263606e6c8575ebd316a9f43136db2ddc69158789cf23485769 1147 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
@@ -18,23 +17,7 @@ leaf fn 10 "vs.jit.wasm-builder/i32-eq"
 leaf fn 11 "vs.jit.wasm-builder/i32-and"
 leaf fn 12 "vs.jit.wasm-builder/i32-eqz"
 leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-emit-dbl-test"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-dbl-test"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01t"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
-typed 0 any,long>any fn$t0
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

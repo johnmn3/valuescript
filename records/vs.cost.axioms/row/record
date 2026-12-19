@@ -3,29 +3,12 @@ name vs.cost.axioms/row
 source src/vs/cost/axioms.vs
 span sha256:458e6d085369f3c9ace31a50caee27ab2eb228c0cae6f196652aa28fd3812146 105
 module fn fn.wasm sha256:5e973e028bb92427d2a33a16092d8ad6b49e8aa15793141a386db62be2b7cb25 413 kind=1
-module meta meta.wasm sha256:9daf989974c4108dde933a7b796b3f99d16a3531a3b2c29169d58dece28fccf7 770 kind=0
 leaf fn 0 "vs.cost.axioms/rows"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-vec-lit"
 leaf fn 3 "get"
-leaf meta 0 "vs.cost.axioms/row"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.axioms"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01row"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the row of op at these argument representations, or nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01op"
-leaf meta 12 "\x01reps"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :union-width]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

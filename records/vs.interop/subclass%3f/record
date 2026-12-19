@@ -2,16 +2,19 @@ vs-record 1
 name vs.interop/subclass?
 source src/vs/interop.vs
 span sha256:f84b5bf6e923f8b272308f49968733776d4b7dbdd103fc6cdab33a1435248347 296
-module fn fn.wasm sha256:255ac8d63298bb6d27171ed69dcd6cb1cd037d4cc0c2dcab5e16282d312963ec 923 kind=1 arity=66
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.interop/linearize"
-leaf fn 2 "empty?"
-leaf fn 3 "first"
-leaf fn 4 "rest"
+module fn fn.wasm sha256:72480a33df29bfc873df2964e2927e71e003d8f1e368704f3f8e590fc02f70ab 1696 kind=1 arity=66
+leaf fn 0 "vs.interop/linearize"
+leaf fn 1 "empty?"
+leaf fn 2 "first"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "rest"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple t1] [:vec [:any :ambiguous]] t2] [:Join t2 [:vec [:any :ambiguous]] t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] :boolean]]]
-pipeline abi modules 1 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/subclass?" ["parent" "child"] [1 :if [2 :any "no-axiom ="] [3 :const :true] [4 :loop [["cs" [5 :call "vs.interop/linearize" [6 :var "child"]]]] [7 :if [8 :any "no-axiom empty?"] [9 :const :false] [10 :if [11 :any "no-axiom ="] [12 :const :true] [13 :recur [14 :any "no-axiom rest"]]]]]]]
+pipeline abi modules 2 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/subclass?" ["parent" "child"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const :true] [4 :loop [["cs" [5 :call "vs.interop/linearize" [6 :var "child"]]]] [7 :if [8 :any "no-axiom empty?"] [9 :const :false] [10 :if [11 :any "= of other than numbers and chars"] [12 :const :true] [13 :recur [14 :any "no-axiom rest"]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

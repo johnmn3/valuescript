@@ -1,9 +1,10 @@
 char?
-int
 nil?
 number?
 str
 string?
+vs.core/num-int
+vs.core/rt-char-code
 vs.interop/class-name-of
 vs.interop/throw!
 vs.macros/cond-core

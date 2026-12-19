@@ -3,7 +3,6 @@ name vs.analyzer/sbv-arity
 source src/vs/analyzer.vs
 span sha256:7835b2d13fcbc3f486ba2db9fc4f0e9e12d74514bea0c907f101fce26e08fa78 1859
 module fn fn.wasm sha256:7eddac026f4a4ca5638466b88b22dd4b0eff8da63e1263ffeced7ee992bb5175 6823 kind=1
-module meta meta.wasm sha256:962dcd4977c150e22d839ca324c14cf165613d13081133aa6499f639b2aa7956 714 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/sbv-arity-ok?"
 leaf fn 2 "vs.core/num-gt"
@@ -30,26 +29,11 @@ leaf fn 22 "vs.analyzer/sbv-loop-form"
 leaf fn 23 "let"
 leaf fn 24 "vs.core/num-add"
 leaf fn 25 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/sbv-arity"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sbv-arity"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ps"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01from"
-leaf meta 12 "\x01scope"
-leaf meta 13 "\x01nsc"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :sub :long t2 t8] [:Join t2 t5 t4] [:Join t2 t7 t6]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :sub :long t2 t9] [:Join t2 t6 t5] [:Join t2 t8 t7]] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,any,long,any,any>any fn$t0
 typed 1 any,any,double,any,any>any fn$t1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/sbv-arity vs.analyzer/sbv-loop-form vs.analyzer/sbv-loop-plan vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Double/parseDouble
 source src/java/lang/Double.vs
 span sha256:d40727f40c65c070aa98b7989fca8fa3a9892274249773adac8ca60c81c8a8cd 729
-module fn fn.wasm sha256:381a69108c910b860a9b496de5c37b4daf7fff7b2608a0b05e80222bfa73f1d3 3063 kind=1 arity=65
+module fn fn.wasm sha256:13424e0947702dfde69bfbc7362d19a94ac1cb17f0a98038ee2e7ea70c932857 2818 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -17,31 +17,34 @@ leaf fn 10 " cannot be cast to class "
 leaf fn 11 "java.lang.String"
 leaf fn 12 "str"
 leaf fn 13 "java.lang.ClassCastException"
-leaf fn 14 "parse-double"
-leaf fn 15 "int"
+leaf fn 14 "vs.core/num-parse-double"
+leaf fn 15 "vs.core/num-int"
 leaf fn 16 "lookup-value"
 leaf fn 17 "mapv"
-leaf fn 18 "count"
-leaf fn 19 "less-than"
-leaf fn 20 "nth"
-leaf fn 21 "less-or-equal"
-leaf fn 22 "greater-than"
-leaf fn 23 "values-equal"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/rt-nth-door"
+leaf fn 22 "vs.core/prog--nth--2"
+leaf fn 23 "vs.core/num-le"
 leaf fn 24 "char"
 leaf fn 25 "subvec"
 leaf fn 26 "map"
 leaf fn 27 "apply"
 leaf fn 28 ""
-leaf fn 29 "java.lang.NumberFormatException"
-leaf fn 30 "empty String"
-leaf fn 31 "java.lang.Double/parse-hex"
-leaf fn 32 "For input string: \""
-leaf fn 33 "\""
-leaf fn 34 "vs.core/rt-dbl"
+leaf fn 29 "vs.core/num-equals"
+leaf fn 30 "java.lang.NumberFormatException"
+leaf fn 31 "empty String"
+leaf fn 32 "java.lang.Double/parse-hex"
+leaf fn 33 "For input string: \""
+leaf fn 34 "\""
+leaf fn 35 "vs.core/rt-dbl"
 type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-dbl"]]]]
-pipeline abi modules 86 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/parseDouble" ["s"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :const :other]] [6 :if [7 :any "no-axiom not"] [8 :call "java.lang.Number/class-cast!" [9 :var "s"] [10 :const :other]] [11 :let "v" [12 :any "no-axiom parse-double"] [13 :if [14 :any "no-axiom nil?"] [15 :let "t" [16 :call "java.lang.Double/java-trim" [17 :var "s"]] [18 :if [19 :any "no-axiom ="] [20 :call "java.lang.Number/nfe!" [21 :const :other]] [22 :let "h" [23 :call "java.lang.Double/parse-hex" [24 :var "t"]] [25 :if [26 :any "no-axiom nil?"] [27 :call "java.lang.Number/nfe!" [28 :any "no-axiom str"]] [29 :any "no-axiom vs.core/rt-dbl"]]]]] [30 :any "no-axiom vs.core/rt-dbl"]]]]]]
+pipeline abi modules 82 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/parseDouble" ["s"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :const :other]] [6 :if [7 :any "no-axiom not"] [8 :call "java.lang.Number/class-cast!" [9 :var "s"] [10 :const :other]] [11 :let "v" [12 :any "no-axiom vs.core/num-parse-double"] [13 :if [14 :any "no-axiom nil?"] [15 :let "t" [16 :call "java.lang.Double/java-trim" [17 :var "s"]] [18 :if [19 :any "= of other than numbers and chars"] [20 :call "java.lang.Number/nfe!" [21 :const :other]] [22 :let "h" [23 :call "java.lang.Double/parse-hex" [24 :var "t"]] [25 :if [26 :any "no-axiom nil?"] [27 :call "java.lang.Number/nfe!" [28 :any "no-axiom str"]] [29 :any "no-axiom vs.core/rt-dbl"]]]]] [30 :any "no-axiom vs.core/rt-dbl"]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

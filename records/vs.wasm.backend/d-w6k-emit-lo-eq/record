@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6k-emit-lo-eq
 source src/vs/wasm/backend.vs
 span sha256:2dc84d89bc77b9f961c10afaac8909c35438c2e6d9f927a0e6f8fb9dc441090c 113
 module fn fn.wasm sha256:01d205b739f3054eed0b0e5fffcd71edbad7505620bec0bc8448d63d9b769f03 1730 kind=1
-module meta meta.wasm sha256:57bb0013497f1bf937c921df0f919eb443b32055fa33f0632196845ce34fc8b5 763 kind=0
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "vs.compiler-utils/form-nth"
@@ -18,27 +17,11 @@ leaf fn 10 "vs.compiler-utils/dsl-list3"
 leaf fn 11 "vs.core/num-ge"
 leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.core/num-bnot"
-leaf meta 0 "vs.wasm.backend/d-w6k-emit-lo-eq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6k-emit-lo-eq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6k-emit-lo-eq: lo == k"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-w6k-emit-lo
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 typed 0 any,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.retire/varr-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:4e0e8f2b947efa6b0121377115a307b5c805d47901b05a86edc9047a548c9582 570
-module meta meta.wasm sha256:94f56036c639d792f19a0515ca73ec359a0ddfb1f1f39af2548f51be8aa19131 938 kind=0
 module fn fn.wasm sha256:70c3feaea38dd01c055cca5840c6173e87823a1bdd76ab4bdd58b3ae71838872 9300 kind=1 arity=66
-leaf meta 0 "eve.retire/varr-children"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.retire"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01varr-children"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An eve value array's slots that point at a value (kind 2) or a value block (kind 4)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/load-i32"
@@ -42,11 +22,10 @@ leaf fn 15 "vs.core/rt-vec-lit"
 leaf fn 16 "vs.core/rt-conj-door"
 leaf fn 17 "vs.core/prog--conj!--2"
 leaf fn 18 "\x02:vblock"
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.retire/varr-children" ["sio" "off"] [1 :let "n" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :const 4]] [6 :let "pb" [7 :op "bit-and" ["raw" "raw"] [8 :op "+" ["raw" "raw" "raw"] [9 :const 8] [10 :op "*" ["raw" "raw"] [11 :const 2] [12 :var "n"]] [13 :const 3]] [14 :any "no-axiom vs.core/num-bnot"]] [15 :loop [["i" [16 :const 0]] ["acc" [17 :op "vector" []]]] [18 :if [19 :any "no-axiom =="] [20 :var "acc"] [21 :let "k" [22 :call "eve.slab-io/read-u8" [23 :var "sio"] [24 :var "off"] [25 :op "+" ["box" "box"] [26 :const 8] [27 :var "i"]]] [28 :recur [29 :op "inc" ["raw"] [30 :var "i"]] [31 :if [32 :any "no-axiom =="] [33 :let "t__tdf136595033_0" [34 :var "acc"] [35 :let "x__tdf136595033_0" [36 :any "vector-items"] [37 :op "conj" ["any" "any"] [38 :var "t__tdf136595033_0"] [39 :var "x__tdf136595033_0"]]]] [40 :if [41 :any "no-axiom =="] [42 :let "t__tdf136595033_2" [43 :var "acc"] [44 :let "x__tdf136595033_2" [45 :any "vector-items"] [46 :op "conj" ["any" "any"] [47 :var "t__tdf136595033_2"] [48 :var "x__tdf136595033_2"]]]] [49 :var "acc"]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

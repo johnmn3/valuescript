@@ -3,9 +3,9 @@ vs-pos 1 relative
 b0+27 2 2 7 2 33 vs.core/prog-h-async-iterable?
 b0+313 2 2 3 2 115
 b0+315 2 2 58 2 76 vs.core/prog-h-lzcount
-b0+981 2 2 34 2 79
-b0+987 2 2 3 2 115
-b0+988 2 2 93 2 111 vs.core/prog-h-lzcount
-b0+1654 2 2 80 2 114
-b0+1660 2 2 3 2 115
-b0+1661 0 0 0 0 0
+b0+1305 2 2 34 2 79
+b0+1311 2 2 3 2 115
+b0+1312 2 2 93 2 111 vs.core/prog-h-lzcount
+b0+2302 2 2 80 2 114
+b0+2308 2 2 3 2 115
+b0+2309 0 0 0 0 0

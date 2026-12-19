@@ -2,33 +2,35 @@ vs-record 1
 name java.nio.charset.Charset/isSupported
 source src/java/nio/charset/Charset.vs
 span sha256:3d819d7b23bbf607d32390957fb8d8816332ffdbf227d19f059972299bf949d5 49
-module fn fn.wasm sha256:d4851eac86c7a60e7a1132aab81e2feb5d5eaf092c7b7ac27eec45206f487748 3168 kind=1 arity=65
+module fn fn.wasm sha256:32fadce2b5d0337aebf6cd95d09c83689c8ccdc8ee9745c32b3d81faee551c93 4015 kind=1 arity=65
 leaf fn 0 "string?"
-leaf fn 1 "count"
-leaf fn 2 "greater-than"
+leaf fn 1 "vs.core/byte-count"
+leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-map?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "get"
-leaf fn 8 "charCodeAt"
-leaf fn 9 "vs.interop/invoke"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "less-or-equal"
-leaf fn 12 "java.nio.charset.Charset/-by-alias"
-leaf fn 13 "lookup-value"
-leaf fn 14 "clojure.string/lower-case"
-leaf fn 15 "str"
-leaf fn 16 "java.nio.charset.IllegalCharsetNameException"
-leaf fn 17 "\x02:message"
-leaf fn 18 "\x02:cause"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 132 stream
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "java.nio.charset.Charset/-by-alias"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/char-lower-case"
+leaf fn 10 "vs.core/rt-get-door"
+leaf fn 11 "vs.core/prog--get--2"
+leaf fn 12 "str"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.nio.charset.IllegalCharsetNameException"
+leaf fn 15 "\x02:message"
+leaf fn 16 "\x02:cause"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "vs.core/rt-map?"
+leaf fn 20 "vs.interop/invoke"
+leaf fn 21 "vs.core/rt-long-of"
+type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/isSupported" ["nm"] [1 :any "no-axiom not"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

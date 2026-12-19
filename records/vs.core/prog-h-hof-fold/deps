@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-lt
 vs.core/num-mul
-vs.core/prog-h-def-meta!
 vs.core/rt-call2
 vs.core/rt-call3
 vs.core/rt-hof-at
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

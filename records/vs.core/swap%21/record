@@ -3,34 +3,13 @@ name vs.core/swap!
 source src/vs/core.vs
 span sha256:86cb3563cc69edeef886a9516807290d578f3ab15639cb03d9873f3421d19301 501
 module fn fn.wasm sha256:0f5bdff442564feec8cf1abfd12f83e2d3a9ce714db1509e694dbbb26aeb0239 903 kind=1
-module meta meta.wasm sha256:ed3adac2d1e9b9541c233543fbee4c1913ad2d38bcfc742de5e7fcd461d7c3c0 1075 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/prog-h-state-swapn"
 leaf fn 3 "swap!"
 leaf fn 4 "vs.core/prog-h-iatom-swap"
-leaf meta 0 "vs.core/swap!"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01swap!"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "CAS-retry: the program rows' swap protocol (prog-h-state-swapn): read ->\x0a   (f old & args) -> validate -> `runtime_cas_BANG`; a lost race re-reads and\x0a   re-applies (cap 1000 retries, then throws). Watches fire once, on the win,\x0a   with (key atom old new). Returns the value swapped in."
-leaf meta 12 "\x02:arglists"
-leaf meta 13 "\x01atm"
-leaf meta 14 "\x01f"
-leaf meta 15 "\x01&"
-leaf meta 16 "\x01args"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] & t0] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

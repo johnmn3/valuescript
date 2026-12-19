@@ -6,6 +6,6 @@ module meta meta.wasm sha256:bd60d2cfc9e9946b917978d1f73005e8edcecf73e8e2cfcf605
 leaf meta 0 "java.util.Collections/unmodifiableSequencedCollection"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 122 stream
+pipeline abi modules 111 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

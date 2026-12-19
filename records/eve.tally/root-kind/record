@@ -2,26 +2,7 @@ vs-record 1
 name eve.tally/root-kind
 source vendor/eve/src/eve/tally.cljc
 span sha256:ada5b10740404b7aae299e875e616b1cfd99a24d90092e8ebf6c073190baa274 659
-module meta meta.wasm sha256:7950a9d9ac045073b5b92b89fcc7a410b0e111fe7a23cb4fec7e68bea4ac7c14 891 kind=0
 module fn fn.wasm sha256:33ab29a82175e989948b264371c6a3600a07ceea3b8e2112f316d478d2e39d77 11084 kind=1 arity=66
-leaf meta 0 "eve.tally/root-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01root-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The kind of the root value block at off (an atom slot's value), from its header's type-id byte."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/u8"
@@ -43,10 +24,11 @@ leaf fn 17 "\x02:opaque"
 leaf fn 18 "vs.core/num-bnot"
 leaf fn 19 "vs.core/num-add"
 leaf fn 20 "mmap/i32"
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.tally/root-kind" ["sio" "off"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :op "=" ["raw" "raw"] [5 :var "case__0"] [6 :const 237]] [7 :const :kw] [8 :if [9 :op "=" ["raw" "raw"] [10 :var "case__0"] [11 :const 238]] [12 :const :kw] [13 :if [14 :op "=" ["raw" "raw"] [15 :var "case__0"] [16 :const 18]] [17 :const :kw] [18 :if [19 :op "=" ["raw" "raw"] [20 :var "case__0"] [21 :const 19]] [22 :const :kw] [23 :if [24 :op "=" ["raw" "raw"] [25 :var "case__0"] [26 :const 1]] [27 :const :kw] [28 :if [29 :op "=" ["raw" "raw"] [30 :var "case__0"] [31 :const 29]] [32 :const :kw] [33 :if [34 :op "=" ["raw" "raw"] [35 :var "case__0"] [36 :const 30]] [37 :const :kw] [38 :if [39 :op "=" ["raw" "raw"] [40 :var "case__0"] [41 :const 31]] [42 :const :kw] [43 :if [44 :op "=" ["raw" "raw"] [45 :var "case__0"] [46 :const 32]] [47 :const :kw] [48 :if [49 :op "=" ["raw" "raw"] [50 :var "case__0"] [51 :const 33]] [52 :const :kw] [53 :let "t" [54 :any "no-axiom vs.core/num-int"] [55 :if [56 :let "and__0" [57 :any "no-axiom vs.core/num-ge"] [58 :if [59 :var "and__0"] [60 :any "no-axiom vs.core/num-le"] [61 :var "and__0"]]] [62 :const :kw] [63 :const :kw]]]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.tally/root-kind" ["sio" "off"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :op "=" ["raw" "raw"] [5 :var "case__0"] [6 :const 237]] [7 :const ":map"] [8 :if [9 :op "=" ["raw" "raw"] [10 :var "case__0"] [11 :const 238]] [12 :const ":set"] [13 :if [14 :op "=" ["raw" "raw"] [15 :var "case__0"] [16 :const 18]] [17 :const ":vec"] [18 :if [19 :op "=" ["raw" "raw"] [20 :var "case__0"] [21 :const 19]] [22 :const ":list"] [23 :if [24 :op "=" ["raw" "raw"] [25 :var "case__0"] [26 :const 1]] [27 :const ":leaf"] [28 :if [29 :op "=" ["raw" "raw"] [30 :var "case__0"] [31 :const 29]] [32 :const ":leaf"] [33 :if [34 :op "=" ["raw" "raw"] [35 :var "case__0"] [36 :const 30]] [37 :const ":leaf"] [38 :if [39 :op "=" ["raw" "raw"] [40 :var "case__0"] [41 :const 31]] [42 :const ":varray"] [43 :if [44 :op "=" ["raw" "raw"] [45 :var "case__0"] [46 :const 32]] [47 :const ":frozen"] [48 :if [49 :op "=" ["raw" "raw"] [50 :var "case__0"] [51 :const 33]] [52 :const ":atom"] [53 :let "t" [54 :any "no-axiom vs.core/num-int"] [55 :if [56 :let "and__0" [57 :any "no-axiom vs.core/num-ge"] [58 :if [59 :var "and__0"] [60 :any "no-axiom vs.core/num-le"] [61 :var "and__0"]]] [62 :const ":deftype"] [63 :const ":opaque"]]]]]]]]]]]]]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

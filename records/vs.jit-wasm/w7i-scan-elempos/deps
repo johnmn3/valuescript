@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 not
 vs.core/num-add
 vs.core/num-ge
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/ir-nth
 vs.jit-wasm/w7i-is-el?
 vs.jit-wasm/w7i-pure-cap?

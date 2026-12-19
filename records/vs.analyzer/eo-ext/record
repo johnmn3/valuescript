@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-ext
 source src/vs/analyzer.vs
 span sha256:d38ce414b7cc26a44c6e1f02ade3cee2e153d975df8fe37e2493e76aa51f75dd 705
-module fn fn.wasm sha256:f03388d230cff55a86ca848ac1a513a187a510935f5c6db6588778c06c1df493 15453 kind=1
-module meta meta.wasm sha256:a870471a908ced8ebfe75f7de6a6050912f1d85e7fecf8c1994a9b4754f7603f 665 kind=0
+module fn fn.wasm sha256:599f05cfcb1ee814c6213249e121b4de6e71c14246eaeb8bc92c71e6af4b38e9 15765 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -23,24 +22,11 @@ leaf fn 15 "?"
 leaf fn 16 "vs.analyzer/eo-path-steps"
 leaf fn 17 "."
 leaf fn 18 "str"
-leaf meta 0 "vs.analyzer/eo-ext"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-ext"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01step"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-alt-add
 inline vs.analyzer/eo-child
 inline vs.analyzer/eo-path-add
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0 :string] [:vec [:tuple :long :long :string]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

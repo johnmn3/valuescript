@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer-scope/dotted-class-name?
 source src/vs/analyzer_scope.vs
 span sha256:362bbccbf7e4daf8e51da4f2575b0e4db424204b3d492340fd1c085f0fa57b44 154
-module fn fn.wasm sha256:bfa2f6358d478b88882da01bb081054b0721761907e36ded5ca5f7b60aa2e13e 1431 kind=1
-module meta meta.wasm sha256:feb7a1fedbf972bd5a0d9897a630f0a369446c1aedc0403e1b32b189d625b2fb 687 kind=0
+module fn fn.wasm sha256:9adaac697f6360cdd6bcbe95894dc0c1baefeed02a75476aee85ddf2ba9930b9 1587 kind=1
 leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-add"
@@ -14,22 +13,9 @@ leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "vs.core/char-code-at-0"
 leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "vs.core/num-le"
-leaf meta 0 "vs.analyzer-scope/dotted-class-name?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01dotted-class-name?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-last-dot
 inline vs.analyzer-scope/upper-initial?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

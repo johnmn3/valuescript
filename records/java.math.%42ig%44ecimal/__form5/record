@@ -2,7 +2,7 @@ vs-record 1
 name java.math.BigDecimal/__form5
 source src/java/math/BigDecimal.vs
 span sha256:fb483ed18624b2c2c47cd668bc0dd686f87563cc0e04affae8783ebf5f1ae4ca 544
-module meta meta.wasm sha256:1959a030ee4e7063c57112b863c62f1359221807f10bae91b5e24313b53885f3 1210 kind=0
+module meta meta.wasm sha256:8779feb28a411c49704ec5177a58e05adb81696ff823cb46086f61cdaf061c06 1224 kind=0
 leaf meta 0 "java.math.BigDecimal"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -19,7 +19,7 @@ leaf meta 12 "clo-6a0f8d1ed0473d9c"
 leaf meta 13 "max"
 leaf meta 14 "clo-b11b7aab2bb57f86"
 leaf meta 15 "equals"
-leaf meta 16 "clo-ace59c53e86c727e"
+leaf meta 16 "clo-3b16a794b51f19c0"
 leaf meta 17 "toString"
 leaf meta 18 "clo-45126cc8ce7ba615"
 leaf meta 19 "doubleValue"
@@ -32,6 +32,6 @@ inline java.math.BigDecimal/compareTo
 inline java.math.BigDecimal/max*
 inline java.math.BigDecimal/min*
 inline java.math.BigDecimal/signum
-pipeline abi modules 107 stream
+pipeline abi modules 103 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

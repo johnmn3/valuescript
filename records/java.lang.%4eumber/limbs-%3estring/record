@@ -2,21 +2,26 @@ vs-record 1
 name java.lang.Number/limbs->string
 source src/java/lang/Number.vs
 span sha256:7bb82b2d0c71e708819b770d56ea6ec84efd72ebfcee2ebce98925a0ffcf2f31 549
-module fn fn.wasm sha256:cd4dc4c1e3e4994271412dee8beb84bdd41660dc957cc5de9beac750abec0165 1431 kind=1 arity=67
+module fn fn.wasm sha256:45f1b8af8fc79e73a0f77d6e31fd0dbe7b3dc0ece64c3115cbba7813d48c5a68 2765 kind=1 arity=67
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "list"
-leaf fn 3 "quot"
-leaf fn 4 "java.lang.Number/two32"
-leaf fn 5 "java.lang.Number/digit-chars"
-leaf fn 6 "subs"
-leaf fn 7 "cons"
-leaf fn 8 "values-equal"
-leaf fn 9 "apply"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t3 t4 t5] [:Arith :mul t6 :long t3] [:Arith :mul t7 t2 t8] [:Arith :mul t9 t2 t10] [:Arith :quot t11 t2 t7] [:Arith :quot t5 t2 t9] [:Arith :sub t11 t8 t6] [:Arith :sub t5 t10 :long] [:Join t0 t7 t11] [:Join t1 t9 t4]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/limbs->string" ["hi" "lo" "radix"] [1 :let "str__h8" [2 :any "op var"] [3 :loop [["hi'1" [4 :var "hi"]] ["lo'1" [5 :var "lo"]] ["acc" [6 :any "op quote"]]] [7 :let "qh" [8 :any "no-axiom quot"] [9 :let "t" [10 :any "no-axiom +"] [11 :let "ql" [12 :any "no-axiom quot"] [13 :let "d" [14 :any "no-axiom -"] [15 :let "acc'1" [16 :any "no-axiom cons"] [17 :if [18 :let "and__0" [19 :any "no-axiom ="] [20 :if [21 :var "and__0"] [22 :any "no-axiom ="] [23 :var "and__0"]]] [24 :any "no-axiom apply"] [25 :recur [26 :var "qh"] [27 :var "ql"] [28 :var "acc'1"]]]]]]]]]]]
-cost none :any 2
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "java.lang.Number/two32"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "java.lang.Number/digit-chars"
+leaf fn 10 "vs.core/rt-text-subs3"
+leaf fn 11 "cons"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :mul t11 t2 t12] [:Arith :mul t8 :long t5] [:Arith :mul t9 t2 t10] [:Arith :quot t13 t2 t9] [:Arith :quot t7 t2 t11] [:Arith :sub t13 t10 t8] [:Arith :sub t7 t12 t3] [:Join t0 t9 t13] [:Join t1 t11 t6]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/limbs->string" ["hi" "lo" "radix"] [1 :let "str__h8" [2 :const :other] [3 :loop [["hi'1" [4 :var "hi"]] ["lo'1" [5 :var "lo"]] ["acc" [6 :any "op quote"]]] [7 :let "qh" [8 :op "quot" ["raw" "raw"] [9 :var "hi'1"] [10 :var "radix"]] [11 :let "t" [12 :op "+" ["raw" "raw"] [13 :op "*" ["raw" "raw"] [14 :op "-" ["raw" "raw"] [15 :var "hi'1"] [16 :op "*" ["raw" "raw"] [17 :var "qh"] [18 :var "radix"]]] [19 :const "#'java.lang.Number/two32"]] [20 :var "lo'1"]] [21 :let "ql" [22 :op "quot" ["raw" "raw"] [23 :var "t"] [24 :var "radix"]] [25 :let "d" [26 :op "-" ["raw" "raw"] [27 :var "t"] [28 :op "*" ["raw" "raw"] [29 :var "ql"] [30 :var "radix"]]] [31 :let "acc'1" [32 :any "no-axiom cons"] [33 :if [34 :let "and__0" [35 :any "= of other than numbers and chars"] [36 :if [37 :var "and__0"] [38 :any "= of other than numbers and chars"] [39 :var "and__0"]]] [40 :any "no-axiom apply"] [41 :recur [42 :var "qh"] [43 :var "ql"] [44 :var "acc'1"]]]]]]]]]]]
+cost none :any 6
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

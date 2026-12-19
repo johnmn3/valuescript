@@ -3,7 +3,6 @@ name vs.jit-wasm/w7i-scan-caps
 source src/vs/jit_wasm.vs
 span sha256:72e549c8844eaabaac65ac43a0004e3e2a6ad3a53fd8b4b62bc134e72dcddbe5 231
 module fn fn.wasm sha256:0ed62e79e8aa50503bc811741594227d1cddbc7ff4beca27decdccd368f15bd0 3597 kind=1
-module meta meta.wasm sha256:99ffaf2f14c48b277336a8f7a8b84d4f38521823132a19534b26a9be5086f90f 719 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -17,26 +16,10 @@ leaf fn 9 "vs.jit-wasm/frame-create"
 leaf fn 10 "conj"
 leaf fn 11 "vs.core/num-ge"
 leaf fn 12 "vs.core/num-add"
-leaf meta 0 "vs.jit-wasm/w7i-scan-caps"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w7i-scan-caps"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ba"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01i"
-leaf meta 12 "\x01pslot"
-leaf meta 13 "\x01acc"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/w7i-is-el?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Join [:or :nil t3] t4 t4]] [:fn [[[:or :nil t0] t1 :none t2 [:or :nil t3]] t4]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

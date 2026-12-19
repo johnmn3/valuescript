@@ -1,4 +1,3 @@
-clojure.core/merge
 eve.atom/CLAIMED_SENTINEL
 eve.atom/jlog-await!
 eve.atom/jlog-reserve!
@@ -10,12 +9,8 @@ eve.deftype-proto.data/atom-slot-offset
 eve.jlog/K_NOREDO
 eve.jlog/encode-commit-body
 eve.mem/-load-i32
-list
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

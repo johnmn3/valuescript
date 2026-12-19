@@ -2,27 +2,7 @@ vs-record 1
 name eve.vec/write-vec-header!
 source vendor/eve/src/eve/vec.cljc
 span sha256:c44c5ecf4f04d7a00b25ba8a65852afbe64defb4f79d2fab699a123fd10ee4bc 503
-module meta meta.wasm sha256:7d79a37b7294ab2441f59b6f8df52050696a04931f5e7ff699541cc31f17bbe0 824 kind=0
 module fn fn.wasm sha256:d264328474e31ebc82ed58511bf577b77cb785ae5bf2a5a9756ad5aeaa31fd88 17112 kind=1 arity=70
-leaf meta 0 "eve.vec/write-vec-header!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-vec-header!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01cnt"
-leaf meta 11 "\x01shift"
-leaf meta 12 "\x01root"
-leaf meta 13 "\x01tail"
-leaf meta 14 "\x01tail-len"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/SABVECROOT_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
@@ -48,12 +28,11 @@ leaf fn 21 "eve.vec/SABVECROOT_TAIL_OFFSET"
 leaf fn 22 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
 leaf fn 23 "mmap/u8!"
 leaf fn 24 "vs.core/num-uint"
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-i32!
-inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long t6] [:Arith :add t6 :long t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/write-vec-header!" ["sio" "cnt" "shift" "root" "tail" "tail-len"] [1 :let "hdr-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :any "op var"]] [5 :let "_" [6 :call "eve.slab-io/write-u8!" [7 :var "sio"] [8 :var "hdr-off"] [9 :const 0] [10 :any "op var"]] [11 :let "_'1" [12 :call "eve.slab-io/write-i32!" [13 :var "sio"] [14 :var "hdr-off"] [15 :any "op var"] [16 :var "cnt"]] [17 :let "_'2" [18 :call "eve.slab-io/write-i32!" [19 :var "sio"] [20 :var "hdr-off"] [21 :any "op var"] [22 :var "shift"]] [23 :let "_'3" [24 :call "eve.slab-io/write-i32!" [25 :var "sio"] [26 :var "hdr-off"] [27 :any "op var"] [28 :var "root"]] [29 :let "_'4" [30 :call "eve.slab-io/write-i32!" [31 :var "sio"] [32 :var "hdr-off"] [33 :any "op var"] [34 :var "tail"]] [35 :let "_'5" [36 :call "eve.slab-io/write-i32!" [37 :var "sio"] [38 :var "hdr-off"] [39 :any "op var"] [40 :var "tail-len"]] [41 :var "hdr-off"]]]]]]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/write-vec-header!" ["sio" "cnt" "shift" "root" "tail" "tail-len"] [1 :let "hdr-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :const "#'eve.vec/SABVECROOT_HEADER_SIZE"]] [5 :let "_" [6 :call "eve.slab-io/write-u8!" [7 :var "sio"] [8 :var "hdr-off"] [9 :const 0] [10 :const "#'eve.vec/SabVecRoot-type-id"]] [11 :let "_'1" [12 :call "eve.slab-io/write-i32!" [13 :var "sio"] [14 :var "hdr-off"] [15 :const "#'eve.vec/SABVECROOT_CNT_OFFSET"] [16 :var "cnt"]] [17 :let "_'2" [18 :call "eve.slab-io/write-i32!" [19 :var "sio"] [20 :var "hdr-off"] [21 :const "#'eve.vec/SABVECROOT_SHIFT_OFFSET"] [22 :var "shift"]] [23 :let "_'3" [24 :call "eve.slab-io/write-i32!" [25 :var "sio"] [26 :var "hdr-off"] [27 :const "#'eve.vec/SABVECROOT_ROOT_OFFSET"] [28 :var "root"]] [29 :let "_'4" [30 :call "eve.slab-io/write-i32!" [31 :var "sio"] [32 :var "hdr-off"] [33 :const "#'eve.vec/SABVECROOT_TAIL_OFFSET"] [34 :var "tail"]] [35 :let "_'5" [36 :call "eve.slab-io/write-i32!" [37 :var "sio"] [38 :var "hdr-off"] [39 :const "#'eve.vec/SABVECROOT_TAIL_LEN_OFFSET"] [40 :var "tail-len"]] [41 :var "hdr-off"]]]]]]]]]
+cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

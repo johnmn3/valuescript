@@ -3,7 +3,7 @@ name vs.core/prog-h-interleave
 source src/vs/core.vs
 span sha256:9aca3286ce9b966ec530209787224add24fdb6ed65e12121b9aae918eed57ebd 650
 module fn fn.wasm sha256:8dcca290f18c1dec7437137a7ba5240442c1874bd56639e09bad62cc68944f47 427 kind=1
-module clo-31ddf3cb147267be clo-31ddf3cb147267be.wasm sha256:4682be39c6018055122ad98e37d181a6b209731361bf1223c17b1c3ab41c938e 2224 kind=1 cid=clo-31ddf3cb147267be capc=1 argc=0
+module clo-31ddf3cb147267be clo-31ddf3cb147267be.wasm sha256:05a59bbae61e5b5762fa8c5c8b18260c107e15be9a6da858fb217dcc5ac9b8e4 2380 kind=1 cid=clo-31ddf3cb147267be capc=1 argc=0
 module meta meta.wasm sha256:311f3e60f2ac63a7c1495ff537392ee46ca96d61ec892524d5190964d0f10ca4 665 kind=0
 leaf fn 0 "clo-31ddf3cb147267be"
 leaf fn 1 "vs.core/lazy-seq*"
@@ -38,5 +38,7 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-interleave-rests
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/frame-create"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

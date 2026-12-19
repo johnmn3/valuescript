@@ -3,7 +3,6 @@ name vs.cost.infer/claim-bound
 source src/vs/cost/infer.vs
 span sha256:9551b1f92b548471e9189ced7725ccf6a1f5a830dd6cc6b3e338fbf25918961f 209
 module fn fn.wasm sha256:7a1ca015b44f591c5e1dee76267f6ebb4aeb94c3ea56dc144d50c1032d817bb6 1718 kind=1
-module meta meta.wasm sha256:bff7dc485558637b7fe67009d3f1a6ca05291c4090197bae38108e888351d851 735 kind=0
 leaf fn 0 "\x02:vs.cost.infer/absent"
 leaf fn 1 "get"
 leaf fn 2 "identical?"
@@ -26,26 +25,11 @@ leaf fn 18 "\x02:form"
 leaf fn 19 "zipmap"
 leaf fn 20 "ex-info"
 leaf fn 21 "throw-error"
-leaf meta 0 "vs.cost.infer/claim-bound"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim-bound"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/bad-claim
 inline vs.cost.infer/claim-unq
 inline vs.cost.infer/m-has?
 type 1 [:all [t0 t1 t2] [[:Get t0 t1 :keyword] [:Join [:tuple [:tuple t1 [:any [:no-summary "vs.core/rt-kvmap-own"]]]] :nil t2]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

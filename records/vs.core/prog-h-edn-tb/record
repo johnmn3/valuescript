@@ -3,7 +3,6 @@ name vs.core/prog-h-edn-tb
 source src/vs/core.vs
 span sha256:3ce8c7004d2e214c7bba90647c868eb8f1c10f82b7cbc91b67dff73773154271 131
 module fn fn.wasm sha256:512da26c2f65ce6cd4c256949cc1d30bca37cc3f6fabdc117977d27d0086f16d 1250 kind=1
-module meta meta.wasm sha256:d419cb181679777a095a9eba6bf6556f9ed6b73c428714383eff19bb96ee2981 668 kind=0
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,24 +11,11 @@ leaf fn 4 "vs.core/rt-first-char"
 leaf fn 5 "vs.core/rt-char-code"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-edn-tb"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-edn-tb"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cs-char-at
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-char-code"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

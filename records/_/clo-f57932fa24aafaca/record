@@ -1,0 +1,12 @@
+vs-record 1
+name clo-f57932fa24aafaca
+source src/java/util/Arrays.vs
+span sha256:06d27e60c950bae0c794651c3196a59f094212d631b78be2bc7991dcf4cd489e 491
+module clo-f57932fa24aafaca clo-f57932fa24aafaca.wasm sha256:ebc10b065d7d2e8cf50c97d08f28d81580a9a6cc80da16d06d757dae04d10084 993 kind=1 cid=clo-f57932fa24aafaca capc=2 argc=1 arity=67
+leaf clo-f57932fa24aafaca 0 "vs.core/rt-count-raw"
+leaf clo-f57932fa24aafaca 1 "vs.core/char-count"
+leaf clo-f57932fa24aafaca 2 "vs.core/rt-nth-door"
+leaf clo-f57932fa24aafaca 3 "vs.core/prog--nth--2"
+leaf clo-f57932fa24aafaca 4 "vs.core/num-lt"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

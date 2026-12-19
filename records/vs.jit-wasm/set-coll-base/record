@@ -3,23 +3,8 @@ name vs.jit-wasm/set-coll-base
 source src/vs/jit_wasm.vs
 span sha256:073ae0ba383abbbb10c58efbf68abe6573afd2b3dd2723d5c800cffb52c11528 84
 module fn fn.wasm sha256:9efcfa1b47ff3d7e07278f6a22358ff7482047bed8870c1f00671ab553996baf 545 kind=1
-module meta meta.wasm sha256:b7568fc4c2d1193143e69c5e690c834d44975cfdbf0b556b1e1a9ec641a86438 677 kind=0
 leaf fn 0 "_wbSlab"
-leaf meta 0 "vs.jit-wasm/set-coll-base"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01set-coll-base"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

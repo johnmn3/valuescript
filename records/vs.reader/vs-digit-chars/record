@@ -3,11 +3,8 @@ name vs.reader/vs-digit-chars
 source src/vs/reader.vs
 span sha256:16128726692b88dc3152e936fbda1d406dcb0a295d25c88c79781fa64bd83b33 33
 module value value.wasm sha256:d69fd2e7f41579ba30e1c56e7027defa4b07ebbe841c885bc69fedb8d4d2e102 329 kind=2
-module meta meta.wasm sha256:899b3d46c75c4967fc744f4a6cc8b460041b603cbc7b16c1e66a87d4bb4fb8bb 414 kind=0
 leaf value 0 "0123456789"
-leaf meta 0 "vs.reader/vs-digit-chars"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :string
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

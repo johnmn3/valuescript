@@ -2,34 +2,19 @@ vs-record 1
 name vs.macros/case-see
 source src/vs/macros.vs
 span sha256:4e76ced1f66d062d794aad9c1e8f4a19632291a54344ec43041eb12af131cd26 291
-module fn fn.wasm sha256:7313485f487b042fdb5b14312905b53dee49ee81947af05c6911d0e412cb1f94 1524 kind=1
-module meta meta.wasm sha256:0f4b11452375de51a982c022b5c137fe92af7019f13cab124b1ff057cd5afdc3 665 kind=0
+module fn fn.wasm sha256:e06f9cb66f4d7a9986142cafec6bb9c5f1ade53782ae52b7641f3e9ca95f72e4 1474 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "vs.macros/case-const-eq?"
 leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.reader/reader-error!"
-leaf fn 6 "lookup-value"
-leaf fn 7 "Duplicate case test constant: "
-leaf fn 8 "vs.macros/case-const-text"
-leaf fn 9 "str"
-leaf fn 10 "vs.macros/-form-conj"
-leaf meta 0 "vs.macros/case-see"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01case-see"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01seen"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 5 "Duplicate case test constant: "
+leaf fn 6 "vs.macros/case-const-text"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader/reader-error!"
+leaf fn 9 "vs.macros/-form-conj"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

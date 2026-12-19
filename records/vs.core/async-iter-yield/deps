@@ -1,10 +1,4 @@
-clojure.core/merge
-list
 vs.core/async-iter-result
-vs.core/prog-h-def-meta!
 vs.core/prog-h-vfuture-resolve
 vs.core/prog-h-vfuture-then
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

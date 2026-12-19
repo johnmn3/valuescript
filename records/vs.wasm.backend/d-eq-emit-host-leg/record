@@ -3,7 +3,6 @@ name vs.wasm.backend/d-eq-emit-host-leg
 source src/vs/wasm/backend.vs
 span sha256:abe238d5b075bb420b3d7af186111bb41a380801c299e034e3dccec2b411d998 428
 module fn fn.wasm sha256:f750fe8c35c9f2d837a383413d1b5646460f0001152344a00c9378aefd07f9df 849 kind=1
-module meta meta.wasm sha256:6729017cd7eaca06c51ae9ddfd948d137aff4d12a99b29c59a832511ef9500f5 901 kind=0
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "vs.compiler-utils/dsl-list2"
 leaf fn 2 "vs.jit-wasm/wu-fi-d2"
@@ -13,29 +12,10 @@ leaf fn 5 "vs.compiler-utils/dsl-list*"
 leaf fn 6 "\x01wasm\x00not="
 leaf fn 7 "\x01wasm\x00i32-load"
 leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf meta 0 "vs.wasm.backend/d-eq-emit-host-leg"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-eq-emit-host-leg"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-eq-emit-host-leg: the host `=` (u.d2 over both operands and name-off); raw? reads the BOOL result raw"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01name-off"
-leaf meta 15 "\x01raw?"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-eq-test-name-off"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

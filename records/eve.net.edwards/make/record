@@ -2,22 +2,7 @@ vs-record 1
 name eve.net.edwards/make
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
-module meta meta.wasm sha256:9d110573ca65ae8a4990335d97652b7e19775423a37b3f4c9abff6e9dfce5eea 734 kind=0
 module fn fn.wasm sha256:0ce93de30d85eeb395b6967a63b1ce26828e9cd2cea77b2351c76d69fcb74b1d 2653 kind=1 arity=65
-leaf meta 0 "eve.net.edwards/make"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.edwards"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01make"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ops"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:int"
@@ -62,8 +47,10 @@ leaf fn 40 "\x02:x25519"
 leaf fn 41 "\x02:base"
 leaf fn 42 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t1 [:key :add] [:fn [[:nil :nil] :nil]]] [:Get t1 [:key :eq] [:fn [[:nil :nil] [:or :nil t2]]]] [:Get t1 [:key :even?] [:fn [[:nil] t3]]] [:Get t1 [:key :from-be] [:fn [[[:vec :long]] :nil]]] [:Get t1 [:key :int] [:fn [[:long] :nil]]] [:Get t1 [:key :mod] [:fn [[:nil :nil] :nil]]] [:Get t1 [:key :modpow] [:fn [[:nil :nil :nil] :nil]]] [:Get t1 [:key :mul] [:fn [[:nil :nil] :nil]]] [:Get t1 [:key :sub] [:fn [[:nil :nil] :nil]]] [:Get t1 [:key :to-be] [:fn [[:nil :long] t4]]] [:Get t1 [:key :zero?] [:fn [[:nil] t5]]] [:Join [:map :keyword t7] t0 t1] [:Join t5 :boolean t6] [:Seqable t0 [:tuple :keyword t7]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.edwards/make" ["ops"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "int" [9 :any "dom get"] [10 :let "from-be" [11 :any "dom get"] [12 :let "to-be" [13 :any "dom get"] [14 :let "add" [15 :any "dom get"] [16 :let "sub" [17 :any "dom get"] [18 :let "mul" [19 :any "dom get"] [20 :let "mod" [21 :any "dom get"] [22 :let "modpow" [23 :any "dom get"] [24 :let "even?" [25 :any "dom get"] [26 :let "zero?" [27 :any "dom get"] [28 :let "eq" [29 :any "dom get"] [30 :let "p" [31 :any "lcall"] [32 :let "d" [33 :any "lcall"] [34 :let "sqrtm1" [35 :any "lcall"] [36 :let "zero" [37 :any "lcall"] [38 :let "one" [39 :any "lcall"] [40 :let "two" [41 :any "lcall"] [42 :let "eight" [43 :any "lcall"] [44 :let "fmul" [45 :fn []] [46 :let "fadd" [47 :fn []] [48 :let "fsub" [49 :fn []] [50 :let "inv" [51 :fn []] [52 :let "e-sqrt" [53 :any "lcall"] [54 :let "bx" [55 :any "lcall"] [56 :let "by" [57 :any "lcall"] [58 :let "base" [59 :any "vector-items"] [60 :let "identity" [61 :op "vector" ["any" "any" "any" "any"] [62 :var "zero"] [63 :var "one"] [64 :var "one"] [65 :var "zero"]] [66 :let "padd" [67 :fn []] [68 :let "bit" [69 :fn []] [70 :let "smul" [71 :fn []] [72 :let "encode" [73 :fn []] [74 :let "decode" [75 :fn []] [76 :let "a24" [77 :any "lcall"] [78 :let "x25519" [79 :fn []] [80 :any "map-items"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

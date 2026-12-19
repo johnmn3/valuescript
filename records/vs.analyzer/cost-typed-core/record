@@ -5,7 +5,6 @@ span sha256:11e35c973ee95e097b30e028db004bb1e502157f1e6c668e330abc3535f8eb5f 988
 module fn fn.wasm sha256:7505b8d2c2460bc7600d7e3fa62442b22507a079f4f202da5cd89af9f1d1de40 865 kind=1
 module clo-01cac2caccc4ebe6 clo-01cac2caccc4ebe6.wasm sha256:3f9458d9a37e31f499bfaeb21e02e6da75b0d9e8ed4013f06f04f399ee5ab475 402 kind=1 cid=clo-01cac2caccc4ebe6 capc=4 argc=0
 module clo-36c2293e1c2b0ba9 clo-36c2293e1c2b0ba9.wasm sha256:47dfe9e71a26ae9a60fb789a7f773583f4425ad0666ae5bab85dc88810f231e5 510 kind=1 cid=clo-36c2293e1c2b0ba9 capc=0 argc=1
-module meta meta.wasm sha256:0edc289e1cab2d199a6b53a11ff9eedb153c8b9950f172164445faa97c3b330d 720 kind=0
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,23 +23,9 @@ leaf clo-01cac2caccc4ebe6 1 "vs.analyzer/cost-core-of"
 leaf clo-36c2293e1c2b0ba9 0 "java.lang.Throwable"
 leaf clo-36c2293e1c2b0ba9 1 "vs.core/prog-h-catch?"
 leaf clo-36c2293e1c2b0ba9 2 "throw-error"
-leaf meta 0 "vs.analyzer/cost-typed-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-typed-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qualified"
-leaf meta 10 "\x01dnode"
-leaf meta 11 "\x01init"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t4] [:Join t4 :nil t3]] [:fn [[t0 [:any [:no-summary "form-nth"]] t1 t2] t3]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/cost-typed-core vs.analyzer/ty-infer-root-now! vs.analyzer/ty-infer-def! vs.analyzer/ty-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,7 @@ name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
 order 1
-module fn fn.wasm sha256:e4fe7a5b1141db7090fc5409f15c99bad7063ff4f0309e94368ca2b1ae0b8c6d 6799 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:fabb27392107828ad32800cc0ec98ca17b8e11f981737beedbd4dd583cc05fd5 6799 kind=1 arity=65 rest=1
 leaf fn 0 "reduce"
 leaf fn 1 "vs.core/rt-var-of"
 leaf fn 2 "deref"
@@ -14,7 +14,7 @@ leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/prog-h-c9-vsum"
 leaf fn 8 "\x02:vs.fold/rerun"
 leaf fn 9 "vs.core/num-add"
-leaf fn 10 "clo-d5c22928fb911473"
+leaf fn 10 "clo-34ebb7b88b23b880"
 leaf fn 11 "vs.core/prog-h-c9-site-e"
 leaf fn 12 "vs.core/prog-h-c9-loop-src?"
 leaf fn 13 "vs.core/rt-indexed?"
@@ -39,8 +39,9 @@ leaf fn 31 "next"
 leaf fn 32 "eve.net.u64/TWO32"
 leaf fn 33 "vs.core/num-mod"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t0 :long] [:Arith :add t1 [:or :nil t2] t3] [:Join :long t3 t1] [:Join [:or :nil [:seq t0]] [:or :nil [:seq t2]] [:or :nil t4]] [:Seqable t4 t2]] [:fn [[& t0] [:any [:no-summary "vs.core/prog-h-c9-site-e"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.sha256/add" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

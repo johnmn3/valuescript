@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/-last-dot
 source src/vs/analyzer_scope.vs
 span sha256:9496852cc41171dcafc53a38014f2c029107ba7d8dcbf50b9c9d541807b9e963 163
-module fn fn.wasm sha256:47aeeb48c96fdcf04fd1ffc4ed071bf06a03a3e27f0dc40a5fc41516787cf1a0 784 kind=1
+module fn fn.wasm sha256:9f626d2c40f7061738d02e2493ada5314133105356d302abb15a49741221faaf 940 kind=1
 module meta meta.wasm sha256:8525bfb30eb08d376ece0ea071d2fdd1b71f79ada9a2e76a2b9f51dee38d3714 668 kind=0
 leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "vs.core/num-lt"
@@ -25,5 +25,6 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "string-length"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,27 +3,13 @@ name vs.core/prog-h-caps-open?
 source src/vs/core.vs
 span sha256:bcd161f1c4200db015dfafc3ce18811c4b1cdc64d924b2aa288426d2ba8c7ff2 207
 module fn fn.wasm sha256:354c44ec86347d74fafd898f2e1f2fc7cfe196a0c9e3915fde7f8f0c18f7e08a 1034 kind=1
-module meta meta.wasm sha256:bbf39e001fe4f6e5969c5e4d473decffb85b787f2010de0c5bbc30eb32f90fd5 664 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.cap/top"
 leaf fn 2 "vs.core/rt-var-find"
 leaf fn 3 "identical?"
 leaf fn 4 "vs.core/prog--count--1"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-caps-open?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-caps-open?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

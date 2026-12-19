@@ -2,20 +2,25 @@ vs-record 1
 name java.lang.Object/hex
 source src/java/lang/Object.vs
 span sha256:1796493ec34efe6b124dda42dd5b716c00d512015fabcfca3191fb02f55235a7 228
-module fn fn.wasm sha256:128b52045ff5feb6ae8c5232d538c7a210514cc0f7eacdc26fb895238be09d2b 967 kind=1 arity=65
+module fn fn.wasm sha256:ebcbc35532804115a060c8f83600aa262ab8d728e35d01de923c848436ee780d 1649 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "list"
-leaf fn 3 "quot"
-leaf fn 4 "0123456789abcdef"
-leaf fn 5 "subs"
-leaf fn 6 "cons"
-leaf fn 7 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "0123456789abcdef"
+leaf fn 6 "vs.core/rt-text-subs3"
+leaf fn 7 "cons"
 leaf fn 8 "apply"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :long t2] [:Arith :quot t3 :long t1] [:Arith :sub t3 t2 :long] [:Join t0 t1 t3]] [:fn [[t0] [:any :apply-unknown]]]]
-pipeline abi modules 12 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Object/hex" ["n"] [1 :let "str__h8" [2 :any "op var"] [3 :loop [["n'1" [4 :var "n"]] ["acc" [5 :any "op quote"]]] [6 :let "q" [7 :any "no-axiom quot"] [8 :let "d" [9 :any "no-axiom -"] [10 :let "acc'1" [11 :any "no-axiom cons"] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom apply"] [15 :recur [16 :var "q"] [17 :var "acc'1"]]]]]]]]]
-cost none :any 2
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-equals"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t2] [:Arith :mul t3 :long t4] [:Arith :quot t5 :long t3] [:Arith :sub t5 t4 t1] [:Join t0 t3 t5]] [:fn [[t0] [:any :apply-unknown]]]]
+pipeline abi modules 10 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Object/hex" ["n"] [1 :let "str__h8" [2 :const :other] [3 :loop [["n'1" [4 :var "n"]] ["acc" [5 :any "op quote"]]] [6 :let "q" [7 :op "quot" ["raw" "raw"] [8 :var "n'1"] [9 :const 16]] [10 :let "d" [11 :op "-" ["raw" "raw"] [12 :var "n'1"] [13 :op "*" ["raw" "raw"] [14 :var "q"] [15 :const 16]]] [16 :let "acc'1" [17 :any "no-axiom cons"] [18 :if [19 :any "= of other than numbers and chars"] [20 :any "no-axiom apply"] [21 :recur [22 :var "q"] [23 :var "acc'1"]]]]]]]]]
+cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

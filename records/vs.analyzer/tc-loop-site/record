@@ -3,7 +3,6 @@ name vs.analyzer/tc-loop-site
 source src/vs/analyzer.vs
 span sha256:01d12a918d8d4508633381bf4f20fb61815d21fdcb5fc7b3676c53f47adb2743 1565
 module fn fn.wasm sha256:0ed5975ddd115c1aa8d59e0632e1daf873004869140b144ecb18e3bf3bada930 5454 kind=1
-module meta meta.wasm sha256:b72aafd419faffa69cebb3d5493ae7d370d736c80663f7c78cd9709196d80927 692 kind=0
 leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -50,22 +49,6 @@ leaf fn 42 "<"
 leaf fn 43 "vs.analyzer/accumulator-3"
 leaf fn 44 "rt-text-count"
 leaf fn 45 "vs.analyzer/accumulator-4"
-leaf meta 0 "vs.analyzer/tc-loop-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tc-loop-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/shape-off?
 inline vs.analyzer/tc-kids-ok?
@@ -77,6 +60,9 @@ inline vs.analyzer/zh-sp-l4
 inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/tc-loop-site vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

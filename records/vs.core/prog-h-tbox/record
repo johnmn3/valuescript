@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-tbox
 source src/vs/core.vs
 span sha256:aa90fd7be96414a52edf76f70e6746da549cd46dc5ce3a4faede40f73b037c8d 623
-module fn fn.wasm sha256:0a9b1c9639c4af06968ea3b88fc0c4eb433be57ba07c14abd667e910adc20d30 1164 kind=1
-module meta meta.wasm sha256:dfc6ca189951daa28432acdb57aa71e926d3aca855d18f093b52a390dcd18bca 652 kind=0
+module fn fn.wasm sha256:8278b7503ee7b4403910ebf5e6be4c260e74f8ff5b9f5513e8674ac09917bcf1 1320 kind=1
 leaf fn 0 "vs.core/prog-h-bind-frame"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-nil"
@@ -23,22 +22,10 @@ leaf fn 15 " vs-tbox-keys "
 leaf fn 16 "vs.core/rt-var-set!"
 leaf fn 17 "vs.core/prog--conj"
 leaf fn 18 " vs-tbox?"
-leaf meta 0 "vs.core/prog-h-tbox"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-tbox"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-tbox-key
 inline vs.core/prog-h-tbox-keys-key
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.flat.chunk/columnable-map-rows?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8cea453c144ba2a96c91384dcac04f908f2e8198b1f25af606888c16f11a49a0 570
-module meta meta.wasm sha256:e60d4236f12abccca4e0c5b59b2bd3b0513e57c34ec95cef4293ac01e77c58c0 990 kind=0
 module fn fn.wasm sha256:6815c897f5114a62c06a93aa9fb2ab0e10ebf81ec598ed429705d7b960017991 1311 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/columnable-map-rows?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01columnable-map-rows?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A BATCH: >= 2 rows, all plain maps of one shape, or all TypedVals of\x0a   one type. Answers the shape index, or nil."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01rows"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "map?"
@@ -36,8 +16,9 @@ leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "apply"
 leaf fn 11 "first"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted t1] [:Get t0 [:key :shapes] t3] [:Get t0 [:key :types] t7] [:Get t3 [:tuple :nil [:vec [:any :call-any]]] t4] [:Get t3 [:tuple t5 [:vec [:any :call-any]]] t6] [:Get t7 [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] [:or :nil t5]] [:Join [:or :nil t11] :nil t9] [:Join t10 t8 t11] [:Join t4 :nil t8] [:Join t6 t8 t10] [:Join t9 :nil t2] [:Seqable t1 t12] [:Seqable t12 [:tuple [:or :nil :ratio] t15]] [:Seqable t12 [:tuple t13 t14]]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/columnable-map-rows?" ["cx" "rows"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-ge"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :any "no-axiom every?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom every?"]]] [12 :var "and__0"]]] [13 :let "idxs" [14 :any "no-axiom map"] [15 :if [16 :let "and__0'1" [17 :any "no-axiom every?"] [18 :if [19 :var "and__0'1"] [20 :any "no-axiom apply"] [21 :var "and__0'1"]]] [22 :any "no-axiom first"] [23 :const nil]]] [24 :const nil]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-bin-nth
 source src/vs/core.vs
 span sha256:0efddb4ffa3745e272c72a4a0b7df8b73cb63b621aa6277052ef96d8c474cf35 144
-module fn fn.wasm sha256:5d06e059c14746b3d9b61cb6594b7fcb03234706350109a0c81cff282a74fd4a 1462 kind=1
+module fn fn.wasm sha256:2d716bf187b87d5d23dbb30bf3f4f084f31d0ca5fd4cd26ff41fb0aa29f7e331 1936 kind=1
 module meta meta.wasm sha256:294ffce30a9bc9deeded0dd3963538131841357e95c3c4a0e68a72c6eaf9d0b9 670 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-bin-len"
@@ -32,5 +32,7 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 inline vs.core/prog-h-bin-in?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-bin-ubyte"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

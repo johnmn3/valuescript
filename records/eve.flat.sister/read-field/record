@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat.sister/read-field
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:01f514697c58f8f8cd8714e2ac46caeff18ecf16e18468d5fd4faca7839a6964 218
-module meta meta.wasm sha256:fead37c34c728987b47c4e48a117870e4a42538bcb48d6c711e97e59d2fc2020 832 kind=0
 module fn fn.wasm sha256:14846b475712f4dd267dc420d85aa47a50d9c81ce75e30f36becb40e83003cc1 11762 kind=1 arity=67
-leaf meta 0 "eve.flat.sister/read-field"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-field"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01f"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:type-class"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -49,10 +30,11 @@ leaf fn 23 "aset"
 leaf fn 24 "vs.core/num-lt"
 leaf fn 25 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 26 "eve.codec/eve-bytes->value"
-inline eve.deftype.slab-runtime/slab-read-serialized
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :offset] t1] [:Get t0 [:key :type-class] t2] [:Get t0 [:key :type-hint] t3]] [:fn [[:nil :long t0] [:any [:no-summary "mmap/u8"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/read-field" ["sio" "off" "f"] [1 :let "case__0" [2 :any "dom get"] [3 :if [4 :any "= of other than numbers and chars"] [5 :call "eve.flat.sister/read-primitive" [6 :var "sio"] [7 :var "off"] [8 :var "f"]] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "eve.flat.sister/read-nested" [12 :var "sio"] [13 :var "off"] [14 :var "f"]] [15 :if [16 :any "= of other than numbers and chars"] [17 :call "eve.deftype.slab-runtime/slab-read-serialized" [18 :var "sio"] [19 :var "off"] [20 :any "dom get"]] [21 :const nil]]]]]]
 cost none :any 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

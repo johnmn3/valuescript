@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/func-section-many
 source src/vs/jit/wasm_builder.vs
 span sha256:7842e3f41d87fc0cbd35a32aecb026496f180e3df47407894d13fcea0295890b 1243
-module fn fn.wasm sha256:0891a82a1f6be7540a1f007a9f9eb08b0869e062444e06100a21ea4a3a79b14d 4327 kind=1
-module meta meta.wasm sha256:20e4290ab84da06b6b2c672564bf6b709054196e238b2baf79ecefcfbd88cc40 709 kind=0
+module fn fn.wasm sha256:4fc0b4137f18e539e0ad8b9a53d95458ed5dfb0b104245f1b6a35e9d6413635f 4486 kind=1
 leaf fn 0 "vs.jit.wasm-builder/meta-pending"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -25,21 +24,6 @@ leaf fn 17 "vs.core/num-bnot"
 leaf fn 18 "\x02:ok"
 leaf fn 19 "vs.core/num-sub"
 leaf fn 20 "vs.jit.wasm-builder/patch-uleb5"
-leaf meta 0 "vs.jit.wasm-builder/func-section-many"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01func-section-many"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01typeidxs0"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/meta-append
 inline vs.jit.wasm-builder/meta-armed
 inline vs.jit.wasm-builder/meta-func-noted!
@@ -49,5 +33,7 @@ inline vs.jit.wasm-builder/wasm-buffer-length
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 inline vs.jit.wasm-builder/wasm-buffer-uleb5-ph
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t2 [:any :ambiguous] t5] [:Conj t2 t3 t4] [:Counted t1] [:Counted t6] [:Join [:tuple] t4 t2] [:Join t1 t5 t6] [:Seqable t1 t3] [:Seqable t6 :long]] [:fn [[t0 t1] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

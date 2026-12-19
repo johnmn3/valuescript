@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guarded
 source src/vs/jit_wasm.vs
 span sha256:d5788ec506a2902b861a37edb0c28afe2e1b88d5b7bafc7e8b513362a7a72eca 668
-module fn fn.wasm sha256:42c9eedb19265e7cd008e4ee694ffa6dd6133641c41e43388b19d239737bb9be 3939 kind=1
-module meta meta.wasm sha256:ddbcacb349ff1d5f934482a33e07f938ea76dd082a8701e31b497eafffa25b4b 712 kind=0
+module fn fn.wasm sha256:df0199598fb5bba563c2430cc39af2174bea5a59e50b7aeba03a576b26395963 4719 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
@@ -31,23 +30,6 @@ leaf fn 23 "nth"
 leaf fn 24 "vs.jit-wasm/w5-guard-remap-off"
 leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf meta 0 "vs.jit-wasm/w5-emit-guarded"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-guarded"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01fn"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01slots"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w5-emit-as
@@ -60,5 +42,7 @@ inline vs.jit-wasm/w5-guard-smask
 inline vs.jit-wasm/w5-typed-raw-noted?
 inline vs.jit-wasm/w5-typed-raw-watch!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Counted [:or :nil t2]] [:Join :nil [:tuple t3 :boolean] :nil] [:Seqable [:or :nil t2] t8]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

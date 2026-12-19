@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:123cb4b469cc3c2f81e885801e4eb46b9e7426dd87d1c2bb43ac08e553a0e1d8 3547
 module fn fn.wasm sha256:48e19861fdc873963050382594534eb8ef805b60b4bd4311f7fca1fe2d680aee 24484 kind=1
 module clo-fab6dda282d9433d clo-fab6dda282d9433d.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-fab6dda282d9433d capc=3 argc=1
-module meta meta.wasm sha256:51e42c16432580b2bca7994321b369f6389ad29541a45ac31e33fa144e3b7eeb 1027 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.wasm.backend/d-emit-recur"
@@ -96,28 +95,6 @@ leaf fn 87 "vs.compiler-utils/dsl-list2"
 leaf fn 88 "\x01wasm\x00unreachable"
 leaf clo-fab6dda282d9433d 0 "vs.jit-wasm/forms-nth"
 leaf clo-fab6dda282d9433d 1 "vs.wasm.backend/d-emit-stmt"
-leaf meta 0 "vs.wasm.backend/d-emit-tail-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-tail-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-tail-node: the TAIL-position walk of a loop body (the frame's fn-level loop, or a loop form) \xe2\x80\x94 a recur\x0a   branches to the loop's label lbl, an if / do / let walks its tail, anything else is the loop's value at rmt"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01rmt"
-leaf meta 15 "\x01lbl"
-leaf meta 16 "\x01slots"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-emit-bit-let-init
@@ -126,6 +103,8 @@ inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-tail-release
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/vt-kw
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t8] [:Counted [:or :nil t2]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t2] t9] [:Seqable [:or :nil t3] t10]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.reader-host/sym"]] [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-binding-mt"]] [:any [:no-summary "vs.compiler-utils/fresh-label"]] [:any [:no-summary "vs.jit-wasm/w5-loop-slots"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
 span sha256:30e32c0e04caaa4174d810a4406624ebdf6079eab9583b911dfa5662c0032c77 5118
-module fn fn.wasm sha256:06ab1369332991375c3d0d976c9abe4d408c4785da79480f2615c05a454e849d 74884 kind=1
+module fn fn.wasm sha256:774fac4e02a91550d9f8ee4716bc935ab31e39cb9c550f9fc664145495996168 75560 kind=1
 module clo-41bc68605228fc2b clo-41bc68605228fc2b.wasm sha256:06ead97899f5a41008d537787275b5097eced0801f147818593af7d7293652d7 462 kind=1 cid=clo-41bc68605228fc2b capc=3 argc=1
 module clo-400332285c62d8da clo-400332285c62d8da.wasm sha256:43b025653137a4706270ae4706a97add683b6928a39a4654042141cd0ea3defd 5318 kind=1 cid=clo-400332285c62d8da capc=2 argc=1
 module meta meta.wasm sha256:1fe53e72f44fdc0d90dc2147791ed5cb3b09ce093d7363e341c353071d8338cd 764 kind=0
@@ -126,5 +126,7 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 inline vs.macros/-vec4
 type 1 [:fn [[[:any [:no-summary "vs.form-runtime/makeVector"]] :string [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.form-runtime/makeList"]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

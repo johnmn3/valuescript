@@ -2,32 +2,15 @@ vs-record 1
 name eve.region/xchg32
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:6a79ab035126e9350d86674a0f91aa9d5a35d0af1f9c02bf7d952580d82d634f 103
-module meta meta.wasm sha256:ba2778194b4dd1c18daad0ca1eecc45c2308f862b468daf4c50b9cb13760e321 798 kind=0
 module fn fn.wasm sha256:eb5683a73abcd5d03b1afc165cdca137822157c10c969c83e3912cc42c9adaad 1432 kind=1 arity=66
-leaf meta 0 "eve.region/xchg32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.region"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01xchg32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "mmap/load-i32"
 leaf fn 2 "mmap/cas-i32!"
 leaf fn 3 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.region/xchg32" ["a" "v"] [1 :loop [] [2 :let "o" [3 :call "mmap/load-i32" [4 :var "a"]] [5 :if [6 :any "= of other than numbers and chars"] [7 :var "o"] [8 :recur]]]]]
 cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

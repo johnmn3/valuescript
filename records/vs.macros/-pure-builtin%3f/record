@@ -3,7 +3,6 @@ name vs.macros/-pure-builtin?
 source src/vs/macros.vs
 span sha256:b38e9c96115b99f2655bb720e7cce5519696c9697437b503b1e124c5174abf79 6820
 module fn fn.wasm sha256:23d8213e8c7e558b5e3fdf6138cb1ae3e77f00a5d307b6c5ada1ec2cf1def729 41739 kind=1
-module meta meta.wasm sha256:f7185c2e0dd20249b0f991b8ae75a82c61901e8646c41c004fa550547794a7be 722 kind=0
 leaf fn 0 "+"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "-"
@@ -213,23 +212,8 @@ leaf fn 205 ".repeat"
 leaf fn 206 ".toFixed"
 leaf fn 207 ".toPrecision"
 leaf fn 208 ".toExponential"
-leaf meta 0 "vs.macros/-pure-builtin?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-pure-builtin?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

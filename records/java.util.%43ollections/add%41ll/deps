@@ -1,6 +1,3 @@
-<
-=
-count
 first
 map?
 not
@@ -8,6 +5,9 @@ reduce
 seq?
 true?
 vector?
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-lt
 vs.core/rt-arr-kind
 vs.interop/invoke
 vs.macros/and-core

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-0df1edf49c840c39
+source src/clojure/lang/SeqIterator.vs
+span sha256:aaa4b5e78c192bb18bac9303aee002e10703ef8e26316150fc4536ab4cb709bc 968
+module clo-0df1edf49c840c39 clo-0df1edf49c840c39.wasm sha256:a11cafd97001246431e78881ceed5c9fb018aa639a84e5ec1f536496b79cd209 930 kind=1 cid=clo-0df1edf49c840c39 capc=0 argc=2 arity=66
+leaf clo-0df1edf49c840c39 0 "\x02:rest"
+leaf clo-0df1edf49c840c39 1 "vs.core/rt-get-door"
+leaf clo-0df1edf49c840c39 2 "vs.core/prog--get--2"
+leaf clo-0df1edf49c840c39 3 "deref"
+leaf clo-0df1edf49c840c39 4 "next"
+leaf clo-0df1edf49c840c39 5 "vs.core/rt-reset-door"
+leaf clo-0df1edf49c840c39 6 "vs.core/prog--reset!--2"
+leaf clo-0df1edf49c840c39 7 "first"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

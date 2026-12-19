@@ -3,7 +3,6 @@ name vs.wasm.encode/ks-load-call!
 source src/vs/wasm/encode.vs
 span sha256:dc8f091b02ee55e22fc038479ec17333d17c0ec58e91507de0f4bf2507f6e3c0 1141
 module fn fn.wasm sha256:7893eeeb4940b8d4f697f8d483c156ca6b0aea1cf2c73fd7d8e7dbccb0d085b9 7622 kind=1
-module meta meta.wasm sha256:8ee0878120ace296c1d39a4da41bf1393b2ce2a2c2a7a092fdc0bdc205ddf5b8 941 kind=0
 leaf fn 0 "\x01ks_load32"
 leaf fn 1 "vs.wasm.encode/ks-call!"
 leaf fn 2 "\x01ks_load8"
@@ -28,28 +27,10 @@ leaf fn 20 "\x02:encode"
 leaf fn 21 "vs.wasm.encode: "
 leaf fn 22 "vs.core/rt-kvmap-own"
 leaf fn 23 "throw-error"
-leaf meta 0 "vs.wasm.encode/ks-load-call!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ks-load-call!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a lowered load's shim call over the address on the stack (transpile.vs ks-load-call): the narrow and signed shapes\x0a   extend the i32 shim's answer"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01op"
-leaf meta 13 "\x01h"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-uleb"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

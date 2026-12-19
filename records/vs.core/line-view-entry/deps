@@ -1,16 +1,10 @@
-clojure.core/merge
 js/kr.runtime_deref
-list
 vs.core/lazy-cas!
 vs.core/line-view-entry-find
-vs.core/prog-h-def-meta!
 vs.core/rt-atom-new
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-struct-get
 vs.core/rt-var-find
-vs.core/rt-var-of-fn
 vs.core/rt-vconj
 vs.macros/defn-core

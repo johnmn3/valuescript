@@ -3,7 +3,6 @@ name vs.macros/expand-java-type-leg
 source src/vs/macros.vs
 span sha256:0be90aeb8d6873ce78aca0fa7b5ca9a85dc6e83aa003b28d8f81500abfd36146 408
 module fn fn.wasm sha256:e58903935b0c2adca597198560c67cbc7f1dee572398f454ee53fc39553abab9 4395 kind=1
-module meta meta.wasm sha256:3fe0c14627885f16237513ae4e11c96bd12af75c5b9efba645d52c02c469c82a 740 kind=0
 leaf fn 0 "vs.macros/-leg-field-names"
 leaf fn 1 "vs.macros/-leg-field-impls-l"
 leaf fn 2 "register-class!"
@@ -26,24 +25,6 @@ leaf fn 18 "vs.macros/-java-methods-map"
 leaf fn 19 "java.lang.Object"
 leaf fn 20 "vs.reader-host/makeMap"
 leaf fn 21 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/expand-java-type-leg"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-java-type-leg"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cls"
-leaf meta 10 "\x01ifaces"
-leaf meta 11 "\x01fields"
-leaf meta 12 "\x01specs"
-leaf meta 13 "\x01mut"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc0
 inline vs.macros/-acc6
@@ -53,5 +34,7 @@ inline vs.macros/-list3
 inline vs.macros/-make-map
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

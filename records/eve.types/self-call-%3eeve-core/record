@@ -3,7 +3,6 @@ name eve.types/self-call->eve-core
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:d39fa7e532648bdfcd49b479735834e7d35a598e3daed59c8151b3edf53e7f9d 686
 module value value.wasm sha256:6a2626162c3731df0f62c1e1bd0e17a0093dd015255a7aa09d3fcd8470efdd7a 1350 kind=2
-module meta meta.wasm sha256:80fc61ae8eb8123ab41761ca6ec9109e2148a0f33b5347a806eba33af2db31b1 892 kind=0
 leaf value 0 "eve.types/self-call->eve-core"
 leaf value 1 "\x01seq"
 leaf value 2 "\x01count"
@@ -47,23 +46,10 @@ leaf value 39 "\x01eve.core\x00-pop"
 leaf value 40 "\x01eve.core\x00-assoc-n"
 leaf value 41 "zipmap"
 leaf value 42 "vs.core/rt-def-set!"
-leaf meta 0 "eve.types/self-call->eve-core"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.types"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01self-call->eve-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "A method a body calls on its own instance, (.m this ...), and the eve.core protocol fn that answers it (the type has\x0a   no such method once translated)."
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:any [:refused "quote"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.types/self-call->eve-core" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

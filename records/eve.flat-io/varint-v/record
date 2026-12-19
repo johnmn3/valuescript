@@ -2,35 +2,16 @@ vs-record 1
 name eve.flat-io/varint-v
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:03f91efff596492eaf2c7dbc925959c8117afa3008f5b57a66dd5950317f5021 284
-module meta meta.wasm sha256:09a42683c367b70459ae3f49c8bd1d31270b091a27a418e51ec685c1b4d80e31 861 kind=0
-module fn fn.wasm sha256:17940e62a130cfc28412a71a8494dd6486d6e491497bd4fc1309e628a4ea9de5 1887 kind=1 arity=66
-leaf meta 0 "eve.flat-io/varint-v"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01varint-v"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The unsigned LEB128 value at i (varint's first element, no vector)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01i"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:d56cd3b481b6e520c3fa5a10b5c0a54b818ca1631739841f70e0fe5a97090981 2205 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/num-inc"
-inline eve.flat-io/u8
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/varint-v" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]] ["sh" [3 :const 0]] ["v" [4 :const 0]]] [5 :let "x" [6 :call "eve.flat-io/u8" [7 :var "c"] [8 :var "i'1"]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "x"] [12 :const 128]] [13 :op "bit-or" ["raw" "raw"] [14 :var "v"] [15 :any "no-axiom vs.core/num-shl"]] [16 :recur [17 :op "inc" ["raw"] [18 :var "i'1"]] [19 :op "+" ["raw" "raw"] [20 :var "sh"] [21 :const 7]] [22 :op "bit-or" ["raw" "raw"] [23 :var "v"] [24 :any "no-axiom vs.core/num-shl"]]]]]]]
 cost none :callee 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-935a4c4807b644d7
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-935a4c4807b644d7 clo-935a4c4807b644d7.wasm sha256:6577084c47278c860894f5121728d748afec5298028776836bd6213678188626 698 kind=1 cid=clo-935a4c4807b644d7 capc=0 argc=1 arity=65
+leaf clo-935a4c4807b644d7 0 "\x0d\x0a|\x0d|\x0a"
+leaf clo-935a4c4807b644d7 1 "re-pattern"
+leaf clo-935a4c4807b644d7 2 "clojure.string/split"
+leaf clo-935a4c4807b644d7 3 ""
+leaf clo-935a4c4807b644d7 4 "vs.core/rt-vec-lit"
+leaf clo-935a4c4807b644d7 5 "vs.core/num-equals"
+leaf clo-935a4c4807b644d7 6 "list"
+leaf clo-935a4c4807b644d7 7 "seq"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

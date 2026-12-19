@@ -3,7 +3,6 @@ name vs.cost.infer/zh-door
 source src/vs/cost/infer.vs
 span sha256:9bc2bff7e1f86e4c1feeaf116e5b6487417552595fd2c291e725ead03643f232 1020
 module fn fn.wasm sha256:1c8c25a353c6ee0dcd06b12b2920588b27acc323272eda0dd6dd6bec4c06ad99 2317 kind=1
-module meta meta.wasm sha256:5f894aec1c26f0fac2cd6c2c7b4a3504f7d1c7883998c3be0f54d41d5eb3c802 1157 kind=0
 leaf fn 0 "second"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -23,26 +22,9 @@ leaf fn 15 "conj"
 leaf fn 16 "vs.core/rt-vec-lit"
 leaf fn 17 "vs.core/rt-assoc-door"
 leaf fn 18 "assoc!"
-leaf meta 0 "vs.cost.infer/zh-door"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-door"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the as-written (conj t x) or (assoc! t k x) of a write door over a ZH local, a [:let [[slot name type\x0a   (rt-conj-door t x)]] (if (rt-same? \xe2\x80\xa6) \xe2\x80\xa6)] (rt-assoc-door t k x), else nil. A transient map's door is read as the\x0a   write it runs, assoc! in place, which its row bounds (the transient vector's is read as the conj it was written,\x0a   which the conj rows and S3's builder row bound)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/zh-local?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:any [:no-summary "second"]] t2] [:Get t2 [:key :zh] t3] [:Seqable t1 t4] [:Seqable t4 t5]] [:fn [[t0 t1] [:or :nil [:tuple :keyword :string [:any [:no-summary "second"]]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

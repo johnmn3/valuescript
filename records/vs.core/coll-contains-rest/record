@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-contains-rest
 source src/vs/core.vs
 span sha256:41e5da3914bb8db56c00f9d2b600f1e39827301c8512eafe94984bd7b163fe2e 876
-module fn fn.wasm sha256:d6cc35e34ee1bd3e75d4f06b761570e7d459b14916c5942477f071fcd49782f5 7578 kind=1
+module fn fn.wasm sha256:e78dde7db34d6a96be75155b00d6da63aa76f87172257b77d953c700c249e670 7890 kind=1
 module meta meta.wasm sha256:912da1b2294a6ad1cdcc05092b78776e0d9ff51e18b13eaae1c6c73c441c3f32 681 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/js-typeof"
@@ -44,5 +44,7 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

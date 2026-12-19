@@ -3,27 +3,10 @@ name vs.core/set-broadcast-watch-fn
 source src/vs/core.vs
 span sha256:70658f3582fe23759a219340cc4fb7ea98219b5dd36b18a905045553425c60d2 315
 module fn fn.wasm sha256:32859c5ab54d9abb81c64125761dffc7f96ebdcf7221238f092349a2fc879bf7 431 kind=1
-module meta meta.wasm sha256:feba7e8ab44b708c0109b29a8946eb4c0e5cda40797b59d3d3f8e6f39e1ec503 912 kind=0
 leaf fn 0 "set-broadcast-watch-fn"
 leaf fn 1 "cross-worker broadcast is a host transport"
 leaf fn 2 "vs.core/-hostless-wall"
-leaf meta 0 "vs.core/set-broadcast-watch-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01set-broadcast-watch-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The cross-worker atom-update broadcaster is the host's transport\x0a   (BroadcastChannel / MessagePort / postMessage); the in-module CAS\x0a   path has no peer to broadcast to \xe2\x80\x94 walls loudly."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01fn"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

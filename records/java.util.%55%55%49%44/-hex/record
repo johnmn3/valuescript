@@ -2,22 +2,28 @@ vs-record 1
 name java.util.UUID/-hex
 source src/java/util/UUID.vs
 span sha256:ece6571a4b6e02a993ca96f2d494393c90900af27408c65ad9cc6c31413f50a1 326
-module fn fn.wasm sha256:f5f09590e1efe67311fe2e1540fca74d6282a8c400707eb5dbacc5274a4ad080 1201 kind=1 arity=66
-leaf fn 0 "values-equal"
-leaf fn 1 "0"
-leaf fn 2 ""
-leaf fn 3 "quot"
+module fn fn.wasm sha256:2fd71bec6f812eb80b0e49dcc335fcbd4fe45addee51be1fbc82f32c8d6659ef 3412 kind=1 arity=66
+leaf fn 0 "0"
+leaf fn 1 ""
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-quot"
 leaf fn 4 "java.util.UUID/-hex-digits"
 leaf fn 5 "lookup-value"
-leaf fn 6 "mod"
-leaf fn 7 "subs"
-leaf fn 8 "str"
-leaf fn 9 "identity"
-leaf fn 10 "count"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :mod t2 :long :long] [:Arith :quot t2 :long t3] [:Join t0 t3 t2]] [:fn [[t0 t1] :string]]]
-pipeline abi modules 29 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/-hex" ["n" "w"] [1 :let "s" [2 :if [3 :any "no-axiom ="] [4 :const :other] [5 :loop [["u" [6 :var "n"]] ["out" [7 :const :other]]] [8 :if [9 :any "no-axiom ="] [10 :var "out"] [11 :recur [12 :any "no-axiom quot"] [13 :any "str of other than a text and a raw number"]]]]] [14 :loop [["s'1" [15 :var "s"]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "str of other than a text and a raw number"]] [20 :var "s'1"]]]]]
+leaf fn 6 "vs.core/num-mod"
+leaf fn 7 "vs.core/rt-text-subs3"
+leaf fn 8 "vs.core/rt-str2-door"
+leaf fn 9 "vs.core/prog--str--2"
+leaf fn 10 "identity"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-lt"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long t3] [:Arith :mod t4 :long t2] [:Arith :quot t4 :long t5] [:Join t0 t5 t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+pipeline abi modules 18 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/-hex" ["n" "w"] [1 :let "s" [2 :if [3 :any "= of other than numbers and chars"] [4 :const :other] [5 :loop [["u" [6 :var "n"]] ["out" [7 :const :other]]] [8 :if [9 :any "= of other than numbers and chars"] [10 :var "out"] [11 :recur [12 :op "quot" ["raw" "raw"] [13 :var "u"] [14 :const 16]] [15 :let "a__sdf975497727_0" [16 :any "no-axiom vs.core/rt-text-subs3"] [17 :let "b__sdf975497727_0" [18 :var "out"] [19 :any "str of other than a text and a raw number"]]]]]]] [20 :loop [["s'1" [21 :var "s"]]] [22 :if [23 :op "<" ["raw" "raw"] [24 :any "count-receiver"] [25 :var "w"]] [26 :recur [27 :let "a__sdf975497727_1" [28 :const :other] [29 :let "b__sdf975497727_1" [30 :var "s'1"] [31 :any "str of other than a text and a raw number"]]]] [32 :var "s'1"]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

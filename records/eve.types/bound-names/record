@@ -2,26 +2,7 @@ vs-record 1
 name eve.types/bound-names
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
-module meta meta.wasm sha256:630721f5709428e9e30322083d7b70ab4e759e0dca71287f6a448571a2ad0430 1035 kind=0
 module fn fn.wasm sha256:920e32d46f5b1c597cff0178212c28321fdab508229893c1b287c44598b815f7 627 kind=1 arity=65
-leaf meta 0 "eve.types/bound-names"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.types"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bound-names"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Every symbol a form binds anywhere (fn and method params, let / loop / letfn bindings, destructuring), as names \xe2\x80\x94\x0a   written in the forms VS's macro evaluator runs (no volatile, no clojure.string)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-c58ba8e03ec99b3b"
 leaf fn 1 "coll?"
 leaf fn 2 "lookup-value"
@@ -30,8 +11,9 @@ leaf fn 4 "tree-seq"
 leaf fn 5 "mapcat"
 leaf fn 6 "set"
 type 1 [:all [t0] [] [:fn [[t0] [:set [:any :ambiguous]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.types/bound-names" ["form"] [1 :any "no-axiom set"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

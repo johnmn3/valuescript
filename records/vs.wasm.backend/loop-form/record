@@ -3,7 +3,6 @@ name vs.wasm.backend/loop-form
 source src/vs/wasm/backend.vs
 span sha256:59c654c92ccc3d0e7daa782792aa63a37f5b8217c78c6fa8ad801b621d10e6f7 334
 module fn fn.wasm sha256:4025ea25f9d5cc70d1d06f2bd28306fe504c94164bbde7e0711dc9ac17dfe3ae 2950 kind=1
-module meta meta.wasm sha256:1fa375f1d4a516cc9780d40999ee02f658ff63ce59205ecf8cae74cbb8f2deb5 1021 kind=0
 leaf fn 0 "\x01wasm\x00loop"
 leaf fn 1 "\x02:-"
 leaf fn 2 "vs.jit-wasm/w6-valtype"
@@ -26,27 +25,9 @@ leaf fn 18 "\x02:dsl-gap"
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "throw-error"
 leaf fn 21 "vs.compiler-utils/dsl-list5"
-leaf meta 0 "vs.wasm.backend/loop-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01loop-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-loop-open \xe2\x80\xa6 end over a tail-walked body: `(wasm/loop L :- T body)` \xe2\x80\x94 the emitter writes `loop (result T)` for\x0a   every loop (T = (w6-valtype rmt)), so the result type is written out, whether or not the body falls through"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01lbl"
-leaf meta 12 "\x01rmt"
-leaf meta 13 "\x01body"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/vt-kw
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join :long t1 t4] [:Join :long t3 :string] [:Join :long t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist5"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list5"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

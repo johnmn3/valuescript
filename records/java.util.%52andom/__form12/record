@@ -1,11 +1,11 @@
 vs-record 1
 name java.util.Random/__form12
 source src/java/util/Random.vs
-span sha256:352cb2eaee3756a961f5c98a680448d5c108c7a74814f0e3de9613c1578e11f9 132
+span sha256:0bbf2e0defd31cf97b4e70a678de331c0758209567e0911f9d45c1ef590e4c39 121
 module meta meta.wasm sha256:b1a883c1c50690c15ea2792edb92534f6053478a122061c9f403886d611ddfff 487 kind=0
 leaf meta 0 "java.util.Random/-next-long!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 19 stream
+pipeline abi modules 21 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

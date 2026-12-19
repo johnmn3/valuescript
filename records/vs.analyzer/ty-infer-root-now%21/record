@@ -6,7 +6,6 @@ module fn fn.wasm sha256:ac831098bbd769be7957918211e7d560c8bad554254b76ce508a33a
 module clo-de5977a891d1cadf clo-de5977a891d1cadf.wasm sha256:626671cc85b99ddf65e4b80eaa343e01b0c8a17dbc42e34f6d950f8178033189 1751 kind=1 cid=clo-de5977a891d1cadf capc=1 argc=2
 module clo-d6b9ac32e716953f clo-d6b9ac32e716953f.wasm sha256:f7a0b838086034f1be72fcad26615f0e9878ecd98bd1c37fd28abf426a465f18 490 kind=1 cid=clo-d6b9ac32e716953f capc=4 argc=0
 module clo-7c0b67d87c87b942 clo-7c0b67d87c87b942.wasm sha256:8cf2298770b2d84790e1d704a65c9a4d5fc3b405f407459f9948944d7322a0ed 1245 kind=1 cid=clo-7c0b67d87c87b942 capc=2 argc=1
-module meta meta.wasm sha256:dc2a30a9acf5207c8a3b0b157979afe15025ed2c9d39e5ec690150f54d96bd58 691 kind=0
 leaf fn 0 "vs.analyzer/ty-root-defs"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "vs.analyzer/ty-root-flags"
@@ -68,25 +67,13 @@ leaf clo-7c0b67d87c87b942 19 "\x02:session"
 leaf clo-7c0b67d87c87b942 20 "vs.core/rt-kvmap-own"
 leaf clo-7c0b67d87c87b942 21 "vs.analyzer/ty-put!"
 leaf clo-7c0b67d87c87b942 22 "throw-error"
-leaf meta 0 "vs.analyzer/ty-infer-root-now!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-infer-root-now!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01nsc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-ends?
 inline vs.analyzer/ty-qualify
 inline vs.analyzer/ty-refusal
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :long]]]
 typed 0 any,any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-infer-root-now! vs.analyzer/ty-infer-def! vs.analyzer/ty-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

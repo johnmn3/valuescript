@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/scalb
 source src/java/lang/StrictMath.vs
 span sha256:328552dab11b98762904ac720eb177f05157ee1ba027d8b408110b5965ee4c79 96
-module fn fn.wasm sha256:e1c78e55d25d9909d54ff242b0a7e4511bb7c799d25080c80979ddd45780f19e 2891 kind=1 arity=66
+module fn fn.wasm sha256:6c64c4b5442326e41b4cdf808c1411125e2033c404091a4e378d891589bfa654 4183 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "No matching method "
 leaf fn 2 "scalb"
@@ -16,17 +16,26 @@ leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "vs.core/num-integer?"
-leaf fn 13 "values-equal"
+leaf fn 13 "=="
 leaf fn 14 "NaN?"
-leaf fn 15 "rem"
-leaf fn 16 "less-than"
-leaf fn 17 "java.lang.StrictMath/-pow2"
-leaf fn 18 "java.lang.StrictMath/-nz"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.core/rt-dbl"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add t2 :long t3] [:Arith :div :long t4 t5] [:Arith :mul t4 :double t8] [:Arith :mul t6 :double t7] [:Arith :rem t9 :long :none] [:Arith :sub :long t0 t10] [:Arith :sub t2 :long t11] [:Arith :sub t9 :none t12] [:Join :long t1 t13] [:Join :long t13 t9] [:Join t10 t0 t6] [:Join t12 t11 t15] [:Join t14 t8 t4] [:Join t15 t3 t2] [:Join t7 t8 t14]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 15 "vs.core/rt-dbl-bits"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/num-gt"
+leaf fn 18 "vs.core/num-rem"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "java.lang.StrictMath/-pow2"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-double"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "vs.core/num-float?"
+leaf fn 25 "java.lang.StrictMath/-nz"
+leaf fn 26 "lookup-value"
+leaf fn 27 "vs.core/rt-dbl"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add t2 :long t3] [:Arith :div :double t4 t5] [:Arith :mul t4 :double t8] [:Arith :mul t6 :double t7] [:Arith :rem t9 :long :none] [:Arith :sub :long t0 t10] [:Arith :sub t2 :long t11] [:Arith :sub t9 :none t12] [:Join :long t1 t13] [:Join :long t13 t9] [:Join t10 t0 t6] [:Join t12 t11 t15] [:Join t14 t8 t4] [:Join t15 t3 t2] [:Join t7 t8 t14]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/scalb" ["d" "n"] [1 :call "java.lang.StrictMath/-dbl" [2 :call "java.lang.StrictMath/-scalb" [3 :call "java.lang.StrictMath/-num!" [4 :const :other] [5 :const 2] [6 :var "d"]] [7 :if [8 :any "no-axiom vs.core/num-integer?"] [9 :var "n"] [10 :call "java.lang.StrictMath/-nomatch!" [11 :const :other] [12 :const 2]]]]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

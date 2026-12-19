@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/domain-live?
 source vendor/eve/src/eve/atom.cljc
 span sha256:6060fb48a652e75b596ca8cbc7fb926175986e0f78598015cad963981d2bfa30 396
-module meta meta.wasm sha256:52cf530b9247293ad95839a94e47dc20907d93ba6a8d612ff73d1a949c468ad0 930 kind=0
 module fn fn.wasm sha256:f8b28ddcb338157ea1f9de98227325940546574accb67a9ee1941b903d75c3af 1933 kind=1 arity=65
-leaf meta 0 "eve.atom/domain-live?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01domain-live?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Any worker slot ACTIVE with a fresh heartbeat: a process holds this\x0a   domain open right now."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.data/MAX_WORKERS"
 leaf fn 2 "lookup-value"
@@ -42,12 +23,10 @@ leaf fn 16 "System/currentTimeMillis"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 19 "vs.core/num-gt"
-inline eve.atom/heartbeat-stale?
-inline eve.atom/worker-slot-offset
-inline eve.mem/-load-i32
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/domain-live?" ["root-r"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom vs.core/num-ge"] [5 :const :false] [6 :if [7 :let "and__0" [8 :any "no-axiom =="] [9 :if [10 :var "and__0"] [11 :any "no-axiom not"] [12 :var "and__0"]]] [13 :const :true] [14 :recur [15 :op "inc" ["raw"] [16 :var "i"]]]]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

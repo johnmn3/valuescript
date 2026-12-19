@@ -2,25 +2,25 @@ vs-record 1
 name java.util.Iterator/__form3
 source src/java/util/Iterator.vs
 span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
-module meta meta.wasm sha256:e47dd9f2432cbea592d1bb34fdf86f37b97b2f7c68fe6a2e49dce03b7dfb6db7 959 kind=0
+module meta meta.wasm sha256:f49823a9fe23680d9670e023d74e97506bad359ecabce4fc4a2a8ace4a58023b 959 kind=0
 leaf meta 0 "java.util.Iterator"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
 leaf meta 3 "\x02:methods"
 leaf meta 4 "java.lang.Object"
 leaf meta 5 "hasNext"
-leaf meta 6 "clo-2aa7194f1a4f903a"
+leaf meta 6 "clo-4a3fa4b55452776a"
 leaf meta 7 "next"
 leaf meta 8 "clo-b98df5824fd2119e"
 leaf meta 9 "remove"
-leaf meta 10 "clo-bd30f19c0b5cc645"
+leaf meta 10 "clo-edfd28873778dbae"
 leaf meta 11 "forEachRemaining"
-leaf meta 12 "clo-c75c2bb2f8d53d9b"
+leaf meta 12 "clo-6681b3a2888c1b3c"
 leaf meta 13 "vs.core/rt-kvmap-own"
 leaf meta 14 "zipmap"
 leaf meta 15 "vs.interop/register-class!"
 inline java.util.Iterator/-next
 inline vs.interop/throw!
-pipeline abi modules 4 stream
+pipeline abi modules 3 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

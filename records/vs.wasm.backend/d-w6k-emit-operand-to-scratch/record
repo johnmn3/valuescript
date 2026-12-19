@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6k-emit-operand-to-scratch
 source src/vs/wasm/backend.vs
 span sha256:10d909611c9d161fa0dbe5ce7d9fc3797d1395d3fd7f4fa90f47c78aa167f285 205
 module fn fn.wasm sha256:b0f497f7b44ce10a03258e7cc1d8fa81a20e86f0fade501caf588826d1b75557 582 kind=1
-module meta meta.wasm sha256:bacae83765db01ee3c9127cbe5e90f62fd8b2d1c016646dedcc9acedbef07e16 862 kind=0
 leaf fn 0 "\x01wasm\x00set!"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "vs.jit-wasm/w6k-scratch"
@@ -12,27 +11,10 @@ leaf fn 4 "str"
 leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "vs.wasm.backend/d-host-operand-c"
 leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf meta 0 "vs.wasm.backend/d-w6k-emit-operand-to-scratch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6k-emit-operand-to-scratch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6k-emit-operand-to-scratch: the operand, emitted once, set into the scratch"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01operand"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

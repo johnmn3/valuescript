@@ -2,57 +2,37 @@ vs-record 1
 name vs.wasm.encode/call!
 source src/vs/wasm/encode.vs
 span sha256:d7d1575d9abc62274a8d30b03e62fe6026f7a6e5c8fa613d99e547211c1e1e50 491
-module fn fn.wasm sha256:577037f12bc2c1f9a6962af130d0a6b17ba4500ad27b99358fb32f3297753238 3184 kind=1
-module meta meta.wasm sha256:f9228ac0d1290d246c71bfff98425a0d527c0a8080873cda67b3e3b059f31d8f 746 kind=0
-leaf fn 0 "vs.form-runtime/formNth"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.compiler-utils/form-index-of"
-leaf fn 3 "vs.core/num-lt"
-leaf fn 4 "head "
-leaf fn 5 "str"
-leaf fn 6 "vs.wasm.backend/gap-mode"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.wasm.backend/gap-why?"
-leaf fn 12 "UNI-GAP vs.wasm.encode:"
-leaf fn 13 "println"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "\x02:encode"
-leaf fn 16 "vs.wasm.encode: "
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "throw-error"
-leaf fn 19 "vs.form-runtime/formCount"
-leaf fn 20 "vs.core/num-sub"
-leaf fn 21 ": arity "
-leaf fn 22 "vs.wasm.encode/enc!"
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-uleb"
-leaf meta 0 "vs.wasm.encode/call!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01call!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01labels"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
+module fn fn.wasm sha256:7ddc51e60a054925408ae0c910a4d843f0b823a58b1f9f40b74e3efefe279bd7 3306 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.compiler-utils/form-index-of"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "head "
+leaf fn 4 "str"
+leaf fn 5 "vs.wasm.backend/gap-mode"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.wasm.backend/gap-why?"
+leaf fn 11 "UNI-GAP vs.wasm.encode:"
+leaf fn 12 "println"
+leaf fn 13 "vs.jit-wasm/emit-gap"
+leaf fn 14 "\x02:encode"
+leaf fn 15 "vs.wasm.encode: "
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.compiler-utils/form-count"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 ": arity "
+leaf fn 21 "vs.wasm.encode/enc!"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-uleb"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/fn-row
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/uleb!
-type 1 [:all [t0] [] [:fn [[t0 :string [:any [:no-summary "vs.form-runtime/makeList"]]] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :string [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

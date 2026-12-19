@@ -1,5 +1,6 @@
-bit-xor
 clojure.core/nth
 java.lang.Double/double-limbs
 java.lang.Number/number-arg!
+vs.core/num-bxor
+vs.core/num-uint
 vs.macros/defn-core

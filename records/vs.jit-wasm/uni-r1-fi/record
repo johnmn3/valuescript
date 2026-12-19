@@ -3,23 +3,9 @@ name vs.jit-wasm/uni-r1-fi
 source src/vs/jit_wasm.vs
 span sha256:7826d3f7d4d6daf0931321ef08bd7dbe0c53d65e431b7156b8c4c579bdb1b3ac 75
 module fn fn.wasm sha256:3490424220ac495ab1a7e33c52765211e217dda64571a2ec3da1102eb167a74e 625 kind=1
-module meta meta.wasm sha256:762687c785effa4f07f73dba6bff46b89b365553c57a7c78b849e46014b711be 657 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_r1Fi"
-leaf meta 0 "vs.jit-wasm/uni-r1-fi"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-r1-fi"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "_r1Fi"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

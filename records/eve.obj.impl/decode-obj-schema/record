@@ -2,29 +2,7 @@ vs-record 1
 name eve.obj.impl/decode-obj-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b0cb6ab4a2d455113ff98022c71f736e340c971bde7baeb7f2caca4a29550546 452
-module meta meta.wasm sha256:09463e4dd0849f7e0606979e0a60cc749a66b435345f9f0bf38025ec662a34b0 970 kind=0
 module fn fn.wasm sha256:8759e661e05b74698048d4c55d38e0b9bb72fe5b111f6483cd2b9340906c6094 6092 kind=1 arity=65
-leaf meta 0 "eve.obj.impl/decode-obj-schema"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj.impl"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01decode-obj-schema"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The field map the schema bytes bs encode."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-9c5185d05fd20cc8"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
@@ -65,11 +43,10 @@ leaf fn 36 "persistent!"
 leaf fn 37 "vs.core/num-long"
 leaf fn 38 "vs.core/num-double"
 leaf fn 39 "vs.core/num-bnot"
-inline eve.encoding/utf8-string
-inline eve.obj.impl/obj-code->type-kw
 type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj.impl/decode-obj-schema" ["bs"] [1 :let "u8" [2 :fn []] [3 :let "n" [4 :let "i" [5 :const 0] [6 :op "bit-and" ["raw" "raw"] [7 :op "long" ["raw"] [8 :any "no-axiom clojure.core/aget"]] [9 :const 255]]] [10 :loop [["i'1" [11 :const 0]] ["pos" [12 :const 1]] ["fm" [13 :op "map" []]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i'1"] [17 :var "n"]] [18 :let "nlen" [19 :let "i'2" [20 :var "pos"] [21 :op "bit-and" ["raw" "raw"] [22 :op "long" ["raw"] [23 :any "no-axiom clojure.core/aget"]] [24 :const 255]]] [25 :recur [26 :op "inc" ["raw"] [27 :var "i'1"]] [28 :op "+" ["raw" "raw" "raw"] [29 :var "pos"] [30 :const 2] [31 :var "nlen"]] [32 :let "t__tdf2138243577_0" [33 :var "fm"] [34 :let "k__tdf2138243577_0" [35 :any "no-axiom keyword"] [36 :let "x__tdf2138243577_0" [37 :call "eve.obj.impl/obj-code->type-kw" [38 :let "i'3" [39 :op "+" ["raw" "raw" "raw"] [40 :var "pos"] [41 :const 1] [42 :var "nlen"]] [43 :op "bit-and" ["box" "box"] [44 :op "long" ["box"] [45 :any "no-axiom clojure.core/aget"]] [46 :const 255]]]] [47 :op "assoc!" ["any" "any" "any"] [48 :var "t__tdf2138243577_0"] [49 :var "k__tdf2138243577_0"] [50 :var "x__tdf2138243577_0"]]]]]]] [51 :var "fm"]]]]]]
 cost none :any 8
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

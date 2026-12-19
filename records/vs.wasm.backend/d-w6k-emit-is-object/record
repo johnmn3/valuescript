@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6k-emit-is-object
 source src/vs/wasm/backend.vs
 span sha256:2f345aae22014db62fd4de1a31d80c88eb5a86718d6b4b940ce721f98bb584c1 1346
 module fn fn.wasm sha256:007c241aef2ecf64df57377ed4f32c998b6c54b6c01106456d6f6851c6d74144 3141 kind=1
-module meta meta.wasm sha256:8e81c99beb902f46317f4ee9327f2c7991c0f0051fecc341e38b4a5f47dbdf22 965 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
@@ -43,25 +42,6 @@ leaf fn 35 "vs.compiler-utils/dsl-list*"
 leaf fn 36 "vs.wasm.backend/host-type"
 leaf fn 37 "lookup-value"
 leaf fn 38 "vs.compiler-utils/pair"
-leaf meta 0 "vs.wasm.backend/d-w6k-emit-is-object"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6k-emit-is-object"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6k-emit-is-object: object-or-form? over the scratch operand \xe2\x80\x94 0 false, a HANDLE unreachable, else the OBJECT-kind\x0a   CID set | CID 0 | a collection root | a NODE/ANODE block, boxed -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01operand"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-w6k-emit-handle-p
@@ -70,6 +50,8 @@ inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-node-p
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/flat-map
 source src/vs/core.vs
 span sha256:0b114a8a5994fd26f23b5e672db33892f5f8e901881801f151bd7809a840b485 383
 module fn fn.wasm sha256:9bfbbed3d476f5fc6052669254ec2f524bf12ae216e6cc91ddba5ec4f90adfd4 736 kind=1
-module meta meta.wasm sha256:b9799e88b25503e54e7f4013d2121207d87873d1537446ed38c9f3b8f9032dfc 666 kind=0
 leaf fn 0 " vs-flat-map-eq"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,21 +13,11 @@ leaf fn 6 " vs-flat-map-word"
 leaf fn 7 " vs-flat-map-lay"
 leaf fn 8 "vs.core/rt-struct-alloc-t"
 leaf fn 9 "vs.core/rt-struct-set-mut"
-leaf meta 0 "vs.core/flat-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01chunk"
-leaf meta 10 "\x01order"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/flat-map vs.core/flat-map-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/flat-map vs.core/flat-map-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/flat-map vs.core/flat-map-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

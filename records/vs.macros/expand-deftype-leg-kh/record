@@ -3,30 +3,12 @@ name vs.macros/expand-deftype-leg-kh
 source src/vs/macros.vs
 span sha256:05597f1e81050c6db856e88e579a4db010f031580628538d5c5ce180e835afe7 172
 module fn fn.wasm sha256:2d186e2db9b36dc80003120f3fa97f142b7217b933c15521ac798b679b782ad7 480 kind=1
-module meta meta.wasm sha256:32785b917562698cb902e7013daaed7203f96df605d2af0478acd3de3962c65c 756 kind=0
 leaf fn 0 "prog-h-field-cell"
 leaf fn 1 "vs.core"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.macros/expand-deftype-leg-kh*"
-leaf meta 0 "vs.macros/expand-deftype-leg-kh"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-deftype-leg-kh"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qname"
-leaf meta 10 "\x01tname"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01mut"
-leaf meta 13 "\x01kind"
-leaf meta 14 "\x01hints"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 :string :string]] [:fn [[t0 :string t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

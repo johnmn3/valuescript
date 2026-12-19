@@ -6,6 +6,6 @@ module meta meta.wasm sha256:8dc8055bfea24ce3e6997c10e74321a90a1fb44eed37af3b441
 leaf meta 0 "clojure.lang.Var/-fn"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 36 stream
+pipeline abi modules 31 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

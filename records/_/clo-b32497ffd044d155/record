@@ -1,0 +1,19 @@
+vs-record 1
+name clo-b32497ffd044d155
+source src/clojure/lang/PersistentHashSet.vs
+span sha256:dfbdd53cdd044c92616d343c225a236ee5e949ac9ac3822adf977710e064330b 315
+module clo-b32497ffd044d155 clo-b32497ffd044d155.wasm sha256:425ef605369e97fcf6a1ff7cb713100d79b264b4ca507d4ae4b4f4cfbb8ce74f 863 kind=1 cid=clo-b32497ffd044d155 capc=0 argc=2 arity=66
+leaf clo-b32497ffd044d155 0 "contains?"
+leaf clo-b32497ffd044d155 1 "Duplicate key: "
+leaf clo-b32497ffd044d155 2 "pr-str"
+leaf clo-b32497ffd044d155 3 "vs.core/rt-str2-door"
+leaf clo-b32497ffd044d155 4 "vs.core/prog--str--2"
+leaf clo-b32497ffd044d155 5 "\x02:vs-type"
+leaf clo-b32497ffd044d155 6 "java.lang.IllegalArgumentException"
+leaf clo-b32497ffd044d155 7 "\x02:message"
+leaf clo-b32497ffd044d155 8 "\x02:cause"
+leaf clo-b32497ffd044d155 9 "vs.core/rt-kvmap-own"
+leaf clo-b32497ffd044d155 10 "throw-error"
+leaf clo-b32497ffd044d155 11 "conj"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

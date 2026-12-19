@@ -2,22 +2,7 @@ vs-record 1
 name eve.encoding/hex->bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:6c1ec3396fec8d56736cb2d476472dca2e464d758cb4920285195a55286b0f66 373
-module meta meta.wasm sha256:1292835f66426ed7b5047c728d0cfb970f947af6f0ec37a0c1c90a49bd0e623b 738 kind=0
 module fn fn.wasm sha256:da00125bb2baa385ad9e896b210f7d8d84e4e0d3a900131a0f813f0767da3bbf 6928 kind=1 arity=65
-leaf meta 0 "eve.encoding/hex->bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hex->bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-60d91e5f1c1a0a25"
 leaf fn 1 "length"
 leaf fn 2 "vs.core/num-quot"
@@ -37,10 +22,11 @@ leaf fn 15 "vs.core/prog--get--2"
 leaf fn 16 "vs.interop/invoke"
 leaf fn 17 "vs.core/rt-long-of"
 type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] [:array :long]]]]
-pipeline abi modules 456 stream
+pipeline abi modules 401 stream
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/hex->bytes" ["h"] [1 :let "v" [2 :fn []] [3 :let "n" [4 :op "quot" ["raw" "raw"] [5 :any "op interop-prop"] [6 :const 2]] [7 :let "out" [8 :any "no-axiom clojure.core/byte-array"] [9 :let "_" [10 :loop [["i" [11 :const 0]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :let "_'1" [17 :any "no-axiom clojure.core/aset"] [18 :recur [19 :op "inc" ["raw"] [20 :var "i"]]]] [21 :const nil]]] [22 :var "out"]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

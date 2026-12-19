@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.ed25519/unpack
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:f324f779e17ed780d160ec4efb83d87171be5065bbc8d6408a836808e0aaa6f2 320
-module meta meta.wasm sha256:fee311b47254307076b3d95b3542fc7f46b1e3b342669c6055acdce7b6bab037 874 kind=0
 module fn fn.wasm sha256:59129bf24bd266e352271fb900f73ba62651754d6868faad09452a837c26164f 2917 kind=1 arity=65
-leaf meta 0 "eve.net.ed25519/unpack"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unpack"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the point of a 32-byte encoding, or nil (a y \xe2\x89\xa5 p is refused, as RFC 8032 \xc2\xa75.1.3 asks)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vec"
@@ -46,11 +28,11 @@ leaf fn 21 "eve.net.ed25519/gf0"
 leaf fn 22 "nth"
 leaf fn 23 "identity"
 leaf fn 24 "vs.core/rt-vec-lit"
-inline eve.net.ed25519/fsub
-inline eve.net.ed25519/unpack-neg
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:or :nil [:tuple [:any [:arity "mapv" 3]] :nil :nil [:any [:arity "mapv" 3]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ed25519/unpack" ["p"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "p'1" [4 :any "no-axiom vec"] [5 :let "yb" [6 :any "no-axiom assoc"] [7 :if [8 :any "= of other than numbers and chars"] [9 :let "when_let__0" [10 :call "eve.net.ed25519/unpack-neg" [11 :var "p'1"]] [12 :if [13 :var "when_let__0"] [14 :let "vec__0" [15 :var "when_let__0"] [16 :let "x" [17 :any "no-axiom clojure.core/nth"] [18 :let "y" [19 :any "no-axiom clojure.core/nth"] [20 :let "z" [21 :any "no-axiom clojure.core/nth"] [22 :let "t" [23 :any "no-axiom clojure.core/nth"] [24 :any "vector-items"]]]]]] [25 :const nil]]] [26 :const nil]]]] [27 :const nil]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

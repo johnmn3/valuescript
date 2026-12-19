@@ -4,32 +4,14 @@ source src/vs/macros.vs
 span sha256:0995e53a21fd19b075e6f6ba18b191b91507dcc615cf39178d8d912ba77c3d3e 171
 module fn fn.wasm sha256:4b2fdef5c7d4ed4e6b8a26200e225880d9e3cd01a387b05a143afc2c9f143dbc 433 kind=1
 module clo-e49469383c8e1b2e clo-e49469383c8e1b2e.wasm sha256:b3e5279d96b56e92340296975dc97b74ed8e10e63431702180196a8c684eadec 537 kind=1 cid=clo-e49469383c8e1b2e capc=2 argc=1
-module meta meta.wasm sha256:833255d190dd99b7fe097ed7871c4cd873d8a47de5b8c6f3b63cfe33624d2e7b 840 kind=0
 leaf fn 0 "vs.core/runtime-atom"
 leaf fn 1 "clo-e49469383c8e1b2e"
 leaf fn 2 "swap!"
 leaf clo-e49469383c8e1b2e 0 "vs.core/rt-map0"
 leaf clo-e49469383c8e1b2e 1 "vs.core/rt-map-assoc"
-leaf meta 0 "vs.macros/-macro-state-put!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-macro-state-put!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "assoc one macro-state entry into the runtime atom, by one swap"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01k"
-leaf meta 12 "\x01v"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-macro-state-assoc
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] [:or :nil t2]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

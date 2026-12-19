@@ -1,8 +1,4 @@
--
-<
-count
 deref
-get
 into
 java.io.BufferedReader/ensure-open
 java.io.BufferedReader/in-ready?
@@ -10,5 +6,11 @@ java.io.BufferedReader/read1
 java.io.BufferedReader/spill!
 java.io.Reader/-st
 nil?
+vs.core/char-count
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/and-core
 vs.macros/defn-core

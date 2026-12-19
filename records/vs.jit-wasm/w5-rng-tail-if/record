@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-rng-tail-if
 source src/vs/jit_wasm.vs
 span sha256:44c3018388337028f7d0fbc71711dc618e5fc5378ce0911937976863beed2bf7 376
 module fn fn.wasm sha256:d09446ae12af3e2725b3f56f9e4fdc43332f0bea19b26360949865cf4f5258df 1543 kind=1
-module meta meta.wasm sha256:e21ff203de76ed0c02335affb007263b24e016a068c504648dbb25b93443e47d 669 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "forms"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -12,23 +11,10 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.jit-wasm/w5-rng-tail-if"
 leaf fn 7 "body"
-leaf meta 0 "vs.jit-wasm/w5-rng-tail-if"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-tail-if"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-body
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join :nil t1 t2] [:Join [:or :nil t0] t4 t1] [:Join t1 :nil t3] [:Join t2 t3 t4]] [:fn [[[:or :nil t0]] t1]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

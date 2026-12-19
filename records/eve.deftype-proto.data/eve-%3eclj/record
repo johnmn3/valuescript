@@ -90,9 +90,14 @@ leaf fn 47 "throw-error"
 inline eve.deftype-proto.data/atom-ref?
 inline eve.deftype-proto.data/seq->host
 type 1 [:fn [[[:any :recursive-type]] [:any :recursive-type]]]
-pipeline abi modules 231 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline 1 {:vs/pipeline 1 :site 1 :refused :shadowed-head :form (reduce (fn [x uf] (let [y (uf x)] (if (identical? y x) x (reduced y)))) v (deref unwrap-hook))}
+pipeline 2 {:vs/pipeline 1 :site 2 :refused :shadowed-head :form (clojure.core/transduce (map eve->clj) clojure.core/conj! (clojure.core/transient #{}) v)}
+pipeline 3 {:vs/pipeline 1 :site 3 :refused :shadowed-head :form (clojure.core/transduce (map (fn [[k x]] [(eve->clj k) (eve->clj x)])) clojure.core/conj! (clojure.core/transient {}) v)}
+pipeline 4 {:vs/pipeline 1 :site 4 :refused :shadowed-head :form (clojure.core/transduce (map eve->clj) clojure.core/conj! (clojure.core/transient #{}) v)}
+pipeline abi modules 226 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.data/eve->clj" ["v"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :let "or__0" [6 :any "no-axiom string?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom number?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :any "no-axiom boolean?"] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :let "or__3" [21 :any "no-axiom keyword?"] [22 :if [23 :var "or__3"] [24 :var "or__3"] [25 :let "or__4" [26 :any "no-axiom symbol?"] [27 :if [28 :var "or__4"] [29 :var "or__4"] [30 :any "no-axiom char?"]]]]]]]]]]] [31 :var "v"] [32 :if [33 :call "eve.deftype-proto.data/atom-ref?" [34 :var "v"]] [35 :var "v"] [36 :let "u" [37 :any "no-axiom reduce"] [38 :if [39 :any "no-axiom not"] [40 :call "eve.deftype-proto.data/eve->clj" [41 :var "u"]] [42 :let "preds" [43 :any "dom deref"] [44 :let "vp" [45 :any "dom get"] [46 :let "sp" [47 :any "dom get"] [48 :let "so" [49 :any "dom deref"] [50 :let "sv" [51 :if [52 :any "no-axiom fn?"] [53 :any "lcall"] [54 :const nil]] [55 :if [56 :any "no-axiom some?"] [57 :var "sv"] [58 :if [59 :let "and__0" [60 :var "vp"] [61 :if [62 :var "and__0"] [63 :any "lcall"] [64 :var "and__0"]]] [65 :any "no-axiom mapv"] [66 :if [67 :let "and__0'1" [68 :var "sp"] [69 :if [70 :var "and__0'1"] [71 :any "lcall"] [72 :var "and__0'1"]]] [73 :any "no-axiom into"] [74 :let "h" [75 :call "eve.deftype-proto.data/flat-of-fn"] [76 :let "f" [77 :if [78 :var "h"] [79 :any "lcall"] [80 :const nil]] [81 :if [82 :any "no-axiom some?"] [83 :var "f"] [84 :if [85 :any "no-axiom map?"] [86 :any "no-axiom into"] [87 :if [88 :any "no-axiom set?"] [89 :any "no-axiom into"] [90 :if [91 :any "no-axiom vector?"] [92 :any "no-axiom mapv"] [93 :if [94 :any "no-axiom list?"] [95 :any "no-axiom apply"] [96 :if [97 :any "no-axiom sequential?"] [98 :call "eve.deftype-proto.data/seq->host" [99 :var "v"]] [100 :if [101 :call "eve.deftype-proto.data/eve-slab-value?" [102 :var "v"]] [103 :any "op throw"] [104 :var "v"]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

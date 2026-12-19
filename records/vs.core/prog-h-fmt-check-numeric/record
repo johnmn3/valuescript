@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-check-numeric
 source src/vs/core.vs
 span sha256:d144ee6bf2ce8744cdac539eae8ecad9ae33d5942d276f988a3af52997b7de9f 347
-module fn fn.wasm sha256:f904c51d47357c2bfbf456c4f4fedd248f19563ab833160664af9843c8bf98cf 6563 kind=1
-module meta meta.wasm sha256:95768cc20644af0fa751dfbff81170ed4bfab9c9c1246eeecb87d23658ce3ccb 703 kind=0
+module fn fn.wasm sha256:ef8fd7325c789a678a3288c0249cf6e8d1713d0322953b9bfb2f6e2082617931 6719 kind=1
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -21,25 +20,11 @@ leaf fn 13 "'"
 leaf fn 14 "IllegalFormatFlagsException"
 leaf fn 15 "\x02:flags"
 leaf fn 16 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-fmt-check-numeric"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-check-numeric"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sp"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01w"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-bad-flags
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-missing-width
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.macros/f6-src-inline?
 source src/vs/macros.vs
 span sha256:6a7bafba49a81e9eb15e62f843d28eb5bd96c8d977fd20269c3828fc33d2a968 765
 module fn fn.wasm sha256:a4ce25bd79de2ff55accff356e56778da3f4a1d667e33bdec367db69c3a0527e 14295 kind=1
-module meta meta.wasm sha256:b032807ae3f5c390ef650f40ced60f6775e40cdf87f71529f30743cb085c7b34 664 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.macros/-fnth"
@@ -27,21 +26,9 @@ leaf fn 19 "drop"
 leaf fn 20 "vs.core/num-sub"
 leaf fn 21 "vs.macros/f6-src-inline?"
 leaf fn 22 "vs.macros/-f6-range-lits?"
-leaf meta 0 "vs.macros/f6-src-inline?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-src-inline?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:fn [[[:any [:interop "undefined"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

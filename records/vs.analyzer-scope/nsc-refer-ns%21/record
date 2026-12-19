@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/nsc-refer-ns!
 source src/vs/analyzer_scope.vs
 span sha256:1a79c3d2ef34f6805e857cb44d5e989843b9c2004bc3395745218e44bae46fa9 891
-module fn fn.wasm sha256:bdb703e13fa7a9e1f30f6b48b00a1446bc8da6e61bea8728cbf2526b730664d0 19518 kind=1
+module fn fn.wasm sha256:a36cb97b2cda4e56616ad608c9df03d7c6532e729f7c76c32ee17da056906ac2 19830 kind=1
 module meta meta.wasm sha256:cfcc0cc16af30cff5f800294d9ef5629e93aef36da6b5cc2eb557a99bb20a389 724 kind=0
 leaf fn 0 "vs.analyzer-scope/carried-publics"
 leaf fn 1 "vs.analyzer-scope/ns-registry"
@@ -43,5 +43,7 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-strlist-has?
 inline vs.analyzer-scope/nsc-registered
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,4 @@
--
-<
-=
->=
+==
 NaN?
 java.lang.Double/binary-exponent
 java.lang.Double/scale2
@@ -9,6 +6,11 @@ java.lang.Float/round-half-even
 java.lang.Float/two128
 java.lang.Number/->double
 java.lang.Number/number-arg!
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-lt
+vs.core/num-sub
+vs.core/rt-dbl-bits
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

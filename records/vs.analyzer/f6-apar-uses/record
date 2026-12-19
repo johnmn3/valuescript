@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-apar-uses
 source src/vs/analyzer.vs
 span sha256:b29ac2aa94ae8c0b1ee68b5d3d7e101df24f3d4df8b4be2a5ce9eafebb075924 763
-module fn fn.wasm sha256:f6858d2d12e4b0680ba8963f8f89cd2b02fdd351a982a941648e0aa9e44ff3e3 6767 kind=1
+module fn fn.wasm sha256:0fe76ce2a39ea0f6fbe1018c7823af0add1d9fefa4c68e741b657505c4d29418 7703 kind=1
 module meta meta.wasm sha256:a84b5e64065ec7c267bc53990d32c68bbdf65ab517d2989b3f293ea315c39eae 675 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.analyzer/f6-direct-head"
@@ -39,5 +39,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-apar-uses-children
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :long]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

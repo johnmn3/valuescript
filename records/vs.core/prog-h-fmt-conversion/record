@@ -3,7 +3,6 @@ name vs.core/prog-h-fmt-conversion
 source src/vs/core.vs
 span sha256:62bf060ccd5dc195bb632c91fe5a34fad50997fc91954a028bdb09859e69c720 430
 module fn fn.wasm sha256:7c9576ac61384ef975c57d1083a6aa7947567bdaad522403f0e0d7981116128f 753 kind=1
-module meta meta.wasm sha256:bfc202c4d212930cbf18c06957ad37e5365e9cef09c0888a4d68829aeb6effd7 684 kind=0
 leaf fn 0 "vs.core/prog-h-class-name"
 leaf fn 1 "vs.core/rt-char-of-code"
 leaf fn 2 "vs.core/rt-str1"
@@ -20,23 +19,10 @@ leaf fn 12 "\x02:vs-type"
 leaf fn 13 "java.lang.Class"
 leaf fn 14 "\x02:name"
 leaf fn 15 "throw-error"
-leaf meta 0 "vs.core/prog-h-fmt-conversion"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-conversion"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-chr
 inline vs.core/prog-h-fmt-ex
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] :none]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

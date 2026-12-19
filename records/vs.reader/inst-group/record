@@ -2,8 +2,7 @@ vs-record 1
 name vs.reader/inst-group
 source src/vs/reader.vs
 span sha256:3fcab101384fe5dc3bb92a1146037044102cdbe851a59eaf3849574086b399e4 608
-module fn fn.wasm sha256:06ad9625bb54c81c71a38e57e4c2dd969ab654731fe675cd971cc080e68da9cb 4472 kind=1
-module meta meta.wasm sha256:881a7e187739e2e0bdda77549c6cfe6918327ca49cba60705ebf9cf7f3c87af0 750 kind=0
+module fn fn.wasm sha256:16c8424f44747e876edc9d0d90bfd8d8907d0cae6ad588ae5a721208bd3ec792 4628 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/byte-subs"
@@ -22,28 +21,11 @@ leaf fn 14 "T"
 leaf fn 15 ":"
 leaf fn 16 "vs.core/num-add"
 leaf fn 17 "vs.core/num-double"
-leaf meta 0 "vs.reader/inst-group"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01inst-group"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-parse-digits
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t2 :long t7] [:Arith :add t5 :long t6] [:Join [:tuple t5 :long] :nil t8] [:Join [:tuple t7 :long] :nil t9] [:Join t7 t6 t5] [:Join t8 t9 t4]] [:fn [[t0 t1 t2 t3] t4]]]
 typed 0 any,any,long,any>any fn$t0
 typed 1 any,any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

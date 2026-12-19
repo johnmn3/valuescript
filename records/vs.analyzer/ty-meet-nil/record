@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:4decca69b8387129169f9789bad60c4a4cc6146f72c1decb9e449333b088ffbd 435
 module fn fn.wasm sha256:9c5d554095edcd539d31db113b1faf4adc33d66b6b42a2d4c308eca95cb4f477 2063 kind=1
 module clo-b4e6f1ae982d50ee clo-b4e6f1ae982d50ee.wasm sha256:a840cbe1db1e5b3f0d829e2321ee518f8c3d091fbd514817c8eb447de9b86279 1693 kind=1 cid=clo-b4e6f1ae982d50ee capc=1 argc=2
-module meta meta.wasm sha256:ab96f14723b758da671cbf1fcd248ac1dfe23334c5bae68bae8a7968953fa7f7 676 kind=0
 leaf fn 0 "vs.analyzer/ty-split-nil"
 leaf fn 1 ":nil"
 leaf fn 2 "vs.core/num-equals"
@@ -29,24 +28,11 @@ leaf clo-b4e6f1ae982d50ee 1 "vs.core/rt-lng-bits"
 leaf clo-b4e6f1ae982d50ee 2 "vs.core/num-equals"
 leaf clo-b4e6f1ae982d50ee 3 ":boolean"
 leaf clo-b4e6f1ae982d50ee 4 "conj"
-leaf meta 0 "vs.analyzer/ty-meet-nil"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-meet-nil"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01falsy"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-mk-or
 type 1 [:all [t0] [] [:fn [[:none [:or :nil t0]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

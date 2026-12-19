@@ -1,7 +1,5 @@
-=
 concat
 filter
-get
 java.util.TimeZone/-aliases
 java.util.TimeZone/-fixed
 java.util.TimeZone/-info
@@ -9,4 +7,8 @@ java.util.TimeZone/-zones
 keys
 sort
 vec
+vs.core/num-equals
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/defn-core

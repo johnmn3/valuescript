@@ -2,31 +2,14 @@ vs-record 1
 name vs.macros/-wc-lookup
 source src/vs/macros.vs
 span sha256:4d25d782eb817d01b13b9a0be41b3a718a82e816872210766b2b2a5c9aa66f95 201
-module fn fn.wasm sha256:5875f7ac172cecae30d0f3ea216a43762c46a4f0b444a89df305a86b2cd4eb24 1090 kind=1
-module meta meta.wasm sha256:b71e4c1ba85440deae533ced19c8b8c70bb35980fcf6470dac804c105acd2143 728 kind=0
+module fn fn.wasm sha256:ad199de633a123b21ca21b69ebbec59b04cf996061364dde9c0e71c17fe2fe2a 1246 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "vs.macros/-strict-eq"
-leaf meta 0 "vs.macros/-wc-lookup"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wc-lookup"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

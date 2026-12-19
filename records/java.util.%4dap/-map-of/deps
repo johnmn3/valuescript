@@ -5,8 +5,10 @@ java.util.AbstractCollection/-java-str
 nil?
 reduce
 second
-str
+vs.core/prog--str--2
 vs.core/rt-kvmap-own
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.interop/throw!
 vs.macros/cond-core
 vs.macros/defn-core

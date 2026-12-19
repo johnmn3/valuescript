@@ -3,7 +3,6 @@ name vs.analyzer/rd-eager-root
 source src/vs/analyzer.vs
 span sha256:d81464a19fded2f29795da92468fb611fb606324b389b7f04288e031645b82c4 341
 module fn fn.wasm sha256:5dee1b435db47564a3be3a5ac266a69a0d4b64ee53e5fcc7303429faf696922c 2153 kind=1
-module meta meta.wasm sha256:19934acda8a936e43fe6ac59b0cad89a253b0acf175e05ebfe26d6d17aba962c 680 kind=0
 leaf fn 0 "vs.analyzer/rd-em-has?"
 leaf fn 1 "vs.analyzer/rd-em-shadow?"
 leaf fn 2 "mapv"
@@ -24,23 +23,11 @@ leaf fn 16 "EAGERMAP: a whole-realizing consumer's lazy map reads as mapv"
 leaf fn 17 "str"
 leaf fn 18 "println"
 leaf fn 19 "vs.analyzer/rd-em-walk"
-leaf meta 0 "vs.analyzer/rd-eager-root"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-eager-root"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-trace!
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/rd-eager-root vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

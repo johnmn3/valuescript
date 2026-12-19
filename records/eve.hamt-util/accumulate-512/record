@@ -2,27 +2,7 @@ vs-record 1
 name eve.hamt-util/accumulate-512
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:618989b3a9f67fad03b7d5056dbe55ef86f626c8fa88fa36108cb725700cbb32 505
-module meta meta.wasm sha256:ac5f7da19ad08b6ffcf420eacf23c8016fd9c95fc7958584e59e81c596a645e2 856 kind=0
 module fn fn.wasm sha256:b3edebd8bf4689b690ff13b8692c68d306ebec480e04663cd3d70e0f0acadc3c 54027 kind=1 arity=68
-leaf meta 0 "eve.hamt-util/accumulate-512"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01accumulate-512"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01acc"
-leaf meta 10 "\x01buf"
-leaf meta 11 "\x01off"
-leaf meta 12 "\x01sec-off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vector?"
 leaf fn 1 "map?"
 leaf fn 2 "record?"
@@ -54,14 +34,10 @@ leaf fn 27 "persistent!"
 leaf fn 28 "assoc"
 leaf fn 29 "vs.core/num-long"
 leaf fn 30 "vs.core/num-mul"
-inline eve.hamt-util/add64
-inline eve.hamt-util/m32to64
-inline eve.hamt-util/read-u64le
-inline eve.hamt-util/s64
-inline eve.hamt-util/xor64
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t2 :long t4] [:Arith :add t3 :long t6] [:Arith :add t4 :long t5] [:Arith :add t5 :long t8] [:Arith :add t6 :long t7] [:Arith :add t7 :long t9] [:Assoc t10 :long [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t11] [:Assoc t11 :long [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t12] [:Join t0 t12 t10]] [:fn [[t0 t1 t2 t3] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.hamt-util/accumulate-512" ["acc" "buf" "off" "sec-off"] [1 :if [2 :if [3 :op "vector?" ["any"] [4 :var "acc"]] [5 :const :true] [6 :if [7 :any "no-axiom clojure.core/map?"] [8 :if [9 :any "no-axiom clojure.core/record?"] [10 :const :false] [11 :any "no-axiom clojure.core/nil?"]] [12 :const :false]]] [13 :loop [["i" [14 :const 0]] ["acc'1" [15 :var "acc"]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :const 8]] [20 :let "data-val" [21 :call "eve.hamt-util/read-u64le" [22 :var "buf"] [23 :op "+" ["box" "box"] [24 :var "off"] [25 :op "*" ["box" "box"] [26 :var "i"] [27 :const 8]]]] [28 :let "data-key" [29 :call "eve.hamt-util/xor64" [30 :var "data-val"] [31 :call "eve.hamt-util/s64" [32 :op "+" ["box" "box"] [33 :var "sec-off"] [34 :op "*" ["box" "box"] [35 :var "i"] [36 :const 8]]]]] [37 :let "acc'2" [38 :let "t__tdf54040626_2" [39 :var "acc'1"] [40 :let "k__tdf54040626_2" [41 :op "bit-xor" ["raw" "raw"] [42 :var "i"] [43 :const 1]] [44 :let "x__tdf54040626_2" [45 :call "eve.hamt-util/add64" [46 :any "dom nth"] [47 :var "data-val"]] [48 :any "assoc!-receiver"]]]] [49 :let "acc'3" [50 :let "t__tdf54040626_5" [51 :var "acc'2"] [52 :let "k__tdf54040626_5" [53 :var "i"] [54 :let "x__tdf54040626_5" [55 :call "eve.hamt-util/add64" [56 :any "dom nth"] [57 :call "eve.hamt-util/m32to64" [58 :any "no-axiom second"] [59 :any "no-axiom first"]]] [60 :let "r__tdf54040626_5" [61 :any "no-axiom vs.core/rt-assoc-door"] [62 :if [63 :any "no-axiom vs.core/rt-same?"] [64 :var "r__tdf54040626_5"] [65 :any "no-axiom vs.core/prog--assoc!--3"]]]]]] [66 :let "_" [67 :any "no-axiom vs.core/rt-drop-own"] [68 :recur [69 :op "inc" ["raw"] [70 :var "i"]] [71 :var "acc'3"]]]]]]] [72 :var "acc'1"]]] [73 :loop [["i'1" [74 :const 0]] ["acc'4" [75 :var "acc"]]] [76 :if [77 :op "<" ["raw" "raw"] [78 :var "i'1"] [79 :const 8]] [80 :let "data-val'1" [81 :call "eve.hamt-util/read-u64le" [82 :var "buf"] [83 :op "+" ["box" "box"] [84 :var "off"] [85 :op "*" ["box" "box"] [86 :var "i'1"] [87 :const 8]]]] [88 :let "data-key'1" [89 :call "eve.hamt-util/xor64" [90 :var "data-val'1"] [91 :call "eve.hamt-util/s64" [92 :op "+" ["box" "box"] [93 :var "sec-off"] [94 :op "*" ["box" "box"] [95 :var "i'1"] [96 :const 8]]]]] [97 :let "acc'5" [98 :any "no-axiom assoc"] [99 :let "acc'6" [100 :any "no-axiom assoc"] [101 :let "_'1" [102 :any "no-axiom vs.core/rt-drop-own"] [103 :recur [104 :op "inc" ["raw"] [105 :var "i'1"]] [106 :var "acc'6"]]]]]]] [107 :var "acc'4"]]]]]
 cost none :any 7
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

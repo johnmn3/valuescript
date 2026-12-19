@@ -1,9 +1,11 @@
 apply
-clojure.core/conj!
 clojure.core/persistent!
 clojure.core/transient
 java.io.Reader/-read-chars
 java.nio.charset.Charset/-from-code-points
 nil?
 str
+vs.core/prog--conj!--2
+vs.core/rt-conj-door
+vs.core/rt-same?
 vs.macros/defn-core

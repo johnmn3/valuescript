@@ -1,4 +1,3 @@
-clojure.core/merge
 eve.slab-io/alloc!
 eve.slab-io/write-i32!
 eve.slab-io/write-u8!
@@ -9,9 +8,4 @@ eve.vec/SABVECROOT_SHIFT_OFFSET
 eve.vec/SABVECROOT_TAIL_LEN_OFFSET
 eve.vec/SABVECROOT_TAIL_OFFSET
 eve.vec/SabVecRoot-type-id
-list
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

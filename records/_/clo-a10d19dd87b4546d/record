@@ -1,0 +1,23 @@
+vs-record 1
+name clo-a10d19dd87b4546d
+source vendor/eve/src/eve/jlog.cljc
+span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
+module clo-a10d19dd87b4546d clo-a10d19dd87b4546d.wasm sha256:5d9b3b4821491ea243c15366dd6950e89e15ec165f13478db7e7cadba5de9ea0 5116 kind=1 cid=clo-a10d19dd87b4546d capc=0 argc=2 arity=66
+leaf clo-a10d19dd87b4546d 0 "\x02:body"
+leaf clo-a10d19dd87b4546d 1 "vs.core/rt-get-door"
+leaf clo-a10d19dd87b4546d 2 "vs.core/prog--get--2"
+leaf clo-a10d19dd87b4546d 3 "eve.jlog/K_COMMIT"
+leaf clo-a10d19dd87b4546d 4 "lookup-value"
+leaf clo-a10d19dd87b4546d 5 "\x02:kind"
+leaf clo-a10d19dd87b4546d 6 "=="
+leaf clo-a10d19dd87b4546d 7 "eve.jlog/K_NOREDO"
+leaf clo-a10d19dd87b4546d 8 "alength"
+leaf clo-a10d19dd87b4546d 9 "vs.core/num-ge"
+leaf clo-a10d19dd87b4546d 10 "aget"
+leaf clo-a10d19dd87b4546d 11 "vs.core/num-bnot"
+leaf clo-a10d19dd87b4546d 12 "vs.core/rt-lng-bits"
+leaf clo-a10d19dd87b4546d 13 "identity"
+leaf clo-a10d19dd87b4546d 14 "vs.core/rt-vec-lit"
+leaf clo-a10d19dd87b4546d 15 "vs.core/prog-h-lin-assoc"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

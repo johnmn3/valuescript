@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Double/__form27
 source src/java/lang/Double.vs
-span sha256:e848698421d1e252f495f4ad1fb02166e8c460168577e9f8af46f101e445b697 361
+span sha256:cf2e593b7d8aa10d89281e4d8469cdf8abaef3d729c03caf3efe6e26a1c47e04 348
 module meta meta.wasm sha256:6985517e66c56e778ee44fc0bf394e4571b6467bd9cfcd230596c5ed0fb80a79 491 kind=0
 leaf meta 0 "java.lang.Double/limbs-mul-small"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 85 stream
+pipeline abi modules 80 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

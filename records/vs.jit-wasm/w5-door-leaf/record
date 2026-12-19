@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-door-leaf
 source src/vs/jit_wasm.vs
 span sha256:d5f5c69c6d6cd4441babb1d6758024326845a62091c1c98fd3db1f8894119a45 460
-module fn fn.wasm sha256:9c6bbdf605b870d5c2602c3e8522f4914dcf1f399aff4d2734f344d9dece0088 4166 kind=1
-module meta meta.wasm sha256:390a6081234e1dfea16a4f0bbcb199877d4624ad5a469599a5a691c781fecb33 692 kind=0
+module fn fn.wasm sha256:a5c19b4d9ca6dd9e4093cfa6dbc9691202a9e206b013a090f1537558258ae799 4478 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -19,22 +18,6 @@ leaf fn 11 "vs.jit-wasm/uni-callee-name"
 leaf fn 12 "aget"
 leaf fn 13 "clojure.core/aget"
 leaf fn 14 "vs.core/aget"
-leaf meta 0 "vs.jit-wasm/w5-door-leaf"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-door-leaf"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-aget-name?
@@ -43,5 +26,7 @@ inline vs.jit-wasm/w5-rung-simple?
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :long]]]
 typed 0 any,any,any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-door-leaf vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

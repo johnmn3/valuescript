@@ -2,12 +2,12 @@ vs-record 1
 name vs.interop/supers
 source src/vs/interop.vs
 span sha256:bf788025a3b6576d1572c32210ebf80a036c2c40d6bbd069b2179d468defb82b 247
-module fn fn.wasm sha256:098645382424cac0d7443b87292595e1977c4544aa4ff524cf995c3f90fc809c 982 kind=1 arity=65
+module fn fn.wasm sha256:bb726182501e457a7dcc51cbcbce8ca306dd75cb9f047e056846ef3b3c24e210 1004 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
 leaf fn 3 "java.lang.Class"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "\x02:name"
 leaf fn 6 "vs.interop/linearize"
 leaf fn 7 "rest"
@@ -19,8 +19,10 @@ leaf fn 12 "map"
 leaf fn 13 "set"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :name] t1] [:Get t0 [:key :vs-type] t2] [:Join [:tuple t1] [:vec [:any :ambiguous]] t3] [:Join t3 [:vec [:any :ambiguous]] t4] [:Seqable t4 [:any :ambiguous]]] [:fn [[t0] [:or :nil [:set [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
 pipeline abi modules 1 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/supers" ["c"] [1 :if [2 :call "vs.interop/class?*" [3 :var "c"]] [4 :let "ss" [5 :call "vs.interop/supers-of" [6 :any "dom get"]] [7 :if [8 :any "no-axiom empty?"] [9 :const nil] [10 :any "no-axiom set"]]] [11 :const nil]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,28 +3,12 @@ name vs.analyzer/wm-export-of
 source src/vs/analyzer.vs
 span sha256:d9666c8b688136585790132550c40db7324be651156673cd1f27195fac1d7374 242
 module fn fn.wasm sha256:77eae83c21c40e9a5078f0cc3d38701723aac4c4fff7362f547b4b57d4a7741e 1122 kind=1
-module meta meta.wasm sha256:dde2f47bf3269d46c15457fceea5822bc84293915f88d371bc468b3930bcea29 696 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/wm-export-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wm-export-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01exports"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01kind"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,24 +3,10 @@ name vs.jit-wasm/ir-set-count
 source src/vs/jit_wasm.vs
 span sha256:7ffe800a867df2e60aca9423e1e011dc8904feb9f65b8458ad2a1d66131947b1 59
 module fn fn.wasm sha256:1cab550dffd848b860699b04c24422f215f4f9cc1c6f75583aadb6a3238c97e9 392 kind=1
-module meta meta.wasm sha256:ff2199f0114471c9cde1675c89c7c33fa60fca76a792dbfc32583d1275324661 665 kind=0
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf meta 0 "vs.jit-wasm/ir-set-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ir-set-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

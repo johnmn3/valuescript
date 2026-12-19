@@ -1,10 +1,11 @@
-<
-=
->
 ex-info
-inc
 mmap/load-i32
 mmap/wait-i32
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-inc
+vs.core/num-lt
+vs.core/rt-dbl-bits
 vs.core/rt-kvmap-own
 vs.macros/cond-core
 vs.macros/defn-core

@@ -5,9 +5,12 @@ span sha256:bcb57190114939608e094558519deb10ae5f90c385dd8508af5cfa45f8b700a1 38
 module fn fn.wasm sha256:239ccb548c483377942fbe6c50906c770cfbb9436e4b4ad7f514e67c09fc07f4 440 kind=1 arity=65
 leaf fn 0 "System/exit"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "System/exit"]]]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 137 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.System/exit" ["status"] [1 :call "System/exit" [2 :var "status"]]]
 cost none :callee 1
+caps wasi:cli/exit
+caps-direct wasi:cli/exit System/exit
+caps-path wasi:cli/exit java.lang.System/exit System/exit
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

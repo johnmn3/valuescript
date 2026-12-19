@@ -2,25 +2,7 @@ vs-record 1
 name eve.set/bytes-equal?
 source vendor/eve/src/eve/set.cljc
 span sha256:a5000114596bf610071bf1c569301e5d3ed14d2a53f6eee3318b293b6aa26329 45
-module meta meta.wasm sha256:44e678254761d80dea93b2340dd576f965c3c062aedbc099c88415b967855a8c 804 kind=0
 module fn fn.wasm sha256:00908e863015443481124d3f7bb8a126bde4365424b490214ee0efb2f2f1215a 2376 kind=1 arity=66
-leaf meta 0 "eve.set/bytes-equal?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bytes-equal?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "=="
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -30,10 +12,10 @@ leaf fn 5 "aget"
 leaf fn 6 "vs.core/rt-long-of"
 leaf fn 7 "vs.core/num-double"
 leaf fn 8 "vs.core/num-not-equals"
-inline eve.encoding/bytes=
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/bytes-equal?" ["a" "b"] [1 :call "eve.encoding/bytes=" [2 :var "a"] [3 :var "b"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

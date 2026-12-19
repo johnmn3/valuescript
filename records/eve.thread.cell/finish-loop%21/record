@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.cell/finish-loop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:93f5d76782578d6a69c104d4293a870a65b0cae40e136e8b49b7766e48046740 712
-module meta meta.wasm sha256:a2a3e4091a6228ecf836812d06b1e7683d493534b096a27b868d4b63a0af08d1 1259 kind=0
 module fn fn.wasm sha256:bca9d3b0a90d9b6cea95b483d0494a1ec6b343f7e1d778ccc72020c8fd261ca7 3944 kind=1 arity=64
-leaf meta 0 "eve.thread.cell/finish-loop!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01finish-loop!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The outermost loop ends. If it kept messages that were not eve.thread's, what is still in the mailbox is handled\x0a   (eve.thread's own) or kept too, then every kept message is handed back to this thread's own queue in the order it\x0a   came. If it kept none there is nothing to reorder: the mailbox is left as it is (eve.thread's own messages in it are\x0a   handled by the thread's next eve.thread loop) \xe2\x80\x94 a receive! saved per wait."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:st"
@@ -63,12 +45,10 @@ leaf fn 38 "vs.core/num-add"
 leaf fn 39 "mmap/notify!"
 leaf fn 40 "vs.core/rt-drop-own"
 leaf fn 41 "next"
-inline eve.thread-host/self
-inline eve.thread-host/send!
-inline eve.thread.cell/st
 type 1 [:fn [[] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/finish-loop!" [] [1 :if [2 :any "no-axiom seq"] [3 :let "_" [4 :loop [] [5 :let "m" [6 :call "eve.thread-host/receive!" [7 :const 0]] [8 :if [9 :any "no-axiom not"] [10 :let "_'1" [11 :call "eve.thread.cell/handle!" [12 :var "m"]] [13 :recur]] [14 :const nil]]]] [15 :let "ms" [16 :any "dom get"] [17 :let "_'2" [18 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [19 :let "_'3" [20 :loop [["doseq__0" [21 :let "doseq-c__0" [22 :var "ms"] [23 :if [24 :any "no-axiom vs.core/rt-kvec?"] [25 :if [26 :op "<" ["raw" "raw"] [27 :const 0] [28 :any "count-receiver"]] [29 :var "doseq-c__0"] [30 :const nil]] [31 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [32 :if [33 :any "no-axiom vs.core/rt-kvec?"] [34 :const 0] [35 :const -1]]] ["doseq-n__0" [36 :if [37 :op "<" ["raw" "raw"] [38 :var "doseq-i__0"] [39 :const 0]] [40 :const 0] [41 :any "count-receiver"]]]] [42 :if [43 :var "doseq__0"] [44 :let "m'1" [45 :if [46 :op "<" ["raw" "raw"] [47 :var "doseq-i__0"] [48 :const 0]] [49 :any "no-axiom clojure.core/first"] [50 :any "dom nth"]] [51 :let "_'4" [52 :any "no-axiom vs.core/rt-drop-own"] [53 :recur [54 :if [55 :op "<" ["raw" "raw"] [56 :var "doseq-i__0"] [57 :const 0]] [58 :any "no-axiom clojure.core/next"] [59 :if [60 :op "<" ["raw" "raw"] [61 :op "+" ["raw" "raw"] [62 :var "doseq-i__0"] [63 :const 1]] [64 :var "doseq-n__0"]] [65 :var "doseq__0"] [66 :const nil]]] [67 :if [68 :op "<" ["raw" "raw"] [69 :var "doseq-i__0"] [70 :const 0]] [71 :const -1] [72 :op "+" ["raw" "raw"] [73 :var "doseq-i__0"] [74 :const 1]]] [75 :var "doseq-n__0"]]]] [76 :const nil]]] [77 :const nil]]]]] [78 :const nil]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,64 +2,43 @@ vs-record 1
 name eve.crypto/hmac-sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:7b661aa9e33aac397ea788bae5bb0a186de71b9319f6688638b9dbaefcadbd5c 640
-module meta meta.wasm sha256:1f687f607d89b5f855424825c15a16d6ff0225b312104f3e1350d6122057013f 998 kind=0
-module fn fn.wasm sha256:687652a54247493c6fa2b827602642db4065ec6dc29456eaa59ae8ffadd94245 2019 kind=1 arity=66
-leaf meta 0 "eve.crypto/hmac-sha256"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hmac-sha256"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "RFC 2104 over the kernel's SHA-256 row: a key past the 64-byte block hashed first, then\x0a   H((K \xe2\x8a\x95 opad) \xe2\x80\x96 H((K \xe2\x8a\x95 ipad) \xe2\x80\x96 msg)) \xe2\x80\x94 the pads are 64-byte binaries, each join one kernel copy"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01key"
-leaf meta 12 "\x01msg"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:ec679dcb5573b073a7b71f314b78693bbc010c8da59c86235ac10f517067d922 2381 kind=1 arity=66
 leaf fn 0 "hmac-sha256"
 leaf fn 1 "eve.crypto/b1"
-leaf fn 2 "vs.core/char-count"
-leaf fn 3 "vs.core/num-gt"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
 leaf fn 4 "vs.core/rt-crypto-sha256"
 leaf fn 5 "vs.base.bin/bin"
-leaf fn 6 "count"
-leaf fn 7 "transient"
+leaf fn 6 "transient"
+leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "binary-ubyte"
 leaf fn 9 "conj!"
 leaf fn 10 "persistent!"
-leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "repeat"
-leaf fn 13 "into"
-leaf fn 14 "clo-03f57579aee06bb0"
-leaf fn 15 "mapv"
-leaf fn 16 "vs.base.bin/of-ints"
-leaf fn 17 "clo-f205d0a102d799aa"
-leaf fn 18 "vs.core/rt-vec-lit"
-leaf fn 19 "vs.base.bin/join"
-leaf fn 20 "some?"
-leaf fn 21 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 22 "lookup-value"
-leaf fn 23 "deref"
-leaf fn 24 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 25 "\x02:type"
-leaf fn 26 "\x02:eve/no-bin"
-leaf fn 27 "zipmap"
-leaf fn 28 "ex-info"
-leaf fn 29 "throw-error"
-leaf fn 30 "\x02:view-bytes"
-leaf fn 31 "vs.core/rt-get-door"
-leaf fn 32 "vs.core/prog--get--2"
-inline eve.crypto/out
-inline vs.base.bin/ints
+leaf fn 11 "repeat"
+leaf fn 12 "into"
+leaf fn 13 "clo-03f57579aee06bb0"
+leaf fn 14 "mapv"
+leaf fn 15 "vs.base.bin/of-ints"
+leaf fn 16 "clo-f205d0a102d799aa"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.base.bin/join"
+leaf fn 19 "some?"
+leaf fn 20 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 21 "lookup-value"
+leaf fn 22 "deref"
+leaf fn 23 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 24 "\x02:type"
+leaf fn 25 "\x02:eve/no-bin"
+leaf fn 26 "zipmap"
+leaf fn 27 "ex-info"
+leaf fn 28 "throw-error"
+leaf fn 29 "\x02:view-bytes"
+leaf fn 30 "vs.core/rt-get-door"
+leaf fn 31 "vs.core/prog--get--2"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto/hmac-sha256" ["key" "msg"] [1 :let "k" [2 :call "eve.crypto/b1" [3 :var "key"] [4 :const :other]] [5 :let "m" [6 :call "eve.crypto/b1" [7 :var "msg"] [8 :const :other]] [9 :let "k'1" [10 :call "vs.base.bin/ints" [11 :if [12 :op ">" ["raw" "raw"] [13 :any "count-receiver"] [14 :const 64]] [15 :any "no-axiom vs.core/rt-crypto-sha256"] [16 :var "k"]]] [17 :let "k'2" [18 :any "no-axiom into"] [19 :let "ipad" [20 :call "vs.base.bin/of-ints" [21 :any "no-axiom mapv"]] [22 :let "opad" [23 :call "vs.base.bin/of-ints" [24 :any "no-axiom mapv"]] [25 :call "eve.crypto/out" [26 :any "no-axiom vs.core/rt-crypto-sha256"]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

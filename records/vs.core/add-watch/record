@@ -3,29 +3,10 @@ name vs.core/add-watch
 source src/vs/core.vs
 span sha256:4e1cf2053b7341a707e5abf57e1790bdb538cee308de5645fd66445d917eac54 335
 module fn fn.wasm sha256:b464841274e756b1370bd907a525803caf02bd7567faae23bd385ac8e281165f 408 kind=1
-module meta meta.wasm sha256:7214ede65822087ebd846d29da246446ef379d6dd8d0d6fd74936051497103b8 959 kind=0
 leaf fn 0 "add-watch"
 leaf fn 1 "vs.core/-atom-check!"
 leaf fn 2 "vs.core/prog--add-watch--3"
-leaf meta 0 "vs.core/add-watch"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01add-watch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Register a watch fn under `key`; fired as (f key atom old new) on every\x0a   successful write, in the order the keys were added. The program rows'\x0a   `add-watch` (the atom's aux meta map: \"watches\" and \"watch-order\").\x0a   Returns the atom."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01atm"
-leaf meta 12 "\x01key"
-leaf meta 13 "\x01f"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] :string [:any :call-any]] [:any :call-any]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

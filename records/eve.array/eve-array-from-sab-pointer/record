@@ -2,25 +2,7 @@ vs-record 1
 name eve.array/eve-array-from-sab-pointer
 source vendor/eve/src/eve/array.cljc
 span sha256:0a0373664be8f2271aeddc2c7629e4266430ee9beb3bd222fc669ff7728f35fc 275
-module meta meta.wasm sha256:c0569baa4f4490cf29f18d04ed21f254caaa75abeab0be2e40b57ed688829114 845 kind=0
-module fn fn.wasm sha256:0b4a40c0c4c3a5a639c7d6e8e4cffc56ee3920758f5d312cf6736025316003d4 19286 kind=1 arity=66
-leaf meta 0 "eve.array/eve-array-from-sab-pointer"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eve-array-from-sab-pointer"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01slab-off"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:8783e19b77a6233d9334e8147753f20e441fd3646efde0ca7b2843502d22303c 19598 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/u8"
@@ -49,14 +31,11 @@ leaf fn 24 "vs.core/rt-typed-t"
 leaf fn 25 "vs.core/num-bnot"
 leaf fn 26 "vs.core/num-add"
 leaf fn 27 "mmap/i32"
-inline eve.array/->EveArray
-inline eve.array/make-eve-array-instance
-inline eve.array/subtype->atomic?
-inline eve.array/subtype->elem-shift
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/eve-array-from-sab-pointer" ["sio" "slab-off"] [1 :let "byte0" [2 :call "eve.slab-io/read-u8" [3 :var "sio"] [4 :var "slab-off"] [5 :const 0]] [6 :if [7 :any "no-axiom vs.core/num-le"] [8 :call "eve.array/->EveArray" [9 :var "sio"] [10 :var "slab-off"] [11 :var "byte0"] [12 :call "eve.array/subtype->elem-shift" [13 :var "byte0"]] [14 :call "eve.array/subtype->atomic?" [15 :var "byte0"]] [16 :const nil]] [17 :call "eve.array/make-eve-array-instance" [18 :var "sio"] [19 :var "slab-off"]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

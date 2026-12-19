@@ -1,10 +1,4 @@
-clojure.core/merge
 js/kr.runtime_deref
-list
-vs.core/prog-h-def-meta!
 vs.core/rt-atom-write!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-passoc
-vs.core/rt-var-of-fn
 vs.macros/defn-core

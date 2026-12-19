@@ -3,33 +3,14 @@ name vs.wasm.backend/d-emit-irget
 source src/vs/wasm/backend.vs
 span sha256:e839731b2cc95fa5c18a0c335154160a926273fe1c941089f63944bd6a207912 363
 module fn fn.wasm sha256:401bd0dbe607cce9bd1fad1a932e9efb3153655e2e727992d5c00d747df31be8 1202 kind=1
-module meta meta.wasm sha256:1db136d64f0f0f93942198e58fff04ac8ef6304e70458f52aad1558ccddb1eda 892 kind=0
 leaf fn 0 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
 leaf fn 1 "vs.compiler-utils/pair"
 leaf fn 2 "vs.wasm.backend/host-type"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/d-emit-irget"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-irget"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-irget: (ir-get receiver KEY) at the -wirgf field offset \xe2\x80\x94 internId @+24 a raw i32, else a slab offset\x0a   -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01off"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

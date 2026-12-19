@@ -3,10 +3,7 @@ name vs.core/prog-h-fold-floor
 source src/vs/core.vs
 span sha256:a8db44a07aa3d6c663ee8d845f6a952ac3fb780a3d984355c79161945c54d948 27
 module value value.wasm sha256:c65b5d6f299a36637aea0ddd8472c4e4c355510e8151b81cf771173e2bdf8d2a 316 kind=2
-module meta meta.wasm sha256:f18ef22202ba0b1993ad0c8a5b74d55bc5f4e21db7b238b3869fe29461a6c562 415 kind=0
-leaf meta 0 "vs.core/prog-h-fold-floor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

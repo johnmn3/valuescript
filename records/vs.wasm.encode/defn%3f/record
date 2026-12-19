@@ -2,32 +2,16 @@ vs-record 1
 name vs.wasm.encode/defn?
 source src/vs/wasm/encode.vs
 span sha256:9a441dcddd84ad3c15e904f0b77301a6c94207b9c193a1743c3a11584abf9de4 76
-module fn fn.wasm sha256:b74630478f20cf53b40547c899c9ce602791c9b83b9cbd5f109234d78e363148 832 kind=1
-module meta meta.wasm sha256:40db6235b8629569dae94f0e72211378c90acbfa968c3cbefe03cbaf2b699e09 713 kind=0
-leaf fn 0 "vs.form-runtime/isList"
-leaf fn 1 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:8b573fc18f5afff459067d6cc7e6bd4a7b5ac8e43d7d2ba2ca23016b3f8d8d55 847 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.form-runtime/formNth"
 leaf fn 4 "\x01wasm\x00defn"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "\x01wasm\x00defn-"
-leaf meta 0 "vs.wasm.encode/defn?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01defn?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/head
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

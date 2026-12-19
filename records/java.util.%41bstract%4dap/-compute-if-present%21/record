@@ -2,39 +2,24 @@ vs-record 1
 name java.util.AbstractMap/-compute-if-present!
 source src/java/util/AbstractMap.vs
 span sha256:e1e7ed4bc27b6c862f80200c86fe1bb423aeb9c08fe85e98ce99c1a050c53acb 223
-module fn fn.wasm sha256:55d6b3ce00ee2f43b79711f37d0204a297660ed4b3c409c4d67ee761486d947a 3019 kind=1 arity=67
+module fn fn.wasm sha256:cfde5a9ec2a3350872efbb35f54896e32938a104bad1bc05c190c4f8431c69f8 1229 kind=1 arity=67
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:sorted"
-leaf fn 4 "true?"
-leaf fn 5 "\x02:es"
-leaf fn 6 "\x02:cmp"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "count"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "quot"
-leaf fn 16 "nth"
-leaf fn 17 "first"
-leaf fn 18 "compare"
-leaf fn 19 "fn?"
-leaf fn 20 "false?"
-leaf fn 21 "vs.interop/invoke"
-leaf fn 22 "second"
-leaf fn 23 "\x02:m"
-leaf fn 24 "contains?"
-leaf fn 25 "apply"
-leaf fn 26 "java.util.AbstractMap/-remove!"
-leaf fn 27 "java.util.AbstractMap/-put!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Counted t4] [:Counted t5] [:Counted t6] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t9]] [:Get t11 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t12]]]] [:Get t11 [:key :es] t4] [:Get t11 [:key :m] t15] [:Get t11 [:key :sorted] t17] [:Get t13 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t14]]]] [:Get t13 [:key :es] t6] [:Get t13 [:key :m] t16] [:Get t13 [:key :sorted] t19] [:Get t15 [:or :nil t1] t20] [:Get t16 [:or :nil t1] t21] [:Get t7 [:any :ambiguous] t8] [:Get t9 [:key :cmp] [:or :nil [:fn [[[:any :ambiguous] [:any :ambiguous]] t10]]]] [:Get t9 [:key :es] t5] [:Get t9 [:key :m] t7] [:Get t9 [:key :sorted] t18] [:Join :long t10 t25] [:Join :long t12 t22] [:Join :long t14 t23] [:Join :long t22 t24] [:Join :long t23 t26] [:Join :long t25 t27] [:Join [:tuple [:any :ambiguous] t8] :nil t38] [:Join [:tuple [:or :nil t1] t20] :nil t34] [:Join [:tuple [:or :nil t1] t21] :nil t36] [:Join t28 :nil t29] [:Join t29 t34 t35] [:Join t30 :nil t31] [:Join t31 t36 t37] [:Join t32 :nil t33] [:Join t33 t38 t39] [:Seqable t28 t1] [:Seqable t30 t1] [:Seqable t32 [:any :ambiguous]] [:Seqable t4 t28] [:Seqable t5 t32] [:Seqable t6 t30]] [:fn [[t0 [:or :nil t1] [:fn [[[:or :nil t1] t2] t3]]] [:any :ambiguous]]]]
-pipeline abi modules 23 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "java.util.AbstractMap/-find"
+leaf fn 5 "second"
+leaf fn 6 "fn?"
+leaf fn 7 "apply"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "java.util.AbstractMap/-remove!"
+leaf fn 10 "java.util.AbstractMap/-put!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Counted t3] [:Counted t4] [:Counted t5] [:Get t0 [:key :state] [:atom t12]] [:Get t0 [:key :state] [:atom t14]] [:Get t0 [:key :state] [:atom t16]] [:Get t10 [:any [:no-summary "vs.core/prog--nth--2"]] t11] [:Get t12 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t13]]]] [:Get t12 [:key :es] t3] [:Get t12 [:key :m] t6] [:Get t12 [:key :sorted] t18] [:Get t14 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t15]]]] [:Get t14 [:key :es] t4] [:Get t14 [:key :m] t8] [:Get t14 [:key :sorted] t19] [:Get t16 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t17]]]] [:Get t16 [:key :es] t5] [:Get t16 [:key :m] t10] [:Get t16 [:key :sorted] t20] [:Get t6 [:any [:no-summary "vs.core/prog--nth--2"]] t7] [:Get t8 [:any [:no-summary "vs.core/prog--nth--2"]] t9] [:Join :long t13 t21] [:Join :long t15 t22] [:Join :long t17 t23] [:Join :long t21 t24] [:Join :long t22 t25] [:Join :long t23 t26] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t11] :nil t29] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t7] :nil t27] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t9] :nil t28]] [:fn [[t0 [:any [:no-summary "vs.core/prog--nth--2"]] [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] t1] t2]]] [:any :ambiguous]]]]
+pipeline abi modules 6 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-compute-if-present!" ["this" "k" "f"] [1 :let "old" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :let "nv" [7 :call "java.util.AbstractCollection/-fn2" [8 :var "f"] [9 :var "k"] [10 :var "old"] [11 :const :other]] [12 :if [13 :any "no-axiom nil?"] [14 :let "_" [15 :call "java.util.AbstractMap/-remove!" [16 :var "this"] [17 :var "k"]] [18 :const nil]] [19 :let "_'1" [20 :call "java.util.AbstractMap/-put!" [21 :var "this"] [22 :var "k"] [23 :var "nv"]] [24 :var "nv"]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

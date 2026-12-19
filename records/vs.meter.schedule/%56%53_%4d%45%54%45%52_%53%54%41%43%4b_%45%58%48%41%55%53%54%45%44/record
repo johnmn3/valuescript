@@ -3,10 +3,7 @@ name vs.meter.schedule/VS_METER_STACK_EXHAUSTED
 source src/vs/meter/schedule.vs
 span sha256:d0470811c9202d30d02c1e2350f5e18d38f437f54df83b575e503a0bc61e88ce 33
 module value value.wasm sha256:13ebd37a49d419415f5f67972e0c26f15ff168bef31c1cdf40c09ae096c4e6f7 316 kind=2
-module meta meta.wasm sha256:08ad1538efd01300a6f0b6725f84a9272bdb96f59ffd0c9d064955fb64d2d9c3 432 kind=0
-leaf meta 0 "vs.meter.schedule/VS_METER_STACK_EXHAUSTED"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

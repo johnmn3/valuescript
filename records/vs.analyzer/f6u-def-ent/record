@@ -3,7 +3,6 @@ name vs.analyzer/f6u-def-ent
 source src/vs/analyzer.vs
 span sha256:4bc3422aeeaf012ef7da8a372e75b9b7e8cc352aa9e99d057239fd0d448388fb 328
 module fn fn.wasm sha256:19b70842a2c643a70cb478b41b0f2b7e35e8a419f04beec665ed1d0757dd6016 2235 kind=1
-module meta meta.wasm sha256:b8f9bfb004ec4c9634e3c9539de9215ec91792348464dfcb5bfa38e012a450d7 664 kind=0
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,20 +11,7 @@ leaf fn 4 "form-count"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/f6u-def-ent"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6u-def-ent"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qname"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

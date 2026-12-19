@@ -2,36 +2,16 @@ vs-record 1
 name eve.hamt-util/fold-hash-int
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:0ad4ebff123b543729778035ede21a648dda95b0ffd8b4e8202e8c1b575d6f1e 342
-module meta meta.wasm sha256:f9c8de43f767c8cfd16c7d5a41fa2986df2fd5c8504bcb69e60345c7993d3ef8 981 kind=0
 module fn fn.wasm sha256:0fd13edf330ebfe0ebccfb240a5fd16664118a7246c3ea66d732c4dc11e4af1e 15880 kind=1 arity=65
-leaf meta 0 "eve.hamt-util/fold-hash-int"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fold-hash-int"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The int32-shaped fold of a 16-byte wide hash: XOR of its four\x0a   big-endian u32 words, as a signed int32. This is what the\x0a   language-visible `hash` returns for wide-hashable values."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01hb"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
 leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/num-double"
-inline eve.hamt-util/read-u32be
-inline eve.hamt-util/xor32
-inline eve.int32/i32
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.hamt-util/fold-hash-int" ["hb"] [1 :call "eve.int32/i32" [2 :call "eve.hamt-util/xor32" [3 :call "eve.hamt-util/xor32" [4 :call "eve.hamt-util/read-u32be" [5 :var "hb"] [6 :const 0]] [7 :call "eve.hamt-util/read-u32be" [8 :var "hb"] [9 :const 4]]] [10 :call "eve.hamt-util/xor32" [11 :call "eve.hamt-util/read-u32be" [12 :var "hb"] [13 :const 8]] [14 :call "eve.hamt-util/read-u32be" [15 :var "hb"] [16 :const 12]]]]]]
 cost none :callee 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

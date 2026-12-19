@@ -2,28 +2,7 @@ vs-record 1
 name eve.net.bigops/to-be-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:89672b989f8d476c00986033ea614dcfcfb514804370d9512e1335db90f207e7 354
-module meta meta.wasm sha256:107924d9a2e780faa2f0b24d4730eac49644cbd316f13cc2d02210ae2af87bed 942 kind=0
 module fn fn.wasm sha256:98fba80d696d0e50f02f88387cb84b0b851907247573a317398dac22847e2e5a 1955 kind=1 arity=68
-leaf meta 0 "eve.net.bigops/to-be-by"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bigops"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01to-be-by"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "len big-endian bytes of x \xe2\x89\xa5 0, by divide-mod; small-int is the host's T -> number for a value below 256"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ops"
-leaf meta 12 "\x01small-int"
-leaf meta 13 "\x01x"
-leaf meta 14 "\x01len"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:int"
@@ -38,9 +17,10 @@ leaf fn 10 "assoc"
 leaf fn 11 "vs.core/num-dec"
 leaf fn 12 "vs.core/num-neg?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t4 :long t2 t5] [:Get t6 [:key :int] [:fn [[:long] t7]]] [:Get t6 [:key :mod] [:fn [[t8 t7] t1]]] [:Get t6 [:key :quot] [:fn [[t8 t7] t9]]] [:Join [:map :keyword t10] t0 t6] [:Join [:vec :long] t5 t4] [:Join t3 t9 t8] [:Seqable t0 [:tuple :keyword t10]]] [:fn [[t0 [:fn [[t1] t2]] t3 :long] t4]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 431 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bigops/to-be-by" ["ops" "small-int" "x" "len"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "int" [9 :any "dom get"] [10 :let "mod" [11 :any "dom get"] [12 :let "quot" [13 :any "dom get"] [14 :let "b256" [15 :any "lcall"] [16 :loop [["i" [17 :op "dec" ["raw"] [18 :var "len"]]] ["x'1" [19 :var "x"]] ["out" [20 :any "no-axiom vec"]]] [21 :if [22 :any "no-axiom vs.core/num-neg?"] [23 :var "out"] [24 :recur [25 :op "dec" ["raw"] [26 :var "i"]] [27 :any "lcall"] [28 :any "no-axiom assoc"]]]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

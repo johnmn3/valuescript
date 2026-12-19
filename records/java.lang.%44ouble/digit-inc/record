@@ -2,23 +2,30 @@ vs-record 1
 name java.lang.Double/digit-inc
 source src/java/lang/Double.vs
 span sha256:49fddb98f040c99f5099b43ae17dee3b4f9a39187bcf836afb1b1d013025f38c 294
-module fn fn.wasm sha256:42978423a594f5501bc3cc2e03d03e0fafebb2e77bf60f1794e712c229855211 2070 kind=1 arity=65
+module fn fn.wasm sha256:bf431485c71a42f3b099a06342a4e99bac8fda68881d9490e8d85e1e522c7f91 4501 kind=1 arity=65
 leaf fn 0 "vector?"
 leaf fn 1 "map?"
 leaf fn 2 "record?"
 leaf fn 3 "meta"
-leaf fn 4 "count"
-leaf fn 5 "transient"
-leaf fn 6 "persistent!"
-leaf fn 7 "cons"
-leaf fn 8 "vec"
-leaf fn 9 "nth"
-leaf fn 10 "assoc"
-leaf fn 11 "assoc!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long t2] [:Assoc t3 :long :long t4] [:Assoc t3 :long t2 t5] [:Counted t0] [:Join [:tuple [:vec [:or :long t1]] :boolean] [:tuple t5 :boolean] t6] [:Join t0 t4 t3] [:Seqable t3 t1]] [:fn [[t0] [:any :ambiguous]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/digit-inc" ["ds"] [1 :if [2 :if [3 :op "vector?" ["any"] [4 :var "ds"]] [5 :const :true] [6 :if [7 :any "no-axiom clojure.core/map?"] [8 :if [9 :any "no-axiom clojure.core/record?"] [10 :const :false] [11 :any "no-axiom clojure.core/nil?"]] [12 :const :false]]] [13 :loop [["i" [14 :any "no-axiom -"]] ["ds'1" [15 :var "ds"]]] [16 :if [17 :any "no-axiom <"] [18 :any "vector-items"] [19 :if [20 :any "no-axiom <"] [21 :any "vector-items"] [22 :recur [23 :any "no-axiom -"] [24 :any "no-axiom clojure.core/assoc!"]]]]] [25 :loop [["i'1" [26 :any "no-axiom -"]] ["ds'2" [27 :var "ds"]]] [28 :if [29 :any "no-axiom <"] [30 :any "vector-items"] [31 :if [32 :any "no-axiom <"] [33 :any "vector-items"] [34 :recur [35 :any "no-axiom -"] [36 :any "no-axiom assoc"]]]]]]]
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "transient"
+leaf fn 7 "persistent!"
+leaf fn 8 "cons"
+leaf fn 9 "vec"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/rt-assoc-door"
+leaf fn 17 "vs.core/prog--assoc!--3"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Assoc t1 :long :long t2] [:Assoc t1 :long [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Counted t0] [:Join [:tuple [:vec [:or :long t4]] :boolean] [:tuple t3 :boolean] t5] [:Join t0 t2 t1] [:Seqable t1 t4]] [:fn [[t0] [:any :ambiguous]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/digit-inc" ["ds"] [1 :if [2 :if [3 :op "vector?" ["any"] [4 :var "ds"]] [5 :const :true] [6 :if [7 :any "no-axiom clojure.core/map?"] [8 :if [9 :any "no-axiom clojure.core/record?"] [10 :const :false] [11 :any "no-axiom clojure.core/nil?"]] [12 :const :false]]] [13 :loop [["i" [14 :op "-" ["raw" "raw"] [15 :any "count-receiver"] [16 :const 1]]] ["ds'1" [17 :var "ds"]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "i"] [21 :const 0]] [22 :any "vector-items"] [23 :if [24 :op "<" ["raw" "raw"] [25 :any "dom nth"] [26 :const 9]] [27 :any "vector-items"] [28 :recur [29 :op "-" ["raw" "raw"] [30 :var "i"] [31 :const 1]] [32 :let "t__tdf9985663_2" [33 :var "ds'1"] [34 :let "k__tdf9985663_2" [35 :var "i"] [36 :let "x__tdf9985663_2" [37 :const 0] [38 :any "assoc!-receiver"]]]]]]]] [39 :loop [["i'1" [40 :op "-" ["raw" "raw"] [41 :any "count-receiver"] [42 :const 1]]] ["ds'2" [43 :var "ds"]]] [44 :if [45 :op "<" ["raw" "raw"] [46 :var "i'1"] [47 :const 0]] [48 :any "vector-items"] [49 :if [50 :op "<" ["raw" "raw"] [51 :any "dom nth"] [52 :const 9]] [53 :any "vector-items"] [54 :recur [55 :op "-" ["raw" "raw"] [56 :var "i'1"] [57 :const 1]] [58 :any "no-axiom assoc"]]]]]]]
 cost none :any 7
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

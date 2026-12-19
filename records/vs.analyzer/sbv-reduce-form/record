@@ -3,7 +3,6 @@ name vs.analyzer/sbv-reduce-form
 source src/vs/analyzer.vs
 span sha256:cef4584fd6298a2e2850fe5a681b7af06cc76d28f3d944d24e243bf00c5efe99 3959
 module fn fn.wasm sha256:781157e19d700ad14f85395637cbbd535c8267f018ef8b9d2f285d664038bd73 8339 kind=1
-module meta meta.wasm sha256:a4c3eae8149b9f4417b96d9ffe6c1b328f175bb76c6dcb616779bcc2bbf2ce3c 701 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.analyzer/shape-off-keys"
 leaf fn 2 "lookup-value"
@@ -61,25 +60,12 @@ leaf fn 53 "vector"
 leaf fn 54 "vs.analyzer/accumulator-1"
 leaf fn 55 "vector?"
 leaf fn 56 "count"
-leaf meta 0 "vs.analyzer/sbv-reduce-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sbv-reduce-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nsc"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/sbv-shape-on?
 inline vs.analyzer/sbv-sym
 inline vs.analyzer/sbv-syms
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/sbv-reduce-form vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

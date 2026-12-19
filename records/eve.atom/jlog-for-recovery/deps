@@ -1,4 +1,3 @@
-clojure.core/merge
 eve.atom/jlog-create-opts
 eve.atom/jlog-path
 eve.atom/jlog-region-opts
@@ -8,16 +7,11 @@ eve.jlog/create!
 eve.jlog/magic
 eve.jlog/open
 eve.process/file-exists?
-list
 not
 vs.core/num-zero?
 vs.core/prog--str--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-str2-door
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

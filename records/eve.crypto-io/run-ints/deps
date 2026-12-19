@@ -1,10 +1,7 @@
 clojure.core/aget
 clojure.core/conj!
-clojure.core/list
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
-clojure.core/with-meta
 eve.host/aget
 eve.host/conj!
 eve.host/persistent!
@@ -13,8 +10,4 @@ vs.core/num-add
 vs.core/num-band
 vs.core/num-inc
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

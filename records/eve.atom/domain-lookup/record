@@ -2,28 +2,8 @@ vs-record 1
 name eve.atom/domain-lookup
 source vendor/eve/src/eve/atom.cljc
 span sha256:e695f15a71cf26452d31a139a237d05e40aaeccc3a1403b2bbeeb3177f031547 336
-module meta meta.wasm sha256:c5b7c51344accd2a12a71cfd20a77dfde3e17877686c24395f1ab6c2ded6b1a8 879 kind=0
 module fn fn.wasm sha256:dc7a3cc74556b4a9b972548d3055be9fda2774520fb09da8f22b27ced7b13963 498 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:bd072c31b69d68b4b3c7ec3f80b96a023e2491f05375b2bc02eeca0fcd43435d 1147 kind=1 arity=67
-leaf meta 0 "eve.atom/domain-lookup"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01domain-lookup"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Look up an atom in a domain by keyword."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01domain"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01not-found"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/domain-lookup"
 leaf fn.1 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
 leaf fn.1 1 "vs.core/rt-ptc-call1"
@@ -42,12 +22,11 @@ leaf fn.1 13 "lookup-value"
 leaf fn.1 14 "\x02:vs-lay--1739884453"
 leaf fn.1 15 "vs.core/rt-struct-alloc-t"
 leaf fn.1 16 "vs.core/rt-struct-set-mut"
-inline eve.atom/-registry-cache
-inline eve.atom/MmapAtom--vs-new
-inline eve.atom/atom-domain-state
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t2 t3 t4] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/domain-lookup" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

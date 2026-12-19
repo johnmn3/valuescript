@@ -1,12 +1,7 @@
-*
-+
--
-<
-=
 NaN?
-java.lang.StrictMath/-bexp
-java.lang.StrictMath/-negz?
-nth
-quot
-vs.macros/cond-core
+java.lang.StrictMath/-dbl
+vs.core/num-band
+vs.core/rt-litbits-hi
+vs.core/rt-litbits-lo
+vs.core/rt-lng-bits
 vs.macros/defn-core

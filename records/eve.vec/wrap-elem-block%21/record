@@ -2,26 +2,7 @@ vs-record 1
 name eve.vec/wrap-elem-block!
 source vendor/eve/src/eve/vec.cljc
 span sha256:9754f83104ea92517f1a363b525c5ffe67eaaeab624c947759711cb9c354b9f7 222
-module meta meta.wasm sha256:34df9e0962c34013f2c21fc608896316d62e228fbfd3a474c7519e6cddf4c516 936 kind=0
 module fn fn.wasm sha256:959f7246d62e17d41053e319e56b22d6083a64e994486e580f6f3da11ae86031 9617 kind=1 arity=66
-leaf meta 0 "eve.vec/wrap-elem-block!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wrap-elem-block!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The offset of a fresh value block holding x's element encoding in\x0a   sio's domain \xe2\x80\x94 the cost of one genuinely new vector element."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-add"
@@ -47,11 +28,11 @@ leaf fn 21 "vs.core/num-lt"
 leaf fn 22 "eve.deftype-proto.alloc/-sio-write-bytes!"
 leaf fn 23 "mmap/i32"
 leaf fn 24 "mmap/u8!"
-inline eve.codec/encode-value
-inline eve.vec/make-value-block!
 type 1 [:all [t0 t1 t2] [[:Arith :add [:or :nil t0] :long t1] [:Arith :add t1 :long t2]] [:fn [[[:or :nil t0] [:or :nil :ratio]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/wrap-elem-block!" ["sio" "x"] [1 :call "eve.vec/make-value-block!" [2 :var "sio"] [3 :call "eve.codec/encode-value" [4 :var "sio"] [5 :var "x"]]]]
 cost none :callee 3
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

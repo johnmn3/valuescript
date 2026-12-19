@@ -2,27 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/register-deftype-constructor!
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:348ca096a64cefce097454e66e995ac5ddf634317f87c315caaaff1c26b27832 896
-module meta meta.wasm sha256:e6b252c11e15e85a6bbab8c9a0d349f6df66ce7d9983adc8db2c6bd008a20834 1143 kind=0
 module fn fn.wasm sha256:16d2e0eeccb1a3191c21b379eb91d244ae33d2383859a720518236dc5fad5acf 1585 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.serialize/register-deftype-constructor!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.serialize"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01register-deftype-constructor!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Register an eve-deftype's constructor under its type-id and name hash.\x0a   While one type holds the type-id, its constructor is the type-id's;\x0a   once two do, the type-id's constructor reads the block's name hash and\x0a   calls the one it names."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-id"
-leaf meta 12 "\x01name-hash"
-leaf meta 13 "\x01ctor-fn"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/deftype-constructors"
 leaf fn 1 "lookup-value"
 leaf fn 2 "assoc-in"
@@ -37,9 +17,10 @@ leaf fn 10 "vs.core/char-count"
 leaf fn 11 "clo-a051e33cd57ad646"
 leaf fn 12 "eve.deftype-proto.serialize/register-type-constructor!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:tuple :long :long]] t2]]]
-pipeline abi modules 394 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 323 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/register-deftype-constructor!" ["type-id" "name-hash" "ctor-fn"] [1 :let "by-hash" [2 :any "dom get"] [3 :call "eve.deftype-proto.serialize/register-type-constructor!" [4 :var "type-id"] [5 :var "type-id"] [6 :if [7 :any "no-axiom =="] [8 :var "ctor-fn"] [9 :fn []]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,33 +2,9 @@ vs-record 1
 name eve.flat.chunk/entries-of-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:024649270949a9b846b28e0f80528d02f6608d8228194d66490a0d40cae9b366 646
-module meta meta.wasm sha256:7829cc948b4aa0f6f0c36b7ca346573488ddb45f186fe27da5bf1cf46a463bdb 1066 kind=0
-module fn fn.wasm sha256:3222fd6e68180182116c3509dc272e7eb7186d3d70051366522f27941afa4924 6084 kind=1 arity=66
+module fn fn.wasm sha256:5a8382bb15f56c07695746fcb292b65a2b21a374b0a3652786603b66d49a2bf3 6402 kind=1 arity=66
 module value value.wasm sha256:51ea9fad5e535945a68d7234e7293717fe0e2733d50af2c9896aad04580451ad 525 kind=2
-module meta.1 meta.1.wasm sha256:3ee63dd310dea8e2e666a6c59dd8a14366e890604c3f8104d3fb7dadfbad242a 712 kind=0
-leaf meta 0 "eve.flat.chunk/entries-of-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01entries-of-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[[key value] ...] of the map node at off (MAP, KMAP, or a row's map)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01off"
-leaf meta 17 "\x01long"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+module meta meta.wasm sha256:3ee63dd310dea8e2e666a6c59dd8a14366e890604c3f8104d3fb7dadfbad242a 712 kind=0
 leaf fn 0 "identity"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -65,24 +41,22 @@ leaf value 0 "eve.flat.chunk/entries-of-node"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
 leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/entries-of-node"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01entries-of-node"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
-inline eve.flat.chunk/map-parts
-inline eve.flat.chunk/tag-at
-inline eve.flat.chunk/width-of
+leaf meta 0 "eve.flat.chunk/entries-of-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01entries-of-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/entries-of-node" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

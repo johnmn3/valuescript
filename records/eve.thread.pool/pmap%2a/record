@@ -2,34 +2,16 @@ vs-record 1
 name eve.thread.pool/pmap*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:c49fe09e47ba0cb70b21dab3c261df8100d971ffdf041596d55c92baa4445c08 167
-module meta meta.wasm sha256:2fb935a0b1169b05ddbdd0dc7fd96db0efa9a80320b4bbca6e9af97a78add95d 874 kind=0
 module fn fn.wasm sha256:6039e785ece8ddb3a1d36527341aa017cd06c3d6d8e535f6acec1946d7a9d3bb 686 kind=1 arity=67
-leaf meta 0 "eve.thread.pool/pmap*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pmap*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "clojure.core/pmap on pool p (read by the caller, at the call)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01f"
-leaf meta 13 "\x01colls"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-2872f3e678d115d0"
 leaf fn 1 "eve.thread.pool/arg-vectors"
 leaf fn 2 "eve.thread.pool/unchunked-map"
 leaf fn 3 "eve.thread.pool/pmap-calls"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add :long t3 t4] [:Arith :add :long t4 t5] [:Get t0 [:key :kind] t6] [:Get t0 [:key :size] t7] [:Join :long t7 t3]] [:fn [[t0 t1 [:vec [:seq t2]]] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/pmap*" ["p" "f" "colls"] [1 :call "eve.thread.pool/pmap-calls" [2 :var "p"] [3 :call "eve.thread.pool/unchunked-map" [4 :fn []] [5 :call "eve.thread.pool/arg-vectors" [6 :var "colls"]]]]]
 cost none :callee 5
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

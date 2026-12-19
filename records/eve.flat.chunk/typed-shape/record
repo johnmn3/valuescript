@@ -2,25 +2,7 @@ vs-record 1
 name eve.flat.chunk/typed-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4a3fdca90e33c111463b8768b4e5462d9dcea2498e6576138ed9c16e84622806 245
-module meta meta.wasm sha256:62da194ca9fe7202f0af4042b88b6624cd800aa20a7221081ee8c049f1207a68 818 kind=0
 module fn fn.wasm sha256:742e4434019d083a4a142c2ef9dc3a1f6c8ac5a7d1d7a48d720e06b522dcde5e 1662 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/typed-shape"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01typed-shape"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cx"
-leaf meta 10 "\x01tv"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-fieldable?"
 leaf fn 1 "\x02:fields"
 leaf fn 2 "vs.core/prog-h-dot-get"
@@ -39,10 +21,11 @@ leaf fn 14 "\x02:shapes"
 leaf fn 15 "keys"
 leaf fn 16 "eve.flat.chunk/sort-by-key-bytes"
 leaf fn 17 "eve.flat.chunk/shaped-keys"
-inline eve.flat.chunk/typed-index
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :shapes] t3] [:Get t0 [:key :types] t7] [:Get t3 [:tuple :nil [:vec [:any :call-any]]] t4] [:Get t3 [:tuple t5 [:vec [:any :call-any]]] t6] [:Get t7 [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] [:or :nil t5]] [:Join t4 :nil t8] [:Join t6 t8 t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/typed-shape" ["cx" "tv"] [1 :let "fields" [2 :if [3 :any "no-axiom vs.core/prog-h-fieldable?"] [4 :any "no-axiom vs.core/prog-h-dot-get"] [5 :any "op interop-prop"]] [6 :let "if_let__0" [7 :call "eve.flat.chunk/typed-index" [8 :var "cx"] [9 :var "tv"]] [10 :if [11 :var "if_let__0"] [12 :let "tidx" [13 :var "if_let__0"] [14 :any "dom get"]] [15 :let "when_let__0" [16 :call "eve.flat.chunk/shaped-keys" [17 :var "fields"]] [18 :if [19 :var "when_let__0"] [20 :let "ks" [21 :var "when_let__0"] [22 :any "dom get"]] [23 :const nil]]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

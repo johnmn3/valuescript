@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--abs--1
 source src/vs/core.vs
 span sha256:8d99bf1cb18da8a73c0dd08e988ad8dd7008817b8b12cd8fca5375cb7718f8bf 89
-module fn fn.wasm sha256:1a8c469048329d0047d7a4fdf2b6533f9cfd79026e1ef54017b4ffa650c60d79 526 kind=1
+module fn fn.wasm sha256:47f0f82e34193fb06eeb122c86710b5af0b5bc8e41a1196c7734c05ff41c6cb4 682 kind=1
 module meta meta.wasm sha256:b287a0e5b8ffd0970f3103fe74be105a5acb162cba3e6c220cfb0c31675466ef 654 kind=0
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/num-lt"
@@ -22,5 +22,6 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-js-neg"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field
 source src/vs/jit_wasm.vs
 span sha256:2db6d604a01f0f6f371591ef44790402f9cd722b2a53f8789d6024c23cdf2ef4 2300
-module fn fn.wasm sha256:0c64e2b3962d3dd7426a72f10036166fbd79693b164a75551730fc9f560f8383 3917 kind=1
-module meta meta.wasm sha256:7f2b9626135267cd3e4451885138fd147310078e7bdaeca1eab2bf5ac9f09653 694 kind=0
+module fn fn.wasm sha256:b10588d09d1d170d78f803cc01322c0a4640a4af6c4e7d34b0a0e56d5b535d60 4198 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "args"
@@ -38,28 +37,14 @@ leaf fn 30 "vs.jit.wasm-builder/i32-add"
 leaf fn 31 "vs.jit-wasm/wu-fi-d1"
 leaf fn 32 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 33 "vs.jit-wasm/w5-emit-field-slow"
-leaf meta 0 "vs.jit-wasm/w5-emit-field"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-field"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-emit-field-lay-test
 inline vs.jit-wasm/w5-emit-field-read
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
-typed 0 any,any,any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-field vs.jit-wasm/w5-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

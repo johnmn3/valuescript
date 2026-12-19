@@ -2,32 +2,7 @@ vs-record 1
 name eve.flat.chunk/col-at-run
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:283d78227782bb0081081f41b13e6af5de499f3223f976634073443e8e11e62b 817
-module meta meta.wasm sha256:2977d961d3ee5f24a47af584596698e2c537eeddf6b144c461a101b749231393 1362 kind=0
 module fn fn.wasm sha256:f72ec3e980b6896d79200b90fce34b26d02b1ee1aa1402d00d5f76573239b804 5524 kind=1 arity=67
-leaf meta 0 "eve.flat.chunk/col-at-run"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01col-at-run"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Kind 23 (run-coded column): binary-search the run containing i,\x0a   then read that run's value column. Its own function, not a\x0a   col-at case arm: the loop + recursive call inside col-at's\x0a   large case makes jank's codegen emit the recursive call with\x0a   an undeclared temporary (measured at the multichunk smoke\x0a   row); the small function compiles cleanly."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01col"
-leaf meta 17 "\x01i"
-leaf meta 18 "\x01long"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -45,10 +20,10 @@ leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "eve.flat.chunk/col-at"
 leaf fn 15 "lookup-value"
 leaf fn 16 "\x02:values-col"
-inline eve.flat-io/u32
 type 1 [:all [t0] [] [:fn [[t0 :none :long] [:any [:no-summary "float"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/col-at-run" ["ctx" "col" "i"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["col'1" [3 :var "col"]] ["i'1" [4 :op "long" ["raw"] [5 :var "i"]]]] [6 :let "b" [7 :any "no-axiom vs.core/rt-field"] [8 :let "ends" [9 :op "long" ["raw"] [10 :any "dom get"]] [11 :let "runs" [12 :op "long" ["raw"] [13 :any "dom get"]] [14 :let "r" [15 :loop [["lo" [16 :const 0]] ["hi" [17 :op "dec" ["raw"] [18 :var "runs"]]]] [19 :if [20 :any "no-axiom =="] [21 :var "lo"] [22 :let "mid" [23 :op "quot" ["raw" "raw"] [24 :op "+" ["raw" "raw"] [25 :var "lo"] [26 :var "hi"]] [27 :const 2]] [28 :if [29 :op ">" ["raw" "raw"] [30 :call "eve.flat-io/u32" [31 :var "b"] [32 :op "+" ["box" "box"] [33 :var "ends"] [34 :op "*" ["box" "box"] [35 :const 4] [36 :var "mid"]]]] [37 :var "i'1"]] [38 :recur [39 :var "lo"] [40 :var "mid"]] [41 :recur [42 :op "inc" ["raw"] [43 :var "mid"]] [44 :var "hi"]]]]]] [45 :call "eve.flat.chunk/col-at" [46 :var "ctx'1"] [47 :any "dom get"] [48 :var "r"]]]]]]]]
 cost none :any 7
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

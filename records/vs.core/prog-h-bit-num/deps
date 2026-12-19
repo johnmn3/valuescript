@@ -1,17 +1,11 @@
-clojure.core/merge
-list
 str
 vs.core/num-long
 vs.core/num-shl
 vs.core/num-shr
 vs.core/prog--type--1
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-bigint?
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-num?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

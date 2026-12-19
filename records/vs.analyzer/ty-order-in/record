@@ -3,12 +3,9 @@ name vs.analyzer/ty-order-in
 source src/vs/analyzer.vs
 span sha256:c73b6f4ec851cb440cf57037d7aba4c4c4c857c645032d3935b84e0626af3449 35
 module value value.wasm sha256:22cd2244608cd66f14edfb3fc3832d9317c484f1619906cfd01b247f33b96a0f 397 kind=2
-module meta meta.wasm sha256:6ab0ac02f274c6f7d83f6cb86d031d14a15578132ec2d49a605db8701d70948e 413 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
-leaf meta 0 "vs.analyzer/ty-order-in"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:tuple :long :nil [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

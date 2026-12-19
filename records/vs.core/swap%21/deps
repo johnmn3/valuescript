@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 nil?
 vs.core/-atom?
-vs.core/prog-h-def-meta!
 vs.core/prog-h-iatom-swap
 vs.core/prog-h-state-swapn
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of
 vs.core/rt-vec0
 vs.macros/defn-core

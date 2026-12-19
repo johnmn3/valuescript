@@ -3,7 +3,6 @@ name vs.macros/-reify-delegate
 source src/vs/macros.vs
 span sha256:fb2900238dd8056f77445ae6e06a0eff2364ca3673ea16bbeff7f8e4af28252f 234
 module fn fn.wasm sha256:3e8680813c448653b0250f2452b6a157ff2761af53235c8c82dc4f6cee85a40b 5390 kind=1
-module meta meta.wasm sha256:00d10eab2ec2988416d198c26bc9738f4fc38959036520cb5bfeec383072127c 723 kind=0
 leaf fn 0 "this"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "a__"
@@ -23,22 +22,6 @@ leaf fn 15 "clojure.core"
 leaf fn 16 "vs-reify"
 leaf fn 17 "vs.reader-host/keyword"
 leaf fn 18 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/-reify-delegate"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-reify-delegate"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-kw
 inline vs.macros/-list3
@@ -46,5 +29,7 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec3
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -20,9 +20,11 @@ leaf fn 13 "assoc"
 leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 15 "hash"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-pipeline abi modules 6 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 5 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractCollection/-java-hash" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :let "f" [5 :call "java.util.AbstractCollection/-method" [6 :var "x"] [7 :const :other]] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom hash"] [11 :any "lcall"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

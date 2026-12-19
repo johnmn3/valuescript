@@ -2,26 +2,7 @@ vs-record 1
 name eve.coll/equiv-sequential
 source vendor/eve/src/eve/coll.cljc
 span sha256:7a89442c16789127105c5018b7d2fe274307642130aaed1665e45f6cbb105e6a 444
-module meta meta.wasm sha256:6f0316e681d3c2ff941d44a1ec2ecd2378cc0349d36c4cfbe188aab5af5e9fb3 873 kind=0
 module fn fn.wasm sha256:362096a3bb3e2d74bde7d23489ab9aa03ec5d888231170a36c54d1121bf711a2 9894 kind=1 arity=66
-leaf meta 0 "eve.coll/equiv-sequential"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.coll"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01equiv-sequential"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Assumes x is sequential. Returns true if x equals y, otherwise false."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01y"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "sequential?"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "map?"
@@ -70,15 +51,10 @@ leaf fn 44 "eve.core/ISeqable--vs-t--seq"
 leaf fn 45 "eve.core/host-seq"
 leaf fn 46 "vs.core/num-equals"
 leaf fn 47 "next"
-inline eve.core/count
-inline eve.core/counted?
-inline eve.core/first
-inline eve.core/next
-inline eve.core/seq
-inline eve.core/sequential?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "boolean"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.coll/equiv-sequential" ["x" "y"] [1 :any "no-axiom boolean"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

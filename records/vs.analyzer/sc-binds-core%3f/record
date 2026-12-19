@@ -3,7 +3,6 @@ name vs.analyzer/sc-binds-core?
 source src/vs/analyzer.vs
 span sha256:32fc52d31db917fe025cc86519a8ccb3c4adab18f9b210c694633aeef4c0745d 340
 module fn fn.wasm sha256:1b8755dd44675959678eacc3539a6323a88d35a42a81bcfa25df9ed142d40a38 2019 kind=1
-module meta meta.wasm sha256:f1d3fca70edc98c8cf9bbb940a4e67628686aa5e9e2daf988c5f931a3000d345 696 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -16,23 +15,9 @@ leaf fn 8 "next"
 leaf fn 9 "when"
 leaf fn 10 "if"
 leaf fn 11 "recur"
-leaf meta 0 "vs.analyzer/sc-binds-core?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sc-binds-core?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

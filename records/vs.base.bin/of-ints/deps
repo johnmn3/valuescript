@@ -1,5 +1,5 @@
 apply
 binary
-bit-and
 map
+vs.core/num-band
 vs.macros/defn-core

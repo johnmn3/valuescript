@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-rng-geo-feed?
 source src/vs/jit_wasm.vs
 span sha256:53c880331605d2633a2362185f5396af4f1d58d9d1c61bd24f844f6529aa7c83 824
 module fn fn.wasm sha256:4cf0d4f7391e1cce9372bf0834ff90ae0e030dc3eb84dfd204bb6faf34818f30 3970 kind=1
-module meta meta.wasm sha256:147df00a6c2448ba7e598666927f4fc9b3a93640a68e352c23a8263d7048ee84 701 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -17,26 +16,13 @@ leaf fn 9 "vs.jit-wasm/w5-rng-env"
 leaf fn 10 "nth"
 leaf fn 11 "vs.core/num-ge"
 leaf fn 12 "vs.core/num-le"
-leaf meta 0 "vs.jit-wasm/w5-rng-geo-feed?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-geo-feed?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01feed"
-leaf meta 10 "\x01slot"
-leaf meta 11 "\x01ec"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t3]] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:or :boolean :long]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-rng-geo-feed? vs.jit-wasm/w5-rng-geo-form? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

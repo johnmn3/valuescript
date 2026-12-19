@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--eduction--&
 source src/vs/core.vs
 span sha256:7405fb409b595959dfe6728e0af8188d202f875f42d29d6be80b63ff795678eb 481
-module fn fn.wasm sha256:809c3de18b7ec58e777a60eb3757519ab61b7d05d6072399f52896057cf60a82 1329 kind=1
+module fn fn.wasm sha256:c6c76bc7d615719383001196e3cdd231c171b711609a02cd3abf76af14f46e25 1641 kind=1
 module clo-7491fd9801ba4290 clo-7491fd9801ba4290.wasm sha256:6c77bba954632659e1da747122eb0db9b15b8d9d4571091971418ef38e849b89 358 kind=1 cid=clo-7491fd9801ba4290 capc=2 argc=0
-module meta meta.wasm sha256:529a55caabbe306e047188c138b5737b131232382b5b31fe0a080b2ad7a83339 664 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-list0"
@@ -19,20 +18,8 @@ leaf fn 10 "clo-7491fd9801ba4290"
 leaf fn 11 "vs.core/rt-nil"
 leaf fn 12 "vs.core/lazy-seq-gen-v"
 leaf clo-7491fd9801ba4290 0 "vs.core/prog--sequence--2"
-leaf meta 0 "vs.core/prog--eduction--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--eduction--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-list0"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

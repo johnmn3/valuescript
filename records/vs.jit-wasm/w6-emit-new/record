@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-new
 source src/vs/jit_wasm.vs
 span sha256:e442fef6c289face535de7422457dded98adc998b3e4d0dc45b07f68f5137c0f 1135
-module fn fn.wasm sha256:8a1437aa63ea3a619b1fe6737ab60683df7d836fceb2d0e707e9d9d5028ca02e 2903 kind=1
+module fn fn.wasm sha256:a7e78e80215fb16df30b21927bec96fb961b26bc43c3fcd1b584f79871593637 3059 kind=1
 module meta meta.wasm sha256:ef4641db75d7a2790a56664015bdc1b87bff4c9e13faf7797d40c9781ff398b8 690 kind=0
 leaf fn 0 "vs.jit-wasm/host-abi"
 leaf fn 1 "vs.jit-wasm/emit-gap"
@@ -42,5 +42,8 @@ inline vs.jit-wasm/wh-fi-in0
 inline vs.jit-wasm/wh-fi-in1
 inline vs.jit-wasm/wh-fi-in2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w6-emit-new vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

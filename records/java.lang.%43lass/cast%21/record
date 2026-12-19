@@ -2,12 +2,12 @@ vs-record 1
 name java.lang.Class/cast!
 source src/java/lang/Class.vs
 span sha256:1f24fda9cfae2128e5327218aff0c7bbc6a13239b24af1618beb342ed77967e6 262
-module fn fn.wasm sha256:db7f67caff1bf2399fbc4df3b28a93eb9201a92f4d331344aac7b499203aa641 1800 kind=1 arity=66
+module fn fn.wasm sha256:bc3100b25c896ef8963eedb542979462c2d35734778742f4e2bb29f96ae9d254 1898 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
 leaf fn 3 "java.lang.Class"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "\x02:name"
 leaf fn 6 "vs.interop/class-name-of"
 leaf fn 7 "vs.interop/linearize"
@@ -16,16 +16,20 @@ leaf fn 9 "first"
 leaf fn 10 "rest"
 leaf fn 11 "Cannot cast "
 leaf fn 12 " to "
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "\x02:message"
-leaf fn 16 "\x02:cause"
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "throw-error"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--2"
+leaf fn 15 "str"
+leaf fn 16 "java.lang.ClassCastException"
+leaf fn 17 "\x02:message"
+leaf fn 18 "\x02:cause"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :name] :string] [:Get t0 [:key :vs-type] t2] [:Join :string t0 t3]] [:fn [[t0 [:or :nil t1]] [:or :nil t1]]]]
-pipeline abi modules 12 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 10 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Class/cast!" ["c" "obj"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "vs.interop/instance-of?" [8 :var "c"] [9 :var "obj"]]]] [10 :var "obj"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :any "no-axiom str"]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

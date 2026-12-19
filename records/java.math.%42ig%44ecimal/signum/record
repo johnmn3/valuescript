@@ -5,9 +5,10 @@ span sha256:bfd3a0fe9b1d224baf72a3071839db829dcb8c9cb1ba935b6e2b549b7ce4c7f9 37
 module fn fn.wasm sha256:3bff6d73c0a33055b2cd92faf87350a644237373f637837fe7f8aa3068889bc5 440 kind=1 arity=65
 leaf fn 0 "compare"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-pipeline abi modules 108 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.math.BigDecimal/signum" ["this"] [1 :any "no-axiom compare"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

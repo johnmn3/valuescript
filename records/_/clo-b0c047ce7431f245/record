@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b0c047ce7431f245
+source src/vs/base/bin.vs
+span sha256:b35be354f1a89277bf8c48f69d5f4cdadd2877237c5a3099fcb5c50268039658 398
+module clo-b0c047ce7431f245 clo-b0c047ce7431f245.wasm sha256:bd69657e2db48440970e5aebc2653f761dd5dea9a0a06a642e95fe5bab1c3f83 692 kind=1 cid=clo-b0c047ce7431f245 capc=0 argc=1 arity=65
+leaf clo-b0c047ce7431f245 0 "vs.core/num-bnot"
+leaf clo-b0c047ce7431f245 1 "vs.core/rt-lng-bits"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

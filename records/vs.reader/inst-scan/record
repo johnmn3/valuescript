@@ -2,8 +2,7 @@ vs-record 1
 name vs.reader/inst-scan
 source src/vs/reader.vs
 span sha256:e5bc8c38d12861cf5ca8e22b9f0852eaad4084bbfa7a9c85fdd116fc052ced85 259
-module fn fn.wasm sha256:b6e12ef4891fed36a5f7705ddb12ac3e68b55c3ae7088c7d86a0a128999eeb0d 1925 kind=1
-module meta meta.wasm sha256:e212479eefffd4880680c17d6cd37a0487964a2d1f3a94d9acdfacc6a2f3c4ff 761 kind=0
+module fn fn.wasm sha256:82dd9b96db9216fa0f33d80e03ae6cf41c9162ce0eac18ff09a0fd412dc9f4e0 2081 kind=1
 leaf fn 0 "vs.reader/inst-group"
 leaf fn 1 "nth"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,28 +13,10 @@ leaf fn 6 "vs.core/rt-vec-lit"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-double"
-leaf meta 0 "vs.reader/inst-scan"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01inst-scan"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01f"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t2 :long t7] [:Arith :add t5 :long t6] [:Conj t3 t2 t3] [:Join :nil [:tuple t3 [:tuple :long :long :long]] t8] [:Join :nil t4 [:or :nil t9]] [:Join [:tuple t5 :long] :nil t12] [:Join [:tuple t7 :long] :nil t13] [:Join t10 :nil [:or :nil t11]] [:Join t12 t13 t10] [:Join t7 t6 t5] [:Join t8 t9 t4] [:Seqable t11 t2]] [:fn [[t0 t1 t2 :none t3] t4]]]
 typed 0 any,any,long,any,any>any fn$t0
 typed 1 any,any,double,any,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

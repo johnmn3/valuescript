@@ -2,30 +2,7 @@ vs-record 1
 name eve.tally/kv-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:ff3fe093794758bc7dfc58ad6cd9b44a484abb27e39124d4f18ba19c65dc897c 449
-module meta meta.wasm sha256:adfe52dc73661b334786209cdbbd815b5cd1eecdd5916ef4710b2ee05e215bc1 989 kind=0
 module fn fn.wasm sha256:6f7ffa432b2c3ba5b20860352ebce3f5e36c7ddcf37660a9bbfd3db46ba00356 17166 kind=1 arity=69
-leaf meta 0 "eve.tally/kv-refs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kv-refs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "acc with the slab pointers among the n key/value pairs from pos of block off ([klen][key][vlen][value] each)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01pos"
-leaf meta 14 "\x01n"
-leaf meta 15 "\x01acc"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vector?"
 leaf fn 1 "map?"
 leaf fn 2 "record?"
@@ -44,10 +21,10 @@ leaf fn 14 "vs.core/rt-conj-door"
 leaf fn 15 "vs.core/prog--conj!--2"
 leaf fn 16 "conj"
 leaf fn 17 "vs.core/num-ge"
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5] [:Conj t6 [:tuple [:any [:no-summary "mmap/load-i32"]] :keyword] t7] [:Join t3 t8 t6] [:Join t7 t6 t8]] [:fn [[t0 :long t1 t2 t3] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.tally/kv-refs" ["sio" "off" "pos" "n" "acc"] [1 :if [2 :if [3 :op "vector?" ["any"] [4 :var "acc"]] [5 :const :true] [6 :if [7 :any "no-axiom clojure.core/map?"] [8 :if [9 :any "no-axiom clojure.core/record?"] [10 :const :false] [11 :any "no-axiom clojure.core/nil?"]] [12 :const :false]]] [13 :loop [["i" [14 :const 0]] ["pos'1" [15 :var "pos"]] ["acc'1" [16 :var "acc"]]] [17 :if [18 :any "no-axiom vs.core/num-ge"] [19 :var "acc'1"] [20 :let "klen" [21 :call "eve.slab-io/read-i32" [22 :var "sio"] [23 :var "off"] [24 :var "pos'1"]] [25 :let "vpos" [26 :op "+" ["raw" "raw" "raw"] [27 :var "pos'1"] [28 :const 4] [29 :var "klen"]] [30 :let "vlen" [31 :call "eve.slab-io/read-i32" [32 :var "sio"] [33 :var "off"] [34 :var "vpos"]] [35 :let "r" [36 :call "eve.tally/value-ref" [37 :var "sio"] [38 :var "off"] [39 :op "+" ["box" "box"] [40 :var "vpos"] [41 :const 4]] [42 :var "vlen"]] [43 :recur [44 :op "inc" ["raw"] [45 :var "i"]] [46 :op "+" ["raw" "raw" "raw"] [47 :var "vpos"] [48 :const 4] [49 :var "vlen"]] [50 :if [51 :var "r"] [52 :any "conj-receiver"] [53 :var "acc'1"]]]]]]]]] [54 :loop [["i'1" [55 :const 0]] ["pos'2" [56 :var "pos"]] ["acc'2" [57 :var "acc"]]] [58 :if [59 :any "no-axiom vs.core/num-ge"] [60 :var "acc'2"] [61 :let "klen'1" [62 :call "eve.slab-io/read-i32" [63 :var "sio"] [64 :var "off"] [65 :var "pos'2"]] [66 :let "vpos'1" [67 :op "+" ["raw" "raw" "raw"] [68 :var "pos'2"] [69 :const 4] [70 :var "klen'1"]] [71 :let "vlen'1" [72 :call "eve.slab-io/read-i32" [73 :var "sio"] [74 :var "off"] [75 :var "vpos'1"]] [76 :let "r'1" [77 :call "eve.tally/value-ref" [78 :var "sio"] [79 :var "off"] [80 :op "+" ["box" "box"] [81 :var "vpos'1"] [82 :const 4]] [83 :var "vlen'1"]] [84 :recur [85 :op "inc" ["raw"] [86 :var "i'1"]] [87 :op "+" ["raw" "raw" "raw"] [88 :var "vpos'1"] [89 :const 4] [90 :var "vlen'1"]] [91 :if [92 :var "r'1"] [93 :any "conj-receiver"] [94 :var "acc'2"]]]]]]]]]]]
 cost none :any 7
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

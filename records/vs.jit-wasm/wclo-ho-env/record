@@ -35,5 +35,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/param-slot
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t4] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:or :nil t4]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

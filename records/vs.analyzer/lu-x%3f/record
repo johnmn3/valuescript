@@ -3,23 +3,9 @@ name vs.analyzer/lu-x?
 source src/vs/analyzer.vs
 span sha256:3751110579f7b69f38252a0efaf022121ed58a83f929e992527190083f89a994 100
 module fn fn.wasm sha256:0a27b8ccc7b376c1718f1e09fbf53bdcfd09a0d42fd08049a1daa45799e86648 743 kind=1
-module meta meta.wasm sha256:4f6c1bae4e2842ff9f003076293d1b57e3caa9055ebb41784c9234b4131b571b 660 kind=0
 leaf fn 0 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/lu-x?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-x?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

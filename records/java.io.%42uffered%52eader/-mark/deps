@@ -1,9 +1,12 @@
-<
 assoc
-get
 java.io.BufferedReader/ensure-open
 java.io.BufferedReader/spill!
 java.io.Reader/-st
-reset!
+vs.core/num-lt
+vs.core/prog--get--2
+vs.core/prog--reset!--2
+vs.core/rt-get-door
+vs.core/rt-reset-door
+vs.core/rt-same?
 vs.interop/throw!
 vs.macros/defn-core

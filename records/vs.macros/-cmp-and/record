@@ -3,31 +3,16 @@ name vs.macros/-cmp-and
 source src/vs/macros.vs
 span sha256:4cd7f857513ff07fa1a01d25ed7e74f17d3508fad2358f9e187253c82d1e9e3b 121
 module fn fn.wasm sha256:6b5fab64240530c6b52f639396f6546fd3a30802f909caf251750f0dc770d626 894 kind=1
-module meta meta.wasm sha256:e9d269eb782b8836a3b8ea1506070f5c7375cb774c0623f421303ea501ad4576 710 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "and"
 leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "vs.macros/-list-cons"
-leaf meta 0 "vs.macros/-cmp-and"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-cmp-and"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cs"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

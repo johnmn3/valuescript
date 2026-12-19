@@ -45,8 +45,9 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/deref-deliver"
 leaf fn 1 "eve.deftype-proto.data/eve->clj"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :recursive-type]] [:any :recursive-type]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/deliver-value" ["ds" "atom-slot-idx" "raw"] [1 :let "if_let__0" [2 :call "eve.atom/deref-deliver"] [3 :if [4 :var "if_let__0"] [5 :let "deliver" [6 :var "if_let__0"] [7 :any "lcall"]] [8 :call "eve.deftype-proto.data/eve->clj" [9 :var "raw"]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

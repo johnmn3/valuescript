@@ -3,7 +3,6 @@ name vs.compiler-utils/vec-form
 source src/vs/compiler_utils.vs
 span sha256:ef31729c426d61a3848322ca4e45a67f39d2a925c85d2b4a0f3136d474d8ae3c 214
 module fn fn.wasm sha256:9999ea580ab049dbd3b11fba8290c9af5767b4d4354a4ad9e7121a8d1ac181f0 1274 kind=1
-module meta meta.wasm sha256:c7e70b15741124d1807e31f9b291b8ac90b718360782460a644a9b425ed667c5 792 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,28 +10,13 @@ leaf fn 3 "vs.form-runtime/formNth"
 leaf fn 4 "vs.kernel-collections/reader_accum_push"
 leaf fn 5 "vs.form-runtime/makeVector"
 leaf fn 6 "vs.core/num-lt"
-leaf meta 0 "vs.compiler-utils/vec-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.compiler-utils"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vec-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the elements of xs (a list form, a vector form or a vector) as a vector form"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01xs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/acc
 inline vs.compiler-utils/acc+
 inline vs.compiler-utils/acc-vec
 inline vs.compiler-utils/form-count
 inline vs.compiler-utils/form-nth
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.io.BufferedReader/-skip
 source src/java/io/BufferedReader.vs
 span sha256:d6d10d72f079a14b2ddf040a69c6f799aa57521cf2857c0fa86a80b9dfdee6a9 798
-module fn fn.wasm sha256:a20e14d0dd8b6f7d8ab0f62069f3ecc452c884e9349de10493d6291c94e38019 3992 kind=1 arity=66
+module fn fn.wasm sha256:5ef8361889f4115a98b89e69ac8bcb65e9d7e2a6f67640b826fbea6b38da0b65 7138 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "\x02:message"
@@ -11,44 +11,48 @@ leaf fn 4 "\x02:cause"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "throw-error"
 leaf fn 7 "\x02:st"
-leaf fn 8 "get"
-leaf fn 9 "deref"
-leaf fn 10 "\x02:tb"
-leaf fn 11 "\x02:ts"
-leaf fn 12 "\x02:tp"
-leaf fn 13 "vs.core/prog-h-rd-pos"
-leaf fn 14 "assoc"
-leaf fn 15 "count"
-leaf fn 16 "vs.core/rt-ssub"
-leaf fn 17 "int"
-leaf fn 18 "lookup-value"
-leaf fn 19 "seq"
-leaf fn 20 "mapv"
-leaf fn 21 "\x02:cr"
-leaf fn 22 "\x02:lcr"
-leaf fn 23 "\x02:cb"
-leaf fn 24 "\x02:nx"
-leaf fn 25 "\x02:nc"
-leaf fn 26 "reset!"
-leaf fn 27 "\x02:closed"
-leaf fn 28 "java.io.IOException"
-leaf fn 29 "Stream closed"
-leaf fn 30 "\x02:mk"
-leaf fn 31 "vs.core/rt-vec-lit"
-leaf fn 32 "\x02:lim"
-leaf fn 33 "subvec"
-leaf fn 34 "\x02:cap"
-leaf fn 35 "nth"
-leaf fn 36 "\x02:in"
-leaf fn 37 "-readChars"
-leaf fn 38 "vs.interop/invoke"
-leaf fn 39 "into"
-leaf fn 40 "\x02:slf"
-leaf fn 41 "values-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add [:any [:arity "assoc" 5]] t3 t4] [:Arith :sub t1 t3 t6] [:Arith :sub t3 [:any [:arity "assoc" 5]] t5] [:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Join t1 t5 t3] [:Join t1 t7 t2] [:Join t6 t1 t7]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/-skip" ["this" "n"] [1 :let "_" [2 :if [3 :any "no-axiom <"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const :other]] [7 :const nil]] [8 :let "st" [9 :call "java.io.Reader/-st" [10 :var "this"]] [11 :let "_'1" [12 :call "java.io.BufferedReader/ensure-open" [13 :call "java.io.BufferedReader/spill!" [14 :var "st"]]] [15 :loop [["left" [16 :var "n"]]] [17 :if [18 :any "no-axiom <="] [19 :var "n"] [20 :let "s" [21 :any "dom deref"] [22 :let "s'1" [23 :if [24 :any "no-axiom >="] [25 :let "s2" [26 :call "java.io.BufferedReader/fill" [27 :var "s"]] [28 :let "_'2" [29 :any "dom reset!"] [30 :var "s2"]]] [31 :var "s"]] [32 :if [33 :any "no-axiom >="] [34 :any "no-axiom -"] [35 :let "s'2" [36 :if [37 :any "dom get"] [38 :any "no-axiom assoc"] [39 :var "s'1"]] [40 :let "d" [41 :any "no-axiom -"] [42 :if [43 :any "no-axiom <="] [44 :let "_'3" [45 :any "dom reset!"] [46 :var "n"]] [47 :let "_'4" [48 :any "dom reset!"] [49 :recur [50 :any "no-axiom -"]]]]]]]]]]]]]]]
-cost none :any 3
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "deref"
+leaf fn 11 "\x02:tb"
+leaf fn 12 "\x02:ts"
+leaf fn 13 "\x02:tp"
+leaf fn 14 "vs.core/prog-h-rd-pos"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/byte-count"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/rt-ssub"
+leaf fn 19 "vs.core/num-int"
+leaf fn 20 "lookup-value"
+leaf fn 21 "seq"
+leaf fn 22 "mapv"
+leaf fn 23 "\x02:cr"
+leaf fn 24 "\x02:lcr"
+leaf fn 25 "\x02:cb"
+leaf fn 26 "\x02:nx"
+leaf fn 27 "\x02:nc"
+leaf fn 28 "vs.core/char-count"
+leaf fn 29 "vs.core/rt-reset-door"
+leaf fn 30 "vs.core/prog--reset!--2"
+leaf fn 31 "\x02:closed"
+leaf fn 32 "java.io.IOException"
+leaf fn 33 "Stream closed"
+leaf fn 34 "vs.core/num-le"
+leaf fn 35 "vs.core/num-ge"
+leaf fn 36 "java.io.BufferedReader/fill"
+leaf fn 37 "vs.core/num-sub"
+leaf fn 38 "\x02:slf"
+leaf fn 39 "vs.core/rt-nth-door"
+leaf fn 40 "vs.core/prog--nth--2"
+leaf fn 41 "vs.core/rt-lng-bits"
+leaf fn 42 "vs.core/num-equals"
+leaf fn 43 "vs.core/num-inc"
+leaf fn 44 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add [:any [:arity "assoc" 5]] t3 t4] [:Arith :sub t1 t3 t6] [:Arith :sub t3 [:any [:arity "assoc" 5]] t5] [:Get t0 [:key :st] [:atom t7]] [:Get t7 [:key :cap] t8] [:Get t7 [:key :cb] [:vec t9]] [:Get t7 [:key :lim] t10] [:Get t7 [:key :mk] :long] [:Get t7 [:key :nc] t11] [:Get t7 [:key :nx] :long] [:Get t7 [:key :tb] t12] [:Get t7 [:key :ts] [:or :nil t13]] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t9]] t16] [:Join [:tuple t7 :long [:tuple]] t16 t17] [:Join t1 t15 t2] [:Join t1 t5 t3] [:Join t6 t1 t15] [:Join t8 t10 t14] [:Seqable t17 t18]] [:fn [[t0 t1] t2]]]
+pipeline abi modules 138 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/-skip" ["this" "n"] [1 :let "_" [2 :if [3 :op "<" ["raw" "raw"] [4 :var "n"] [5 :const 0]] [6 :call "vs.interop/throw!" [7 :const :other] [8 :const :other]] [9 :const nil]] [10 :let "st" [11 :call "java.io.Reader/-st" [12 :var "this"]] [13 :let "_'1" [14 :call "java.io.BufferedReader/ensure-open" [15 :call "java.io.BufferedReader/spill!" [16 :var "st"]]] [17 :loop [["left" [18 :var "n"]]] [19 :if [20 :any "no-axiom vs.core/num-le"] [21 :var "n"] [22 :let "s" [23 :any "dom deref"] [24 :let "s'1" [25 :if [26 :any "no-axiom vs.core/num-ge"] [27 :let "s2" [28 :call "java.io.BufferedReader/fill" [29 :var "s"]] [30 :let "_'2" [31 :any "dom reset!"] [32 :var "s2"]]] [33 :var "s"]] [34 :if [35 :any "no-axiom vs.core/num-ge"] [36 :op "-" ["raw" "raw"] [37 :var "n"] [38 :var "left"]] [39 :let "s'2" [40 :if [41 :any "dom get"] [42 :any "no-axiom assoc"] [43 :var "s'1"]] [44 :let "d" [45 :op "-" ["raw" "raw"] [46 :any "dom get"] [47 :any "dom get"]] [48 :if [49 :any "no-axiom vs.core/num-le"] [50 :let "_'3" [51 :any "dom reset!"] [52 :var "n"]] [53 :let "_'4" [54 :any "dom reset!"] [55 :recur [56 :op "-" ["raw" "raw"] [57 :var "left"] [58 :var "d"]]]]]]]]]]]]]]]]
+cost none :callee 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

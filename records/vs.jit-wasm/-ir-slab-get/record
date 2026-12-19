@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-get
 source src/vs/jit_wasm.vs
 span sha256:dea96ef3e048b2f70922146f2a81692ef428f5f992b3de6d1f239890d194b582 377
-module fn fn.wasm sha256:d15653291964eb936b269f88d8bebe2c73b893bf3131f15c738cd4395e1839e4 1715 kind=1
+module fn fn.wasm sha256:5c8d26560ebcd768e8bd0b3893df6ad16dd96f5b03240298fb21145488bf76ba 1871 kind=1
 module meta meta.wasm sha256:9fdefa6625189d1d6fac0c5e3fcc3a79e6973285327aa23a14907a838b372780 681 kind=0
 leaf fn 0 "vs.jit-wasm/ir-node-field"
 leaf fn 1 "vs.core/num-lt"
@@ -27,5 +27,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-slab-type-key
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

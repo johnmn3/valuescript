@@ -3,7 +3,6 @@ name vs.analyzer/vs-foreign-bytes
 source src/vs/analyzer.vs
 span sha256:dada2e93b68cdd921a50d8067d3767a7b1dd72c556897ce2d2d6ffeba7f5ca3e 302
 module fn fn.wasm sha256:4aca013c2fbf51623eca8c7ae7373604751ec9bec2ae501aa549609159e7be15 717 kind=1
-module meta meta.wasm sha256:5e8e3fa5f7ed2411b5f81ecb8a5278a5a80fd31b70dadeacd67ed525f0f091da 701 kind=0
 leaf fn 0 "vs.analyzer/rt-slurp"
 leaf fn 1 " "
 leaf fn 2 "vs.analyzer-scope/nsmod-ns"
@@ -11,23 +10,13 @@ leaf fn 3 " \xe2\x80\x94 cannot read \""
 leaf fn 4 "\" (looked from the source's directory and the working directory)"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader/reader-error!"
-leaf meta 0 "vs.analyzer/vs-foreign-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-foreign-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01what"
-leaf meta 10 "\x01wm"
-leaf meta 11 "\x01path"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0] [] [:fn [[:string t0 :string] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-direct wasi:filesystem/preopens vs.analyzer/rt-slurp
+caps-direct wasi:filesystem/types vs.analyzer/rt-slurp
+caps-path wasi:filesystem/preopens vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
+caps-path wasi:filesystem/types vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,10 +1,4 @@
-clojure.core/merge
-list
 vs.analyzer-scope/-sf
 vs.analyzer-scope/-sframe-new
 vs.analyzer-scope/frame-slot-int
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,27 +2,7 @@ vs-record 1
 name eve.net.bytes/slice
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:1f962a63ba6b40460b62746fda1c35cc9b9e7eac5a1073b8cb5e4e69c89761c9 130
-module meta meta.wasm sha256:5b2630b730135cf6ce345f61eb96c6076ea70629bec17da94f7fe4901810d6e1 860 kind=0
 module fn fn.wasm sha256:b89b6d202ad4ac950ec7c1b2bb020502a95d21a1b04320e2ba23dcb656cb1383 1481 kind=1 arity=67
-leaf meta 0 "eve.net.bytes/slice"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bytes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01slice"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the view of bytes [from, to) of binary b \xe2\x80\x94 no copy"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01from"
-leaf meta 13 "\x01to"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -47,11 +27,12 @@ leaf fn 20 "str"
 leaf fn 21 "\x02:not-binary"
 leaf fn 22 "\x02:where"
 leaf fn 23 "vs.core/rt-kvmap-own"
-inline eve.deftype-proto.serialize/bin-ops
-inline eve.net.bytes/need!
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 448 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bytes/slice" ["b" "from" "to"] [1 :any "op call"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

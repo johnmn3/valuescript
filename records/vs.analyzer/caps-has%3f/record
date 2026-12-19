@@ -3,27 +3,12 @@ name vs.analyzer/caps-has?
 source src/vs/analyzer.vs
 span sha256:457862430ccdbaa577fbfc2189c401dd863b0290aeca7e66ae82c0facec0ff08 112
 module fn fn.wasm sha256:75576193e1ffb1599ae6f9d7fa95c818a97a646ee1d03d3b05b824c987e013e9 1402 kind=1
-module meta meta.wasm sha256:63425bfa44b51b93c55704446202933a8cb467e180a2877513a5b6a667b2a64c 668 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/caps-has?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-has?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Seqable t0 t2] [:Seqable t2 t3]] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

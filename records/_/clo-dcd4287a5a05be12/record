@@ -1,0 +1,11 @@
+vs-record 1
+name clo-dcd4287a5a05be12
+source src/java/util/UUID.vs
+span sha256:045f4cd640d48d27812a56d4d92c717284017303305af8fec11c161d40225d12 1816
+module clo-dcd4287a5a05be12 clo-dcd4287a5a05be12.wasm sha256:a922cb8bdfc858c02f21fa7734058cd602a761947a2373c063e2ec94e554dc0f 553 kind=1 cid=clo-dcd4287a5a05be12 capc=0 argc=1 arity=65
+leaf clo-dcd4287a5a05be12 0 "java.util.UUID/-hex-digits"
+leaf clo-dcd4287a5a05be12 1 "lookup-value"
+leaf clo-dcd4287a5a05be12 2 "vs.core/num-add"
+leaf clo-dcd4287a5a05be12 3 "vs.core/rt-text-subs3"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/eo-cell!
 source src/vs/analyzer.vs
 span sha256:fc85b796057690cb07315819576ec986bd7bc052c7167dddc774bb3ea0fd0106 1302
 module fn fn.wasm sha256:86f568c8161ffd81f052923fa63b6e2b9c6f5eb12e140f1fb793311d9b66592f 15524 kind=1
-module meta meta.wasm sha256:fc0a4e8f73211ecb8a27a6049b4b944f8723f1c259527a453a052238da224d2a 669 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "r"
@@ -34,25 +33,12 @@ leaf fn 26 "vs.analyzer/eo-flag!"
 leaf fn 27 "w"
 leaf fn 28 "vs.analyzer/eo-free"
 leaf fn 29 "f:"
-leaf meta 0 "vs.analyzer/eo-cell!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-cell!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01kind"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-cell-entry!
 inline vs.analyzer/eo-cell-unt!
 inline vs.analyzer/eo-key-path?
 inline vs.analyzer/eo-label!
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0 :string] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -88,5 +88,8 @@ inline vs.analyzer/pl-note-off!
 inline vs.analyzer/pl-noting?
 inline vs.analyzer/pl-off!
 type 1 [:all [t0 t1 t2] [[:Join :nil [:or :nil t1] t2]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string] [:or :nil t1]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f1-walk vs.analyzer/pl-explain-form? vs.analyzer/pl-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

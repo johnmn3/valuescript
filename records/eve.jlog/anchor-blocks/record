@@ -2,25 +2,7 @@ vs-record 1
 name eve.jlog/anchor-blocks
 source vendor/eve/src/eve/jlog.cljc
 span sha256:a840ead68de42782d9769d2dbd0acac408670bc4cc65037b936fefc21b7d69fd 656
-module meta meta.wasm sha256:facb6118b1c15f4b7323213d79071f8811103cccdffaf91ea146d2841a0fe4db 894 kind=0
 module fn fn.wasm sha256:20955e0f07c56175ad3867d9040a63de99792e3dab63a198d7364fa91087db7a 5011 kind=1 arity=65
-leaf meta 0 "eve.jlog/anchor-blocks"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01anchor-blocks"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An ANCHOR record's block statements, [loc root hash] each ([] for none: an anchor written before them)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01anchor"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:body"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -45,11 +27,11 @@ leaf fn 20 "vs.core/num-min"
 leaf fn 21 "clo-243abd012c49c7e5"
 leaf fn 22 "range"
 leaf fn 23 "mapv"
-inline eve.int32/i32
-inline eve.jlog/get-i32
 type 1 [:all [t0 t1] [[:Get t0 [:key :body] [:or :nil t1]]] [:fn [[t0] [:vec [:tuple :long :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/anchor-blocks" ["anchor"] [1 :let "b" [2 :any "dom get"] [3 :let "n" [4 :if [5 :var "b"] [6 :any "no-axiom clojure.core/alength"] [7 :const 0]] [8 :let "p" [9 :if [10 :let "and__0" [11 :any "no-axiom vs.core/num-ge"] [12 :if [13 :var "and__0"] [14 :any "no-axiom =="] [15 :var "and__0"]]] [16 :op "+" ["raw" "raw" "raw"] [17 :any "op var"] [18 :const 8] [19 :op "*" ["raw" "raw"] [20 :const 8] [21 :call "eve.jlog/get-i32" [22 :var "b"] [23 :op "+" ["box" "box"] [24 :any "op var"] [25 :const 4]]]]] [26 :any "op var"]] [27 :if [28 :let "and__0'1" [29 :any "no-axiom vs.core/num-ge"] [30 :if [31 :var "and__0'1"] [32 :any "no-axiom =="] [33 :var "and__0'1"]]] [34 :let "k" [35 :any "no-axiom vs.core/num-min"] [36 :any "no-axiom mapv"]] [37 :op "vector" []]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/anchor-blocks" ["anchor"] [1 :let "b" [2 :any "dom get"] [3 :let "n" [4 :if [5 :var "b"] [6 :any "no-axiom clojure.core/alength"] [7 :const 0]] [8 :let "p" [9 :if [10 :let "and__0" [11 :any "no-axiom vs.core/num-ge"] [12 :if [13 :var "and__0"] [14 :any "no-axiom =="] [15 :var "and__0"]]] [16 :op "+" ["raw" "raw" "raw"] [17 :const "#'eve.jlog/TABLE_BYTES"] [18 :const 8] [19 :op "*" ["raw" "raw"] [20 :const 8] [21 :call "eve.jlog/get-i32" [22 :var "b"] [23 :op "+" ["box" "box"] [24 :const "#'eve.jlog/TABLE_BYTES"] [25 :const 4]]]]] [26 :const "#'eve.jlog/TABLE_BYTES"]] [27 :if [28 :let "and__0'1" [29 :any "no-axiom vs.core/num-ge"] [30 :if [31 :var "and__0'1"] [32 :any "no-axiom =="] [33 :var "and__0'1"]]] [34 :let "k" [35 :any "no-axiom vs.core/num-min"] [36 :any "no-axiom mapv"]] [37 :op "vector" []]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

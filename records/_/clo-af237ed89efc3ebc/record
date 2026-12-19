@@ -1,0 +1,23 @@
+vs-record 1
+name clo-af237ed89efc3ebc
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-af237ed89efc3ebc clo-af237ed89efc3ebc.wasm sha256:8b7b9cedd638625376c623e30ca7ce2f7fc2cfb8fc496d67a700f990300d5364 2080 kind=1 cid=clo-af237ed89efc3ebc capc=0 argc=3 arity=67
+leaf clo-af237ed89efc3ebc 0 "java.lang.String/units"
+leaf clo-af237ed89efc3ebc 1 "subvec"
+leaf clo-af237ed89efc3ebc 2 "vs.core/rt-count-raw"
+leaf clo-af237ed89efc3ebc 3 "vs.core/char-count"
+leaf clo-af237ed89efc3ebc 4 "transient"
+leaf clo-af237ed89efc3ebc 5 "persistent!"
+leaf clo-af237ed89efc3ebc 6 "vs.core/rt-lng-bits"
+leaf clo-af237ed89efc3ebc 7 "vs.core/rt-nth-door"
+leaf clo-af237ed89efc3ebc 8 "vs.core/prog--nth--2"
+leaf clo-af237ed89efc3ebc 9 "vs.core/num-ge"
+leaf clo-af237ed89efc3ebc 10 "vs.core/num-le"
+leaf clo-af237ed89efc3ebc 11 "vs.core/num-sub"
+leaf clo-af237ed89efc3ebc 12 "vs.core/num-mul"
+leaf clo-af237ed89efc3ebc 13 "vs.core/num-add"
+leaf clo-af237ed89efc3ebc 14 "vs.core/rt-conj-door"
+leaf clo-af237ed89efc3ebc 15 "vs.core/prog--conj!--2"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

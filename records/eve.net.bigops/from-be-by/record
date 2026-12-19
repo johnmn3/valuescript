@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.bigops/from-be-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:61115eebb12a8d0f432562ab9d767996b7139544c2bef4f36d6b36a697f64660 184
-module meta meta.wasm sha256:aa222431f2619c156034a07d54a50881c534ee89e93db4cfd4b8cd1563bbe0f1 845 kind=0
-module fn fn.wasm sha256:7ea70aca94b207bf93ed0f9241990e993650ebcc382d0da09099eb692c0591cb 991 kind=1 arity=66
-leaf meta 0 "eve.net.bigops/from-be-by"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bigops"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01from-be-by"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "T of big-endian bytes, by multiply-add"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ops"
-leaf meta 12 "\x01bs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:9cd5b391665864e7ab523504b1e972456bcb4d0a5d2b51e94e2a1dd117c59c55 999 kind=1 arity=66
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:int"
@@ -30,12 +11,13 @@ leaf fn 4 "vs.core/prog--get--2"
 leaf fn 5 "identity"
 leaf fn 6 "\x02:add"
 leaf fn 7 "\x02:mul"
-leaf fn 8 "clo-9c6d70a4b5072c1a"
+leaf fn 8 "clo-f12dcd966fce9ca4"
 leaf fn 9 "reduce"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t3 [:key :add] [:fn [[t4 t2] t2]]] [:Get t3 [:key :int] [:fn [[:long] t2]]] [:Get t3 [:key :mul] [:fn [[t2 t2] t4]]] [:Join [:map :keyword t5] t0 t3] [:Seqable t0 [:tuple :keyword t5]] [:Seqable t1 :long]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.bigops/from-be-by" ["ops" "bs"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "int" [9 :any "dom get"] [10 :let "add" [11 :any "dom get"] [12 :let "mul" [13 :any "dom get"] [14 :let "b256" [15 :any "lcall"] [16 :any "no-axiom reduce"]]]]]]]]
+pipeline abi modules 431 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.bigops/from-be-by" ["ops" "bs"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "int" [9 :any "dom get"] [10 :let "add" [11 :any "dom get"] [12 :let "mul" [13 :any "dom get"] [14 :let "b256" [15 :any "lcall"] [16 :let "init__f1" [17 :any "lcall"] [18 :let "s__f1" [19 :var "bs"] [20 :any "no-axiom clojure.core/reduce"]]]]]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:dd13f1756ab3747b5872bdb31f5d1f570b1fc6f51194f5ea994eaa1a5a40eb30 2141
 module fn fn.wasm sha256:30d2c04423aeda196b9f5ec764405dbdcb402472e21493d9940fd1b41b2855f8 2053 kind=1
 module clo-319676700a15cb29 clo-319676700a15cb29.wasm sha256:1b0e4b530b980056747e18f7e02139f44b5c3c3c0ae896a6b612b31a088acb2a 819 kind=1 cid=clo-319676700a15cb29 capc=4 argc=1
-module meta meta.wasm sha256:f0e2654eb31a37b4e47793496afbf35ccba435dad52eac869a1231ace9fca1fa 1489 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
 leaf fn 2 "identity"
@@ -49,31 +48,11 @@ leaf clo-319676700a15cb29 2 "vs.core/num-equals"
 leaf clo-319676700a15cb29 3 "vs.wasm.backend/d-emit-rung"
 leaf clo-319676700a15cb29 4 "double"
 leaf clo-319676700a15cb29 5 "vs.wasm.backend/d-host-operand-c"
-leaf meta 0 "vs.wasm.backend/d-emit-typed-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-typed-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-typed-call (THE TYPED CALL, U2 step 5a, \xc2\xa72.2 (d)): u.t:<sig> at import fi over the arguments raw at the\x0a   signature's valtypes (a long / double param's argument d-emit-rung at its class, an any param's a slab offset) and the\x0a   name leaf last \xe2\x80\x94 `(wasm/typed-call l<p> fi sig arg\xe2\x80\xa6 noff)`, which vs.wasm.encode writes as the arguments, `call fi` and\x0a   the payload set into the park l<p> (jw/w5-typed-park), the tag left on the stack; then tag 1 the payload's low word (the\x0a   handle), tag 0 the scalar boxed once (d-box-local, under the ^:unboxed claim's refusal); an any result the handle\x0a   whatever the tag. The site noted as its record's typed-call row -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01sig"
-leaf meta 15 "\x01fi"
-leaf meta 16 "\x01noff"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/-wcoff"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

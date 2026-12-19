@@ -3,7 +3,6 @@ name vs.analyzer/ses-top-forms
 source src/vs/analyzer.vs
 span sha256:10063f92edcde5d6523407532597ab65e99700c1fdb5bfc21ea3a3f13057b2b0 888
 module fn fn.wasm sha256:781ce718dfee3901933f3c3fedd8ce212a195c39556f8ca144a379176d1ef3f0 3887 kind=1
-module meta meta.wasm sha256:62085428666615faabdcf559610ed71c48ab5f2159c12ae8192e93129e5c4846 696 kind=0
 leaf fn 0 "f"
 leaf fn 1 "vs.analyzer/vs-form-to-string"
 leaf fn 2 "vs.core/rt-str-hash32"
@@ -35,26 +34,12 @@ leaf fn 27 "vs.analyzer/mx-macro-ref-for-head"
 leaf fn 28 "vs.analyzer/auto-kw-normalize"
 leaf fn 29 "vs.analyzer/mx-expand"
 leaf fn 30 "vs.analyzer/rt-loc-macro"
-leaf meta 0 "vs.analyzer/ses-top-forms"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ses-top-forms"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-gensym-form!
 inline vs.analyzer/mx-macro-for-head
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

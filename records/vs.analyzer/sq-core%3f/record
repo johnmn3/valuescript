@@ -3,28 +3,14 @@ name vs.analyzer/sq-core?
 source src/vs/analyzer.vs
 span sha256:56aa59287c32db705688341e538ed3b471710c78d4860dd84c662419a2bc7c17 122
 module fn fn.wasm sha256:b4646f666453e5dda09b3bea6971515e430cbf24deaa2804cdb483a1ededa8d9 2101 kind=1
-module meta meta.wasm sha256:feb8689a5909157a77050a5020c1fc0e8c8064d7c5a99c5bc3ff8b355ffb0034 654 kind=0
 leaf fn 0 "vs.analyzer/core-var?"
 leaf fn 1 "vs.macros/builtin-macro-name?"
 leaf fn 2 "syntax-quote"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.analyzer/sq-core-macro?"
-leaf meta 0 "vs.analyzer/sq-core?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sq-core?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0] [:any :ambiguous]]]]
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

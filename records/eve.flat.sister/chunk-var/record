@@ -2,7 +2,6 @@ vs-record 1
 name eve.flat.sister/chunk-var
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:1e4380e99ff56780996d537629aac49095311e666a02ac2fa9263843e1d4c96b 2270
-order 1
 module fn fn.wasm sha256:c87cffa33f1d7411d6ed75ba3a6d338f261ac456885a49d7b804a125afa12f66 1139 kind=1 arity=65
 leaf fn 0 "eve.flat.sister/chunk-vars"
 leaf fn 1 "lookup-value"
@@ -18,8 +17,10 @@ leaf fn 10 "vs.core/rt-win-q2"
 leaf fn 11 "assoc"
 leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/chunk-var" ["sym"] [1 :let "or__0" [2 :any "dom get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "when_let__0" [7 :any "op try"] [8 :if [9 :var "when_let__0"] [10 :let "v" [11 :var "when_let__0"] [12 :let "_" [13 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [14 :var "v"]]] [15 :const nil]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

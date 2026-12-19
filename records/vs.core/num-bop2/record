@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/num-bop2
 source src/vs/core.vs
 span sha256:4e368bd2bd5659e0f2fb07556ed3e7bb632a760542f8ffb4ffc3f021950e937e 156
-module fn fn.wasm sha256:04870a08cb16ab2e6fb6434a195cc3057bd3d4154f67b5f84c3720551ad49abc 3251 kind=1
+module fn fn.wasm sha256:20ba4f57d4bdc0a8cdb3aa0c212432bf82f6e1da9dd27ebcc3b6b54fe5ee27eb 3407 kind=1
 module meta meta.wasm sha256:aecc20e9598674e53ac2914c70e7a6feb041f421c0946a182c0bc62a7d1a907a 670 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
@@ -25,5 +25,6 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :long :long] :long]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

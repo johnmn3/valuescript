@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.bytes/nonempty?
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:83de253e9002f14dd8e9abc6b8b686c3bb31b8674c00b7f760e25a316d8fc3d9 101
-module meta meta.wasm sha256:8786c09d661e601d6869e13ac13df79179b349600daedbfa34b6adf1cd7e0d9f 832 kind=0
 module fn fn.wasm sha256:1e734b3357dcda9e88653fdab40840ed18f882e4648f2da732ca1e2a623b94b7 1556 kind=1 arity=65
-leaf meta 0 "eve.net.bytes/nonempty?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bytes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01nonempty?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "is x a binary of at least one byte (nil: no)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "some?"
 leaf fn 1 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 2 "lookup-value"
@@ -46,11 +28,12 @@ leaf fn 21 "\x02:not-binary"
 leaf fn 22 "\x02:where"
 leaf fn 23 "vs.core/rt-kvmap-own"
 leaf fn 24 "vs.core/num-pos?"
-inline eve.net.bytes/bcount
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 433 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bytes/nonempty?" ["x"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-pos?"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

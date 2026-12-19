@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/sc-fold-ask
 source src/vs/analyzer.vs
 span sha256:ea316eaca0086184d3e6c739b55f3860b8588f42b17acc8001d74cb1bf25a7f5 465
-module fn fn.wasm sha256:5323d2e004ba82f26616e190dd11c90422a5df2d5336cde3b930f5929272ec3b 2049 kind=1
-module meta meta.wasm sha256:bbf04f4c434fc402fd3e0edba43f152d39b08511e45ee238640eafa00275d2ff 714 kind=0
+module fn fn.wasm sha256:b578b6c07e348e943216e41035ce6a83006ce01887c3e3c5ae8ac9a91d309744 2205 kind=1
 leaf fn 0 "__scr"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -26,24 +25,6 @@ leaf fn 18 "vs.analyzer/accumulator-4"
 leaf fn 19 "vs.core/num-lt"
 leaf fn 20 "vs.core/num-add"
 leaf fn 21 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/sc-fold-ask"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sc-fold-ask"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fq"
-leaf meta 10 "\x01bv"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01g"
-leaf meta 13 "\x01inner"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sp-l4
 inline vs.analyzer/zh-sp-u
@@ -52,5 +33,7 @@ inline vs.analyzer/zh-sym
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t4]] [:fn [[t0 t1 :string t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 typed 0 long,any,any,any,any>any fn$t0
 typed 1 double,any,any,any,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

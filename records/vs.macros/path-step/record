@@ -3,7 +3,6 @@ name vs.macros/path-step
 source src/vs/macros.vs
 span sha256:73bfb9d1f4e5da25db4cf73d7c0aa157150995eb680023b895bbdbb255cbe5f1 498
 module fn fn.wasm sha256:1e51132e661e2f2bec75b27acac1d22dec46d63ee8457cbb711e6a781c43ba3e 7316 kind=1
-module meta meta.wasm sha256:c2f66b5e0b5f8a32cf13da4c69fffa52c12492a7111e20b672517c1cec761e3c 683 kind=0
 leaf fn 0 "vs.form-runtime/isNumberForm"
 leaf fn 1 "get"
 leaf fn 2 "clojure.core"
@@ -23,22 +22,6 @@ leaf fn 15 "vs.macros/-list-snoc"
 leaf fn 16 "vs.form-runtime/makeVector"
 leaf fn 17 "vs.macros/-tail-of"
 leaf fn 18 "vs.macros/-form-into"
-leaf meta 0 "vs.macros/path-step"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01path-step"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01last?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -47,5 +30,7 @@ inline vs.macros/-nil-or-bool?
 inline vs.macros/-vec2
 inline vs.macros/form-tail
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

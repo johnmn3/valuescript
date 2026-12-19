@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-proto-class-key
 source src/vs/core.vs
 span sha256:53f78690a990ecc8a36b03a10b89ffa52fd82f06658c5407e32dc55fc2ae0cbc 1477
-module fn fn.wasm sha256:87ccb06836ef502831250662bd8044b02cfffc8e772d657a61c8ea95a27be46f 5578 kind=1
-module meta meta.wasm sha256:0782c3752e0c38f6a1ea768b40c5c2e07290b3b61a16f555abc31c6512fd723a 677 kind=0
+module fn fn.wasm sha256:7a0fb61014303040f1127d3021d291e34393186583a42b3d3b8a3a9024f4f812 5890 kind=1
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-lt"
@@ -68,21 +67,9 @@ leaf fn 60 "Pattern"
 leaf fn 61 "regexp"
 leaf fn 62 "vs.core/prog-h-cs-text"
 leaf fn 63 "vs.core/prog-h-cs-case"
-leaf meta 0 "vs.core/prog-h-proto-class-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-proto-class-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fqcn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/char-lower-case
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-str-all"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

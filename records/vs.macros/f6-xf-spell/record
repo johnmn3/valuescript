@@ -3,7 +3,6 @@ name vs.macros/f6-xf-spell
 source src/vs/macros.vs
 span sha256:d6481779cd61e388af84fe526c4bc951501a0cf8b73f924a55104127a9c8b3d6 666
 module fn fn.wasm sha256:9aa3c9bc6983ce9b9afa03aea4decbf1908ef7f07b6e7c83f858c7a1a7219eae 4965 kind=1
-module meta meta.wasm sha256:e57b013c7f589b04964eca026773e4d8ecf94c1e7741a4f113272105c34a1162 674 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -19,21 +18,6 @@ leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.form-runtime/isVector"
 leaf fn 13 "vs.form-runtime/isList"
 leaf fn 14 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/f6-xf-spell"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-xf-spell"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kinds"
-leaf meta 10 "\x01fns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
@@ -41,5 +25,7 @@ inline vs.macros/-acc1
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

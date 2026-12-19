@@ -4,7 +4,6 @@ source src/vs/cost/infer.vs
 span sha256:4fcde996aa54a4fcc8bc57ff753bb9e2a7979b5da14fdd4ca18cf25176aaccbe 328
 module fn fn.wasm sha256:370f2d1b20c71d35dcbcb0958e473ce9199fbee76d0d69cb6726bcc7012f87a8 1081 kind=1
 module clo-ceca37981a6b0090 clo-ceca37981a6b0090.wasm sha256:c786fdab8c6cac5c16e7469df04bfa359c5b155aa5f747f732311f7e1e9e630f 880 kind=1 cid=clo-ceca37981a6b0090 capc=0 argc=1
-module meta meta.wasm sha256:0dbf6993b8ceffca4774bf4464dd964ef402017a5cdc79c8b4e1142dff701c3f 845 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 ""
@@ -26,25 +25,10 @@ leaf clo-ceca37981a6b0090 5 "vs.core/num-equals"
 leaf clo-ceca37981a6b0090 6 " an "
 leaf clo-ceca37981a6b0090 7 " a "
 leaf clo-ceca37981a6b0090 8 "str"
-leaf meta 0 "vs.cost.infer/dom-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01dom-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a stated domain as a claim reads it (the coordinator's condition 4): \" for m a map\", \" for m a map and a an\x0a   atom/vector\", \"\" for none"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01dm"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-starts?
 inline vs.cost.infer/v-join
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :string]] [:fn [[t0] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

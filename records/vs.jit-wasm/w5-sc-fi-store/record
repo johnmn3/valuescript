@@ -2,27 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-sc-fi-store
 source src/vs/jit_wasm.vs
 span sha256:22451a956e61e5f1cd36bdc7a972a9a575b05a4de606e34ca4c99c070774eebc 50
-module fn fn.wasm sha256:abb77c1ad8f63ff3d31fc4c95d142f4d865546dbb5a5c457103a72bb14b47f5f 572 kind=1
-module meta meta.wasm sha256:8daec644aadc68245413aa4ce47b0ab958bd17b8880c0f3adaa8bc343ac4a108 668 kind=0
+module fn fn.wasm sha256:83e6df90e0bae2649199a7a811a9668ca51bcbccfb1400fe8533c0bfba5d9c1a 728 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-add"
-leaf meta 0 "vs.jit-wasm/w5-sc-fi-store"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-sc-fi-store"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-hold-fi
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

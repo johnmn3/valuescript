@@ -3,7 +3,6 @@ name vs.analyzer/auto-kw-has?
 source src/vs/analyzer.vs
 span sha256:185466a1f7dca85fbb383071750564e2389e922c601cfeb3c90b834e292bee9d 258
 module fn fn.wasm sha256:78a01e675265b4a05fef18f7d468434935976b3aef6e8dfcce178ba76b4dbf76 2034 kind=1
-module meta meta.wasm sha256:0c8555c7bed3b6fd3fee9b48212be79fc2b3bb82460a3de0758658e73b136d1a 662 kind=0
 leaf fn 0 "vs.reader/keyword-ns"
 leaf fn 1 ":"
 leaf fn 2 "vs.analyzer/form-set?"
@@ -12,21 +11,8 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.analyzer/auto-kw-has?"
-leaf meta 0 "vs.analyzer/auto-kw-has?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01auto-kw-has?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/auto-kw?
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

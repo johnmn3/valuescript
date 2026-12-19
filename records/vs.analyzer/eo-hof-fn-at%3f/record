@@ -3,7 +3,6 @@ name vs.analyzer/eo-hof-fn-at?
 source src/vs/analyzer.vs
 span sha256:7f6e2135bd12a959cbf88c091f094d10cf4248bf1ad7953672ef1c01f1ea99e7 698
 module fn fn.wasm sha256:1632cadf75c084101d46aa3c52a96c679b0073d771bb13d433aa462f8f7af345 14208 kind=1
-module meta meta.wasm sha256:8262e44edb279afe691ffe22e2a891fe242c2acf1a58740554f55ec45550bc2e 689 kind=0
 leaf fn 0 "update"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -28,24 +27,9 @@ leaf fn 20 "some-fn"
 leaf fn 21 "completing"
 leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/eo-hof-fn-at?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-hof-fn-at?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 :long t3]] [:fn [[t0 t1 t2] :boolean]]]
 typed 0 any,any,long>any fn$t0
 typed 1 any,any,double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

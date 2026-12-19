@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Float/parseFloat
 source src/java/lang/Float.vs
 span sha256:2bede3d2cd60cf08059d88c00935d49c8daa9f27463966425e74922be7a1b152 141
-module fn fn.wasm sha256:a63df2dd2f9998746687cfc1bd13fa914304a941d886ed1bb96e6489c5c84ed3 3100 kind=1 arity=65
+module fn fn.wasm sha256:3009fcf9f4e3d1f16ee274e4708c456769bc81fbc055609b7d36a02eee02c30e 2855 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -17,32 +17,35 @@ leaf fn 10 " cannot be cast to class "
 leaf fn 11 "java.lang.String"
 leaf fn 12 "str"
 leaf fn 13 "java.lang.ClassCastException"
-leaf fn 14 "parse-double"
-leaf fn 15 "int"
+leaf fn 14 "vs.core/num-parse-double"
+leaf fn 15 "vs.core/num-int"
 leaf fn 16 "lookup-value"
 leaf fn 17 "mapv"
-leaf fn 18 "count"
-leaf fn 19 "less-than"
-leaf fn 20 "nth"
-leaf fn 21 "less-or-equal"
-leaf fn 22 "greater-than"
-leaf fn 23 "values-equal"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/rt-nth-door"
+leaf fn 22 "vs.core/prog--nth--2"
+leaf fn 23 "vs.core/num-le"
 leaf fn 24 "char"
 leaf fn 25 "subvec"
 leaf fn 26 "map"
 leaf fn 27 "apply"
 leaf fn 28 ""
-leaf fn 29 "java.lang.NumberFormatException"
-leaf fn 30 "empty String"
-leaf fn 31 "java.lang.Double/parse-hex"
-leaf fn 32 "For input string: \""
-leaf fn 33 "\""
-leaf fn 34 "vs.core/rt-dbl"
-leaf fn 35 "java.lang.Float/round-float"
+leaf fn 29 "vs.core/num-equals"
+leaf fn 30 "java.lang.NumberFormatException"
+leaf fn 31 "empty String"
+leaf fn 32 "java.lang.Double/parse-hex"
+leaf fn 33 "For input string: \""
+leaf fn 34 "\""
+leaf fn 35 "vs.core/rt-dbl"
+leaf fn 36 "java.lang.Float/round-float"
 type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-dbl"]]]]
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Float/parseFloat" ["s"] [1 :call "java.lang.Float/round-float" [2 :call "java.lang.Double/parseDouble" [3 :var "s"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

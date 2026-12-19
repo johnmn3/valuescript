@@ -2,22 +2,27 @@ vs-record 1
 name vs.base.region/scratch!
 source src/vs/base/region.vs
 span sha256:a786d7d46765e1ae8a70994fbcc2fd3d4298818e9917652650346be63a30c545 58
-module fn fn.wasm sha256:9fecdcd27f77eaefa9d5d1e3c5dd7249d469ce8f7e4adedb001e689280bc093f 1343 kind=1 arity=65
+module fn fn.wasm sha256:b9d522eba18b8516bccb0c8f76d4d30a277c206d0e8df7b315592a1175e27aac 1010 kind=1 arity=65
 leaf fn 0 "vs.base.region/WASM_PAGE"
 leaf fn 1 "lookup-value"
-leaf fn 2 "quot"
-leaf fn 3 "mmap/reserve!"
-leaf fn 4 "vs.mmap: no room for a window"
-leaf fn 5 "\x02:bytes"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "ex-info"
-leaf fn 8 "throw-error"
-leaf fn 9 "identity"
-leaf fn 10 "\x02:addr"
-leaf fn 11 "\x02:len"
+leaf fn 2 "vs.core/num-dec"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "mmap/reserve!"
+leaf fn 7 "vs.mmap: no room for a window"
+leaf fn 8 "\x02:bytes"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "identity"
+leaf fn 13 "\x02:addr"
+leaf fn 14 "\x02:len"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t1] [:Arith :mul :long t2 t3] [:Arith :quot t1 :long t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.region/scratch!" ["n"] [1 :any "map-items"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

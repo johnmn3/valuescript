@@ -1,15 +1,9 @@
-clojure.core/merge
 form-count
 form-nth
-list
 vs.analyzer/accumulator-3
 vs.analyzer/f1-acc-from
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-symbol
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

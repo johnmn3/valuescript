@@ -1,0 +1,9 @@
+vs-record 1
+name clo-53d6011bcf643228
+source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
+span sha256:75f3bbc08b160997c86fb603ef1b7dadaa05ba61e1896a61e06ce5be021cbd54 499
+module clo-53d6011bcf643228 clo-53d6011bcf643228.wasm sha256:b19efe759c8e763046a8863e057f41bdf961b12d3f47d1d9158666f62935b1ca 578 kind=1 cid=clo-53d6011bcf643228 capc=1 argc=2 arity=67
+leaf clo-53d6011bcf643228 0 "vs.core/num-sub"
+leaf clo-53d6011bcf643228 1 "eve.net.xxh3/mix32"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

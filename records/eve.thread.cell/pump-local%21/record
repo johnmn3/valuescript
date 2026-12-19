@@ -2,31 +2,7 @@ vs-record 1
 name eve.thread.cell/pump-local!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:e348a26ec91b7205e80695ae0eff56e74aa4a69dfbc798ff4af90246394ae72a 1260
-module meta meta.wasm sha256:c7b2f509d28d83e68776b3a8e5d46c888edca6f6a592cfe291775045e5efac2a 1374 kind=0
 module fn fn.wasm sha256:cc3bec2242d2031f5ed0c14fab9106d1253629ae4bfe9238e866fd3b7a352c16 1109 kind=1 arity=67
-leaf meta 0 "eve.thread.cell/pump-local!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pump-local!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A local pool's thread: claim and run until the pool is done with it. live? answers whether to go on (false once the\x0a   pool is shut down and nothing is queued, or stopped); keep-alive-ms (nil: for ever) and retire? (called on its\x0a   expiry: may this thread end, true taking it off the pool's count) make a cached pool shrink. on-running answers\x0a   this thread's loop state to the pool (so the pool can adopt what it runs if it dies)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01pool"
-leaf meta 12 "\x01me"
-leaf meta 13 "\x02:keys"
-leaf meta 14 "\x01live?"
-leaf meta 15 "\x01keep-alive-ms"
-leaf meta 16 "\x01retire?"
-leaf meta 17 "\x01on-running"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:live?"
@@ -40,8 +16,9 @@ leaf fn 9 "identity"
 leaf fn 10 "clo-e2268a7f94e9f0ab"
 leaf fn 11 "eve.thread.cell/call-in-loop"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t3 t4] [:Arith :max :long t5 t6] [:Arith :sub t7 [:any [:no-summary "System/currentTimeMillis"]] t5] [:Get t8 [:key :keep-alive-ms] [:or :nil t9]] [:Get t8 [:key :live?] [:fn [[] t10]]] [:Get t8 [:key :on-running] [:or :nil [:fn [[[:any [:dynamic "eve.thread.cell/*loop*"]]] t11]]]] [:Get t8 [:key :retire?] [:fn [[] t12]]] [:Join [:map :keyword t16] t2 t8] [:Join t11 :nil t14] [:Join t12 :nil t15] [:Join t4 :nil [:or :nil t7]] [:Join t6 :long t13] [:Join t9 :long t3] [:Seqable t2 [:tuple :keyword t16]]] [:fn [[t0 t1 t2] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/pump-local!" ["pool" "me" "p__2"] [1 :let "map__0" [2 :var "p__2"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "live?" [9 :any "dom get"] [10 :let "keep-alive-ms" [11 :any "dom get"] [12 :let "retire?" [13 :any "dom get"] [14 :let "on-running" [15 :any "dom get"] [16 :call "eve.thread.cell/call-in-loop" [17 :var "pool"] [18 :fn []]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

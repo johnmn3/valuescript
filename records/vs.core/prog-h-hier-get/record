@@ -3,25 +3,9 @@ name vs.core/prog-h-hier-get
 source src/vs/core.vs
 span sha256:dee36256789914f7c660a402853c368dcb4bb8480f1ab2a53401b192e2ad6a6e 96
 module fn fn.wasm sha256:620247cb705f709dee161e0e5501150e0a7a63459d7bb2f269379a5d29f24d0a 383 kind=1
-module meta meta.wasm sha256:997744ed9ef6d40c7a1000d1a73406d94429d92f9c6e08bb47204c2f6b74e69a 686 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/-c2-get3"
-leaf meta 0 "vs.core/prog-h-hier-get"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hier-get"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01tag"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

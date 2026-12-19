@@ -2,26 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/instance-field-sym
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:0c96ffb47b4e3fef1fdbe612d71b4b4c96bf377efc8954b73511df5b5d31af99 359
-module meta meta.wasm sha256:1a9b6c31c8ab21f0510b94304f8fe0f20db50f363ba095595763391443691c81 1028 kind=0
 module fn fn.wasm sha256:fa90a4b431f8d460c15881a58f4a824e9f030a39b0eb04605ce7a8df7a53bfe6 932 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.vocab/instance-field-sym"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.vocab"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01instance-field-sym"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The instance's own field for a cached or host-local field, as the host's\x0a   deftype takes it: a mutable host-local one with mutable-meta (the host's\x0a   mark for a mutable field)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01mutable-meta"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:name"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -32,10 +13,11 @@ leaf fn 6 "identical?"
 leaf fn 7 "\x02:mutable"
 leaf fn 8 "\x02:mutability"
 leaf fn 9 "with-meta"
-inline eve.deftype-proto.vocab/host-local?
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :mutability] t2] [:Get t0 [:key :name] :string] [:Get t0 [:key :type-class] t3]] [:fn [[t0 [:map :keyword t1]] :symbol]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.vocab/instance-field-sym" ["f" "mutable-meta"] [1 :let "s" [2 :any "no-axiom symbol"] [3 :if [4 :let "and__0" [5 :call "eve.deftype-proto.vocab/host-local?" [6 :var "f"]] [7 :if [8 :var "and__0"] [9 :op "identical?" ["any" "any"] [10 :const :kw] [11 :any "dom get"]] [12 :var "and__0"]]] [13 :any "no-axiom with-meta"] [14 :var "s"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.vocab/instance-field-sym" ["f" "mutable-meta"] [1 :let "s" [2 :any "no-axiom symbol"] [3 :if [4 :let "and__0" [5 :call "eve.deftype-proto.vocab/host-local?" [6 :var "f"]] [7 :if [8 :var "and__0"] [9 :op "identical?" ["any" "any"] [10 :const ":mutable"] [11 :any "dom get"]] [12 :var "and__0"]]] [13 :any "no-axiom with-meta"] [14 :var "s"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

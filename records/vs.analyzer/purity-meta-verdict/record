@@ -3,26 +3,12 @@ name vs.analyzer/purity-meta-verdict
 source src/vs/analyzer.vs
 span sha256:ff97f4b365ca563ddfa373aa4d10c2d9e1c6c2484d603a6afdcc1bc1bc91bc5e 347
 module fn fn.wasm sha256:d3a45ee1e19bdedcc7bcc2bcd2976bfb3171fa7fda59c71313ec811830eec206 896 kind=1
-module meta meta.wasm sha256:6227bb3eeb18863e0d8f684a277654ae27d4ed0e882f88580de853899b4b6f90 699 kind=0
 leaf fn 0 "vs.analyzer/reader-symbol-meta"
 leaf fn 1 "pure"
 leaf fn 2 "vs.analyzer/map-set"
 leaf fn 3 "impure"
-leaf meta 0 "vs.analyzer/purity-meta-verdict"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01purity-meta-verdict"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cache"
-leaf meta 10 "\x01name-sym"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

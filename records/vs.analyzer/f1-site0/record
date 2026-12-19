@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f1-site0
 source src/vs/analyzer.vs
 span sha256:e4d66f77f7c7acaa10dea7870e584e4c9ca34c320be6da4038204d1d8eacb8e3 6910
-module fn fn.wasm sha256:424c6b9802d614cec4df6b30d90934c3211810309ad2e4b409e27176822c4fd5 24450 kind=1
-module meta meta.wasm sha256:d6912a6f07c51f430349569aecd7fd5766cd077e4e184e5753dc83fe9688827f 684 kind=0
+module fn fn.wasm sha256:1a5da4c50ddcbcdba855565464211f2324708b80ea03dd4d61a8a34fb43a8841 25074 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -74,22 +73,6 @@ leaf fn 66 "vs.analyzer/f1-why-off!"
 leaf fn 67 "unknown-step"
 leaf fn 68 "vs.analyzer/__vs-isNumberForm"
 leaf fn 69 "take-not-positive"
-leaf meta 0 "vs.analyzer/f1-site0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-site0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-rev
@@ -103,6 +86,9 @@ inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-stepless-kv?
 inline vs.analyzer/pl-stepless?
 inline vs.analyzer/pl-take-never
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

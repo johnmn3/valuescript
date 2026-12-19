@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Math/absExact
 source src/java/lang/Math.vs
 span sha256:ff77adc89a8c71433de945439d4614da152d16ea8f94fdc4faf435c29f370205 35
-module fn fn.wasm sha256:c8f91496f693b855e235629203c0b3b82d587c952e2d44e5a2ea5e2cbc512ff9 1082 kind=1 arity=65
+module fn fn.wasm sha256:a36b9468ff6a3001745ba3019c56007b54a557ec522ebf54aef07f2bb05c9950 2078 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "No matching method "
 leaf fn 2 "absExact"
@@ -15,11 +15,19 @@ leaf fn 8 "\x02:message"
 leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
-leaf fn 12 "java.lang.ArithmeticException"
-leaf fn 13 "Overflow to represent absolute value of Long.MIN_VALUE"
-type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 12 "java.lang.StrictMath/-long-min"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "java.lang.ArithmeticException"
+leaf fn 17 "Overflow to represent absolute value of Long.MIN_VALUE"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/num-sub"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "vs.core/num-sub" 1]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/absExact" ["a"] [1 :call "java.lang.StrictMath/absExact" [2 :var "a"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

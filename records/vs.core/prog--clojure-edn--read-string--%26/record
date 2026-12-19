@@ -3,7 +3,6 @@ name vs.core/prog--clojure-edn--read-string--&
 source src/vs/core.vs
 span sha256:c8643ef275f6ea3740e8b1366f8e552a47507ee35f6ffa04f4102c38736bc9ac 537
 module fn fn.wasm sha256:1e910aa55db5aa7dffe0cb456204289255440ca00f7390824daedfd2ed8fb3f0 2963 kind=1
-module meta meta.wasm sha256:beccad9cd72bc8d0475b3363b37f88a659e90a66c16af73fc1617185810324f7 696 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-count"
@@ -39,23 +38,11 @@ leaf fn 31 "vs.core/prog-h-iface-method"
 leaf fn 32 "vs.core/-c2-get3"
 leaf fn 33 "vs.core/rt-call3"
 leaf fn 34 "vs.core/prog-h-edn-read"
-leaf meta 0 "vs.core/prog--clojure-edn--read-string--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-edn--read-string--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--get--3
 inline vs.core/prog-h-cset-count
 inline vs.core/prog-h-edn-cps
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

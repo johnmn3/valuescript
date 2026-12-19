@@ -3,11 +3,8 @@ name vs.reader/vs-dec-table
 source src/vs/reader.vs
 span sha256:8170e962ccd5e90e0bdcaa4f1034818bf7a3f21a833b1e4826ea7f6e275a5bdc 31
 module value value.wasm sha256:d69fd2e7f41579ba30e1c56e7027defa4b07ebbe841c885bc69fedb8d4d2e102 329 kind=2
-module meta meta.wasm sha256:bd988717d203d295c5d8f323412c9b5027d03935d24330efdf7e7f708ff1498d 412 kind=0
 leaf value 0 "0123456789"
-leaf meta 0 "vs.reader/vs-dec-table"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :string
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

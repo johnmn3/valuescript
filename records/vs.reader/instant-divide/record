@@ -2,8 +2,7 @@ vs-record 1
 name vs.reader/instant-divide
 source src/vs/reader.vs
 span sha256:c2876cc7770bbe54f04823df5bbc4aeaff85178f0deb97ab6ac9b1b30a4f2066 211
-module fn fn.wasm sha256:69fd31bbcad6dd37437e4a71543ce00baffd1129b33f2c7861c892a7dbec6f3a 2302 kind=1
-module meta meta.wasm sha256:1bf7bcd75921e4066a5b7bfa0497fa164d8d8214e64368dcc95cfa357d564f64 733 kind=0
+module fn fn.wasm sha256:a8f904631521fd0ed9f8a4f851c53d61d5d68afc3402999bae2021eb6427967c 2614 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
@@ -11,26 +10,10 @@ leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "vs.core/num-double"
-leaf meta 0 "vs.reader/instant-divide"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01instant-divide"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.reader/instant-unsigned-divide
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul :long t1 t2] [:Arith :sub :long t0 t3] [:Arith :sub :long t1 t4] [:Arith :sub t0 t2 t5] [:Join :long t4 t6] [:Join t3 t0 :long] [:Join t6 :long :long]] [:fn [[t0 t1] :long]]]
 typed 0 long,long>long fn$t0
 typed 1 double,double>long fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

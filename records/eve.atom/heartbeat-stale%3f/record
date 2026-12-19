@@ -2,27 +2,7 @@ vs-record 1
 name eve.atom/heartbeat-stale?
 source vendor/eve/src/eve/atom.cljc
 span sha256:fd4ac9866b651634cfc203e9b54c1b6ea903a62c127ce8027fde1581e977ce02 428
-module meta meta.wasm sha256:49901a8d7e3dd27ef155065ea167587bb0ac796d5b24012b7697d2a87e59bf9c 928 kind=0
 module fn fn.wasm sha256:97a2f722f5018dd6e3310eb82648f7dbd13d87b695b22130c4afbaa8218e1a07 1558 kind=1 arity=66
-leaf meta 0 "eve.atom/heartbeat-stale?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01heartbeat-stale?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "True if slot-idx's heartbeat is older than HEARTBEAT_TIMEOUT_MS."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01slot-idx"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
@@ -38,12 +18,11 @@ leaf fn 11 "System/currentTimeMillis"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 14 "vs.core/num-gt"
-inline eve.atom/worker-slot-offset
-inline eve.mem/-load-i32
-inline eve.process/now-ms
 type 1 [:all [t0 t1 t2] [[:Arith :mul t1 :long t2]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/heartbeat-stale?" ["root-r" "slot-idx"] [1 :let "lo" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :call "eve.atom/worker-slot-offset" [5 :var "slot-idx"] [6 :any "op var"]]] [7 :let "hi" [8 :call "eve.mem/-load-i32" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "slot-idx"] [12 :any "op var"]]] [13 :let "lo'1" [14 :if [15 :any "no-axiom vs.core/num-neg?"] [16 :op "+" ["raw" "raw"] [17 :var "lo"] [18 :const 4294967296]] [19 :var "lo"]] [20 :let "ts" [21 :op "+" ["raw" "raw"] [22 :op "*" ["raw" "raw"] [23 :var "hi"] [24 :const 4294967296]] [25 :var "lo'1"]] [26 :op ">" ["raw" "raw"] [27 :op "-" ["raw" "raw"] [28 :call "eve.process/now-ms"] [29 :var "ts"]] [30 :any "op var"]]]]]]]
-cost none :any 6
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/heartbeat-stale?" ["root-r" "slot-idx"] [1 :let "lo" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :call "eve.atom/worker-slot-offset" [5 :var "slot-idx"] [6 :const "#'eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"]]] [7 :let "hi" [8 :call "eve.mem/-load-i32" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "slot-idx"] [12 :const "#'eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"]]] [13 :let "lo'1" [14 :if [15 :any "no-axiom vs.core/num-neg?"] [16 :op "+" ["raw" "raw"] [17 :var "lo"] [18 :const 4294967296]] [19 :var "lo"]] [20 :let "ts" [21 :op "+" ["raw" "raw"] [22 :op "*" ["raw" "raw"] [23 :var "hi"] [24 :const 4294967296]] [25 :var "lo'1"]] [26 :op ">" ["raw" "raw"] [27 :op "-" ["raw" "raw"] [28 :call "eve.process/now-ms"] [29 :var "ts"]] [30 :const "#'eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"]]]]]]]
+cost none :callee 4
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.atom/heartbeat-stale? eve.process/now-ms System/currentTimeMillis
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

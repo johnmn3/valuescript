@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-lb-find
 source src/vs/jit_wasm.vs
 span sha256:5b9236aaeb74c0e3fb0028919ea6c820479e0e22c79fbffd8de29da4ceb0215a 731
-module fn fn.wasm sha256:e49e9e119f2539c1aaf236f02e10bc968cc61eda892d9dd49b1891c43263314e 3017 kind=1
-module meta meta.wasm sha256:ce42cd7c94a23350cc3794ff31d2d1fd2a544ee5bd9b2e6733c56d8c44d06e1a 672 kind=0
+module fn fn.wasm sha256:86636dbb154df896968cb9edf1c0086306bd30bd77b92742b09689d07be6d6a7 3641 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -17,21 +16,6 @@ leaf fn 9 "vs.jit-wasm/ir-count"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "body"
-leaf meta 0 "vs.jit-wasm/w5-lb-find"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-lb-find"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-body
@@ -39,5 +23,8 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-lb-find vs.jit-wasm/w5-lb-cmp-local vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

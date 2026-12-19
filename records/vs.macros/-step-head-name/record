@@ -3,7 +3,6 @@ name vs.macros/-step-head-name
 source src/vs/macros.vs
 span sha256:d329a6bfb4140d18c541c630638890ffecbf39a5c5886aa98c5fc90fc670ef4a 550
 module fn fn.wasm sha256:1b568bacd597ea93b2cc4d6894ba4e80f3075e3b134059b029dd1b1013c5ce5f 1913 kind=1
-module meta meta.wasm sha256:d1de7408d55c8020e19ebcc36beef7f7ee8951e1794cb0187406ad434c9de6c1 726 kind=0
 leaf fn 0 "cat"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.form-runtime/isList"
@@ -14,24 +13,10 @@ leaf fn 6 "vs.macros/-last-segment"
 leaf fn 7 "vs.macros/-val-eq"
 leaf fn 8 "clojure.core/"
 leaf fn 9 "cljs.core/"
-leaf meta 0 "vs.macros/-step-head-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-step-head-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-head-name
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

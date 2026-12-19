@@ -2,30 +2,7 @@ vs-record 1
 name eve.codec/read-twos
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:5bdf79bce21484f89d4f6139807e0e5d8b6543a3f0be2b32f36936eebe3530ea 249
-module meta meta.wasm sha256:aae3fad69592b98d867ca5b36808aeb13d6ccf46f84938e530a044f67966f219 1022 kind=0
 module fn fn.wasm sha256:30627a05be13111b53d61dd0fa146945152ad061b5ae689811184a7e42c5ba3b 4359 kind=1 arity=66
-leaf meta 0 "eve.codec/read-twos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-twos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The integer at off \xe2\x80\x94 [len:u32LE][two's complement, big-endian] \xe2\x80\x94 and the\x0a   position after it."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01off"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
@@ -36,11 +13,12 @@ leaf fn 6 "mapv"
 leaf fn 7 "eve.encoding/twos->integer"
 leaf fn 8 "vs.core/num-double"
 leaf fn 9 "vs.core/num-add"
-inline eve.codec/read-u32-le
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple :bigint [:any [:arity "vs.core/num-add" 3]]]]]]
-pipeline abi modules 463 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 416 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.codec/read-twos" ["b" "off"] [1 :let "n" [2 :call "eve.codec/read-u32-le" [3 :var "b"] [4 :var "off"]] [5 :any "vector-items"]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

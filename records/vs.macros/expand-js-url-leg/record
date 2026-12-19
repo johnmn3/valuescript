@@ -3,7 +3,6 @@ name vs.macros/expand-js-url-leg
 source src/vs/macros.vs
 span sha256:8575b1e580cf73582c7ba3971df9b8f91fd6e657ba5c805dbefa5254513a32f8 1079
 module fn fn.wasm sha256:68d773bf760bfe9bcdada76ea2dbb3c6cd5078343b9a1b4f0aeda1634f752814 23375 kind=1
-module meta meta.wasm sha256:e5c2055aac96bcfcd95039738356b03f9735b2e769a743d7df5cb59ae1ee6e21 668 kind=0
 leaf fn 0 "s__"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "i__"
@@ -40,20 +39,6 @@ leaf fn 32 ""
 leaf fn 33 "pathname"
 leaf fn 34 "vs.reader-host/makeMap"
 leaf fn 35 "let"
-leaf meta 0 "vs.macros/expand-js-url-leg"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-js-url-leg"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc0
 inline vs.macros/-kw
@@ -63,5 +48,7 @@ inline vs.macros/-make-map
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,31 +2,14 @@ vs-record 1
 name eve.thread.pool/arg-vectors
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:a82261efc488844b70e76e6bacb9907538a0ebb36aeef594e3203519bad94a58 231
-module meta meta.wasm sha256:ccd7f9aedb87a7b6421d44affaaf6651238e85717b703b0967f247085c9f5cb4 912 kind=0
 module fn fn.wasm sha256:2fb21e91421bc235a6924bda7b961f305605a956105d820ed982452b2664ee5b 541 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/arg-vectors"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01arg-vectors"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The argument vectors of a map over colls, one element at a time."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01colls"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-2d5dd9fd37989111"
 leaf fn 1 "lazy-seq*"
 type 1 [:all [t0] [] [:fn [[[:vec [:seq t0]]] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/arg-vectors" ["colls"] [1 :any "no-axiom lazy-seq*"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

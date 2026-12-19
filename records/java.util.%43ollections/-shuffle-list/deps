@@ -1,11 +1,13 @@
--
->
 assoc
-count
 java.util.AbstractCollection/-items
 java.util.Collections/-writable!
 java.util.Collections/-write-all!
-nth
 vec
+vs.core/char-count
+vs.core/num-gt
+vs.core/num-sub
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.interop/invoke
 vs.macros/defn-core

@@ -1,22 +1,20 @@
 vs-record 1
 name java.lang.Number/wrap-bits
 source src/java/lang/Number.vs
-span sha256:0fcefe6bf7c9e049efb51afddc58e2b48d10b8bf5589c298a35f0b1a0080728c 320
-module fn fn.wasm sha256:0d21b47d0bc072ae4a04d5ea3690be84138cff6a0b0bff5f2f7e2d3d39651b60 2554 kind=1 arity=66
-leaf fn 0 "values-equal"
-leaf fn 1 "java.lang.Number/two32"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-litkind"
-leaf fn 4 "vs.core/rt-litbits-lo"
-leaf fn 5 "vs.core/rt-litbits-hi"
-leaf fn 6 "quot"
-leaf fn 7 "less-than"
-leaf fn 8 "values-not-equal"
-leaf fn 9 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :div t0 :long t2] [:Arith :mul t3 :long t4] [:Arith :quot t2 :long t5] [:Arith :sub t0 t4 t7] [:Arith :sub t5 :long t6] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t3 t7] t8] [:Join t6 t5 t3] [:Seqable t8 t9]] [:fn [[t0 t1] [:any [:no-instance :Num ":nil"]]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/wrap-bits" ["n" "bits"] [1 :let "m" [2 :if [3 :any "no-axiom ="] [4 :any "op var"] [5 :if [6 :any "no-axiom ="] [7 :const 65536] [8 :const 256]]] [9 :let "h" [10 :call "/" [11 :var "m"] [12 :const 2]] [13 :let "vec__0" [14 :call "java.lang.Number/split64" [15 :var "n"]] [16 :let "_" [17 :any "no-axiom clojure.core/nth"] [18 :let "lo" [19 :any "no-axiom clojure.core/nth"] [20 :let "r" [21 :any "no-axiom -"] [22 :if [23 :any "no-axiom >="] [24 :any "no-axiom -"] [25 :var "r"]]]]]]]]]
+span sha256:1f5ed3dab8cd89c4aaba06a96c0ce78697ce30341bfd641d9dc5eba355fdd764 276
+module fn fn.wasm sha256:33b395d798874d40abbf250b30862d32bcc691eae901e96270432102dfdb5bbf 1860 kind=1 arity=66
+leaf fn 0 "vs.core/num-float?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ushort"
+leaf fn 3 "vs.core/num-ubyte"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-uint"
+type 1 [:all [t0 t1 t2] [[:Join :long t0 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-uint"]]]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/wrap-bits" ["n" "bits"] [1 :let "n'1" [2 :if [3 :any "no-axiom vs.core/num-float?"] [4 :op "long" ["raw"] [5 :var "n"]] [6 :var "n"]] [7 :if [8 :any "= of other than numbers and chars"] [9 :any "no-axiom vs.core/num-uint"] [10 :if [11 :any "= of other than numbers and chars"] [12 :any "no-axiom vs.core/num-ushort"] [13 :any "no-axiom vs.core/num-ubyte"]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit-wasm/ir-node-shapes
 source src/vs/jit_wasm.vs
 span sha256:88883524cd4f585187590c508118a26a8144a244616f06999252a9407d1d4027 1707
 module value value.wasm sha256:29a24dae6a7a7535d491b1d90e409791eec30c3c344930a47cbb5651ca0fab75 2031 kind=2
-module meta meta.wasm sha256:c1ca708f844a45e9f480b616962c4c83193e018b048615fdd4c5082e36fe35fd 416 kind=0
 leaf value 0 "IRLiteral"
 leaf value 1 "value"
 leaf value 2 "i32"
@@ -67,9 +66,7 @@ leaf value 59 "finally"
 leaf value 60 "IRInterop"
 leaf value 61 "IRNew"
 leaf value 62 "classId"
-leaf meta 0 "vs.jit-wasm/ir-node-shapes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]] [:tuple :long :string [:tuple [:tuple :string :string] [:tuple :string :string]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

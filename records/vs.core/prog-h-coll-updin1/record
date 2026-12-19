@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-coll-updin1
 source src/vs/core.vs
 span sha256:833b390fae01acdd0678564985fba0655342b6248106cabb39f5b60a4b2ca068 419
-module fn fn.wasm sha256:05405893b906a2073c4254d1debcb75fcd50da75a1a706ee2945dee9a31c4b9a 1514 kind=1
-module meta meta.wasm sha256:d11e7d67d010bae3b396ba39490c32e73253258a14c74cef7eadbde2c09de473 717 kind=0
+module fn fn.wasm sha256:1b4a34935ef28e0405b75a96b2a0e54d8c9c4fdd7d3d3366629a2efd2eb93530 1826 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/flat-promote"
 leaf fn 2 "vs.core/rt-seqat"
@@ -17,26 +16,10 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.core/num-ge"
-leaf meta 0 "vs.core/prog-h-coll-updin1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-coll-updin1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m0"
-leaf meta 10 "\x01ks"
-leaf meta 11 "\x01sn"
-leaf meta 12 "\x01i"
-leaf meta 13 "\x01f"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-pathk
 inline vs.core/prog-h-coll-pathlast?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any :recursive-type] t0 t1 :none t2] [:any [:no-summary "vs.core/rt-passoc"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

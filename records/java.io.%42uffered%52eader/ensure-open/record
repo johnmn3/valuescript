@@ -2,20 +2,23 @@ vs-record 1
 name java.io.BufferedReader/ensure-open
 source src/java/io/BufferedReader.vs
 span sha256:2ad489ac0c347289167bbb1d7a56e9ba756baaa7eb1a2fd2d526414ad3c99a1f 59
-module fn fn.wasm sha256:096d0e69df29941c9f04db244b33b290831e14994da9703ae48cf5ca0d52b546 702 kind=1 arity=65
+module fn fn.wasm sha256:64e8acc9355aaae77b653585918506a47e9d968ebd67df0c738441b0e39daed2 771 kind=1 arity=65
 leaf fn 0 "\x02:closed"
-leaf fn 1 "get"
-leaf fn 2 "\x02:vs-type"
-leaf fn 3 "java.io.IOException"
-leaf fn 4 "\x02:message"
-leaf fn 5 "Stream closed"
-leaf fn 6 "\x02:cause"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "throw-error"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.io.IOException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "Stream closed"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
 type 1 [:all [t0 t1] [[:Get t0 [:key :closed] t1]] [:fn [[t0] t0]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.BufferedReader/ensure-open" ["s"] [1 :if [2 :any "dom get"] [3 :call "java.io.Reader/-closed!"] [4 :var "s"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

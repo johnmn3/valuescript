@@ -3,25 +3,11 @@ name vs.jit-wasm/w5-body-has-valsym
 source src/vs/jit_wasm.vs
 span sha256:e3e1a964c4461ca8f37000160be024132f685e7aaac119d978846a6b9338ecdb 60
 module fn fn.wasm sha256:8133c8ebb6d4d428777d1e6dc647ffcc321f998b345c3a9b027853f3a336d44a 397 kind=1
-module meta meta.wasm sha256:694f568d16e6c0f859b950752d347373b5caebacebfa4e78ba2650f629131cea 674 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-valsym-scan"
-leaf meta 0 "vs.jit-wasm/w5-body-has-valsym"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-body-has-valsym"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

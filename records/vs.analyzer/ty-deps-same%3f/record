@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:76977ac399347dc5a2713ba98673a27fb261932c12a6bc460b24af5cb618ae46 362
 module fn fn.wasm sha256:56f4172947318affc2c9df5b6b21f7bdbe99f3bb19b5052796400b9f8c3541a1 685 kind=1
 module clo-4f231abe7f9fe368 clo-4f231abe7f9fe368.wasm sha256:1d1679b2b984138e4a0ef04eda9568aa61b3f495c337c6aaec77d0e7749f633c 828 kind=1 cid=clo-4f231abe7f9fe368 capc=1 argc=2
-module meta meta.wasm sha256:00d23315f5b5bee7d134b6fbffa7cb7704f2c62cc4eb7368acdae873fa37fc69 664 kind=0
 leaf fn 0 "\x02:deps"
 leaf fn 1 "get"
 leaf fn 2 "vs.analyzer/ty-env"
@@ -17,20 +16,8 @@ leaf clo-4f231abe7f9fe368 0 "nth"
 leaf clo-4f231abe7f9fe368 1 "get"
 leaf clo-4f231abe7f9fe368 2 "\x02:v"
 leaf clo-4f231abe7f9fe368 3 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/ty-deps-same?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-deps-same?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :deps] [:or :nil t1]] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

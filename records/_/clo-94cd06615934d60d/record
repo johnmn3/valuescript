@@ -1,0 +1,13 @@
+vs-record 1
+name clo-94cd06615934d60d
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+module clo-94cd06615934d60d clo-94cd06615934d60d.wasm sha256:49a5b9d0b16acac20a264248062dea0d8eb5c9f7369b42a9fa2c34d67ae03f41 1699 kind=1 cid=clo-94cd06615934d60d capc=0 argc=2 arity=66
+leaf clo-94cd06615934d60d 0 "vs.core/rt-count-raw"
+leaf clo-94cd06615934d60d 1 "vs.core/char-count"
+leaf clo-94cd06615934d60d 2 "vs.core/rt-lng-bits"
+leaf clo-94cd06615934d60d 3 "vs.core/rt-nth-door"
+leaf clo-94cd06615934d60d 4 "vs.core/prog--nth--2"
+leaf clo-94cd06615934d60d 5 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,38 +2,47 @@ vs-record 1
 name java.util.UUID/randomUUID
 source src/java/util/UUID.vs
 span sha256:20a0fc76f1beaad6d4ed3da086e9e438076fa964df78b708771ddf142762b0f8 617
-module fn fn.wasm sha256:aeadaab3484f692623b9b3a66b0e76f15102f98d46552fd96713d97a73f366b5 5741 kind=1 arity=64
+module fn fn.wasm sha256:a192718bbdbc1f96e551288dbb3b51cb77ee3283f5bdc7899bad4d329d80b7ed 8962 kind=1 arity=64
 leaf fn 0 "java.util.UUID/-rng"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "java.util.Random"
 leaf fn 4 "vs.interop/construct"
-leaf fn 5 "reset!"
-leaf fn 6 "identity"
-leaf fn 7 "clo-17bcbf224ad855bf"
-leaf fn 8 "nextInt"
-leaf fn 9 "vs.interop/invoke"
-leaf fn 10 "number-negative?"
-leaf fn 11 "quot"
-leaf fn 12 "mod"
-leaf fn 13 "values-equal"
-leaf fn 14 "0"
-leaf fn 15 ""
-leaf fn 16 "java.util.UUID/-hex-digits"
-leaf fn 17 "subs"
-leaf fn 18 "str"
-leaf fn 19 "count"
-leaf fn 20 "-"
-leaf fn 21 "vs.core/rt-scat"
-leaf fn 22 "\x02:uuid"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "\x02:vs-type"
-leaf fn 25 "java.util.UUID"
-leaf fn 26 "assoc"
+leaf fn 5 "vs.core/rt-reset-door"
+leaf fn 6 "vs.core/prog--reset!--2"
+leaf fn 7 "identity"
+leaf fn 8 "clo-c83be49ed2e19017"
+leaf fn 9 "nextInt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "vs.core/num-neg?"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-quot"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-mod"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "0"
+leaf fn 19 ""
+leaf fn 20 "java.util.UUID/-hex-digits"
+leaf fn 21 "vs.core/rt-text-subs3"
+leaf fn 22 "vs.core/rt-str2-door"
+leaf fn 23 "vs.core/prog--str--2"
+leaf fn 24 "vs.core/rt-count-raw"
+leaf fn 25 "vs.core/char-count"
+leaf fn 26 "-"
+leaf fn 27 "str"
+leaf fn 28 "vs.core/rt-scat"
+leaf fn 29 "\x02:uuid"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "\x02:vs-type"
+leaf fn 32 "java.util.UUID"
+leaf fn 33 "assoc"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
-pipeline abi modules 25 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/randomUUID" [] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :any "dom reset!"] [5 :const nil]] [6 :let "r" [7 :any "dom deref"] [8 :let "w" [9 :fn []] [10 :let "a" [11 :let "x" [12 :call "vs.interop/invoke" [13 :var "r"] [14 :const :other]] [15 :if [16 :any "no-axiom neg?"] [17 :any "no-axiom +"] [18 :var "x"]]] [19 :let "b" [20 :let "x'1" [21 :call "vs.interop/invoke" [22 :var "r"] [23 :const :other]] [24 :if [25 :any "no-axiom neg?"] [26 :any "no-axiom +"] [27 :var "x'1"]]] [28 :let "c" [29 :let "x'2" [30 :call "vs.interop/invoke" [31 :var "r"] [32 :const :other]] [33 :if [34 :any "no-axiom neg?"] [35 :any "no-axiom +"] [36 :var "x'2"]]] [37 :let "d" [38 :let "x'3" [39 :call "vs.interop/invoke" [40 :var "r"] [41 :const :other]] [42 :if [43 :any "no-axiom neg?"] [44 :any "no-axiom +"] [45 :var "x'3"]]] [46 :let "b'1" [47 :any "no-axiom +"] [48 :let "c'1" [49 :any "no-axiom +"] [50 :call "java.util.UUID/-of-text" [51 :any "no-axiom str"]]]]]]]]]]]]
+pipeline abi modules 22 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/randomUUID" [] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :any "dom reset!"] [5 :const nil]] [6 :let "r" [7 :any "dom deref"] [8 :let "w" [9 :fn []] [10 :let "a" [11 :let "x" [12 :call "vs.interop/invoke" [13 :var "r"] [14 :const :other]] [15 :if [16 :any "no-axiom vs.core/num-neg?"] [17 :op "+" ["raw" "raw"] [18 :var "x"] [19 :const 4294967296]] [20 :var "x"]]] [21 :let "b" [22 :let "x'1" [23 :call "vs.interop/invoke" [24 :var "r"] [25 :const :other]] [26 :if [27 :any "no-axiom vs.core/num-neg?"] [28 :op "+" ["raw" "raw"] [29 :var "x'1"] [30 :const 4294967296]] [31 :var "x'1"]]] [32 :let "c" [33 :let "x'2" [34 :call "vs.interop/invoke" [35 :var "r"] [36 :const :other]] [37 :if [38 :any "no-axiom vs.core/num-neg?"] [39 :op "+" ["raw" "raw"] [40 :var "x'2"] [41 :const 4294967296]] [42 :var "x'2"]]] [43 :let "d" [44 :let "x'3" [45 :call "vs.interop/invoke" [46 :var "r"] [47 :const :other]] [48 :if [49 :any "no-axiom vs.core/num-neg?"] [50 :op "+" ["raw" "raw"] [51 :var "x'3"] [52 :const 4294967296]] [53 :var "x'3"]]] [54 :let "b'1" [55 :op "+" ["raw" "raw" "raw"] [56 :op "*" ["raw" "raw"] [57 :op "quot" ["raw" "raw"] [58 :var "b"] [59 :const 65536]] [60 :const 65536]] [61 :const 16384] [62 :any "no-axiom vs.core/num-mod"]] [63 :let "c'1" [64 :op "+" ["raw" "raw"] [65 :const 2147483648] [66 :any "no-axiom vs.core/num-mod"]] [67 :call "java.util.UUID/-of-text" [68 :any "no-axiom str"]]]]]]]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

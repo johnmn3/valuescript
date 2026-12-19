@@ -1,7 +1,9 @@
-clojure.string/lower-case
-get
 java.nio.charset.Charset/-by-alias
 java.nio.charset.Charset/-legal-name?
 str
+vs.core/char-lower-case
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.interop/throw!
 vs.macros/defn-core

@@ -6,7 +6,6 @@ module fn fn.wasm sha256:8ef020c49b8a10e87bcad296ecdefc9554cb709e5094d7e93f1672c
 module clo-bbb6c1a312d75ef7 clo-bbb6c1a312d75ef7.wasm sha256:642d9dbf96e8ee6255fee27e8893ec923e75d540b02c960315f86581e71c518f 407 kind=1 cid=clo-bbb6c1a312d75ef7 capc=2 argc=1
 module clo-34a2e6f83f927c50 clo-34a2e6f83f927c50.wasm sha256:8dca43ced3991aa65fa3a8345adad2b9b38775a7e63f9a9a2303ce7299a991d5 695 kind=1 cid=clo-34a2e6f83f927c50 capc=3 argc=1
 module clo-65c685ec8705ff27 clo-65c685ec8705ff27.wasm sha256:e45ed7971922cf5673e760c3bd3ac7ec02dcd312adf83300abef1d47f292b49a 945 kind=1 cid=clo-65c685ec8705ff27 capc=3 argc=1
-module meta meta.wasm sha256:a6e1f9d58081fa6390a72a27d45af174b91441fc8c9293ce647a551f9cda630a 776 kind=0
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -86,26 +85,9 @@ leaf clo-65c685ec8705ff27 8 "vs.analyzer/accumulator-3"
 leaf clo-65c685ec8705ff27 9 ":err"
 leaf clo-65c685ec8705ff27 10 "nth"
 leaf clo-65c685ec8705ff27 11 "vs.analyzer/accumulator-4"
-leaf meta 0 "vs.analyzer/vs-synth-result-canon-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-synth-result-canon-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mk-list"
-leaf meta 10 "\x01mk-vec"
-leaf meta 11 "\x01sym-fn"
-leaf meta 12 "\x01f"
-leaf meta 13 "\x01inst-getter"
-leaf meta 14 "\x01shape"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-kw
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join t0 :nil t6] [:Join t0 t6 t7]] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

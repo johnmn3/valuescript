@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fa005812145f144c
+source src/clojure/lang/APersistentMap.vs
+span sha256:d0583b6c6b4860321019d517d92091dd00f55753240f0483a59db78a8f785bfc 1463
+module clo-fa005812145f144c clo-fa005812145f144c.wasm sha256:e256e8c324464a417015a4d74e9d5c95565fd5c5b5476de54111b026e317d122 580 kind=1 cid=clo-fa005812145f144c capc=0 argc=2 arity=66
+leaf clo-fa005812145f144c 0 "clo-e0c9fe7340fefb73"
+leaf clo-fa005812145f144c 1 "some"
+leaf clo-fa005812145f144c 2 "some?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

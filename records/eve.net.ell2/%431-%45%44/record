@@ -3,15 +3,12 @@ name eve.net.ell2/C1-ED
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:29d960c59952f4e94b099c07a984b1d9e1122d6b1b46fb6aa42d060cbd89f250 103
 module value value.wasm sha256:4993d571e4d9296eb8c833376d1261565f295e3f5e7b1f86dba18a24e8ef7893 578 kind=2
-module meta meta.wasm sha256:dc08a01f6b4d96615a20e781c9ac86a341f10c0e0ef8175717443cceed578950 483 kind=0
 leaf value 0 "eve.net.ell2/C1-ED"
 leaf value 1 "vs.core/rt-def-set!"
-leaf meta 0 "eve.net.ell2/C1-ED"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ell2/C1-ED" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

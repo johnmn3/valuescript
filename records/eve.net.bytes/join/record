@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.bytes/join
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:9fa079f5a5a0afb02adcf9e8387675fc55e99abf21e9f323608e659ff96eaa32 516
-module meta meta.wasm sha256:99a6d2dee421209db662d61dd4e78c03f387f0d65cddff7e2824501d023fe213 864 kind=0
 module fn fn.wasm sha256:afebff8a823d33c0ccc61c06031f21d971b435f28141eced47ca3c1b623a2206 4440 kind=1 arity=65
-leaf meta 0 "eve.net.bytes/join"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bytes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01join"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the binaries concatenated: one fresh binary, each part's bytes copied into it once"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01parts"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "clo-2802f72c4d6d0d8e"
 leaf fn 2 "reduce"
@@ -64,14 +46,11 @@ leaf fn 39 "aset"
 leaf fn 40 "vs.core/num-lt"
 leaf fn 41 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
 leaf fn 42 "\x02:view-bytes"
-inline eve.deftype-proto.serialize/bin-run
-inline eve.encoding/arraycopy
-inline eve.encoding/make-bytes
-inline eve.net.bytes/bcount
-inline eve.net.bytes/fresh
 type 1 [:all [t0 t1] [[:Seqable t0 [:or :nil t1]]] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 448 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bytes/join" ["parts"] [1 :let "parts'1" [2 :any "no-axiom vec"] [3 :let "total" [4 :any "no-axiom reduce"] [5 :let "out" [6 :call "eve.encoding/make-bytes" [7 :var "total"]] [8 :loop [["i" [9 :const 0]] ["pos" [10 :const 0]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :op "count" ["any"] [15 :var "parts'1"]]] [16 :let "p" [17 :any "dom nth"] [18 :let "n" [19 :call "eve.net.bytes/bcount" [20 :var "p"]] [21 :let "_" [22 :if [23 :any "no-axiom vs.core/num-pos?"] [24 :let "r" [25 :call "eve.deftype-proto.serialize/bin-run" [26 :var "p"]] [27 :call "eve.encoding/arraycopy" [28 :any "dom nth"] [29 :any "dom nth"] [30 :var "out"] [31 :var "pos"] [32 :var "n"]]] [33 :const nil]] [34 :recur [35 :op "inc" ["raw"] [36 :var "i"]] [37 :op "+" ["raw" "raw"] [38 :var "pos"] [39 :var "n"]]]]]] [40 :call "eve.net.bytes/fresh" [41 :var "out"] [42 :var "total"]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

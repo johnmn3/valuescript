@@ -3,7 +3,6 @@ name vs.core/prog-h-lztake
 source src/vs/core.vs
 span sha256:81ab77e4c58bddca5d81fe58089030eaeddbfe2d18985c42ed0e475d26f6435f 490
 module fn fn.wasm sha256:10b0ef672cedefe33024324ebf7d7370e9167a2b5e6a251c0e8eca6ea65c0a99 1903 kind=1
-module meta meta.wasm sha256:2a29ad327066b0dcc874a5956dc969851e02e8067f23076a1c0a8810c1667064 670 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-lzv"
@@ -19,24 +18,11 @@ leaf fn 11 "vs.core/rt-seq-from"
 leaf fn 12 "vs.core/num-ge"
 leaf fn 13 "vs.core/num-sub"
 leaf fn 14 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-lztake"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lztake"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x0"
-leaf meta 10 "\x01n0"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cat
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]]] [:any [:no-summary "vs.core/rt-seq-from"]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,26 +2,30 @@ vs-record 1
 name vs.base.region/resident-bitmap
 source src/vs/base/region.vs
 span sha256:e6cf59041980464d3d681caa2e9a3823579815cfe4f96f1ff917a330a21c650b 750
-module fn fn.wasm sha256:08f85b3cbf6fbcbccac2318d871e63ade75df984a12c48574413802c41ad9900 1255 kind=1 arity=65
+module fn fn.wasm sha256:5c3cde11269b6c29f1fd91f6199c361c1f5c0d8653281682950fda3fc03275e3 1155 kind=1 arity=65
 leaf fn 0 "vs.base.region/OP_RESIDENT"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-fdd287f6ed27f7ff"
+leaf fn 2 "clo-23d024fbb0a13748"
 leaf fn 3 "vs.base.region/request!"
 leaf fn 4 "number?"
-leaf fn 5 "less-than"
+leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.mmap: "
 leaf fn 7 "cannot read residency"
 leaf fn 8 ""
 leaf fn 9 ": errno "
-leaf fn 10 "str"
-leaf fn 11 "\x02:errno"
-leaf fn 12 "\x02:path"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "str"
+leaf fn 12 "\x02:errno"
+leaf fn 13 "\x02:path"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :quot t1 :long t2]] [:fn [[t0] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/resident-bitmap" ["n"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :const :other] [4 :call "vs.base.region/request!" [5 :any "op var"] [6 :const 0] [7 :const 0] [8 :var "n"] [9 :const 0] [10 :const nil] [11 :fn []]]]]
-cost none :any 5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/resident-bitmap" ["n"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :const :other] [4 :call "vs.base.region/request!" [5 :const "#'vs.base.region/OP_RESIDENT"] [6 :const 0] [7 :const 0] [8 :var "n"] [9 :const 0] [10 :const nil] [11 :fn []]]]]
+cost none :callee 4
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/resident-bitmap vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

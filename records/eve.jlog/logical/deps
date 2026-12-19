@@ -1,6 +1,5 @@
 ==
 assoc
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 eve.int32/i32
@@ -8,7 +7,6 @@ eve.jlog/concat-bodies
 eve.jlog/part-word
 every?
 first
-list
 map
 next
 nthnext
@@ -24,14 +22,10 @@ vs.core/num-zero?
 vs.core/prog--conj!--2
 vs.core/prog--get--2
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-conj-door
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/expand-by-name

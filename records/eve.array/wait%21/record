@@ -2,29 +2,8 @@ vs-record 1
 name eve.array/wait!
 source vendor/eve/src/eve/array.cljc
 span sha256:bc7391079d550e1eff5942b0f04ef382d0529728c756b3dde9cee1e74aa82f92 429
-module meta meta.wasm sha256:cd4edc0301528771e4a090b341519b6a11cc5f08dfad2e2db9abaa6f1c2da353 992 kind=0
 module fn fn.wasm sha256:960e49e002e7e749e411d53d73da35dba56ef908efe826e5820a0b98bffcc124 554 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:412b957ef432ee007aaaa888ad3a5fc3372f952fd4d60f5bad0d03b730870a49 3699 kind=1 arity=68
-leaf meta 0 "eve.array/wait!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wait!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Block until the value at index is not equal to `expected`, or until timeout.\x0a   Returns :ok, :not-equal, or :timed-out.\x0a   :int32 arrays only."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01idx"
-leaf meta 13 "\x01expected"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x01timeout-ms"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-dbl-bits"
 leaf fn 1 "eve.array/wait!"
 leaf fn.1 0 "eve.array/IEveArray--vs-t--subtype"
@@ -67,13 +46,11 @@ leaf fn.1 36 "vs.core/rt-vec-lit"
 leaf fn.1 37 "apply"
 leaf fn.1 38 "vs.core/num-lt"
 leaf fn.1 39 "vs.core/num-mul"
-inline eve.array/bounds-check!
-inline eve.array/element-region
-inline eve.array/require-int32!
-inline eve.mem/-wait-i32!
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 [:or :nil :string] t1] [:any :call-any]] [[t2 [:or :nil :string] t3 t4] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/wait!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

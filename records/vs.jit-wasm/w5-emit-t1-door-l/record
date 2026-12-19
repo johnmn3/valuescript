@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-t1-door-l
 source src/vs/jit_wasm.vs
 span sha256:3abf03b215bb629c4e340a6f93af855936ee66cecddf7b0046e3a4fd76b5ce75 1284
-module fn fn.wasm sha256:71a3a360e5ff9e00da493deb9eb01801ea286ed384511571092362f08bed9533 8014 kind=1
-module meta meta.wasm sha256:f2d815d0ac68a6fe01cd6d8d2e16cc7647729876aff4d29a79f38d0d7f7a13f4 727 kind=0
+module fn fn.wasm sha256:825e3a7a997fd6fdd7c099b0d95fcdf54899b8f476a377181e383ee596980c5a 10198 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.core/num-le"
@@ -56,24 +55,6 @@ leaf fn 48 "vs.jit-wasm/w5-range-safe-env?"
 leaf fn 49 "vs.jit-wasm/w5-emit-long-checked"
 leaf fn 50 "vs.core/num-mul"
 leaf fn 51 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-emit-t1-door-l"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-t1-door-l"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01op"
-leaf meta 13 "\x01j"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-emit-door-x
@@ -89,5 +70,8 @@ inline vs.jit-wasm/w5-t1-slot-j
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-t1-door-l vs.jit-wasm/w5-t1-x-idx vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

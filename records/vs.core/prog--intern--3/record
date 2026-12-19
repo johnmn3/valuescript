@@ -22,5 +22,10 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-cs-split"]]] [:any [:no-summary "vs.core/rt-var-named"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog--intern--3 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog--intern--3 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog--intern--3 vs.core/prog-h-intern vs.core/prog-h-var-intern vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

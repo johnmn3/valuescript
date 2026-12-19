@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat.sister/construct-flat
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:b84b5c2fdbf65cce932d44c47799d632a500025bb93361c90677093299a8a799 2061
-module meta meta.wasm sha256:37584430858e776f850ce67a2c26508656af93f0ffd6e2dbf5307dfa34e2d608 1373 kind=0
 module fn fn.wasm sha256:60e5cfa641982f32020a649a6be506a25ce82a269641f17e9b8a0846e999e650 1585 kind=1 arity=66
-leaf meta 0 "eve.flat.sister/construct-flat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01construct-flat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Build type-key's flat sister from its slab-field values, in\x0a      declaration order \xe2\x80\x94 the construction path when no Eve domain\x0a      is bound. Instantiating an eve-deftype outside a transaction\x0a      produces the type's flat variant (John, Nov 14 2026 \xe2\x80\x94 the\x0a      no-domain throw is retired for eve-deftype types): the result\x0a      is the generated sister over a packed chunk, satisfying the\x0a      type's flat surface; swapped into an atom it embeds by\x0a      reference at its position. Throws when the type has no\x0a      sister registered."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-key"
-leaf meta 12 "\x01field-vals"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.sister/descriptors"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -46,10 +27,10 @@ leaf fn 20 "ex-info"
 leaf fn 21 "throw-error"
 leaf fn 22 "construct-flat: the type has no flat sister registered"
 leaf fn 23 "\x02:no-sister"
-inline eve.flat.sister/descriptor
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/construct-flat" ["type-key" "field-vals"] [1 :let "if_let__0" [2 :call "eve.flat.sister/descriptor" [3 :var "type-key"]] [4 :if [5 :var "if_let__0"] [6 :let "desc" [7 :var "if_let__0"] [8 :let "pack-rep" [9 :call "eve.flat.sister/chunk-var" [10 :any "op quote"]] [11 :let "open" [12 :call "eve.flat.sister/chunk-var" [13 :any "op quote"]] [14 :if [15 :let "and__0" [16 :var "pack-rep"] [17 :if [18 :var "and__0"] [19 :var "open"] [20 :var "and__0"]]] [21 :let "values" [22 :any "no-axiom into"] [23 :let "rep" [24 :call "eve.flat.sister/typed-rep-of" [25 :var "type-key"] [26 :any "dom get"] [27 :var "values"]] [28 :any "lcall"]]] [29 :any "op throw"]]]]] [30 :any "op throw"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

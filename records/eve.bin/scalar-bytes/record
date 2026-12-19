@@ -2,28 +2,7 @@ vs-record 1
 name eve.bin/scalar-bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:b4ac714b57c6d2d9bec27b1d2d0eb46ed0a9b30ed4c269bd92ba2d7268ddc77f 610
-module meta meta.wasm sha256:eda3c3433dda1079dff90dfc943037b2f0dace4a41e396ea3df3bf37c170f330 971 kind=0
-module fn fn.wasm sha256:334a60002254c5a2f3f0a5fad5c2c5cb3b1b70b6a1cffc7cf524cddf3de4caa5 5411 kind=1 arity=65
-leaf meta 0 "eve.bin/scalar-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scalar-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Binary b's eve bytes: [EE DB 28][len varint][run] \xe2\x80\x94 its value bytes, key bytes and hash input (FORMAT-V1 \xc2\xa73)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Bin"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:766e41e8a015105a8289054562857cb753e94b21bccf7900f9eb82599c4dcbe3 5729 kind=1 arity=65
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
@@ -51,13 +30,10 @@ leaf fn 23 "vs.core/rt-scope-open-mark"
 leaf fn 24 "vs.core/num-double"
 leaf fn 25 "aget"
 leaf fn 26 "vs.core/rt-drop-own"
-inline eve.bin/run
-inline eve.bin/varint-len
-inline eve.encoding/arraycopy
-inline eve.encoding/make-bytes
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.bin/scalar-bytes" ["b"] [1 :let "n" [2 :any "no-axiom vs.core/rt-field"] [3 :let "k" [4 :call "eve.bin/varint-len" [5 :var "n"]] [6 :let "out" [7 :call "eve.encoding/make-bytes" [8 :op "+" ["box" "box" "box"] [9 :const 3] [10 :var "k"] [11 :var "n"]]] [12 :let "r" [13 :call "eve.bin/run" [14 :var "b"]] [15 :let "lu__retf2010703301_0" [16 :let "_" [17 :any "no-axiom clojure.core/aset"] [18 :let "_'1" [19 :any "no-axiom clojure.core/aset"] [20 :let "_'2" [21 :any "no-axiom clojure.core/aset"] [22 :let "_'3" [23 :loop [["v" [24 :var "n"]] ["i" [25 :const 3]]] [26 :if [27 :any "op < on a non-number"] [28 :any "no-axiom clojure.core/aset"] [29 :let "_'4" [30 :any "no-axiom clojure.core/aset"] [31 :recur [32 :any "no-axiom vs.core/num-shr"] [33 :op "inc" ["raw"] [34 :var "i"]]]]]] [35 :let "_'5" [36 :any "no-axiom vs.core/rt-drop-own"] [37 :var "out"]]]]]] [38 :let "_'6" [39 :any "no-axiom vs.core/rt-drop-own"] [40 :var "lu__retf2010703301_0"]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

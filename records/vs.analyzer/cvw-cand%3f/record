@@ -3,7 +3,6 @@ name vs.analyzer/cvw-cand?
 source src/vs/analyzer.vs
 span sha256:d8009f5f6767e1f048989f06d6653550cbceb73a9e057eb60705a071062e2b84 371
 module fn fn.wasm sha256:744affd2ca77580902969676135fe88ca989f9c3bcb7c3e742c0e4410b8edb17 4058 kind=1
-module meta meta.wasm sha256:ab9802e94ae00b790d707866068097843ca0e6d6945f17dba9786f32c665ba35 682 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/reader-symbol-meta"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,25 +13,11 @@ leaf fn 6 "vs.analyzer/cvw-shape"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/cvw-cand?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cvw-cand?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bv"
-leaf meta 10 "\x01j"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rv-usym?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long t3]] [:fn [[t0 t1 t2] :boolean]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

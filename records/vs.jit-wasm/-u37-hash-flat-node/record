@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-flat-node
 source src/vs/jit_wasm.vs
 span sha256:024048076b667f029d55fd237fe63f4ec555e3e032e3958fb688a134ab5df7d0 5597
-module fn fn.wasm sha256:940c70651128dfe18a69b698d41171d0ae95e534571aa7b9ef5e30b99de09653 20472 kind=1
+module fn fn.wasm sha256:7ab804c42a63d046755604e29fbaf11b0de3d32a2dc8317f5f88861253382551 20640 kind=1
 module meta meta.wasm sha256:e69d5883fda64ef035ae3447c8c93f211fb8fcc908810df5a93cbaf75b85dc22 694 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/-cid-byte"
@@ -66,5 +66,7 @@ inline vs.jit-wasm/-u37-hash-i32-field
 inline vs.jit-wasm/-u37-hash-intern-field
 inline vs.jit-wasm/-u37-lit-intern-kind?
 type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

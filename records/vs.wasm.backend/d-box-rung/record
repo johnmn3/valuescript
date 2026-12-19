@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-box-rung
 source src/vs/wasm/backend.vs
 span sha256:6a8e8b25a9eb98f2ae3b93bdc0ac8197a16e16e495e31561a97b9a1629b8b22c 612
-module fn fn.wasm sha256:ee61e9afad29da4a0f7fdfd5a9e83096dc6c745a59a375abc68ee02ed832319c 3558 kind=1
-module meta meta.wasm sha256:b084f102ee97220415fb6add90dc7cde8957c165d43f9cce9e2af6a2b20ef472 943 kind=0
+module fn fn.wasm sha256:eddd5bbb22f4d2996dbf88b5a330006c5755ff1a20ec2e2a096db7a1dba35496 3870 kind=1
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.core/num-lt"
@@ -36,29 +35,12 @@ leaf fn 28 "\x01wasm\x00do"
 leaf fn 29 "\x01wasm\x00set!"
 leaf fn 30 "vs.compiler-utils/dsl-list3"
 leaf fn 31 "vs.wasm.backend/d-box-local"
-leaf meta 0 "vs.wasm.backend/d-box-rung"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-box-rung"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-box-rung: the rung value form v of class et as a slab offset \xe2\x80\x94 a Double by r.bf then vs.core/num-double (v read once);\x0a   a long set into the i64 scratch s0 and boxed from it (d-box-local)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01v"
-leaf meta 13 "\x01et"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/rung-s
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

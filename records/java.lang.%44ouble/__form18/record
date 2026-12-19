@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Double/__form18
 source src/java/lang/Double.vs
-span sha256:d6cf5d9d7ec17b36fa8bc0e15f8af1e2159a2223a3917c5290a97bf5a8dcf0d9 808
+span sha256:acf34670fe0736040a3d794040a02c5dc8aefe7e6d69c6174cd57907947bd3cb 963
 module meta meta.wasm sha256:5f114bfa10c38bc1f9f27d16b8052c87d8cdda43e9f9750040bdb2b0aa0cf67f 488 kind=0
 leaf meta 0 "java.lang.Double/double-limbs"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 85 stream
+pipeline abi modules 81 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

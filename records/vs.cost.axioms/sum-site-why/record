@@ -3,20 +3,8 @@ name vs.cost.axioms/sum-site-why
 source src/vs/cost/axioms.vs
 span sha256:43d5fce65bdd70747ace0827b48ac929046c9ff618b9d06441228cde52755667 712
 module value value.wasm sha256:7ea86e11e9812bd409d3a87e317fba0896985492b49e241e9a663932f381e442 999 kind=2
-module meta meta.wasm sha256:2a25eba83ee98f75807fde07ac5a203e7ef739f16b0ed5dac16a44a73599ed68 627 kind=0
 leaf value 0 "src/vs/analyzer.vs f6-c9-emit's (reduce + ACC c) and sc-fold-ask's (loop [s (seq c) a ACC] (if s (recur (next s) (+ a (first s))) a)) ask src/vs/core.vs:19839 prog-h-c9-vsum first, then on :vs.fold/rerun run the rerun the analyzer wrote over c (vs.cost.infer sum-site reads only that rerun: core calls, the site's locals, its own fn and loops). Long or Double elements and ACC, as every number row: a BigInt, Ratio or BigDecimal allocates by its size (U7 2.5); any other element throws, and a call that returns is what a row bounds. The answer is a number, its box held by no argument (:kept 1). sigma: not bounded (the rerun's loops run in the definition's module, by the count)"
-leaf meta 0 "vs.cost.axioms/sum-site-why"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.axioms"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sum-site-why"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

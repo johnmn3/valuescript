@@ -3,7 +3,6 @@ name vs.analyzer/reserved-runtime-name
 source src/vs/analyzer.vs
 span sha256:ccd2685dc1cc1a23c3423c8be75b1a6b7eb3fec1a8bf60408ddee5a709e4210f 5246
 module fn fn.wasm sha256:18cc5df2cfaf3b1489791e996c0178aa3b7b9760d7ec7edb44508aae21a380e2 36786 kind=1
-module meta meta.wasm sha256:0001367b62c362204d8e867273dfe731e2750503f3e5025ab683e7a96ee79626 681 kind=0
 leaf fn 0 "less-than"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -106,20 +105,8 @@ leaf fn 98 "ref-instance?"
 leaf fn 99 "jit-lookup-string"
 leaf fn 100 "jit-ir-sha"
 leaf fn 101 "jit-ir-index-set"
-leaf meta 0 "vs.analyzer/reserved-runtime-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01reserved-runtime-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

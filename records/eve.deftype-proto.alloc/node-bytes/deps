@@ -1,7 +1,4 @@
 clojure.core/aget
-clojure.core/list
-clojure.core/merge
-clojure.core/with-meta
 eve.deftype-proto.alloc/-sio-read-bytes
 eve.deftype-proto.alloc/BLOCK_IDX_BITS
 eve.deftype-proto.alloc/JvmSlabCtx
@@ -18,12 +15,8 @@ vs.core/num-equals
 vs.core/num-int
 vs.core/num-long
 vs.core/num-ushr
-vs.core/prog-h-def-meta!
 vs.core/prog-h-type-key
 vs.core/prog-h-vs-type
 vs.core/rt-field
-vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-eq-arm-fi
 source src/vs/jit_wasm.vs
 span sha256:427d581f94b31d963da6e1074cb0622f652933329b7304542e3b95cfc4d025c1 101
-module fn fn.wasm sha256:8b1abf481ae09065b2d8c19574bd34ee52e3c53a641cf704bfa382ce2f16f9b3 543 kind=1
+module fn fn.wasm sha256:d129cc7387f604f34fa284c93b0b8c0bac255f61a8eb3f70e94d5acb93779f3b 699 kind=1
 module meta meta.wasm sha256:b3a155ebd6ffac6e070680571c53632fdbfec0b9758e1278ac683d2b9ee9892e 664 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-le"
@@ -23,5 +23,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-eq-arm-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

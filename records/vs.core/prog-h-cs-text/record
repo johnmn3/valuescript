@@ -3,7 +3,6 @@ name vs.core/prog-h-cs-text
 source src/vs/core.vs
 span sha256:40a801c107b4802914cf7e5ebe83a70bb0671997ebc765cbbb0596b5639d7780 1590
 module fn fn.wasm sha256:35ee40ef67109a2a2ba9c65409fd67beefc0d9670b830484b9d048120fd942a3 5090 kind=1
-module meta meta.wasm sha256:1781b9a3acdff2b46dc4c51c5be491ad90bbac46a1146dce49611db007e27f1c 670 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "Cannot invoke \"Object.toString()\" because \"s\" is null"
 leaf fn 2 "Cannot invoke \"java.lang.CharSequence.length()\" because \"s\" is null"
@@ -36,23 +35,10 @@ leaf fn 28 " is in unnamed module of loader 'app'; "
 leaf fn 29 " is in module java.base of loader 'bootstrap')"
 leaf fn 30 "java.lang.ClassCastException"
 leaf fn 31 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/prog-h-cs-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-cs-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any :call-any]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

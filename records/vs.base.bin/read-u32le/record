@@ -2,11 +2,14 @@ vs-record 1
 name vs.base.bin/read-u32le
 source src/vs/base/bin.vs
 span sha256:08eb2434168aa2429bd74fea6c828fa80d7a9df541d65ad3b7c4c967309fa142 209
-module fn fn.wasm sha256:d88868410474a25fc98e11093dbafb21afebdb3243bc631e7a5028fc86b03667 927 kind=1 arity=66
+module fn fn.wasm sha256:13086d3a9990c3be195cc5d4ae53b1556990d44c3bb3bdd7c50c62e4f22210c1 617 kind=1 arity=66
 leaf fn 0 "binary-ubyte"
-type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:arity "+" 4]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.bin/read-u32le" ["b" "off"] [1 :any "no-axiom +"]]
-cost none :any 1
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-mul"
+type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:arity "vs.core/num-add" 4]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.bin/read-u32le" ["b" "off"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :any "no-axiom binary-ubyte"] [3 :op "*" ["raw" "raw"] [4 :const 256] [5 :any "no-axiom binary-ubyte"]] [6 :op "*" ["raw" "raw"] [7 :const 65536] [8 :any "no-axiom binary-ubyte"]] [9 :op "*" ["raw" "raw"] [10 :const 16777216] [11 :any "no-axiom binary-ubyte"]]]]
+cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

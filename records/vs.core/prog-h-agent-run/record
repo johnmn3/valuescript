@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:0029d7d0c12948729e438dfe417a0d7d97a600b1685eb59bf33802fada92800d 863
 module fn fn.wasm sha256:28568d15d9c76eb552f301aa53f68ede57ecc513b45dce9c7a4ff172d3006e56 1450 kind=1
 module clo-61b6b1ea0e245446 clo-61b6b1ea0e245446.wasm sha256:d0d97f1ba788cf43d725c322e71eedddde75ec145ba158eefc99e2dd65e21038 1248 kind=1 cid=clo-61b6b1ea0e245446 capc=4 argc=0
-module meta meta.wasm sha256:39417e3dcdaf67f3b724554379c42b7cdeac656ccef5aef898650127acd06d28 689 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 " vs-agent-held"
 leaf fn 2 "vs.core/rt-var-find"
@@ -49,26 +48,15 @@ leaf clo-61b6b1ea0e245446 11 "java.lang.IllegalStateException"
 leaf clo-61b6b1ea0e245446 12 "Invalid reference state"
 leaf clo-61b6b1ea0e245446 13 "vs.core/prog-h-throwable"
 leaf clo-61b6b1ea0e245446 14 "throw-error"
-leaf meta 0 "vs.core/prog-h-agent-run"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-agent-run"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01args"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bind-depth
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-validate
 inline vs.core/prog-h-state-notify
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-seqn"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-agent-run vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-agent-run vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-agent-run vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

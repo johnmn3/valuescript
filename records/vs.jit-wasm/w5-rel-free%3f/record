@@ -5,7 +5,6 @@ span sha256:ad849d8057dbd7080f2b0cab46ccddfbc2ebdc3aabd75fe0062088c3f5248cc4 634
 module fn fn.wasm sha256:9f243b3ac134582b8967e542fd31a1236b302e0b02fb51c16221305343a89241 2999 kind=1
 module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
 module clo-1e510c53d3dc4d7b clo-1e510c53d3dc4d7b.wasm sha256:8d54a68e61f968879f6a7cf465f095788126e9fad5ae2665d1f09cf9966310c4 450 kind=1 cid=clo-1e510c53d3dc4d7b capc=0 argc=1
-module meta meta.wasm sha256:5ec1aa1fae3da3106829d665d05c9180032e8933dae41b52a171ccebb56b0fb8 665 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -26,20 +25,6 @@ leaf fn 16 "vs.core/num-lt"
 leaf clo-5fb0e0e3e1b6d0d6 0 "args"
 leaf clo-5fb0e0e3e1b6d0d6 1 "vs.jit-wasm/ir-get"
 leaf clo-1e510c53d3dc4d7b 0 "vs.jit-wasm/w5-rel-free?"
-leaf meta 0 "vs.jit-wasm/w5-rel-free?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rel-free?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-if-else
@@ -48,5 +33,7 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-any-n?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

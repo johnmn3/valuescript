@@ -3,7 +3,6 @@ name vs.analyzer/lu-tails-unshadowed?
 source src/vs/analyzer.vs
 span sha256:88816ebbc19d7ed54df8709ede2c33707ebfdeed5911ea73ed3158249bbd6419 424
 module fn fn.wasm sha256:b469c0232b026f6a1272d61104190dcd1734ce53a7a3d0f4273036f5f2c0718c 3466 kind=1
-module meta meta.wasm sha256:d2d1741e9c6641e42139f66b99c695fb0a11b23a04fece233cf91d2e9c64d653 690 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-equals"
@@ -16,23 +15,10 @@ leaf fn 8 "recur"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.analyzer/lu-tails-unshadowed?"
-leaf meta 0 "vs.analyzer/lu-tails-unshadowed?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-tails-unshadowed?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01f"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-coll?
 inline vs.analyzer/lu-hn
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

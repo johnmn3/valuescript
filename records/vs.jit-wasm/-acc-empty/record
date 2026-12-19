@@ -3,27 +3,15 @@ name vs.jit-wasm/-acc-empty
 source src/vs/jit_wasm.vs
 span sha256:b059e9b30d3d78c81054231e1b67e48d6415bb0c42a7b83d990873b996ab8c2d 66
 module fn fn.wasm sha256:ff3deda11b13af9fde09792a61368ad1f1c325ce337f629ecc51176821b22d8a 916 kind=1
-module meta meta.wasm sha256:b8f3a2a953d7787f22ffcba94f889d8b028c8336cf151d105d8fc32fd9f9818d 642 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf meta 0 "vs.jit-wasm/-acc-empty"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-acc-empty"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-acc-data-new
 inline vs.jit-wasm/-acc-handle-new
 type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-ns-known?
 source src/vs/core.vs
 span sha256:80dd4f84b69ff12ba19fcd32ed1b2d17c3d83900bf66a760e209feee6c85d249 269
 module fn fn.wasm sha256:f8f35e5accf839f12c6ef58d8db0233418e4bf36fe8b22958cfdb39bc3dafbfe 2228 kind=1
-module meta meta.wasm sha256:c531fd2310d4af075c120d6bea52cd3842f112bfed3d138da1b08f86b242920d 663 kind=0
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "gone"
 leaf fn 2 "vs.core/rt-map0"
@@ -17,22 +16,10 @@ leaf fn 9 "nss"
 leaf fn 10 "vs.core/rt-nil"
 leaf fn 11 "vs.core/rt-nil?"
 leaf fn 12 "vs.core/rt-ns-find"
-leaf meta 0 "vs.core/prog-h-ns-known?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ns-known?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-gone
 inline vs.core/prog-h-ns-row
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

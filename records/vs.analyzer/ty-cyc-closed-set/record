@@ -3,7 +3,6 @@ name vs.analyzer/ty-cyc-closed-set
 source src/vs/analyzer.vs
 span sha256:b4741132d875c76366fda0311567f11d3f4ba05af673e7f56ae8723f9eb89e83 2386
 module fn fn.wasm sha256:cc484a06dd8a3d71a84fe699d8729aed0aa901a9e045919903de16b2f1a1040c 6260 kind=1
-module meta meta.wasm sha256:e69058d552d13b4853f1471186557eb3b68a42c380f19626f3b45b2438224792 673 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -38,23 +37,11 @@ leaf fn 30 "vs.core/rt-vec-lit"
 leaf fn 31 "vs.analyzer/ty-gz-unmade?"
 leaf fn 32 "vs.analyzer/ty-cyc-unmake"
 leaf fn 33 "identity"
-leaf meta 0 "vs.analyzer/ty-cyc-closed-set"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cyc-closed-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ps"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-stat-add!
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Conj t1 t2 t3] [:Conj t10 t11 t12] [:Conj t13 t14 t15] [:Conj t4 t2 t5] [:Conj t6 t2 t7] [:Conj t8 t2 t9] [:Counted t0] [:Counted t11] [:Counted t2] [:Counted t6] [:Join [:tuple :string] t12 t10] [:Join [:tuple] t15 t13] [:Join [:tuple] t3 t1] [:Join [:tuple] t5 t4] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join [:vec t16] [:vec t11] [:tuple]] [:Seqable t0 t2] [:Seqable t11 t14] [:Seqable t13 t16] [:Seqable t2 t2] [:Seqable t6 t11]] [:fn [[t0] [:tuple [:vec :long] [:any [:no-instance :Seqable "[:tuple t0 t1 t2 t3 t4]"]] [:any [:no-instance :Seqable "[:tuple t0 t1 t2 t3 t4]"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

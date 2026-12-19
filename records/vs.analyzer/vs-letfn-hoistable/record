@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-letfn-hoistable
 source src/vs/analyzer.vs
 span sha256:7ea0baacff8e0b704c8ce553f18c5cd42bcb571a48e4fc490484095d61a54704 3082
-module fn fn.wasm sha256:90a8e7884ffe2fd057c3337831203841237a6b2812271c6bfff0b9c4d2fff0f6 5174 kind=1
+module fn fn.wasm sha256:5c0de70e6d522f55685b453a38b2c349c9a9f671a669c153c807f36f1f0658e1 5486 kind=1
 module meta meta.wasm sha256:212ea2edd1b46f694582ded2bbabce850c1ed2463f1b7f8d7c145930135ee052 722 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/letfn-specs-valid"
@@ -44,6 +44,8 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-fn-params!
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

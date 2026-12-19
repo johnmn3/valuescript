@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/meta-get
 source src/vs/analyzer_scope.vs
 span sha256:b0afe2254d052f82747ce7e71152ead3815c1b4d6bf3120b5af6f8c46ce26a95 137
-module fn fn.wasm sha256:66d051f43b10c8986ebc237817732b2cf510f1eb62e93676e34bff5661c9cc76 2629 kind=1
+module fn fn.wasm sha256:3b258b067ab707d151876c19a19e6b62fc279b638b1efd32f4581c1c26bf56dc 2941 kind=1
 module meta meta.wasm sha256:1fe11621803ec160f1a2468f00efda79b827bf5c7404c9b9f66595f675bfb2d1 683 kind=0
 leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -28,5 +28,6 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-meta-index
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "form-nth"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

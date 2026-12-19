@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:039ec9daf4c0e5a3a7ec6756da75a9836d2e2cda55a3057ec14b0f71a7e970f4 550
-module meta meta.wasm sha256:68b37c4071dff2bdae83ab778f107f781a1e2a43bf05e44b1463599f097d7ee8 1076 kind=0
 module fn fn.wasm sha256:ab0c0a82262330d34ea03b6d683d4c16293d64c0048129c4d4b49bb7dd9be563 3452 kind=1 arity=65 rest=1
-leaf meta 0 "eve.atom/atom"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01atom"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create or look up an atom.\x0a     (atom ::counter 0)                            in-process\x0a     (atom {:id ::counter} 0)                      in-process\x0a     (atom {:id ::counter :persistent \"./db\"} 0)  mmap-backed (on disk)\x0a     (atom 0)                                      anonymous, in-process"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01args"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "=="
 leaf fn 2 "\x02:value"
@@ -72,13 +53,12 @@ leaf fn 46 "eve.atom/MmapAtom--vs-shape"
 leaf fn 47 "\x02:vs-lay--1739884453"
 leaf fn 48 "eve.atom/plain-deref"
 leaf fn 49 "eve.atom/create-mmap-atom!"
-inline eve.atom/atom-name
-inline eve.atom/lookup-or-create-mmap-atom!
-inline eve.atom/parse-persistent-atom-args
-inline eve.atom/resolve-heap-domain
 type 1 [:all [t0] [] [:fn [[& t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/atom" [] [1 :any "no typed core"]]
 cost none :any 1
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.atom/atom eve.atom/resolve-heap-domain eve.atom/open-heap-domain! eve.atom/write-heartbeat! eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

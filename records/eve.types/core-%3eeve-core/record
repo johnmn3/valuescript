@@ -3,7 +3,6 @@ name eve.types/core->eve-core
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:1f5556d9412ae3245f56079215c370be3761c1e5d1e7b5cb6092f67bc2fb40a9 387
 module value value.wasm sha256:516bca18c6ceae356fffa027a0134031276aaf480fcffac608b11e66ae1deece 940 kind=2
-module meta meta.wasm sha256:6603ba2e8c6d6c16c8355dba487e43203727dbb7143f33f39a750adab5ec0efc 886 kind=0
 leaf value 0 "eve.types/core->eve-core"
 leaf value 1 "\x01count"
 leaf value 2 "\x01nth"
@@ -35,23 +34,10 @@ leaf value 27 "\x01sequential?"
 leaf value 28 "\x01counted?"
 leaf value 29 "set"
 leaf value 30 "vs.core/rt-def-set!"
-leaf meta 0 "eve.types/core->eve-core"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.types"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01core->eve-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "clojure.core's collection vocabulary a body may call on an eve value, and eve.core's name for it (eve.core answers\x0a   any other value through clojure.core)."
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:any [:refused "quote"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.types/core->eve-core" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

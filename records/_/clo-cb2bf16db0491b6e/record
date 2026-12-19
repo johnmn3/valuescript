@@ -1,0 +1,19 @@
+vs-record 1
+name clo-cb2bf16db0491b6e
+source src/java/util/zip/CRC32.vs
+span sha256:12be208713a495095e1d34c82255e1e50697af6d19beb583772f2d5716562e73 253
+module clo-cb2bf16db0491b6e clo-cb2bf16db0491b6e.wasm sha256:1cd6a3960fd73712b80f122c59c0f02c563bb43f8cbe6aaaed8516a52a187c23 3186 kind=1 cid=clo-cb2bf16db0491b6e capc=1 argc=1 arity=66
+leaf clo-cb2bf16db0491b6e 0 "vs.core/rt-lng-bits"
+leaf clo-cb2bf16db0491b6e 1 "java.util.zip.CRC32/-table"
+leaf clo-cb2bf16db0491b6e 2 "lookup-value"
+leaf clo-cb2bf16db0491b6e 3 "vs.core/num-mod"
+leaf clo-cb2bf16db0491b6e 4 "vs.core/rt-nth-door"
+leaf clo-cb2bf16db0491b6e 5 "vs.core/prog--nth--2"
+leaf clo-cb2bf16db0491b6e 6 "vs.core/num-quot"
+leaf clo-cb2bf16db0491b6e 7 "vs.core/num-ge"
+leaf clo-cb2bf16db0491b6e 8 "java.util.zip.CRC32/-p32"
+leaf clo-cb2bf16db0491b6e 9 "vs.core/num-sub"
+leaf clo-cb2bf16db0491b6e 10 "vs.core/num-bnot"
+leaf clo-cb2bf16db0491b6e 11 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

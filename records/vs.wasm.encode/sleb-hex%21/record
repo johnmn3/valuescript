@@ -3,7 +3,6 @@ name vs.wasm.encode/sleb-hex!
 source src/vs/wasm/encode.vs
 span sha256:87bb0f3bee09323fbd7b4e75b476c1d24150bfe01e3d6bc78ee48804c2c8fdc5 628
 module fn fn.wasm sha256:9ab9f1896af0cc6dbdca5dda83a35bc85cef22bc2128f84d47948729c05a2409 1437 kind=1
-module meta meta.wasm sha256:4a8f3f665328bc1447edde59dcd6eb796bfa2638054f7f02fc8a98bc4a1962b5 971 kind=0
 leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,26 +11,8 @@ leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.compiler-utils/form-nth"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf meta 0 "vs.wasm.encode/sleb-hex!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sleb-hex!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the signed LEB128 of the i64 whose hex text is s (U4.4-S2: `(wasm/i64-const \"0x\xe2\x80\xa6\")`), seven bits at a time from\x0a   bit 0, ending at the first group past which every bit equals the group's top bit"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01s"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/b!
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

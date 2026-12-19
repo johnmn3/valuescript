@@ -2,23 +2,7 @@ vs-record 1
 name eve.atom/retire-block!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2e04856cf01c4bbf95109b6302df2a61fc6461dd50cc25a521cade6159161934 244
-module meta meta.wasm sha256:c757a37dfd39420814268b1c3eff3bf114317c9ad62fc9d81bb61261389be230 764 kind=0
 module fn fn.wasm sha256:7c0bdd85efaa87accf4e7f3ce505656f44f8c25b58128ba736e874b7c1ea6690 1170 kind=1 arity=66
-leaf meta 0 "eve.atom/retire-block!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01retire-block!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01descriptor-idx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -39,10 +23,11 @@ leaf fn 16 "\x02:slab-offset"
 leaf fn 17 "vs.core/rt-vec-lit"
 leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
-inline eve.atom/get-current-epoch
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :root-r] t2]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/retire-block!" ["env" "descriptor-idx"] [1 :let "epoch" [2 :call "eve.atom/get-current-epoch" [3 :var "env"]] [4 :let "_" [5 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [6 :const :true]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-rd-head?
 source src/vs/core.vs
 span sha256:cb7ea799d37828ba3795e02ca113067d5c4d01be0c84d53d831fa68243ac415a 270
 module fn fn.wasm sha256:47ca75701beb98efe47da301a0965e05139e76ced7d3767f11759c49eef5717c 1489 kind=1
-module meta meta.wasm sha256:00f32f57b34b4001aa475961314196d357e46805a82e3bfb630eb70abfaed21d 685 kind=0
 leaf fn 0 "vs.core/rt-klist?"
 leaf fn 1 "vs.core/prog--first"
 leaf fn 2 "vs.core/rt-sym?"
@@ -11,22 +10,8 @@ leaf fn 3 "vs.core/prog--name--1"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog--namespace--1"
-leaf meta 0 "vs.core/prog-h-rd-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rd-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01q"
-leaf meta 11 "\x01nm"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-ws-advance
 source src/vs/core.vs
 span sha256:baf4d9801e2801b1e0b783139de5e1bdd32f3b10d3fe3bb5139dc843e7426896 354
 module fn fn.wasm sha256:e2ab79c8c1110a850a8a9b6811097c92f0051ac131d7c9573b8fdce7eb6d23bc 2454 kind=1
-module meta meta.wasm sha256:b02dc2ff1a4fe6c73b4d8001cb0cf27e6c2a4a3ffc3dfc4916e2ab8db1e19558 665 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -30,22 +29,16 @@ leaf fn 22 "vs.core/rt-passoc"
 leaf fn 23 "\x02:message"
 leaf fn 24 "wait-any/wait-all: no member can make progress on this leg"
 leaf fn 25 "throw-error"
-leaf meta 0 "vs.core/prog-h-ws-advance"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ws-advance"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future?
 inline vs.core/prog-h-ws-stuck
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-ws-advance vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-ws-advance vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:clocks/monotonic-clock vs.core/prog-h-ws-advance vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:clocks/wall-clock vs.core/prog-h-ws-advance vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-now System/currentTimeMillis
+caps-path wasi:io/poll vs.core/prog-h-ws-advance vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:io/streams vs.core/prog-h-ws-advance vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

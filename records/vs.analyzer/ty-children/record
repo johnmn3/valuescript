@@ -5,7 +5,6 @@ span sha256:d87ea1ab7033589661415944445f92a4f233339972917fb910058793fd34f00e 143
 module fn fn.wasm sha256:e59acf05249a92c88c05991dbf66111fc1e9a5f8181c12fcbe77ac43e7eaaa2c 12281 kind=1
 module clo-e590338d07349a24 clo-e590338d07349a24.wasm sha256:b5ba49b9a7e58c3a801728099af1ceb941d2da86d4ce211d79a58fcbcf60f5f0 499 kind=1 cid=clo-e590338d07349a24 capc=0 argc=1
 module clo-5aa86c196cfba71a clo-5aa86c196cfba71a.wasm sha256:2a6fcbab402d4721ca3350622cf9d5209b5bbdda09213f4a6c793e281dcf764a 499 kind=1 cid=clo-5aa86c196cfba71a capc=0 argc=1
-module meta meta.wasm sha256:b4dd6be3cece644b9152ea55c3b73e3d62b4596ece3b573e9d54b6193f981a48 661 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
 leaf fn 2 "op"
@@ -68,23 +67,11 @@ leaf clo-e590338d07349a24 2 "vs.analyzer/__vs-anodeViewOf"
 leaf clo-5aa86c196cfba71a 0 "body"
 leaf clo-5aa86c196cfba71a 1 "vs.analyzer/js-number?"
 leaf clo-5aa86c196cfba71a 2 "vs.analyzer/__vs-anodeViewOf"
-leaf meta 0 "vs.analyzer/ty-children"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-children"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n0"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 inline vs.analyzer/ty-vmap
 type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

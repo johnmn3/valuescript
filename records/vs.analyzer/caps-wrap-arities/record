@@ -3,7 +3,6 @@ name vs.analyzer/caps-wrap-arities
 source src/vs/analyzer.vs
 span sha256:dd9e0b67b6a8b104b7618aa123f3a77a6fd271d7bf3c8e573e5fc05847beef57 1175
 module fn fn.wasm sha256:38c619651cafa62034860af8dea3bfa69c7ed4edf9b6323b5c91b54637b27df2 5348 kind=1
-module meta meta.wasm sha256:9640cc1af3fe58aca996e58b3c3d44c5b22f09ef92e86c141ab59c6b2daca1f1 705 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "nth"
@@ -20,24 +19,10 @@ leaf fn 12 "vs.analyzer/reader-accum-push"
 leaf fn 13 "vs.analyzer/make-list"
 leaf fn 14 "vs.core/num-add"
 leaf fn 15 "vs.core/num-ge"
-leaf meta 0 "vs.analyzer/caps-wrap-arities"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-wrap-arities"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01items"
-leaf meta 10 "\x01start"
-leaf meta 11 "\x01cf"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-wrap-arity
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t7 [:any [:no-summary "vs.analyzer/make-list"]] t8] [:Counted t0] [:Counted t3] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join t8 [:vec [:any [:no-summary "vs.analyzer/make-list"]]] t2] [:Seqable t0 t4] [:Seqable t3 t9]] [:fn [[t0 :long t1] t2]]]
 typed 0 any,long,any>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

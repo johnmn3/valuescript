@@ -2,26 +2,11 @@ vs-record 1
 name eve.encoding/fixed-integer?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:df5c01ff2fd2d541eb554cfd8ca9a8d98dbd7e09bc6f09c8ac20b47f80034f2b 34
-module meta meta.wasm sha256:b3f6baddaba24a72b3e4cf2190f51af91aa126cb71baeb467b9c674b1066ef85 746 kind=0
 module fn fn.wasm sha256:659913b3a146ad716f0aa2d54663008178bfd67e69421a755fda35275422b68f 445 kind=1 arity=65
-leaf meta 0 "eve.encoding/fixed-integer?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fixed-integer?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-int?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 420 stream
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 385 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/fixed-integer?" ["v"] [1 :op "int?" ["raw"] [2 :var "v"]]]
 cost lp c.1 0
 cost lp c.2 0
@@ -33,5 +18,6 @@ cost bound blocks 0
 cost bound c15 0
 cost bound sigma 144
 cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

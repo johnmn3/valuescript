@@ -45,5 +45,7 @@ inline vs.analyzer-scope/-nx
 inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/nsc-add-alias!
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :nil [:or :nil t5]]] [:fn [[t0 :string [:or :nil t1] t2 t3 t4] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

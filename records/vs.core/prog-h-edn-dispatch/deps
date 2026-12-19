@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-ge
@@ -9,7 +7,6 @@ vs.core/prog--namespace--1
 vs.core/prog--nth--3
 vs.core/prog--str--1
 vs.core/prog--vector--3
-vs.core/prog-h-def-meta!
 vs.core/prog-h-edn-at
 vs.core/prog-h-edn-coll
 vs.core/prog-h-edn-err
@@ -19,12 +16,9 @@ vs.core/prog-h-edn-read
 vs.core/prog-h-edn-tagged
 vs.core/rt-char-of-code
 vs.core/rt-dbl-bits
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-scat
 vs.core/rt-sym?
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

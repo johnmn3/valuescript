@@ -2,19 +2,22 @@ vs-record 1
 name java.lang.Math/random
 source src/java/lang/Math.vs
 span sha256:3a2ffb95a21b173df04dd9ed3a811c04398a066befe44cf2076e20a432d61350 252
-module fn fn.wasm sha256:588c89c50cc4637473adbe97501f7ad821fe1ad965329a1704c0d82fc2f01054 777 kind=1 arity=64
+module fn fn.wasm sha256:8a1ad52dba3e01c83ee94b7fdcaaefb6ee0905d7c77011319fa63c9585def7a1 850 kind=1 arity=64
 leaf fn 0 "java.lang.Math/-rng"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "java.util.Random"
 leaf fn 4 "vs.interop/construct"
-leaf fn 5 "reset!"
-leaf fn 6 "nextDouble"
-leaf fn 7 "vs.interop/invoke"
-leaf fn 8 "vs.core/rt-dbl"
+leaf fn 5 "vs.core/rt-reset-door"
+leaf fn 6 "vs.core/prog--reset!--2"
+leaf fn 7 "nextDouble"
+leaf fn 8 "vs.interop/invoke"
+leaf fn 9 "vs.core/rt-dbl"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-dbl"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/random" [] [1 :let "g" [2 :any "dom deref"] [3 :let "g'1" [4 :if [5 :any "no-axiom nil?"] [6 :any "dom reset!"] [7 :var "g"]] [8 :call "java.lang.StrictMath/-dbl" [9 :call "vs.interop/invoke" [10 :var "g'1"] [11 :const :other]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

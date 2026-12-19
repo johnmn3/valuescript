@@ -1,14 +1,8 @@
-clojure.core/merge
 deref
-list
 nth
 reset!
 vs.analyzer/eo-has?
 vs.analyzer/eo-rf
 vs.analyzer/eo-vset
 vs.core/num-bor
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

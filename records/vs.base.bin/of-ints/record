@@ -2,15 +2,17 @@ vs-record 1
 name vs.base.bin/of-ints
 source src/vs/base/bin.vs
 span sha256:3e949b90da4220a0a2b982dee5ffe383fe541a943b7297ad99d8de33d062233c 127
-module fn fn.wasm sha256:57efc88218d2a1349e208c61ea1a2edda9597b9a4affb0646dd2b366c04ad5d9 572 kind=1 arity=65
+module fn fn.wasm sha256:7d0ead40277039960adccf5e57b730c7ef90bb86089509a646ebb86851270e9b 572 kind=1 arity=65
 leaf fn 0 "binary"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-4b5aa3636c14c0e2"
+leaf fn 2 "clo-b0c047ce7431f245"
 leaf fn 3 "map"
 leaf fn 4 "apply"
 type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.bin/of-ints" ["v"] [1 :any "no-axiom apply"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

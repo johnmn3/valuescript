@@ -3,7 +3,6 @@ name vs.analyzer/ty-rule-table
 source src/vs/analyzer.vs
 span sha256:49f3a28dfab4861b9458b60f2a640c2761c9e7c6624e175719a49ef82a592fbb 3620
 module value value.wasm sha256:41c1fac69b37cde76a202b2fb7b52fba64f2c0ce9bef649933da4ac7550b43f2 4389 kind=2
-module meta meta.wasm sha256:1bfb3ce9de2597d7582412fe2d8f0e83436946a8aa1042c1cf424f4e135f4778 415 kind=0
 leaf value 0 "lit"
 leaf value 1 "v is a literal of kind k"
 leaf value 2 "v : the ground type of k (null :nil, true/false :boolean, int :long, float :double, string :string, kw :keyword, char :char, regex :regex)"
@@ -101,9 +100,7 @@ leaf value 93 "every free variable is quantified; a predicate none of whose vari
 leaf value 94 "gen-ambiguous"
 leaf value 95 "a predicate with an output, one of whose input variables the body lacks and no remaining predicate outputs (the predicates left reading only such outputs follow)"
 leaf value 96 "its output is [:any :ambiguous] (an obligation, unit 6)"
-leaf meta 0 "vs.analyzer/ty-rule-table"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

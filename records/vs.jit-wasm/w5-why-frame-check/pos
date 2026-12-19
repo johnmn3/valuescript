@@ -1,20 +1,20 @@
 == fn
 vs-pos 1 relative
 b0+27 2 2 9 2 23 vs.jit-wasm/w5-rung-why?
-b0+342 2 2 3 5 97 when
-b0+344 2 3 13 3 25 vs.jit-wasm/ir-body
-b0+352 2 3 5 5 96
-b0+354 2 4 18 4 36
-b0+364 2 4 13 4 56 and
-b0+450 2 4 37 4 55
-b0+460 2 4 13 4 56 and
-b0+544 2 4 7 5 95 when
-b0+546 2 5 33 5 50 vs.jit-wasm/w5-why-frame
-b0+870 2 5 9 5 94 vs.jit-wasm/w5-why-line
-b0+872 2 5 51 5 93
-b0+874 2 5 77 5 92
-b0+880 2 5 51 5 93
-b0+884 2 5 9 5 94 vs.jit-wasm/w5-why-line
-b0+896 2 4 7 5 95 when
-b0+902 2 2 3 5 97 when
-b0+908 0 0 0 0 0
+b0+498 2 2 3 5 97 when
+b0+500 2 3 13 3 25 vs.jit-wasm/ir-body
+b0+508 2 3 5 5 96
+b0+510 2 4 18 4 36
+b0+520 2 4 13 4 56 and
+b0+606 2 4 37 4 55
+b0+616 2 4 13 4 56 and
+b0+700 2 4 7 5 95 when
+b0+702 2 5 33 5 50 vs.jit-wasm/w5-why-frame
+b0+1026 2 5 9 5 94 vs.jit-wasm/w5-why-line
+b0+1028 2 5 51 5 93
+b0+1030 2 5 77 5 92
+b0+1036 2 5 51 5 93
+b0+1040 2 5 9 5 94 vs.jit-wasm/w5-why-line
+b0+1052 2 4 7 5 95 when
+b0+1058 2 2 3 5 97 when
+b0+1064 0 0 0 0 0

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:f9f1845747f2f0d918f0f40abc3b82526deb98c4024c3aea78977a717061a9ce 616
 module fn fn.wasm sha256:f3e66de7574c126bab6d495cd8773cb4158eeaf1605dfd4c9ad2567632c29796 2446 kind=1
 module clo-615a0f3b09ed57f2 clo-615a0f3b09ed57f2.wasm sha256:f3fe2807459ee48b24af4db542b870baae4923038d164632bf5ef7ef112a14d5 811 kind=1 cid=clo-615a0f3b09ed57f2 capc=0 argc=2
-module meta meta.wasm sha256:ba5e010f7ede22e79975d9fe3951079b47510d221fbe83ca9235a832454fc125 712 kind=0
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
 leaf fn 2 "vs.core/rt-nil?"
@@ -45,28 +44,12 @@ leaf clo-615a0f3b09ed57f2 9 "java.lang.IllegalArgumentException"
 leaf clo-615a0f3b09ed57f2 10 "vs.core/rt-passoc"
 leaf clo-615a0f3b09ed57f2 11 "\x02:message"
 leaf clo-615a0f3b09ed57f2 12 "throw-error"
-leaf meta 0 "vs.core/prog-h-defmulti"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-defmulti"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01d"
-leaf meta 12 "\x01dflt"
-leaf meta 13 "\x01h"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-defonce-rooted?
 inline vs.core/prog-h-mm-resolve
 inline vs.core/prog-h-mm-state0
 inline vs.core/prog-h-throwable
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3 [:any :call-any]] [:any [:no-summary "vs.core/rt-var-get"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,11 +3,8 @@ name vs.analyzer/ua-bad
 source src/vs/analyzer.vs
 span sha256:e32ede7ea60b0d17bf49312f7f05a34fad9f8cf186a2af62d6478d062a0793f1 25
 module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
-module meta meta.wasm sha256:301f57098b7dd90d92e6cb7135ceea8ccf8285d5a48a8165bd3474aea003cc9c 408 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/ua-bad"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :boolean]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

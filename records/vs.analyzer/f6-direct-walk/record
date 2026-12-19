@@ -50,5 +50,8 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-arm-a
 type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil [:or :nil t1]]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:or :nil t0]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f6-direct-walk vs.analyzer/f6-direct-arm-a vs.analyzer/f6-direct-a-site vs.analyzer/rd-f1-site vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

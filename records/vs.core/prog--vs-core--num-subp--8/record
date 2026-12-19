@@ -3,33 +3,12 @@ name vs.core/prog--vs-core--num-subp--8
 source src/vs/core.vs
 span sha256:d832afe7acfd6c947a0332d41498dd61792b01c261ed9974347a9c8b73d18a69 202
 module fn fn.wasm sha256:5a00cfc815b4878fab1818c7aead24d2019ce1f9ba3d236148fdcc65a5ba7e52 850 kind=1
-module meta meta.wasm sha256:cb9ca558703933b8b582aab81358177b9f8bbfb3e6db1985ef42013ce2b0e48a 796 kind=0
 leaf fn 0 "vs.core/num-subp"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-double"
-leaf meta 0 "vs.core/prog--vs-core--num-subp--8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-subp--8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "\x01g"
-leaf meta 16 "\x01h"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :sub t0 t1 t9] [:Arith :sub t10 t3 t11] [:Arith :sub t11 t4 t12] [:Arith :sub t12 t5 t13] [:Arith :sub t13 t6 t14] [:Arith :sub t14 t7 t8] [:Arith :sub t9 t2 t10]] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] t8]]]
 typed 0 long,long,long,long,long,long,long,long>long fn$t0
 typed 1 double,double,double,double,double,double,double,double>double fn$t1
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

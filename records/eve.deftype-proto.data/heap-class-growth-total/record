@@ -2,27 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/heap-class-growth-total
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:5f6ad3c21bad8d3a0e18fa91d2d31180b0b9e8e578d94668c82cfaad4df9a6a4 910
-module meta meta.wasm sha256:89885d5dea6c4ba1878f93936d4c9b5228cc2e9eaa12d3c27233fa68d88eeaf3 1290 kind=0
 module fn fn.wasm sha256:f8535a3636ebab7748c0eea6dd355402cb1b0825593720a06893250644c67692 3353 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.data/heap-class-growth-total"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.data"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01heap-class-growth-total"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The block count a heap bitmap class of block-size holding old-total blocks\x0a   grows to: double, capped by max-blocks when positive. nil when that does\x0a   not grow the class, or when the grown class's one-buffer layout\x0a   (slab-layout) would pass MAX_HEAP_CLASS_BYTES: growth is then refused (the\x0a   allocator spills to the next class) instead of asking the host for a region\x0a   its offsets cannot address."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01block-size"
-leaf meta 12 "\x01old-total"
-leaf meta 13 "\x01max-blocks"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-quot"
 leaf fn 2 "eve.deftype-proto.data/SLAB_HEADER_SIZE"
@@ -43,11 +23,11 @@ leaf fn 16 "vs.core/prog--get--2"
 leaf fn 17 "vs.core/num-long"
 leaf fn 18 "eve.deftype-proto.data/MAX_HEAP_CLASS_BYTES"
 leaf fn 19 "vs.core/num-le"
-inline eve.deftype-proto.data/slab-layout
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :long :nil]]]]
-pipeline abi modules 173 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 171 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.data/heap-class-growth-total" ["block-size" "old-total" "max-blocks"] [1 :let "block-size'1" [2 :op "long" ["raw"] [3 :var "block-size"]] [4 :let "old-total'1" [5 :op "long" ["raw"] [6 :var "old-total"]] [7 :let "max-blocks'1" [8 :op "long" ["raw"] [9 :var "max-blocks"]] [10 :let "new-total" [11 :if [12 :any "no-axiom vs.core/num-pos?"] [13 :any "no-axiom vs.core/num-min"] [14 :op "*" ["raw" "raw"] [15 :const 2] [16 :var "old-total'1"]]] [17 :if [18 :let "and__0" [19 :op ">" ["raw" "raw"] [20 :var "new-total"] [21 :var "old-total'1"]] [22 :if [23 :var "and__0"] [24 :any "no-axiom vs.core/num-le"] [25 :var "and__0"]]] [26 :var "new-total"] [27 :const nil]]]]]]]
 cost none :any 12
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

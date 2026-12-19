@@ -1,6 +1,4 @@
-clojure.core/merge
 deref
-list
 nil?
 reader-symbol-name
 reader-symbol-ns
@@ -9,8 +7,4 @@ vs.analyzer/eo-env-get
 vs.analyzer/eo-ns
 vs.analyzer/f1-core-head?
 vs.analyzer/f1-locals0
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

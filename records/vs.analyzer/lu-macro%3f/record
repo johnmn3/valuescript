@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-macro?
 source src/vs/analyzer.vs
 span sha256:499bdad8e91487535657522967c33c81cfd2d7aad9fe9020678c8cba96a95f1e 456
-module fn fn.wasm sha256:32f32ce1d3f77ce5dfe16f428564ae2ddfd7fa2524520e053dc6d3bd0af0aba9 3241 kind=1
+module fn fn.wasm sha256:d366d7925723798868b4a6ebc571d00f2743dd97e3e7a0f257858e008d792be1 3397 kind=1
 module meta meta.wasm sha256:85c84dd6f499d2b92f2063511d923fd6391e0a848d3657cbc618d8f0bd6fc677 685 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.macros/builtin-macro-name?"
@@ -35,6 +35,8 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/mx-macro-for-head
 inline vs.analyzer/ns-refer-macro
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

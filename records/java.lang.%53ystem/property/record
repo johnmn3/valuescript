@@ -2,25 +2,31 @@ vs-record 1
 name java.lang.System/property
 source src/java/lang/System.vs
 span sha256:77675be39aa30f12a264cc0ec12fa92b8a8cba6f4472359cd0f5c0d195a13fb1 226
-module fn fn.wasm sha256:f7d3a5ef9c847a3c58b8192ed91300d284dfd779510564c5dffb7aff74a9f8f9 1151 kind=1 arity=65
+module fn fn.wasm sha256:3e760d207a38258f79269736cc9cf160fbf7d12d22456239de7cb9a7b8722dba 2663 kind=1 arity=65
 leaf fn 0 "java.lang.System/overrides"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "contains?"
-leaf fn 4 "get"
-leaf fn 5 "user.home"
-leaf fn 6 "values-equal"
-leaf fn 7 "HOME"
-leaf fn 8 "java.lang.System/getenv"
-leaf fn 9 "/"
-leaf fn 10 "user.name"
-leaf fn 11 "USER"
-leaf fn 12 ""
-leaf fn 13 "java.lang.System/defaults"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "user.home"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "HOME"
+leaf fn 10 "java.lang.System/getenv"
+leaf fn 11 "/"
+leaf fn 12 "user.name"
+leaf fn 13 "USER"
+leaf fn 14 ""
+leaf fn 15 "java.lang.System/defaults"
+leaf fn 16 "vs.core/rt-same?"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 pipeline abi modules 138 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.System/property" ["k"] [1 :let "o" [2 :any "dom deref"] [3 :if [4 :any "no-axiom contains?"] [5 :any "dom get"] [6 :if [7 :any "no-axiom ="] [8 :let "or__0" [9 :call "java.lang.System/getenv" [10 :const :other]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :const :other]]] [15 :if [16 :any "no-axiom ="] [17 :let "or__0'1" [18 :call "java.lang.System/getenv" [19 :const :other]] [20 :if [21 :var "or__0'1"] [22 :var "or__0'1"] [23 :const :other]]] [24 :any "dom get"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.System/property" ["k"] [1 :let "o" [2 :any "dom deref"] [3 :if [4 :any "no-axiom contains?"] [5 :any "dom get"] [6 :if [7 :any "= of other than numbers and chars"] [8 :let "or__0" [9 :call "java.lang.System/getenv" [10 :const :other]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :const :other]]] [15 :if [16 :any "= of other than numbers and chars"] [17 :let "or__0'1" [18 :call "java.lang.System/getenv" [19 :const :other]] [20 :if [21 :var "or__0'1"] [22 :var "or__0'1"] [23 :const :other]]] [24 :any "dom get"]]]]]]
 cost none :any 2
+caps wasi:cli/environment
+caps-path wasi:cli/environment java.lang.System/property java.lang.System/getenv System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

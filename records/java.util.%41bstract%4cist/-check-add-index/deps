@@ -1,9 +1,9 @@
-<
->
-count
 not
 str
+vs.core/char-count
+vs.core/num-gt
 vs.core/num-integer?
+vs.core/num-lt
 vs.interop/throw!
 vs.macros/defn-core
 vs.macros/or-core

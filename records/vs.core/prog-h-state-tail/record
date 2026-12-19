@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-tail
 source src/vs/core.vs
 span sha256:3835f9a1491a9477504c45e624f9bf9b8c92ff5aaf221cd45aaed771d02a9033 1010
-module fn fn.wasm sha256:18e05e53c36a5f8651761389bc111c2ecc1ae8cd287156fbbdedbac6742f5af2 1854 kind=1
-module meta meta.wasm sha256:81e11a840c6b506d03ddd66a8bbfae45e857370ce400fa6ad65ca94b4cde5237 717 kind=0
+module fn fn.wasm sha256:07ea9174a07727e246537d692f42e4afa00cbdd30aa131eea16d7b9309c3b567 2322 kind=1
 leaf fn 0 "watches"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-map?"
@@ -15,24 +14,8 @@ leaf fn 7 "vs.core/rt-rethrow"
 leaf fn 8 "vs.core/rt-atom-peek"
 leaf fn 9 "vs.core/rt-atom-mark!"
 leaf fn 10 "vs.core/num-ge"
-leaf meta 0 "vs.core/prog-h-state-tail"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-state-tail"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01old"
-leaf meta 12 "\x01nv"
-leaf meta 13 "\x01own"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-epoch-pin"]] [:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-atom-peek"]] [:any [:no-summary "vs.core/rt-rethrow"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

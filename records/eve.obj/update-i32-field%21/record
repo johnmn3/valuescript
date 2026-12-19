@@ -2,30 +2,7 @@ vs-record 1
 name eve.obj/update-i32-field!
 source vendor/eve/src/eve/obj.cljc
 span sha256:398e8e9eb0c3ef2774782516359da872dcfc596793cfdac2ca45c832f28c3aa0 701
-module meta meta.wasm sha256:426160fe838cfd360b3d22507acc4330e53034e8d994db7f124d32ffc1b187e4 1023 kind=0
 module fn fn.wasm sha256:423da2e475792c2f3d1a797b8a57d23176e894e075f2754e8f327e985ee7e001 4572 kind=1 arity=69
-leaf meta 0 "eve.obj/update-i32-field!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01update-i32-field!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Atomically replace an i32-word field (types allowed) with (f old) by a CAS\x0a   loop on its word. Answers old (a :uint32 unsigned)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01o"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01types"
-leaf meta 14 "\x01op"
-leaf meta 15 "\x01f"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "nth"
@@ -62,14 +39,10 @@ leaf fn 32 "vs.core/num-uint"
 leaf fn 33 "mmap/cas-i32!"
 leaf fn 34 "eve.deftype-proto.alloc/-sio-cas-i32!"
 leaf fn 35 "=="
-inline eve.encoding/illegal-argument
-inline eve.obj.impl/-obj-parts
-inline eve.obj/field-info
-inline eve.slab-io/cas-i32!
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 :string [:fn [[[:any [:no-summary "mmap/load-i32"]]] t3]]] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.obj/update-i32-field!" ["o" "k" "types" "op" "f"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :let "data-off" [11 :any "no-axiom clojure.core/nth"] [12 :let "info" [13 :call "eve.obj/field-info" [14 :var "o"] [15 :var "k"]] [16 :let "type" [17 :any "dom get"] [18 :let "fld" [19 :any "op + on a non-number"] [20 :let "_'1" [21 :if [22 :any "no-axiom not"] [23 :any "op throw"] [24 :const nil]] [25 :loop [] [26 :let "w" [27 :call "eve.slab-io/read-i32" [28 :var "sio"] [29 :var "slab-off"] [30 :var "fld"]] [31 :let "old" [32 :if [33 :let "and__0" [34 :op "identical?" ["any" "any"] [35 :var "type"] [36 :const :kw]] [37 :if [38 :var "and__0"] [39 :any "no-axiom vs.core/num-neg?"] [40 :var "and__0"]]] [41 :op "+" ["raw" "raw"] [42 :var "w"] [43 :const 4294967296]] [44 :var "w"]] [45 :let "nw" [46 :any "no-axiom vs.core/num-uint"] [47 :if [48 :any "no-axiom =="] [49 :var "old"] [50 :recur]]]]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.obj/update-i32-field!" ["o" "k" "types" "op" "f"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :let "data-off" [11 :any "no-axiom clojure.core/nth"] [12 :let "info" [13 :call "eve.obj/field-info" [14 :var "o"] [15 :var "k"]] [16 :let "type" [17 :any "dom get"] [18 :let "fld" [19 :any "op + on a non-number"] [20 :let "_'1" [21 :if [22 :any "no-axiom not"] [23 :any "op throw"] [24 :const nil]] [25 :loop [] [26 :let "w" [27 :call "eve.slab-io/read-i32" [28 :var "sio"] [29 :var "slab-off"] [30 :var "fld"]] [31 :let "old" [32 :if [33 :let "and__0" [34 :op "identical?" ["any" "any"] [35 :var "type"] [36 :const ":uint32"]] [37 :if [38 :var "and__0"] [39 :any "no-axiom vs.core/num-neg?"] [40 :var "and__0"]]] [41 :op "+" ["raw" "raw"] [42 :var "w"] [43 :const 4294967296]] [44 :var "w"]] [45 :let "nw" [46 :any "no-axiom vs.core/num-uint"] [47 :if [48 :any "no-axiom =="] [49 :var "old"] [50 :recur]]]]]]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,13 +2,14 @@ vs-record 1
 name java.lang.StrictMath/-atanhi
 source src/java/lang/StrictMath.vs
 span sha256:10cf22f9b6940722b30924618a9f2a73807787fe9d17fadc62e57b1469199184 123
-module value value.wasm sha256:092378e669085ee11b5b73d929ad82eaef5d3a31b3b630ae2b6de6e676f995a2 716 kind=2
+module value value.wasm sha256:4a012d6ba298d99a8dfacd4b046247d8cdc07c51f7d693abf665c11ddb09e695 583 kind=2
 leaf value 0 "java.lang.StrictMath/-atanhi"
-leaf value 1 "vs.core/rt-vec-lit"
+leaf value 1 "vs.core/rt-dbl-bits"
 leaf value 2 "vs.core/rt-def-set!"
 type 1 [:tuple :double :double :double :double]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/-atanhi" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-cc55a90fb058f219
+source src/java/lang/String.vs
+span sha256:506053f20551aecd0946f702330b0873d64acb55eaed13bc665cbfac895bc567 544
+module clo-cc55a90fb058f219 clo-cc55a90fb058f219.wasm sha256:8f4b201ce8f64bca45ae00807471880147083112ddc946228cc4073f3df5b922 550 kind=1 cid=clo-cc55a90fb058f219 capc=1 argc=1 arity=66
+leaf clo-cc55a90fb058f219 0 "char"
+leaf clo-cc55a90fb058f219 1 "vs.core/rt-str2-door"
+leaf clo-cc55a90fb058f219 2 "vs.core/prog--str--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

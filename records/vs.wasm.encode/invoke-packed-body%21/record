@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-packed-body!
 source src/vs/wasm/encode.vs
 span sha256:b3a3ea219eaba5b5fb5a55a9d0b4ab6311d0c73bd6aef73d50e47e54edf2f56f 3363
-module fn fn.wasm sha256:d86f4ae49e9e6555284e481596692073b381b46cf3dc4767a9be36cb184da9aa 2808 kind=1
-module meta meta.wasm sha256:45a05a95242532c68bd8668f23914cb9f67f55a1107a7edf33e0444082a269d2 2317 kind=0
+module fn fn.wasm sha256:554f3dcc5cbe6b63f11686ecd3a7d63fd060d59834736e4dbe0e255f96f5db3d 2755 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-bytes"
@@ -13,27 +12,11 @@ leaf fn 5 "vs.core/num-mul"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/num-sub"
 leaf fn 8 "vs.core/num-lt"
-leaf meta 0 "vs.wasm.encode/invoke-packed-body!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke-packed-body!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "invoke.d1's body for a fn of four to eight params. Two callers reach it, told apart by the CLO block's capture count\x0a   (blk @+16, read first: blk is always the row's own 'clo ' block \xe2\x80\x94 clo-invoke1 found the row through it):\x0a   - THE SESSION'S CLOSURE of arity - 1 captures called with ONE argument (EVE-IN-LANDING-PLAN D6): its captures (+24 +\x0a     4i) first, then a0 \xe2\x80\x94 Lane E's capture entry (invoke-bodies! below) at an arity past 3. MEASURED before\x0a     (specs/eve-surface/probes/d6.vs; the dev image of 0bf7afd15f8981c7): every entry of a lifted closure whose captures\x0a     + params pass 3 was `unreachable` but this packed one, so `(reduce (fn [acc x] (+ acc x a b)) 0 xs)` \xe2\x80\x94 two captures,\x0a     two params \xe2\x80\x94 trapped the image; eve's type macros stopped THE SESSION there (and S2's, by the same trace shape);\x0a   - Lane F's PACKED call (D0-32: the image's one convention for a 4-8-param fn \xe2\x80\x94 program-runtime $calln's 'pak ' block\x0a     applied through clo-invoke1, boot.vs $lk_rowfill's packed entry): a0 a 'pak ' block of exactly arity args \xe2\x80\x94 its\x0a     typekey @+0 (spelled (n|1) xor 1, as wb/i32-const-int spells an aligned constant), its count @+16 \xe2\x80\x94 calls $entry\x0a     with the args RAW from +24;\x0a   anything else `unreachable`. The UNI frame's twin of vs.jit.runtime-abi/invoke-packed-body, byte for byte.\x0a   44 + 10 x arity bytes (<= 124: one size byte). Named limit: a closure WITH captures called with four or more\x0a   arguments (a pack shorter than its arity) is still `unreachable`"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01mb"
-leaf meta 12 "\x01efi"
-leaf meta 13 "\x01arity"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
-typed 0 any,long,long>any fn$t0
+leaf fn 9 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add :long t3 t4] [:Arith :mul :long t2 t3] [:Arith :sub t2 :long t5]] [:fn [[t0 t1 t2] :keyword]]]
+typed 0 any,any,long>any fn$t0
+typed 1 any,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

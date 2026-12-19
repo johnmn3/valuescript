@@ -3,7 +3,6 @@ name vs.analyzer/cljs-arity-loop
 source src/vs/analyzer.vs
 span sha256:a1560a54089350bf15c0ba80d174508839f92894ab55c1b9bc2079a9f7a4bb96 2821
 module fn fn.wasm sha256:8ef506447d194ad34aae4e5a0101532f7c49e0250d54b58b4e971473c8e787b0 5968 kind=1
-module meta meta.wasm sha256:bf261ccf2bf5c662a21b7485b90b53a6e40efec3f49fbe6c3fd396ae8a7d269d 970 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -29,25 +28,6 @@ leaf fn 21 "do"
 leaf fn 22 "loop"
 leaf fn 23 "vs.analyzer/make-vector"
 leaf fn 24 "let"
-leaf meta 0 "vs.analyzer/cljs-arity-loop"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-arity-loop"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "one arity as a loop of its params over the args: a param bound to its arg, a destructured one to a temp the let\x0a   inside destructures, the rest one to (seq (drop k args)) \xe2\x80\x94 through (apply hash-map \xe2\x80\xa6) when it is a map"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01pv"
-leaf meta 12 "\x01body"
-leaf meta 13 "\x01args"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
@@ -55,5 +35,7 @@ inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/cljs-core-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

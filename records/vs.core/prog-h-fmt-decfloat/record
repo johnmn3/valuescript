@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-decfloat
 source src/vs/core.vs
 span sha256:bdff06e4a4d016e1e0140c3dba32cf56cd97ed7122491b7ce054b140bfd685b0 2663
-module fn fn.wasm sha256:0c7649ccf621a7d100256bdd7db56939a96ffc299b4151e0640fbc274db4c180 23689 kind=1
+module fn fn.wasm sha256:764a22d5ce6d71caf462a01a9d560fe7137584d1f1aeca5579b5437c589f5b34 28407 kind=1
 module meta meta.wasm sha256:c71dceca9721c457e34f8a59eca099a06d3633f89fc86cc0700ebe2104027457 731 kind=0
 leaf fn 0 "-"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -60,5 +60,7 @@ inline vs.core/prog-h-fmt-fill-sci
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-sp
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47] [[:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t8 t11] [:Arith :add t11 :long t12] [:Arith :add t13 :long t14] [:Arith :add t15 :long t16] [:Arith :add t17 :long t18] [:Arith :add t19 :long t20] [:Arith :add t22 [:any [:no-summary "vs.core/rt-seqat"]] t23] [:Arith :add t6 :double t7] [:Arith :add t8 :long t9] [:Arith :add t8 [:any [:no-summary "vs.core/rt-seqat"]] t21] [:Arith :add t9 :long t10] [:Arith :div t2 :double t24] [:Arith :mul t24 :double t6] [:Arith :sub t11 :long t29] [:Arith :sub t11 t17 t34] [:Arith :sub t13 :long t27] [:Arith :sub t13 [:any [:no-summary "vs.core/rt-seqat"]] t22] [:Arith :sub t13 t19 t37] [:Arith :sub t15 :long t30] [:Arith :sub t17 :long t33] [:Arith :sub t19 :long t36] [:Arith :sub t22 [:any [:no-summary "vs.core/rt-strlen"]] t45] [:Arith :sub t25 :long t26] [:Arith :sub t27 [:any [:no-summary "vs.core/rt-strlen"]] t44] [:Arith :sub t31 :long t32] [:Arith :sub t34 :long t35] [:Arith :sub t37 :long t38] [:Arith :sub t4 :long t46] [:Arith :sub t4 [:any [:no-summary "vs.core/rt-strlen"]] t25] [:Arith :sub t40 [:any [:no-summary "vs.core/rt-strlen"]] t41] [:Arith :sub t42 [:any [:no-summary "vs.core/rt-strlen"]] t43] [:Arith :sub t8 [:any [:no-summary "vs.core/rt-strlen"]] t39] [:Arith :sub t9 :long t28] [:Arith :sub t9 t15 t31] [:Join :long t5 t8] [:Join :long t8 t13] [:Join t26 t25 t47] [:Join t27 t36 t19] [:Join t28 t30 t15] [:Join t29 t33 t17] [:Join t4 t47 t40] [:Join t46 t4 t42]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-scat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

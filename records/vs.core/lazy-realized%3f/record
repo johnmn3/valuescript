@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/lazy-realized?
 source src/vs/core.vs
 span sha256:9ee015f3727c06f7bb494bb86cf69ca07fbaf425458d156705a38b55888ab5ed 563
-module fn fn.wasm sha256:07af6489cb1de90fa0dfb154b4d5f20d9945c10cf2eea84cac751169a19d7a05 1847 kind=1
+module fn fn.wasm sha256:9769b82a81f0f20836735ecab05b9263589b83aecc697da075633da75fc2d2d0 2003 kind=1
 module meta meta.wasm sha256:fb5eabf465280cc0c5cc4116d82340242cd7eeac12446dfc4eb6b869b077d8fe 659 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
@@ -29,5 +29,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-unpin
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

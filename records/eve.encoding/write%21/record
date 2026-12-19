@@ -2,33 +2,16 @@ vs-record 1
 name eve.encoding/write!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c6f523b5021bc00220366051a3d2b9bb1e53c76027f9bfa430387970c18dd7e5 93
-module meta meta.wasm sha256:dcffc67685f0dcf09f4d116a88d636e4b6f24ab8e7cb69b667e377839dbd8395 838 kind=0
 module fn fn.wasm sha256:a00fd6604b9a6cc63af446bcf72ccb8ed61fb11fe441b8418466128697b37a32 501 kind=1 arity=66
-leaf meta 0 "eve.encoding/write!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Write s (str of it) to the printer's writer w."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01w"
-leaf meta 12 "\x01s"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "write"
 leaf fn 1 "str"
 leaf fn 2 "vs.interop/invoke"
 type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2]] [:fn [[[:or :nil t0] t1] [:any :apply-unknown]]]]
-pipeline abi modules 452 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 391 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/write!" ["w" "s"] [1 :call "vs.interop/invoke" [2 :var "w"] [3 :const :other] [4 :any "no-axiom str"]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

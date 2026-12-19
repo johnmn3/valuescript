@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/-writable!
 source src/java/util/Collections.vs
 span sha256:8977986f911aa7c678eb18412acb2995da65cf01caa251fa230c0f81b002d943 209
-module fn fn.wasm sha256:f6888fb6e5cdc0b8776721e11a8d5bb0f15620e2363f41de95895106c79c3548 1815 kind=1 arity=65
+module fn fn.wasm sha256:d02fd2c1a4e103dff6a1904171f4ba8dd0fe877943726510f65fdb2b4a6d38fe 1891 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -10,27 +10,31 @@ leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
 leaf fn 6 "map?"
-leaf fn 7 "get"
-leaf fn 8 "string?"
-leaf fn 9 "vs.interop/class-name-of"
-leaf fn 10 "#"
-leaf fn 11 "set"
-leaf fn 12 "str"
-leaf fn 13 "vs.interop/-methods"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.interop/find-method*"
-leaf fn 18 "vs.core/rt-win-open"
-leaf fn 19 "vs.core/rt-win-q1"
-leaf fn 20 "vs.core/rt-win-q2"
-leaf fn 21 "assoc"
-leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 23 "java.lang.UnsupportedOperationException"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "string?"
+leaf fn 10 "vs.interop/class-name-of"
+leaf fn 11 "#"
+leaf fn 12 "set"
+leaf fn 13 "str"
+leaf fn 14 "vs.interop/-methods"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "contains?"
+leaf fn 18 "get"
+leaf fn 19 "vs.interop/find-method*"
+leaf fn 20 "vs.core/rt-win-open"
+leaf fn 21 "vs.core/rt-win-q1"
+leaf fn 22 "vs.core/rt-win-q2"
+leaf fn 23 "assoc"
+leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 25 "java.lang.UnsupportedOperationException"
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] :nil]]]
-pipeline abi modules 117 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 111 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/-writable!" ["l"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :if [9 :any "no-axiom not"] [10 :call "vs.interop/throw!" [11 :const :other] [12 :const nil]] [13 :const nil]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

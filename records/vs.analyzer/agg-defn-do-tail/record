@@ -3,7 +3,6 @@ name vs.analyzer/agg-defn-do-tail
 source src/vs/analyzer.vs
 span sha256:b2b565491e27184976e0f3a5c1c6e337932c23758e10f954b689f7a3f3296754 541
 module fn fn.wasm sha256:7ce8c50399ea0b797bc6cd1157d4042272bc3bfa3c80ab85336c53ee571a482e 3523 kind=1
-module meta meta.wasm sha256:17ab1cee7e6f104208edcae9c087fc1999a8e82c74c400221f95cce376f3ee1f 688 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
@@ -19,23 +18,10 @@ leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "vs.analyzer/make-list"
 leaf fn 13 "vs.core/num-add"
 leaf fn 14 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/agg-defn-do-tail"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-defn-do-tail"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01oldf"
-leaf meta 10 "\x01from"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t4] [:Arith :add t2 :long t3] [:Arith :sub :long t1 t5] [:Join t4 t3 t2]] [:fn [[t0 t1] [:or :nil :string]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

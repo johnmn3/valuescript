@@ -3,7 +3,6 @@ name vs.jit.wasm-builder/wasm-buffer-bytes
 source src/vs/jit/wasm_builder.vs
 span sha256:8367e58f8194675ddd87b26501efe83ed8e494fe6c9d16ba01e725572d17edd7 272
 module fn fn.wasm sha256:dbfa114cd6fcdaaeabece986fe3e2b1da75407464c0deaac63a804b8e56959c5 1649 kind=1
-module meta meta.wasm sha256:79b507e99ac6e5b4d74d98c90b5c18029670e7d461a2b76fca11c77420a90e59 702 kind=0
 leaf fn 0 "length"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/num-double"
@@ -13,21 +12,8 @@ leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 6 "vs.core/rt-drop-own"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "\x02:ok"
-leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasm-buffer-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01bs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

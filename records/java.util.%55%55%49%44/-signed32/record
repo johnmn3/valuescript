@@ -2,11 +2,15 @@ vs-record 1
 name java.util.UUID/-signed32
 source src/java/util/UUID.vs
 span sha256:802fbd08d4a8bc038bed47c46471b58f191d7c37699f8f328bc249b623edf879 62
-module fn fn.wasm sha256:4f3a0b8455f32b370b991bed7d0101a085006da291e5ccb146514ec981427879 566 kind=1 arity=65
+module fn fn.wasm sha256:357374e7d8c5b43aeef44fa920ffd68ccb1b0bb4b100919016cefeaf9bc06240 797 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2] [[:Arith :sub t0 :long t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 24 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/-signed32" ["x"] [1 :if [2 :any "no-axiom >="] [3 :any "no-axiom -"] [4 :var "x"]]]
+pipeline abi modules 21 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/-signed32" ["x"] [1 :if [2 :any "no-axiom vs.core/num-ge"] [3 :op "-" ["raw" "raw"] [4 :var "x"] [5 :const 4294967296]] [6 :var "x"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

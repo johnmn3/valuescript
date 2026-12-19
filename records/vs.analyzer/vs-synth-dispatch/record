@@ -3,7 +3,6 @@ name vs.analyzer/vs-synth-dispatch
 source src/vs/analyzer.vs
 span sha256:e5fc43208e8b2418018751e92fbd1973bc3951176a527af6e3bd5364b45bc530 2130
 module fn fn.wasm sha256:6055a953fcfd40541950ade16cbfb7f27edf9b6665cd0827c8f73466fa39214e 3169 kind=1
-module meta meta.wasm sha256:b5d47c2041b2ced81597c7023d0b76512f875f70dbe492511c9d5e7291e9dd59 749 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/wit-kind"
 leaf fn 2 "primitive-only"
@@ -40,25 +39,8 @@ leaf fn 32 "variant-result"
 leaf fn 33 "vs.analyzer/vs-synth-variant-result-fn"
 leaf fn 34 "variant-canon"
 leaf fn 35 "vs.analyzer/vs-synth-variant-canon-fn"
-leaf meta 0 "vs.analyzer/vs-synth-dispatch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-synth-dispatch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mks"
-leaf meta 10 "\x01h"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01inst-getter"
-leaf meta 13 "\x01shape"
-leaf meta 14 "\x01wm"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Join :long t7 t8] [:Join :nil t7 t9] [:Join t7 :nil t10] [:Join t7 t10 t11] [:Join t7 t11 t12] [:Join t7 t12 t13] [:Join t7 t13 t14] [:Join t7 t14 t15] [:Join t7 t15 t16] [:Join t7 t16 t17] [:Join t7 t17 t18] [:Join t7 t18 t19] [:Join t7 t19 t20] [:Join t7 t20 t21] [:Join t7 t21 t22] [:Join t7 t22 t23] [:Join t7 t23 t24] [:Join t7 t24 t6] [:Join t7 t9 t25] [:Seqable t0 [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t7]]]] [:fn [[t0 t1 t2 t3 t4 t5] t6]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

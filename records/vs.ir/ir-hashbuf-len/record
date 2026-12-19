@@ -3,22 +3,8 @@ name vs.ir/ir-hashbuf-len
 source src/vs/ir.vs
 span sha256:4d21e2eacfd75895cd0a442ef1ace316c6dfeb604f95267e1c25263850fb799b 42
 module fn fn.wasm sha256:197a2ef4b4c047b60ff1569cf0fba02ff502c7086a4a3989dc46e2a19302b0ba 337 kind=1
-module meta meta.wasm sha256:9ce0cd960d823c81eb9216aaff5f721d20001ad461a14cd6d0669b087084540f 656 kind=0
 leaf fn 0 "length"
-leaf meta 0 "vs.ir/ir-hashbuf-len"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ir-hashbuf-len"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01buf"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "length"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

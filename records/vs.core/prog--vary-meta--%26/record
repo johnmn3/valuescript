@@ -3,7 +3,6 @@ name vs.core/prog--vary-meta--&
 source src/vs/core.vs
 span sha256:a3f9c066e5546317f1e47907506ae3fb089c0f138ccf06a0b314ffe68d9f7446 197
 module fn fn.wasm sha256:be3e3dadad4674aff7d172903f5f0e8a360ae271742aa0dfdc453ee952b5ca4b 1826 kind=1
-module meta meta.wasm sha256:2740da123d0ba215796b9e5e936e5d4fdb8f5c3873a8e2244136cb87744a95b5 666 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--meta--1"
 leaf fn 2 "vs.core/rt-vcount"
@@ -30,22 +29,13 @@ leaf fn 22 "vs.core/prog--cons"
 leaf fn 23 "vs.core/prog-h-hof-lzapply"
 leaf fn 24 "vs.core/prog-h-hof-apply-eager"
 leaf fn 25 "vs.core/prog--with-meta--2"
-leaf meta 0 "vs.core/prog--vary-meta--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vary-meta--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--apply--3
 inline vs.core/prog--subvec--3
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-root-with-meta"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog--vary-meta--& vs.core/prog--apply--3 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog--vary-meta--& vs.core/prog--apply--3 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog--vary-meta--& vs.core/prog--apply--3 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-arr-param?
 source src/vs/jit_wasm.vs
 span sha256:2c7870e0f9698a4162e485703916528c638351f5b38dc2c6c51a16d9f1feea56 104
-module fn fn.wasm sha256:07758d09da68f7a34bec02dc3181a3d73a977bca55a6adf383639f330778d6f5 2708 kind=1
-module meta meta.wasm sha256:8ec04cc46d6c096038f356bcab6a82259be991ddbe7b3d38662ca967b99e80b2 693 kind=0
+module fn fn.wasm sha256:cacff77891344dbd8a59f042c1a5ca95d16aa1220ad47b98062d77df9fae011e 3020 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -11,24 +10,10 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "vs.core/num-ge"
-leaf meta 0 "vs.jit-wasm/w5-guard-arr-param?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-guard-arr-param?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01slot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-amask
 inline vs.jit-wasm/w5-guard-has?
 inline vs.jit-wasm/w5-guard-on?
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0] t1] [:or :boolean :nil]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

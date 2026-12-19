@@ -3,7 +3,6 @@ name vs.analyzer/ua-refuse!
 source src/vs/analyzer.vs
 span sha256:b08451b542bf1e0b243b8615604a8d8998ee31fe135316aca721109950dc1ff8 77
 module fn fn.wasm sha256:ddb8ad8e9504d43a2859df99d6f4d4d1640aa9144eb73102364fcb22f4dc2e9c 1547 kind=1
-module meta meta.wasm sha256:55cbd2feae89fdec4f389a4b7790884a88cf73fe54dabf8d431a328562ba1393 660 kind=0
 leaf fn 0 "refuse "
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer/esc-trace-on"
@@ -18,21 +17,10 @@ leaf fn 10 "reset!"
 leaf fn 11 "VS_ESC_TRACE "
 leaf fn 12 "println"
 leaf fn 13 "vs.analyzer/ua-bad"
-leaf meta 0 "vs.analyzer/ua-refuse!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ua-refuse!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01why"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-trace!
 type 1 [:fn [[:string] :boolean]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ua-refuse! vs.analyzer/esc-trace! vs.analyzer/esc-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

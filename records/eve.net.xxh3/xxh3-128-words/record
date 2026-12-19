@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.xxh3/xxh3-128-words
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:eb232dc5ffb96c7e1c59d3e83eef56ad2758168642ab7646942945e605e06032 339
-module meta meta.wasm sha256:544f95fba093b499b0085370bd5f82f0daa425cfcefdf91c8e7051f382eac3ad 836 kind=0
 module fn fn.wasm sha256:d317051af10efeb335f49dd99e0f12f2becf456baf55a08a2c7b53564ae1bb81 1124 kind=1 arity=65
-leaf meta 0 "eve.net.xxh3/xxh3-128-words"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.xxh3"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01xxh3-128-words"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[hi lo] (each [hi32 lo32]) of the bytes"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "eve.net.xxh3/len0"
@@ -32,8 +14,9 @@ leaf fn 7 "eve.net.xxh3/len17to128"
 leaf fn 8 "eve.net.xxh3/len129to240"
 leaf fn 9 "eve.net.xxh3/hash-long"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:tuple [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] [:tuple :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.xxh3/xxh3-128-words" ["bs"] [1 :let "n" [2 :any "count-receiver"] [3 :if [4 :any "no-axiom vs.core/num-zero?"] [5 :call "eve.net.xxh3/len0"] [6 :if [7 :any "no-axiom vs.core/num-le"] [8 :call "eve.net.xxh3/len1to3" [9 :var "bs"] [10 :var "n"]] [11 :if [12 :any "no-axiom vs.core/num-le"] [13 :call "eve.net.xxh3/len4to8" [14 :var "bs"] [15 :var "n"]] [16 :if [17 :any "no-axiom vs.core/num-le"] [18 :call "eve.net.xxh3/len9to16" [19 :var "bs"] [20 :var "n"]] [21 :if [22 :any "no-axiom vs.core/num-le"] [23 :call "eve.net.xxh3/len17to128" [24 :var "bs"] [25 :var "n"]] [26 :if [27 :any "no-axiom vs.core/num-le"] [28 :call "eve.net.xxh3/len129to240" [29 :var "bs"] [30 :var "n"]] [31 :call "eve.net.xxh3/hash-long" [32 :var "bs"] [33 :var "n"]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

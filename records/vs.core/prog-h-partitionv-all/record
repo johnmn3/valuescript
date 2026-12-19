@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:85992a020dd55a23939e454e10f632367444b8288ef04a6eeff6313bbed04c67 250
 module fn fn.wasm sha256:9f8ed3c047441914ca16f9ec7fd4da1150b1548d5560f49f994f4edaea88c554 417 kind=1
 module clo-2514a373be49cbe6 clo-2514a373be49cbe6.wasm sha256:d9580baf8983c94a2adff38c9dee3002c1bed8f990eb3ebfbee36d906d45f237 888 kind=1 cid=clo-2514a373be49cbe6 capc=3 argc=0
-module meta meta.wasm sha256:8b94430ad1f5aa869a0d70bf3de1052118ef1c96c1acbdc85e12ce30406c46e2 699 kind=0
 leaf fn 0 "clo-2514a373be49cbe6"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-2514a373be49cbe6 0 "vs.core/prog--seq"
@@ -15,24 +14,10 @@ leaf clo-2514a373be49cbe6 4 "vs.core/prog--vec--1"
 leaf clo-2514a373be49cbe6 5 "vs.core/prog--drop--2"
 leaf clo-2514a373be49cbe6 6 "vs.core/prog-h-partitionv-all"
 leaf clo-2514a373be49cbe6 7 "vs.core/frame-create"
-leaf meta 0 "vs.core/prog-h-partitionv-all"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-partitionv-all"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01step"
-leaf meta 11 "\x01c"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-vtake
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

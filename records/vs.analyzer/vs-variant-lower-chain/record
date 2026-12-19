@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/vs-variant-lower-chain
 source src/vs/analyzer.vs
 span sha256:3a9c47bf61e0fc2b13ab2dfd1e62a16307e4fd5bc65d3d26b37eaf6fa91d04b6 2454
-module fn fn.wasm sha256:bc1c76153ab27155ad511071dce6bee9725452104dfeb3012796bb1e3f519085 2340 kind=1
-module meta meta.wasm sha256:2aefff1e9df44b2a46cb081c3860e9ac7766695716ec1ca59fc4813444fd89a6 808 kind=0
+module fn fn.wasm sha256:d5b51b9f3eb5b2e196abb55e33658a1ec346d47f1563ed39b62c351862340d37 2496 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/wit-cases"
 leaf fn 2 "form-count"
@@ -39,27 +38,9 @@ leaf fn 31 "let"
 leaf fn 32 "wasm-memory-encode-utf8"
 leaf fn 33 "="
 leaf fn 34 ":"
-leaf meta 0 "vs.analyzer/vs-variant-lower-chain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-variant-lower-chain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mks"
-leaf meta 10 "\x01spec"
-leaf meta 11 "\x01mem"
-leaf meta 12 "\x01ptr-sym"
-leaf meta 13 "\x01tag-sym"
-leaf meta 14 "\x01param-sym"
-leaf meta 15 "\x01pi"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-kw
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Seqable t0 [:fn [[:string] t7]]] [:Seqable t0 [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t6]]]] [:fn [[t0 t1 t2 t3 t4 t5 :string] t6]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,7 @@ vs-record 1
 name eve.atom/jlog-recover!
 source vendor/eve/src/eve/atom.cljc
 span sha256:86eda67395db71017b2840a9335174bb0dcaaed7ca02f3a30acacebe7bbebf47 806
-module meta meta.wasm sha256:762696804e1a3ded6a7fa661920e508d4c9e7017dd0b5ebed8b1b10197976a9c 1214 kind=0
 module fn fn.wasm sha256:3eaae27bfc892851d58962bddd136bd386a8340ea7ab5e8ca7d9169b976e988b 2765 kind=1 arity=68
-leaf meta 0 "eve.atom/jlog-recover!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jlog-recover!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Recovery of a non-live journaled domain, under the recovery hold: repair a leaked in-flight count (H5); open the log\x0a   (or lay one down, after migrating a legacy <base>.journal); replay its prefix (jlog-replay!); rename a migrated\x0a   legacy journal aside; claim this process's slot inside the hold. Answers {:log :slot-idx}."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01sio"
-leaf meta 13 "\x01base-path"
-leaf meta 14 "\x01opts"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--store-i32!"
@@ -64,13 +42,15 @@ leaf fn 35 "throw-error"
 leaf fn 36 "\x02:log"
 leaf fn 37 "\x02:slot-idx"
 leaf fn 38 "eve.atom/claim-live-slot!"
-inline eve.atom/jlog-for-recovery
-inline eve.mem/-store-i32!
-inline eve.process/file-exists?
-inline eve.process/rename-file!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t1 :long t4] [:Arith :add t4 :long t5] [:Get t3 [:key :jlog-slots] [:or :nil t6]] [:Get t3 [:key :lustre?] t7] [:Join t6 :long t8]] [:fn [[[:or :nil t0] t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/jlog-recover!" ["root-r" "sio" "base-path" "opts"] [1 :let "_" [2 :call "eve.mem/-store-i32!" [3 :var "root-r"] [4 :any "op var"] [5 :const 0]] [6 :let "log" [7 :call "eve.atom/jlog-for-recovery" [8 :var "root-r"] [9 :var "base-path"] [10 :var "opts"]] [11 :let "_'1" [12 :call "eve.atom/jlog-replay!" [13 :var "root-r"] [14 :var "sio"] [15 :var "log"]] [16 :let "_'2" [17 :let "legacy" [18 :let "a__sdf1930725067_0" [19 :var "base-path"] [20 :let "b__sdf1930725067_0" [21 :const :other] [22 :any "str of other than a text and a raw number"]]] [23 :if [24 :call "eve.process/file-exists?" [25 :var "legacy"]] [26 :call "eve.process/rename-file!" [27 :var "legacy"] [28 :let "a__sdf1930725067_1" [29 :var "legacy"] [30 :let "b__sdf1930725067_1" [31 :const :other] [32 :any "str of other than a text and a raw number"]]]] [33 :const nil]]] [34 :any "map-items"]]]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/jlog-recover!" ["root-r" "sio" "base-path" "opts"] [1 :let "_" [2 :call "eve.mem/-store-i32!" [3 :var "root-r"] [4 :const "#'eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"] [5 :const 0]] [6 :let "log" [7 :call "eve.atom/jlog-for-recovery" [8 :var "root-r"] [9 :var "base-path"] [10 :var "opts"]] [11 :let "_'1" [12 :call "eve.atom/jlog-replay!" [13 :var "root-r"] [14 :var "sio"] [15 :var "log"]] [16 :let "_'2" [17 :let "legacy" [18 :let "a__sdf1930725067_0" [19 :var "base-path"] [20 :let "b__sdf1930725067_0" [21 :const :other] [22 :any "str of other than a text and a raw number"]]] [23 :if [24 :call "eve.process/file-exists?" [25 :var "legacy"]] [26 :call "eve.process/rename-file!" [27 :var "legacy"] [28 :let "a__sdf1930725067_1" [29 :var "legacy"] [30 :let "b__sdf1930725067_1" [31 :const :other] [32 :any "str of other than a text and a raw number"]]]] [33 :const nil]]] [34 :any "map-items"]]]]]]
+cost none :callee 2
+caps wasi:cli/environment wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:cli/environment eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.jlog/magic eve.region/open-mmap-region eve.region/open-mmap-region vs.base.region/map-file! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+caps-path wasi:clocks/wall-clock eve.atom/jlog-recover! eve.atom/claim-live-slot! eve.atom/write-heartbeat! eve.process/now-ms System/currentTimeMillis
+caps-path wasi:filesystem/preopens eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+caps-path wasi:filesystem/types eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

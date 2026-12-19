@@ -1,0 +1,15 @@
+vs-record 1
+name clojure.lang.Murmur3/ushr32
+source src/clojure/lang/Murmur3.vs
+span sha256:e6c6b6548b9e255d5a2f92c35086b6fee350e0e630bb7fcdc340b17aad238d96 145
+module fn fn.wasm sha256:aa7df290eadef72c9abb1d88aabd2e26e8d1c243838fef0341a6b4f2da320d5a 904 kind=1 arity=66
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+type 1 [:fn [[:long :long] :long]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/ushr32" ["x" "n"] [1 :any "no-axiom vs.core/num-ushr"]]
+cost none :any 1
+caps
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

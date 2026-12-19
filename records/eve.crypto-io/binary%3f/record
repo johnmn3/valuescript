@@ -2,25 +2,7 @@ vs-record 1
 name eve.crypto-io/binary?
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:b58662700ae5908d18cccf6bc3f9a2dac902dcf772bea31ebd3ea3bdb64816f3 56
-module meta meta.wasm sha256:1089c8d66d8f7450f59e839879c2486a7076d7ee6c68ba49611759f357cffc70 803 kind=0
 module fn fn.wasm sha256:872046c0eba82d78308c76ee98e4d48fc5cd5eb462b3c4b7db69b6e31655e0c8 770 kind=1 arity=65
-leaf meta 0 "eve.crypto-io/binary?"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01binary?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x is an eve.bin binary"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,11 +11,11 @@ leaf fn 4 "\x02:bin?"
 leaf fn 5 "vs.core/rt-get-door"
 leaf fn 6 "vs.core/prog--get--2"
 leaf fn 7 "boolean"
-inline eve.deftype-proto.serialize/bin?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "boolean"]]]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 425 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto-io/binary?" ["x"] [1 :call "eve.deftype-proto.serialize/bin?" [2 :var "x"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

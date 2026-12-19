@@ -3,11 +3,8 @@ name vs.analyzer/eo-rh
 source src/vs/analyzer.vs
 span sha256:36c6b125489db525258916d5da6d3de9ac2a0496787feccc1ea9623ee30d8f1d 22
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:af3f9a4ba08b8d8d5e6738d35a08aeb910192ba3049bba135cd300ca207ab6d6 407 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/eo-rh"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

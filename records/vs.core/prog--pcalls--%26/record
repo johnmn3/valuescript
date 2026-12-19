@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:bed9b2c8621f055ed87264eb4b4c3c37d5523693d90096ec67c35894280f277a 70
 module fn fn.wasm sha256:9704302a8b58c1e6777f2aab6632b116ed74c9a04401a63f60596a512359faf8 980 kind=1
 module clo-649ac4d380505a2b clo-649ac4d380505a2b.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-649ac4d380505a2b capc=0 argc=1
-module meta meta.wasm sha256:8d042af44a8ce80fba436b71d2c8b66cc27130f73bf1b6986ee13fb87d2c08ff 660 kind=0
 leaf fn 0 "clo-649ac4d380505a2b"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-sorted?"
@@ -17,21 +16,9 @@ leaf fn 8 "vs.core/prog-h-map-async-wasm"
 leaf fn 9 "vs.core/prog-h-jview"
 leaf fn 10 "vs.core/prog-h-lzhof"
 leaf clo-649ac4d380505a2b 0 "vs.core/rt-call0"
-leaf meta 0 "vs.core/prog--pcalls--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--pcalls--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--map
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-seq-from"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

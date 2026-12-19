@@ -1,12 +1,12 @@
-+
-<
 apply
 binary-ubyte
 conj!
-inc
 nth
 persistent!
 str
 transient
 vs.base.bin/HEX2
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-lt
 vs.macros/defn-core

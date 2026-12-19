@@ -2,25 +2,31 @@ vs-record 1
 name java.util.Iterator/-next
 source src/java/util/Iterator.vs
 span sha256:138fc93e79565baddd8880566dc68a264399ecee33c0bbfe46bb139acb9a8081 270
-module fn fn.wasm sha256:59c8312fe202a085fb1baef7ec8194c8a2decd37130c0e91505b5759e0f081cb 885 kind=1 arity=65
+module fn fn.wasm sha256:04cb8ffc9edb41e835f9890019a5aaff646f320230d9f3962e17a37fbccddf51 1251 kind=1 arity=65
 leaf fn 0 "\x02:pos"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:items"
-leaf fn 4 "count"
-leaf fn 5 "reset!"
-leaf fn 6 "\x02:last"
-leaf fn 7 "nth"
-leaf fn 8 "\x02:vs-type"
-leaf fn 9 "java.util.NoSuchElementException"
-leaf fn 10 "\x02:message"
-leaf fn 11 "\x02:cause"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
-type 1 [:all [t0 t1 t2] [[:Counted t2] [:Get t0 [:key :items] t2] [:Get t0 [:key :last] [:atom :long]] [:Get t0 [:key :pos] [:atom :long]] [:Seqable t2 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 4 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Iterator/-next" ["this"] [1 :let "k" [2 :any "dom deref"] [3 :if [4 :any "no-axiom <"] [5 :let "_" [6 :any "dom reset!"] [7 :let "_'1" [8 :any "dom reset!"] [9 :any "dom nth"]]] [10 :call "vs.interop/throw!" [11 :const :other] [12 :const nil]]]]]
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:items"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/rt-reset-door"
+leaf fn 9 "vs.core/prog--reset!--2"
+leaf fn 10 "\x02:last"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.util.NoSuchElementException"
+leaf fn 15 "\x02:message"
+leaf fn 16 "\x02:cause"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t2] [:Counted t3] [:Get t0 [:key :items] t3] [:Get t0 [:key :last] t4] [:Get t0 [:key :pos] [:atom t1]]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+pipeline abi modules 3 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Iterator/-next" ["this"] [1 :let "k" [2 :any "dom deref"] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "k"] [6 :any "count-receiver"]] [7 :let "_" [8 :any "dom reset!"] [9 :let "_'1" [10 :any "dom reset!"] [11 :any "dom nth"]]] [12 :call "vs.interop/throw!" [13 :const :other] [14 :const nil]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

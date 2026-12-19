@@ -3,24 +3,9 @@ name vs.jit.runtime-abi/mark-wcall-fi
 source src/vs/jit/runtime_abi.vs
 span sha256:7ec7bdec51ff533b51fd4fbc1a456de881e44bc4366fddd649168c1744aef609 97
 module fn fn.wasm sha256:dc3868497646be9bb322f9d5acecff344f71d5c8a726b1a32af5891a2a2e431e 587 kind=1
-module meta meta.wasm sha256:5a85e5b52cf80863e56b57a4465fe7940b01cd79a9bc0bfbdd447c06df4c2301 694 kind=0
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.core/num-int"
-leaf meta 0 "vs.jit.runtime-abi/mark-wcall-fi"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.runtime-abi"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mark-wcall-fi"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01base"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

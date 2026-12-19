@@ -1,4 +1,3 @@
-+
 binary
 empty?
 mapv
@@ -6,6 +5,7 @@ reduce
 vs.base.bin/__vs-rt-strleaf
 vs.base.bin/__vs-rt-strput
 vs.base.bin/piece
+vs.core/num-add
 vs.core/rt-bin-of
 vs.core/rt-strleaf-done
 vs.macros/defn-core

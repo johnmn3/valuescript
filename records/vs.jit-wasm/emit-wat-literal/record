@@ -3,7 +3,6 @@ name vs.jit-wasm/emit-wat-literal
 source src/vs/jit_wasm.vs
 span sha256:a3feff4042af0e6e831c59566ba3e06ad23dd9b08e4c8ba6fd3608b214f50ef9 1030
 module fn fn.wasm sha256:48bff66459ae67b1f3dec19a46524e1208592a6b29decfcf711c8737304516c1 3571 kind=1
-module meta meta.wasm sha256:f3c5e1e39a987007ed545b8d5eb9a85a23e56c8a47853acd062ebb6984cfe752 700 kind=0
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -16,24 +15,9 @@ leaf fn 8 "vs.jit-wasm/lit-float"
 leaf fn 9 "vs.jit.wasm-builder/f64-const"
 leaf fn 10 "vs.jit-wasm/emit-gap"
 leaf fn 11 "\x02:emitted"
-leaf meta 0 "vs.jit-wasm/emit-wat-literal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit-wat-literal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01pos"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-lit-kind
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] :keyword]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

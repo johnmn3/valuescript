@@ -5,7 +5,6 @@ span sha256:f22f75766ebf0996a8f66f831893a2682a86eb13ffafb14e52631b26ffd4760f 146
 module fn fn.wasm sha256:2a4e0e5297a520b40f27a531d2caa7646771dafff9aeb5fc0ae7721487fb7a5d 2337 kind=1
 module clo-23eea756053ee5b1 clo-23eea756053ee5b1.wasm sha256:525711469d7ba4aa81c7d80537e300334d795f08dfe3cca6ee1073170eac2068 787 kind=1 cid=clo-23eea756053ee5b1 capc=3 argc=2
 module clo-bf39a1ec75417975 clo-bf39a1ec75417975.wasm sha256:c88292e17d6f7b9d24a221ec9fa5edf2c6d2e5d4cd97b345783411ab8b0511f9 791 kind=1 cid=clo-bf39a1ec75417975 capc=4 argc=2
-module meta meta.wasm sha256:dbc2a41e0fe242e1cfb8a9ae63f80b019612f46d4c9656d1d4d33ad91ee8dcbc 690 kind=0
 leaf fn 0 "p"
 leaf fn 1 "vs.analyzer/reader-symbol"
 leaf fn 2 "identity"
@@ -74,23 +73,10 @@ leaf clo-bf39a1ec75417975 5 "vs.analyzer/make-vector"
 leaf clo-bf39a1ec75417975 6 "vs.analyzer/vs-acc-call"
 leaf clo-bf39a1ec75417975 7 "vs.analyzer/accumulator-3"
 leaf clo-bf39a1ec75417975 8 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/vs-wit-ops-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-wit-ops-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01path"
-leaf meta 10 "\x01realloc?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/reader-map
 inline vs.analyzer/vs-kw
 type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

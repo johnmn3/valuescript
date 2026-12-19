@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-lb-cmp-test?
 source src/vs/jit_wasm.vs
 span sha256:e81a86df4347cdc1ae4fbb45b5d5f9af9dc50bd1458948ba4e1279e32468432b 142
 module fn fn.wasm sha256:07b5c72ebd0a0e53b2b351384de38ac18f89372915fe22c4825c5702f1a6e34d 1509 kind=1
-module meta meta.wasm sha256:b1e812ca1164951e244d48d3dff64790d42180c8de998d0145ee105ff7e26062 668 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -13,22 +12,10 @@ leaf fn 5 "vs.jit-wasm/uni-callee-name"
 leaf fn 6 "vs.jit-wasm/w5-rung-opname"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.core/num-le"
-leaf meta 0 "vs.jit-wasm/w5-lb-cmp-test?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-lb-cmp-test?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-lb-cmp-test? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

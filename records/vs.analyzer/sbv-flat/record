@@ -3,7 +3,6 @@ name vs.analyzer/sbv-flat
 source src/vs/analyzer.vs
 span sha256:d6268657a38965972e71b2f66ae17ed24c3c96b53cd76bd5a8a33dcdc497fb87 784
 module fn fn.wasm sha256:4a3e34e0a6cff129f4657d7c18379b9c767c280af9fa4ea11157ace931ced291 5192 kind=1
-module meta meta.wasm sha256:709ddbe1f945a32c9628baa1e92102cea2c98ce2cdb32064e071fdd3b8772f84 716 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -16,24 +15,8 @@ leaf fn 8 "vs.analyzer/sbv-pat?"
 leaf fn 9 "vs.analyzer/sbv-flat"
 leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "vs.analyzer/accumulator-2"
-leaf meta 0 "vs.analyzer/sbv-flat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sbv-flat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pat"
-leaf meta 10 "\x01lit"
-leaf meta 11 "\x01pre"
-leaf meta 12 "\x01temps"
-leaf meta 13 "\x01binds"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :string [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

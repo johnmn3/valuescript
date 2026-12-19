@@ -2,7 +2,7 @@ vs-record 1
 name clo-18a84d3f5376ce4c
 source vendor/eve/src/eve/guard.clj
 span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
-module clo-18a84d3f5376ce4c clo-18a84d3f5376ce4c.wasm sha256:be0fe93a1f31452c7dedbee5bf62eb0967084f736e23066798ced6c6bf34a25c 2851 kind=1 cid=clo-18a84d3f5376ce4c capc=0 argc=2 arity=66
+module clo-18a84d3f5376ce4c clo-18a84d3f5376ce4c.wasm sha256:e73db7f59c403034ca7e3249241d9e17a923d6b496603a3d006c134f78606443 2833 kind=1 cid=clo-18a84d3f5376ce4c capc=0 argc=2 arity=66
 leaf clo-18a84d3f5376ce4c 0 "\x02:v"
 leaf clo-18a84d3f5376ce4c 1 "vs.core/prog-h-raw-get"
 leaf clo-18a84d3f5376ce4c 2 "\x02:cell"
@@ -23,7 +23,7 @@ leaf clo-18a84d3f5376ce4c 16 "map?"
 leaf clo-18a84d3f5376ce4c 17 "\x02:vs-type"
 leaf clo-18a84d3f5376ce4c 18 "get"
 leaf clo-18a84d3f5376ce4c 19 "java.lang.Class"
-leaf clo-18a84d3f5376ce4c 20 "values-equal"
+leaf clo-18a84d3f5376ce4c 20 "vs.core/num-equals"
 leaf clo-18a84d3f5376ce4c 21 "\x02:name"
 leaf clo-18a84d3f5376ce4c 22 "vs.interop/class-name-of"
 leaf clo-18a84d3f5376ce4c 23 "vs.interop/linearize"
@@ -32,6 +32,5 @@ leaf clo-18a84d3f5376ce4c 25 "first"
 leaf clo-18a84d3f5376ce4c 26 "rest"
 leaf clo-18a84d3f5376ce4c 27 "eve.guard/IGuarded--vs-t--unwrap"
 leaf clo-18a84d3f5376ce4c 28 "vs.core/rt-ptc-call1"
-leaf clo-18a84d3f5376ce4c 29 "vs.core/num-equals"
 layout value collection
-minter 88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4 cutoff=beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 eve.deftype-proto.alloc/NIL_OFFSET
 eve.host/unsigned-bit-shift-right
 eve.vec/MASK
@@ -7,16 +6,11 @@ eve.vec/SHIFT_STEP
 eve.vec/clone-node!
 eve.vec/node-get
 eve.vec/node-set!
-list
 vs.core/num-band
 vs.core/num-gt
 vs.core/num-sub
 vs.core/num-ushr
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

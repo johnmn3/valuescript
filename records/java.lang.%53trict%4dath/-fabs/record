@@ -1,11 +1,15 @@
 vs-record 1
 name java.lang.StrictMath/-fabs
 source src/java/lang/StrictMath.vs
-span sha256:5ed53402034361b306376969e3981a5547fc28912b5d40f2b158f3c124585aae 88
-module fn fn.wasm sha256:d6c802e7cba729666e7d2669277959c675b7ea874a9be7ff81cbe4a68c9aadb0 554 kind=1 arity=65
+span sha256:3d8852b8bec99e5ec8ee677ba622d3e2f98debb2ddcaf3f67aa246fa7cc10205 90
+module fn fn.wasm sha256:73d00543d657827be28390d581b0ebed609c997f6e04a7bc03d08aaf03247953 915 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-fabs" ["x"] [1 :if [2 :any "no-axiom <="] [3 :any "no-axiom -"] [4 :var "x"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-fabs" ["x"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :op "-" ["raw" "raw"] [4 :const 0] [5 :var "x"]] [6 :var "x"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

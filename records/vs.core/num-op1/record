@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/num-op1
 source src/vs/core.vs
 span sha256:dc1886e0fd05107f5e47fceeee109b412747c738b2beb2ade18971a4b6ad9b55 441
-module fn fn.wasm sha256:113e2911121cff05d286b1b84179f1b9569cd35ab9cc223cc514006dc2aed198 5909 kind=1
+module fn fn.wasm sha256:83dafced88c4b8724420cbee8091d88ce1e8b0665fc3eb6db32591d4d6ec28dd 6065 kind=1
 module meta meta.wasm sha256:7ef6094cddd17f4d7da93da6b978fd7f8196a36ec267a19ffb7404f465c0638f 656 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -39,5 +39,6 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cast-number
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:arity "vs.core/num-sub" 1]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

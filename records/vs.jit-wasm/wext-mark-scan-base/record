@@ -3,7 +3,6 @@ name vs.jit-wasm/wext-mark-scan-base
 source src/vs/jit_wasm.vs
 span sha256:55b7e4fad3a24cba78028da3c3d6fea3a29135baa27030ae09ac1568e6e04d32 265
 module fn fn.wasm sha256:083621b4e164e79801bed86264899ed902e58baab4a0195d4eff6ff061bfe872 1749 kind=1
-module meta meta.wasm sha256:b36d18b14cf2b5359eccaea5500f81bdaf41ec344393868ff45d748b370839df 690 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -20,23 +19,10 @@ leaf fn 12 "vs.jit-wasm/mark-scan-base"
 leaf fn 13 "vs.core/rt-drop-own"
 leaf fn 14 "vs.jit-wasm/body-has-scanread"
 leaf fn 15 "vs.jit-wasm/mark-scan-active"
-leaf meta 0 "vs.jit-wasm/wext-mark-scan-base"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wext-mark-scan-base"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01fn"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1 t2] [[:Join :long t1 t2]] [:fn [[t0 [:or :nil t1]] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

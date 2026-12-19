@@ -1,5 +1,4 @@
 clojure.core/deref
-clojure.core/merge
 clojure.core/vreset!
 deref
 eve.atom/FLUSH_COMMIT_THRESHOLD
@@ -9,7 +8,6 @@ eve.atom/FLUSH_QUEUE_THRESHOLD
 eve.atom/flush-zero-queue!
 eve.host/vswap!
 eve.process/now-ms
-list
 vreset!
 vs.core/char-count
 vs.core/num-ge
@@ -18,13 +16,9 @@ vs.core/num-inc
 vs.core/num-sub
 vs.core/prog--get--2
 vs.core/prog--reset!--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-reset-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

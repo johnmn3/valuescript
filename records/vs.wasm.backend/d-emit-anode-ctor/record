@@ -8,7 +8,6 @@ module clo-9a55c0f70c1d1628 clo-9a55c0f70c1d1628.wasm sha256:b6a8d8ca4fafb43d10a
 module clo-996ee3bf95fcc009 clo-996ee3bf95fcc009.wasm sha256:421e916a3fb754ffcafbf24bba9bf58a01a9bb0156ca0cfbf6bb66cce1d9aad8 398 kind=1 cid=clo-996ee3bf95fcc009 capc=3 argc=1
 module clo-cafd2caeceeffffc clo-cafd2caeceeffffc.wasm sha256:3d994a4216166421c4166129e0773e093827a0ca3cbe52560870ca8ebe0477c1 469 kind=1 cid=clo-cafd2caeceeffffc capc=3 argc=1
 module clo-3d4492793b8c000b clo-3d4492793b8c000b.wasm sha256:c6fb056774387540d2f87e77ad972ab1f13a5e9ba4c29f8f3a4f084de1a00740 1452 kind=1 cid=clo-3d4492793b8c000b capc=1 argc=3
-module meta meta.wasm sha256:e49a8837cb0ce2458180c35b6001abd6b95a68b7a60a7d214dcaf1bb8d08e44c 990 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "clo-0fe0c13659810c1f"
 leaf fn 2 "identity"
@@ -128,33 +127,14 @@ leaf clo-3d4492793b8c000b 9 "vs.compiler-utils/dsl-list*"
 leaf clo-3d4492793b8c000b 10 "vs.wasm.backend/host-type"
 leaf clo-3d4492793b8c000b 11 "lookup-value"
 leaf clo-3d4492793b8c000b 12 "vs.compiler-utils/pair"
-leaf meta 0 "vs.wasm.backend/d-emit-anode-ctor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-anode-ctor"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-anode-ctor: a make-*-node bridge as a native ANODE block \xe2\x80\x94 typeKey, then each field by kind, then the\x0a   fixed-arity ctor (k.ac1..ac5 at acbase, k.fnn/fna/fnm at fn-ctor-fi) -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01name"
-leaf meta 15 "\x01acbase"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-anode-push-field
 inline vs.wasm.backend/d-anode-push-i32
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/int-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

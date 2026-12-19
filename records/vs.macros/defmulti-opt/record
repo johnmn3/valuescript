@@ -3,7 +3,6 @@ name vs.macros/defmulti-opt
 source src/vs/macros.vs
 span sha256:f1e16d815d9a6d3c0d11d7dfb90d0a3b2edfac8578521efda878e6ded9f0155a 378
 module fn fn.wasm sha256:6a815956e018048bbf8d7fabf37edd06806cb821e490ea12a5b23881edc1901f 2906 kind=1
-module meta meta.wasm sha256:010d877d146dcde4944dafafc615dd085946256143498e66ca6c4c881ff0d316 670 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.form-runtime/formCount"
@@ -11,23 +10,9 @@ leaf fn 3 "vs.core/rt-scope-open-mark"
 leaf fn 4 "name"
 leaf fn 5 "vs.macros/-strict-eq"
 leaf fn 6 "vs.core/num-lt"
-leaf meta 0 "vs.macros/defmulti-opt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01defmulti-opt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-docstring-form?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

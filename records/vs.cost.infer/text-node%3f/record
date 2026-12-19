@@ -3,7 +3,6 @@ name vs.cost.infer/text-node?
 source src/vs/cost/infer.vs
 span sha256:8787839c6057141b2dd3e7c50f3b7d6efd086e263a691fd5e7f8eb39f48df9c7 577
 module fn fn.wasm sha256:c9e3d92d53f6d1f17dbf232f75e6781ce144a0d11ad9fbf142feaacde1f6392c 2083 kind=1
-module meta meta.wasm sha256:ff87841fa0cbb15ef89eef7b7af407d1be4841c9f469fb9511bdbe8e743fb7ec 1117 kind=0
 leaf fn 0 "first"
 leaf fn 1 "\x02:lit"
 leaf fn 2 "vs.core/num-equals"
@@ -20,25 +19,8 @@ leaf fn 12 "nth"
 leaf fn 13 "vs.cost.infer/text-node?"
 leaf fn 14 "\x02:call"
 leaf fn 15 "str"
-leaf meta 0 "vs.cost.infer/text-node?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01text-node?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "is core node x a text as the walk reads it: a string literal, a local bound to one (:text in its env entry), a str\x0a   door or str as written (the door answers a text, its miss prog--str--2 one), or a let whose body is one. A local\x0a   unit 1 types :string is not one: a deferred text takes prog--str--2's materialising arm, which no row bounds"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :text] t2]] [:fn [[t0 :none] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

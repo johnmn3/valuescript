@@ -1,13 +1,18 @@
 vs-record 1
 name java.lang.Double/neg-zero?
 source src/java/lang/Double.vs
-span sha256:fd14f3d254d44ba5b8c0be2970ad8fe3f169f527836900eb2fc6a11ffd32cf7b 82
-module fn fn.wasm sha256:fae2d839c9bbb6a248ad74bdc9b87dd79f994a09e1805fa335e8d9533aa28b50 680 kind=1 arity=65
-leaf fn 0 "values-equal"
-type 1 [:all [t0 t1] [[:Arith :div :long t0 t1]] [:fn [[t0] :boolean]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/neg-zero?" ["d"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
+span sha256:303477a16fbeb5661530fa1f3a48231e50bcd5bc4ee2ec1e69586dbb550664b3 180
+module fn fn.wasm sha256:c66e28109418b1f5d24190d37c5233c96b59dac31a12083279d6b2d383c0001a 979 kind=1 arity=65
+leaf fn 0 "vs.core/num-float?"
+leaf fn 1 "=="
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "vs.core/rt-dbl-bits"
+leaf fn 4 "vs.core/num-equals"
+type 1 [:all [t0 t1] [[:Arith :div :double t0 t1]] [:fn [[t0] :boolean]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/neg-zero?" ["d"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-float?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom =="] [7 :if [8 :var "and__1"] [9 :any "= of other than numbers and chars"] [10 :var "and__1"]]] [11 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6k-emit-is-ref-raw
 source src/vs/wasm/backend.vs
 span sha256:394706d0df67a14c35fbe1ccacba601c98f7f870cf2aafc30528fbe259ef20be 568
 module fn fn.wasm sha256:d65fa4cc17edcd9724e9d6731b10d2ff0dd80b61e8aa11d19a869fde5bf14def 1396 kind=1
-module meta meta.wasm sha256:e6ceb0f84505df237342e9db285bfe1b1a51743eda4afd09a0e661f4e62dd2fe 940 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
@@ -31,29 +30,12 @@ leaf fn 23 "\x01wasm\x00local-tee"
 leaf fn 24 "\x01wasm\x00shr-u"
 leaf fn 25 "\x01wasm\x00i32-load"
 leaf fn 26 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-w6k-emit-is-ref-raw"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6k-emit-is-ref-raw"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6k-emit-is-ref-raw: the operand is a kernel collection root or a flat NODE / ANODE block, as a raw 0/1 (nil and\x0a   handles 0); the operand set once into the w6k scratch"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01operand"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-w6k-emit-handle-p
 inline vs.wasm.backend/d-w6k-emit-node-p
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

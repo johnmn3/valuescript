@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/prog--quot--2
 vs.core/prog--rem--2
 vs.core/prog--vector--1
-vs.core/prog-h-def-meta!
 vs.core/prog-h-fold-deopt!
 vs.core/prog-h-xfc-sum
 vs.core/rt-ident?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

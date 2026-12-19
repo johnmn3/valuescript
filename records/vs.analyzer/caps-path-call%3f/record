@@ -3,7 +3,6 @@ name vs.analyzer/caps-path-call?
 source src/vs/analyzer.vs
 span sha256:4264833a63999bbefa673e6a9eba208045280f68e15bbe2f6713137c32be82fc 313
 module fn fn.wasm sha256:29c4a1689fa62c7c26de2394bed198a21dc0c60448f2b9a8d95c4dd707222f0d 1778 kind=1
-module meta meta.wasm sha256:1796fd54f05e595f9f38db7a948643630b7e7377513e0a1d4e3963030894b8cf 669 kind=0
 leaf fn 0 "slurp"
 leaf fn 1 "spit"
 leaf fn 2 "file"
@@ -25,21 +24,9 @@ leaf fn 17 "vs.core/char-count"
 leaf fn 18 "vs.core/rt-lng-bits"
 leaf fn 19 "nth"
 leaf fn 20 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/caps-path-call?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-path-call?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-in?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

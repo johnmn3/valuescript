@@ -3,7 +3,6 @@ name vs.macros/f6-xf-stage-spell
 source src/vs/macros.vs
 span sha256:ea3494f1988e98552030131e029022ad90369e5ca1d1c63406f15b886cc6da9b 1991
 module fn fn.wasm sha256:f675418e2d208b80897b470e6885e7f980bc42d89b831bda38a4f7164b50647b 53203 kind=1
-module meta meta.wasm sha256:1c631604dcff64c897ab5c252addc7bfc9cb1fb3d43a277bc76dc66988603040 684 kind=0
 leaf fn 0 "map"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.reader-host/sym"
@@ -33,25 +32,12 @@ leaf fn 25 "dedupe"
 leaf fn 26 "distinct"
 leaf fn 27 "keep-indexed"
 leaf fn 28 "vs.core/num-equals"
-leaf meta 0 "vs.macros/f6-xf-stage-spell"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-xf-stage-spell"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kind"
-leaf meta 10 "\x01fn"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list1
 inline vs.macros/-list2
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [[:Join t1 :nil t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

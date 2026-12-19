@@ -2,42 +2,50 @@ vs-record 1
 name java.util.AbstractMap/-del
 source src/java/util/AbstractMap.vs
 span sha256:4656dbc275d4f23ccbf95d3769729496ccadf37d6298f46c87d0e27c0bfd93ef 361
-module fn fn.wasm sha256:db175d484495699b856f048153844a6cd9c0c6eddaa855b437412d9aaf27d5fa 2733 kind=1 arity=66
+module fn fn.wasm sha256:b990db6f9ac8373a6f83aef6540f1dd77289f0dcdea429fe2ef62076010a09a3 3614 kind=1 arity=66
 leaf fn 0 "\x02:sorted"
-leaf fn 1 "get"
-leaf fn 2 "true?"
-leaf fn 3 "\x02:es"
-leaf fn 4 "\x02:cmp"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "java.lang.NullPointerException"
-leaf fn 7 "\x02:message"
-leaf fn 8 "\x02:cause"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "throw-error"
-leaf fn 11 "count"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "quot"
-leaf fn 14 "nth"
-leaf fn 15 "first"
-leaf fn 16 "compare"
-leaf fn 17 "fn?"
-leaf fn 18 "false?"
-leaf fn 19 "vs.interop/invoke"
-leaf fn 20 "second"
-leaf fn 21 "subvec"
-leaf fn 22 "concat"
-leaf fn 23 "vec"
-leaf fn 24 "assoc"
-leaf fn 25 "\x02:m"
-leaf fn 26 "contains?"
-leaf fn 27 "dissoc"
-leaf fn 28 "\x02:ks"
-leaf fn 29 "clo-0e0b72a90fafc72b"
-leaf fn 30 "remove"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t0 [:key :es] [:vec t2] t3] [:Dissoc t4 [:or :nil t1] t5] [:Get t0 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t6]]]] [:Get t0 [:key :es] [:vec t2]] [:Get t0 [:key :ks] t7] [:Get t0 [:key :m] t4] [:Get t0 [:key :sorted] t8] [:Join :long t6 t9] [:Join :long t9 t10] [:Join t3 t0 t11] [:Seqable t2 t1] [:Seqable t7 t12]] [:fn [[t0 [:or :nil t1]] [:any [:arity "assoc" 5]]]]]
-pipeline abi modules 7 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "true?"
+leaf fn 4 "\x02:es"
+leaf fn 5 "\x02:cmp"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.NullPointerException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.core/num-quot"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
+leaf fn 19 "first"
+leaf fn 20 "compare"
+leaf fn 21 "fn?"
+leaf fn 22 "false?"
+leaf fn 23 "vs.interop/invoke"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "vs.core/num-gt"
+leaf fn 26 "second"
+leaf fn 27 "subvec"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "concat"
+leaf fn 30 "vec"
+leaf fn 31 "assoc"
+leaf fn 32 "\x02:m"
+leaf fn 33 "contains?"
+leaf fn 34 "dissoc"
+leaf fn 35 "\x02:ks"
+leaf fn 36 "clo-ae2f13217708dec1"
+leaf fn 37 "remove"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Assoc t0 [:key :es] [:vec t1] t2] [:Dissoc t3 [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Get t0 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t5]]]] [:Get t0 [:key :es] [:vec t1]] [:Get t0 [:key :ks] t6] [:Get t0 [:key :m] t3] [:Get t0 [:key :sorted] t7] [:Join :long t5 t8] [:Join :long t8 t9] [:Join t2 t0 t10] [:Seqable t6 t11]] [:fn [[t0 [:any [:no-summary "vs.core/prog--nth--2"]]] [:any [:arity "assoc" 5]]]]]
+pipeline abi modules 6 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-del" ["st" "k"] [1 :if [2 :any "no-axiom true?"] [3 :let "es" [4 :any "dom get"] [5 :let "r" [6 :call "java.util.AbstractMap/-bsearch" [7 :var "es"] [8 :any "dom get"] [9 :var "k"]] [10 :let "n" [11 :any "no-axiom second"] [12 :if [13 :any "no-axiom first"] [14 :any "no-axiom assoc"] [15 :var "st"]]]]] [16 :let "m" [17 :any "dom get"] [18 :if [19 :any "no-axiom contains?"] [20 :any "no-axiom assoc"] [21 :var "st"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

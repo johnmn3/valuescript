@@ -3,25 +3,10 @@ name vs.ir/vs-hash-i32
 source src/vs/ir.vs
 span sha256:abeff9ecc8e8275eed5c933dcb0ddfee3958c04e985e83550193d1c0d5cb2495 322
 module fn fn.wasm sha256:bc8d3b3a0a623feec52662c517c2c369a72029131015db416d3d232e2cac8e07 1411 kind=1
-module meta meta.wasm sha256:3889e2919ef44a4a65ead93c579c39bd9f1c992007efbcd5a3813120d65c70c0 663 kind=0
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.ir/ir-hashbuf-u8"
-leaf meta 0 "vs.ir/vs-hash-i32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-hash-i32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hash"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[:char [:or :nil t0]] :string]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

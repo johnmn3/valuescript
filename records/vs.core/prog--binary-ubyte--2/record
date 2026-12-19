@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog--binary-ubyte--2
 source src/vs/core.vs
 span sha256:a53cf59674e02b19e7d39b6417bc2aa83cb2f13b87b87b5dcae25d551d2ee137 106
-module fn fn.wasm sha256:714ad6e7e820a09db517ae037bebda16bd5c4c5efbe369e588e9d43353dbf888 1219 kind=1
-module meta meta.wasm sha256:bc72fd9f4fab2763f6cd4584281358a95a454b7f6c7d26e259134d0e4b4c701b 684 kind=0
+module fn fn.wasm sha256:2db3afd899b93234cf888f062e3e6f955d40d91dd5e2094a36e1e5f45fa1c78e 1375 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-bin-len"
 leaf fn 2 "vs.core/num-lt"
@@ -13,23 +12,10 @@ leaf fn 5 "nth: index out of bounds: "
 leaf fn 6 "vs.core/__vs-strConcat"
 leaf fn 7 "vs.core/prog-h-throwable"
 leaf fn 8 "throw-error"
-leaf meta 0 "vs.core/prog--binary-ubyte--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--binary-ubyte--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 inline vs.core/prog-h-bin-in?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-bin-ubyte"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

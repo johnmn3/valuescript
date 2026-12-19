@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/__form8
+source src/java/lang/StrictMath.vs
+span sha256:7e9f5adaf25bf7b3545e61f41a28220451ab20ab49985678752a872e59306f59 237
+module meta meta.wasm sha256:4bc045c37be3fa79a7c1d9ac304f0e743cb64f9c7f7617a640307524c5afe232 483 kind=0
+leaf meta 0 "java.lang.StrictMath/-dd"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

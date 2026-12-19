@@ -3,16 +3,13 @@ name eve.net.xxh3/PMX2
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:c71001aa681e85c50e94e663d441ad9eaa09f4da73f83fbaa85c07a839e23e5e 33
 module value value.wasm sha256:c8ea73549a4a7183294e18c4715647931951c4e1e2b76bbd6f173f6dd0a4304a 506 kind=2
-module meta meta.wasm sha256:d86a0654094f38e0aa55668ccfe0caf90ea65b24c5a2aaf0360905bdb0a7c597 482 kind=0
 leaf value 0 "eve.net.xxh3/PMX2"
 leaf value 1 "vs.core/rt-lng-bits"
 leaf value 2 "vs.core/rt-def-set!"
-leaf meta 0 "eve.net.xxh3/PMX2"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple :long :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.xxh3/PMX2" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

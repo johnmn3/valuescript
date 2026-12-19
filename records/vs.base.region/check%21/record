@@ -2,20 +2,23 @@ vs-record 1
 name vs.base.region/check!
 source src/vs/base/region.vs
 span sha256:1f8710e08af08fc61d659b29aefaf2ecb1eadf4d0e016b9a9a697e72527a22b3 376
-module fn fn.wasm sha256:04524fbcf035d89494aa53b1176a333154b99d64e2a2dbacf4b62644bfd2c26c 1044 kind=1 arity=67
+module fn fn.wasm sha256:a57fc3c8639040569799581663bb4ab0f4b454e51efe54a14bbda6de5be6b861 944 kind=1 arity=67
 leaf fn 0 "number?"
-leaf fn 1 "less-than"
+leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.mmap: "
 leaf fn 3 ": errno "
-leaf fn 4 "str"
-leaf fn 5 "\x02:errno"
-leaf fn 6 "\x02:path"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "ex-info"
-leaf fn 9 "throw-error"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "str"
+leaf fn 6 "\x02:errno"
+leaf fn 7 "\x02:path"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
 type 1 [:all [t0] [[:Arith :sub :long t0 :string]] [:fn [[:string :string t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.region/check!" ["what" "path" "x"] [1 :let "_" [2 :if [3 :call "vs.base.region/failed?" [4 :var "x"]] [5 :any "op throw"] [6 :const nil]] [7 :var "x"]]]
 cost none :callee 3
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

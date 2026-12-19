@@ -1,6 +1,8 @@
-+
-clojure.string/replace
-get
 java.util.UUID/-hex-value
-subs
+vs.core/char-replace
+vs.core/num-add
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-text-subs3
 vs.macros/defn-core

@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-mmap
 source src/vs/wasm/backend.vs
 span sha256:fc1a7b17da4cf1a08990ac032a84eb859fa2cb2e6aecf23387a971240a015fd0 1422
-module fn fn.wasm sha256:2457c955e1ba5d46bfd44e79746944acfad11848b7ba4613964cfa08311bb865 4582 kind=1
-module meta meta.wasm sha256:ca19de5817f68f92d3c2cd695ba5c724e068b1b172a3ecfce8edd063b0dd2e61 1073 kind=0
+module fn fn.wasm sha256:58fd64eb5196a0f325dba21912ab940a96ebb909bc6cdeb7edd33a4e83475f17 4738 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -59,26 +58,6 @@ leaf fn 51 "vs.compiler-utils/form-conj"
 leaf fn 52 "vs.wasm.backend/callee"
 leaf fn 53 "vs.compiler-utils/dsl-list*"
 leaf fn 54 "vs.wasm.backend/d-lng-of"
-leaf meta 0 "vs.wasm.backend/d-rung-mmap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-mmap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-mmap: a memory arm at a rung target (jit_wasm.vs THE MEMORY ARMS INLINE) \xe2\x80\x94 a long address wrapped; any other evaluated\x0a   boxed into the derived i32 scratch, read in place when a raw scalar (not nil) or an INT32 box inside the slab, else the arm called by\x0a   name and its answer read as the long"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01op"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-mmap-addr
 inline vs.wasm.backend/d-mmap-dfi
@@ -86,6 +65,8 @@ inline vs.wasm.backend/d-mmap-vals-raw
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

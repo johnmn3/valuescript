@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-door-tree?
 source src/vs/jit_wasm.vs
 span sha256:9229d7fb29aff8279c9d6e6c097cf7c620b7685b62e79fcf523cdcc1bc7ae578 268
-module fn fn.wasm sha256:b4517cebf9c97c7984d145ed656663438769dfe1c5201e830bcba04808e67af8 3842 kind=1
+module fn fn.wasm sha256:bc31a2e6958c2f027c5b5b369ae7f0cba39a88ffc352d0893a1b8fdb828edbbc 3998 kind=1
 module meta meta.wasm sha256:04851a9277835cfa81df5740847d0b1101811bcfc4bf6ce7edccf344369c186f 710 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-leaf"
 leaf fn 1 "vs.core/num-gt"
@@ -34,5 +34,7 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-door-args?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Num t2] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] t2] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-door-tree? vs.jit-wasm/w5-door-leaf vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,34 +2,17 @@ vs-record 1
 name eve.deftype-proto.data/type-key-of
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:2ec340eb44d21844ea7dbbd60db224bf832bf46300c169854849324dd97cf626 469
-module meta meta.wasm sha256:99834f137f8961041f3051bcc80d22c6dcb72461f5491dae3b1fa23c78371e83 1010 kind=0
 module fn fn.wasm sha256:03e55bc1aabc54b37043270c72f9b39a543091e38bba76f17a35ee5dc615bd9b 722 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.data/type-key-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.data"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01type-key-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The type key of an eve-deftype value, as a string \xe2\x80\x94 its persistent\x0a   form and its flat sister carry the same key (both implement\x0a   ISabpType) \xe2\x80\x94 or nil when x is not an eve-deftype value at all."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ISabpType"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.fast-proto/fast-satisfies?-impl"
 leaf fn 3 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 4 "vs.core/rt-ptc-call1"
-inline eve.deftype-proto.data/-sabp-type-key
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:open-protocol "eve.deftype-proto.data/ISabpType"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.data/type-key-of" ["x"] [1 :if [2 :call "eve.fast-proto/fast-satisfies?-impl" [3 :any "op var"] [4 :var "x"]] [5 :call "eve.deftype-proto.data/-sabp-type-key" [6 :var "x"]] [7 :const nil]]]
-cost none :any 3
+pipeline abi modules 196 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.data/type-key-of" ["x"] [1 :if [2 :call "eve.fast-proto/fast-satisfies?-impl" [3 :const "#'eve.deftype-proto.data/ISabpType"] [4 :var "x"]] [5 :call "eve.deftype-proto.data/-sabp-type-key" [6 :var "x"]] [7 :const nil]]]
+cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

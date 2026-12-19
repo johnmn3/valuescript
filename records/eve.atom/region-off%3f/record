@@ -2,29 +2,14 @@ vs-record 1
 name eve.atom/region-off?
 source vendor/eve/src/eve/atom.cljc
 span sha256:dee57c2d6e421b01f8e12b6043bedd21e73e71a20b31f131f396bf0273be697c 34
-module meta meta.wasm sha256:35ad1a89f98e3a594c4b548d86500e5cc98adc917c20c4bf6c906beac65d4de9 776 kind=0
 module fn fn.wasm sha256:0c4a37c7c43b51d210e1a28e98bc49e7da593b495312ec6d891d823461bf07ab 461 kind=1 arity=64
-leaf meta 0 "eve.atom/region-off?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01region-off?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/region-off"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 type 1 [:all [t0] [] [:fn [[] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/region-off?" [] [1 :any "dom deref"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

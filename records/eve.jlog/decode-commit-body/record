@@ -2,28 +2,7 @@ vs-record 1
 name eve.jlog/decode-commit-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:52ee74b9a8979d22d6ac3249d412dfb1247f068f8cbf30f962b6f1e41442bed9 1084
-module meta meta.wasm sha256:2fb422b67d59a1b06e720c7f1049b818958cba9fab031c43a7b585ba112b30c0 952 kind=0
 module fn fn.wasm sha256:ebc3161281be506f89b1dcf263f8b25ce308deccc11100e398659ef6ed501d7d 32791 kind=1 arity=65
-leaf meta 0 "eve.jlog/decode-commit-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01decode-commit-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A COMMIT or NOREDO body as {:slot :old :new :hash :blocks [...] :pins [...]}."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/rt-long-of"
@@ -65,12 +44,10 @@ leaf fn 37 "vs.core/num-bnot"
 leaf fn 38 "clo-386a47dfc27c72a2"
 leaf fn 39 "range"
 leaf fn 40 "mapv"
-inline eve.encoding/arraycopy
-inline eve.jlog/get-i32
-inline eve.jlog/rid-at
 type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "assoc" 5]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/decode-commit-body" ["b"] [1 :let "delta" [2 :any "map-items"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-le"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom some?"]]] [10 :any "no-axiom assoc"] [11 :let "nb" [12 :call "eve.jlog/get-i32" [13 :var "b"] [14 :const 16]] [15 :let "vec__0" [16 :loop [["k" [17 :const 0]] ["p" [18 :const 20]] ["acc" [19 :op "vector" []]]] [20 :if [21 :any "op < on a non-number"] [22 :let "len" [23 :call "eve.jlog/get-i32" [24 :var "b"] [25 :any "op + on a non-number"]] [26 :let "bytes" [27 :any "no-axiom clojure.core/byte-array"] [28 :let "_" [29 :any "no-axiom vs.core/rt-drop-own"] [30 :recur [31 :any "op inc on a non-number"] [32 :any "op + on a non-number"] [33 :let "t__tdf528286993_3" [34 :var "acc"] [35 :let "x__tdf528286993_3" [36 :any "map-items"] [37 :op "conj" ["any" "any"] [38 :var "t__tdf528286993_3"] [39 :var "x__tdf528286993_3"]]]]]]]] [40 :op "vector" ["any" "any"] [41 :var "acc"] [42 :var "p"]]]] [43 :let "blocks" [44 :any "no-axiom clojure.core/nth"] [45 :let "p'1" [46 :any "no-axiom clojure.core/nth"] [47 :let "np" [48 :call "eve.jlog/get-i32" [49 :var "b"] [50 :var "p'1"]] [51 :let "pins" [52 :any "no-axiom mapv"] [53 :any "no-axiom assoc"]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

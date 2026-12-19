@@ -3,7 +3,6 @@ name vs.cost.infer/tails
 source src/vs/cost/infer.vs
 span sha256:a22eb83cfbead8701c4c31d73b351f2f0975918d93c6639bec78ba15c982bcb5 187
 module fn fn.wasm sha256:a774a9591410d2c278612a42d0eb3eb0ca1f995307cfa47451b0179ad42b78a0 3025 kind=1
-module meta meta.wasm sha256:ce695b8b2c0fd450986785829d9a19330789a6ab4e3dd26d6264443497bedfb4 724 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:if"
 leaf fn 2 "vs.core/num-equals"
@@ -13,23 +12,8 @@ leaf fn 5 "\x02:let"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-not-equals"
 leaf fn 8 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.cost.infer/tails"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tails"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :nil] [:or :nil [:tuple :nil] [:tuple]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

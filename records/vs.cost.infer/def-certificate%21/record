@@ -3,29 +3,10 @@ name vs.cost.infer/def-certificate!
 source src/vs/cost/infer.vs
 span sha256:cfce56c0dedc189da4d8385a53e364d117c8e8763a769c5dfbe07c3cbb834bd2 545
 module fn fn.wasm sha256:203d243407cb2c5081719d3cd7c66cbeb2485b65d3ae6f889282d0fa38e7c068 378 kind=1
-module meta meta.wasm sha256:7b4d7c9808795468c0ca603aebb8746f3a5bf1bd702ded1fbc7939cc0d16aaae 1210 kind=0
 leaf fn 0 "vs.cost.infer/def-cert"
 leaf fn 1 "nth"
-leaf meta 0 "vs.cost.infer/def-certificate!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01def-certificate!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the certificate of the definition `qualified` (its CIR, the claims its name declares, its callees' bounds).\x0a   A definition with no claim is never refused: with no bound it gets a `cost none` certificate. A declared claim\x0a   the certificate does not prove throws {:vs.cost/refused {:def q :claim c :why w :node n}}, w one of :no-bound\x0a   :exceeds :recursion :any, c the claim's keyword (a claim with a form: [keyword form])"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01qualified"
-leaf meta 12 "\x01cir"
-leaf meta 13 "\x01claims"
-leaf meta 14 "\x01callee-sigs"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable [:or :nil t0] [:any :loop-widen]] [:Seqable t1 t3]] [:fn [[:string [:or :nil t0] t1 t2] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

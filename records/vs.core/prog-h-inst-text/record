@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-inst-text
 source src/vs/core.vs
 span sha256:b0e5b85f967f7996421d34869c2388f92577cdda460d39673c8d53898e73e18b 1547
-module fn fn.wasm sha256:13d6b1e83026e36d7cc1a4f134233eaaf351d3039bd1ba341b1d558e74495f04 2738 kind=1
-module meta meta.wasm sha256:9e680c8d30e24d1fabb9b31e525882e8fb88a7fb86c5c65f73e2e234c14c2323 662 kind=0
+module fn fn.wasm sha256:e6057f3dd3bb52dcc236ee1918e6c16eb9ca19db507fbcdcf6eb219fba66241c 3050 kind=1
 leaf fn 0 "\x02:millis"
 leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "vs.core/rt-num"
@@ -23,21 +22,9 @@ leaf fn 15 "T"
 leaf fn 16 ":"
 leaf fn 17 "."
 leaf fn 18 "-00:00\""
-leaf meta 0 "vs.core/prog-h-inst-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-inst-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-inst-pad
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-scat"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

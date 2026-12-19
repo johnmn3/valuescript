@@ -2,32 +2,15 @@ vs-record 1
 name eve.thread.pool/pcalls*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:4d3663bd69074a14b34827b25f288c0780fda01e3fdb58626d72149eb9fa6c74 156
-module meta meta.wasm sha256:440b7044525d94409e5c19997973bb63d23b267e088da3b7efe68ec51a9a45d0 876 kind=0
 module fn fn.wasm sha256:343d0f515677cc303b5ccf9be74240e55ca709c3dc8569db159ce9816fbb784d 612 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/pcalls*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pcalls*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Each fn (a fn, a tfn or a task name) on pool p; their values, semi-lazily."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01fns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-2f26bbca491e007b"
 leaf fn 1 "eve.thread.pool/unchunked-map"
 leaf fn 2 "eve.thread.pool/pmap-calls"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t2 t3] [:Arith :add :long t3 t4] [:Get t0 [:key :kind] t5] [:Get t0 [:key :size] t6] [:Join :long t6 t2]] [:fn [[t0 [:seq t1]] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/pcalls*" ["p" "fns"] [1 :call "eve.thread.pool/pmap-calls" [2 :var "p"] [3 :call "eve.thread.pool/unchunked-map" [4 :fn []] [5 :var "fns"]]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

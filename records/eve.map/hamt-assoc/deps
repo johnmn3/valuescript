@@ -1,6 +1,5 @@
 ==
 clojure.core/conj!
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
@@ -36,7 +35,6 @@ eve.slab-io/read-bytes
 eve.slab-io/read-i32
 eve.slab-io/read-u8
 into
-list
 vs.core/num-add
 vs.core/num-bor
 vs.core/num-bxor
@@ -48,10 +46,6 @@ vs.core/num-int
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-ushr
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/case-core
 vs.macros/cond-core

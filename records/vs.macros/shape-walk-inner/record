@@ -3,7 +3,6 @@ name vs.macros/shape-walk-inner
 source src/vs/macros.vs
 span sha256:c50fd0d3d319b4fee35c71b575e151372b881fd26e289c6935a9bd5512a643cb 1990
 module fn fn.wasm sha256:258ac5d69e8bc1e90fd03f91212c66a7e21fb1633f5e3cf063212acb4461c2f3 13169 kind=1
-module meta meta.wasm sha256:9599b0b9b85ce30a76a5f0124a8c45dc16d5c9a1c5d822e0288ff5cb52e384ad 684 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.macros/-defined?"
 leaf fn 2 "fn?"
@@ -48,21 +47,6 @@ leaf fn 40 "dotimes"
 leaf fn 41 "for"
 leaf fn 42 "vs.macros/shape-walk-binding-arm"
 leaf fn 43 "vs.macros/shape-walk-default-arm"
-leaf meta 0 "vs.macros/shape-walk-inner"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01shape-walk-inner"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01opts"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-list2
@@ -72,5 +56,7 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t2] :nil t3]] [:fn [[[:or :nil t0] t1] [:or :nil t2]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

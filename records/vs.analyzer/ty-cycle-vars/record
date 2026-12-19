@@ -3,7 +3,6 @@ name vs.analyzer/ty-cycle-vars
 source src/vs/analyzer.vs
 span sha256:feb46afc211efab538aa60c12a3e0fb995b38dd803d2ca4d7df1b281c1f319fd 756
 module fn fn.wasm sha256:3c074d52ed15d0613b1cb9f6a82d63bc14c9f3f1cb6e05010e1e3218a4724be6 3566 kind=1
-module meta meta.wasm sha256:49386d33a02837c4576fe9d0f59dd3a84c0b0914ba6cf2a8b7d087607ef2bf10 648 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -32,21 +31,10 @@ leaf fn 24 "vs.analyzer/ty-tv?"
 leaf fn 25 "get"
 leaf fn 26 "some?"
 leaf fn 27 "assoc"
-leaf meta 0 "vs.analyzer/ty-cycle-vars"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cycle-vars"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk-in
 type 1 [:fn [[] [:vec :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

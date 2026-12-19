@@ -1,9 +1,7 @@
 assoc
-clojure.core/merge
 conj
 deref
 get
-list
 nil?
 nth
 reduce
@@ -15,9 +13,6 @@ vs.analyzer/ty-ops
 vs.analyzer/ty-rows-cache
 vs.analyzer/ty-term
 vs.analyzer/ty-vmap
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

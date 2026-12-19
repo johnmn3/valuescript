@@ -1,10 +1,12 @@
-+
-<
 aset
 char
-count
-inc
-nth
 vector?
+vs.core/char-count
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.interop/throw!
 vs.macros/defn-core

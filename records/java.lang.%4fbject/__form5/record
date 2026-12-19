@@ -2,22 +2,22 @@ vs-record 1
 name java.lang.Object/__form5
 source src/java/lang/Object.vs
 span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
-module meta meta.wasm sha256:72950fb2abbbbf7738d351bf1fb7aed69395cf858d04ccdc37d31ecf0f8ad872 842 kind=0
+module meta meta.wasm sha256:bd32a340b4721417cfd03e7a6dccb64a7aea8753fd0161f8c1e22f0c4b272251 842 kind=0
 leaf meta 0 "java.lang.Object"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
 leaf meta 3 "\x02:ctor"
-leaf meta 4 "clo-3b0846d6a4742527"
+leaf meta 4 "clo-53789f0bdd78b6d9"
 leaf meta 5 "\x02:methods"
 leaf meta 6 "hashCode"
-leaf meta 7 "clo-99ccdf4f5f251c91"
+leaf meta 7 "clo-3914810f543e0683"
 leaf meta 8 "toString"
-leaf meta 9 "clo-5b4c7d04d0c169d7"
+leaf meta 9 "clo-7937c9e23377b6f4"
 leaf meta 10 "vs.core/rt-kvmap-own"
 leaf meta 11 "vs.interop/register-class!"
 inline java.lang.Object/hex
 inline java.lang.Object/object?*
 inline vs.interop/new-object
-pipeline abi modules 12 stream
+pipeline abi modules 10 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

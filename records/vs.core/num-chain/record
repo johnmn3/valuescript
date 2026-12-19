@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/num-chain
 source src/vs/core.vs
 span sha256:b06d4d5a899d955a0b2eb213e723f5b0d65a6e3542df1c0a1508b9629e411246 209
-module fn fn.wasm sha256:5b64baf014fdd3340c17b90460c86c828e244bef086f62bd7a15bc935d8eb022 4864 kind=1
+module fn fn.wasm sha256:17a4fc17b476c8024c4d615715d3e6db48bb5ecd8a3940db09eef991e6ee7bcb 5176 kind=1
 module meta meta.wasm sha256:5f3f107ec7d86e6002ea8a6e2644a3fdd27979b052a138451cb2d49a207a2592 660 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -29,5 +29,6 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/num-cmp2
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-uni-unbox-f64
 source src/vs/jit_wasm.vs
 span sha256:27fe19ec9785c4d354b34fa292bb23984c1afd68a58a853fca481ba67e8879f9 2061
-module fn fn.wasm sha256:ad1ed148543a5adf103b8bb59c477ed30367681c3de00ed6a190d239b85c9a5e 1382 kind=1
-module meta meta.wasm sha256:5df6e8a2bd917f5f650d61c4cbf448bcec2697ac39100c5051437e7e20dabffe 671 kind=0
+module fn fn.wasm sha256:124e06387260b477e2885c218c632322efabca90008e350ce8fb5227caa2fb46 1538 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-lt"
@@ -22,21 +21,8 @@ leaf fn 14 "vs.jit.wasm-builder/i32-const"
 leaf fn 15 "vs.jit.wasm-builder/i32-eq"
 leaf fn 16 "vs.jit-wasm/w5-unbox-f64-inline"
 leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf meta 0 "vs.jit-wasm/w5-uni-unbox-f64"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-uni-unbox-f64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-uni-unbox-i32
-type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/f64-convert-i32-s"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

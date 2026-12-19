@@ -2,10 +2,24 @@ vs-record 1
 name vs.base.region/errno
 source src/vs/base/region.vs
 span sha256:e87e66b11e242b9cdeb922215318627e334f8c33a973e0d0b8c6315cf3fb9998 72
-module fn fn.wasm sha256:e46c57f09d1f85cf01b19f323d35168fb03050990ce41f7cde5804f158b432aa 501 kind=1 arity=65
+module fn fn.wasm sha256:5cc98687529948aee5c98871e84218dffca093660b06baa3aac53599a8922f5e 466 kind=1 arity=65
+leaf fn 0 "vs.core/num-sub"
 type 1 [:all [t0 t1] [[:Arith :sub :long t0 t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/errno" ["x"] [1 :any "no-axiom -"]]
-cost none :any 1
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/errno" ["x"] [1 :op "-" ["raw" "raw"] [2 :const -65536] [3 :var "x"]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp s.1 152
+cost lp s.2 8
+cost lp s.3 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 152
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,38 +2,17 @@ vs-record 1
 name eve.digest/digest-verdict
 source vendor/eve/src/eve/digest.cljc
 span sha256:1f2ca289003a606933fcc22579306d65571e78dd3b80352bdf10ba0bf77e4950 571
-module meta meta.wasm sha256:b0d8c17802e3718e4d32b4971f027ea90ec8203fbc9f5362f8d31dde6d5dca54 1209 kind=0
 module fn fn.wasm sha256:190d179b41cc9c87da394b8b3aa71be18e3631d3f97364740a9648ce93b2c94e 1138 kind=1 arity=70
-leaf meta 0 "eve.digest/digest-verdict"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.digest"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01digest-verdict"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Phase 4's \xc2\xa72b verdict for two roots OF THE SAME collection type (the\x0a   caller's seam carries that partition gate): :equal when both roots'\x0a   content digests are latched-or-computed here and byte-equal, :unequal\x0a   when both are known and differ, :walk for anything else \xe2\x80\x94 a root with\x0a   no digest (by-reference content), or any doubt."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio-a"
-leaf meta 12 "\x01hdr-a"
-leaf meta 13 "\x01a"
-leaf meta 14 "\x01sio-b"
-leaf meta 15 "\x01hdr-b"
-leaf meta 16 "\x01b"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/root-digest"
 leaf fn 1 "\x02:walk"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x02:equal"
 leaf fn 4 "\x02:unequal"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long t4] [:Arith :add t2 :long t6] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7]] [:fn [[t0 t1 [:or :nil :ratio] t2 t3 [:or :nil :ratio]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.digest/digest-verdict" ["sio-a" "hdr-a" "a" "sio-b" "hdr-b" "b"] [1 :let "da" [2 :call "eve.digest/root-digest" [3 :var "sio-a"] [4 :var "hdr-a"] [5 :var "a"]] [6 :let "db" [7 :call "eve.digest/root-digest" [8 :var "sio-b"] [9 :var "hdr-b"] [10 :var "b"]] [11 :if [12 :let "or__0" [13 :any "no-axiom nil?"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom nil?"]]] [18 :const :kw] [19 :if [20 :any "= of other than numbers and chars"] [21 :const :kw] [22 :const :kw]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.digest/digest-verdict" ["sio-a" "hdr-a" "a" "sio-b" "hdr-b" "b"] [1 :let "da" [2 :call "eve.digest/root-digest" [3 :var "sio-a"] [4 :var "hdr-a"] [5 :var "a"]] [6 :let "db" [7 :call "eve.digest/root-digest" [8 :var "sio-b"] [9 :var "hdr-b"] [10 :var "b"]] [11 :if [12 :let "or__0" [13 :any "no-axiom nil?"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom nil?"]]] [18 :const ":walk"] [19 :if [20 :any "= of other than numbers and chars"] [21 :const ":equal"] [22 :const ":unequal"]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

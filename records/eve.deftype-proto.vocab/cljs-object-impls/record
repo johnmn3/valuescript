@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/cljs-object-impls
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:d24d19debc9f04f57318aa7a2ae083a0ede64ff7e7f6b4313e1ba093b3308fd5 1320
-module meta meta.wasm sha256:cd7f4659408cc1f9d3a56081ce03f73a7e3a521f217908d0d2086a661f458531 1095 kind=0
 module fn fn.wasm sha256:9413bf51664e417e4423948ff5af2283e337a1a3b26beed03646969e74d0d849 1346 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.vocab/cljs-object-impls"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.vocab"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-object-impls"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "java.lang.Object's methods on CLJS, for the user-facing layer: toString\x0a   stays on Object, equals is IEquiv's -equiv unless the type answers equiv\x0a   another way (IPersistentCollection's equiv, its own IEquiv), and hashCode\x0a   goes (IHashEq is IHash there)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01parsed-protos"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-9b6efeeac2bb97eb"
 leaf fn 1 "\x02:methods"
 leaf fn 2 "filter"
@@ -39,8 +21,9 @@ leaf fn 14 "clo-0e3fceefca4d080a"
 leaf fn 15 "mapv"
 leaf fn 16 "concat"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t1 [:key :methods] t2] [:Get t1 [:key :protocol] t7] [:Get t3 [:key :name] t4] [:Get t5 [:key :protocol] t6] [:Join [:map :keyword t8] t5 t1] [:Seqable t0 t5] [:Seqable t2 t3] [:Seqable t5 [:tuple :keyword t8]]] [:fn [[t0] [:lazy [:any [:no-instance :Seqable "[:tuple [:any [:no-summary \"vs.core/rt-kvmap-own\"]]]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.vocab/cljs-object-impls" ["parsed-protos"] [1 :let "object?" [2 :fn []] [3 :let "ms" [4 :any "no-axiom mapcat"] [5 :let "equiv?" [6 :any "no-axiom some"] [7 :let "to-string" [8 :any "no-axiom filter"] [9 :let "equals" [10 :if [11 :any "no-axiom not"] [12 :any "no-axiom filter"] [13 :const nil]] [14 :any "no-axiom concat"]]]]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

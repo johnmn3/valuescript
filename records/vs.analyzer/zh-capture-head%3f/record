@@ -3,7 +3,6 @@ name vs.analyzer/zh-capture-head?
 source src/vs/analyzer.vs
 span sha256:71db1aaea2c50507bdd9cda336317d857212061b127ac32c18b440a3f9fda45c 687
 module fn fn.wasm sha256:ea12c22bfb66a7643e06e21738f72ec45cc312565c3b6125c104e0f4ca9feaa7 3549 kind=1
-module meta meta.wasm sha256:0684fe5f56cc0f0e64d7d81c890ba5930f29ac9b628347a3bbfa2546711f6686 683 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -31,21 +30,8 @@ leaf fn 23 "loop*"
 leaf fn 24 "recur"
 leaf fn 25 "try"
 leaf fn 26 "vs.analyzer/mx-macro-for-head"
-leaf meta 0 "vs.analyzer/zh-capture-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-capture-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

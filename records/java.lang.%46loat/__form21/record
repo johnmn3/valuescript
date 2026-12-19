@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Float/__form21
 source src/java/lang/Float.vs
-span sha256:b4b72bb3e9a2f827d99ba5fb5b4523f5bea6f6376f471edd24c089bd54a49896 648
+span sha256:7f7c6736e61a2a5e794a8745ed5a8c89caae1bdf51a787013af3381192794466 663
 module meta meta.wasm sha256:a81b506cbffb727f7fc5fed7542e4178c9415ffa5e77c7d870a10cb72791d7a5 485 kind=0
 leaf meta 0 "java.lang.Float/float-bits"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 89 stream
+pipeline abi modules 85 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

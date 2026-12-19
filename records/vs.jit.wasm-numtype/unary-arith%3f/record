@@ -3,24 +3,10 @@ name vs.jit.wasm-numtype/unary-arith?
 source src/vs/jit/wasm_numtype.vs
 span sha256:d1c065bbb8edb910f7493cd943add12e83f482d68bd4a1f3c9b6c11bcab371b4 55
 module fn fn.wasm sha256:70433b77d9b91345342d09dbf57b81073de357c79b999e61051e61a1260286e2 457 kind=1
-module meta meta.wasm sha256:9d707ed0670b3d325667c3b2b742e82d6b7a1561f5cf9020257aa0d95140d8c9 679 kind=0
 leaf fn 0 "\x02:inc"
 leaf fn 1 "identical?"
 leaf fn 2 "\x02:dec"
-leaf meta 0 "vs.jit.wasm-numtype/unary-arith?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-numtype"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unary-arith?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fk"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

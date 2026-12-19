@@ -3,26 +3,9 @@ name vs.compiler-utils/vec-form?
 source src/vs/compiler_utils.vs
 span sha256:84cb2d2e2c75ad5567b16be5073aea96b13d565db284acaff859990cdc75e70e 186
 module fn fn.wasm sha256:ecfb6778610a9940145fd9c46e9d19de8100c934e0c6a68b8549d35daca3ccb3 574 kind=1
-module meta meta.wasm sha256:f62b0fb08d591c373c1dbe4941f3d89471ff36d364243d817d3c41af3a38aa00 816 kind=0
 leaf fn 0 "vector?"
 leaf fn 1 "vs.form-runtime/isVector"
-leaf meta 0 "vs.compiler-utils/vec-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.compiler-utils"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vec-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x is a vector form or a vector (`vector?` of a vector form is false in a member, true in a program)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

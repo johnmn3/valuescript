@@ -3,12 +3,9 @@ name vs.core/prog-h-fold-cache
 source src/vs/core.vs
 span sha256:316bc0ce6208311425382e92dceac7edcf971fb06cdf32153e4093522e1136fd 56
 module value value.wasm sha256:989ea7629dd8dc6d732ea6a43c42d881d9a999e4fb85c05bc97bd0425fd56a7f 374 kind=2
-module meta meta.wasm sha256:a18d540124353be11de8576f8a7640ec80a0d73938c7e006d574e28a725bf109 415 kind=0
 leaf value 0 "vs.core/rt-nil"
 leaf value 1 "vs.core/prog--atom--1"
-leaf meta 0 "vs.core/prog-h-fold-cache"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:any [:no-summary "vs.core/rt-atom-new"]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

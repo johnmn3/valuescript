@@ -1,10 +1,10 @@
-<
 concat
 java.util.List/-no-nils
 map?
 not
 seq?
 vector?
+vs.core/num-lt
 vs.core/rt-arr-kind
 vs.macros/and-core
 vs.macros/defn-core

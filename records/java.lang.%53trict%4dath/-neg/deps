@@ -1,5 +1,6 @@
--
-=
+==
 java.lang.StrictMath/-negz?
 java.lang.StrictMath/-nz
+vs.core/num-sub
+vs.core/rt-dbl-bits
 vs.macros/defn-core

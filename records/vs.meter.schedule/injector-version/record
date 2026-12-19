@@ -3,11 +3,8 @@ name vs.meter.schedule/injector-version
 source src/vs/meter/schedule.vs
 span sha256:a49f4b32ce3868c88495237cf350c3aabc57ab6f02f63805d9ca78e7fa553fdd 45
 module value value.wasm sha256:f4ca89114e4e1d43bca9f271866a88925042dd75fa143efd0d4f9adc9a5420b8 339 kind=2
-module meta meta.wasm sha256:4f008d1e154cb0057073321538d14e816a9da09c2f6a150966a3d658f53e8f71 424 kind=0
 leaf value 0 "vs.toolchain.meter/1"
-leaf meta 0 "vs.meter.schedule/injector-version"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :string
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

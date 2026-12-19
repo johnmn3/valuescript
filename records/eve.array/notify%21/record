@@ -2,28 +2,8 @@ vs-record 1
 name eve.array/notify!
 source vendor/eve/src/eve/array.cljc
 span sha256:a7a614c8d171d2d010124b93a12c05fedd5de9110ff4bf1ddcaf0a216598c162 397
-module meta meta.wasm sha256:a9e09470f05d48a6fff6bf89b6bba0771dda8acb5ed8982b94eec93055652669 976 kind=0
 module fn fn.wasm sha256:462b511e2a4006cdad5876f497071fd7a28fb5ad76dd9b36fffc4ab7e634f3d5 519 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:d1bba9863cfa3e41a65b90778a565ecaaaf02cd58ef1888c757ca5cbde33913e 3573 kind=1 arity=67
-leaf meta 0 "eve.array/notify!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01notify!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Wake up waiting agents on the value at index.\x0a   count defaults to ##Inf (wake all waiters).\x0a   Returns the number of agents woken.\x0a   :int32 arrays only."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01idx"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01n"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-dbl-bits"
 leaf fn 1 "eve.array/notify!"
 leaf fn.1 0 "eve.array/IEveArray--vs-t--subtype"
@@ -64,13 +44,11 @@ leaf fn.1 34 "eve.mem/IMemRegion--vs-t--notify-i32!"
 leaf fn.1 35 "vs.core/rt-ptc-call3"
 leaf fn.1 36 "vs.core/num-lt"
 leaf fn.1 37 "vs.core/num-mul"
-inline eve.array/bounds-check!
-inline eve.array/element-region
-inline eve.array/require-int32!
-inline eve.mem/-notify-i32!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil :string]] [:any [:open-protocol "eve.mem/IMemRegion"]]] [[t1 [:or :nil :string] t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/notify!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

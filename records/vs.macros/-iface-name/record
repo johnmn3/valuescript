@@ -3,30 +3,14 @@ name vs.macros/-iface-name
 source src/vs/macros.vs
 span sha256:ea5449cfa92a85d7ae2c1ae1bf4ec4c34cff88c4b489b0cbf1e97792b1e19ab1 139
 module fn fn.wasm sha256:78aa974a749bfbf502aec43da4f4c5a92a5be2d3dd3bd3381f2a65b6291c602f 761 kind=1
-module meta meta.wasm sha256:38262f36a62c869016e583f54adbb49b9058280f5435c4db062a81369f95cf87 735 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/rt-text-subs3"
 leaf fn 4 "."
 leaf fn 5 "str"
-leaf meta 0 "vs.macros/-iface-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-iface-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qname"
-leaf meta 10 "\x01pname"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0] [:Join t0 :string t1]] [:fn [[t0 :string] t1]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

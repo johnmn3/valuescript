@@ -1,16 +1,10 @@
-clojure.core/merge
-list
 vs.core/-c2-get3
 vs.core/flat-promote
 vs.core/num-add
 vs.core/prog-h-coll-pathk
 vs.core/prog-h-coll-pathlast?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-passoc
-vs.core/rt-var-of-fn
 vs.macros/defn-core

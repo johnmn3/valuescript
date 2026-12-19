@@ -2,13 +2,17 @@ vs-record 1
 name java.lang.Double/compare
 source src/java/lang/Double.vs
 span sha256:fb1f8d47d4eba9e52f46a803a45577fe3323443092e4c679664ebadb729be789 42
-module fn fn.wasm sha256:05a04247d3ec5d5f95ba98aa7b9a1d8cd32d5e05c148106b06020a7595eac2bf 992 kind=1 arity=66
+module fn fn.wasm sha256:a1a6530b2539c74ad336bc24fbec5a4e4bd67429fcf4125ac1bc5604b92a5999 1859 kind=1 arity=66
 leaf fn 0 "java.lang.Double/double-limbs"
 leaf fn 1 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59] [[:Arith :div :long t0 t2] [:Arith :div :long t1 t3] [:Arith :div t10 :double t11] [:Arith :div t10 :long t17] [:Arith :div t12 :double t13] [:Arith :div t14 :double t15] [:Arith :div t4 :double t5] [:Arith :div t4 :long t16] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul t10 :double t23] [:Arith :mul t10 :long t25] [:Arith :mul t12 :double t20] [:Arith :mul t14 :double t21] [:Arith :mul t26 :long t27] [:Arith :mul t28 :long t29] [:Arith :mul t4 :double t22] [:Arith :mul t4 :long t24] [:Arith :mul t6 :double t18] [:Arith :mul t8 :double t19] [:Arith :sub :long t0 t30] [:Arith :sub :long t1 t31] [:Arith :sub t12 :long t26] [:Arith :sub t6 :long t28] [:Join [:tuple :long :long] t52 t53] [:Join [:tuple :long :long] t53 t56] [:Join [:tuple :long :long] t54 t55] [:Join [:tuple :long :long] t55 t57] [:Join [:tuple :long t27] [:tuple :long t14] t52] [:Join [:tuple :long t29] [:tuple :long t8] t54] [:Join t30 t0 t32] [:Join t31 t1 t36] [:Join t32 t17 t33] [:Join t32 t20 t34] [:Join t32 t21 t35] [:Join t33 t11 t41] [:Join t34 t13 t42] [:Join t35 t15 t40] [:Join t36 t16 t37] [:Join t36 t18 t38] [:Join t36 t19 t39] [:Join t37 t5 t44] [:Join t38 t7 t45] [:Join t39 t9 t43] [:Join t40 t21 t47] [:Join t41 t25 t50] [:Join t42 t20 t46] [:Join t43 t19 t49] [:Join t44 t24 t51] [:Join t45 t18 t48] [:Join t46 t13 t12] [:Join t47 t15 t14] [:Join t48 t7 t6] [:Join t49 t9 t8] [:Join t50 t23 t10] [:Join t51 t22 t4] [:Seqable t56 t58] [:Seqable t57 t59]] [:fn [[t0 t1] :long]]]
-pipeline abi modules 88 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-gt"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47] [[:Arith :div :double t0 t2] [:Arith :div :double t1 t3] [:Arith :div t10 :double t11] [:Arith :div t12 :double t13] [:Arith :div t14 :double t15] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul t10 :double t17] [:Arith :mul t12 :double t18] [:Arith :mul t14 :double t19] [:Arith :mul t22 :long t23] [:Arith :mul t24 :long t25] [:Arith :mul t4 :double t20] [:Arith :mul t6 :double t21] [:Arith :mul t8 :double t16] [:Arith :sub :long t0 t26] [:Arith :sub :long t1 t27] [:Arith :sub t10 :long t24] [:Arith :sub t14 :long t22] [:Join t26 t0 t28] [:Join t27 t1 t32] [:Join t28 t16 t30] [:Join t28 t19 t29] [:Join t28 t5 t31] [:Join t29 t15 t37] [:Join t30 t9 t38] [:Join t31 t5 t36] [:Join t32 t17 t33] [:Join t32 t18 t34] [:Join t32 t7 t35] [:Join t33 t11 t40] [:Join t34 t13 t41] [:Join t35 t7 t39] [:Join t36 t20 t46] [:Join t37 t19 t42] [:Join t38 t16 t43] [:Join t39 t21 t47] [:Join t40 t17 t44] [:Join t41 t18 t45] [:Join t42 t15 t14] [:Join t43 t9 t8] [:Join t44 t11 t10] [:Join t45 t13 t12] [:Join t46 t20 t4] [:Join t47 t21 t6]] [:fn [[t0 t1] :long]]]
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Double/compare" ["a" "b"] [1 :call "java.lang.Double/compare-doubles" [2 :var "a"] [3 :var "b"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

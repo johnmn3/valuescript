@@ -2,8 +2,7 @@ vs-record 1
 name vs.reader/vs-read-char-octal
 source src/vs/reader.vs
 span sha256:60198c2534dfb25fd4d4b85b900faaf778bb62e6837bef1ceeeb4564bb15f9d5 466
-module fn fn.wasm sha256:13621cf3fa66fa6d20a7993b7133986edff06986f9473360c1f7e52047366961 1491 kind=1
-module meta meta.wasm sha256:80aef79d26607d2dd0f29fbecdd53263893771cbbb7008667c66de4493af2f12 675 kind=0
+module fn fn.wasm sha256:8bec03fc08e0670b043adbc449d682ba2401d47bc76c9c6ed75a65ea1c617b87 1650 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-ge"
@@ -15,21 +14,9 @@ leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "Octal escape sequence must be in range [0, 377]."
 leaf fn 9 "vs.reader/reader-error!"
 leaf fn 10 "vs.core/rt-char-of-code"
-leaf meta 0 "vs.reader/vs-read-char-octal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-char-octal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-octal-digit?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

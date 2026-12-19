@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:d6f99104d110ae1649c977c77a1d68b8252362dac51a2e327f954b5d8b777355 490
 module fn fn.wasm sha256:e7b5d8bfd5201c329e867b66bbbef156076d7be4cb3faf4a0586013cc98a2740 957 kind=1
 module clo-cb8efcefa8fe835a clo-cb8efcefa8fe835a.wasm sha256:7f3bb6ce72612256d8b6c8b477dd21bb277d2fdf7a7582271948d4dab7e3f606 603 kind=1 cid=clo-cb8efcefa8fe835a capc=3 argc=1
-module meta meta.wasm sha256:93a3d6545c84bff067953b03db0e0e6bbacda37cf3eda205741c340c80f07036 854 kind=0
 leaf fn 0 "vs.compiler-utils/dsl-list1"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "clo-cb8efcefa8fe835a"
@@ -22,27 +21,9 @@ leaf clo-cb8efcefa8fe835a 1 "vs.wasm.backend/host-type"
 leaf clo-cb8efcefa8fe835a 2 "lookup-value"
 leaf clo-cb8efcefa8fe835a 3 "vs.wasm.backend/d-emit-as-boxed"
 leaf clo-cb8efcefa8fe835a 4 "vs.compiler-utils/pair-form"
-leaf meta 0 "vs.wasm.backend/d-field-slow"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-field-slow"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-field-slow: the row by name over the boxed operands, the x in local t then the rest"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01t"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

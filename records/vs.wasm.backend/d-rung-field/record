@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:837d97ffeb5961f32e25c69c8bb2f6b208df73f1ad0189e301e50bb2b4eab810 1879
 module fn fn.wasm sha256:0907fe43146969b63cd0962c38ad1b35548e4acb31b76fc2fefefd3df93ff7d6 2740 kind=1
 module clo-cee2f31463d6e122 clo-cee2f31463d6e122.wasm sha256:c504e16d8a257546af0cc20ca7fda85a67c850723568451ee12ad5f88d83a00e 745 kind=1 cid=clo-cee2f31463d6e122 capc=1 argc=1
-module meta meta.wasm sha256:3479029110d493eb1b48b90a2b0d1bb46f80e30c0a06e9ffd2775dcaa7c20442 857 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
@@ -48,30 +47,13 @@ leaf clo-cee2f31463d6e122 3 "vs.core/num-bnot"
 leaf clo-cee2f31463d6e122 4 "vs.core/rt-lng-bits"
 leaf clo-cee2f31463d6e122 5 "vs.compiler-utils/dsl-list4"
 leaf clo-cee2f31463d6e122 6 "vs.compiler-utils/dsl-list2"
-leaf meta 0 "vs.wasm.backend/d-rung-field"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-field"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-field: an int32 field read in the rung (jit_wasm.vs THE FIELD READ IN THE RUNG) -> its i64 form"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-field-lay-test
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

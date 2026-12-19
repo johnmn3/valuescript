@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.analyzer/local-head?
 vs.analyzer/lookup-macro
 vs.analyzer/ns-macro-get
 vs.analyzer/ns-refer-macro
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/builtin-macro-form?
 vs.macros/defn-core

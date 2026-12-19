@@ -2,14 +2,18 @@ vs-record 1
 name java.lang.Number/neg-limbs
 source src/java/lang/Number.vs
 span sha256:a915be6956a5df54dfc464a6a5d9a7125ee6986316f06b56563bf6a858471580 120
-module fn fn.wasm sha256:4641d752ea0a21e4a6465fa0398477cbe1b134e9c79aee5506e8c6ad531563e4 900 kind=1 arity=66
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:f53121581d8b796966caa9275024c3f30dab211167702e29edeb83be6687d660 1150 kind=1 arity=66
+leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "java.lang.Number/two32"
 leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t0 t3] [:Arith :sub :long t1 t4] [:Arith :sub t3 :long t5] [:Join [:tuple t3 :long] [:tuple t5 t4] t2]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/neg-limbs" ["hi" "lo"] [1 :if [2 :any "no-axiom ="] [3 :any "vector-items"] [4 :any "vector-items"]]]
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/neg-limbs" ["hi" "lo"] [1 :if [2 :any "= of other than numbers and chars"] [3 :any "vector-items"] [4 :any "vector-items"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

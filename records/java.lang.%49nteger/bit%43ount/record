@@ -2,30 +2,33 @@ vs-record 1
 name java.lang.Integer/bitCount
 source src/java/lang/Integer.vs
 span sha256:f6415e8a5ce0b505b5a88bbb71cf37dc7fa48246b10204131749095a2356375e 229
-module fn fn.wasm sha256:ad49df500f47383cd9dd05ae880fc06cef868c1519749e97d296aaefce8ac52b 3963 kind=1 arity=65
-leaf fn 0 "vs.core/rt-litkind"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-litbits-lo"
-leaf fn 3 "vs.core/rt-litbits-hi"
-leaf fn 4 "java.lang.Number/two32"
-leaf fn 5 "lookup-value"
-leaf fn 6 "quot"
-leaf fn 7 "less-than"
-leaf fn 8 "values-not-equal"
-leaf fn 9 "nth"
-leaf fn 10 "str"
-leaf fn 11 "list"
-leaf fn 12 "java.lang.Number/digit-chars"
-leaf fn 13 "subs"
-leaf fn 14 "cons"
-leaf fn 15 "apply"
-leaf fn 16 "identity"
-leaf fn 17 "count"
+module fn fn.wasm sha256:5e2b041db6df4c3f3ee685733573334128d4e3bdc7514bb6048d64f60ffb4e77 6254 kind=1 arity=65
+leaf fn 0 "vs.core/num-float?"
+leaf fn 1 "str"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "list"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "java.lang.Number/two32"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "java.lang.Number/digit-chars"
+leaf fn 11 "vs.core/rt-text-subs3"
+leaf fn 12 "cons"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "apply"
+leaf fn 15 "identity"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
 leaf fn 18 "1"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub t0 t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[t0] :long]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Integer/bitCount" ["x"] [1 :loop [["v" [2 :call "java.lang.Number/unsigned->string" [3 :var "x"] [4 :const 32] [5 :const 2]]] ["k" [6 :const 0]] ["c" [7 :const 0]]] [8 :if [9 :any "no-axiom ="] [10 :var "c"] [11 :recur [12 :var "v"] [13 :any "no-axiom +"] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom +"] [17 :var "c"]]]]]]
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-bnot"
+type 1 [:all [t0] [[:Join :long t0 :long]] [:fn [[t0] :long]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Integer/bitCount" ["x"] [1 :loop [["v" [2 :call "java.lang.Number/unsigned->string" [3 :var "x"] [4 :const 32] [5 :const 2]]] ["k" [6 :const 0]] ["c" [7 :const 0]]] [8 :if [9 :any "= of other than numbers and chars"] [10 :var "c"] [11 :recur [12 :var "v"] [13 :op "+" ["raw" "raw"] [14 :var "k"] [15 :const 1]] [16 :if [17 :any "= of other than numbers and chars"] [18 :op "+" ["raw" "raw"] [19 :var "c"] [20 :const 1]] [21 :var "c"]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

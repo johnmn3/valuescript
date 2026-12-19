@@ -3,24 +3,12 @@ name vs.meter.schedule/reference
 source src/vs/meter/schedule.vs
 span sha256:28fdc7c82f7d41617e659bde383f1889a0db3ae73c12935248ba5dd5df069637 111
 module value value.wasm sha256:d97583eebb56f462b2bc210c200d5e294b824b17c4bdf35395abbefd54e061c4 457 kind=2
-module meta meta.wasm sha256:a5585c443af30b6ee2888622e51fa13dcd410cb922ba965d0b9c9c9c7f81695d 627 kind=0
 leaf value 0 "ref.null"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "ref.is_null"
 leaf value 3 "ref.func"
 leaf value 4 "ref.as_non_null"
-leaf meta 0 "vs.meter.schedule/reference"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01reference"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

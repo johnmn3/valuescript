@@ -2,7 +2,6 @@ vs-record 1
 name eve.list/dispose!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 1
 module fn fn.wasm sha256:85333a70320cfebe56c1327ac72429f17ba6bd6ddd82f7ec5a5a1ea849471a61 5572 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.list/EveList"
@@ -32,8 +31,10 @@ leaf fn 24 "vs.core/prog--nth--2"
 leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.list/dispose!" ["eve-list"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "sio" [4 :any "no-axiom vs.core/rt-field"] [5 :let "hdr" [6 :any "no-axiom vs.core/rt-field"] [7 :let "hd" [8 :if [9 :var "hdr"] [10 :call "eve.slab-io/read-i32" [11 :var "sio"] [12 :var "hdr"] [13 :any "op var"]] [14 :const nil]] [15 :let "_" [16 :if [17 :let "and__0" [18 :var "hd"] [19 :if [20 :var "and__0"] [21 :any "no-axiom vs.core/num-not-equals"] [22 :var "and__0"]]] [23 :call "eve.list/free-list-chain!" [24 :var "sio"] [25 :var "hd"]] [26 :const nil]] [27 :if [28 :let "and__0'1" [29 :var "hdr"] [30 :if [31 :var "and__0'1"] [32 :any "no-axiom vs.core/num-not-equals"] [33 :var "and__0'1"]]] [34 :call "eve.slab-io/free!" [35 :var "sio"] [36 :var "hdr"]] [37 :const nil]]]]]] [38 :const nil]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.list/dispose!" ["eve-list"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "sio" [4 :any "no-axiom vs.core/rt-field"] [5 :let "hdr" [6 :any "no-axiom vs.core/rt-field"] [7 :let "hd" [8 :if [9 :var "hdr"] [10 :call "eve.slab-io/read-i32" [11 :var "sio"] [12 :var "hdr"] [13 :const "#'eve.list/LIST_HEAD_OFFSET"]] [14 :const nil]] [15 :let "_" [16 :if [17 :let "and__0" [18 :var "hd"] [19 :if [20 :var "and__0"] [21 :any "no-axiom vs.core/num-not-equals"] [22 :var "and__0"]]] [23 :call "eve.list/free-list-chain!" [24 :var "sio"] [25 :var "hd"]] [26 :const nil]] [27 :if [28 :let "and__0'1" [29 :var "hdr"] [30 :if [31 :var "and__0'1"] [32 :any "no-axiom vs.core/num-not-equals"] [33 :var "and__0'1"]]] [34 :call "eve.slab-io/free!" [35 :var "sio"] [36 :var "hdr"]] [37 :const nil]]]]]] [38 :const nil]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

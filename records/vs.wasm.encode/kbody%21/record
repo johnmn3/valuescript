@@ -2,48 +2,24 @@ vs-record 1
 name vs.wasm.encode/kbody!
 source src/vs/wasm/encode.vs
 span sha256:a66dfc4788bb7d9823bff641dad071b8dfcde3b603206ea5367587c9f827794c 615
-module fn fn.wasm sha256:fff9b3db9acea32979115d3a2b2e50050343c19a9a046773d797265697d41576 2895 kind=1
-module meta meta.wasm sha256:3ba7da6e214a87f09a35724858a9e9a1f311cd8883e2b28d13e066db8384bc85 1088 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:7069970d6ed9168d32480364f34d6cb7774227fd6f01fc88fbac7f098dce156b 2874 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "vs.form-runtime/isList"
-leaf fn 7 "vs.compiler-utils/form-nth"
-leaf fn 8 "vs.jit-wasm/rt-pos-enter"
-leaf fn 9 "vs.wasm.encode/enc-form!"
-leaf fn 10 "vs.jit-wasm/rt-pos-leave"
-leaf fn 11 "vs.wasm.encode/void?"
-leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 13 "vs.core/num-inc"
-leaf meta 0 "vs.wasm.encode/kbody!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kbody!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a kernel fn's body forms from index start, as parse-fn reads them: each unhinted but the last, which takes the\x0a   return type; a non-final one that pushes a value is dropped, and so is the last of a :none fn; labels the enclosing\x0a   ones (a let's value block's, U4.4-S2)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01form"
-leaf meta 13 "\x01start"
-leaf meta 14 "\x01ret"
-leaf meta 15 "\x01labels"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
+leaf fn 6 "vs.compiler-utils/dsl-form?"
+leaf fn 7 "vs.jit-wasm/rt-pos-enter"
+leaf fn 8 "vs.wasm.encode/enc-form!"
+leaf fn 9 "vs.jit-wasm/rt-pos-leave"
+leaf fn 10 "vs.wasm.encode/void?"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 12 "vs.core/num-inc"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/enc!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join t2 t4 t4] [:Join t3 :nil [:any [:no-summary "vs.form-runtime/formNth"]]] [:Num t4]] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.form-runtime/makeList"]]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join t2 t4 t4] [:Join t3 :nil [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Num t4]] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.compiler-utils/form-conj"]]] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

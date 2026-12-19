@@ -3,7 +3,6 @@ name vs.analyzer/ed-map
 source src/vs/analyzer.vs
 span sha256:95f6d2d6a2b186b44af393ca8901438b07be8dd464582c41d7873d36362931c1 2602
 module fn fn.wasm sha256:9fc8c10ea8e7c9830c86b014f0bdc93e5b6579c5a8786a1c9d4fa68028e57489 5871 kind=1
-module meta meta.wasm sha256:9b129247c7ef920cbec6a33f4b9b1c921febfb574857183cfd66297877d30187 685 kind=0
 leaf fn 0 "map__"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -35,22 +34,8 @@ leaf fn 27 "vs.analyzer/ed-apply-or"
 leaf fn 28 "get"
 leaf fn 29 "vs.analyzer/accumulator-3"
 leaf fn 30 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/ed-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ed-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01binding"
-leaf meta 10 "\x01expr"
-leaf meta 11 "\x01ctr"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]] :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

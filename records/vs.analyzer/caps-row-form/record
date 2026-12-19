@@ -3,7 +3,6 @@ name vs.analyzer/caps-row-form
 source src/vs/analyzer.vs
 span sha256:a970db3f899cf63de6be7f898d4ba6a7a7dc5b57075d2b47aa135d35c0fe7039 379
 module fn fn.wasm sha256:4520c4adc10f265cbea8c8d2d9b645a3c0fd79930b324f20d159773f2efdf1ad 965 kind=1
-module meta meta.wasm sha256:6d52c038df25cbb5ca141243538e5d29ec8e12c79658fdb5d1fc2d471647f151 666 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vec"
 leaf fn 2 "hash-set"
@@ -14,21 +13,9 @@ leaf fn 6 "vs.core/char-count"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "nth"
 leaf fn 9 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/caps-row-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-row-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01row"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-sym
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

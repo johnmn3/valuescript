@@ -2,26 +2,7 @@ vs-record 1
 name eve.vec/live-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:61075d0f2c7c60c443c872fee23ae312044dfb7dcd16169bc0c4f5a6ecd071eb 615
-module meta meta.wasm sha256:74aefab954b3c3b6c2f733c2c414979c32a965592dcdf0f1cb502d76318cf89f 953 kind=0
 module fn fn.wasm sha256:6f9c0e7288ad7c9fb77cfd1020ab95158c56514a2a73e94e91cb490f5c19df6e 2013 kind=1 arity=66
-leaf meta 0 "eve.vec/live-offsets"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01live-offsets"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Every block the vector at header-off owns, read from its header alone: the\x0a   header, the live trie with its values, the tail with its live values."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01header-off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/vec-shape"
 leaf fn 1 "nth"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -39,10 +20,11 @@ leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "eve.deftype-proto.alloc/node-i32"
 leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "persistent!"
-inline eve.vec/node-get
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/live-offsets" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.vec/vec-shape" [3 :var "sio"] [4 :var "header-off"]] [5 :let "_" [6 :any "no-axiom clojure.core/nth"] [7 :let "shift" [8 :any "no-axiom clojure.core/nth"] [9 :let "root" [10 :any "no-axiom clojure.core/nth"] [11 :let "tail" [12 :any "no-axiom clojure.core/nth"] [13 :let "tail-len" [14 :any "no-axiom clojure.core/nth"] [15 :let "toff" [16 :any "no-axiom clojure.core/nth"] [17 :let "result" [18 :any "no-axiom clojure.core/volatile!"] [19 :let "_'1" [20 :if [21 :any "no-axiom vs.core/num-pos?"] [22 :call "eve.vec/collect-trie-live!" [23 :var "sio"] [24 :var "root"] [25 :var "shift"] [26 :const 0] [27 :var "toff"] [28 :var "result"]] [29 :const nil]] [30 :let "_'2" [31 :if [32 :any "no-axiom vs.core/num-not-equals"] [33 :let "_'3" [34 :let "volf1796861574_r0" [35 :var "result"] [36 :any "no-axiom clojure.core/vreset!"]] [37 :let "n__0" [38 :var "tail-len"] [39 :loop [["i" [40 :const 0]]] [41 :if [42 :any "op < on a non-number"] [43 :let "_'4" [44 :let "v" [45 :call "eve.vec/node-get" [46 :var "sio"] [47 :var "tail"] [48 :var "i"]] [49 :if [50 :any "no-axiom vs.core/num-not-equals"] [51 :let "volf1796861574_r1" [52 :var "result"] [53 :any "no-axiom clojure.core/vreset!"]] [54 :const nil]]] [55 :recur [56 :op "inc" ["raw"] [57 :var "i"]]]] [58 :const nil]]]]] [59 :const nil]] [60 :any "no-axiom clojure.core/persistent!"]]]]]]]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

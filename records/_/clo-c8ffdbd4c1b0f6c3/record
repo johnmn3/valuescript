@@ -1,0 +1,12 @@
+vs-record 1
+name clo-c8ffdbd4c1b0f6c3
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+module clo-c8ffdbd4c1b0f6c3 clo-c8ffdbd4c1b0f6c3.wasm sha256:38d055e63aca63a1c0b1b770547d404629212f4778cbf0c01921996a337f893f 709 kind=1 cid=clo-c8ffdbd4c1b0f6c3 capc=0 argc=2 arity=66
+leaf clo-c8ffdbd4c1b0f6c3 0 "contains?"
+leaf clo-c8ffdbd4c1b0f6c3 1 "vs.core/rt-get-door"
+leaf clo-c8ffdbd4c1b0f6c3 2 "vs.core/prog--get--2"
+leaf clo-c8ffdbd4c1b0f6c3 3 "identity"
+leaf clo-c8ffdbd4c1b0f6c3 4 "vs.core/rt-vec-lit"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

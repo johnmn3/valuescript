@@ -5,12 +5,12 @@ b0+111 2 4 3 7 34
 b0+113 2 5 13 5 32
 b0+117 2 5 5 6 76
 b0+119 2 6 11 6 18
-b0+209 2 6 7 6 75
-b0+211 2 6 19 6 47 vs.core/prog-h-vfuture-new
-b0+267 2 6 7 6 75
-b0+268 2 6 48 6 74 vs.core/prog-h-vfuture-new
-b0+322 2 6 7 6 75
-b0+323 2 4 3 7 34
-b0+324 2 7 5 7 33 vs.core/prog-h-vfuture-new
-b0+380 2 4 3 7 34
-b0+381 0 0 0 0 0
+b0+365 2 6 7 6 75
+b0+367 2 6 19 6 47 vs.core/prog-h-vfuture-new
+b0+423 2 6 7 6 75
+b0+424 2 6 48 6 74 vs.core/prog-h-vfuture-new
+b0+478 2 6 7 6 75
+b0+479 2 4 3 7 34
+b0+480 2 7 5 7 33 vs.core/prog-h-vfuture-new
+b0+536 2 4 3 7 34
+b0+537 0 0 0 0 0

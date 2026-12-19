@@ -2,27 +2,7 @@ vs-record 1
 name eve.deftype-proto.macros/ctor-field-write
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:75ff1bf712b73e996e4f9fdcce288579f5961e8cfd275205402ba8f9d4a651ca 1055
-module meta meta.wasm sha256:cf4ceb30138ed8d9b90609ab151adbc9911d363ce85106f11c9c3c6da2403ce4 1346 kind=0
 module fn fn.wasm sha256:3300a364d6a5c65ce79b29fb31e1a7b9c8c1e116679d493f81c63a3b9100e2f9 2158 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.macros/ctor-field-write"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ctor-field-write"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The generated ->T's write of one written field into a fresh block\x0a   (plan \xc2\xa74, slice M4): the same forms the persistent kind's own\x0a   constructor emits (eve.deftype-proto.sio's jvm-emit-field-write) \xe2\x80\x94\x0a   a primitive by the proto write emitter, a serialized field by the\x0a   slab runtime, a reference field as its header offset or -1 for\x0a   nil. The block offset local is off__, the I/O local sio__, as in\x0a   the generated constructor that splices these."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01val-sym"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:type-class"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -44,8 +24,10 @@ leaf fn 17 "\x01if"
 leaf fn 18 "\x01nil?"
 leaf fn 19 "\x01eve.deftype-proto.data\x00-root-header-off"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :offset] :string] [:Get t0 [:key :type-class] t7] [:Get t1 [:key :type-class] t2] [:Get t1 [:key :type-hint] t5] [:Get t3 [:key :type-class] t4] [:Get t3 [:key :type-hint] t6] [:Join [:map :keyword t8] t0 t1] [:Join [:map :keyword t9] t0 t3] [:Seqable t0 [:tuple :keyword t8]] [:Seqable t0 [:tuple :keyword t9]]] [:fn [[t0 :string] [:list :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.macros/ctor-field-write" ["f" "val-sym"] [1 :let "case__0" [2 :any "dom get"] [3 :if [4 :any "= of other than numbers and chars"] [5 :call "eve.deftype-proto/jvm-write-fn-for-type" [6 :var "f"] [7 :any "op quote"] [8 :any "dom get"] [9 :var "val-sym"]] [10 :if [11 :any "= of other than numbers and chars"] [12 :any "no-axiom list"] [13 :if [14 :any "= of other than numbers and chars"] [15 :any "no-axiom list"] [16 :call "eve.deftype-proto/jvm-write-fn-for-type" [17 :var "f"] [18 :any "op quote"] [19 :any "dom get"] [20 :var "val-sym"]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

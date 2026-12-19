@@ -1,13 +1,19 @@
 vs-record 1
 name java.lang.StrictMath/-pow2
 source src/java/lang/StrictMath.vs
-span sha256:fa42daac09abed3b510428e96edc52f5917b09329408d23db62ff895e14f3fd3 788
-module fn fn.wasm sha256:df2c7f0b937129fdf1e8987b5fb27434e93729552f5dae0166ff83269ae2d0e4 2690 kind=1 arity=65
-leaf fn 0 "java.lang.StrictMath/-pow2"
-leaf fn 1 "values-equal"
+span sha256:20103213f62f78642f9e6d3949179e388028b81c8cd0624d76b74dc072ca7110 798
+module fn fn.wasm sha256:8f1beb2869564eb1760770a79c1371d7e7aa4bcf1b9090455c8454d958e24c7c 4631 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "java.lang.StrictMath/-pow2"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-bnot"
 type 1 [:fn [[:none] :double]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-pow2" ["k"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom *"] [4 :let "n" [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom -"] [8 :var "k"]] [9 :let "r" [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :const :other]] [14 :let "r'1" [15 :if [16 :any "no-axiom ="] [17 :var "r"] [18 :any "no-axiom *"]] [19 :let "r'2" [20 :if [21 :any "no-axiom ="] [22 :var "r'1"] [23 :any "no-axiom *"]] [24 :let "r'3" [25 :if [26 :any "no-axiom ="] [27 :var "r'2"] [28 :any "no-axiom *"]] [29 :let "r'4" [30 :if [31 :any "no-axiom ="] [32 :var "r'3"] [33 :any "no-axiom *"]] [34 :let "r'5" [35 :if [36 :any "no-axiom ="] [37 :var "r'4"] [38 :any "no-axiom *"]] [39 :let "r'6" [40 :if [41 :any "no-axiom ="] [42 :var "r'5"] [43 :any "no-axiom *"]] [44 :let "r'7" [45 :if [46 :any "no-axiom ="] [47 :var "r'6"] [48 :any "no-axiom *"]] [49 :let "r'8" [50 :if [51 :any "no-axiom ="] [52 :var "r'7"] [53 :any "no-axiom *"]] [54 :let "r'9" [55 :if [56 :any "no-axiom ="] [57 :var "r'8"] [58 :any "no-axiom *"]] [59 :if [60 :any "no-axiom <"] [61 :call "/" [62 :const :other] [63 :var "r'9"]] [64 :var "r'9"]]]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-pow2" ["k"] [1 :if [2 :any "op < on a non-number"] [3 :op "*" ["raw" "raw"] [4 :call "java.lang.StrictMath/-pow2" [5 :any "op + on a non-number"]] [6 :const :other]] [7 :let "n" [8 :if [9 :any "op < on a non-number"] [10 :any "op - on a non-number"] [11 :var "k"]] [12 :let "r" [13 :if [14 :any "no-axiom =="] [15 :const :other] [16 :const :other]] [17 :let "r'1" [18 :if [19 :any "no-axiom =="] [20 :var "r"] [21 :op "*" ["raw" "raw"] [22 :var "r"] [23 :const :other]]] [24 :let "r'2" [25 :if [26 :any "no-axiom =="] [27 :var "r'1"] [28 :op "*" ["raw" "raw"] [29 :var "r'1"] [30 :const :other]]] [31 :let "r'3" [32 :if [33 :any "no-axiom =="] [34 :var "r'2"] [35 :op "*" ["raw" "raw"] [36 :var "r'2"] [37 :const :other]]] [38 :let "r'4" [39 :if [40 :any "no-axiom =="] [41 :var "r'3"] [42 :op "*" ["raw" "raw"] [43 :var "r'3"] [44 :const :other]]] [45 :let "r'5" [46 :if [47 :any "no-axiom =="] [48 :var "r'4"] [49 :op "*" ["raw" "raw"] [50 :var "r'4"] [51 :const :other]]] [52 :let "r'6" [53 :if [54 :any "no-axiom =="] [55 :var "r'5"] [56 :op "*" ["raw" "raw"] [57 :var "r'5"] [58 :const :other]]] [59 :let "r'7" [60 :if [61 :any "no-axiom =="] [62 :var "r'6"] [63 :op "*" ["raw" "raw"] [64 :var "r'6"] [65 :const :other]]] [66 :let "r'8" [67 :if [68 :any "no-axiom =="] [69 :var "r'7"] [70 :op "*" ["raw" "raw"] [71 :var "r'7"] [72 :const :other]]] [73 :let "r'9" [74 :if [75 :any "no-axiom =="] [76 :var "r'8"] [77 :op "*" ["raw" "raw"] [78 :var "r'8"] [79 :const :other]]] [80 :if [81 :any "op < on a non-number"] [82 :any "no-axiom vs.core/num-div"] [83 :var "r'9"]]]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

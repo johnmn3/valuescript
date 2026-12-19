@@ -2,30 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/sio-read-expr
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:b7e435f6f6076665e63b1dd1cf8fa0343c36245b26b9c7801a8155988d2f0474 2683
-module meta meta.wasm sha256:72b1757893459310b0427fcafbb4086f86a6b6201b05718800235face0332ea9 1487 kind=0
 module fn fn.wasm sha256:a71addbf2bb5f2aa0d4f95f54eded27f5df527023c1cd513739c4012d9a76c23 4977 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.vocab/sio-read-expr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.vocab"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sio-read-expr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "ISlabIO read expression for a field \xe2\x80\x94 the VALUE read of the\x0a   field's declared type, agreeing with\x0a   eve.deftype-proto/jvm-read-fn-for-type (and so with the flat\x0a   descriptor's reads, which are defined to answer as it does):\x0a   the signed small ints sign-extend, :uint32 masks to the\x0a   unsigned long, the floats convert from their stored bits.\x0a   (This generator previously emitted the raw storage read for\x0a   every width: a body reading its own ^:int16 field got the\x0a   unsigned value, its ^:float64 field the low word.)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x01type-hint"
-leaf meta 13 "\x01type-class"
-leaf meta 14 "\x01mutability"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "zipmap"
-leaf meta 17 "\x01offset-sym"
-leaf meta 18 "\x01field-offset"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:type-hint"
@@ -70,8 +47,10 @@ leaf fn 40 "\x01Double\x00longBitsToDouble"
 leaf fn 41 "\x01bit-or"
 leaf fn 42 "\x01bit-shift-left"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t1 [:key :mutability] t2] [:Get t1 [:key :type-class] t3] [:Get t1 [:key :type-hint] t4] [:Join [:map :keyword t5] t0 t1] [:Seqable t0 [:tuple :keyword t5]]] [:fn [[t0 :string :string] [:list :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.vocab/sio-read-expr" ["p__0" "offset-sym" "field-offset"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "type-hint" [9 :any "dom get"] [10 :let "type-class" [11 :any "dom get"] [12 :let "mutability" [13 :any "dom get"] [14 :let "case__0" [15 :var "type-class"] [16 :if [17 :any "= of other than numbers and chars"] [18 :let "case__0'1" [19 :var "type-hint"] [20 :if [21 :any "= of other than numbers and chars"] [22 :any "no-axiom list"] [23 :if [24 :any "= of other than numbers and chars"] [25 :any "no-axiom list"] [26 :if [27 :any "= of other than numbers and chars"] [28 :any "no-axiom list"] [29 :if [30 :any "= of other than numbers and chars"] [31 :any "no-axiom list"] [32 :if [33 :any "= of other than numbers and chars"] [34 :any "no-axiom list"] [35 :if [36 :any "= of other than numbers and chars"] [37 :any "no-axiom list"] [38 :if [39 :any "= of other than numbers and chars"] [40 :any "no-axiom list"] [41 :if [42 :any "= of other than numbers and chars"] [43 :any "no-axiom list"] [44 :any "no-axiom list"]]]]]]]]]] [45 :any "no-axiom list"]]]]]]]]]
 cost none :any 5
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

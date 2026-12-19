@@ -5,9 +5,11 @@ span sha256:e96a1e0835e778a8357e8e8b1e4691f89cfc42eaefa16795acb18f8154faff4d 33
 module fn fn.wasm sha256:1829d391a829dbf1f7fb1276af5b6d7f2763830e5e9a2db6e36c50aae83fcffb 432 kind=1 arity=65
 leaf fn 0 "set"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:set t1]]]]
-pipeline abi modules 127 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 122 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.PersistentHashSet/create" ["items"] [1 :any "no-axiom set"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,21 +3,8 @@ name vs.ir/smoke-ir
 source src/vs/ir.vs
 span sha256:b374f7b6005c68861f30d16c592a7e90856b1f6ebb1f94044fa8d70f57ca8de3 21
 module fn fn.wasm sha256:95b3a6c8a418a41822091c56942c47d1277f0d1301d574ebac07378788038290 337 kind=1
-module meta meta.wasm sha256:dfa88d84d74667582f7a8f686bcd298e1d0f52833a768bef04500fcb1006123e 626 kind=0
-leaf meta 0 "vs.ir/smoke-ir"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01smoke-ir"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

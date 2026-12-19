@@ -2,7 +2,6 @@ vs-record 1
 name eve.list/list-from-header
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-order 1
 module fn fn.wasm sha256:389a90aacae418f7c782744ca3cc265716655b54d2b051b0cc34215a86533cea 636 kind=1 arity=66
 leaf fn 0 "eve.list/EveList--vs-shape"
 leaf fn 1 "lookup-value"
@@ -10,8 +9,9 @@ leaf fn 2 "\x02:vs-lay-466857137"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.list/list-from-header" ["sio" "header-off"] [1 :call "eve.list/EveList--vs-new" [2 :var "sio"] [3 :var "header-off"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

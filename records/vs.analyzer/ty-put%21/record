@@ -3,7 +3,6 @@ name vs.analyzer/ty-put!
 source src/vs/analyzer.vs
 span sha256:a32956027d5e0b9e01817ebc4246cb7957b5bd8849152fe87e5f5c2b93503cea 353
 module fn fn.wasm sha256:27bf853cb5d6475f6e36a77aaba006371fa8447bde128579948e02b17140ac08 909 kind=1
-module meta meta.wasm sha256:3855a3ec1a27ac974e0962fadbf66540a7f54533cbb273c3e126da669d1e02a1 667 kind=0
 leaf fn 0 "vs.analyzer/ty-ver"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -18,21 +17,8 @@ leaf fn 10 "vs.analyzer/ty-order"
 leaf fn 11 "conj"
 leaf fn 12 "vs.analyzer/ty-order-in"
 leaf fn 13 "vs.core/char-count"
-leaf meta 0 "vs.analyzer/ty-put!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-put!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "\x01e"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Assoc t0 [:key :v] :long t1]] [:fn [[:nil t0] [:or :nil [:tuple :long :nil [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

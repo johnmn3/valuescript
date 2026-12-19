@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-bit-operand
 source src/vs/jit_wasm.vs
 span sha256:b8b12dc121c432d8709258d27ff6a5adb226a77d6bc19dcdd18a5e08b8cfbe28 452
 module fn fn.wasm sha256:f15aa86caf03ce08c81d142a8bfe3089b48681eba4a65cd51aa63c50665451c3 930 kind=1
-module meta meta.wasm sha256:e508f66b7c961f78dbbefe4cff87f8e20755f978947ef1c6422eef2db460586b 706 kind=0
 leaf fn 0 "vs.jit-wasm/w5-raw-read?"
 leaf fn 1 "vs.jit-wasm/w5-emit-raw-read"
 leaf fn 2 "\x02:ok"
@@ -12,22 +11,9 @@ leaf fn 4 "vs.jit-wasm/w5-emit-raw-read-var"
 leaf fn 5 "vs.jit-wasm/w5-charcode-operand?"
 leaf fn 6 "vs.jit-wasm/w5-emit-charcode-operand"
 leaf fn 7 "vs.jit-wasm/w5-emit-bit-operand-at"
-leaf meta 0 "vs.jit-wasm/w5-emit-bit-operand"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-bit-operand"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :keyword]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-bit-operand vs.jit-wasm/w5-raw-read? vs.jit-wasm/w5-f3j? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

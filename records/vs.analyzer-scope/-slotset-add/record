@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer-scope/-slotset-add
 source src/vs/analyzer_scope.vs
 span sha256:35233333926c0fc7649199955a01619f9cd8d7f51015c7899a9c942ae32b8135 329
-module fn fn.wasm sha256:95734999eae7260b61e11bb6e51001f5a0be440f72e7837bb01b839ae36b0787 4328 kind=1
-module meta meta.wasm sha256:862d484b256bd1bdf8e06a0f5ec7b71894ce998d2435f1ac366be66860bd80af 689 kind=0
+module fn fn.wasm sha256:352b34f5c19bb935d26a76bab6fc228bca244934b7bca2e0ba5c3c9b8647aef8 4259 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.core/num-equals"
@@ -12,22 +11,9 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.analyzer-scope/frame-create"
 leaf fn 7 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer-scope/-slotset-add"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-slotset-add"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01slot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-slotset-has?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

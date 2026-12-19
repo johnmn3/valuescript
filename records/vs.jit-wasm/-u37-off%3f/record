@@ -3,24 +3,9 @@ name vs.jit-wasm/-u37-off?
 source src/vs/jit_wasm.vs
 span sha256:15f1d75f57e800a1e83a3485134ba60763816eef36b13759c6b996f8eccc44a8 182
 module fn fn.wasm sha256:2fdfd340a68b757a98a2969788a3bb8a76439e79f1c953f11433bec587bb3b74 1020 kind=1
-module meta meta.wasm sha256:f09441691246ea01b01cd8de00cd57d16407488bcf5c0dea1e3ff499835cb8f9 671 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/-u37-off?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-u37-off?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hash"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

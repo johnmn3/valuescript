@@ -4,31 +4,12 @@ source src/vs/core.vs
 span sha256:a72dd68806cf357d97dad19be3f50d1e3cfd0b04d0e5bd2ca4e09737e0facb7a 885
 module fn fn.wasm sha256:518406200dd96e161f5aa1dcce4fb0633524ae7de69bab8cf6c2b44329051bcd 386 kind=1
 module clo-a782eed16b84d0f7 clo-a782eed16b84d0f7.wasm sha256:922ca1b0f2f83de72d0ba89b095b48d385aef6489fce3480e93e75744a142913 435 kind=1 cid=clo-a782eed16b84d0f7 capc=1 argc=1
-module meta meta.wasm sha256:3e03a78aa3739b59629bdcb6d37efe24860cbc6aa9e5286acb86bdbea2cc678e 1573 kind=0
 leaf fn 0 "clo-a782eed16b84d0f7"
 leaf clo-a782eed16b84d0f7 0 "alength"
 leaf clo-a782eed16b84d0f7 1 "vs.core/num-sub"
 leaf clo-a782eed16b84d0f7 2 "vs.core/comp-step"
-leaf meta 0 "vs.core/vs-comp"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01vs-comp"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Function composition. `(comp f g h)` returns `(fn [x] (f (g (h x))))`.\x0a   Single-argument composition only; zero fns compose to identity.\x0a   `fns` is the variadic rest array; `comp-step` iterates it by index\x0a   with `alength` / `aget`, rightmost fn applied first \xe2\x80\x94 the\x0a   `fns.reduceRight((v,f) => f(v), x)` order. With zero fns the start\x0a   index `(- (alength fns) 1)` is -1, so `comp-step` returns `x`\x0a   unchanged (identity) and no special-case branch is needed.\x0a   The returned fn closes over `fns` and reads it only, so it is safe\x0a   to call from any thread.\x0a   Example: `((comp inc #(* 2 %)) 5)` \xe2\x86\x92 11.\x0a   For multi-argument composition, compose explicitly with `fn`.\x0a   `comp-step` is tail-recursive (`recur`), so composing many fns\x0a   does not grow the stack.\x0a   See also `partial`, `complement`."
-leaf meta 12 "\x02:arglists"
-leaf meta 13 "\x01&"
-leaf meta 14 "\x01fns"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[& t0] [:fn [[t1] t1]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

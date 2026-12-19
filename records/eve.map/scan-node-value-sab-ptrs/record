@@ -2,29 +2,7 @@ vs-record 1
 name eve.map/scan-node-value-sab-ptrs
 source vendor/eve/src/eve/map.cljc
 span sha256:f4cc4ae0d09b1db9908a6746eb8b1d339b06503eb453c58a38ebb98b1af30928 2131
-module meta meta.wasm sha256:d5365e36b73f24be042c445df7b7b9df83037a08180e2b3e77af7bbbabdb6725 1115 kind=0
-module fn fn.wasm sha256:aead185844a95cc285fc8963a2fde741e32cb67d78246ad6b4c300e4a9badb13 23877 kind=1 arity=66
-leaf meta 0 "eve.map/scan-node-value-sab-ptrs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scan-node-value-sab-ptrs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Scan a HAMT bitmap node's inline values for SAB pointer tags (0x10-0x13, 0x1C, and an eve-deftype's type-id,\x0a   0x40-0xEC). Returns a vector of [tag nested-offset key-bytes] for each nested Eve collection."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01node-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:836095e98dcc8f125c40c7d246e06407ddec7bede8b2e6daa13cd438293c1f51 24215 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "number?"
 leaf fn 2 "mmap/u8"
@@ -54,14 +32,10 @@ leaf fn 25 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 26 "identity"
 leaf fn 27 "vs.core/rt-vec-lit"
 leaf fn 28 "conj!"
-inline eve.hamt-util/popcount32
-inline eve.map/kv-data-start-off
-inline eve.slab-io/read-bytes
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/scan-node-value-sab-ptrs" ["sio" "node-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :op "long" ["raw"] [4 :var "node-off"]]]] [5 :let "node-type" [6 :call "eve.slab-io/read-u8" [7 :var "sio'1"] [8 :var "node-off'1"] [9 :const 0]] [10 :if [11 :any "no-axiom =="] [12 :let "data-bm" [13 :call "eve.slab-io/read-i32" [14 :var "sio'1"] [15 :var "node-off'1"] [16 :const 4]] [17 :let "node-bm" [18 :call "eve.slab-io/read-i32" [19 :var "sio'1"] [20 :var "node-off'1"] [21 :const 8]] [22 :let "dc" [23 :call "eve.hamt-util/popcount32" [24 :var "data-bm"]] [25 :let "kv-off" [26 :call "eve.map/kv-data-start-off" [27 :var "data-bm"] [28 :var "node-bm"]] [29 :loop [["i" [30 :const 0]] ["pos" [31 :var "kv-off"]] ["result" [32 :op "vector" []]]] [33 :if [34 :any "no-axiom vs.core/num-ge"] [35 :var "result"] [36 :let "klen" [37 :call "eve.slab-io/read-i32" [38 :var "sio'1"] [39 :var "node-off'1"] [40 :var "pos"]] [41 :let "val-pos" [42 :op "+" ["raw" "raw" "raw"] [43 :var "pos"] [44 :const 4] [45 :var "klen"]] [46 :let "vlen" [47 :call "eve.slab-io/read-i32" [48 :var "sio'1"] [49 :var "node-off'1"] [50 :var "val-pos"]] [51 :let "val-data-pos" [52 :op "+" ["raw" "raw"] [53 :var "val-pos"] [54 :const 4]] [55 :let "next-pos" [56 :op "+" ["raw" "raw"] [57 :var "val-data-pos"] [58 :var "vlen"]] [59 :let "result'1" [60 :if [61 :any "no-axiom vs.core/num-ge"] [62 :let "m0" [63 :call "eve.slab-io/read-u8" [64 :var "sio'1"] [65 :var "node-off'1"] [66 :var "val-data-pos"]] [67 :let "m1" [68 :call "eve.slab-io/read-u8" [69 :var "sio'1"] [70 :var "node-off'1"] [71 :op "+" ["box" "box"] [72 :var "val-data-pos"] [73 :const 1]]] [74 :if [75 :let "and__0" [76 :any "no-axiom =="] [77 :if [78 :var "and__0"] [79 :any "no-axiom =="] [80 :var "and__0"]]] [81 :let "tag" [82 :call "eve.slab-io/read-u8" [83 :var "sio'1"] [84 :var "node-off'1"] [85 :op "+" ["box" "box"] [86 :var "val-data-pos"] [87 :const 2]]] [88 :if [89 :let "or__0" [90 :let "and__0'1" [91 :any "no-axiom vs.core/num-ge"] [92 :if [93 :var "and__0'1"] [94 :any "no-axiom vs.core/num-le"] [95 :var "and__0'1"]]] [96 :if [97 :var "or__0"] [98 :var "or__0"] [99 :let "or__1" [100 :any "no-axiom =="] [101 :if [102 :var "or__1"] [103 :var "or__1"] [104 :let "and__0'2" [105 :any "no-axiom vs.core/num-ge"] [106 :if [107 :var "and__0'2"] [108 :any "no-axiom vs.core/num-le"] [109 :var "and__0'2"]]]]]]] [110 :let "nested-off" [111 :call "eve.slab-io/read-i32" [112 :var "sio'1"] [113 :var "node-off'1"] [114 :op "+" ["box" "box"] [115 :var "val-data-pos"] [116 :const 3]]] [117 :op "conj" ["any" "any"] [118 :var "result"] [119 :any "vector-items"]]] [120 :var "result"]]] [121 :var "result"]]]] [122 :var "result"]] [123 :recur [124 :op "inc" ["raw"] [125 :var "i"]] [126 :var "next-pos"] [127 :var "result'1"]]]]]]]]]]]]]] [128 :const nil]]]]]
 cost none :callee 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,4 +1,3 @@
-clojure.core/merge
 eve.atom/deref-deliver
 eve.atom/pin-epoch!
 eve.atom/unpin-epoch!
@@ -7,13 +6,9 @@ eve.atom/view-read-fn
 eve.atom/view-unpin!
 eve.deftype-proto.data/ROOT_EPOCH_OFFSET
 eve.mem/-load-i32
-list
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-by-name

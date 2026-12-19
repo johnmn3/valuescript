@@ -3,19 +3,16 @@ name eve.net.ell2/P-2-BE
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:d4dc516a68a1428326ea2346981b82f98968884dcd9e1d75e8a9c6c0e18a71c9 55
 module value value.wasm sha256:d8dbe662a80b0c2b133c85ec8283a084be84812aa57806c8b6556af678c0a831 544 kind=2
-module meta meta.wasm sha256:71facb5590fc98770ce3f1d3f7672d3a5d8e9bafe99d3359a61a89fa97d5ce48 484 kind=0
 leaf value 0 "eve.net.ell2/P-2-BE"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "repeat"
 leaf value 3 "into"
 leaf value 4 "conj"
 leaf value 5 "vs.core/rt-def-set!"
-leaf meta 0 "eve.net.ell2/P-2-BE"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:vec :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ell2/P-2-BE" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

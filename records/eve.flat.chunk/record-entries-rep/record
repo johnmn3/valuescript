@@ -2,28 +2,7 @@ vs-record 1
 name eve.flat.chunk/record-entries-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:da4d6a9955ae458b570f7cbe442edaa74bf9dee7e31aa19c15def87aae7ed047 213
-module meta meta.wasm sha256:136dbff5616082ea2ea1e3d2c1b30758bc9982be5726499595a240d77aee9331 950 kind=0
 module fn fn.wasm sha256:f7e86ee1501087cb4f583b38f792627c121c4ec687732785313f5fc70af7147c 1055 kind=1 arity=67
-leaf meta 0 "eve.flat.chunk/record-entries-rep"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01record-entries-rep"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The rep of a typed value: a TypedVal over its entries' reps."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tkey"
-leaf meta 12 "\x01fp"
-leaf meta 13 "\x01entries"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "array-map"
 leaf fn 1 "vs.core/prog-h-lin-asis?"
 leaf fn 2 "clo-7505858d8d79ccb8"
@@ -35,10 +14,10 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "\x02:vs-lay--1536169871"
 leaf fn 9 "vs.core/rt-struct-alloc-t"
 leaf fn 10 "vs.core/rt-struct-set-mut"
-inline eve.flat.chunk/TypedVal--vs-new
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t2 t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/record-entries-rep" ["tkey" "fp" "entries"] [1 :call "eve.flat.chunk/TypedVal--vs-new" [2 :var "tkey"] [3 :var "fp"] [4 :let "i--vs-lin" [5 :any "no-axiom array-map"] [6 :let "c--vs-lin" [7 :var "entries"] [8 :if [9 :any "no-axiom vs.core/prog-h-lin-asis?"] [10 :any "no-axiom reduce"] [11 :any "no-axiom vs.core/prog-h-lin-seal"]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

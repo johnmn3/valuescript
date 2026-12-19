@@ -2,13 +2,44 @@ vs-record 1
 name vs.base.region/round-up
 source src/vs/base/region.vs
 span sha256:217412e2553d0548ba7c199486233b68e5b5666775a71f8b54270974470336c9 73
-module fn fn.wasm sha256:ab80691280583e65b1b7f519b2a7c5f21b18c85bbf5c17769f63ed2694e6dfe9 725 kind=1 arity=65
+module fn fn.wasm sha256:1657529d5d96a87049efd13e6132069d26f6cf879ac071285fd6cfe8b3a54c68 602 kind=1 arity=65
 leaf fn 0 "vs.base.region/WASM_PAGE"
 leaf fn 1 "lookup-value"
-leaf fn 2 "quot"
+leaf fn 2 "vs.core/num-dec"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-mul"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :mul :long t3 t1] [:Arith :quot t2 :long t3]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/round-up" ["n"] [1 :any "no-axiom *"]]
-cost none :any 1
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/round-up" ["n"] [1 :op "*" ["raw" "raw"] [2 :const "#'vs.base.region/WASM_PAGE"] [3 :op "quot" ["raw" "raw"] [4 :op "+" ["raw" "raw"] [5 :var "n"] [6 :op "dec" ["raw"] [7 :const "#'vs.base.region/WASM_PAGE"]]] [8 :const "#'vs.base.region/WASM_PAGE"]]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp s.1 192
+cost lp s.2 8
+cost lp s.3 48
+cost lp s.4 32
+cost lp s.5 8
+cost lp s.6 16
+cost lp s.7 8
+cost lp s.8 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 192
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

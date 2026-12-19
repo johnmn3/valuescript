@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/rd-rewrite
 source src/vs/analyzer.vs
 span sha256:6f6c526ebe9e29086d5b1c2ed76e0579fe7c15a54c00527807b35dec8bacd95c 2638
-module fn fn.wasm sha256:a98bd428c9544dd579f46361deaac516e64dea36cfb34df3e9342cf0448f592c 11329 kind=1
-module meta meta.wasm sha256:27cec1e48fa8d3b0cc2717acb048fa983f4eb212a16d83fa1b0948668a463351 690 kind=0
+module fn fn.wasm sha256:1026b1d3bc8c9522c0197a715f1691f86a8a24d25655643e4a6827823b7bd076 11797 kind=1
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -46,26 +45,13 @@ leaf fn 38 "/"
 leaf fn 39 " before a form that may read it"
 leaf fn 40 "vs.analyzer/rd-force-form"
 leaf fn 41 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/rd-rewrite"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-rewrite"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
 inline vs.analyzer/rd-vars-vec
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

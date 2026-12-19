@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/interleave-any-nil?
 vs.core/interleave-append-lazy
 vs.core/interleave-cons-firsts
 vs.core/interleave-cons-rests
 vs.core/interleave-cons-seqs
 vs.core/node-seq
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/vs-lazy-seq
 vs.macros/defn-core

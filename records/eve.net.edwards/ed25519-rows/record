@@ -2,27 +2,7 @@ vs-record 1
 name eve.net.edwards/ed25519-rows
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
-module meta meta.wasm sha256:10294ec41a70cc2d4abd89abda633ba02308e4198cf4de1b7c3040090d34b7e0 1193 kind=0
 module fn fn.wasm sha256:e7c4d9a997f9083804f3d4da699082e42d323cff48b2b33c82f50422b71206d4 1538 kind=1 arity=67
-leaf meta 0 "eve.net.edwards/ed25519-rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.edwards"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ed25519-rows"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Ed25519's public key and signature (RFC 8032 \xc2\xa75.1.5, \xc2\xa75.1.6) over ed = (make ops) and sha512 (bytes \xe2\x86\x92 64 bytes): the\x0a   seed's SHA-512, its clamped low half the secret scalar a, A = [a]B; r = SHA-512(high half \xe2\x80\x96 M) mod L, R = [r]B,\x0a   S = r + SHA-512(R \xe2\x80\x96 A \xe2\x80\x96 M)\xc2\xb7a mod L, the signature R \xe2\x80\x96 S. Deterministic, as the RFC; variable-time, as make's walk."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ops"
-leaf meta 12 "\x01ed"
-leaf meta 13 "\x01sha512"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:from-be"
@@ -47,8 +27,10 @@ leaf fn 20 "conj"
 leaf fn 21 "clo-21845e32298fc91d"
 leaf fn 22 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Conj t2 [:any [:no-summary "rseq"]] t5] [:Conj t2 t3 t4] [:Get t1 [:key :base] t11] [:Get t1 [:key :scalarmult] [:fn [[[:any [:no-instance :Seqable "[:tuple [:vec :none] [:vec :none]]"]] t11] t12]]] [:Get t1 [:key :scalarmult] [:fn [[[:vec [:any [:no-summary "rseq"]]] t11] t2]]] [:Get t6 [:key :add] [:fn [[t7 t8] t9]]] [:Get t6 [:key :from-be] [:fn [[[:vec [:any [:no-summary "rseq"]]]] t9]]] [:Get t6 [:key :mod] [:fn [[t9 t9] t7]]] [:Get t6 [:key :mul] [:fn [[t7 t9] t8]]] [:Get t6 [:key :to-be] [:fn [[t7 :long] t10]]] [:Join [:map :keyword t13] t0 t6] [:Seqable t0 [:tuple :keyword t13]] [:Seqable t10 t14] [:Seqable t12 t3]] [:fn [[t0 t1 [:fn [[[:vec [:any :ambiguous]]] :nil]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.edwards/ed25519-rows" ["ops" "ed" "sha512"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "from-be" [9 :any "dom get"] [10 :let "to-be" [11 :any "dom get"] [12 :let "mul" [13 :any "dom get"] [14 :let "add" [15 :any "dom get"] [16 :let "mod" [17 :any "dom get"] [18 :let "l" [19 :any "lcall"] [20 :let "le->int" [21 :fn []] [22 :let "int->le32" [23 :fn []] [24 :let "expand" [25 :fn []] [26 :let "public-key" [27 :fn []] [28 :any "map-items"]]]]]]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

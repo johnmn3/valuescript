@@ -1,7 +1,4 @@
-clojure.core/list
-clojure.core/merge
 clojure.core/nth
-clojure.core/with-meta
 eve.host/long
 eve.map/COLLISION_HEADER_SIZE
 eve.map/NODE_TYPE_COLLISION
@@ -15,8 +12,4 @@ reduce
 vs.core/char-count
 vs.core/num-add
 vs.core/num-long
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

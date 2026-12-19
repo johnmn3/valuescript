@@ -7,10 +7,11 @@ leaf fn 0 "java.lang.Integer/pos-lo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "java.lang.Integer/neg-lo"
 leaf fn 3 "java.lang.Number/decode-integral!"
-type 1 [:fn [[[:or :nil :string]] [:any :ambiguous]]]
-pipeline abi modules 104 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Integer/decode" ["nm"] [1 :call "java.lang.Number/decode-integral!" [2 :var "nm"] [3 :const 0] [4 :any "op var"] [5 :const 0] [6 :any "op var"]]]
-cost none :any 4
+type 1 [:all [t0] [[:Counted [:or :nil t0]]] [:fn [[[:or :nil t0]] :long]]]
+pipeline abi modules 100 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Integer/decode" ["nm"] [1 :call "java.lang.Number/decode-integral!" [2 :var "nm"] [3 :const 0] [4 :const "#'java.lang.Integer/pos-lo"] [5 :const 0] [6 :const "#'java.lang.Integer/neg-lo"]]]
+cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

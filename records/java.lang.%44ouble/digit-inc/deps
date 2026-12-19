@@ -1,8 +1,4 @@
-+
--
-<
 assoc
-clojure.core/assoc!
 clojure.core/map?
 clojure.core/meta
 clojure.core/nil?
@@ -11,8 +7,15 @@ clojure.core/record?
 clojure.core/transient
 clojure.core/vector?
 cons
-count
-nth
 vec
+vs.core/char-count
+vs.core/num-add
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog--assoc!--3
+vs.core/prog--nth--2
+vs.core/rt-assoc-door
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/cond-core
 vs.macros/defn-core

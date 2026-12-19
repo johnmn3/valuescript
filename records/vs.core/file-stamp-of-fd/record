@@ -32,5 +32,9 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/fr-u64
 inline vs.core/prog--vector--4
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps wasi:filesystem/types
+caps-direct wasi:filesystem/types wasi/fd-filestat
+caps-path wasi:filesystem/types vs.core/file-stamp-of-fd wasi/fd-filestat
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

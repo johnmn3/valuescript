@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Arrays/copyOfRange
 source src/java/util/Arrays.vs
 span sha256:06d27e60c950bae0c794651c3196a59f094212d631b78be2bc7991dcf4cd489e 491
-module fn fn.wasm sha256:0ffa5e2e98f0dcdba85fac66adfe74fb74f2f09019c3b532f20676e4cfaa3221 2545 kind=1 arity=67
+module fn fn.wasm sha256:0d66dac85760fa6cce950b4fee70d4a0b72fb72413ee67127c59e457cffb2034 4403 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -11,34 +11,43 @@ leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
 leaf fn 6 "vec"
 leaf fn 7 "identity"
-leaf fn 8 "less-than"
-leaf fn 9 "count"
-leaf fn 10 "greater-than"
-leaf fn 11 "Array index out of range: "
-leaf fn 12 "str"
-leaf fn 13 "java.lang.ArrayIndexOutOfBoundsException"
-leaf fn 14 " > "
-leaf fn 15 "java.lang.IllegalArgumentException"
-leaf fn 16 "java.util.Arrays/-default-of"
-leaf fn 17 "make-array"
-leaf fn 18 "clo-856fe42167d75eb8"
-leaf fn 19 "range"
-leaf fn 20 "map"
-leaf fn 21 "vector"
-leaf fn 22 "lookup-value"
-leaf fn 23 "map-indexed"
-leaf fn 24 "vs.core/rt-kvec?"
-leaf fn 25 "seq"
-leaf fn 26 "first"
-leaf fn 27 "nth"
-leaf fn 28 "second"
-leaf fn 29 "aset"
-leaf fn 30 "next"
-leaf fn 31 "vs.core/rt-drop-own"
-type 1 [:all [t0 t1 t2] [[:Join t1 [:or :boolean :long :nil] t2] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :string :string] [:any [:no-summary "make-array"]]]]]
-pipeline abi modules 26 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Arrays/copyOfRange" ["a" "from" "to"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "v" [9 :any "no-axiom vec"] [10 :let "_'1" [11 :if [12 :let "or__0" [13 :any "no-axiom <"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom >"]]] [18 :call "java.util.Arrays/-aioobe" [19 :var "from"]] [20 :const nil]] [21 :let "_'2" [22 :if [23 :any "no-axiom >"] [24 :call "vs.interop/throw!" [25 :const :other] [26 :any "no-axiom str"]] [27 :const nil]] [28 :let "d" [29 :call "java.util.Arrays/-default-of" [30 :var "v"]] [31 :let "r" [32 :any "no-axiom make-array"] [33 :let "_'3" [34 :any "no-axiom vs.core/rt-drop-own"] [35 :var "r"]]]]]]]]]
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "Array index out of range: "
+leaf fn 11 "vs.core/rt-str2-door-l"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 15 " > "
+leaf fn 16 "str"
+leaf fn 17 "java.lang.IllegalArgumentException"
+leaf fn 18 "java.util.Arrays/-default-of"
+leaf fn 19 "make-array"
+leaf fn 20 "clo-f57932fa24aafaca"
+leaf fn 21 "range"
+leaf fn 22 "map"
+leaf fn 23 "vector"
+leaf fn 24 "lookup-value"
+leaf fn 25 "map-indexed"
+leaf fn 26 "vs.core/rt-kvec?"
+leaf fn 27 "seq"
+leaf fn 28 "first"
+leaf fn 29 "vs.core/rt-nth-door"
+leaf fn 30 "vs.core/prog--nth--2"
+leaf fn 31 "vs.core/num-add"
+leaf fn 32 "second"
+leaf fn 33 "aset"
+leaf fn 34 "next"
+leaf fn 35 "vs.core/rt-drop-own"
+leaf fn 36 "vs.core/num-lt"
+leaf fn 37 "vs.core/num-gt"
+leaf fn 38 "vs.core/rt-str2-door"
+leaf fn 39 "vs.core/num-sub"
+type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :string :string] [:any [:no-summary "make-array"]]]]]
+pipeline abi modules 23 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Arrays/copyOfRange" ["a" "from" "to"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "v" [9 :any "no-axiom vec"] [10 :let "_'1" [11 :if [12 :let "or__0" [13 :any "op < on a non-number"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "op > on a non-number"]]] [18 :call "java.util.Arrays/-aioobe" [19 :var "from"]] [20 :const nil]] [21 :let "_'2" [22 :if [23 :any "op > on a non-number"] [24 :call "vs.interop/throw!" [25 :const :other] [26 :any "no-axiom str"]] [27 :const nil]] [28 :let "d" [29 :call "java.util.Arrays/-default-of" [30 :var "v"]] [31 :let "r" [32 :any "no-axiom make-array"] [33 :let "_'3" [34 :any "no-axiom vs.core/rt-drop-own"] [35 :var "r"]]]]]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

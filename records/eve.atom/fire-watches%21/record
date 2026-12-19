@@ -2,28 +2,7 @@ vs-record 1
 name eve.atom/fire-watches!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6c436810e5600daff263dcc2d79ad1dd26b81521eebfed8b711640ad1ddb8854 241
-module meta meta.wasm sha256:2b0f3bcb233a3b66cafbcd8ddcf1ba831f6ba86408c88595c284d631dcf13ccf 975 kind=0
 module fn fn.wasm sha256:be2e76b2b01cac809ab647db3c790d81899ce5426816b8795bf48e4517b7b8e3 1648 kind=1 arity=68
-leaf meta 0 "eve.atom/fire-watches!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fire-watches!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Fire a watches map ({key cb}) at target with old/new:\x0a   (cb key target old new), in map order, exceptions propagating\x0a   to the caller."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01watches"
-leaf meta 12 "\x01target"
-leaf meta 13 "\x01old"
-leaf meta 14 "\x01new"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -37,8 +16,9 @@ leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 "apply"
 leaf fn 11 "next"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t0] [:Join [:or :nil [:seq t10]] t5 t7] [:Join t0 :nil t8] [:Join t4 :nil t5] [:Join t6 t7 [:or :nil t4]] [:Join t8 [:or :nil [:seq t9]] t6] [:Seqable t0 t9] [:Seqable t4 t10]] [:fn [[t0 t1 t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/fire-watches!" ["watches" "target" "old" "new"] [1 :let "_" [2 :loop [["doseq__0" [3 :let "doseq-c__0" [4 :var "watches"] [5 :if [6 :any "no-axiom vs.core/rt-kvec?"] [7 :if [8 :op "<" ["raw" "raw"] [9 :const 0] [10 :any "count-receiver"]] [11 :var "doseq-c__0"] [12 :const nil]] [13 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [14 :if [15 :any "no-axiom vs.core/rt-kvec?"] [16 :const 0] [17 :const -1]]] ["doseq-n__0" [18 :if [19 :op "<" ["raw" "raw"] [20 :var "doseq-i__0"] [21 :const 0]] [22 :const 0] [23 :any "count-receiver"]]]] [24 :if [25 :var "doseq__0"] [26 :let "vec__0" [27 :if [28 :op "<" ["raw" "raw"] [29 :var "doseq-i__0"] [30 :const 0]] [31 :any "no-axiom clojure.core/first"] [32 :any "dom nth"]] [33 :let "k" [34 :any "no-axiom clojure.core/nth"] [35 :let "cb" [36 :any "no-axiom clojure.core/nth"] [37 :let "_'1" [38 :any "lcall"] [39 :recur [40 :if [41 :op "<" ["raw" "raw"] [42 :var "doseq-i__0"] [43 :const 0]] [44 :any "no-axiom clojure.core/next"] [45 :if [46 :op "<" ["raw" "raw"] [47 :op "+" ["raw" "raw"] [48 :var "doseq-i__0"] [49 :const 1]] [50 :var "doseq-n__0"]] [51 :var "doseq__0"] [52 :const nil]]] [53 :if [54 :op "<" ["raw" "raw"] [55 :var "doseq-i__0"] [56 :const 0]] [57 :const -1] [58 :op "+" ["raw" "raw"] [59 :var "doseq-i__0"] [60 :const 1]]] [61 :var "doseq-n__0"]]]]]] [62 :const nil]]] [63 :const nil]]]
 cost none :any 6
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

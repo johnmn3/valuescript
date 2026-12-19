@@ -1,6 +1,5 @@
 ==
 clojure.core/identical?
-clojure.core/merge
 clojure.core/nth
 contains?
 eve.encoding/illegal-argument
@@ -10,7 +9,6 @@ eve.obj.impl/-obj-parts
 eve.obj/field-info
 eve.slab-io/cas-i32!
 eve.slab-io/read-i32
-list
 not
 str
 vs.core/num-add
@@ -18,13 +16,9 @@ vs.core/num-long
 vs.core/num-neg?
 vs.core/num-uint
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-not-core

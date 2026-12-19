@@ -3,7 +3,6 @@ name vs.analyzer/par-seed
 source src/vs/analyzer.vs
 span sha256:e7e076d0e9d92d1e8f657d3e91b106fc34b84be1a72dc932bbf77d05b8d71f25 672
 module fn fn.wasm sha256:3432e15c872c80ed1ed09f8e2fb09fcb6cb08b3908cda5b4ec917fee7e09d813 2040 kind=1
-module meta meta.wasm sha256:fde21782f284f84ae4a4662bc4955241cd955cd16265f28e5e7eee22708266c6 710 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -27,24 +26,6 @@ leaf fn 19 "pos-int?"
 leaf fn 20 "clojure.core"
 leaf fn 21 "vec"
 leaf fn 22 "vs.analyzer/accumulator-3"
-leaf meta 0 "vs.analyzer/par-seed"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-seed"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "\x01top"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-walk-or
 inline vs.analyzer/par-c
 inline vs.analyzer/par-l2
@@ -55,5 +36,7 @@ inline vs.analyzer/par-s
 inline vs.analyzer/par-t
 inline vs.analyzer/par-v
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :string [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

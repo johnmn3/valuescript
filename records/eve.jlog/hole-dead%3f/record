@@ -2,30 +2,7 @@ vs-record 1
 name eve.jlog/hole-dead?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:e985d66a57b6d9ff1922af1e3097bc3ad993b9bf8a22ad97d82b06a0949c346b 563
-module meta meta.wasm sha256:67b6a5ec4a32fafc7ab5bb19b7b2227d7ccbf2d47c035d57f5b63cb0ed80977c 1104 kind=0
 module fn fn.wasm sha256:85091124fc9e0b8676dcdf3be3ea7d069f07519e97c0ec06611b8d2a0a7a219c 3445 kind=1 arity=69
-leaf meta 0 "eve.jlog/hole-dead?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hole-dead?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Whether the reserver of hole H (an unsealed seq at the watermark) is dead: its owner word names H and a worker\x0a   STALE? judges dead, or (never named) the hole has stood for STALE-MS since WAITED-SINCE."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01log"
-leaf meta 12 "\x01h"
-leaf meta 13 "\x01stale?"
-leaf meta 14 "\x01stale-ms"
-leaf meta 15 "\x01waited-since"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -45,12 +22,11 @@ leaf fn 15 "vs.core/rt-ptc-call2"
 leaf fn 16 "System/currentTimeMillis"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "vs.core/num-gt"
-inline eve.jlog/sowner-off
-inline eve.mem/-load-i32
-inline eve.process/now-ms
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t5 :long t6] [:Arith :mul :long t6 t8] [:Arith :mul :long t7 t5] [:Arith :sub [:any [:no-summary "System/currentTimeMillis"]] t3 t9] [:Get t0 [:key :mask] :long] [:Get t0 [:key :r] t12] [:Get t10 [:key :n] t7] [:Get t10 [:key :s] t11] [:Join [:map :keyword t14] t0 t10] [:Join t1 :boolean t13] [:Join t13 :boolean t4] [:Seqable t0 [:tuple :keyword t14]]] [:fn [[t0 :long [:fn [[:long] t1]] t2 t3] t4]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/hole-dead?" ["log" "h" "stale?" "stale-ms" "waited-since"] [1 :let "w" [2 :call "eve.mem/-load-i32" [3 :any "dom get"] [4 :call "eve.jlog/sowner-off" [5 :var "log"] [6 :const 0] [7 :op "bit-and" ["box" "box"] [8 :var "h"] [9 :any "dom get"]]]] [10 :if [11 :any "no-axiom =="] [12 :let "owner" [13 :op "dec" ["raw"] [14 :op "bit-and" ["raw" "raw"] [15 :var "w"] [16 :const 16383]]] [17 :let "and__0" [18 :any "no-axiom vs.core/num-ge"] [19 :if [20 :var "and__0"] [21 :any "lcall"] [22 :var "and__0"]]]] [23 :op ">" ["raw" "raw"] [24 :op "-" ["raw" "raw"] [25 :call "eve.process/now-ms"] [26 :var "waited-since"]] [27 :var "stale-ms"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/hole-dead?" ["log" "h" "stale?" "stale-ms" "waited-since"] [1 :let "w" [2 :call "eve.mem/-load-i32" [3 :any "dom get"] [4 :call "eve.jlog/sowner-off" [5 :var "log"] [6 :const 0] [7 :op "bit-and" ["box" "box"] [8 :var "h"] [9 :any "dom get"]]]] [10 :if [11 :any "no-axiom =="] [12 :let "owner" [13 :op "dec" ["raw"] [14 :op "bit-and" ["raw" "raw"] [15 :var "w"] [16 :const 16383]]] [17 :let "and__0" [18 :any "no-axiom vs.core/num-ge"] [19 :if [20 :var "and__0"] [21 :call "@stale?" [22 :var "owner"]] [23 :var "and__0"]]]] [24 :op ">" ["raw" "raw"] [25 :op "-" ["raw" "raw"] [26 :call "eve.process/now-ms"] [27 :var "waited-since"]] [28 :var "stale-ms"]]]]]
 cost none :any 3
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.jlog/hole-dead? eve.process/now-ms System/currentTimeMillis
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

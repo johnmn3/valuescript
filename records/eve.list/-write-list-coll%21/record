@@ -2,28 +2,7 @@ vs-record 1
 name eve.list/-write-list-coll!
 source vendor/eve/src/eve/list.cljc
 span sha256:3db75624c4f0326b1e311c465f23f07a63b54f0612b479afa779207bcef4094c 792
-module meta meta.wasm sha256:fa10aedf1840ec0a39f27f40d8326688261934ce6120cb56d8b5fcb1d20f9aa0 1005 kind=0
 module fn fn.wasm sha256:29457d0a78a8826b7a540108c8652b1517c6bd4268865e2edb96f3d18705b468 1209 kind=1 arity=67
-leaf meta 0 "eve.list/-write-list-coll!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.list"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-write-list-coll!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Serialize a Clojure list/seq to slab as an Eve linked list. Returns header offset.\x0a   sio is explicit (first parameter)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01_serialize-elem"
-leaf meta 13 "\x01coll"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -35,10 +14,10 @@ leaf fn 7 "vs.core/rt-nth-door"
 leaf fn 8 "vs.core/prog--nth--2"
 leaf fn 9 "eve.codec/value+sio->eve-bytes"
 leaf fn 10 "eve.list/alloc-list-node!"
-inline eve.codec/encode-value
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:or :nil t0] :long t3] [:Arith :add t3 :long t4] [:Seqable t2 t5]] [:fn [[[:or :nil t0] t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.list/-write-list-coll!" ["sio" "_serialize-elem" "coll"] [1 :let "elems" [2 :any "no-axiom vec"] [3 :let "cnt" [4 :op "count" ["any"] [5 :var "elems"]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :call "eve.list/write-list-header!" [9 :var "sio"] [10 :const 0] [11 :any "op var"]] [12 :let "head-off" [13 :loop [["i" [14 :op "dec" ["raw"] [15 :var "cnt"]]] ["next-off" [16 :any "op var"]]] [17 :if [18 :any "no-axiom vs.core/num-neg?"] [19 :var "next-off"] [20 :recur [21 :op "dec" ["raw"] [22 :var "i"]] [23 :call "eve.list/alloc-list-node!" [24 :var "sio"] [25 :var "next-off"] [26 :call "eve.codec/encode-value" [27 :var "sio"] [28 :any "dom nth"]]]]]] [29 :call "eve.list/write-list-header!" [30 :var "sio"] [31 :var "cnt"] [32 :var "head-off"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.list/-write-list-coll!" ["sio" "_serialize-elem" "coll"] [1 :let "elems" [2 :any "no-axiom vec"] [3 :let "cnt" [4 :op "count" ["any"] [5 :var "elems"]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :call "eve.list/write-list-header!" [9 :var "sio"] [10 :const 0] [11 :const "#'eve.deftype-proto.alloc/NIL_OFFSET"]] [12 :let "head-off" [13 :loop [["i" [14 :op "dec" ["raw"] [15 :var "cnt"]]] ["next-off" [16 :const "#'eve.deftype-proto.alloc/NIL_OFFSET"]]] [17 :if [18 :any "no-axiom vs.core/num-neg?"] [19 :var "next-off"] [20 :recur [21 :op "dec" ["raw"] [22 :var "i"]] [23 :call "eve.list/alloc-list-node!" [24 :var "sio"] [25 :var "next-off"] [26 :call "eve.codec/encode-value" [27 :var "sio"] [28 :any "dom nth"]]]]]] [29 :call "eve.list/write-list-header!" [30 :var "sio"] [31 :var "cnt"] [32 :var "head-off"]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

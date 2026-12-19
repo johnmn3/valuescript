@@ -3,10 +3,7 @@ name vs.wasm.backend/host-type
 source src/vs/wasm/backend.vs
 span sha256:a02c750ddd0a54d4bb9f75bd8c2b04328e4bc1b6de3dd38ab6072bf2572397b7 20
 module value value.wasm sha256:d7b1f6895c2dd14af2b89064dc248c625ea2ddfafee45140c980ab7c16628019 316 kind=2
-module meta meta.wasm sha256:06e63b501c8d2e91c5a4ac5919b042bad8c30716f8473bf92d760f6fe6f48168 415 kind=0
-leaf meta 0 "vs.wasm.backend/host-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

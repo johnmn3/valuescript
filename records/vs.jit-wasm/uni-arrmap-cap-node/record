@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-arrmap-cap-node
 source src/vs/jit_wasm.vs
 span sha256:13e5cba33f9f92b2d77e29e5f04e0e2e83979bd1529ae5be0331626388451735 204
-module fn fn.wasm sha256:9cd36c27da8e7b7f78f2c3766188728124950abbe91e518577bf8e25fb8d1048 7287 kind=1
+module fn fn.wasm sha256:c6726a29a81e4c8041d8bd871cfdd841709841eb2804269ab5d6ec1f1c30d83c 7599 kind=1
 module meta meta.wasm sha256:32c820863f909d247f3a175d5b2f172dfb8b13897106d7fa13808365f7230c2b 691 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -34,5 +34,7 @@ inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w7i-am-caps
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

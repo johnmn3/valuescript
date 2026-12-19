@@ -2,33 +2,16 @@ vs-record 1
 name eve.fsync/register!
 source vendor/eve/src/eve/fsync.cljc
 span sha256:9a3bdfbc3e2a57221759715198ac9dee08ad8518c92855c9b88ae5f0b17f6d54 547
-module meta meta.wasm sha256:b82ce72d8c9d2332c81235c13f27a583f9a6c462bf614d2d11530e46b7198afe 1273 kind=0
 module fn fn.wasm sha256:ff9d3a3414615ce607d14a5e1b2d5c15522aa522ef9eab0e979d6bbcbea802ec 685 kind=1 arity=65
-leaf meta 0 "eve.fsync/register!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.fsync"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01register!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The host's file syscalls: F, a fn of no arguments answering {:open-ro (fn [path] fd, negative when it cannot\x0a   open) :fstat (fn [fd] [inode size]) :seek-hole (fn [fd] the offset of the first hole) :fs-type (fn [fd] statfs\x0a   f_type) :sync-range (fn [fd] sync_file_range of the whole file, WAIT_BEFORE|WRITE|WAIT_AFTER) :fdatasync (fn [fd])\x0a   :close (fn [fd])} \xe2\x80\x94 or nil when they are not available here. Errors throw (a force must never report success over a\x0a   write that did not happen)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.fsync/provider"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-reset-door"
 leaf fn 3 "vs.core/rt-same?"
 leaf fn 4 "vs.core/prog--reset!--2"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.fsync/register!" ["f"] [1 :let "_" [2 :any "dom reset!"] [3 :const nil]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

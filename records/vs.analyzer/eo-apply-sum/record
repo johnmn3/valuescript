@@ -3,7 +3,6 @@ name vs.analyzer/eo-apply-sum
 source src/vs/analyzer.vs
 span sha256:8e85ba2e89b6f0a57f3f354aefac80e59daeb7b9950d3e41ecd30be4129c3d36 1106
 module fn fn.wasm sha256:83efb90cb741bb9b9dc67e738a88d4e0bb3c3774c803f6d60f90058e4567d6ac 5207 kind=1
-module meta meta.wasm sha256:65c2208321a9005e2434e15b0823eb1f3d99c447bde30348cf62e76654552e1a 688 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -35,22 +34,6 @@ leaf fn 27 "vs.analyzer/eo-fate!"
 leaf fn 28 "vs.analyzer/eo-inline-fn"
 leaf fn 29 "vs.analyzer/eo-fncall!"
 leaf fn 30 "vs.analyzer/eo-apply-vals"
-leaf meta 0 "vs.analyzer/eo-apply-sum"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-apply-sum"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-all-of
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-escape!
@@ -58,5 +41,7 @@ inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-lat?
 type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :long]] [:fn [[t0 [:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

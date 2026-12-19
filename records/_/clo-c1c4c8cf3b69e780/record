@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c1c4c8cf3b69e780
+source src/java/util/Collections.vs
+span sha256:887f9adf900dcf71c2ada4eb3bf7db3b17e555a1e9d2d0e5de5bf08d6f102255 585
+module clo-c1c4c8cf3b69e780 clo-c1c4c8cf3b69e780.wasm sha256:9ce932e5cfbe33d9f6b37bc326ffa7e11fda7524ea6dfe05796dec572f52dfe1 701 kind=1 cid=clo-c1c4c8cf3b69e780 capc=1 argc=3 arity=68
+leaf clo-c1c4c8cf3b69e780 0 "\x02:backing"
+leaf clo-c1c4c8cf3b69e780 1 "vs.core/rt-get-door"
+leaf clo-c1c4c8cf3b69e780 2 "vs.core/prog--get--2"
+leaf clo-c1c4c8cf3b69e780 3 "vs.interop/invoke"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

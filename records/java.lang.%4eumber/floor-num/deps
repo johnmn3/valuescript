@@ -1,6 +1,6 @@
--
-<
-not=
-quot
+vs.core/num-lt
+vs.core/num-not-equals
+vs.core/num-quot
+vs.core/num-sub
 vs.macros/and-core
 vs.macros/defn-core

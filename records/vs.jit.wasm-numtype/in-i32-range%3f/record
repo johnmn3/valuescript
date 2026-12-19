@@ -2,24 +2,11 @@ vs-record 1
 name vs.jit.wasm-numtype/in-i32-range?
 source src/vs/jit/wasm_numtype.vs
 span sha256:0b99deb54d4f1819e59d1dc22291a15a2994b43beb89eaeec9f2b758eef1fc33 79
-module fn fn.wasm sha256:e581b90d24933033fe6ca3ee891509dda4e98b4da4bfb96a36d083c7ee555015 673 kind=1
-module meta meta.wasm sha256:ba38921be9573ca16e8ef1794349e0ec9484c7cdfa479f102315f4536e22e86a 680 kind=0
-leaf fn 0 "vs.core/num-lt"
-leaf fn 1 "vs.core/num-gt"
-leaf meta 0 "vs.jit.wasm-numtype/in-i32-range?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-numtype"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01in-i32-range?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:471024ed63b9b0d8c5bd94d9f23f4007021604a47c6107b3cd5accfc08f25b4a 706 kind=1
+leaf fn 0 "vs.core/rt-dbl-bits"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-gt"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/task-fire!
 source src/vs/core.vs
 span sha256:b00ca46ad673b3467aefdbc03589243bd175b3112a0f2cbbcd3cccb5abf663ed 450
 module fn fn.wasm sha256:62aa328f0534bd83b2594c2ddd10b19ad709eba285c5c53df75c81141dfa084a 1598 kind=1
-module meta meta.wasm sha256:524e4efe16917aced84557155d838632471015d1d7d27fb828abeb5b734b405d 664 kind=0
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -25,25 +24,15 @@ leaf fn 17 "vs.core/task-run!"
 leaf fn 18 "vs.core/task-run-micro!"
 leaf fn 19 "vs.core/rt-lng-bits"
 leaf fn 20 "vs.core/num-double"
-leaf meta 0 "vs.core/task-fire!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01task-fire!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01i"
-leaf meta 10 "\x01now"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/reset!
 inline vs.core/task-timers
 type 1 [:fn [[:long [:any [:no-summary "System/currentTimeMillis"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/task-fire! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/task-fire! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:io/streams vs.core/task-fire! vs.core/task-run! vs.core/task-report vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

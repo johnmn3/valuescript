@@ -2,12 +2,12 @@ vs-record 1
 name vs.interop/-own-method
 source src/vs/interop.vs
 span sha256:537796f991d79be3968fd7a5493316b18c98c81c950e5c60be5c7a75340001a4 370
-module fn fn.wasm sha256:ea9fd9120130885f241987de1b53cfbcb70c9dde780ea2918983c6df28b47a01 1655 kind=1 arity=66
+module fn fn.wasm sha256:651c56228aaadc615af3aebfa037271d39cc919e21f8991e89e4d4fba1a8e616 1677 kind=1 arity=66
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "empty?"
 leaf fn 2 "first"
 leaf fn 3 "java.lang.Object"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.interop/-builtin"
 leaf fn 6 "lookup-value"
 leaf fn 7 "deref"
@@ -20,8 +20,10 @@ leaf fn 13 "\x02:methods"
 leaf fn 14 "rest"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t2] [:Join t2 [:vec [:any :ambiguous]] t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] [:any :ambiguous]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/-own-method" ["cn" "mname"] [1 :loop [["cs" [2 :call "vs.interop/linearize" [3 :var "cn"]]]] [4 :if [5 :any "no-axiom empty?"] [6 :const nil] [7 :let "c" [8 :any "no-axiom first"] [9 :let "f" [10 :if [11 :any "no-axiom ="] [12 :const nil] [13 :any "dom get"]] [14 :if [15 :any "no-axiom nil?"] [16 :recur [17 :any "no-axiom rest"]] [18 :var "f"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/-own-method" ["cn" "mname"] [1 :loop [["cs" [2 :call "vs.interop/linearize" [3 :var "cn"]]]] [4 :if [5 :any "no-axiom empty?"] [6 :const nil] [7 :let "c" [8 :any "no-axiom first"] [9 :let "f" [10 :if [11 :any "= of other than numbers and chars"] [12 :const nil] [13 :any "dom get"]] [14 :if [15 :any "no-axiom nil?"] [16 :recur [17 :any "no-axiom rest"]] [18 :var "f"]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

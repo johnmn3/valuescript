@@ -2,33 +2,9 @@ vs-record 1
 name eve.array/afill!
 source vendor/eve/src/eve/array.cljc
 span sha256:d69df5bc3f6a9b2e355a494647d5f7b243df4bd496b9dd98c6faeb6aaec078d2 423
-module meta meta.wasm sha256:65b79bc86b594afca2e6dc293f7e2e49a30b4ec9eb2cbc2fbeeb5bdbabc3aeaf 1120 kind=0
 module fn fn.wasm sha256:abce669660b1914994797e9cd714713705903e2dcc4b2ce52c461e1d36ca9a7f 548 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:73fbe67f2edfd911406f94c4c3b84adb48e60ee5a108905b33d3081c091dd58c 581 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:f0681134f8c9c30e9d740961e5e18284736a4c779091516a783fdc25cec84dd6 2667 kind=1 arity=68
-leaf meta 0 "eve.array/afill!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01afill!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Fill array with value, optionally in range [start, end).\x0a   Returns the array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01EveArray"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01val"
-leaf meta 17 "\x01start"
-leaf meta 18 "\x01end"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.array/afill!"
@@ -52,11 +28,10 @@ leaf fn.2 13 "eve.array/IEveArray--vs-t--aset!"
 leaf fn.2 14 "vs.core/rt-ptc-call3"
 leaf fn.2 15 "vs.core/num-lt"
 leaf fn.2 16 "vs.core/num-inc"
-inline eve.array/aset!
-inline eve.core/count
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :min t8 [:any [:open-protocol "eve.core/ICounted"]] t9] [:Join t4 [:or :nil :string] [:or :nil :string]] [:Join t7 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 t1] t0] [[t2 t3 t4] t2] [[t5 t6 t7 t8] t5]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/afill!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

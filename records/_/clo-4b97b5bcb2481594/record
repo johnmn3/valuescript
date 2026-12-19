@@ -1,0 +1,9 @@
+vs-record 1
+name clo-4b97b5bcb2481594
+source src/java/lang/Boolean.vs
+span sha256:a16ac0f05ad0963f5c1f8dbf141cc1b350f26899d930a08652ceeae1c5a618df 485
+module clo-4b97b5bcb2481594 clo-4b97b5bcb2481594.wasm sha256:77c3647e0b6e65ae1eae1f1a8f26180aee84966036f4d36214ec990554960f5c 620 kind=1 cid=clo-4b97b5bcb2481594 capc=0 argc=2 arity=66
+leaf clo-4b97b5bcb2481594 0 "boolean?"
+leaf clo-4b97b5bcb2481594 1 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

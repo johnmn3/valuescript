@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 nil?
 vs.analyzer/eo-meta-mark
 vs.analyzer/eo-table-push!
 vs.analyzer/f1-meta-rebind?
 vs.analyzer/reader-symbol-meta-form
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

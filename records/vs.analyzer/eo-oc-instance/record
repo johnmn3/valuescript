@@ -3,7 +3,6 @@ name vs.analyzer/eo-oc-instance
 source src/vs/analyzer.vs
 span sha256:21aa6df8445d734ff2c6af755ac8bd8d0d55bef967644f9b99c45695470ad39a 858
 module fn fn.wasm sha256:0912050db555f10b431a8cc237e24ba1e2acd46a2db1f994d12080c10064a42e 5239 kind=1
-module meta meta.wasm sha256:c667b6a526073631c7336534a83779c87e6405533345ae3bd31507ff6d00e2af 716 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "__own"
 leaf fn 2 "str"
@@ -36,24 +35,6 @@ leaf fn 28 "vs.analyzer/eo-oc-rw"
 leaf fn 29 "vs.analyzer/accumulator-4"
 leaf fn 30 "vs.analyzer/agg-note-def!"
 leaf fn 31 "vs.analyzer/accumulator-1"
-leaf meta 0 "vs.analyzer/eo-oc-instance"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-oc-instance"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01at"
-leaf meta 11 "\x01P"
-leaf meta 12 "\x01O"
-leaf meta 13 "\x01ns"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-oc-name
 inline vs.analyzer/eo-oc-rw-from
 inline vs.analyzer/eo-vhas?
@@ -61,5 +42,8 @@ inline vs.analyzer/zh-helper-has?
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 :string]] [:fn [[[:any [:no-summary "form-nth"]] :string [:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-oc-instance vs.analyzer/eo-oc-parts vs.analyzer/eo-borrowed-at? vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/-vnth
 source src/vs/jit_wasm.vs
 span sha256:5bc4d6c7f6375112f6cac55fc6591b571fa0b387e8df2399676449bf489186d7 65
-module fn fn.wasm sha256:e4b635d20cdfc8e6ec1d8986f2ef569356b0727639b885c445436c800175c1f2 2503 kind=1
+module fn fn.wasm sha256:354ca541e3b8d44dbc7cac070224da10df4f3dd30bff0fd21a6f1efe46f711c8 2659 kind=1
 module meta meta.wasm sha256:0fc9820d7d996cd55727b7110b561720bbaebc76319a67f800a99cef1c009b40 660 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
@@ -31,5 +31,6 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-acc-handle?
 inline vs.jit-wasm/-acc-nth
 type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

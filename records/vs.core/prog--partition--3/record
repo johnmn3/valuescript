@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--partition--3
 source src/vs/core.vs
 span sha256:1b3a72cd71612f13d23c42576cc63d7de36519fe1a373da201cd77abf053ed11 106
-module fn fn.wasm sha256:8096bde4813fe50417b573a28456ef763c186a2c32fdb7bceb4a56c2270108ce 1905 kind=1
+module fn fn.wasm sha256:412f82646f9ad7803101178b99b1a671f13f70bdca288b55944cf362dd309e82 2553 kind=1
 module meta meta.wasm sha256:a1b01eab8f544d2b7bb97eab4b90bca18f7e9bff845dbecf55e3eee1441cdb87 693 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
@@ -31,5 +31,7 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzcount
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

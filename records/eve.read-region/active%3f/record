@@ -2,30 +2,14 @@ vs-record 1
 name eve.read-region/active?
 source vendor/eve/src/eve/read_region.cljc
 span sha256:0bb5d5497b49759ecd2d6761ca5f66c14ab93b37bbe1b15909372c32456d85a4 71
-module meta meta.wasm sha256:9ae7e248801276ced499e0d9e50c26fa1161d84baafc08bbe46b9a321ac03ab1 800 kind=0
 module fn fn.wasm sha256:76334ea3df3be91c76d651ee7a9d00d5c5af22bcb6d357317bb6f9390f343637 466 kind=1 arity=64
-leaf meta 0 "eve.read-region/active?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.read-region"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01active?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Is this thread inside a `$`?"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.read-region/*region*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "some?"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.read-region/active?" [] [1 :any "no-axiom some?"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

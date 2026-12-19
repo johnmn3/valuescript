@@ -1,8 +1,6 @@
-clojure.core/merge
 form-count
 form-map?
 form-nth
-list
 nil?
 not
 reader-keyword?
@@ -21,10 +19,6 @@ vs.core/num-band
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

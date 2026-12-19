@@ -2,35 +2,43 @@ vs-record 1
 name java.lang.Character/digit
 source src/java/lang/Character.vs
 span sha256:edf55a9fc375046ae982a7f1f1cbfce24015e998630e797d8224f67c6a1ce389 84
-module fn fn.wasm sha256:6f8c0c03d4fd9769929f1e6ca04f1f63a2128eab43d76a25c5e57eb385862764 3703 kind=1 arity=66
+module fn fn.wasm sha256:9a4a7d5c2504d6fe3382b09a3d80ac17ed3ff2a16a5b6bdf2987a493d69a51cc 6936 kind=1 arity=66
 leaf fn 0 "char?"
-leaf fn 1 "int"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "string?"
-leaf fn 3 "number?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 " cannot be cast to class java.lang.Character"
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "greater-or-equal"
-leaf fn 16 "less-or-equal"
-leaf fn 17 "java.lang.Character/digit-zeros"
-leaf fn 18 "lookup-value"
-leaf fn 19 "count"
-leaf fn 20 "values-equal"
-leaf fn 21 "nth"
-leaf fn 22 "identity"
-leaf fn 23 "less-than"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :sub t3 :long t4] [:Arith :sub t3 [:any [:no-instance :Seqable "[:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]"]] t5] [:Join :long [:or :nil t0] t6] [:Join :long t5 t7] [:Join :long t6 t3] [:Join :long t7 t8] [:Join t10 :long t2] [:Join t11 t12 t10] [:Join t4 :long t9] [:Join t4 t13 t12] [:Join t4 t14 t13] [:Join t4 t8 t11] [:Join t4 t9 t14]] [:fn [[[:or :nil t0] t1] t2]]]
-pipeline abi modules 83 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 3 "vs.core/rt-char-code"
+leaf fn 4 "number?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "class "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " cannot be cast to class java.lang.Character"
+leaf fn 14 "str"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "java.lang.Character/digit-zeros"
+leaf fn 21 "lookup-value"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "vs.core/rt-nth-door"
+leaf fn 25 "vs.core/rt-same?"
+leaf fn 26 "vs.core/prog--nth--2"
+leaf fn 27 "vs.core/num-add"
+leaf fn 28 "identity"
+leaf fn 29 "vs.core/num-int"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-char-code"]]]]]
+pipeline abi modules 79 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Character/digit" ["c" "radix"] [1 :call "java.lang.Character/digit-value" [2 :call "java.lang.Character/cp" [3 :var "c"]] [4 :var "radix"]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

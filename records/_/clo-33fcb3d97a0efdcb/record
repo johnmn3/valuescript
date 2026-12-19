@@ -1,0 +1,13 @@
+vs-record 1
+name clo-33fcb3d97a0efdcb
+source src/clojure/lang/Murmur3.vs
+span sha256:47210c205d28cd6f8a8331f59d5d59a955296e582ad180ee7d695d0e24e5ce6a 315
+module clo-33fcb3d97a0efdcb clo-33fcb3d97a0efdcb.wasm sha256:c34889a38b1b9e72cc061e7dbde9541b09b7f39b0d5521278601cebdc947a586 1666 kind=1 cid=clo-33fcb3d97a0efdcb capc=1 argc=2 arity=67
+leaf clo-33fcb3d97a0efdcb 0 "vs.core/rt-count-raw"
+leaf clo-33fcb3d97a0efdcb 1 "vs.core/char-count"
+leaf clo-33fcb3d97a0efdcb 2 "vs.core/rt-lng-bits"
+leaf clo-33fcb3d97a0efdcb 3 "vs.core/rt-nth-door"
+leaf clo-33fcb3d97a0efdcb 4 "vs.core/prog--nth--2"
+leaf clo-33fcb3d97a0efdcb 5 "reduced?"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

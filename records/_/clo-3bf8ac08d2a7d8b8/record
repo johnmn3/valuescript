@@ -2,16 +2,18 @@ vs-record 1
 name clo-3bf8ac08d2a7d8b8
 source src/java/util/concurrent/ConcurrentHashMap.vs
 span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
-module clo-3bf8ac08d2a7d8b8 clo-3bf8ac08d2a7d8b8.wasm sha256:63b2598825821d76124aadb2c3f715aa52d0a9060cf3020a8b27e07f567d884f 1080 kind=1 cid=clo-3bf8ac08d2a7d8b8 capc=0 argc=3 arity=67
+module clo-3bf8ac08d2a7d8b8 clo-3bf8ac08d2a7d8b8.wasm sha256:f12d10d28e66f12d2de85317148fbc1c140a2ad13ff11b86b80a261de5cf500a 1262 kind=1 cid=clo-3bf8ac08d2a7d8b8 capc=0 argc=3 arity=67
 leaf clo-3bf8ac08d2a7d8b8 0 "java.util.AbstractMap/-methods"
 leaf clo-3bf8ac08d2a7d8b8 1 "lookup-value"
 leaf clo-3bf8ac08d2a7d8b8 2 "computeIfAbsent"
-leaf clo-3bf8ac08d2a7d8b8 3 "get"
-leaf clo-3bf8ac08d2a7d8b8 4 "\x02:vs-type"
-leaf clo-3bf8ac08d2a7d8b8 5 "java.lang.NullPointerException"
-leaf clo-3bf8ac08d2a7d8b8 6 "\x02:message"
-leaf clo-3bf8ac08d2a7d8b8 7 "\x02:cause"
-leaf clo-3bf8ac08d2a7d8b8 8 "vs.core/rt-kvmap-own"
-leaf clo-3bf8ac08d2a7d8b8 9 "throw-error"
+leaf clo-3bf8ac08d2a7d8b8 3 "vs.core/rt-get-door"
+leaf clo-3bf8ac08d2a7d8b8 4 "vs.core/rt-same?"
+leaf clo-3bf8ac08d2a7d8b8 5 "vs.core/prog--get--2"
+leaf clo-3bf8ac08d2a7d8b8 6 "\x02:vs-type"
+leaf clo-3bf8ac08d2a7d8b8 7 "java.lang.NullPointerException"
+leaf clo-3bf8ac08d2a7d8b8 8 "\x02:message"
+leaf clo-3bf8ac08d2a7d8b8 9 "\x02:cause"
+leaf clo-3bf8ac08d2a7d8b8 10 "vs.core/rt-kvmap-own"
+leaf clo-3bf8ac08d2a7d8b8 11 "throw-error"
 layout value collection
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

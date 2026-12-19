@@ -1,7 +1,5 @@
 analyzer-string?
-clojure.core/merge
 form-map?
-list
 nil?
 reader-symbol-name
 reader-symbol-ns
@@ -9,11 +7,7 @@ vs.core/num-add
 vs.core/num-gt
 vs.core/num-lt
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-reader-meta-form
-vs.core/rt-var-of-fn
 vs.form-runtime/formCount
 vs.form-runtime/isList
 vs.form-runtime/isVector

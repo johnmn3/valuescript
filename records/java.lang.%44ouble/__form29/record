@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Double/__form29
 source src/java/lang/Double.vs
-span sha256:e30f28ea601e0b6835a7e0e90f636d296ea6b9bb2803b3e184dd3b39245b6fe4 649
+span sha256:8eca09683f9f9a35bf65ae6ba0d682cd81cc61a23fac477dd8efed9f9d82f775 469
 module meta meta.wasm sha256:60d713352a94ee8654ea08dcb407f0cdf12a55db1faa03e7cfa43afb60bfe33a 492 kind=0
 leaf meta 0 "java.lang.Double/limbs-divmod-1e9"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 85 stream
+pipeline abi modules 80 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

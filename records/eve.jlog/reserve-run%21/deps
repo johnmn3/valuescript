@@ -1,7 +1,6 @@
 ==
 assoc
 clojure.core/identical?
-clojure.core/merge
 clojure.core/nth
 eve.int32/i32
 eve.jlog/holder-dead?
@@ -16,7 +15,6 @@ eve.mem/-load-i32
 eve.mem/-store-i32!
 eve.process/now-ms
 eve.process/sleep-ms!
-list
 nil?
 not
 vs.core/num-add
@@ -29,13 +27,10 @@ vs.core/num-lt
 vs.core/num-pos?
 vs.core/prog--get--2
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

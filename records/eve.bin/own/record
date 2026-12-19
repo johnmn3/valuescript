@@ -2,28 +2,7 @@ vs-record 1
 name eve.bin/own
 source vendor/eve/src/eve/bin.cljc
 span sha256:2934a99e7d5f8e7a8d0c8c53f5faf4f03e546ded12e3b14849e1688832c86328 194
-module meta meta.wasm sha256:033228453cc55c3f6109c5ecc8478b65cdea0f9264d9c093affce298e2679707 946 kind=0
 module fn fn.wasm sha256:dba72d0be286d0840b2a70cc488e7d2a40e6c8a741e8bc8d33fea999f06213b7 1529 kind=1 arity=65
-leaf meta 0 "eve.bin/own"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01own"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "b as a value that outlives every read: a chunk view is itself; a view of a domain's block is copied once."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Bin"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.bin/Bin"
 leaf fn 2 "lookup-value"
@@ -40,11 +19,10 @@ leaf fn 12 "binary"
 leaf fn 13 "eve.bin/Bin--vs-shape"
 leaf fn 14 "vs.core/rt-struct-alloc-t"
 leaf fn 15 "vs.core/rt-struct-set-mut"
-inline eve.bin/slab-view?
-inline eve.bin/view-bytes
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.bin/own" ["b"] [1 :if [2 :call "eve.bin/slab-view?" [3 :var "b"]] [4 :call "eve.bin/view-bytes" [5 :call "eve.bin/->bytes" [6 :var "b"]] [7 :const 0] [8 :any "no-axiom vs.core/rt-field"]] [9 :var "b"]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

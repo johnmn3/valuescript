@@ -1,4 +1,2 @@
 vs.core/prog--atom--1
-vs.core/prog-h-def-var!
 vs.core/rt-nil
-vs.core/rt-var-of-fn

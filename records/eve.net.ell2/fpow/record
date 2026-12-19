@@ -2,38 +2,18 @@ vs-record 1
 name eve.net.ell2/fpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e128c4c11d870a3906e5aa8324c3d9a4c8d7617ef9f24800500bd3096713aab0 108
-module meta meta.wasm sha256:4b31434d1e5eac649ebb940dc55237edccc4b3cd659a56792c50c29847138c32 850 kind=0
 module fn fn.wasm sha256:83dbf4edd59db9a6d6034eed95bdaa398c23cacb04ff0228e3594c21108a646a 679 kind=1 arity=67
-leaf meta 0 "eve.net.ell2/fpow"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ell2"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fpow"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a^e mod p, e big-endian bytes, through modpow"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01modpow"
-leaf meta 12 "\x01a"
-leaf meta 13 "\x01e"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/pack25519"
 leaf fn 1 "rseq"
 leaf fn 2 "vec"
 leaf fn 3 "eve.net.ell2/P-BE"
 leaf fn 4 "lookup-value"
 leaf fn 5 "eve.net.ed25519/unpack25519"
-inline eve.net.ell2/be->fe
-inline eve.net.ell2/fe->be
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 t3]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] t0 [:vec :long]] t1]] t2 t0] [:vec [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.ell2/fpow" ["modpow" "a" "e"] [1 :call "eve.net.ell2/be->fe" [2 :any "lcall"]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.ell2/fpow" ["modpow" "a" "e"] [1 :call "eve.net.ell2/be->fe" [2 :call "@modpow" [3 :call "eve.net.ell2/fe->be" [4 :var "a"]] [5 :var "e"] [6 :const "#'eve.net.ell2/P-BE"]]]]
+cost none :callee 3
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

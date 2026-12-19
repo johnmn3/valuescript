@@ -3,7 +3,6 @@ name vs.analyzer/eo-note-arities!
 source src/vs/analyzer.vs
 span sha256:1527d5df23704b585329eaa4e78eb5bee5c25795b2ce1da8325ac201f15a8fb4 426
 module fn fn.wasm sha256:3476716ad00c45d577cf14326120de6de2e8dee19791253efeaf748e14e739b7 3290 kind=1
-module meta meta.wasm sha256:fd6753b32c448efeee0cceccba4a5de0d9fcbdb9e8c29769c20e347d4310c598 684 kind=0
 leaf fn 0 "vs.analyzer/eo-infer-arities"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -29,24 +28,12 @@ leaf fn 21 "vs.analyzer/eo-own-line"
 leaf fn 22 "str"
 leaf fn 23 "VS_OWN_TRACE "
 leaf fn 24 "println"
-leaf meta 0 "vs.analyzer/eo-note-arities!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-note-arities!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01ars"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-trace!
 inline vs.analyzer/eo-trace?
 inline vs.analyzer/eo-vset
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 [:any [:no-summary "form-nth"]]]] [:fn [[:string t0] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-note-arities! vs.analyzer/eo-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,17 +1,21 @@
 vs-record 1
 name eve.vec/EveVector-type-id
 source vendor/eve/src/eve/vec.cljc
-span sha256:336101a64e0ebb857265386741ca5c32bc8cac1bd0c19d375906145e8f4bf0a4 28
-module value value.wasm sha256:2d39f21b49301365484aa7204c194e71fc6409e97f4fe95ed7b228eb8919e7c9 463 kind=2
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module value value.wasm sha256:2b8753583c8732bdeb55b8c1859b633a0e66d3d228e8bd3115dbe8b51d50d008 464 kind=2
 module meta meta.wasm sha256:36bdd9ce509c70fd81147bca1cb8dc0ab9812016833c8d1e7b606103c33ded40 490 kind=0
+module value.1 value.1.wasm sha256:2d39f21b49301365484aa7204c194e71fc6409e97f4fe95ed7b228eb8919e7c9 463 kind=2
 leaf value 0 "eve.vec/EveVector-type-id"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.vec/EveVector-type-id"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "eve.vec/EveVector-type-id"
+leaf value.1 1 "vs.core/rt-def-set!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/EveVector-type-id" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

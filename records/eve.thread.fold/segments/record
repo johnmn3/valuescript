@@ -2,30 +2,13 @@ vs-record 1
 name eve.thread.fold/segments
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:9a9e689bd6c2ba5a5501453f7d94730101e04f9b0171120624e348809af80325 633
-module meta meta.wasm sha256:b47881c67bd026c384f98bbda94f34b0b6d4a8e84609e9546f78f9e91c6de631 1008 kind=0
 module fn fn.wasm sha256:614331eb52dc6996d2cf728c3162524834b528561c1c2059cf55ddf080dbb23c 540 kind=1 arity=65
-leaf meta 0 "eve.thread.fold/segments"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01segments"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "=>>'s plan of a thread: each [form qhead] classified, the consecutive registered transducers grouped into runs\x0a   ({:kind :par} chunk-separable, {:kind :seq} not), every other form a {:kind :step} of its own."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form-heads"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-8e2fd588658e422f"
 leaf fn 1 "reduce"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/segments" ["form-heads"] [1 :any "no-axiom reduce"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

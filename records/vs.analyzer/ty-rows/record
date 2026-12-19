@@ -5,7 +5,6 @@ span sha256:34eecf7c878c15849209f722a1fa447749f140924a323eac6f9770b4797efa95 546
 module fn fn.wasm sha256:2827ba1db1c076a68e235d24489d6959f8593e4eb06eb2fdca55fb97503b83bb 892 kind=1
 module clo-a6a0e7e56d913661 clo-a6a0e7e56d913661.wasm sha256:4c75da6be7245d260edc4a0be04b17b3664795c9cef8536ad4440936ea0aed98 1305 kind=1 cid=clo-a6a0e7e56d913661 capc=0 argc=2
 module clo-3d6bd48460839610 clo-3d6bd48460839610.wasm sha256:6c2c9b232565befe2ea0144924dc3d3623759cd3d59799efb2aa5b08ff26fab5 2355 kind=1 cid=clo-3d6bd48460839610 capc=0 argc=1
-module meta meta.wasm sha256:d56de9edc9c7b18bd2a72c907c9446a62f364ffe0a1b08bd6c6b4e233cd30855 652 kind=0
 leaf fn 0 "vs.analyzer/ty-rows-cache"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -41,24 +40,12 @@ leaf clo-3d6bd48460839610 13 "vs.core/rt-win-q1"
 leaf clo-3d6bd48460839610 14 "vs.core/rt-win-q2"
 leaf clo-3d6bd48460839610 15 "assoc"
 leaf clo-3d6bd48460839610 16 "vs.core/prog-h-state-swap-stmt4"
-leaf meta 0 "vs.analyzer/ty-rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-rows"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-in?
 inline vs.analyzer/ty-term
 inline vs.analyzer/ty-vmap
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

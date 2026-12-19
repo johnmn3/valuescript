@@ -2,9 +2,9 @@ vs-record 1
 name vs.interop/-str1
 source src/vs/interop.vs
 span sha256:64b5330d0d9b24b3fff935da17ab54d4dacebf0fd03f0d6e90ca9dfa15bf1803 445
-module fn fn.wasm sha256:5ac9e0efd3b500cd8826b7269bf004743b831a54165810b5c633a91b03060229 1902 kind=1 arity=65
+module fn fn.wasm sha256:eb260da50040f858dbe694595f547326cb4583b854ab6d5f3f7f26216eedf073 1929 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
-leaf fn 1 "less-than"
+leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
@@ -14,16 +14,18 @@ leaf fn 7 "vs.interop/class-name-of"
 leaf fn 8 "toString"
 leaf fn 9 "vs.interop/-own-method"
 leaf fn 10 "java.lang.Throwable"
-leaf fn 11 "values-equal"
+leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.interop/linearize"
 leaf fn 13 "empty?"
 leaf fn 14 "first"
 leaf fn 15 "rest"
 leaf fn 16 "vs.interop/-java-to-string"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add t1 :long t2] [:Arith :mul t3 :long t4] [:Arith :quot t5 :long t3] [:Arith :sub :long [:or :nil t0] t6] [:Arith :sub t5 t4 :long] [:Get [:or :nil t0] [:key :data] t7] [:Get [:or :nil t0] [:key :message] [:or :nil :string]] [:Get [:or :nil t0] [:key :vs-type] t8] [:Join :long t10 t11] [:Join :long t11 t1] [:Join :long t9 t10] [:Join :string [:or :nil t0] t12] [:Join t13 :long t9] [:Join t14 t3 t5] [:Join t2 t1 t14] [:Join t6 [:or :nil t0] t13] [:Seqable [:or :nil t0] t15]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-pipeline abi modules 3 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add t1 :long t2] [:Arith :add t3 :long t4] [:Arith :mul t5 :long t6] [:Arith :quot t7 :long t5] [:Arith :sub :long [:or :nil t0] t8] [:Arith :sub t7 t6 t3] [:Get [:or :nil t0] [:key :data] t9] [:Get [:or :nil t0] [:key :message] [:or :nil :string]] [:Get [:or :nil t0] [:key :vs-type] t10] [:Join :long t11 t12] [:Join :long t12 t13] [:Join :long t13 t1] [:Join :string [:or :nil t0] t14] [:Join t15 :long t11] [:Join t16 t5 t7] [:Join t2 t1 t16] [:Join t8 [:or :nil t0] t15] [:Seqable [:or :nil t0] t17]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+pipeline abi modules 1 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/-str1" ["x"] [1 :if [2 :call "vs.interop/-object?" [3 :var "x"]] [4 :let "cn" [5 :call "vs.interop/class-name-of" [6 :var "x"]] [7 :let "f" [8 :call "vs.interop/-own-method" [9 :var "cn"] [10 :const :other]] [11 :if [12 :any "no-axiom not"] [13 :any "lcall"] [14 :if [15 :call "vs.interop/subclass?" [16 :const :other] [17 :var "cn"]] [18 :call "vs.interop/-java-to-string" [19 :var "x"]] [20 :var "x"]]]]] [21 :var "x"]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

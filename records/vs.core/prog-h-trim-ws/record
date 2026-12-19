@@ -3,7 +3,6 @@ name vs.core/prog-h-trim-ws
 source src/vs/core.vs
 span sha256:bc580a402da02e886bed9a38247ab249c5e0d82d32e0eb2c9f7043aa7698e88c 267
 module fn fn.wasm sha256:6f49002b63fe65e7c0a8e04b2d8bff7fb274834bf8d8d6e52d6f87114cf6a9bd 2113 kind=1
-module meta meta.wasm sha256:9b8c6e4436a84f8de5115c176e90fe05f219e27f54d2dcae0d1e946b26fb4d5d 658 kind=0
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -11,21 +10,9 @@ leaf fn 3 "vs.core/rt-str-byte?"
 leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.core/rt-ssub"
-leaf meta 0 "vs.core/prog-h-trim-ws"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-trim-ws"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ws-byte?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

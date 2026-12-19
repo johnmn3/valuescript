@@ -3,7 +3,6 @@ name vs.analyzer/agg-census-expansion?
 source src/vs/analyzer.vs
 span sha256:3aaf86b4b0a0a4d113e9c0d0eeb41bf7ef6d39e57a37fb0b8625294c1bc7c5f9 558
 module fn fn.wasm sha256:d8ee3e8fe0d043bd6fd14224d9f26116533c09cb86d89d5b413329164e1b2940 1715 kind=1
-module meta meta.wasm sha256:3e627e3eb1d3d56be33d9f1eda2afc8e13dab3c09de759cb1767c909dedb731b 696 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -17,21 +16,8 @@ leaf fn 9 "/"
 leaf fn 10 "str"
 leaf fn 11 "vs.analyzer/f6-direct-def-ent"
 leaf fn 12 "vs.analyzer/agg-defn-expansion?"
-leaf meta 0 "vs.analyzer/agg-census-expansion?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-census-expansion?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

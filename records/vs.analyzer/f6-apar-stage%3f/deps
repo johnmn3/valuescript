@@ -1,13 +1,7 @@
-clojure.core/merge
 deref
 form-nth
-list
 nil?
 vs.analyzer/f1-step-kind
 vs.analyzer/f1-step-pure?
 vs.analyzer/f6-walk-ns
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

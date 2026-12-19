@@ -1,7 +1,4 @@
 clojure.core/aset
-clojure.core/list
-clojure.core/merge
-clojure.core/with-meta
 eve.host/aset
 eve.host/long
 eve.host/unchecked-byte
@@ -10,8 +7,4 @@ vs.core/num-add
 vs.core/num-long
 vs.core/num-ubyte
 vs.core/num-ushr
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

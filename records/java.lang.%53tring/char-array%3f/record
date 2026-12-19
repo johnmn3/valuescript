@@ -2,16 +2,18 @@ vs-record 1
 name java.lang.String/char-array?
 source src/java/lang/String.vs
 span sha256:24f215682102082efb6d5ed3d87d78995e70bdae79a7f891a4cb814c1136c61a 210
-module fn fn.wasm sha256:792c1325b0357a608ba2d33ad0c5d5df9cc96ebc25a2b47c2ab90f54b28e30ed 730 kind=1 arity=65
+module fn fn.wasm sha256:8724e471fbad8dff5ad025488af0c2976044a2f9777f43992b31e5074b9a6695 1130 kind=1 arity=65
 leaf fn 0 "vector?"
 leaf fn 1 "char?"
 leaf fn 2 "lookup-value"
 leaf fn 3 "every?"
 leaf fn 4 "vs.core/rt-arr-kind"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/char-array?" ["x"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom vector?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom every?"] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom ="]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/char-array?" ["x"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom vector?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom every?"] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "= of other than numbers and chars"]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,5 +1,4 @@
 clojure.core/assoc!
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -13,7 +12,6 @@ eve.net.bignum/cmp
 eve.net.bignum/norm
 eve.net.bignum/sub
 into
-list
 repeat
 subvec
 vs.core/char-count
@@ -29,11 +27,7 @@ vs.core/num-sub
 vs.core/num-zero?
 vs.core/prog--get--2
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

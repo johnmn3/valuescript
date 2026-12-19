@@ -2,31 +2,12 @@ vs-record 1
 name eve.net.portable-crypto/aes256-ctr
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:7e1a52fc348ec3fa731d63a45da416986442fc8c6f1f34035a09c7d3bfdcb49b 139
-module meta meta.wasm sha256:d33595a5d5710ba2fedddfb8b63f4f551296063f65befdab53dd4faae5658d3f 914 kind=0
 module fn fn.wasm sha256:8f4da9af5e292a4d366d95007d4bd89130ccbff9ce9fad84013791f85d3533dd 517 kind=1 arity=67
-leaf meta 0 "eve.net.portable-crypto/aes256-ctr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.portable-crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01aes256-ctr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "data XOR the AES-256-CTR keystream from the 16-byte iv under a 32-byte key"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01key"
-leaf meta 12 "\x01iv"
-leaf meta 13 "\x01data"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.aes/aes256-ctr"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t3 :long [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Join [:vec [:vec t8]] [:vec [:any [:arity "mapv" 3]]] [:vec t9]] [:Join [:vec t7] t5 t6] [:Join t3 t4 t5] [:Join t6 t4 t3] [:Seqable t0 t8] [:Seqable t1 t7] [:Seqable t2 t12] [:Seqable t6 t10] [:Seqable t9 t11]] [:fn [[t0 t1 t2] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.portable-crypto/aes256-ctr" ["key" "iv" "data"] [1 :call "eve.net.aes/aes256-ctr" [2 :var "key"] [3 :var "iv"] [4 :var "data"]]]
 cost none :callee 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

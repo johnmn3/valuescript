@@ -3,7 +3,6 @@ name vs.wasm.backend/d-mmap-store-op
 source src/vs/wasm/backend.vs
 span sha256:d7ce7cdc86222ab933d88e83f2f5f8d4656c451214c67836e7f8828b048c12e6 485
 module fn fn.wasm sha256:4685d65d1baf99334dec8fac25f537c49164ffe50226928e33b51c5961e11d07 2617 kind=1
-module meta meta.wasm sha256:37f57f792e1a386d1a6ff208cbad8031fd11775161404147bfc424314215e023 880 kind=0
 leaf fn 0 "\x01wasm\x00i32-store"
 leaf fn 1 "vs.compiler-utils/dsl-list3"
 leaf fn 2 "\x01wasm\x00atomic-store"
@@ -15,25 +14,7 @@ leaf fn 7 "\x01wasm\x00i64-store"
 leaf fn 8 "\x02:i64"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/d-mmap-store-op"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-mmap-store-op"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-mmap-store-op: store arm op (50 i32! 51 store-i32! 52 u8! 53 u16! 54 i64! 55 store-i64!) of the value form v at address a"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01op"
-leaf meta 12 "\x01a"
-leaf meta 13 "\x01v"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

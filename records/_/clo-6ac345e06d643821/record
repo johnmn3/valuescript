@@ -1,0 +1,15 @@
+vs-record 1
+name clo-6ac345e06d643821
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-6ac345e06d643821 clo-6ac345e06d643821.wasm sha256:acbf0433cabd3fc7dc5d33c44c85600f60986269fde8b4bf66a3a7ad5e03daed 969 kind=1 cid=clo-6ac345e06d643821 capc=0 argc=2 arity=66
+leaf clo-6ac345e06d643821 0 "vs.core/rt-map?"
+leaf clo-6ac345e06d643821 1 "\x02:vs-type"
+leaf clo-6ac345e06d643821 2 "vs.core/rt-get-door"
+leaf clo-6ac345e06d643821 3 "vs.core/prog--get--2"
+leaf clo-6ac345e06d643821 4 "vs.core/rt-var?"
+leaf clo-6ac345e06d643821 5 "get"
+leaf clo-6ac345e06d643821 6 "vs.interop/invoke"
+leaf clo-6ac345e06d643821 7 "coll?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

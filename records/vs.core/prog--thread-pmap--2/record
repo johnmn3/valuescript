@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--thread-pmap--2
 source src/vs/core.vs
 span sha256:f4d9ad8bd98d2a2c5fcfa8f5f3c8d1cbfdebf798d48890ce8da42714c8a36e86 1306
-module fn fn.wasm sha256:ebef4580c4c0261170603a0f434873b467fedc9b7192dc0fc5354fb4c059aa52 2750 kind=1
+module fn fn.wasm sha256:a0ee1af8e86b8087872a947f953243232b7f17614587ae5490d36d24ba77c385 3227 kind=1
 module clo-b9b10f1d27e05901 clo-b9b10f1d27e05901.wasm sha256:557455660b195fb09e5033da98c96dd2ebe4660310604bab52e9f8c37080079c 1252 kind=1 cid=clo-b9b10f1d27e05901 capc=1 argc=1
 module meta meta.wasm sha256:3eef77cc065126212aa8394ddc068ef5dbeaaacfa9f92f713e432c3b3ba5ccf5 682 kind=0
 leaf fn 0 "vs.core/line-view?"
@@ -61,5 +61,7 @@ inline vs.core/prog--quot--2
 inline vs.core/prog-h-pmap-count
 inline vs.core/prog-h-pmap-run
 type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[t0] [:any :recursive-type]]] [:any :call-any]] [:any :call-any]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

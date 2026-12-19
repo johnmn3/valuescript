@@ -3,7 +3,6 @@ name eve.thread.descriptor/states
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:c9beda7c80ac14a73953dad52bb2b55443e98152542749aa9d21be266a656d82 66
 module value value.wasm sha256:1feb837803c05c3376d3091dd749650ad0d08ea7a9588581414aabb08f0622a6 588 kind=2
-module meta meta.wasm sha256:b421e64ebe1dd2a1340fbd0247e1809aeb597477dbd2e5f55862143a5417fe65 493 kind=0
 leaf value 0 "eve.thread.descriptor/states"
 leaf value 1 "\x02:queued"
 leaf value 2 "\x02:running"
@@ -13,12 +12,10 @@ leaf value 5 "\x02:failed"
 leaf value 6 "\x02:cancelled"
 leaf value 7 "set"
 leaf value 8 "vs.core/rt-def-set!"
-leaf meta 0 "eve.thread.descriptor/states"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:set :keyword]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.descriptor/states" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

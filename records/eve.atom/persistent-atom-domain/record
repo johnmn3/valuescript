@@ -2,37 +2,7 @@ vs-record 1
 name eve.atom/persistent-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:8283f683b48277c0553a418a3356bd1f9ffd61cc337fc7135cdea3421ef54599 3281
-module meta meta.wasm sha256:2bf698f5e0a74dc45a1215556297ffceda2948b5805aa6648a74526aa4973a24 2943 kind=0
 module fn fn.wasm sha256:766394304f31dc6f810d4e297a0f63eefbf1124e07c3e49a0a46a74bf6f39fb1 4149 kind=1 arity=66 rest=1
-leaf meta 0 "eve.atom/persistent-atom-domain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01persistent-atom-domain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Open or create the mmap domain at base-path (joins when its files exist).\x0a   Cached by path: the same path returns the same domain until\x0a   close-atom-domain!. Returns an MmapAtomDomain. The process whose exclusive\x0a   create of the .root file succeeds creates the domain; every other joins \xe2\x80\x94\x0a   never a check of the file's existence then a create, which two processes\x0a   opening a fresh domain together both pass (each initialised the domain\x0a   over the other's writes).\x0a\x0a   Durability is the shape of a disk domain: the domain is\x0a   JOURNALED \xe2\x80\x94 commits append a record to\x0a   <base>.journal and the journal force is the commit point; the .root\x0a   file is a checkpoint (cleanup-sweep journal verdict, 2026-11-07: the\x0a   disk tier is journaled by design). :mem-budget (bytes) caps the domain's total\x0a   region growth \xe2\x80\x94 refused growth names the budget, never the host's\x0a   out-of-memory; the MEM-BUDGET-* constants are the per-target defaults.\x0a   :segment-bytes (a power of two) sets the region mapping window \xe2\x80\x94\x0a   presentation, not format: it is stored nowhere in the domain's\x0a   files, and processes may join the same domain with different\x0a   windows.\x0a\x0a   The journal is <base>.jlog, the mmapped commit log (eve.jlog;\x0a   eve-mmap-journal-plan \xc2\xa74): a fixed-size ring of 4 KiB record slots claimed\x0a   by CAS \xe2\x80\x94 one implementation on every host, no file lock. It is a redo log\x0a   (doc/jlog-redo-spec.md): a commit's record carries its delta and the bytes\x0a   it wrote, and one device flush makes it durable. :jlog-slots (a power of\x0a   two, default 1024) sizes it at creation. A legacy domain's <base>.journal\x0a   is migrated on the first open no other process holds (and renamed\x0a   <base>.journal.migrated)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01base-path"
-leaf meta 12 "\x01&"
-leaf meta 13 "\x02:keys"
-leaf meta 14 "\x02:or"
-leaf meta 15 "\x01capacities"
-leaf meta 16 "\x01lustre?"
-leaf meta 17 "\x01durable?"
-leaf meta 18 "\x01journal-batch"
-leaf meta 19 "\x01journal-window-ms"
-leaf meta 20 "\x01coalesc-descriptors"
-leaf meta 21 "\x01mem-budget"
-leaf meta 22 "\x01segment-bytes"
-leaf meta 23 "\x01jlog-slots"
-leaf meta 24 "zipmap"
-leaf meta 25 "vs.core/rt-vec-lit"
-leaf meta 26 "list"
-leaf meta 27 "merge"
-leaf meta 28 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "seq?"
@@ -94,12 +64,15 @@ leaf fn 57 "vs.core/rt-win-open"
 leaf fn 58 "vs.core/rt-win-q1"
 leaf fn 59 "vs.core/rt-win-q2"
 leaf fn 60 "vs.core/prog-h-state-swap-stmt4"
-inline eve.atom/MmapAtomDomain--vs-new
-inline eve.process/create-exclusive!
-inline eve.process/ensure-parent-dir!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Get t1 [:key :capacities] t2] [:Get t1 [:key :coalesc-descriptors] [:or :nil t3]] [:Get t1 [:key :durable?] t4] [:Get t1 [:key :jlog-slots] [:or :nil t5]] [:Get t1 [:key :journal-batch] t6] [:Get t1 [:key :journal-window-ms] t7] [:Get t1 [:key :lustre?] t8] [:Get t1 [:key :mem-budget] [:or :nil t9]] [:Get t1 [:key :segment-bytes] [:or :nil t10]] [:Join [:map :keyword t0] :nil t14] [:Join [:map :keyword t13] t14 t1] [:Join t4 :boolean t12] [:Join t8 :boolean t11] [:Seqable t14 [:tuple :keyword t13]]] [:fn [[[:or :nil :string] & [:tuple :keyword t0]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/persistent-atom-domain" [] [1 :any "no typed core"]]
 cost none :any 1
+caps wasi:cli/environment wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:cli/environment eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.region/open-mmap-region vs.base.region/map-file! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+caps-path wasi:clocks/wall-clock eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/claim-live-slot! eve.atom/write-heartbeat! eve.process/now-ms System/currentTimeMillis
+caps-path wasi:filesystem/preopens eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+caps-path wasi:filesystem/types eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

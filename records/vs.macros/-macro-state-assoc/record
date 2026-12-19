@@ -3,29 +3,10 @@ name vs.macros/-macro-state-assoc
 source src/vs/macros.vs
 span sha256:e403404eb6d5abac131c89ce6b29ed4737dc02039bcff4490b5dce7df8204522 217
 module fn fn.wasm sha256:d7473badc4a1f20ae692e3b611a6da7e601ca8b9b6ff5c0830195977c9afdf9c 537 kind=1
-module meta meta.wasm sha256:86be7b5bdeb42e7044957eaecc53d18d8355866904128065f641b5c2ecb5a9b5 903 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-map-assoc"
-leaf meta 0 "vs.macros/-macro-state-assoc"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-macro-state-assoc"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "st with k -> v, as a slab map: rt-map-assoc over an rt-map0 seed\x0a   when st is still nil (a fresh slab's root)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01v"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.core/rt-map-assoc"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

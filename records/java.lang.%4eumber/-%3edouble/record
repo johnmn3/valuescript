@@ -5,9 +5,10 @@ span sha256:cc465785e7cc60c065552073d45f6ac62f902b7aaccaabf11b12b218292fda2b 201
 module fn fn.wasm sha256:2499e915f3552eb0bafb8b42d9c5b52a100fc27dd512e6493160d0ab79cdae0d 443 kind=1 arity=65
 leaf fn 0 "vs.core/rt-dbl"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Number/->double" ["x"] [1 :any "no-axiom vs.core/rt-dbl"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

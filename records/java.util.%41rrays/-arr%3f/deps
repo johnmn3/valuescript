@@ -1,5 +1,5 @@
-<
 vector?
+vs.core/num-lt
 vs.core/rt-arr-kind
 vs.macros/defn-core
 vs.macros/or-core

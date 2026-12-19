@@ -3,7 +3,6 @@ name vs.core/coll-print-cons
 source src/vs/core.vs
 span sha256:0c2902a2c22139501659b2fae5cb5175fe29e600b2e04b1d0473735842af8ee6 570
 module fn fn.wasm sha256:7107ff49294d2059f916dd1b63187fe2f59a674836baa27a2f3769add0f5bfc8 3841 kind=1
-module meta meta.wasm sha256:382123c67a13e69f530dc580b84f73b46c31f352cb332aa8462d88a460cefb88 660 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/lazy-force"
 leaf fn 2 ""
@@ -17,22 +16,10 @@ leaf fn 9 "vs.core/cons-rest"
 leaf fn 10 " "
 leaf fn 11 "..."
 leaf fn 12 " ..."
-leaf meta 0 "vs.core/coll-print-cons"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-print-cons"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/carrier-head
 inline vs.core/carrier-rest
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :off] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/__vs-strConcat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

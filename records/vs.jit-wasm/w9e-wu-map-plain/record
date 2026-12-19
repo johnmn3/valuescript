@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-plain
 source src/vs/jit_wasm.vs
 span sha256:b37cc2fe4c21fc0249f8c852605e5e9b7e59870ba2d3093c3acb83ad898ff7a9 1085
-module fn fn.wasm sha256:2ec70492c9b66fcb01821085b846f5013fb8d28ae2e080dae9e8e14a6b7023c5 8558 kind=1
-module meta meta.wasm sha256:e2693536809c38032860a4e437f94f89d6f86f1216a51d0d430b82f6cc59369f 688 kind=0
+module fn fn.wasm sha256:edefa7e5e4e76fbd08e418c256797bf8bf12f06f54b2b2964cf3160606d3d32c 8714 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -26,21 +25,6 @@ leaf fn 18 "vs.core/byte-subs"
 leaf fn 19 ".-"
 leaf fn 20 "."
 leaf fn 21 "vs.jit-wasm/wasm-intern-str"
-leaf meta 0 "vs.jit-wasm/w9e-wu-map-plain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w9e-wu-map-plain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn-"
-leaf meta 10 "\x01pslot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-w6noff
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
@@ -51,5 +35,7 @@ inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wu-map-obj
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :nil [:tuple :long [:any :ambiguous] :nil :nil :nil] [:tuple :long [:any :ambiguous] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] :nil :nil]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

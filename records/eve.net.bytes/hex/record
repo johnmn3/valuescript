@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.bytes/hex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:33279c30db8b21f7e9da34c6e6f5817cb8fa16a47d17d94d3b7911ce9f65fff5 176
-module meta meta.wasm sha256:dabd5019955b3ec58b6daad617b29621ab0d7d4247df96fa9f5647a37093c70c 868 kind=0
 module fn fn.wasm sha256:9f67bcae6a686832cb20d1403a4483b05d1e9423f87ae746cd4d2ca97bb8ea86 4832 kind=1 arity=65
-leaf meta 0 "eve.net.bytes/hex"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bytes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hex"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "lower-case hex of binary b (the host's eve.encoding plug when it has one, else hex-portable)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/bytes->hex"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "eve.net.bytes/host-bytes"
@@ -66,11 +48,12 @@ leaf fn 41 "vs.core/rt-kvmap-own"
 leaf fn 42 "\x02:ubyte"
 leaf fn 43 "eve.net.bytes/HEX2"
 leaf fn 44 "conj!"
-inline eve.encoding/bytes->hex
-inline eve.net.bytes/hex-portable
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.bytes/hex" ["b"] [1 :if [2 :any "op var"] [3 :call "eve.encoding/bytes->hex" [4 :call "eve.net.bytes/host-bytes" [5 :var "b"]]] [6 :call "eve.net.bytes/hex-portable" [7 :var "b"]]]]
-cost none :any 2
+pipeline abi modules 449 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.bytes/hex" ["b"] [1 :if [2 :const "#'eve.encoding/bytes->hex"] [3 :call "eve.encoding/bytes->hex" [4 :call "eve.net.bytes/host-bytes" [5 :var "b"]]] [6 :call "eve.net.bytes/hex-portable" [7 :var "b"]]]]
+cost none :callee 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

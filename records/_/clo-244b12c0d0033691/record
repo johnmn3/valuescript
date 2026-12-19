@@ -1,0 +1,12 @@
+vs-record 1
+name clo-244b12c0d0033691
+source src/clojure/lang/Util.vs
+span sha256:547bafb5001d82517e632384034f650c8b3663afc9636fa0949c885152f1b80a 988
+module clo-244b12c0d0033691 clo-244b12c0d0033691.wasm sha256:ec44c5e7fce325ca8ee15664dda526e8fcb38c659d6cfae494d65aee288fbf7e 836 kind=1 cid=clo-244b12c0d0033691 capc=0 argc=2 arity=66
+leaf clo-244b12c0d0033691 0 "vs.core/rt-lng-bits"
+leaf clo-244b12c0d0033691 1 "clojure.lang.Util/java-hash"
+leaf clo-244b12c0d0033691 2 "vs.core/num-add"
+leaf clo-244b12c0d0033691 3 "vs.core/num-uint"
+leaf clo-244b12c0d0033691 4 "vs.core/num-mul"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

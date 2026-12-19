@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xfname
 source src/vs/core.vs
 span sha256:3fbfaa11bbf3b1445e2656d06d7130aa3be324986d2d66746152c929b318f7d4 463
-module fn fn.wasm sha256:312895660fc451b7d2684b0b7829bfd567c60916d62a050935ddc6554c5c9568 5198 kind=1
+module fn fn.wasm sha256:33e6228c24e12f1ca78f51a4942639ab17c9a72ca49ebe359d594375d740b9ec 5354 kind=1
 module meta meta.wasm sha256:d06a38ad996389bd637a4865ffd365d9206a404f66649d2a70e6ec4343c056a3 657 kind=0
 leaf fn 0 "filter"
 leaf fn 1 "take"
@@ -36,5 +36,6 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

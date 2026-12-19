@@ -1,5 +1,4 @@
 clojure.core/atom
-clojure.core/merge
 clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -9,9 +8,5 @@ eve.atom/create-atom-domain!
 eve.atom/mmap-swap!
 eve.atom/open-heap-domain!
 eve.deftype-proto.alloc/init-domain-views!
-list
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,31 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/mark-rung-allocated!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:6b88c13fd96fc1be616179c8967bcf5c9a06f5cf483fc1b9217155e2baa4fcf6 834
-module meta meta.wasm sha256:576b4cd4200b22bab3c9a270a9b59f3e44a6437efaf556ea870591001b323f67 1144 kind=0
 module fn fn.wasm sha256:09931e47049a27c4114ebeab8359fcf4b47d740727d0ab8b7c63e1ebcd987e36 19316 kind=1 arity=70
-leaf meta 0 "eve.deftype-proto.coalesc/mark-rung-allocated!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.coalesc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mark-rung-allocated!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Publish descriptor i (locked by the caller) as an ALLOCATED rung\x0a   block: its capacity set to size, its count 0, its rung field\x0a   stamped into the flags the lock word carries."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01region"
-leaf meta 12 "\x01dt-off"
-leaf meta 13 "\x01max-desc"
-leaf meta 14 "\x01i"
-leaf meta 15 "\x01size"
-leaf meta 16 "\x01field"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.coalesc/DESC_STATUS"
@@ -52,11 +28,11 @@ leaf fn 21 "vs.core/num-mod"
 leaf fn 22 "vs.core/num-add"
 leaf fn 23 "vs.core/num-mul"
 leaf fn 24 "vs.core/num-inc"
-inline eve.deftype-proto.coalesc/desc-store!
-inline eve.slab-io/region-store-i32!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long :long] [:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mod t3 t2 t5] [:Arith :mul t2 :long t6] [:Arith :mul t3 :long t7] [:Num t3]] [:fn [[t0 t1 t2 t3 t4 :long] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.coalesc/mark-rung-allocated!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :let "_" [2 :call "eve.deftype-proto.coalesc/desc-store!" [3 :var "region"] [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "i"] [7 :any "op var"] [8 :var "size"]] [9 :let "_'1" [10 :call "eve.deftype-proto.coalesc/desc-store!" [11 :var "region"] [12 :var "dt-off"] [13 :var "max-desc"] [14 :var "i"] [15 :any "op var"] [16 :const 0]] [17 :let "_'2" [18 :call "eve.deftype-proto.coalesc/desc-store!" [19 :var "region"] [20 :var "dt-off"] [21 :var "max-desc"] [22 :var "i"] [23 :any "op var"] [24 :op "bit-or" ["box" "box"] [25 :any "op var"] [26 :any "no-axiom vs.core/num-shl"]]] [27 :let "_'3" [28 :call "eve.deftype-proto.coalesc/desc-store!" [29 :var "region"] [30 :var "dt-off"] [31 :var "max-desc"] [32 :var "i"] [33 :any "op var"] [34 :const -1]] [35 :let "_'4" [36 :call "eve.deftype-proto.coalesc/desc-store!" [37 :var "region"] [38 :var "dt-off"] [39 :var "max-desc"] [40 :var "i"] [41 :any "op var"] [42 :const 0]] [43 :let "_'5" [44 :call "eve.deftype-proto.coalesc/desc-store!" [45 :var "region"] [46 :var "dt-off"] [47 :var "max-desc"] [48 :var "i"] [49 :any "op var"] [50 :any "op var"]] [51 :call "eve.slab-io/region-store-i32!" [52 :var "region"] [53 :any "op var"] [54 :any "no-axiom vs.core/num-mod"]]]]]]]]]
-cost none :any 7
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.coalesc/mark-rung-allocated!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :let "_" [2 :call "eve.deftype-proto.coalesc/desc-store!" [3 :var "region"] [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "i"] [7 :const "#'eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY"] [8 :var "size"]] [9 :let "_'1" [10 :call "eve.deftype-proto.coalesc/desc-store!" [11 :var "region"] [12 :var "dt-off"] [13 :var "max-desc"] [14 :var "i"] [15 :const "#'eve.deftype-proto.coalesc/DESC_DATA_LENGTH"] [16 :const 0]] [17 :let "_'2" [18 :call "eve.deftype-proto.coalesc/desc-store!" [19 :var "region"] [20 :var "dt-off"] [21 :var "max-desc"] [22 :var "i"] [23 :const "#'eve.deftype-proto.coalesc/DESC_LOCK_OWNER"] [24 :op "bit-or" ["box" "box"] [25 :const "#'eve.deftype-proto.coalesc/LOCK_SENTINEL"] [26 :any "no-axiom vs.core/num-shl"]]] [27 :let "_'3" [28 :call "eve.deftype-proto.coalesc/desc-store!" [29 :var "region"] [30 :var "dt-off"] [31 :var "max-desc"] [32 :var "i"] [33 :const "#'eve.deftype-proto.coalesc/DESC_RESERVED"] [34 :const -1]] [35 :let "_'4" [36 :call "eve.deftype-proto.coalesc/desc-store!" [37 :var "region"] [38 :var "dt-off"] [39 :var "max-desc"] [40 :var "i"] [41 :const "#'eve.deftype-proto.coalesc/DESC_RESERVED2"] [42 :const 0]] [43 :let "_'5" [44 :call "eve.deftype-proto.coalesc/desc-store!" [45 :var "region"] [46 :var "dt-off"] [47 :var "max-desc"] [48 :var "i"] [49 :const "#'eve.deftype-proto.coalesc/DESC_STATUS"] [50 :const "#'eve.deftype-proto.coalesc/STATUS_ALLOCATED"]] [51 :call "eve.slab-io/region-store-i32!" [52 :var "region"] [53 :const "#'eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"] [54 :any "no-axiom vs.core/num-mod"]]]]]]]]]
+cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

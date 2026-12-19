@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:2ff25dc444c9b9bd870a2ad949aed9a318776890c4852849090b250ff5896c0b 425
 module fn fn.wasm sha256:597b7671369fc0d2e20470b10b78b6d4c72a6452916554b989cf746ef7f15adc 1180 kind=1
 module clo-f867cb846f0b8af8 clo-f867cb846f0b8af8.wasm sha256:ad0360873b56af75e1e8a4473c4b001aee85e782e00b83a0daa88f1711c53554 368 kind=1 cid=clo-f867cb846f0b8af8 capc=1 argc=1
-module meta meta.wasm sha256:27275eedda61192f32c0a53dd2bf312b255d0f9c2c8b088798f7d3cbdbe90ce0 688 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "identity"
 leaf fn 2 "vs.analyzer/caps-ns-grant"
@@ -26,23 +25,10 @@ leaf fn 17 "vs.analyzer/accumulator-2"
 leaf fn 18 "vs.analyzer/make-list"
 leaf fn 19 "vs.analyzer/accumulator-3"
 leaf clo-f867cb846f0b8af8 0 "vs.core/rt-passoc"
-leaf meta 0 "vs.analyzer/caps-prelude-wrap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-prelude-wrap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-start-form
 inline vs.analyzer/caps-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.Double/hashCode
 source src/java/lang/Double.vs
-span sha256:f629ea92aafb54cebf7fe3c4d01cd78b517f90320d05de92ee8618b565d29a82 161
-module fn fn.wasm sha256:2e1d0207e9113fe4352f32d8b70380729d33fbb3dbf3862748fa0de0ac578a36 1025 kind=1 arity=65
+span sha256:9111d55176362624d9f26deed7725b54f0b1484546147edc3afaf6813ecb4eea 177
+module fn fn.wasm sha256:4066457b1db10ac7f8d3dce146fa9869e9c652ac8f972d66dcec32c74502b811 1343 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -17,10 +17,14 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "java.lang.Double/double-limbs"
 leaf fn 13 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :div :long [:or :nil t0] t1] [:Arith :div t2 :double t3] [:Arith :div t2 :long t8] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :mul t13 :long t14] [:Arith :mul t2 :double t11] [:Arith :mul t2 :long t12] [:Arith :mul t4 :double t9] [:Arith :mul t6 :double t10] [:Arith :sub :long [:or :nil t0] t15] [:Arith :sub t4 :long t13] [:Join [:tuple :long :long] t26 t27] [:Join [:tuple :long :long] t27 t28] [:Join [:tuple :long t14] [:tuple :long t6] t26] [:Join t15 [:or :nil t0] t16] [:Join t16 t10 t17] [:Join t16 t8 t18] [:Join t16 t9 t19] [:Join t17 t7 t22] [:Join t18 t3 t20] [:Join t19 t5 t21] [:Join t20 t12 t25] [:Join t21 t9 t23] [:Join t22 t10 t24] [:Join t23 t5 t4] [:Join t24 t7 t6] [:Join t25 t11 t2] [:Seqable t28 t29]] [:fn [[[:or :nil t0]] :long]]]
-pipeline abi modules 88 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/hashCode" ["d"] [1 :let "vec__0" [2 :call "java.lang.Double/double-limbs" [3 :call "java.lang.Number/number-arg!" [4 :var "d"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :any "no-axiom bit-xor"]]]]]
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Arith :div :double [:or :nil t0] t1] [:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :mul t11 :long t12] [:Arith :mul t2 :double t10] [:Arith :mul t4 :double t8] [:Arith :mul t6 :double t9] [:Arith :sub :long [:or :nil t0] t13] [:Arith :sub t4 :long t11] [:Join t13 [:or :nil t0] t14] [:Join t14 t3 t15] [:Join t14 t8 t16] [:Join t14 t9 t17] [:Join t15 t3 t18] [:Join t16 t5 t19] [:Join t17 t7 t20] [:Join t18 t10 t23] [:Join t19 t8 t21] [:Join t20 t9 t22] [:Join t21 t5 t4] [:Join t22 t7 t6] [:Join t23 t10 t2]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/num-uint"]]]]]
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/hashCode" ["d"] [1 :let "vec__0" [2 :call "java.lang.Double/double-limbs" [3 :call "java.lang.Number/number-arg!" [4 :var "d"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :any "no-axiom vs.core/num-uint"]]]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

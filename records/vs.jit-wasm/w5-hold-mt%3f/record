@@ -3,23 +3,9 @@ name vs.jit-wasm/w5-hold-mt?
 source src/vs/jit_wasm.vs
 span sha256:7a44b7951def563b287704a909d0dee99bea78583d63ab326d484906201d67c9 52
 module fn fn.wasm sha256:3c54a2a3282dc9336e3f674c63cd4185b8f1c14c9e6d99db6c07844e3cee94ea 1110 kind=1
-module meta meta.wasm sha256:e53ef92773f63fd89590713471efa45b419b34a2149e21a0ae276035112f3295 661 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-hold-mt?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-hold-mt?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mt"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

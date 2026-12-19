@@ -7,7 +7,6 @@ module clo-86f471846068bef2 clo-86f471846068bef2.wasm sha256:4ac54a0c44977087a1c
 module clo-08916ff689786506 clo-08916ff689786506.wasm sha256:8cc9228ddf5a622688fe68fd550bdc4cfe9702ccb8a98c278cbe198753fdf46f 393 kind=1 cid=clo-08916ff689786506 capc=1 argc=0
 module clo-8d13ed3fa90199bb clo-8d13ed3fa90199bb.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 cid=clo-8d13ed3fa90199bb capc=0 argc=1
 module clo-4731718a955e7b70 clo-4731718a955e7b70.wasm sha256:f1b2f9c4176a33cce7e95717844fc84c16a27f1b1b3d54cd39c0887f65ae3687 382 kind=1 cid=clo-4731718a955e7b70 capc=0 argc=2
-module meta meta.wasm sha256:9e5d46a78700a6dcfe930a1d5c45acf849b301988a150c5a7e3788cafa45a294 873 kind=0
 leaf fn 0 "clo-86f471846068bef2"
 leaf fn 1 "symbol?"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -61,26 +60,10 @@ leaf clo-08916ff689786506 0 "vs.core/num-numerator"
 leaf clo-08916ff689786506 1 "vs.core/num-denominator"
 leaf clo-4731718a955e7b70 0 "vs.cost.infer/claim-lf"
 leaf clo-4731718a955e7b70 1 "vs.cost.infer/lf+"
-leaf meta 0 "vs.cost.infer/claim-lf"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim-lf"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a claim's linear form: n \xc2\xb7 k \xc2\xb7 (* k n) \xc2\xb7 (+ \xe2\x80\xa6) of those, k a non-negative integer or ratio, n a parameter's name"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/bad-claim
 inline vs.cost.infer/v-from
 type 1 [:fn [[:ratio] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-pullix
 source src/vs/core.vs
 span sha256:52a03abb5df34ca4536e1e55b11a76436dcac9ac5096a550d529ab0dd2ebf0c5 854
-module fn fn.wasm sha256:62ee4a3575147f3d809ce4b44e601db39ea28b1751182ac37a9a7378de03d66c 6328 kind=1
+module fn fn.wasm sha256:8bb6e2573c2fee59ec47e62372b06046fbecc066cdccb9eaf0bce7e725d0d75c 7108 kind=1
 module meta meta.wasm sha256:69098b35b108990c32e94ea86f0b83aef6e06e9aefe61ec47a3a78e520e36e5d 707 kind=0
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -38,5 +38,7 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-xv-pull-lines
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] :long] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-4575476634a82b46
+source src/java/util/Collections.vs
+span sha256:b3ccc7e27d98f4567b481bc24fde540a5bd5e5bacf01f3bf72598ab9eb5f0f49 135
+module clo-4575476634a82b46 clo-4575476634a82b46.wasm sha256:ac480e2109460d6a4d51cd48f350b189b3a3c7fa0b8a4227009f272475366a78 613 kind=1 cid=clo-4575476634a82b46 capc=0 argc=2 arity=66
+leaf clo-4575476634a82b46 0 "\x02:vs-type"
+leaf clo-4575476634a82b46 1 "java.lang.UnsupportedOperationException"
+leaf clo-4575476634a82b46 2 "\x02:message"
+leaf clo-4575476634a82b46 3 "\x02:cause"
+leaf clo-4575476634a82b46 4 "vs.core/rt-kvmap-own"
+leaf clo-4575476634a82b46 5 "throw-error"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,7 @@
-count
 java.util.AbstractCollection/-fn1
 java.util.Arrays/-writable!
 java.util.Arrays/-write!
 map
 range
+vs.core/char-count
 vs.macros/defn-core

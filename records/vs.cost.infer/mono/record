@@ -3,7 +3,6 @@ name vs.cost.infer/mono
 source src/vs/cost/infer.vs
 span sha256:c81e9be60c6c574b98e1f2210f2026f87dfd3f16817d7bd7a85535e3f4df65e6 84
 module fn fn.wasm sha256:a1fd6e0db979a29c50e68c1f82759fcd2a5336bbf3181dc38029b52a7d730700 954 kind=1
-module meta meta.wasm sha256:4ce6404e1863461dcf365ddb1e1baee984eb351c99af5a8a1f606f762e492d31 721 kind=0
 leaf fn 0 ","
 leaf fn 1 "vs.cost.infer/s-split"
 leaf fn 2 "vs.cost.infer/v-cat"
@@ -16,24 +15,9 @@ leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "nth"
 leaf fn 10 "str"
 leaf fn 11 "vs.core/rt-drop-own"
-leaf meta 0 "vs.cost.infer/mono"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mono"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/v-join
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Join [:tuple t1] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t3] [:Seqable t2 t4] [:Seqable t3 t5]] [:fn [[t0 t1] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

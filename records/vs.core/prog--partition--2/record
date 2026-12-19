@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--partition--2
 source src/vs/core.vs
 span sha256:317f5ebe100f1207f3fac5c1b7e7fee573d85911b30a89514270c45f40cf77c6 128
-module fn fn.wasm sha256:411eaad42f210d6490e4ed4f0ed471e19e7e24de437799738851a797dca29f39 566 kind=1
+module fn fn.wasm sha256:7f4bdad53aea484240800c2d4415a7d3b7678f25598f2e9ed3012aa01d751876 722 kind=1
 module meta meta.wasm sha256:43deb5d41fccd25098125b8c4faeea998fa336519978fc346dbf1ab4ea56b5d1 679 kind=0
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "vs.core/num-lt"
@@ -24,5 +24,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-trap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

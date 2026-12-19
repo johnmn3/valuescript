@@ -2,29 +2,7 @@ vs-record 1
 name eve.jlog/await-durable!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c0cb9c28fdbabf21c1aa2ffdb2c4e621d22f9df7e00914d892c1456b43073770 675
-module meta meta.wasm sha256:9d79eb4e442b3cca546e19b9dc69ab4e03df2cb07431e5eb0785f0f637131e46 1073 kind=0
 module fn fn.wasm sha256:74bcf28fe1dfd36d8d04816f2e3a3d22dd203b7a602e3c1dddf19f8b8d05d281 5241 kind=1 arity=69
-leaf meta 0 "eve.jlog/await-durable!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01await-durable!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Return once the watermark has passed SEQ. Forces what is ready (force-through!); a hole at the watermark whose\x0a   reserver is dead (STALE?, STALE-MS) is voided after (FORCE!); otherwise waits on the watermark word."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01log"
-leaf meta 12 "\x01seq"
-leaf meta 13 "\x01stale?"
-leaf meta 14 "\x01stale-ms"
-leaf meta 15 "\x01force!"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/force-through!"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-uint"
@@ -54,13 +32,10 @@ leaf fn 25 "eve.mem/IMemRegion--vs-t--wait-i32!"
 leaf fn 26 "vs.core/rt-ptc-fn"
 leaf fn 27 "vs.core/rt-vec-lit"
 leaf fn 28 "apply"
-inline eve.jlog/hole-dead?
-inline eve.jlog/serial-
-inline eve.mem/-wait-i32!
-inline eve.process/now-ms
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59] [[:Arith :add :long t5 t6] [:Arith :add :long t7 t8] [:Arith :add :long t9 t10] [:Arith :add t11 :long t12] [:Arith :add t13 :long t14] [:Arith :add t15 :long t16] [:Arith :add t17 :long t18] [:Arith :add t19 :long t20] [:Arith :add t21 :long t22] [:Arith :add t23 t24 t25] [:Arith :add t26 t27 t28] [:Arith :add t29 t30 t31] [:Arith :min :long t32 t7] [:Arith :mul :long t12 t27] [:Arith :mul :long t14 t24] [:Arith :mul :long t16 t39] [:Arith :mul :long t18 t9] [:Arith :mul :long t20 t40] [:Arith :mul :long t22 t30] [:Arith :mul :long t33 t11] [:Arith :mul :long t34 t13] [:Arith :mul :long t35 t15] [:Arith :mul :long t36 t19] [:Arith :mul :long t37 t21] [:Arith :mul :long t38 t17] [:Arith :mul t7 :long t41] [:Arith :sub [:any [:open-protocol "eve.mem/IMemRegion"]] t1 t42] [:Arith :sub t5 :long t32] [:Get t0 [:key :mask] :long] [:Get t0 [:key :n] t5] [:Get t0 [:key :nonce] :long] [:Get t0 [:key :r] [:or :nil t51]] [:Get t43 [:key :data-off] t26] [:Get t43 [:key :n] t33] [:Get t44 [:key :data-off] t23] [:Get t44 [:key :n] t34] [:Get t45 [:key :data-off] t29] [:Get t45 [:key :n] t37] [:Get t46 [:key :n] t35] [:Get t46 [:key :s] t49] [:Get t47 [:key :n] t36] [:Get t47 [:key :s] t50] [:Get t48 [:key :n] t38] [:Join [:map :keyword t54] t0 t43] [:Join [:map :keyword t55] t0 t44] [:Join [:map :keyword t56] t0 t46] [:Join [:map :keyword t57] t0 t47] [:Join [:map :keyword t58] t0 t45] [:Join [:map :keyword t59] t0 t48] [:Join t2 :boolean t52] [:Join t52 :boolean t53] [:Seqable t0 [:tuple :keyword t54]] [:Seqable t0 [:tuple :keyword t55]] [:Seqable t0 [:tuple :keyword t56]] [:Seqable t0 [:tuple :keyword t57]] [:Seqable t0 [:tuple :keyword t58]] [:Seqable t0 [:tuple :keyword t59]]] [:fn [[t0 t1 [:fn [[:long] t2]] t3 [:fn [[] t4]]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/await-durable!" ["log" "seq" "stale?" "stale-ms" "force!"] [1 :loop [["waited-since" [2 :const nil]] ["spins" [3 :const 0]]] [4 :let "d" [5 :call "eve.jlog/force-through!" [6 :var "log"]] [7 :if [8 :any "no-axiom not"] [9 :let "ws" [10 :let "or__0" [11 :var "waited-since"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :call "eve.process/now-ms"]]] [16 :if [17 :call "eve.jlog/hole-dead?" [18 :var "log"] [19 :var "d"] [20 :var "stale?"] [21 :var "stale-ms"] [22 :var "ws"]] [23 :let "_" [24 :call "eve.jlog/resolve-void!" [25 :var "log"] [26 :var "d"] [27 :var "force!"]] [28 :recur [29 :const nil] [30 :const 0]]] [31 :let "_'1" [32 :if [33 :op ">" ["raw" "raw"] [34 :var "spins"] [35 :const 20]] [36 :call "eve.mem/-wait-i32!" [37 :any "dom get"] [38 :any "op var"] [39 :var "d"] [40 :const 1]] [41 :const nil]] [42 :recur [43 :var "ws"] [44 :op "inc" ["raw"] [45 :var "spins"]]]]]] [46 :const nil]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/await-durable!" ["log" "seq" "stale?" "stale-ms" "force!"] [1 :loop [["waited-since" [2 :const nil]] ["spins" [3 :const 0]]] [4 :let "d" [5 :call "eve.jlog/force-through!" [6 :var "log"]] [7 :if [8 :any "no-axiom not"] [9 :let "ws" [10 :let "or__0" [11 :var "waited-since"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :call "eve.process/now-ms"]]] [16 :if [17 :call "eve.jlog/hole-dead?" [18 :var "log"] [19 :var "d"] [20 :var "stale?"] [21 :var "stale-ms"] [22 :var "ws"]] [23 :let "_" [24 :call "eve.jlog/resolve-void!" [25 :var "log"] [26 :var "d"] [27 :var "force!"]] [28 :recur [29 :const nil] [30 :const 0]]] [31 :let "_'1" [32 :if [33 :op ">" ["raw" "raw"] [34 :var "spins"] [35 :const 20]] [36 :call "eve.mem/-wait-i32!" [37 :any "dom get"] [38 :const "#'eve.jlog/H_DURABLE"] [39 :var "d"] [40 :const 1]] [41 :const nil]] [42 :recur [43 :var "ws"] [44 :op "inc" ["raw"] [45 :var "spins"]]]]]] [46 :const nil]]]]]
 cost none :callee 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

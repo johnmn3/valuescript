@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-slice
 source src/vs/core.vs
 span sha256:fb7091f8f603373f92b14e65ff95912c3bfbdf45c15b5a84c9d80136597fca3d 593
-module fn fn.wasm sha256:805d5d85824a8caa82f1a98d5e66f3219be60456dea43b095a0b57240f44b8ce 7700 kind=1
-module meta meta.wasm sha256:a3fac622c6e9174f37a9ae980014d95685c10c0227b5509edefd3f547d9cf0bb 701 kind=0
+module fn fn.wasm sha256:e55c303e68e452bb811d1d0c8f06ef44bac9cd524f7c5c8d9e1ecf0c1b60d4a1 7856 kind=1
 leaf fn 0 "vs.core/prog-h-c9-step"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-call1"
@@ -29,23 +28,6 @@ leaf fn 21 "vs.core/rt-ident?"
 leaf fn 22 "vs.core/rt-vconj-lin"
 leaf fn 23 "vs.core/num-lt"
 leaf fn 24 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-c9-slice"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-c9-slice"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01rf"
-leaf meta 11 "\x01xf"
-leaf meta 12 "\x01s"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/file-slice-desc?
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-seed
@@ -53,5 +35,9 @@ inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t0 :long t3]] [:fn [[t0 t1 t2 [:any :recursive-type]] [:any [:no-summary "vs.core/rt-vec0"]]]]]
 typed 0 long,any,any,any>any fn$t0
 typed 1 double,any,any,any>any fn$t1
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:filesystem/preopens vs.core/prog-h-c9-slice vs.core/prog-h-file-slice-fold vs.core/fr-open-stamped wasi/open
+caps-path wasi:filesystem/types vs.core/prog-h-c9-slice vs.core/prog-h-file-slice-fold vs.core/fr-open-stamped wasi/open
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

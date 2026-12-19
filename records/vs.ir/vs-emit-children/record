@@ -4,7 +4,6 @@ source src/vs/ir.vs
 span sha256:73f63e661e512e136ed7593f2cac8b7bd59899d401f42f71a748c8b43e1f69e5 90
 module fn fn.wasm sha256:89088ccf0e52026ec5d1f69a4ca399db19b9af2b6096ac3f4d02e517edabf0c8 1081 kind=1
 module clo-77877814decb7f00 clo-77877814decb7f00.wasm sha256:53e2728acc8ea313a153815dfa9c6b46cc035305c0cfeffdab1f6798427564d2 353 kind=1 cid=clo-77877814decb7f00 capc=0 argc=1
-module meta meta.wasm sha256:40cd6d174470674d1ed739d41ca8396b7a8a08929f7d751bc885e7a8261f14fd 660 kind=0
 leaf fn 0 "clo-77877814decb7f00"
 leaf fn 1 "vs.ir/reader-accum-new"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,21 +13,9 @@ leaf fn 5 "js-nth"
 leaf fn 6 "vs.ir/reader-accum-push"
 leaf fn 7 "vs.ir/ir-refs-vec"
 leaf clo-77877814decb7f00 0 "vs.ir/vs-emit-ir-inner"
-leaf meta 0 "vs.ir/vs-emit-children"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-emit-children"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01arr"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/map-form
-type 1 [:fn [[[:any [:interop "args"]]] [:any [:no-summary "vs.reader/make-list"]]]]
+type 1 [:fn [[[:any [:interop "args"]]] [:any [:no-summary "vs.reader/form-list-of"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

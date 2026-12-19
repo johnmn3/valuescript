@@ -2,29 +2,16 @@ vs-record 1
 name vs.macros/bare-name
 source src/vs/macros.vs
 span sha256:7531350387aaa58fca9b8c335050803270f4acb5f58c4f11fdbe7dd9f7959730 137
-module fn fn.wasm sha256:b0d61fe847a47c4e7dd44c7fcf369395bb7a056235200a489fe21ec1631103d3 781 kind=1
-module meta meta.wasm sha256:e4ef3c408b908961630dab01af788364169b2264122d9a398e54c993f9f523d1 653 kind=0
+module fn fn.wasm sha256:3f11a86307ca815b14d887ed80baa93da6ee3648265e56da9c4cef2785d300ba 937 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "indexOf"
 leaf fn 2 "/"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "slice"
 leaf fn 5 "vs.core/num-add"
-leaf meta 0 "vs.macros/bare-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bare-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

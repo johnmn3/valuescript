@@ -1,0 +1,12 @@
+vs-record 1
+name clo-6432e0b5e128ccc2
+source src/clojure/lang/SeqIterator.vs
+span sha256:aaa4b5e78c192bb18bac9303aee002e10703ef8e26316150fc4536ab4cb709bc 968
+module clo-6432e0b5e128ccc2 clo-6432e0b5e128ccc2.wasm sha256:142895915dbce74e0bb4779b03411067f16a072ecfadf285c3071d02737b3fc8 559 kind=1 cid=clo-6432e0b5e128ccc2 capc=0 argc=1 arity=65
+leaf clo-6432e0b5e128ccc2 0 "\x02:rest"
+leaf clo-6432e0b5e128ccc2 1 "vs.core/rt-get-door"
+leaf clo-6432e0b5e128ccc2 2 "vs.core/prog--get--2"
+leaf clo-6432e0b5e128ccc2 3 "deref"
+leaf clo-6432e0b5e128ccc2 4 "some?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

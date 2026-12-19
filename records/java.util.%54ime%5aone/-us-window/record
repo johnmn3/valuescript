@@ -2,17 +2,24 @@ vs-record 1
 name java.util.TimeZone/-us-window
 source src/java/util/TimeZone.vs
 span sha256:db68d2d779707833740a8398d38d29299c4520f7b039c590e28f3db040176c26 534
-module fn fn.wasm sha256:23fdbc2395b0a5294ed1ad71e28a92f5279239907b47b32c3f82dd86778aa39b 23806 kind=1 arity=65
-leaf fn 0 "quot"
-leaf fn 1 "values-equal"
-leaf fn 2 "number-negative?"
-leaf fn 3 "mod"
+module fn fn.wasm sha256:f0a71d5f99e9099110393ed0feb7f14c6e3179bb40a19db1c34a62948121a71a 39251 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-mod"
 leaf fn 4 "identity"
 leaf fn 5 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :mod t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :mul t4 :long t5] [:Arith :mul t6 :long t7] [:Arith :quot t4 :long t9] [:Arith :quot t8 :long t6] [:Arith :sub t0 :long t11] [:Arith :sub t6 :long t10] [:Arith :sub t8 t3 t4] [:Join t10 t6 t2] [:Join t11 t0 t8]] [:fn [[t0] [:or :nil [:tuple [:any [:arity "+" 3]] [:any [:arity "+" 3]]]]]]]
-pipeline abi modules 13 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-us-window" ["y"] [1 :if [2 :any "no-axiom >="] [3 :any "vector-items"] [4 :if [5 :any "no-axiom >="] [6 :any "vector-items"] [7 :if [8 :any "no-axiom >="] [9 :any "vector-items"] [10 :if [11 :any "no-axiom ="] [12 :any "vector-items"] [13 :if [14 :any "no-axiom ="] [15 :any "vector-items"] [16 :if [17 :any "no-axiom >="] [18 :any "vector-items"] [19 :const nil]]]]]]]]
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-neg?"
+leaf fn 10 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :mod t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :mul t4 :long t5] [:Arith :mul t6 :long t7] [:Arith :quot t4 :long t9] [:Arith :quot t8 :long t6] [:Arith :sub t0 :long t11] [:Arith :sub t6 :long t10] [:Arith :sub t8 t3 t4] [:Join t10 t6 t2] [:Join t11 t0 t8]] [:fn [[t0] [:or :nil [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:arity "vs.core/num-add" 3]]]]]]]
+pipeline abi modules 11 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-us-window" ["y"] [1 :if [2 :any "no-axiom vs.core/num-ge"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :any "vector-items"] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :any "vector-items"] [10 :if [11 :any "= of other than numbers and chars"] [12 :any "vector-items"] [13 :if [14 :any "= of other than numbers and chars"] [15 :any "vector-items"] [16 :if [17 :any "no-axiom vs.core/num-ge"] [18 :any "vector-items"] [19 :const nil]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:f504304af552f51a69e4c16fb91dd6cb8e96d33336f8766dabd7672a789083d7 1312
 module fn fn.wasm sha256:0c77075d05bbf565bba99c22b54ab5f9a2674d8114560672f717fe3b08e1722b 494 kind=1
 module clo-ed4980cbc4b77225 clo-ed4980cbc4b77225.wasm sha256:d4558ecd40844d0a3c4f28febc5db19fc795de0022080d438e958cd36e741e3f 4825 kind=1 cid=clo-ed4980cbc4b77225 capc=1 argc=1
-module meta meta.wasm sha256:6c24770d9e59d5051a3d4258bffe52b6dc0f6b1ed4316d02e941967dc522eee3 664 kind=0
 leaf fn 0 "atom"
 leaf fn 1 "identity"
 leaf fn 2 "clo-ed4980cbc4b77225"
@@ -40,22 +39,10 @@ leaf clo-ed4980cbc4b77225 27 "clo-ed4980cbc4b77225"
 leaf clo-ed4980cbc4b77225 28 "next"
 leaf clo-ed4980cbc4b77225 29 "map"
 leaf clo-ed4980cbc4b77225 30 "keys"
-leaf meta 0 "vs.analyzer/ty-redef-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-redef-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]] :nil]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

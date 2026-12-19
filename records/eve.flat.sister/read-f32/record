@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat.sister/read-f32
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:662f3c761686a4e54b8eb06077ef191cdf1633e4e1230252605231f831867463 226
-module meta meta.wasm sha256:9969156d70e9e13e13d148bc7eae110e2cb757d5fd4014a0ec19c8cb3bbfbb34 828 kind=0
 module fn fn.wasm sha256:8cd47cec8ba305ec3099e53a0960a63865226bbec2ea10f872b6391d1a8105a4 6478 kind=1 arity=67
-leaf meta 0 "eve.flat.sister/read-f32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-f32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01o"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "byte-array"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -50,12 +31,11 @@ leaf fn 24 "mmap/u8!"
 leaf fn 25 "mmap/f32"
 leaf fn 26 "float"
 leaf fn 27 "mmap/i32"
-inline eve.flat-io/chunk
-inline eve.flat-io/f32
-inline eve.slab-io/read-bytes
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1] [:any [:no-summary "float"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/read-f32" ["sio" "off" "o"] [1 :any "no-axiom float"]]
 cost none :any 1
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

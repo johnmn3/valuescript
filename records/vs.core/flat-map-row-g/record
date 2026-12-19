@@ -3,7 +3,6 @@ name vs.core/flat-map-row-g
 source src/vs/core.vs
 span sha256:60a079c13e088ea3702e0957f8a0b999683a2699ada2151d09774d5c05c50101 414
 module fn fn.wasm sha256:c0ee747c31413c61153f2561869c4446f0004a15e836731d12ba4aba417769d3 5503 kind=1
-module meta meta.wasm sha256:371660ad4260f02dd1fcf6eed3f40dcd6c5d63d93270eb5f2b727de83e20f187 670 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
@@ -21,25 +20,12 @@ leaf fn 13 "\x02:vs-type"
 leaf fn 14 "vs.core/rt-passoc"
 leaf fn 15 "vs.core/rt-typed-t"
 leaf fn 16 "vs.core/num-double"
-leaf meta 0 "vs.core/flat-map-row-g"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-map-row-g"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01i"
-leaf meta 10 "\x01g"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-rec
 inline vs.core/flat-off-at
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t2 t3] [:Arith :mul [:any [:no-summary "vs.core/rt-seqat"]] t0 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vconj"]]]]]
 typed 0 long,any>any fn$t0
 typed 1 double,any>any fn$t1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

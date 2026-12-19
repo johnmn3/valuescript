@@ -3,7 +3,6 @@ name vs.macros/f6-seed-form
 source src/vs/macros.vs
 span sha256:49dfab60a78dee179c7df1bb03a2d8870d7ebe29ceb56178e89b0c16f986323a 619
 module fn fn.wasm sha256:2ae0f5eae74593f46bdadae217f57066e2c0e0910b5410c329a30ef0a9b38abf 7273 kind=1
-module meta meta.wasm sha256:ca69914b4e24ab4ffd01253b273a00219bc92e8c641163c4337e0e0af05df64e 659 kind=0
 leaf fn 0 "add"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "mul"
@@ -24,24 +23,12 @@ leaf fn 16 "vs.form-runtime/makeList"
 leaf fn 17 "max"
 leaf fn 18 "conj"
 leaf fn 19 "vs.form-runtime/makeVector"
-leaf meta 0 "vs.macros/f6-seed-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-seed-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01op"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

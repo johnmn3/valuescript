@@ -1,6 +1,4 @@
-=
 apply
-count
 first
 get
 nil?
@@ -8,6 +6,8 @@ not
 second
 str
 string?
+vs.core/char-count
+vs.core/num-equals
 vs.interop/class-info
 vs.interop/class-name-of
 vs.interop/subclass?

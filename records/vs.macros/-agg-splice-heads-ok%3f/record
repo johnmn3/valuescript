@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-heads-ok?
 source src/vs/macros.vs
 span sha256:8f89edd2c0d4983fad821be724fd8565140b61584fa92eb7652b0558e6515d5f 2256
-module fn fn.wasm sha256:c060c6e4354259e71e537b9d2bc9d25fb6cf4f2e4c342c64a75db36710c27323 12413 kind=1
-module meta meta.wasm sha256:5b550d033740249e56b929377f90f81894364f82a08bafaf1064057b52be284d 768 kind=0
+module fn fn.wasm sha256:957d1a91d1e5e2defd5e12cdade58c2ba8fbb55b86dea1882d8427f9ee46b771 12569 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "var"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -35,24 +34,6 @@ leaf fn 27 "vs.macros/-agg-flags-has?"
 leaf fn 28 "dynamic"
 leaf fn 29 "twice-defined"
 leaf fn 30 "vs.macros/-agg-splice-spine-ok?"
-leaf meta 0 "vs.macros/-agg-splice-heads-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-splice-heads-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01defs"
-leaf meta 11 "\x01qprefix"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-find
 inline vs.macros/-agg-head-any
 inline vs.macros/-coll-form?
@@ -60,5 +41,7 @@ inline vs.macros/-kw
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0 [:any [:no-summary "reader-symbol-name"]]] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

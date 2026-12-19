@@ -1,5 +1,5 @@
-clojure.core/merge
 clojure.core/nth
+clojure.core/reduce
 eve.net.u64/ZERO
 eve.net.u64/from-int
 eve.net.u64/mul
@@ -10,13 +10,7 @@ eve.net.xxh3/avalanche
 eve.net.xxh3/finish-mid
 eve.net.xxh3/mix32
 first
-list
-reduce
 second
 vs.core/num-inc
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

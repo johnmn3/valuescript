@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Number/radix!
 source src/java/lang/Number.vs
 span sha256:bcc108bbf3b32ad369bd4291ba66fadc94b66169a39a2acb06a8c15d0fa15aab 321
-module fn fn.wasm sha256:ac16e304636d1a598a0cdcbc39b449fc16c562fbb92f2b2659bf9afa6d5c828a 800 kind=1 arity=65
+module fn fn.wasm sha256:f0631c67a59ceec78a8cef68bd70535148c0b6209da400c9e1e5ddf550ac5abc 1455 kind=1 arity=65
 leaf fn 0 "radix "
 leaf fn 1 " less than Character.MIN_RADIX"
 leaf fn 2 "str"
@@ -13,10 +13,14 @@ leaf fn 6 "\x02:cause"
 leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "throw-error"
 leaf fn 9 " greater than Character.MAX_RADIX"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-gt"
 type 1 [:fn [[:string] :string]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/radix!" ["radix"] [1 :if [2 :any "no-axiom <"] [3 :call "java.lang.Number/nfe!" [4 :any "no-axiom str"]] [5 :if [6 :any "no-axiom >"] [7 :call "java.lang.Number/nfe!" [8 :any "no-axiom str"]] [9 :var "radix"]]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/radix!" ["radix"] [1 :if [2 :any "op < on a non-number"] [3 :call "java.lang.Number/nfe!" [4 :any "no-axiom str"]] [5 :if [6 :any "op > on a non-number"] [7 :call "java.lang.Number/nfe!" [8 :any "no-axiom str"]] [9 :var "radix"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

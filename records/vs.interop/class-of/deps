@@ -1,7 +1,7 @@
-<
-clojure.string/includes?
 nil?
 string?
+vs.core/char-includes?
+vs.core/num-lt
 vs.core/prog-h-struct?
 vs.core/prog-h-type-object
 vs.core/prog-h-vs-type

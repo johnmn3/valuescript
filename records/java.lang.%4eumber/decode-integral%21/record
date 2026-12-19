@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Number/decode-integral!
 source src/java/lang/Number.vs
 span sha256:d5bf47aeb0349491b6c4a561b534995e457c767087dad19dc67277a95e39fda5 1630
-module fn fn.wasm sha256:d12664a034c8ab6736d64e8645f009f68aca8e2f32b52b9919a5c59f2699441c 4210 kind=1 arity=69
+module fn fn.wasm sha256:6d9ab2b7f54be761aefc8745e5a141441e1e4b575a989b935d15592ea77aa28c 5072 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -17,34 +17,42 @@ leaf fn 10 " cannot be cast to class "
 leaf fn 11 "java.lang.String"
 leaf fn 12 "str"
 leaf fn 13 "java.lang.ClassCastException"
-leaf fn 14 "count"
-leaf fn 15 "values-equal"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
 leaf fn 16 "java.lang.NumberFormatException"
 leaf fn 17 "Zero length string"
-leaf fn 18 "subs"
+leaf fn 18 "vs.core/rt-text-subs3"
 leaf fn 19 "-"
-leaf fn 20 "+"
-leaf fn 21 "0x"
-leaf fn 22 "clojure.string/starts-with?"
-leaf fn 23 "0X"
-leaf fn 24 "#"
-leaf fn 25 "0"
-leaf fn 26 "greater-than"
-leaf fn 27 "vs.core/rt-vec-lit"
-leaf fn 28 "nth"
-leaf fn 29 "Sign character in wrong position"
-leaf fn 30 "java.lang.Number/parse-integral"
-leaf fn 31 "Cannot parse null string: null"
-leaf fn 32 "radix "
-leaf fn 33 " less than Character.MIN_RADIX"
-leaf fn 34 " greater than Character.MAX_RADIX"
-leaf fn 35 "For input string: \""
-leaf fn 36 "\""
-leaf fn 37 "\" under radix "
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t2 t0 t4] [:Join t3 t1 t5]] [:fn [[[:or :nil :string] t0 t1 t2 t3] [:any :ambiguous]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/decode-integral!" ["nm" "pos-hi" "pos-lo" "neg-hi" "neg-lo"] [1 :let "nm'1" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const :other]] [7 :if [8 :any "no-axiom string?"] [9 :var "nm"] [10 :call "java.lang.Number/class-cast!" [11 :var "nm"] [12 :const :other]]]] [13 :let "n" [14 :any "no-axiom count"] [15 :if [16 :any "no-axiom ="] [17 :call "java.lang.Number/nfe!" [18 :const :other]] [19 :let "c0" [20 :any "no-axiom subs"] [21 :let "neg" [22 :any "no-axiom ="] [23 :let "k" [24 :if [25 :let "or__0" [26 :var "neg"] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :any "no-axiom ="]]] [31 :const 1] [32 :const 0]] [33 :let "rest" [34 :any "no-axiom subs"] [35 :let "vec__0" [36 :if [37 :let "or__0'1" [38 :call "clojure.string/starts-with?" [39 :var "rest"] [40 :const :other]] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :call "clojure.string/starts-with?" [45 :var "rest"] [46 :const :other]]]] [47 :any "vector-items"] [48 :if [49 :call "clojure.string/starts-with?" [50 :var "rest"] [51 :const :other]] [52 :any "vector-items"] [53 :if [54 :let "and__0" [55 :call "clojure.string/starts-with?" [56 :var "rest"] [57 :const :other]] [58 :if [59 :var "and__0"] [60 :any "no-axiom >"] [61 :var "and__0"]]] [62 :any "vector-items"] [63 :op "vector" ["any" "any"] [64 :const 10] [65 :var "k"]]]]] [66 :let "radix" [67 :any "no-axiom clojure.core/nth"] [68 :let "k'1" [69 :any "no-axiom clojure.core/nth"] [70 :let "digits" [71 :any "no-axiom subs"] [72 :if [73 :let "or__0'2" [74 :call "clojure.string/starts-with?" [75 :var "digits"] [76 :const :other]] [77 :if [78 :var "or__0'2"] [79 :var "or__0'2"] [80 :call "clojure.string/starts-with?" [81 :var "digits"] [82 :const :other]]]] [83 :call "java.lang.Number/nfe!" [84 :const :other]] [85 :let "v" [86 :call "java.lang.Number/parse-integral" [87 :var "digits"] [88 :var "radix"] [89 :var "pos-hi"] [90 :var "pos-lo"] [91 :var "neg-hi"] [92 :var "neg-lo"]] [93 :if [94 :any "no-axiom nil?"] [95 :call "java.lang.Number/parse-integral!" [96 :if [97 :var "neg"] [98 :any "str of other than a text and a raw number"] [99 :var "digits"]] [100 :var "radix"] [101 :var "pos-hi"] [102 :var "pos-lo"] [103 :var "neg-hi"] [104 :var "neg-lo"]] [105 :if [106 :var "neg"] [107 :any "no-axiom -"] [108 :var "v"]]]]]]]]]]]]]]]]]
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "+"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/rt-text-subs2"
+leaf fn 24 "0x"
+leaf fn 25 "vs.core/char-starts-with?"
+leaf fn 26 "0X"
+leaf fn 27 "#"
+leaf fn 28 "0"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "nth"
+leaf fn 31 "Sign character in wrong position"
+leaf fn 32 "java.lang.Number/parse-integral"
+leaf fn 33 "vs.core/rt-str2-door"
+leaf fn 34 "vs.core/prog--str--2"
+leaf fn 35 "Cannot parse null string: null"
+leaf fn 36 "vs.core/num-lt"
+leaf fn 37 "radix "
+leaf fn 38 " less than Character.MIN_RADIX"
+leaf fn 39 "vs.core/num-gt"
+leaf fn 40 " greater than Character.MAX_RADIX"
+leaf fn 41 "For input string: \""
+leaf fn 42 "\""
+leaf fn 43 "\" under radix "
+leaf fn 44 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t0]] [:Join t3 t1 t5] [:Join t4 t2 t6]] [:fn [[[:or :nil t0] t1 t2 t3 t4] :long]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/decode-integral!" ["nm" "pos-hi" "pos-lo" "neg-hi" "neg-lo"] [1 :let "nm'1" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const :other]] [7 :if [8 :any "no-axiom string?"] [9 :var "nm"] [10 :call "java.lang.Number/class-cast!" [11 :var "nm"] [12 :const :other]]]] [13 :let "n" [14 :any "count-receiver"] [15 :if [16 :op "=" ["raw" "raw"] [17 :var "n"] [18 :const 0]] [19 :call "java.lang.Number/nfe!" [20 :const :other]] [21 :let "c0" [22 :any "no-axiom vs.core/rt-text-subs3"] [23 :let "neg" [24 :any "= of other than numbers and chars"] [25 :let "k" [26 :if [27 :let "or__0" [28 :var "neg"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "= of other than numbers and chars"]]] [33 :const 1] [34 :const 0]] [35 :let "rest" [36 :any "no-axiom vs.core/rt-text-subs2"] [37 :let "vec__0" [38 :if [39 :let "or__0'1" [40 :any "no-axiom vs.core/char-starts-with?"] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :any "no-axiom vs.core/char-starts-with?"]]] [45 :any "vector-items"] [46 :if [47 :any "no-axiom vs.core/char-starts-with?"] [48 :any "vector-items"] [49 :if [50 :let "and__0" [51 :any "no-axiom vs.core/char-starts-with?"] [52 :if [53 :var "and__0"] [54 :op ">" ["raw" "raw"] [55 :var "n"] [56 :op "+" ["raw" "raw"] [57 :var "k"] [58 :const 1]]] [59 :var "and__0"]]] [60 :any "vector-items"] [61 :op "vector" ["any" "any"] [62 :const 10] [63 :var "k"]]]]] [64 :let "radix" [65 :any "no-axiom clojure.core/nth"] [66 :let "k'1" [67 :any "no-axiom clojure.core/nth"] [68 :let "digits" [69 :any "no-axiom vs.core/rt-text-subs2"] [70 :if [71 :let "or__0'2" [72 :any "no-axiom vs.core/char-starts-with?"] [73 :if [74 :var "or__0'2"] [75 :var "or__0'2"] [76 :any "no-axiom vs.core/char-starts-with?"]]] [77 :call "java.lang.Number/nfe!" [78 :const :other]] [79 :let "v" [80 :call "java.lang.Number/parse-integral" [81 :var "digits"] [82 :var "radix"] [83 :var "pos-hi"] [84 :var "pos-lo"] [85 :var "neg-hi"] [86 :var "neg-lo"]] [87 :if [88 :any "no-axiom nil?"] [89 :call "java.lang.Number/parse-integral!" [90 :if [91 :var "neg"] [92 :let "a__sdf217346112_0" [93 :const :other] [94 :let "b__sdf217346112_0" [95 :var "digits"] [96 :any "str of other than a text and a raw number"]]] [97 :var "digits"]] [98 :var "radix"] [99 :var "pos-hi"] [100 :var "pos-lo"] [101 :var "neg-hi"] [102 :var "neg-lo"]] [103 :if [104 :var "neg"] [105 :op "-" ["raw" "raw"] [106 :const 0] [107 :var "v"]] [108 :var "v"]]]]]]]]]]]]]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

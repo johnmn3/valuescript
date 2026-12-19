@@ -3,31 +3,13 @@ name vs.wasm.backend/d-emit-bit-let-init
 source src/vs/wasm/backend.vs
 span sha256:887388fd68b87ccaceb55c7d48f2b0588763748135b12b3932cc4d7771ba4239 256
 module fn fn.wasm sha256:bb902649b05e24fcf6342adf9861ed23f0e0b2ee3924c7d320ec6d2b06fe1db2 598 kind=1
-module meta meta.wasm sha256:c80d1e5b227afebc1fda8bb34970fddef06ef412019af39e8c618e9cca6b7f32 859 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-raw-read?"
 leaf fn 2 "vs.wasm.backend/d-emit-raw-read"
 leaf fn 3 "vs.wasm.backend/d-emit-raw-read-var"
-leaf meta 0 "vs.wasm.backend/d-emit-bit-let-init"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-bit-let-init"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-bit-let-init: THE BIT LET's init \xe2\x80\x94 THE RAW READ's or THE VAR ARRAY READ's ToInt32 form"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01init"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

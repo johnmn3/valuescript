@@ -3,12 +3,9 @@ name vs.analyzer/cost-sigma-names
 source src/vs/analyzer.vs
 span sha256:2f744fe7d0b4102614598ccea4ac2bc61c11a6dbf944b0788fa1f37e0176d72d 32
 module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
-module meta meta.wasm sha256:d6561ce27ccc144a8c62f526b8dc596c4e5abe7e53d28e593a3d79211644e625 418 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
-leaf meta 0 "vs.analyzer/cost-sigma-names"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

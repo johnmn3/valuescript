@@ -3,7 +3,6 @@ name vs.analyzer/vs-analyze-list
 source src/vs/analyzer.vs
 span sha256:b2606c946ec523b9ab136199051e9a2183723f5d629b7dba98bedcc0c3117afb 5638
 module fn fn.wasm sha256:80b321d7a65f7ff06bb8001c02b25edb2b05df5341b074319e54f14fdd2d7d06 12654 kind=1
-module meta meta.wasm sha256:5c0a9dee2a386ead7834ba864b1bd7a9d17665c8ab35b39882edecb02bc86911 715 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -62,28 +61,14 @@ leaf fn 54 "vs.analyzer/vs-analyze-defmacro"
 leaf fn 55 "definline"
 leaf fn 56 "vs.analyzer/mx-definline"
 leaf fn 57 "vs.analyzer/mx-fold-macroexpand"
-leaf meta 0 "vs.analyzer/vs-analyze-list"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-analyze-list"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/apply-macro
 inline vs.analyzer/local-head?
 inline vs.analyzer/special-form-name?
 inline vs.analyzer/threading-dots?
 inline vs.analyzer/vs-syntax-quote
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil t2] :boolean t5] [:Join [:or :nil t3] :nil t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:or :nil t4]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/vs-analyze-list vs.analyzer/sbv-reduce-form vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

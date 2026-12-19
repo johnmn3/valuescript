@@ -2,13 +2,13 @@ vs-record 1
 name vs.interop/class-of
 source src/vs/interop.vs
 span sha256:876144ab610828328b77e1a361f2bdfcdbda0a4e22a2b237cf6dd101e9f82794 658
-module fn fn.wasm sha256:de62de6228a14bd2de4e4ca638b95c9653f2abc9f75dea42090fbb19dc7bf383 1286 kind=1 arity=65
+module fn fn.wasm sha256:ac65bc86155bf53a4d7bdd92a1db88cce7b833dd0e5ded814aa24cf483cbffd0 1305 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"
 leaf fn 2 "/"
-leaf fn 3 "clojure.string/includes?"
+leaf fn 3 "vs.core/char-includes?"
 leaf fn 4 "vs.core/rt-typed-kind"
-leaf fn 5 "less-than"
+leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/prog-h-struct?"
 leaf fn 7 "vs.core/prog-h-type-object"
 leaf fn 8 "vs.interop/class-name-of"
@@ -18,8 +18,10 @@ leaf fn 11 "\x02:name"
 leaf fn 12 "vs.core/rt-kvmap-own"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/prog-h-type-object"]]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/class-of" ["x"] [1 :let "q" [2 :any "no-axiom vs.core/prog-h-vs-type"] [3 :if [4 :let "and__0" [5 :any "no-axiom string?"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :call "clojure.string/includes?" [10 :var "q"] [11 :const :other]] [12 :if [13 :var "and__1"] [14 :let "or__0" [15 :any "no-axiom <"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom vs.core/prog-h-struct?"]]] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :any "no-axiom vs.core/prog-h-type-object"] [23 :let "n" [24 :call "vs.interop/class-name-of" [25 :var "x"]] [26 :if [27 :any "no-axiom nil?"] [28 :const nil] [29 :call "vs.interop/class-for" [30 :var "n"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/class-of" ["x"] [1 :let "q" [2 :any "no-axiom vs.core/prog-h-vs-type"] [3 :if [4 :let "and__0" [5 :any "no-axiom string?"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom vs.core/char-includes?"] [10 :if [11 :var "and__1"] [12 :let "or__0" [13 :op "<" ["raw" "raw"] [14 :const 0] [15 :any "no-axiom vs.core/rt-typed-kind"]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom vs.core/prog-h-struct?"]]] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :any "no-axiom vs.core/prog-h-type-object"] [23 :let "n" [24 :call "vs.interop/class-name-of" [25 :var "x"]] [26 :if [27 :any "no-axiom nil?"] [28 :const nil] [29 :call "vs.interop/class-for" [30 :var "n"]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

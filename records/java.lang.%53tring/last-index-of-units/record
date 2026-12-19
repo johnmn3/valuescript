@@ -2,15 +2,22 @@ vs-record 1
 name java.lang.String/last-index-of-units
 source src/java/lang/String.vs
 span sha256:b8c76cd9d9e9644ff4e992b179925916a0df2cbf8426c9bac45a65ed9413215f 349
-module fn fn.wasm sha256:84a653cd5e75830c962bd3f52d4889be1b045362a2548730180abafa69bc9562 1429 kind=1 arity=67
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
-leaf fn 2 "nth"
-leaf fn 3 "values-not-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t4 :long :long] [:Arith :sub t4 :long t5] [:Counted t0] [:Counted t1] [:Join :long t2 t6] [:Join :long t4 t3] [:Join t6 t5 t4] [:Seqable t0 t7] [:Seqable t1 t8]] [:fn [[t0 t1 t2] t3]]]
-pipeline abi modules 146 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/last-index-of-units" ["hay" "needle" "from"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "m" [4 :any "no-axiom count"] [5 :let "start" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom -"] [9 :var "from"]] [10 :loop [["k" [11 :var "start"]]] [12 :if [13 :any "no-axiom <"] [14 :const -1] [15 :if [16 :call "java.lang.String/match-at?" [17 :var "hay"] [18 :var "needle"] [19 :var "k"]] [20 :var "k"] [21 :recur [22 :any "no-axiom -"]]]]]]]]]
+module fn fn.wasm sha256:6654f41949fe2b952696222d2d057a18744d418efb35ee95a863b86c2438e1b1 2961 kind=1 arity=67
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t4 :long t5] [:Arith :sub t4 :long t6] [:Counted t0] [:Counted t1] [:Join :long t2 t7] [:Join :long t4 t3] [:Join t7 t6 t4]] [:fn [[t0 t1 t2] t3]]]
+pipeline abi modules 132 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/last-index-of-units" ["hay" "needle" "from"] [1 :let "n" [2 :any "count-receiver"] [3 :let "m" [4 :any "count-receiver"] [5 :let "start" [6 :if [7 :op ">" ["raw" "raw"] [8 :var "from"] [9 :op "-" ["raw" "raw"] [10 :var "n"] [11 :var "m"]]] [12 :op "-" ["raw" "raw"] [13 :var "n"] [14 :var "m"]] [15 :var "from"]] [16 :loop [["k" [17 :var "start"]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "k"] [21 :const 0]] [22 :const -1] [23 :if [24 :call "java.lang.String/match-at?" [25 :var "hay"] [26 :var "needle"] [27 :var "k"]] [28 :var "k"] [29 :recur [30 :op "-" ["raw" "raw"] [31 :var "k"] [32 :const 1]]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

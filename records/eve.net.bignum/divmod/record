@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.bignum/divmod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:47a3f4f7d567d4c82b9d08feeb0d6c7f8ee85d8f6b9a0ce7e124ded924969dc1 777
-module meta meta.wasm sha256:fc162e925300fdda797e5aef798228a7a052ca19b8993dc8b0f4464230dfb9c4 827 kind=0
 module fn fn.wasm sha256:5da0fde631dc0c48f2829e920009efca4a21974a83e0a5170dab2695506328b3 8622 kind=1 arity=66
-leaf meta 0 "eve.net.bignum/divmod"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bignum"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01divmod"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[\xe2\x8c\x8aa / b\xe2\x8c\x8b, a mod b], b \xe2\x89\xa0 0"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "empty?"
 leaf fn 1 "bignum/divmod: division by zero"
 leaf fn 2 "vs.core/rt-kvmap-own"
@@ -60,16 +41,11 @@ leaf fn 34 "bignum/sub: a < b"
 leaf fn 35 "vs.core/num-inc"
 leaf fn 36 "repeat"
 leaf fn 37 "update"
-inline eve.net.bignum/add
-inline eve.net.bignum/bit-at
-inline eve.net.bignum/bit-length
-inline eve.net.bignum/cmp
-inline eve.net.bignum/norm
-inline eve.net.bignum/shl1
-inline eve.net.bignum/sub
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :quot t3 :long t4] [:Counted t0] [:Counted t1] [:Join [:or :nil t5] t4 t3] [:Join [:tuple [:tuple] t0] [:tuple [:vec :long] [:any :ambiguous]] t2] [:Seqable t0 t5]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.bignum/divmod" ["a" "b"] [1 :let "_" [2 :if [3 :any "no-axiom empty?"] [4 :any "op throw"] [5 :const nil]] [6 :if [7 :any "no-axiom vs.core/num-neg?"] [8 :any "vector-items"] [9 :let "bits" [10 :call "eve.net.bignum/bit-length" [11 :var "a"]] [12 :let "+__h8" [13 :any "op var"] [14 :loop [["i" [15 :op "dec" ["raw"] [16 :var "bits"]]] ["q" [17 :op "vector" []]] ["r" [18 :op "vector" []]]] [19 :if [20 :any "no-axiom vs.core/num-neg?"] [21 :any "vector-items"] [22 :let "r'1" [23 :call "eve.net.bignum/add" [24 :call "eve.net.bignum/shl1" [25 :var "r"]] [26 :if [27 :any "= of other than numbers and chars"] [28 :op "vector" ["any"] [29 :const 1]] [30 :op "vector" []]]] [31 :let "bit?" [32 :any "no-axiom not"] [33 :let "r'2" [34 :if [35 :var "bit?"] [36 :call "eve.net.bignum/sub" [37 :var "r'1"] [38 :var "b"]] [39 :var "r'1"]] [40 :let "limb" [41 :op "quot" ["raw" "raw"] [42 :var "i"] [43 :const 16]] [44 :let "q'1" [45 :if [46 :var "bit?"] [47 :let "q'2" [48 :if [49 :op "<" ["raw" "raw"] [50 :var "limb"] [51 :op "count" ["any"] [52 :var "q"]]] [53 :var "q"] [54 :any "no-axiom into"]] [55 :any "no-axiom update"]] [56 :var "q"]] [57 :recur [58 :op "dec" ["raw"] [59 :var "i"]] [60 :var "q'1"] [61 :var "r'2"]]]]]]]]]]]]]]
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.bignum/divmod" ["a" "b"] [1 :let "_" [2 :if [3 :any "no-axiom empty?"] [4 :any "op throw"] [5 :const nil]] [6 :if [7 :any "no-axiom vs.core/num-neg?"] [8 :any "vector-items"] [9 :let "bits" [10 :call "eve.net.bignum/bit-length" [11 :var "a"]] [12 :let "+__h8" [13 :const :other] [14 :loop [["i" [15 :op "dec" ["raw"] [16 :var "bits"]]] ["q" [17 :op "vector" []]] ["r" [18 :op "vector" []]]] [19 :if [20 :any "no-axiom vs.core/num-neg?"] [21 :any "vector-items"] [22 :let "r'1" [23 :call "eve.net.bignum/add" [24 :call "eve.net.bignum/shl1" [25 :var "r"]] [26 :if [27 :any "= of other than numbers and chars"] [28 :op "vector" ["any"] [29 :const 1]] [30 :op "vector" []]]] [31 :let "bit?" [32 :any "no-axiom not"] [33 :let "r'2" [34 :if [35 :var "bit?"] [36 :call "eve.net.bignum/sub" [37 :var "r'1"] [38 :var "b"]] [39 :var "r'1"]] [40 :let "limb" [41 :op "quot" ["raw" "raw"] [42 :var "i"] [43 :const 16]] [44 :let "q'1" [45 :if [46 :var "bit?"] [47 :let "q'2" [48 :if [49 :op "<" ["raw" "raw"] [50 :var "limb"] [51 :op "count" ["any"] [52 :var "q"]]] [53 :var "q"] [54 :any "no-axiom into"]] [55 :any "no-axiom update"]] [56 :var "q"]] [57 :recur [58 :op "dec" ["raw"] [59 :var "i"]] [60 :var "q'1"] [61 :var "r'2"]]]]]]]]]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

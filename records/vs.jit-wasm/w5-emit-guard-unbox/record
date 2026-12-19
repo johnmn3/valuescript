@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-guard-unbox
 source src/vs/jit_wasm.vs
 span sha256:c8a3cb28322fa1005f0c509a8414d7ed596b6bb0b6df06bff0a9e95f6dd5e73a 236
 module fn fn.wasm sha256:2c815227e6aabc6c9082e7522436a4dfd0178fcd8762489ea7f563d82c3c2975 1978 kind=1
-module meta meta.wasm sha256:bb420035e61ed91ccb595b81cf312ce9189950d4014b452c9166dde4fae6b27a 692 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -18,24 +17,10 @@ leaf fn 10 "vs.jit.wasm-builder/i32-load"
 leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 12 "vs.jit.wasm-builder/local-set"
 leaf fn 13 "vs.core/num-bnot"
-leaf meta 0 "vs.jit-wasm/w5-emit-guard-unbox"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-guard-unbox"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01mask"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-guard-unbox-one
 inline vs.jit-wasm/w5-guard-has?
 type 1 [:all [t0] [] [:fn [[t0 :long] :nil]]]
 typed 0 any,long>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

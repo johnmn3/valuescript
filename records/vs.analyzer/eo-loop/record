@@ -3,7 +3,6 @@ name vs.analyzer/eo-loop
 source src/vs/analyzer.vs
 span sha256:493e48d7454bf98f569ed2504df22c1cbc1ee19961fb24b814ee1dde1195e790 1192
 module fn fn.wasm sha256:67eb317d92bc31785eed170c884d2bfd83dc3dcbce700a7f8a88626313bb4975 9602 kind=1
-module meta meta.wasm sha256:1c4cb1511b05f05dac19913cc31e52b77f2d02b89d7486eca214817758cec603 666 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -31,21 +30,6 @@ leaf fn 23 "vs.core/rt-drop-own"
 leaf fn 24 "vs.analyzer/eo-fate!"
 leaf fn 25 "vs.analyzer/lu-mentions?"
 leaf fn 26 "vs.analyzer/eo-unknown"
-leaf meta 0 "vs.analyzer/eo-loop"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-loop"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-body
 inline vs.analyzer/eo-covers-each?
 inline vs.analyzer/eo-escape-vals!
@@ -53,5 +37,7 @@ inline vs.analyzer/eo-join-each
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-opaque
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

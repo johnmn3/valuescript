@@ -2,29 +2,16 @@ vs-record 1
 name eve.encoding/HEX2
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:1ba9a880e9685efcce5a2b2aec547a311f6d4b4bfdc72c5ca294839d6d28525f 127
-module value value.wasm sha256:e12a26e3f66ff7597df48f4037c64549d1fc981d2695a5df84f2f6ddb24ce377 617 kind=2
-module meta meta.wasm sha256:a666f8630ee9e16fe5dbbf665b72f26d89ea0b2ea483833ee14948aaf7aac735 682 kind=0
+module value value.wasm sha256:1a80b8bd0b7eff3ecdb3ca8ba3d60531fd2a872c486e5c276df9a8c0adaf059a 617 kind=2
 leaf value 0 "eve.encoding/HEX2"
-leaf value 1 "clo-ae8dc448448c0c08"
+leaf value 1 "clo-cc5e87878c41f765"
 leaf value 2 "range"
 leaf value 3 "vec"
 leaf value 4 "vs.core/rt-def-set!"
-leaf meta 0 "eve.encoding/HEX2"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01HEX2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:vec [:any [:no-summary "lazy-seq*"]]]
-pipeline abi modules 456 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/HEX2" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

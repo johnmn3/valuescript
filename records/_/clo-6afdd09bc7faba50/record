@@ -1,0 +1,12 @@
+vs-record 1
+name clo-6afdd09bc7faba50
+source src/vs/base/region.vs
+span sha256:b1c473bda163d76bbcad34efb0d64489ab13f2f64ba5d956dd24004688f67ef1 1702
+module clo-6afdd09bc7faba50 clo-6afdd09bc7faba50.wasm sha256:f0034e4b7167c6f90c757071185f84a8cf93fac8081146006853362334795a9a 1434 kind=1 cid=clo-6afdd09bc7faba50 capc=1 argc=1 arity=66
+leaf clo-6afdd09bc7faba50 0 "vs.core/num-quot"
+leaf clo-6afdd09bc7faba50 1 "vs.core/num-add"
+leaf clo-6afdd09bc7faba50 2 "mmap/u8"
+leaf clo-6afdd09bc7faba50 3 "vs.core/num-rem"
+leaf clo-6afdd09bc7faba50 4 "vs.core/num-bnot"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

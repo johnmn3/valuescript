@@ -1,4 +1,4 @@
-*
-+
 binary-ubyte
+vs.core/num-add
+vs.core/num-mul
 vs.macros/defn-core

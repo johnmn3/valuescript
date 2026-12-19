@@ -3,32 +3,17 @@ name vs.jit-wasm/w8-seq
 source src/vs/jit_wasm.vs
 span sha256:9591942f620cd410632f008a0b754881321b39f1c2282d143c0a2cde5c68ca1f 248
 module fn fn.wasm sha256:7d2b8f2d1faf1d2fc2f0e62bda9dafceb25bf4cb840271c7f87da7e17e63c2bb 3583 kind=1
-module meta meta.wasm sha256:bc0e58c40c3dec2693a34ed1edf11860cef3c8c1c3aa27f4ebe38296496a3048 681 kind=0
 leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.jit-wasm/w8-walk"
-leaf meta 0 "vs.jit-wasm/w8-seq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w8-seq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x01mode"
-leaf meta 11 "\x01which"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w8j-number?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

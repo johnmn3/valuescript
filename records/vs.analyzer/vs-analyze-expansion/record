@@ -3,7 +3,6 @@ name vs.analyzer/vs-analyze-expansion
 source src/vs/analyzer.vs
 span sha256:fd655ba65dedcb35709694c97ec84bc1182b1d5ee5c6c71ec5d1270f3f245d1d 743
 module fn fn.wasm sha256:a8617c8a4590699efdde615c3a83d71558ffad6cc9c0629b1ed9000f7e3922ac 4051 kind=1
-module meta meta.wasm sha256:f0227428f78a6a97f44f011fa55635f17cff58ddcf9472463bfa77a0a22c31a4 751 kind=0
 leaf fn 0 "vs.analyzer/def-meta-kind"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,26 +22,9 @@ leaf fn 15 "vs.analyzer-scope/nsc-mark-private!"
 leaf fn 16 "vs.analyzer/apply-macro"
 leaf fn 17 "vs.analyzer/rt-loc-macro"
 leaf fn 18 "vs.analyzer/vs-analyze"
-leaf meta 0 "vs.analyzer/vs-analyze-expansion"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-analyze-expansion"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bn"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "\x01opts"
-leaf meta 14 "\x01hn"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t1] :nil t4] [:Join [:or :nil t2] :nil [:or :nil :string]]] [:fn [[[:or :nil :string] [:any [:interop "undefined"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil t2] :boolean t5] [:Join [:or :nil t3] :nil t6] [:Join t4 :nil [:or :nil t0]]] [:fn [[t0 [:any [:no-summary "form-nth"]] [:or :nil t1] [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

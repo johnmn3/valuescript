@@ -2,26 +2,29 @@ vs-record 1
 name java.lang.Character/hashCode
 source src/java/lang/Character.vs
 span sha256:dfa475feaa4a043c05517916dfa0e37a6cf66ca31c0e543217762d436d7984b0 26
-module fn fn.wasm sha256:9f7ce439617319e1ee5183bb74ca7f2ea0ee4d4725b30b64db60a834330d0d6d 1225 kind=1 arity=65
+module fn fn.wasm sha256:bc030a52094f21d78cc57b1e6c8e64160c352c84917e5322f28ce6d19f5e5c69 1279 kind=1 arity=65
 leaf fn 0 "char?"
-leaf fn 1 "int"
+leaf fn 1 "vs.core/num-int"
 leaf fn 2 "string?"
-leaf fn 3 "number?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 " cannot be cast to class java.lang.Character"
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-type 1 [:all [t0 t1 t2] [[:Join :long [:or :nil t0] t2] [:Join :long t2 t1]] [:fn [[[:or :nil t0]] t1]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 3 "vs.core/rt-char-code"
+leaf fn 4 "number?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "class "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " cannot be cast to class java.lang.Character"
+leaf fn 14 "str"
+leaf fn 15 "java.lang.ClassCastException"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-char-code"]]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Character/hashCode" ["c"] [1 :call "java.lang.Character/cp" [2 :var "c"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

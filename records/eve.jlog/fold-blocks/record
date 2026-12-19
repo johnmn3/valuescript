@@ -2,39 +2,38 @@ vs-record 1
 name eve.jlog/fold-blocks
 source vendor/eve/src/eve/jlog.cljc
 span sha256:32b0d61165f99385dd0160c55d9098fffc1221882d13e93c7c4d559cdbaf00c6 689
-module meta meta.wasm sha256:8e375da0d09a438f91e1743f1df276ce7ffa112e78383ded07e4036a476b2ec9 1023 kind=0
-module fn fn.wasm sha256:c93f0a13c3bb2018079bd1a3606ce991232351c20a25c83165f82783d207b96f 931 kind=1 arity=66
-leaf meta 0 "eve.jlog/fold-blocks"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fold-blocks"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "{loc [root hash]}: ANCHOR's block statements with RECS' (logical records, in log order) deltas keyed by block\x0a   applied \xe2\x80\x94 a making record states the new atom (root NIL), a commit its new root \xe2\x80\x94 the newest per block."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01anchor"
-leaf meta 12 "\x01recs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:9370eac40c50424de32eaafd50d53770e21bae329560b71b769712beae379a24 2168 kind=1 arity=66
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "clo-29eeed5866b79e60"
-leaf fn 2 "map"
+leaf fn 1 "transient"
+leaf fn 2 "identity"
 leaf fn 3 "eve.jlog/anchor-blocks"
-leaf fn 4 "into"
-leaf fn 5 "vs.core/prog-h-lin-asis?"
-leaf fn 6 "clo-a753253237fa96f1"
-leaf fn 7 "reduce"
-leaf fn 8 "clo-a58b46b5a779376d"
-leaf fn 9 "vs.core/prog-h-lin-seal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :body] [:or :nil t6]] [:Get t2 [:key :body] [:or :nil t3]] [:Get t2 [:key :body] [:or :nil t4]] [:Get t2 [:key :kind] t5] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:arity "into" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/fold-blocks" ["anchor" "recs"] [1 :let "i--vs-lin" [2 :any "no-axiom into"] [3 :let "c--vs-lin" [4 :var "recs"] [5 :if [6 :any "no-axiom vs.core/prog-h-lin-asis?"] [7 :any "no-axiom reduce"] [8 :any "no-axiom vs.core/prog-h-lin-seal"]]]]]
+leaf fn 4 "clo-8c490916a1477fa6"
+leaf fn 5 "vs.core/prog-h-worker?"
+leaf fn 6 "vs.core/prog--available-processors--0"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/prog-h-fold-counted?"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "clo-ff764f762357488e"
+leaf fn 12 "clo-5859a45666bf12a3"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/num-quot"
+leaf fn 18 "vs.core/split"
+leaf fn 19 "vs.core/prog-h-fold-site"
+leaf fn 20 "conj!"
+leaf fn 21 "persistent!"
+leaf fn 22 "vs.core/prog-h-lin-asis?"
+leaf fn 23 "clo-80f070ea9fc398d1"
+leaf fn 24 "reduce"
+leaf fn 25 "clo-a10d19dd87b4546d"
+leaf fn 26 "vs.core/prog-h-lin-seal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :body] [:or :nil t6]] [:Get t2 [:key :body] [:or :nil t3]] [:Get t2 [:key :body] [:or :nil t4]] [:Get t2 [:key :kind] t5] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog-h-lin-assoc"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/fold-blocks" ["anchor" "recs"] [1 :let "i--vs-lin" [2 :any "no-axiom clojure.core/persistent!"] [3 :let "c--vs-lin" [4 :var "recs"] [5 :if [6 :any "no-axiom vs.core/prog-h-lin-asis?"] [7 :any "no-axiom reduce"] [8 :any "no-axiom vs.core/prog-h-lin-seal"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

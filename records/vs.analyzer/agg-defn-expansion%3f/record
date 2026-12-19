@@ -3,7 +3,6 @@ name vs.analyzer/agg-defn-expansion?
 source src/vs/analyzer.vs
 span sha256:c7966fe67e32cf2f346ba99db20c03de5a1731ffc77934c8998db9dd204e76f7 1185
 module fn fn.wasm sha256:a6155f18139a24f64c1051beee2dd4dbe9e08ba598b6b54209ea73561f7a5246 5174 kind=1
-module meta meta.wasm sha256:4b9b34920f1e91e6445a6b6391bdab605e1dfc9353a70592536248244252e74f 694 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "defn"
 leaf fn 2 "vs.core/num-equals"
@@ -19,23 +18,10 @@ leaf fn 11 " "
 leaf fn 12 "str"
 leaf fn 13 "vs.core/num-add"
 leaf fn 14 "vs.analyzer/agg-defn-do-tail"
-leaf meta 0 "vs.analyzer/agg-defn-expansion?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-defn-expansion?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01oldf"
-leaf meta 10 "\x01form"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-defn-tail-from
 inline vs.analyzer/agg-tail-str
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-gt
@@ -8,10 +6,6 @@ vs.core/num-int
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-shr
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/rt-wb-chunk-free
 vs.jit.wasm-builder/-WBCH-TK
 vs.jit.wasm-builder/-WBCT-TK

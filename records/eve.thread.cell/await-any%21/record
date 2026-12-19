@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.cell/await-any!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:883b858d1e6af62ad649910a397bf7cb0eccc6caec4adfc9b3ac5be801eb1418 323
-module meta meta.wasm sha256:888bf945c2c051ea2a59226d0cad32a9965a437cd531e3735cc27b1ee9cf5b8b 1012 kind=0
 module fn fn.wasm sha256:d2716aed5927f7cb6fe428672bb6d1ed26dce41781fbadb970922ec9bcde2bb1 711 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/await-any!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01await-any!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Wait until one of entries es is done; that entry. Untimed: it runs a queued one it may help with first; each\x0a   registration is consumed by its wake or undone. Entries of which any is remote are read in turn instead."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01es"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/remote?"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "some"
@@ -28,8 +10,9 @@ leaf fn 3 "eve.thread.cell/await-any-remote!"
 leaf fn 4 "eve.thread.cell/await-any-local!"
 leaf fn 5 "lookup-value"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47] [[:Counted t0] [:Get t2 :keyword [:any :call-any]] [:Get t2 [:key :cancel-requested] t11] [:Get t2 [:key :id] t17] [:Get t2 [:key :state] t21] [:Get t3 :keyword [:or :nil t4]] [:Get t3 [:key :woken] t23] [:Get t5 [:key :args] t6] [:Get t5 [:key :conveyed] t13] [:Get t5 [:key :fargs] t14] [:Get t5 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t5 [:key :form] [:or :nil t15]] [:Get t5 [:key :frame] t16] [:Get t5 [:key :hash] :string] [:Get t5 [:key :task] :string] [:Get t7 [:key :attempts] t8] [:Get t7 [:key :claim] t12] [:Get t7 [:key :not-before] t18] [:Get t7 [:key :pool] t19] [:Get t7 [:key :state] t22] [:Get t7 [:key :work] t5] [:Get t9 [:key :cancel-requested] t10] [:Get t9 [:key :state] t20] [:Join :nil [:tuple t2 t2] t24] [:Join :nil [:tuple t3 t3] t25] [:Join :nil [:tuple t7 t7] [:or :nil t26]] [:Join :nil [:tuple t7 t7] [:or :nil t27]] [:Join [:atom t2] :nil t36] [:Join [:atom t9] :nil t35] [:Join [:or :nil [:seq t39]] t29 t33] [:Join [:or :nil [:seq t40]] t31 t34] [:Join [:or :nil t4] :nil [:or :nil t38]] [:Join [:vec [:atom t2]] :nil t37] [:Join [:vec t17] [:seq t4] [:or :nil t41]] [:Join t2 :nil [:or :nil t2]] [:Join t28 :nil t29] [:Join t3 :nil [:or :nil t3]] [:Join t30 :nil t31] [:Join t32 t33 [:or :nil t28]] [:Join t32 t34 [:or :nil t30]] [:Join t35 t36 t1] [:Join t37 [:or :nil [:seq [:atom t2]]] t32] [:Num t8] [:Seqable [:or :nil t41] t46] [:Seqable t0 [:atom t2]] [:Seqable t0 [:atom t7]] [:Seqable t0 [:atom t9]] [:Seqable t0 [:or :nil t47]] [:Seqable t13 t44] [:Seqable t26 t42] [:Seqable t27 t43] [:Seqable t28 t39] [:Seqable t30 t40] [:Seqable t41 t4] [:Seqable t44 t45]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/await-any!" ["es"] [1 :if [2 :any "no-axiom some"] [3 :call "eve.thread.cell/await-any-remote!" [4 :var "es"]] [5 :call "eve.thread.cell/await-any-local!" [6 :var "es"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

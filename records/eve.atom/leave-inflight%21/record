@@ -2,24 +2,7 @@ vs-record 1
 name eve.atom/leave-inflight!
 source vendor/eve/src/eve/atom.cljc
 span sha256:a153dd349034dd412a1d87bfaf57f6ca93ef4dfeb48929ce8e55c40b17062481 153
-module meta meta.wasm sha256:e56dcff87fa7c244d04a82325f152b0743d9c1c1be87891ebc7a41fe7c8dc5b6 805 kind=0
-module fn fn.wasm sha256:d18e74476967cd4fee45c68ae3a530e7c13696edb32e458ef09f6f61bb12f091 1104 kind=1 arity=65
-leaf meta 0 "eve.atom/leave-inflight!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01leave-inflight!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01root-r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:233ede74b85e39ea4e73a488b8c0dad8bf827dce55954b8fbc3234e332152f73 1260 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--sub-i32!"
@@ -38,11 +21,11 @@ leaf fn 14 "vs.core/rt-vec-lit"
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "ex-info"
 leaf fn 17 "throw-error"
-inline eve.atom/inflight-corrupt!
-inline eve.mem/-sub-i32!
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/leave-inflight!" ["root-r"] [1 :let "old" [2 :call "eve.mem/-sub-i32!" [3 :var "root-r"] [4 :any "op var"] [5 :const 1]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "old"] [9 :const 1]] [10 :call "eve.atom/inflight-corrupt!" [11 :var "root-r"] [12 :const :kw] [13 :var "old"]] [14 :const nil]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/leave-inflight!" ["root-r"] [1 :let "old" [2 :call "eve.mem/-sub-i32!" [3 :var "root-r"] [4 :const "#'eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"] [5 :const 1]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "old"] [9 :const 1]] [10 :call "eve.atom/inflight-corrupt!" [11 :var "root-r"] [12 :const ":leave"] [13 :var "old"]] [14 :const nil]]]]
+cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

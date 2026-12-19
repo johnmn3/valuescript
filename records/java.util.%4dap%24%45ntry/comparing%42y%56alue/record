@@ -7,9 +7,11 @@ module fn.1 fn.1.wasm sha256:67b67de369409ffeb21102496bf26a11c906684911de6f1e647
 leaf fn 0 "clo-e1b350f4610c9c33"
 leaf fn.1 0 "clo-0c9fd4265184ae6d"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :long t2 t5] [:Join :long t5 t6]] [:fn [[] [:fn [[t0 t1] :long]]] [[[:or :nil [:fn [[[:any [:no-summary "second"]] [:any [:no-summary "second"]]] t2]]]] [:fn [[t3 t4] [:any :apply-unknown]]]]]]
-pipeline abi modules 116 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 113 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Map$Entry/comparingByValue" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

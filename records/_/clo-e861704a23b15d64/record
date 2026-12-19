@@ -1,0 +1,35 @@
+vs-record 1
+name clo-e861704a23b15d64
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:c125a78c0e6887d2caf2d0c2834b5d0c824440045024cadf90b1f7926defba55 293
+module clo-e861704a23b15d64 clo-e861704a23b15d64.wasm sha256:469c2c98295cc35c51453002ab9d6bec58230049301f1dee9a1ac3250123f2dc 5501 kind=1 cid=clo-e861704a23b15d64 capc=2 argc=0 arity=66
+leaf clo-e861704a23b15d64 0 "vs.core/rt-indexed?"
+leaf clo-e861704a23b15d64 1 "vs.core/rt-count-raw"
+leaf clo-e861704a23b15d64 2 "vs.core/char-count"
+leaf clo-e861704a23b15d64 3 "vs.core/rt-lng-bits"
+leaf clo-e861704a23b15d64 4 "vs.core/rt-nth-door"
+leaf clo-e861704a23b15d64 5 "vs.core/prog--nth--2"
+leaf clo-e861704a23b15d64 6 "nth"
+leaf clo-e861704a23b15d64 7 "seq?"
+leaf clo-e861704a23b15d64 8 "seq-to-map-for-destructuring"
+leaf clo-e861704a23b15d64 9 "\x02:type-key"
+leaf clo-e861704a23b15d64 10 "vs.core/rt-get-door"
+leaf clo-e861704a23b15d64 11 "vs.core/prog--get--2"
+leaf clo-e861704a23b15d64 12 "\x02:type-io"
+leaf clo-e861704a23b15d64 13 "vs.core/num-equals"
+leaf clo-e861704a23b15d64 14 "\x02:reader-active?"
+leaf clo-e861704a23b15d64 15 "\x02:tag"
+leaf clo-e861704a23b15d64 16 "identity"
+leaf clo-e861704a23b15d64 17 "\x02:read"
+leaf clo-e861704a23b15d64 18 "vs.core/rt-vec-lit"
+leaf clo-e861704a23b15d64 19 "vs.core/rt-conj-door"
+leaf clo-e861704a23b15d64 20 "vs.core/prog--conj!--2"
+leaf clo-e861704a23b15d64 21 "reduced?"
+leaf clo-e861704a23b15d64 22 "unreduced"
+leaf clo-e861704a23b15d64 23 "vs.core/rt-range-parts"
+leaf clo-e861704a23b15d64 24 "vs.core/num-long"
+leaf clo-e861704a23b15d64 25 "seq"
+leaf clo-e861704a23b15d64 26 "first"
+leaf clo-e861704a23b15d64 27 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

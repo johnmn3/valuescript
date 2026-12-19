@@ -3,21 +3,8 @@ name vs.jit-wasm/wext-fi-box-nil
 source src/vs/jit_wasm.vs
 span sha256:712dac07ed4c6db589dec191995aadef9f97fc4e083b00ad4efe063e77d9ebee 29
 module fn fn.wasm sha256:8a2fdb85f37c4036adbf65e1cebea026a326e8631857a5432ec2a24f7a459ddc 337 kind=1
-module meta meta.wasm sha256:268b2ea5f1e9f54708e07e5d5aab96e0ed4e517815f3ca51185366beac9c1b9f 652 kind=0
-leaf meta 0 "vs.jit-wasm/wext-fi-box-nil"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wext-fi-box-nil"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

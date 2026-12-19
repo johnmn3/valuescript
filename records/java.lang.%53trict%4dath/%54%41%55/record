@@ -2,12 +2,14 @@ vs-record 1
 name java.lang.StrictMath/TAU
 source src/java/lang/StrictMath.vs
 span sha256:9dca0d8f5f972f1cec86e0b9306a7df27cbfcfe18675c9dd2bc8584a00401d46 27
-module value value.wasm sha256:520861bc86cb355e3ec977fbdafb4f30b05bb5e55ff1d7b2df974aff8dea91d4 514 kind=2
+module value value.wasm sha256:bb71977766fd6b9071bc46a1048d1eb2e8fbf8cb271bcfaaf616f56eeb5faf0c 506 kind=2
 leaf value 0 "java.lang.StrictMath/TAU"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-dbl-bits"
+leaf value 2 "vs.core/rt-def-set!"
 type 1 :double
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/TAU" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

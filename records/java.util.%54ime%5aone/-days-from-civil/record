@@ -2,14 +2,21 @@ vs-record 1
 name java.util.TimeZone/-days-from-civil
 source src/java/util/TimeZone.vs
 span sha256:56593b8222a11bc2bb23a01c2070dc4d14d4558bc9890b7d541ca47a3fd231a2 390
-module fn fn.wasm sha256:4f34b2e29a19aa35499d1388caad56a5433432978c17a8a6521dbf07385a69ba 1805 kind=1 arity=67
-leaf fn 0 "quot"
-leaf fn 1 "values-equal"
-leaf fn 2 "number-negative?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add t1 :long t8] [:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :mul :long t9 t3] [:Arith :mul t10 :long t11] [:Arith :mul t12 :long t13] [:Arith :mul t14 :long t15] [:Arith :quot t12 :long t17] [:Arith :quot t16 :long t14] [:Arith :quot t4 :long t5] [:Arith :sub t0 :long t19] [:Arith :sub t1 :long t20] [:Arith :sub t14 :long t18] [:Arith :sub t16 t11 t12] [:Arith :sub t2 :long t6] [:Join t18 t14 t10] [:Join t19 t0 t16] [:Join t20 t8 t9]] [:fn [[t0 t1 t2] [:any [:arity "+" 3]]]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-days-from-civil" ["y" "m" "d"] [1 :let "y'1" [2 :if [3 :any "no-axiom <="] [4 :any "no-axiom -"] [5 :var "y"]] [6 :let "era" [7 :call "java.util.TimeZone/-floor-div" [8 :var "y'1"] [9 :const 400]] [10 :let "yoe" [11 :any "no-axiom -"] [12 :let "mp" [13 :if [14 :any "no-axiom >"] [15 :any "no-axiom -"] [16 :any "no-axiom +"]] [17 :let "doy" [18 :any "no-axiom +"] [19 :let "doe" [20 :any "no-axiom +"] [21 :any "no-axiom +"]]]]]]]]
+module fn fn.wasm sha256:03d20ed1b2ad40a62f484f13bd6887f24e43e9d873e041a100f7058206d5ccdd 2823 kind=1 arity=67
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-neg?"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add t1 :long t8] [:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :mul :long t9 t3] [:Arith :mul t10 :long t11] [:Arith :mul t12 :long t13] [:Arith :mul t14 :long t15] [:Arith :quot t12 :long t17] [:Arith :quot t16 :long t14] [:Arith :quot t4 :long t5] [:Arith :sub t0 :long t19] [:Arith :sub t1 :long t20] [:Arith :sub t14 :long t18] [:Arith :sub t16 t11 t12] [:Arith :sub t2 :long t6] [:Join t18 t14 t10] [:Join t19 t0 t16] [:Join t20 t8 t9]] [:fn [[t0 t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-days-from-civil" ["y" "m" "d"] [1 :let "y'1" [2 :if [3 :any "no-axiom vs.core/num-le"] [4 :op "-" ["raw" "raw"] [5 :var "y"] [6 :const 1]] [7 :var "y"]] [8 :let "era" [9 :call "java.util.TimeZone/-floor-div" [10 :var "y'1"] [11 :const 400]] [12 :let "yoe" [13 :op "-" ["raw" "raw"] [14 :var "y'1"] [15 :op "*" ["raw" "raw"] [16 :var "era"] [17 :const 400]]] [18 :let "mp" [19 :if [20 :op ">" ["raw" "raw"] [21 :var "m"] [22 :const 2]] [23 :op "-" ["raw" "raw"] [24 :var "m"] [25 :const 3]] [26 :op "+" ["raw" "raw"] [27 :var "m"] [28 :const 9]]] [29 :let "doy" [30 :op "+" ["raw" "raw"] [31 :op "quot" ["raw" "raw"] [32 :op "+" ["raw" "raw"] [33 :op "*" ["raw" "raw"] [34 :const 153] [35 :var "mp"]] [36 :const 2]] [37 :const 5]] [38 :op "-" ["raw" "raw"] [39 :var "d"] [40 :const 1]]] [41 :let "doe" [42 :op "+" ["raw" "raw" "raw" "raw"] [43 :op "*" ["raw" "raw"] [44 :var "yoe"] [45 :const 365]] [46 :op "quot" ["raw" "raw"] [47 :var "yoe"] [48 :const 4]] [49 :op "-" ["raw"] [50 :op "quot" ["raw" "raw"] [51 :var "yoe"] [52 :const 100]]] [53 :var "doy"]] [54 :op "+" ["raw" "raw" "raw"] [55 :op "*" ["raw" "raw"] [56 :var "era"] [57 :const 146097]] [58 :var "doe"] [59 :const -719468]]]]]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,24 +2,28 @@ vs-record 1
 name java.lang.StrictMath/-cce!
 source src/java/lang/StrictMath.vs
 span sha256:e4f27bb94a572f5495a222c0a3473b86ec5fa7bcc1c60c09704258479dd93cc5 547
-module fn fn.wasm sha256:49f37b06165942ba868f292a804dc0d270004dd647cbe3777b02b1aa0965848a 1030 kind=1 arity=65
+module fn fn.wasm sha256:a370fc72db9e134a829c84e8ba8356b26f5a8df3bdfd6e7dc4c1e4a8ab478367 1138 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "class "
 leaf fn 2 " cannot be cast to class java.lang.Number ("
 leaf fn 3 "java."
-leaf fn 4 "clojure.string/starts-with?"
+leaf fn 4 "vs.core/char-starts-with?"
 leaf fn 5 " and java.lang.Number are in module java.base of loader 'bootstrap')"
-leaf fn 6 "str"
-leaf fn 7 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
-leaf fn 8 "\x02:vs-type"
-leaf fn 9 "java.lang.ClassCastException"
-leaf fn 10 "\x02:message"
-leaf fn 11 "\x02:cause"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
+leaf fn 6 "vs.core/rt-str2-door"
+leaf fn 7 "vs.core/prog--str--2"
+leaf fn 8 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 9 "str"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.ClassCastException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/-cce!" ["x"] [1 :let "c" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :call "vs.interop/throw!" [5 :const :other] [6 :any "no-axiom str"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

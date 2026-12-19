@@ -3,7 +3,6 @@ name vs.macros/-agg-decompose
 source src/vs/macros.vs
 span sha256:06ab48e3db2044f70579ce175e2fd9ca0e4cef37c36e3cfb473eff364bb4f375 412
 module fn fn.wasm sha256:488d81a92f89060da3601e50e39d34d20596880086c470968ffb39262318fc96 6867 kind=1
-module meta meta.wasm sha256:ddea7e1359cf00cb50ca318aef51281c4656e749fb25cdfd19c003b746269491 797 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.macros/-agg-stage-kind"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -15,30 +14,12 @@ leaf fn 7 "vs.kernel-collections/reader_accum_push"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.form-runtime/makeVector"
 leaf fn 10 "vs.macros/-agg-rev"
-leaf meta 0 "vs.macros/-agg-decompose"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-decompose"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "\x01macroheads"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01defs"
-leaf meta 13 "\x01qprefix"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 inline vs.macros/-vec3
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil t4] :nil t5] [:Join t5 :nil [:or :nil t6]]] [:fn [[t0 t1 t2 t3 [:or :nil t4]] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

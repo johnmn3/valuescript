@@ -3,7 +3,6 @@ name vs.core/prog-h-default-imports
 source src/vs/core.vs
 span sha256:16d19fa81a517a41ddce8895511cd9ec912cc2b239e5c28d42cdefdb13a83318 2384
 module fn fn.wasm sha256:a6a539696799a2576feb122cfb634c9736e5373330e4a559d312b6834801a572 3768 kind=1
-module meta meta.wasm sha256:46664b632f39a63ec131d8b45aa73e4807c6f39c75b434f4caf25dd9f9f48ff7 658 kind=0
 leaf fn 0 " vs-default-imports"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -30,19 +29,8 @@ leaf fn 22 "vs.core/rt-kvmap-own"
 leaf fn 23 "vs.core/rt-passoc"
 leaf fn 24 "vs.core/num-lt"
 leaf fn 25 "vs.core/rt-var-set!"
-leaf meta 0 "vs.core/prog-h-default-imports"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-default-imports"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-map0"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

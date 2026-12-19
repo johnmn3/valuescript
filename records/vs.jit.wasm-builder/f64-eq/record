@@ -3,24 +3,11 @@ name vs.jit.wasm-builder/f64-eq
 source src/vs/jit/wasm_builder.vs
 span sha256:04d094be8be4e593ed953d0ad2799229a9c4ddff2b4a1d8a7a84a6c1f7f635b0 54
 module fn fn.wasm sha256:8aafde211721cf6943b84f2b4f798db96da0e83f578f0465efa59b0fe82355a9 418 kind=1
-module meta meta.wasm sha256:8df0b9cc27afdc9490641db9d830c5e0378f9769864d44d587a6d4452758bf29 667 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
-leaf meta 0 "vs.jit.wasm-builder/f64-eq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f64-eq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

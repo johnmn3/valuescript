@@ -3,7 +3,6 @@ name vs.analyzer/zh-body-lit-wrap
 source src/vs/analyzer.vs
 span sha256:712c2b56780a380614947c19d6032261fbb72e1745f1987f8b74ab39fbf58cfc 1107
 module fn fn.wasm sha256:701a8847ffd60733e608a3b56b8020fe353661bd70326526939e88c6b2d37ac8 3316 kind=1
-module meta meta.wasm sha256:e60a471a3a9563e690b43c87d88c539bc332b3938eaf3a59215056a634c32712 670 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
@@ -18,21 +17,9 @@ leaf fn 10 "do"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "vs.analyzer/accumulator-2"
 leaf fn 13 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/zh-body-lit-wrap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-body-lit-wrap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

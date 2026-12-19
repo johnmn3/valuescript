@@ -2,7 +2,6 @@
 clojure.core/conj!
 clojure.core/deref
 clojure.core/first
-clojure.core/merge
 clojure.core/next
 clojure.core/nth
 clojure.core/persistent!
@@ -23,7 +22,6 @@ eve.map/NODE_HEADER_SIZE
 eve.map/NODE_TYPE_BITMAP
 eve.slab-io/read-i32
 eve.slab-io/read-u8
-list
 vs.core/char-count
 vs.core/num-add
 vs.core/num-band
@@ -35,14 +33,10 @@ vs.core/num-not-equals
 vs.core/num-sub
 vs.core/num-zero?
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvec?
-vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/doseq-core

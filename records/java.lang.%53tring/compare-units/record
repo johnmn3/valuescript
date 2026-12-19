@@ -2,15 +2,20 @@ vs-record 1
 name java.lang.String/compare-units
 source src/java/lang/String.vs
 span sha256:f84c535aa077261d20f3bfb3d3e5ec89d18fa63d6ac6add6cae17889851e3884 368
-module fn fn.wasm sha256:4e26bd6dc27dba9a10ecb315d473e18de2af039237b65cc3603847f6eba6c777 1270 kind=1 arity=67
+module fn fn.wasm sha256:4778bef972ce257a77f2d6d8d6ee2917acf724aa02063d97e983980e2b6070b0 1378 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
-leaf fn 3 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :sub t2 t2 t4] [:Counted t0] [:Counted t1] [:Join :long t4 t3] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] [:or :nil t7]] [:Join [:or :nil [:seq t8]] [:or :nil [:seq t9]] [:or :nil t10]] [:Seqable t0 t5] [:Seqable t1 t8] [:Seqable t10 t9] [:Seqable t7 t6]] [:fn [[t0 t1 [:fn [[[:any :ambiguous]] t2]]] t3]]]
-pipeline abi modules 137 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/compare-units" ["a" "b" "fold"] [1 :let "x" [2 :call "java.lang.String/units" [3 :var "a"]] [4 :let "y" [5 :call "java.lang.String/units" [6 :var "b"]] [7 :let "n" [8 :any "no-axiom count"] [9 :let "m" [10 :any "no-axiom count"] [11 :let "k" [12 :if [13 :any "no-axiom <"] [14 :var "n"] [15 :var "m"]] [16 :loop [["j" [17 :const 0]]] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom -"] [21 :let "p" [22 :any "lcall"] [23 :let "q" [24 :any "lcall"] [25 :if [26 :any "no-axiom ="] [27 :recur [28 :any "no-axiom +"]] [29 :any "no-axiom -"]]]]]]]]]]]]
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :sub t2 t2 t4] [:Counted t0] [:Counted t1] [:Join :long t4 t3] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] [:or :nil t7]] [:Join [:or :nil [:seq t8]] [:or :nil [:seq t9]] [:or :nil t10]] [:Seqable t0 t5] [:Seqable t1 t8] [:Seqable t10 t9] [:Seqable t7 t6]] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]]] t2]]] t3]]]
+pipeline abi modules 134 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/compare-units" ["a" "b" "fold"] [1 :let "x" [2 :call "java.lang.String/units" [3 :var "a"]] [4 :let "y" [5 :call "java.lang.String/units" [6 :var "b"]] [7 :let "n" [8 :any "count-receiver"] [9 :let "m" [10 :any "count-receiver"] [11 :let "k" [12 :if [13 :op "<" ["raw" "raw"] [14 :var "n"] [15 :var "m"]] [16 :var "n"] [17 :var "m"]] [18 :loop [["j" [19 :const 0]]] [20 :if [21 :op "=" ["raw" "raw"] [22 :var "j"] [23 :var "k"]] [24 :op "-" ["raw" "raw"] [25 :var "n"] [26 :var "m"]] [27 :let "p" [28 :call "@fold" [29 :any "dom nth"]] [30 :let "q" [31 :call "@fold" [32 :any "dom nth"]] [33 :if [34 :any "= of other than numbers and chars"] [35 :recur [36 :op "+" ["raw" "raw"] [37 :var "j"] [38 :const 1]]] [39 :op "-" ["raw" "raw"] [40 :var "p"] [41 :var "q"]]]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

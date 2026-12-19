@@ -1,12 +1,12 @@
-+
--
 clojure.core/reverse
-count
 filter
 first
 java.util.AbstractCollection/-items
 java.util.Collections/-sub-at?
 range
 vec
+vs.core/char-count
+vs.core/num-add
+vs.core/num-sub
 vs.macros/defn-core
 vs.macros/or-core

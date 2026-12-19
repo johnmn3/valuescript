@@ -2,13 +2,14 @@ vs-record 1
 name java.lang.Character/isSupplementaryCodePoint
 source src/java/lang/Character.vs
 span sha256:998c3e088daa7e7f7bda22f9a9fa6f382ea341c1348dd48277a71745c480a72f 69
-module fn fn.wasm sha256:ea66f24ba3e58391ea8623112f7daf2f0f9ecdb5a792554dbcfc578ee259381e 580 kind=1 arity=65
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "less-or-equal"
+module fn fn.wasm sha256:cc309828ad3eb632c87557693becd19ee579823723fb8f1e410bc50aad7a4125 609 kind=1 arity=65
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "vs.core/num-le"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 84 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/isSupplementaryCodePoint" ["p"] [1 :let "and__0" [2 :any "no-axiom >="] [3 :if [4 :var "and__0"] [5 :any "no-axiom <="] [6 :var "and__0"]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/isSupplementaryCodePoint" ["p"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-ge"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-le"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

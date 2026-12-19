@@ -1,9 +1,7 @@
-clojure.core/merge
 eve.atom/scalar-leaf?
 eve.deftype-proto.data/-root-header-off
 eve.deftype-proto.serialize/convert-to-eve
 eve.deftype-proto.serialize/get-coll-writer
-list
 list?
 map?
 nil?
@@ -11,10 +9,6 @@ not
 seq?
 set?
 vector?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

@@ -1,11 +1,13 @@
-+
-=
 assoc
+clojure.core/reduce
 java.nio.charset.Charset/-cp1252-hi
-nth
 range
-reduce
+vs.core/num-add
+vs.core/num-equals
+vs.core/prog--nth--2
 vs.core/prog-h-lin-asis?
 vs.core/prog-h-lin-assoc
 vs.core/prog-h-lin-seal
 vs.core/rt-kvmap-own
+vs.core/rt-nth-door
+vs.core/rt-same?

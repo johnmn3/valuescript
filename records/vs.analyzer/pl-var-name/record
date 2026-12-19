@@ -3,7 +3,6 @@ name vs.analyzer/pl-var-name
 source src/vs/analyzer.vs
 span sha256:619871b12b44082e1abc59de11a6c57ffba80ca12e24367b77062c0e76f209a2 306
 module fn fn.wasm sha256:b0052ae237c44a132065abef283f747a65df01745edf5c99ab3466b4abe13d71 1601 kind=1
-module meta meta.wasm sha256:4331aa46ad030265866090e759e6b8a5d4c779ddc8604a3131198ad94450fbb6 690 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -13,23 +12,9 @@ leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 6 "vs.analyzer-scope/nsc-name"
 leaf fn 7 "/"
 leaf fn 8 "str"
-leaf meta 0 "vs.analyzer/pl-var-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-var-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :nil :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,15 @@ vs-record 1
 name vs.core/prog-h-arr-default
 source src/vs/core.vs
 span sha256:9e65162642e6e8fcb9cd8928d5384460ca067624002a07fe5f9a07e546cea403 149
-module fn fn.wasm sha256:41aebdd2e46ad4906eb073cca9261e68abea815a8fe1ba6067c6ffb94120a70e 1564 kind=1
-module meta meta.wasm sha256:3cd2967ea8f51afe957fb58cff719b52e3af5d2851d63752036a9d75257f45bc 666 kind=0
+module fn fn.wasm sha256:12ec2118eae8dc97f2bd86663f89734daffe2b9a97773b09cdc6b5756accac4e 1876 kind=1
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "vs.core/rt-char-of-code"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-arr-default"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-arr-default"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--double--1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-double"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

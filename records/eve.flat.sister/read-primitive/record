@@ -2,28 +2,7 @@ vs-record 1
 name eve.flat.sister/read-primitive
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:be6181f6685d368176d43431f6187be74d467a41b9250fcd94b2b6e6e0e86480 854
-module meta meta.wasm sha256:be66d68faa49eb85c0335ea5bf7f3e3ce970fc400cc8119fb33ae57384316334 1021 kind=0
-module fn fn.wasm sha256:213dbc49b77b658d97846adbfe66e059259d0752d055b342c04188390ba5f7fb 29134 kind=1 arity=67
-leaf meta 0 "eve.flat.sister/read-primitive"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-primitive"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A primitive field's value, read as the persistent kind's own field\x0a   read of it answers (eve.deftype-proto/jvm-read-fn-for-type, at runtime)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01f"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:adf7ef4d4c736939a13fee29600c330927e578edf2f4173f42f8589f60b0a84f 29830 kind=1 arity=67
 leaf fn 0 "\x02:offset"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -74,14 +53,11 @@ leaf fn 46 "float"
 leaf fn 47 "float64"
 leaf fn 48 "mmap/i64!"
 leaf fn 49 "mmap/f64"
-inline eve.flat.sister/read-f32
-inline eve.flat.sister/read-f64
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u16
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Get t1 [:key :offset] t4] [:Get t1 [:key :type-hint] t5]] [:fn [[t0 :long t1] [:any [:no-summary "mmap/u8"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/read-primitive" ["sio" "off" "f"] [1 :let "o" [2 :any "dom get"] [3 :let "case__0" [4 :any "dom get"] [5 :if [6 :any "= of other than numbers and chars"] [7 :let "b" [8 :call "eve.slab-io/read-u8" [9 :var "sio"] [10 :var "off"] [11 :var "o"]] [12 :if [13 :op ">" ["raw" "raw"] [14 :var "b"] [15 :const 127]] [16 :op "-" ["raw" "raw"] [17 :var "b"] [18 :const 256]] [19 :var "b"]]] [20 :if [21 :any "= of other than numbers and chars"] [22 :call "eve.slab-io/read-u8" [23 :var "sio"] [24 :var "off"] [25 :var "o"]] [26 :if [27 :any "= of other than numbers and chars"] [28 :let "v" [29 :call "eve.slab-io/read-u16" [30 :var "sio"] [31 :var "off"] [32 :var "o"]] [33 :if [34 :op ">" ["raw" "raw"] [35 :var "v"] [36 :const 32767]] [37 :op "-" ["raw" "raw"] [38 :var "v"] [39 :const 65536]] [40 :var "v"]]] [41 :if [42 :any "= of other than numbers and chars"] [43 :call "eve.slab-io/read-u16" [44 :var "sio"] [45 :var "off"] [46 :var "o"]] [47 :if [48 :any "= of other than numbers and chars"] [49 :call "eve.slab-io/read-i32" [50 :var "sio"] [51 :var "off"] [52 :var "o"]] [53 :if [54 :any "= of other than numbers and chars"] [55 :op "bit-and" ["raw" "raw"] [56 :call "eve.slab-io/read-i32" [57 :var "sio"] [58 :var "off"] [59 :var "o"]] [60 :const 4294967295]] [61 :if [62 :any "= of other than numbers and chars"] [63 :call "eve.flat.sister/read-f32" [64 :var "sio"] [65 :var "off"] [66 :var "o"]] [67 :if [68 :any "= of other than numbers and chars"] [69 :call "eve.flat.sister/read-f64" [70 :var "sio"] [71 :var "off"] [72 :var "o"]] [73 :call "eve.slab-io/read-i32" [74 :var "sio"] [75 :var "off"] [76 :var "o"]]]]]]]]]]]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

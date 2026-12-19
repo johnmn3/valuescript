@@ -1,5 +1,4 @@
 clojure.core/conj!
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 eve.host/conj!
@@ -8,7 +7,6 @@ eve.host/transient
 eve.net.aes/ctr-inc
 eve.net.aes/encrypt-with
 eve.net.aes/expand-key
-list
 range
 reduce
 vec
@@ -19,10 +17,6 @@ vs.core/num-lt
 vs.core/num-min
 vs.core/num-sub
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

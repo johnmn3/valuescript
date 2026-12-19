@@ -2,26 +2,31 @@ vs-record 1
 name java.util.TimeZone/-offset-at
 source src/java/util/TimeZone.vs
 span sha256:223fce0e8a1ecb0452ad9c26d6601a77040439c7be36f1e2505f54c9d1bd2cb1 198
-module fn fn.wasm sha256:ab2260df9b738894c1a279e2d05d7111c1b8bb91036a6f7c437ba04ba7b8cdcd 1497 kind=1 arity=66
+module fn fn.wasm sha256:97a3745a0b4f8fb72f6bd1d6bca556e93ace06b569524770efe73f61b73f6ad1 1859 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"
-leaf fn 2 "get"
-leaf fn 3 "java.util.TimeZone/-zones"
-leaf fn 4 "lookup-value"
-leaf fn 5 "java.util.TimeZone/-fixed"
-leaf fn 6 "java.util.TimeZone/-custom-offset"
-leaf fn 7 "GMT"
-leaf fn 8 "\x02:raw"
-leaf fn 9 "\x02:dst"
-leaf fn 10 "\x02:rule"
-leaf fn 11 "\x02:names"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "java.util.TimeZone/-in-dst?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :add [:any [:arity "+" 3]] t14 t4] [:Arith :add t1 [:any :union-width] t15] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mul :long t12 t10] [:Arith :mul :long t16 t8] [:Arith :mul t17 :long t18] [:Arith :mul t19 :long t14] [:Arith :mul t20 :long t21] [:Arith :quot t11 :long t24] [:Arith :quot t15 :long t17] [:Arith :quot t22 :long t23] [:Arith :quot t3 :long t20] [:Arith :quot t9 :long t12] [:Arith :sub t12 :long t27] [:Arith :sub t16 t24 t6] [:Arith :sub t17 :long t25] [:Arith :sub t20 :long t26] [:Arith :sub t22 [:any [:arity "+" 3]] t16] [:Arith :sub t22 t23 t28] [:Arith :sub t3 t14 t22] [:Get t0 [:key :id] t29] [:Join t0 t29 :string] [:Join t13 t27 t31] [:Join t25 t17 t2] [:Join t26 t20 t19] [:Join t5 t4 t30]] [:fn [[t0 t1] [:any :union-width]]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-offset-at" ["z" "t"] [1 :let "info" [2 :call "java.util.TimeZone/-info" [3 :var "z"]] [4 :if [5 :call "java.util.TimeZone/-in-dst?" [6 :var "info"] [7 :var "t"]] [8 :any "no-axiom +"] [9 :any "dom get"]]]]
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "java.util.TimeZone/-zones"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "java.util.TimeZone/-fixed"
+leaf fn 8 "java.util.TimeZone/-custom-offset"
+leaf fn 9 "GMT"
+leaf fn 10 "\x02:raw"
+leaf fn 11 "\x02:dst"
+leaf fn 12 "\x02:rule"
+leaf fn 13 "\x02:names"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "java.util.TimeZone/-in-dst?"
+leaf fn 17 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :add [:any [:arity "vs.core/num-add" 3]] t14 t4] [:Arith :add t1 [:any :union-width] t15] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mul :long t12 t10] [:Arith :mul :long t16 t8] [:Arith :mul t17 :long t18] [:Arith :mul t19 :long t14] [:Arith :mul t20 :long t21] [:Arith :quot t11 :long t24] [:Arith :quot t15 :long t17] [:Arith :quot t22 :long t23] [:Arith :quot t3 :long t20] [:Arith :quot t9 :long t12] [:Arith :sub t12 :long t27] [:Arith :sub t16 t24 t6] [:Arith :sub t17 :long t25] [:Arith :sub t20 :long t26] [:Arith :sub t22 [:any [:arity "vs.core/num-add" 3]] t16] [:Arith :sub t22 t23 t28] [:Arith :sub t3 t14 t22] [:Counted t29] [:Get t0 [:key :id] t30] [:Join t0 t30 t29] [:Join t13 t27 t32] [:Join t25 t17 t2] [:Join t26 t20 t19] [:Join t5 t4 t31]] [:fn [[t0 t1] [:any :union-width]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-offset-at" ["z" "t"] [1 :let "info" [2 :call "java.util.TimeZone/-info" [3 :var "z"]] [4 :if [5 :call "java.util.TimeZone/-in-dst?" [6 :var "info"] [7 :var "t"]] [8 :op "+" ["raw" "raw"] [9 :any "dom get"] [10 :any "dom get"]] [11 :any "dom get"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

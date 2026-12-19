@@ -2,11 +2,50 @@ vs-record 1
 name java.lang.Integer/signum
 source src/java/lang/Integer.vs
 span sha256:3d49eee65e408f6ff52db11304fa540b547e15559fbcd5d8d3e9cd00e34db0ed 53
-module fn fn.wasm sha256:6347973ee62d6846172d4eca0ab2c84929f5d47c5ae628d0c838332213072383 516 kind=1 arity=65
+module fn fn.wasm sha256:583a7c01b156d48bb0a2d784b5ed14b1fdfac09ee97a1a2f29595bb40c191381 1110 kind=1 arity=65
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-pipeline abi modules 106 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Integer/signum" ["x"] [1 :if [2 :any "no-axiom <"] [3 :const -1] [4 :if [5 :any "no-axiom >"] [6 :const 1] [7 :const 0]]]]
-cost none :any 2
+pipeline abi modules 101 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Integer/signum" ["x"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "x"] [4 :const 0]] [5 :const -1] [6 :if [7 :op ">" ["raw" "raw"] [8 :var "x"] [9 :const 0]] [10 :const 1] [11 :const 0]]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp b.11 0
+cost lp s.1 200
+cost lp s.2 24
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 8
+cost lp s.6 40
+cost lp s.7 24
+cost lp s.8 8
+cost lp s.9 8
+cost lp s.10 8
+cost lp s.11 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 200
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

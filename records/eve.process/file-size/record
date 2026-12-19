@@ -2,35 +2,18 @@ vs-record 1
 name eve.process/file-size
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:647be9b252beb31f18c9d670d2d19db8d857f5e9885bc3077e8317e171ea4a83 297
-module meta meta.wasm sha256:f99dc7b83da923902b7ca311a176ad5ce35e198a90f50663bcabb49ae3ed6792 977 kind=0
 module fn fn.wasm sha256:c7f99c565371b0e94feb623d225985b1659ae357b3d734a16eb048d3a7fea42d 551 kind=1 arity=65
-leaf meta 0 "eve.process/file-size"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.process"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01file-size"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The size in bytes of the file at path, or nil when there is none. Not on this host yet: a legacy journal\x0a   migration (eve.jlog, eve-mmap-journal-plan \xc2\xa74.7) refuses here rather than guess."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01path"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.process: file-size is not on this host"
 leaf fn 1 "\x02:path"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "ex-info"
 leaf fn 4 "throw-error"
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-pipeline abi modules 290 stream
-pipeline abi modules 291 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 227 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.process/file-size" ["path"] [1 :any "op throw"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

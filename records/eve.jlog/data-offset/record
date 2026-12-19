@@ -2,36 +2,17 @@ vs-record 1
 name eve.jlog/data-offset
 source vendor/eve/src/eve/jlog.cljc
 span sha256:eb93c008991da64fe201c31cd6eea887bde3999b4642fbf4b72009f8c5661190 142
-module meta meta.wasm sha256:6627e3ef2e9b52274c8c0dd7f550d43e94ba3e3cec4cddbb312cf4d29427c9aa 862 kind=0
 module fn fn.wasm sha256:61520b90c946fcd56c206fa503e13aa8f538c4b12aaf777e064190a2e4e04392 975 kind=1 arity=66
-leaf meta 0 "eve.jlog/data-offset"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01data-offset"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Byte offset of stripe 0 slot 0 for N slots per stripe and S stripes."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01s"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/STATE_BASE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-quot"
 leaf fn 5 "vs.core/num-mul"
-inline eve.jlog/round-up
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "vs.core/num-mul" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/data-offset" ["n" "s"] [1 :call "eve.jlog/round-up" [2 :op "+" ["box" "box"] [3 :any "op var"] [4 :op "*" ["box" "box" "box"] [5 :const 8] [6 :var "s"] [7 :var "n"]]] [8 :const 4096]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/data-offset" ["n" "s"] [1 :call "eve.jlog/round-up" [2 :op "+" ["box" "box"] [3 :const "#'eve.jlog/STATE_BASE"] [4 :op "*" ["box" "box" "box"] [5 :const 8] [6 :var "s"] [7 :var "n"]]] [8 :const 4096]]]
+cost none :no-axiom 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

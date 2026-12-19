@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--ref-set--2
 source src/vs/core.vs
 span sha256:88bb5f3ab55d73cb7bdef97f47545f48a0ba89e4e678043b94e08e9e2bef6782 101
-module fn fn.wasm sha256:7fe6966fcee401fa6c1e7ba9023d3936f56e3f2e9cf88ac609d0806bc77c7dfd 2194 kind=1
+module fn fn.wasm sha256:46e2e377476161104bc8fdfbb6e55c505e56fb397319788500d19a4b24552e1d 2350 kind=1
 module meta meta.wasm sha256:daf71658829db1895629a2f92abf10577cd3dcb038ec60490a755b4203f44daa 674 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -43,5 +43,7 @@ inline vs.core/prog-h-ref-cast
 inline vs.core/prog-h-txn-check
 inline vs.core/prog-h-txn-set
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t1]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

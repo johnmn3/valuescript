@@ -3,7 +3,6 @@ name vs.analyzer/pl-explain-form?
 source src/vs/analyzer.vs
 span sha256:c0986b407ea2f4be2b3520daa014750933bdfa49df00b9d9297e2dea27d41a96 418
 module fn fn.wasm sha256:d1ec6e3052bb233e38b3b2d19b05e08e483a999f7f7ff98d323311fd79d03f16 5833 kind=1
-module meta meta.wasm sha256:ca80b3fcb50b37062f8563810c9804c7b4860a4f3741747f64d9bf6bf49352b0 725 kind=0
 leaf fn 0 "pipeline-explain"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer/pl-mode"
@@ -20,26 +19,10 @@ leaf fn 12 "js-nth"
 leaf fn 13 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 14 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 15 "vs.analyzer/mx-macro-for-head"
-leaf meta 0 "vs.analyzer/pl-explain-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-explain-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01hn"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01locals"
-leaf meta 13 "\x01ns"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/pl-on?
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 [:or :nil t1] t2 t3 [:or :nil t4]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-explain-form? vs.analyzer/pl-on? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

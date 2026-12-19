@@ -3,30 +3,15 @@ name vs.macros/-group-par-prefix
 source src/vs/macros.vs
 span sha256:e357f3c39e6232cf015ced60217eba316f9f88ef895d2f1bdbb14a360633b326 204
 module fn fn.wasm sha256:016d586b817f8f495c6923d91c961328d26eb647971dcf07a02a13bed3ceb67a 1003 kind=1
-module meta meta.wasm sha256:c678da74368562ede8a39dcf387c834d7ecd31308922e8e8731299610889f121 729 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "vs.macros/-step-head-name"
 leaf fn 5 "vs.macros/-par-safe-head?"
-leaf meta 0 "vs.macros/-group-par-prefix"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-group-par-prefix"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01grp"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-par-safe-step?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formCount"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

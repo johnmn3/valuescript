@@ -2,13 +2,14 @@ vs-record 1
 name java.lang.Character/upper-case-cp?
 source src/java/lang/Character.vs
 span sha256:2fb86603817a3bae3798e604565c84ed30d94eb04711deb1c3ca8c48ad3709ea 47
-module fn fn.wasm sha256:98459ebbef32188bd3b3edddd824d0699a41374b5e93f3e7b70752a4c9bb2837 485 kind=1 arity=65
+module fn fn.wasm sha256:35c29f002b27f73b80d11d679021b9541a8bbe76743631b052f89f40502681ba 521 kind=1 arity=65
 leaf fn 0 "java.lang.Character/lower-cp"
-leaf fn 1 "values-not-equal"
+leaf fn 1 "vs.core/num-not-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51] [[:Arith :add t0 :long t1] [:Arith :rem t2 :long t3] [:Arith :sub t0 :long t2] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t15] [:Join :long t16 t10] [:Join :long t17 t18] [:Join :long t19 t20] [:Join :long t20 t21] [:Join :long t22 t6] [:Join :long t4 t5] [:Join :long t6 t7] [:Join :long t8 t9] [:Join t0 t11 t31] [:Join t0 t32 t23] [:Join t0 t5 t33] [:Join t0 t7 t8] [:Join t1 t0 t26] [:Join t1 t13 t14] [:Join t1 t15 t25] [:Join t1 t23 t24] [:Join t1 t26 t27] [:Join t1 t28 t29] [:Join t1 t29 t30] [:Join t1 t30 t12] [:Join t1 t31 t32] [:Join t2 t0 t37] [:Join t2 t18 t19] [:Join t2 t21 t36] [:Join t2 t33 t34] [:Join t2 t33 t35] [:Join t2 t37 t38] [:Join t2 t39 t40] [:Join t2 t40 t41] [:Join t2 t41 t17] [:Join t2 t9 t4] [:Join t26 t25 t44] [:Join t26 t27 t42] [:Join t26 t42 t43] [:Join t26 t43 t28] [:Join t26 t44 t45] [:Join t26 t45 t46] [:Join t26 t46 t16] [:Join t37 t36 t49] [:Join t37 t38 t50] [:Join t37 t47 t48] [:Join t37 t48 t22] [:Join t37 t49 t47] [:Join t37 t50 t51] [:Join t37 t51 t39]] [:fn [[t0] :boolean]]]
-pipeline abi modules 84 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/upper-case-cp?" ["p"] [1 :any "no-axiom not="]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/upper-case-cp?" ["p"] [1 :any "no-axiom vs.core/num-not-equals"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

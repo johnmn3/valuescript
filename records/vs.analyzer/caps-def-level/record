@@ -3,7 +3,6 @@ name vs.analyzer/caps-def-level
 source src/vs/analyzer.vs
 span sha256:db2e823e6d2515d831a80d5784968fef67404264f20f1bf376cce806ddba1d6c 567
 module fn fn.wasm sha256:77442fc9d9fdb2c8ab2dfc61e5ab17c5d4cf84f7103f74183a36c642d86436b9 3151 kind=1
-module meta meta.wasm sha256:982c0b8608a3091bde941f5f48eaee79d1904292fd0dbf42a3458cfec2639e6f 681 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 2 "form-count"
@@ -20,22 +19,9 @@ leaf fn 12 "^{:vs/caps ...} on the fn literal of "
 leaf fn 13 "str"
 leaf fn 14 "vs.analyzer/caps-ceiling"
 leaf fn 15 "^{:vs/caps ...} on "
-leaf meta 0 "vs.analyzer/caps-def-level"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-def-level"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01q"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-def-meta
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

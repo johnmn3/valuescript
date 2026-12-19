@@ -1,0 +1,40 @@
+vs-record 1
+name clo-45ad9e255257675e
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-45ad9e255257675e clo-45ad9e255257675e.wasm sha256:8326613bcfc1fddd9a504e7558937a0d7e321a1379f81d54b431ddcced002a05 2779 kind=1 cid=clo-45ad9e255257675e capc=0 argc=3 arity=67
+leaf clo-45ad9e255257675e 0 "\x02:vs-type"
+leaf clo-45ad9e255257675e 1 "java.lang.NullPointerException"
+leaf clo-45ad9e255257675e 2 "\x02:message"
+leaf clo-45ad9e255257675e 3 "Cannot invoke \"String.length()\" because \"regex\" is null"
+leaf clo-45ad9e255257675e 4 "\x02:cause"
+leaf clo-45ad9e255257675e 5 "vs.core/rt-kvmap-own"
+leaf clo-45ad9e255257675e 6 "throw-error"
+leaf clo-45ad9e255257675e 7 "re-pattern"
+leaf clo-45ad9e255257675e 8 "string?"
+leaf clo-45ad9e255257675e 9 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-45ad9e255257675e 10 "replacement"
+leaf clo-45ad9e255257675e 11 "\" is null"
+leaf clo-45ad9e255257675e 12 "str"
+leaf clo-45ad9e255257675e 13 "map?"
+leaf clo-45ad9e255257675e 14 "vs.core/rt-get-door"
+leaf clo-45ad9e255257675e 15 "vs.core/prog--get--2"
+leaf clo-45ad9e255257675e 16 "some?"
+leaf clo-45ad9e255257675e 17 "java.lang.CharSequence"
+leaf clo-45ad9e255257675e 18 "get"
+leaf clo-45ad9e255257675e 19 "java.lang.Class"
+leaf clo-45ad9e255257675e 20 "vs.core/num-equals"
+leaf clo-45ad9e255257675e 21 "\x02:name"
+leaf clo-45ad9e255257675e 22 "vs.interop/class-name-of"
+leaf clo-45ad9e255257675e 23 "vs.interop/linearize"
+leaf clo-45ad9e255257675e 24 "empty?"
+leaf clo-45ad9e255257675e 25 "first"
+leaf clo-45ad9e255257675e 26 "rest"
+leaf clo-45ad9e255257675e 27 "toString"
+leaf clo-45ad9e255257675e 28 "vs.interop/invoke"
+leaf clo-45ad9e255257675e 29 "class "
+leaf clo-45ad9e255257675e 30 " cannot be cast to class java.lang.String"
+leaf clo-45ad9e255257675e 31 "java.lang.ClassCastException"
+leaf clo-45ad9e255257675e 32 "vs.core/char-replace"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

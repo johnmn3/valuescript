@@ -3,7 +3,6 @@ name vs.wasm.backend/d-field-lay-test
 source src/vs/wasm/backend.vs
 span sha256:a74e388ebf37ccddc43eb160f7132e53a9d9c65157deaf41af3965a7cfddc31e 254
 module fn fn.wasm sha256:03215659c0bffad4312400dc148b291fc8e98b25bbfc4ec2b1d5dea782418723 591 kind=1
-module meta meta.wasm sha256:4c07e666cd807e58da9c905ed39dfc0ad0a11371daf2a8a2f4cf8d7522824907 858 kind=0
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "\x02:offset"
@@ -13,26 +12,8 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
 leaf fn 7 "vs.compiler-utils/pair-form"
 leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf meta 0 "vs.wasm.backend/d-field-lay-test"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-field-lay-test"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-field-lay-test: is the struct in local t of the layout whose keyword is node lay"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01env"
-leaf meta 13 "\x01t"
-leaf meta 14 "\x01lay"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/call-arg"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

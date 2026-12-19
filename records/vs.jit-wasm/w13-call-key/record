@@ -3,7 +3,6 @@ name vs.jit-wasm/w13-call-key
 source src/vs/jit_wasm.vs
 span sha256:86888fb8dc658394bc7f813cf8eb186401e7a5567aa267dfc0bd04a8a9c8dfce 493
 module fn fn.wasm sha256:a7c2b8afc10263554d7e37e496448b6fa0eb403888538a1ca195f747ee517a11 2429 kind=1
-module meta meta.wasm sha256:7c42d456f2c7129092acc9d8abb49b80b8cc15ab0b255fd69af99d7ee7b2addb 665 kind=0
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "+"
 leaf fn 2 "vs.core/num-equals"
@@ -41,21 +40,8 @@ leaf fn 33 "\x02:bit-shr"
 leaf fn 34 "unsigned-bit-shift-right"
 leaf fn 35 "\x02:bit-ushr"
 leaf fn 36 "\x02:unknown-fn"
-leaf meta 0 "vs.jit-wasm/w13-call-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w13-call-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :keyword]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

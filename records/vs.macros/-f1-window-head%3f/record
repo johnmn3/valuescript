@@ -3,30 +3,15 @@ name vs.macros/-f1-window-head?
 source src/vs/macros.vs
 span sha256:63d3e60671e852ed3ea14b425240ab19777b883effd8e4762b56c2b273c2b51a 295
 module fn fn.wasm sha256:4974a91a70336761f118bb2597f5f664037271c97156c061207a691b1c6880bc 2648 kind=1
-module meta meta.wasm sha256:0a4fadd1efdf2e1f788df0a0ca01e8419ad04469f839c13ea418bf6e6987309b 725 kind=0
 leaf fn 0 "subs"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "index-of"
 leaf fn 3 "str"
 leaf fn 4 "clojure.string"
 leaf fn 5 "clojure.core"
-leaf meta 0 "vs.macros/-f1-window-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-f1-window-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

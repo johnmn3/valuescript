@@ -2,33 +2,41 @@ vs-record 1
 name java.util.AbstractList/-remove-at!
 source src/java/util/AbstractList.vs
 span sha256:1cd530e6424caf9d855c5bed14724872ecb26c9e69429701df32488d18aa80cd 136
-module fn fn.wasm sha256:0beb9709c497e9c8ac1db86abc38bc948ed3a9026ea984155fa8092aeaec4eda 1413 kind=1 arity=66
+module fn fn.wasm sha256:bcd7456a6e37e32c09ff934c53c3af56bc4d6b7647ac623deee8b82744fcefdb 1814 kind=1 arity=66
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "vs.core/num-integer?"
-leaf fn 4 "less-than"
-leaf fn 5 "count"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "Index "
-leaf fn 8 " out of bounds for length "
-leaf fn 9 "str"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "java.lang.IndexOutOfBoundsException"
-leaf fn 12 "\x02:message"
-leaf fn 13 "\x02:cause"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "throw-error"
-leaf fn 16 "subvec"
-leaf fn 17 "concat"
-leaf fn 18 "vec"
-leaf fn 19 "reset!"
-leaf fn 20 "vs.core/rt-drop-own"
-leaf fn 21 "nth"
-type 1 [:all [t0 t1] [[:Get t0 [:key :state] [:atom [:vec t1]]]] [:fn [[t0 :long] t1]]]
-pipeline abi modules 72 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-integer?"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "Index "
+leaf fn 10 " out of bounds for length "
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "str"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.lang.IndexOutOfBoundsException"
+leaf fn 15 "\x02:message"
+leaf fn 16 "\x02:cause"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "subvec"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "concat"
+leaf fn 22 "vec"
+leaf fn 23 "vs.core/rt-reset-door"
+leaf fn 24 "vs.core/prog--reset!--2"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "vs.core/rt-nth-door"
+leaf fn 27 "vs.core/prog--nth--2"
+type 1 [:all [t0 t1] [[:Get t0 [:key :state] [:atom [:vec t1]]]] [:fn [[t0 :string] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+pipeline abi modules 70 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractList/-remove-at!" ["this" "index"] [1 :let "v" [2 :call "java.util.AbstractList/-v" [3 :var "this"]] [4 :let "_" [5 :call "java.util.AbstractList/-check-index" [6 :var "v"] [7 :var "index"]] [8 :let "_'1" [9 :any "no-axiom vs.core/rt-drop-own"] [10 :any "dom nth"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

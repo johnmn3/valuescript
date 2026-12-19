@@ -2,25 +2,7 @@ vs-record 1
 name eve.atom/close!
 source vendor/eve/src/eve/atom.cljc
 span sha256:01ce36cc8f1de6ef1d0e3be492ce60c0b11565eadf4bb58a8d41b12790ab7698 500
-module meta meta.wasm sha256:705ab74b52f0e437178c2133f01c4ebc6554ad9fc5d5f1ef2331a519db020db2 1097 kind=0
 module fn fn.wasm sha256:9a2607b8a56e994c9a9dc95e17dd9f8af3b573fe9e768b8a17c4c243cb7a7746 978 kind=1 arity=65
-leaf meta 0 "eve.atom/close!"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01close!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Close the domain this atom belongs to: release the worker slot, stop\x0a   the heartbeat, and \xe2\x80\x94 for a disk domain \xe2\x80\x94 forget the domain, so\x0a   reopening its path opens it fresh from disk (close-atom-domain!'s\x0a   semantics, addressed by atom). Idempotent: a second close is a\x0a   no-op. Atoms of the domain are invalid after this."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "seq?"
@@ -33,10 +15,11 @@ leaf fn 8 "eve.atom/domain-cache"
 leaf fn 9 "lookup-value"
 leaf fn 10 "dissoc"
 leaf fn 11 "swap!"
-inline eve.atom/atom-domain-state
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/close!" ["a"] [1 :let "map__0" [2 :call "eve.atom/atom-domain-state" [3 :var "a"]] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "base-path" [10 :any "dom get"] [11 :let "ds" [12 :var "map__0'1"] [13 :let "_" [14 :call "eve.atom/release-domain!" [15 :var "ds"]] [16 :if [17 :var "base-path"] [18 :any "no-axiom swap!"] [19 :const nil]]]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

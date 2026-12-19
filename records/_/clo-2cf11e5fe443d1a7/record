@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2cf11e5fe443d1a7
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-2cf11e5fe443d1a7 clo-2cf11e5fe443d1a7.wasm sha256:7803e8a27e347e478cf2bcca69eeb76c637e4e3caf49ee3a65da10b765aeebd3 633 kind=1 cid=clo-2cf11e5fe443d1a7 capc=0 argc=1 arity=65
+leaf clo-2cf11e5fe443d1a7 0 "meta"
+leaf clo-2cf11e5fe443d1a7 1 "\x02:private"
+leaf clo-2cf11e5fe443d1a7 2 "vs.core/rt-get-door"
+leaf clo-2cf11e5fe443d1a7 3 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

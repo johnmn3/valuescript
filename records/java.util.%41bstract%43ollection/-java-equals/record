@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-java-equals
 source src/java/util/AbstractCollection.vs
 span sha256:72b3b15463fbe434e0ed9d12bc42253e7ce2562edf108a993e17ee0098756fdc 162
-module fn fn.wasm sha256:80a4e05495333f831e226c033700d21d6cd6280c67571a1f0387245d1470db3d 1525 kind=1 arity=66
+module fn fn.wasm sha256:b52fe4c25c013607b2364ad1d06f354f2167f1a05bea634ade30415eb5371538 1547 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "#"
 leaf fn 2 "equals"
@@ -18,12 +18,14 @@ leaf fn 11 "vs.core/rt-win-q1"
 leaf fn 12 "vs.core/rt-win-q2"
 leaf fn 13 "assoc"
 leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 15 "values-equal"
+leaf fn 15 "vs.core/num-equals"
 leaf fn 16 "true?"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-pipeline abi modules 6 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractCollection/-java-equals" ["x" "y"] [1 :if [2 :any "no-axiom nil?"] [3 :any "no-axiom nil?"] [4 :let "f" [5 :call "java.util.AbstractCollection/-method" [6 :var "x"] [7 :const :other]] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom ="] [11 :any "no-axiom true?"]]]]]
+pipeline abi modules 5 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractCollection/-java-equals" ["x" "y"] [1 :if [2 :any "no-axiom nil?"] [3 :any "no-axiom nil?"] [4 :let "f" [5 :call "java.util.AbstractCollection/-method" [6 :var "x"] [7 :const :other]] [8 :if [9 :any "no-axiom nil?"] [10 :any "= of other than numbers and chars"] [11 :any "no-axiom true?"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.cost.infer/ctv
 source src/vs/cost/infer.vs
 span sha256:55cbaa1d947f582774574630c8f46c00ac216de16dafdbac14d2943f20c9b530 764
 module fn fn.wasm sha256:4e8348b005bb18c97394c3c99e642fa6b7bc3b41f58e22792271c32613a2e5a0 3571 kind=1
-module meta meta.wasm sha256:460a45682cf04fb455b3640a1e6cc58f06e0694a586b59456df8e0777b23ffd7 932 kind=0
 leaf fn 0 "first"
 leaf fn 1 "\x02:lit"
 leaf fn 2 "vs.core/num-equals"
@@ -29,25 +28,8 @@ leaf fn 21 "vs.cost.infer/kind-of"
 leaf fn 22 "\x02:true-of"
 leaf fn 23 "vs.cost.infer/in?"
 leaf fn 24 "\x02:false-of"
-leaf meta 0 "vs.cost.infer/ctv"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ctv"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the value, :true or :false, of core test x that a stated kind decides (tv's, on the typed core: a type predicate's\x0a   row, vs.cost.axioms :true-of and :false-of), else nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2]] [:fn [[t0 :none] [:or :keyword :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

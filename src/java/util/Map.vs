@@ -2,7 +2,7 @@
   "java.util.Map — the interface and its statics (UP1 A6c; A6-CONTRACT.md §4). Map/of, Map/ofEntries and Map/copyOf
    answer the JDK's unmodifiable map as ValueScript's own immutable map, refusing nil keys or values
    (NullPointerException) and a duplicate key (IllegalArgumentException \"duplicate key: k\") as the JDK's does;
-   Map/entry is the [k v] map entry. The mutable maps are java.util.HashMap and its family." {:vs/lang true}
+   Map/entry is the [k v] map entry. The mutable maps are java.util.HashMap and its family."
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]
             [java.util.AbstractMap :as am]))

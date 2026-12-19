@@ -3,24 +3,11 @@ name vs.analyzer/f6-apar-l1
 source src/vs/analyzer.vs
 span sha256:89c5eb16b136a706ca9b8402c1eb86c4d0adae6f1342351f7c7747b845ffaa5b 112
 module fn fn.wasm sha256:cb30e77312d6ca6c6f5cfd820b35b1e0a02478d89d2946c2b2d24087b2e7be7b 429 kind=1
-module meta meta.wasm sha256:45a1ca441de55773be999d547cae89720b6ff82e5e548dc65590f71fbd890851 658 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"
 leaf fn 2 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/f6-apar-l1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-apar-l1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

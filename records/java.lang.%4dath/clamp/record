@@ -4,9 +4,11 @@ source src/java/lang/Math.vs
 span sha256:d7f7161af8e3c81c7cb9ff64338c101a5df732859bd0a98b3b7b66b63e1610b8 49
 module fn fn.wasm sha256:7a6304fdabbc219708d4c6f1fe5429914a1a4637a6b20ba70c3f236cc7b0d916 521 kind=1 arity=67
 leaf fn 0 "java.lang.StrictMath/clamp"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :div :long t0 t3] [:Arith :div :long t1 t2] [:Join :string t0 t5] [:Join :string t1 t4] [:Join :string t5 t6] [:Join :string t7 t8] [:Join :string t9 t10] [:Join t0 :string t7] [:Join t0 t8 t1] [:Join t1 t4 t9]] [:fn [[t0 :string :string] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :div :double t0 t3] [:Arith :div :double t1 t2] [:Join :string t0 t5] [:Join :string t1 t4] [:Join :string t5 t6] [:Join :string t7 t8] [:Join :string t9 t10] [:Join t0 :string t7] [:Join t0 t8 t1] [:Join t1 t4 t9]] [:fn [[t0 :string :string] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/clamp" ["value" "lo" "hi"] [1 :call "java.lang.StrictMath/clamp" [2 :var "value"] [3 :var "lo"] [4 :var "hi"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

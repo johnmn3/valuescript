@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-bodies!
 source src/vs/wasm/encode.vs
 span sha256:d77c9fac3e774ccc696c760bdb7c02a4fbe392ccd72f43bd363d56e3bcb59a03 2924
-module fn fn.wasm sha256:385160dc8deac991bf9bbddb5e7ce575dd908b26f08c05bc57258da2474d2c53 3631 kind=1
-module meta meta.wasm sha256:8940ff9edf25cb1377c0727cbe532624f4f9b7d9a7ca330f652e168c7b8b7076 1777 kind=0
+module fn fn.wasm sha256:d41c95766144aee8746052ceb3251f609340667a9916dfa0a461924f60daf3d0 3893 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 2 "vs.wasm.encode/invoke-packed-body!"
@@ -17,28 +16,11 @@ leaf fn 9 "vs.core/num-gt"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-lt"
-leaf meta 0 "vs.wasm.encode/invoke-bodies!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke-bodies!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the four entries' bodies after $entry's (wuni-code-end has closed it): invoke.d<k>(cid, blk, a0 \xe2\x80\xa6 ak-1) for k <= arity\x0a   serves a CLO block of c = arity - k captures (THE SESSION'S CLOSURES, Act 3 U2.4 Lane E; backend.vs invoke-defns) \xe2\x80\x94\x0a   `local.get 1 \xc2\xb7 i32.load 16` (its capture count), `i32.const c \xc2\xb7 i32.ne` when c > 0, `if \xc2\xb7 unreachable \xc2\xb7 end`; its\x0a   captures `local.get 1 \xc2\xb7 i32.load 24+4i` (i < c); the args `local.get 2 \xe2\x80\xa6 k+1`; `call efi` \xe2\x80\x94 at EVERY arity the row\x0a   has (<= 8; EVE-IN-LANDING-PLAN D6: at 4 \xe2\x80\xa6 8 the entries were `unreachable`, so a closure of two captures and two\x0a   params could not be called); at arity 4 \xe2\x80\xa6 8 invoke.d1 serves the closure of arity - 1 captures AND the PACKED call\x0a   (invoke-packed-body!); an entry past the arity `unreachable`; then the code section's count (positions 1: 1 -> 5) and\x0a   size (positions 0) re-patched. A capture body's size is 13 + 5c + 2k, + 3 when c > 0 (at most 56: one byte)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01mb"
-leaf meta 12 "\x01positions"
-leaf meta 13 "\x01efi"
-leaf meta 14 "\x01arity"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [[:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1] :long :long] :keyword]]]
-typed 0 any,any,long,long>any fn$t0
+leaf fn 13 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add :long t4 t5] [:Arith :add :long t6 t7] [:Arith :add :long t7 t8] [:Arith :add t9 :long t6] [:Arith :mul :long t10 t9] [:Arith :mul :long t3 t4] [:Arith :sub t3 :long t10]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-patch5"]]]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

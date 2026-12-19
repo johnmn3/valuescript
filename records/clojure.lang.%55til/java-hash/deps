@@ -1,5 +1,3 @@
-+
-bit-xor
 boolean?
 clojure.core/nth
 clojure.lang.Murmur3/float-box?
@@ -8,7 +6,6 @@ clojure.lang.Murmur3/hasheq*
 clojure.lang.Murmur3/imul
 clojure.lang.Murmur3/int32
 first
-get
 java.lang.Double/hashCode
 java.lang.Number/split64
 java.lang.Object/string-hash
@@ -28,7 +25,12 @@ some?
 string?
 symbol?
 vector?
+vs.core/num-add
+vs.core/num-bxor
 vs.core/num-integer?
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.interop/invoke
 vs.macros/and-core
 vs.macros/cond-core

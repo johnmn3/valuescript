@@ -2,11 +2,14 @@ vs-record 1
 name clojure.lang.Murmur3/mix-h1
 source src/clojure/lang/Murmur3.vs
 span sha256:4e8934f1b9a6313e2087d6e5c467420c44178323ec5a34ddb9ee39cc4d559568 79
-module fn fn.wasm sha256:8ce6ccd8df4f3be8681e1e21473c013c61d51796b5e56601d823cd9cbd09835e 697 kind=1 arity=66
-type 1 [:fn [[:long :long] :long]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/mix-h1" ["h1" "k1"] [1 :call "clojure.lang.Murmur3/int32" [2 :any "no-axiom +"]]]
-cost none :any 2
+module fn fn.wasm sha256:f0f7cbd6be5581df88a168a5ea93779510ec4eedaf0bee4e636f8f83849f5107 1300 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-bnot"
+type 1 [:fn [[:long :long] [:any [:no-summary "vs.core/num-uint"]]]]
+pipeline abi modules 104 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/mix-h1" ["h1" "k1"] [1 :call "clojure.lang.Murmur3/int32" [2 :op "+" ["box" "box"] [3 :call "clojure.lang.Murmur3/imul" [4 :call "clojure.lang.Murmur3/rotl" [5 :op "bit-xor" ["box" "box"] [6 :var "h1"] [7 :var "k1"]] [8 :const 13]] [9 :const 5]] [10 :const -430675100]]]]
+cost none :callee 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

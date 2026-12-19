@@ -1,0 +1,15 @@
+vs-record 1
+name clo-1f8acbdd95fc2cf5
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-1f8acbdd95fc2cf5 clo-1f8acbdd95fc2cf5.wasm sha256:f305b981c317fb9c0bf43cdcb86f179234352b2c00b01156aff1cc30458f39d5 1719 kind=1 cid=clo-1f8acbdd95fc2cf5 capc=0 argc=2 arity=66
+leaf clo-1f8acbdd95fc2cf5 0 "vs.core/rt-count-raw"
+leaf clo-1f8acbdd95fc2cf5 1 "vs.core/char-count"
+leaf clo-1f8acbdd95fc2cf5 2 "vs.core/rt-lng-bits"
+leaf clo-1f8acbdd95fc2cf5 3 "vs.core/rt-nth-door"
+leaf clo-1f8acbdd95fc2cf5 4 "vs.core/prog--nth--2"
+leaf clo-1f8acbdd95fc2cf5 5 "vs.core/rt-conj-door"
+leaf clo-1f8acbdd95fc2cf5 6 "vs.core/prog--conj!--2"
+leaf clo-1f8acbdd95fc2cf5 7 "reduced?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

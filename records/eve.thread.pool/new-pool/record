@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.pool/new-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:151afde03e24cce68bcbd4bfd886a00dbb3ee7cf9328b9a5f0fe3869511bf312 495
-module meta meta.wasm sha256:05736b566c5b80d65a58a74bffcfc49e7949b93d9b3f87549f625b81a4335a9c 830 kind=0
 module fn fn.wasm sha256:33717dbc91902811cb8ce68f0313fd1691a95e968e9cf10d1be576eb004c696c 5503 kind=1 arity=67
-leaf meta 0 "eve.thread.pool/new-pool"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01new-pool"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kind"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01opts"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.base.thread/mesh-active?*"
 leaf fn 1 "\x02:block"
 leaf fn 2 "\x02:thread"
@@ -92,16 +73,11 @@ leaf fn 66 "eve.thread.cell/IPoolEngine--vs-t--pool-name"
 leaf fn 67 "vs.core/rt-ptc-call1"
 leaf fn 68 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 69 "vs.core/rt-vec-lit"
-inline eve.thread.cell/local-cell
-inline eve.thread.cell/register-pool!
-inline eve.thread.pool/->Pool
-inline eve.thread.pool/->RoutedCell
-inline eve.thread.pool/cap
-inline eve.thread.pool/pool-name
-inline eve.thread.pool/routed?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t2 [:key :name] [:or :nil t3]] [:Join t3 :keyword t4]] [:fn [[t0 t1 t2] [:tuple [:any [:no-summary "vs.core/rt-struct-alloc-t"]] [:any :ambiguous]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/new-pool" ["kind" "n" "opts"] [1 :let "n'" [2 :call "eve.thread.pool/cap" [3 :var "n"]] [4 :let "mode" [5 :if [6 :call "eve.thread.pool/routed?" [7 :var "n'"]] [8 :const :kw] [9 :const :kw]] [10 :let "p" [11 :call "eve.thread.pool/->Pool" [12 :call "eve.thread.pool/pool-name" [13 :var "opts"] [14 :var "kind"]] [15 :var "kind"] [16 :var "mode"] [17 :var "n"] [18 :if [19 :op "identical?" ["any" "any"] [20 :var "mode"] [21 :const :kw]] [22 :call "eve.thread.pool/->RoutedCell"] [23 :call "eve.thread.cell/local-cell"]] [24 :any "no-axiom atom"] [25 :var "opts"]] [26 :let "_" [27 :call "eve.thread.cell/register-pool!" [28 :var "p"]] [29 :op "vector" ["any" "any"] [30 :var "p"] [31 :var "n'"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/new-pool" ["kind" "n" "opts"] [1 :let "n'" [2 :call "eve.thread.pool/cap" [3 :var "n"]] [4 :let "mode" [5 :if [6 :call "eve.thread.pool/routed?" [7 :var "n'"]] [8 :const ":routed"] [9 :const ":local"]] [10 :let "p" [11 :call "eve.thread.pool/->Pool" [12 :call "eve.thread.pool/pool-name" [13 :var "opts"] [14 :var "kind"]] [15 :var "kind"] [16 :var "mode"] [17 :var "n"] [18 :if [19 :op "identical?" ["any" "any"] [20 :var "mode"] [21 :const ":routed"]] [22 :call "eve.thread.pool/->RoutedCell"] [23 :call "eve.thread.cell/local-cell"]] [24 :any "no-axiom atom"] [25 :var "opts"]] [26 :let "_" [27 :call "eve.thread.cell/register-pool!" [28 :var "p"]] [29 :op "vector" ["any" "any"] [30 :var "p"] [31 :var "n'"]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

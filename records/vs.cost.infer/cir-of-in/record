@@ -9,7 +9,6 @@ module clo-91df05f76729d1f8 clo-91df05f76729d1f8.wasm sha256:3556c37babb1e2fd716
 module clo-433c51627faef26a clo-433c51627faef26a.wasm sha256:1e870c0bc439de61de6b577721895ba122448f3aefadf0d5d6715131a7a2bffb 751 kind=1 cid=clo-433c51627faef26a capc=1 argc=2
 module clo-879dce5dd52873dc clo-879dce5dd52873dc.wasm sha256:89efb7c52d7c529c058e483f40aae51f491ff1cdd79c73a471092cbf229225e4 900 kind=1 cid=clo-879dce5dd52873dc capc=2 argc=1
 module clo-841736f76f60d596 clo-841736f76f60d596.wasm sha256:47a1f064aafdd626c8f40cc46f04f74ca05f6c5ca848955089f7dcbcab66307d 518 kind=1 cid=clo-841736f76f60d596 capc=2 argc=1
-module meta meta.wasm sha256:0ec9b574295afdd4b87b05524412e384c92b7689c85dddf65d3e18594b285c33 1013 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "identity"
 leaf fn 2 "\x02:vs.cost.infer/self-name"
@@ -68,28 +67,11 @@ leaf clo-879dce5dd52873dc 7 "vs.cost.infer/v-keep"
 leaf clo-879dce5dd52873dc 8 "assoc"
 leaf clo-841736f76f60d596 0 "nth"
 leaf clo-841736f76f60d596 1 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.cost.infer/cir-of-in"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cir-of-in"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "cir-of under a stated domain dm, [[name kind] \xe2\x80\xa6] as `doms` gives it: each parameter it names carries its kind into\x0a   the walk (kind-of), and a recur of the definition must keep it; sigs, the callees' sig-of entries, whose \"dom\"\x0a   a call's arguments must meet (dom-ok?)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01core"
-leaf meta 12 "\x01dm"
-leaf meta 13 "\x01sigs"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/bind-name!
 inline vs.cost.infer/v-map2
 inline vs.cost.infer/v-range
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join [:tuple :long t5] :nil [:or :nil t6]] [:Join [:tuple] [:vec t6] [:tuple]] [:Join t3 :nil t4] [:Join t5 t4 [:or :nil t5]] [:Seqable t0 t8] [:Seqable t1 t7] [:Seqable t7 t3]] [:fn [[t0 t1 t2] [:tuple :long :keyword :nil [:tuple] :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

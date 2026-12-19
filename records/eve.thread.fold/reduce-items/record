@@ -2,34 +2,13 @@ vs-record 1
 name eve.thread.fold/reduce-items
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:c8068410eccc8135ffc5ec3d225a17bc67ff2e7ae1a1af33f90b1813e8e58603 259
-module meta meta.wasm sha256:c432068416c4d71f4dd1043f701958b3a2996709c312ba1990fdfe5ba6815d14 1000 kind=0
 module fn fn.wasm sha256:58b6f846985a4b2bb3e4e4d48baf93bea86a59c4fe75d259128ec6d210c7258a 789 kind=1 arity=68
-leaf meta 0 "eve.thread.fold/reduce-items"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01reduce-items"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "items reduced with rf from init (a map's entries as [k v]: rf takes the accumulator, the key and the value)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01kv?"
-leaf meta 12 "\x01rf"
-leaf meta 13 "\x01init"
-leaf meta 14 "\x01items"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-bf1be89d15696c67"
 leaf fn 1 "reduce"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t2 t3]] [:fn [[[:or :nil t0] [:fn [[t1 [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t1]] t1 t2] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/reduce-items" ["kv?" "rf" "init" "items"] [1 :if [2 :var "kv?"] [3 :any "no-axiom reduce"] [4 :any "no-axiom reduce"]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

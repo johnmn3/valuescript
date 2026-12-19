@@ -2,29 +2,8 @@ vs-record 1
 name eve.thread.descriptor/claim
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:5a818fff666a207b8719ec5f97e89869d9b6a7eb549c35a7ab3a2e708e4c9587 689
-module meta meta.wasm sha256:3b8e923961fda8352a4f879792814e517755460c4e8380e46a4b757eafe7c945 1195 kind=0
 module fn fn.wasm sha256:d15a6884f226925a6959257e70db9234c5baad084951775c4c56623041adf53d 679 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:736a23d373802d987cda4fc0cee555b015b71a4c3874ec4cce5e452a450545e1 998 kind=1 arity=68
-leaf meta 0 "eve.thread.descriptor/claim"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.descriptor"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "d claimed by owner (a thread's address) with claim token \xe2\x80\x94 by default the attempt's number, unique per claim (an\x0a   adopted descriptor's next claim is the next attempt, so a dead owner's late completion never matches): :queued \xe2\x86\x92\x0a   :running, attempts + 1; nil when d is not queued (another thread took it, or it was cancelled)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01d"
-leaf meta 12 "\x01owner"
-leaf meta 13 "\x01now"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x01token"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:attempts"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -44,8 +23,10 @@ leaf fn.1 10 "vs.core/num-inc"
 leaf fn.1 11 "\x02:claimed"
 leaf fn.1 12 "\x02:ran-on"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get t0 [:key :attempts] t7] [:Get t0 [:key :state] t8] [:Get t3 [:key :attempts] t9] [:Get t3 [:key :state] t10] [:Num t7] [:Num t9]] [:fn [[t0 t1 t2] [:any [:arity "assoc" 5]]] [[t3 t4 t5 t6] [:any [:arity "assoc" 5]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.descriptor/claim" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,11 +3,8 @@ name vs.analyzer/caps-cert-rows
 source src/vs/analyzer.vs
 span sha256:8c553baf9d8282fd1e1693ecbc387bbaeb7fc8a7e16975aba9332e2a9cb6f605 30
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
-module meta meta.wasm sha256:9cc9983d4e6a81ed2c59534db3d98cd071e00ff49518881529f5aa118743a52d 416 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/caps-cert-rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:tuple]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

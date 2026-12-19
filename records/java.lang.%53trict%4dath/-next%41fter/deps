@@ -1,9 +1,10 @@
-<
-=
->
+==
 NaN?
 java.lang.StrictMath/-nextDown
 java.lang.StrictMath/-nextUp
+vs.core/num-gt
+vs.core/num-lt
+vs.core/rt-dbl-bits
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

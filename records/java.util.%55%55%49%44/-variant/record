@@ -2,21 +2,26 @@ vs-record 1
 name java.util.UUID/-variant
 source src/java/util/UUID.vs
 span sha256:504b5a002bcc419e2fdd81363154276e8eb85f47316ccf2a04de28a33b533f57 209
-module fn fn.wasm sha256:522316dae51ff94fee6531eda32464968bf8fff6e5b6173bca3318f0a9c10ff5 796 kind=1 arity=65
+module fn fn.wasm sha256:4d7f385c8daa625d74a30473080a0fdc5ba495ffd468a1f2fd7ad37880c00661 1606 kind=1 arity=65
 leaf fn 0 "\x02:uuid"
-leaf fn 1 "get"
-leaf fn 2 "-"
-leaf fn 3 ""
-leaf fn 4 "clojure.string/replace"
-leaf fn 5 "subs"
-leaf fn 6 "java.util.UUID/-hex-digits"
-leaf fn 7 "lookup-value"
-leaf fn 8 "clojure.string/lower-case"
-leaf fn 9 "clojure.string/index-of"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "-"
+leaf fn 4 ""
+leaf fn 5 "vs.core/char-replace"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-text-subs3"
+leaf fn 8 "java.util.UUID/-hex-digits"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/char-lower-case"
+leaf fn 11 "vs.core/char-index-of"
+leaf fn 12 "vs.core/num-lt"
 type 1 [:all [t0 t1] [[:Get t0 [:key :uuid] t1]] [:fn [[t0] :long]]]
-pipeline abi modules 26 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/-variant" ["u"] [1 :let "n" [2 :call "java.util.UUID/-nibble" [3 :var "u"] [4 :const 16]] [5 :if [6 :any "no-axiom <"] [7 :const 0] [8 :if [9 :any "no-axiom <"] [10 :const 2] [11 :if [12 :any "no-axiom <"] [13 :const 6] [14 :const 7]]]]]]
+pipeline abi modules 19 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/-variant" ["u"] [1 :let "n" [2 :call "java.util.UUID/-nibble" [3 :var "u"] [4 :const 16]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "n"] [8 :const 8]] [9 :const 0] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "n"] [13 :const 12]] [14 :const 2] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "n"] [18 :const 14]] [19 :const 6] [20 :const 7]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

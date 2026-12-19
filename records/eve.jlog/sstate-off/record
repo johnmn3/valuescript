@@ -2,27 +2,7 @@ vs-record 1
 name eve.jlog/sstate-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:22f91a5b7b96c0434abe3626f5a5a356b1257227b0d56d7c5a676bc44d68f944 71
-module meta meta.wasm sha256:fba65ecb5d2a17ef6b85e6bec60a8fcd5c4e6df03666672faf0c9d963955882f 863 kind=0
 module fn fn.wasm sha256:a1f6d0dd640c078c9043e518f5b165497a43493b4af8c000d893d7b3e4ba0f4d 872 kind=1 arity=67
-leaf meta 0 "eve.jlog/sstate-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sstate-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:keys"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "zipmap"
-leaf meta 13 "\x01k"
-leaf meta 14 "\x01i"
-leaf meta 15 "\x02:private"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:n"
@@ -33,8 +13,9 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add :long t4 t3] [:Arith :add t5 t2 t6] [:Arith :mul :long t6 t4] [:Arith :mul t1 t7 t5] [:Get t8 [:key :n] t7] [:Join [:map :keyword t9] t0 t8] [:Seqable t0 [:tuple :keyword t9]]] [:fn [[t0 t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/sstate-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :any "dom get"] [10 :op "+" ["raw" "raw"] [11 :any "op var"] [12 :op "*" ["raw" "raw"] [13 :const 4] [14 :op "+" ["raw" "raw"] [15 :op "*" ["raw" "raw"] [16 :var "k"] [17 :var "n"]] [18 :var "i"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/sstate-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :any "dom get"] [10 :op "+" ["raw" "raw"] [11 :const "#'eve.jlog/STATE_BASE"] [12 :op "*" ["raw" "raw"] [13 :const 4] [14 :op "+" ["raw" "raw"] [15 :op "*" ["raw" "raw"] [16 :var "k"] [17 :var "n"]] [18 :var "i"]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

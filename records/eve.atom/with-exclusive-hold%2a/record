@@ -2,37 +2,16 @@ vs-record 1
 name eve.atom/with-exclusive-hold*
 source vendor/eve/src/eve/atom.cljc
 span sha256:54d8d570bc41c22f44ad161c219129adc4ccd10ecb96e79659d88c02bdc95db9 919
-module meta meta.wasm sha256:b27683bb54aa4353ebb5a72d36d68d543f6bc99b133f6e57952099cb43f13c59 961 kind=0
 module fn fn.wasm sha256:69396327ea07c60f9aa1f602f6c46ca8ddd4562bf9cbad066642c38ae82f2f5c 777 kind=1 arity=67
-leaf meta 0 "eve.atom/with-exclusive-hold*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01with-exclusive-hold*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Lock-only host: run f with the domain held \xe2\x80\x94 no other participant writes."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01hold-value"
-leaf meta 13 "\x01f"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-31c22c878d9c7429"
 leaf fn 3 "eve.mem/IHostAtomics--vs-t--with-file-lock"
 leaf fn 4 "vs.core/rt-ptc-call3"
-inline eve.mem/-with-file-lock
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:fn [[] t2]]] [:any [:open-protocol "eve.mem/IHostAtomics"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/with-exclusive-hold*" ["root-r" "hold-value" "f"] [1 :call "eve.mem/-with-file-lock" [2 :var "root-r"] [3 :any "op var"] [4 :fn []]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/with-exclusive-hold*" ["root-r" "hold-value" "f"] [1 :call "eve.mem/-with-file-lock" [2 :var "root-r"] [3 :const "#'eve.deftype-proto.data/ROOT_HOLD_OFFSET"] [4 :fn []]]]
+cost none :callee 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

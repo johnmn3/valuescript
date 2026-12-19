@@ -1,7 +1,8 @@
-<=
-=
+==
+java.lang.StrictMath/-long-min
 java.lang.StrictMath/-long-overflow!
 java.lang.StrictMath/ceilDiv
+vs.core/num-equals
 vs.core/num-integer?
 vs.macros/and-core
 vs.macros/defn-core

@@ -2,16 +2,16 @@ vs-record 1
 name java.util.AbstractList/-methods
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module value value.wasm sha256:ca5de2bd4925415e32119508ede0f8826567836fcfe06c595363ffa5f8b7f38c 3162 kind=2
+module value value.wasm sha256:d8065b5a01baa4860966a830d7083891f46183276344ae69ad68e8524dea0aad 3162 kind=2
 leaf value 0 "java.util.AbstractList/-methods"
 leaf value 1 "size"
-leaf value 2 "clo-e23f8261ecd25ce6"
+leaf value 2 "clo-9ad648588d749ca3"
 leaf value 3 "isEmpty"
 leaf value 4 "clo-f1a22167f279bc58"
 leaf value 5 "get"
-leaf value 6 "clo-cbcaf3dffb25f77b"
+leaf value 6 "clo-e9e6e78522f821fa"
 leaf value 7 "set"
-leaf value 8 "clo-095142025dfb5e61"
+leaf value 8 "clo-54351e92bd05e5e1"
 leaf value 9 "add"
 leaf value 10 "clo-a349f0a8288d7016"
 leaf value 11 "clo-2b94462e550cf22e"
@@ -23,11 +23,11 @@ leaf value 16 "clo-c6235accce20cd8e"
 leaf value 17 "remove"
 leaf value 18 "clo-ee84549a8d161116"
 leaf value 19 "removeAll"
-leaf value 20 "clo-369c5c4c066a2615"
+leaf value 20 "clo-f7444a375559cf19"
 leaf value 21 "retainAll"
-leaf value 22 "clo-e5a8098ca5df938b"
+leaf value 22 "clo-7935e0ec93de9607"
 leaf value 23 "removeIf"
-leaf value 24 "clo-b27946ff4aab5a84"
+leaf value 24 "clo-b66dc509319024ea"
 leaf value 25 "replaceAll"
 leaf value 26 "clo-3eb0909620847fa4"
 leaf value 27 "contains"
@@ -37,19 +37,19 @@ leaf value 30 "clo-cb58321fc5d22298"
 leaf value 31 "indexOf"
 leaf value 32 "clo-f71301c4d811dc02"
 leaf value 33 "lastIndexOf"
-leaf value 34 "clo-8ee095cca299ef54"
+leaf value 34 "clo-2af03662d28db27c"
 leaf value 35 "clear"
 leaf value 36 "clo-102a6649c4d99985"
 leaf value 37 "iterator"
 leaf value 38 "clo-dbc145c39211f055"
 leaf value 39 "listIterator"
 leaf value 40 "forEach"
-leaf value 41 "clo-53f4f678c12a881f"
+leaf value 41 "clo-838b69ec2b006c5e"
 leaf value 42 "toArray"
 leaf value 43 "clo-eac463f6ea811bdc"
 leaf value 44 "clo-039ba234db8f2c73"
 leaf value 45 "subList"
-leaf value 46 "clo-25c5ca6d012cafab"
+leaf value 46 "clo-9f8d61aa53dd1587"
 leaf value 47 "sort"
 leaf value 48 "clo-542af2253141d1e0"
 leaf value 49 "getFirst"
@@ -65,7 +65,7 @@ leaf value 58 "clo-c33f80ef792467d1"
 leaf value 59 "addLast"
 leaf value 60 "clo-0d339de90feb392c"
 leaf value 61 "reversed"
-leaf value 62 "clo-05d9b37d4ed30a64"
+leaf value 62 "clo-af83808bd63b0912"
 leaf value 63 "ensureCapacity"
 leaf value 64 "clo-6baba6b882358aef"
 leaf value 65 "trimToSize"
@@ -77,7 +77,7 @@ leaf value 70 "clo-2f19aee2486a9c62"
 leaf value 71 "toString"
 leaf value 72 "clo-2bca5f3ec9700c68"
 leaf value 73 "clone"
-leaf value 74 "clo-b6053651137cc0b1"
+leaf value 74 "clo-9cc827d758bb1feb"
 leaf value 75 "vs.core/rt-kvmap-own"
 leaf value 76 "vs.core/rt-def-set!"
 inline java.util.AbstractCollection/-contains?
@@ -98,9 +98,10 @@ inline java.util.AbstractList/-v
 inline java.util.Iterator/-over
 inline vs.interop/throw!
 type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
-pipeline abi modules 75 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 69 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractList/-methods" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

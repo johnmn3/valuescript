@@ -2,12 +2,17 @@ vs-record 1
 name vs.base.bin/zero-at?
 source src/vs/base/bin.vs
 span sha256:87395d8952149e6152356e6d81247b5ddf99022c8080a33c182edfff71e939c7 160
-module fn fn.wasm sha256:640bfc973b2aa07656d50f3c8eae49da8cc4f9deb227e2764c20ce0dde82672c 859 kind=1 arity=67
-leaf fn 0 "binary-ubyte"
-leaf fn 1 "number-zero?"
+module fn fn.wasm sha256:622f84e97eedea6d5f6502c622e3d076af0cfba8e3c47ae17307692b595ba448 1283 kind=1 arity=67
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "binary-ubyte"
+leaf fn 2 "vs.core/num-zero?"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-inc"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 t2 t3] [:Join t1 :long :long]] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.bin/zero-at?" ["b" "off" "n"] [1 :loop [["i" [2 :var "off"]]] [3 :if [4 :any "no-axiom >="] [5 :const :true] [6 :if [7 :any "no-axiom zero?"] [8 :recur [9 :any "no-axiom inc"]] [10 :const :false]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.bin/zero-at?" ["b" "off" "n"] [1 :loop [["i" [2 :var "off"]]] [3 :if [4 :any "no-axiom vs.core/num-ge"] [5 :const :true] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :recur [9 :op "inc" ["raw"] [10 :var "i"]]] [11 :const :false]]]]]
 cost none :any 4
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

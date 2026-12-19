@@ -3,25 +3,30 @@ name vajava.util.List/of
 source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
 order 1
-module fn fn.wasm sha256:794c8c49d6c6efaedd14073e022a1be2da1869e52142f630747fac1546225acd 1553 kind=1 arity=67
+module fn fn.wasm sha256:4ab7c0306900c24b8be509830db3a83f5e4e70bdff71ebb06a37a39076501b54 1830 kind=1 arity=67
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "concat"
 leaf fn 2 "vs.core/rt-kvec?"
-leaf fn 3 "count"
-leaf fn 4 "seq"
-leaf fn 5 "first"
-leaf fn 6 "nth"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "next"
-leaf fn 14 "vec"
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "seq"
+leaf fn 6 "first"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.NullPointerException"
+leaf fn 12 "\x02:message"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "next"
+leaf fn 17 "vec"
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.List/of" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,7 @@
    contract test/up1-conformance/A6-CONTRACT.md), registered on the abstract superclass the vector's class
    extends: count, nth, valAt, get, containsKey, entryAt, assoc, cons, peek, pop, seq, rseq, size, isEmpty,
    contains, indexOf, subList, iterator, meta / withMeta, toString, equiv, compareTo; a map entry is a 2-vector,
-   so getKey / getValue / key / val are here too. hashCode / hasheq are clojure.lang.Util's." {:vs/lang true}
+   so getKey / getValue / key / val are here too. hashCode / hasheq are clojure.lang.Util's."
   (:require [vs.interop :as i]
             [clojure.lang.PersistentVector]
             [clojure.lang.AFn]

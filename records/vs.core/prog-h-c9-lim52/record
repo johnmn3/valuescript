@@ -3,11 +3,8 @@ name vs.core/prog-h-c9-lim52
 source src/vs/core.vs
 span sha256:558c6062769f67f802620caacc8e67b1f10202fa74b2d5f4f9a7e73681b18db9 57
 module value value.wasm sha256:9420f94391d9ffae78c706a64f6aaed4fd06b7bb743b83a9364ed1a964a761db 406 kind=2
-module meta meta.wasm sha256:2b2eac5a50aec8696d3fb8da52692689873a7363130874dbfed2c4e1f690029f 413 kind=0
 leaf value 0 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/prog-h-c9-lim52"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

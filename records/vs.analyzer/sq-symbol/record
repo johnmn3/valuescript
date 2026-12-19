@@ -3,7 +3,6 @@ name vs.analyzer/sq-symbol
 source src/vs/analyzer.vs
 span sha256:57ae1ded9e56d816a63023ba8a2e0c2c25569f5ca2fb19de78065f9092748dfb 848
 module fn fn.wasm sha256:beb613c019e093c307becc55e61c4caf4b0ce33e5c01385e70df4cd1349720eb 4179 kind=1
-module meta meta.wasm sha256:b3476eabad55b3b27d68a2d0d9f977c6e3c1190f723049ff43195612e601aad7 700 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.analyzer/sq-special?"
@@ -26,26 +25,11 @@ leaf fn 18 "vs.analyzer/sq-qualify"
 leaf fn 19 "str"
 leaf fn 20 "vs.core/rt-lng-bits"
 leaf fn 21 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/sq-symbol"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sq-symbol"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sym"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01gs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 inline vs.analyzer/sq-dotted?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1 t2] [:any [:no-summary "vs.reader-host/sym"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.reader-host/sym"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.pool/attempt
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:5e775180730e50e90a881249a7a601e4299928699d9c23e6c486a04b234241c1 188
-module meta meta.wasm sha256:d052b871f0d058bf7beffbffe7cf5f5d1e66090e2024ffac949f9a044a77a9dc 876 kind=0
 module fn fn.wasm sha256:fe47019ce6b0f2429413eb1c6815035fbdfd7f9dc2efb1d5dabf3e3b901fe83c 817 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/attempt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01attempt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[true value] or [false {:class :message :data}]: the catch-all shared code cannot spell."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/attempt"
 leaf fn 1 "nth"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -32,10 +14,11 @@ leaf fn 7 "ex-message"
 leaf fn 8 "\x02:data"
 leaf fn 9 "ex-data"
 leaf fn 10 "vs.core/rt-kvmap-own"
-inline eve.thread-host/error-data
 type 1 [:all [t0] [] [:fn [[[:fn [[] t0]]] [:tuple :boolean [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/attempt" ["f"] [1 :let "vec__0" [2 :call "eve.thread-host/attempt" [3 :var "f"]] [4 :let "ok?" [5 :any "no-axiom clojure.core/nth"] [6 :let "v" [7 :any "no-axiom clojure.core/nth"] [8 :if [9 :var "ok?"] [10 :op "vector" ["any" "any"] [11 :const :true] [12 :var "v"]] [13 :any "vector-items"]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,30 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/parts-i32
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:a2851cccfe973e97a213d0de27a62ff0e4bf81531bb4c52a95bd80b8cd0fc7c4 254
-module meta meta.wasm sha256:2bdba3d4cf069b0d0c57b7fcad5f1a6c451b4f05a5d3bf5570d13aa6640dbaeb 1077 kind=0
 module fn fn.wasm sha256:f4d032e01e66cf3e15d3aa838366114377527af6c1b222b1c7e9a6a1c823f40f 6374 kind=1 arity=68
-leaf meta 0 "eve.deftype-proto.alloc/parts-i32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parts-i32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The little-endian i32 at field-off of a node given as its view parts."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01region"
-leaf meta 13 "\x01base"
-leaf meta 14 "\x02:tag"
-leaf meta 15 "\x01long"
-leaf meta 16 "zipmap"
-leaf meta 17 "with-meta"
-leaf meta 18 "\x01field-off"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-ptc-call2"
@@ -34,11 +11,10 @@ leaf fn 4 "vs.core/rt-scope-open-mark"
 leaf fn 5 "aget"
 leaf fn 6 "vs.core/num-uadd-int"
 leaf fn 7 "vs.core/num-double"
-inline eve.deftype-proto.alloc/bytes-i32
-inline eve.mem/-plain-load-i32
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2 t3] [:any [:no-summary "vs.core/num-ulong"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/parts-i32" ["arr" "region" "base" "field-off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

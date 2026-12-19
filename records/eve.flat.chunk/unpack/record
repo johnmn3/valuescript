@@ -7,7 +7,7 @@ module value value.wasm sha256:9ff5fd1383f6f61397d99ef01dc51ac0a192082576a094e17
 module meta.1 meta.1.wasm sha256:8b70faa43121de04300bd4e80cdb85733a701cb6d08e91673aa1591797163faf 694 kind=0
 module value.1 value.1.wasm sha256:9ff5fd1383f6f61397d99ef01dc51ac0a192082576a094e17fe6d7adad3d11e7 516 kind=2
 module meta.2 meta.2.wasm sha256:8b70faa43121de04300bd4e80cdb85733a701cb6d08e91673aa1591797163faf 694 kind=0
-module fn fn.wasm sha256:a64677d83780432e2bd060bc6afe29925e5d67c729d98b7e3f7f45d756f695cd 8894 kind=1 arity=65
+module fn fn.wasm sha256:5aea1b0386cfcde7e2c9c1bdf6b50ee2fe524fac43fb4e7517cca499b0add172 8900 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/unpack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,7 +63,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:name"
 leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "vs.interop/linearize"
@@ -149,8 +149,10 @@ inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/open
 inline vs.interop/instance-of?
 type 1 [:fn [[:nil] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/unpack" ["x"] [1 :if [2 :call "eve.flat.chunk/host-bytes?" [3 :var "x"]] [4 :let "c" [5 :call "eve.flat-io/chunk" [6 :var "x"]] [7 :if [8 :let "and__0" [9 :any "no-axiom vs.core/num-ge"] [10 :if [11 :var "and__0"] [12 :let "and__1" [13 :any "no-axiom =="] [14 :if [15 :var "and__1"] [16 :let "and__2" [17 :any "no-axiom =="] [18 :if [19 :var "and__2"] [20 :let "and__3" [21 :any "no-axiom =="] [22 :if [23 :var "and__3"] [24 :any "no-axiom =="] [25 :var "and__3"]]] [26 :var "and__2"]]] [27 :var "and__1"]]] [28 :var "and__0"]]] [29 :call "eve.flat.chunk/unpack" [30 :call "eve.flat.chunk/open" [31 :var "x"]]] [32 :var "x"]]] [33 :if [34 :call "eve.flat.chunk/flat-handle?" [35 :var "x"]] [36 :let "ctx" [37 :call "eve.flat.chunk/handle-ctx" [38 :var "x"]] [39 :let "_" [40 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [41 :let "v" [42 :if [43 :call "eve.flat.chunk/IRowHandle--vs-sat?" [44 :var "x"]] [45 :call "eve.flat.chunk/materialize-row" [46 :var "ctx"] [47 :call "eve.flat.chunk/handle-off" [48 :var "x"]] [49 :call "eve.flat.chunk/-row-index" [50 :var "x"]]] [51 :call "eve.flat.chunk/materialize" [52 :var "ctx"] [53 :call "eve.flat.chunk/handle-off" [54 :var "x"]]]] [55 :let "m" [56 :if [57 :call "eve.flat.chunk/IAttachMeta--vs-sat?" [58 :var "x"]] [59 :call "eve.flat.chunk/-hmeta" [60 :var "x"]] [61 :any "no-axiom meta"]] [62 :if [63 :let "and__0'1" [64 :any "no-axiom some?"] [65 :if [66 :var "and__0'1"] [67 :call "vs.interop/instance-of?" [68 :any "no-axiom vs.core/prog-h-type-object"] [69 :var "v"]] [70 :var "and__0'1"]]] [71 :any "no-axiom with-meta"] [72 :var "v"]]]]]] [73 :var "x"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,6 @@ vs-record 1
 name eve.set/empty-hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
-order 1
 module fn fn.wasm sha256:f8871c002843234eb9300769bfbb8f0e58ad25730a3d6f29427afa333b06babd 789 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:55f7f4483a68fb80de431fbb70b98b1ec7f3c11e9e5fe9ad34047ac55bbee5dc 706 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
@@ -22,8 +21,10 @@ leaf fn.1 4 "\x02:vs-lay-1936406032"
 leaf fn.1 5 "vs.core/rt-struct-alloc-t"
 leaf fn.1 6 "vs.core/rt-struct-set-mut"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/empty-hash-set" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

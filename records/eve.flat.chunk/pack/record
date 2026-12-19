@@ -2,25 +2,7 @@ vs-record 1
 name eve.flat.chunk/pack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:68acff4464a00e84c1a4fd1e1015747419a27e20f04ef01fa5426c12342dba53 761
-module meta meta.wasm sha256:2de8fe164dd2b9df82da4675bb6f29f6bf1b9f4c1668493b238d200c156a1586 1002 kind=0
-module fn fn.wasm sha256:9e5847a76ba24f909757f9100064b1f989eb4e4a7d0c264eca7fe8bb6323786a 2455 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/pack"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pack"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A plain value as a flat: the handle reading its packed chunk.\x0a   A scalar is never a flat value \xe2\x80\x94 it is itself (FORMAT-V1 \xc2\xa72).\x0a   A value a rep converter claims (a registered eve-deftype instance)\x0a   packs as its type."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:7d806f8d3db23b31c46a25775d801f7d7d0578bb35ccb315526386903dfc2b1e 2477 kind=1 arity=65
 leaf fn 0 "coll?"
 leaf fn 1 "[B"
 leaf fn 2 "vs.interop/for-name"
@@ -28,7 +10,7 @@ leaf fn 3 "map?"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "get"
 leaf fn 6 "java.lang.Class"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "\x02:name"
 leaf fn 9 "vs.interop/class-name-of"
 leaf fn 10 "vs.interop/linearize"
@@ -42,11 +24,10 @@ leaf fn 17 "lookup-value"
 leaf fn 18 "eve.flat.chunk/to-rep"
 leaf fn 19 "eve.flat.chunk/scan"
 leaf fn 20 "eve.flat.chunk/build-chunk"
-inline eve.flat.chunk/host-bytes?
-inline eve.flat.chunk/pack-rep
 type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:or :nil t0]] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/pack" ["v"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "and__0" [8 :any "no-axiom not"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :any "no-axiom not"] [17 :if [18 :var "and__2"] [19 :any "no-axiom nil?"] [20 :var "and__2"]]] [21 :var "and__1"]]] [22 :var "and__0"]]]]] [23 :var "v"] [24 :call "eve.flat.chunk/open" [25 :call "eve.flat.chunk/pack-rep" [26 :call "eve.flat.chunk/to-rep" [27 :var "v"]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

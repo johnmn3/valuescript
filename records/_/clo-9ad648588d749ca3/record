@@ -1,0 +1,12 @@
+vs-record 1
+name clo-9ad648588d749ca3
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+module clo-9ad648588d749ca3 clo-9ad648588d749ca3.wasm sha256:f54b6816dfec17b1986311ef0cb82d8dd69ba5fb35e5410b35e95b2f4ee01133 573 kind=1 cid=clo-9ad648588d749ca3 capc=0 argc=1 arity=65
+leaf clo-9ad648588d749ca3 0 "\x02:state"
+leaf clo-9ad648588d749ca3 1 "vs.core/rt-get-door"
+leaf clo-9ad648588d749ca3 2 "vs.core/prog--get--2"
+leaf clo-9ad648588d749ca3 3 "deref"
+leaf clo-9ad648588d749ca3 4 "vs.core/char-count"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

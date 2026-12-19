@@ -1,8 +1,8 @@
-=
-clojure.string/includes?
-clojure.string/replace
+clojure.core/identical?
 get
 keyword
 string?
+vs.core/char-includes?
+vs.core/char-replace
 vs.macros/and-core
 vs.macros/defn-core

@@ -1,5 +1,5 @@
-count
 java.util.Arrays/-write!
 make-array
+vs.core/char-count
 vs.core/rt-drop-own
 vs.macros/defn-core

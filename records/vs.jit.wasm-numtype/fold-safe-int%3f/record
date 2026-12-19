@@ -3,23 +3,9 @@ name vs.jit.wasm-numtype/fold-safe-int?
 source src/vs/jit/wasm_numtype.vs
 span sha256:d1af2e69355beb2fd65d4e742799cdff10e3ceaf7df60f00518d9dd43ae6a357 70
 module fn fn.wasm sha256:fbe58220ce440b3a343326332a5c30cfbca136ec64f348aff114c9b429d5a81c 669 kind=1
-module meta meta.wasm sha256:a9145b6db83d50129531209a35ed56e40a4ed21eff3bb6a98032002df57b6d88 682 kind=0
 leaf fn 0 "vs.core/num-lt"
 leaf fn 1 "vs.core/num-gt"
-leaf meta 0 "vs.jit.wasm-numtype/fold-safe-int?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-numtype"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fold-safe-int?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/eo-class-of
 source src/vs/analyzer.vs
 span sha256:e0f53646a97e42458547b09134582ac70b8465d697c86ebaa63f023ba4c36232 547
 module fn fn.wasm sha256:c5b869670d905747772698f9ccbf3de450d06a76800d9886217278e6f1ae5ace 3615 kind=1
-module meta meta.wasm sha256:0d771635ccecf80b2cf57b108c86eb265e382e7b451f6f74f018e6d3f597db39 660 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -22,24 +21,11 @@ leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "local"
 leaf fn 16 "vs.analyzer/eo-rch"
 leaf fn 17 "read-sink"
-leaf meta 0 "vs.analyzer/eo-class-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-class-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-all-scalar?
 inline vs.analyzer/eo-child-flag?
 inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-whole?
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0] :string]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

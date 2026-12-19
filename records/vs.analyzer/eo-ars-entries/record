@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-ars-entries
 source src/vs/analyzer.vs
 span sha256:cf1ed7889b5c7c3059be77f7614e4e6f12bb937315d306debbd8432196bf3771 539
-module fn fn.wasm sha256:e4d2d4b21140d482fd0164e37d546f939bf2c47c3838686e393a35f0b30e0d2d 3380 kind=1
-module meta meta.wasm sha256:c892f07e6e38b9b9ce18d5a6fa23aeac71c0d4b93b907ec105146ba1666a1570 698 kind=0
+module fn fn.wasm sha256:413e7e863b2fc9e43e14d6b5911929b8d2da32086e80e46be8e542837ce97df4 3536 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -18,24 +17,10 @@ leaf fn 10 "conj"
 leaf fn 11 "vs.core/rt-supersede"
 leaf fn 12 ""
 leaf fn 13 "shared"
-leaf meta 0 "vs.analyzer/eo-ars-entries"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-ars-entries"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01ars"
-leaf meta 11 "\x01bottom?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-top-entry
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj t3 t4 t5] [:Counted t1] [:Join [:tuple t0 :long :boolean :long [:tuple] :long [:vec :long] :string] [:tuple t0 :long :boolean :long [:tuple] :long [:vec :long] :string [:tuple]] t4] [:Join [:tuple] t5 t3] [:Seqable t1 t6] [:Seqable t6 t7]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

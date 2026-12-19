@@ -3,7 +3,6 @@ name vs.jit-wasm/emit-wat-vector
 source src/vs/jit_wasm.vs
 span sha256:b64dc0cb88428562efc61665de983b687fca9185c64793ad829d87a46905ac01 399
 module fn fn.wasm sha256:18537343f5074d228e862ef57fc37f4aeace8c8e273b72c6a3eb84f1016a5cba 1357 kind=1
-module meta meta.wasm sha256:d0eab5ed408e601b37a8fd1a5c9b0f20e294d2a8a396f3bdfaa6368a2877c426 698 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 1 "items"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -12,24 +11,9 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.jit-wasm/w2-emit-elem"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "\x02:emitted"
-leaf meta 0 "vs.jit-wasm/emit-wat-vector"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit-wat-vector"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01pos"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] :nil] :keyword]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

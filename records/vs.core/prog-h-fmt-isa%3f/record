@@ -3,27 +3,12 @@ name vs.core/prog-h-fmt-isa?
 source src/vs/core.vs
 span sha256:dd95a6a280eb4b7651a0538cd0c417f236d500a7ed1866d046530190c0d4781b 174
 module fn fn.wasm sha256:149c141d1c9607fdedcd1f65556a3f4633548bf46d9c9b565c615722c6194792 1148 kind=1
-module meta meta.wasm sha256:319c1dc1346cf5d0403c4dd44fc03147c4471e1b466ea596f452e03cbaf0a6f0 674 kind=0
 leaf fn 0 " vs-catch-isa"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-call2"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-fmt-isa?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-isa?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cls"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

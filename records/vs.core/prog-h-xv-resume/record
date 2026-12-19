@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-resume
 source src/vs/core.vs
 span sha256:80bfbf0a497e4e76fb82d6251031a2200b95bd221d05393bf9e9c5b6dffe2897 1287
-module fn fn.wasm sha256:4fc8d26ad2172c7c5b1a4eefb48d4e5c34763e5389c58bda369669bce2cd0bc0 5755 kind=1
-module meta meta.wasm sha256:cc4e1a878c5747ad09b6aed7c1f2af7109ce14731cb3698da3a988581c485e96 693 kind=0
+module fn fn.wasm sha256:4a1ec2078b9c4e18e489069b40802f2371e0010c521f9f25927f5658b9f998ff 5911 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -28,25 +27,11 @@ leaf fn 20 "vs.core/rt-num?"
 leaf fn 21 "vs.core/rt-kroot?"
 leaf fn 22 "vs.core/num-long"
 leaf fn 23 "vs.core/prog-h-hof-xfdone"
-leaf meta 0 "vs.core/prog-h-xv-resume"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xv-resume"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01items"
-leaf meta 11 "\x01want"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--quot--2
 inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-park
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] :long] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

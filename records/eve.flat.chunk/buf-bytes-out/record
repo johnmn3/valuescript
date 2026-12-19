@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat.chunk/buf-bytes-out
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2dc64af84c2e881440a20402bf85029691c48173783ab3f3faf698039e6c46ae 151
-module meta meta.wasm sha256:e3e2050f261c036b113915867f0296446d4e9c7a0f5a0dac2653b42634685a81 911 kind=0
 module fn fn.wasm sha256:4fb4208eb57f263f1ddf8891032baf9186e12b6485e5e44523b9ccdaf5727bdb 1971 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/buf-bytes-out"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01buf-bytes-out"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A writer accumulator's written prefix as a fresh host byte array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01w"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:p"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -36,12 +17,10 @@ leaf fn 10 "aset"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/rt-drop-own"
 leaf fn 13 "binary"
-inline eve.flat-io/buf-chunk
-inline eve.flat-io/buf-pos
-inline eve.flat-io/chunk-bytes
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :b] [:atom t1]] [:Get t0 [:key :p] [:atom t2]]] [:fn [[t0] [:any [:no-summary "binary"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/buf-bytes-out" ["w"] [1 :call "eve.flat-io/chunk-bytes" [2 :call "eve.flat-io/buf-chunk" [3 :var "w"] [4 :call "eve.flat-io/buf-pos" [5 :var "w"]]]]]
 cost none :callee 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

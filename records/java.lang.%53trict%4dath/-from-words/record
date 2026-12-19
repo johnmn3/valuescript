@@ -1,17 +1,20 @@
 vs-record 1
 name java.lang.StrictMath/-from-words
 source src/java/lang/StrictMath.vs
-span sha256:e22227d205b7b818ec6b8e17ed74545e2d7e3a472c7ca3a77b5c5b88a3fe4d81 559
-module fn fn.wasm sha256:9f65bb3c55cee26de6b9fa0305c8e6d980cd789e5cdaafee227c3278bcb16975 2331 kind=1 arity=66
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "quot"
-leaf fn 2 "values-equal"
-leaf fn 3 "java.lang.StrictMath/-pow2"
-leaf fn 4 "java.lang.StrictMath/-nz"
-leaf fn 5 "lookup-value"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add :double t2 t3] [:Arith :add t0 :long t6] [:Arith :add t4 t1 t5] [:Arith :div :long t7 t8] [:Arith :mul t10 :long t4] [:Arith :mul t11 :long t12] [:Arith :mul t3 :double t9] [:Arith :mul t5 :double t2] [:Arith :quot t13 :long t11] [:Arith :sub t11 :long :none] [:Arith :sub t13 t12 t10] [:Arith :sub t14 :long t15] [:Join :double t16 t7] [:Join t15 t14 t13] [:Join t2 t9 t16] [:Join t6 t0 t14]] [:fn [[t0 t1] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-from-words" ["hi" "lo"] [1 :let "hu" [2 :if [3 :any "no-axiom <"] [4 :any "no-axiom +"] [5 :var "hi"]] [6 :let "neg" [7 :any "no-axiom >="] [8 :let "hb" [9 :if [10 :var "neg"] [11 :any "no-axiom -"] [12 :var "hu"]] [13 :let "be" [14 :any "no-axiom quot"] [15 :let "mant" [16 :any "no-axiom +"] [17 :let "mag" [18 :if [19 :any "no-axiom ="] [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :const :other]] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom *"] [27 :any "no-axiom *"]]] [28 :if [29 :var "neg"] [30 :call "java.lang.StrictMath/-neg" [31 :var "mag"]] [32 :var "mag"]]]]]]]]]
-cost none :any 3
+span sha256:89353514d69fae9bd942d31095ce69ff988a06237f18a237bc5b8bb0382f9257 315
+module fn fn.wasm sha256:16c8728e2e2f274b3a79456be70eae3ef145b47e4e6495122d25af49ebb086e1 523 kind=1 arity=66
+leaf fn 0 "vs.core/num-uint"
+leaf fn 1 "vs.core/rt-dbl-bits"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :double]]]
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-from-words" ["hi" "lo"] [1 :const :other]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

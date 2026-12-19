@@ -3,7 +3,6 @@ name vs.analyzer/literal-dup-node
 source src/vs/analyzer.vs
 span sha256:c87a0e0b0bbbf8e4657faaf669cb677b6766915396cf280b087a4436657df10d 312
 module fn fn.wasm sha256:69b18a8218bfdbe9b1247e5f6967b82550d75a1da8b39afa59fa66a63f2a5752 4716 kind=1
-module meta meta.wasm sha256:4be6459f0b7933e1742c6f1322dc38bb20d0f3a58b6470f7cc81dc4e042d5687 732 kind=0
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "vs.analyzer/user-def-meta?"
 leaf fn 2 "form-count"
@@ -20,27 +19,11 @@ leaf fn 12 "vs.analyzer/ns-op-throw"
 leaf fn 13 "vs.analyzer/vs-analyze"
 leaf fn 14 "vs.core/num-add"
 leaf fn 15 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/literal-dup-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01literal-dup-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01step"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "\x01opts"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/literal-dup-key
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t1] :nil t4]] [:fn [[[:any :call-any] :long [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[[:any [:no-summary "form-nth"]] :long [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
 typed 0 any,long,any,any,any>any fn$t0
 typed 1 any,double,any,any,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

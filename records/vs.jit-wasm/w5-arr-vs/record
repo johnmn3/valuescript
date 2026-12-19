@@ -3,27 +3,12 @@ name vs.jit-wasm/w5-arr-vs
 source src/vs/jit_wasm.vs
 span sha256:901872bcb8b279c2bbdcff588cf7d3b961483de63d92927b125e1bc0c7ca3205 78
 module fn fn.wasm sha256:9862f21656e269335e72a1764a2275912d9b4c93aac3e52e43c09e8743e42dee 957 kind=1
-module meta meta.wasm sha256:3f9239d7717d5289a395499f4c5182822fcb80c920a389f8fb41bc7f8eb90ce9 670 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-arr-vs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-arr-vs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01et"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rung-s
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "_numboxScratch"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,23 @@
+vs-record 1
+name clo-838b69ec2b006c5e
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+module clo-838b69ec2b006c5e clo-838b69ec2b006c5e.wasm sha256:84d79b14996112fc4525f94fb84650a10a4ae688bd314e8bef95bc4b98caaea0 1735 kind=1 cid=clo-838b69ec2b006c5e capc=0 argc=2 arity=66
+leaf clo-838b69ec2b006c5e 0 "\x02:state"
+leaf clo-838b69ec2b006c5e 1 "vs.core/rt-get-door"
+leaf clo-838b69ec2b006c5e 2 "vs.core/prog--get--2"
+leaf clo-838b69ec2b006c5e 3 "deref"
+leaf clo-838b69ec2b006c5e 4 "vs.core/rt-kvec?"
+leaf clo-838b69ec2b006c5e 5 "vs.core/rt-count-raw"
+leaf clo-838b69ec2b006c5e 6 "vs.core/char-count"
+leaf clo-838b69ec2b006c5e 7 "seq"
+leaf clo-838b69ec2b006c5e 8 "first"
+leaf clo-838b69ec2b006c5e 9 "vs.core/rt-lng-bits"
+leaf clo-838b69ec2b006c5e 10 "vs.core/rt-nth-door"
+leaf clo-838b69ec2b006c5e 11 "vs.core/prog--nth--2"
+leaf clo-838b69ec2b006c5e 12 "fn?"
+leaf clo-838b69ec2b006c5e 13 "accept"
+leaf clo-838b69ec2b006c5e 14 "vs.interop/invoke"
+leaf clo-838b69ec2b006c5e 15 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

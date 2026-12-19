@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.String/compareToIgnoreCase*
 source src/java/lang/String.vs
 span sha256:b69a8cba2eba94e66c10ee1f1a5feea412ac22d9a083f03f33f0dd103a9b2986 77
-module fn fn.wasm sha256:c6d0a357d00f724efebc77f195dc67d14fb27649952f9bf0e2582702f133290c 1917 kind=1 arity=66
+module fn fn.wasm sha256:ff895d06c9292b08fcf891e19f2e0df84643d42546b999dab5b5ac462c9fbaa7 2025 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -17,15 +17,21 @@ leaf fn 10 " cannot be cast to class java.lang.String"
 leaf fn 11 "str"
 leaf fn 12 "java.lang.ClassCastException"
 leaf fn 13 "java.lang.String/units"
-leaf fn 14 "count"
-leaf fn 15 "values-equal"
-leaf fn 16 "nth"
-leaf fn 17 "java.lang.Character/upper-cp"
-leaf fn 18 "java.lang.Character/lower-cp"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted t0] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] [:or :nil t7]] [:Seqable [:or :nil t1] t5] [:Seqable t0 t2] [:Seqable t4 t3] [:Seqable t7 t6]] [:fn [[t0 [:or :nil t1]] [:any :ambiguous]]]]
-pipeline abi modules 136 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/compareToIgnoreCase*" ["s" "o"] [1 :call "java.lang.String/compare-units" [2 :var "s"] [3 :call "java.lang.String/string-arg!" [4 :var "o"]] [5 :any "op var"]]]
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/rt-nth-door"
+leaf fn 18 "vs.core/prog--nth--2"
+leaf fn 19 "java.lang.Character/upper-cp"
+leaf fn 20 "java.lang.Character/lower-cp"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted t0] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] [:or :nil t7]] [:Seqable [:or :nil t1] t5] [:Seqable t0 t2] [:Seqable t4 t3] [:Seqable t7 t6]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+pipeline abi modules 134 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/compareToIgnoreCase*" ["s" "o"] [1 :call "java.lang.String/compare-units" [2 :var "s"] [3 :call "java.lang.String/string-arg!" [4 :var "o"]] [5 :const "#'java.lang.String/fold-case"]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

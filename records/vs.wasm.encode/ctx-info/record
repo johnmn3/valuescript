@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/ctx-info
 source src/vs/wasm/encode.vs
 span sha256:f7e3bac15adfa23153ccbbe218c0903912bbc2a97951d92e2dc051420c286e9a 525
-module fn fn.wasm sha256:7e21e1f4eb9ca809758665a480a265708e9e1e284918dd6814ed8d4d96a3df33 2897 kind=1
-module meta meta.wasm sha256:7c1b87442bad32afe88abf3cb350d808d105c3398656fcedb2a2a711cab37bc2 845 kind=0
+module fn fn.wasm sha256:bab33e955e5f19d26fece47e6fdb746e7dd682e7bc0524c324cc9789989031c4 3063 kind=1
 leaf fn 0 "\x02:fimp"
 leaf fn 1 "vs.wasm.encode/items-of"
 leaf fn 2 "\x02:mimp"
@@ -12,7 +11,7 @@ leaf fn 4 "vs.core/rt-count-raw"
 leaf fn 5 "vs.core/char-count"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "nth"
-leaf fn 8 "vs.form-runtime/formCount"
+leaf fn 8 "vs.compiler-utils/form-count"
 leaf fn 9 "vs.form-runtime/formNth"
 leaf fn 10 "vs.core/rt-kwblk?"
 leaf fn 11 "vs.core/rt-kw-text"
@@ -25,27 +24,11 @@ leaf fn 17 "conj"
 leaf fn 18 "vs.core/rt-supersede"
 leaf fn 19 "identity"
 leaf fn 20 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.wasm.encode/ctx-info"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ctx-info"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "context module form ctx's index: [fimps mimp defns isyms dsyms fnames] (core vectors)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/conj-all
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/import-sym
 type 1 [:all [t0] [] [:fn [[t0] [:tuple [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:any [:no-summary "vs.form-runtime/formNth"]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

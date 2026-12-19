@@ -2,30 +2,22 @@ vs-record 1
 name java.lang.String/equalsIgnoreCase*
 source src/java/lang/String.vs
 span sha256:16ace8941233fe91e836f36712411357c327ffb5579df70e0112b4ceaf1e47ab 128
-module fn fn.wasm sha256:83a3589639a8025e7548d777cee3fa52ef9216e290c5388c593e972c8b65f119 1523 kind=1 arity=66
+module fn fn.wasm sha256:77b8432aea6509d0e2da7d3f2244cbf51d247e3263be8642be709e5f7ae68f63 2095 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.String/units"
-leaf fn 2 "count"
-leaf fn 3 "values-equal"
-leaf fn 4 "nth"
-leaf fn 5 "java.lang.Character/upper-cp"
-leaf fn 6 "java.lang.Character/lower-cp"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "java.lang.Character/upper-cp"
+leaf fn 8 "java.lang.Character/lower-cp"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t0] [:Counted t1] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t8]] [:or :nil t9]] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t10]] [:or :nil t11]] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] [:or :nil t7]] [:Seqable t0 t2] [:Seqable t1 t5] [:Seqable t11 t10] [:Seqable t4 t3] [:Seqable t7 t6] [:Seqable t9 t8]] [:fn [[t0 t1] :boolean]]]
-pipeline abi modules 141 stream
-pipeline abi modules 141 stream
-pipeline abi modules 214 stream
-pipeline abi modules 214 stream
-pipeline abi modules 208 stream
-pipeline abi modules 214 stream
-pipeline abi modules 136 stream
-pipeline abi modules 136 stream
-pipeline abi modules 189 stream
-pipeline abi modules 191 stream
-pipeline abi modules 191 stream
-pipeline abi modules 190 stream
-pipeline abi modules 171 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/equalsIgnoreCase*" ["s" "o"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :any "no-axiom ="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/equalsIgnoreCase*" ["s" "o"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "= of other than numbers and chars"] [7 :if [8 :var "and__1"] [9 :any "= of other than numbers and chars"] [10 :var "and__1"]]] [11 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,33 +2,17 @@ vs-record 1
 name vs.jit.runtime-abi/invoke-export-section
 source src/vs/jit/runtime_abi.vs
 span sha256:0b407f49cf398306992d7608dfe78506094f929df3d5e993be5063a177fc8548 151
-module fn fn.wasm sha256:5203e05f511393bf8d232a79f0f1c56dcda63b5ae1a95e2369dc05c65a2ac8d1 950 kind=1
-module meta meta.wasm sha256:af4b6f4281c7f6b1674154a585488eaa481c600e38a1a9f37959d31abc9878a0 796 kind=0
+module fn fn.wasm sha256:3904bc1c5ae7209fc882388ffc1f30eb718bc59da0d8efb137f5868e7a78dc35 788 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.jit.runtime-abi/typed-export-section"
 leaf fn 3 "vs.jit.runtime-abi/invoke-export-section-own"
 leaf fn 4 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit.runtime-abi/invoke-export-section"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.runtime-abi"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke-export-section"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01efi"
-leaf meta 11 "\x01inv"
-leaf meta 12 "\x01ts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [[:Counted t2]] [:fn [[t0 :long [:or :nil t1] t2] :keyword]]]
+leaf fn 5 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t4] [:Arith :add t4 :long t5] [:Counted t3]] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.jit.wasm-builder/export-func-at"]]]]]
 typed 0 any,long,any,any>any fn$t0
+typed 1 any,double,any,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

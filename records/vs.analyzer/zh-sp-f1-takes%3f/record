@@ -3,7 +3,6 @@ name vs.analyzer/zh-sp-f1-takes?
 source src/vs/analyzer.vs
 span sha256:231bc0508151f4f0fcab36de2339351b642600b83fa6d7fbb4fa1fff5231b9d2 690
 module fn fn.wasm sha256:efabef98341c6e3c3525fd8023e7f6152ae8f2fb844dc9553abe5b194766175c 3223 kind=1
-module meta meta.wasm sha256:2d529853b37cd4d415392f9ab9d4ec493f214065d938a409bacf368e4f7c02c4 698 kind=0
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,24 +23,11 @@ leaf fn 16 "vs.core/num-gt"
 leaf fn 17 "range"
 leaf fn 18 "vs.analyzer/f1-core-head?"
 leaf fn 19 "vec"
-leaf meta 0 "vs.analyzer/zh-sp-f1-takes?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-sp-f1-takes?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-on?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/zh-sp-f1-takes? vs.analyzer/f1-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.wasm.backend/d-raw-kind-ok
 source src/vs/wasm/backend.vs
 span sha256:16406abfbb971831fa5ab165b89436ebd5bdaab2451b5b07c55006421e33c94f 866
 module fn fn.wasm sha256:e13addb138e07262c6984a096533c7959f39e0c6bc9639d0fa364721757be3a4 2478 kind=1
-module meta meta.wasm sha256:ac634816798900af5192cfce87226fe8d887596cdec483948e32970a20519aa8 831 kind=0
 leaf fn 0 "\x01wasm\x00bit-or"
 leaf fn 1 "\x01wasm\x00<u"
 leaf fn 2 "\x01wasm\x00-"
@@ -20,27 +19,9 @@ leaf fn 12 "\x01wasm\x00i64-extend-i32-s"
 leaf fn 13 "\x01wasm\x00i32-wrap-i64"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/d-raw-kind-ok"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-raw-kind-ok"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-raw-kind-ok: the array's kind takes the value in sv (its DSL name) as it is"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01vt"
-leaf meta 12 "\x01sv"
-leaf meta 13 "\x01lw"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-raw-kind2
 inline vs.wasm.backend/d-raw-kind=
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

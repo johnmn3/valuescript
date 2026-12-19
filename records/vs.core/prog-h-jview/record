@@ -3,7 +3,6 @@ name vs.core/prog-h-jview
 source src/vs/core.vs
 span sha256:7a01e26313a353dbe06983ff0279d3d364e8e5ede0ec3cc39781e0e6be96cb58 673
 module fn fn.wasm sha256:231d98ec57b016f471d7e2e1b911253012ad68b3cda39ecfdafd2e9033dae2cd 1386 kind=1
-module meta meta.wasm sha256:4c4e3ee0c7d147fedb3639d2024e6ab623e3f297af251deeff8c7ac93dc4aa09 654 kind=0
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -16,20 +15,7 @@ leaf fn 8 "vs.core/-c2-get3"
 leaf fn 9 " vs-jview"
 leaf fn 10 "vs.core/rt-var-find"
 leaf fn 11 "vs.core/rt-call1"
-leaf meta 0 "vs.core/prog-h-jview"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-jview"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -5,7 +5,6 @@ span sha256:c9eee71e5cb39a136197933487a4577a443804681eaf27a4021de8dc131cf82c 288
 module fn fn.wasm sha256:b5997d086a961e5a48e2090dfc8d767a3c3bb70ccb4fb51381ee3bf919fd9afd 535 kind=1
 module clo-76db985e781d6235 clo-76db985e781d6235.wasm sha256:fa2b3d78816da49d824c860e99b05ccd0db27f8ffa5cef8c02100d9361da101a 1188 kind=1 cid=clo-76db985e781d6235 capc=0 argc=1
 module clo-cdc6b9aea74cfe71 clo-cdc6b9aea74cfe71.wasm sha256:f0b43c01f75c51428156616dedcb10fc125e24f98bb577e0babee1be0f7ddfd9 1043 kind=1 cid=clo-cdc6b9aea74cfe71 capc=0 argc=1
-module meta meta.wasm sha256:658c8b7de8a8ec14b1b362515a899802ce70938759405a1857f1b9c2de00cb4c 825 kind=0
 leaf fn 0 "clo-76db985e781d6235"
 leaf fn 1 "clo-cdc6b9aea74cfe71"
 leaf fn 2 "\x0a"
@@ -25,25 +24,9 @@ leaf clo-cdc6b9aea74cfe71 3 "vs.core/rt-lng-bits"
 leaf clo-cdc6b9aea74cfe71 4 "vs.core/rt-text-subs2"
 leaf clo-cdc6b9aea74cfe71 5 "vs.core/num-equals"
 leaf clo-cdc6b9aea74cfe71 6 "vs.core/rt-text-subs3"
-leaf meta 0 "vs.cost.infer/cert-lines"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cert-lines"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "text's lines (split-lines: \\n or \\r\\n), the blank ones dropped"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01text"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-blank?
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[t0] [:tuple]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

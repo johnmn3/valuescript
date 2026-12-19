@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-typed-instance
 source src/vs/jit_wasm.vs
 span sha256:9b355fb8f5a425e580b54efb1a5a61321a65d6ddeffe7e78aa5f70c3935183c7 1013
-module fn fn.wasm sha256:940ebc61a3cf3871c6cb0a555f27196988b65d59a4323967d35b1f1db3d9ed8f 2734 kind=1
-module meta meta.wasm sha256:2ca37c4cbbe155e00b459d97c62490d79f481427cc7e7e61d3cf266eb230d50c 711 kind=0
+module fn fn.wasm sha256:1b9e60be7f27693249cc820a6b070df4220fb7b242d2d8dde8cbf8f5da3d107b 1750 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -24,24 +23,8 @@ leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "vs.jit.wasm-builder/patch-uleb5"
 leaf fn 19 "\x02:ok"
-leaf meta 0 "vs.jit-wasm/w5-emit-typed-instance"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-typed-instance"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01sig"
-leaf meta 11 "\x01efi"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3] [[:Counted t2] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0 t1 :long] :keyword]]]
-typed 0 any,any,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t3] [:Seqable t1 t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] :keyword]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

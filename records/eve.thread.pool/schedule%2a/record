@@ -2,29 +2,7 @@ vs-record 1
 name eve.thread.pool/schedule*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:a0c2cb1a5e63c38cba3ae411d68d1e34a2d84a7778c91e15fcbbf235ebfdb9cb 1187
-module meta meta.wasm sha256:e6dfd59a690fabf7653cf0c69d8dfe5f962aafe76c917a4c1b480e4dfef8846b 875 kind=0
 module fn fn.wasm sha256:41e8946374d55a3ea19a3937f773eee0cd538ecfeb31aa3957afba3179de715b 7969 kind=1 arity=70
-leaf meta 0 "eve.thread.pool/schedule*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01schedule*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01args"
-leaf meta 12 "\x01at"
-leaf meta 13 "\x01period"
-leaf meta 14 "\x01mode"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:running"
 leaf fn 1 "\x02:state"
 leaf fn 2 "vs.core/rt-get-door"
@@ -117,16 +95,10 @@ leaf fn 88 "eve.thread.future/Future--vs-shape"
 leaf fn 89 "\x02:vs-lay--1479808203"
 leaf fn 90 "vs.core/rt-struct-alloc-t"
 leaf fn 91 "vs.core/rt-struct-set-mut"
-inline eve.thread-host/self
-inline eve.thread-host/send!
-inline eve.thread.cell/cas!
-inline eve.thread.cell/next-id
-inline eve.thread.future/future-of
-inline eve.thread.pool/refuse-if-shut!
-inline eve.thread.pool/work-of
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Arith :mul :long [:or :nil t5] t7] [:Arith :mul :long t5 t6] [:Get t0 [:key :mode] t19] [:Get t0 [:key :name] :string] [:Get t0 [:key :opts] t8] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t15]] [:Get t0 [:key :state] [:atom t17]] [:Get t10 [:key :members] t11] [:Get t13 [:key :state] t14] [:Get t15 [:key :threadless] [:or :nil t16]] [:Get t17 [:key :timer] t18] [:Get t8 [:key :forms] [:or :nil t9]] [:Get t8 [:key :retry] t12] [:Join [:or :nil t20] t18 [:or :nil t5]] [:Seqable t1 t21] [:Seqable t11 t20]] [:fn [[t0 :string t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/schedule*" ["p" "f" "args" "at" "period" "mode"] [1 :let "_" [2 :call "eve.thread.pool/refuse-if-shut!" [3 :var "p"]] [4 :let "_'1" [5 :if [6 :let "and__0" [7 :any "dom get"] [8 :if [9 :var "and__0"] [10 :any "no-axiom clojure.core/not"] [11 :var "and__0"]]] [12 :any "op throw"] [13 :const nil]] [14 :let "timer" [15 :if [16 :op "identical?" ["any" "any"] [17 :const :kw] [18 :any "dom get"]] [19 :any "no-axiom first"] [20 :any "dom get"]] [21 :let "e" [22 :call "eve.thread.pool/new-entry" [23 :var "p"] [24 :call "eve.thread.pool/work-of" [25 :var "p"] [26 :var "f"] [27 :var "args"]] [28 :op "map" []]] [29 :let "id" [30 :any "dom get"] [31 :let "token" [32 :call "eve.thread.cell/next-id" [33 :const :other]] [34 :let "_'2" [35 :if [36 :op "identical?" ["any" "any"] [37 :const :kw] [38 :any "dom get"]] [39 :let "_'3" [40 :any "no-axiom vs.core/rt-drop-own"] [41 :let "_'4" [42 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [43 :call "eve.thread-host/send!" [44 :var "timer"] [45 :any "op map"]]]] [46 :if [47 :op "identical?" ["any" "any"] [48 :const :kw] [49 :var "mode"]] [50 :let "_'5" [51 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [52 :if [53 :var "timer"] [54 :call "eve.thread-host/send!" [55 :var "timer"] [56 :any "op map"]] [57 :const nil]]] [58 :let "_'6" [59 :any "no-axiom vs.core/rt-drop-own"] [60 :call "eve.thread-host/send!" [61 :var "timer"] [62 :any "op map"]]]]] [63 :call "eve.thread.future/future-of" [64 :var "e"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/schedule*" ["p" "f" "args" "at" "period" "mode"] [1 :let "_" [2 :call "eve.thread.pool/refuse-if-shut!" [3 :var "p"]] [4 :let "_'1" [5 :if [6 :let "and__0" [7 :any "dom get"] [8 :if [9 :var "and__0"] [10 :any "no-axiom clojure.core/not"] [11 :var "and__0"]]] [12 :any "op throw"] [13 :const nil]] [14 :let "timer" [15 :if [16 :op "identical?" ["any" "any"] [17 :const ":routed"] [18 :any "dom get"]] [19 :any "no-axiom first"] [20 :any "dom get"]] [21 :let "e" [22 :call "eve.thread.pool/new-entry" [23 :var "p"] [24 :call "eve.thread.pool/work-of" [25 :var "p"] [26 :var "f"] [27 :var "args"]] [28 :op "map" []]] [29 :let "id" [30 :any "dom get"] [31 :let "token" [32 :call "eve.thread.cell/next-id" [33 :const :other]] [34 :let "_'2" [35 :if [36 :op "identical?" ["any" "any"] [37 :const ":routed"] [38 :any "dom get"]] [39 :let "_'3" [40 :any "no-axiom vs.core/rt-drop-own"] [41 :let "_'4" [42 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [43 :call "eve.thread-host/send!" [44 :var "timer"] [45 :any "op map"]]]] [46 :if [47 :op "identical?" ["any" "any"] [48 :const ":once"] [49 :var "mode"]] [50 :let "_'5" [51 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [52 :if [53 :var "timer"] [54 :call "eve.thread-host/send!" [55 :var "timer"] [56 :any "op map"]] [57 :const nil]]] [58 :let "_'6" [59 :any "no-axiom vs.core/rt-drop-own"] [60 :call "eve.thread-host/send!" [61 :var "timer"] [62 :any "op map"]]]]] [63 :call "eve.thread.future/future-of" [64 :var "e"]]]]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

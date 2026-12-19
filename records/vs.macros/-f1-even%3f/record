@@ -2,29 +2,13 @@ vs-record 1
 name vs.macros/-f1-even?
 source src/vs/macros.vs
 span sha256:2af70daf6c879ab9240c41ac1ce9b4c03d19d805cbde78955b6354ad08060c94 79
-module fn fn.wasm sha256:a3dbbb7666e757d8c25da6cdcef6602c06148b9636ab7c5eba90142b36fd4ba1 1281 kind=1
-module meta meta.wasm sha256:f859907e13235635a6bb9833bfbed6f51c951568b05ab5082ba1e90b75ed0d33 711 kind=0
+module fn fn.wasm sha256:575dcf5f7f3a3966eb8b5df12ca69709b8276877589f5ac8617226f542ded0b0 1437 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-sub"
-leaf meta 0 "vs.macros/-f1-even?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-f1-even?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [[:Arith :sub [:or :nil t1] :long t2] [:Join t0 t2 [:or :nil t1]]] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.macros/condp-body
 source src/vs/macros.vs
 span sha256:5a9d77b339a1f1d15b0736879aa1c79d67d1405a0dc5872e64d385dd18947728 609
 module fn fn.wasm sha256:2a5d17487a144511f45e9903b64fca7fc65945c04e110f4d9fd7a8a3784f313d 16770 kind=1
-module meta meta.wasm sha256:95e15c0c407a9087eee117fa4f9a979b7ec9d3963d8929973ae3e8bb3e3df1e3 713 kind=0
 leaf fn 0 "vs.macros/no-match-throw"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -28,24 +27,6 @@ leaf fn 20 "vs.core/num-ge"
 leaf fn 21 "vs.core/num-sub"
 leaf fn 22 "vs.core/num-add"
 leaf fn 23 "vs.core/num-double"
-leaf meta 0 "vs.macros/condp-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01condp-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pred"
-leaf meta 10 "\x01tmp"
-leaf meta 11 "\x01clauses"
-leaf meta 12 "\x01i"
-leaf meta 13 "\x01n"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
@@ -56,5 +37,7 @@ inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t3 :long t4]] [:fn [[t0 t1 t2 [:or :nil :string] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

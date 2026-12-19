@@ -2,13 +2,14 @@ vs-record 1
 name java.lang.StrictMath/-atanlo
 source src/java/lang/StrictMath.vs
 span sha256:6bb143ee0bf7a2a77fb5f055dd8966752ba80f0ede61079cacfcb8bf862320d1 123
-module value value.wasm sha256:a7a7687e0426f3b95248dd2a5901b3750ba0dab903aaae09eeaecd737f56c577 716 kind=2
+module value value.wasm sha256:254dcabef42fc94e0f24b3f43312cd03f14eaa3166da32d3ed47175e7835f85d 581 kind=2
 leaf value 0 "java.lang.StrictMath/-atanlo"
-leaf value 1 "vs.core/rt-vec-lit"
+leaf value 1 "vs.core/rt-dbl-bits"
 leaf value 2 "vs.core/rt-def-set!"
 type 1 [:tuple :double :double :double :double]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/-atanlo" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,10 +1,12 @@
-+
-<
->
 alength
-get
 java.util.zip.CRC32/-walk
+vs.core/num-add
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog--get--2
 vs.core/prog-h-state-swap-stmt2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.core/rt-win-open
 vs.core/rt-win-q1
 vs.core/rt-win-q2

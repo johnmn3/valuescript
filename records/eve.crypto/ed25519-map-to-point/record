@@ -2,26 +2,7 @@ vs-record 1
 name eve.crypto/ed25519-map-to-point
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:7832946718b3697a8b9a6f669249f0b33a361d9d39bb8440bacedbc04cc32e06 426
-module meta meta.wasm sha256:c01623c6366a47104a05f530bff48ce584992231a52db080cc201705b43711fd 1011 kind=0
 module fn fn.wasm sha256:5d3a4e2c8ca6b68afee2bf909583a12162184da95f2b1c972c604a8205a7489a 1935 kind=1 arity=66
-leaf meta 0 "eve.crypto/ed25519-map-to-point"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ed25519-map-to-point"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the 32-byte encoding of clear_cofactor(map_to_curve(u0) + map_to_curve(u1)) on edwards25519 (RFC 9380 G.2.1\xe2\x80\x93G.2.2),\x0a   u0 and u1 32 little-endian bytes (bit 255 dropped) \xe2\x80\x94 the kernel's row"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01u0"
-leaf meta 12 "\x01u1"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "ed25519-map-to-point"
 leaf fn 1 "eve.crypto/b1"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -50,11 +31,10 @@ leaf fn 24 "\x02:view-bytes"
 leaf fn 25 "vs.core/rt-get-door"
 leaf fn 26 "vs.core/prog--get--2"
 leaf fn 27 "vs.core/rt-lng-bits"
-inline eve.crypto/out
-inline eve.crypto/sized!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto/ed25519-map-to-point" ["u0" "u1"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-ed25519-map-to-point"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

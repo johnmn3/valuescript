@@ -3,8 +3,8 @@ vs-pos 1 relative
 b0+27 2 4 7 4 28
 b0+113 2 4 3 4 91
 b0+115 2 4 29 4 46 vs.wasm.backend/d-interned
-b0+1054 2 4 3 4 91
-b0+1055 2 4 61 4 89 vs.wasm.backend/d-emit-as
-b0+1187 2 4 47 4 90
-b0+1191 2 4 3 4 91
-b0+1192 0 0 0 0 0
+b0+1210 2 4 3 4 91
+b0+1211 2 4 61 4 89 vs.wasm.backend/d-emit-as
+b0+1343 2 4 47 4 90
+b0+1347 2 4 3 4 91
+b0+1348 0 0 0 0 0

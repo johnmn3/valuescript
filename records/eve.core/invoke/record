@@ -2,37 +2,19 @@ vs-record 1
 name eve.core/invoke
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ffc883364ec742186cb536598dcf7710c4303565be4221a91edded48a6e7231f 113
-module meta meta.wasm sha256:3186807a9affd6b23efb2577772ce3477c5d50c0a69d8a535c94d57cfe019660 808 kind=0
 module fn fn.wasm sha256:5d3c6204cf9ca3e5ee042670e3187c9ff8854f51cccdfb6d1de992721d2cc4d3 512 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:027460bafc58005c66e927bdea6983d3d5e376530b4aa8f1a6bcae58af113e51 474 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:9611a5050dabeb1b35a48c71e45f46569302f362f50a507f846d8a57d337c59e 511 kind=1 arity=67
 module fn.3 fn.3.wasm sha256:494ee401ae7ae13234f0cd6c9246c64ecc23c5b7c5fbe93a1dfca9c3b8288466 587 kind=1 arity=68
-leaf meta 0 "eve.core/invoke"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "\x01c"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IFn--vs-t--invoke"
 leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn.1 0 "eve.core/-invoke"
 leaf fn.2 0 "eve.core/-invoke"
 leaf fn.3 0 "eve.core/-invoke"
-inline eve.core/-invoke
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [] [:fn [[t0] [:any :call-any]] [[t1 t2] [:any :call-any]] [[t3 t4 t5] [:any :call-any]] [[t6 t7 t8 t9] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.core/invoke" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -9,7 +9,6 @@ module clo-ca373286cc64f534 clo-ca373286cc64f534.wasm sha256:95cb907dcfb9dc02a07
 module clo-9ddfdeb21f308d8f clo-9ddfdeb21f308d8f.wasm sha256:de8917c208b060d8a7dd6e35e93b0700609bcbeec9a53cfac09f86c7514bc5d4 1408 kind=1 cid=clo-9ddfdeb21f308d8f capc=3 argc=1
 module clo-4224208fcbd3f8af clo-4224208fcbd3f8af.wasm sha256:e43547c5020916aacce5d47bbd18af3dd8c062ef8bdc604eb05c2d0e980861b7 400 kind=1 cid=clo-4224208fcbd3f8af capc=1 argc=1
 module clo-9e6a8095451ef9a8 clo-9e6a8095451ef9a8.wasm sha256:d5c115bf555d0dd4ae21bcc1bcf3a02889e08eaf55bd0f488962fdf284dfd4ea 336 kind=1 cid=clo-9e6a8095451ef9a8 capc=0 argc=1
-module meta meta.wasm sha256:9a681b06489c3bed0aa46ab3cfce52c281302063eb50c98b9fecd46d70e741f9 938 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "identity"
 leaf fn 2 "first"
@@ -80,33 +79,13 @@ leaf clo-9ddfdeb21f308d8f 9 "\x02:var"
 leaf clo-4224208fcbd3f8af 0 "first"
 leaf clo-4224208fcbd3f8af 1 "vs.core/num-equals"
 leaf clo-9e6a8095451ef9a8 0 "first"
-leaf meta 0 "vs.cost.infer/counted"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01counted"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[rule |t|] for a loop that counts a parameter up from a constant (R7) or walks a parameter's seq (R8), else nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01params"
-leaf meta 12 "\x01sh"
-leaf meta 13 "\x01_"
-leaf meta 14 "\x01binds"
-leaf meta 15 "\x01body"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/all-distinct?
 inline vs.cost.infer/op-n?
 inline vs.cost.infer/rat
 inline vs.cost.infer/recurs
 inline vs.cost.infer/var-is?
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 [:tuple] t1] [:or :nil [:tuple :keyword [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

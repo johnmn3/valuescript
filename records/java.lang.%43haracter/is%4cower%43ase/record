@@ -2,29 +2,33 @@ vs-record 1
 name java.lang.Character/isLowerCase
 source src/java/lang/Character.vs
 span sha256:45acc24a6f76f9e5e2bf4f052783bc0cc484ca82f55686df77b321a9ad0d13aa 46
-module fn fn.wasm sha256:6a24933f5bdc3ada3700ab0dfe80cf254da265b40437641572f64c5577f623e1 1717 kind=1 arity=65
+module fn fn.wasm sha256:069eea5c66d7c339837666ebb762b694a7cfcab103dff039e965ec6a930d37c5 4919 kind=1 arity=65
 leaf fn 0 "char?"
-leaf fn 1 "int"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "string?"
-leaf fn 3 "number?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 " cannot be cast to class java.lang.Character"
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "java.lang.Character/upper-cp"
-leaf fn 16 "values-not-equal"
-leaf fn 17 "values-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :rem t1 :long t2] [:Arith :sub t3 :long t1] [:Join :long [:or :nil t0] t4] [:Join :long t11 t12] [:Join :long t12 t13] [:Join :long t14 t5] [:Join :long t15 t16] [:Join :long t4 t3] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t9 t10] [:Join t1 t13 t19] [:Join t1 t16 t11] [:Join t1 t17 t24] [:Join t1 t18 t20] [:Join t1 t21 t22] [:Join t1 t22 t23] [:Join t1 t23 t15] [:Join t1 t3 t18] [:Join t1 t8 t9] [:Join t18 t19 t27] [:Join t18 t20 t25] [:Join t18 t25 t26] [:Join t18 t26 t21] [:Join t18 t27 t28] [:Join t18 t28 t29] [:Join t18 t29 t14] [:Join t3 t10 t17] [:Join t3 t6 t7]] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 84 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 3 "vs.core/rt-char-code"
+leaf fn 4 "number?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "class "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " cannot be cast to class java.lang.Character"
+leaf fn 14 "str"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "java.lang.Character/upper-cp"
+leaf fn 17 "vs.core/num-not-equals"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "vs.core/num-int"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+pipeline abi modules 82 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Character/isLowerCase" ["c"] [1 :call "java.lang.Character/lower-case-cp?" [2 :call "java.lang.Character/cp" [3 :var "c"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

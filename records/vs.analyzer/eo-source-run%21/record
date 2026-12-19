@@ -3,7 +3,6 @@ name vs.analyzer/eo-source-run!
 source src/vs/analyzer.vs
 span sha256:459ef0eb3de978d646d662ca8b6200cf193d1943325f8ba45b3f94516dd872ce 659
 module fn fn.wasm sha256:c94e543b1d8e9ffd959b73ec76c790a62ad4da986d01fa59381445a5fabf79fc 3311 kind=1
-module meta meta.wasm sha256:2b282ca589a3f7b42f960b367deae5c0383954ebdb24f5f1315a49d628a68d3a 668 kind=0
 leaf fn 0 "vs.reader/read-string-all"
 leaf fn 1 "js-length"
 leaf fn 2 "vs.analyzer-scope/nsc-new"
@@ -24,23 +23,12 @@ leaf fn 16 "vs.core/rt-count-raw"
 leaf fn 17 "vs.core/char-count"
 leaf fn 18 "nth"
 leaf fn 19 "conj"
-leaf meta 0 "vs.analyzer/eo-source-run!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-source-run!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-ns-form-name
 inline vs.analyzer/eo-vadd
 inline vs.analyzer/parse-ns-form
 type 1 [:all [t0] [] [:fn [[t0] [:vec :string]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-source-run! vs.analyzer/eo-note-top! vs.analyzer/eo-note-arities! vs.analyzer/eo-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

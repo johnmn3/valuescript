@@ -2,29 +2,7 @@ vs-record 1
 name eve.array/read-element
 source vendor/eve/src/eve/array.cljc
 span sha256:2755ddb3072c24734cfbc1698b5dbd5621b4cb51b26fb2afa90213eee3fac522 845
-module meta meta.wasm sha256:6573aac094b10d5df656654b3b15af4413402ff7c5d81abbf2c73b1481286c91 937 kind=0
-module fn fn.wasm sha256:38604b7558b9a14c77109e1b668f236a515ea906121b6dc6e984d3e0c9d047a1 30435 kind=1 arity=68
-leaf meta 0 "eve.array/read-element"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-element"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Read element n from an EveArray block through ISlabIO."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01offset"
-leaf meta 13 "\x01n"
-leaf meta 14 "\x01subtype"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:d31d0c02ef103893247d3dc7500b91c9e2cec2ed04ed0fd12f0c5a576623b282 31129 kind=1 arity=68
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No matching clause: "
 leaf fn 2 "vs.core/rt-str2-door-l"
@@ -69,16 +47,11 @@ leaf fn 40 "vs.core/num-int"
 leaf fn 41 "vs.core/num-equals"
 leaf fn 42 "vs.core/rt-str2-door"
 leaf fn 43 "vs.core/num-mul"
-inline eve.array/subtype->elem-shift
-inline eve.encoding/read-f32-le
-inline eve.encoding/read-f64-le
-inline eve.slab-io/read-bytes
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u16
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t3 t4] [:Arith :add t0 :long t5] [:Arith :add t5 :long t6] [:Arith :mul t1 :long t3]] [:fn [[t0 :long t1 t2] [:any [:no-summary "mmap/u8"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.array/read-element" ["sio" "offset" "n" "subtype"] [1 :let "es" [2 :call "eve.array/subtype->elem-shift" [3 :var "subtype"]] [4 :let "elem-size" [5 :any "no-axiom vs.core/num-shl"] [6 :let "fld-off" [7 :op "+" ["raw" "raw"] [8 :any "op var"] [9 :op "*" ["raw" "raw"] [10 :var "n"] [11 :var "elem-size"]]] [12 :let "case__0" [13 :any "no-axiom vs.core/num-int"] [14 :if [15 :let "or__0" [16 :op "=" ["raw" "raw"] [17 :var "case__0"] [18 :const 1]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :op "=" ["raw" "raw"] [23 :var "case__0"] [24 :const 3]]]] [25 :call "eve.slab-io/read-u8" [26 :var "sio"] [27 :var "offset"] [28 :var "fld-off"]] [29 :if [30 :op "=" ["raw" "raw"] [31 :var "case__0"] [32 :const 2]] [33 :let "b" [34 :call "eve.slab-io/read-u8" [35 :var "sio"] [36 :var "offset"] [37 :var "fld-off"]] [38 :if [39 :any "op > on a non-number"] [40 :any "op - on a non-number"] [41 :var "b"]]] [42 :if [43 :op "=" ["raw" "raw"] [44 :var "case__0"] [45 :const 4]] [46 :let "u" [47 :call "eve.slab-io/read-u16" [48 :var "sio"] [49 :var "offset"] [50 :var "fld-off"]] [51 :if [52 :any "op > on a non-number"] [53 :any "op - on a non-number"] [54 :var "u"]]] [55 :if [56 :op "=" ["raw" "raw"] [57 :var "case__0"] [58 :const 5]] [59 :call "eve.slab-io/read-u16" [60 :var "sio"] [61 :var "offset"] [62 :var "fld-off"]] [63 :if [64 :op "=" ["raw" "raw"] [65 :var "case__0"] [66 :const 6]] [67 :call "eve.slab-io/read-i32" [68 :var "sio"] [69 :var "offset"] [70 :var "fld-off"]] [71 :if [72 :op "=" ["raw" "raw"] [73 :var "case__0"] [74 :const 7]] [75 :let "x" [76 :call "eve.slab-io/read-i32" [77 :var "sio"] [78 :var "offset"] [79 :var "fld-off"]] [80 :if [81 :any "no-axiom vs.core/num-neg?"] [82 :any "op + on a non-number"] [83 :var "x"]]] [84 :if [85 :op "=" ["raw" "raw"] [86 :var "case__0"] [87 :const 8]] [88 :call "eve.encoding/read-f32-le" [89 :call "eve.slab-io/read-bytes" [90 :var "sio"] [91 :var "offset"] [92 :var "fld-off"] [93 :const 4]] [94 :const 0]] [95 :if [96 :op "=" ["raw" "raw"] [97 :var "case__0"] [98 :const 9]] [99 :call "eve.encoding/read-f64-le" [100 :call "eve.slab-io/read-bytes" [101 :var "sio"] [102 :var "offset"] [103 :var "fld-off"] [104 :const 8]] [105 :const 0]] [106 :any "op throw"]]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.array/read-element" ["sio" "offset" "n" "subtype"] [1 :let "es" [2 :call "eve.array/subtype->elem-shift" [3 :var "subtype"]] [4 :let "elem-size" [5 :any "no-axiom vs.core/num-shl"] [6 :let "fld-off" [7 :op "+" ["raw" "raw"] [8 :const "#'eve.array/HEADER_SIZE"] [9 :op "*" ["raw" "raw"] [10 :var "n"] [11 :var "elem-size"]]] [12 :let "case__0" [13 :any "no-axiom vs.core/num-int"] [14 :if [15 :let "or__0" [16 :op "=" ["raw" "raw"] [17 :var "case__0"] [18 :const 1]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :op "=" ["raw" "raw"] [23 :var "case__0"] [24 :const 3]]]] [25 :call "eve.slab-io/read-u8" [26 :var "sio"] [27 :var "offset"] [28 :var "fld-off"]] [29 :if [30 :op "=" ["raw" "raw"] [31 :var "case__0"] [32 :const 2]] [33 :let "b" [34 :call "eve.slab-io/read-u8" [35 :var "sio"] [36 :var "offset"] [37 :var "fld-off"]] [38 :if [39 :any "op > on a non-number"] [40 :any "op - on a non-number"] [41 :var "b"]]] [42 :if [43 :op "=" ["raw" "raw"] [44 :var "case__0"] [45 :const 4]] [46 :let "u" [47 :call "eve.slab-io/read-u16" [48 :var "sio"] [49 :var "offset"] [50 :var "fld-off"]] [51 :if [52 :any "op > on a non-number"] [53 :any "op - on a non-number"] [54 :var "u"]]] [55 :if [56 :op "=" ["raw" "raw"] [57 :var "case__0"] [58 :const 5]] [59 :call "eve.slab-io/read-u16" [60 :var "sio"] [61 :var "offset"] [62 :var "fld-off"]] [63 :if [64 :op "=" ["raw" "raw"] [65 :var "case__0"] [66 :const 6]] [67 :call "eve.slab-io/read-i32" [68 :var "sio"] [69 :var "offset"] [70 :var "fld-off"]] [71 :if [72 :op "=" ["raw" "raw"] [73 :var "case__0"] [74 :const 7]] [75 :let "x" [76 :call "eve.slab-io/read-i32" [77 :var "sio"] [78 :var "offset"] [79 :var "fld-off"]] [80 :if [81 :any "no-axiom vs.core/num-neg?"] [82 :any "op + on a non-number"] [83 :var "x"]]] [84 :if [85 :op "=" ["raw" "raw"] [86 :var "case__0"] [87 :const 8]] [88 :call "eve.encoding/read-f32-le" [89 :call "eve.slab-io/read-bytes" [90 :var "sio"] [91 :var "offset"] [92 :var "fld-off"] [93 :const 4]] [94 :const 0]] [95 :if [96 :op "=" ["raw" "raw"] [97 :var "case__0"] [98 :const 9]] [99 :call "eve.encoding/read-f64-le" [100 :call "eve.slab-io/read-bytes" [101 :var "sio"] [102 :var "offset"] [103 :var "fld-off"] [104 :const 8]] [105 :const 0]] [106 :any "op throw"]]]]]]]]]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

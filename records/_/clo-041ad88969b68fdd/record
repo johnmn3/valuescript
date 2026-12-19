@@ -1,0 +1,18 @@
+vs-record 1
+name clo-041ad88969b68fdd
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module clo-041ad88969b68fdd clo-041ad88969b68fdd.wasm sha256:da01adf68969e01179086524d4adeaee452c233449577b421275888728361369 1224 kind=1 cid=clo-041ad88969b68fdd capc=0 argc=1 arity=65
+leaf clo-041ad88969b68fdd 0 "\x02:state"
+leaf clo-041ad88969b68fdd 1 "vs.core/rt-get-door"
+leaf clo-041ad88969b68fdd 2 "vs.core/prog--get--2"
+leaf clo-041ad88969b68fdd 3 "deref"
+leaf clo-041ad88969b68fdd 4 "\x02:sorted"
+leaf clo-041ad88969b68fdd 5 "true?"
+leaf clo-041ad88969b68fdd 6 "\x02:es"
+leaf clo-041ad88969b68fdd 7 "vs.core/char-count"
+leaf clo-041ad88969b68fdd 8 "\x02:m"
+leaf clo-041ad88969b68fdd 9 "vs.core/rt-lng-bits"
+leaf clo-041ad88969b68fdd 10 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

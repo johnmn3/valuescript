@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:72d45c84d310791f2f24b8b7d94ae50a9ec259705adbbbe390e789b8f0ad7d87 354
 module fn fn.wasm sha256:e6dfd37a65c3877fe4df7a6c1eb04026ac112c0badc2d55f0801d24298a091de 1317 kind=1
 module clo-03f8f7f7eadadca9 clo-03f8f7f7eadadca9.wasm sha256:61902fe90028e31bdbd2e1d440daa564a7d384a215ddb32feebe90c812b5c5b4 982 kind=1 cid=clo-03f8f7f7eadadca9 capc=1 argc=2
-module meta meta.wasm sha256:55185e858647ef4a67123ae8e641575bcb84c987ceb89b66a2f24550e338c11c 691 kind=0
 leaf fn 0 "clo-03f8f7f7eadadca9"
 leaf fn 1 "reduce"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -20,23 +19,9 @@ leaf clo-03f8f7f7eadadca9 0 "nth"
 leaf clo-03f8f7f7eadadca9 1 "vs.core/rt-lng-bits"
 leaf clo-03f8f7f7eadadca9 2 "vs.core/num-equals"
 leaf clo-03f8f7f7eadadca9 3 "conj"
-leaf meta 0 "vs.analyzer/ty-named-put"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-named-put"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fields"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Join [:tuple] [:vec t3] [:tuple]] [:Seqable t0 t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-03fd7c52e5d3ea61
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:664fed13c2099422030bd3c25739841efb2a2da6543177fb0f1b428fca63cd9d 95
+module clo-03fd7c52e5d3ea61 clo-03fd7c52e5d3ea61.wasm sha256:b3d3599f86fc49c80738d377d6e7fb065744ec4c8d30f29432538cd90ffd23d8 1706 kind=1 cid=clo-03fd7c52e5d3ea61 capc=0 argc=2 arity=66
+leaf clo-03fd7c52e5d3ea61 0 "vs.core/rt-lng-bits"
+leaf clo-03fd7c52e5d3ea61 1 "vs.core/prog-h-fold-deopt!"
+leaf clo-03fd7c52e5d3ea61 2 "vs.core/num-int?"
+leaf clo-03fd7c52e5d3ea61 3 "vs.core/num-lt"
+leaf clo-03fd7c52e5d3ea61 4 "vs.core/num-mul"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

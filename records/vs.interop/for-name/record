@@ -2,13 +2,13 @@ vs-record 1
 name vs.interop/for-name
 source src/vs/interop.vs
 span sha256:7a0a5e41b229c3d47b386aa6a3fe3dc09cdcbfaaf6cd41acb2a74785fc7b5d5f 696
-module fn fn.wasm sha256:081447b3ee0aee4ac60a8f6a85afd1d962b93ea51a6692e2893a707a05be3ab0 1883 kind=1 arity=65
-leaf fn 0 "java.lang.NullPointerException"
-leaf fn 1 ""
-leaf fn 2 "vs.interop/throw!"
-leaf fn 3 "string?"
-leaf fn 4 "vs.interop/-builtin"
-leaf fn 5 "lookup-value"
+module fn fn.wasm sha256:0e4880d9988a88838b99b6e63dfbb5ceadbd3993fca4bcd0067cd69c6fe78c26 1919 kind=1 arity=65
+leaf fn 0 "vs.interop/throw!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 ""
+leaf fn 4 "string?"
+leaf fn 5 "vs.interop/-builtin"
 leaf fn 6 "deref"
 leaf fn 7 "vs.interop/-read-builtin"
 leaf fn 8 "reset!"
@@ -22,10 +22,12 @@ leaf fn 15 "\x02:name"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "java.lang.ClassNotFoundException"
 leaf fn 18 "str"
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-text-subs2"]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/for-name" ["nm"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :const :other]] [6 :if [7 :let "and__0" [8 :any "no-axiom string?"] [9 :if [10 :var "and__0"] [11 :let "or__0" [12 :call "vs.interop/known-class?" [13 :var "nm"]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :call "vs.interop/array-descriptor?" [18 :var "nm"]]]] [19 :var "and__0"]]] [20 :call "vs.interop/class-for" [21 :var "nm"]] [22 :call "vs.interop/throw!" [23 :const :other] [24 :any "no-axiom str"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

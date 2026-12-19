@@ -3,28 +3,14 @@ name vs.analyzer/java-block-class
 source src/vs/analyzer.vs
 span sha256:99c521b056842d749cea5bd795499307a16cd47bb39b4a3487420e8deab55beb 259
 module fn fn.wasm sha256:dfefdc17fdca656edf722618786c802bc16da4e65fdf92ce712afab4e72a28b5 1429 kind=1
-module meta meta.wasm sha256:38b132926fc80be0da7d93964a8c9e4b468279a40d10afbd29067c76d919e0d1 683 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/cljs-lowering?"
 leaf fn 3 "vs.analyzer-scope/nsc-resolve"
 leaf fn 4 "vs.analyzer-scope/class-name-for"
-leaf meta 0 "vs.analyzer/java-block-class"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-block-class"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

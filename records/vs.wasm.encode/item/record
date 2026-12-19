@@ -2,14 +2,13 @@ vs-record 1
 name vs.wasm.encode/item
 source src/vs/wasm/encode.vs
 span sha256:570870a5fcd02cd13eb9eaf46ff688ccfd9037ca0197fdffda99de3d5fcb5927 294
-module fn fn.wasm sha256:638d19e8ed434f0d544b351b2001eb25972f44961f961583e9f20e91b10b489b 1998 kind=1
-module meta meta.wasm sha256:84b0e035d7a94fc6b33b6a0b9d4aaeede777c531fae0b1c735ffdfdff5f0ad43 821 kind=0
+module fn fn.wasm sha256:be6d25c0a5f8bc3e86e4cd9b17f21eb522f340f4082303177a3977e6d91108b3 2008 kind=1
 leaf fn 0 "vs.wasm.encode/items-of"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "nth"
-leaf fn 5 "vs.form-runtime/formCount"
+leaf fn 5 "vs.compiler-utils/form-count"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.form-runtime/formNth"
 leaf fn 8 "vs.core/num-equals"
@@ -18,27 +17,9 @@ leaf fn 10 "name"
 leaf fn 11 " not in the context"
 leaf fn 12 "str"
 leaf fn 13 "throw-error"
-leaf meta 0 "vs.wasm.encode/item"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01item"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the context's item headed hd whose name is s"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01hd"
-leaf meta 13 "\x01s"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/fnth-or
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

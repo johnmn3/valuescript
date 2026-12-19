@@ -2,7 +2,7 @@ vs-record 1
 name clo-c7093b77f73bd7a3
 source src/java/lang/Double.vs
 span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
-module clo-c7093b77f73bd7a3 clo-c7093b77f73bd7a3.wasm sha256:93a175b64fabfeb59025bc841905458cab4e1de04420d1fefae201a0963cd412 1025 kind=1 cid=clo-c7093b77f73bd7a3 capc=0 argc=1 arity=65
+module clo-c7093b77f73bd7a3 clo-c7093b77f73bd7a3.wasm sha256:2af4f6b78a92631787255011a100b925368473573b32275468c5327b4faedb55 1343 kind=1 cid=clo-c7093b77f73bd7a3 capc=0 argc=1 arity=65
 leaf clo-c7093b77f73bd7a3 0 "number?"
 leaf clo-c7093b77f73bd7a3 1 "class "
 leaf clo-c7093b77f73bd7a3 2 "vs.interop/class-name-of"
@@ -17,5 +17,7 @@ leaf clo-c7093b77f73bd7a3 10 "vs.core/rt-kvmap-own"
 leaf clo-c7093b77f73bd7a3 11 "throw-error"
 leaf clo-c7093b77f73bd7a3 12 "java.lang.Double/double-limbs"
 leaf clo-c7093b77f73bd7a3 13 "nth"
+leaf clo-c7093b77f73bd7a3 14 "vs.core/num-bnot"
+leaf clo-c7093b77f73bd7a3 15 "vs.core/rt-lng-bits"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

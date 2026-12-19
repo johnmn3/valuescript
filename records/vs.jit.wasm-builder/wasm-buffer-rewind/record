@@ -2,27 +2,11 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-rewind
 source src/vs/jit/wasm_builder.vs
 span sha256:e53f1b107dfaa83f9c19ddfd8e2567937ee9b0f9b3dfd0b6f3a2d9b8389d7b9a 101
-module fn fn.wasm sha256:29ef93ee2498418c51c3397ad6f6210a5f520eba6ef55150b0107b3702fe1988 1581 kind=1
-module meta meta.wasm sha256:79273e510e280850fb2362b63103180083c38aa7e3155ed9e7d99d86397eff81 703 kind=0
+module fn fn.wasm sha256:04f9fad07b1ab9a0f77d58af6da38626ba734842e57af3d6b6e6ca82a7a90ecf 1244 kind=1
 leaf fn 0 "_wbSlab"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-bnot"
-leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-rewind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasm-buffer-rewind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 1 "vs.core/num-bnot"
 type 1 [:all [t0] [] [:fn [[t0 :long] :nil]]]
 typed 0 any,long>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,28 +3,14 @@ name vs.core/prog-h-ref?
 source src/vs/core.vs
 span sha256:a65d04c809e37f85629591d232cb746486f461cb10c095f62d508b1875451c37 45
 module fn fn.wasm sha256:73048d114493343e36e9c9466057bd4336d7eedf2e411a8547d037a321b21184 673 kind=1
-module meta meta.wasm sha256:96e15f7080a87c1b051eedca421b68df34efb5218f1c42bdddf8164955091d95 652 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "ref"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-ref?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ref?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-kind?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

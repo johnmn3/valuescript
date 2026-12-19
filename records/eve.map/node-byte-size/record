@@ -2,42 +2,17 @@ vs-record 1
 name eve.map/node-byte-size
 source vendor/eve/src/eve/map.cljc
 span sha256:103b50e31b376db90093c9e338b4a1477073169478abea9b0d4b82714038b65f 262
-module meta meta.wasm sha256:6c51ffc14d4d9b4b10c284f31a9bdc5f7ff14c8310426b2cdf07ea2d85779c7d 1101 kind=0
 module fn fn.wasm sha256:f701125ad9518554a17406ee28a56134a48ca7b4f494c5c73d06ab6940a806c0 2564 kind=1 arity=68
-leaf meta 0 "eve.map/node-byte-size"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01node-byte-size"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Compute total byte size of a bitmap node."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01node-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01data-bm"
-leaf meta 18 "\x01node-bm"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "eve.map/node-kv-total-size"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-long"
-inline eve.hamt-util/popcount32
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5]] [:fn [[t0 t1 t2 t3] [:any [:arity "vs.core/num-add" 4]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/node-byte-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :op "long" ["raw"] [4 :var "node-off"]]] ["data-bm'1" [5 :op "long" ["raw"] [6 :var "data-bm"]]] ["node-bm'1" [7 :op "long" ["raw"] [8 :var "node-bm"]]]] [9 :op "+" ["raw" "raw" "raw" "raw"] [10 :any "op var"] [11 :op "*" ["raw" "raw"] [12 :const 4] [13 :call "eve.hamt-util/popcount32" [14 :var "node-bm'1"]]] [15 :op "*" ["raw" "raw"] [16 :const 4] [17 :call "eve.hamt-util/popcount32" [18 :var "data-bm'1"]]] [19 :call "eve.map/node-kv-total-size" [20 :var "sio'1"] [21 :var "node-off'1"] [22 :var "data-bm'1"] [23 :var "node-bm'1"]]]]]
-cost none :any 10
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/node-byte-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :op "long" ["raw"] [4 :var "node-off"]]] ["data-bm'1" [5 :op "long" ["raw"] [6 :var "data-bm"]]] ["node-bm'1" [7 :op "long" ["raw"] [8 :var "node-bm"]]]] [9 :op "+" ["raw" "raw" "raw" "raw"] [10 :const "#'eve.map/NODE_HEADER_SIZE"] [11 :op "*" ["raw" "raw"] [12 :const 4] [13 :call "eve.hamt-util/popcount32" [14 :var "node-bm'1"]]] [15 :op "*" ["raw" "raw"] [16 :const 4] [17 :call "eve.hamt-util/popcount32" [18 :var "data-bm'1"]]] [19 :call "eve.map/node-kv-total-size" [20 :var "sio'1"] [21 :var "node-off'1"] [22 :var "data-bm'1"] [23 :var "node-bm'1"]]]]]
+cost none :callee 13
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

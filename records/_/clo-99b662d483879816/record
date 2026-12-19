@@ -1,0 +1,37 @@
+vs-record 1
+name clo-99b662d483879816
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-99b662d483879816 clo-99b662d483879816.wasm sha256:6b8fe7814d8f402fdd13dd823b5d713486658251ac3e6d9fad2c0b15d68848e5 2464 kind=1 cid=clo-99b662d483879816 capc=0 argc=2 arity=66
+leaf clo-99b662d483879816 0 "string?"
+leaf clo-99b662d483879816 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-99b662d483879816 2 "cs"
+leaf clo-99b662d483879816 3 "\" is null"
+leaf clo-99b662d483879816 4 "str"
+leaf clo-99b662d483879816 5 "\x02:vs-type"
+leaf clo-99b662d483879816 6 "java.lang.NullPointerException"
+leaf clo-99b662d483879816 7 "\x02:message"
+leaf clo-99b662d483879816 8 "\x02:cause"
+leaf clo-99b662d483879816 9 "vs.core/rt-kvmap-own"
+leaf clo-99b662d483879816 10 "throw-error"
+leaf clo-99b662d483879816 11 "map?"
+leaf clo-99b662d483879816 12 "vs.core/rt-get-door"
+leaf clo-99b662d483879816 13 "vs.core/prog--get--2"
+leaf clo-99b662d483879816 14 "some?"
+leaf clo-99b662d483879816 15 "java.lang.CharSequence"
+leaf clo-99b662d483879816 16 "get"
+leaf clo-99b662d483879816 17 "java.lang.Class"
+leaf clo-99b662d483879816 18 "vs.core/num-equals"
+leaf clo-99b662d483879816 19 "\x02:name"
+leaf clo-99b662d483879816 20 "vs.interop/class-name-of"
+leaf clo-99b662d483879816 21 "vs.interop/linearize"
+leaf clo-99b662d483879816 22 "empty?"
+leaf clo-99b662d483879816 23 "first"
+leaf clo-99b662d483879816 24 "rest"
+leaf clo-99b662d483879816 25 "toString"
+leaf clo-99b662d483879816 26 "vs.interop/invoke"
+leaf clo-99b662d483879816 27 "class "
+leaf clo-99b662d483879816 28 " cannot be cast to class java.lang.String"
+leaf clo-99b662d483879816 29 "java.lang.ClassCastException"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

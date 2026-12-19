@@ -2,13 +2,15 @@ vs-record 1
 name java.lang.Double/isFinite
 source src/java/lang/Double.vs
 span sha256:f021110ccada4f0a3bc1907689dcbf0679b2f761cf1a8adf302147300414639e 64
-module fn fn.wasm sha256:ee3136c9c3981cbd459831c127e2ab79151ee065b188be8a75113af3a90fb58f 854 kind=1 arity=65
+module fn fn.wasm sha256:ab6befca9687252d1d2b23cfdbef6f023330296c9bc29900890bd1f3aa6a6d53 822 kind=1 arity=65
 leaf fn 0 "NaN?"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-dbl-bits"
+leaf fn 2 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Double/isFinite" ["d"] [1 :any "no-axiom not"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

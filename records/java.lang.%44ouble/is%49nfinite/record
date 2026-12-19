@@ -2,12 +2,14 @@ vs-record 1
 name java.lang.Double/isInfinite
 source src/java/lang/Double.vs
 span sha256:82ab30b132aeab8b2a801190b9f96b7f023fec178cbc61f0e8d624113a62bd00 51
-module fn fn.wasm sha256:4c942bafcafed232f58f76b42d237ae7fd4d0f74506a6471f02c125051ce93e2 653 kind=1 arity=65
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:07f90202981e5f9a768368058dccbc9feee80fd62e5e3c070874d1cf031b97da 635 kind=1 arity=65
+leaf fn 0 "vs.core/rt-dbl-bits"
+leaf fn 1 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/isInfinite" ["d"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/isInfinite" ["d"] [1 :let "or__0" [2 :any "= of other than numbers and chars"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "= of other than numbers and chars"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

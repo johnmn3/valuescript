@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 vs.core/file-slice-desc?
 vs.core/prog--reduce--3
-vs.core/prog-h-def-meta!
 vs.core/prog-h-file-slice-fold
 vs.core/prog-h-fold-reduce
 vs.core/prog-h-fold-slices
 vs.core/prog-h-fold-slices-of
 vs.core/rt-call0
 vs.core/rt-call2
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

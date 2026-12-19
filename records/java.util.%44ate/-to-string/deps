@@ -1,5 +1,3 @@
--
-get
 java.util.TimeZone/-day-short
 java.util.TimeZone/-fields
 java.util.TimeZone/-in-dst?
@@ -9,7 +7,12 @@ java.util.TimeZone/-name
 java.util.TimeZone/-offset-at
 java.util.TimeZone/-pad
 java.util.TimeZone/getDefault
-nth
 str
+vs.core/num-sub
+vs.core/prog--get--2
+vs.core/prog--nth--2
 vs.core/rt-drop-own
+vs.core/rt-get-door
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/defn-core

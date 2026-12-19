@@ -3,7 +3,6 @@ name vs.analyzer/ty-cyc-kinds
 source src/vs/analyzer.vs
 span sha256:8e206c9dbd4a82969cfe84822543ef798658464ae74addba9e8a1ed898fee7fd 761
 module fn fn.wasm sha256:3b9cbbbd59251f879824b18f77a11c384a0789baef8ec96294f4361f1c2ba4c1 3641 kind=1
-module meta meta.wasm sha256:07cc38297895ef8f85a9ec24b64022228403a9237adee5105e3a26a29ac449f4 677 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -30,24 +29,11 @@ leaf fn 22 ":or"
 leaf fn 23 ":nil"
 leaf fn 24 "vs.analyzer/ty-tv?"
 leaf fn 25 "assoc"
-leaf meta 0 "vs.analyzer/ty-cyc-kinds"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cyc-kinds"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "\x01cvs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-nil-or-other
 inline vs.analyzer/ty-nil-or?
 inline vs.analyzer/ty-out-ix
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Counted t2] [:Counted t3] [:Get t1 t2 t4] [:Get t1 t3 t5] [:Join :nil t6 t2] [:Seqable t0 t7] [:Seqable t2 t3] [:Seqable t7 t6]] [:fn [[t0 t1] [:or :nil [:vec :long]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

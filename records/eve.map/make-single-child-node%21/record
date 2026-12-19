@@ -2,31 +2,7 @@ vs-record 1
 name eve.map/make-single-child-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:2150244b2e69ee6fff413061d3c9933def529d57042ce1c67adcee8306527eb7 474
-module meta meta.wasm sha256:4348c814162bcbe5af678d2bf4705ae0f53415f24c35c99943c4ca8e1af48394 1068 kind=0
 module fn fn.wasm sha256:2cdffac0a5dc530e9041804bafa2f787ba2c2ed249fe306c001e902cd4ad34f2 16078 kind=1 arity=67
-leaf meta 0 "eve.map/make-single-child-node!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01make-single-child-node!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create bitmap node with 0 data entries and 1 child."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01node-bm"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01child-off"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-add"
@@ -49,13 +25,11 @@ leaf fn 18 "mmap/i32!"
 leaf fn 19 "vs.core/num-long"
 leaf fn 20 "mmap/u8!"
 leaf fn 21 "mmap/u16!"
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-i32!
-inline eve.slab-io/write-u16!
-inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/make-single-child-node!" ["sio" "node-bm" "child-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-bm'1" [3 :op "long" ["raw"] [4 :var "node-bm"]]] ["child-off'1" [5 :op "long" ["raw"] [6 :var "child-off"]]]] [7 :let "node-off" [8 :call "eve.slab-io/alloc!" [9 :var "sio'1"] [10 :op "+" ["box" "box"] [11 :any "op var"] [12 :const 4]]] [13 :let "_" [14 :call "eve.slab-io/write-u8!" [15 :var "sio'1"] [16 :var "node-off"] [17 :const 0] [18 :any "op var"]] [19 :let "_'1" [20 :call "eve.slab-io/write-u8!" [21 :var "sio'1"] [22 :var "node-off"] [23 :const 1] [24 :const 0]] [25 :let "_'2" [26 :call "eve.slab-io/write-u16!" [27 :var "sio'1"] [28 :var "node-off"] [29 :const 2] [30 :const 0]] [31 :let "_'3" [32 :call "eve.slab-io/write-i32!" [33 :var "sio'1"] [34 :var "node-off"] [35 :const 4] [36 :const 0]] [37 :let "_'4" [38 :call "eve.slab-io/write-i32!" [39 :var "sio'1"] [40 :var "node-off"] [41 :const 8] [42 :var "node-bm'1"]] [43 :let "_'5" [44 :call "eve.slab-io/write-i32!" [45 :var "sio'1"] [46 :var "node-off"] [47 :any "op var"] [48 :var "child-off'1"]] [49 :var "node-off"]]]]]]]]]]
-cost none :any 11
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/make-single-child-node!" ["sio" "node-bm" "child-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-bm'1" [3 :op "long" ["raw"] [4 :var "node-bm"]]] ["child-off'1" [5 :op "long" ["raw"] [6 :var "child-off"]]]] [7 :let "node-off" [8 :call "eve.slab-io/alloc!" [9 :var "sio'1"] [10 :op "+" ["box" "box"] [11 :const "#'eve.map/NODE_HEADER_SIZE"] [12 :const 4]]] [13 :let "_" [14 :call "eve.slab-io/write-u8!" [15 :var "sio'1"] [16 :var "node-off"] [17 :const 0] [18 :const "#'eve.map/NODE_TYPE_BITMAP"]] [19 :let "_'1" [20 :call "eve.slab-io/write-u8!" [21 :var "sio'1"] [22 :var "node-off"] [23 :const 1] [24 :const 0]] [25 :let "_'2" [26 :call "eve.slab-io/write-u16!" [27 :var "sio'1"] [28 :var "node-off"] [29 :const 2] [30 :const 0]] [31 :let "_'3" [32 :call "eve.slab-io/write-i32!" [33 :var "sio'1"] [34 :var "node-off"] [35 :const 4] [36 :const 0]] [37 :let "_'4" [38 :call "eve.slab-io/write-i32!" [39 :var "sio'1"] [40 :var "node-off"] [41 :const 8] [42 :var "node-bm'1"]] [43 :let "_'5" [44 :call "eve.slab-io/write-i32!" [45 :var "sio'1"] [46 :var "node-off"] [47 :const "#'eve.map/NODE_HEADER_SIZE"] [48 :var "child-off'1"]] [49 :var "node-off"]]]]]]]]]]
+cost none :callee 8
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-039cf3b5297511a4
+source vendor/eve/src/eve/crc32.cljc
+span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
+module clo-039cf3b5297511a4 clo-039cf3b5297511a4.wasm sha256:69fc96665be68a9daf6e6275190d1f9d0c40ee13a71c3b42809f475373a21d64 541 kind=1 cid=clo-039cf3b5297511a4 capc=0 argc=1 arity=65
+leaf clo-039cf3b5297511a4 0 "clo-22f3e60de0f173db"
+leaf clo-039cf3b5297511a4 1 "lazy-seq*"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

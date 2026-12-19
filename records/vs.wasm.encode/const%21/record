@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/const!
 source src/vs/wasm/encode.vs
 span sha256:75c4ef0782e6f9c791dea835fd4a098f07b1099f5f98355bfb618cf849f08d38 263
-module fn fn.wasm sha256:54c6fe942e3c8e243ed5535304a428f29dba5a170f993c682e3cb4f95013279c 4418 kind=1
-module meta meta.wasm sha256:093d3ca894fa94eb4786662d3dcb14d31a751ab048c96374a3a44a7299332c19 800 kind=0
+module fn fn.wasm sha256:b87eb6235b3ef60012cc6f616d3e4818fdb5ae9a0564dc7c8832ac48feef2725 2786 kind=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "identical?"
 leaf fn 2 "vs.compiler-utils/form-nth"
@@ -29,30 +28,13 @@ leaf fn 21 "\x02:encode"
 leaf fn 22 "vs.wasm.encode: "
 leaf fn 23 "vs.core/rt-kvmap-own"
 leaf fn 24 "throw-error"
-leaf meta 0 "vs.wasm.encode/const!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01const!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a literal n at type t"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01n"
-leaf meta 13 "\x01t"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mb
-type 1 [:all [t0] [] [:fn [[t0 :long :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2] [[:Arith :mul t1 :double t2]] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit.wasm-builder/i32-const"]]]]]
 typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

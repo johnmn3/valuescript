@@ -3,7 +3,6 @@ name vs.analyzer/vs-foreign-analyze
 source src/vs/analyzer.vs
 span sha256:dcb51bd6d3a8b787d7e8d1db2c3a56794fd9d24c080fa4b7a926e7c5d19fd71d 391
 module fn fn.wasm sha256:95f145708deb19dd1c9f71325fcfa7f861574776487d0290b4ccabddc858a3f2 1110 kind=1
-module meta meta.wasm sha256:eb41045ef7c1dbbcb09e932b7d11d989932e35abb78c8fa71af1c5b5cf4d63bb 733 kind=0
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "vs.analyzer-scope/nsc-new"
 leaf fn 2 "js-nth"
@@ -13,24 +12,9 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.analyzer/vs-analyze"
 leaf fn 8 "vs.analyzer/accumulator-push"
-leaf meta 0 "vs.analyzer/vs-foreign-analyze"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-foreign-analyze"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01acc"
-leaf meta 10 "\x01wm"
-leaf meta 11 "\x01fb"
-leaf meta 12 "\x01scope"
-leaf meta 13 "\x01opts"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] :nil]]]
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/nsmod-at"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:or :nil t0] [:or :nil t1]] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/vs-foreign-analyze vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

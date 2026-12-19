@@ -3,30 +3,11 @@ name vs.cost.infer/conj-at
 source src/vs/cost/infer.vs
 span sha256:f463fcdc942a595f14e967bc7d2ee3d34dd1d0447225f65175230a02c193830e 132
 module fn fn.wasm sha256:18f72aae68bacd385224c09d380e180fa5e2390f3b5f4252ac4d6f87cc1e733a 373 kind=1
-module meta meta.wasm sha256:d216d3fde8399ca77632a77d2b196acc23fd6ccbfde343c646cd93450825c1a0 844 kind=0
 leaf fn 0 "get"
 leaf fn 1 "conj"
 leaf fn 2 "assoc"
-leaf meta 0 "vs.cost.infer/conj-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01conj-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "m with x conjed onto the vector at k (a fresh [] when k is absent)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01m"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01x"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Assoc t0 t1 [:vec t2] t3] [:Get t0 t1 [:tuple]]] [:fn [[t0 t1 t2] t3]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

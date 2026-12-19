@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:99f39af064f05dc1edbb5fd922aabc6570d1a70ec61fb827e1888202e7ca9d52 1448
 module fn fn.wasm sha256:aa04714f4afc4cb84043598c5a1f7e7ad300ec97d8003420159274f25644d0b7 2840 kind=1
 module clo-9297d01e7f082ea7 clo-9297d01e7f082ea7.wasm sha256:16259ffc50dd9ea452a2a7b19314a224162fc8f68c11aeb6c5279027d3cdd461 363 kind=1 cid=clo-9297d01e7f082ea7 capc=1 argc=1
-module meta meta.wasm sha256:ae5d6c3d49549e5df8bec475896b89fc65ea7f8646a00c5558055e82ad315c29 700 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.analyzer/template-bindings-has?"
 leaf fn 2 "vs.analyzer/template-bindings-get"
@@ -19,21 +18,8 @@ leaf fn 10 "vs.analyzer/accumulator-map"
 leaf fn 11 "_type"
 leaf fn 12 "vs.analyzer/set-property"
 leaf clo-9297d01e7f082ea7 0 "vs.analyzer/vs-expand-template"
-leaf meta 0 "vs.analyzer/vs-expand-template"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-expand-template"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01template"
-leaf meta 10 "\x01bindings"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

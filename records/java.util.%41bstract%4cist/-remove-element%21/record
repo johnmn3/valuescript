@@ -2,36 +2,44 @@ vs-record 1
 name java.util.AbstractList/-remove-element!
 source src/java/util/AbstractList.vs
 span sha256:69725835b9fa5a65d3e87fd77cb4c4b12e52a54b1b773144b6682fa198e37658 138
-module fn fn.wasm sha256:c0e31f60ff8d36f2c95052a3d9f3dfdd54f231dbdaa588ce3c35bb69a95b70d0 2074 kind=1 arity=66
+module fn fn.wasm sha256:e226f8a2733afb464b5cbbd568c0d8ecc93e606b8d738b0fcdc269847e523088 2459 kind=1 arity=66
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "vs.interop/class-name-of"
-leaf fn 6 "#"
-leaf fn 7 "equals"
-leaf fn 8 "str"
-leaf fn 9 "vs.interop/-methods"
-leaf fn 10 "lookup-value"
-leaf fn 11 "contains?"
-leaf fn 12 "vs.interop/find-method*"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "assoc"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "values-equal"
-leaf fn 19 "true?"
-leaf fn 20 "subvec"
-leaf fn 21 "concat"
-leaf fn 22 "vec"
-leaf fn 23 "reset!"
-leaf fn 24 "vs.core/rt-drop-own"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "#"
+leaf fn 11 "equals"
+leaf fn 12 "str"
+leaf fn 13 "vs.interop/-methods"
+leaf fn 14 "lookup-value"
+leaf fn 15 "contains?"
+leaf fn 16 "get"
+leaf fn 17 "vs.interop/find-method*"
+leaf fn 18 "vs.core/rt-win-open"
+leaf fn 19 "vs.core/rt-win-q1"
+leaf fn 20 "vs.core/rt-win-q2"
+leaf fn 21 "assoc"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "true?"
+leaf fn 25 "subvec"
+leaf fn 26 "concat"
+leaf fn 27 "vec"
+leaf fn 28 "vs.core/rt-reset-door"
+leaf fn 29 "vs.core/prog--reset!--2"
+leaf fn 30 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom [:vec t2]]]] [:fn [[t0 [:or :nil t1]] :boolean]]]
-pipeline abi modules 72 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractList/-remove-element!" ["this" "x"] [1 :let "v" [2 :call "java.util.AbstractList/-v" [3 :var "this"]] [4 :let "k" [5 :call "java.util.AbstractCollection/-index-of" [6 :var "v"] [7 :var "x"]] [8 :if [9 :any "no-axiom <"] [10 :const :false] [11 :let "_" [12 :any "no-axiom vs.core/rt-drop-own"] [13 :const :true]]]]]]
+pipeline abi modules 68 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractList/-remove-element!" ["this" "x"] [1 :let "v" [2 :call "java.util.AbstractList/-v" [3 :var "this"]] [4 :let "k" [5 :call "java.util.AbstractCollection/-index-of" [6 :var "v"] [7 :var "x"]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "k"] [11 :const 0]] [12 :const :false] [13 :let "_" [14 :any "no-axiom vs.core/rt-drop-own"] [15 :const :true]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

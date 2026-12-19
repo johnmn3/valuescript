@@ -2,15 +2,20 @@ vs-record 1
 name clojure.lang.Murmur3/hashInt
 source src/clojure/lang/Murmur3.vs
 span sha256:6c6bc52f2139fc684b733e16f498e67eccd215c3d631bbabbd489c178e307b3b 137
-module fn fn.wasm sha256:208eb3262d4d23b3cf6fd46a3829e0dd2fd7d74e7ec46ec0ed02a88537f55781 1328 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "clojure.lang.Murmur3/C1"
-leaf fn 2 "lookup-value"
-leaf fn 3 "clojure.lang.Murmur3/C2"
-type 1 [:fn [[:long] :long]]
-pipeline abi modules 108 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/hashInt" ["input"] [1 :let "input'1" [2 :call "clojure.lang.Murmur3/int32" [3 :var "input"]] [4 :if [5 :any "no-axiom ="] [6 :const 0] [7 :call "clojure.lang.Murmur3/fmix" [8 :call "clojure.lang.Murmur3/mix-h1" [9 :const 0] [10 :call "clojure.lang.Murmur3/mix-k1" [11 :var "input'1"]]] [12 :const 4]]]]]
+module fn fn.wasm sha256:bdbb17d0009afddba1c610d85b0fcd5259850c4a5e18865f250ac0d60302c995 3546 kind=1 arity=65
+leaf fn 0 "clojure.lang.Murmur3/C1"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-uint"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "clojure.lang.Murmur3/C2"
+leaf fn 7 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/hashInt" ["input"] [1 :let "input'1" [2 :call "clojure.lang.Murmur3/int32" [3 :var "input"]] [4 :if [5 :any "= of other than numbers and chars"] [6 :const 0] [7 :call "clojure.lang.Murmur3/fmix" [8 :call "clojure.lang.Murmur3/mix-h1" [9 :const 0] [10 :call "clojure.lang.Murmur3/mix-k1" [11 :var "input'1"]]] [12 :const 4]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

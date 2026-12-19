@@ -2,31 +2,13 @@ vs-record 1
 name eve.tally/free-unreached!
 source vendor/eve/src/eve/tally.cljc
 span sha256:2990328a9c07ef4f1cdb114cdaeb7b80731182495f8669da944256d19e6eb73a 1402
-module meta meta.wasm sha256:dd270913e57c53e77defb17d5afa73c727697861f891f1b5e2170e3b12b02b11 1548 kind=0
 module fn fn.wasm sha256:948986c023e264e35b9ae945d3ecabf31f5ee50d7891bf52745f1dc44a2a2baa 599 kind=1 arity=66
-leaf meta 0 "eve.tally/free-unreached!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01free-unreached!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A WON attempt's allocations its new root does not reach, freed: every block of offs that has a row and that no\x0a   holder took (no PUB) \xe2\x80\x94 the swap function's intermediates (the first of a two-key assoc's two maps, a transient's\x0a   discarded nodes, the value a validator saw and f replaced). hold-root! has already counted everything the new\x0a   root reaches, and another atom's hold of a block this attempt allocated set its PUB too, so a block still without\x0a   PUB here is held by nothing: never published, no reader can hold it. A block with no row is kept \xe2\x80\x94 hold-one!\x0a   answers :norow for such a block and holds it uncounted, so it may be part of the published tree (the leak\x0a   direction, never a use-after-free). Answers how many."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01offs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-71134a7d1d0591b4"
 leaf fn 1 "reduce"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Seqable t1 t3]] [:fn [[t0 t1] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.tally/free-unreached!" ["sio" "offs"] [1 :any "no-axiom reduce"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

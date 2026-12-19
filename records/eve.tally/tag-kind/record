@@ -2,26 +2,7 @@ vs-record 1
 name eve.tally/tag-kind
 source vendor/eve/src/eve/tally.cljc
 span sha256:1f123ab8061b27f57bc98ff0215ae4b219b33dbf0730e977a9ac07d27ed6f3a5 439
-module meta meta.wasm sha256:45f56408d25e19d14a8c4be8e312679e14d1b8449ddac517d5f1a6f50608ca0a 923 kind=0
 module fn fn.wasm sha256:04ac1941219a8bc4fdba01ffe329409791a4761cbc19af11040a65ad0ca82594 1681 kind=1 arity=65
-leaf meta 0 "eve.tally/tag-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tag-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The kind of the block a slab pointer with this tag names, or nil for a tag that names no block."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tag"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "=="
 leaf fn 1 "\x02:map"
 leaf fn 2 "\x02:set"
@@ -35,8 +16,9 @@ leaf fn 9 "\x02:frozen"
 leaf fn 10 "\x02:atom"
 leaf fn 11 "\x02:deftype"
 type 1 [:all [t0] [] [:fn [[t0] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.tally/tag-kind" ["tag"] [1 :if [2 :any "no-axiom =="] [3 :const :kw] [4 :if [5 :any "no-axiom =="] [6 :const :kw] [7 :if [8 :any "no-axiom =="] [9 :const :kw] [10 :if [11 :any "no-axiom =="] [12 :const :kw] [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/num-ge"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vs.core/num-le"] [19 :var "and__0"]]] [20 :const :kw] [21 :if [22 :any "no-axiom =="] [23 :const :kw] [24 :if [25 :any "no-axiom =="] [26 :const :kw] [27 :if [28 :any "no-axiom =="] [29 :const :kw] [30 :if [31 :let "and__0'1" [32 :any "no-axiom vs.core/num-ge"] [33 :if [34 :var "and__0'1"] [35 :any "no-axiom vs.core/num-le"] [36 :var "and__0'1"]]] [37 :const :kw] [38 :const nil]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.tally/tag-kind" ["tag"] [1 :if [2 :any "no-axiom =="] [3 :const ":map"] [4 :if [5 :any "no-axiom =="] [6 :const ":set"] [7 :if [8 :any "no-axiom =="] [9 :const ":vec"] [10 :if [11 :any "no-axiom =="] [12 :const ":list"] [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/num-ge"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vs.core/num-le"] [19 :var "and__0"]]] [20 :const ":leaf"] [21 :if [22 :any "no-axiom =="] [23 :const ":varray"] [24 :if [25 :any "no-axiom =="] [26 :const ":frozen"] [27 :if [28 :any "no-axiom =="] [29 :const ":atom"] [30 :if [31 :let "and__0'1" [32 :any "no-axiom vs.core/num-ge"] [33 :if [34 :var "and__0'1"] [35 :any "no-axiom vs.core/num-le"] [36 :var "and__0'1"]]] [37 :const ":deftype"] [38 :const nil]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

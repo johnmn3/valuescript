@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-wide-method-call
 source src/vs/jit_wasm.vs
 span sha256:391f111ab1a4b072205e7896cb850435d0c50dd88745b7a1d9da9d831a19c40e 1255
-module fn fn.wasm sha256:0ed2afd15fd6804c82c36ccc9a487f71a8d7baab04a7a00f498306f170d20270 9639 kind=1
-module meta meta.wasm sha256:15b94fe4f86fda302ece0492fec20e6be1b0e57eac3411f26e9acb07bfdc8ab9 746 kind=0
+module fn fn.wasm sha256:deaeb81512f3a4cb836721ea6032b346884a75e2892fc77c83d46570d213c5b8 12215 kind=1
 leaf fn 0 "vs.jit-wasm/uni-flag"
 leaf fn 1 "vs.jit-wasm/wu-fi-d5"
 leaf fn 2 "vs.jit-wasm/wu-fi-d6"
@@ -31,32 +30,17 @@ leaf fn 23 "vs.jit-wasm/wasm-intern-str"
 leaf fn 24 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 25 "vs.core/num-equals"
 leaf fn 26 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w6-emit-wide-method-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6-emit-wide-method-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01noff"
-leaf meta 13 "\x01argc"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w5-wide-fi-d
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wext-d-funcidx
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:any [:no-summary "vs.jit-wasm/frame-count"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-typed 0 any,any,any,long,long>any fn$t0
-typed 1 any,any,any,long,double>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:any [:no-summary "vs.jit-wasm/frame-count"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w6-emit-wide-method-call vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,24 +3,11 @@ name vs.core/prog-h-re-seq-next
 source src/vs/core.vs
 span sha256:4ecf96e3c7145614ea4cafe5e182d6ad7519fd4cf9740cde56cdf77e4e7713a4 231
 module fn fn.wasm sha256:a3a384dfede3dc4b1eb8a62265b568d4da8a4ed4523415b39a5aacd428529686 487 kind=1
-module meta meta.wasm sha256:c1a7d979603cb8731533a90e0fdbb1f2b4fc7ccdadc6821c1a02135f36f5f1c7 666 kind=0
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/rt-re-seq-from"
 leaf fn 2 "vs.core/prog-h-re-seq-cells"
-leaf meta 0 "vs.core/prog-h-re-seq-next"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-re-seq-next"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accpush"]]] [:any [:no-summary "vs.core/frame-create"]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-d79179d144aeb886
+source src/java/nio/charset/Charset.vs
+span sha256:a3ad2dd21e6b5aa244ea8326570fcdf2706d881a5bf121ec8a6eeb39b123a202 908
+module clo-d79179d144aeb886 clo-d79179d144aeb886.wasm sha256:6592d959642b1bf5f034e9d193042cc1c963779b90864e30007852920b95543c 1051 kind=1 cid=clo-d79179d144aeb886 capc=0 argc=1 arity=65
+leaf clo-d79179d144aeb886 0 "vs.core/num-lt"
+leaf clo-d79179d144aeb886 1 "vs.core/num-ge"
+leaf clo-d79179d144aeb886 2 "java.nio.charset.Charset/-cp1252-rev"
+leaf clo-d79179d144aeb886 3 "lookup-value"
+leaf clo-d79179d144aeb886 4 "vs.core/rt-get-door"
+leaf clo-d79179d144aeb886 5 "vs.core/rt-same?"
+leaf clo-d79179d144aeb886 6 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

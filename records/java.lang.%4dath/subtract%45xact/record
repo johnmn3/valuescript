@@ -2,13 +2,16 @@ vs-record 1
 name java.lang.Math/subtractExact
 source src/java/lang/Math.vs
 span sha256:76a3407ec47745758c6a57ecded990d2d787b42a285ed5a3db29edfe99e4c992 49
+order 1000000
 module fn fn.wasm sha256:c98e56766564adad6573b847ffb891f858593cddeb07ccf9647ab9ac5e00c5e1 554 kind=1 arity=66
 leaf fn 0 "subtractExact"
 leaf fn 1 "java.lang.StrictMath/-longs!"
 leaf fn 2 "vs.core/num-subx"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-subx"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/subtractExact" ["a" "b"] [1 :call "java.lang.StrictMath/subtractExact" [2 :var "a"] [3 :var "b"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

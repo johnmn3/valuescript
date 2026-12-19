@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--future-call--1
 source src/vs/core.vs
 span sha256:0c85f18d5ea9ba27e7e2a59fa8a13d45e56bde783fa5778cef0d7a09a10e81c6 55
-module fn fn.wasm sha256:86035eb08dae346a403311b696b2d0280b5e16eb1ebcb52072069f46a0385347 1336 kind=1
+module fn fn.wasm sha256:ebac2c2bade7abbf7ece5fa4de71948586591e3dce3b1ff80a3d135a4aab3c77 1492 kind=1
 module meta meta.wasm sha256:cd52fd257ebb9ce3e26f16bf9ad06911b48e702e956bca827495201badf08bfc 670 kind=0
 leaf fn 0 "vs.core/prog-h-pool-closed?"
 leaf fn 1 "java.util.concurrent.RejectedExecutionException"
@@ -35,5 +35,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--thread-future
 type 1 [:fn [[[:fn [[] [:any [:no-summary "vs.core/rt-vec0"]]]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.pool/fire-routed!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:9ab609cf091bbdddc5cbe184da0b1d0ee6473d071481dc8cfd7b1fca72525f49 542
-module meta meta.wasm sha256:eb75ff492bacde120d3af0bf0c487e035a90be47bdffd475d387bbabf22f65b2 1019 kind=0
 module fn fn.wasm sha256:8a4d16e874662cc092fc37fa612bc4ed88c0c57f6eac3212f07b49f78003653e 2597 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/fire-routed!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fire-routed!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A routed scheduled item is due, at the timer isolate: run here; a one-shot's result, or a periodic run's failure,\x0a   sent to its home. True when a periodic item goes on."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01item"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-3c7fc71527a3648f"
 leaf fn 1 "eve.thread-host/attempt"
 leaf fn 2 "nth"
@@ -64,11 +45,11 @@ leaf fn 38 "vs.core/num-add"
 leaf fn 39 "mmap/add-i32!"
 leaf fn 40 "mmap/notify!"
 leaf fn 41 "vs.core/rt-drop-own"
-inline eve.thread-host/error-data
-inline eve.thread.pool/tell-home!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :mul :long t1 t2] [:Get t0 [:key :home] t1] [:Get t0 [:key :id] t9] [:Get t0 [:key :mode] t10] [:Get t0 [:key :token] t11] [:Get t0 [:key :work] t3] [:Get t3 [:key :args] t4] [:Get t3 [:key :conveyed] t5] [:Get t3 [:key :fargs] t6] [:Get t3 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t3 [:key :form] [:or :nil t7]] [:Get t3 [:key :frame] t8] [:Get t3 [:key :hash] :string] [:Get t3 [:key :task] :string] [:Seqable t12 t13] [:Seqable t5 t12]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/fire-routed!" ["item"] [1 :let "vec__0" [2 :call "eve.thread-host/attempt" [3 :fn []]] [4 :let "ok?" [5 :any "no-axiom clojure.core/nth"] [6 :let "v" [7 :any "no-axiom clojure.core/nth"] [8 :if [9 :op "identical?" ["any" "any"] [10 :const :kw] [11 :any "dom get"]] [12 :let "_" [13 :any "no-axiom vs.core/rt-drop-own"] [14 :const :false]] [15 :if [16 :var "ok?"] [17 :const :true] [18 :let "_'1" [19 :any "no-axiom vs.core/rt-drop-own"] [20 :const :false]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/fire-routed!" ["item"] [1 :let "vec__0" [2 :call "eve.thread-host/attempt" [3 :fn []]] [4 :let "ok?" [5 :any "no-axiom clojure.core/nth"] [6 :let "v" [7 :any "no-axiom clojure.core/nth"] [8 :if [9 :op "identical?" ["any" "any"] [10 :const ":once"] [11 :any "dom get"]] [12 :let "_" [13 :any "no-axiom vs.core/rt-drop-own"] [14 :const :false]] [15 :if [16 :var "ok?"] [17 :const :true] [18 :let "_'1" [19 :any "no-axiom vs.core/rt-drop-own"] [20 :const :false]]]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

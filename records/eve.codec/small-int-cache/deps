@@ -1,6 +1,5 @@
 clojure.core/aset
 clojure.core/byte-array
-clojure.core/merge
 clojure.core/object-array
 eve.codec/MAGIC-0
 eve.codec/MAGIC-1
@@ -13,7 +12,3 @@ eve.host/const-objects
 map
 range
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of

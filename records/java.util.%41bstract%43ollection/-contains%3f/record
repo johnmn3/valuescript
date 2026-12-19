@@ -2,31 +2,34 @@ vs-record 1
 name java.util.AbstractCollection/-contains?
 source src/java/util/AbstractCollection.vs
 span sha256:d74227adfe35fc4efebcd5643ee03e08c362a045818118e531a6acff83372320 54
-module fn fn.wasm sha256:0b7b5c8f2e84e3440f000ac47429ad0ee33cc5b45c79bd2451b4157564e80a7f 1866 kind=1 arity=66
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "vs.interop/class-name-of"
-leaf fn 3 "#"
-leaf fn 4 "equals"
-leaf fn 5 "str"
-leaf fn 6 "vs.interop/-methods"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "contains?"
-leaf fn 10 "get"
-leaf fn 11 "vs.interop/find-method*"
-leaf fn 12 "vs.core/rt-win-open"
-leaf fn 13 "vs.core/rt-win-q1"
-leaf fn 14 "vs.core/rt-win-q2"
-leaf fn 15 "assoc"
-leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 17 "values-equal"
-leaf fn 18 "true?"
-leaf fn 19 "greater-or-equal"
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[t0 [:or :nil t1]] :boolean]]]
-pipeline abi modules 7 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractCollection/-contains?" ["items" "x"] [1 :any "no-axiom >="]]
+module fn fn.wasm sha256:5545db9cab9df856f12d49262c857b6eccdd78c3090e0a31e37b7fc2a0fd3d8b 2033 kind=1 arity=66
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "equals"
+leaf fn 8 "str"
+leaf fn 9 "vs.interop/-methods"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "contains?"
+leaf fn 13 "get"
+leaf fn 14 "vs.interop/find-method*"
+leaf fn 15 "vs.core/rt-win-open"
+leaf fn 16 "vs.core/rt-win-q1"
+leaf fn 17 "vs.core/rt-win-q2"
+leaf fn 18 "assoc"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "true?"
+type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+pipeline abi modules 5 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractCollection/-contains?" ["items" "x"] [1 :any "no-axiom vs.core/num-ge"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

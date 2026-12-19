@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype-proto.serialize/get-header-constructor
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:557d7b9caadc37b27cc08f63608dd48ab8f81588e9a9a58556a2ac4c85c996a3 306
-module meta meta.wasm sha256:be9d0ec1ca91b7acb932efa04eaadb64aab9d73df670a1dd2d86497903874744 903 kind=0
 module fn fn.wasm sha256:ac9716462bc5b34d98392dae8e1c2c8e3a4469cb19e2d444c5d439b741d60097 885 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.serialize/get-header-constructor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.serialize"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01get-header-constructor"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The constructor for a header type-id byte, or nil."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-id-byte"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/header-constructors"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,9 +11,10 @@ leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "vs.core/num-int"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-pipeline abi modules 407 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 350 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/get-header-constructor" ["type-id-byte"] [1 :any "dom get"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

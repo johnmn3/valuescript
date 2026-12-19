@@ -3,7 +3,6 @@ name vs.analyzer/f1-view-site
 source src/vs/analyzer.vs
 span sha256:1163223891532447ade9c82641abea46e5f48965674fe403e82d813e20e1fd9b 2790
 module fn fn.wasm sha256:2e1846b98288ef35dcd65b79601448210b706d910af44df2bf0b63caff71ab34 12534 kind=1
-module meta meta.wasm sha256:27868a1a9c1697f9d000cd470aff8c5f04f08d07120c38f7f6dd056493173828 692 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "sequence"
@@ -55,22 +54,6 @@ leaf fn 47 "?"
 leaf fn 48 "purity"
 leaf fn 49 "println"
 leaf fn 50 "impure-stage"
-leaf meta 0 "vs.analyzer/f1-view-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-view-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-into
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-step-pure?
@@ -80,6 +63,9 @@ inline vs.analyzer/pl-off!
 inline vs.analyzer/pl-off-row!
 inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-take-open
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f1-view-site vs.analyzer/pl-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

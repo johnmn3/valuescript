@@ -38,16 +38,16 @@ b0+1486 2 11 7 15 44 cond
 b0+1488 2 14 13 14 44
 b0+1578 2 14 9 14 77
 b0+1585 2 14 48 14 76 vs.analyzer/f6-apar-uses-children
-b0+3003 2 14 9 14 77
-b0+3004 2 11 7 15 44 cond
-b0+3005 2 15 15 15 43 vs.analyzer/f6-apar-uses-children
-b0+4423 2 11 7 15 44 cond
-b0+4425 2 5 3 17 13 cond
-b0+4426 2 16 9 16 25
-b0+4462 2 16 5 16 40 or
-b0+4551 2 16 26 16 39
-b0+4587 2 16 5 16 40 or
-b0+4668 2 5 3 17 13 cond
-b0+4670 2 16 41 16 69 vs.analyzer/f6-apar-uses-children
-b0+6088 2 5 3 17 13 cond
-b0+6096 0 0 0 0 0
+b0+3315 2 14 9 14 77
+b0+3316 2 11 7 15 44 cond
+b0+3317 2 15 15 15 43 vs.analyzer/f6-apar-uses-children
+b0+5047 2 11 7 15 44 cond
+b0+5049 2 5 3 17 13 cond
+b0+5050 2 16 9 16 25
+b0+5086 2 16 5 16 40 or
+b0+5175 2 16 26 16 39
+b0+5211 2 16 5 16 40 or
+b0+5292 2 5 3 17 13 cond
+b0+5294 2 16 41 16 69 vs.analyzer/f6-apar-uses-children
+b0+7024 2 5 3 17 13 cond
+b0+7032 0 0 0 0 0

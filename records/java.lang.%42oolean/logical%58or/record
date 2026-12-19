@@ -2,12 +2,13 @@ vs-record 1
 name java.lang.Boolean/logicalXor
 source src/java/lang/Boolean.vs
 span sha256:32e6a9282b4d96580dd2692d9f77c633e3b482e1b02a107d5ba92d3d5b197635 34
-module fn fn.wasm sha256:12aa93c5ce3e7d5a9587911fe8965ed9556cb6625892b1818b85cc30ec65ef3d 474 kind=1 arity=66
-leaf fn 0 "values-not-equal"
+module fn fn.wasm sha256:f6376a48c57b76c04d9c32324df0fd53c0d2d85ef6a63e4a3590c94451c80a17 510 kind=1 arity=66
+leaf fn 0 "vs.core/num-not-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Boolean/logicalXor" ["a" "b"] [1 :any "no-axiom not="]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Boolean/logicalXor" ["a" "b"] [1 :any "no-axiom vs.core/num-not-equals"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,27 +3,14 @@ name vs.core/prog--create-struct--&
 source src/vs/core.vs
 span sha256:8371f5a50f2823449169a0e149e33e8ee4bea66966219fb029fe17674a1a4341 166
 module fn fn.wasm sha256:62f585208fd5e946f893c76711fcab55699fa4e5808004e102ff6c8072c17a6a 482 kind=1
-module meta meta.wasm sha256:0cbc62187c27288447adb09e06d74cbc48797ed324ba117b4a7197c17cdcbed5 675 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "clojure.lang.PersistentStructMap$Def"
 leaf fn 3 "vs.core/rt-passoc"
 leaf fn 4 "\x02:keys"
 leaf fn 5 "vs.core/prog--vec--1"
-leaf meta 0 "vs.core/prog--create-struct--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--create-struct--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ks"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

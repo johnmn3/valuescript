@@ -2,27 +2,13 @@ vs-record 1
 name vs.jit-wasm/w7i-self-slot
 source src/vs/jit_wasm.vs
 span sha256:584d9d580bfca1dadc12de9ad536368ee99ba5d986b7f8fd832a71902c0b5492 168
-module fn fn.wasm sha256:b76c3a5e53fd8a4860a38dfee290811fe2158828cc0cce18c9ee77d8df6f5655 840 kind=1
-module meta meta.wasm sha256:69db65ec882fdc92d6976ff46d046fa41d4e7073396dfb27d2008bd8842b18a8 667 kind=0
+module fn fn.wasm sha256:a33ff78cf468ecd462a33c2698ceb3ccf65fe095e3a93216f32279d06b3d180b 996 kind=1
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "selfSlot"
 leaf fn 3 "get"
 leaf fn 4 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w7i-self-slot"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w7i-self-slot"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

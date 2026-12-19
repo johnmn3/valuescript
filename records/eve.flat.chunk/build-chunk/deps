@@ -1,10 +1,7 @@
 ==
 clojure.core/first
-clojure.core/list
-clojure.core/merge
 clojure.core/next
 clojure.core/seq
-clojure.core/with-meta
 eve.flat-io/buf
 eve.flat-io/buf-chunk
 eve.flat-io/buf-patch-u32
@@ -37,14 +34,11 @@ vs.core/num-pos?
 vs.core/prog--get--2
 vs.core/prog--nth--2
 vs.core/prog-h-catch?
-vs.core/prog-h-def-meta!
+vs.core/rt-dbl-bits
 vs.core/rt-get-door
 vs.core/rt-kvec?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/doseq-core

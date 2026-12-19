@@ -3,7 +3,6 @@ name vs.analyzer/ty-cyc-sweep
 source src/vs/analyzer.vs
 span sha256:24de42077e0bbb123b9cefbe9c5944bcbd638af4f4a03600e16be2daa4011fd0 1633
 module fn fn.wasm sha256:d098df0aad9c199db65f8d375aa95203039e807aa2c3adbb2861182a05f95daf 7558 kind=1
-module meta meta.wasm sha256:60ce6c3e182ad4e393463efeb3d1136d35fe79d9fbca4967c3d65113b1d131af 703 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-kvmap-own"
@@ -32,25 +31,11 @@ leaf fn 24 "vs.core/rt-vec-lit"
 leaf fn 25 "vs.analyzer/ty-join-terms"
 leaf fn 26 "vs.analyzer/ty-cyc-split-env"
 leaf fn 27 "vs.core/rt-supersede"
-leaf meta 0 "vs.analyzer/ty-cyc-sweep"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cyc-sweep"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "\x01ks"
-leaf meta 11 "\x01g"
-leaf meta 12 "\x01memo"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Seqable t0 :none] [:Seqable t1 t4]] [:fn [[t0 t1 t2 t3] [:any :ambiguous]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-cyc-sweep vs.analyzer/ty-ready-in? vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

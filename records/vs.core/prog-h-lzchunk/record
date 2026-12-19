@@ -2,33 +2,18 @@ vs-record 1
 name vs.core/prog-h-lzchunk
 source src/vs/core.vs
 span sha256:945c98d9fbb78cc6d07cc0e143d47266694346fafe1eefcf9f7ed29c23e052f9 159
-module fn fn.wasm sha256:946a62ddcb671edbc8051a1bd4d25c0007874509a0730669311a4806dab57a9e 1958 kind=1
-module meta meta.wasm sha256:81c1adf8f9d1e6a4ecc44296bb2f94fb4f1f15774cf1cbc02e408a77ca17dcab 682 kind=0
+module fn fn.wasm sha256:620fa26c7aaf7a3839bb6b3abaf9354d286b919f416e19eaf85c662820c7bc3a 2014 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/frame-create"
 leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-lzchunk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lzchunk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01o"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01t"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzc
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub t1 :long t5] [:Arith :sub t1 t3 t6] [:Arith :sub t3 :long t4] [:Join t5 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/frame-create"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

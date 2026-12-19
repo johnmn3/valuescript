@@ -10,7 +10,6 @@ module clo-462c20804fd274d3 clo-462c20804fd274d3.wasm sha256:e68e665a7950062813b
 module clo-878f1daa9049a613 clo-878f1daa9049a613.wasm sha256:c982588119b12fd2704ab10b83fdf7a6f667f39338b0c5007432531c213cac6a 336 kind=1 cid=clo-878f1daa9049a613 capc=0 argc=1
 module clo-85b2d5eb68afac99 clo-85b2d5eb68afac99.wasm sha256:85c75ac2617bced8bdd815a86592830747ab19b793fff8cdcfc20c4fe22a07aa 353 kind=1 cid=clo-85b2d5eb68afac99 capc=0 argc=2
 module clo-2eac916bf8d99cac clo-2eac916bf8d99cac.wasm sha256:49569bea4f883188ef96091eb4495115f7228b2582671efa62f8b7230414820c 383 kind=1 cid=clo-2eac916bf8d99cac capc=2 argc=1
-module meta meta.wasm sha256:6d7a926bccc268b1f045913c6a83f4c8b0c131095b7bbb17e5cd8d9114197eba 751 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "clo-711cb87d189cb818"
 leaf fn 2 "\x02:const"
@@ -82,30 +81,13 @@ leaf clo-85b2d5eb68afac99 0 "vs.cost.infer/lf-max"
 leaf clo-2eac916bf8d99cac 0 "\x02:params"
 leaf clo-2eac916bf8d99cac 1 "get"
 leaf clo-2eac916bf8d99cac 2 "vs.cost.infer/sized"
-leaf meta 0 "vs.cost.infer/kept"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kept"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01sh"
-leaf meta 11 "\x01all"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/arms
 inline vs.cost.infer/capped
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/s-starts?
 inline vs.cost.infer/v-from
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51] [[:Arith :quot :long t3 t4] [:Arith :quot :long t5 t6] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t11] t12] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t9] t10] [:Arith :quot [:or :nil t11] [:or :nil t11] t14] [:Arith :quot [:or :nil t9] [:or :nil t9] t13] [:Arith :quot t3 t3 t7] [:Arith :quot t5 t5 t8] [:Arith :rem [:or :nil t11] [:any [:no-summary "second"]] t18] [:Arith :rem [:or :nil t9] [:any [:no-summary "second"]] t17] [:Arith :rem t3 :long t15] [:Arith :rem t5 :long t16] [:Assoc t1 :nil [:any [:no-instance :Seqable "[:tuple]"]] t1] [:Assoc t1 :nil t19 t1] [:Get [:or :nil t2] [:key :coef] t22] [:Get [:or :nil t2] [:key :const] t33] [:Get t0 [:key :axioms] t32] [:Get t0 [:key :callees] t20] [:Get t0 [:key :dom] t23] [:Get t0 [:key :params] t34] [:Get t0 [:key :raws] t35] [:Get t0 [:key :self] t36] [:Get t1 :nil :keyword] [:Get t20 :nil t21] [:Get t21 :string t25] [:Get t22 :nil [:tuple :long :long]] [:Get t23 :none t24] [:Get t26 [:key :false-of] [:or :nil t27]] [:Get t26 [:key :true-of] [:or :nil t31]] [:Get t28 [:key :holds] t29] [:Get t28 [:key :kept] [:or :nil t3]] [:Get t30 [:key :kept] [:or :nil t5]] [:Get t32 [:tuple :nil :nil] t28] [:Get t32 [:tuple :none :none] t26] [:Get t32 [:tuple :string [:tuple]] t30] [:Join :keyword t19 t37] [:Join [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}] [:or :nil t2] t19] [:Join [:tuple :long :long] t40 t41] [:Join [:tuple :long :long] t42 t43] [:Join [:tuple t7 t4] [:tuple t13 t10] t40] [:Join [:tuple t8 t6] [:tuple t14 t12] t42] [:Join t27 [:tuple] t38] [:Join t31 [:tuple] t39] [:Seqable t1 t51] [:Seqable t20 t47] [:Seqable t3 t9] [:Seqable t33 t44] [:Seqable t34 t45] [:Seqable t35 t46] [:Seqable t38 t49] [:Seqable t39 t50] [:Seqable t47 t48] [:Seqable t5 t11]] [:fn [[t0 t1 [:or :nil t2] :nil] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

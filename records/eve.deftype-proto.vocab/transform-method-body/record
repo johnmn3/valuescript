@@ -2,27 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/transform-method-body
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:386dccb008f67c1b0d5fa6cd7f6aa346780041eed291b36b209b755696c02be4 824
-module meta meta.wasm sha256:d8e8cf09b4ac2ede933473686ebf4f599c3d753525466b3f2f35822156ce0f89 1203 kind=0
 module fn fn.wasm sha256:f9641ced7873c6674aa0cc289107398b18277d7f557f2193b77ea98c709584af 828 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.vocab/transform-method-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.vocab"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01transform-method-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Wrap method body with field-read let-bindings and set! rewriting. On jolt a method binds only the fields its body\x0a   names: each binding is a slab read the compiler cannot drop (EveHashMap's valAt read cnt and root-off on every\x0a   lookup, ~7% of atom-$-get-map-1k, 2026-11-23 ET); a field the body never names is never read by it."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01body"
-leaf meta 12 "\x01fields"
-leaf meta 13 "\x01field-map"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-a692a362aa09c837"
 leaf fn 1 "map"
 leaf fn 2 "eve.deftype-proto.vocab/field-bindings"
@@ -33,8 +13,10 @@ leaf fn 6 "\x01let"
 leaf fn 7 "vec"
 leaf fn 8 "apply"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t11 [:key :type-class] t12] [:Get t11 [:key :type-hint] t14] [:Get t2 :string t3] [:Get t3 [:key :cached?] t4] [:Get t3 [:key :mutability] t7] [:Get t3 [:key :name] t10] [:Get t3 [:key :offset] :string] [:Get t5 [:key :cached?] t6] [:Get t5 [:key :name] :string] [:Get t5 [:key :offset] :string] [:Get t8 [:key :mutability] t9] [:Get t8 [:key :type-class] t13] [:Get t8 [:key :type-hint] t15] [:Join [:map :keyword t16] t3 t11] [:Join [:map :keyword t17] t5 t8] [:Seqable t0 :nil] [:Seqable t1 t5] [:Seqable t3 [:tuple :keyword t16]] [:Seqable t5 [:tuple :keyword t17]]] [:fn [[t0 t1 t2] [:or [:list [:any :apply-unknown]] [:seq [:any :apply-unknown]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.vocab/transform-method-body" ["body" "fields" "field-map"] [1 :let "rewritten" [2 :any "no-axiom map"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto.vocab/field-bindings" [5 :var "fields"]] [6 :if [7 :any "no-axiom empty?"] [8 :var "rewritten"] [9 :any "no-axiom list"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-adjw
 source src/vs/core.vs
 span sha256:99400642ae27e09d4e16402c78c4483b3c47014a01e78b332a85ffd8ea5289bb 105
-module fn fn.wasm sha256:cc96500384c9076628adc00e7b568f1c699965445cd088316dbbdda892134b9c 1807 kind=1
+module fn fn.wasm sha256:8b34cdce1834bf190d7032352cda047440be0fc6cab1393e1e629c0ba358b485 1963 kind=1
 module meta meta.wasm sha256:e9cfb75fd15854d391652d2e84b28a5488c92ba20924215f35fc510bdd5f053e 686 kind=0
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -27,5 +27,7 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-has?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t0 :long t4] [:Join t4 t0 t3]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

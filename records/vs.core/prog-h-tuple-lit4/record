@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-tuple-lit4
 source src/vs/core.vs
 span sha256:a8299bcf6e6ea32cef1aa354f397c8cf67e9ebde992a35df762ba8b8458ffa29 437
-module fn fn.wasm sha256:59068a651aa4ec7c4e9802e028460cbf121e3c4993895394a5a00361677fc999 7280 kind=1
+module fn fn.wasm sha256:0246fe96d8f077efaa636cdf7d2fda95ec6fafa28f7cc0630b7de6e174113fbe 8045 kind=1
 module meta meta.wasm sha256:cf9308c831fccb26ac07f30b2d782aace546c25a1ec22384a302d921ef1e7f64 700 kind=0
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -16,7 +16,8 @@ leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/prog-h-tuple-shape"
 leaf fn 10 "vs.core/rt-struct-alloc-t"
 leaf fn 11 "vs.core/rt-struct-set-mut"
-leaf fn 12 "vs.core/num-lt"
+leaf fn 12 "vs.core/rt-dbl-bits"
+leaf fn 13 "vs.core/num-lt"
 leaf meta 0 "vs.core/prog-h-tuple-lit4"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,5 +40,7 @@ inline vs.core/prog-h-tup-class
 inline vs.core/prog-h-tup-join
 inline vs.core/prog-h-tup-new
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.array/elem-value
 source vendor/eve/src/eve/array.cljc
 span sha256:ce9ca6588b8f2362e5a8f83cc8dfee60a12390baba9606c935b96c40489cb895 299
-module meta meta.wasm sha256:55a09c5b80a83eb67ea08b3907fa37bbd801e8d14ab875f966959c21deec5d39 972 kind=0
-module fn fn.wasm sha256:2725b5515efff92eec81ac682c16ecf2c36d27a39ea6d6d60afb71a44071428d 2407 kind=1 arity=66
-leaf meta 0 "eve.array/elem-value"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01elem-value"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An integer element's value from its bits: x is the masked byte / u16 of a\x0a   sub-word element, the i32 word of a 4-byte one."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01subtype"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:61ab06158246dfbb263c2c7dab864053c6b4321e0d368351880d8a5393bb83ae 2728 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-int"
 leaf fn 2 "vs.core/num-equals"
@@ -31,8 +11,9 @@ leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-neg?"
 leaf fn 6 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t1 :long t3] [:Arith :sub t1 :long t4] [:Join t3 t1 t8] [:Join t4 t1 t5] [:Join t5 t6 t7] [:Join t5 t7 t2] [:Join t8 t1 t6]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/elem-value" ["subtype" "x"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :op "=" ["raw" "raw"] [5 :var "case__0"] [6 :const 2]] [7 :if [8 :op ">" ["raw" "raw"] [9 :var "x"] [10 :const 127]] [11 :op "-" ["raw" "raw"] [12 :var "x"] [13 :const 256]] [14 :var "x"]] [15 :if [16 :op "=" ["raw" "raw"] [17 :var "case__0"] [18 :const 4]] [19 :if [20 :op ">" ["raw" "raw"] [21 :var "x"] [22 :const 32767]] [23 :op "-" ["raw" "raw"] [24 :var "x"] [25 :const 65536]] [26 :var "x"]] [27 :if [28 :op "=" ["raw" "raw"] [29 :var "case__0"] [30 :const 7]] [31 :if [32 :any "no-axiom vs.core/num-neg?"] [33 :op "+" ["raw" "raw"] [34 :var "x"] [35 :const 4294967296]] [36 :var "x"]] [37 :var "x"]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

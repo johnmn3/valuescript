@@ -3,20 +3,8 @@ name vs.cost.axioms/arith-why
 source src/vs/cost/axioms.vs
 span sha256:b227c23d1ada96e45332e875199ca492273ae3d2194a4e7c6c952c77c78b212b 202
 module value value.wasm sha256:517efa29db052b7f5ab8816abc81fb65258e9ec16e43f33f99da44ccb6539e01 492 kind=2
-module meta meta.wasm sha256:0f6c12456081610794dd6fde6dbed66903d80cd0b4ca438c5927828ecaa66541 621 kind=0
 leaf value 0 "src/vs/wasm/backend.vs:867 d-rung-fold: an i64 or f64 instruction per operand, a long's overflow checked in line (backend.vs:843 d-long-checked); jit_wasm.vs:7777 w5-arith?"
-leaf meta 0 "vs.cost.axioms/arith-why"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.axioms"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01arith-why"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

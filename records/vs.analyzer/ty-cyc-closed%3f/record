@@ -3,30 +3,15 @@ name vs.analyzer/ty-cyc-closed?
 source src/vs/analyzer.vs
 span sha256:3f68f3435985d30f5b3e820b5f2199e50a5988733a3b39bcb9e0179f48c80a25 181
 module fn fn.wasm sha256:a352f702f79606817238d7e0eb23906a8e6d050f38165fb53d8a47740b96b3ad 1566 kind=1
-module meta meta.wasm sha256:a0c8784f9373b8022ec6e21afba777d2f374f7edf6827be1bb35ca6c51de2730 699 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/ty-pred-ins-vec"
 leaf fn 5 "get"
-leaf meta 0 "vs.analyzer/ty-cyc-closed?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cyc-closed?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "\x01in-grp"
-leaf meta 11 "\x01prod"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-cyc-inside?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t0] [:Counted t3] [:Counted t4] [:Get t1 t5 t6] [:Get t2 [:any [:no-instance :Seqable "[:tuple]"]] [:or :nil t4]] [:Seqable t0 t3] [:Seqable t3 :none] [:Seqable t4 t5]] [:fn [[t0 t1 t2] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

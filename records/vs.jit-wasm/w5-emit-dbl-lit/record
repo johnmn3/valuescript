@@ -3,32 +3,17 @@ name vs.jit-wasm/w5-emit-dbl-lit
 source src/vs/jit_wasm.vs
 span sha256:2997873f6af487e9ce11da9ade999b666351f04340bb3d719d232d607162391c 281
 module fn fn.wasm sha256:54a3e46daa92fcd9d67b9d8b0dc6bd84c9495b94fa1c4ea1405230d788d9df42 697 kind=1
-module meta meta.wasm sha256:c04dcdc70624b716aa915fb34673e51311e3cddf2cf84a803b79f7b4d159b206 684 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "value"
 leaf fn 3 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf meta 0 "vs.jit-wasm/w5-emit-dbl-lit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-dbl-lit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/eo-note-source-def!
 source src/vs/analyzer.vs
 span sha256:e7dac373685d171d072b0f82238b1062443f9157751a2c73e9dc450419062fa0 1090
 module fn fn.wasm sha256:bc6d983b9527c12c6baebe8360e5d1d8cee09785f12bc58ad66f3ab390ef9323 5262 kind=1
-module meta meta.wasm sha256:2028f792c79641d02413e0d31aad1590e94bd9a372d38cffdf7f4cfb2c24c3f2 692 kind=0
 leaf fn 0 "vs.analyzer/eo-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -35,23 +34,11 @@ leaf fn 27 "vs.core/rt-drop-own"
 leaf fn 28 "def"
 leaf fn 29 "vs.core/num-sub"
 leaf fn 30 "vs.analyzer/eo-note-def!"
-leaf meta 0 "vs.analyzer/eo-note-source-def!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-note-source-def!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-note-flags!
 inline vs.analyzer/eo-on?
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t2] [:Join [:tuple] t2 t1] [:Seqable t1 t3] [:Seqable t3 [:any [:no-summary "form-nth"]]]] [:fn [[t0 :nil] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-note-source-def! vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

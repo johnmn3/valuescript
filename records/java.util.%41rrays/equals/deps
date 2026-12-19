@@ -1,10 +1,10 @@
-=
-count
 every?
 java.util.AbstractCollection/-java-equals
 map
 nil?
 true?
+vs.core/char-count
+vs.core/num-equals
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

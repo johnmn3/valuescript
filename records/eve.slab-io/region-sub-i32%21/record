@@ -2,24 +2,7 @@ vs-record 1
 name eve.slab-io/region-sub-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:ba6e09347f7805dd706f40c432fb866c595c7327e98744c56faadfd81e80a955 123
-module meta meta.wasm sha256:28e5ecaf3d2a99e1ab7b26330a9892418e8475eae5f4ef05501143b909f84c1e 777 kind=0
 module fn fn.wasm sha256:45b8bc03f52bbb3381fe5c4f6a1ff1c5249fbc4d973291c670877b787050151c 1169 kind=1 arity=67
-leaf meta 0 "eve.slab-io/region-sub-i32!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.slab-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01region-sub-i32!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01delta"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/add-i32!"
@@ -27,8 +10,10 @@ leaf fn 3 "eve.mem/-sub-i32!"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 t1 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "mmap/add-i32!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.slab-io/region-sub-i32!" ["r" "off" "delta"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/add-i32!" [4 :op "+" ["box" "box"] [5 :var "r"] [6 :var "off"]] [7 :op "-" ["box"] [8 :var "delta"]]] [9 :call "eve.mem/-sub-i32!" [10 :var "r"] [11 :var "off"] [12 :var "delta"]]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

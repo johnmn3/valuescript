@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 eve.deftype-proto.coalesc/DESC_DATA_LENGTH
 eve.deftype-proto.coalesc/DESC_LOCK_OWNER
 eve.deftype-proto.coalesc/DESC_STATUS
@@ -17,14 +16,9 @@ eve.deftype-proto.coalesc/max-descs
 eve.deftype-proto.coalesc/spin-lock!
 eve.deftype-proto.coalesc/unlock!
 eve.host/long
-list
 vs.core/num-bor
 vs.core/num-long
 vs.core/num-pos?
 vs.core/num-shl
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

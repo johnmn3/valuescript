@@ -2,30 +2,7 @@ vs-record 1
 name eve.flat.chunk/body-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9405c10e0c5dd2e23e471812531d2faf00320317fc05c9d17dba48affc54f53b 779
-module meta meta.wasm sha256:afba5ca6d0da8c92b74253faf0472f84fe1b1c1f1bbc246d3511af50721c936a 1322 kind=0
-module fn fn.wasm sha256:24b348885c6542bead906a90b401b00d65b18186413d15487d748bcd669cdaa4 7094 kind=1 arity=69
-leaf meta 0 "eve.flat.chunk/body-cmp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01body-cmp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "-1 / 0 / 1: the scalar body stored at [s, s+n) of chunk b against key k, in\x0a   key-byte order (FORMAT-V1 \xc2\xa73: a scalar's stored bytes are its key bytes\x0a   without the magic). A string k against a stored string: fio/key-cmp over\x0a   its utf-8, in place; against any other body, by tag (a string's 0x05 / 0x06\x0a   sorts below a keyword's or symbol's tag, above a number's). Any other k:\x0a   the stored bytes against kb, k's encode-key bytes."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01s"
-leaf meta 13 "\x01n"
-leaf meta 14 "\x01k"
-leaf meta 15 "\x01kb"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:87a7cb6472e28dde7e1d58da2eb7ac69e8b32553c90bc320c8e73605e1dcfd8f 7406 kind=1 arity=69
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "string?"
@@ -41,13 +18,10 @@ leaf fn 11 "vs.core/num-double"
 leaf fn 12 "aget"
 leaf fn 13 "vs.core/num-gt"
 leaf fn 14 "vs.core/num-long"
-inline eve.flat-io/bytes-cmp
-inline eve.flat-io/u32
-inline eve.flat-io/u8
-inline eve.flat.chunk/byte-len
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/body-cmp" ["b" "s" "n" "k" "kb"] [1 :let "s'1" [2 :op "long" ["raw"] [3 :var "s"]] [4 :let "n'1" [5 :op "long" ["raw"] [6 :var "n"]] [7 :let "t" [8 :call "eve.flat-io/u8" [9 :var "b"] [10 :var "s'1"]] [11 :if [12 :any "no-axiom string?"] [13 :if [14 :any "no-axiom =="] [15 :call "eve.flat-io/key-cmp" [16 :var "b"] [17 :op "+" ["box" "box"] [18 :var "s'1"] [19 :const 2]] [20 :call "eve.flat-io/u8" [21 :var "b"] [22 :op "inc" ["box"] [23 :var "s'1"]]] [24 :var "k"]] [25 :if [26 :any "no-axiom =="] [27 :call "eve.flat-io/key-cmp" [28 :var "b"] [29 :op "+" ["box" "box"] [30 :var "s'1"] [31 :const 5]] [32 :call "eve.flat-io/u32" [33 :var "b"] [34 :op "inc" ["box"] [35 :var "s'1"]]] [36 :var "k"]] [37 :if [38 :op "<" ["raw" "raw"] [39 :var "t"] [40 :const 5]] [41 :const -1] [42 :const 1]]]] [43 :call "eve.flat-io/bytes-cmp" [44 :var "b"] [45 :var "s'1"] [46 :var "n'1"] [47 :var "kb"] [48 :const 2] [49 :op "-" ["box" "box"] [50 :call "eve.flat.chunk/byte-len" [51 :var "kb"]] [52 :const 2]]]]]]]]
 cost none :callee 8
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

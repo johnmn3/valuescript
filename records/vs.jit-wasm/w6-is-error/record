@@ -2,26 +2,13 @@ vs-record 1
 name vs.jit-wasm/w6-is-error
 source src/vs/jit_wasm.vs
 span sha256:368dbdb12631d5287c2e6f891933aff80c9a28b8d6361943bf62b0571805b141 180
-module fn fn.wasm sha256:4d56d8862f95586cc8a58c118e744aebfa21f32eab20db8ea7fd9da7a3f6f06b 421 kind=1
-module meta meta.wasm sha256:4a8296939e325f05fbcc10009c987952bc07105723edcaad0ce8b30a681e056e 661 kind=0
-leaf fn 0 "vs.jit.wasm-builder/i32-const"
-leaf fn 1 "vs.jit.wasm-builder/i32-and"
-leaf fn 2 "\x02:ok"
-leaf meta 0 "vs.jit-wasm/w6-is-error"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6-is-error"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:905364bc2c7b49bcee9a27598fcac936c96bab98ff10073669e6e5f6aadbc617 454 kind=1
+leaf fn 0 "vs.core/rt-dbl-bits"
+leaf fn 1 "vs.jit.wasm-builder/i32-const"
+leaf fn 2 "vs.jit.wasm-builder/i32-and"
+leaf fn 3 "\x02:ok"
 inline vs.jit-wasm/w6-error-tag-bit
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

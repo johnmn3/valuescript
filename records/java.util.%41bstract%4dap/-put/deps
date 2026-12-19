@@ -3,11 +3,14 @@ concat
 conj
 contains?
 first
-get
 java.util.AbstractMap/-bsearch
-nth
 second
 subvec
 true?
 vec
+vs.core/prog--get--2
+vs.core/prog--nth--2
+vs.core/rt-get-door
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/defn-core

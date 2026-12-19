@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--inst-ms*--1
 source src/vs/core.vs
 span sha256:3a84d7f234d871960d14a4fb6026e3f0a20c6365c20876b470939118d1f0f99b 674
-module fn fn.wasm sha256:9c5c9a52fbfbe72bc0ab6f389da98081640b850e3d6e81925987fce5b013e46c 2769 kind=1
+module fn fn.wasm sha256:a676072787b027959224146d50ed2d231c104ce00a9d1e3eea4c77a763e5ec3f 2925 kind=1
 module meta meta.wasm sha256:a333b941617879e92a70547489cf8c94b80d2b1da28b25acf2498469dbc97687 664 kind=0
 leaf fn 0 "Inst"
 leaf fn 1 "vs.core/rt-var-find"
@@ -58,5 +58,7 @@ inline vs.core/prog-h-inst-class
 inline vs.core/prog-h-inst-impl
 inline vs.core/prog-h-inst?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

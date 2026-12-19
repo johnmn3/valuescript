@@ -1,5 +1,7 @@
-*
-+
-/
+double
 java.util.Random/-next!
+vs.core/num-add
+vs.core/num-div
+vs.core/num-mul
+vs.core/rt-dbl-bits
 vs.macros/defn-core

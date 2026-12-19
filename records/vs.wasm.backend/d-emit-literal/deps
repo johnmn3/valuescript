@@ -1,15 +1,10 @@
-clojure.core/merge
-list
 str
 vs.compiler-utils/dsl-list1
 vs.compiler-utils/pair
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-le
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
+vs.core/rt-dbl-bits
 vs.jit-wasm/boolbox-abi
 vs.jit-wasm/boxbool-fi
 vs.jit-wasm/boxnil-fi

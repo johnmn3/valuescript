@@ -3,7 +3,6 @@ name vs.core/async-iter-source
 source src/vs/core.vs
 span sha256:15ae78c93b618a3a80cfe8645906099c7095ec2a0d0be0e6f20b03bffe5e6016 321
 module fn fn.wasm sha256:b176127ce777814c09012d9c4d21cca3492b082cedc1d638c33788cdf5855553 861 kind=1
-module meta meta.wasm sha256:4b4398a38324140150361558cd128c6ae2470c2068e691283aa7e1f1ef4b9d8a 664 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -13,21 +12,9 @@ leaf fn 5 "vs.thread/AsyncIterable"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/prog--seq"
 leaf fn 8 "vs.core/prog-h-aiter-seq"
-leaf meta 0 "vs.core/async-iter-source"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01async-iter-source"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-async-iterable?
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

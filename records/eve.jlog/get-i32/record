@@ -2,38 +2,15 @@ vs-record 1
 name eve.jlog/get-i32
 source vendor/eve/src/eve/jlog.cljc
 span sha256:e013ea7147fe483ab694d94a2ec26832bca5a566a23c02733730ab7670b9df9c 355
-module meta meta.wasm sha256:d2a46d34ab39b2b96ca4ff6852000fc6064ab0cfe62230d52dde23717e75b942 969 kind=0
 module fn fn.wasm sha256:d6c2d48dea2a2e5425c3b9613ff7d39e25dd6993c8cf683cc0bd4d6c0a262105 2279 kind=1 arity=66
-leaf meta 0 "eve.jlog/get-i32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01get-i32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The little-endian u32 at OFF in B, as a signed i32."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01off"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "aget"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/rt-lng-bits"
-inline eve.int32/i32
 type 1 [:all [t0] [] [:fn [[t0 :long] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/get-i32" ["b" "off"] [1 :call "eve.int32/i32" [2 :op "bit-or" ["box" "box" "box" "box"] [3 :op "bit-and" ["box" "box"] [4 :any "no-axiom clojure.core/aget"] [5 :const 255]] [6 :any "no-axiom vs.core/num-shl"] [7 :any "no-axiom vs.core/num-shl"] [8 :any "no-axiom vs.core/num-shl"]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,5 @@
 assoc
 clojure.core/identical?
-clojure.core/merge
 clojure.core/nth
 clojure.core/reduce
 clojure.core/vector
@@ -9,7 +8,6 @@ conj
 deref
 first
 get
-list
 nil?
 not
 nth
@@ -28,12 +26,9 @@ vs.core/num-le
 vs.core/num-lt
 vs.core/num-not-equals
 vs.core/num-rem
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
-vs.core/rt-ns-of
 vs.core/rt-text-subs3
-vs.core/rt-var-of-fn
 vs.cost.infer/bind-name!
 vs.cost.infer/core-size
 vs.cost.infer/dom-fns

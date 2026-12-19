@@ -3,7 +3,6 @@ name vs.wasm.encode/ascii
 source src/vs/wasm/encode.vs
 span sha256:ac9b0354c9cc3a6634eae057662dd006aca5941177c2c93e6168fb2421603e92 159
 module fn fn.wasm sha256:72f0245ae006d72cf2d206152783b4d1640c81a5026cf14b417d36bf054c0b45 1332 kind=1
-module meta meta.wasm sha256:110c05089e6d9fec310bcce56542b5e2658325387be18b5600f192d0bf3a09f2 713 kind=0
 leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -16,24 +15,9 @@ leaf fn 8 "second"
 leaf fn 9 "aget"
 leaf fn 10 "vs.wasm.encode/__vs-rt-strput"
 leaf fn 11 "vs.core/num-lt"
-leaf meta 0 "vs.wasm.encode/ascii"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ascii"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put8
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

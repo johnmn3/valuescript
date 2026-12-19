@@ -1,13 +1,13 @@
 vs-record 1
 name java.lang.Long/__form0
 source src/java/lang/Long.vs
-span sha256:e12d0b2f766a0b7a5be7475b03fdd1e52be1e5bf241cf502e93e9d9850821be7 561
+span sha256:c15c870ea6259c5a52269e8465b486d45020d6e90f22a2b4890fb2713857fb8a 554
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:f30c43dbd86df9f8f16b8ff56ee60eaeea3b6db5c421513e0a1139f9fd306585 524 kind=0
 leaf meta.1 0 "java.lang.Long"
 leaf meta.1 1 "i vs.interop n java.lang.Number dbl java.lang.Double"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
-pipeline abi modules 89 stream
+pipeline abi modules 84 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,28 +2,7 @@ vs-record 1
 name eve.jlog/slot-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:423ec3eb2d8be031420fc6222e8b2b5ad01043bcac4aad2ee98c24a0593c1a6f 85
-module meta meta.wasm sha256:4e95a3a75bac954a5b7ebe96f81b75b8ba9c7e2e8281e619eef61a720fec1d23 878 kind=0
 module fn fn.wasm sha256:e9b90e373a93711f4449b9c74199f4b1adb104fbf94ac25ba0c5011bc2c9c1d9 921 kind=1 arity=67
-leaf meta 0 "eve.jlog/slot-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01slot-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:keys"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01data-off"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "zipmap"
-leaf meta 14 "\x01k"
-leaf meta 15 "\x01i"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:n"
@@ -35,8 +14,9 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t4 t5 t3] [:Arith :add t6 t2 t7] [:Arith :mul :long t7 t5] [:Arith :mul t1 t8 t6] [:Get t9 [:key :data-off] t4] [:Get t9 [:key :n] t8] [:Join [:map :keyword t10] t0 t9] [:Seqable t0 [:tuple :keyword t10]]] [:fn [[t0 t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/slot-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :any "dom get"] [10 :let "data-off" [11 :any "dom get"] [12 :op "+" ["raw" "raw"] [13 :var "data-off"] [14 :op "*" ["raw" "raw"] [15 :any "op var"] [16 :op "+" ["raw" "raw"] [17 :op "*" ["raw" "raw"] [18 :var "k"] [19 :var "n"]] [20 :var "i"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/slot-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :any "dom get"] [10 :let "data-off" [11 :any "dom get"] [12 :op "+" ["raw" "raw"] [13 :var "data-off"] [14 :op "*" ["raw" "raw"] [15 :const "#'eve.jlog/SLOT_BYTES"] [16 :op "+" ["raw" "raw"] [17 :op "*" ["raw" "raw"] [18 :var "k"] [19 :var "n"]] [20 :var "i"]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

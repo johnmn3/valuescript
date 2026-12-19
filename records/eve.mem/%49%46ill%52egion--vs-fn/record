@@ -3,7 +3,7 @@ name eve.mem/IFillRegion--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:b674e1f7aa7ceefb2230a77a2bf718bbebdc69a290c631e0af2dd0ad54fc34b1 136
 order 1000000
-module fn fn.wasm sha256:5ff65e1e9f80f525a38f3a2a33b958fa2707642a4f94259042717bc27696e202 5679 kind=1 arity=66
+module fn fn.wasm sha256:d3ed2855e4a3359714bae3a5e2892dfaddd65355e610ce1aa7c101300081d336 5835 kind=1 arity=66
 leaf fn 0 "eve.mem/IFillRegion"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,8 +74,9 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] [:any :ambiguous]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.mem/IFillRegion--vs-fn" ["m__" "this"] [1 :let "t__" [2 :any "dom get"] [3 :let "or__0" [4 :any "dom get"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom vs.core/prog-h-proto-find"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :let "or__2" [14 :any "no-axiom vs.core/prog-h-iface-method"] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :let "or__3" [19 :if [20 :any "no-axiom clojure.core/nil?"] [21 :const nil] [22 :any "dom get"]] [23 :if [24 :var "or__3"] [25 :var "or__3"] [26 :any "op throw"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

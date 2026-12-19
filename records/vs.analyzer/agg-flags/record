@@ -3,7 +3,6 @@ name vs.analyzer/agg-flags
 source src/vs/analyzer.vs
 span sha256:85de3a474d9bcb139483f06b59c58338c7518f5d1c9029b068251dd69a89dc3a 757
 module fn fn.wasm sha256:d74fa68a4b4ebd979d3790c542c27671634811909a7db903f75912781c6c2c38 3486 kind=1
-module meta meta.wasm sha256:33119f34950169687d216cc78ef428e06acfd37f05ea202abbfd357ab30d0bb1 714 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 2 "vs.analyzer/f1-meta-rebind?"
@@ -20,24 +19,8 @@ leaf fn 12 "\x02:prim-hint"
 leaf fn 13 "vs.analyzer/agg-spine-meta?"
 leaf fn 14 "\x02:spine-meta"
 leaf fn 15 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/agg-flags"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-flags"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hn"
-leaf meta 10 "\x01nmf"
-leaf meta 11 "\x01attr"
-leaf meta 12 "\x01form"
-leaf meta 13 "\x01ns"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 t4] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

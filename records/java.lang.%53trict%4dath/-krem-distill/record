@@ -1,17 +1,25 @@
 vs-record 1
 name java.lang.StrictMath/-krem-distill
 source src/java/lang/StrictMath.vs
-span sha256:60a3cef108c66e24dc82e5ccc6f1f9f5f6a5222ecd2eface98848cf2f139fb44 348
-module fn fn.wasm sha256:76c40a4e2528eda0ee7d4d3c14c4f487fbc2083548d19e6b79aa5d7f2de338d7 1157 kind=1 arity=66
-leaf fn 0 "nth"
-leaf fn 1 "transient"
-leaf fn 2 "quot"
-leaf fn 3 "conj!"
-leaf fn 4 "persistent!"
-leaf fn 5 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t3 t4 t5] [:Arith :mul :double t1 t7] [:Arith :mul :double t4 t6] [:Arith :quot t7 :long t4] [:Arith :quot t8 :long t9] [:Arith :sub t1 t6 t8] [:Join t3 t5 t1] [:Seqable t0 t3]] [:fn [[t0 :long] [:tuple t1 t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-krem-distill" ["q" "jz"] [1 :loop [["j" [2 :var "jz"]] ["z" [3 :any "dom nth"]] ["iq" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom >"] [7 :let "fw" [8 :any "no-axiom quot"] [9 :recur [10 :any "no-axiom -"] [11 :any "no-axiom +"] [12 :op "conj" ["any" "any"] [13 :var "iq"] [14 :any "no-axiom quot"]]]] [15 :op "vector" ["any" "any"] [16 :var "z"] [17 :var "iq"]]]]]
+span sha256:fa8060108dca2d85ba22a2c1433ee6a25f6477e7dcab2c8d9ef8c79a10235bb0 346
+module fn fn.wasm sha256:1455c8c0e5b563c98e2990f74ac8d098b77df23cd24a1c9ae2702c7fb87164ea 3084 kind=1 arity=66
+leaf fn 0 "vs.core/rt-nth-door"
+leaf fn 1 "vs.core/prog--nth--2"
+leaf fn 2 "transient"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/rt-conj-door"
+leaf fn 8 "vs.core/prog--conj!--2"
+leaf fn 9 "persistent!"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t2]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-krem-distill" ["q" "jz"] [1 :loop [["j" [2 :var "jz"]] ["z" [3 :any "dom nth"]] ["iq" [4 :op "vector" []]]] [5 :if [6 :op ">" ["raw" "raw"] [7 :var "j"] [8 :const 0]] [9 :let "fw" [10 :op "quot" ["raw" "raw"] [11 :op "*" ["raw" "raw"] [12 :const :other] [13 :var "z"]] [14 :const 1]] [15 :recur [16 :op "-" ["raw" "raw"] [17 :var "j"] [18 :const 1]] [19 :op "+" ["raw" "raw"] [20 :any "dom nth"] [21 :var "fw"]] [22 :let "t__tdf1026269693_2" [23 :var "iq"] [24 :let "x__tdf1026269693_2" [25 :op "long" ["raw"] [26 :op "-" ["raw" "raw"] [27 :var "z"] [28 :op "*" ["raw" "raw"] [29 :const :other] [30 :var "fw"]]]] [31 :op "conj" ["any" "raw"] [32 :var "t__tdf1026269693_2"] [33 :var "x__tdf1026269693_2"]]]]]] [34 :op "vector" ["any" "any"] [35 :var "z"] [36 :var "iq"]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

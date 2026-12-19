@@ -3,24 +3,11 @@ name vs.jit-wasm/rung-trace-take!
 source src/vs/jit_wasm.vs
 span sha256:4937efe6243041776736c26de86ae585a8bbf177fec844c0ee0b70eeff09334e 88
 module fn fn.wasm sha256:46aee283ccb425f971c1d0a0e71ccf68aa1e8a35e3efed39e3d186a8693d21ce 421 kind=1
-module meta meta.wasm sha256:dc7f1816a5cfdeb96891f3db0904bd596d7bd5aa4d2dbf4ea8cf7473005f5ab3 654 kind=0
 leaf fn 0 "vs.jit-wasm/rung-trace-rec"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
-leaf meta 0 "vs.jit-wasm/rung-trace-take!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rung-trace-take!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

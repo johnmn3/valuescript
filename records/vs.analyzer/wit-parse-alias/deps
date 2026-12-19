@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.analyzer/accumulator-3
 vs.analyzer/wit-expect
 vs.analyzer/wit-match
@@ -9,8 +7,4 @@ vs.analyzer/wit-parse-result
 vs.analyzer/wit-parse-type
 vs.analyzer/wit-token
 vs.analyzer/wit-token-text
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

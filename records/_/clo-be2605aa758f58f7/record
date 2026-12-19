@@ -1,0 +1,14 @@
+vs-record 1
+name clo-be2605aa758f58f7
+source src/clojure/lang/Murmur3.vs
+span sha256:56cb8055103e1f4cf32c2e36403d3c1ca735010410c14b606e29782148a5c652 246
+module clo-be2605aa758f58f7 clo-be2605aa758f58f7.wasm sha256:b0ed80efa3ce00b6b628355d80128596fa3c7f4949b094dd0b620bf7d57537b2 679 kind=1 cid=clo-be2605aa758f58f7 capc=0 argc=2 arity=66
+leaf clo-be2605aa758f58f7 0 "first"
+leaf clo-be2605aa758f58f7 1 "clojure.lang.Murmur3/hasheq*"
+leaf clo-be2605aa758f58f7 2 "lookup-value"
+leaf clo-be2605aa758f58f7 3 "vs.core/num-add"
+leaf clo-be2605aa758f58f7 4 "vs.core/num-uint"
+leaf clo-be2605aa758f58f7 5 "identity"
+leaf clo-be2605aa758f58f7 6 "second"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

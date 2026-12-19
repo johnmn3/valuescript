@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.bigops/complete
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:50859e983381c078f1f56a750c560ee6616d8fd557cddf65f77f1edb39255658 253
-module meta meta.wasm sha256:4bed28a1121fc0e3b4d4e6dd488e7698d74d876a5ff924efde474df41dee2ce8 856 kind=0
 module fn fn.wasm sha256:44a9567ebb220e743208514c5564199d703928c7bf9854df0eb1a9e198c73459 1036 kind=1 arity=65
-leaf meta 0 "eve.net.bigops/complete"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bigops"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01complete"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "ops with :modpow and :modinv filled in where the adapter gave none"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ops"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:modpow"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -29,9 +11,10 @@ leaf fn 4 "assoc"
 leaf fn 5 "\x02:modinv"
 leaf fn 6 "clo-7d4c21132248200a"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Get t0 [:key :modinv] t20] [:Get t0 [:key :modpow] t21] [:Get t1 [:key :eq] [:fn [[t2 t3] t4]]] [:Get t1 [:key :int] [:fn [[:long] t3]]] [:Get t1 [:key :mod] [:fn [[t2 t11] t12]]] [:Get t1 [:key :mul] [:fn [[t13 t14] t15]]] [:Get t1 [:key :quot] [:fn [[t2 t14] t13]]] [:Get t1 [:key :sub] [:fn [[t2 t15] t17]]] [:Get t1 [:key :zero?] [:fn [[t14] t18]]] [:Get t5 [:key :even?] [:fn [[[:any :ambiguous]] t6]]] [:Get t5 [:key :int] [:fn [[:long] t7]]] [:Get t5 [:key :mod] [:fn [[t8 t9] t10]]] [:Get t5 [:key :mul] [:fn [[t10 t10] t8]]] [:Get t5 [:key :quot] [:fn [[[:any :ambiguous] t7] t16]]] [:Get t5 [:key :zero?] [:fn [[[:any :ambiguous]] t19]]] [:Join [:map :keyword t23] t0 t5] [:Join [:map :keyword t24] t0 t1] [:Join t11 t14 t2] [:Join t12 :nil t22] [:Join t12 t17 t14] [:Join t3 t14 t2] [:Join t3 t17 t14] [:Join t7 t10 t10] [:Seqable t0 [:tuple :keyword t23]] [:Seqable t0 [:tuple :keyword t24]]] [:fn [[t0] [:any :ambiguous]]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 435 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bigops/complete" ["ops"] [1 :let "G__0" [2 :var "ops"] [3 :let "G__0'1" [4 :if [5 :any "no-axiom nil?"] [6 :any "no-axiom assoc"] [7 :var "G__0"]] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom assoc"] [11 :var "G__0'1"]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

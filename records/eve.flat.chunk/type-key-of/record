@@ -2,7 +2,6 @@ vs-record 1
 name eve.flat.chunk/type-key-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
-order 1
 module fn fn.wasm sha256:c9659f960e6b79f2eece6f1948250d40068789a1de1de882675564e38597befe 1305 kind=1 arity=65
 leaf fn 0 "getName"
 leaf fn 1 "vs.interop/invoke"
@@ -24,8 +23,10 @@ leaf fn 16 "seq-rest"
 leaf fn 17 "vs.interop/java-str"
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/type-key-of" ["c"] [1 :let "n" [2 :call "vs.interop/invoke" [3 :var "c"] [4 :const :other]] [5 :let "i" [6 :if [7 :if [8 :op "rt-map?" ["any"] [9 :var "n"]] [10 :any "dom get"] [11 :const :false]] [12 :call "vs.interop/invoke" [13 :var "n"] [14 :const :other] [15 :const :other]] [16 :if [17 :any "no-axiom vs.core/prog--string?--1"] [18 :any "no-axiom vs.core/prog-h-jlast-index-of"] [19 :any "op interop"]]] [20 :if [21 :any "no-axiom vs.core/num-neg?"] [22 :var "n"] [23 :call "vs.interop/java-str" [24 :any "no-axiom vs.core/rt-text-subs3"] [25 :const :other] [26 :any "no-axiom vs.core/rt-text-subs2"]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

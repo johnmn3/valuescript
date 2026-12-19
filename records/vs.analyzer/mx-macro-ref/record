@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/mx-macro-ref
 source src/vs/analyzer.vs
 span sha256:047743c2de4f94608791a5529ce283b9586be08787600e16337f13dfa5ac1d52 1132
-module fn fn.wasm sha256:12473b59a4530172018db89c7b67992de9029f5230727f75c342d0ab22b2ddae 7239 kind=1
-module meta meta.wasm sha256:cad99332b6381b03237d59db944f80697149e445a071249430043c4aee5590a5 675 kind=0
+module fn fn.wasm sha256:7a3b7bd332ad0ac22855abb8fa29cd6bca8cfbe92b0ef187b5962d02070857b2 8175 kind=1
 leaf fn 0 "vs.analyzer/mx-var-of"
 leaf fn 1 "vs.analyzer/mx-table"
 leaf fn 2 "lookup-value"
@@ -28,26 +27,13 @@ leaf fn 20 "var: #'"
 leaf fn 21 " is not public"
 leaf fn 22 "str"
 leaf fn 23 "vs.reader/reader-error!"
-leaf meta 0 "vs.analyzer/mx-macro-ref"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-macro-ref"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/mx-lookup
 inline vs.analyzer/mx-var-flag?
 inline vs.analyzer/str-last-slash
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

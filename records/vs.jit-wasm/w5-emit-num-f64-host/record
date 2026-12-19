@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-num-f64-host
 source src/vs/jit_wasm.vs
 span sha256:45cd7bf8077c44568689ff37dca7625b612b198ab00267e50f5d9b2fee08c0f9 1786
 module fn fn.wasm sha256:7ec4b84d05c7e9f9bcd7583837b268b9019be50326dd4ebd053f8b0ebcef2f09 1837 kind=1
-module meta meta.wasm sha256:f4914e84024394653e8318dde65019305ea246e87adcdbd66badffdb574b40c7 705 kind=0
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "vs.jit-wasm/w6-mt-host"
 leaf fn 2 "vs.core/num-equals"
@@ -25,24 +24,9 @@ leaf fn 17 "vs.jit.wasm-builder/f64-convert-i32-s"
 leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 19 "vs.jit-wasm/w5-emit-rung"
 leaf fn 20 "vs.jit-wasm/w5-emit-as-boxed"
-leaf meta 0 "vs.jit-wasm/w5-emit-num-f64-host"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-num-f64-host"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-unbox-f64-inline
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

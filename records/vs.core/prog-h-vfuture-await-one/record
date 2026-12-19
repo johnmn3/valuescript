@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-vfuture-await-one
 source src/vs/core.vs
 span sha256:4d3cc2af4c821737d3fdb7b0f5169ea2ed87e2c1d35651d97fae19a7b991475e 695
-module fn fn.wasm sha256:20a2b0f55c809fa4b299611a821b863c5b1cdd9e3209887dfbe72addcba62ba2 3777 kind=1
-module meta meta.wasm sha256:a95cbb2e95fcd2cf29b28eaef220a27667389f9018e242d272707020802a6d0a 700 kind=0
+module fn fn.wasm sha256:af9fe0fd5c4f8ee4eb1304b39416b59aef169df301fae7b9381d4cd475c764ed 3933 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -26,26 +25,19 @@ leaf fn 18 "vs.core/prog-h-throwable"
 leaf fn 19 "throw-error"
 leaf fn 20 "vs.core/prog-h-vfuture-slot-await"
 leaf fn 21 "vs.core/prog-h-future-done?"
-leaf meta 0 "vs.core/prog-h-vfuture-await-one"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vfuture-await-one"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01vf"
-leaf meta 10 "\x01quantum-ms"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-await-timeout-ms
 inline vs.core/prog-h-slot-settled?
 inline vs.core/prog-h-vfuture-slot
 inline vs.core/prog-h-vfuture-thunk
 inline vs.core/prog-h-vfuture?
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] :boolean]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:clocks/monotonic-clock vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:clocks/wall-clock vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-now System/currentTimeMillis
+caps-path wasi:io/poll vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:io/streams vs.core/prog-h-vfuture-await-one vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

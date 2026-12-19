@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6z-emit-frame-slot-addr
 source src/vs/wasm/backend.vs
 span sha256:15a39acf5f89ef919fa77e465c8067ada3f3ad97e7dff2dd59f4cf7451548665 760
 module fn fn.wasm sha256:c0cb06cb2bc92e6c976b21be287f80d710200fecb001061f9adc5ee5f2c83ef8 1783 kind=1
-module meta meta.wasm sha256:dac3c7ca77a17887cf3bb78f6a9b216a482bf6ef99eb80ee480ffc42be3645e1 1104 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
@@ -24,27 +23,9 @@ leaf fn 16 "vs.core/num-equals"
 leaf fn 17 "\x01wasm\x00+"
 leaf fn 18 "vs.core/num-mul"
 leaf fn 19 "\x01wasm\x00shl"
-leaf meta 0 "vs.wasm.backend/d-w6z-emit-frame-slot-addr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6z-emit-frame-slot-addr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6z-emit-frame-slot-addr: abs + 24 + 4*i (a literal int index folded to one constant). held (the setters, F26): the\x0a   scratch local the setter's tree already holds the block in (its `wasm/local-tee`), read here as abs \xe2\x80\x94 the emitter's\x0a   hold, `local.tee s \xc2\xb7 local.get s`; nil lowers the block operand here"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01held"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-w6-emit-host-operand-unboxed
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t8]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:or :nil t1]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

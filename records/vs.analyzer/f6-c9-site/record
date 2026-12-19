@@ -3,7 +3,6 @@ name vs.analyzer/f6-c9-site
 source src/vs/analyzer.vs
 span sha256:c04db45a3e8e8983c482bc659e77f763ef6552785bf10b14df1633a0a2c443a2 184
 module fn fn.wasm sha256:ff549dbd5eb93743cf6046c32360e6a761c4034a9f461a898efe6937f1990d6c 1662 kind=1
-module meta meta.wasm sha256:0a9c5f4e9f4d0d1fc9d27a882e4e1db213587985dfff94f2911acd9d49ecb54d 671 kind=0
 leaf fn 0 "vs.analyzer/f6-c9-site*"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-sub"
@@ -14,22 +13,9 @@ leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-vector"
 leaf fn 8 "vs.analyzer/zh-sp-fallback"
 leaf fn 9 "vs.analyzer/zh-guard"
-leaf meta 0 "vs.analyzer/f6-c9-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-heads
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

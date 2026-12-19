@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.thread/thread-future
 source src/vs/base/thread.vs
 span sha256:de892b9c0998d5a574a928d3338505126f628e90813c93c6de92217ba4c58ce7 955
-module fn fn.wasm sha256:19b6d5c924cdc0d5d542b22787209ca4a5331b36889a32b32f24a80065e57731 1810 kind=1 arity=65
+module fn fn.wasm sha256:a3d62ebfe28181775938feaa3c9e77e63aee8469943aaa3209e53676fe7b8ed8 1862 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:ac22d1781447e012e91cf9561f17c0b8e8c63ad645d161af928bbfc211e72431 603 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:906f670fadc19a6b3f63899a5b60a03c35e2344d7b2e787458cdf7e4f2a07535 640 kind=1 arity=67
 leaf fn 0 "vs.base.thread/pool-state"
@@ -20,10 +20,10 @@ leaf fn 11 "throw-error"
 leaf fn 12 "vs.base.thread/mesh-active?"
 leaf fn 13 "get-thread-bindings"
 leaf fn 14 "identity"
-leaf fn 15 "empty?"
-leaf fn 16 "clo-cd42874a946dd395"
-leaf fn 17 "vs.base.thread/mesh-spawn"
-leaf fn 18 "number-negative?"
+leaf fn 15 "vs.base.thread/mesh-spawn"
+leaf fn 16 "empty?"
+leaf fn 17 "clo-cd42874a946dd395"
+leaf fn 18 "vs.core/num-neg?"
 leaf fn 19 "java.lang.IllegalStateException"
 leaf fn 20 "thread-future: every mesh slot holds a task or a future nobody joined"
 leaf fn 21 "vs.core/prog-h-vfuture-from-slot"
@@ -33,9 +33,11 @@ leaf fn.1 1 "vs.base.thread/thread-future"
 leaf fn.2 0 "clo-2f5af183ff01a7f5"
 leaf fn.2 1 "vs.base.thread/thread-future"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join [:fn [[] t2]] [:fn [[] [:any [:no-summary "with-bindings*"]]]] t6] [:Join [:fn [[] t5]] [:fn [[] [:any [:no-summary "with-bindings*"]]]] t7] [:Join t0 [:fn [[] [:any [:no-summary "with-bindings*"]]]] t8]] [:fn [[t0] [:any [:no-summary "vs.core/prog-h-vfuture-from-slot"]]] [[[:fn [[t1] t2]] t1] [:any [:no-summary "vs.core/prog-h-vfuture-from-slot"]]] [[[:fn [[t3 t4] t5]] t3 t4] [:any [:no-summary "vs.core/prog-h-vfuture-from-slot"]]]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 139 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.thread/thread-future" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

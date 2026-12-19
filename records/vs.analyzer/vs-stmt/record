@@ -3,24 +3,9 @@ name vs.analyzer/vs-stmt
 source src/vs/analyzer.vs
 span sha256:3e774ca02d598872a13679ddb76d07ed175e1df2cf18cffbea1618b4eb5037b9 96
 module fn fn.wasm sha256:bee4c9cc6770b0d7e32d9defe7ebce8308a4ea33e9005d08dd055388a550add2 524 kind=1
-module meta meta.wasm sha256:95227672c36816a4a223617a61daf6e62d37a107c89af88de2823fef4011d388 684 kind=0
 leaf fn 0 "vs.analyzer/vs-stmt-form"
-leaf meta 0 "vs.analyzer/vs-stmt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-stmt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

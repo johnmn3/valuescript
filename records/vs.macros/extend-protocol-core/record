@@ -3,7 +3,6 @@ name vs.macros/extend-protocol-core
 source src/vs/macros.vs
 span sha256:95531cbacee4d37eac70cd727b05d6d5819f75d7e0f822edf3a2e3325e79129c 1235
 module fn fn.wasm sha256:aca78605662c91b6303206c08706a163f0e9b377729266c7fdd1e4bc60751651 8122 kind=1
-module meta meta.wasm sha256:1b3900173c59fe89527106fe3277a4ec1d877817cf7c85f1d5e41196fc9a0b13 701 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "extend-protocol requires a protocol name"
 leaf fn 2 "vs.core/prog-h-throwable"
@@ -26,21 +25,6 @@ leaf fn 18 "vs.macros/-form-conj"
 leaf fn 19 "vs.form-runtime/makeList"
 leaf fn 20 "vs.macros/-strict-eq"
 leaf fn 21 "do"
-leaf meta 0 "vs.macros/extend-protocol-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01extend-protocol-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01protocol-name"
-leaf meta 10 "\x01args"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -53,5 +37,7 @@ inline vs.macros/-vec2
 inline vs.macros/-vec3
 inline vs.macros/arr-push
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

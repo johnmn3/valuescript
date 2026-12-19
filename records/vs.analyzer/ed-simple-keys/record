@@ -3,7 +3,6 @@ name vs.analyzer/ed-simple-keys
 source src/vs/analyzer.vs
 span sha256:8d439a844e4aba568e7b00a3a38c261884d9df659f8ddefab0cba6849446195b 2123
 module fn fn.wasm sha256:75e0de269b64ce87d14673f0384cfa985e3206eca961b9929f43d2bc6a5a9a95 5271 kind=1
-module meta meta.wasm sha256:0c0689c2b29cafa3a1c2661d294f1b25cc092edf638895849574745a253b4fd9 725 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -25,24 +24,8 @@ leaf fn 17 "vs.analyzer/reader-symbol"
 leaf fn 18 "vs.analyzer/accumulator-2"
 leaf fn 19 "vs.analyzer/accumulator-1"
 leaf fn 20 "vs.analyzer/__vs-jsConcat"
-leaf meta 0 "vs.analyzer/ed-simple-keys"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ed-simple-keys"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pairs"
-leaf meta 10 "\x01tmp"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x01kind"
-leaf meta 13 "\x01kns"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,14 @@ vs-record 1
 name vs.macros/m08-row-index
 source src/vs/macros.vs
 span sha256:fe474e7c2e6b5d1a04d862e0705955df00e6ebe4ceadeb3bb04f05bf2d465c82 169
-module fn fn.wasm sha256:d73dc5e6ea01ec96c4331783b80271562572de76a13d438c34e284bdd87b4bb5 1070 kind=1
-module meta meta.wasm sha256:087468fc04639ab4c9b9f0666db114f67444b47e1043b104674d121ffaa7dae6 677 kind=0
+module fn fn.wasm sha256:5a2d708ff83b5ff5267ec9870693066003a19bc40eb4ee441edd9b8ac2798054 1226 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "vs.macros/-strict-eq"
-leaf meta 0 "vs.macros/m08-row-index"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01m08-row-index"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01names"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/formCount"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

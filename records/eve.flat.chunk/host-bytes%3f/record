@@ -2,43 +2,24 @@ vs-record 1
 name eve.flat.chunk/host-bytes?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c0c46fb6f1afa3ec26b3fe194261fbf862dbada51e58b4c190db27cad6c03025 338
-module meta meta.wasm sha256:9dfec6053d5bb60750d1c5fcce4eb355a24ccc1b4702cce6d65d077969afb802 1129 kind=0
-module fn fn.wasm sha256:80b3a69ea07747f8669a7736ae6c62f94067eae7a849bdee4cb99d7203993952 1393 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/host-bytes?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01host-bytes?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x is a host byte array: the test the flat writer and reader use wherever a value itself might be chunk bytes\x0a   (eve.encoding/byte-array?, the host's answer: the JVM's [B, a Uint8Array, a CLR byte array, a byte array of\x0a   eve.host on clojerl, the subtype-2 arrays of jank and glojure)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:100781120c2b05aeff89275da3ad7af769722a852e20b06247ccd02d3fa68821 1415 kind=1 arity=65
 leaf fn 0 "[B"
 leaf fn 1 "vs.interop/for-name"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:name"
 leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "vs.interop/linearize"
 leaf fn 10 "empty?"
 leaf fn 11 "first"
 leaf fn 12 "rest"
-inline eve.encoding/byte-array?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/host-bytes?" ["x"] [1 :call "eve.encoding/byte-array?" [2 :var "x"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

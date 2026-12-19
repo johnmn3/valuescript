@@ -3,7 +3,6 @@ name vs.analyzer/cost-root-names
 source src/vs/analyzer.vs
 span sha256:2549338935b73d418dba4e3ea2855da92d1d84e6a77cdeb44ed8b0cf31ad3407 268
 module fn fn.wasm sha256:60a3cbc810812bbecec63c802e89fe6c428e59beb6ccf6c0c1027497443ce747 1012 kind=1
-module meta meta.wasm sha256:a49752ab4db13239e3799cd6134a63eb96f8d15bcb6dfba2cae67208490c04b3 685 kind=0
 leaf fn 0 "vs.analyzer/ty-root-defs"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -17,22 +16,9 @@ leaf fn 9 "vs.analyzer-scope/nsc-name"
 leaf fn 10 "str"
 leaf fn 11 "conj"
 leaf fn 12 "vs.core/rt-supersede"
-leaf meta 0 "vs.analyzer/cost-root-names"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-root-names"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01nsc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-qualify
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:vec :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

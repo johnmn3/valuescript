@@ -2,27 +2,7 @@ vs-record 1
 name eve.net.bigops/modinv-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:4077131c86b7002cefc80e530c41bc09f1f0ec07fa6a7d6350a9d50d35271775 348
-module meta meta.wasm sha256:3bd52eb704460299589a36395d5c6050a88928ffaafede9345baa56b0cf0b11a 857 kind=0
 module fn fn.wasm sha256:547da47b7b78a00f314bae662f2e743158bdb31f39ebb8ae88c5f110be6fbdfa 1500 kind=1 arity=67
-leaf meta 0 "eve.net.bigops/modinv-by"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bigops"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01modinv-by"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a^-1 mod m by the extended Euclid, or nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ops"
-leaf meta 12 "\x01a"
-leaf meta 13 "\x01m"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:int"
@@ -35,9 +15,10 @@ leaf fn 8 "\x02:quot"
 leaf fn 9 "\x02:zero?"
 leaf fn 10 "\x02:eq"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Get t4 [:key :eq] [:fn [[t1 t5] t6]]] [:Get t4 [:key :int] [:fn [[:long] t5]]] [:Get t4 [:key :mod] [:fn [[t1 t2] t7]]] [:Get t4 [:key :mul] [:fn [[t8 t9] t10]]] [:Get t4 [:key :quot] [:fn [[t1 t9] t8]]] [:Get t4 [:key :sub] [:fn [[t1 t10] t11]]] [:Get t4 [:key :zero?] [:fn [[t9] t12]]] [:Join [:map :keyword t13] t0 t4] [:Join t2 t9 t1] [:Join t5 t11 t9] [:Join t5 t9 t1] [:Join t7 :nil t3] [:Join t7 t11 t9] [:Seqable t0 [:tuple :keyword t13]]] [:fn [[t0 t1 t2] t3]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 430 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bigops/modinv-by" ["ops" "a" "m"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "int" [9 :any "dom get"] [10 :let "sub" [11 :any "dom get"] [12 :let "mul" [13 :any "dom get"] [14 :let "mod" [15 :any "dom get"] [16 :let "quot" [17 :any "dom get"] [18 :let "zero?" [19 :any "dom get"] [20 :let "eq" [21 :any "dom get"] [22 :let "one" [23 :any "lcall"] [24 :loop [["r0" [25 :var "m"]] ["r1" [26 :any "lcall"]] ["t0" [27 :any "lcall"]] ["t1" [28 :var "one"]]] [29 :if [30 :any "lcall"] [31 :if [32 :any "lcall"] [33 :any "lcall"] [34 :const nil]] [35 :let "q" [36 :any "lcall"] [37 :recur [38 :var "r1"] [39 :any "lcall"] [40 :var "t1"] [41 :any "lcall"]]]]]]]]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

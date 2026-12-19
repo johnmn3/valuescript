@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-pairs
 source src/vs/jit_wasm.vs
 span sha256:23212e9390d5a2fef7f897a3d0d84794f02e9b782bbfcc1de34254da1d535271 357
-module fn fn.wasm sha256:2d7b542b773b73bae76769d356ec2d2f4012fb15c4fe3d1f740f684e1f84d161 27882 kind=1
+module fn fn.wasm sha256:2a3b79d9e615ba444e2058e56335aa977d67ed220743980efb3138fcb5ff18e0 28194 kind=1
 module meta meta.wasm sha256:13854a29138baaad350a22a5fbeae4eb4af6f52e7d68d4220ccdfbcb8b365cdc 697 kind=0
 leaf fn 0 "vs.jit-wasm/w5-guarded?"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
@@ -52,5 +52,7 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-guard-k
 inline vs.jit-wasm/w5-guard-on
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] :long t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

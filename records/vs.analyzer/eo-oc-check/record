@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-oc-check
 source src/vs/analyzer.vs
 span sha256:d9d427d3a50da5336cf7fcd590acaaf94d365dd0539f5b98d343c034e5b77605 4095
-module fn fn.wasm sha256:a882f43a7ca13a97d1f0cb347fc80699ce72c29a2cbf60f588213e74a7aed013 63666 kind=1
+module fn fn.wasm sha256:037265948ad91bf15dfb54d7aca02debcca226b37985c27277ad7edae2c53c04 64006 kind=1
 module meta meta.wasm sha256:bf086f4f52a9c83e3d6e11589c5e8c825db9059089aae9d47c54ade9f6cd03f4 728 kind=0
 leaf fn 0 "vs.analyzer/zh-mentions?"
 leaf fn 1 "vs.analyzer/eo-oc-bad"
@@ -96,5 +96,6 @@ inline vs.analyzer/eo-vhas?
 inline vs.analyzer/special-form-name?
 inline vs.analyzer/zh-kids-mention?
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:or :boolean :nil] t0 [:or :nil t1] :none] :nil]]]
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

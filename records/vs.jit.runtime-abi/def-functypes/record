@@ -3,21 +3,9 @@ name vs.jit.runtime-abi/def-functypes
 source src/vs/jit/runtime_abi.vs
 span sha256:91ee94150e3b8076dfd58b2d0f22fc6399b0d339cba548caa07257920bb397e3 109
 module fn fn.wasm sha256:f7b91469649516d4373a0c2e8b65597228990013831286346eaa218e63c7eb31 389 kind=1
-module meta meta.wasm sha256:df9eb5493722b39e2ffb011cb657bad4d846fd4ec519bf3acd31f79ee3c3b4eb 662 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.jit.runtime-abi/def-functypes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.runtime-abi"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01def-functypes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple [:tuple [:tuple] [:tuple :long]] [:tuple [:tuple :long :long] [:tuple :long]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

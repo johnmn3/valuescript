@@ -1,5 +1,4 @@
 clojure.core/identical?
-clojure.core/merge
 deref
 eve.thread-host/receive!
 eve.thread.cell/call-in-loop
@@ -7,14 +6,9 @@ eve.thread.cell/handle!
 eve.thread.descriptor/done?
 filter
 first
-list
 not
 vs.core/num-min
 vs.core/num-mul
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-by-name
 vs.macros/when-not-core

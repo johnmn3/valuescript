@@ -1,17 +1,11 @@
-clojure.core/merge
 clojure.core/nth
 get
-list
 nil?
 nth
 str
 vs.core/char-count
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs2
-vs.core/rt-var-of-fn
 vs.cost.infer/lf
 vs.cost.infer/m-of
 vs.cost.infer/s-split

@@ -3,7 +3,6 @@ name vs.analyzer/ty-stat?
 source src/vs/analyzer.vs
 span sha256:1f64344e10801b2cf3f17cf72d20134ed555526fa2b23bd99f1ccbe94321f91a 189
 module fn fn.wasm sha256:658e693ea02a85a575b30d31f34b2989389d1f1f7ab9812c6dc2c2b75943f51c 1349 kind=1
-module meta meta.wasm sha256:229f1f54c67c3c990257f1a9482cf5bef6003996972c7bdb39799a91861c7338 638 kind=0
 leaf fn 0 "vs.analyzer/ty-stat-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,19 +12,9 @@ leaf fn 5 "VS_TYPES_STAT"
 leaf fn 6 "System/getenv"
 leaf fn 7 "1"
 leaf fn 8 "reset!"
-leaf meta 0 "vs.analyzer/ty-stat?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-stat?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
+caps wasi:cli/environment
+caps-direct wasi:cli/environment System/getenv
+caps-path wasi:cli/environment vs.analyzer/ty-stat? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

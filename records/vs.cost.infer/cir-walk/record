@@ -24,7 +24,6 @@ module clo-10729d37ea5a76dd clo-10729d37ea5a76dd.wasm sha256:782d2c1e294a1529284
 module clo-7576c3ebb65d4dd1 clo-7576c3ebb65d4dd1.wasm sha256:782d2c1e294a1529284609d5ae5142a688fd127d26acd386cb6c83020b29b172 521 kind=1 cid=clo-7576c3ebb65d4dd1 capc=1 argc=1
 module clo-e554e35672e92a0d clo-e554e35672e92a0d.wasm sha256:239f5cd3fdaa9ab92b61112a1c34f89e333bd56ed07914611eb661a18fc497ec 353 kind=1 cid=clo-e554e35672e92a0d capc=1 argc=1
 module clo-528626d5a7709b79 clo-528626d5a7709b79.wasm sha256:239f5cd3fdaa9ab92b61112a1c34f89e333bd56ed07914611eb661a18fc497ec 353 kind=1 cid=clo-528626d5a7709b79 capc=1 argc=1
-module meta meta.wasm sha256:11464c56c40b20b14e3a3683d5670e1b5f8be07d510d9211e65ad8181d0d5b28 923 kind=0
 leaf fn 0 "first"
 leaf fn 1 "clo-f90b4c972a40741f"
 leaf fn 2 "clo-d762af3ab9f6aed9"
@@ -356,28 +355,6 @@ leaf clo-10729d37ea5a76dd 2 "any"
 leaf clo-7576c3ebb65d4dd1 0 "raw"
 leaf clo-7576c3ebb65d4dd1 1 "vs.core/num-equals"
 leaf clo-7576c3ebb65d4dd1 2 "any"
-leaf meta 0 "vs.cost.infer/cir-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cir-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[cir-node next-index] for core node n at index i; raw?: the position is consumed; env: slot -> {:name :type :raw}"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01env"
-leaf meta 13 "\x01n"
-leaf meta 14 "\x01i"
-leaf meta 15 "\x01raw?"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/bind-name!
 inline vs.cost.infer/empty-map?
 inline vs.cost.infer/kw-lit?
@@ -395,5 +372,7 @@ inline vs.cost.infer/zh-local?
 inline vs.cost.infer/zh-map?
 inline vs.cost.infer/zh-vec?
 type 1 [:fn [[[:atom :none] :nil [:tuple :keyword [:tuple [:tuple :long :string :nil [:any :recursive-type]]] [:any [:no-instance :Seqable "[:tuple :keyword t0 t1]"]]] :nil :boolean] [:tuple [:vec [:or :keyword :nil :string]] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

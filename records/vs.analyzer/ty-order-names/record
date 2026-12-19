@@ -3,7 +3,6 @@ name vs.analyzer/ty-order-names
 source src/vs/analyzer.vs
 span sha256:ef1ef270578d51d90810059ddbf9c29ff53035c6b9b62ca52b2f937381638642 687
 module fn fn.wasm sha256:c6d7b5a6fd56e74140a59ffe9964c0f8925956be0d3af83a70213c4c34edcb0f 1571 kind=1
-module meta meta.wasm sha256:f971b394c4d62a89d757b12f79bfcf651665871da73b0c0cddddd09c20b9cf3e 650 kind=0
 leaf fn 0 "vs.analyzer/ty-order"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,19 +16,8 @@ leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "assoc"
 leaf fn 11 "vs.core/rt-supersede"
 leaf fn 12 "reset!"
-leaf meta 0 "vs.analyzer/ty-order-names"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-order-names"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-instance :Seqable "[:tuple :long :nil [:any [:no-summary \"vs.core/rt-kvmap-own\"]]]"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,11 +2,50 @@ vs-record 1
 name java.lang.Long/compare-longs
 source src/java/lang/Long.vs
 span sha256:affb9303c3d8b2132723d8129e1dff0f01175eee491b1c1b1f66a63a137ea2ae 174
-module fn fn.wasm sha256:b0a62167f41d090f9dd513e4831aed5def6dc9eacfd3f6dc7d92366ad829428d 598 kind=1 arity=66
+module fn fn.wasm sha256:26e9677c3e787ac6cfd31da096c2706970e372535391e830b2ee8f8c4aee3e7c 901 kind=1 arity=66
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
-pipeline abi modules 90 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Long/compare-longs" ["x" "y"] [1 :if [2 :any "no-axiom <"] [3 :const -1] [4 :if [5 :any "no-axiom >"] [6 :const 1] [7 :const 0]]]]
-cost none :any 2
+pipeline abi modules 86 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Long/compare-longs" ["x" "y"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "x"] [4 :var "y"]] [5 :const -1] [6 :if [7 :op ">" ["raw" "raw"] [8 :var "x"] [9 :var "y"]] [10 :const 1] [11 :const 0]]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp c.9 0
+cost lp c.10 0
+cost lp c.11 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp b.9 0
+cost lp b.10 0
+cost lp b.11 0
+cost lp s.1 200
+cost lp s.2 24
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 8
+cost lp s.6 40
+cost lp s.7 24
+cost lp s.8 8
+cost lp s.9 8
+cost lp s.10 8
+cost lp s.11 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 200
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-loop-env
 source src/vs/jit_wasm.vs
 span sha256:a9bff7662b80d4ad6216a9ab23b1cd599e07fe6bd8be6ce8846aa41cf72ab851 300
-module fn fn.wasm sha256:029a3b01e79faa1753267d3e552003532be79a22db7d78ee6242ead644e09e86 1013 kind=1
+module fn fn.wasm sha256:9cb52e7b2964c1ebc0335c54398b4157da1b7842ee90a4b16c46a62372e43665 1169 kind=1
 module meta meta.wasm sha256:b714fd6c23877d0004cdd2f3ec4bd3c279476c8235e09366abf9a051783b0f3c 685 kind=0
 leaf fn 0 "vs.jit-wasm/w5-loop-mts"
 leaf fn 1 "vs.jit-wasm/w5-loop-env"
@@ -33,5 +33,8 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-f3r?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t1]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-rng-loop-env vs.jit-wasm/w5-f3r? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

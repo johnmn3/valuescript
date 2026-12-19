@@ -2,28 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-raw-mem
 source src/vs/jit_wasm.vs
 span sha256:59cf598fa228d165073b8d142c50ccb30795210d85eed58717bb24ae08411c7c 76
-module fn fn.wasm sha256:5951a10b0b6684b89add0a43def43225b6c37fdd43c62a28782d42e849ba013b 506 kind=1
-module meta meta.wasm sha256:1b92ca1daa54b9781e455eb4593dfba2a30f91b5ddcb826f663b213331851f4d 687 kind=0
+module fn fn.wasm sha256:1fa87ef0e5f92f5932c8e5da0442d4855b57cc94b843691d7fb9abe77055dba8 389 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-raw-mem"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-raw-mem"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01opc"
-leaf meta 11 "\x01off"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
-typed 0 any,long,long>any fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

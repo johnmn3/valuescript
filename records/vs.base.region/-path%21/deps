@@ -1,4 +1,4 @@
-+
 mmap/bytes!
 mmap/store-i32!
+vs.core/num-add
 vs.macros/defn-core

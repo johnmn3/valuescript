@@ -2,24 +2,29 @@ vs-record 1
 name java.util.Arrays/-array-of
 source src/java/util/Arrays.vs
 span sha256:2646c4dad9075b0679211fbc2067c6a418a9fc76769cda45f6b10b01305380e0 168
-module fn fn.wasm sha256:0a1f03be9faa7b9864f95073117a476793208b349d0dc1808261b919377d592a 1380 kind=1 arity=65
-leaf fn 0 "count"
+module fn fn.wasm sha256:5c20ecfa3ee2095c560723d3c9d4a5e4f9b13a6a9023c593da4196ba11b4f9b7 1605 kind=1 arity=65
+leaf fn 0 "vs.core/char-count"
 leaf fn 1 "make-array"
 leaf fn 2 "vector"
 leaf fn 3 "lookup-value"
 leaf fn 4 "map-indexed"
 leaf fn 5 "vs.core/rt-kvec?"
-leaf fn 6 "seq"
-leaf fn 7 "first"
-leaf fn 8 "nth"
-leaf fn 9 "second"
-leaf fn 10 "aset"
-leaf fn 11 "next"
-leaf fn 12 "vs.core/rt-drop-own"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "seq"
+leaf fn 8 "first"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-nth-door"
+leaf fn 11 "vs.core/prog--nth--2"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "second"
+leaf fn 14 "aset"
+leaf fn 15 "next"
+leaf fn 16 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "make-array"]]]]]
-pipeline abi modules 35 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 31 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Arrays/-array-of" ["xs"] [1 :let "a" [2 :any "no-axiom make-array"] [3 :let "_" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :var "a"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

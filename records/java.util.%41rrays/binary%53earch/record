@@ -2,40 +2,51 @@ vs-record 1
 name java.util.Arrays/binarySearch
 source src/java/util/Arrays.vs
 span sha256:5da395e84d1573f9f14a70fda7657af31af54c0983c132a1d87588987fe54899 593
-module fn fn.wasm sha256:580b13f035939f72af489de83c821731884544071abd80fbe52be396f877f5e9 526 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:591466c64ffa9d9b9f663fb1b44f66e9cddcacada6178b71a6ac6716c020aafa 545 kind=1 arity=67
+module fn fn.wasm sha256:0d6cfcca5241c6e8cb9daab1064f9f5686741ecc01d1992fc056dd840fc3cc19 539 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:614e50a660ca2e9a46dc287fed801ba9952126ff80e29dd7cac1d026c55d6ecc 558 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:ed937b54389ecead87bfbd7cfcf5ed2c2f5676037a629d861ca7fb1f57b116fc 618 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:1e4f6717451232bd283da2daa5978d005675c6fde645d2e1b10a59e5f3f1dbbd 2322 kind=1 arity=69
-leaf fn 0 "count"
+module fn.3 fn.3.wasm sha256:0f3a27a58bc1280755537713a2f6faa19d92e0d2741a633474d09a7941a4cc2f 5413 kind=1 arity=69
+leaf fn 0 "vs.core/char-count"
 leaf fn 1 "java.util.Arrays/binarySearch"
-leaf fn.1 0 "count"
+leaf fn.1 0 "vs.core/char-count"
 leaf fn.1 1 "java.util.Arrays/binarySearch"
 leaf fn.2 0 "java.util.Arrays/binarySearch"
-leaf fn.3 0 "count"
-leaf fn.3 1 "fromIndex("
-leaf fn.3 2 ") > toIndex("
-leaf fn.3 3 ")"
-leaf fn.3 4 "str"
-leaf fn.3 5 "\x02:vs-type"
-leaf fn.3 6 "java.lang.IllegalArgumentException"
-leaf fn.3 7 "\x02:message"
-leaf fn.3 8 "\x02:cause"
-leaf fn.3 9 "vs.core/rt-kvmap-own"
-leaf fn.3 10 "throw-error"
-leaf fn.3 11 "Array index out of range: "
-leaf fn.3 12 "java.lang.ArrayIndexOutOfBoundsException"
-leaf fn.3 13 "vec"
-leaf fn.3 14 "quot"
-leaf fn.3 15 "nth"
-leaf fn.3 16 "compare"
-leaf fn.3 17 "fn?"
-leaf fn.3 18 "true?"
-leaf fn.3 19 "false?"
-leaf fn.3 20 "vs.interop/invoke"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t0] [:Counted t2] [:Counted t5] [:Counted t7] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t4 t10] [:Join :long t9 t12] [:Seqable t0 t1] [:Seqable t2 t3] [:Seqable t5 t6] [:Seqable t7 t8]] [:fn [[t0 t1] [:any [:arity "-" 1]]] [[t2 t3 [:or :nil [:fn [[t3 t3] t4]]]] [:any [:arity "-" 1]]] [[t5 :string :string t6] [:any [:arity "-" 1]]] [[t7 :string :string t8 [:or :nil [:fn [[t8 t8] t9]]]] [:any [:arity "-" 1]]]]]
-pipeline abi modules 31 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.3 0 "vs.core/rt-count-raw"
+leaf fn.3 1 "vs.core/char-count"
+leaf fn.3 2 "fromIndex("
+leaf fn.3 3 ") > toIndex("
+leaf fn.3 4 ")"
+leaf fn.3 5 "str"
+leaf fn.3 6 "\x02:vs-type"
+leaf fn.3 7 "java.lang.IllegalArgumentException"
+leaf fn.3 8 "\x02:message"
+leaf fn.3 9 "\x02:cause"
+leaf fn.3 10 "vs.core/rt-kvmap-own"
+leaf fn.3 11 "throw-error"
+leaf fn.3 12 "Array index out of range: "
+leaf fn.3 13 "vs.core/rt-str2-door-l"
+leaf fn.3 14 "vs.core/rt-lng-bits"
+leaf fn.3 15 "vs.core/prog--str--2"
+leaf fn.3 16 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn.3 17 "vec"
+leaf fn.3 18 "vs.core/num-quot"
+leaf fn.3 19 "vs.core/rt-nth-door"
+leaf fn.3 20 "vs.core/prog--nth--2"
+leaf fn.3 21 "compare"
+leaf fn.3 22 "fn?"
+leaf fn.3 23 "true?"
+leaf fn.3 24 "false?"
+leaf fn.3 25 "vs.interop/invoke"
+leaf fn.3 26 "vs.core/num-lt"
+leaf fn.3 27 "vs.core/num-gt"
+leaf fn.3 28 "vs.core/rt-str2-door"
+leaf fn.3 29 "vs.core/num-sub"
+leaf fn.3 30 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t0] [:Counted t1] [:Counted t3] [:Counted t4] [:Join :long t2 t6] [:Join :long t5 t8] [:Join :long t6 t7] [:Join :long t8 t9] [:Seqable t0 t10] [:Seqable t1 t11] [:Seqable t3 t12] [:Seqable t4 t13]] [:fn [[t0 [:any [:no-summary "vs.core/prog--nth--2"]]] [:any [:arity "vs.core/num-sub" 1]]] [[t1 [:any [:no-summary "vs.core/prog--nth--2"]] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t2]]]] [:any [:arity "vs.core/num-sub" 1]]] [[t3 :string :string [:any [:no-summary "vs.core/prog--nth--2"]]] [:any [:arity "vs.core/num-sub" 1]]] [[t4 :string :string [:any [:no-summary "vs.core/prog--nth--2"]] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t5]]]] [:any [:arity "vs.core/num-sub" 1]]]]]
+pipeline abi modules 22 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Arrays/binarySearch" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,21 +3,9 @@ name vs.analyzer/ty-ss-new
 source src/vs/analyzer.vs
 span sha256:cef162afdd0ff290738d910a64322200445d0292fadfcd23dce1c1955a82813c 36
 module fn fn.wasm sha256:5fc3186dd15211b7eb5bdf9f49cab5a586f959c60423daab6775fc3e33d99806 403 kind=1
-module meta meta.wasm sha256:afe8e1c3a0774c952ee8f99fc4806d6460d172320ac6e70e693d449693344af1 640 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf meta 0 "vs.analyzer/ty-ss-new"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-ss-new"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple :long [:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] :long [:any [:no-summary "vs.core/rt-kvmap-own"]] :long]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

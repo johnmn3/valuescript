@@ -1,0 +1,16 @@
+vs-record 1
+name clo-99a1445c35444024
+source src/java/nio/charset/Charset.vs
+span sha256:820ee533757f3ae63a3040a08245973a35fd018e3b9e890465306cfe72a8aafd 119
+module clo-99a1445c35444024 clo-99a1445c35444024.wasm sha256:c0e5a7c8d628d95e70a0497fcdc86ba8ae82f6586eade8267314b505a88a8e0e 1208 kind=1 cid=clo-99a1445c35444024 capc=0 argc=2 arity=66
+leaf clo-99a1445c35444024 0 "java.nio.charset.Charset/-cp1252-hi"
+leaf clo-99a1445c35444024 1 "lookup-value"
+leaf clo-99a1445c35444024 2 "vs.core/rt-nth-door"
+leaf clo-99a1445c35444024 3 "vs.core/rt-same?"
+leaf clo-99a1445c35444024 4 "vs.core/prog--nth--2"
+leaf clo-99a1445c35444024 5 "vs.core/rt-lng-bits"
+leaf clo-99a1445c35444024 6 "vs.core/num-equals"
+leaf clo-99a1445c35444024 7 "vs.core/num-add"
+leaf clo-99a1445c35444024 8 "vs.core/prog-h-lin-assoc"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

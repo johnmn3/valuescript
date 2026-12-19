@@ -3,7 +3,6 @@ name vs.analyzer/f6-row-fn-parts
 source src/vs/analyzer.vs
 span sha256:91c1219e561ccec1735e7e634919d8026853e106876e271778a9c3ce7d2d5677 528
 module fn fn.wasm sha256:7802d1d90336eb867c28695bba42bcacdf2032cdda5f7390b03ea1880243ca75 2680 kind=1
-module meta meta.wasm sha256:88cef8db735d906f4846d7ccfaaa604c3b353d1c32d500d171b91776222a1f8c 668 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -13,21 +12,9 @@ leaf fn 5 "fn"
 leaf fn 6 "fn*"
 leaf fn 7 "vs.analyzer/accumulator-2"
 leaf fn 8 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/f6-row-fn-parts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-row-fn-parts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-row-core-head?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

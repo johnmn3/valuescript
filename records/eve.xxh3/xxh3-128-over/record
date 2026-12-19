@@ -3,25 +3,12 @@ name eve.xxh3/xxh3-128-over
 source vendor/eve/adapters/xxh3/portable/src/eve/xxh3.cljc
 span sha256:ec9a8c74a914e21fb15be26a1b46cf7c1d96411a841d1d61784175794ae363b9 105
 module value value.wasm sha256:2d1a5d7c5f9d71b940029c11671ed0544dbcb3ee104b31e64e35714304497277 474 kind=2
-module meta meta.wasm sha256:9ff5a8e1264afb2ddaf5208901067def77a2c743ed842260b648414d1d104a33 753 kind=0
 leaf value 0 "eve.xxh3/xxh3-128-over"
 leaf value 1 "vs.core/rt-def-set!"
-leaf meta 0 "eve.xxh3/xxh3-128-over"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.xxh3"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01xxh3-128-over"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "nil: this host has no native XXH3-128 (eve.hamt-util's portable one serves)"
-leaf meta 10 "zipmap"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 :nil
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.xxh3/xxh3-128-over" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/vs-fn
 source src/vs/analyzer.vs
 span sha256:9eaf2b6a0834ceaebc5038b1ee5a0a2303ca5239d0efaecfe7bb083574381a35 1711
 module fn fn.wasm sha256:af23e9677f7e943392fa504f8c59e0c6cc2390f2284ba2e8dfbb9f17cb313185 2187 kind=1
-module meta meta.wasm sha256:9ee230e99a4082d5875f5c8b6562ff3200d161156aa73224f29075e7f97af504 695 kind=0
 leaf fn 0 "vs.analyzer/def-init-fn"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,23 +21,9 @@ leaf fn 14 "vs.analyzer/named-dispatch-fn?"
 leaf fn 15 "vs.analyzer/named-dispatch-form"
 leaf fn 16 "vs.analyzer/sbv-fn-form"
 leaf fn 17 "vs.analyzer/vs-fn-core"
-leaf meta 0 "vs.analyzer/vs-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/vs-fn vs.analyzer/sbv-fn-form vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

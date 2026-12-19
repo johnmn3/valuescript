@@ -1,4 +1,3 @@
-clojure.core/merge
 conj
 nth
 str
@@ -6,11 +5,7 @@ vs.core/char-count
 vs.core/num-add
 vs.core/num-ge
 vs.core/num-mul
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-supersede
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.meter.schedule/rmw-ops
 vs.meter.schedule/rmw-shapes

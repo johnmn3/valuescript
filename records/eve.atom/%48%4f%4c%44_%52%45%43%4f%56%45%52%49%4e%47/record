@@ -3,27 +3,15 @@ name eve.atom/HOLD_RECOVERING
 source vendor/eve/src/eve/atom.cljc
 span sha256:5a77fec9359aea588060519f71db9d2a51aaab3a64e9390527b845c9a56097f9 49
 module value value.wasm sha256:6ac657ca8776e9e0fe712e48ccf52ff836b70fc3efcfc6769cdc2b31a68de2e8 567 kind=2
-module meta meta.wasm sha256:ae59c76b527f2302f5c7db90b8d3bf26bc73ace6788c01b87727f89d4edad740 694 kind=0
 leaf value 0 "eve.atom/HOLD_RECOVERING"
 leaf value 1 "eve.deftype-proto.data/MAX_WORKERS"
 leaf value 2 "lookup-value"
 leaf value 3 "vs.core/num-add"
 leaf value 4 "vs.core/rt-def-set!"
-leaf meta 0 "eve.atom/HOLD_RECOVERING"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01HOLD_RECOVERING"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:const"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/HOLD_RECOVERING" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

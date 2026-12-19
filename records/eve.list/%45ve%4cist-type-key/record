@@ -3,16 +3,13 @@ name eve.list/EveList-type-key
 source vendor/eve/src/eve/list.cljc
 span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
 module value value.wasm sha256:ac2bf7ca6a794b8836932e85051976512061965277a5bc03816031e65e60d41f 483 kind=2
-module meta meta.wasm sha256:4d107656885807915a2d60247dd9d9ed1f2a4251e472904b35b884cb753e573a 490 kind=0
 leaf value 0 "eve.list/EveList-type-key"
 leaf value 1 "eve.list/EveList"
 leaf value 2 "vs.core/rt-def-set!"
-leaf meta 0 "eve.list/EveList-type-key"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.list/EveList-type-key" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

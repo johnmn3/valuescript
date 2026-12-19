@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-printn
 source src/vs/core.vs
 span sha256:28f5ed61adb9b91c2ea739fd0cd49f5dff0c72b7088231a5db88fb7933332bcd 229
-module fn fn.wasm sha256:44f43ad7f5d6f6f11a98ed4a1e81d403cfb9a8b5f71eec8109c4de4ea3f3d198 1985 kind=1
-module meta meta.wasm sha256:46ba9ba08cd7e6f3628e8fc2097bb9ae623c8724ef557d8adb163ae4ed18f62b 676 kind=0
+module fn fn.wasm sha256:e917f4ee5bb4bfe56a615be65a01f67ec18a529f9aaa6580774fdf5f8a8fc3a4 2141 kind=1
 leaf fn 0 "vs.core/prog-h-pr-join"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-scat"
@@ -14,23 +13,16 @@ leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/num-bnot"
 leaf fn 9 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-hof-printn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-printn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:long [:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-write"]]]]
 typed 0 long,any>any fn$t0
 typed 1 double,any>any fn$t1
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-direct wasi:cli/stderr vs.core/rt-write
+caps-direct wasi:cli/stdout vs.core/rt-write
+caps-direct wasi:io/streams vs.core/rt-write
+caps-path wasi:cli/stderr vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

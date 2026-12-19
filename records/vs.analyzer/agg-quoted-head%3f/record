@@ -3,26 +3,13 @@ name vs.analyzer/agg-quoted-head?
 source src/vs/analyzer.vs
 span sha256:e892ce079b3de804d2a974353c6b039c520d8bae1b6a423e3a4785acb2b15064 321
 module fn fn.wasm sha256:c5280d81a7e123ea2df441fdbcfc82f2598300b4defaa4acc12f76f3d8e18c1c 1346 kind=1
-module meta meta.wasm sha256:526f114cdc2f33f9cd6079e23d1b13c4b8fb14365ed64fe73f730434ed95c9cf 670 kind=0
 leaf fn 0 "quote"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "comment"
 leaf fn 3 "clojure.core"
 leaf fn 4 "syntax-quote"
-leaf meta 0 "vs.analyzer/agg-quoted-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-quoted-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

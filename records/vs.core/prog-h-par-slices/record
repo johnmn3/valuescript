@@ -3,7 +3,6 @@ name vs.core/prog-h-par-slices
 source src/vs/core.vs
 span sha256:f645f586ed0f2aea06b16f712f322c752fbbe36ea0fe98eb05d58b1064a14714 320
 module fn fn.wasm sha256:9bc2b38ce2e15eae12f3075ba2386bbe879403df1db903dbb1cdb7152bc6ed9a 3549 kind=1
-module meta meta.wasm sha256:2cbbdd521460dcb75f6652cd03164f5a99bf230cdda296fcb33a89ba37f1d11a 676 kind=0
 leaf fn 0 "vs.core/prog--available-processors--0"
 leaf fn 1 "vs.core/rt-num"
 leaf fn 2 "vs.core/rt-nan?"
@@ -22,26 +21,13 @@ leaf fn 14 "vs.core/prog--subvec--3"
 leaf fn 15 "vs.core/rt-vconj"
 leaf fn 16 "vs.core/rt-lng-bits"
 leaf fn 17 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-par-slices"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-par-slices"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--max--2
 inline vs.core/prog--min--2
 inline vs.core/prog--quot--2
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 t1 t2] [:Arith :sub t3 :long t1] [:Join :long t4 t5] [:Join t0 :long t4] [:Join t0 t5 t3]] [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] t0] [:any [:no-summary "vs.core/rt-vec0"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

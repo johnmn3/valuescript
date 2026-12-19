@@ -3,7 +3,6 @@ name vs.wasm.backend/rung-s
 source src/vs/wasm/backend.vs
 span sha256:98d2035695db1c0a882bb757b355ff6cfa79e55f0455a952de58187978fa79d7 109
 module fn fn.wasm sha256:b334110066f45dc8ef91399fcc05d267785c78df6349e0af363b9b91e9112c28 802 kind=1
-module meta meta.wasm sha256:dcad2852624954e881d3ce4494e66180f48f7a9bc9616a2ee08d1f6a08e04487 804 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
@@ -12,29 +11,12 @@ leaf fn 4 "str"
 leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-double"
-leaf meta 0 "vs.wasm.backend/rung-s"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rung-s"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the DSL name of i64 scratch local k"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1] [[:Arith :add [:any [:interop "_numboxScratch"]] t1 :string]] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
+type 1 [:all [t0 t1] [[:Arith :add [:any [:no-summary "vs.jit-wasm/numbox-scratch"]] t1 :string]] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

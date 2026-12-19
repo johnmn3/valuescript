@@ -2,28 +2,14 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-slab-byte
 source src/vs/jit/wasm_builder.vs
 span sha256:a7a00e282442bd79f248bb87e763017e7212ebaaebbb52c6a72129f17db24139 1151
-module fn fn.wasm sha256:a83b989ea17290de2ed19aed9e10ea60f5c6da9d140d11d0ae0ef2b18e2200d6 4196 kind=1
-module meta meta.wasm sha256:0f98075646c17632395cef5e621ba772099a0709d1298879431730fea2723608 711 kind=0
+module fn fn.wasm sha256:0d93944a67bb153d20af6d2c41d2709d1a2c402333cde44b6ea5dad1c3a45ef9 3884 kind=1
 leaf fn 0 "vs.jit.wasm-builder/-wasm-buffer-slab-chunk"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-add"
-leaf meta 0 "vs.jit.wasm-builder/-wasm-buffer-slab-byte"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wasm-buffer-slab-byte"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :long] :nil]]]
 typed 0 any,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

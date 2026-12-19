@@ -3,7 +3,6 @@ name vs.core/atom-ext-cid
 source src/vs/core.vs
 span sha256:05238c418184cd28b32342e34ff01ba1875ddcd9bf88586f5f29b276dbc90db3 1692
 module fn fn.wasm sha256:51760dddc7419e69313966c1852f577c0058e9bd2f3ed6d32c0a1faff25dea78 2325 kind=1
-module meta meta.wasm sha256:545a0840cc07254b7f6a7618d70afe4c432a6317fcf3d5aed519c7390e95d859 1398 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "js/kr.runtime_box_i32"
 leaf fn 2 "vs.core/rt-extcid-core"
@@ -23,23 +22,8 @@ leaf fn 15 "java.lang.IllegalArgumentException"
 leaf fn 16 "atom-ext-cid: not an atom"
 leaf fn 17 "vs.core/prog-h-throwable"
 leaf fn 18 "throw-error"
-leaf meta 0 "vs.core/atom-ext-cid"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01atom-ext-cid"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The atom's 64-byte ExtCID core (aegis/docs/extcid-v3/FORMAT.md \xc2\xa72.1) as a\x0a   binary string: a reference to the atom's ATOM block, in the shape of the\x0a   slot the kernel writes for an atom's value. INNER_OFFSET (bytes 16-21)\x0a   holds the block's slab offset, little-endian, in its low four bytes;\x0a   VERSION (byte 22) is 3; FLAGS (u32 at 24) is ACTIVE; every other byte is\x0a   zero. The widths, offsets and values are the program runtime's\x0a   (rt-extcid-*), the kernel's one definition. The ExtCID names the atom, not\x0a   its value: it does not change when the value does, two atoms never share\x0a   one, and `atom-from-ext-cid` resolves it back to this atom. Throws when\x0a   `atm` is not an atom."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01atm"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-strleaf"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

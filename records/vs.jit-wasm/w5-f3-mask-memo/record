@@ -3,11 +3,8 @@ name vs.jit-wasm/w5-f3-mask-memo
 source src/vs/jit_wasm.vs
 span sha256:d31bd53e0f8bee6ad431fa0ad472e683d75103f885dd662200e3ea7026dac390 31
 module value value.wasm sha256:e5db33cf09d8ab08e70b783a571fa8b0f424fcdef425bef6749673cf2382fb70 337 kind=2
-module meta meta.wasm sha256:9d5248fbcf8d15966a5387484d275857e666cd055c240ba14ec5fb1deb88c811 417 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.jit-wasm/w5-f3-mask-memo"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

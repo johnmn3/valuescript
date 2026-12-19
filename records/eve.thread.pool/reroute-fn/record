@@ -2,32 +2,18 @@ vs-record 1
 name eve.thread.pool/reroute-fn
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:1c588a34f2234056490242d1f6afd7626da4b71c3b1c7f976f02bb71f7ac29a3 49
-module meta meta.wasm sha256:f43ae21d0b0730307d9539b8eec19c30195429019601cb0b78c5255e087c2a39 804 kind=0
 module fn fn.wasm sha256:5ac6b69c07499f07c554a3b07033253f91cac6ebe6caeb403701bb306b093128 508 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/reroute-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01reroute-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-ab05b599b5575f97"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :mod t2 :long t3] [:Counted t4] [:Get t0 [:key :name] :string] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t6]] [:Get t0 [:key :state] [:atom t8]] [:Get t1 [:key :attempts] t9] [:Get t1 [:key :state] t10] [:Get t5 [:key :members] t4] [:Get t5 [:key :rr] t2] [:Get t6 [:key :told] t7] [:Num t9]] [:fn [[t0] [:fn [[[:atom t1]] :nil]]]]]
-cost v1 resources=blocks,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/reroute-fn" ["p"] [1 :fn []]]
 cost lp c.1 1
 cost lp s.1 136
 cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.pool/reroute-fn eve.thread.pool/route-next! eve.thread.cell/route! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

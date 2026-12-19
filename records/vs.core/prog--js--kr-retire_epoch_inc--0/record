@@ -3,21 +3,8 @@ name vs.core/prog--js--kr-retire_epoch_inc--0
 source src/vs/core.vs
 span sha256:8f21fe180e94253170cb5bb7d31d0b85ef65884932b6202ab49fb0f24d75a3b2 65
 module fn fn.wasm sha256:854c2a8184771f15c61df8178cc38b52c9d08a3640e9c3119f7940777e385667 349 kind=1
-module meta meta.wasm sha256:23478ae3821766baf36b197ed5d8482720c169c918767e68b696529f7f80d32c 678 kind=0
 leaf fn 0 "vs.core/rt-epoch-inc"
-leaf meta 0 "vs.core/prog--js--kr-retire_epoch_inc--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--js--kr-retire_epoch_inc--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-epoch-inc"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

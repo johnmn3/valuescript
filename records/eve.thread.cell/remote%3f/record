@@ -2,22 +2,7 @@ vs-record 1
 name eve.thread.cell/remote?
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:26d7427310d4136447bb8004f79894d2a7b7fdaffb027fd49a18a3f18282d1ab 46
-module meta meta.wasm sha256:ff6ae65d80b7511d5c1095bed9883c82cb650692e7f49696c82bbf0053d76e6b 738 kind=0
 module fn fn.wasm sha256:103558dfff54b439e893cf30c4b62c957c834c432be140cde28b2ef76c22b747 2881 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/remote?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01remote?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -55,10 +40,10 @@ leaf fn 33 "vs.core/prog-h-proto-find"
 leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
-inline eve.thread.cell/IRemoteEntry--vs-sat?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/remote?" ["e"] [1 :call "eve.thread.cell/IRemoteEntry--vs-sat?" [2 :var "e"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

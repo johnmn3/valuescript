@@ -4,33 +4,13 @@ source src/vs/core.vs
 span sha256:eacc9e44f7302783213a3756cb444e348a28b459dbc629f1069769e7ab32ec35 403
 module fn fn.wasm sha256:19918989f5979d50896c5914f5040a9ef4d52a8becfb481c2bd072af3a52ef62 416 kind=1
 module clo-329ff784f251ed07 clo-329ff784f251ed07.wasm sha256:880c6dbfaa05cde923e9311af56f0416e3625deb8c020e90ec7184197d6e6bbf 419 kind=1 cid=clo-329ff784f251ed07 capc=2 argc=1
-module meta meta.wasm sha256:f82eaa032d6f04bb9592dd7a6573a88acf7ce3683365a33b91c8572ab608472f 1051 kind=0
 leaf fn 0 "clo-329ff784f251ed07"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-329ff784f251ed07 0 "vs.core/rt-accnew"
 leaf clo-329ff784f251ed07 1 "vs.core/prog-h-hof-cat"
 leaf clo-329ff784f251ed07 2 "vs.core/prog-h-hof-applyv"
-leaf meta 0 "vs.core/vs-partial"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01vs-partial"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Partial application. `(partial f a b)` returns a fn that prepends the\x0a   fixed args, calling `(f a b \xe2\x80\xa6more)`: the fixed args, then the call's\x0a   own, spread through apply (`partial` of one to four args links to the\x0a   prog--partial rows; this is the wider member)."
-leaf meta 12 "\x02:arglists"
-leaf meta 13 "\x01f"
-leaf meta 14 "\x01&"
-leaf meta 15 "\x01args"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] & t0] [:any [:no-summary "vs.core/rt-vfn"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

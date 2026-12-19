@@ -3,7 +3,6 @@ name vs.macros/-leg-kind-form
 source src/vs/macros.vs
 span sha256:db319e8d6243c7c1312af45b204c62b610e7e25f49f39747c36ba99c43e11747 1446
 module fn fn.wasm sha256:7fd88342054e3f8aaac9283dcab994bf79822e58a9c1f4af5e10c86277730de0 7110 kind=1
-module meta meta.wasm sha256:1cecd2d02ec700a69c80c6e844db740aa1979ad6977bfe9d03537370a6959f41 724 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "string"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -51,22 +50,6 @@ leaf fn 43 "regexp"
 leaf fn 44 "else"
 leaf fn 45 "vs.reader-host/keyword"
 leaf fn 46 "object"
-leaf meta 0 "vs.macros/-leg-kind-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-leg-kind-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01this"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -75,5 +58,7 @@ inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

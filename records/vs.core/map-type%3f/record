@@ -3,26 +3,9 @@ name vs.core/map-type?
 source src/vs/core.vs
 span sha256:1a40a71b5ad3bc79147a39635c5d109e23caca49b063b2110743e2ad1394086d 112
 module fn fn.wasm sha256:c85f260fe0258c1be3e6a69133ce7d7f22ae3d1fa58d1ed3b2092373651b810b 1213 kind=1
-module meta meta.wasm sha256:7fe6db297f57b2c1dc7de03375bf6ebe8a94214cd8350a910e8236ec6c7e96e9 753 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.core/map-type?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01map-type?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "true iff `tb` is a map type-byte (0x16 AM / 0xED HAMT)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tb"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

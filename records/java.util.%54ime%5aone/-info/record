@@ -2,25 +2,29 @@ vs-record 1
 name java.util.TimeZone/-info
 source src/java/util/TimeZone.vs
 span sha256:6c467a960bb6a41aa2e515c71cfb8084923d3de9a23f726ed9619a50f319433e 363
-module fn fn.wasm sha256:8d676c1aaeebd469ec21d65b698c23ad03eb1a1e82b39a793d887480c00787e0 1211 kind=1 arity=65
+module fn fn.wasm sha256:435e01a6d4193c116f3e243788f7a684dc31f8276b35f8fa5bfc34db34ed0aa0 1565 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"
-leaf fn 2 "get"
-leaf fn 3 "java.util.TimeZone/-zones"
-leaf fn 4 "lookup-value"
-leaf fn 5 "java.util.TimeZone/-fixed"
-leaf fn 6 "java.util.TimeZone/-custom-offset"
-leaf fn 7 "GMT"
-leaf fn 8 "\x02:raw"
-leaf fn 9 "\x02:dst"
-leaf fn 10 "\x02:rule"
-leaf fn 11 "\x02:names"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "vs.core/rt-kvmap-own"
-type 1 [:all [t0 t1] [[:Get t0 [:key :id] t1] [:Join t0 t1 :string]] [:fn [[t0] [:any :union-width]]]]
-pipeline abi modules 13 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "java.util.TimeZone/-zones"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "java.util.TimeZone/-fixed"
+leaf fn 8 "java.util.TimeZone/-custom-offset"
+leaf fn 9 "GMT"
+leaf fn 10 "\x02:raw"
+leaf fn 11 "\x02:dst"
+leaf fn 12 "\x02:rule"
+leaf fn 13 "\x02:names"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.core/rt-kvmap-own"
+type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get t0 [:key :id] t2] [:Join t0 t2 t1]] [:fn [[t0] [:any :union-width]]]]
+pipeline abi modules 11 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.TimeZone/-info" ["z"] [1 :let "id" [2 :if [3 :any "no-axiom string?"] [4 :var "z"] [5 :any "dom get"]] [6 :let "or__0" [7 :any "dom get"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :any "dom get"] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "off" [17 :call "java.util.TimeZone/-custom-offset" [18 :var "id"]] [19 :if [20 :any "no-axiom nil?"] [21 :any "dom get"] [22 :any "map-items"]]]]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

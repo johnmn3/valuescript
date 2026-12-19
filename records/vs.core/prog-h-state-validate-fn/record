@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:3cdd26e306fac985e5297a7b3b6dea4bfbbbeeaf59589114850604add8c45260 207
 module fn fn.wasm sha256:44b3b915855b941f4f804d1de8be0ca90e935a14f51693ea131299d706bed202 593 kind=1
 module clo-e82f56715d427d6a clo-e82f56715d427d6a.wasm sha256:527eba24adc0745c033c3c7e2e0d05f87ff1ec4509c36d9b926fc31a59b3924b 1257 kind=1 cid=clo-e82f56715d427d6a capc=0 argc=2
-module meta meta.wasm sha256:87fa20785831563f18f328cf92fc5b3ce1d1a77f3248e7a6fef98ef7ad3330b8 662 kind=0
 leaf fn 0 " vs-try-validate"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -25,20 +24,9 @@ leaf clo-e82f56715d427d6a 11 "java.lang.IllegalStateException"
 leaf clo-e82f56715d427d6a 12 "Validator rejected reference state"
 leaf clo-e82f56715d427d6a 13 "vs.core/prog-h-throwable"
 leaf clo-e82f56715d427d6a 14 "throw-error"
-leaf meta 0 "vs.core/prog-h-state-validate-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-state-validate-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-validate
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

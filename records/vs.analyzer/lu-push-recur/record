@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/lu-push-recur
 source src/vs/analyzer.vs
 span sha256:3da37a21be12d57ed140e8ad6874b8081a6ddcc635e7dbd56ffef121a657f403 972
-module fn fn.wasm sha256:efe8423bfc893a52e708c622518f94bf526ede8ce6cccbbc01aca2da21f54dbe 4808 kind=1
-module meta meta.wasm sha256:66560ba04791c2acf7e2d9606e89759fdcf29d16e97fc9a4b8ad392c27b57117 677 kind=0
+module fn fn.wasm sha256:f21d912907f677c514587c2b6bcec19c23d85204f2408f25c738144611ab1561 4964 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-lt"
@@ -31,21 +30,6 @@ leaf fn 23 "vs.analyzer/make-vector"
 leaf fn 24 "rt-drop-own"
 leaf fn 25 "vs.core"
 leaf fn 26 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/lu-push-recur"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-push-recur"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01xs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-drops-onto
@@ -53,5 +37,7 @@ inline vs.analyzer/lu-mentions-any?
 inline vs.analyzer/lu-sym
 inline vs.analyzer/mx-next-n
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,10 +1,7 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-gt
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/prog-h-fmt-at
 vs.core/prog-h-fmt-bad-index
 vs.core/prog-h-fmt-bad-precision
@@ -24,9 +21,7 @@ vs.core/prog-h-fmt-sp
 vs.core/prog-h-fmt-unknown
 vs.core/rt-accnew
 vs.core/rt-accpush
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
+vs.core/rt-dbl-bits
 vs.core/rt-passoc
 vs.core/rt-scat
-vs.core/rt-var-of-fn
 vs.macros/defn-core

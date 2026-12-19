@@ -1,9 +1,6 @@
-+
-=
 clojure.lang.ASeq/nth-seq
 clojure.lang.SeqIterator/iterator-of
 cons
-count
 first
 list
 meta
@@ -15,6 +12,9 @@ seq
 some
 some?
 vec
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
 vs.core/rt-kvmap-own
 vs.macros/cond-core
 with-meta

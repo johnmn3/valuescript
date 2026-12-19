@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/js-type-key
 source src/vs/analyzer.vs
 span sha256:baddcea8df0a8bf595a7593680e375afe9776dce78395910ca16232a362a07e2 1353
-module fn fn.wasm sha256:1190c8b99150391576bd6c9f4eef0d79bc2e6378cc7ca8053e8b91c01aa926b2 5466 kind=1
+module fn fn.wasm sha256:1bdc50b55553f52786101e5a6a6eb67cee9f4f6e487fd305c21417dff6ea26d3 5622 kind=1
 module meta meta.wasm sha256:092038a86975610d9d04c7fb1ef95dd004f42d103246a5747522435f0a2a4754 667 kind=0
 leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "vs.core/num-lt"
@@ -82,5 +82,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/type-short-name
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

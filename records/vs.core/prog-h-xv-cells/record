@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-cells
 source src/vs/core.vs
 span sha256:8744cd6538627e90fcfdbf3e12022dfca56c79ab53f2fbc222db57e5e9cf7947 388
-module fn fn.wasm sha256:e3b764b9bad1332c510d1fa4ddda4d037ca2c542057b878695457c0f5e118d20 1810 kind=1
+module fn fn.wasm sha256:70f722a17b5ba479a027ec09348bc46e2a68e8b3bbef445c73068fb41ef9da5b 2122 kind=1
 module meta meta.wasm sha256:b95b6040944d9b4ac99b0a2f9a2b568cd4bf2145d0eb17495fc032d68e9b104e 660 kind=0
 leaf fn 0 "vs.core/lazy-force"
 leaf fn 1 "vs.core/rt-hof-at"
@@ -29,5 +29,7 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-realize
 inline vs.core/prog-h-lzc
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

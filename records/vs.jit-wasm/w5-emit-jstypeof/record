@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-jstypeof
 source src/vs/jit_wasm.vs
 span sha256:cfb0da0704b9d9ab263f79793c0ad5019fa80fb40b570cf3174c3c4acbc0dd27 1794
-module fn fn.wasm sha256:82987418f3042ad001b63ef472980176fc6dab58e42460fb4a4d19593735bb29 1338 kind=1
-module meta meta.wasm sha256:9d5951643b96856654ad2b52ffa6ffdba807e2bbb5867c5c085c2fc4211bb41d 700 kind=0
+module fn fn.wasm sha256:7878011af8c86c549eff0ffa0b9d4c3892737a78126e35f39d5aefa12d0ca920 1307 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-eq-emit-bad?"
@@ -23,25 +22,9 @@ leaf fn 15 "boolean"
 leaf fn 16 "object"
 leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 18 "vs.jit-wasm/w6-mt-host"
-leaf meta 0 "vs.jit-wasm/w5-emit-jstypeof"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-jstypeof"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-jstype-host-leg
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
-typed 0 any,any,any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

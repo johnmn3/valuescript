@@ -2,38 +2,42 @@ vs-record 1
 name vs.interop/array-descriptor?
 source src/vs/interop.vs
 span sha256:34ef99af0981a78d5529b71ed9581d1dc80147b2d218ccd1fcfb54f2a05769fa 621
-module fn fn.wasm sha256:48dda3d68acc951b2719797b87936d6bfa23553c2ea949bdd4d4ff2e22b4e702 2464 kind=1 arity=65
+module fn fn.wasm sha256:03f710e2a319e879f7a067837d2da80294fe2fb65832ae7865e74caf95c79a89 2530 kind=1 arity=65
 leaf fn 0 "string?"
-leaf fn 1 "count"
-leaf fn 2 "greater-than"
-leaf fn 3 "subs"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-text-subs3"
 leaf fn 4 "["
-leaf fn 5 "values-equal"
-leaf fn 6 "B"
-leaf fn 7 "S"
-leaf fn 8 "I"
-leaf fn 9 "J"
-leaf fn 10 "F"
-leaf fn 11 "D"
-leaf fn 12 "C"
-leaf fn 13 "Z"
-leaf fn 14 "set"
-leaf fn 15 "contains?"
-leaf fn 16 "L"
-leaf fn 17 ";"
-leaf fn 18 "vs.interop/-builtin"
-leaf fn 19 "lookup-value"
-leaf fn 20 "deref"
-leaf fn 21 "vs.interop/-read-builtin"
-leaf fn 22 "reset!"
-leaf fn 23 "get"
-leaf fn 24 "vs.interop/registry"
-leaf fn 25 "merge"
-leaf fn 26 "vs.interop/array-descriptor?"
-type 1 [:fn [[:string] :boolean]]
-pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/array-descriptor?" ["nm"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom >"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom ="] [11 :if [12 :var "and__2"] [13 :let "r" [14 :any "no-axiom subs"] [15 :let "n" [16 :any "no-axiom count"] [17 :let "or__0" [18 :any "no-axiom contains?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :let "and__0'1" [24 :any "no-axiom >"] [25 :if [26 :var "and__0'1"] [27 :let "and__1'1" [28 :any "no-axiom ="] [29 :if [30 :var "and__1'1"] [31 :let "and__2'1" [32 :any "no-axiom ="] [33 :if [34 :var "and__2'1"] [35 :call "vs.interop/known-class?" [36 :any "no-axiom subs"]] [37 :var "and__2'1"]]] [38 :var "and__1'1"]]] [39 :var "and__0'1"]]] [40 :if [41 :var "or__1"] [42 :var "or__1"] [43 :call "vs.interop/array-descriptor?" [44 :var "r"]]]]]]]] [45 :var "and__2"]]] [46 :var "and__1"]]] [47 :var "and__0"]]]]
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-text-subs2"
+leaf fn 7 "B"
+leaf fn 8 "S"
+leaf fn 9 "I"
+leaf fn 10 "J"
+leaf fn 11 "F"
+leaf fn 12 "D"
+leaf fn 13 "C"
+leaf fn 14 "Z"
+leaf fn 15 "set"
+leaf fn 16 "contains?"
+leaf fn 17 "L"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 ";"
+leaf fn 20 "vs.interop/-builtin"
+leaf fn 21 "lookup-value"
+leaf fn 22 "deref"
+leaf fn 23 "vs.interop/-read-builtin"
+leaf fn 24 "reset!"
+leaf fn 25 "get"
+leaf fn 26 "vs.interop/registry"
+leaf fn 27 "merge"
+leaf fn 28 "vs.interop/array-descriptor?"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-text-subs2"]]] :boolean]]
+pipeline abi modules 3 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/array-descriptor?" ["nm"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :op ">" ["raw" "raw"] [7 :any "count-receiver"] [8 :const 1]] [9 :if [10 :var "and__1"] [11 :let "and__2" [12 :any "= of other than numbers and chars"] [13 :if [14 :var "and__2"] [15 :let "r" [16 :any "no-axiom vs.core/rt-text-subs2"] [17 :let "n" [18 :any "count-receiver"] [19 :let "or__0" [20 :any "no-axiom contains?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "or__1" [25 :let "and__0'1" [26 :op ">" ["raw" "raw"] [27 :var "n"] [28 :const 2]] [29 :if [30 :var "and__0'1"] [31 :let "and__1'1" [32 :any "= of other than numbers and chars"] [33 :if [34 :var "and__1'1"] [35 :let "and__2'1" [36 :any "= of other than numbers and chars"] [37 :if [38 :var "and__2'1"] [39 :call "vs.interop/known-class?" [40 :any "no-axiom vs.core/rt-text-subs3"]] [41 :var "and__2'1"]]] [42 :var "and__1'1"]]] [43 :var "and__0'1"]]] [44 :if [45 :var "or__1"] [46 :var "or__1"] [47 :call "vs.interop/array-descriptor?" [48 :var "r"]]]]]]]] [49 :var "and__2"]]] [50 :var "and__1"]]] [51 :var "and__0"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

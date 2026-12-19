@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rel-all
 source src/vs/wasm/backend.vs
 span sha256:92168f594f7150e6c1d1867d25e6364e1f35a22d4260f4d13a8e0135f5b36043 1298
-module fn fn.wasm sha256:9aad9b4202a4ee4726131e6e508d63c197bfa69ba6f82003e1c6e513ac79ef66 4495 kind=1
-module meta meta.wasm sha256:de3823f8965dbc68b2c2d70ebff421e8b6a11b9d5cacf4330ec72f5b6496f2d4 1115 kind=0
+module fn fn.wasm sha256:eef8b6130a7c767ff1af74b319f373bf28baebbf3224a191c6fc76590bd9ec98 5743 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-hold-fi"
 leaf fn 2 "vs.jit-wasm/-vcount"
@@ -27,30 +26,11 @@ leaf fn 19 "\x01wasm\x00drop"
 leaf fn 20 "vs.wasm.backend/callee"
 leaf fn 21 "vs.compiler-utils/dsl-list*"
 leaf fn 22 "vs.compiler-utils/form-conj"
-leaf meta 0 "vs.wasm.backend/d-rel-all"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rel-all"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-rel-all: the scope's value form v (type rmt) with the holds of slots given back, slots in binding order, the\x0a   last released first \xe2\x80\x94 an i32 value passes through nested r.l calls; an f64 value is parked in the frame's numbox\x0a   scratch around stack-neutral releases (and left held to the unit's end where the frame reserves none)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01env"
-leaf meta 13 "\x01slots"
-leaf meta 14 "\x01v"
-leaf meta 15 "\x01rmt"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,11 +3,8 @@ name vs.jit-wasm/w5-typed-self
 source src/vs/jit_wasm.vs
 span sha256:2e58a5558efbd6d5366c62f0af22bc7160fe3f0dfce0c44533cba2f06639d26a 30
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:82eb83179afa89e50f0953c3d5bcbd7cb7e348090311591efb9c64da734dfdee 415 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.jit-wasm/w5-typed-self"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

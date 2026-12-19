@@ -2,23 +2,7 @@ vs-record 1
 name eve.atom/check-worker-liveness
 source vendor/eve/src/eve/atom.cljc
 span sha256:b42f4feca815e6cd28fae00e3953e7adff89bc7b8a87888f066520a49f637de9 93
-module meta meta.wasm sha256:a971498a132b6e21940b9601534db0dbaae99b3b5a9b256a70d43bb412306733 774 kind=0
 module fn fn.wasm sha256:6edef9b85ad6d05e1bb9923693e23e19b0f55cf6eb146d01bbed9404ba265528 1855 kind=1 arity=66
-leaf meta 0 "eve.atom/check-worker-liveness"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01check-worker-liveness"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01slot-idx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -37,10 +21,11 @@ leaf fn 14 "System/currentTimeMillis"
 leaf fn 15 "vs.core/num-sub"
 leaf fn 16 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 17 "vs.core/num-gt"
-inline eve.atom/heartbeat-stale?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :long t2] [:Get t0 [:key :root-r] t3]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/check-worker-liveness" ["env" "slot-idx"] [1 :any "no-axiom not"]]
 cost none :any 1
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.atom/check-worker-liveness eve.atom/heartbeat-stale? eve.process/now-ms System/currentTimeMillis
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

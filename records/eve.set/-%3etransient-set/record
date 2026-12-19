@@ -54,8 +54,9 @@ leaf fn 28 "\x02:pending"
 leaf fn 29 "vs.core/rt-kvmap-own"
 leaf fn 30 "vs.core/rt-typed-t"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/->transient-set" ["s"] [1 :let "sio" [2 :call "eve.deftype-proto.alloc/transient-scope" [3 :call "eve.deftype-proto.data/-eve-sio" [4 :var "s"]]] [5 :call "eve.set/->TransientEveHashSet" [6 :call "eve.set/hash-set-from-header" [7 :var "sio"] [8 :call "eve.deftype-proto.data/-root-header-off" [9 :var "s"]]] [10 :var "sio"] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :any "no-axiom clojure.core/transient"] [14 :const nil]]]]]
 cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

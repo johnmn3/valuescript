@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/copySign
 source src/java/lang/StrictMath.vs
 span sha256:de6ecaa99d231d0b4bc48f90e6cc992dbb20230441104b0ca98b69298d4e48af 108
-module fn fn.wasm sha256:d9a24a4f8c53b2908f3f7aa803bfd1f6bebf937aa4e19202aea60293664836fe 2445 kind=1 arity=66
+module fn fn.wasm sha256:8dd6c96bc399daa8cf6f1bfb66e153b0df4b25320fc86f0f5a626665868dfbd6 2943 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "No matching method "
 leaf fn 2 "copySign"
@@ -16,14 +16,21 @@ leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "NaN?"
-leaf fn 13 "less-than"
-leaf fn 14 "values-equal"
-leaf fn 15 "java.lang.StrictMath/-nz"
-leaf fn 16 "lookup-value"
-leaf fn 17 "vs.core/rt-dbl"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :div :long t1 t4] [:Arith :div :long t2 t3] [:Arith :sub :long t0 t5] [:Join t0 t6 t2] [:Join t5 t0 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 13 "vs.core/num-le"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-float?"
+leaf fn 17 "=="
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "vs.core/rt-dbl-bits"
+leaf fn 20 "java.lang.StrictMath/-nz"
+leaf fn 21 "lookup-value"
+leaf fn 22 "vs.core/rt-dbl"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :div :double t1 t4] [:Arith :div :double t2 t3] [:Arith :sub :long t0 t5] [:Join t0 t6 t2] [:Join t5 t0 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/copySign" ["magnitude" "sign"] [1 :call "java.lang.StrictMath/-dbl" [2 :call "java.lang.StrictMath/-copySign" [3 :call "java.lang.StrictMath/-num!" [4 :const :other] [5 :const 2] [6 :var "magnitude"]] [7 :call "java.lang.StrictMath/-num!" [8 :const :other] [9 :const 2] [10 :var "sign"]]]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,33 +2,13 @@ vs-record 1
 name eve.deftype.slab-runtime/ref-stored!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:88b77f3137a5c030bcc60a92401faaa13c81c21fc1f585a982643c6dfc1d7420 293
-module meta meta.wasm sha256:dab447801e0aeed8e41cf531b0f4133d90a76c06b3706fd5cb667e44c85779fa 1081 kind=0
 module fn fn.wasm sha256:592c0c259a24be56bc840dbbb2013198ceee05c29242830cdd9f26fec381c7db 614 kind=1 arity=69
-leaf meta 0 "eve.deftype.slab-runtime/ref-stored!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype.slab-runtime"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ref-stored!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Reference field of instance inst went from old to new (offsets; -1 nil) in place: the store rule\x0a   (eve.tally/store!) \xe2\x80\x94 a counted instance holds new, then lets old go; kind is what the field references."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01inst"
-leaf meta 13 "\x01old"
-leaf meta 14 "\x01new"
-leaf meta 15 "\x01kind"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.tally/store!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t0 :long t5] [:Arith :add t5 :long t6] [:Conj t7 [:any :ambiguous] t8] [:Join [:tuple [:tuple t3 t4]] t9 [:or :nil t7]] [:Join t8 t7 t9] [:Seqable [:or :nil t10] t12] [:Seqable [:or :nil t7] t11] [:Seqable t7 t10]] [:fn [[t0 t1 t2 t3 t4] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype.slab-runtime/ref-stored!" ["sio" "inst" "old" "new" "kind"] [1 :call "eve.tally/store!" [2 :var "sio"] [3 :var "inst"] [4 :var "old"] [5 :var "new"] [6 :var "kind"]]]
 cost none :callee 1
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

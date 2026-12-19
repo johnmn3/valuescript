@@ -3,7 +3,6 @@ name vs.analyzer/auto-kw-normalize
 source src/vs/analyzer.vs
 span sha256:de2c13d162af6572c451e50c45fb3312d9bbf8e3c7740746ddbb204cb868c21b 341
 module fn fn.wasm sha256:5a3e19d4f0d2a6a382d3a18bc0892f2c91911bb15ff28a21fad2faa61be94596 1659 kind=1
-module meta meta.wasm sha256:3eca0e960ec06c59303f80739515694c613187d5265d8ddc328c5ae1e66e2c5d 685 kind=0
 leaf fn 0 "vs.analyzer/auto-kw-has?"
 leaf fn 1 "vs.reader/keyword-ns"
 leaf fn 2 ":"
@@ -13,22 +12,9 @@ leaf fn 5 "vs.analyzer/make-list"
 leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.analyzer/reader-map"
 leaf fn 8 "vs.reader-host/makeSet"
-leaf meta 0 "vs.analyzer/auto-kw-normalize"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01auto-kw-normalize"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/auto-kw?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

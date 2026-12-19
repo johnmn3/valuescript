@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-rngs-same?
 source src/vs/jit_wasm.vs
 span sha256:8cdf08bc9cdc8049996ccc36b3f46c81ae1e9cf4424bd8112e2fa687d04c532d 273
 module fn fn.wasm sha256:e8ae0bbde12e3ba843b4e4ddb1febb774ef479c612ce992b20b295004ac286fa 10318 kind=1
-module meta meta.wasm sha256:9b66602948d6ab11863129d2931eb75090297749b8d1ea54280e86eb30db4f9b 689 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -12,23 +11,8 @@ leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.jit-wasm/emit-gap"
 leaf fn 6 "nth"
 leaf fn 7 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-rngs-same?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rngs-same?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01nb"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

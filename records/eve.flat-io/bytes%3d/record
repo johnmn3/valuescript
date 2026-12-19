@@ -2,29 +2,7 @@ vs-record 1
 name eve.flat-io/bytes=
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:466178efe0318e0e0f43552ba7cd9e622d3e9b39023428a5c1b87bedea8a58da 338
-module meta meta.wasm sha256:6b3f645c119de91b1ba8f6e6297af99e374492b1e0882991668eda994dea4983 950 kind=0
 module fn fn.wasm sha256:e5c1ac91a2184e8ecae17ad5b493691345af2df9255012c552522bf30595abc1 3304 kind=1 arity=69
-leaf meta 0 "eve.flat-io/bytes="
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bytes="
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Are the n bytes of chunk c at off equal to host bytes bs from boff? False when bs holds fewer than n bytes from boff."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01n"
-leaf meta 14 "\x01bs"
-leaf meta 15 "\x01boff"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "binary?"
 leaf fn 2 "vs.core/char-count"
@@ -38,12 +16,10 @@ leaf fn 9 "aget"
 leaf fn 10 "vs.core/rt-long-of"
 leaf fn 11 "vs.core/num-double"
 leaf fn 12 "vs.core/num-bnot"
-inline eve.flat-io/hb
-inline eve.flat-io/hlen
-inline eve.flat-io/u8
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long :long] [:Arith :add t4 :long :long] [:Arith :add t4 t2 t5] [:Counted t3]] [:fn [[t0 t1 t2 t3 t4] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/bytes=" ["c" "off" "n" "bs" "boff"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-le"] [3 :if [4 :var "and__0"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom =="] [9 :const :true] [10 :if [11 :any "no-axiom =="] [12 :recur [13 :op "inc" ["raw"] [14 :var "i"]]] [15 :const :false]]]] [16 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

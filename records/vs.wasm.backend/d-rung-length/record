@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-length
 source src/vs/wasm/backend.vs
 span sha256:f912f3f25cd4b63c79499677047decb0f4c29f730f6020bfc2a044108a686c6a 1499
-module fn fn.wasm sha256:b5e6f41937e64011c4bdb1eb08b8cabb1396fc97d3cca7dc07f1f21e60bd56e1 2705 kind=1
+module fn fn.wasm sha256:4fbff329a11f7b346831ac705fd2fcdd8da260d0e9e45c7d3fef79c5e20e96aa 3017 kind=1
 module meta meta.wasm sha256:92186441b1e17f5c98561a7dc4c16c14655804001dffbac87433ad294c879406 1133 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
@@ -71,6 +71,8 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+27 2 1 59 1 77 vs.core/prog-h-lzcount
-b0+693 2 1 78 1 99 vs.core/prog-h-lzcount
-b0+1359 2 1 41 1 106
-b0+1367 0 0 0 0 0
+b0+1017 2 1 78 1 99 vs.core/prog-h-lzcount
+b0+2007 2 1 41 1 106
+b0+2015 0 0 0 0 0

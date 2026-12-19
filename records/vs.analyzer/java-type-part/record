@@ -39,5 +39,7 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-block-class
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Join t1 t5 t4] [:Join t4 t7 t8] [:Join t8 t7 t9] [:Join t9 t7 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

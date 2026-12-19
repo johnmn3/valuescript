@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-fold-mt
 source src/vs/jit_wasm.vs
 span sha256:cd011530d97ffdd48ae3da00c539fc2c075a8588ab06718af4c3a4ea5c794cd1 571
-module fn fn.wasm sha256:a1cfbfbcb272890720f0d3098878c86f8cb0b88618bf66f2cd9dfb4956697ca0 4881 kind=1
-module meta meta.wasm sha256:530ffa385391e46927c81277183a1179ec398b6223eef77f22573ab1123198e2 700 kind=0
+module fn fn.wasm sha256:cbf0397f34fa29c97276acc0a4cbdbcee64eee0cb46c1a2dd3c1f1132245d8cd 5661 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,25 +13,11 @@ leaf fn 6 "vs.jit-wasm/w5-t1-door-j"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/w5-env-get"
 leaf fn 9 "vs.jit-wasm/w5-rung-dd-fold-mt"
-leaf meta 0 "vs.jit-wasm/w5-rung-fold-mt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rung-fold-mt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01argc"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-t1-carry-mt-j
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-count"]] [:or :nil t1]] :long]]]
 typed 0 any,any,any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-rung-fold-mt vs.jit-wasm/w5-t1-door-j vs.jit-wasm/w5-t1-x-idx vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

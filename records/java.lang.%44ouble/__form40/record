@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Double/__form40
 source src/java/lang/Double.vs
-span sha256:1bc08a9b6e5c0d1d13658d2bff31a273224609c9d0cf6d9f88e8384b9c796d12 1395
+span sha256:a5fb0042d8c396084c283181c211a781976f8e6e3f9c9eec61ea78361eb3eaae 1396
 module meta meta.wasm sha256:226e72845527d0b1c7dca00031fa939f6eec7ce90c99be047c611f3a0606943a 489 kind=0
 leaf meta 0 "java.lang.Double/toExponential"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 85 stream
+pipeline abi modules 90 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

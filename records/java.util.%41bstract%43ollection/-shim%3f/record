@@ -2,15 +2,17 @@ vs-record 1
 name java.util.AbstractCollection/-shim?
 source src/java/util/AbstractCollection.vs
 span sha256:058c2df1e95f2e4d77524c44960e5a966153fa28c43f70ee42d8a4cb297aa931 125
-module fn fn.wasm sha256:19ec4f658bbc6dac457334f3611480f7db1766726bd1bf20bb79f5394c398e96 575 kind=1 arity=65
+module fn fn.wasm sha256:1215c395b82f6c8ce69fcc7ee81d393a35309493a3804990122da14a7c0cbfbe 657 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "string?"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "string?"
 type 1 [:all [t0 t1] [[:Get t0 [:key :vs-type] t1]] [:fn [[t0] :boolean]]]
-pipeline abi modules 3 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 5 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractCollection/-shim?" ["x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom string?"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

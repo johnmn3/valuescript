@@ -2,28 +2,7 @@ vs-record 1
 name eve.obj/cas!
 source vendor/eve/src/eve/obj.cljc
 span sha256:d2ec0583f12b679c17571be6f3cc1da21f58155808ad44e3ddc22bc3002188b5 278
-module meta meta.wasm sha256:085469241f24f9da8d2c4e4a7993e51cae0b9c1b2029daf79dac1394cba25cad 896 kind=0
 module fn fn.wasm sha256:e20b76e3469c9f2a69a19c09139da1cea1cf735dbd76c1d5b13d7837db3daddd 807 kind=1 arity=68
-leaf meta 0 "eve.obj/cas!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cas!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Compare-and-swap on an int32/uint32/obj/array field. Returns true if successful."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01o"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01expected"
-leaf meta 14 "\x01new-val"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:int32"
 leaf fn 1 "\x02:uint32"
 leaf fn 2 "\x02:obj"
@@ -34,8 +13,10 @@ leaf fn 6 "clo-dcc834974bef5cb4"
 leaf fn 7 "eve.obj/update-i32-field!"
 leaf fn 8 "=="
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj/cas!" ["o" "k" "expected" "new-val"] [1 :any "no-axiom =="]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

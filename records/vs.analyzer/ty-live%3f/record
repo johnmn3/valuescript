@@ -3,7 +3,6 @@ name vs.analyzer/ty-live?
 source src/vs/analyzer.vs
 span sha256:8941d455abedf6384630cb960d99332d0582d61ec178b98208b8e6797c6ba1bd 263
 module fn fn.wasm sha256:1a3edf4c4ed4af4536f746db5ef75bbde417277c174a8f4ba8d68fa8f6412fa9 2319 kind=1
-module meta meta.wasm sha256:423619a9eacb65b076de7cd9b12cffe62ec54c51e46b3e1b34d3dfb69cf0d92c 638 kind=0
 leaf fn 0 "vs.analyzer/ty-live-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,20 +14,9 @@ leaf fn 7 "System/getenv"
 leaf fn 8 "1"
 leaf fn 9 "reset!"
 leaf fn 10 "VS_TYPES_LIVE"
-leaf meta 0 "vs.analyzer/ty-live?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-live?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 type 1 [:fn [[] :boolean]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-live? vs.analyzer/ty-exact? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

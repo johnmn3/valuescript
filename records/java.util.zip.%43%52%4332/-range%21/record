@@ -2,27 +2,31 @@ vs-record 1
 name java.util.zip.CRC32/-range!
 source src/java/util/zip/CRC32.vs
 span sha256:41bc32a5c6ebc8d2f62958b3d047b6d17b1c4605b33d14abdbf3c8777094bd07 284
-module fn fn.wasm sha256:ff0290f99c5a0487fc4cc3c55721cb29cdb1844f8c841261409f3c2ffb74e200 1429 kind=1 arity=68
-leaf fn 0 "less-than"
-leaf fn 1 "alength"
-leaf fn 2 "greater-than"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "java.lang.ArrayIndexOutOfBoundsException"
-leaf fn 5 "\x02:message"
-leaf fn 6 "\x02:cause"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "throw-error"
-leaf fn 9 "vs.core/rt-win-open"
-leaf fn 10 "vs.core/rt-win-q1"
-leaf fn 11 "vs.core/rt-win-q2"
-leaf fn 12 "\x02:state"
-leaf fn 13 "get"
-leaf fn 14 "clo-e5cacc7a9f55ca39"
-leaf fn 15 "vs.core/prog-h-state-swap-stmt2"
+module fn fn.wasm sha256:13ca928342a43ebeeed37c7538b17192ea29120cba0ae46ac127cb9b186c3ffe 1440 kind=1 arity=68
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "alength"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "\x02:state"
+leaf fn 14 "vs.core/rt-get-door"
+leaf fn 15 "vs.core/prog--get--2"
+leaf fn 16 "clo-e5cacc7a9f55ca39"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt2"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 t3 t4] [:Get t0 [:key :state] t5] [:Join t2 :long :long]] [:fn [[t0 t1 t2 t3] :nil]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.zip.CRC32/-range!" ["this" "b" "off" "len"] [1 :let "_" [2 :if [3 :let "or__0" [4 :any "no-axiom <"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom <"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :any "no-axiom >"]]]]] [14 :call "vs.interop/throw!" [15 :const :other] [16 :const nil]] [17 :const nil]] [18 :let "_'1" [19 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [20 :const nil]]]]
-cost none :any 4
+pipeline abi modules 137 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.zip.CRC32/-range!" ["this" "b" "off" "len"] [1 :let "_" [2 :if [3 :let "or__0" [4 :op "<" ["raw" "raw"] [5 :var "off"] [6 :const 0]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :op "<" ["raw" "raw"] [12 :var "len"] [13 :const 0]] [14 :if [15 :var "or__1"] [16 :var "or__1"] [17 :op ">" ["raw" "raw"] [18 :op "+" ["raw" "raw"] [19 :var "off"] [20 :var "len"]] [21 :any "no-axiom alength"]]]]]] [22 :call "vs.interop/throw!" [23 :const :other] [24 :const nil]] [25 :const nil]] [26 :let "_'1" [27 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [28 :const nil]]]]
+cost none :any 21
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

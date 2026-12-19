@@ -3,7 +3,6 @@ name vs.analyzer/ua-mods
 source src/vs/analyzer.vs
 span sha256:20ac15ea36e4007618b39f84cb870dcaf9677344c3c9e1021ffd0e87a3571f3f 358
 module fn fn.wasm sha256:9f57e03729df0074eb32aca92cfbdfce57f7ebacf0c9fa154e9cf72050856c28 2524 kind=1
-module meta meta.wasm sha256:7af4300a3d4d02f5f54ff54d29086cd0d2ef1d4db2fe1662d4980edcecc0dad8 696 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,23 +11,8 @@ leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/ua-writes?"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/ua-mods"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ua-mods"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01from"
-leaf meta 11 "\x01to"
-leaf meta 12 "\x01names"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5] [:Join t1 t5 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

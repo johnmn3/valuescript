@@ -5,7 +5,7 @@ span sha256:45bd0cd31228389b0689aa64a4eb14364f963c95902bf8816b1d4c4ae98ca05e 144
 module meta meta.wasm sha256:8392ee9002b2c9fb536fb18588466f640bd61e24d068472ca2e353108e8ddff7 767 kind=0
 module value value.wasm sha256:2c8ca6e7015aba59b35d7ead341125644d9c3ce5b270e49fe259faca932e4b19 520 kind=2
 module meta.1 meta.1.wasm sha256:7e2a9c82415360706242e7622354a931084de66aa97fd91b1c5a407a0a42fc9a 702 kind=0
-module fn fn.wasm sha256:f123d6da92a4d9e12106647f36ef8b083427e7bc89aa04a8d38c58ff2535e364 21501 kind=1 arity=67
+module fn fn.wasm sha256:777688e1083e9d17cee5fe5e00c0084a8d91686fed674e4fd78bf74c48bd47dd 21845 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/assoc-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -130,8 +130,9 @@ inline eve.flat.chunk/repack
 inline eve.flat.chunk/shape-index
 inline eve.flat.chunk/tag-at
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :nil :ratio] :nil] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/assoc-flat" ["h" "k" "v"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :let "vr" [12 :call "eve.flat.chunk/to-rep" [13 :var "v"]] [14 :if [15 :let "or__0" [16 :call "eve.flat.chunk/IRowHandle--vs-sat?" [17 :var "h"]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :call "eve.flat.chunk/IRecordInfo--vs-sat?" [22 :var "h"]]]] [23 :call "eve.flat.chunk/repack" [24 :var "h"] [25 :fn []]] [26 :if [27 :any "no-axiom =="] [28 :let "vec__0" [29 :call "eve.flat.chunk/map-parts" [30 :var "ctx"] [31 :var "off"]] [32 :let "s" [33 :any "no-axiom clojure.core/nth"] [34 :let "p" [35 :any "no-axiom clojure.core/nth"] [36 :let "sh" [37 :any "dom nth"] [38 :let "ks" [39 :any "dom get"] [40 :let "i" [41 :call "eve.flat.chunk/shape-index" [42 :var "ctx"] [43 :var "sh"] [44 :var "k"]] [45 :let "or__0'1" [46 :if [47 :let "and__0" [48 :any "no-axiom not"] [49 :if [50 :var "and__0"] [51 :call "eve.flat.chunk/appendable?" [52 :var "ctx"] [53 :var "vr"]] [54 :var "and__0"]]] [55 :call "eve.flat.chunk/append-attempt" [56 :fn []]] [57 :const nil]] [58 :if [59 :var "or__0'1"] [60 :var "or__0'1"] [61 :call "eve.flat.chunk/repack" [62 :var "h"] [63 :fn []]]]]]]]]]] [64 :call "eve.flat.chunk/repack" [65 :var "h"] [66 :fn []]]]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

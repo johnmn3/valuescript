@@ -2,17 +2,21 @@ vs-record 1
 name java.lang.Character/letter-cp?
 source src/java/lang/Character.vs
 span sha256:f3d3a72c7ed048fcea81bb16c1ff47472a7865cd425a40f01b3efdeb2f11adf3 50
-module fn fn.wasm sha256:faf09bc9e880752f8ff2c830118ccc6eb01334c5d55840c41c9b8e00ab058ec3 953 kind=1 arity=65
+module fn fn.wasm sha256:f4036b0cabc34b7549b8d04055e329c19beaeeb438a6a21d9b616d5d74aaaf77 1232 kind=1 arity=65
 leaf fn 0 "java.lang.Character/letter-ranges"
 leaf fn 1 "lookup-value"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-le"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 84 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/letter-cp?" ["p"] [1 :call "java.lang.Character/in-ranges?" [2 :var "p"] [3 :any "op var"]]]
-cost none :any 3
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/letter-cp?" ["p"] [1 :call "java.lang.Character/in-ranges?" [2 :var "p"] [3 :const "#'java.lang.Character/letter-ranges"]]]
+cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

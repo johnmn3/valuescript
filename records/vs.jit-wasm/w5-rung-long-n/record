@@ -3,31 +3,15 @@ name vs.jit-wasm/w5-rung-long-n
 source src/vs/jit_wasm.vs
 span sha256:94d86aeb502bf661422fcb2f16386f780a3c7de04cf7bc4b8bebcd1bd29a0964 226
 module fn fn.wasm sha256:0af0330a4816daf890b51b13bd53d2ce641660288e44c8c44573d3bd37c31981 2659 kind=1
-module meta meta.wasm sha256:4df8de6e201b8b8a8ab8ac0ca9407a20fd7a4cffadd1b001b3f3a442c76759c7 695 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.jit-wasm/w5-rung-mt"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-rung-long-n"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rung-long-n"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :long]]]
 typed 0 any,any,any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

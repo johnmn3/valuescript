@@ -2,14 +2,16 @@ vs-record 1
 name java.lang.Number/floor-num
 source src/java/lang/Number.vs
 span sha256:054400c2524962051af5dbd7b2840b342376c562df6b5a12b4a3c552c6ec66e8 128
-module fn fn.wasm sha256:ce468135112a828dadd598905a3e5f73a2b14d85b63eb910a5f1fe0d9d70ad7a 755 kind=1 arity=65
-leaf fn 0 "quot"
-leaf fn 1 "less-than"
-leaf fn 2 "values-not-equal"
+module fn fn.wasm sha256:7f3614c4f8982c0f504ad49d5323aafa1b19346e3f8f20cdb6fa66085c633e66 758 kind=1 arity=65
+leaf fn 0 "vs.core/num-quot"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :quot t0 :long t2] [:Arith :sub t2 :long t3] [:Join t3 t2 t1]] [:fn [[t0] t1]]]
 pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/floor-num" ["q"] [1 :let "t" [2 :any "no-axiom quot"] [3 :if [4 :let "and__0" [5 :any "no-axiom <"] [6 :if [7 :var "and__0"] [8 :any "no-axiom not="] [9 :var "and__0"]]] [10 :any "no-axiom -"] [11 :var "t"]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/floor-num" ["q"] [1 :let "t" [2 :op "quot" ["raw" "raw"] [3 :var "q"] [4 :const 1]] [5 :if [6 :let "and__0" [7 :op "<" ["raw" "raw"] [8 :var "q"] [9 :const 0]] [10 :if [11 :var "and__0"] [12 :any "no-axiom vs.core/num-not-equals"] [13 :var "and__0"]]] [14 :op "-" ["raw" "raw"] [15 :var "t"] [16 :const 1]] [17 :var "t"]]]]
+cost none :any 12
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

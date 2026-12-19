@@ -1,16 +1,10 @@
-clojure.core/merge
-list
 vs.core/prog-h-agent-cast
 vs.core/prog-h-atom-meta-assoc!
-vs.core/prog-h-def-meta!
 vs.core/prog-h-ref-validate
 vs.core/prog-h-throwable
 vs.core/rt-atom-mark!
 vs.core/rt-atom-meta-get
 vs.core/rt-atom-write!
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

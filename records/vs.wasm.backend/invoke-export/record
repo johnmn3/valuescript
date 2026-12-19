@@ -3,7 +3,6 @@ name vs.wasm.backend/invoke-export
 source src/vs/wasm/backend.vs
 span sha256:b1e6739ea3bff29993c05cf5774fe5177328c251b3417f5615c0421b72643b7d 335
 module fn fn.wasm sha256:9a40a07a6dfe77d17ea2c8ba8a1388cf50bb6f4be009d9a3356a5046eeb4ba93 1917 kind=1
-module meta meta.wasm sha256:56283bff4ccc89c5ae51353149b13a5c5771c8c5ec7b78cd0c16a1c950095d14 870 kind=0
 leaf fn 0 "\x02:export"
 leaf fn 1 "\x02:return"
 leaf fn 2 "invoke.d0"
@@ -15,24 +14,8 @@ leaf fn 7 "invoke.d2"
 leaf fn 8 "invoke.d3"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/invoke-export"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke-export"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the export map of the closure-ABI entry invoke.d<k> (a literal each: a map costs a member kilobytes)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01k"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:named {:export :string :return :keyword}]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

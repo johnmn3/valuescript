@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-tbox-drop!
 source src/vs/core.vs
 span sha256:e00293c747ec1c3c0b2bb0dbd1bf3ebd29c3dc1236788ade6204838d46487f3d 634
-module fn fn.wasm sha256:e0c8104748be9ac7b3d8763c6e149137a45b44779f3526f1e5a3367bf1a2d0a8 1275 kind=1
+module fn fn.wasm sha256:b0c3b9218d57aa4e03146ab15afb7fc2ca0a274a1009df90eb6b7adeaf32b35d 1431 kind=1
 module meta meta.wasm sha256:b9207a87c32da26707028ccb8dbc63e116023e20d0326f788586702a20995b38 648 kind=0
 leaf fn 0 " vs-tbox?"
 leaf fn 1 "vs.core/rt-var-find"
@@ -36,5 +36,7 @@ leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bind-depth
 inline vs.core/prog-h-tbox-keys-key
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

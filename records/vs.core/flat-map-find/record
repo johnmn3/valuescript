@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-find
 source src/vs/core.vs
 span sha256:c1baa7d82b95e0bbded1299066c31eceec6b20b8e7eedfec886c7c6e929848c1 151
-module fn fn.wasm sha256:5d52d1c458d0226ea691471b4ea1759eff958ed6456aa127a4e452624690d1b8 1218 kind=1
+module fn fn.wasm sha256:6ea1cbd9238854ac88eba4cfd060844e4f3f5aeb521150aff7bedf65be10ed05 1374 kind=1
 module meta meta.wasm sha256:045235ee0bf5481681b2b2e8f1b7b1cf2657ae9ffe596f817824fe7518e7e1d0 669 kind=0
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/flat-map-index-g"
@@ -35,5 +35,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-entry-g
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

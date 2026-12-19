@@ -1,14 +1,19 @@
 vs-record 1
 name java.lang.StrictMath/-neg
 source src/java/lang/StrictMath.vs
-span sha256:8b16c08ff9525e21047a38f8db5c62f51a64c59def436140d297917a390a4f0d 118
-module fn fn.wasm sha256:f992437e2fe4feacfd60216f3b1ced7f08b9d68ae1e4450bc21f4b8898cf15be 1046 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "java.lang.StrictMath/-nz"
-leaf fn 2 "lookup-value"
-type 1 [:all [t0 t1] [[:Arith :div :long t0 t1]] [:fn [[t0] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-neg" ["x"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :call "java.lang.StrictMath/-negz?" [5 :var "x"]] [6 :const :other] [7 :any "op var"]] [8 :any "no-axiom -"]]]
+span sha256:daccbf57bcf0bf4a32e593c367526bf2cc76e2d3cbf9e408a79dcee3c519a001 168
+module fn fn.wasm sha256:1ec76b5c3ca8278b432fbcd172a306506953b13a057eb370094fb4b35f5e9215 1218 kind=1 arity=65
+leaf fn 0 "=="
+leaf fn 1 "vs.core/num-float?"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "vs.core/rt-dbl-bits"
+leaf fn 4 "java.lang.StrictMath/-nz"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-sub"
+type 1 [:all [t0 t1] [[:Arith :div :double t0 t1]] [:fn [[t0] [:any [:arity "vs.core/num-sub" 1]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-neg" ["x"] [1 :if [2 :any "no-axiom =="] [3 :if [4 :call "java.lang.StrictMath/-negz?" [5 :var "x"]] [6 :const :other] [7 :const "#'java.lang.StrictMath/-nz"]] [8 :op "-" ["raw"] [9 :var "x"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

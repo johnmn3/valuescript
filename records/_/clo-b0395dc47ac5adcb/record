@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b0395dc47ac5adcb
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-b0395dc47ac5adcb clo-b0395dc47ac5adcb.wasm sha256:a55fdacdd1fa0fcdf5441d9f5829a477476c1a3f61100b719af980bdd6266f59 479 kind=1 cid=clo-b0395dc47ac5adcb capc=0 argc=1 arity=65
+leaf clo-b0395dc47ac5adcb 0 "java.lang.String/units"
+leaf clo-b0395dc47ac5adcb 1 "vs.core/char-count"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

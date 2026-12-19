@@ -2,24 +2,7 @@ vs-record 1
 name eve.net.sha256/schedule
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:388aafa63f199fdf08020eb1a56063fe53fa1e42eeacc2cb34df154c1fe5315c 330
-module meta meta.wasm sha256:870cbcd83c67e102e314b32c7ef3d4676b6437e29f34a253546fd08c9ff75e88 800 kind=0
 module fn fn.wasm sha256:ed2afa16fb3dd4a8c403e5ad07c1922038c6ee435fcd84670e3ea3bfbbe9ad33 19943 kind=1 arity=65
-leaf meta 0 "eve.net.sha256/schedule"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.sha256"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01schedule"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01w16"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vector?"
 leaf fn 1 "map?"
 leaf fn 2 "record?"
@@ -46,12 +29,10 @@ leaf fn 22 "eve.net.sha256/add"
 leaf fn 23 "vs.core/rt-conj-door"
 leaf fn 24 "vs.core/prog--conj!--2"
 leaf fn 25 "conj"
-inline eve.net.sha256/rotr
-inline eve.net.sha256/shr
-inline eve.net.sha256/xor3
 type 1 [:all [t0 t1 t2] [[:Conj t1 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] t2] [:Counted t1] [:Join t0 t2 t1]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.sha256/schedule" ["w16"] [1 :if [2 :if [3 :op "vector?" ["any"] [4 :var "w16"]] [5 :const :true] [6 :if [7 :any "no-axiom clojure.core/map?"] [8 :if [9 :any "no-axiom clojure.core/record?"] [10 :const :false] [11 :any "no-axiom clojure.core/nil?"]] [12 :const :false]]] [13 :loop [["w" [14 :var "w16"]]] [15 :if [16 :any "= of other than numbers and chars"] [17 :var "w"] [18 :let "i" [19 :any "count-receiver"] [20 :let "a" [21 :any "dom nth"] [22 :let "b" [23 :any "dom nth"] [24 :let "s0" [25 :call "eve.net.sha256/xor3" [26 :call "eve.net.sha256/rotr" [27 :var "a"] [28 :const 7]] [29 :call "eve.net.sha256/rotr" [30 :var "a"] [31 :const 18]] [32 :call "eve.net.sha256/shr" [33 :var "a"] [34 :const 3]]] [35 :let "s1" [36 :call "eve.net.sha256/xor3" [37 :call "eve.net.sha256/rotr" [38 :var "b"] [39 :const 17]] [40 :call "eve.net.sha256/rotr" [41 :var "b"] [42 :const 19]] [43 :call "eve.net.sha256/shr" [44 :var "b"] [45 :const 10]]] [46 :recur [47 :let "t__tdf531134732_2" [48 :var "w"] [49 :let "x__tdf531134732_2" [50 :call "eve.net.sha256/add" [51 :any "dom nth"] [52 :var "s0"] [53 :any "dom nth"] [54 :var "s1"]] [55 :any "conj-receiver"]]]]]]]]]]] [56 :loop [["w'1" [57 :var "w16"]]] [58 :if [59 :any "= of other than numbers and chars"] [60 :var "w'1"] [61 :let "i'1" [62 :any "count-receiver"] [63 :let "a'1" [64 :any "dom nth"] [65 :let "b'1" [66 :any "dom nth"] [67 :let "s0'1" [68 :call "eve.net.sha256/xor3" [69 :call "eve.net.sha256/rotr" [70 :var "a'1"] [71 :const 7]] [72 :call "eve.net.sha256/rotr" [73 :var "a'1"] [74 :const 18]] [75 :call "eve.net.sha256/shr" [76 :var "a'1"] [77 :const 3]]] [78 :let "s1'1" [79 :call "eve.net.sha256/xor3" [80 :call "eve.net.sha256/rotr" [81 :var "b'1"] [82 :const 17]] [83 :call "eve.net.sha256/rotr" [84 :var "b'1"] [85 :const 19]] [86 :call "eve.net.sha256/shr" [87 :var "b'1"] [88 :const 10]]] [89 :recur [90 :any "conj-receiver"]]]]]]]]]]]
 cost none :any 7
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

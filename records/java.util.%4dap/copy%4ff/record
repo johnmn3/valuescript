@@ -2,38 +2,42 @@ vs-record 1
 name java.util.Map/copyOf
 source src/java/util/Map.vs
 span sha256:67cd8e3279e4d09d7c31bffc5a1275ce9280afc5f19ce3b90780aab0188980ba 194
-module fn fn.wasm sha256:8ea7659b350515c03cc6f2b532ca50aa668e586ea81e2ceb8448bccd45f0d66b 2186 kind=1 arity=65
+module fn fn.wasm sha256:c25c073d1753c759186c1ebebc24c0102cc3d8080e4e40e7839a0a3871b61dc3 2287 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "string?"
-leaf fn 4 "vs.interop/class-name-of"
-leaf fn 5 "#"
-leaf fn 6 "entrySet"
-leaf fn 7 "str"
-leaf fn 8 "vs.interop/-methods"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "contains?"
-leaf fn 12 "vs.interop/find-method*"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "assoc"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "vs.interop/invoke"
-leaf fn 19 "vec"
-leaf fn 20 "seq"
-leaf fn 21 "java.lang.NullPointerException"
-leaf fn 22 "\x02:message"
-leaf fn 23 "\x02:cause"
-leaf fn 24 "vs.core/rt-kvmap-own"
-leaf fn 25 "throw-error"
-leaf fn 26 "java.util.Map/-map-of"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "string?"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "entrySet"
+leaf fn 8 "str"
+leaf fn 9 "vs.interop/-methods"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "contains?"
+leaf fn 13 "get"
+leaf fn 14 "vs.interop/find-method*"
+leaf fn 15 "vs.core/rt-win-open"
+leaf fn 16 "vs.core/rt-win-q1"
+leaf fn 17 "vs.core/rt-win-q2"
+leaf fn 18 "assoc"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "vs.interop/invoke"
+leaf fn 21 "vec"
+leaf fn 22 "seq"
+leaf fn 23 "java.lang.NullPointerException"
+leaf fn 24 "\x02:message"
+leaf fn 25 "\x02:cause"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "throw-error"
+leaf fn 28 "java.util.Map/-map-of"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join :nil t2 [:or :nil t3]] [:Join [:vec [:any :apply-unknown]] t5 t2] [:Join [:vec t4] :nil t5] [:Seqable [:or :nil t0] t4] [:Seqable [:or :nil t3] t6] [:Seqable t6 t7]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Map/copyOf" ["m"] [1 :let "es" [2 :call "java.util.AbstractMap/-as-entries" [3 :var "m"]] [4 :let "_" [5 :if [6 :any "no-axiom nil?"] [7 :call "vs.interop/throw!" [8 :const :other] [9 :const nil]] [10 :const nil]] [11 :call "java.util.Map/-map-of" [12 :var "es"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

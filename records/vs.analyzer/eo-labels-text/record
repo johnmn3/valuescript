@@ -3,7 +3,6 @@ name vs.analyzer/eo-labels-text
 source src/vs/analyzer.vs
 span sha256:29a4400e2f5f34ba8d0895eb56b910d3eb09f9f3166519b2cd843faa0ac0a3d7 227
 module fn fn.wasm sha256:c71a378052e445a7d9ac2ee5b53a01a80ac7fcf2372b27a174dedc5b01538cee 2494 kind=1
-module meta meta.wasm sha256:334d31100868506d982b3032231525d8916880205b64dc8ce36514ea542a4603 669 kind=0
 leaf fn 0 ""
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "alloc"
@@ -17,24 +16,12 @@ leaf fn 9 ","
 leaf fn 10 "str"
 leaf fn 11 "-"
 leaf fn 12 "vs.core/num-bnot"
-leaf meta 0 "vs.analyzer/eo-labels-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-labels-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bits"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-label-bit
 inline vs.analyzer/eo-label-name
 type 1 [:fn [[:long] :string]]
 typed 0 long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

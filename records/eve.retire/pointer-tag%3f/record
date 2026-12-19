@@ -2,30 +2,12 @@ vs-record 1
 name eve.retire/pointer-tag?
 source vendor/eve/src/eve/retire.cljc
 span sha256:258334ac87acb59436c27ae50304a37286c9a8b8a9c845408af5c74c94bfc83c 281
-module meta meta.wasm sha256:d189a42f73fe555bde2cead4f6bb15dc4e237d820c012ebca0e062672cd694cb 1023 kind=0
 module fn fn.wasm sha256:6eb8618a1d6e1e1e0225c3b61fc6e3d780530291b9e4841124f8c578117355b8 983 kind=1 arity=65
-leaf meta 0 "eve.retire/pointer-tag?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.retire"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pointer-tag?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A tag whose EVE bytes are a pointer to a value of its own: a collection (0x10-0x13), an eve array (0x1C, 0x1D),\x0a   an obj (0x1E), an eve value array (0x1F), an eve-deftype (0x40-0xEC)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tag"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-le"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.retire/pointer-tag?" ["tag"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom vs.core/num-le"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-le"] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :let "and__0'1" [13 :any "no-axiom vs.core/num-le"] [14 :if [15 :var "and__0'1"] [16 :any "no-axiom vs.core/num-le"] [17 :var "and__0'1"]]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "and__0'2" [22 :any "no-axiom vs.core/num-le"] [23 :if [24 :var "and__0'2"] [25 :any "no-axiom vs.core/num-le"] [26 :var "and__0'2"]]]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

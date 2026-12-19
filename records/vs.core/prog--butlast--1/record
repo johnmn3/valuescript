@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--butlast--1
 source src/vs/core.vs
 span sha256:01e09134c122f57285693b4cc2231afe4d985d30822e4d56168b7d1870fe8989 516
-module fn fn.wasm sha256:d620da68e9b40dd5858954252ffcb369e9af9028a82f0943a8219c82e4f556df 1472 kind=1
+module fn fn.wasm sha256:044c2625d91daa500c1602908625eb69d8296b718c43814eaf012892469b3041 1628 kind=1
 module meta meta.wasm sha256:a826c3a882d8cd8354a973cfb89cb64baa66dae010df7e9b7a1595794129633f 662 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
@@ -33,5 +33,7 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

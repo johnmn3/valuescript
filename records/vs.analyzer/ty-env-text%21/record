@@ -3,7 +3,6 @@ name vs.analyzer/ty-env-text!
 source src/vs/analyzer.vs
 span sha256:5ba302f8830d6b9ace00acfdef9088a673615b8ded9f357dad47546a214f6e70 529
 module fn fn.wasm sha256:497a38e87529ad5b4c5d2044f859681bb2d1497e6ee540f7555549593fc93afc 1428 kind=1
-module meta meta.wasm sha256:747ad535a319e368b8a3150d58dacf1d1a6ffee66b8c102466840e79c75f1b04 721 kind=0
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,24 +18,8 @@ leaf fn 11 "vs.analyzer/ty-ver"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "\x02:term"
 leaf fn 14 "\x02:v"
-leaf meta 0 "vs.analyzer/ty-env-text!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-env-text!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01text"
-leaf meta 11 "\x01term"
-leaf meta 12 "\x01deps"
-leaf meta 13 "\x01nf"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

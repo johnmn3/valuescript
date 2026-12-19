@@ -1,12 +1,12 @@
 apply
 binary
 binary?
-bit-and
 keyword?
 map
 nil?
 string?
 symbol?
+vs.core/num-band
 vs.core/rt-bin-of
 vs.macros/cond-core
 vs.macros/defn-core

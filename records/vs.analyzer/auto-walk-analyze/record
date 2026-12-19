@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:ee0c259978f31c1609729d83a425417af8ba8797b6a8caca3373634629f28079 3038
 module fn fn.wasm sha256:cfd5ac235c370abf5105efccd4c939f82497163ebab95f6132b3b5e1f73744aa 13652 kind=1
 module clo-c6c2c1369939416a clo-c6c2c1369939416a.wasm sha256:6638cc01393387306a7c7f5f6f14d7395fd7f982aa32c570ba9c775804963efa 361 kind=1 cid=clo-c6c2c1369939416a capc=1 argc=1
-module meta meta.wasm sha256:a417c10571fea2a0c55d2479b7cbfa8eaa1c718ee89a6fb71083913f3d92b1c7 719 kind=0
 leaf fn 0 "vs.analyzer/eo-note-source-def!"
 leaf fn 1 "vs.analyzer/auto-walk-busy"
 leaf fn 2 "lookup-value"
@@ -85,23 +84,6 @@ leaf fn 76 "vs.analyzer/auto-walk-has?"
 leaf fn 77 "vs.macros/auto-walk-form"
 leaf fn 78 "vs.analyzer/vs-analyze"
 leaf clo-c6c2c1369939416a 0 "vs.analyzer/pl-chain-silent?"
-leaf meta 0 "vs.analyzer/auto-walk-analyze"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01auto-walk-analyze"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-on?
 inline vs.analyzer/esc-cap-top
 inline vs.analyzer/f1-on?
@@ -113,6 +95,9 @@ inline vs.analyzer/shape-off?
 inline vs.analyzer/zh-on?
 inline vs.analyzer/zh-splice
 inline vs.analyzer/zh-walk-top
-type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :nil [:or :nil t0]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] :nil [:or :nil t1]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/auto-walk-analyze vs.analyzer/eo-note-source-def! vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -5,7 +5,7 @@ span sha256:33eda3e8a06d7fcd6d4c2e6251fcd207f709a39c7b1f9831eadf3a00a7fad427 112
 module meta meta.wasm sha256:6aba712957765188b21c1eb156a8f749d0b78c8492bc6fa20d4881c2ff2544e0 928 kind=0
 module value value.wasm sha256:8e9656967f82133295084c723bf73624bdd1498b7efae064b6dcb4f669d7e014 518 kind=2
 module meta.1 meta.1.wasm sha256:08bf19845c3da20abcf450c18654dd89410e97752841abb0a62a4900b6845867 698 kind=0
-module fn fn.wasm sha256:ff15adc6a6cbf125a8bf00908923c58246987354d122a8ddc8f75cd26c66237a 1860 kind=1 arity=65
+module fn fn.wasm sha256:6b209924dc0a2a3bd39f31bc8f30a53a3dbe84f62b96bfd2e80fe215153fc725 1882 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/bytes-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,7 +51,7 @@ leaf fn 5 "map?"
 leaf fn 6 "\x02:vs-type"
 leaf fn 7 "get"
 leaf fn 8 "java.lang.Class"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "\x02:name"
 leaf fn 11 "vs.interop/class-name-of"
 leaf fn 12 "vs.interop/linearize"
@@ -67,8 +67,10 @@ leaf fn 21 "ex-info"
 leaf fn 22 "throw-error"
 inline eve.flat.chunk/chunk-bytes
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:open-protocol "eve.flat.chunk/IFlatHandle"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/bytes-of" ["h"] [1 :call "eve.flat.chunk/chunk-bytes" [2 :var "h"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

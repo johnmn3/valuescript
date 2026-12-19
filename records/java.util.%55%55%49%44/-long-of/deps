@@ -1,4 +1,5 @@
-*
-+
 java.util.UUID/-signed32
+vs.core/num-add
+vs.core/num-mul
+vs.core/rt-lng-bits
 vs.macros/defn-core

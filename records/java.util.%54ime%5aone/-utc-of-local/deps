@@ -1,7 +1,9 @@
--
->
-get
 java.util.TimeZone/-in-dst?
 java.util.TimeZone/-info
+vs.core/num-gt
+vs.core/num-sub
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/and-core
 vs.macros/defn-core

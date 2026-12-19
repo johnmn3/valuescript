@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/prog--assoc--3
 vs.core/prog--contains?--2
 vs.core/prog--dissoc--2
@@ -8,10 +6,6 @@ vs.core/prog--get--3
 vs.core/prog--next
 vs.core/prog--nth--3
 vs.core/prog--seq
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.cost.infer/heap-value?
 source src/vs/cost/infer.vs
 span sha256:e3240de726bc8b9e547e6f0a9bbcd12d8111dc63b0797535e405f2705caae171 565
 module fn fn.wasm sha256:54502737e4dde3ce8996b89e233d5816d8a1c923852dde0d940ae739216b0582 2978 kind=1
-module meta meta.wasm sha256:07a2e42f20b26fca180f61f60b8f15cddded82ea342e28e5925f87820a223cda 1046 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:const"
 leaf fn 2 "identical?"
@@ -25,30 +24,10 @@ leaf fn 17 "\x02:answers"
 leaf fn 18 "\x02:call"
 leaf fn 19 "\x02:self"
 leaf fn 20 "vs.core/num-not-equals"
-leaf meta 0 "vs.cost.infer/heap-value?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01heap-value?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "may node n answer a heap value, which a closing scope keeps (S1): a local no op takes raw, an op that answers no\x0a   scalar, a call of another definition, a closure, anything unknown; a self call is judged by the other results"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01_"
-leaf meta 13 "\x01k"
-leaf meta 14 "\x01a"
-leaf meta 15 "\x01b"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-starts?
 inline vs.cost.infer/scalar
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :raws] t5] [:Get t0 [:key :self] t6] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2] [:Seqable t1 t8] [:Seqable t5 t7]] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

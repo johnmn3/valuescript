@@ -3,31 +3,13 @@ name vs.meter.schedule/op-key
 source src/vs/meter/schedule.vs
 span sha256:9aba6164baf759ed53401edccbc70816f692e5010b86f406968e4d1e744da25a 472
 module fn fn.wasm sha256:90a2ca0a8a3671d4a1d29a5e013fe93b27b38d2808179511885dfd7dfc8ff712 579 kind=1
-module meta meta.wasm sha256:fc4f365f81b5e0ac68709b7bc14320778c47dfe2c7ad2c94021a74a012142b8d 1143 kind=0
 leaf fn 0 "vs.core/num-mul"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-double"
-leaf meta 0 "vs.meter.schedule/op-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01op-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a prefixed operator's S0 key: its prefix (0xfc, 0xfe) x 65536 + its sub-opcode; an operator with no prefix is keyed\x0a   by its opcode byte itself. One arity, as every function a program calls here: a program reaches this corpus namespace\x0a   through the pair's rows, where a call of a function of two arities binds a trap (MEASURED, pair P2 of ts/unit-7,\x0a   2026-12-14: `RUN-TRIP form 43 vs.meter.schedule/op-key`)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01prefix"
-leaf meta 12 "\x01sub"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t3 t1 t2] [:Arith :mul t0 :long t3]] [:fn [[t0 t1] t2]]]
 typed 0 long,long>long fn$t0
 typed 1 double,double>double fn$t1
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/par-trace?
 source src/vs/analyzer.vs
 span sha256:ce9ee358a90b1d1a38e8e265a10ceede482f00dafde71de2a0d10528a4267d18 194
 module fn fn.wasm sha256:521e7e062c7374439f4f79ad1f1ea5559259f990f98a75e90b87f1476bd69cce 1350 kind=1
-module meta meta.wasm sha256:9364f6f3f5a5e29e4097fc3aedcb93c23cb6129354691568513d46f87b380383 642 kind=0
 leaf fn 0 "vs.analyzer/par-trace-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,19 +12,9 @@ leaf fn 5 "VS_PAR_TRACE"
 leaf fn 6 "System/getenv"
 leaf fn 7 "1"
 leaf fn 8 "reset!"
-leaf meta 0 "vs.analyzer/par-trace?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-trace?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
+caps wasi:cli/environment
+caps-direct wasi:cli/environment System/getenv
+caps-path wasi:cli/environment vs.analyzer/par-trace? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

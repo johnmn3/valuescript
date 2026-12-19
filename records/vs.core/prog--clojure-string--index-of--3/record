@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-string--index-of--3
 source src/vs/core.vs
 span sha256:3ceb3e3c56f90e739bb9fb099a59ca24826069884de47460418e75d5149282e4 196
-module fn fn.wasm sha256:47c41ace0d3d06463126660dc805b945e1569bf4775898414c603ffa87b4bb51 1031 kind=1
+module fn fn.wasm sha256:e17c459f9d2264e1bb0b47d54c026064fcd35f646e557327f00295bfc0a1b34d 1187 kind=1
 module meta meta.wasm sha256:708be263e4eb4e41559227df3a2885b95a4cb6aeff863a7d3b506abbe574e66d 723 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-str-find"
@@ -25,5 +25,6 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t2 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-str-find"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

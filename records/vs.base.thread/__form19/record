@@ -6,6 +6,6 @@ module meta meta.wasm sha256:47ad8ad5c8992e237647daf8898246fe00f074f93d31a0c320e
 leaf meta 0 "vs.base.thread/thread-pmap-chunked"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 140 stream
+pipeline abi modules 151 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

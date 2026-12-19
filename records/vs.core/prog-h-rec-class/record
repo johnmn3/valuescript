@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-class
 source src/vs/core.vs
 span sha256:f76f06822d9b67a9a4f6278b3a98647faf092000e07c37d265ce7f62180409ef 235
-module fn fn.wasm sha256:02b0d869b125763cb414673cf9217ae88434f1401238d2300b83075d93652464 1333 kind=1
-module meta meta.wasm sha256:04cb49be581cc1f72dffc1124eb2ff9d28a581263b71aeb90186327f11d19f82 662 kind=0
+module fn fn.wasm sha256:8237b3fde402c36cc9d4cd28989eb5d36f5519db235006aa2ef080d017bee17b 1489 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 ""
 leaf fn 2 "vs.core/-c2-get3"
@@ -18,21 +17,9 @@ leaf fn 10 "_"
 leaf fn 11 "vs.core/rt-ssub-r"
 leaf fn 12 "."
 leaf fn 13 "vs.core/num-add"
-leaf meta 0 "vs.core/prog-h-rec-class"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rec-class"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rec-munge
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

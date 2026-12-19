@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fxpull
 source src/vs/core.vs
 span sha256:e58c39ddd1e915afaedf1d844e8e45ef388ab5a81e2c66a7f834bc4800853e92 589
-module fn fn.wasm sha256:4e7bbcaea3254de6f78f3c0f730ea887298807d27a602c3e88a09c79b3d395cc 4319 kind=1
+module fn fn.wasm sha256:cf45775db35792d9c08e9a4a9eeb88323de7daa9f93c89686692022fc10d210c 4475 kind=1
 module meta meta.wasm sha256:a77fb873875a82d254416f1456a4c5525f7acdc94196687abc5d161a3ce5a0a5 711 kind=0
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/num-ge"
@@ -44,5 +44,7 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzstep
 inline vs.core/prog-h-reduced?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] :long] [:any :recursive-type]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit-wasm/-wuni-local-bytes-from
 source src/vs/jit_wasm.vs
 span sha256:c8e5e8430589d35a5fa4d0bacf0e3911d45beb11503aa6b630df131169f4e925 2913
 module fn fn.wasm sha256:c52eb725eafa53af5eb466a3bbffcb0511d8a761ece68bee350632efcc3a2f1a 60123 kind=1
-module meta meta.wasm sha256:e2946a6789602a324c2766f1932ce88b00c0f5efc2b333ce37d8539c5b8b5e0a 796 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -24,30 +23,12 @@ leaf fn 16 "vs.jit-wasm/frame-create"
 leaf fn 17 "conj"
 leaf fn 18 "vs.jit-wasm/scanread-scratch-count"
 leaf fn 19 "vs.jit-wasm/w5-body-scan16?"
-leaf meta 0 "vs.jit-wasm/-wuni-local-bytes-from"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wuni-local-bytes-from"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn"
-leaf meta 10 "\x01pairs"
-leaf meta 11 "\x01rung?"
-leaf meta 12 "\x01ng"
-leaf meta 13 "\x01ahk"
-leaf meta 14 "\x01sck"
-leaf meta 15 "\x01t1?"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] t3 t4 t5 [:or :nil t6]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

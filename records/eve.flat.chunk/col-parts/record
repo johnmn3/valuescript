@@ -2,31 +2,7 @@ vs-record 1
 name eve.flat.chunk/col-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:14def652460674a0151332b38d2bbfc748d87e1328befab329472c5a9e10c61b 187
-module meta meta.wasm sha256:d610c2119192a77934c429fedc73da9f0928f6963f62413579220949e2c64c03 1035 kind=0
-module fn fn.wasm sha256:be983426220e871d888ff6dd857d613ae71e57286873a555d1e3b12311c92007 3131 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/col-parts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01col-parts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "COL (0x23): [n varint][column]. The parsed column."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01off"
-leaf meta 17 "\x01long"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:494af0e2f5b1ac9440c80e008401a06c1a7ac5ee10846e73b51f82bf8a23decd 3449 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -39,10 +15,11 @@ leaf fn 8 "nth"
 leaf fn 9 "\x02:wide?"
 leaf fn 10 "eve.flat.chunk/parse-column"
 leaf fn 11 "vs.core/num-long"
-inline eve.flat-io/varint
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/col-parts" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]]] [5 :let "b" [6 :any "no-axiom vs.core/rt-field"] [7 :let "vec__0" [8 :call "eve.flat-io/varint" [9 :var "b"] [10 :op "inc" ["box"] [11 :var "off'1"]]] [12 :let "n" [13 :any "no-axiom clojure.core/nth"] [14 :let "p" [15 :any "no-axiom clojure.core/nth"] [16 :call "eve.flat.chunk/parse-column" [17 :var "b"] [18 :var "p"] [19 :var "n"] [20 :any "no-axiom vs.core/rt-field"]]]]]]]]
 cost none :any 6
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

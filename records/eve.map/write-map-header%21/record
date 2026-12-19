@@ -2,30 +2,7 @@ vs-record 1
 name eve.map/write-map-header!
 source vendor/eve/src/eve/map.cljc
 span sha256:b4c8cdae625eb0b8e3a626b895253ecc6618d1eb87da9672ed3a438e1f154e20 422
-module meta meta.wasm sha256:0d4a5d658ea0c2287a1eee2d03920257af75593871cd77d6e689db63bc1f34d7 1021 kind=0
 module fn fn.wasm sha256:2c3ac0f1f2b098f1d21e7077a1391727d15769133d6233ad261b4fced82002f3 13391 kind=1 arity=67
-leaf meta 0 "eve.map/write-map-header!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-map-header!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Allocate and write a 12-byte EveHashMap header. Returns slab offset."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01cnt"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01root-off"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "number?"
 leaf fn 2 "eve.slab-io/domains"
@@ -49,13 +26,11 @@ leaf fn 19 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
 leaf fn 20 "vs.core/num-long"
 leaf fn 21 "mmap/u8!"
 leaf fn 22 "mmap/u16!"
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-i32!
-inline eve.slab-io/write-u16!
-inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/write-map-header!" ["sio" "cnt" "root-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["cnt'1" [3 :op "long" ["raw"] [4 :var "cnt"]]] ["root-off'1" [5 :op "long" ["raw"] [6 :var "root-off"]]]] [7 :let "off" [8 :call "eve.slab-io/alloc!" [9 :var "sio'1"] [10 :const 12]] [11 :let "_" [12 :call "eve.slab-io/write-u8!" [13 :var "sio'1"] [14 :var "off"] [15 :const 0] [16 :any "op var"]] [17 :let "_'1" [18 :call "eve.slab-io/write-u8!" [19 :var "sio'1"] [20 :var "off"] [21 :const 1] [22 :const 1]] [23 :let "_'2" [24 :call "eve.slab-io/write-u16!" [25 :var "sio'1"] [26 :var "off"] [27 :const 2] [28 :const 0]] [29 :let "_'3" [30 :call "eve.slab-io/write-i32!" [31 :var "sio'1"] [32 :var "off"] [33 :any "op var"] [34 :var "cnt'1"]] [35 :let "_'4" [36 :call "eve.slab-io/write-i32!" [37 :var "sio'1"] [38 :var "off"] [39 :any "op var"] [40 :var "root-off'1"]] [41 :var "off"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/write-map-header!" ["sio" "cnt" "root-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["cnt'1" [3 :op "long" ["raw"] [4 :var "cnt"]]] ["root-off'1" [5 :op "long" ["raw"] [6 :var "root-off"]]]] [7 :let "off" [8 :call "eve.slab-io/alloc!" [9 :var "sio'1"] [10 :const 12]] [11 :let "_" [12 :call "eve.slab-io/write-u8!" [13 :var "sio'1"] [14 :var "off"] [15 :const 0] [16 :const "#'eve.map/EveHashMap-type-id"]] [17 :let "_'1" [18 :call "eve.slab-io/write-u8!" [19 :var "sio'1"] [20 :var "off"] [21 :const 1] [22 :const 1]] [23 :let "_'2" [24 :call "eve.slab-io/write-u16!" [25 :var "sio'1"] [26 :var "off"] [27 :const 2] [28 :const 0]] [29 :let "_'3" [30 :call "eve.slab-io/write-i32!" [31 :var "sio'1"] [32 :var "off"] [33 :const "#'eve.map/SABMAPROOT_CNT_OFFSET"] [34 :var "cnt'1"]] [35 :let "_'4" [36 :call "eve.slab-io/write-i32!" [37 :var "sio'1"] [38 :var "off"] [39 :const "#'eve.map/SABMAPROOT_ROOT_OFF_OFFSET"] [40 :var "root-off'1"]] [41 :var "off"]]]]]]]]]
 cost none :callee 8
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

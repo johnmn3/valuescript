@@ -1,6 +1,6 @@
-<=
->=
 java.lang.Character/cp
+vs.core/num-ge
+vs.core/num-le
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

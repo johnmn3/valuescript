@@ -1,0 +1,14 @@
+vs-record 1
+name clo-a9fd4ffb7219422d
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-a9fd4ffb7219422d clo-a9fd4ffb7219422d.wasm sha256:08d7fd2eaddda34dd411e78aa273f9fc8de49045190b23455cb47de0a25f4ff0 1555 kind=1 cid=clo-a9fd4ffb7219422d capc=0 argc=1 arity=65
+leaf clo-a9fd4ffb7219422d 0 "number?"
+leaf clo-a9fd4ffb7219422d 1 "NaN?"
+leaf clo-a9fd4ffb7219422d 2 "vs.core/num-double"
+leaf clo-a9fd4ffb7219422d 3 "vs.core/rt-lng-bits"
+leaf clo-a9fd4ffb7219422d 4 "vs.core/num-le"
+leaf clo-a9fd4ffb7219422d 5 "vs.core/num-ge"
+leaf clo-a9fd4ffb7219422d 6 "vs.core/num-long"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

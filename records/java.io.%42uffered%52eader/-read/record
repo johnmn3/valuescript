@@ -3,43 +3,49 @@ name java.io.BufferedReader/-read
 source src/java/io/BufferedReader.vs
 span sha256:bbc3dfde81bfd9194486d5c65865a2fbc86256b8be7bf3c0628458b862586b55 330
 module fn fn.wasm sha256:e881a131cfac2f5a3f8ab56531d5cc6cfd9fefd49c62a03328358e739b7a8491 458 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:56795cf1d4fcc0391c51bd292699ae1866289688b9d29bc212cfd459330440f0 507 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:98ac155d86964088aa015c84e9afc55c51ed6882f1ee4ecb489ebf9d2617e9a7 2310 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:f7aa643c7d870687ab197228c571e5b3943e9216cccd1084da44ec258f3c09dd 520 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:ab455f0ed83969982f051d3f808e54e965df854a8e4c1c06124d397ab454c7ec 4239 kind=1 arity=68
 leaf fn 0 "java.io.BufferedReader/-read1"
-leaf fn.1 0 "count"
+leaf fn.1 0 "vs.core/char-count"
 leaf fn.1 1 "java.io.BufferedReader/-read"
 leaf fn.2 0 "\x02:st"
-leaf fn.2 1 "get"
-leaf fn.2 2 "deref"
-leaf fn.2 3 "\x02:closed"
-leaf fn.2 4 "\x02:vs-type"
-leaf fn.2 5 "java.io.IOException"
-leaf fn.2 6 "\x02:message"
-leaf fn.2 7 "Stream closed"
-leaf fn.2 8 "\x02:cause"
-leaf fn.2 9 "vs.core/rt-kvmap-own"
-leaf fn.2 10 "throw-error"
-leaf fn.2 11 "count"
-leaf fn.2 12 "less-than"
-leaf fn.2 13 "greater-than"
-leaf fn.2 14 "Range ["
-leaf fn.2 15 ", "
-leaf fn.2 16 " + "
-leaf fn.2 17 ") out of bounds for length "
-leaf fn.2 18 "str"
-leaf fn.2 19 "java.lang.IndexOutOfBoundsException"
-leaf fn.2 20 "values-equal"
-leaf fn.2 21 "java.io.BufferedReader/-read-chars"
-leaf fn.2 22 "vector?"
-leaf fn.2 23 "java.lang.UnsupportedOperationException"
-leaf fn.2 24 "a vector is not a mutable char array"
-leaf fn.2 25 "nth"
-leaf fn.2 26 "char"
-leaf fn.2 27 "aset"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t2] [:Counted t4] [:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Get t1 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Get t1 [:key :st] [:atom t5]] [:Get t3 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Get t3 [:key :st] [:atom t7]] [:Get t5 [:key :closed] t6] [:Get t7 [:key :closed] t8]] [:fn [[t0] [:any [:arity "assoc" 5]]] [[t1 t2] :long] [[t3 t4 :string :string] :long]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.2 1 "vs.core/rt-get-door"
+leaf fn.2 2 "vs.core/prog--get--2"
+leaf fn.2 3 "deref"
+leaf fn.2 4 "\x02:closed"
+leaf fn.2 5 "\x02:vs-type"
+leaf fn.2 6 "java.io.IOException"
+leaf fn.2 7 "\x02:message"
+leaf fn.2 8 "Stream closed"
+leaf fn.2 9 "\x02:cause"
+leaf fn.2 10 "vs.core/rt-kvmap-own"
+leaf fn.2 11 "throw-error"
+leaf fn.2 12 "vs.core/rt-count-raw"
+leaf fn.2 13 "vs.core/char-count"
+leaf fn.2 14 "vs.core/num-lt"
+leaf fn.2 15 "vs.core/num-add"
+leaf fn.2 16 "vs.core/rt-lng-bits"
+leaf fn.2 17 "vs.core/num-gt"
+leaf fn.2 18 "Range ["
+leaf fn.2 19 ", "
+leaf fn.2 20 " + "
+leaf fn.2 21 ") out of bounds for length "
+leaf fn.2 22 "str"
+leaf fn.2 23 "java.lang.IndexOutOfBoundsException"
+leaf fn.2 24 "java.io.BufferedReader/-read-chars"
+leaf fn.2 25 "vector?"
+leaf fn.2 26 "java.lang.UnsupportedOperationException"
+leaf fn.2 27 "a vector is not a mutable char array"
+leaf fn.2 28 "vs.core/rt-nth-door"
+leaf fn.2 29 "vs.core/prog--nth--2"
+leaf fn.2 30 "char"
+leaf fn.2 31 "aset"
+leaf fn.2 32 "vs.core/num-equals"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89 t90 t91 t92 t93 t94 t95 t96 t97 t98 t99 t100 t101 t102 t103 t104 t105 t106 t107 t108 t109 t110 t111 t112 t113 t114] [[:Assoc t10 [:key :nx] t11 t12] [:Assoc t13 [:key :slf] :boolean t7] [:Assoc t14 [:key :slf] :boolean t10] [:Assoc t5 [:key :nx] :long t6] [:Assoc t7 [:key :nx] t8 t9] [:Counted t2] [:Counted t4] [:Get [:or :nil t40] :keyword :keyword] [:Get [:or :nil t40] [:key :vs-type] t65] [:Get [:or :nil t41] :keyword :keyword] [:Get [:or :nil t41] [:key :vs-type] t66] [:Get [:or :nil t42] :keyword :keyword] [:Get [:or :nil t42] [:key :vs-type] t67] [:Get [:or :nil t43] :keyword :keyword] [:Get [:or :nil t43] [:key :vs-type] t68] [:Get [:or :nil t44] :keyword :keyword] [:Get [:or :nil t44] [:key :vs-type] t69] [:Get [:or :nil t45] :keyword :keyword] [:Get [:or :nil t45] [:key :vs-type] t70] [:Get t0 [:key :st] [:atom t5]] [:Get t1 [:key :st] [:atom t13]] [:Get t1 [:key :st] [:atom t36]] [:Get t10 [:key :cb] t21] [:Get t10 [:key :nx] t11] [:Get t12 [:key :cap] t19] [:Get t12 [:key :cb] [:vec t31]] [:Get t12 [:key :cb] [:vec t32]] [:Get t12 [:key :cb] [:vec t33]] [:Get t12 [:key :cb] [:vec t34]] [:Get t12 [:key :lim] t50] [:Get t12 [:key :mk] :long] [:Get t12 [:key :nc] t55] [:Get t12 [:key :nx] :long] [:Get t13 [:key :cap] t16] [:Get t13 [:key :cb] [:vec t23]] [:Get t13 [:key :cb] [:vec t24]] [:Get t13 [:key :in] [:or :nil t40]] [:Get t13 [:key :in] [:or :nil t41]] [:Get t13 [:key :in] [:or :nil t42]] [:Get t13 [:key :lim] t47] [:Get t13 [:key :mk] :long] [:Get t13 [:key :nc] t52] [:Get t13 [:key :nx] :long] [:Get t13 [:key :slf] t57] [:Get t13 [:key :tb] t60] [:Get t13 [:key :ts] [:or :nil t63]] [:Get t14 [:key :cap] t17] [:Get t14 [:key :cb] [:vec t25]] [:Get t14 [:key :cb] [:vec t26]] [:Get t14 [:key :in] [:or :nil t43]] [:Get t14 [:key :in] [:or :nil t44]] [:Get t14 [:key :in] [:or :nil t45]] [:Get t14 [:key :lim] t48] [:Get t14 [:key :mk] :long] [:Get t14 [:key :nc] t53] [:Get t14 [:key :nx] :long] [:Get t14 [:key :slf] t58] [:Get t14 [:key :tb] t61] [:Get t14 [:key :ts] [:or :nil t64]] [:Get t3 [:key :st] [:atom t14]] [:Get t3 [:key :st] [:atom t38]] [:Get t36 [:key :closed] t37] [:Get t38 [:key :closed] t39] [:Get t5 [:key :cap] t15] [:Get t5 [:key :cb] [:vec t22]] [:Get t5 [:key :closed] t35] [:Get t5 [:key :lim] t46] [:Get t5 [:key :mk] :long] [:Get t5 [:key :nc] t51] [:Get t5 [:key :nx] :long] [:Get t5 [:key :slf] t56] [:Get t5 [:key :tb] t59] [:Get t5 [:key :ts] [:or :nil t62]] [:Get t7 [:key :cb] t20] [:Get t7 [:key :nx] t8] [:Get t9 [:key :cap] t18] [:Get t9 [:key :cb] [:vec t27]] [:Get t9 [:key :cb] [:vec t28]] [:Get t9 [:key :cb] [:vec t29]] [:Get t9 [:key :cb] [:vec t30]] [:Get t9 [:key :lim] t49] [:Get t9 [:key :mk] :long] [:Get t9 [:key :nc] t54] [:Get t9 [:key :nx] :long] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t22]] t76] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t23]] t78] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t24]] t80] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t25]] t82] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t26]] t84] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t27]] t86] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t28]] t88] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t29]] t90] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t30]] t92] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t31]] t94] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t32]] t96] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t33]] t98] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t34]] t100] [:Join [:tuple t12 :long [:tuple]] t100 t101] [:Join [:tuple t12 :long [:tuple]] t94 t95] [:Join [:tuple t12 :long [:tuple]] t96 t97] [:Join [:tuple t12 :long [:tuple]] t98 t99] [:Join [:tuple t13 :long [:tuple]] t78 t79] [:Join [:tuple t13 :long [:tuple]] t80 t81] [:Join [:tuple t14 :long [:tuple]] t82 t83] [:Join [:tuple t14 :long [:tuple]] t84 t85] [:Join [:tuple t5 :long [:tuple]] t76 t77] [:Join [:tuple t9 :long [:tuple]] t86 t87] [:Join [:tuple t9 :long [:tuple]] t88 t89] [:Join [:tuple t9 :long [:tuple]] t90 t91] [:Join [:tuple t9 :long [:tuple]] t92 t93] [:Join t15 t46 t71] [:Join t16 t47 t72] [:Join t17 t48 t73] [:Join t18 t49 t74] [:Join t19 t50 t75] [:Num t11] [:Num t8] [:Seqable t101 t114] [:Seqable t77 t102] [:Seqable t79 t103] [:Seqable t81 t104] [:Seqable t83 t105] [:Seqable t85 t106] [:Seqable t87 t107] [:Seqable t89 t108] [:Seqable t91 t109] [:Seqable t93 t110] [:Seqable t95 t111] [:Seqable t97 t112] [:Seqable t99 t113]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]] [[t1 t2] :long] [[t3 t4 :string :string] :long]]]
+pipeline abi modules 136 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.BufferedReader/-read" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

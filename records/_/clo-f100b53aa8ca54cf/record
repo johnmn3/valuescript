@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f100b53aa8ca54cf
+source src/java/lang/Object.vs
+span sha256:9ea5f4cf393e13f1bc162ea1e40fecda3cdd6235369d2a363af2fac3c6d6b1c9 404
+module clo-f100b53aa8ca54cf clo-f100b53aa8ca54cf.wasm sha256:bb82aca817b5578dcedc991bada2dd64c5f021480542d6a08c8421efd33ac422 1597 kind=1 cid=clo-f100b53aa8ca54cf capc=1 argc=2 arity=67
+leaf clo-f100b53aa8ca54cf 0 "vs.core/rt-count-raw"
+leaf clo-f100b53aa8ca54cf 1 "vs.core/char-count"
+leaf clo-f100b53aa8ca54cf 2 "vs.core/rt-lng-bits"
+leaf clo-f100b53aa8ca54cf 3 "vs.core/rt-nth-door"
+leaf clo-f100b53aa8ca54cf 4 "vs.core/prog--nth--2"
+leaf clo-f100b53aa8ca54cf 5 "reduced?"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

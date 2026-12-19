@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/-agg-splice-free-ok?
 source src/vs/macros.vs
 span sha256:a5c03e50dcbaf2dfe460c38bd92d6d6237410ea66fd703b99efbc250802df67f 607
-module fn fn.wasm sha256:b38c791599c6417f1bc2f96bfb4275a5f5db1d7356f879718d781aff8a7e834c 5497 kind=1
-module meta meta.wasm sha256:3c81a9785233a74f4c6eb841f8cc19fec5c0ea2e1002fb11b236d1bc64d0b57e 747 kind=0
+module fn fn.wasm sha256:b8479e735bbef05440ac2608698a416fc1cd6767b3edcc4a68a53d1b0d0efaba 5653 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -16,27 +15,12 @@ leaf fn 8 "macro"
 leaf fn 9 "vs.reader-host/keyword"
 leaf fn 10 "vs.macros/-agg-flags-has?"
 leaf fn 11 "twice-defined"
-leaf meta 0 "vs.macros/-agg-splice-free-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-splice-free-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01sc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-index
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-kw
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,28 +2,7 @@ vs-record 1
 name eve.tally/refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:59b1853b9b783a8b295a8ad839d5cbdb6f865fa6b0d225cfe589cf43ed3a34c8 2876
-module meta meta.wasm sha256:e8ceb998e5986049450577c6f80e3ca1e4ed7c48a2d86f2b116c378286451a05 913 kind=0
-module fn fn.wasm sha256:5afc6401152627622626624c442e7b918336aeee05847725f6625daeaead1e0b 111798 kind=1 arity=67
-leaf meta 0 "eve.tally/refs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01refs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The [offset kind] pairs block off of kind references, one level."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01kind"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:17e35602b341c3a2477212f6b17c5e2559dce0a41d97ae6c457251a2dae3c0b2 111486 kind=1 arity=67
 leaf fn 0 "vector?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-nth-door"
@@ -84,7 +63,7 @@ leaf fn 56 "vs.core/num-int"
 leaf fn 57 "vs.core/num-ge"
 leaf fn 58 "\x02:deftype"
 leaf fn 59 "\x02:opaque"
-leaf fn 60 "transient"
+leaf fn 60 "vs.core/rt-accnew"
 leaf fn 61 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 62 "deref"
 leaf fn 63 "vs.core/rt-get-door"
@@ -92,27 +71,16 @@ leaf fn 64 "vs.core/prog--get--2"
 leaf fn 65 "vs.core/rt-indexed?"
 leaf fn 66 "vs.core/rt-count-raw"
 leaf fn 67 "vs.core/char-count"
-leaf fn 68 "vs.core/rt-conj-door"
-leaf fn 69 "vs.core/prog--conj!--2"
-leaf fn 70 "reduced?"
-leaf fn 71 "unreduced"
-leaf fn 72 "vs.core/rt-range-parts"
-leaf fn 73 "seq"
-leaf fn 74 "first"
-leaf fn 75 "next"
-leaf fn 76 "conj!"
-leaf fn 77 "persistent!"
-inline eve.slab-io/read-i32
-inline eve.tally/cache+
-inline eve.tally/live-slots
-inline eve.tally/live?
-inline eve.tally/root-kind
-inline eve.tally/shamt-refs
-inline eve.tally/tail-offset
-inline eve.tally/type-layout
+leaf fn 68 "vs.core/rt-accpush"
+leaf fn 69 "vs.core/rt-range-parts"
+leaf fn 70 "seq"
+leaf fn 71 "first"
+leaf fn 72 "next"
+leaf fn 73 "persistent!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Seqable t1 t4]] [:fn [[t0 :long t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.tally/refs" ["sio" "off" "kind"] [1 :let "k" [2 :if [3 :any "no-axiom vector?"] [4 :any "dom nth"] [5 :var "kind"]] [6 :let "case__0" [7 :var "k"] [8 :if [9 :any "= of other than numbers and chars"] [10 :let "r" [11 :call "eve.slab-io/read-i32" [12 :var "sio"] [13 :var "off"] [14 :const 8]] [15 :call "eve.tally/cache+" [16 :var "sio"] [17 :var "off"] [18 :if [19 :call "eve.tally/live?" [20 :var "r"]] [21 :any "vector-items"] [22 :op "vector" []]]]] [23 :if [24 :any "= of other than numbers and chars"] [25 :call "eve.tally/hamt-refs" [26 :var "sio"] [27 :var "off"]] [28 :if [29 :any "= of other than numbers and chars"] [30 :let "r'1" [31 :call "eve.slab-io/read-i32" [32 :var "sio"] [33 :var "off"] [34 :const 8]] [35 :call "eve.tally/cache+" [36 :var "sio"] [37 :var "off"] [38 :if [39 :call "eve.tally/live?" [40 :var "r'1"]] [41 :any "vector-items"] [42 :op "vector" []]]]] [43 :if [44 :any "= of other than numbers and chars"] [45 :call "eve.tally/shamt-refs" [46 :var "sio"] [47 :var "off"]] [48 :if [49 :any "= of other than numbers and chars"] [50 :let "cnt" [51 :call "eve.slab-io/read-i32" [52 :var "sio"] [53 :var "off"] [54 :const 4]] [55 :let "sh" [56 :call "eve.slab-io/read-i32" [57 :var "sio"] [58 :var "off"] [59 :const 8]] [60 :let "root" [61 :call "eve.slab-io/read-i32" [62 :var "sio"] [63 :var "off"] [64 :const 12]] [65 :let "tail" [66 :call "eve.slab-io/read-i32" [67 :var "sio"] [68 :var "off"] [69 :const 16]] [70 :let "tl" [71 :call "eve.slab-io/read-i32" [72 :var "sio"] [73 :var "off"] [74 :const 20]] [75 :let "toff" [76 :call "eve.tally/tail-offset" [77 :var "cnt"]] [78 :call "eve.tally/cache+" [79 :var "sio"] [80 :var "off"] [81 :let "G__0" [82 :op "vector" []] [83 :let "G__0'1" [84 :if [85 :let "and__0" [86 :any "no-axiom vs.core/num-pos?"] [87 :if [88 :var "and__0"] [89 :call "eve.tally/live?" [90 :var "root"]] [91 :var "and__0"]]] [92 :op "conj" ["any" "any"] [93 :var "G__0"] [94 :any "vector-items"]] [95 :var "G__0"]] [96 :if [97 :call "eve.tally/live?" [98 :var "tail"]] [99 :any "conj-receiver"] [100 :var "G__0'1"]]]]]]]]]]] [101 :if [102 :any "= of other than numbers and chars"] [103 :let "vec__0" [104 :var "kind"] [105 :let "_" [106 :any "no-axiom clojure.core/nth"] [107 :let "sh'1" [108 :any "no-axiom clojure.core/nth"] [109 :let "base" [110 :any "no-axiom clojure.core/nth"] [111 :let "toff'1" [112 :any "no-axiom clojure.core/nth"] [113 :let "w" [114 :any "no-axiom vs.core/num-shl"] [115 :call "eve.tally/slot-refs" [116 :var "sio"] [117 :var "off"] [118 :call "eve.tally/live-slots" [119 :var "toff'1"] [120 :var "base"] [121 :var "sh'1"]] [122 :if [123 :any "no-axiom vs.core/num-zero?"] [124 :fn []] [125 :fn []]] [126 :op "vector" []]]]]]]]] [127 :if [128 :any "= of other than numbers and chars"] [129 :call "eve.tally/slot-refs" [130 :var "sio"] [131 :var "off"] [132 :any "dom nth"] [133 :fn []] [134 :op "vector" []]] [135 :if [136 :any "= of other than numbers and chars"] [137 :let "r'2" [138 :call "eve.tally/value-ref" [139 :var "sio"] [140 :var "off"] [141 :const 4] [142 :call "eve.slab-io/read-i32" [143 :var "sio"] [144 :var "off"] [145 :const 0]]] [146 :if [147 :var "r'2"] [148 :op "vector" ["any"] [149 :var "r'2"]] [150 :op "vector" []]]] [151 :if [152 :any "= of other than numbers and chars"] [153 :let "h" [154 :call "eve.slab-io/read-i32" [155 :var "sio"] [156 :var "off"] [157 :const 8]] [158 :call "eve.tally/cache+" [159 :var "sio"] [160 :var "off"] [161 :if [162 :call "eve.tally/live?" [163 :var "h"]] [164 :any "vector-items"] [165 :op "vector" []]]]] [166 :if [167 :any "= of other than numbers and chars"] [168 :let "nx" [169 :call "eve.slab-io/read-i32" [170 :var "sio"] [171 :var "off"] [172 :const 0]] [173 :let "r'3" [174 :call "eve.tally/value-ref" [175 :var "sio"] [176 :var "off"] [177 :const 8] [178 :call "eve.slab-io/read-i32" [179 :var "sio"] [180 :var "off"] [181 :const 4]]] [182 :let "G__0'2" [183 :op "vector" []] [184 :let "G__0'3" [185 :if [186 :call "eve.tally/live?" [187 :var "nx"]] [188 :any "conj-receiver"] [189 :var "G__0'2"]] [190 :if [191 :var "r'3"] [192 :any "conj-receiver"] [193 :var "G__0'3"]]]]]] [194 :if [195 :any "= of other than numbers and chars"] [196 :call "eve.tally/varray-refs" [197 :var "sio"] [198 :var "off"]] [199 :if [200 :any "= of other than numbers and chars"] [201 :let "seg" [202 :call "eve.slab-io/read-i32" [203 :var "sio"] [204 :var "off"] [205 :const 8]] [206 :if [207 :call "eve.tally/live?" [208 :var "seg"]] [209 :any "vector-items"] [210 :op "vector" []]]] [211 :if [212 :any "= of other than numbers and chars"] [213 :let "nx'1" [214 :call "eve.slab-io/read-i32" [215 :var "sio"] [216 :var "off"] [217 :const 0]] [218 :if [219 :call "eve.tally/live?" [220 :var "nx'1"]] [221 :any "vector-items"] [222 :op "vector" []]]] [223 :if [224 :any "= of other than numbers and chars"] [225 :let "r'4" [226 :call "eve.slab-io/read-i32" [227 :var "sio"] [228 :var "off"] [229 :const 4]] [230 :if [231 :call "eve.tally/live?" [232 :var "r'4"]] [233 :any "vector-items"] [234 :op "vector" []]]] [235 :if [236 :any "= of other than numbers and chars"] [237 :any "no-axiom clojure.core/persistent!"] [238 :op "vector" []]]]]]]]]]]]]]]]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

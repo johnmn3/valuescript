@@ -2,14 +2,15 @@ vs-record 1
 name clojure.lang.PersistentHashSet/createWithCheck
 source src/clojure/lang/PersistentHashSet.vs
 span sha256:dfbdd53cdd044c92616d343c225a236ee5e949ac9ac3822adf977710e064330b 315
-module fn fn.wasm sha256:6469255aae5505483cc920af630e7424a5b0bf5870fd54a5d3cbc629456fe770 572 kind=1 arity=65
-leaf fn 0 "clo-5c9f68daab907405"
+module fn fn.wasm sha256:9add603d6fa10f088111be3edfaf867e640bc26d853b4edc9776c42b45fd1a03 572 kind=1 arity=65
+leaf fn 0 "clo-b32497ffd044d155"
 leaf fn 1 "vs.core/rt-setof-own"
 leaf fn 2 "reduce"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
-pipeline abi modules 124 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 127 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.PersistentHashSet/createWithCheck" ["items"] [1 :any "no-axiom reduce"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

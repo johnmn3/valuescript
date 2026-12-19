@@ -1,6 +1,5 @@
 clojure.core/conj!
 clojure.core/deref
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
@@ -16,15 +15,10 @@ eve.host/vswap!
 eve.vec/collect-trie-live!
 eve.vec/node-get
 eve.vec/vec-shape
-list
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-not-equals
 vs.core/num-pos?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/dotimes-core
 vs.macros/when-core

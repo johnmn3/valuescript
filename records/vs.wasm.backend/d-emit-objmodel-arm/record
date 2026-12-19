@@ -11,7 +11,6 @@ module clo-d0376cdab0fe73b7 clo-d0376cdab0fe73b7.wasm sha256:488e85da8ba3fa5205e
 module clo-d3cebff75dfeae6e clo-d3cebff75dfeae6e.wasm sha256:0022f908f8aa23100fda29df3c55d2036a1a026454177d31b83c63fd8567b62e 765 kind=1 cid=clo-d3cebff75dfeae6e capc=3 argc=0
 module clo-0d9f0722c4b7b0fc clo-0d9f0722c4b7b0fc.wasm sha256:badbb8b853829be48718f44909517ded17ddf4de0fdd735d3159006a3d38efd5 403 kind=1 cid=clo-0d9f0722c4b7b0fc capc=3 argc=0
 module clo-8132fa60b0ff5179 clo-8132fa60b0ff5179.wasm sha256:019f3390252a9977524aae0c259f6c4b4a37241c58243afdbdc03d2e21123d90 406 kind=1 cid=clo-8132fa60b0ff5179 capc=3 argc=0
-module meta meta.wasm sha256:70501834d8842dc057a01c7d2519079645e26375108438000323fef1f1ea29f2 1010 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/-wcoff"
 leaf fn 2 "clo-bd6aa53fab67a4b6"
@@ -95,27 +94,6 @@ leaf clo-d3cebff75dfeae6e 4 "vs.wasm.backend/unbox-int-form"
 leaf clo-d3cebff75dfeae6e 5 "vs.core/num-add"
 leaf clo-0d9f0722c4b7b0fc 0 "vs.wasm.backend/d-w6k-emit-int-off"
 leaf clo-8132fa60b0ff5179 0 "vs.wasm.backend/d-w6k-emit-veckey-int"
-leaf meta 0 "vs.wasm.backend/d-emit-objmodel-arm"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-objmodel-arm"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-objmodel-arm: a reader-served *Arm call (conj-slab / has / count / get / vec-nth / vec-get) natively over\x0a   r.cp/r.g/r.t/r.c at ombase, the host u.d<n> leg when the coll is not a kernel root -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01name"
-leaf meta 15 "\x01ombase"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
@@ -124,6 +102,8 @@ inline vs.wasm.backend/d-objmodel-emit-int-off
 inline vs.wasm.backend/d-objmodel-emit-key-off
 inline vs.wasm.backend/d-objmodel-emit-veckey-int-off
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

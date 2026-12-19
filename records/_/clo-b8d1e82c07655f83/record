@@ -1,0 +1,18 @@
+vs-record 1
+name clo-b8d1e82c07655f83
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+module clo-b8d1e82c07655f83 clo-b8d1e82c07655f83.wasm sha256:da01adf68969e01179086524d4adeaee452c233449577b421275888728361369 1224 kind=1 cid=clo-b8d1e82c07655f83 capc=0 argc=1 arity=65
+leaf clo-b8d1e82c07655f83 0 "\x02:state"
+leaf clo-b8d1e82c07655f83 1 "vs.core/rt-get-door"
+leaf clo-b8d1e82c07655f83 2 "vs.core/prog--get--2"
+leaf clo-b8d1e82c07655f83 3 "deref"
+leaf clo-b8d1e82c07655f83 4 "\x02:sorted"
+leaf clo-b8d1e82c07655f83 5 "true?"
+leaf clo-b8d1e82c07655f83 6 "\x02:es"
+leaf clo-b8d1e82c07655f83 7 "vs.core/char-count"
+leaf clo-b8d1e82c07655f83 8 "\x02:m"
+leaf clo-b8d1e82c07655f83 9 "vs.core/rt-lng-bits"
+leaf clo-b8d1e82c07655f83 10 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,21 +2,23 @@ vs-record 1
 name clo-3a92dd92c78c6648
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-module clo-3a92dd92c78c6648 clo-3a92dd92c78c6648.wasm sha256:bff0de62177a7bf68472b6d8d21080fccdb70390e41d6a40dcce9299ad61601c 853 kind=1 cid=clo-3a92dd92c78c6648 capc=0 argc=1 arity=65
+module clo-3a92dd92c78c6648 clo-3a92dd92c78c6648.wasm sha256:d2773da524b2ace5e426520499800752987459670e4beb326b68c3a2639c4d98 1044 kind=1 cid=clo-3a92dd92c78c6648 capc=0 argc=1 arity=65
 leaf clo-3a92dd92c78c6648 0 "\x02:state"
-leaf clo-3a92dd92c78c6648 1 "get"
-leaf clo-3a92dd92c78c6648 2 "deref"
-leaf clo-3a92dd92c78c6648 3 "empty?"
-leaf clo-3a92dd92c78c6648 4 "\x02:vs-type"
-leaf clo-3a92dd92c78c6648 5 "java.util.NoSuchElementException"
-leaf clo-3a92dd92c78c6648 6 "\x02:message"
-leaf clo-3a92dd92c78c6648 7 "\x02:cause"
-leaf clo-3a92dd92c78c6648 8 "vs.core/rt-kvmap-own"
-leaf clo-3a92dd92c78c6648 9 "throw-error"
-leaf clo-3a92dd92c78c6648 10 "peek"
-leaf clo-3a92dd92c78c6648 11 "pop"
-leaf clo-3a92dd92c78c6648 12 "vec"
-leaf clo-3a92dd92c78c6648 13 "reset!"
-leaf clo-3a92dd92c78c6648 14 "vs.core/rt-drop-own"
+leaf clo-3a92dd92c78c6648 1 "vs.core/rt-get-door"
+leaf clo-3a92dd92c78c6648 2 "vs.core/prog--get--2"
+leaf clo-3a92dd92c78c6648 3 "deref"
+leaf clo-3a92dd92c78c6648 4 "empty?"
+leaf clo-3a92dd92c78c6648 5 "\x02:vs-type"
+leaf clo-3a92dd92c78c6648 6 "java.util.NoSuchElementException"
+leaf clo-3a92dd92c78c6648 7 "\x02:message"
+leaf clo-3a92dd92c78c6648 8 "\x02:cause"
+leaf clo-3a92dd92c78c6648 9 "vs.core/rt-kvmap-own"
+leaf clo-3a92dd92c78c6648 10 "throw-error"
+leaf clo-3a92dd92c78c6648 11 "peek"
+leaf clo-3a92dd92c78c6648 12 "pop"
+leaf clo-3a92dd92c78c6648 13 "vec"
+leaf clo-3a92dd92c78c6648 14 "vs.core/rt-reset-door"
+leaf clo-3a92dd92c78c6648 15 "vs.core/prog--reset!--2"
+leaf clo-3a92dd92c78c6648 16 "vs.core/rt-drop-own"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

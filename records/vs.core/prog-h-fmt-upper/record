@@ -3,22 +3,8 @@ name vs.core/prog-h-fmt-upper
 source src/vs/core.vs
 span sha256:ec5e5788e33e8bc8afa96e5bab5881d7c0b763ae5de6e706de1c2fd3a37f15d9 47
 module fn fn.wasm sha256:902b901cbb1f5aad90cc219b475d8daf7228ac3ae94419018c7a2f9850199f5b 354 kind=1
-module meta meta.wasm sha256:29f101c7058adfbe5a104ee442afee39b95e1e03f36093a46144ed071718a34c 662 kind=0
 leaf fn 0 "vs.core/char-upper-case"
-leaf meta 0 "vs.core/prog-h-fmt-upper"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-upper"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,20 +2,25 @@ vs-record 1
 name clojure.lang.Symbol/intern
 source src/clojure/lang/Symbol.vs
 span sha256:3d41160253c8bb004812af0defcdbfcd0dd62a49058787f5feeb0b3b1561b694 143
-module fn fn.wasm sha256:744a6ee088c788a058ce549e90b61de42aa57d42fe782a14935a5bc5ed025aca 1050 kind=1 arity=65
+module fn fn.wasm sha256:8cc70ef434ee4bf0fa040a967374c0c0b9432ca9a0b98b57aee1376935888d7b 1428 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:e661ebd0988f132f397a9f3a91d6c62e85fb53692732bde0421f257c58dcc9f6 464 kind=1 arity=66
 leaf fn 0 "/"
-leaf fn 1 "clojure.string/index-of"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "subs"
-leaf fn 5 "nth"
-leaf fn 6 "symbol"
+leaf fn 1 "vs.core/char-index-of"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.core/rt-text-subs3"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/rt-text-subs2"
+leaf fn 8 "nth"
+leaf fn 9 "symbol"
 leaf fn.1 0 "symbol"
-type 1 [:fn [[:string] :symbol] [[:string :string] :symbol]]
-pipeline abi modules 116 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2] [[:Join [:tuple :nil t0] [:tuple [:any [:no-summary "vs.core/rt-text-subs3"]] [:any [:no-summary "vs.core/rt-text-subs2"]]] t1] [:Seqable t1 t2]] [:fn [[t0] :symbol] [[:string :string] :symbol]]]
+pipeline abi modules 114 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.Symbol/intern" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,10 +1,8 @@
 boolean
-clojure.core/merge
 disj
 eve.deftype.registry/primitive-type?
 first
 keys
-list
 meta
 name
 namespace
@@ -12,12 +10,9 @@ nil?
 remove
 set
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

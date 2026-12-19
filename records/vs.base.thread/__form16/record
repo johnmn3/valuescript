@@ -6,6 +6,6 @@ module meta meta.wasm sha256:7d1e2130b4af760b26cd6752e80b83e62e6ae2d24e45f9f7643
 leaf meta 0 "vs.base.thread/thread-pool-config"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 140 stream
+pipeline abi modules 151 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

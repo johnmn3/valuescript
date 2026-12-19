@@ -3,7 +3,6 @@ name vs.macros/case-alts
 source src/vs/macros.vs
 span sha256:15945607210ffbedc5510bba38bf5b76d40cc1e20c56c01b3bf5359a82266a4b 205
 module fn fn.wasm sha256:bbabaa2fdc69a45151686f2b62ee8cedf077ccb809aac728c451ecbde5c76a11 2715 kind=1
-module meta meta.wasm sha256:c69356c9c38fcc7961bb41223270616876dbd586ea6172a5a55a5638635252b2 669 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -15,22 +14,9 @@ leaf fn 7 "vs.kernel-collections/reader_accum_push"
 leaf fn 8 "vs.form-runtime/makeVector"
 leaf fn 9 "vs.macros/case-eq"
 leaf fn 10 "vs.macros/-form-conj"
-leaf meta 0 "vs.macros/case-alts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01case-alts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tmp"
-leaf meta 10 "\x01test"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

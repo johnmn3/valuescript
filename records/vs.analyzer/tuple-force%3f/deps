@@ -1,8 +1,6 @@
 System/getenv
-clojure.core/merge
 deref
 form-count
-list
 nil?
 not
 vs.analyzer/reader-form-meta-form
@@ -12,9 +10,5 @@ vs.analyzer/user-def-meta?
 vs.core/num-equals
 vs.core/num-le
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

@@ -2,34 +2,8 @@ vs-record 1
 name eve.jlog/encode-commit-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9cda57518bed123f9277927ed715dd115a8007790e8e91fbf2d491b1334b4a77 1000
-module meta meta.wasm sha256:c7da702d3d5c6ae0db9efdb63dfbe611dc5a6fc3e15182cd72d732ae2a2ae5c9 1243 kind=0
 module fn fn.wasm sha256:ef5cf44cbb2aae20d19743a9f33042b87a6dbde8bf52d3b41eac242a23e9718a 540 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:4153cf85873b98164686b43d96f1879636b9a664e77ede8081c11c8f4b2d132a 4319 kind=1 arity=68
-leaf meta 0 "eve.jlog/encode-commit-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01encode-commit-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A COMMIT body: the delta [slot old new hash]; the new blocks, each [off flags pointer len bytes] (W1, W2 by its\x0a   offset, W3); the pinned rows, each [off flags] (W4). With BLOCKS and PINS nil, a NOREDO body (the delta alone).\x0a   With RID ([client seq]), its trailer after."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01delta"
-leaf meta 12 "\x01blocks"
-leaf meta 13 "\x01pins"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:keys"
-leaf meta 16 "\x01slot"
-leaf meta 17 "\x01old"
-leaf meta 18 "\x01new"
-leaf meta 19 "\x01hash"
-leaf meta 20 "zipmap"
-leaf meta 21 "\x01rid"
-leaf meta 22 "list"
-leaf meta 23 "merge"
-leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/encode-commit-body"
 leaf fn.1 0 "seq?"
 leaf fn.1 1 "seq-to-map-for-destructuring"
@@ -60,9 +34,10 @@ leaf fn.1 25 "\x02:bytes"
 leaf fn.1 26 "alength"
 leaf fn.1 27 "next"
 leaf fn.1 28 "eve.jlog/RID_TAG"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48] [[:Counted [:or :nil t1]] [:Counted [:or :nil t4]] [:Counted t2] [:Counted t5] [:Get t7 [:key :hash] t8] [:Get t7 [:key :new] t11] [:Get t7 [:key :old] t13] [:Get t7 [:key :slot] t15] [:Get t9 [:key :hash] t10] [:Get t9 [:key :new] t12] [:Get t9 [:key :old] t14] [:Get t9 [:key :slot] t16] [:Join [:map :keyword t41] t0 t7] [:Join [:map :keyword t42] t3 t9] [:Join [:or :nil [:seq t43]] t18 t26] [:Join [:or :nil [:seq t44]] t20 t28] [:Join [:or :nil [:seq t45]] t22 t30] [:Join [:or :nil [:seq t46]] t24 t32] [:Join [:or :nil t1] :nil t33] [:Join [:or :nil t4] :nil t37] [:Join t1 t2 t47] [:Join t17 :nil t18] [:Join t19 :nil t20] [:Join t2 :nil t35] [:Join t21 :nil t22] [:Join t23 :nil t24] [:Join t25 t26 [:or :nil t17]] [:Join t27 t28 [:or :nil t19]] [:Join t29 t30 [:or :nil t21]] [:Join t31 t32 [:or :nil t23]] [:Join t33 [:or :nil [:seq t34]] t25] [:Join t35 [:or :nil [:seq t36]] t27] [:Join t37 [:or :nil [:seq t38]] t29] [:Join t39 [:or :nil [:seq t40]] t31] [:Join t4 t5 t48] [:Join t5 :nil t39] [:Seqable [:or :nil t1] t34] [:Seqable [:or :nil t4] t38] [:Seqable t0 [:tuple :keyword t41]] [:Seqable t17 t43] [:Seqable t19 t44] [:Seqable t2 t36] [:Seqable t21 t45] [:Seqable t23 t46] [:Seqable t3 [:tuple :keyword t42]] [:Seqable t5 t40]] [:fn [[t0 [:or :nil t1] t2] :nil] [[t3 [:or :nil t4] t5 [:or :nil t6]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50] [[:Counted [:or :nil t1]] [:Counted [:or :nil t4]] [:Counted t2] [:Counted t5] [:Get t11 [:key :hash] t12] [:Get t11 [:key :new] t15] [:Get t11 [:key :old] t17] [:Get t11 [:key :slot] t19] [:Get t13 [:key :hash] t14] [:Get t13 [:key :new] t16] [:Get t13 [:key :old] t18] [:Get t13 [:key :slot] t20] [:Get t7 [:key :bytes] t8] [:Get t9 [:key :bytes] t10] [:Join [:map :keyword t43] t0 t11] [:Join [:map :keyword t44] t3 t13] [:Join [:or :nil [:seq t45]] t22 t30] [:Join [:or :nil [:seq t46]] t24 t32] [:Join [:or :nil [:seq t47]] t26 t34] [:Join [:or :nil [:seq t48]] t28 t36] [:Join [:or :nil t1] :nil t37] [:Join [:or :nil t4] :nil t40] [:Join t1 t2 t49] [:Join t2 :nil t38] [:Join t21 :nil t22] [:Join t23 :nil t24] [:Join t25 :nil t26] [:Join t27 :nil t28] [:Join t29 t30 [:or :nil t21]] [:Join t31 t32 [:or :nil t23]] [:Join t33 t34 [:or :nil t25]] [:Join t35 t36 [:or :nil t27]] [:Join t37 [:or :nil [:seq t7]] t29] [:Join t38 [:or :nil [:seq t39]] t31] [:Join t4 t5 t50] [:Join t40 [:or :nil [:seq t9]] t33] [:Join t41 [:or :nil [:seq t42]] t35] [:Join t5 :nil t41] [:Seqable [:or :nil t1] t7] [:Seqable [:or :nil t4] t9] [:Seqable t0 [:tuple :keyword t43]] [:Seqable t2 t39] [:Seqable t21 t45] [:Seqable t23 t46] [:Seqable t25 t47] [:Seqable t27 t48] [:Seqable t3 [:tuple :keyword t44]] [:Seqable t5 t42]] [:fn [[t0 [:or :nil t1] t2] :nil] [[t3 [:or :nil t4] t5 [:or :nil t6]] :nil]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/encode-commit-body" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

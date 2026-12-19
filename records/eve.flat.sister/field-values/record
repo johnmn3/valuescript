@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat.sister/field-values
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:e989e05ce2f72ef4d57cf24dca8da909b0fdf94b1bc42e6e2fa9f664eedda8ff 444
-module meta meta.wasm sha256:e5b3e800d6fde6b152edb230ced369e77c15e38caf36d867e073a00e90891506 1042 kind=0
 module fn fn.wasm sha256:a2ef8278391966ec9ccc8de2c487ddbf19d415952db04950b00420cce6877762 877 kind=1 arity=66
-leaf meta 0 "eve.flat.sister/field-values"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01field-values"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The field values of a slab-backed instance of a registered type, as\x0a   an array-map of field keyword \xe2\x86\x92 value in declaration order: a\x0a   primitive's number, a reference field's instance, a serialized\x0a   field's stored value."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01desc"
-leaf meta 12 "\x01inst"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -33,11 +14,10 @@ leaf fn 7 "\x02:fields"
 leaf fn 8 "vs.core/rt-get-door"
 leaf fn 9 "vs.core/prog--get--2"
 leaf fn 10 "into"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :fields] t2]] [:fn [[t0 t1] [:any [:arity "into" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.sister/field-values" ["desc" "inst"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "inst"]] [4 :let "off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "inst"]] [7 :any "no-axiom into"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

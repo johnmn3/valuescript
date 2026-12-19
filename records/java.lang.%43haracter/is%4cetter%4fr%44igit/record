@@ -2,34 +2,43 @@ vs-record 1
 name java.lang.Character/isLetterOrDigit
 source src/java/lang/Character.vs
 span sha256:6f3f8b44ff33ef82d6146d6895b645a643c492319959aeb717da6cfff8830af8 77
-module fn fn.wasm sha256:09e4759b1bdd353e415a53fa09423eb1e26d8504971e94cb1d185fdbff846001 2807 kind=1 arity=65
+module fn fn.wasm sha256:7015c23a984b45ee3eb7f0adff86ea15dcdfd956477b17a7f1dd67b86a084f63 5456 kind=1 arity=65
 leaf fn 0 "char?"
-leaf fn 1 "int"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "string?"
-leaf fn 3 "number?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 " cannot be cast to class java.lang.Character"
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "java.lang.Character/letter-ranges"
-leaf fn 16 "lookup-value"
-leaf fn 17 "count"
-leaf fn 18 "nth"
-leaf fn 19 "greater-or-equal"
-leaf fn 20 "less-or-equal"
-leaf fn 21 "java.lang.Character/digit-zeros"
-leaf fn 22 "values-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub t1 :long t2] [:Arith :sub t1 [:any [:no-instance :Seqable "[:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]"]] t3] [:Join :long [:or :nil t0] t4] [:Join :long t3 t5] [:Join :long t4 t1] [:Join :long t5 t6] [:Join t2 t6 t7]] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 86 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 3 "vs.core/rt-char-code"
+leaf fn 4 "number?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "class "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " cannot be cast to class java.lang.Character"
+leaf fn 14 "str"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "java.lang.Character/letter-ranges"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "vs.core/rt-nth-door"
+leaf fn 21 "vs.core/prog--nth--2"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "vs.core/num-le"
+leaf fn 24 "vs.core/num-sub"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "java.lang.Character/digit-zeros"
+leaf fn 27 "vs.core/rt-same?"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "vs.core/num-int"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Character/isLetterOrDigit" ["c"] [1 :let "p" [2 :call "java.lang.Character/cp" [3 :var "c"]] [4 :let "or__0" [5 :call "java.lang.Character/letter-cp?" [6 :var "p"]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :call "java.lang.Character/digit-cp?" [11 :var "p"]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

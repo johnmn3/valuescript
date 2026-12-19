@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.Double/longBitsToDouble
 source src/java/lang/Double.vs
-span sha256:fb46e1afc9d68a2c05963df8be949e98adccf2f19b44eaac77816b49425204e4 648
-module fn fn.wasm sha256:f28223e47da4f4f20e44a7a76bf1013cfec4b0bd4316e0c4fcdac72dfdf030cf 4688 kind=1 arity=65
+span sha256:ce64ef1e896a6df0809a451cf9c4f6ceead21155e89d40a420e3e1a28fbd3f40 638
+module fn fn.wasm sha256:bd99dd5ae8135d3b577bf7b426c2030222be984d834a03a507f492373d02e2fc 8536 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -15,25 +15,32 @@ leaf fn 8 "\x02:message"
 leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/rt-litkind"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.core/rt-litbits-lo"
-leaf fn 15 "vs.core/rt-litbits-hi"
-leaf fn 16 "java.lang.Number/two32"
+leaf fn 12 "vs.core/num-float?"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "java.lang.Number/two31"
 leaf fn 17 "lookup-value"
-leaf fn 18 "quot"
-leaf fn 19 "less-than"
-leaf fn 20 "values-not-equal"
-leaf fn 21 "nth"
-leaf fn 22 "java.lang.Number/two31"
-leaf fn 23 "identity"
-leaf fn 24 "NaN?"
-leaf fn 25 "vs--neg-zero"
-leaf fn 26 "vs.core/rt-dbl"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div [:or :nil t0] :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub [:or :nil t0] t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/longBitsToDouble" ["n"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "n"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :let "neg" [10 :any "no-axiom <"] [11 :let "hu" [12 :if [13 :var "neg"] [14 :any "no-axiom +"] [15 :var "hi"]] [16 :let "be" [17 :call "java.lang.Number/floor-num" [18 :call "/" [19 :var "hu"] [20 :const 1048576]]] [21 :let "mh" [22 :any "no-axiom -"] [23 :let "mant" [24 :any "no-axiom +"] [25 :let "mag" [26 :if [27 :any "no-axiom ="] [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :const :other]] [32 :if [33 :any "no-axiom ="] [34 :call "java.lang.Double/scale2" [35 :call "java.lang.Double/scale2" [36 :var "mant"] [37 :const -52]] [38 :const -1022]] [39 :call "java.lang.Double/scale2" [40 :any "no-axiom +"] [41 :any "no-axiom -"]]]] [42 :if [43 :any "no-axiom NaN?"] [44 :var "mag"] [45 :if [46 :let "and__0" [47 :var "neg"] [48 :if [49 :var "and__0"] [50 :any "no-axiom ="] [51 :var "and__0"]]] [52 :const :other] [53 :if [54 :var "neg"] [55 :call "java.lang.Number/->double" [56 :any "no-axiom -"]] [57 :call "java.lang.Number/->double" [58 :var "mag"]]]]]]]]]]]]]]]
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "vs.core/num-quot"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "java.lang.Number/two32"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "vs.core/rt-dbl-bits"
+leaf fn 25 "vs.core/num-double"
+leaf fn 26 "identity"
+leaf fn 27 "vs.core/num-gt"
+leaf fn 28 "vs.core/num-lt"
+leaf fn 29 "NaN?"
+leaf fn 30 "=="
+leaf fn 31 "vs.core/rt-dbl"
+type 1 [:all [t0] [[:Join :long [:or :nil t0] :long]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/longBitsToDouble" ["n"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "n"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :let "neg" [10 :any "op < on a non-number"] [11 :let "hu" [12 :if [13 :var "neg"] [14 :any "op + on a non-number"] [15 :var "hi"]] [16 :let "be" [17 :op "quot" ["raw" "raw"] [18 :var "hu"] [19 :const 1048576]] [20 :let "mh" [21 :op "-" ["raw" "raw"] [22 :var "hu"] [23 :op "*" ["raw" "raw"] [24 :var "be"] [25 :const 1048576]]] [26 :let "mant" [27 :any "op + on a non-number"] [28 :let "mag" [29 :if [30 :any "= of other than numbers and chars"] [31 :if [32 :any "= of other than numbers and chars"] [33 :const :other] [34 :const :other]] [35 :if [36 :any "= of other than numbers and chars"] [37 :call "java.lang.Double/scale2" [38 :call "java.lang.Double/scale2" [39 :var "mant"] [40 :const -52]] [41 :const -1022]] [42 :call "java.lang.Double/scale2" [43 :op "+" ["box" "box"] [44 :const 1] [45 :call "java.lang.Double/scale2" [46 :var "mant"] [47 :const -52]]] [48 :op "-" ["box" "box"] [49 :var "be"] [50 :const 1023]]]]] [51 :if [52 :any "no-axiom NaN?"] [53 :var "mag"] [54 :if [55 :let "and__0" [56 :var "neg"] [57 :if [58 :var "and__0"] [59 :any "no-axiom =="] [60 :var "and__0"]]] [61 :const :other] [62 :if [63 :var "neg"] [64 :call "java.lang.Number/->double" [65 :op "-" ["box" "box"] [66 :const 0] [67 :var "mag"]]] [68 :call "java.lang.Number/->double" [69 :var "mag"]]]]]]]]]]]]]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,4 @@
-clojure.core/merge
 form-list?
-list
 nil?
 not
 vs.analyzer/f1-into-form
@@ -9,8 +7,4 @@ vs.analyzer/f1-reduce2
 vs.analyzer/f1-sink
 vs.analyzer/f1-site
 vs.analyzer/f1-transduce3
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,27 +2,7 @@ vs-record 1
 name eve.map/root-digest-verdict
 source vendor/eve/src/eve/map.cljc
 span sha256:2c53f5dad7354036017e5cbb5f5e050debf042fdf46f4188d2bba0963056f141 864
-module meta meta.wasm sha256:24ed5b01f4e9f9bb5db189ecbaa9e59a2add943de9c4a62ee15c6d76e8d5d92e 1519 kind=0
 module fn fn.wasm sha256:c6ae6e91bae258bab3062dcd5bd84a4ccb9e8fcb3cfe186cf95cfb784ef25744 1326 kind=1 arity=66
-leaf meta 0 "eve.map/root-digest-verdict"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01root-digest-verdict"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Merkle Phase 4 (\xc2\xa72b) digest seam for equiv \xe2\x80\x94 ported from canonical eve\x0a   (commit 366e9b2); wired to\x0a   the Phase 3 eve cache (eve.digest, layout B-prime) 2026-10-25. Answers\x0a   :equal or :unequal for two EveHashMap roots whose content digests\x0a   decide, and :walk for everything else (a root of any other type, a\x0a   root whose content has no digest \xe2\x80\x94 anything held by reference \xe2\x80\x94 any\x0a   doubt). The verdict itself carries the partition gate \xe2\x80\x94 it must answer\x0a   :walk unless BOTH roots are EveHashMap roots with comparable digests \xe2\x80\x94\x0a   because this type's equiv delegates its structural check to\x0a   map-equiv?. equiv falls back to map-equiv? on :walk."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/eve-hash-map?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
@@ -33,12 +13,11 @@ leaf fn 6 "\x02:walk"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "\x02:equal"
 leaf fn 9 "\x02:unequal"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
-inline eve.digest/digest-verdict
 type 1 [:fn [[[:or :nil :ratio] [:or :nil :ratio]] :keyword]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/root-digest-verdict" ["a" "b"] [1 :if [2 :call "eve.map/eve-hash-map?" [3 :var "b"]] [4 :call "eve.digest/digest-verdict" [5 :call "eve.deftype-proto.data/-eve-sio" [6 :var "a"]] [7 :call "eve.deftype-proto.data/-root-header-off" [8 :var "a"]] [9 :var "a"] [10 :call "eve.deftype-proto.data/-eve-sio" [11 :var "b"]] [12 :call "eve.deftype-proto.data/-root-header-off" [13 :var "b"]] [14 :var "b"]] [15 :const :kw]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/root-digest-verdict" ["a" "b"] [1 :if [2 :call "eve.map/eve-hash-map?" [3 :var "b"]] [4 :call "eve.digest/digest-verdict" [5 :call "eve.deftype-proto.data/-eve-sio" [6 :var "a"]] [7 :call "eve.deftype-proto.data/-root-header-off" [8 :var "a"]] [9 :var "a"] [10 :call "eve.deftype-proto.data/-eve-sio" [11 :var "b"]] [12 :call "eve.deftype-proto.data/-root-header-off" [13 :var "b"]] [14 :var "b"]] [15 :const ":walk"]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

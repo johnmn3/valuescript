@@ -3,10 +3,7 @@ name vs.analyzer-scope/-NSCTX-TK
 source src/vs/analyzer_scope.vs
 span sha256:c8abd34135fc68bb2bb17a2925d2cb78401fd285c83bf264b0efeb093123e4e4 27
 module value value.wasm sha256:a81f29c98597d79524a0463e0677ea154e79836bf977f35eae45ebacc2645ead 322 kind=2
-module meta meta.wasm sha256:2dff50fcf882c0e62d5c83ed920ad1de41fa985f8c0724f178777663ff6e2c77 417 kind=0
-leaf meta 0 "vs.analyzer-scope/-NSCTX-TK"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

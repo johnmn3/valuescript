@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-why-frame-check
 source src/vs/jit_wasm.vs
 span sha256:515ed6252662704e7aa9b0cf202377f38e4e9d699120f7afc6faa77eac45fd18 328
-module fn fn.wasm sha256:8614107631a12a64e849945431a4ab0de34b768fa8d361f6ed321d0cb86f4b11 1617 kind=1
-module meta meta.wasm sha256:952181f9a4d29dc32930999cbd3db6658aa6909278b992025fc41c446312f0cc 675 kind=0
+module fn fn.wasm sha256:3e6a664802d09292cd6f17588bf28902e385afe54bc6c91714eb346fd20f111d 1773 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,24 +23,13 @@ leaf fn 16 "not-numeric-frame "
 leaf fn 17 "vs.jit-wasm/w5-why-veto"
 leaf fn 18 "RUNG-OFF"
 leaf fn 19 "println"
-leaf meta 0 "vs.jit-wasm/w5-why-frame-check"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-why-frame-check"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-frame
 inline vs.jit-wasm/w5-why-line
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-why-frame-check vs.jit-wasm/w5-rung-why? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/same?
 source vendor/eve/src/eve/atom.cljc
 span sha256:2aa356a393845282558eae219dd6073c3f18b384c041e80e0fc09573ef4d7125 610
-module meta meta.wasm sha256:4b65b79b29a1fbe0587cb9682ca2c244ad5b2e5e97aa59e318ba34e32376c38a 969 kind=0
 module fn fn.wasm sha256:d843d275f9ba0b95a5d344ee49092d763deba6384797ccf10e113a0ea8251f10 3843 kind=1 arity=66
-leaf meta 0 "eve.atom/same?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01same?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Inside an atom (a swap! fn or a $ region): true when x and y are the same\x0a   block of the same domain. Outside every atom values have no identity, and\x0a   same? throws (:eve/no-identity)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01y"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.read-region/*region*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "some?"
@@ -47,13 +28,11 @@ leaf fn 21 "=="
 leaf fn 22 "boolean"
 leaf fn 23 "eve.deftype-proto.alloc/sio-root"
 leaf fn 24 "identical?"
-inline eve.atom/persistent?
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
-inline eve.read-region/active?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "boolean"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/same?" ["x" "y"] [1 :let "_" [2 :if [3 :any "no-axiom not"] [4 :any "op throw"] [5 :const nil]] [6 :any "no-axiom boolean"]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

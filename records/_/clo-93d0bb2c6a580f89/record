@@ -1,0 +1,10 @@
+vs-record 1
+name clo-93d0bb2c6a580f89
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:b1204408c1c89c5b3e0d562983a208da54a510cb5d13d550f69bd04968cc0c2b 118
+module clo-93d0bb2c6a580f89 clo-93d0bb2c6a580f89.wasm sha256:0bc1bea1f6a381d90684d78f5c0e595267ec76a5648f11be84a84472eee21bbe 1315 kind=1 cid=clo-93d0bb2c6a580f89 capc=1 argc=2 arity=67
+leaf clo-93d0bb2c6a580f89 0 "eve.net.ed25519/fmul"
+leaf clo-93d0bb2c6a580f89 1 "vs.core/rt-lng-bits"
+leaf clo-93d0bb2c6a580f89 2 "vs.core/num-equals"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

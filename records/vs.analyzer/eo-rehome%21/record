@@ -3,7 +3,6 @@ name vs.analyzer/eo-rehome!
 source src/vs/analyzer.vs
 span sha256:fc3ce823415f0f1c2500e5f976dbfa51a25d2761496ed12aae96016250e20a3b 721
 module fn fn.wasm sha256:15dcbfc7ce2a688c7b2b27df03e3f29bcba9d2c05c2fdc7bafd5b4710c41202d 12214 kind=1
-module meta meta.wasm sha256:1d86d000366bb75555593faff8de7867a84536f0834d790d3e8dd768b38d016d 671 kind=0
 leaf fn 0 "vs.analyzer/eo-rk"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,26 +22,13 @@ leaf fn 15 "conj"
 leaf fn 16 "vs.core/rt-supersede"
 leaf fn 17 "reset!"
 leaf fn 18 "vs.analyzer/eo-rp"
-leaf meta 0 "vs.analyzer/eo-rehome!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-rehome!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01cv"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-cv-root?
 inline vs.analyzer/eo-frame-cell?
 inline vs.analyzer/eo-m!
 inline vs.analyzer/eo-p!
 inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[t0 t1] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,32 +3,19 @@ name vs.core/prog-h-c9-site
 source src/vs/core.vs
 span sha256:5ba625e080d5d85d8ec2efe0ffded757d3d8d9487c3d8d773f8110628edf90f1 113
 module fn fn.wasm sha256:be8c9e666613132378df579a00f40d4eb185d1d39c83ff3dfe8e5fc7a2817646 621 kind=1
-module meta meta.wasm sha256:04052887ba34f35a1a7551b3d6b6a3d0cbfb033dfe135190da4fd764fd673e07 733 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-c9-site-s"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-c9-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-c9-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01rf"
-leaf meta 11 "\x01xf"
-leaf meta 12 "\x01init"
-leaf meta 13 "\x01coll"
-leaf meta 14 "\x01rerun"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[:long [:any [:no-summary "vs.core/rt-nil"]] t0 t1 [:any [:no-summary "vs.core/rt-var-get"]] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 typed 0 long,any,any,any,any,any>any fn$t0
 typed 1 double,any,any,any,any,any>any fn$t1
+caps wasi:cli/stderr wasi:cli/stdout wasi:filesystem/preopens wasi:filesystem/types wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-c9-site vs.core/prog-h-c9-site-s vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-c9-site vs.core/prog-h-c9-site-s vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:filesystem/preopens vs.core/prog-h-c9-site vs.core/prog-h-c9-site-s vs.core/prog-h-c9-slice vs.core/prog-h-file-slice-fold vs.core/fr-open-stamped wasi/open
+caps-path wasi:filesystem/types vs.core/prog-h-c9-site vs.core/prog-h-c9-site-s vs.core/prog-h-c9-slice vs.core/prog-h-file-slice-fold vs.core/fr-open-stamped wasi/open
+caps-path wasi:io/streams vs.core/prog-h-c9-site vs.core/prog-h-c9-site-s vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/rv-ctor
 source src/vs/analyzer.vs
 span sha256:ec404e85af12029b7a9bf7efd763e1b523e165de8586b60eb3274c374edeeb48 1056
-module fn fn.wasm sha256:84a73d5761994ac074fc292bc473c9c5b04f34b666fba6414760bfa72f5db492 4416 kind=1
-module meta meta.wasm sha256:b430d712a24e6f081516b7acc24972cc6249abdbccaa99f9d533adf02195038b 665 kind=0
+module fn fn.wasm sha256:ffe000ea557ede4d93a5385927468ef78565329d91f8bcdb07e746f06a618603 4728 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -21,23 +20,10 @@ leaf fn 13 "identity"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vw--"
 leaf fn 16 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.analyzer/rv-ctor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rv-ctor"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/view-type-fields
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

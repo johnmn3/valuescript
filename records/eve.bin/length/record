@@ -2,35 +2,15 @@ vs-record 1
 name eve.bin/length
 source vendor/eve/src/eve/bin.cljc
 span sha256:e9990f6633f3fac2b153346b413ed4c00e647dc8b65cf54a7748b193bce98837 321
-module meta meta.wasm sha256:b619463b6649f7d8f6b7754f2196e80d76ceaad7c6829162b7562dd7a407ac62 1124 kind=0
 module fn fn.wasm sha256:3be962eb19b38d72f4bb33f424d99074454e2f957c7906568171365c7808ae3a 631 kind=1 arity=65
-leaf meta 0 "eve.bin/length"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01length"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The byte length of binary b, read from its field \xe2\x80\x94 `count` answers the same where the host dispatches count to the\x0a   type; ValueScript's count does not (\"count not supported on this type: Bin\"), so code below eve.bin sizes a binary\x0a   with this, through the slot's :length."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Bin"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
 leaf fn 3 "vs.core/rt-field"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-field"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.bin/length" ["b"] [1 :any "no-axiom vs.core/rt-field"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

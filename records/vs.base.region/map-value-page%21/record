@@ -2,24 +2,28 @@ vs-record 1
 name vs.base.region/map-value-page!
 source src/vs/base/region.vs
 span sha256:9272a2df003d65daab1c9cc7422c0c3e47b0548fe663e7919ca405e8ac8bcaa5 512
-module fn fn.wasm sha256:951fd79c1c9f28766e430fe7ca79284b55566dc25015ac2037add64c865dc8fc 1145 kind=1 arity=66
+module fn fn.wasm sha256:50c41871c7dd78ee69dfeca4deb8f711b5954912a924b3b8e5fc6fbd57f9ec63 1045 kind=1 arity=66
 leaf fn 0 "vs.base.region/OP_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.base.region/request!"
 leaf fn 3 "number?"
-leaf fn 4 "less-than"
+leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.mmap: "
 leaf fn 6 "cannot map page file page."
 leaf fn 7 ": errno "
-leaf fn 8 "str"
-leaf fn 9 "\x02:errno"
-leaf fn 10 "\x02:path"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "ex-info"
-leaf fn 13 "throw-error"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "str"
+leaf fn 10 "\x02:errno"
+leaf fn 11 "\x02:path"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/map-value-page!" ["addr" "k"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :var "k"] [4 :call "vs.base.region/request!" [5 :any "op var"] [6 :var "addr"] [7 :const 2] [8 :var "k"] [9 :const 0] [10 :const nil]]]]
-cost none :any 5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/map-value-page!" ["addr" "k"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :var "k"] [4 :call "vs.base.region/request!" [5 :const "#'vs.base.region/OP_PAGE"] [6 :var "addr"] [7 :const 2] [8 :var "k"] [9 :const 0] [10 :const nil]]]]
+cost none :callee 4
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/map-value-page! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

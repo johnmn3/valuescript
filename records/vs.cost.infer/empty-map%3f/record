@@ -3,7 +3,6 @@ name vs.cost.infer/empty-map?
 source src/vs/cost/infer.vs
 span sha256:c87f64312f49813a5e5c324883976cdb663684bb85a5488873d94a67a9bb9039 289
 module fn fn.wasm sha256:41b5fc6ad68840a16a913b9a78284c41fa14b7fa242814cf2b68b31ac71de723 1010 kind=1
-module meta meta.wasm sha256:028295694ffe617b86394e61c150c73c5a1c3c918eedba8f3dcea4039a1b7f3f 854 kind=0
 leaf fn 0 "\x02:call"
 leaf fn 1 "first"
 leaf fn 2 "identical?"
@@ -15,24 +14,7 @@ leaf fn 7 "vs.core/rt-count-raw"
 leaf fn 8 "vs.core/char-count"
 leaf fn 9 "\x02:lit"
 leaf fn 10 "null"
-leaf meta 0 "vs.cost.infer/empty-map?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01empty-map?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "is core node x the empty map literal, (vs.core/rt-kvmap-own nil) (analyzer.vs lu-literal-form)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable [:or :nil t2] t3] [:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.flat.chunk/equiv-any
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:00dfa591aaae36bba9cc44a2f3b05d4fd452c5d4aa278b0c3881ede47b7617ba 871
-module meta meta.wasm sha256:deb8d93a8862046dadcaa48d3f395a1783b4190fae5f12d10655c491398e4d66 1121 kind=0
-module fn fn.wasm sha256:68810599ccf423e30c98489222b5142d095c0e5e550c120d5403ad49028566b8 18291 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/equiv-any"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01equiv-any"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "equiv between two read values (either may be a handle or plain):\x0a   digests first per the format's equality section, scalar leaves by\x0a   their Eve bytes (so the float edges follow the digest, not host\x0a   number equiv), else a walk. A sister compares by its own equality."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:1c05e960a4a3d91cffa00a00dd451a01d0a6acd6b6608f557779460e73c3ef71 18273 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/flat-handle?"
 leaf fn 1 "eve.flat.source/ISister"
 leaf fn 2 "vs.core/prog-h-type-object"
@@ -30,42 +10,40 @@ leaf fn 3 "map?"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "get"
 leaf fn 6 "java.lang.Class"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "\x02:name"
 leaf fn 9 "vs.interop/class-name-of"
 leaf fn 10 "vs.interop/linearize"
 leaf fn 11 "empty?"
 leaf fn 12 "first"
 leaf fn 13 "rest"
-leaf fn 14 "vs.core/num-equals"
-leaf fn 15 "eve.flat.chunk/node-equiv"
-leaf fn 16 "lookup-value"
-leaf fn 17 "eve.flat.chunk/handle-ctx"
-leaf fn 18 "eve.flat.chunk/handle-off"
-leaf fn 19 "coll?"
-leaf fn 20 "[B"
-leaf fn 21 "vs.interop/for-name"
-leaf fn 22 "clo-2ab7db1cb9821a3a"
-leaf fn 23 "clo-f77a08e8cd32d35b"
-leaf fn 24 "try-runtime"
-leaf fn 25 "clo-0ce746dd95087f27"
-leaf fn 26 "clo-45cc790f3279c2fc"
-leaf fn 27 "alength"
-leaf fn 28 "=="
-leaf fn 29 "vs.core/rt-scope-open-mark"
-leaf fn 30 "vs.core/rt-lng-bits"
-leaf fn 31 "vs.core/num-ge"
-leaf fn 32 "vs.core/num-double"
-leaf fn 33 "aget"
-leaf fn 34 "vs.core/num-not-equals"
-leaf fn 35 "identity"
-leaf fn 36 "vs.core/rt-long-of"
-inline eve.encoding/bytes=
-inline eve.flat.chunk/host-bytes?
-inline eve.flat.chunk/sister-value?
+leaf fn 14 "eve.flat.chunk/node-equiv"
+leaf fn 15 "lookup-value"
+leaf fn 16 "eve.flat.chunk/handle-ctx"
+leaf fn 17 "eve.flat.chunk/handle-off"
+leaf fn 18 "coll?"
+leaf fn 19 "[B"
+leaf fn 20 "vs.interop/for-name"
+leaf fn 21 "clo-2ab7db1cb9821a3a"
+leaf fn 22 "clo-f77a08e8cd32d35b"
+leaf fn 23 "try-runtime"
+leaf fn 24 "clo-0ce746dd95087f27"
+leaf fn 25 "clo-45cc790f3279c2fc"
+leaf fn 26 "alength"
+leaf fn 27 "=="
+leaf fn 28 "vs.core/rt-scope-open-mark"
+leaf fn 29 "vs.core/rt-lng-bits"
+leaf fn 30 "vs.core/num-ge"
+leaf fn 31 "vs.core/num-double"
+leaf fn 32 "aget"
+leaf fn 33 "vs.core/num-not-equals"
+leaf fn 34 "identity"
+leaf fn 35 "vs.core/rt-long-of"
 type 1 [:fn [[:nil [:or :nil :ratio]] [:or :boolean :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/equiv-any" ["a" "b"] [1 :if [2 :call "eve.flat.chunk/flat-handle?" [3 :var "a"]] [4 :if [5 :call "eve.flat.chunk/sister-value?" [6 :var "a"]] [7 :any "= of other than numbers and chars"] [8 :call "eve.flat.chunk/node-equiv" [9 :call "eve.flat.chunk/handle-ctx" [10 :var "a"]] [11 :call "eve.flat.chunk/handle-off" [12 :var "a"]] [13 :var "b"]]] [14 :if [15 :call "eve.flat.chunk/flat-handle?" [16 :var "b"]] [17 :if [18 :call "eve.flat.chunk/sister-value?" [19 :var "b"]] [20 :any "= of other than numbers and chars"] [21 :call "eve.flat.chunk/node-equiv" [22 :call "eve.flat.chunk/handle-ctx" [23 :var "b"]] [24 :call "eve.flat.chunk/handle-off" [25 :var "b"]] [26 :var "a"]]] [27 :if [28 :let "and__0" [29 :any "no-axiom not"] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom not"] [34 :if [35 :var "and__1"] [36 :let "and__2" [37 :any "no-axiom not"] [38 :if [39 :var "and__2"] [40 :any "no-axiom not"] [41 :var "and__2"]]] [42 :var "and__1"]]] [43 :var "and__0"]]] [44 :let "ba" [45 :any "op try"] [46 :let "bb" [47 :any "op try"] [48 :if [49 :let "and__0'1" [50 :var "ba"] [51 :if [52 :var "and__0'1"] [53 :var "bb"] [54 :var "and__0'1"]]] [55 :call "eve.encoding/bytes=" [56 :var "ba"] [57 :var "bb"]] [58 :any "= of other than numbers and chars"]]]] [59 :if [60 :call "eve.flat.chunk/host-bytes?" [61 :var "a"]] [62 :let "and__0'2" [63 :call "eve.flat.chunk/host-bytes?" [64 :var "b"]] [65 :if [66 :var "and__0'2"] [67 :call "eve.encoding/bytes=" [68 :var "a"] [69 :var "b"]] [70 :var "and__0'2"]]] [71 :any "= of other than numbers and chars"]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

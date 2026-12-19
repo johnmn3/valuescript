@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread-host/register!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:8f822613a8526f8ecbec083527c03346ff3b15c66918a620bc6a37153da8a3a1 105
-module meta meta.wasm sha256:4f6bb10a1d52a48dab198dbfd98887629990a52bd9a5aa93df28d25dca8e45c1 823 kind=0
 module fn fn.wasm sha256:7d97cdd2c112c7d617cb454a8b74f99fc27a5d6073384ce0e2b3c7443a6a0a11 774 kind=1 arity=66
-leaf meta 0 "eve.thread-host/register!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread-host"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01register!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01addr"
-leaf meta 10 "\x01starter"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
 leaf fn 2 "vs.core/rt-win-q2"
@@ -33,8 +15,10 @@ leaf fn 8 "\x02:starter"
 leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread-host/register!" ["addr" "starter"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [3 :var "addr"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

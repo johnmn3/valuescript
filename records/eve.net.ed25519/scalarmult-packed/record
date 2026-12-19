@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.ed25519/scalarmult-packed
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3094719aa7176c681690f861653415cbfe8597662007169d2970246a5a739de1 156
-module meta meta.wasm sha256:3f1206b6c56dfa2fecf97663f071636e86bd7080882cab04ecf2e7d3a0a8f72c 885 kind=0
 module fn fn.wasm sha256:f08a3f960da8820d175c5d205ff7b5f4673b0c723f89a550cb6120704286a33f 1247 kind=1 arity=66
-leaf meta 0 "eve.net.ed25519/scalarmult-packed"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scalarmult-packed"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the encoding of [s]P for P an encoding, or nil when P is no point"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "\x01p"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/unpack"
 leaf fn 1 "vec"
 leaf fn 2 "eve.net.ed25519/scalarmult"
@@ -36,10 +17,12 @@ leaf fn 10 "vs.core/num-mod"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "assoc"
-inline eve.net.ed25519/pack
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:or :nil [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ed25519/scalarmult-packed" ["s" "p"] [1 :let "when_let__0" [2 :call "eve.net.ed25519/unpack" [3 :var "p"]] [4 :if [5 :var "when_let__0"] [6 :let "p'1" [7 :var "when_let__0"] [8 :call "eve.net.ed25519/pack" [9 :call "eve.net.ed25519/scalarmult" [10 :var "p'1"] [11 :any "no-axiom vec"]]]] [12 :const nil]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

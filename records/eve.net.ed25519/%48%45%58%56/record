@@ -3,7 +3,6 @@ name eve.net.ed25519/HEXV
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:2bd0e0da06be48fa7c9219a69eceaea22c31efc1fe5527ba59547cf7f967c8ba 69
 module value value.wasm sha256:958495e65dec6cb768736a6eeb579d01c5b395c9b56864e4d594e9902a344c10 567 kind=2
-module meta meta.wasm sha256:d771d40f8e3d553e4347c68cbfba8b27297e3b6326f292857fbc01a4e1191125 688 kind=0
 leaf value 0 "eve.net.ed25519/HEXV"
 leaf value 1 "str"
 leaf value 2 "lookup-value"
@@ -12,21 +11,11 @@ leaf value 4 "map"
 leaf value 5 "range"
 leaf value 6 "zipmap"
 leaf value 7 "vs.core/rt-def-set!"
-leaf meta 0 "eve.net.ed25519/HEXV"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01HEXV"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:map t0 :long]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ed25519/HEXV" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

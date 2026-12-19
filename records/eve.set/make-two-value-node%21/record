@@ -2,27 +2,7 @@ vs-record 1
 name eve.set/make-two-value-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:b5be76141ab41d3c7d503e5227cf5121b075e19835bc1551e20ac069bb91a387 564
-module meta meta.wasm sha256:0964e5f0a5413b5a92899e65bf580d105c699f660c2f2459e937680044b04635 856 kind=0
 module fn fn.wasm sha256:98ad55f7f9c4a152dd10b9b749d25288462d239a15f099e3b51f729e4ac9be03 29727 kind=1 arity=68
-leaf meta 0 "eve.set/make-two-value-node!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01make-two-value-node!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01data-bm"
-leaf meta 11 "\x01vb1"
-leaf meta 12 "\x01vb2"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "eve.set/NODE_HEADER_SIZE"
 leaf fn 2 "lookup-value"
@@ -53,15 +33,11 @@ leaf fn 26 "vs.core/num-lt"
 leaf fn 27 "eve.deftype-proto.alloc/-sio-write-bytes!"
 leaf fn 28 "mmap/u16!"
 leaf fn 29 "vs.core/num-double"
-inline eve.set/bytes-length
-inline eve.set/write-value!
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-i32!
-inline eve.slab-io/write-u16!
-inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5]] [:fn [[t0 t1 t2 t3] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.set/make-two-value-node!" ["sio" "data-bm" "vb1" "vb2"] [1 :let "vlen1" [2 :call "eve.set/bytes-length" [3 :var "vb1"]] [4 :let "vlen2" [5 :call "eve.set/bytes-length" [6 :var "vb2"]] [7 :let "nsize" [8 :op "+" ["raw" "raw" "raw"] [9 :any "op var"] [10 :op "+" ["raw" "raw"] [11 :const 4] [12 :var "vlen1"]] [13 :op "+" ["raw" "raw"] [14 :const 4] [15 :var "vlen2"]]] [16 :let "node-off" [17 :call "eve.slab-io/alloc!" [18 :var "sio"] [19 :var "nsize"]] [20 :let "_" [21 :call "eve.slab-io/write-u8!" [22 :var "sio"] [23 :var "node-off"] [24 :const 0] [25 :any "op var"]] [26 :let "_'1" [27 :call "eve.slab-io/write-u8!" [28 :var "sio"] [29 :var "node-off"] [30 :const 1] [31 :const 0]] [32 :let "_'2" [33 :call "eve.slab-io/write-u16!" [34 :var "sio"] [35 :var "node-off"] [36 :const 2] [37 :const 0]] [38 :let "_'3" [39 :call "eve.slab-io/write-i32!" [40 :var "sio"] [41 :var "node-off"] [42 :const 4] [43 :var "data-bm"]] [44 :let "_'4" [45 :call "eve.slab-io/write-i32!" [46 :var "sio"] [47 :var "node-off"] [48 :const 8] [49 :const 0]] [50 :let "_'5" [51 :let "next-pos" [52 :call "eve.set/write-value!" [53 :var "sio"] [54 :var "node-off"] [55 :any "op var"] [56 :var "vb1"]] [57 :call "eve.set/write-value!" [58 :var "sio"] [59 :var "node-off"] [60 :var "next-pos"] [61 :var "vb2"]]] [62 :var "node-off"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.set/make-two-value-node!" ["sio" "data-bm" "vb1" "vb2"] [1 :let "vlen1" [2 :call "eve.set/bytes-length" [3 :var "vb1"]] [4 :let "vlen2" [5 :call "eve.set/bytes-length" [6 :var "vb2"]] [7 :let "nsize" [8 :op "+" ["raw" "raw" "raw"] [9 :const "#'eve.set/NODE_HEADER_SIZE"] [10 :op "+" ["raw" "raw"] [11 :const 4] [12 :var "vlen1"]] [13 :op "+" ["raw" "raw"] [14 :const 4] [15 :var "vlen2"]]] [16 :let "node-off" [17 :call "eve.slab-io/alloc!" [18 :var "sio"] [19 :var "nsize"]] [20 :let "_" [21 :call "eve.slab-io/write-u8!" [22 :var "sio"] [23 :var "node-off"] [24 :const 0] [25 :const "#'eve.set/NODE_TYPE_BITMAP"]] [26 :let "_'1" [27 :call "eve.slab-io/write-u8!" [28 :var "sio"] [29 :var "node-off"] [30 :const 1] [31 :const 0]] [32 :let "_'2" [33 :call "eve.slab-io/write-u16!" [34 :var "sio"] [35 :var "node-off"] [36 :const 2] [37 :const 0]] [38 :let "_'3" [39 :call "eve.slab-io/write-i32!" [40 :var "sio"] [41 :var "node-off"] [42 :const 4] [43 :var "data-bm"]] [44 :let "_'4" [45 :call "eve.slab-io/write-i32!" [46 :var "sio"] [47 :var "node-off"] [48 :const 8] [49 :const 0]] [50 :let "_'5" [51 :let "next-pos" [52 :call "eve.set/write-value!" [53 :var "sio"] [54 :var "node-off"] [55 :const "#'eve.set/NODE_HEADER_SIZE"] [56 :var "vb1"]] [57 :call "eve.set/write-value!" [58 :var "sio"] [59 :var "node-off"] [60 :var "next-pos"] [61 :var "vb2"]]] [62 :var "node-off"]]]]]]]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/eo-oc-parts
 source src/vs/analyzer.vs
 span sha256:71f3d761ae3041f4bdc970ae2b98b3d15666b3f53d0a38087bd651febc530dd4 801
 module fn fn.wasm sha256:44a9513a35c65b12a2f58254b9df3e72307a2d82fceeab10b653ea2a674775d8 8939 kind=1
-module meta meta.wasm sha256:50a0b35e8f79cdef3e10c483b6434a1a7cfd40c621fa4fad0a99d7682f5ec0c8 700 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -24,27 +23,13 @@ leaf fn 16 "\x02:macro"
 leaf fn 17 "\x02:twice-defined"
 leaf fn 18 "vs.analyzer/eo-defn-parts"
 leaf fn 19 "vs.analyzer/zh-param-at"
-leaf meta 0 "vs.analyzer/eo-oc-parts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-oc-parts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01argc"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 :long t1 t2] [:any :ambiguous]]]]
 typed 0 any,long,any,any>any fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-oc-parts vs.analyzer/eo-borrowed-at? vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

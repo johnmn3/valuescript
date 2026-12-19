@@ -3,7 +3,6 @@ name vs.analyzer/ty-zk-from
 source src/vs/analyzer.vs
 span sha256:2a92acaad3a2299ae61e21bdc898658c371117b3b2c4a44a8953a023b9fa53cb 398
 module fn fn.wasm sha256:d6ed530528afbc629454748b3fe46d716d340f0f46fea3c73f9b8d5ec4310603 3065 kind=1
-module meta meta.wasm sha256:b0f25c23a4b47220948509e3f5efc1a992d7b8aa6a4fed18441943b44fcb1379 687 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,23 +12,9 @@ leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/ty-zk-from"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-zk-from"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sub"
-leaf meta 10 "\x01t"
-leaf meta 11 "\x01from"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-take
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34] [[:Conj t12 t13 t14] [:Conj t15 t16 t17] [:Conj t18 t1 t19] [:Conj t2 t1 t26] [:Conj t20 t1 t21] [:Conj t22 t1 t23] [:Conj t24 t1 t25] [:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Conj t9 t10 t11] [:Counted t13] [:Counted t1] [:Counted t24] [:Counted t2] [:Counted t3] [:Counted t7] [:Get t0 t1 [:or :nil t1]] [:Join :nil [:or :nil t2] [:or :nil t29]] [:Join :nil t26 t27] [:Join :nil t27 t28] [:Join [:tuple :string] t14 t12] [:Join [:tuple :string] t8 t6] [:Join [:tuple] t11 t9] [:Join [:tuple] t17 t15] [:Join [:tuple] t19 t18] [:Join [:tuple] t21 t20] [:Join [:tuple] t23 t22] [:Join [:tuple] t25 t24] [:Join [:tuple] t5 t3] [:Join [:vec t31] [:vec t7] [:tuple]] [:Join [:vec t32] [:vec t13] [:tuple]] [:Join t1 t2 t34] [:Join t1 t29 t33] [:Join t18 t2 t30] [:Seqable t1 t1] [:Seqable t13 t16] [:Seqable t15 t32] [:Seqable t2 t4] [:Seqable t24 t7] [:Seqable t3 t13] [:Seqable t7 t10] [:Seqable t9 t31]] [:fn [[t0 t1 :long] [:or :nil t2]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

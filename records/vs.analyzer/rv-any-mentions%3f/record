@@ -3,29 +3,14 @@ name vs.analyzer/rv-any-mentions?
 source src/vs/analyzer.vs
 span sha256:d48e94620a1ebc05eabb0e5281cb90c759673f4d8f2c646aaaea7f7e2fa1b230 156
 module fn fn.wasm sha256:9af4fc82dd4d7ce64673e889b72fa61cacb3d81007214b3067f9532c240a5434 1538 kind=1
-module meta meta.wasm sha256:4ab439d8df14a4adcd956dc8ddcb36222b0fbfad0ba8d3abd2c474b9469318b5 697 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/form-mentions?"
 leaf fn 5 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/rv-any-mentions?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rv-any-mentions?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01from"
-leaf meta 11 "\x01r"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

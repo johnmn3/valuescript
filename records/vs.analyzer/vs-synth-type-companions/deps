@@ -1,6 +1,4 @@
-clojure.core/merge
 js-nth
-list
 not
 str
 vs.analyzer/__vs-jsConcat
@@ -22,10 +20,6 @@ vs.analyzer/wit-type
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core
 vs.macros/when-core

@@ -2,13 +2,15 @@ vs-record 1
 name java.lang.Integer/neg-lo
 source src/java/lang/Integer.vs
 span sha256:0f01ca7668130d3d9c3ff69b2d26cdc10aa8083f37f68729c4d3a45260edcf56 23
-module value value.wasm sha256:f9e2b84678b3fce7943a7abea25280aca49deee0a35e8f180b33131efc71d324 514 kind=2
+module value value.wasm sha256:b11f913ba5c00de797a05ccda9b478919fc244c786e49b6714fb3b627feb18b7 499 kind=2
 leaf value 0 "java.lang.Integer/neg-lo"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
 type 1 :long
-pipeline abi modules 103 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 96 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Integer/neg-lo" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

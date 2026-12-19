@@ -3,10 +3,7 @@ name vs.analyzer-scope/-FORM-SET-TK
 source src/vs/analyzer_scope.vs
 span sha256:2074ca22fbc2ad92c9474fd24344d827e4689106af608fa81fd82fcbd60edb1d 29
 module value value.wasm sha256:084f51e225f56703e3062529cae7a4266723b2db93cb1da903080b24bf73445b 322 kind=2
-module meta meta.wasm sha256:f435cf83fada20e4a4e103d3d22b3c02edb0b250df759fd667e643c6649154b6 420 kind=0
-leaf meta 0 "vs.analyzer-scope/-FORM-SET-TK"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

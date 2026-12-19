@@ -2,28 +2,7 @@ vs-record 1
 name eve.bin/->bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:5b5a339008bb2b07ad16d565fcbbf98f7cf4ac0e7347a14c1bc4d7cacaa93625 630
-module meta meta.wasm sha256:e50a6fc522d1d0198c97ab7cb85273bf019e1cfad7fe0b98d180791262b2818b 1048 kind=0
 module fn fn.wasm sha256:b1586bfe6151336f7600d86faa840f190685827d053d381afddf64c4d35e2043 8038 kind=1 arity=65
-leaf meta 0 "eve.bin/->bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01->bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A fresh host byte array of binary b's bytes (the edge out: one copy). A chunk whose bytes are not the host's byte\x0a   array (ValueScript's chunk is a B1 binary) is read through flat-io, byte by byte."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Bin"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
@@ -74,15 +53,10 @@ leaf fn 46 "vs.core/num-mul"
 leaf fn 47 "vs.core/num-ulong"
 leaf fn 48 "eve.mem/IMemRegion--vs-t--read-bytes"
 leaf fn 49 "vs.core/rt-ptc-call3"
-inline eve.bin/copy-run
-inline eve.bin/host-bytes?
-inline eve.deftype-proto.alloc/node-bytes
-inline eve.encoding/make-bytes
-inline eve.flat-io/chunk-bytes
-inline eve.flat-io/u8
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.bin/->bytes" ["b"] [1 :let "n" [2 :any "no-axiom vs.core/rt-field"] [3 :let "off" [4 :any "no-axiom vs.core/rt-field"] [5 :let "c" [6 :any "no-axiom vs.core/rt-field"] [7 :if [8 :any "no-axiom some?"] [9 :let "hb" [10 :call "eve.flat-io/chunk-bytes" [11 :var "c"]] [12 :if [13 :call "eve.bin/host-bytes?" [14 :var "hb"]] [15 :call "eve.bin/copy-run" [16 :var "hb"] [17 :var "off"] [18 :var "n"]] [19 :let "out" [20 :call "eve.encoding/make-bytes" [21 :var "n"]] [22 :let "_" [23 :loop [["i" [24 :const 0]]] [25 :if [26 :op "<" ["raw" "raw"] [27 :var "i"] [28 :var "n"]] [29 :let "_'1" [30 :any "no-axiom clojure.core/aset"] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]]]] [34 :const nil]]] [35 :var "out"]]]]] [36 :call "eve.deftype-proto.alloc/node-bytes" [37 :any "no-axiom vs.core/rt-field"] [38 :any "no-axiom vs.core/rt-field"] [39 :var "off"] [40 :var "n"]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

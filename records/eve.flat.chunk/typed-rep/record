@@ -2,14 +2,13 @@ vs-record 1
 name eve.flat.chunk/typed-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
-order 1
-module fn fn.wasm sha256:b1834802a6ab3846ec7a82e7dda7df9a3aacb0162c62def79bbe29784ee663e9 3032 kind=1 arity=65
+module fn fn.wasm sha256:e69fdcf639d4d746ec596014b1ba78e6347d2e941345f1183397eb7c3752cc76 3035 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"
 leaf fn 2 "/"
-leaf fn 3 "clojure.string/includes?"
+leaf fn 3 "vs.core/char-includes?"
 leaf fn 4 "vs.core/rt-typed-kind"
-leaf fn 5 "less-than"
+leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/prog-h-struct?"
 leaf fn 7 "vs.core/prog-h-type-object"
 leaf fn 8 "vs.interop/class-name-of"
@@ -53,8 +52,9 @@ leaf fn 45 "vs.core/rt-struct-alloc-t"
 leaf fn 46 "vs.core/rt-struct-set-mut"
 type 1 [:fn [[:nil] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/typed-rep" ["v"] [1 :let "c" [2 :call "vs.interop/class-of" [3 :var "v"]] [4 :let "tkey" [5 :call "eve.flat.chunk/type-key-of" [6 :var "c"]] [7 :let "basis" [8 :any "no-axiom mapv"] [9 :let "fields" [10 :let "i--vs-lin" [11 :any "no-axiom array-map"] [12 :let "c--vs-lin" [13 :any "no-axiom distinct"] [14 :if [15 :any "no-axiom vs.core/prog-h-lin-asis?"] [16 :any "no-axiom reduce"] [17 :any "no-axiom vs.core/prog-h-lin-seal"]]]] [18 :call "eve.flat.chunk/TypedVal--vs-new" [19 :var "tkey"] [20 :call "eve.flat.chunk/fingerprint" [21 :var "tkey"] [22 :var "fields"]] [23 :var "fields"]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

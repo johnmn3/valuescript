@@ -1,9 +1,9 @@
-=
 empty?
 first
 get
 nil?
 rest
+vs.core/num-equals
 vs.interop/class-info
 vs.interop/linearize
 vs.macros/defn-core

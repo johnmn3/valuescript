@@ -3,30 +3,14 @@ name vs.analyzer/par-inner-emit
 source src/vs/analyzer.vs
 span sha256:bf3c622a35b4aea185f7fb424bbc7ce5e70d34afc23af7209e2cdb39103d5c05 192
 module fn fn.wasm sha256:18c20bdb85d69ffebb1d3b85c87d3c602aa44c236086f81bdaf07d6e92b80dc0 486 kind=1
-module meta meta.wasm sha256:2c14cf60960db8106adf7703466525e7ed03189c4ac2eceedf4ecfe96cb98657 728 kind=0
 leaf fn 0 "vs.analyzer/par-inner"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/f1-emit"
-leaf meta 0 "vs.analyzer/par-inner-emit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-inner-emit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01top"
-leaf meta 13 "\x01orig"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string [:any [:no-summary "vs.analyzer/make-list"]]] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/par-inner-emit vs.analyzer/f1-emit vs.analyzer/pl-cursor vs.analyzer/pl-on? System/getenv
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

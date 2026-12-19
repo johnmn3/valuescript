@@ -3,7 +3,6 @@ name vs.analyzer/js-module-refusal
 source src/vs/analyzer.vs
 span sha256:f1daa711a346e5805c55e404b1247f73270d4ffe9097df482c2c206a9ed1c178 453
 module fn fn.wasm sha256:3bb6e3afc25c52f9d64b85a30989898efebb80c703ad33c6312370697bdaa8fa 994 kind=1
-module meta meta.wasm sha256:d76a651fdf65ee6dc1f68f4f3ab560c6c1f345b002e948d2ca9e418accd411bd 674 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-js-modules"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs."
@@ -16,20 +15,8 @@ leaf fn 8 "vs.analyzer-scope/nsmod-ns"
 leaf fn 9 " (vs/docs/architecture.md)"
 leaf fn 10 "str"
 leaf fn 11 "vs.analyzer/ns-op-throw"
-leaf meta 0 "vs.analyzer/js-module-refusal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01js-module-refusal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

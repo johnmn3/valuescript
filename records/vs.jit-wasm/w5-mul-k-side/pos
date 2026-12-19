@@ -5,11 +5,11 @@ b0+374 2 2 9 2 23
 b0+375 2 2 3 5 18 cond
 b0+380 2 3 22 3 39 vs.jit-wasm/call-arg
 b0+489 2 3 9 3 40 vs.jit-wasm/w5-lit-i32?
-b0+1210 2 2 3 5 18 cond
-b0+1215 2 4 14 4 21
-b0+1562 2 4 9 4 54 and
-b0+1568 2 4 35 4 52 vs.jit-wasm/call-arg
-b0+1613 2 4 22 4 53 vs.jit-wasm/w5-lit-i32?
-b0+2254 2 4 9 4 54 and
-b0+2340 2 2 3 5 18 cond
-b0+2350 0 0 0 0 0
+b0+1218 2 2 3 5 18 cond
+b0+1223 2 4 14 4 21
+b0+1570 2 4 9 4 54 and
+b0+1576 2 4 35 4 52 vs.jit-wasm/call-arg
+b0+1621 2 4 22 4 53 vs.jit-wasm/w5-lit-i32?
+b0+2270 2 4 9 4 54 and
+b0+2356 2 2 3 5 18 cond
+b0+2366 0 0 0 0 0

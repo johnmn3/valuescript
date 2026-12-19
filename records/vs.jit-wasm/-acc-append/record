@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/-acc-append
 source src/vs/jit_wasm.vs
 span sha256:b2cfe75843be4b27718517d8c69cbcfba7e346c9f33a5df9b2a97ee1ecf99b16 344
-module fn fn.wasm sha256:c86fcb03b7293efb5c963ae29327b099184c569a4c61030a65a946430f2345e6 5897 kind=1
-module meta meta.wasm sha256:a1ea2494aff460f88e583358c1760ade07cf33ed1de10783135cb66187adaa97 684 kind=0
+module fn fn.wasm sha256:795d20954ce9225057a538cad9412845345d77eb3793c14e68336c0c12202c46 5724 kind=1
 leaf fn 0 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -16,26 +15,12 @@ leaf fn 8 "identity"
 leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/-acc-append"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-acc-append"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01d"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-acc-cap-for
 inline vs.jit-wasm/-acc-data-copy
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mul t1 :long t3] [:Join :long t3 t4] [:Num t1]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

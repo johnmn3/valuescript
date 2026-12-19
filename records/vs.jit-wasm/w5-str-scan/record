@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-str-scan
 source src/vs/jit_wasm.vs
 span sha256:6f6030cd08bb739f16a5b9b39191004ca3f30eac8eb213d61ffaea4fa0442a96 1029
 module fn fn.wasm sha256:86427ff4bb9a7f1e777ccc140c70466856bb0999601ce18427c9e3d1af294bb3 10940 kind=1
-module meta meta.wasm sha256:e63592ed0383ca0962edd6366650d250d8558b34402267dbd899242ffb33b49f 690 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/w5-charcode-dispatch-target"
 leaf fn 2 "slot"
@@ -18,26 +17,11 @@ leaf fn 10 "vs.jit-wasm/w5-str-scan"
 leaf fn 11 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 12 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 13 "vs.jit-wasm/ir-count"
-leaf meta 0 "vs.jit-wasm/w5-str-scan"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-str-scan"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01mask"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-guard-bit
 inline vs.jit-wasm/w5-guard-param-local?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1 :long] :long]]]
 typed 0 any,any,long>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

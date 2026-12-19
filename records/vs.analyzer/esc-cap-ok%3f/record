@@ -3,7 +3,6 @@ name vs.analyzer/esc-cap-ok?
 source src/vs/analyzer.vs
 span sha256:434c0d6ab1cbd9d4c742cb25ed98c223f43abe81409b322827e2abe31e097211 514
 module fn fn.wasm sha256:20cc75ade77ed86b04faa2993b0bb2105b56545690b71cd325b1650563965a5d 3816 kind=1
-module meta meta.wasm sha256:2414afa128356ffbaf7654ef6903af1a436ceed5e46542607bcb08b81ba9294c 688 kind=0
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,24 +21,10 @@ leaf fn 14 "\x02:dynamic"
 leaf fn 15 "\x02:macro"
 leaf fn 16 "\x02:twice-defined"
 leaf fn 17 "vs.analyzer/f6-row-defn-parts"
-leaf meta 0 "vs.analyzer/esc-cap-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-cap-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hn"
-leaf meta 10 "\x01ns"
-leaf meta 11 "\x01own"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
 type 1 [:all [t0 t1] [] [:fn [[:string t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

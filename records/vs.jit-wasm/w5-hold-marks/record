@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-hold-marks
 source src/vs/jit_wasm.vs
 span sha256:0a3d4eede41388fa6b735cad213f21969b5138950f776964618be6641a49d535 1144
 module fn fn.wasm sha256:d6a0c8300763e94654323640b8fad62f0c2ddeb1c408f8dddf6a5e477b7389b7 18707 kind=1
-module meta meta.wasm sha256:e2609e1aaad68d2407be6c6210a6e10efd4fe1ae09b50ae066e542c595271ff0 694 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -25,22 +24,6 @@ leaf fn 17 "vs.core/num-inc"
 leaf fn 18 "conj"
 leaf fn 19 "vs.core/num-lt"
 leaf fn 20 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-hold-marks"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-hold-marks"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01id"
-leaf meta 11 "\x01excl"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
@@ -48,5 +31,7 @@ inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long t1 t4] [:Conj [:or :nil t3] :long t5] [:Counted [:or :nil t0]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t0] t6] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:or :nil t3]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

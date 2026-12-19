@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Long/toBinaryString
 source src/java/lang/Long.vs
 span sha256:69bdba8c68f24513f71d1747f49390160eb15fb955c97b849e489ceecab12efe 69
-module fn fn.wasm sha256:9654ef817bce0a224eb050e8cf1fbcc242d029ae9e43496df38cd85e6f43cfaf 3778 kind=1 arity=65
+module fn fn.wasm sha256:e74cfac2830e87c8e8fb118f5784b91d98f1c9b81818a1083f2f9134d838b98c 3551 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -15,25 +15,28 @@ leaf fn 8 "\x02:message"
 leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/rt-litkind"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.core/rt-litbits-lo"
-leaf fn 15 "vs.core/rt-litbits-hi"
-leaf fn 16 "java.lang.Number/two32"
-leaf fn 17 "lookup-value"
-leaf fn 18 "quot"
-leaf fn 19 "less-than"
-leaf fn 20 "values-not-equal"
-leaf fn 21 "nth"
-leaf fn 22 "list"
+leaf fn 12 "vs.core/num-float?"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "list"
+leaf fn 18 "vs.core/num-quot"
+leaf fn 19 "java.lang.Number/two32"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "java.lang.Number/digit-chars"
-leaf fn 24 "subs"
+leaf fn 24 "vs.core/rt-text-subs3"
 leaf fn 25 "cons"
-leaf fn 26 "apply"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div [:or :nil t0] :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub [:or :nil t0] t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
-pipeline abi modules 90 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 26 "vs.core/num-equals"
+leaf fn 27 "apply"
+type 1 [:all [t0] [[:Join :long [:or :nil t0] :long]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+pipeline abi modules 86 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Long/toBinaryString" ["x"] [1 :call "java.lang.Number/unsigned->string" [2 :call "java.lang.Number/number-arg!" [3 :var "x"]] [4 :const 64] [5 :const 2]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

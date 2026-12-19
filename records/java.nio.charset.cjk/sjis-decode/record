@@ -1,30 +1,34 @@
 vs-record 1
 name java.nio.charset.cjk/sjis-decode
 source src/java/nio/charset/cjk.vs
-span sha256:c3899fc7d5365e67a7bc61a69abaa6ac05ef2d3dde74afa220cb8d6aa8ba0956 1061
-module fn fn.wasm sha256:8d2fe46e89750ba11ff56d1ecabce26f0f511f40cdf5f6df199b0c781113dca4 4803 kind=1 arity=66
-leaf fn 0 "count"
+span sha256:ca92a5232c8ededb8a36ee67992492d32f739d952f281d725ab373162cef09cc 1074
+module fn fn.wasm sha256:c59db3370e26752ccebac192e716d2640a9f7bdd034fa2e4b039225388af12f2 6737 kind=1 arity=66
+leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "transient"
-leaf fn 3 "persistent!"
-leaf fn 4 "java.nio.charset.cjk/from-code-points"
-leaf fn 5 "vs.core/rt-map?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "get"
-leaf fn 8 "charCodeAt"
-leaf fn 9 "vs.interop/invoke"
-leaf fn 10 "conj!"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "less-or-equal"
-leaf fn 13 "less-than"
-leaf fn 14 "values-equal"
-leaf fn 15 "greater-than"
-leaf fn 16 "zipmap"
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join t2 :boolean t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:tuple [:any :apply-unknown] :long]]]]
-pipeline abi modules 127 stream
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "persistent!"
+leaf fn 5 "java.nio.charset.cjk/from-code-points"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-conj-door"
+leaf fn 10 "vs.core/prog--conj!--2"
+leaf fn 11 "zipmap"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--2"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.core/rt-map?"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "vs.core/rt-long-of"
+type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join t2 :boolean t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:tuple [:any :apply-unknown] [:any [:no-summary "vs.core/byte-count"]]]]]]
+pipeline abi modules 124 stream
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.cjk/sjis-decode" ["bs" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["k" [4 :const 0]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom >="] [8 :any "vector-items"] [9 :let "b" [10 :if [11 :if [12 :op "rt-map?" ["any"] [13 :var "bs"]] [14 :any "no-axiom clojure.core/get"] [15 :const :false]] [16 :call "vs.interop/invoke" [17 :var "bs"] [18 :const :other] [19 :var "k"]] [20 :any "op interop"]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom inc"] [25 :op "conj" ["any" "any"] [26 :var "out"] [27 :var "b"]]] [28 :if [29 :let "and__0" [30 :any "no-axiom >="] [31 :if [32 :var "and__0"] [33 :any "no-axiom <="] [34 :var "and__0"]]] [35 :recur [36 :any "no-axiom inc"] [37 :op "conj" ["any" "any"] [38 :var "out"] [39 :any "no-axiom +"]]] [40 :if [41 :let "or__0" [42 :let "and__0'1" [43 :any "no-axiom >="] [44 :if [45 :var "and__0'1"] [46 :any "no-axiom <="] [47 :var "and__0'1"]]] [48 :if [49 :var "or__0"] [50 :var "or__0"] [51 :let "and__0'2" [52 :any "no-axiom >="] [53 :if [54 :var "and__0'2"] [55 :any "no-axiom <="] [56 :var "and__0'2"]]]]] [57 :if [58 :any "no-axiom >="] [59 :if [60 :var "eof?"] [61 :recur [62 :var "n"] [63 :op "conj" ["any" "box"] [64 :var "out"] [65 :const 65533]]] [66 :any "vector-items"]] [67 :let "t" [68 :if [69 :if [70 :op "rt-map?" ["any"] [71 :var "bs"]] [72 :any "no-axiom clojure.core/get"] [73 :const :false]] [74 :call "vs.interop/invoke" [75 :var "bs"] [76 :const :other] [77 :any "no-axiom inc"]] [78 :any "op interop"]] [79 :if [80 :let "or__0'1" [81 :any "no-axiom <"] [82 :if [83 :var "or__0'1"] [84 :var "or__0'1"] [85 :let "or__1" [86 :any "no-axiom ="] [87 :if [88 :var "or__1"] [89 :var "or__1"] [90 :any "no-axiom >"]]]]] [91 :recur [92 :any "no-axiom inc"] [93 :op "conj" ["any" "box"] [94 :var "out"] [95 :const 65533]]] [96 :let "base" [97 :if [98 :any "no-axiom <="] [99 :const 112] [100 :const 176]] [101 :let "j1" [102 :if [103 :any "no-axiom >="] [104 :any "no-axiom *"] [105 :any "no-axiom dec"]] [106 :let "j2" [107 :if [108 :any "no-axiom >="] [109 :any "no-axiom -"] [110 :any "no-axiom -"]] [111 :let "c" [112 :call "java.nio.charset.cjk/jis->cp" [113 :var "j1"] [114 :var "j2"]] [115 :recur [116 :any "no-axiom +"] [117 :op "conj" ["any" "any"] [118 :var "out"] [119 :if [120 :any "no-axiom nil?"] [121 :const 65533] [122 :var "c"]]]]]]]]]]] [123 :recur [124 :any "no-axiom inc"] [125 :op "conj" ["any" "box"] [126 :var "out"] [127 :const 65533]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.cjk/sjis-decode" ["bs" "eof?"] [1 :let "n" [2 :any "no-axiom vs.core/byte-count"] [3 :loop [["k" [4 :const 0]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :any "vector-items"] [9 :let "b" [10 :if [11 :if [12 :op "rt-map?" ["any"] [13 :var "bs"]] [14 :any "dom get"] [15 :const :false]] [16 :call "vs.interop/invoke" [17 :var "bs"] [18 :const :other] [19 :var "k"]] [20 :any "op interop"]] [21 :if [22 :op "<" ["raw" "raw"] [23 :var "b"] [24 :const 128]] [25 :recur [26 :op "inc" ["raw"] [27 :var "k"]] [28 :op "conj" ["any" "any"] [29 :var "out"] [30 :var "b"]]] [31 :if [32 :let "and__0" [33 :any "no-axiom vs.core/num-ge"] [34 :if [35 :var "and__0"] [36 :any "no-axiom vs.core/num-le"] [37 :var "and__0"]]] [38 :recur [39 :op "inc" ["raw"] [40 :var "k"]] [41 :let "t__tdf158334916_2" [42 :var "out"] [43 :let "x__tdf158334916_2" [44 :op "+" ["raw" "raw"] [45 :const 65377] [46 :op "-" ["raw" "raw"] [47 :var "b"] [48 :const 161]]] [49 :op "conj" ["any" "raw"] [50 :var "t__tdf158334916_2"] [51 :var "x__tdf158334916_2"]]]]] [52 :if [53 :let "or__0" [54 :let "and__0'1" [55 :any "no-axiom vs.core/num-ge"] [56 :if [57 :var "and__0'1"] [58 :any "no-axiom vs.core/num-le"] [59 :var "and__0'1"]]] [60 :if [61 :var "or__0"] [62 :var "or__0"] [63 :let "and__0'2" [64 :any "no-axiom vs.core/num-ge"] [65 :if [66 :var "and__0'2"] [67 :any "no-axiom vs.core/num-le"] [68 :var "and__0'2"]]]]] [69 :if [70 :any "no-axiom vs.core/num-ge"] [71 :if [72 :var "eof?"] [73 :recur [74 :var "n"] [75 :let "t__tdf158334916_3" [76 :var "out"] [77 :let "x__tdf158334916_3" [78 :const 65533] [79 :op "conj" ["any" "raw"] [80 :var "t__tdf158334916_3"] [81 :var "x__tdf158334916_3"]]]]] [82 :any "vector-items"]] [83 :let "t" [84 :if [85 :if [86 :op "rt-map?" ["any"] [87 :var "bs"]] [88 :any "dom get"] [89 :const :false]] [90 :call "vs.interop/invoke" [91 :var "bs"] [92 :const :other] [93 :op "inc" ["box"] [94 :var "k"]]] [95 :any "op interop"]] [96 :if [97 :let "or__0'1" [98 :op "<" ["raw" "raw"] [99 :var "t"] [100 :const 64]] [101 :if [102 :var "or__0'1"] [103 :var "or__0'1"] [104 :let "or__1" [105 :any "= of other than numbers and chars"] [106 :if [107 :var "or__1"] [108 :var "or__1"] [109 :op ">" ["raw" "raw"] [110 :var "t"] [111 :const 252]]]]]] [112 :recur [113 :op "inc" ["raw"] [114 :var "k"]] [115 :let "t__tdf158334916_5" [116 :var "out"] [117 :let "x__tdf158334916_5" [118 :const 65533] [119 :op "conj" ["any" "raw"] [120 :var "t__tdf158334916_5"] [121 :var "x__tdf158334916_5"]]]]] [122 :let "base" [123 :if [124 :any "no-axiom vs.core/num-le"] [125 :const 112] [126 :const 176]] [127 :let "j1" [128 :if [129 :any "no-axiom vs.core/num-ge"] [130 :op "*" ["raw" "raw"] [131 :const 2] [132 :op "-" ["raw" "raw"] [133 :var "b"] [134 :var "base"]]] [135 :op "dec" ["raw"] [136 :op "*" ["raw" "raw"] [137 :const 2] [138 :op "-" ["raw" "raw"] [139 :var "b"] [140 :var "base"]]]]] [141 :let "j2" [142 :if [143 :any "no-axiom vs.core/num-ge"] [144 :op "-" ["raw" "raw"] [145 :var "t"] [146 :const 126]] [147 :op "-" ["raw" "raw"] [148 :var "t"] [149 :if [150 :any "no-axiom vs.core/num-ge"] [151 :const 32] [152 :const 31]]]] [153 :let "c" [154 :call "java.nio.charset.cjk/jis->cp" [155 :var "j1"] [156 :var "j2"]] [157 :recur [158 :op "+" ["raw" "raw"] [159 :var "k"] [160 :const 2]] [161 :let "t__tdf158334916_6" [162 :var "out"] [163 :let "x__tdf158334916_6" [164 :if [165 :any "no-axiom nil?"] [166 :const 65533] [167 :var "c"]] [168 :op "conj" ["any" "any"] [169 :var "t__tdf158334916_6"] [170 :var "x__tdf158334916_6"]]]]]]]]]]]] [171 :recur [172 :op "inc" ["raw"] [173 :var "k"]] [174 :let "t__tdf158334916_7" [175 :var "out"] [176 :let "x__tdf158334916_7" [177 :const 65533] [178 :op "conj" ["any" "raw"] [179 :var "t__tdf158334916_7"] [180 :var "x__tdf158334916_7"]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

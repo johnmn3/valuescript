@@ -3,7 +3,6 @@ name vs.core/prog-h-sc-head
 source src/vs/core.vs
 span sha256:0bb787b8298a631c8cbeef683e9383f1c3951ea51191e6d84fe6b2fb61ec563f 147
 module fn fn.wasm sha256:bf2cf68eeb80ee9c241542f29dc80e956dbac3f330e38c0224790094a03169bd 855 kind=1
-module meta meta.wasm sha256:b5a6f2b0575b522fd50e780e47830d5c8498d0356d385881381dde5597fc44e6 700 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog--first"
@@ -13,24 +12,9 @@ leaf fn 5 "vs.core/rt-sorted-compare"
 leaf fn 6 "vs.core/rt-call2"
 leaf fn 7 "vs.core/rt-truthy?"
 leaf fn 8 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog-h-sc-head"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-sc-head"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01sc"
-leaf meta 11 "\x01test"
-leaf meta 12 "\x01key"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-sc-in?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] t0 t1 t2] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

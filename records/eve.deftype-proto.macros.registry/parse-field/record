@@ -2,22 +2,7 @@ vs-record 1
 name eve.deftype-proto.macros.registry/parse-field
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:ad4dc2e9e0df78dd1b4f2afa85e1d7998d875e1fc9e7aea937fd0edded545d0a 1245
-module meta meta.wasm sha256:e115ff788c24dc2ac6ab441011dc09b8a9c4bb04c905e26e6f12ef1bd0658de5 790 kind=0
 module fn fn.wasm sha256:f293b6bc65df7ddd7f4e3ec1be6d6efe5e4268e6aa605f268a0c77c596f66ef7 1861 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.macros.registry/parse-field"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.macros.registry"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parse-field"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01field-sym"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "meta"
 leaf fn 1 "\x02:cached"
 leaf fn 2 "vs.core/rt-get-door"
@@ -55,10 +40,10 @@ leaf fn 33 "\x02:mutability"
 leaf fn 34 "\x02:type-hint"
 leaf fn 35 "\x02:type-class"
 leaf fn 36 "vs.core/rt-kvmap-own"
-inline eve.deftype-proto.macros.registry/primitive-type?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.macros.registry/parse-field" ["field-sym"] [1 :let "m" [2 :any "no-axiom meta"] [3 :let "cached?" [4 :any "dom get"] [5 :let "mutability" [6 :if [7 :any "dom get"] [8 :const :kw] [9 :if [10 :any "dom get"] [11 :const :kw] [12 :const :kw]]] [13 :let "hint-keys" [14 :any "no-axiom disj"] [15 :let "type-hint" [16 :any "no-axiom first"] [17 :let "type-class" [18 :if [19 :var "cached?"] [20 :const :kw] [21 :if [22 :any "no-axiom nil?"] [23 :const :kw] [24 :if [25 :call "eve.deftype-proto.macros.registry/primitive-type?" [26 :var "type-hint"]] [27 :const :kw] [28 :const :kw]]]] [29 :any "map-items"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.macros.registry/parse-field" ["field-sym"] [1 :let "m" [2 :any "no-axiom meta"] [3 :let "cached?" [4 :any "dom get"] [5 :let "mutability" [6 :if [7 :any "dom get"] [8 :const ":volatile-mutable"] [9 :if [10 :any "dom get"] [11 :const ":mutable"] [12 :const ":immutable"]]] [13 :let "hint-keys" [14 :any "no-axiom disj"] [15 :let "type-hint" [16 :any "no-axiom first"] [17 :let "type-class" [18 :if [19 :var "cached?"] [20 :const ":cached"] [21 :if [22 :any "no-axiom nil?"] [23 :const ":serialized"] [24 :if [25 :call "eve.deftype-proto.macros.registry/primitive-type?" [26 :var "type-hint"]] [27 :const ":primitive"] [28 :const ":eve-type"]]]] [29 :any "map-items"]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

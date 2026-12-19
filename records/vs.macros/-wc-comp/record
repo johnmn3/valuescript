@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/-wc-comp
 source src/vs/macros.vs
 span sha256:5f1b1219b859740564cec269e16aaaaada8cae67a73152f32f78c6c3cac86aa7 3263
-module fn fn.wasm sha256:d14fe67898faade86c04ad378fb208679924198bf46d3989e67d17e0f36ddc6e 31315 kind=1
-module meta meta.wasm sha256:4803a52782682cb18ecfcb9ac6e4c9f5e806ac8b14ee9ed68c8fc2f3c45cbd47 737 kind=0
+module fn fn.wasm sha256:4d80611e09e4972426b878a25562e57d92bdc138d50ab9933094317ade3bbc1d 31485 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-wc-adesc"
@@ -55,24 +54,6 @@ leaf fn 47 "b"
 leaf fn 48 "nil"
 leaf fn 49 "c"
 leaf fn 50 ">="
-leaf meta 0 "vs.macros/-wc-comp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wc-comp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01T"
-leaf meta 10 "\x01env"
-leaf meta 11 "\x01cx2"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc2
 inline vs.macros/-agg-head
@@ -89,5 +70,7 @@ inline vs.macros/-vec2
 inline vs.macros/-wc-kw
 inline vs.macros/-wc-long
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] [:any [:no-summary "vs.form-runtime/makeVector"]] t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

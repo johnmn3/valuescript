@@ -1,5 +1,5 @@
-=
-clojure.string/lower-case
 string?
+vs.core/char-lower-case
+vs.core/num-equals
 vs.macros/and-core
 vs.macros/defn-core

@@ -1,4 +1,3 @@
-clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 eve.int32/i32
@@ -10,7 +9,6 @@ eve.jlog/release!
 eve.jlog/split-body
 eve.jlog/write-slot!
 every?
-list
 mapv
 range
 true?
@@ -20,14 +18,10 @@ vs.core/num-inc
 vs.core/num-lt
 vs.core/prog--get--2
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/dotimes-core

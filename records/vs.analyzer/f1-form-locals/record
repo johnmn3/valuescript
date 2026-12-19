@@ -3,7 +3,6 @@ name vs.analyzer/f1-form-locals
 source src/vs/analyzer.vs
 span sha256:5702b4a8389171dfab6eca8f60f80946444e46d86a4afeb26223e99489152ac7 2404
 module fn fn.wasm sha256:058427eaaa03ab5645d2144c9f6d7163c6681743cc4be688a75d6449acef0832 9163 kind=1
-module meta meta.wasm sha256:ff54600e432f2e703ec8fccca3002d5c843d1f4236e25ea5d4ceca535a69bdde 683 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -21,21 +20,8 @@ leaf fn 13 "catch"
 leaf fn 14 "as->"
 leaf fn 15 "areduce"
 leaf fn 16 "amap"
-leaf meta 0 "vs.analyzer/f1-form-locals"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-form-locals"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.macros/add-binding-locals"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

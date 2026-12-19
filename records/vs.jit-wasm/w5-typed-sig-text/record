@@ -4,7 +4,6 @@ source src/vs/jit_wasm.vs
 span sha256:5547b4b5662fffd69d3b0b7a29ce2a3986c55ddb90377afc1330ff3f0062cd96 169
 module fn fn.wasm sha256:69cb3b03ef8c648019d95c970c6b459c8aab12ee989b109ceaf71da5ef33d507 473 kind=1
 module clo-222cef9f1fc62a0e clo-222cef9f1fc62a0e.wasm sha256:9c1b655e323d45a49247be852c0234b589540fc291067aa58bb53f80ec08bbee 973 kind=1 cid=clo-222cef9f1fc62a0e capc=0 argc=2
-module meta meta.wasm sha256:9af31ee3df1a913ebb1befb27fb3b1fd66161dec1ad122cf007ebe58fc6a616d 674 kind=0
 leaf fn 0 "clo-222cef9f1fc62a0e"
 leaf fn 1 ""
 leaf fn 2 "nth"
@@ -16,20 +15,8 @@ leaf clo-222cef9f1fc62a0e 1 "vs.core/rt-lng-bits"
 leaf clo-222cef9f1fc62a0e 2 "vs.core/num-equals"
 leaf clo-222cef9f1fc62a0e 3 ","
 leaf clo-222cef9f1fc62a0e 4 "str"
-leaf meta 0 "vs.jit-wasm/w5-typed-sig-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-typed-sig-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sig"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

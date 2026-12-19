@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-stmt
 source src/vs/jit_wasm.vs
 span sha256:071af994157df8d4007a6883a3351069874696525a02cd98042b5f6d56be5349 1219
 module fn fn.wasm sha256:6a5822574b89f7b45b5f72a7543103e6d9d4d14781ed02643803436bc68bc478 4582 kind=1
-module meta meta.wasm sha256:f959723c8c9dd38d2df46fe29e12a56593204cff1c2a9a5ff985caaffbc0e03f 692 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/w5-emit-let-at"
 leaf fn 2 "vs.jit-wasm/w5-arr-aset-shape?"
@@ -32,22 +31,6 @@ leaf fn 24 "vs.core/num-lt"
 leaf fn 25 "vs.jit-wasm/w5-emit-typed-node"
 leaf fn 26 "vs.jit-wasm/w5-ah-hook"
 leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf meta 0 "vs.jit-wasm/w5-emit-stmt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-stmt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-if-else
@@ -57,6 +40,9 @@ inline vs.jit-wasm/w5-arr-aset?
 inline vs.jit-wasm/w5-emit-test
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-stmt vs.jit-wasm/w5-arr-aset? vs.jit-wasm/w5-arr-aset-shape? vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

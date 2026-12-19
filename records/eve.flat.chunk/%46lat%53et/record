@@ -6,7 +6,7 @@ module value value.wasm sha256:c65b9412582f95359f1be2858d6321b3abdbe65a08be65835
 module meta meta.wasm sha256:330d4eb340d3b8bd3dcc77805655358aa31055e71cb3b3d7b816a251dd4fb884 487 kind=0
 module meta.1 meta.1.wasm sha256:c7878b4dc11d138cec7921598a5aa222886bb5efd35e7cdbef048855a7b8ea0d 808 kind=0
 module meta.2 meta.2.wasm sha256:dd15b8b620167c6a6b08f2f3baad137978d40f918b985b9ec66d487ac9669a77 796 kind=0
-module meta.3 meta.3.wasm sha256:aa3879d5dcd7c13907a4d5d288ece8722d72a2a36b899066394922dbbe2fb75f 3397 kind=0
+module meta.3 meta.3.wasm sha256:33170d69e17ba2edb448eec20491036b3c64ece2ee3dae8c358501c5a03dfff0 3397 kind=0
 leaf value 0 "eve.flat.chunk/FlatSet"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -69,7 +69,7 @@ leaf meta.3 16 "clojure.lang.IReduceInit"
 leaf meta.3 17 "java.lang.Iterable"
 leaf meta.3 18 "java.util.Set"
 leaf meta.3 19 "-rep"
-leaf meta.3 20 "clo-79ee4db9c78391b5"
+leaf meta.3 20 "clo-f6e8ce7d24e5903c"
 leaf meta.3 21 "-chunk-bytes"
 leaf meta.3 22 "clo-3e8c349aa7d1ef0c"
 leaf meta.3 23 "-hctx"
@@ -108,7 +108,7 @@ leaf meta.3 55 "equiv"
 leaf meta.3 56 "seq"
 leaf meta.3 57 "clo-ac4a579aed371dc3"
 leaf meta.3 58 "invoke"
-leaf meta.3 59 "clo-8a9ce623c9b7f4a5"
+leaf meta.3 59 "clo-6ac345e06d643821"
 leaf meta.3 60 "reduce"
 leaf meta.3 61 "clo-9487cf45a8fcb745"
 leaf meta.3 62 "clo-b7b28f6219d3af8d"
@@ -121,7 +121,7 @@ leaf meta.3 68 "isEmpty"
 leaf meta.3 69 "clo-ac8affe081971227"
 leaf meta.3 70 "toArray"
 leaf meta.3 71 "clo-12af0d0b89952940"
-leaf meta.3 72 "clo-b5b47a18a7d5def8"
+leaf meta.3 72 "clo-f23a39536fadac64"
 leaf meta.3 73 "add"
 leaf meta.3 74 "clo-07c2d30c7a3dfec8"
 leaf meta.3 75 "remove"
@@ -140,10 +140,13 @@ inline eve.flat.chunk/FlatSet--vs-new
 inline eve.flat.chunk/MetaVal--vs-new
 inline eve.flat.chunk/node-equiv
 inline eve.flat.chunk/node-hasheq
+inline eve.flat.chunk/rep-of
 inline eve.flat.chunk/set-parts
 type 1 [:any [:no-summary "vs.core/prog-h-type-def!"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline 1 {:vs/pipeline 1 :site 1 :ctx :into :source {:form (set-elements ctx off) :cursor :dispatch :counted :run-time} :stages [{:kind :map :fn eve.flat.chunk/rep-of :keeps-count true :row [:alloc :read-cell :write-cell :io :any]}] :sink {:kind :set :rf clojure.core/conj! :init #{} :owned true :prealloc :none :completion false} :exit :frame :legal {:context :element :rule :element-context :by :context} :laws [[:law/into-transient {}] [:law/owned-sink {:premise [:owned :sink]}] [:law/transduce {}] [:law/reduce-map {:stage 0}] [:law/cursor {:kind :dispatch}]]}
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/FlatSet" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

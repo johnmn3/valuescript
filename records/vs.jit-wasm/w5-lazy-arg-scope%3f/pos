@@ -3,5 +3,5 @@ vs-pos 1 relative
 b0+35 2 1 45 1 69 vs.jit-wasm/w5-lazy-arg-call?
 b0+2331 2 1 40 1 91 and
 b0+2417 2 1 70 1 90 vs.jit-wasm/w5-sc-room?
-b0+3118 2 1 40 1 91 and
-b0+3122 0 0 0 0 0
+b0+3274 2 1 40 1 91 and
+b0+3278 0 0 0 0 0

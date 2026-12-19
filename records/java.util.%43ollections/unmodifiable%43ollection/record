@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/unmodifiableCollection
 source src/java/util/Collections.vs
 span sha256:c86432f0a367ae77fd0c03c87ce945993ee904f62c276d341bd1eaef3b4c4c11 84
-module fn fn.wasm sha256:11db9360acf8f26102af4aa843a9d245074201721ad9dc6e02cf972c5ae5f7d4 1038 kind=1 arity=65
+module fn fn.wasm sha256:13eeb53f09ea158f149a750b4cec201e465c4d54bfb127f4e3ff9165893fa8bd 1105 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -10,15 +10,18 @@ leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
 leaf fn 6 "map?"
-leaf fn 7 "get"
-leaf fn 8 "string?"
-leaf fn 9 "\x02:backing"
-leaf fn 10 "java.util.Collections$UnmodifiableList"
-leaf fn 11 "assoc"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "string?"
+leaf fn 10 "\x02:backing"
+leaf fn 11 "java.util.Collections$UnmodifiableList"
+leaf fn 12 "assoc"
 type 1 [:all [t0 t1] [[:Get t0 [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 126 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 110 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/unmodifiableCollection" ["c"] [1 :call "java.util.Collections/-view" [2 :const :other] [3 :var "c"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

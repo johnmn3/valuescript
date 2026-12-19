@@ -1,0 +1,34 @@
+vs-record 1
+name clo-35fe6e7f4f5211d0
+source src/java/util/Random.vs
+span sha256:f1f5363d5aee1c6a7de015c746f9081676c3a69c9f90cce6ef868b74e5ade727 1540
+module clo-35fe6e7f4f5211d0 clo-35fe6e7f4f5211d0.wasm sha256:ee1fd263cd79b0177c2ea63c0763c4b299f65ae638bce93a0b8e3fbd979c6ad8 2010 kind=1 cid=clo-35fe6e7f4f5211d0 capc=0 argc=0 arity=64
+leaf clo-35fe6e7f4f5211d0 0 "java.util.Random/-uniquifier"
+leaf clo-35fe6e7f4f5211d0 1 "lookup-value"
+leaf clo-35fe6e7f4f5211d0 2 "clo-14c535afd778c3c1"
+leaf clo-35fe6e7f4f5211d0 3 "swap!"
+leaf clo-35fe6e7f4f5211d0 4 "java.util.Random/-p32"
+leaf clo-35fe6e7f4f5211d0 5 "vs.core/num-mod"
+leaf clo-35fe6e7f4f5211d0 6 "System/nanoTime"
+leaf clo-35fe6e7f4f5211d0 7 "vs.core/num-add"
+leaf clo-35fe6e7f4f5211d0 8 "\x02:state"
+leaf clo-35fe6e7f4f5211d0 9 "java.util.Random/-p48"
+leaf clo-35fe6e7f4f5211d0 10 "java.util.Random/-p24"
+leaf clo-35fe6e7f4f5211d0 11 "vs.core/num-quot"
+leaf clo-35fe6e7f4f5211d0 12 "vs.core/num-mul"
+leaf clo-35fe6e7f4f5211d0 13 "vs.core/num-sub"
+leaf clo-35fe6e7f4f5211d0 14 "vs.core/num-bnot"
+leaf clo-35fe6e7f4f5211d0 15 "java.util.Random/-mult-hi"
+leaf clo-35fe6e7f4f5211d0 16 "vs.core/rt-lng-bits"
+leaf clo-35fe6e7f4f5211d0 17 "java.util.Random/-mult-lo"
+leaf clo-35fe6e7f4f5211d0 18 "identity"
+leaf clo-35fe6e7f4f5211d0 19 "\x02:seed"
+leaf clo-35fe6e7f4f5211d0 20 "\x02:gauss"
+leaf clo-35fe6e7f4f5211d0 21 "vs.core/rt-vec-lit"
+leaf clo-35fe6e7f4f5211d0 22 "vs.core/rt-kvmap-own"
+leaf clo-35fe6e7f4f5211d0 23 "atom"
+leaf clo-35fe6e7f4f5211d0 24 "\x02:vs-type"
+leaf clo-35fe6e7f4f5211d0 25 "java.util.Random"
+leaf clo-35fe6e7f4f5211d0 26 "assoc"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

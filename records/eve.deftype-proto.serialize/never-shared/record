@@ -2,27 +2,10 @@ vs-record 1
 name eve.deftype-proto.serialize/never-shared
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:c42e49ae548d3c01c0778bd4d33ec2e6b37fb64dfac85d7abf0d1474eacd1921 30
-module meta meta.wasm sha256:a9f98fdb6d46e07fb40d4ed396d77ee86b7d6d5a2c07583cee0550f09caf5e6c 832 kind=0
 module fn fn.wasm sha256:7a210eaa4fd701cf7f0a8c2b7efe6ef4e3ddc4a23047f78082544cab161f2b85 427 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.serialize/never-shared"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.serialize"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01never-shared"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01_"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 392 stream
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 286 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/never-shared" ["_"] [1 :const :false]]
 cost lp c.1 0
 cost lp b.1 0
@@ -31,5 +14,6 @@ cost bound blocks 0
 cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

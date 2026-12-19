@@ -1,11 +1,8 @@
-clojure.core/merge
 js/kr.runtime_box_i32
-list
 vs.core/-atom?
 vs.core/num-add
 vs.core/num-lt
 vs.core/num-ushr
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-byte
 vs.core/rt-extcid-core
@@ -14,9 +11,6 @@ vs.core/rt-extcid-flags-off
 vs.core/rt-extcid-inner-off
 vs.core/rt-extcid-version
 vs.core/rt-extcid-version-off
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-strleaf
 vs.core/rt-strput
-vs.core/rt-var-of-fn
 vs.macros/defn-core

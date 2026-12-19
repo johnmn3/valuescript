@@ -2,22 +2,24 @@ vs-record 1
 name vs.interop/-instance-field
 source src/vs/interop.vs
 span sha256:94141e51817775e9d87eae5ec6569a0521e32dd0b29719c530947ded5bf6aedf 305
-module fn fn.wasm sha256:a2fa8c1c50c6889827143a4a73de066bc7a2fbe93bf152e6f31555fbafa7479e 946 kind=1 arity=66
+module fn fn.wasm sha256:59d365e946b34682c84bb10609a6932de0e66da6069ca4443c9b40c13275ee60 1181 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "get"
 leaf fn 2 "string?"
 leaf fn 3 "/"
-leaf fn 4 "clojure.string/includes?"
+leaf fn 4 "vs.core/char-includes?"
 leaf fn 5 "keyword"
 leaf fn 6 "\x02:vs-no-field"
-leaf fn 7 "values-equal"
+leaf fn 7 "identical?"
 leaf fn 8 "_"
 leaf fn 9 "-"
-leaf fn 10 "clojure.string/replace"
+leaf fn 10 "vs.core/char-replace"
 type 1 [:all [t0 t1] [[:Get t0 :keyword :keyword] [:Get t0 [:key :vs-type] t1]] [:fn [[t0 :string] :keyword]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/-instance-field" ["obj" "mname"] [1 :let "t" [2 :any "dom get"] [3 :if [4 :let "and__0" [5 :any "no-axiom string?"] [6 :if [7 :var "and__0"] [8 :call "clojure.string/includes?" [9 :var "t"] [10 :const :other]] [11 :var "and__0"]]] [12 :let "v" [13 :any "dom get"] [14 :if [15 :any "no-axiom ="] [16 :any "dom get"] [17 :var "v"]]] [18 :const :kw]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/-instance-field" ["obj" "mname"] [1 :let "t" [2 :any "dom get"] [3 :if [4 :let "and__0" [5 :any "no-axiom string?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom vs.core/char-includes?"] [9 :var "and__0"]]] [10 :let "v" [11 :any "dom get"] [12 :if [13 :op "identical?" ["any" "any"] [14 :var "v"] [15 :const ":vs-no-field"]] [16 :any "dom get"] [17 :var "v"]]] [18 :const ":vs-no-field"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

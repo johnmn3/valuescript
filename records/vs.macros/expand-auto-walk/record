@@ -3,7 +3,6 @@ name vs.macros/expand-auto-walk
 source src/vs/macros.vs
 span sha256:261aa5fb3856a3f282e8c25533a68ca9c8afd04e802f9ebfff73f8cb008fa82e 295
 module fn fn.wasm sha256:b6a8608b17e3764ace2f103519e21df6cf05fbedf1e49b66c2c4af9905b54bb8 3145 kind=1
-module meta meta.wasm sha256:6abbb8d717b971b0b68401045db1627efcf10bb6edef678f30af7854c4045434 669 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/-fnth"
@@ -18,25 +17,13 @@ leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.form-runtime/isVector"
 leaf fn 12 "vs.form-runtime/isList"
 leaf fn 13 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/expand-auto-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-auto-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01body"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:fn [[[:any [:interop "undefined"]]] [:any [:interop "undefined"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

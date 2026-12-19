@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.core/lazy-seq-gen-v
-vs.core/prog-h-def-meta!
 vs.core/prog-h-stream-lines
 vs.core/rt-call1
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-var-find
-vs.core/rt-var-of-fn
 vs.macros/defn-core

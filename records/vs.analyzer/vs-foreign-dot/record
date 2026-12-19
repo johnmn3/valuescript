@@ -3,7 +3,6 @@ name vs.analyzer/vs-foreign-dot
 source src/vs/analyzer.vs
 span sha256:ebc103101250f0aca201e0905b9e63ed192c6a5dd1645be6f49778b7370d75bd 566
 module fn fn.wasm sha256:080c9ba629b19ef7cc749d4c98f5bba44c272452f14058148228910ac5e0b010 2681 kind=1
-module meta meta.wasm sha256:93bc0cf6ffbe5f74874f59d713f3ed31fafe45eb75949ac0f116a9929332c100 714 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/sc-lookup"
 leaf fn 2 "vs.analyzer-scope/bind-scope"
@@ -20,25 +19,10 @@ leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.analyzer/reader-accum-push"
 leaf fn 14 "vs.analyzer/accumulator-concat"
 leaf fn 15 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/vs-foreign-dot"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-foreign-dot"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01uname"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/scope-local
 inline vs.analyzer/vs-form-tail
-type 1 [:all [t0 t1] [] [:fn [[t0 :string [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

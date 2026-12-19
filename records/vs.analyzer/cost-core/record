@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cost-core
 source src/vs/analyzer.vs
 span sha256:78263abb66d9ab42e0202235cd2e6d645682c8363fb1b7b176547c75c71e7d82 2376
-module fn fn.wasm sha256:965c0f10abbdb607fa3fd15744c3e7c6350937b80be302fd24abb1e58029b137 8275 kind=1
+module fn fn.wasm sha256:55a973315abb694a14583242d5f999ad5e73687b763e1590a7b83b9a567c8fd2 8431 kind=1
 module clo-3eeb37ffdf3450d8 clo-3eeb37ffdf3450d8.wasm sha256:3e34fca4c539db780710e85261d337ee4b4eba3d0328c02a9a6410372f7cce10 512 kind=1 cid=clo-3eeb37ffdf3450d8 capc=1 argc=1
 module clo-74987ef2920fcd21 clo-74987ef2920fcd21.wasm sha256:4452b635d806b5d121d6831c64f854d672c4d274f47b2f55f2a4107796f87baa 354 kind=1 cid=clo-74987ef2920fcd21 capc=1 argc=1
 module clo-6e5b7ac5408da2ff clo-6e5b7ac5408da2ff.wasm sha256:b0b92e2d0ac48f423a7c87dc2f94ce07dbde20c9da753afb88b213450a283667 431 kind=1 cid=clo-6e5b7ac5408da2ff capc=0 argc=1
@@ -105,5 +105,7 @@ inline vs.analyzer/cost-anode
 inline vs.analyzer/cost-list
 inline vs.analyzer/cost-ty
 type 1 [:all [t0] [] [:fn [[:nil [:or :nil t0]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

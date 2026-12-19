@@ -2,22 +2,7 @@ vs-record 1
 name eve.deftype-proto/parse-protocol-impls
 source vendor/eve/src/eve/deftype_proto.cljc
 span sha256:93be05acfa108444d3f647fcdd41d4d781f50b9c0738b001f6eafa60f1ea2ecb 809
-module meta meta.wasm sha256:1d62f87eac7f26971a15a7bfe0593cbe299e0a06914aa6c964916b0daecf3582 771 kind=0
 module fn fn.wasm sha256:6e0fdb2240bcc2cf473d3ba4218682a55cfc78070aa5e9d4f6e16d834244d60d 1849 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto/parse-protocol-impls"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parse-protocol-impls"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01body"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "empty?"
 leaf fn 2 "persistent!"
@@ -39,8 +24,9 @@ leaf fn 17 "second"
 leaf fn 18 "\x02:body"
 leaf fn 19 "update"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t0 [:seq t2] t1] [:Join t1 [:seq t2] t3] [:Join t3 [:seq t2] t4] [:Seqable [:or :nil t2] t5] [:Seqable t4 t2]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto/parse-protocol-impls" ["body"] [1 :loop [["remaining" [2 :var "body"]] ["current-proto" [3 :const nil]] ["result" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom empty?"] [7 :if [8 :var "current-proto"] [9 :op "conj" ["any" "any"] [10 :var "result"] [11 :var "current-proto"]] [12 :var "result"]] [13 :let "form" [14 :any "no-axiom first"] [15 :if [16 :let "and__0" [17 :any "no-axiom symbol?"] [18 :if [19 :var "and__0"] [20 :any "no-axiom not"] [21 :var "and__0"]]] [22 :recur [23 :any "no-axiom rest"] [24 :any "map-items"] [25 :if [26 :var "current-proto"] [27 :op "conj" ["any" "any"] [28 :var "result"] [29 :var "current-proto"]] [30 :var "result"]]] [31 :if [32 :let "and__0'1" [33 :any "no-axiom seq?"] [34 :if [35 :var "and__0'1"] [36 :var "current-proto"] [37 :var "and__0'1"]]] [38 :recur [39 :any "no-axiom rest"] [40 :any "no-axiom update"] [41 :var "result"]] [42 :recur [43 :any "no-axiom rest"] [44 :var "current-proto"] [45 :var "result"]]]]]]]]
 cost none :any 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

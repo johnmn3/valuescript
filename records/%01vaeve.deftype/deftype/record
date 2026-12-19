@@ -5,8 +5,9 @@ span sha256:6b9c69b8db8685cf72e744d5bc0d71e909e57646e3de4d7ec2395d3d22b4d42d 506
 order 1
 module fn fn.wasm sha256:bfd1d4102872d7cba109c40e0d99ba9bee17b457bf281f809aaa81abff1abf21 627 kind=1 arity=69
 leaf fn 0 "eve.deftype.macros/eve-deftype*"
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype/deftype" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

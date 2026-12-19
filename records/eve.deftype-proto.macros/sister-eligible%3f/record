@@ -2,27 +2,7 @@ vs-record 1
 name eve.deftype-proto.macros/sister-eligible?
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
-module meta meta.wasm sha256:9cdb7eb93b76b76fde7e25e424797452b658a09dc840fb9f5de0796559cfcba7 1557 kind=0
-module fn fn.wasm sha256:6465f938e06b591278baacf2e8895a2b5af294e613bd5c3441b852baf98f4ba6 898 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.macros/sister-eligible?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sister-eligible?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Whether a proto type's body (residence groups already set aside)\x0a   can be expanded against a field source (plan \xc2\xa74, slice M2): no\x0a   method body may speak of the residence \xe2\x80\x94 the bare sio__/offset__\x0a   locals or (.-sio__ this)/(.-offset__ this) \xe2\x80\x94 reach a written\x0a   field by instance access ((.-f this): on a sister the written\x0a   fields are source values, not instance fields), or name the\x0a   sister's own generated locals (src__, sister-hash__). A body\x0a   that does registers layout-only (nil factory) until its content\x0a   route (plan \xc2\xa74, M5) \xe2\x80\x94 the five collections are the standing\x0a   example: EveVector's methods read sio__ throughout."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01parsed-protos"
-leaf meta 12 "\x01written-fields"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:bc18375843c552a5f8550acf505a0b353580ac1d8628739bb2ddd25faf9fb607 898 kind=1 arity=66
 leaf fn 0 "\x01sio__"
 leaf fn 1 "\x01offset__"
 leaf fn 2 "\x01src__"
@@ -34,14 +14,15 @@ leaf fn 7 "vs.core/rt-setof-own"
 leaf fn 8 "clo-4e2e62b162ca589f"
 leaf fn 9 "map"
 leaf fn 10 "into"
-leaf fn 11 "clo-1a92fcba1a8d0b60"
+leaf fn 11 "clo-0120c7d25087866d"
 leaf fn 12 "identity"
 leaf fn 13 "clo-c67ff25c63834c68"
 leaf fn 14 "mapcat"
 leaf fn 15 "not-any?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t2 [:key :body] t3] [:Get t4 [:key :methods] t5] [:Get t6 [:key :name] t7] [:Join [:map :keyword t10] t11 t2] [:Join [:map :keyword t8] t9 t4] [:Join [:seq t12] [:tuple] t13] [:Join [:seq t12] t13 t14] [:Join [:tuple [:tuple [:any :recursive-type] t15]] t14 t16] [:Seqable t0 t9] [:Seqable t1 t6] [:Seqable t11 [:tuple :keyword t10]] [:Seqable t16 t12] [:Seqable t3 [:tuple [:any :recursive-type] t15]] [:Seqable t5 t11] [:Seqable t9 [:tuple :keyword t8]]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.macros/sister-eligible?" ["parsed-protos" "written-fields"] [1 :let "bad" [2 :any "no-axiom into"] [3 :let "syms" [4 :fn []] [5 :any "no-axiom not-any?"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

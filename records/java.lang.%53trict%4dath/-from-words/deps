@@ -1,11 +1,3 @@
-*
-+
--
-<
-=
->=
-java.lang.StrictMath/-neg
-java.lang.StrictMath/-pow2
-quot
-vs.macros/cond-core
+vs.core/num-uint
+vs.core/rt-dbl-bits
 vs.macros/defn-core

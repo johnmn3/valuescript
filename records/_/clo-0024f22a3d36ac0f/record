@@ -1,0 +1,34 @@
+vs-record 1
+name clo-0024f22a3d36ac0f
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-0024f22a3d36ac0f clo-0024f22a3d36ac0f.wasm sha256:099967b113126225863c6db76350cf87c3980611a05036faff2a2c8ba4c6f294 2707 kind=1 cid=clo-0024f22a3d36ac0f capc=0 argc=1 arity=65
+leaf clo-0024f22a3d36ac0f 0 "\x02:millis"
+leaf clo-0024f22a3d36ac0f 1 "vs.core/rt-get-door"
+leaf clo-0024f22a3d36ac0f 2 "vs.core/prog--get--2"
+leaf clo-0024f22a3d36ac0f 3 "java.util.TimeZone/-fields"
+leaf clo-0024f22a3d36ac0f 4 "\x02:day"
+leaf clo-0024f22a3d36ac0f 5 " "
+leaf clo-0024f22a3d36ac0f 6 "java.util.TimeZone/-month-short"
+leaf clo-0024f22a3d36ac0f 7 "lookup-value"
+leaf clo-0024f22a3d36ac0f 8 "\x02:month"
+leaf clo-0024f22a3d36ac0f 9 "vs.core/rt-nth-door"
+leaf clo-0024f22a3d36ac0f 10 "vs.core/prog--nth--2"
+leaf clo-0024f22a3d36ac0f 11 "\x02:year"
+leaf clo-0024f22a3d36ac0f 12 "\x02:hour"
+leaf clo-0024f22a3d36ac0f 13 "vs.core/num-neg?"
+leaf clo-0024f22a3d36ac0f 14 "vs.core/num-sub"
+leaf clo-0024f22a3d36ac0f 15 "str"
+leaf clo-0024f22a3d36ac0f 16 "vs.core/rt-count-raw"
+leaf clo-0024f22a3d36ac0f 17 "vs.core/char-count"
+leaf clo-0024f22a3d36ac0f 18 "0"
+leaf clo-0024f22a3d36ac0f 19 "vs.core/rt-str2-door"
+leaf clo-0024f22a3d36ac0f 20 "vs.core/prog--str--2"
+leaf clo-0024f22a3d36ac0f 21 "-"
+leaf clo-0024f22a3d36ac0f 22 ":"
+leaf clo-0024f22a3d36ac0f 23 "\x02:minute"
+leaf clo-0024f22a3d36ac0f 24 "\x02:second"
+leaf clo-0024f22a3d36ac0f 25 " GMT"
+leaf clo-0024f22a3d36ac0f 26 "vs.core/rt-drop-own"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

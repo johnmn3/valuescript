@@ -1,0 +1,12 @@
+vs-record 1
+name clo-77c9d9655ddaf612
+source src/java/util/UUID.vs
+span sha256:23109e0ffdd117b42897c0157e057685ce49a9da1c7447a74fd3d8edf1ed5c3b 1655
+module clo-77c9d9655ddaf612 clo-77c9d9655ddaf612.wasm sha256:6790858011a6e30112b53b1a7bc8e4767697584e81d151d200967111ce0fa5f3 1730 kind=1 cid=clo-77c9d9655ddaf612 capc=0 argc=1 arity=65
+leaf clo-77c9d9655ddaf612 0 "java.util.UUID/-words"
+leaf clo-77c9d9655ddaf612 1 "vs.core/rt-lng-bits"
+leaf clo-77c9d9655ddaf612 2 "vs.core/rt-nth-door"
+leaf clo-77c9d9655ddaf612 3 "vs.core/prog--nth--2"
+leaf clo-77c9d9655ddaf612 4 "vs.core/num-bnot"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

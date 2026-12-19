@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-store!
 source src/vs/analyzer.vs
 span sha256:5d55716f34aaa633ec7ce11c5302aa2e0bb2840eb273ef415b0781e32c19fc42 335
-module fn fn.wasm sha256:bf084816a3b0989a0123ea1f63cbd6741e0f736f6e1bb74ab721ebee05987076 6532 kind=1
-module meta meta.wasm sha256:ff029e1dadd1c9086eb9400b65eb36a244b82c21af49075628cda808b91aebc0 681 kind=0
+module fn fn.wasm sha256:3723fc4fe47b06826d83fedf7f62f7d707c86a6a1cfda3c7135fc5f313521361 6844 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -19,25 +18,11 @@ leaf fn 11 "vs.analyzer/eo-hold!"
 leaf fn 12 "vs.analyzer/eo-fate!"
 leaf fn 13 "vs.analyzer/eo-rehome!"
 leaf fn 14 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/eo-store!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-store!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cv"
-leaf meta 10 "\x01r"
-leaf meta 11 "\x01p"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-frame-cell?
 inline vs.analyzer/eo-minus-root
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t3 t4 t5] [:Counted t0] [:Counted t1] [:Counted t6] [:Join [:tuple] t7 t3] [:Join t1 t3 t6] [:Join t3 t5 t7] [:Seqable t0 t8] [:Seqable t1 t4] [:Seqable t4 t10] [:Seqable t6 t9] [:Seqable t8 :long] [:Seqable t9 :long]] [:fn [[t0 t1 t2] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

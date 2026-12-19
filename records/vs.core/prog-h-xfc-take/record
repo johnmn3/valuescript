@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-xfc-take
 source src/vs/core.vs
 span sha256:a234d95c2d8f0e0b05629eda2ce0d17d2b908d453b7ac89e1ad1278b792f6545 362
-module fn fn.wasm sha256:83234860bb1d5f2b1ab8299bbd2e071cd17aa87005c58157ef5c4c5ebb996363 3475 kind=1
-module meta meta.wasm sha256:953f14acf3d05f0c1a25502e1952ee55fb5b78208fb469edef9ece3cf0e2144a 660 kind=0
+module fn fn.wasm sha256:b1253700a2a829d4e2263c89cf41cee45aa781b6085ba03931c83a0212503ac9 3787 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/rt-num"
@@ -17,21 +16,8 @@ leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.core/rt-num?"
 leaf fn 11 "vs.core/rt-nkind"
 leaf fn 12 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-xfc-take"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xfc-take"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--quot--2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

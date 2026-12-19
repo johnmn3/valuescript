@@ -3,25 +3,11 @@ name vs.jit-wasm/w5-rung-frame?
 source src/vs/jit_wasm.vs
 span sha256:01abb3de319300d3ef059cffb029e54ac81b71509805c4bc8e2bc88ded8a5299 64
 module fn fn.wasm sha256:da215a0eb2150b8e87c8687e86c819e89766ae04ba22324071c3667631181087 786 kind=1
-module meta meta.wasm sha256:117c0b4be996300c87dea48f7ae87e95767592e495b74b4cd1fc4a7b14740015 668 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-rung-frame?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rung-frame?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rung-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

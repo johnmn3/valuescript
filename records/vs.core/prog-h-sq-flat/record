@@ -3,7 +3,6 @@ name vs.core/prog-h-sq-flat
 source src/vs/core.vs
 span sha256:1456840a9bd8c23c98dfaede5956cd41c70fde7b9bbd0f2141a2ac5b1be9bd38 359
 module fn fn.wasm sha256:c47f8baad856b140498f8d8044847dbdf819fd32d9df63efb99fecd801db62ec 738 kind=1
-module meta meta.wasm sha256:8e9a5fc54e0c416958540b0e7e01bd68806fa7a9dcc51eb548dd58229a06e4ee 658 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/rt-nil?"
@@ -12,20 +11,8 @@ leaf fn 4 "vs.core/prog--first"
 leaf fn 5 "vs.core/-c2-nth2"
 leaf fn 6 "vs.core/rt-accpush"
 leaf fn 7 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog-h-sq-flat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-sq-flat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-accvec"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

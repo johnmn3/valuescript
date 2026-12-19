@@ -2,23 +2,7 @@ vs-record 1
 name eve.flat-io/buf-f64
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:34fd7b3b3319bdda638e8978e5554bd2459522ab69efc4c976751b2a82b686a4 58
-module meta meta.wasm sha256:9247226145759b3fe2b624e4275035d355a849e0d822bba7289d3125b6e6940d 743 kind=0
 module fn fn.wasm sha256:f11a713b6571072a1315d640065e6290a4b4d7efcb014743ff9f08f3340e2557 1396 kind=1 arity=66
-leaf meta 0 "eve.flat-io/buf-f64"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01buf-f64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01w"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -31,11 +15,11 @@ leaf fn 8 "mmap/i64"
 leaf fn 9 "eve.flat-io/buf-u16"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/rt-lng-bits"
-inline eve.encoding/double->long-bits
-inline eve.flat-io/buf-i64
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t0 [:key :b] [:atom t10]] [:Get t0 [:key :b] [:atom t11]] [:Get t0 [:key :b] [:atom t12]] [:Get t0 [:key :b] [:atom t13]] [:Get t0 [:key :b] [:atom t14]] [:Get t0 [:key :b] [:atom t15]] [:Get t0 [:key :b] [:atom t16]] [:Get t0 [:key :b] [:atom t17]] [:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :b] [:atom t6]] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :b] [:atom t9]] [:Get t0 [:key :p] [:atom :long]]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/buf-f64" ["w" "v"] [1 :call "eve.flat-io/buf-i64" [2 :var "w"] [3 :call "eve.encoding/double->long-bits" [4 :var "v"]]]]
 cost none :callee 3
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

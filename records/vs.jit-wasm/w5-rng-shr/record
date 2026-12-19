@@ -2,29 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-rng-shr
 source src/vs/jit_wasm.vs
 span sha256:c375ee1c96860ffd69edb95528e328d3779ba4e9570be01a1334d15758d10c25 95
-module fn fn.wasm sha256:5e6836823e7791ff9053890a081c643394e710caf90f997a7510d81c462b3cca 1176 kind=1
-module meta meta.wasm sha256:d25b1016bfd1d431fba070a6b7fa8f80206649c052190ed1cb93f3fba02880e8 670 kind=0
+module fn fn.wasm sha256:afeb709233717b6da2f759914c7be659c460c45c27e0978e4ecc12bbf5d2f238 1488 kind=1
 leaf fn 0 "vs.core/num-lt"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "nth"
 leaf fn 3 "identity"
 leaf fn 4 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.jit-wasm/w5-rng-shr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-shr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rng-shr-widen
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join :nil [:tuple t3 t3] t2] [:Join t4 :long t3] [:Seqable t0 t4]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

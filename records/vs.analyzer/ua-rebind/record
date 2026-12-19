@@ -3,7 +3,6 @@ name vs.analyzer/ua-rebind
 source src/vs/analyzer.vs
 span sha256:e5d6e855927234cf85fda3cb84f56ed322cc21eaa68ab9622b345b374748a86c 747
 module fn fn.wasm sha256:d6780cdde95a4bd6e6c34a6450038791d371206d11b63fe2972711349e2d7159 1512 kind=1
-module meta meta.wasm sha256:295649875a8c1563bef45aece1aa61b02a091041963a0d0cf495a01691402562 700 kind=0
 leaf fn 0 "t--vs-ua"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "js-length"
@@ -20,24 +19,9 @@ leaf fn 12 "identity"
 leaf fn 13 "let"
 leaf fn 14 "vs.analyzer/reader-symbol"
 leaf fn 15 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/ua-rebind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ua-rebind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pre"
-leaf meta 10 "\x01mods"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x01rest"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-sym
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

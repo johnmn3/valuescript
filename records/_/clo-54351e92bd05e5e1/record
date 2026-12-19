@@ -1,0 +1,33 @@
+vs-record 1
+name clo-54351e92bd05e5e1
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+module clo-54351e92bd05e5e1 clo-54351e92bd05e5e1.wasm sha256:b7dc43ffe2ca87ad4cfe7ace919947749920848e9a1b168f8c0b7f40ce1b380b 1780 kind=1 cid=clo-54351e92bd05e5e1 capc=0 argc=3 arity=67
+leaf clo-54351e92bd05e5e1 0 "\x02:state"
+leaf clo-54351e92bd05e5e1 1 "vs.core/rt-get-door"
+leaf clo-54351e92bd05e5e1 2 "vs.core/prog--get--2"
+leaf clo-54351e92bd05e5e1 3 "deref"
+leaf clo-54351e92bd05e5e1 4 "vs.core/num-integer?"
+leaf clo-54351e92bd05e5e1 5 "vs.core/num-lt"
+leaf clo-54351e92bd05e5e1 6 "vs.core/char-count"
+leaf clo-54351e92bd05e5e1 7 "vs.core/num-ge"
+leaf clo-54351e92bd05e5e1 8 "vs.core/rt-count-raw"
+leaf clo-54351e92bd05e5e1 9 "Index "
+leaf clo-54351e92bd05e5e1 10 " out of bounds for length "
+leaf clo-54351e92bd05e5e1 11 "vs.core/rt-lng-bits"
+leaf clo-54351e92bd05e5e1 12 "str"
+leaf clo-54351e92bd05e5e1 13 "\x02:vs-type"
+leaf clo-54351e92bd05e5e1 14 "java.lang.IndexOutOfBoundsException"
+leaf clo-54351e92bd05e5e1 15 "\x02:message"
+leaf clo-54351e92bd05e5e1 16 "\x02:cause"
+leaf clo-54351e92bd05e5e1 17 "vs.core/rt-kvmap-own"
+leaf clo-54351e92bd05e5e1 18 "throw-error"
+leaf clo-54351e92bd05e5e1 19 "assoc"
+leaf clo-54351e92bd05e5e1 20 "vec"
+leaf clo-54351e92bd05e5e1 21 "vs.core/rt-reset-door"
+leaf clo-54351e92bd05e5e1 22 "vs.core/prog--reset!--2"
+leaf clo-54351e92bd05e5e1 23 "vs.core/rt-drop-own"
+leaf clo-54351e92bd05e5e1 24 "vs.core/rt-nth-door"
+leaf clo-54351e92bd05e5e1 25 "vs.core/prog--nth--2"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

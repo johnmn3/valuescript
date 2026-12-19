@@ -6,6 +6,6 @@ module meta meta.wasm sha256:c6a41e00786fcba8aae6c4c8babca0d80e89c6bd64ebe7a450e
 leaf meta 0 "java.lang.Integer/toString"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 105 stream
+pipeline abi modules 101 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,36 +2,23 @@ vs-record 1
 name vs.jit.wasm-numtype/infer-literal
 source src/vs/jit/wasm_numtype.vs
 span sha256:87dd3eab6a69aabf29ef7b90ee2683a3fb0d85667564f5cd82c41fd964ecc390 226
-module fn fn.wasm sha256:5b11c1b11a82de7630369a201c65dbc960927ea046d4221e7108efc2dd15a7c3 2232 kind=1
-module meta meta.wasm sha256:f1e6dd6a6685d7e2af784ee306765d474edf4a74b158887e35a027b2704a2e38 683 kind=0
+module fn fn.wasm sha256:e7c208edbe5f70a44057e801482c1c9d447305d77ac1d82836699e2a2b4a9b35 2265 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:int"
 leaf fn 2 "identical?"
 leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-gt"
-leaf fn 6 "\x02:int32"
-leaf fn 7 "\x02:float64"
-leaf fn 8 "\x02:float"
-leaf fn 9 "\x02:bool"
-leaf fn 10 "\x02:unknown"
-leaf meta 0 "vs.jit.wasm-numtype/infer-literal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-numtype"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01infer-literal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 4 "vs.core/rt-dbl-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "\x02:int32"
+leaf fn 8 "\x02:float64"
+leaf fn 9 "\x02:float"
+leaf fn 10 "\x02:bool"
+leaf fn 11 "\x02:unknown"
 inline vs.jit.wasm-numtype/in-i32-range?
 inline vs.jit.wasm-numtype/lit-type
 inline vs.jit.wasm-numtype/lit-value
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :keyword]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

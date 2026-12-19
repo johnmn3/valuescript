@@ -2,64 +2,43 @@ vs-record 1
 name vs.wasm.encode/ks-walk!
 source src/vs/wasm/encode.vs
 span sha256:0d4973e0deab3beec6132fa429b79ba0bbd7cadc131a2f8c63ea8991c6295b9b 1250
-module fn fn.wasm sha256:1decf2bd27f0a5cc0f8f1aa1b29479463c697df3775608568248c75a4a7dee11 4789 kind=1
-module meta meta.wasm sha256:3b09a9049d3aa14b85272b017d5a71a4b761770bd21e7acd975142037f1ddcd1 1155 kind=0
-leaf fn 0 "vs.form-runtime/isList"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.form-runtime/formNth"
-leaf fn 4 "vs.wasm.encode/load-opcode"
-leaf fn 5 "\x01wasm\x00i32-store"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "\x01wasm\x00f64-store"
-leaf fn 8 "\x01wasm\x00i32-store8"
-leaf fn 9 "\x01wasm\x00i32-store16"
-leaf fn 10 "\x01wasm\x00i64-store"
-leaf fn 11 "\x01wasm\x00i64-store32"
-leaf fn 12 "\x01wasm\x00f32-store"
-leaf fn 13 "\x01wasm\x00i64-store8"
-leaf fn 14 "\x01wasm\x00i64-store16"
-leaf fn 15 "deref"
-leaf fn 16 "vs.core/num-gt"
-leaf fn 17 "nth"
-leaf fn 18 "__ksp"
-leaf fn 19 "\x02:i32"
-leaf fn 20 "vs.core/rt-vec-lit"
-leaf fn 21 "conj"
-leaf fn 22 "reset!"
-leaf fn 23 "vs.core/rt-count-raw"
-leaf fn 24 "vs.core/char-count"
-leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "str"
-leaf fn 27 "__ksv"
-leaf fn 28 "vs.wasm.encode/mem-type"
+module fn fn.wasm sha256:b8276203efb3a22d686781056c589710c32aff2e07ae41d4b7f0a9d0fcd5b64b 4744 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
+leaf fn 2 "vs.compiler-utils/form-nth-or"
+leaf fn 3 "vs.wasm.encode/load-opcode"
+leaf fn 4 "\x01wasm\x00i32-store"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x01wasm\x00f64-store"
+leaf fn 7 "\x01wasm\x00i32-store8"
+leaf fn 8 "\x01wasm\x00i32-store16"
+leaf fn 9 "\x01wasm\x00i64-store"
+leaf fn 10 "\x01wasm\x00i64-store32"
+leaf fn 11 "\x01wasm\x00f32-store"
+leaf fn 12 "\x01wasm\x00i64-store8"
+leaf fn 13 "\x01wasm\x00i64-store16"
+leaf fn 14 "deref"
+leaf fn 15 "vs.core/num-gt"
+leaf fn 16 "nth"
+leaf fn 17 "__ksp"
+leaf fn 18 "\x02:i32"
+leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 20 "conj"
+leaf fn 21 "reset!"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "str"
+leaf fn 26 "__ksv"
+leaf fn 27 "vs.wasm.encode/mem-type"
+leaf fn 28 "vs.compiler-utils/form-nth"
 leaf fn 29 "\x01wasm\x00let"
 leaf fn 30 "vs.wasm.encode/ks-walk!"
-leaf meta 0 "vs.wasm.encode/ks-walk!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ks-walk!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "K1 INLINE's temporaries in transpile.vs's registration order (emit :mem-load / :mem-store, the body pre-order): a\x0a   lowered load registers `__ksp` once; a lowered store `__ksp<k>` and `__ksv<k>`, k the count registered so far,\x0a   before its operands'. a: a cell holding [rows ((name type) \xe2\x80\xa6) \xc2\xb7 stores ((p v) \xe2\x80\xa6) \xc2\xb7 __ksp registered?], this call's\x0a   own (one defn, one thread)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01a"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-form?
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-nth-or
+leaf fn 31 "vs.core/num-lt"
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/store-opcode
-type 1 [:fn [[[:any [:no-summary "vs.form-runtime/formNth"]] [:atom [:tuple [:any [:no-instance :Seqable "[:tuple t0 t1 :boolean]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple t0 t1 :boolean]\"]] t0 :boolean]"]] :boolean]]] :nil]]
+type 1 [:fn [[[:any [:no-summary "vs.compiler-utils/form-nth"]] [:atom [:tuple [:any [:no-instance :Seqable "[:tuple t0 t1 :boolean]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple t0 t1 :boolean]\"]] t0 :boolean]"]] :boolean]]] :nil]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,20 +2,23 @@ vs-record 1
 name java.nio.charset.Charset/-cp1252-rev
 source src/java/nio/charset/Charset.vs
 span sha256:820ee533757f3ae63a3040a08245973a35fd018e3b9e890465306cfe72a8aafd 119
-module value value.wasm sha256:c17744eed617145631164e4bcfc20a8e68fbc958d0d3231be165257db95a2183 865 kind=2
+module value value.wasm sha256:5891399773427560374ad03616c5af48cdcf5a566b48338c79fe6495b8162813 881 kind=2
 leaf value 0 "java.nio.charset.Charset/-cp1252-rev"
 leaf value 1 "vs.core/rt-kvmap-own"
 leaf value 2 "range"
 leaf value 3 "vs.core/prog-h-lin-asis?"
-leaf value 4 "clo-0e55827c2754e334"
+leaf value 4 "clo-d109afcb093d0a11"
 leaf value 5 "reduce"
-leaf value 6 "clo-7ba3a89ba9b4e72a"
+leaf value 6 "clo-99a1445c35444024"
 leaf value 7 "vs.core/prog-h-lin-seal"
 leaf value 8 "vs.core/rt-def-set!"
 type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
-pipeline abi modules 131 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline 1 {:vs/pipeline 1 :site 1 :ctx :reduce :source {:form c--vs-lin :cursor :dispatch :counted :run-time} :stages [] :sink {:kind :rf :rf (fn [m k] (let [c (nth -cp1252-hi k)] (if (= c 0) m (assoc m c (+ 128 k))))) :init i--vs-lin :prealloc :none :completion false} :exit :tag :legal {:context :chunked :rule :silent-stages :by :rows} :laws [[:law/beta {:rf true}] [:law/entry-elide {:premise [:borrowed-read (fn [m k] (let [c (nth -cp1252-hi k)] (if (= c 0) m (assoc m c (+ 128 k))))) 1]}] [:law/cursor {:kind :dispatch}]]}
+pipeline 2 {:vs/pipeline 1 :site 2 :ctx :reduce :source {:form c--vs-lin :cursor :dispatch :counted :run-time} :stages [] :sink {:kind :rf :rf (fn [m k] (let [c (nth -cp1252-hi k)] (if (= c 0) m (vs.core/prog-h-lin-assoc m c (+ 128 k))))) :init i--vs-lin :prealloc :none :completion false} :exit :tag :legal {:context :chunked :rule :silent-stages :by :rows} :laws [[:law/beta {:rf true}] [:law/entry-elide {:premise [:borrowed-read (fn [m k] (let [c (nth -cp1252-hi k)] (if (= c 0) m (vs.core/prog-h-lin-assoc m c (+ 128 k))))) 1]}] [:law/cursor {:kind :dispatch}]]}
+pipeline abi modules 129 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/-cp1252-rev" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

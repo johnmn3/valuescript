@@ -6,6 +6,6 @@ module meta meta.wasm sha256:53e8543c4c97fd399e93c1ea76c4f370b9e9bb7038ffd64a063
 leaf meta 0 "java.util.zip.CRC32/-s32"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 141 stream
+pipeline abi modules 136 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

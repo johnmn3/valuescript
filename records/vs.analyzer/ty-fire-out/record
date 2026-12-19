@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:e8b58bbcb1f5138d238157a790de9c36255ebd80979fbe655e5b59abf9d15496 567
 module fn fn.wasm sha256:02bf440b3184e015f4745b8fe1a842163b99f6e28e84102b7a87b3bc32c9af67 2078 kind=1
 module clo-d12fefc57dadcd04 clo-d12fefc57dadcd04.wasm sha256:1353b7bf506e9b5e8bb64556705a2c5cf97e2b36a9804f8714f2bcbb5f265dc5 568 kind=1 cid=clo-d12fefc57dadcd04 capc=2 argc=1
-module meta meta.wasm sha256:2720f6b7492cdee2547ec1a4775e30b5228983112593fc566bd710eb1d15e6f7 660 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "identity"
 leaf fn 2 ":Arith"
@@ -25,22 +24,10 @@ leaf fn 16 "vs.core/rt-vec-lit"
 leaf fn 17 "vs.analyzer/ty-join-terms"
 leaf clo-d12fefc57dadcd04 0 "vs.analyzer/ty-pred-member-out"
 leaf clo-d12fefc57dadcd04 1 "vs.analyzer/ty-no-instance"
-leaf meta 0 "vs.analyzer/ty-fire-out"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-fire-out"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-members
 inline vs.analyzer/ty-vmap
 type 1 [:all [t0] [[:Seqable t0 [:any [:no-instance :Seqable "[:tuple]"]]]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

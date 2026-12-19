@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/flat-key-cmp
 source src/vs/core.vs
 span sha256:52886fbdde476ad231590ebf0c8ec71e5c5e4b84559044fd0e4924560b563dfc 268
-module fn fn.wasm sha256:c8fcced52aa8d0edabf8c8e78de84c88fab8d330bec3cade8abc7f5ca04b08c7 5489 kind=1
-module meta meta.wasm sha256:59ddc2de748b604ba9664b08d76adbf061eaecbd1e07d69cd18bb87a3c6c3195 692 kind=0
+module fn fn.wasm sha256:f4c59363010d13b79d1cb6a4f14c1e91b5ed7b7966c9b8d3e5a74c63fcdfa71a 5966 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-str-byte-at"
 leaf fn 2 "vs.core/num-equals"
@@ -12,26 +11,11 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "mmap/u8"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/num-double"
-leaf meta 0 "vs.core/flat-key-cmp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-key-cmp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01pl"
-leaf meta 11 "\x01k"
-leaf meta 12 "\x01kl"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-len-lt?
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t2]] [:fn [[t0 :long t1 :long] :long]]]
 typed 0 long,long,any,long>long fn$t0
 typed 1 double,long,any,long>long fn$t1
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

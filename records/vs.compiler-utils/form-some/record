@@ -3,31 +3,13 @@ name vs.compiler-utils/form-some
 source src/vs/compiler_utils.vs
 span sha256:a1efc05b4402d8933cc5133b8050af1f3a3a5ce24db57e3ba2fc0dce4d10bed9 238
 module fn fn.wasm sha256:96284047d0d7288f0eca3bcc002205d2259bddb4eee94e363159df6246db8366 1237 kind=1
-module meta meta.wasm sha256:0b0617d7f542fef99e4c6eb6a86342df922ae0567f28cbfe945ece7bc5bc712f 822 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.compiler-utils/form-some"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.compiler-utils"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01form-some"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the first truthy (pred x) over the elements of xs in order, else nil \xe2\x80\x94 `(some pred xs)`"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01pred"
-leaf meta 12 "\x01xs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/form-count
 inline vs.compiler-utils/form-nth
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[[:fn [[[:any [:no-summary "vs.form-runtime/formNth"]]] [:or :nil t0]]] t1] t2]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,7 @@ vs-record 1
 name eve.thread.fold/par-call
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:8b57cf0324164eabc78f670da76048353442a56bc7afbe6b11494cc64fed359e 726
-module meta meta.wasm sha256:b8ea1900864b5c46bd17a50218ab9211619ac7ce5ef03e7d1c2039a3775a9392 1173 kind=0
 module fn fn.wasm sha256:d3157c886a55152871c94f13cfec57f7124e5770e7abb218881672a7a573623a 1646 kind=1 arity=68
-leaf meta 0 "eve.thread.fold/par-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A run's chunk's [f args] on p: a closure where its threads share this heap; else the run written as data\x0a   (xf-chunk), when each of its arguments is a value or a registered task; else its forms (tfn), which the pool takes\x0a   where it allows forms and its threads eval, and refuses otherwise."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01xf"
-leaf meta 13 "\x01spec"
-leaf meta 14 "\x01tfn"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:local"
 leaf fn 1 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -40,10 +18,10 @@ leaf fn 11 "identity"
 leaf fn 12 "clo-32d2cbe3fc4a06a9"
 leaf fn 13 "clo-9786e8dc55af1862"
 leaf fn 14 "clo-bfac1e2da97bead6"
-inline eve.thread.fold/shares-heap?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t2 t4] [:Seqable t4 :nil]] [:fn [[t0 [:fn [[] t1]] t2 t3] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/par-call" ["p" "xf" "spec" "tfn"] [1 :let "data" [2 :if [3 :any "no-axiom not"] [4 :let "refs" [5 :any "no-axiom mapv"] [6 :if [7 :any "no-axiom every?"] [8 :var "refs"] [9 :const nil]]] [10 :const nil]] [11 :if [12 :call "eve.thread.fold/shares-heap?" [13 :var "p"]] [14 :fn []] [15 :if [16 :var "data"] [17 :fn []] [18 :fn []]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

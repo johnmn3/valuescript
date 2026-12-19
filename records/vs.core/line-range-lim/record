@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-range-lim
 source src/vs/core.vs
 span sha256:7cacd53577027c9499a940ca017bf3b961fda6eacfb22a2e4646b596f834449e 241
-module fn fn.wasm sha256:66521c887fffa5085dfcf81b3b29825bc3f815ae4808060c0894212509a69d44 2809 kind=1
+module fn fn.wasm sha256:f37ebf90b32cfde4190bf83b150bddb1ec865482d54034c6cafe3938310a915b 3121 kind=1
 module meta meta.wasm sha256:2d120522085be56a2144bc38b1b7381489d80f38fd2f94f38d8889c6730ba926 670 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-str-byte-at"
@@ -25,5 +25,6 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub t2 :long t3] [:Arith :sub t3 :long t4] [:Join t1 t5 t2] [:Join t4 t3 t5]] [:fn [[t0 t1] t2]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,8 +1,8 @@
-bit-and
-bit-shift-left
 get
-not=
 nth
-quot
-rem
+vs.core/num-band
+vs.core/num-not-equals
+vs.core/num-quot
+vs.core/num-rem
+vs.core/num-shl
 vs.macros/defn-core

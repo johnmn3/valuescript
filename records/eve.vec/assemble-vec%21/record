@@ -2,27 +2,7 @@ vs-record 1
 name eve.vec/assemble-vec!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
-module meta meta.wasm sha256:c228739cd01e81cc52a9cfa569d6e9b9efe4e81249add892bd6e23287f10b8b0 1018 kind=0
 module fn fn.wasm sha256:6cdf527996881486e7e09ab0be6d41f00cba34bdfa83aca8df6ae27f6dac0c00 2315 kind=1 arity=66
-leaf meta 0 "eve.vec/assemble-vec!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01assemble-vec!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The trie + tail + header of a vector whose elements are the\x0a   EXISTING value blocks val-offs (i32 offsets in sio's domain), in\x0a   order. Returns the header offset."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01val-offs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "eve.vec/write-node!"
@@ -44,10 +24,10 @@ leaf fn 17 "clo-b1db1de84008c46c"
 leaf fn 18 "vs.core/num-add"
 leaf fn 19 "identity"
 leaf fn 20 "nth"
-inline eve.vec/tail-offset-calc
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Join [:vec [:or :long t1]] [:vec t1] t4]] [:fn [[t0 [:vec t1]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/assemble-vec!" ["sio" "val-offs"] [1 :let "cnt" [2 :op "count" ["any"] [3 :var "val-offs"]] [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :let "empty-tail" [7 :call "eve.vec/write-node!" [8 :var "sio"] [9 :op "vector" []]] [10 :call "eve.vec/write-vec-header!" [11 :var "sio"] [12 :const 0] [13 :any "op var"] [14 :any "op var"] [15 :var "empty-tail"] [16 :const 0]]] [17 :let "toff" [18 :call "eve.vec/tail-offset-calc" [19 :var "cnt"]] [20 :let "tail-off" [21 :call "eve.vec/write-node!" [22 :var "sio"] [23 :any "no-axiom subvec"]] [24 :let "trie-val-offs" [25 :any "no-axiom subvec"] [26 :let "vec__0" [27 :if [28 :any "no-axiom empty?"] [29 :any "vector-items"] [30 :let "leaf-nodes" [31 :any "no-axiom mapv"] [32 :loop [["nodes" [33 :var "leaf-nodes"]] ["sh" [34 :any "op var"]]] [35 :if [36 :any "no-axiom vs.core/num-le"] [37 :any "vector-items"] [38 :recur [39 :any "no-axiom mapv"] [40 :any "op + on a non-number"]]]]]] [41 :let "root" [42 :any "no-axiom clojure.core/nth"] [43 :let "sft" [44 :any "no-axiom clojure.core/nth"] [45 :call "eve.vec/write-vec-header!" [46 :var "sio"] [47 :var "cnt"] [48 :var "sft"] [49 :var "root"] [50 :var "tail-off"] [51 :op "-" ["box" "box"] [52 :var "cnt"] [53 :var "toff"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/assemble-vec!" ["sio" "val-offs"] [1 :let "cnt" [2 :op "count" ["any"] [3 :var "val-offs"]] [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :let "empty-tail" [7 :call "eve.vec/write-node!" [8 :var "sio"] [9 :op "vector" []]] [10 :call "eve.vec/write-vec-header!" [11 :var "sio"] [12 :const 0] [13 :const "#'eve.vec/SHIFT_STEP"] [14 :const "#'eve.deftype-proto.alloc/NIL_OFFSET"] [15 :var "empty-tail"] [16 :const 0]]] [17 :let "toff" [18 :call "eve.vec/tail-offset-calc" [19 :var "cnt"]] [20 :let "tail-off" [21 :call "eve.vec/write-node!" [22 :var "sio"] [23 :any "no-axiom subvec"]] [24 :let "trie-val-offs" [25 :any "no-axiom subvec"] [26 :let "vec__0" [27 :if [28 :any "no-axiom empty?"] [29 :any "vector-items"] [30 :let "leaf-nodes" [31 :any "no-axiom mapv"] [32 :loop [["nodes" [33 :var "leaf-nodes"]] ["sh" [34 :const "#'eve.vec/SHIFT_STEP"]]] [35 :if [36 :any "no-axiom vs.core/num-le"] [37 :any "vector-items"] [38 :recur [39 :any "no-axiom mapv"] [40 :any "op + on a non-number"]]]]]] [41 :let "root" [42 :any "no-axiom clojure.core/nth"] [43 :let "sft" [44 :any "no-axiom clojure.core/nth"] [45 :call "eve.vec/write-vec-header!" [46 :var "sio"] [47 :var "cnt"] [48 :var "sft"] [49 :var "root"] [50 :var "tail-off"] [51 :op "-" ["box" "box"] [52 :var "cnt"] [53 :var "toff"]]]]]]]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/wit-parse-variant
 source src/vs/analyzer.vs
 span sha256:c57556f83f1ad48be0f5fc7de49810673a709a9c498488d78c121045ee4520e2 1042
 module fn fn.wasm sha256:cf0790144e16e95eeea20ab6dfde911863c748a7d3d99478b7044466aadb7c0b 4341 kind=1
-module meta meta.wasm sha256:aff413b4768f08c2d7ceefd2611c2389fa00a2b06c077817348c48e5b2cf7565 703 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
 leaf fn 2 "vs.analyzer/wit-expect"
@@ -23,22 +22,6 @@ leaf fn 15 ","
 leaf fn 16 "case"
 leaf fn 17 "vs.core/rt-lng-bits"
 leaf fn 18 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/wit-parse-variant"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wit-parse-variant"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01toks"
-leaf meta 10 "\x01pos"
-leaf meta 11 "\x01fnm"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-match
@@ -50,5 +33,7 @@ inline vs.analyzer/wit-token-text
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

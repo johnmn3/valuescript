@@ -2,15 +2,15 @@ vs-record 1
 name vs.wasm.encode/ftype
 source src/vs/wasm/encode.vs
 span sha256:25b3056ed1131e3446e55ec5638b5c45f827dafd72116c18f773e58873903968 2746
-module fn fn.wasm sha256:61a4670367b9fe324fd7a47eb7998d079954f8fc758aae788cb9253ecd090b06 16721 kind=1
+module fn fn.wasm sha256:66aaa30e46ad65f2133e5b98699244b210786c3866cf6ae05539f10b00b1f5cd 15362 kind=1
 module meta meta.wasm sha256:9d90853cff1f9a64f4fafaed68a1f6eb885cee0b337f42456248f80b7e08db8a 811 kind=0
 leaf fn 0 "symbol?"
 leaf fn 1 "vs.wasm.encode/local-type"
-leaf fn 2 "vs.form-runtime/isList"
-leaf fn 3 "vector?"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "map?"
-leaf fn 6 "vs.core/num-integer?"
+leaf fn 2 "vs.compiler-utils/dsl-form?"
+leaf fn 3 "vs.compiler-utils/vec-form?"
+leaf fn 4 "map?"
+leaf fn 5 "vs.core/num-integer?"
+leaf fn 6 "vs.core/rt-dbl-bits"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.core/num-le"
 leaf fn 9 "\x02:i32"
@@ -31,7 +31,7 @@ leaf fn 23 "\x02:encode"
 leaf fn 24 "vs.wasm.encode: "
 leaf fn 25 "vs.core/rt-kvmap-own"
 leaf fn 26 "throw-error"
-leaf fn 27 "vs.form-runtime/formNth"
+leaf fn 27 "vs.compiler-utils/form-nth"
 leaf fn 28 "vs.wasm.encode/no-fall-through?"
 leaf fn 29 "vs.wasm.encode/cmp?"
 leaf fn 30 "\x01wasm\x00zero?"
@@ -64,30 +64,30 @@ leaf fn 56 "\x01wasm\x00atomic-notify"
 leaf fn 57 "\x01wasm\x00cond"
 leaf fn 58 "vs.wasm.encode/cond-if"
 leaf fn 59 "\x01wasm\x00try-table"
-leaf fn 60 "vs.form-runtime/formCount"
-leaf fn 61 "vs.core/num-lt"
-leaf fn 62 "\x02:-"
-leaf fn 63 "identical?"
-leaf fn 64 "\x02:none"
-leaf fn 65 "\x01wasm\x00call-indirect"
-leaf fn 66 "type"
-leaf fn 67 "\x01wasm\x00typed-call"
-leaf fn 68 "\x01wasm\x00typed-self"
-leaf fn 69 "\x01wasm\x00select"
-leaf fn 70 "\x01wasm\x00memory-fill"
-leaf fn 71 "\x01wasm\x00memory-copy"
-leaf fn 72 "\x01wasm\x00atomic-fence"
-leaf fn 73 "\x01wasm\x00local-tee"
-leaf fn 74 "\x01wasm\x00if"
-leaf fn 75 "vs.wasm.encode/if-type"
-leaf fn 76 "\x01wasm\x00when"
-leaf fn 77 "\x01wasm\x00block"
-leaf fn 78 "\x01wasm\x00loop"
+leaf fn 60 "vs.compiler-utils/form-nth-or"
+leaf fn 61 "\x02:-"
+leaf fn 62 "identical?"
+leaf fn 63 "\x02:none"
+leaf fn 64 "\x01wasm\x00call-indirect"
+leaf fn 65 "type"
+leaf fn 66 "\x01wasm\x00typed-call"
+leaf fn 67 "\x01wasm\x00typed-self"
+leaf fn 68 "\x01wasm\x00select"
+leaf fn 69 "\x01wasm\x00memory-fill"
+leaf fn 70 "\x01wasm\x00memory-copy"
+leaf fn 71 "\x01wasm\x00atomic-fence"
+leaf fn 72 "\x01wasm\x00local-tee"
+leaf fn 73 "\x01wasm\x00if"
+leaf fn 74 "vs.wasm.encode/if-type"
+leaf fn 75 "\x01wasm\x00when"
+leaf fn 76 "\x01wasm\x00block"
+leaf fn 77 "\x01wasm\x00loop"
+leaf fn 78 "vs.compiler-utils/form-count"
 leaf fn 79 "vs.core/num-sub"
-leaf fn 80 "vs.core/num-dec"
-leaf fn 81 "\x01wasm\x00do"
-leaf fn 82 "\x01wasm\x00let"
-leaf fn 83 "vs.compiler-utils/form-nth"
+leaf fn 80 "vs.core/num-lt"
+leaf fn 81 "vs.core/num-dec"
+leaf fn 82 "\x01wasm\x00do"
+leaf fn 83 "\x01wasm\x00let"
 leaf fn 84 "vs.compiler-utils/form-index-of"
 leaf fn 85 "head "
 leaf meta 0 "vs.wasm.encode/ftype"
@@ -109,8 +109,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-form?
-inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/fall-through-type
 inline vs.wasm.encode/float-binop
 inline vs.wasm.encode/fn-row
@@ -121,6 +119,8 @@ inline vs.wasm.encode/tt-skip
 inline vs.wasm.encode/typed-type
 inline vs.wasm.encode/typed?
 inline vs.wasm.encode/widen
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.form-runtime/formNth"]] [:or :nil t1]] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:or :nil t1]] [:or :nil t1]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

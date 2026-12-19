@@ -1,9 +1,9 @@
 apply
-bit-and
-bit-shift-right
 byte
 bytes
 java.nio.charset.Charset/-code-points
 map
 reverse
+vs.core/num-band
+vs.core/num-shr
 vs.macros/defn-core

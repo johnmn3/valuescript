@@ -1,0 +1,17 @@
+vs-record 1
+name java.nio.charset.cjk/-esc-ascii
+source src/java/nio/charset/cjk.vs
+span sha256:fcdadb74843fd122b81442a14aea09c8caf0a3826dac2dd69a2c66bed2988c79 109
+module value value.wasm sha256:9f2b676bf5c620f12e84edfdb7d99b4e6549627e6f9b596a04a43a684daed542 515 kind=2
+leaf value 0 "java.nio.charset.cjk/-esc-ascii"
+leaf value 1 "byte"
+leaf value 2 "bytes"
+leaf value 3 "vs.core/rt-def-set!"
+type 1 [:any [:no-summary "bytes"]]
+pipeline abi modules 120 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.cjk/-esc-ascii" [] [1 :any "no typed core"]]
+cost none :any 1
+caps
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

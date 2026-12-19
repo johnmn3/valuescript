@@ -1,17 +1,21 @@
 vs-record 1
 name eve.set/EveHashSet-type-id
 source vendor/eve/src/eve/set.cljc
-span sha256:e8a1e218ad6c6cd6c156055ee4cc99c42cce20db605868655b6a5c9b1171ede2 29
-module value value.wasm sha256:b4821751d6a6beaf2c81546af9ecf958ff2b4a7d7eb6f98215cdae8bb140612c 465 kind=2
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module value value.wasm sha256:a4b59fa19ccdd9701f6ed9a2a9c22aac7dafb6da4255734e057650d20208245a 465 kind=2
 module meta meta.wasm sha256:98fe496928630c26809d49f09d0fd30867cd9a178e2b28dd93e44450bc8b0e80 491 kind=0
+module value.1 value.1.wasm sha256:b4821751d6a6beaf2c81546af9ecf958ff2b4a7d7eb6f98215cdae8bb140612c 465 kind=2
 leaf value 0 "eve.set/EveHashSet-type-id"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.set/EveHashSet-type-id"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "eve.set/EveHashSet-type-id"
+leaf value.1 1 "vs.core/rt-def-set!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/EveHashSet-type-id" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

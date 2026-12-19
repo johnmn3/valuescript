@@ -1,6 +1,5 @@
 assoc
 clojure.core/identical?
-clojure.core/merge
 clojure.core/nth
 conj
 eve.thread-host/start-threads!
@@ -9,18 +8,14 @@ eve.thread.pool/creator!
 eve.thread.pool/new-pool
 eve.thread.pool/start-threads!
 eve.thread.pool/thread-opts
-list
 swap!
 update
 vs.core/num-zero?
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt2
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.core/rt-win-open
 vs.core/rt-win-q1
 vs.core/rt-win-q2

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-3914810f543e0683
+source src/java/lang/Object.vs
+span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
+module clo-3914810f543e0683 clo-3914810f543e0683.wasm sha256:620875c2a9208d77f254cbd8794f776f8eaca9083e651913fa17fcfb5d9dedb3 923 kind=1 cid=clo-3914810f543e0683 capc=0 argc=1 arity=65
+leaf clo-3914810f543e0683 0 "map?"
+leaf clo-3914810f543e0683 1 "\x02:vs-type"
+leaf clo-3914810f543e0683 2 "vs.core/rt-get-door"
+leaf clo-3914810f543e0683 3 "vs.core/prog--get--2"
+leaf clo-3914810f543e0683 4 "java.lang.Object"
+leaf clo-3914810f543e0683 5 "vs.core/num-equals"
+leaf clo-3914810f543e0683 6 "\x02:id"
+leaf clo-3914810f543e0683 7 "hashCode"
+leaf clo-3914810f543e0683 8 "vs.interop/object-method"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

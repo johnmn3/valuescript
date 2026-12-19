@@ -3,7 +3,6 @@ name vs.cost.infer/zh-seed
 source src/vs/cost/infer.vs
 span sha256:352c78b08898a534899c64f009842b18e281344dd52dfa526fa1e0f49e487715 394
 module fn fn.wasm sha256:98c18d8c38c06d349d0ae7f7f41161455367d178db83313a1202b6f9403ac41d 2001 kind=1
-module meta meta.wasm sha256:b440ccef1b4818f491f10fd365e94dfd9f34c147c4a2ceefb6621f37cba670b2 862 kind=0
 leaf fn 0 "\x02:call"
 leaf fn 1 "first"
 leaf fn 2 "identical?"
@@ -18,25 +17,8 @@ leaf fn 10 "\x02:vector"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "\x02:lit"
 leaf fn 13 "null"
-leaf meta 0 "vs.cost.infer/zh-seed"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-seed"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x when the loop init is (clojure.core/transient x) of an empty vector or map literal or a local, else nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01init"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/empty-map?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t2] [:Counted t3] [:Join [:or :nil t5] :nil t4] [:Join t4 :nil t1] [:Seqable [:or :nil t5] t3] [:Seqable [:or :nil t6] t7] [:Seqable t0 t2] [:Seqable t2 t5] [:Seqable t3 t6]] [:fn [[t0] t1]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

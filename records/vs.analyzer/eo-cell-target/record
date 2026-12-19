@@ -3,7 +3,6 @@ name vs.analyzer/eo-cell-target
 source src/vs/analyzer.vs
 span sha256:dbb20f8ab5db1b84c527df3378df3910d5fa0aae3309766f2e53d77dbd8cfacd 386
 module fn fn.wasm sha256:26c4b6ee04425846649047878e413e5ee864b819218d0228418436d4c535f3d6 2011 kind=1
-module meta meta.wasm sha256:0e767964bbdc5f70d43bd61f120543ea3244aa7708dc426d44e025efa694be55 667 kind=0
 leaf fn 0 "g:"
 leaf fn 1 "f:"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -18,21 +17,9 @@ leaf fn 10 "vs.core/rt-count-raw"
 leaf fn 11 "vs.core/char-count"
 leaf fn 12 "vs.core/rt-supersede"
 leaf fn 13 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.analyzer/eo-cell-target"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-cell-target"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cs"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-split
 type 1 [:fn [[:string] [:tuple :long [:or :long :string] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

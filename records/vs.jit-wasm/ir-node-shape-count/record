@@ -3,10 +3,7 @@ name vs.jit-wasm/ir-node-shape-count
 source src/vs/jit_wasm.vs
 span sha256:751c34ed6b62162ac78950b32b134930a4def7a6cb2ed40a31100eabc75c3d48 28
 module value value.wasm sha256:bda89b35bee68a48ea69276e5ca17e78cb708241ec0cb2c9a7e0dc2e9c2028f6 315 kind=2
-module meta meta.wasm sha256:5c374a4620fa44df8002e06b1e4d00c6792aa75811047e72fee189569def92bc 421 kind=0
-leaf meta 0 "vs.jit-wasm/ir-node-shape-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

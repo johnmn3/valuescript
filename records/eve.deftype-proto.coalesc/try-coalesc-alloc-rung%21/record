@@ -2,26 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/try-coalesc-alloc-rung!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:5499a059acd5ca803f891cd183c82d611166518e87ee10ed391c2fdbe45a63e7 995
-module meta meta.wasm sha256:6d3e9960a14c9d49353c47bf13e67224ccbf4b8e4c707e93809f6a26bbccaea1 1303 kind=0
 module fn fn.wasm sha256:1aa3f0a61251847ef2e04f1dcdbdc8a17792ab67af94a1089030e90a97c01d1e 5495 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.coalesc/try-coalesc-alloc-rung!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.coalesc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01try-coalesc-alloc-rung!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A rung block of rung-idx (0-13; (rung-idx + 2) whole 65536 chunks)\x0a   from the coalescing region: its data-region byte offset, or nil\x0a   when no rung block is free and no variable block can be carved to\x0a   exactly the rung size. Pass 1 reuses a FREE descriptor stamped\x0a   with this rung's field \xe2\x80\x94 the per-rung free list. Pass 2 carves.\x0a   The rung field is stamped under the descriptor's lock before the\x0a   block is published ALLOCATED."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01region"
-leaf meta 12 "\x01rung-idx"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/RUNG_CHUNK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-long"
@@ -37,12 +18,10 @@ leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-ge"
 leaf fn 13 "eve.deftype-proto.coalesc/try-reuse-rung!"
 leaf fn 14 "eve.deftype-proto.coalesc/try-carve-rung!"
-inline eve.deftype-proto.coalesc/desc-table-offset
-inline eve.deftype-proto.coalesc/max-descs
-inline eve.deftype-proto.coalesc/rung-size
 type 1 [:all [t0 t1] [[:Arith :add t0 :long :long] [:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.coalesc/try-coalesc-alloc-rung!" ["region" "rung-idx"] [1 :let "size" [2 :call "eve.deftype-proto.coalesc/rung-size" [3 :var "rung-idx"]] [4 :let "field" [5 :op "inc" ["raw"] [6 :op "long" ["raw"] [7 :var "rung-idx"]]] [8 :let "dt-off" [9 :call "eve.deftype-proto.coalesc/desc-table-offset" [10 :var "region"]] [11 :let "max-desc" [12 :call "eve.deftype-proto.coalesc/max-descs" [13 :var "region"]] [14 :let "or__0" [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom vs.core/num-ge"] [19 :const nil] [20 :let "or__0'1" [21 :call "eve.deftype-proto.coalesc/try-reuse-rung!" [22 :var "region"] [23 :var "dt-off"] [24 :var "max-desc"] [25 :var "i"] [26 :var "size"] [27 :var "field"]] [28 :if [29 :var "or__0'1"] [30 :var "or__0'1"] [31 :recur [32 :any "op inc on a non-number"]]]]]] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :loop [["i'1" [37 :const 0]]] [38 :if [39 :any "no-axiom vs.core/num-ge"] [40 :const nil] [41 :let "or__0'2" [42 :call "eve.deftype-proto.coalesc/try-carve-rung!" [43 :var "region"] [44 :var "dt-off"] [45 :var "max-desc"] [46 :var "i'1"] [47 :var "size"] [48 :var "field"]] [49 :if [50 :var "or__0'2"] [51 :var "or__0'2"] [52 :recur [53 :op "inc" ["raw"] [54 :var "i'1"]]]]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

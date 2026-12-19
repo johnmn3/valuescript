@@ -52,5 +52,9 @@ inline vs.core/bw-view
 inline vs.core/fr-restamp!
 inline vs.core/prog--max--2
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-ssub"]]]]
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:filesystem/preopens vs.core/fr-materialise-text vs.core/fr-open-stamped wasi/open
+caps-path wasi:filesystem/types vs.core/fr-materialise-text vs.core/fr-open-stamped wasi/open
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

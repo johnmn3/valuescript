@@ -1,0 +1,12 @@
+vs-record 1
+name clo-278c65f8ed00d1f5
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-278c65f8ed00d1f5 clo-278c65f8ed00d1f5.wasm sha256:65ab14f27ee4fa2979ec1affb6cfbb84f3eb784ec820216d6503fc190264aa76 624 kind=1 cid=clo-278c65f8ed00d1f5 capc=0 argc=1 arity=65
+leaf clo-278c65f8ed00d1f5 0 "vs.core/rt-setof-own"
+leaf clo-278c65f8ed00d1f5 1 "clo-9ada0a44700b799f"
+leaf clo-278c65f8ed00d1f5 2 "eve.flat.chunk/-entries"
+leaf clo-278c65f8ed00d1f5 3 "map"
+leaf clo-278c65f8ed00d1f5 4 "into"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

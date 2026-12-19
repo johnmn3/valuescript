@@ -1,10 +1,12 @@
-get
 map?
 nil?
 number?
 some?
 str
 string?
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.interop/invoke
 vs.macros/and-core
 vs.macros/cond-core

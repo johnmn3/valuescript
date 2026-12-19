@@ -14,8 +14,7 @@ module clo-12f2269ee588039b clo-12f2269ee588039b.wasm sha256:6446815009d71b6187e
 module clo-0a53dd77299fcc3a clo-0a53dd77299fcc3a.wasm sha256:7e6f80cb796495e44d5705c3e8bfcf0f7bcf285d9ac9cd53dda950c5e6b2581f 542 kind=1 cid=clo-0a53dd77299fcc3a capc=1 argc=1
 module clo-afb152e8fff2a67b clo-afb152e8fff2a67b.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-afb152e8fff2a67b capc=1 argc=1
 module clo-d8e4dd46b6005094 clo-d8e4dd46b6005094.wasm sha256:a22e867896c50fef7e4c01c035ff85181316667c21f162716c8782fc6c32a86a 356 kind=1 cid=clo-d8e4dd46b6005094 capc=1 argc=1
-module clo-4ec59ad103b5b39e clo-4ec59ad103b5b39e.wasm sha256:747d0b4aa8865609a64500425bf3392945b53028bd54453e3abd90c9d4e1beb5 395 kind=1 cid=clo-4ec59ad103b5b39e capc=1 argc=1
-module meta meta.wasm sha256:28b0a2df47aab8750886b998b77cd8288a51b170322e5f715d007fd487d31117 684 kind=0
+module clo-4ec59ad103b5b39e clo-4ec59ad103b5b39e.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-4ec59ad103b5b39e capc=1 argc=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -85,22 +84,6 @@ leaf clo-0a53dd77299fcc3a 3 "vs.core/num-add"
 leaf clo-afb152e8fff2a67b 0 "vs.jit-wasm/w5-holds?"
 leaf clo-d8e4dd46b6005094 0 "vs.jit-wasm/w5-holds?"
 leaf clo-4ec59ad103b5b39e 0 "vs.jit-wasm/w5-recur-arg"
-leaf meta 0 "vs.jit-wasm/w5-holds?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-holds?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01c"
-leaf meta 11 "\x01lh"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
@@ -116,5 +99,7 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-any-n?
 inline vs.jit-wasm/w5-num-consumer?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :boolean :boolean] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

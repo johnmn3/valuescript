@@ -2,52 +2,32 @@ vs-record 1
 name vs.wasm.encode/sleb-dec!
 source src/vs/wasm/encode.vs
 span sha256:9c65ba0a9784ca5c6086d3923f9b58671a288fe7071f6dc52a1c430eee1df440 833
-module fn fn.wasm sha256:552d43228008fa8bc1baf923c516319c416f06ac71973c205bcb4fbe237bffb7 3678 kind=1
-module meta meta.wasm sha256:3e5721db3390c75512a9540945540d0cbb91f284baa397989068382d318a7a2f 1113 kind=0
+module fn fn.wasm sha256:0f8d3bfa3873f5fa5a00395c7fd466db01c86016aa2c05a39c16a014d5424f2e 3622 kind=1
 leaf fn 0 "vs.core/rt-str-byte-at"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.wasm.encode/dec-limbs"
-leaf fn 4 "vs.form-runtime/formCount"
-leaf fn 5 "vs.kernel-collections/reader_accum_new"
-leaf fn 6 "vs.form-runtime/makeList"
-leaf fn 7 "vs.core/rt-flist2"
+leaf fn 4 "vs.compiler-utils/form-count"
+leaf fn 5 "vs.compiler-utils/acc"
+leaf fn 6 "vs.compiler-utils/acc-list"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
 leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.form-runtime/formNth"
+leaf fn 9 "vs.compiler-utils/form-nth"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/num-quot"
 leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.compiler-utils/acc+"
 leaf fn 14 "vs.core/num-ge"
 leaf fn 15 "vs.core/num-gt"
 leaf fn 16 "vs.wasm.encode/limbs-inc"
 leaf fn 17 "vs.core/num-bnot"
 leaf fn 18 "vs.wasm.encode/limbs-zero?"
 leaf fn 19 "vs.wasm.encode/limbs-one?"
-leaf fn 20 "vs.compiler-utils/form-nth"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf meta 0 "vs.wasm.encode/sleb-dec!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sleb-dec!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the signed LEB128 of the integer whose decimal text is s \xe2\x80\x94 exact for any i64 (THE KERNEL ARMS: a BigInt literal,\x0a   `0N`, is written by vs-to-wat as its decimal text). The value is (neg, magnitude m); a step writes v mod 128 (floor)\x0a   and goes on with floor(v / 128): for v = -m that is -(ceil m/128), its byte (128 - m mod 128) mod 128"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01s"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-nth
+leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/limbs-divmod
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

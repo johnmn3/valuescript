@@ -1,6 +1,9 @@
-*
-+
--
->
-nth
+vs.core/num-add
+vs.core/num-gt
+vs.core/num-mul
+vs.core/num-sub
+vs.core/prog--nth--2
+vs.core/rt-dbl-bits
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/defn-core

@@ -2,39 +2,15 @@ vs-record 1
 name eve.deftype-proto.alloc/parts-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0fdfbc17f41c6ee5ced02d64c64d588d408fd753ff487027bd709b80fb7865fa 307
-module meta meta.wasm sha256:a3cc8293809f303ebbd3ef4e9c36f52cb6cc607f2c96586b3b64084adda8efc1 1200 kind=0
 module fn fn.wasm sha256:a8cf78da439394ee11ef26616dc983439f193b8b730eba9b53b51717a21f9176 1662 kind=1 arity=68
-leaf meta 0 "eve.deftype-proto.alloc/parts-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parts-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The len bytes at the absolute offset abs-off (the node's base\x0a   already added by the caller \xe2\x80\x94 a fn taking primitives supports at\x0a   most 4 args) of a node given as its view parts, as a new byte\x0a   array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01region"
-leaf meta 13 "\x01abs-off"
-leaf meta 14 "\x02:tag"
-leaf meta 15 "\x01long"
-leaf meta 16 "zipmap"
-leaf meta 17 "with-meta"
-leaf meta 18 "\x01len"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--read-bytes"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-ptc-call3"
 leaf fn 3 "vs.core/num-long"
-inline eve.mem/-read-bytes
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/parts-bytes" ["arr" "region" "abs-off" "len"] [1 :loop [["arr'1" [2 :var "arr"]] ["region'1" [3 :var "region"]] ["abs-off'1" [4 :op "long" ["raw"] [5 :var "abs-off"]]] ["len'1" [6 :op "long" ["raw"] [7 :var "len"]]]] [8 :call "eve.mem/-read-bytes" [9 :var "region'1"] [10 :var "abs-off'1"] [11 :var "len'1"]]]]
 cost none :callee 8
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

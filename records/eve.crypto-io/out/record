@@ -2,25 +2,7 @@ vs-record 1
 name eve.crypto-io/out
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:2b5057551f6a3cf50326d6398b065c3f32f4af75de4ccb3fb4145cd59ddc99d9 303
-module meta meta.wasm sha256:277359cafe3c0c97b0646774b377a66f4b4bd24f819ebf71a7350ef5cf739af2 955 kind=0
 module fn fn.wasm sha256:4d4a31252979e0c9eb50d305fb6ba3203afeb961a45d54212405e20ca6429786 2649 kind=1 arity=65
-leaf meta 0 "eve.crypto-io/out"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01out"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An adapter's answer as a binary: nil as nil (a tag that does not verify, no point, no inverse), a binary as itself,\x0a   a host byte array viewed, a sequence of 0..255 copied once."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/bin-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -51,14 +33,12 @@ leaf fn 26 "vs.core/num-ubyte"
 leaf fn 27 "vs.core/rt-store!"
 leaf fn 28 "vs.core/rt-acc-set"
 leaf fn 29 "aset"
-inline eve.crypto-io/host-bytes?
-inline eve.crypto-io/of-ints
-inline eve.crypto-io/view
-inline eve.deftype-proto.serialize/bin?
 type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-pipeline abi modules 450 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 428 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto-io/out" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "eve.deftype-proto.serialize/bin?" [6 :var "x"]] [7 :var "x"] [8 :if [9 :call "eve.crypto-io/host-bytes?" [10 :var "x"]] [11 :call "eve.crypto-io/view" [12 :var "x"]] [13 :call "eve.crypto-io/of-ints" [14 :var "x"]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

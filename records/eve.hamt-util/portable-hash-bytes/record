@@ -2,28 +2,7 @@ vs-record 1
 name eve.hamt-util/portable-hash-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:93a1ff485ae4e807fa27e65eee1c8aa58f370a0230a30464b4e3c3c3a3c410c9 2938
-module meta meta.wasm sha256:8584552526925a145d55709a3bf49016e40efee05d3241b434f28d24ca76949f 1170 kind=0
 module fn fn.wasm sha256:9620da356e2f57c0ae609e06be0406031dcbc7ca12cf1e59f4ddb742e443550c 13168 kind=1 arity=65
-leaf meta 0 "eve.hamt-util/portable-hash-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01portable-hash-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Murmur3_x86_32 hash (seed=0) of byte array \xe2\x80\x94 not eve's hash: no trie\x0a   navigates by it since 2026-12-08 (key-hash does). Returns int32, identical\x0a   on every host. Primitive-hinted (2026-11-05, jvm-heap-grade\x0a   step 3): boxed, this was ~175-215 ns over 6 key bytes on the JVM."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01buf"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -34,14 +13,10 @@ leaf fn 6 "vs.core/num-uint"
 leaf fn 7 "vs.core/num-umul-int"
 leaf fn 8 "vs.core/num-long"
 leaf fn 9 "vs.core/num-double"
-inline eve.hamt-util/ubyte
-inline eve.int32/i32
-inline eve.int32/imul
-inline eve.int32/rotl
-inline eve.int32/ushr
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.hamt-util/portable-hash-bytes" ["buf"] [1 :let "len" [2 :any "no-axiom clojure.core/alength"] [3 :let "nblocks" [4 :call "eve.int32/ushr" [5 :var "len"] [6 :const 2]] [7 :loop [["i" [8 :const 0]] ["h" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "nblocks"]] [14 :let "j" [15 :op "*" ["raw" "raw"] [16 :var "i"] [17 :const 4]] [18 :let "k" [19 :op "bit-or" ["raw" "raw"] [20 :op "bit-or" ["raw" "raw"] [21 :call "eve.hamt-util/ubyte" [22 :var "buf"] [23 :var "j"]] [24 :any "no-axiom vs.core/num-shl"]] [25 :op "bit-or" ["raw" "raw"] [26 :any "no-axiom vs.core/num-shl"] [27 :any "no-axiom vs.core/num-shl"]]] [28 :let "k'1" [29 :call "eve.int32/imul" [30 :call "eve.int32/rotl" [31 :call "eve.int32/imul" [32 :var "k"] [33 :const 3432918353]] [34 :const 15]] [35 :const 461845907]] [36 :let "h'1" [37 :op "bit-xor" ["raw" "raw"] [38 :var "h"] [39 :var "k'1"]] [40 :let "h'2" [41 :call "eve.int32/imul" [42 :call "eve.int32/rotl" [43 :var "h'1"] [44 :const 13]] [45 :const 5]] [46 :let "h'3" [47 :op "+" ["raw" "raw"] [48 :var "h'2"] [49 :const 3864292196]] [50 :recur [51 :op "inc" ["raw"] [52 :var "i"]] [53 :call "eve.int32/i32" [54 :var "h'3"]]]]]]]]] [55 :let "t" [56 :op "*" ["raw" "raw"] [57 :var "nblocks"] [58 :const 4]] [59 :let "r" [60 :op "bit-and" ["raw" "raw"] [61 :var "len"] [62 :const 3]] [63 :let "k'2" [64 :let "case__0" [65 :any "no-axiom vs.core/num-int"] [66 :if [67 :op "=" ["raw" "raw"] [68 :var "case__0"] [69 :const 3]] [70 :op "bit-or" ["raw" "raw"] [71 :op "bit-or" ["raw" "raw"] [72 :call "eve.hamt-util/ubyte" [73 :var "buf"] [74 :var "t"]] [75 :any "no-axiom vs.core/num-shl"]] [76 :any "no-axiom vs.core/num-shl"]] [77 :if [78 :op "=" ["raw" "raw"] [79 :var "case__0"] [80 :const 2]] [81 :op "bit-or" ["raw" "raw"] [82 :call "eve.hamt-util/ubyte" [83 :var "buf"] [84 :var "t"]] [85 :any "no-axiom vs.core/num-shl"]] [86 :if [87 :op "=" ["raw" "raw"] [88 :var "case__0"] [89 :const 1]] [90 :call "eve.hamt-util/ubyte" [91 :var "buf"] [92 :var "t"]] [93 :const 0]]]]] [94 :let "h'4" [95 :if [96 :any "no-axiom vs.core/num-pos?"] [97 :op "bit-xor" ["raw" "raw"] [98 :var "h"] [99 :call "eve.int32/imul" [100 :call "eve.int32/rotl" [101 :call "eve.int32/imul" [102 :var "k'2"] [103 :const 3432918353]] [104 :const 15]] [105 :const 461845907]]] [106 :var "h"]] [107 :let "h'5" [108 :op "bit-xor" ["raw" "raw"] [109 :var "h'4"] [110 :var "len"]] [111 :let "h'6" [112 :op "bit-xor" ["raw" "raw"] [113 :var "h'5"] [114 :call "eve.int32/ushr" [115 :var "h'5"] [116 :const 16]]] [117 :let "h'7" [118 :call "eve.int32/imul" [119 :var "h'6"] [120 :const 2246822507]] [121 :let "h'8" [122 :op "bit-xor" ["raw" "raw"] [123 :var "h'7"] [124 :call "eve.int32/ushr" [125 :var "h'7"] [126 :const 13]]] [127 :let "h'9" [128 :call "eve.int32/imul" [129 :var "h'8"] [130 :const 3266489909]] [131 :let "h'10" [132 :op "bit-xor" ["raw" "raw"] [133 :var "h'9"] [134 :call "eve.int32/ushr" [135 :var "h'9"] [136 :const 16]]] [137 :call "eve.int32/i32" [138 :var "h'10"]]]]]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

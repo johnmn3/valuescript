@@ -1,10 +1,4 @@
-clojure.core/merge
-list
 vs.compiler-utils/dsl-list1
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
 vs.jit-wasm/wu-fi-d1

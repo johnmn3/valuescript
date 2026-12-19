@@ -1,7 +1,9 @@
-<
->
->=
 char
-nth
+vs.core/num-ge
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/defn-core
 vs.macros/or-core

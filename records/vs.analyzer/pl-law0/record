@@ -3,28 +3,15 @@ name vs.analyzer/pl-law0
 source src/vs/analyzer.vs
 span sha256:f11e8408a02b104a68c7e2fc5ca386b2828ebfb853cbb787c2ea7b119f2b7e5f 75
 module fn fn.wasm sha256:8dcfe17dd6f6b21cc1efb43e362645bb2bca65080b1a31928fa4416779e4f3b8 508 kind=1
-module meta meta.wasm sha256:f84f9c049cccead8bbf0fd567c2661d6d5ccf855a9b7f6c310bb1994357821f1 653 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-map"
 leaf fn 2 "law"
 leaf fn 3 "vs.reader-host/keyword"
 leaf fn 4 "vs.analyzer/accumulator-2"
 leaf fn 5 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/pl-law0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-law0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pl-law
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a8f53cfd2e6fa475
+source src/java/util/Random.vs
+span sha256:4cad4c1ce01f48a380e054f72bfcfd4ad5cb46cefb414effb03f6e82c443e7a2 802
+module clo-a8f53cfd2e6fa475 clo-a8f53cfd2e6fa475.wasm sha256:098396c2981ef14e8804cf8e0cddb62d8629d73622e85af4681434fccec883ed 749 kind=1 cid=clo-a8f53cfd2e6fa475 capc=0 argc=1 arity=65
+leaf clo-a8f53cfd2e6fa475 0 "java.util.Random/-p32"
+leaf clo-a8f53cfd2e6fa475 1 "lookup-value"
+leaf clo-a8f53cfd2e6fa475 2 "vs.core/num-add"
+leaf clo-a8f53cfd2e6fa475 3 "vs.core/num-neg?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

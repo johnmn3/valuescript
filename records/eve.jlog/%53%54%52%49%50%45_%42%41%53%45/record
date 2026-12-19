@@ -3,24 +3,12 @@ name eve.jlog/STRIPE_BASE
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9ac8f3b551421f00ac3c8bc90cfc696aa2f553a746e94ab979806d8617dd2c70 28
 module value value.wasm sha256:47cf8f3962df405e14bfd84d5d816c1a4bd0448b5bd30505c85967ffaa3f2d0d 459 kind=2
-module meta meta.wasm sha256:6231e01d85e658a0c620fcc717323fc03c27b46f545d8cb4e74e88a2d996e3f9 686 kind=0
 leaf value 0 "eve.jlog/STRIPE_BASE"
 leaf value 1 "vs.core/rt-def-set!"
-leaf meta 0 "eve.jlog/STRIPE_BASE"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01STRIPE_BASE"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:const"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/STRIPE_BASE" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

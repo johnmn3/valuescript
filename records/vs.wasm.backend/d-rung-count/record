@@ -3,7 +3,6 @@ name vs.wasm.backend/d-rung-count
 source src/vs/wasm/backend.vs
 span sha256:432e09fb5261f694b5c75a26c9ee08cb4181ce72c33e366f2d7b5301b210a2ac 337
 module fn fn.wasm sha256:99a443ea6099adee49972bfe7f0a09250d3c82ab763bcc4e6e6153ba4b27a0cd 1451 kind=1
-module meta meta.wasm sha256:55c979ebbec8e128286f2a7ada8fde8d04cad7217910c6f44223e75c355a9d39 901 kind=0
 leaf fn 0 "\x01wasm\x00i64-ctz"
 leaf fn 1 "\x01wasm\x00i64-popcnt"
 leaf fn 2 "\x01wasm\x00i64-clz"
@@ -11,26 +10,7 @@ leaf fn 3 "vs.wasm.backend/d-emit-rung"
 leaf fn 4 "vs.compiler-utils/dsl-list2"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/d-rung-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-count: the bit counts (35 Long/numberOfTrailingZeros 36 Long/bitCount 37 Long/numberOfLeadingZeros), each its one\x0a   i64 op"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01op"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

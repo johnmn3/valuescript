@@ -8,7 +8,6 @@ module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:80a14d1e3b33be0fdeea5f09e39bb7952ffb261d5d5d7aa1b3a0241d00cf5ca5 752 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
 module clo-1e1c80fc8b551fd3 clo-1e1c80fc8b551fd3.wasm sha256:c6cce649680d3d59676886b3159f2d47c0aae76241b819642733993009047934 2760 kind=1 cid=clo-1e1c80fc8b551fd3 capc=2 argc=1
 module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:c1b527ce8c1ab96645bbbdcfd3f434a190e53d8f215919eb855c1916fcf9e4e8 391 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
-module meta meta.wasm sha256:7a148513b9e651b81b6bc9b25262e0773db4a4061f72f8829f2dc3f677aad375 2376 kind=0
 leaf fn 0 "clo-28c8901af02825a9"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/prog-h-fold-cache"
@@ -67,29 +66,10 @@ leaf clo-1e1c80fc8b551fd3 26 "vs.core/prog--swap!--2"
 leaf clo-1e1c80fc8b551fd3 27 "vs.core/rt-vec-lit"
 leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
 leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog-h-fold-slices"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fold-slices"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "F6c-4 + F6c-6, the engine. combinef combines the slices' partials; slice-fn\x0a  reduces one slice to its partial; seed is applied ONCE, as the combine's first\x0a  value (fold passes (combinef); a classifier site passes its INIT) \xe2\x80\x94 no slice\x0a  ever sees the seed, each starts from the reducer's own identity inside\x0a  slice-fn. rerun is a 0-arg thunk answering the site's original form as written:\x0a  a slice deopt (prog-h-fold-deopt!) discards every partial for it, so the\x0a  switch and the deopt target are the same artifact.\x0a  A unit's exception is captured by the unit, never left to the dispatch: the\x0a  combine walks the units in slice order \xe2\x80\x94 the first exception is rethrown\x0a  (every earlier slice completed, so the serial fold reaches that exception\x0a  first); a reduced partial stops the combine there \xe2\x80\x94 its value combined into\x0a  acc (the seed and every earlier slice's partial), as the serial fold's reduced\x0a  answer carries everything reduced before it \xe2\x80\x94 discarding every later slice's\x0a  result AND exception (the early-stop exclusion, pinned at run time even though\x0a  the classifier vetoes reduced-capable fns at compile time).\x0a  C2 (2026-11-09, STATUS entry 5 C): the stop answered the slice's own partial\x0a  alone, dropping acc \xe2\x80\x94 MEASURED on bfbf1d2b221250a6: (fold 5 + rf (vec (range\x0a  10))) with rf reducing at 7 answered 11, the serial reduce 21; the one-slice\x0a  (fold 1000 cf rf (vec (range 1 10))) 121 while its lazy twin, whose slice\x0a  runs prog--reduce--3 (which unwraps, so the combine saw a plain partial), 221.\x0a  Pinned by vs/test/vs/fold_engine_reduced_test.vs."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01combinef"
-leaf meta 12 "\x01slice-fn"
-leaf meta 13 "\x01slices"
-leaf meta 14 "\x01seed"
-leaf meta 15 "\x01rerun"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--get--2
 inline vs.core/prog-h-fold-slice-key
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] [:any [:no-summary "vs.core/rt-seq-from"]] t2 [:fn [[] t3]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

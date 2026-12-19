@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.analyzer/accumulator-6
 vs.analyzer/pl-call-row
 vs.analyzer/pl-fn-form
@@ -9,9 +7,5 @@ vs.analyzer/pl-stage-arity
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-map
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

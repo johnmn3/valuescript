@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-mul-rt-n
 source src/vs/jit_wasm.vs
 span sha256:f5584f7d53800132530dc73271255da2447629396621fadab76155f700855704 279
-module fn fn.wasm sha256:57ea3ec44593b083321264ce1082ccef23a79f4e1fb9bac70331537b512b4e2e 4757 kind=1
+module fn fn.wasm sha256:747ada6adade2f2264e66b021caab1d023eb0d35dfd21f1f7461325294444c25 5729 kind=1
 module meta meta.wasm sha256:1dbf43c9f219995ca0292e8ec287b2874cec3af85b43c8675a24d69ca20997ca 692 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -36,5 +36,6 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :long]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

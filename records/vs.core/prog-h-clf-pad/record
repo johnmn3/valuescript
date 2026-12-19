@@ -3,7 +3,6 @@ name vs.core/prog-h-clf-pad
 source src/vs/core.vs
 span sha256:8b9db6fc64645a2d6404aa0c384c258e074922516490fc737b67c85ce732c1d0 424
 module fn fn.wasm sha256:36b33a6f73c4733c95e545201db7fb5384beb966629fe7d9fca5bea3d81f34d2 3057 kind=1
-module meta meta.wasm sha256:5c016d811a4899ae247ed66b90b1a17a5494035e4bc1490e6a72969dace0aba3 687 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-seqat"
@@ -25,25 +24,11 @@ leaf fn 17 "vs.core/num-gt"
 leaf fn 18 ""
 leaf fn 19 "vs.core/rt-scat"
 leaf fn 20 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/prog-h-clf-pad"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-clf-pad"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01vs"
-leaf meta 11 "\x01left?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-clf-p
 inline vs.core/prog-h-clf-rep
 inline vs.core/prog-h-pp-w
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-scat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

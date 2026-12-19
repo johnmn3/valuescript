@@ -2,31 +2,7 @@ vs-record 1
 name eve.map/copy-node-patch-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:f95bc66d99774bc62c650306cb232f097ecf75cc5b44a16aad659f997857d6f3 414
-module meta meta.wasm sha256:8d9283e07be38369710b120671a91ad3bf6b546fd68d89b9b824bde56c146036 1022 kind=0
 module fn fn.wasm sha256:10bcab15ce2d2a9bb37cc34fee8559b5ec7c521a44c5fedd74c03ce11b8215b1 8734 kind=1 arity=70
-leaf meta 0 "eve.map/copy-node-patch-child!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01copy-node-patch-child!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Bulk-copy a bitmap node and patch one child pointer. Returns new offset."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01src-off"
-leaf meta 13 "\x01data-bm"
-leaf meta 14 "\x01node-bm"
-leaf meta 15 "\x01child-idx"
-leaf meta 16 "\x01new-child-off"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -49,13 +25,11 @@ leaf fn 18 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 19 "vs.core/num-long"
 leaf fn 20 "vs.core/num-mul"
 leaf fn 21 "vs.core/num-uint"
-inline eve.map/node-byte-size
-inline eve.slab-io/alloc!
-inline eve.slab-io/copy-block!
-inline eve.slab-io/write-i32!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add :long t5 t6] [:Arith :add t0 :long t7] [:Arith :add t7 :long t8] [:Arith :mul t3 :long t5]] [:fn [[t0 :long t1 t2 t3 t4] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/copy-node-patch-child!" ["sio" "src-off" "data-bm" "node-bm" "child-idx" "new-child-off"] [1 :let "nsize" [2 :call "eve.map/node-byte-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "data-bm"] [6 :var "node-bm"]] [7 :let "dst-off" [8 :call "eve.slab-io/alloc!" [9 :var "sio"] [10 :var "nsize"]] [11 :let "_" [12 :call "eve.slab-io/copy-block!" [13 :var "sio"] [14 :var "dst-off"] [15 :const 0] [16 :var "src-off"] [17 :const 0] [18 :var "nsize"]] [19 :let "_'1" [20 :call "eve.slab-io/write-i32!" [21 :var "sio"] [22 :var "dst-off"] [23 :op "+" ["box" "box"] [24 :any "op var"] [25 :op "*" ["box" "box"] [26 :var "child-idx"] [27 :const 4]]] [28 :var "new-child-off"]] [29 :var "dst-off"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/copy-node-patch-child!" ["sio" "src-off" "data-bm" "node-bm" "child-idx" "new-child-off"] [1 :let "nsize" [2 :call "eve.map/node-byte-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "data-bm"] [6 :var "node-bm"]] [7 :let "dst-off" [8 :call "eve.slab-io/alloc!" [9 :var "sio"] [10 :var "nsize"]] [11 :let "_" [12 :call "eve.slab-io/copy-block!" [13 :var "sio"] [14 :var "dst-off"] [15 :const 0] [16 :var "src-off"] [17 :const 0] [18 :var "nsize"]] [19 :let "_'1" [20 :call "eve.slab-io/write-i32!" [21 :var "sio"] [22 :var "dst-off"] [23 :op "+" ["box" "box"] [24 :const "#'eve.map/NODE_HEADER_SIZE"] [25 :op "*" ["box" "box"] [26 :var "child-idx"] [27 :const 4]]] [28 :var "new-child-off"]] [29 :var "dst-off"]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

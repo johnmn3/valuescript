@@ -3,7 +3,6 @@ name vs.core/prog-h-fmt-mag-hash
 source src/vs/core.vs
 span sha256:a5aa7a2ff6367281b9c82efea3e3ce59bd481b5055692b1beccfb02f084d7eca 201
 module fn fn.wasm sha256:22301ecbf5775a39f44f5674d8c58a5611cef7b5277006b46fc319bb28ccbd88 1165 kind=1
-module meta meta.wasm sha256:48d138f29d672b1525a877851c4e8660036fb24185f1df478f1a0b1f2f4fec51 668 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-quot"
 leaf fn 2 "vs.core/prog-h-fmt-mag-hash"
@@ -13,22 +12,10 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/prog--bit-or--2"
 leaf fn 7 "vs.core/num-zero?"
 leaf fn 8 "vs.core/num-long"
-leaf meta 0 "vs.core/prog-h-fmt-mag-hash"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-mag-hash"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-i32
 type 1 [:fn [[:none] :long]]
 typed 0 any>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

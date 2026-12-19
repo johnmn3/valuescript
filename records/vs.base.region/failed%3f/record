@@ -2,12 +2,13 @@ vs-record 1
 name vs.base.region/failed?
 source src/vs/base/region.vs
 span sha256:418fca9876c44d76263a2f1451e70d6c3f0feacf27b3b5d91e01a81f6c77a11a 82
-module fn fn.wasm sha256:e3a9b5b5b90c6137435f2e563aecbdaae356795fb6fb525d77507393266cb313 556 kind=1 arity=65
+module fn fn.wasm sha256:ee75beef5ef31db63aad83f4924953ade62f99c40da3df2de32b31b1018022b2 592 kind=1 arity=65
 leaf fn 0 "number?"
-leaf fn 1 "less-than"
+leaf fn 1 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/failed?" ["x"] [1 :let "and__0" [2 :any "no-axiom number?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom <"] [6 :var "and__0"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/failed?" ["x"] [1 :let "and__0" [2 :any "no-axiom number?"] [3 :if [4 :var "and__0"] [5 :op "<" ["raw" "raw"] [6 :var "x"] [7 :const -65535]] [8 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

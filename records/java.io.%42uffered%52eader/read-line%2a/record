@@ -2,18 +2,20 @@ vs-record 1
 name java.io.BufferedReader/read-line*
 source src/java/io/BufferedReader.vs
 span sha256:fa9d38b123c94adb3fef4b214ede7c69bc11c44d93af9b1cac8ca311a27509e7 147
-module fn fn.wasm sha256:6644d903e4bad26d48ef9fb172296abbff2f4488e8f6e2f1e6415933feb4653f 693 kind=1 arity=65
+module fn fn.wasm sha256:7a4a8bbea20303766db45f577d9cd6a40e9a3d6c083034732f2b5fa68bfdf65e 760 kind=1 arity=65
 leaf fn 0 "\x02:st"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "vs.core/rt-stream?"
-leaf fn 4 "vs.core/prog-h-read-line"
-leaf fn 5 "java.io.BufferedReader/-read-line"
-leaf fn 6 "first"
-type 1 [:all [t0 t1] [[:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]] [:Get t0 [:key :st] [:atom t1]]] [:fn [[t0] [:any [:no-summary "vs.core/prog-h-read-line"]]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-stream?"
+leaf fn 5 "vs.core/prog-h-read-line"
+leaf fn 6 "java.io.BufferedReader/-read-line"
+leaf fn 7 "first"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Assoc t1 [:key :lcr] [:any [:no-summary "vs.core/byte-count"]] t2] [:Get t0 [:key :st] [:atom t16]] [:Get t0 [:key :st] [:atom t1]] [:Get t1 [:key :cap] t3] [:Get t1 [:key :cb] [:vec t4]] [:Get t1 [:key :closed] t5] [:Get t1 [:key :in] t6] [:Get t1 [:key :lcr] [:or :nil t7]] [:Get t1 [:key :lim] t8] [:Get t1 [:key :mk] :long] [:Get t1 [:key :nc] t9] [:Get t1 [:key :nx] :long] [:Get t1 [:key :rt] [:fn [[t6 :long] [:or :nil t10]]]] [:Get t1 [:key :slf] [:or :nil t11]] [:Get t1 [:key :tb] t12] [:Get t1 [:key :tp] t13] [:Get t1 [:key :ts] [:or :nil t14]] [:Get t1 [:key :ts] [:or :nil t15]] [:Join :boolean [:or :nil t11] t17] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t4]] t21] [:Join [:tuple t1 :long [:tuple]] t21 t22] [:Join t1 t2 t19] [:Join t17 :boolean [:or :nil t18]] [:Join t3 t8 t20] [:Num t13] [:Seqable t22 t23]] [:fn [[t0] [:any [:no-summary "vs.core/prog-h-read-line"]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.BufferedReader/read-line*" ["this"] [1 :let "tm" [2 :any "dom deref"] [3 :if [4 :any "no-axiom vs.core/rt-stream?"] [5 :any "no-axiom vs.core/prog-h-read-line"] [6 :any "no-axiom first"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

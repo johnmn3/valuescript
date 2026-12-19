@@ -2,27 +2,7 @@ vs-record 1
 name eve.retire/vec-header-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:caa9df132addb33a01a4ca07b4275a4ff084d9807e4a09c463c32127851f508e 557
-module meta meta.wasm sha256:1474610c324cc9cf8cd96b8620b597cd0154f3e0c16c92215c099fa97e90063f 954 kind=0
-module fn fn.wasm sha256:4dcb58f629641b0ae6ad06af7917e5ab8b0c5209cb028cfadc71eb55210bbaa0 10755 kind=1 arity=66
-leaf meta 0 "eve.retire/vec-header-children"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.retire"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vec-header-children"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A vector header's trie (what its count says it holds \xe2\x80\x94 never a slot past it) and tail."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:40f61743513580a65246ec45eb0fbca03314f8d0f7665920df6f1949a2d5c15f 11067 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/load-i32"
@@ -39,10 +19,11 @@ leaf fn 12 "vs.core/rt-vec-lit"
 leaf fn 13 "conj"
 leaf fn 14 "\x02:leaf"
 leaf fn 15 "vs.core/num-add"
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:vec [:or [:tuple :long [:tuple :keyword [:any [:no-summary "mmap/load-i32"]] :long :long] [:any [:no-summary "mmap/load-i32"]]] [:tuple :long [:tuple :keyword [:any [:no-summary "mmap/load-i32"]]] [:any [:no-summary "mmap/load-i32"]]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.retire/vec-header-children" ["sio" "off"] [1 :let "cnt" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :const 4]] [6 :let "sh" [7 :call "eve.slab-io/read-i32" [8 :var "sio"] [9 :var "off"] [10 :const 8]] [11 :let "root" [12 :call "eve.slab-io/read-i32" [13 :var "sio"] [14 :var "off"] [15 :const 12]] [16 :let "tail" [17 :call "eve.slab-io/read-i32" [18 :var "sio"] [19 :var "off"] [20 :const 16]] [21 :let "tail-len" [22 :call "eve.slab-io/read-i32" [23 :var "sio"] [24 :var "off"] [25 :const 20]] [26 :let "toff" [27 :if [28 :op "<" ["raw" "raw"] [29 :var "cnt"] [30 :const 32]] [31 :const 0] [32 :any "no-axiom vs.core/num-shl"]] [33 :let "G__0" [34 :op "vector" []] [35 :let "G__0'1" [36 :if [37 :let "and__0" [38 :any "no-axiom vs.core/num-pos?"] [39 :if [40 :var "and__0"] [41 :any "no-axiom vs.core/num-not-equals"] [42 :var "and__0"]]] [43 :op "conj" ["any" "any"] [44 :var "G__0"] [45 :any "vector-items"]] [46 :var "G__0"]] [47 :if [48 :any "no-axiom vs.core/num-not-equals"] [49 :op "conj" ["any" "any"] [50 :var "G__0'1"] [51 :any "vector-items"]] [52 :var "G__0'1"]]]]]]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

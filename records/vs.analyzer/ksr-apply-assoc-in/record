@@ -3,7 +3,6 @@ name vs.analyzer/ksr-apply-assoc-in
 source src/vs/analyzer.vs
 span sha256:7376f909a814a27b281c3ae4b030a3b9165b2b90f6f1406bdab0e8b95a71b638 1290
 module fn fn.wasm sha256:e2714a2162bec88f5619582302d9dc9799a0ca1f3eb149d3cd49b9b7ea153d01 10867 kind=1
-module meta meta.wasm sha256:e0c81a7e942d4816d8468ddac92ee635db5ba2a70bdd2084d7b7ca64b065ab2a 736 kind=0
 leaf fn 0 "vs.analyzer/ksr-resolve-path"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/ksr-val"
@@ -24,26 +23,10 @@ leaf fn 16 "vs.core/num-sub"
 leaf fn 17 "vs.analyzer/accumulator-3"
 leaf fn 18 "vs.analyzer/make-list"
 leaf fn 19 "vs.analyzer/accumulator-4"
-leaf meta 0 "vs.analyzer/ksr-apply-assoc-in"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-apply-assoc-in"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pv"
-leaf meta 10 "\x01v"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01chain"
-leaf meta 13 "\x01bindings"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-chain-put
 inline vs.analyzer/ksr-slot-idx
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

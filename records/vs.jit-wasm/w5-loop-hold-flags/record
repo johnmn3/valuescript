@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-loop-hold-flags
 source src/vs/jit_wasm.vs
 span sha256:b7079b5a50cd1fe4076ec585ac82b0d3437841cbf0b03ee5ae84953a1873005e 400
-module fn fn.wasm sha256:20c4d8253808fef36faf5e2b1e382d8893b9e0cab0fb594e0e041dda5f71170a 9789 kind=1
+module fn fn.wasm sha256:295d324bdf2a7e3663f688f2399acba968796f6125e9bd5b2bbc9df0cbca2c39 9945 kind=1
 module meta meta.wasm sha256:4f0fb38ca77a1eab000f5dc8548d8d84f0e2f292dfec5f5e14a229620ae75726 704 kind=0
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -50,5 +50,8 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-sc-k
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-loop-hold-flags vs.jit-wasm/w5-sc-elide? vs.jit-wasm/w5-sc-pure? vs.jit-wasm/w5-sc-int-true? vs.jit-wasm/w5-rung-test? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

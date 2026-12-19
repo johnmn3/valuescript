@@ -2,29 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-mul-window
 source src/vs/jit_wasm.vs
 span sha256:1f0b9f59a6c95dd0a0b309a0d006be008a70577430c51380baea71e457f8560b 66
-module fn fn.wasm sha256:2bb2e903bab1a1df7e112da5b5f089c362f4c165dca76e656d5eceb8a2de7235 1439 kind=1
-module meta meta.wasm sha256:2049fe25f8ba7f4eb563d0a4fb9c749b25eb82c9e5b63f9a147507580571ec14 664 kind=0
+module fn fn.wasm sha256:eec0c0d1c9028a3ad59d96f917e847e95a33c79a198480aaaf9a4a852b80b275 1595 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-mul-window"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-mul-window"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-bitlen
 type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] :long]]]
 typed 0 long>long fn$t0
 typed 1 double>long fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

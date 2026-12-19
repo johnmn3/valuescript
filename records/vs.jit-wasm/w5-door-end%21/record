@@ -3,26 +3,12 @@ name vs.jit-wasm/w5-door-end!
 source src/vs/jit_wasm.vs
 span sha256:dca4d92b5c691ec7dda382bf5c46ca1f030bc234d9d6b4da2e479e270b9fe05a 112
 module fn fn.wasm sha256:194eb7df8ea1d6b347e564c2c770f09c13df0f3322757d134bc2f5510b92e951 598 kind=1
-module meta meta.wasm sha256:a089c493deea8a65457193a0f8c02e4af5410d5ee3107c93490bc1a98995f179 664 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-typed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
 leaf fn 4 "nth"
-leaf meta 0 "vs.jit-wasm/w5-door-end!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-door-end!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01old"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:nil] [:any :ambiguous]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

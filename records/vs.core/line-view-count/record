@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-count
 source src/vs/core.vs
 span sha256:2c926097afc3c24108057403978e9ca6ce7c3f5b94a7d09024ea882187a7b7c6 435
-module fn fn.wasm sha256:8876a508234009020e1f3b968b4ba24ce45256bf42f6c202eac17789898714e1 1220 kind=1
+module fn fn.wasm sha256:7a212e6175e410c89b5552e7d4d7f8f777130794cce57ead3c4791b3439a8786 1376 kind=1
 module meta meta.wasm sha256:fdfd16c4b93835aa07ea4a97e217c522b66f5c0b7895ad8946a4c0140916c366 660 kind=0
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/rt-struct-get"
@@ -32,5 +32,7 @@ leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-first-past
 inline vs.core/line-view-offs-count
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

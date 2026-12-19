@@ -3,7 +3,6 @@ name vs.cost.infer/core-size
 source src/vs/cost/infer.vs
 span sha256:a4f7292f9730ae1e1dccdb501586b2f790785ff1f32ea760562ffed7ce531db5 244
 module fn fn.wasm sha256:fa4d04f624741146e064d77d2642fc2a1dfe1a5eef580ce1d199743f0c0d6c83 1423 kind=1
-module meta meta.wasm sha256:3b95073a4ac43e0b31a83e8a70b90baa4e1acfb89832463cb4f5de4510c0a8d6 819 kind=0
 leaf fn 0 "vector?"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -13,25 +12,8 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "nth"
 leaf fn 7 "vs.cost.infer/core-size"
 leaf fn 8 "vs.core/num-add"
-leaf meta 0 "vs.cost.infer/core-size"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01core-size"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the core nodes of x: every vector headed by a keyword, nested"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:none] :long]]
 typed 0 any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

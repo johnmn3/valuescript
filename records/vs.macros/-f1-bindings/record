@@ -2,9 +2,8 @@ vs-record 1
 name vs.macros/-f1-bindings
 source src/vs/macros.vs
 span sha256:9de6d25881790f44a193257195d370030744caf56eec120b2a95b278615c9cef 746
-module fn fn.wasm sha256:80c8937a79ce1442293db96eb5700b442a55276de1e3082128050f4ad6440f3a 5289 kind=1
+module fn fn.wasm sha256:3b4c2542d18b9a626cf4f923706acd9c2d237c302b1fc914714b7020d02aad5b 5445 kind=1
 module clo-417718fe1ddbf288 clo-417718fe1ddbf288.wasm sha256:6ebbc3e6959b753bbdb0391934749e409d2aab91808be2ef4e0dc0a753c1b0f2 490 kind=1 cid=clo-417718fe1ddbf288 capc=2 argc=1
-module meta meta.wasm sha256:77efc9ed9c7a56c8ac2c005a15b304eb4f8ccdf3d833315f7b4362f98345e9a6 781 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "clo-417718fe1ddbf288"
 leaf fn 2 "transduce"
@@ -24,26 +23,6 @@ leaf fn 15 "vs.form-runtime/isList"
 leaf fn 16 "vs.form-runtime/makeVector"
 leaf clo-417718fe1ddbf288 0 "number?"
 leaf clo-417718fe1ddbf288 1 "vs.kernel-collections/reader_accum_push"
-leaf meta 0 "vs.macros/-f1-bindings"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-f1-bindings"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mode"
-leaf meta 10 "\x01tb"
-leaf meta 11 "\x01init-t"
-leaf meta 12 "\x01init"
-leaf meta 13 "\x01src"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
@@ -51,5 +30,7 @@ inline vs.macros/-f1-put
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:or :nil t0] t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

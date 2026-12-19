@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.pool/future-call*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:eab893620a05159fba47765fb5cb9f0fd75da8f44ff4e5661c506841b2634a7a 135
-module meta meta.wasm sha256:c9132ce8da759c14c7e756355cc468ba05fb839177c733dcfae1bacad2811417 868 kind=0
 module fn fn.wasm sha256:5f042a5e9273b71f82a8da92f454c939a22f5ae21bb580567f323377faa9f74f 910 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/future-call*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01future-call*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "f (a fn, a tfn or a task name) on *pool*, else the :io pool; a future."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/hooks"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -30,10 +12,11 @@ leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "\x02:io"
 leaf fn 7 "eve.thread.pool/default-pool"
 leaf fn 8 "eve.thread.pool/submit"
-inline eve.thread.pool/pool-for
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/future-call*" ["f"] [1 :call "eve.thread.pool/submit" [2 :call "eve.thread.pool/pool-for" [3 :const :kw]] [4 :var "f"] [5 :op "vector" []] [6 :const nil]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/future-call*" ["f"] [1 :call "eve.thread.pool/submit" [2 :call "eve.thread.pool/pool-for" [3 :const ":io"]] [4 :var "f"] [5 :op "vector" []] [6 :const nil]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

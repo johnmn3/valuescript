@@ -2,27 +2,7 @@ vs-record 1
 name eve.vec/write-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a676756c619dc8fe932f23d1e22849ebd13a6f57d1edf25619d1d8acdf10c77e 628
-module meta meta.wasm sha256:0e63fa5dffb7a97570ca61edf85368eb5f2bf7ae49cfc697adf9b595002430e5 1161 kind=0
 module fn fn.wasm sha256:f3988eca6a43cdd47461fab78a62d1dbe45c62de7706d1aa367ff719e572b0f6 11907 kind=1 arity=66
-leaf meta 0 "eve.vec/write-node!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-node!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A fresh node holding the i32 words offs (at most NODE_SIZE, the rest\x0a   NIL_OFFSET), written with ONE block write \xe2\x80\x94 not alloc-node!'s NODE_SIZE\x0a   NIL writes and then one write per word. Same bytes. (A PSS leaf insert\x0a   assembles its whole vector; on basilisp the per-word writes were most\x0a   of it, 2026-11-15.)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01offs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
@@ -55,12 +35,10 @@ leaf fn 28 "eve.deftype-proto.alloc/-sio-write-bytes!"
 leaf fn 29 "vs.core/num-add"
 leaf fn 30 "mmap/i32"
 leaf fn 31 "mmap/u8!"
-inline eve.encoding/i32s->bytes-le
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-bytes!
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Counted t1] [:Join [:vec [:or :long t4]] [:vec t4] t5] [:Seqable t1 t4]] [:fn [[t0 t1] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/write-node!" ["sio" "offs"] [1 :let "node-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :op "*" ["box" "box"] [5 :any "op var"] [6 :const 4]]] [7 :let "n" [8 :any "count-receiver"] [9 :let "words" [10 :if [11 :op "<" ["raw" "raw"] [12 :var "n"] [13 :any "op var"]] [14 :any "no-axiom into"] [15 :any "no-axiom vec"]] [16 :let "_" [17 :call "eve.slab-io/write-bytes!" [18 :var "sio"] [19 :var "node-off"] [20 :const 0] [21 :call "eve.encoding/i32s->bytes-le" [22 :any "no-axiom clojure.core/int-array"]]] [23 :var "node-off"]]]]]]
-cost none :any 5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/write-node!" ["sio" "offs"] [1 :let "node-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :op "*" ["box" "box"] [5 :const "#'eve.vec/NODE_SIZE"] [6 :const 4]]] [7 :let "n" [8 :any "count-receiver"] [9 :let "words" [10 :if [11 :op "<" ["raw" "raw"] [12 :var "n"] [13 :const "#'eve.vec/NODE_SIZE"]] [14 :any "no-axiom into"] [15 :any "no-axiom vec"]] [16 :let "_" [17 :call "eve.slab-io/write-bytes!" [18 :var "sio"] [19 :var "node-off"] [20 :const 0] [21 :call "eve.encoding/i32s->bytes-le" [22 :any "no-axiom clojure.core/int-array"]]] [23 :var "node-off"]]]]]]
+cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

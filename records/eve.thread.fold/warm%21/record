@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.fold/warm!
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:98d553fa27edaf5a943d90a650529b23f82bcfab2b50bd0f69ea3ce548a9b574 534
-module meta meta.wasm sha256:8b8c6e05291ffa31d87638ea7eea374cc45e88df487cf6f3ed87ebad74097e3e 1225 kind=0
 module fn fn.wasm sha256:4fe298927c7077baaf30afe3aa7a6080a9fcac5b796ad5a6e0f7dae4476f2c08 1773 kind=1 arity=65
-leaf meta 0 "eve.thread.fold/warm!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01warm!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Each of p's threads reached once, untimed \xe2\x80\x94 trivial descriptors as many as its size, at once (a routed pool deals\x0a   them a member each): a pool whose threads are still starting would otherwise have its threads' start timed as its\x0a   swaps (measured: compiled ClojureScript's isolates load the program for seconds, and a first fold on a fresh pool\x0a   sized chunks of five million elements)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-11135ff273290505"
 leaf fn 1 "\x02:size"
 leaf fn 2 "vs.core/rt-get-door"
@@ -40,8 +21,10 @@ leaf fn 14 "vs.core/prog--nth--2"
 leaf fn 15 "deref"
 leaf fn 16 "next"
 type 1 [:all [t0 t1 t2] [[:Arith :max :long t1 :long] [:Get t0 [:key :size] [:or :nil t2]] [:Join t2 :long t1]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/warm!" ["p"] [1 :let "_" [2 :loop [["doseq__0" [3 :let "doseq-c__0" [4 :any "no-axiom mapv"] [5 :if [6 :any "no-axiom vs.core/rt-kvec?"] [7 :if [8 :op "<" ["raw" "raw"] [9 :const 0] [10 :any "count-receiver"]] [11 :var "doseq-c__0"] [12 :const nil]] [13 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [14 :if [15 :any "no-axiom vs.core/rt-kvec?"] [16 :const 0] [17 :const -1]]] ["doseq-n__0" [18 :if [19 :op "<" ["raw" "raw"] [20 :var "doseq-i__0"] [21 :const 0]] [22 :const 0] [23 :any "count-receiver"]]]] [24 :if [25 :var "doseq__0"] [26 :let "f" [27 :if [28 :op "<" ["raw" "raw"] [29 :var "doseq-i__0"] [30 :const 0]] [31 :any "no-axiom clojure.core/first"] [32 :any "dom nth"]] [33 :let "_'1" [34 :any "dom deref"] [35 :recur [36 :if [37 :op "<" ["raw" "raw"] [38 :var "doseq-i__0"] [39 :const 0]] [40 :any "no-axiom clojure.core/next"] [41 :if [42 :op "<" ["raw" "raw"] [43 :op "+" ["raw" "raw"] [44 :var "doseq-i__0"] [45 :const 1]] [46 :var "doseq-n__0"]] [47 :var "doseq__0"] [48 :const nil]]] [49 :if [50 :op "<" ["raw" "raw"] [51 :var "doseq-i__0"] [52 :const 0]] [53 :const -1] [54 :op "+" ["raw" "raw"] [55 :var "doseq-i__0"] [56 :const 1]]] [57 :var "doseq-n__0"]]]] [58 :const nil]]] [59 :const nil]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

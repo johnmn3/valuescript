@@ -1,7 +1,7 @@
 (ns java.util.concurrent.ConcurrentHashMap
   "java.util.concurrent.ConcurrentHashMap — the JDK surface (UP1 A6c; A6-CONTRACT.md §4; clinj's atom-backed map):
    java.util.AbstractMap's Map over an atom (one thread: every compound operation — putIfAbsent, computeIfAbsent,
-   merge — is atomic by construction), refusing a nil key or value with NullPointerException as the JDK's does." {:vs/lang true}
+   merge — is atomic by construction), refusing a nil key or value with NullPointerException as the JDK's does."
   (:require [vs.interop :as i]
             [java.util.AbstractMap :as am]))
 

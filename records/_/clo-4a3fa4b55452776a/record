@@ -1,0 +1,14 @@
+vs-record 1
+name clo-4a3fa4b55452776a
+source src/java/util/Iterator.vs
+span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
+module clo-4a3fa4b55452776a clo-4a3fa4b55452776a.wasm sha256:80ffe933c5199cab23f01fd656b8ea8ad36877ee013567b3326f24010bc11f9b 658 kind=1 cid=clo-4a3fa4b55452776a capc=0 argc=1 arity=65
+leaf clo-4a3fa4b55452776a 0 "\x02:pos"
+leaf clo-4a3fa4b55452776a 1 "vs.core/rt-get-door"
+leaf clo-4a3fa4b55452776a 2 "vs.core/prog--get--2"
+leaf clo-4a3fa4b55452776a 3 "deref"
+leaf clo-4a3fa4b55452776a 4 "\x02:items"
+leaf clo-4a3fa4b55452776a 5 "vs.core/char-count"
+leaf clo-4a3fa4b55452776a 6 "vs.core/num-lt"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

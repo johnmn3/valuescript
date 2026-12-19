@@ -2,37 +2,16 @@ vs-record 1
 name eve.flat.chunk/pack-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:15d6902668c9518db18a5f443ff2745e4cddc18a8741ff4a02ac58ce0785703b 613
-module meta meta.wasm sha256:a79bb3538fe76630761edabb341311fedd4877332bccf997f889bdd7bdc220ba 1308 kind=0
 module fn fn.wasm sha256:bce24fda84d0bd58104ccb61df11338d274f0c96b326b54ce2c3cec730245cbd 504 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:0d6b0b40a0ca9e7798770995288da52943c1dea4581c209d4ec9ba9160875641 515 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/pack-rep"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pack-rep"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A rep as chunk bytes. Public for eve.flat.sister's construction\x0a   path, which reaches it by requiring-resolve on the runtime-require\x0a   hosts and by a static table on ClojureScript.\x0a   On ClojureScript (and nbb) a plain EDN rep is packed by a native\x0a   JS FORMAT-V1 writer (eve.flat.pack-plain): the same bytes as the\x0a   scan/build-chunk path, including the root recipe."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01rep"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01bytes"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01hq"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/scan"
 leaf fn 1 "eve.flat.chunk/build-chunk"
 leaf fn.1 0 "eve.flat.chunk/scan"
 leaf fn.1 1 "eve.flat.chunk/build-chunk"
 type 1 [:all [t0] [] [:fn [[:nil] [:any [:no-summary "binary"]]] [[:nil [:or :nil t0]] [:any [:no-summary "binary"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/pack-rep" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

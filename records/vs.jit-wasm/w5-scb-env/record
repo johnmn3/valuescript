@@ -2,31 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-scb-env
 source src/vs/jit_wasm.vs
 span sha256:d7538791de5ca3f06e33719897248ef4215c8a52b25da3b09cd2e8d68dffd85c 82
-module fn fn.wasm sha256:044d14ad83e79a8c62797cc0d9cbc6ba79b26c10d6342506964edd184a2a11a9 885 kind=1
-module meta meta.wasm sha256:ad35a18c7339fd7851dda374a5c3f0938758ca33442f73c06b051bb319427eff 672 kind=0
+module fn fn.wasm sha256:71e5fd01a20e294ad286ff82b2373a6a51cdb14a29d6e2f0051fc913e2169560 1041 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/w5-env-put"
 leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-scb-env"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-scb-env"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-scb-key
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Conj [:or :nil t0] :long t3]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

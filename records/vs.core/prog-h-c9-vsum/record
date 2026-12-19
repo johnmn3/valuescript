@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-c9-vsum
 source src/vs/core.vs
 span sha256:bec7f5c2cfaf86c9d0b841d8bf1a8befd1bbfc2481eae885b2a55e1c10e536f1 1075
-module fn fn.wasm sha256:91e611d6fc1a5081bf365a8bed477c78bcfcaf7a6e2a36969b0e57b746bd9373 4328 kind=1
+module fn fn.wasm sha256:ea342cb154262413adbfb1862d2e2511f8659b1fe50768ab32b0e31a0cb483f3 4640 kind=1
 module clo-d85722d13f351ff0 clo-d85722d13f351ff0.wasm sha256:402e478ae328de2c376c5f2db2b61651b554f7a7dc92d098f6dbe05fe56a772e 429 kind=1 cid=clo-d85722d13f351ff0 capc=0 argc=2
 module clo-c4817e62c137141e clo-c4817e62c137141e.wasm sha256:a425876500f9c72e1eb6c907015e9fc264c4b6d13bc377738d1f270e85a7b27c 1948 kind=1 cid=clo-c4817e62c137141e capc=3 argc=1
 module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
-module meta meta.wasm sha256:ffd53933dce49212aaacdd756b738c2c3e08463c4e03f47928e1e8db8fac5931 673 kind=0
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "identity"
@@ -57,26 +56,16 @@ leaf clo-c4817e62c137141e 15 "vs.core/rt-vec0"
 leaf clo-c4817e62c137141e 16 "vs.core/rt-vconj-lin"
 leaf clo-c4817e62c137141e 17 "vs.core/num-add"
 leaf clo-c48f74a222a0a6a9 0 "\x02:vs.fold/rerun"
-leaf meta 0 "vs.core/prog-h-c9-vsum"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-c9-vsum"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01init"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--min--2
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-small?
 inline vs.core/prog-h-fold-deopt!
 inline vs.core/prog-h-vd-los
 type 1 [:all [t0] [[:Counted t0]] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "mmap/i32"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-c9-vsum vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-c9-vsum vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-c9-vsum vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.toolchain.meter/globals
 source src/vs/toolchain/meter.vs
 span sha256:f97370cf011fe67ef2c07d06c326b83bedcb6eda6d83c0d4470af918a94455b7 439
-module fn fn.wasm sha256:b1e0c5a1dc772ad53b82484c0581a902e355108702f86378f3d8ead303d4a618 4878 kind=1
-module meta meta.wasm sha256:69b5c41364447c6e05cc8833a18c0c546d73479ac89a7ad3976d114708fd5f35 750 kind=0
+module fn fn.wasm sha256:a397a43b7430a0f7744fdbf9777332f0680b9cd6446650cff11e14a1b5ad84e3 5508 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "nth"
 leaf fn 2 "vs.core/num-lt"
@@ -28,29 +27,13 @@ leaf fn 20 "ex-info"
 leaf fn 21 "throw-error"
 leaf fn 22 "vs.toolchain.meter/copy-expr"
 leaf fn 23 "vs.core/rt-drop-own"
-leaf meta 0 "vs.toolchain.meter/globals"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01globals"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bs"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01k"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.toolchain.meter/enc-u
 inline vs.toolchain.meter/put-range
 inline vs.toolchain.meter/refuse
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72] [[:Arith :add :long t2 t3] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t14 :long t15] [:Arith :add t16 t17 :long] [:Arith :add t16 t31 t33] [:Arith :add t18 t17 :long] [:Arith :add t18 t31 t34] [:Arith :add t19 t17 t20] [:Arith :add t19 t31 t32] [:Arith :add t21 t17 t8] [:Arith :add t21 t31 t35] [:Arith :add t22 t17 t2] [:Arith :add t22 t31 t36] [:Arith :add t23 t17 t24] [:Arith :add t23 t31 t37] [:Arith :add t25 t17 t26] [:Arith :add t25 t31 t38] [:Arith :add t27 t17 t28] [:Arith :add t27 t31 t39] [:Arith :add t29 t17 t4] [:Arith :add t29 t31 t40] [:Arith :add t30 t17 t6] [:Arith :add t30 t31 t41] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mul t42 :long t17] [:Arith :mul t43 :long t31] [:Arith :quot t44 :long t45] [:Arith :quot t46 :long t47] [:Arith :quot t48 :long t49] [:Arith :rem t44 :long t10] [:Arith :rem t46 :long t12] [:Arith :rem t48 :long t14] [:Arith :sub t42 :long t43] [:Arith :sub t9 :long t50] [:Conj t51 t10 t52] [:Conj t51 t11 t53] [:Conj t54 t12 t55] [:Conj t54 t13 t58] [:Conj t56 t14 t57] [:Conj t56 t15 t59] [:Counted t55] [:Counted t57] [:Join :long t32 t19] [:Join :long t33 t16] [:Join :long t34 t18] [:Join :long t35 t21] [:Join :long t36 t22] [:Join :long t37 t23] [:Join :long t38 t25] [:Join :long t39 t27] [:Join :long t40 t29] [:Join :long t41 t30] [:Join :long t60 :long] [:Join :long t61 t62] [:Join :long t62 t63] [:Join :long t63 t64] [:Join :long t64 t65] [:Join :long t65 t66] [:Join :long t66 t67] [:Join :long t67 t68] [:Join :long t68 t60] [:Join [:tuple] t53 t51] [:Join [:tuple] t58 t54] [:Join [:tuple] t59 t56] [:Join t20 t45 t44] [:Join t3 :long t61] [:Join t5 t4 t69] [:Join t69 t47 t46] [:Join t7 t6 t70] [:Join t70 t49 t48] [:Seqable t0 t42] [:Seqable t55 t71] [:Seqable t57 t72]] [:fn [[t0 :long t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]
 typed 0 any,long,any>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

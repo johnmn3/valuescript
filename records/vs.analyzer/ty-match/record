@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:befe6f22dab5585a52af83a1eacc96d495883d9f23dd8b125caf5ff98bb0c1a6 897
 module fn fn.wasm sha256:12adf64725ec65650fc3ff04cd31ba6c52e583a077a34e0437d6f3d9fd0cc4f4 6828 kind=1
 module clo-72b28cfe58e58413 clo-72b28cfe58e58413.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-72b28cfe58e58413 capc=0 argc=1
-module meta meta.wasm sha256:df08e8ba3e05688550ad2755699fb21d203cf6eea0b5c599f45db1c3c4d66e27 681 kind=0
 leaf fn 0 "vs.analyzer/ty-var?"
 leaf fn 1 "get"
 leaf fn 2 "assoc"
@@ -23,24 +22,10 @@ leaf fn 14 "vs.analyzer/ty-match"
 leaf fn 15 ":named"
 leaf fn 16 "clo-72b28cfe58e58413"
 leaf clo-72b28cfe58e58413 0 "nth"
-leaf meta 0 "vs.analyzer/ty-match"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-match"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pat"
-leaf meta 10 "\x01t"
-leaf meta 11 "\x01bs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-vmap
 type 1 [:fn [[:none [:any [:no-instance :Seqable "[:tuple]"]] [:any :recursive-type]] [:any :recursive-type]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.macros/-agg-admit
 source src/vs/macros.vs
 span sha256:35aea3af2e707499451e482d208d3a8498378d0a347971e3f38c293fb4528448 364
 module fn fn.wasm sha256:53b433bdf0567f533efed50a4744703d5be3d96332fe915454df80445ba98046 1463 kind=1
-module meta meta.wasm sha256:0c855ffb462ab2aeafc27d9872d518aed5040fc7b27e4689222c360e3f21a8e3 728 kind=0
 leaf fn 0 "p1"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "p2-unwired"
@@ -14,25 +13,10 @@ leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "nf-wide"
 leaf fn 8 "vs.macros/-agg-add-ok?"
 leaf fn 9 "ini-op"
-leaf meta 0 "vs.macros/-agg-admit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-admit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kind"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-kw
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.reader-host/keyword"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/max
 source src/java/lang/StrictMath.vs
 span sha256:487ec2090a8833d6f07f74b541a48ba550b9016cbdc54ecb9161b127303e5350 266
-module fn fn.wasm sha256:0f9ef8963fceb4935ef2802559e75b76092b9036416565967304b9598cecbb41 2005 kind=1 arity=66
+module fn fn.wasm sha256:03c104195c5f1984dbd23b07dede51624775a7f2107655528036b86ce558b515 3401 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "No matching method "
 leaf fn 2 "max"
@@ -17,11 +17,16 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "vs.core/num-float?"
 leaf fn 13 "NaN?"
-leaf fn 14 "values-equal"
+leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vs.core/rt-dbl"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :div :long t0 t2] [:Join t0 t1 t5] [:Join t0 t3 t4] [:Join t1 t5 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/max" ["a" "b"] [1 :if [2 :any "no-axiom not"] [3 :call "java.lang.StrictMath/-nomatch!" [4 :const :other] [5 :const 2]] [6 :if [7 :let "or__0" [8 :any "no-axiom vs.core/num-float?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom vs.core/num-float?"]]] [13 :call "java.lang.StrictMath/-dbl" [14 :call "java.lang.StrictMath/-dmax" [15 :var "a"] [16 :var "b"]]] [17 :if [18 :any "no-axiom >="] [19 :var "a"] [20 :var "b"]]]]]
+leaf fn 16 "=="
+leaf fn 17 "vs.core/num-double"
+leaf fn 18 "vs.core/num-ge"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :div :double t0 t2] [:Join t0 t1 t5] [:Join t0 t3 t4] [:Join t1 t5 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/max" ["a" "b"] [1 :if [2 :any "no-axiom not"] [3 :call "java.lang.StrictMath/-nomatch!" [4 :const :other] [5 :const 2]] [6 :if [7 :let "or__0" [8 :any "no-axiom vs.core/num-float?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom vs.core/num-float?"]]] [13 :call "java.lang.StrictMath/-dbl" [14 :call "java.lang.StrictMath/-dmax" [15 :var "a"] [16 :var "b"]]] [17 :if [18 :any "no-axiom vs.core/num-ge"] [19 :var "a"] [20 :var "b"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

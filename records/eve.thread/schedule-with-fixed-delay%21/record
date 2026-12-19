@@ -3,17 +3,14 @@ name eve.thread/schedule-with-fixed-delay!
 source vendor/eve/src/eve/thread.cljc
 span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
 module value value.wasm sha256:4a611a703113a97e6e1c9c4b4ee520474a64b7bde604adec891af9ea01c244fb 544 kind=2
-module meta meta.wasm sha256:acfced688010fcf00c5c540a8579469465a08484c1633a7bfe03161d5f9181d3 502 kind=0
 leaf value 0 "eve.thread/schedule-with-fixed-delay!"
 leaf value 1 "eve.thread.pool/schedule-with-fixed-delay!"
 leaf value 2 "make-fn-value"
 leaf value 3 "vs.core/rt-def-set!"
-leaf meta 0 "eve.thread/schedule-with-fixed-delay!"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t2 t9] [:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t7 t10]] [:fn [[t0 t1 t2 t3] [:any :call-any]] [[t4 t5 t6 t7 t8] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread/schedule-with-fixed-delay!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

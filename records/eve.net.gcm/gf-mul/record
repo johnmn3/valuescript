@@ -2,27 +2,7 @@ vs-record 1
 name eve.net.gcm/gf-mul
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:6706dcf650b6ede847b623c6ca3c0cecafba9bbd95647cee751c25b85a983ca5 377
-module meta meta.wasm sha256:29b7533e8586e7f4eb0ada2037edcfa9cb22dfda1d7e68de9b264bc6ee91d762 874 kind=0
 module fn fn.wasm sha256:73e5a5cc651c5f8361e9241e96231266882b2e3245ee13c105339c1f22bb2978 3346 kind=1 arity=66
-leaf meta 0 "eve.net.gcm/gf-mul"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.gcm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01gf-mul"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "X \xc2\xb7 Y in GF(2^128), GCM's bit order"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01y"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.gcm/ZERO-BLOCK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -36,10 +16,10 @@ leaf fn 9 "mapv"
 leaf fn 10 "vs.core/num-odd?"
 leaf fn 11 "eve.net.gcm/shift-right-1"
 leaf fn 12 "eve.net.gcm/R-BLOCK"
-inline eve.net.gcm/xor-bytes
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "mapv" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.gcm/gf-mul" ["x" "y"] [1 :loop [["i" [2 :const 0]] ["z" [3 :any "op var"]] ["v" [4 :var "y"]]] [5 :if [6 :op "=" ["raw" "raw"] [7 :var "i"] [8 :const 128]] [9 :var "z"] [10 :let "xi" [11 :any "no-axiom vs.core/num-mod"] [12 :let "z'1" [13 :if [14 :any "= of other than numbers and chars"] [15 :call "eve.net.gcm/xor-bytes" [16 :var "z"] [17 :var "v"]] [18 :var "z"]] [19 :let "v'1" [20 :if [21 :any "no-axiom vs.core/num-odd?"] [22 :call "eve.net.gcm/xor-bytes" [23 :call "eve.net.gcm/shift-right-1" [24 :var "v"]] [25 :any "op var"]] [26 :call "eve.net.gcm/shift-right-1" [27 :var "v"]]] [28 :recur [29 :op "inc" ["raw"] [30 :var "i"]] [31 :var "z'1"] [32 :var "v'1"]]]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.gcm/gf-mul" ["x" "y"] [1 :loop [["i" [2 :const 0]] ["z" [3 :const "#'eve.net.gcm/ZERO-BLOCK"]] ["v" [4 :var "y"]]] [5 :if [6 :op "=" ["raw" "raw"] [7 :var "i"] [8 :const 128]] [9 :var "z"] [10 :let "xi" [11 :any "no-axiom vs.core/num-mod"] [12 :let "z'1" [13 :if [14 :any "= of other than numbers and chars"] [15 :call "eve.net.gcm/xor-bytes" [16 :var "z"] [17 :var "v"]] [18 :var "z"]] [19 :let "v'1" [20 :if [21 :any "no-axiom vs.core/num-odd?"] [22 :call "eve.net.gcm/xor-bytes" [23 :call "eve.net.gcm/shift-right-1" [24 :var "v"]] [25 :const "#'eve.net.gcm/R-BLOCK"]] [26 :call "eve.net.gcm/shift-right-1" [27 :var "v"]]] [28 :recur [29 :op "inc" ["raw"] [30 :var "i"]] [31 :var "z'1"] [32 :var "v'1"]]]]]]]]
+cost none :any 11
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

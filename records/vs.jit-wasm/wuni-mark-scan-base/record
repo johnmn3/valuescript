@@ -3,7 +3,6 @@ name vs.jit-wasm/wuni-mark-scan-base
 source src/vs/jit_wasm.vs
 span sha256:e6cbbcbb27abe5aface89bad59c981aae2fd15036aeab5d9566a3ae3c715f123 265
 module fn fn.wasm sha256:2b8440875967533c4c91a6323de3376cdd2ec45943256bb4a76fce5be1f4080e 1749 kind=1
-module meta meta.wasm sha256:4c710b4edbf79cc08bc1e0f2eed966f382845952478954d4571af88cf0f77938 690 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -20,23 +19,11 @@ leaf fn 12 "vs.jit-wasm/mark-scan-base"
 leaf fn 13 "vs.core/rt-drop-own"
 leaf fn 14 "vs.jit-wasm/body-has-scanread"
 leaf fn 15 "vs.jit-wasm/mark-scan-active"
-leaf meta 0 "vs.jit-wasm/wuni-mark-scan-base"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wuni-mark-scan-base"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01fn"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1 t2] [[:Join :long t1 t2]] [:fn [[t0 [:or :nil t1]] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/wuni-mark-scan-base vs.jit-wasm/wuni-param-env vs.jit-wasm/w5-rung-why? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

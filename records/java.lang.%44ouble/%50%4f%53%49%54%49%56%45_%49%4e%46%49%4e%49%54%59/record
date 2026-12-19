@@ -2,14 +2,16 @@ vs-record 1
 name java.lang.Double/POSITIVE_INFINITY
 source src/java/lang/Double.vs
 span sha256:7f76a34dfed2395b51806570c70868b27e78d69c378c18aeb41db2cb2b534bac 46
-module value value.wasm sha256:23cf6c52f7bf40787c77f63244da0fa6a79f846baee6c782abe0805eb4251ddf 548 kind=2
+module value value.wasm sha256:99f2c5b20b4fc7c284075264e2870807aab82921b17407f84feb95a5313a9466 536 kind=2
 leaf value 0 "java.lang.Double/POSITIVE_INFINITY"
-leaf value 1 "vs.core/rt-dbl"
-leaf value 2 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-dbl-bits"
+leaf value 2 "vs.core/rt-dbl"
+leaf value 3 "vs.core/rt-def-set!"
 type 1 [:any [:no-summary "vs.core/rt-dbl"]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Double/POSITIVE_INFINITY" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,13 +2,14 @@ vs-record 1
 name vs.interop/-typed-host?
 source src/vs/interop.vs
 span sha256:58f5840b3c42d46192d4e5906be0d049466f14d8c2d6ba58718bd16e2fc95d81 177
-module fn fn.wasm sha256:7bc0c1c5723d8fde1b0baf808663a077809908f415a196147afd29694576f8f7 473 kind=1 arity=65
+module fn fn.wasm sha256:c1682c8f15d2930dd4afda076bf6d26dd4030545927b61c116d3eb5e6bfb1dac 508 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
-leaf fn 1 "less-than"
+leaf fn 1 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/-typed-host?" ["x"] [1 :any "no-axiom <"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/-typed-host?" ["x"] [1 :op "<" ["raw" "raw"] [2 :const 1] [3 :any "no-axiom vs.core/rt-typed-kind"]]]
+cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

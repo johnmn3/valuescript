@@ -3,7 +3,6 @@ name vs.reader/vs-read-unicode-escape
 source src/vs/reader.vs
 span sha256:a9875330e6d7dc50acc36de4ce1e0cd6b346be1c6a41f8da3b7b7e7588d691bb 77
 module fn fn.wasm sha256:2f2ebe51371043c1a1efb18d850b57110d72b53d2319c225b00978ac9cf5d358 1144 kind=1
-module meta meta.wasm sha256:3a70f84ecd80afb06e39d588eefaa4bc1bd7c2baf9f3f6eec27339f9aec9cdf8 683 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-ge"
@@ -19,21 +18,9 @@ leaf fn 11 "char"
 leaf fn 12 "u"
 leaf fn 13 "str"
 leaf fn 14 "vs.reader/reader-error!"
-leaf meta 0 "vs.reader/vs-read-unicode-escape"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-unicode-escape"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-unicode-code
 type 1 [:all [t0] [] [:fn [[t0] :char]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

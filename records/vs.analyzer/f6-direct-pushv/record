@@ -3,7 +3,6 @@ name vs.analyzer/f6-direct-pushv
 source src/vs/analyzer.vs
 span sha256:384511a9997b6d8125a1debbaa548e752216bef2614fbf7c06671e21e5165d4b 164
 module fn fn.wasm sha256:638f7deff6247eee29950e341fe502ce4b4095ebbd2836da5b5b122ce2532471 1047 kind=1
-module meta meta.wasm sha256:61866ff7008ffd263d78a1bdc15aa838de34e52ef259060c523303730367afa9 680 kind=0
 leaf fn 0 "deref"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -13,22 +12,9 @@ leaf fn 5 "js-nth"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-vector"
 leaf fn 8 "reset!"
-leaf meta 0 "vs.analyzer/f6-direct-pushv"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-direct-pushv"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0] [] [:fn [[[:atom [:any [:no-summary "vs.analyzer/make-vector"]]] t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

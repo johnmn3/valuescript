@@ -3,31 +3,13 @@ name vs.core/vs-identical?
 source src/vs/core.vs
 span sha256:6cadcdae80f06bec0115724b4433c44c2ba595d43df90900d5970fe86a0f3ccf 1610
 module fn fn.wasm sha256:65a4ee5cdbb534f31e00499681fdf549915785a0997ee92b92812f336943c819 1277 kind=1
-module meta meta.wasm sha256:6250b9b31fd71232acd4bef0d52c984b1639808ab4ee613ff9803a61bcbb239d 2034 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "off"
 leaf fn 2 "vs.core/prog-h-var-field-miss!"
 leaf fn 3 "\x02:off"
 leaf fn 4 "get"
 leaf fn 5 "vs.core/strict-equal?"
-leaf meta 0 "vs.core/vs-identical?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-identical?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "JS `===` semantics, but Refs compare on `.off` (slab offset).\x0a   Two Refs compare `.off`; everything else is host `===`. `.off` is\x0a   read with the inline `.-` interop the `vs-json-escape-str` sibling\x0a   already uses for `.-length`/`.charAt` \xe2\x80\x94 a native property read, so\x0a   it adds no runtime binding. The `and` is written as the nested-`if`\x0a   idiom `vs-equal` uses.\x0a   Checked over 33 reps (Ref self / distinct-equal / distinct-diff for\x0a   vec\xc2\xb7AM\xc2\xb7HAMT\xc2\xb7set\xc2\xb7list\xc2\xb7subvec, Ref\xc3\x97scalar, Ref\xc3\x97nil, number, string,\x0a   keyword, nil, undefined, fn, js-obj, js-array, bool, NaN, \xc2\xb10,\x0a   Cons): Refs are identical iff they share an offset; every other\x0a   pair answers `===`, so NaN is not identical to itself and +0 is\x0a   identical to -0.\x0a   Known boundary effect, outside this body: when values cross the\x0a   wasm ABI marshal, `(nil, undefined)` and two DISTINCT EMPTY js\x0a   objects collapse to one slab-encoded value each, so a call made\x0a   across that boundary sees them as identical. That belongs to the\x0a   encoder, not to this fn.\x0a   Use `vs-equal` for value equality; this fn answers only\x0a   \"is this the same value / the same slab block\".\x0a   Cheap: two isRef probes and one strict compare, no allocation.\x0a   No recursion, so it is safe on cyclic or very deep structures.\x0a   Thread-safe: reads only its arguments."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] [:key :off] [:or :nil t2]] [:Get [:or :nil t1] [:key :off] [:or :nil t3]]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.core/rt-ident?"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

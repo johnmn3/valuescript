@@ -3,10 +3,7 @@ name vs.jit-wasm/-U5-IRSYMREF
 source src/vs/jit_wasm.vs
 span sha256:0234e25df6e37d7b66d9e237b7154d6e9d577b0f45cafc4285a9ca36c4d473c3 29
 module value value.wasm sha256:58d001eb636671f2fac4f5209386260d443d05fb2fdd91680c218cf024b8510a 319 kind=2
-module meta meta.wasm sha256:178164bb86eeb75af7ce7ec5a23f17193b3c00fcb64407c63ee47c496cb8f3b7 414 kind=0
-leaf meta 0 "vs.jit-wasm/-U5-IRSYMREF"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

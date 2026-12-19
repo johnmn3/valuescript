@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:2ff4c48d90d0600f3536ab9933e8a0a1448e7864cb387c0972b531b50f526efd 414
 module fn fn.wasm sha256:fa507fd4372a9ef97ad6fd5f799c5653cca4eda39afc67e6db3e12c15c6b8b81 433 kind=1
 module clo-2080eb79556a9667 clo-2080eb79556a9667.wasm sha256:22ede6eb4dc0e44348eef7317b7a99edbb9443d38ab8dba8734d69a40759c325 1065 kind=1 cid=clo-2080eb79556a9667 capc=4 argc=0
-module meta meta.wasm sha256:9b9bbdab68e8530dac5bf35cb56504982dccd9834ff56c4d9a1d12d773b1f65c 696 kind=0
 leaf fn 0 "clo-2080eb79556a9667"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-2080eb79556a9667 0 "vs.core/prog-h-lzpmap-fill"
@@ -17,23 +16,8 @@ leaf clo-2080eb79556a9667 6 "vs.core/prog-h-future-join"
 leaf clo-2080eb79556a9667 7 "vs.core/prog--subvec--3"
 leaf clo-2080eb79556a9667 8 "vs.core/prog-h-lzpmap"
 leaf clo-2080eb79556a9667 9 "vs.core/prog--concat--2"
-leaf meta 0 "vs.core/prog-h-lzpmap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lzpmap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01cs"
-leaf meta 11 "\x01futs"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[t0] [:any :recursive-type]]] [:any :call-any] [:any [:no-summary "vs.core/rt-vec0"]] :long] [:any :call-any]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

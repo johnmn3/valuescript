@@ -1,0 +1,26 @@
+vs-record 1
+name clo-0a0779fa2698aa67
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module clo-0a0779fa2698aa67 clo-0a0779fa2698aa67.wasm sha256:ff3701fd39ddd493da9bdb6a05fdacc14a547c07da32dee0ff19392f2eb20893 1813 kind=1 cid=clo-0a0779fa2698aa67 capc=0 argc=2 arity=66
+leaf clo-0a0779fa2698aa67 0 "first"
+leaf clo-0a0779fa2698aa67 1 "lookup-value"
+leaf clo-0a0779fa2698aa67 2 "\x02:state"
+leaf clo-0a0779fa2698aa67 3 "vs.core/rt-get-door"
+leaf clo-0a0779fa2698aa67 4 "vs.core/prog--get--2"
+leaf clo-0a0779fa2698aa67 5 "deref"
+leaf clo-0a0779fa2698aa67 6 "java.util.AbstractMap/-entries"
+leaf clo-0a0779fa2698aa67 7 "mapv"
+leaf clo-0a0779fa2698aa67 8 "vs.core/rt-kvec?"
+leaf clo-0a0779fa2698aa67 9 "vs.core/rt-count-raw"
+leaf clo-0a0779fa2698aa67 10 "vs.core/char-count"
+leaf clo-0a0779fa2698aa67 11 "seq"
+leaf clo-0a0779fa2698aa67 12 "vs.core/rt-lng-bits"
+leaf clo-0a0779fa2698aa67 13 "vs.core/rt-nth-door"
+leaf clo-0a0779fa2698aa67 14 "vs.core/prog--nth--2"
+leaf clo-0a0779fa2698aa67 15 "fn?"
+leaf clo-0a0779fa2698aa67 16 "accept"
+leaf clo-0a0779fa2698aa67 17 "vs.interop/invoke"
+leaf clo-0a0779fa2698aa67 18 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

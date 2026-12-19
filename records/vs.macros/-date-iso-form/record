@@ -3,7 +3,6 @@ name vs.macros/-date-iso-form
 source src/vs/macros.vs
 span sha256:f3a5ed6179af32257b15c6e6df7bcd7fa46bdc67e5485d251d5ed15ed75ace09 2359
 module fn fn.wasm sha256:bea334434350420ffe0b87b51f4f4b001598faa431772468479f6ed2e3b5192f 21286 kind=1
-module meta meta.wasm sha256:bd1ff6ad017c05fc72b5ef60267f6a050a6a5175aa56c83c0f0484130836a82b 721 kind=0
 leaf fn 0 "d__"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "n__"
@@ -49,27 +48,13 @@ leaf fn 41 "let"
 leaf fn 42 "vs.macros/-make-vector"
 leaf fn 43 "js/Date: only UTC ISO-8601 text (YYYY-MM-DD or ...Z) is parsed on this leg"
 leaf fn 44 "vs.macros/-date-err"
-leaf meta 0 "vs.macros/-date-iso-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-date-iso-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

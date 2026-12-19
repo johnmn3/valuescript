@@ -1,10 +1,10 @@
->
 ex-info
 get
 str
 vs.base.region/OP_EXTEND
 vs.base.region/check!
 vs.base.region/request!
+vs.core/num-gt
 vs.core/rt-kvmap-own
 vs.macros/defn-core
 vs.macros/when-core

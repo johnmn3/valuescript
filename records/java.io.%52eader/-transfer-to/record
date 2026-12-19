@@ -2,16 +2,19 @@ vs-record 1
 name java.io.Reader/-transfer-to
 source src/java/io/Reader.vs
 span sha256:0bff655721c7f66453e3579a454341e44f5c13b2099bafa2e1f925cf281b355d 295
-module fn fn.wasm sha256:25e0bf2c57948e0200b19e2e6aadbcc6e63aa959cbad9f17f42a14469278ce95 867 kind=1 arity=66
+module fn fn.wasm sha256:77aa3fde6acb1f8e00861c8fc43054e125fd88267eaac6b9e56a2ecee175e158 998 kind=1 arity=66
 leaf fn 0 "-readChars"
 leaf fn 1 "vs.interop/invoke"
-leaf fn 2 "write"
-leaf fn 3 "java.nio.charset.Charset/-from-code-points"
-leaf fn 4 "count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "write"
+leaf fn 4 "java.nio.charset.Charset/-from-code-points"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
 type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
-pipeline abi modules 148 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.Reader/-transfer-to" ["this" "out"] [1 :loop [["n" [2 :const 0]]] [3 :let "v" [4 :call "java.io.Reader/-read-chars" [5 :var "this"] [6 :const 8192]] [7 :if [8 :any "no-axiom nil?"] [9 :var "n"] [10 :let "_" [11 :call "vs.interop/invoke" [12 :var "out"] [13 :const :other] [14 :call "java.nio.charset.Charset/-from-code-points" [15 :var "v"]]] [16 :recur [17 :any "no-axiom +"]]]]]]]
+pipeline abi modules 136 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.Reader/-transfer-to" ["this" "out"] [1 :loop [["n" [2 :const 0]]] [3 :let "v" [4 :call "java.io.Reader/-read-chars" [5 :var "this"] [6 :const 8192]] [7 :if [8 :any "no-axiom nil?"] [9 :var "n"] [10 :let "_" [11 :call "vs.interop/invoke" [12 :var "out"] [13 :const :other] [14 :call "java.nio.charset.Charset/-from-code-points" [15 :var "v"]]] [16 :recur [17 :op "+" ["raw" "raw"] [18 :var "n"] [19 :any "count-receiver"]]]]]]]]
 cost none :callee 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

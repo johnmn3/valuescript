@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 reset!
 str
 vs.analyzer/mx-gensym-n
 vs.analyzer/mx-gensym-tag
 vs.analyzer/vs-form-to-string
 vs.core/num-band
-vs.core/prog-h-def-meta!
 vs.core/prog-h-gensym-form!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-str-hash32
-vs.core/rt-var-of-fn
 vs.macros/defn-core

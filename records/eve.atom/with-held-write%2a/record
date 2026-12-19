@@ -2,28 +2,7 @@ vs-record 1
 name eve.atom/with-held-write*
 source vendor/eve/src/eve/atom.cljc
 span sha256:f4af8535cd599d3f491bd7ca4eebee18e827d3ba8f23962fc58adee400473717 1069
-module meta meta.wasm sha256:9e2f061ebc9d5a85676fb8d650246088a57795f97e1d07822c41d9012e789eec 1293 kind=0
-module fn fn.wasm sha256:86b43e4db89352c9499f30e7cd46c10670fdd4dd38fa25a1050b05c35e62cffd 4358 kind=1 arity=67
-leaf meta 0 "eve.atom/with-held-write*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01with-held-write*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A lock-free host's exclusive write, taken under the domain's hold: in flight, it takes\x0a   ROOT_HOLD by CAS, waits until it is the one write in flight \xe2\x80\x94 a lock-free write that starts sees the hold and\x0a   backs off; a lock-only participant stores its hold under its file lock and then waits for the in-flight count to\x0a   drain, so it waits for this one \xe2\x80\x94 runs f, and gives the hold back when it is still its own."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01hold-value"
-leaf meta 13 "\x01f"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:0834a6a57d6ff3a2236c983d77b6d95d23c681caea089e52cb2bb620a7b9fb42 4514 kind=1 arity=67
 leaf fn 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--add-i32!"
@@ -69,13 +48,10 @@ leaf fn 41 "clo-63111a42c0407696"
 leaf fn 42 "try-runtime"
 leaf fn 43 "vs.core/num-lt"
 leaf fn 44 "\x02:leave"
-inline eve.atom/enter-inflight!
-inline eve.atom/leave-inflight!
-inline eve.atom/wait-hold-clear!
-inline eve.mem/-cas-i32!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:fn [[] t2]]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/with-held-write*" ["root-r" "hold-value" "f"] [1 :loop [] [2 :let "_" [3 :any "no-axiom vs.core/rt-drop-own"] [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :any "op try"] [7 :let "_'1" [8 :call "eve.atom/leave-inflight!" [9 :var "root-r"]] [10 :let "_'2" [11 :call "eve.atom/wait-hold-clear!" [12 :var "root-r"]] [13 :recur]]]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

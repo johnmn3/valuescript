@@ -3,7 +3,6 @@ name vs.analyzer/ty-split-nil
 source src/vs/analyzer.vs
 span sha256:2a763956b9e91415dd12aeb16d662d8315f012344ff8f3698d2d07ea2dffb0d1 228
 module fn fn.wasm sha256:40ed666827da54aa1dfecc74d50635306d4b774ddd5a2c26bdc6e5dc44fd4f9b 1321 kind=1
-module meta meta.wasm sha256:144e33f003415cdd0a4922ec0d6d73798cca06f6177aced39943a3db83d7ca38 662 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,24 +23,12 @@ leaf fn 16 ":recursive-type"
 leaf fn 17 "assoc"
 leaf fn 18 "vs.analyzer/ty-woke!"
 leaf fn 19 "vs.analyzer/ty-zk"
-leaf meta 0 "vs.analyzer/ty-split-nil"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-split-nil"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bind!
 inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-walk
 inline vs.analyzer/ty-zonk
 type 1 [:fn [[:none] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

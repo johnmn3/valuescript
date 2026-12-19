@@ -6,7 +6,7 @@ module value value.wasm sha256:bbc17d13fdd561d2cbbeb3a8594f4f46e7f6a2602d17eb3b1
 module meta meta.wasm sha256:1bf2661445dd36beb9b4aaab2b74739a18445eb15e8b7db2f826cfff6c378b0b 487 kind=0
 module meta.1 meta.1.wasm sha256:43cc01e8e7789f1d4d72a0ae65e74c8c8d252c61d01e265aefe98ca7cb6b0c4d 808 kind=0
 module meta.2 meta.2.wasm sha256:bcb22922bd651c7263bfa3fe8891f02d655475c47dd05ce1941be04e5cb9ca2d 796 kind=0
-module meta.3 meta.3.wasm sha256:b641b6bd501c5ff5f62552d4c0e78174a6e99ae1500ac0a70d1df05e41a65808 4191 kind=0
+module meta.3 meta.3.wasm sha256:365683ce563d197fc3a64117047f9fe62ad03191900fcde8989a0234cf18647f 4191 kind=0
 leaf value 0 "eve.flat.chunk/FlatMap"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -148,11 +148,11 @@ leaf meta.3 95 "putAll"
 leaf meta.3 96 "clear"
 leaf meta.3 97 "clo-db70b1d198f51c65"
 leaf meta.3 98 "keySet"
-leaf meta.3 99 "clo-30482e90c526a357"
+leaf meta.3 99 "clo-0d94ed96da9fbbb3"
 leaf meta.3 100 "values"
-leaf meta.3 101 "clo-6766253abbda197a"
+leaf meta.3 101 "clo-f8b15e5432f8bbac"
 leaf meta.3 102 "entrySet"
-leaf meta.3 103 "clo-b10ba1ffdfc6d349"
+leaf meta.3 103 "clo-278c65f8ed00d1f5"
 leaf meta.3 104 "vs.core/rt-kvmap-own"
 leaf meta.3 105 "zipmap"
 leaf meta.3 106 "vs.interop/register-class!"
@@ -167,8 +167,11 @@ inline eve.flat.chunk/map-equiv-of
 inline eve.flat.chunk/map-rep-of
 inline eve.flat.chunk/node-digest-of
 type 1 [:any [:no-summary "vs.core/prog-h-type-def!"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline 1 {:vs/pipeline 1 :site 2 :ctx :into :source {:form (eve.flat.chunk/-entries this__f78871929_0__auto__) :cursor :dispatch :counted :run-time} :stages [{:kind :map :fn (clojure.core/fn [e__f78871929_2__auto__] (clojure.core/nth e__f78871929_2__auto__ 0)) :keeps-count true :row [:alloc]}] :sink {:kind :set :rf clojure.core/conj! :init #{} :owned true :prealloc :none :completion false} :exit :frame :legal {:context :element :rule :element-context :by :context} :laws [[:law/into-transient {}] [:law/owned-sink {:premise [:owned :sink]}] [:law/transduce {}] [:law/reduce-map {:stage 0}] [:law/cursor {:kind :dispatch}]] :par true}
+pipeline 2 {:vs/pipeline 1 :site 4 :ctx :into :source {:form (eve.flat.chunk/-entries this__f78871929_0__auto__) :cursor :dispatch :counted :run-time} :stages [{:kind :map :fn (clojure.core/fn [e__f78871929_2__auto__] (clojure.core/nth e__f78871929_2__auto__ 1)) :keeps-count true :row [:alloc]}] :sink {:kind :vector :rf clojure.core/conj! :init [] :owned true :prealloc :if-counted :completion false} :exit :frame :legal {:context :element :rule :element-context :by :context} :laws [[:law/into-transient {}] [:law/owned-sink {:premise [:owned :sink]}] [:law/prealloc {}] [:law/transduce {}] [:law/reduce-map {:stage 0}] [:law/cursor {:kind :dispatch}]] :par true}
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/FlatMap" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

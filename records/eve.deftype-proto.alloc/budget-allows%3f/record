@@ -2,30 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/budget-allows?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:688247f92502d4c753b9817a15f2e7d7c1f2bab95a594800a462437a766b38b9 570
-module meta meta.wasm sha256:f522717df9694a5a0d3078291d12ee42179f8e16d1b54fefda4437a6092e6c12 1324 kind=0
 module fn fn.wasm sha256:9a597db5c5af126e8d5e3347c6901ce018a9fafce067e4183037168b34b5f48c 942 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.alloc/budget-allows?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01budget-allows?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "True when growing the domain by add-bytes stays within its :mem-budget\x0a        (or it has none). The budget caps the domain's total region bytes:\x0a        growth past it is refused at the growth points, so a budgeted domain\x0a        spills to its caller's named error instead of growing into the host's\x0a        hard limit (a JVM OOM, a workerd kill)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01JvmSlabCtx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01add-bytes"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--1267614709"
 leaf fn 1 "\x02:mem-budget"
 leaf fn 2 "vs.core/rt-field"
@@ -35,8 +12,9 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-le"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/budget-allows?" ["ctx" "add-bytes"] [1 :let "budget" [2 :op "long" ["raw"] [3 :any "no-axiom vs.core/rt-field"]] [4 :let "or__0" [5 :any "no-axiom not"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom vs.core/num-le"]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

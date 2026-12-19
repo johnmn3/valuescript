@@ -3,31 +3,13 @@ name vs.ir/-ir-rotr
 source src/vs/ir.vs
 span sha256:4f4d8f5ab88134d378ee0c96a26d535d83530fbaf2f16975c339d8a3a6fb91b5 299
 module fn fn.wasm sha256:6cac8a68c34ec1dbc9f1d36baa49d9a7ce937e4b5251f4aedf8e193f4ce5938b 1535 kind=1
-module meta meta.wasm sha256:54d6cbaf87485e84cf2275ad6bdeb22242b9c58db61d0f272449ed1ca5ebbde2 885 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/num-sub"
-leaf meta 0 "vs.ir/-ir-rotr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-ir-rotr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x (a signed i32) rotated right by k (1 \xe2\x80\xa6 31) within 32 bits, answered as a signed i32 \xe2\x80\x94 JavaScript's\x0a   `(x >>> k) | (x << (32 - k))`, which the marked model computed in 32 bits"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.ir/-ir-i32
 inline vs.ir/-ir-u32
 type 1 [:fn [[:long :long] :long]]
 typed 0 long,long>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

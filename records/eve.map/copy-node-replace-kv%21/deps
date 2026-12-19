@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 clojure.core/nth
 eve.hamt-util/popcount32
 eve.map/NODE_HEADER_SIZE
@@ -19,17 +18,12 @@ eve.slab-io/read-i32
 eve.slab-io/write-bytes!
 eve.slab-io/write-i32!
 eve.slab-io/write-u16!
-list
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/dotimes-core
 vs.macros/when-core

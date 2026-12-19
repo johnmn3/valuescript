@@ -2,28 +2,7 @@ vs-record 1
 name eve.retire/deftype-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:9f3d297b47f74851f5bd0f5ec42c367e561015a1fc6ff6d51653c9fa14f95f54 453
-module meta meta.wasm sha256:03be0329b6e3bf92cd7ab38c34d740c2babebbdf6aa80216442c2e397c64316f 984 kind=0
 module fn fn.wasm sha256:d01fca481be432b7657edccdd4f0e2c9d4b919615a852c3e0b530899f278df07 2059 kind=1 arity=67
-leaf meta 0 "eve.retire/deftype-children"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.retire"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01deftype-children"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An eve-deftype instance's pointers by its registered layout: a :ref field's block, a :value field's value block."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01t"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/deftype-layouts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -41,10 +20,10 @@ leaf fn 13 "clo-b1bca201d7db6b81"
 leaf fn 14 "transient"
 leaf fn 15 "reduce"
 leaf fn 16 "persistent!"
-inline eve.deftype-proto.serialize/deftype-layout
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.retire/deftype-children" ["sio" "off" "t"] [1 :let "layout" [2 :call "eve.deftype-proto.serialize/deftype-layout" [3 :var "sio"] [4 :var "off"] [5 :var "t"]] [6 :if [7 :any "no-axiom vector?"] [8 :any "no-axiom clojure.core/persistent!"] [9 :op "vector" []]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

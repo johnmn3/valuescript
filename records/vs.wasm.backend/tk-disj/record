@@ -3,7 +3,6 @@ name vs.wasm.backend/tk-disj
 source src/vs/wasm/backend.vs
 span sha256:1d0670e87f50b63b901b80a02970d8a767aea047ab0c51644d0e43ce7e41b6ec 429
 module fn fn.wasm sha256:d2980019465b61bf08dd9c75394d2dbfb74bdc029891fac99c33192b9aaa529c 1798 kind=1
-module meta meta.wasm sha256:9dd2578287bfe6077df1a82c51b70941238c00d8972e32b9bf20f178a29f920e 922 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -16,26 +15,8 @@ leaf fn 8 "vs.core/num-bnot"
 leaf fn 9 "\x01wasm\x00bit-xor"
 leaf fn 10 "vs.compiler-utils/dsl-list3"
 leaf fn 11 "\x01wasm\x00bit-or"
-leaf meta 0 "vs.wasm.backend/tk-disj"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tk-disj"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "(tk==k0)|(tk==k1)|\xe2\x80\xa6 \xe2\x80\x94 the running disjunction over the CID word @+0 of the operand form off, each key spelled as\x0a   wb/i32-const-int spells it"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01off"
-leaf meta 12 "\x01keys"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/int-form
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] [:or :nil t2]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

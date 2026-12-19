@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-step
 source src/vs/core.vs
 span sha256:3bbbc3914d0d70295a951c39d41eaebab6b07f117b02660a7e93a6c21a2495d3 832
-module fn fn.wasm sha256:f61691d1cff5245c7b011ada80d73f15cdb61cc9af51b3d125c03cc34fd284fd 2531 kind=1
+module fn fn.wasm sha256:00e2f22ef5bc72ae27c8190a22f4a7caf1b828e8fbf3d2c5a52b5765cc29803a 2843 kind=1
 module clo-dd20423eac12873e clo-dd20423eac12873e.wasm sha256:78f785f8d7c075e013fddddd8b5965123a04f40cee06d2ae9124cf01e96b09f6 488 kind=1 cid=clo-dd20423eac12873e capc=1 argc=2
 module clo-9205906671894f36 clo-9205906671894f36.wasm sha256:e99de305a70aed6148bfd534e4789350052cb9317cb4c274e7e36fce68f0c96f 400 kind=1 cid=clo-9205906671894f36 capc=1 argc=2
 module clo-db6a6070e251ed1d clo-db6a6070e251ed1d.wasm sha256:6fd5e87fe756a1247c5823ce9ea6231992858f358627d7123c1ab76e58e98a6b 436 kind=1 cid=clo-db6a6070e251ed1d capc=1 argc=2
@@ -10,7 +10,6 @@ module clo-951b4cef592c5859 clo-951b4cef592c5859.wasm sha256:9b363828699825b9280
 module clo-daeea7cf88173760 clo-daeea7cf88173760.wasm sha256:f89d8d30978ccc7625d5ca8904f769e0f7f950422491d5d841e4763e504eef10 453 kind=1 cid=clo-daeea7cf88173760 capc=0 argc=2
 module clo-8a7475e5f9ac9f88 clo-8a7475e5f9ac9f88.wasm sha256:6d10156543b3ec1c9cb6682bcbfcc33a3e06c23dbce28aac6ac496930535d859 647 kind=1 cid=clo-8a7475e5f9ac9f88 capc=1 argc=2
 module clo-ea62cac16ad172c5 clo-ea62cac16ad172c5.wasm sha256:34aa86b02c72002f54485aea1ec37788266637dce120e191b0636462c8e229ff 390 kind=1 cid=clo-ea62cac16ad172c5 capc=0 argc=2
-module meta meta.wasm sha256:6da9d6b382e32c11df96bef538e53ed4697471caa70e01783fa18e015fcfb9c7 674 kind=0
 leaf fn 0 "clo-dd20423eac12873e"
 leaf fn 1 "clo-9205906671894f36"
 leaf fn 2 "clo-db6a6070e251ed1d"
@@ -43,25 +42,12 @@ leaf clo-8a7475e5f9ac9f88 6 "vs.core/rt-vconj-lin"
 leaf clo-8a7475e5f9ac9f88 7 "vs.core/rt-passoc"
 leaf clo-ea62cac16ad172c5 0 "vs.core/rt-num"
 leaf clo-ea62cac16ad172c5 1 "vs.core/num-add"
-leaf meta 0 "vs.core/prog-h-c9-step"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-c9-step"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01rf"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--merge-with--3
 inline vs.core/prog--vector--1
 type 1 [:all [t0 t1 t2] [[:Arith :sub t0 :long t2]] [:fn [[t0 t1] [:any :ambiguous]]]]
 typed 0 long,any>any fn$t0
 typed 1 double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

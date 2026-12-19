@@ -3,7 +3,6 @@ name vs.core/prog-h-fold-slices-of
 source src/vs/core.vs
 span sha256:6163c5b4f1f9eb5f094eacb04ecdee695d8072e49296c028b3bc9308fbf60064 873
 module fn fn.wasm sha256:7a4c4db0d3afc1f86e1fa2a600c7e3d9cdf79ae030307e3e46c1b883cfdb4f3f 2704 kind=1
-module meta meta.wasm sha256:c309c8140504865de937157338bafb2010311bde9e2f07202f73848781ed56a5 924 kind=0
 leaf fn 0 "vs.core/file-range?"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--available-processors--0"
@@ -29,25 +28,9 @@ leaf fn 21 "vs.core/prog-h-quot-finite"
 leaf fn 22 "vs.core/rt-nan?"
 leaf fn 23 "vs.core/num-ge"
 leaf fn 24 "vs.core/prog--vector--1"
-leaf meta 0 "vs.core/prog-h-fold-slices-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fold-slices-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "fold's slice plan: K from n (the caller's chunk size; nil or past-the-end\x0a  counts read as the measured K of F6c-2) over a splittable source; any other\x0a  source answers one slice, itself."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01coll"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fold-k
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add :long t1 t2] [:Arith :add :long t3 t4] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t12 t13] [:Arith :add t4 :long t5] [:Arith :add t4 [:any [:no-summary "vs.core/rt-range-n"]] t10] [:Arith :add t4 t8 t9] [:Arith :add t5 [:any [:no-summary "vs.core/rt-range-n"]] t11] [:Arith :add t6 t1 t7] [:Arith :mul t14 :long t8] [:Arith :mul t6 :long t3] [:Arith :sub :long t6 t15] [:Join :long t0 t1] [:Join :long t1 t17] [:Join :long t16 :nil] [:Join :long t18 t12] [:Join :long t2 :long] [:Join :long t7 t6] [:Join t1 t15 t19] [:Join t1 t17 t18] [:Join t1 t20 t14] [:Join t15 t19 t20] [:Join t2 :long t16] [:Num t12]] [:fn [[t0 [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/f5-on?
 source src/vs/analyzer.vs
 span sha256:4e50632974650aead06eec7c1ecc869dc4225b50c5fc9be7824b4a64b265c09e 179
 module fn fn.wasm sha256:dc85821ab090aee22292790ecdd42ea21c32800afec25ebdf4f856499606b8b3 1373 kind=1
-module meta meta.wasm sha256:8db9eaa5554305a248ee5e941c6ee3624e514f5d0f8354e02105f47c561233b0 634 kind=0
 leaf fn 0 "vs.analyzer/f5-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,19 +12,9 @@ leaf fn 5 "VS_F5"
 leaf fn 6 "System/getenv"
 leaf fn 7 "0"
 leaf fn 8 "reset!"
-leaf meta 0 "vs.analyzer/f5-on?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f5-on?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
+caps wasi:cli/environment
+caps-direct wasi:cli/environment System/getenv
+caps-path wasi:cli/environment vs.analyzer/f5-on? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

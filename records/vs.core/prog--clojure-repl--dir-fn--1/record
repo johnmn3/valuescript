@@ -63,5 +63,7 @@ inline vs.core/prog--mapv
 inline vs.core/prog--ns-name--1
 inline vs.core/prog--ns-publics--1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

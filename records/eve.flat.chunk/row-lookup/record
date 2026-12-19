@@ -88,8 +88,10 @@ leaf fn 39 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/shape-index
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 :long [:or :nil :ratio] t2] [:any [:no-summary "float"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/row-lookup" ["ctx" "boff" "row" "k" "nf"] [1 :let "bp" [2 :call "eve.flat.chunk/batch-parts" [3 :var "ctx"] [4 :var "boff"]] [5 :let "sh" [6 :any "dom nth"] [7 :let "i" [8 :call "eve.flat.chunk/shape-index" [9 :var "ctx"] [10 :var "sh"] [11 :var "k"]] [12 :if [13 :any "no-axiom vs.core/num-neg?"] [14 :var "nf"] [15 :call "eve.flat.chunk/col-at" [16 :var "ctx"] [17 :any "dom nth"] [18 :var "row"]]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

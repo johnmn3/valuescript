@@ -3,7 +3,6 @@ name vs.core/prog-h-memo-call
 source src/vs/core.vs
 span sha256:595b881258cfe981a4b742fc0edf7d7ff51e413c02af97c8f3487fe4c99ef60a 335
 module fn fn.wasm sha256:4a8bd47c9f83af4a674c3946b4da3efeab117cee3373b1b31d7422a8d17c7e9c 2072 kind=1
-module meta meta.wasm sha256:ec4723e9f770a6a4afad80bbac9cbed0724506394c7d92fc2a116ede590b1acb 694 kind=0
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-accvec"
 leaf fn 2 "js/kr.runtime_deref"
@@ -27,24 +26,13 @@ leaf fn 19 "vs.core/num-equals"
 leaf fn 20 "update-in"
 leaf fn 21 "vs.core/prog-h-state-commit-loop!"
 leaf fn 22 "vs.core/prog-h-state-swap-loop!"
-leaf meta 0 "vs.core/prog-h-memo-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-memo-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01cache"
-leaf meta 11 "\x01args0"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--apply--2
 inline vs.core/prog--swap!--4
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-seqat"]] t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-memo-call vs.core/prog--apply--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-memo-call vs.core/prog--apply--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-memo-call vs.core/prog--apply--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

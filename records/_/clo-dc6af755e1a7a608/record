@@ -1,0 +1,8 @@
+vs-record 1
+name clo-dc6af755e1a7a608
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+module clo-dc6af755e1a7a608 clo-dc6af755e1a7a608.wasm sha256:62e6113fc69b703c03ee71ba1993265c68aff33084c60871104cc7289c6f3432 447 kind=1 cid=clo-dc6af755e1a7a608 capc=0 argc=1 arity=65
+leaf clo-dc6af755e1a7a608 0 "vs.core/char-count"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

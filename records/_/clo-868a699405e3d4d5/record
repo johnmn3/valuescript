@@ -1,0 +1,12 @@
+vs-record 1
+name clo-868a699405e3d4d5
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
+module clo-868a699405e3d4d5 clo-868a699405e3d4d5.wasm sha256:610922e5c2d0aabe87a34dcdc54d3c6bd96a80ffaa8d55f97af4ea0917e19d5e 1706 kind=1 cid=clo-868a699405e3d4d5 capc=0 argc=2 arity=66
+leaf clo-868a699405e3d4d5 0 "vs.core/rt-lng-bits"
+leaf clo-868a699405e3d4d5 1 "vs.core/prog-h-fold-deopt!"
+leaf clo-868a699405e3d4d5 2 "vs.core/num-int?"
+leaf clo-868a699405e3d4d5 3 "vs.core/num-lt"
+leaf clo-868a699405e3d4d5 4 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

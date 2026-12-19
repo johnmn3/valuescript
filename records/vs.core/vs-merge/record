@@ -3,7 +3,6 @@ name vs.core/vs-merge
 source src/vs/core.vs
 span sha256:8e1bc75311258fe7ba59a797e35a577363769708e8c7deb76e64ce739fd42b7f 1892
 module fn fn.wasm sha256:e01098aac96744175207d369a344c17c8a27a026f089aff6984e8b9edb94e925 10475 kind=1
-module meta meta.wasm sha256:0783a2858aeb25c21935d0b075d18eb3b1d6b819d795d74904394ee136277dc2 717 kind=0
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/num-double"
@@ -15,25 +14,10 @@ leaf fn 7 "identical?"
 leaf fn 8 "vs.core/rt-seal-eq"
 leaf fn 9 "vs.core/map-entries-into"
 leaf fn 10 "vs.core/coll-merge-nonmap"
-leaf meta 0 "vs.core/vs-merge"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01vs-merge"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01maps"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/all-map-or-nil?
 inline vs.core/map-arg?
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/vs-dispatch-special
 source src/vs/analyzer.vs
 span sha256:2df51658c8d5e9dcb48f1d5997a16f4299f13642185a6dc6b719a4a2ab777842 1656
 module fn fn.wasm sha256:d75ecd98f4a06443074f74ea5567f66d5cd4ae9abeb75b5edb25c6329f03d24e 16411 kind=1
-module meta meta.wasm sha256:eb16e806e0260dd8811a11e8d54bbf8ee0fa169deac148d832cde756e175fd29 738 kind=0
 leaf fn 0 "def"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -68,24 +67,6 @@ leaf fn 60 "vs.analyzer/vs-deftype"
 leaf fn 61 "extend-type"
 leaf fn 62 "vs.analyzer/vs-extend-type"
 leaf fn 63 "vs.analyzer/vs-unported-throw"
-leaf meta 0 "vs.analyzer/vs-dispatch-special"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-dispatch-special"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "\x01opts"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-do
 inline vs.analyzer/vs-fn*
 inline vs.analyzer/vs-js*
@@ -96,6 +77,9 @@ inline vs.analyzer/vs-loop*
 inline vs.analyzer/vs-set!
 inline vs.analyzer/vs-throw
 inline vs.analyzer/vs-try
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "reader-symbol-name"]] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:any [:no-summary "reader-symbol-name"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/vs-dispatch-special vs.analyzer/vs-fn vs.analyzer/sbv-fn-form vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

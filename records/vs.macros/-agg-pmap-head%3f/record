@@ -3,7 +3,6 @@ name vs.macros/-agg-pmap-head?
 source src/vs/macros.vs
 span sha256:12592907cc3a8f31dab074a694dce9be35e27e3cc9fb5e63e2e98420ad16d97a 409
 module fn fn.wasm sha256:9df7596e75f9d5f98465de311e4c839ed4570faaf45ccbe97fe495d7b492a738 6423 kind=1
-module meta meta.wasm sha256:1c1af592ddc56fb42bef298725891b7c883de49c0d0c657806862d0e187471d8 796 kind=0
 leaf fn 0 "pmap"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "clojure.core"
@@ -12,30 +11,12 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.macros/-fnth"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "str"
-leaf meta 0 "vs.macros/-agg-pmap-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-pmap-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01macroheads"
-leaf meta 12 "\x01defs"
-leaf meta 13 "\x01qprefix"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-name?
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "reader-symbol-name"]]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/mx-env-map
 source src/vs/analyzer.vs
 span sha256:aaaf21a157100fee05d19519959e1c64ca23d0453914caa0d73dc60e3ddbd461 1162
 module fn fn.wasm sha256:45537f22c6a2be8363b60c9cbd012f8b5f14521bfd990e0ecf4704508dbbb646 2150 kind=1
-module meta meta.wasm sha256:f7c2882395a4ed113d112715885edaae22a9797c3106d5fe1dc1332477e76cac 662 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-local-names"
 leaf fn 1 "vs.analyzer-scope/sc-names-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -17,22 +16,10 @@ leaf fn 9 "vs.analyzer/accumulator-2"
 leaf fn 10 "vs.analyzer/reader-map"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.reader-host/makeMap"
-leaf meta 0 "vs.analyzer/mx-env-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-env-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01scope"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/kw-map-form
 inline vs.analyzer/reader-map
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

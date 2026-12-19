@@ -2,28 +2,7 @@ vs-record 1
 name eve.vec/live-slots
 source vendor/eve/src/eve/vec.cljc
 span sha256:f625ad7c2313a2f5ca41950fe0f885a3cc7c3d015c01e411317fbda42c392f72 303
-module meta meta.wasm sha256:7565c920679a921f86a5e34ec1cdbbeb072510c6527d75f6c9e1ce9ad62dea05 983 kind=0
-module fn fn.wasm sha256:d7a1814bda840e337660182da2e7a11b9751969318730f74073bf82d59a2f9fd 1527 kind=1 arity=67
-leaf meta 0 "eve.vec/live-slots"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01live-slots"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "How many slots of the trie node at shift sh, covering the elements from base,\x0a   hold live entries of a trie of toff elements."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01toff"
-leaf meta 12 "\x01base"
-leaf meta 13 "\x01sh"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:d4b5eb20b42d67ac013b9c945e2bb4b1ac0e0bac049e843b06ee23710869c9c7 1683 kind=1 arity=67
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -34,8 +13,9 @@ leaf fn 6 "vs.core/num-le"
 leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t3 :long t4] [:Arith :min :long t5 t6] [:Arith :quot t4 :long t5] [:Arith :sub t0 t1 t3] [:Join :long t6 t2]] [:fn [[t0 t1 :long] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/live-slots" ["toff" "base" "sh"] [1 :let "n" [2 :op "-" ["raw" "raw"] [3 :var "toff"] [4 :var "base"]] [5 :if [6 :any "no-axiom vs.core/num-le"] [7 :const 0] [8 :let "w" [9 :any "no-axiom vs.core/num-shl"] [10 :any "no-axiom vs.core/num-min"]]]]]
 cost none :any 6
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

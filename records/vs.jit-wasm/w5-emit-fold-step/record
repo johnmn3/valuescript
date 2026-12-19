@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-fold-step
 source src/vs/jit_wasm.vs
 span sha256:3d0af24a4f85897a55ee6de1412f79f18a4348c4cfe482808b074afdb44d9320 905
-module fn fn.wasm sha256:42643dc67ad8afcca5e7c7a94767d21c63df453764c757d744dbc1c5a69ff35a 8494 kind=1
-module meta meta.wasm sha256:ccd141e033ebf7b196c44d0d76cea014a658c4dca31476b08e597ee166577902 796 kind=0
+module fn fn.wasm sha256:8e7505f934e4d9ce79767f67afbb675339c4d4c24512172a5f56a3459b84ae79 8855 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-rung-dbl-door"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
@@ -16,33 +15,13 @@ leaf fn 8 "args"
 leaf fn 9 "vs.jit-wasm/ir-get"
 leaf fn 10 "value"
 leaf fn 11 "vs.jit-wasm/w5-emit-long-checked"
-leaf fn 12 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-emit-fold-step"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-fold-step"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01op"
-leaf meta 13 "\x01acc"
-leaf meta 14 "\x01a"
-leaf meta 15 "\x01ci"
-leaf meta 16 "\x01i"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-dbl-op
 inline vs.jit-wasm/w5-mul-k
 inline vs.jit-wasm/w5-op
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]] :long] :long]]]
-typed 0 any,any,any,any,any,any,any,long>long fn$t0
-typed 1 any,any,any,any,any,any,any,double>long fn$t1
+typed 0 any,any,any,any,any,any,any,any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-fold-step vs.jit-wasm/w5-range-safe-env? vs.jit-wasm/w5-f3r? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

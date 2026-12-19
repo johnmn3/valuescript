@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.StrictMath/toDegrees
 source src/java/lang/StrictMath.vs
-span sha256:9831009798236d067260501d295e34f99ed4284713e6c71f9d70b1655766214a 160
-module fn fn.wasm sha256:ea94167d893c7a60dea7c0f13dd8424d341e08862c8e57df1a80257d682371d3 2194 kind=1 arity=65
+span sha256:524bcdea3170fe6216ace55442a327f9bd29908ae64375e4b463ab4186f8c0e6 161
+module fn fn.wasm sha256:8b3272ea80977a5d589b45c24b0f318261610fe6c3463605720b2f532c1319b7 2621 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -15,19 +15,25 @@ leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "class "
 leaf fn 10 " cannot be cast to class java.lang.Number ("
 leaf fn 11 "java."
-leaf fn 12 "clojure.string/starts-with?"
+leaf fn 12 "vs.core/char-starts-with?"
 leaf fn 13 " and java.lang.Number are in module java.base of loader 'bootstrap')"
-leaf fn 14 "str"
-leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "less-than"
-leaf fn 18 "values-equal"
-leaf fn 19 "java.lang.StrictMath/-nz"
-leaf fn 20 "lookup-value"
-leaf fn 21 "vs.core/rt-dbl"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :div :long [:or :nil t0] t1] [:Arith :mul [:or :nil t0] :double t2] [:Join :double t2 t3]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/toDegrees" ["angrad"] [1 :let "a" [2 :call "java.lang.StrictMath/-d" [3 :var "angrad"]] [4 :call "java.lang.StrictMath/-dbl" [5 :call "java.lang.StrictMath/-signed" [6 :any "no-axiom *"] [7 :let "or__0" [8 :any "no-axiom <"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "java.lang.StrictMath/-negz?" [13 :var "a"]]]]]]]]
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "vs.core/rt-dbl"
+leaf fn 20 "vs.core/num-double"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "vs.core/num-float?"
+leaf fn 23 "=="
+leaf fn 24 "java.lang.StrictMath/-nz"
+leaf fn 25 "lookup-value"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/toDegrees" ["angrad"] [1 :let "a" [2 :call "java.lang.StrictMath/-dd" [3 :var "angrad"]] [4 :call "java.lang.StrictMath/-dbl" [5 :call "java.lang.StrictMath/-signed" [6 :op "*" ["box" "box"] [7 :var "a"] [8 :const :other]] [9 :let "or__0" [10 :op "<" ["raw" "raw"] [11 :var "a"] [12 :const 0]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "java.lang.StrictMath/-negz?" [17 :var "a"]]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

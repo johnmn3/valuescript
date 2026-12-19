@@ -1,5 +1,5 @@
-+
 concat
 subvec
 vec
+vs.core/num-add
 vs.macros/defn-core

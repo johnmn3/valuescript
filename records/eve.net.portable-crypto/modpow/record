@@ -2,27 +2,7 @@ vs-record 1
 name eve.net.portable-crypto/modpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:407d6d2631c465c61454ea870956408f2e9952130e5dd3db3c7263a6774fb15d 134
-module meta meta.wasm sha256:e2c925ba788fd14dbc406b6a82908cd6b581720efa6528a7c2ffc29a1da0dbcb 895 kind=0
 module fn fn.wasm sha256:4769854a43ab3e5f71f9d1d9ee34b6448c414e2a0adca1150bdcf6e447c0d5cc 1739 kind=1 arity=67
-leaf meta 0 "eve.net.portable-crypto/modpow"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.portable-crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01modpow"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "base^exp mod n over big-endian bytes; the result is as long as n"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01base"
-leaf meta 12 "\x01exp"
-leaf meta 13 "\x01n"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "eve.net.bignum/mont-ctx"
 leaf fn 2 "eve.net.bignum/from-bytes-be"
@@ -40,10 +20,11 @@ leaf fn 13 "eve.net.bignum/divmod"
 leaf fn 14 "second"
 leaf fn 15 "eve.net.bignum/modpow-limbs"
 leaf fn 16 "eve.net.bignum/to-bytes-be"
-inline eve.net.bignum/modpow
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :max :long t3 :long] [:Arith :max t4 [:or :nil t5] t6] [:Counted t7] [:Join :long t6 t4] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t5]] [:or :nil t8]] [:Join [:vec t3] [:vec [:any [:no-summary "lazy-seq*"]]] t7] [:Seqable t0 t10] [:Seqable t1 t11] [:Seqable t2 t3] [:Seqable t7 t9] [:Seqable t8 t5]] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "lazy-seq*"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.portable-crypto/modpow" ["base" "exp" "n"] [1 :call "eve.net.bignum/modpow" [2 :any "no-axiom vec"] [3 :any "no-axiom vec"] [4 :any "no-axiom vec"]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

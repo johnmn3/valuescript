@@ -3,7 +3,6 @@ name vs.macros/-agg-row-step
 source src/vs/macros.vs
 span sha256:65687afd9c76f4e2938bd3618af28d405755e2199b9776df66e2f2bfb66df619 565
 module fn fn.wasm sha256:e3c2b0233c2b19a518ba34faf2d3235086a0073f0ca2e7ebb0c68f541902d5b9 5983 kind=1
-module meta meta.wasm sha256:a0faa854deb8d78dff7594e367155079245cb651b37cfaeea7f11507032a9996 733 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "k"
 leaf fn 2 "__agg"
@@ -26,23 +25,6 @@ leaf fn 18 "vs.form-runtime/makeVector"
 leaf fn 19 "if"
 leaf fn 20 "="
 leaf fn 21 "clojure.core"
-leaf meta 0 "vs.macros/-agg-row-step"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-row-step"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rg"
-leaf meta 10 "\x01rv"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-t
 inline vs.macros/-core-sym
 inline vs.macros/-list3
@@ -51,5 +33,7 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

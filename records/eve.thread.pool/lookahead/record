@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.pool/lookahead
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:43a28dcbc78d28ea38e01e3b4ecdc68d31314793224a37b6e41f6877527dfadd 291
-module meta meta.wasm sha256:73a101ff66782d023fe4c4b13c08b2a37e1ff9094e635654bb89e9241278c679 975 kind=0
 module fn fn.wasm sha256:50d9f7faacfb049e65c5169b411ea09110970a691106f22c2480ae2603ff6e7c 1060 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/lookahead"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lookahead"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "How many calls pmap keeps running ahead of its consumer: the pool's size, or the host's parallelism for a pool that\x0a   grows \xe2\x80\x94 plus 2 (clojure.core/pmap's availableProcessors + 2)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cached"
 leaf fn 1 "\x02:per-task"
 leaf fn 2 "set"
@@ -33,10 +15,11 @@ leaf fn 8 "vs.base.thread/mesh-pool-size*"
 leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "\x02:size"
 leaf fn 11 "vs.core/num-add"
-inline eve.thread-host/parallelism
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t2 t1] [:Get t0 [:key :kind] t3] [:Get t0 [:key :size] t4] [:Join :long t4 t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/lookahead" ["p"] [1 :op "+" ["raw" "raw"] [2 :const 2] [3 :if [4 :any "no-axiom contains?"] [5 :call "eve.thread-host/parallelism"] [6 :any "dom get"]]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,6 @@
 clojure.core/alength
 clojure.core/aset
 clojure.core/byte-array
-clojure.core/merge
 clojure.core/nth
 eve.codec/MAGIC-0
 eve.codec/MAGIC-1
@@ -15,15 +14,10 @@ eve.host/aset
 eve.host/byte-array
 first
 identity
-list
 mapcat
 mapv
 reduce
 sort-by
 vs.core/char-count
 vs.core/num-add
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

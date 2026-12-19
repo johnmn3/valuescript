@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/num-op2
 source src/vs/core.vs
 span sha256:a307871f5039d32685ecf8f2a0e4c7c17373bab17c2cd25e2f12987ed863611d 337
-module fn fn.wasm sha256:8c5dd2f6af98bc12f812aab269d4d33d0d3e815f14e84c0673a9b5900cdceb07 3472 kind=1
+module fn fn.wasm sha256:eba8609b8add48ccd99bdf5696d65ba790dbeab05b251eb16a1399a070d0093c 3628 kind=1
 module meta meta.wasm sha256:082d785dcc8a6e541e668c7b37be08267dbf86e8dd3c280b9bbc0b2c312365fb 668 kind=0
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "vs.core/num-sub"
@@ -33,5 +33,6 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t1 t2 t4] [:Arith :div t1 t2 t5] [:Arith :max t1 t2 t6] [:Arith :min t1 t2 t7] [:Arith :mul t1 t2 t8] [:Arith :sub t1 t2 t9] [:Join t12 t16 t3] [:Join t4 t11 t12] [:Join t4 t15 t16] [:Join t6 t7 t13] [:Join t8 t13 t14] [:Join t8 t5 t10] [:Join t9 t10 t11] [:Join t9 t14 t15]] [:fn [[t0 t1 t2] t3]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

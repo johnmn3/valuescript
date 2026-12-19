@@ -2,30 +2,37 @@ vs-record 1
 name java.util.Random/-next!
 source src/java/util/Random.vs
 span sha256:239f78ef80d9bf5829d5633de7dc81b2347b8c9f77d877b0711c0afd583d0454 377
-module fn fn.wasm sha256:0023dd42fd3da15cc9ca4038e3af03cb8ec6ec2be1253bc7769fe9233868e5dc 1967 kind=1 arity=66
+module fn fn.wasm sha256:37c9b4bb44ba88d8d2cef02ce808e403e79b00da3d30ebb63eb52e2231ae6d01 2876 kind=1 arity=66
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:seed"
-leaf fn 4 "java.util.Random/-p24"
-leaf fn 5 "lookup-value"
-leaf fn 6 "quot"
-leaf fn 7 "java.util.Random/-mult-lo"
-leaf fn 8 "java.util.Random/-mult-hi"
-leaf fn 9 "mod"
-leaf fn 10 "java.util.Random/-p48"
-leaf fn 11 "identity"
-leaf fn 12 "vs.core/rt-win-open"
-leaf fn 13 "vs.core/rt-win-q1"
-leaf fn 14 "vs.core/rt-win-q2"
-leaf fn 15 "clo-2398f662fbe81fdf"
-leaf fn 16 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 17 "values-equal"
-leaf fn 18 "java.util.Random/-p32"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t2 t3 t4] [:Arith :mod t4 :long t5] [:Arith :mul t5 :long t8] [:Arith :mul t6 :long t2] [:Arith :mul t7 :long t3] [:Arith :quot t9 :long t6] [:Arith :sub :long t1 t10] [:Arith :sub t11 :long t12] [:Arith :sub t9 t2 t7] [:Get t0 [:key :state] [:atom t13]] [:Get t13 [:key :seed] t9] [:Join t10 t12 t11]] [:fn [[t0 t1] [:any [:arity "+" 3]]]]]
-pipeline abi modules 25 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Random/-next!" ["this" "bits"] [1 :let "a" [2 :any "dom get"] [3 :let "s" [4 :call "java.util.Random/-step" [5 :any "dom get"]] [6 :let "_" [7 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [8 :let "r" [9 :any "no-axiom quot"] [10 :if [11 :any "no-axiom >="] [12 :any "no-axiom -"] [13 :var "r"]]]]]]]
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:seed"
+leaf fn 5 "java.util.Random/-p24"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "java.util.Random/-mult-lo"
+leaf fn 11 "java.util.Random/-mult-hi"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-mod"
+leaf fn 14 "java.util.Random/-p48"
+leaf fn 15 "identity"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "clo-9c6fa89454b71d07"
+leaf fn 20 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "java.util.Random/-p32"
+leaf fn 24 "vs.core/num-equals"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t2 t3 t4] [:Arith :mod t4 :long t5] [:Arith :mul t5 :long t8] [:Arith :mul t6 :long t2] [:Arith :mul t7 :long t3] [:Arith :quot t9 :long t6] [:Arith :sub :long t1 t10] [:Arith :sub t11 :long t12] [:Arith :sub t9 t2 t7] [:Get t0 [:key :state] [:atom t13]] [:Get t13 [:key :seed] t9] [:Join t10 t12 t11]] [:fn [[t0 t1] [:any [:arity "vs.core/num-add" 3]]]]]
+pipeline abi modules 16 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Random/-next!" ["this" "bits"] [1 :let "a" [2 :any "dom get"] [3 :let "s" [4 :call "java.util.Random/-step" [5 :any "dom get"]] [6 :let "_" [7 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [8 :let "r" [9 :op "quot" ["raw" "raw"] [10 :var "s"] [11 :if [12 :any "= of other than numbers and chars"] [13 :const 65536] [14 :loop [["d" [15 :const 1]] ["k" [16 :op "-" ["raw" "raw"] [17 :const 48] [18 :var "bits"]]]] [19 :if [20 :any "= of other than numbers and chars"] [21 :var "d"] [22 :recur [23 :op "*" ["raw" "raw"] [24 :var "d"] [25 :const 2]] [26 :op "-" ["raw" "raw"] [27 :var "k"] [28 :const 1]]]]]]] [29 :if [30 :any "no-axiom vs.core/num-ge"] [31 :op "-" ["raw" "raw"] [32 :var "r"] [33 :const "#'java.util.Random/-p32"]] [34 :var "r"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

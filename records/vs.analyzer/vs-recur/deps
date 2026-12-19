@@ -1,7 +1,5 @@
-clojure.core/merge
 deref
 form-count
-list
 nil?
 not
 reset!
@@ -16,9 +14,5 @@ vs.analyzer/vs-analyze-children
 vs.analyzer/vs-compile-error!
 vs.core/num-equals
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

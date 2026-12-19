@@ -1,11 +1,9 @@
 clojure.core/conj!
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 eve.host/conj!
 eve.host/persistent!
 eve.host/transient
-list
 vec
 vs.core/char-count
 vs.core/num-add
@@ -16,12 +14,8 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

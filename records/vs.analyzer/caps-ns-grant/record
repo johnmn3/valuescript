@@ -3,12 +3,9 @@ name vs.analyzer/caps-ns-grant
 source src/vs/analyzer.vs
 span sha256:7fa46413340a4127f4717dc3d1386b9cbfb13039064dff0c628fb10bd0e2d9de 29
 module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
-module meta meta.wasm sha256:3d600716f056a401827555d10e3d1ff88e355651aa5875d4e4eb7c11a2b79056 415 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
-leaf meta 0 "vs.analyzer/caps-ns-grant"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

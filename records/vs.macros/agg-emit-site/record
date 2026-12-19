@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/agg-emit-site
 source src/vs/macros.vs
 span sha256:4cdc0b294c906711bcd602840d422fbf10660450d45ab588b888f86d066ad48a 3028
-module fn fn.wasm sha256:db3c1c047899e9c2bd650fdc499fff1b803879e24a0934f86dd8cbdfd3ca8b27 25189 kind=1
-module meta meta.wasm sha256:adae460de839c14a01efb9dbb6b92f1dffd5cf258edda0cacc8435ecfc6a4e73 776 kind=0
+module fn fn.wasm sha256:7d22a7e89e0146223c37616fe14d16bd486f86584d4b4df0da019c93448299c8 25357 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "__aggcap"
 leaf fn 2 "str"
@@ -40,26 +39,6 @@ leaf fn 32 "__aggmerge"
 leaf fn 33 "reduce"
 leaf fn 34 "identical?"
 leaf fn 35 "deopt"
-leaf meta 0 "vs.macros/agg-emit-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-emit-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01orig"
-leaf meta 11 "\x01detail"
-leaf meta 12 "\x01kind"
-leaf meta 13 "\x01cf"
-leaf meta 14 "\x01k"
-leaf meta 15 "\x01tier"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-pscr
 inline vs.macros/-agg-t
 inline vs.macros/-core-sym
@@ -69,5 +48,8 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 :string t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.macros/agg-emit-site vs.macros/-agg-loop vs.macros/-agg-line-arm vs.macros/-agg-byte-trace vs.macros/byterow-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,8 +1,6 @@
-clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 eve.thread.fold/work-to-swaps
-list
 vs.core/num-add
 vs.core/num-dec
 vs.core/num-max
@@ -11,12 +9,8 @@ vs.core/num-pos?
 vs.core/num-quot
 vs.core/num-sub
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core
 vs.macros/when-core

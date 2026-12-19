@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-idoor-size
 source src/vs/jit_wasm.vs
 span sha256:66ba485166cedd81d2bb4397aa4e1ac5f936aadf858c22baf67357b80ce56597 753
-module fn fn.wasm sha256:82d7d5d6dad19062ec5f82427be83f466cad829351746edb6c39f08a826a07ee 3182 kind=1
+module fn fn.wasm sha256:b8fe1bf660fde171016b72242100af63da6ec3381af9229e22c1073127d171fd 3650 kind=1
 module meta meta.wasm sha256:46d876a2a8f8bbe66a33f6d0bd444194904e23737cb40bc066c0237976badac9 667 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "bindings"
@@ -34,5 +34,6 @@ inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

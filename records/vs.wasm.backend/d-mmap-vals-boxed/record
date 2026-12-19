@@ -3,7 +3,6 @@ name vs.wasm.backend/d-mmap-vals-boxed
 source src/vs/wasm/backend.vs
 span sha256:898794a0df2c8e2387405955b15fa5ca492751413a3bbdd291dbac0a88ef95ab 607
 module fn fn.wasm sha256:e66a71d3b47de01c9dd3655b8f28f5a7d389fa6bd76c3d75ad12d63c1c8374a3 2067 kind=1
-module meta meta.wasm sha256:f700c3f6d5c54efdcbb0f2da105f083ccc1223f61da5e3c2174d2369199e1976 901 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/acc"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -21,28 +20,10 @@ leaf fn 13 "vs.compiler-utils/pair-form"
 leaf fn 14 "vs.compiler-utils/acc+"
 leaf fn 15 "vs.compiler-utils/acc-list"
 leaf fn 16 "vs.core/num-inc"
-leaf meta 0 "vs.wasm.backend/d-mmap-vals-boxed"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-mmap-vals-boxed"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-mmap-vals-boxed: the value operands from argument `from` on, boxed, as a list form (a loop: d-mmap-vals-raw says why)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01from"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

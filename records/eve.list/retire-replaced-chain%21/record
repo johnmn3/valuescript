@@ -2,7 +2,6 @@ vs-record 1
 name eve.list/retire-replaced-chain!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 1
 module fn fn.wasm sha256:884966ef1121d78b018714883768ecf88094b7f3512ada7cb8805816d0e73433 540 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:3a5f8339ed2b2faf385716b337459edb7bd95c88a6a531c275c4d677746ae92e 5744 kind=1 arity=68
 leaf fn 0 "\x02:free"
@@ -25,8 +24,9 @@ leaf fn.1 14 "vs.core/prog--nth--2"
 leaf fn.1 15 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn.1 16 "eve.deftype-proto.alloc/-sio-free!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t0 :long t7] [:Arith :add t3 :long t9] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10]] [:fn [[t0 t1 t2] :nil] [[t3 t4 t5 t6] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.list/retire-replaced-chain!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/pl-empty-target?
 source src/vs/analyzer.vs
 span sha256:b5d03a6c785f2df3f7ffdf469bcb70908a4bcd5df000f8bc8579bc7ea100a116 205
 module fn fn.wasm sha256:93e11d27b6cee4b2f63352e530214cacda29987bee080e9fb746a862b05aae7b 2220 kind=1
-module meta meta.wasm sha256:31fb17bb66d68c1d2f3e6fecd64bc854e42fca01dcc67c334c54e3580ecc5389 670 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer/reader-form-meta-form"
@@ -16,21 +15,9 @@ leaf fn 8 "System/getenv"
 leaf fn 9 "0"
 leaf fn 10 "reset!"
 leaf fn 11 "vs.analyzer/form-set?"
-leaf meta 0 "vs.analyzer/pl-empty-target?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-empty-target?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pl-on?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-map?"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-empty-target? vs.analyzer/pl-on? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:cbbda8ef571ccf1c3c4bdb096c5fa1d4bfe620f4a38b96dd84b9979ac828173a 469
 module fn fn.wasm sha256:d6b188ee02f5118c1750549900c2b7cf9ad18b82ded4857d1cd2e2ad5574f694 1902 kind=1
 module clo-c070afeda2744915 clo-c070afeda2744915.wasm sha256:3246f45531e8b9ff0a16e8c7bc6dcf7690a26b5fb7691ad411dac330f2c9750b 361 kind=1 cid=clo-c070afeda2744915 capc=1 argc=1
-module meta meta.wasm sha256:2d3b64de3abe89cb41379aa2434705c5dacc8320512f50f9ab27fb84c6cb6025 886 kind=0
 leaf fn 0 "vs.jit-wasm/ir-interop-target"
 leaf fn 1 "vs.wasm.backend/d-host-operand-c"
 leaf fn 2 "vs.compiler-utils/form-nth"
@@ -26,29 +25,12 @@ leaf fn 17 "vs.wasm.backend/host-type"
 leaf fn 18 "lookup-value"
 leaf fn 19 "vs.compiler-utils/pair"
 leaf clo-c070afeda2744915 0 "vs.jit-wasm/uni-mcn-cap-node"
-leaf meta 0 "vs.wasm.backend/d-w6-emit-uni-mcN"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6-emit-uni-mcN"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6-emit-uni-mcN: the positional N-capture map as u.mcN (arr, g, element position, the caps' vec_create /\x0a   vec_conj_off chain)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit-wasm/-u37-hash-ref-field
 source src/vs/jit_wasm.vs
 span sha256:11f954ee4251346023dbdd9853bc922296a799784b3c96932c512083bdee0029 534
 module fn fn.wasm sha256:ba2b998db948fe8fe0b6bf61b861858503dababa06bfebbc34653862e6df47be 2603 kind=1
-module meta meta.wasm sha256:2777289dafbbd15f4c7e82534e5f48c3e7211941d986e0df6b6f52520a4a2497 710 kind=0
 leaf fn 0 "vs.jit-wasm/-u37-ref-word"
 leaf fn 1 "vs.jit-wasm/-cid-byte"
 leaf fn 2 "number?"
@@ -14,24 +13,10 @@ leaf fn 6 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/-u37-hash-flat-node"
 leaf fn 9 "vs.jit-wasm/-u37-hash-children"
-leaf meta 0 "vs.jit-wasm/-u37-hash-ref-field"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-u37-hash-ref-field"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hash"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01fname"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-u37-children-block?
 type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] :string] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

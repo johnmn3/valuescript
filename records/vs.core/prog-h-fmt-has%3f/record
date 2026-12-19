@@ -3,25 +3,11 @@ name vs.core/prog-h-fmt-has?
 source src/vs/core.vs
 span sha256:f1b2c1fd3fb1bc4a6ac983ffa7c0af9e2b0cab0950353c677b07812256dce709 73
 module fn fn.wasm sha256:038c124b87d1a712e87ad9a7e75f6fb66a96a0a8061ffbb8e66527dc33b2cfe9 795 kind=1
-module meta meta.wasm sha256:b5097e7774db11f63224abb52094f331cb060de5e10c8cc145fea88dfbbbb263 672 kind=0
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-fmt-has?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-has?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

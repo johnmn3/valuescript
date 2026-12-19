@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-lzapply-afn
 source src/vs/core.vs
 span sha256:937be272e7dc922972ab78523c74d6ce70af1cdaa218b3539ed273c4a7b97130 1474
-module fn fn.wasm sha256:0fc56d1e48158496a9c1b1fe8c65d65a1a60f8dd821131416ef3f76c7dcdbd30 4710 kind=1
+module fn fn.wasm sha256:a2084303411562b7a067b39d8783535532fb897dade9185007ffe27d40561ce8 4866 kind=1
 module meta meta.wasm sha256:feeba5c093326de3d96bb701660d9ff7a4b502e27614f9996dd6f724b2b36bd5 687 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"
@@ -52,5 +52,10 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-applyall
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-vfn-call"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-hof-lzapply-afn vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-hof-lzapply-afn vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-hof-lzapply-afn vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

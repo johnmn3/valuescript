@@ -2,31 +2,13 @@ vs-record 1
 name eve.thread.cell/await-any-remote!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:baac5283e6c3f6dc1575f5c41feee4b353578564f685ec0ec77c12defeab832a 449
-module meta meta.wasm sha256:8dcb57ab8d7b8a7cc8f79bbfb554a56a84b8a3a91ffe568ab045fa37f1c68858 1014 kind=0
 module fn fn.wasm sha256:53b27fe914409e18cd375cf3ea0b1d4365aadc17b41a8d8f9e8c215cda310e4b 564 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/await-any-remote!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01await-any-remote!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "await-any! over entries some of which are remote: each read in turn, the reads spaced 1 ms growing to 16 ms, this\x0a   thread's messages handled between them."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01es"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-a5e701b93e20df5a"
 leaf fn 1 "eve.thread.cell/call-in-loop"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t2 [:key :cancel-requested] t3] [:Get t2 [:key :state] t4] [:Join [:atom t2] :nil t1] [:Seqable t0 [:atom t2]]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/await-any-remote!" ["es"] [1 :call "eve.thread.cell/call-in-loop" [2 :const nil] [3 :fn []]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c985f38505a08f96
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-c985f38505a08f96 clo-c985f38505a08f96.wasm sha256:716ef6c22f165a922d4b475308195a8fc6c2c5dd6e62db419c360728242a6503 570 kind=1 cid=clo-c985f38505a08f96 capc=1 argc=1 arity=66
+leaf clo-c985f38505a08f96 0 "clo-09d98f63e5004a2b"
+leaf clo-c985f38505a08f96 1 "lazy-seq*"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

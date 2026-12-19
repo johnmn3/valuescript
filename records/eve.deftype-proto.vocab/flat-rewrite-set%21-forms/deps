@@ -1,5 +1,4 @@
 apply
-clojure.core/merge
 clojure.core/nth
 contains?
 first
@@ -15,11 +14,8 @@ seq?
 str
 symbol?
 vector?
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-setof-own
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

@@ -1,0 +1,30 @@
+vs-record 1
+name clo-f9d6b1d935c1530c
+source src/java/util/UUID.vs
+span sha256:23109e0ffdd117b42897c0157e057685ce49a9da1c7447a74fd3d8edf1ed5c3b 1655
+module clo-f9d6b1d935c1530c clo-f9d6b1d935c1530c.wasm sha256:e7ea34c44698e9fbd174684e7f3ca04d011c8a319d5778075a13b9c90b02acb2 1755 kind=1 cid=clo-f9d6b1d935c1530c capc=0 argc=1 arity=65
+leaf clo-f9d6b1d935c1530c 0 "\x02:uuid"
+leaf clo-f9d6b1d935c1530c 1 "vs.core/rt-get-door"
+leaf clo-f9d6b1d935c1530c 2 "vs.core/prog--get--2"
+leaf clo-f9d6b1d935c1530c 3 "-"
+leaf clo-f9d6b1d935c1530c 4 ""
+leaf clo-f9d6b1d935c1530c 5 "vs.core/char-replace"
+leaf clo-f9d6b1d935c1530c 6 "vs.core/rt-lng-bits"
+leaf clo-f9d6b1d935c1530c 7 "vs.core/rt-text-subs3"
+leaf clo-f9d6b1d935c1530c 8 "java.util.UUID/-hex-digits"
+leaf clo-f9d6b1d935c1530c 9 "lookup-value"
+leaf clo-f9d6b1d935c1530c 10 "vs.core/char-lower-case"
+leaf clo-f9d6b1d935c1530c 11 "vs.core/char-index-of"
+leaf clo-f9d6b1d935c1530c 12 "vs.core/num-equals"
+leaf clo-f9d6b1d935c1530c 13 "\x02:vs-type"
+leaf clo-f9d6b1d935c1530c 14 "java.lang.UnsupportedOperationException"
+leaf clo-f9d6b1d935c1530c 15 "\x02:message"
+leaf clo-f9d6b1d935c1530c 16 "Not a time-based UUID"
+leaf clo-f9d6b1d935c1530c 17 "\x02:cause"
+leaf clo-f9d6b1d935c1530c 18 "vs.core/rt-kvmap-own"
+leaf clo-f9d6b1d935c1530c 19 "throw-error"
+leaf clo-f9d6b1d935c1530c 20 "str"
+leaf clo-f9d6b1d935c1530c 21 "vs.core/num-mul"
+leaf clo-f9d6b1d935c1530c 22 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

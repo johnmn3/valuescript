@@ -3,30 +3,15 @@ name vs.jit-wasm/w5-guard-k-of
 source src/vs/jit_wasm.vs
 span sha256:01b52d65e0e7d0848e8dee5d4bba4bae27ebc004cd3b5aed3404c5c8282ad95c 95
 module fn fn.wasm sha256:438f27ea704529bb0acc3547436bf6a3ac8cb77362b12b7c3dbf1a4c9db382b1 915 kind=1
-module meta meta.wasm sha256:52f0d7cf29e5392fb444bbbd5ad71ae4f6a343ee8b8a30a25fe474f3576a40e6 679 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-max-bind-slot"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-guard-k-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-guard-k-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01body"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t1 t3] [:Join :long t3 t2]] [:fn [[[:or :nil t0] t1] t2]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

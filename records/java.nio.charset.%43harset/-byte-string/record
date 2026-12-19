@@ -1,7 +1,7 @@
 vs-record 1
 name java.nio.charset.Charset/-byte-string
 source src/java/nio/charset/Charset.vs
-span sha256:765a36c9e15b6d07ef7e46a4efaa2f1f48c1c758d98802ef2b0075c57f4d642c 283
+span sha256:f25fee8fbaeff864964d91d0fee8810dcf71e76d5d6a4640c9d8c5a9aea4bec2 291
 module fn fn.wasm sha256:d327a700dd341b723f0fdf13041eec8ce999b60a9290d5fdba0d4060ad402ec0 936 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
@@ -17,8 +17,10 @@ leaf fn 10 "byte"
 leaf fn 11 "map"
 leaf fn 12 "apply"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/-byte-string" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :var "x"] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.interop/throw!" [7 :const :other] [8 :const :other]] [9 :any "no-axiom apply"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

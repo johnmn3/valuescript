@@ -2,14 +2,16 @@ vs-record 1
 name java.util.Date/-millis-of
 source src/java/util/Date.vs
 span sha256:edac56cb8d160a908b5de617965ce1c1ff74f3510c1605a080153f3a8a8a4239 117
-module fn fn.wasm sha256:ff823ced73e750797920b175e2db16a8c3346cc7033737a26a7dade84f4fa0fd 554 kind=1 arity=65
+module fn fn.wasm sha256:db4ee613cd335506d749a7ec22e69287a34bdae3b4b5183891c7dca1f6fb74b6 638 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:millis"
-leaf fn 2 "get"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :millis] t2] [:Join t0 t2 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Date/-millis-of" ["d"] [1 :if [2 :any "no-axiom number?"] [3 :var "d"] [4 :any "dom get"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

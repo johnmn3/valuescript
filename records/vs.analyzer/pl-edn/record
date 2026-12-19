@@ -3,7 +3,6 @@ name vs.analyzer/pl-edn
 source src/vs/analyzer.vs
 span sha256:2957c80f4bd627096dcfc411c58ff2fb2ded336aaaf5b8c6f06edd61a5cf2759 588
 module fn fn.wasm sha256:e342076bf70183869ddde602e6dd36b6e97ca5e3c17ee1fb3f1cd9ec7c6b2f01 2147 kind=1
-module meta meta.wasm sha256:e864e2334212a8cec3801725f67e37fea7d5422bbd2aa31a140a60faac090cf2 650 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "nil"
 leaf fn 2 "/"
@@ -23,20 +22,8 @@ leaf fn 15 "{"
 leaf fn 16 "}"
 leaf fn 17 "vs.analyzer/form-set?"
 leaf fn 18 "#{"
-leaf meta 0 "vs.analyzer/pl-edn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-edn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

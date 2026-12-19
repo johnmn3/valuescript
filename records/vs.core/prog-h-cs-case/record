@@ -3,7 +3,6 @@ name vs.core/prog-h-cs-case
 source src/vs/core.vs
 span sha256:0e999370b7574b3c5ec962c42dbe20f169f8d82a8da93957e7e05d65324d218a 440
 module fn fn.wasm sha256:d4f23943c30d68293aa450ff3d73922730a86db234295877644bfafce3e8544d 2088 kind=1
-module meta meta.wasm sha256:eb2728e62cb3ad412825ff7cca8a4152e7ee7b1318c64b5aecde0f351071eea0 671 kind=0
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/num-lt"
@@ -21,23 +20,10 @@ leaf fn 13 "vs.core/rt-seqkind"
 leaf fn 14 ""
 leaf fn 15 "vs.core/rt-seqn"
 leaf fn 16 "vs.core/rt-str-all"
-leaf meta 0 "vs.core/prog-h-cs-case"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-cs-case"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01up"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-cs-char-at
 type 1 [:all [t0] [] [:fn [[t0 [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-str-all"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

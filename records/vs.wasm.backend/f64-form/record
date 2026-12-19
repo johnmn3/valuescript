@@ -3,7 +3,6 @@ name vs.wasm.backend/f64-form
 source src/vs/wasm/backend.vs
 span sha256:3199b05ea26d63b49e0c72437b0776c8f152f42765a4a97e40cc2d55d78968bb 719
 module fn fn.wasm sha256:a57625726dc0a0494bc845b8e2c355ebdd494adec5975c7967f94acff4944d8b 822 kind=1
-module meta meta.wasm sha256:398205f690f5d4e090f22a8d348ae4bd3cebd68ec9bf07dd3fc58be5ba5450b7 1194 kind=0
 leaf fn 0 "str"
 leaf fn 1 "NaN"
 leaf fn 2 "vs.core/num-equals"
@@ -14,24 +13,8 @@ leaf fn 6 "Infinity"
 leaf fn 7 "inf"
 leaf fn 8 "-Infinity"
 leaf fn 9 "-inf"
-leaf meta 0 "vs.wasm.backend/f64-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f64-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "an f64 constant in its WAT spelling, read off its decimal text: `NaN` / `Infinity` / `-Infinity` (what `str` writes\x0a   of them, in a member and in a program alike) are spelled `nan` / `inf` / `-inf`. NaN? trips in a member, and whether\x0a   `=` holds of the NaN value with itself, or js-nan? answers 1 of it, depends on how the value was passed (MEASURED:\x0a   pkt_a6a_numbers_test.vs roots 52, 73, 76 wrote `f64.const NaN` past js-nan?)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

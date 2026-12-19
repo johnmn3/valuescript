@@ -3,7 +3,7 @@
    test/up1-conformance/A6-CONTRACT.md): hashCombine, hasheq (clojure.lang.Murmur3's core), hash (Java's
    hashCode of ValueScript's own values), equiv, equals. The hashCode / hasheq methods of the clojure.lang value
    classes are registered here, so a program that asks a value for its hash loads this file and one that only
-   counts a vector does not." {:vs/lang true}
+   counts a vector does not."
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Object :as o]

@@ -59,8 +59,9 @@ inline eve.array/-aset!
 inline eve.core/count
 inline eve.encoding/index-out-of-bounds
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil :string] t1] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/aset!" ["arr" "idx" "val"] [1 :let "cnt" [2 :call "eve.core/count" [3 :var "arr"]] [4 :let "_" [5 :if [6 :let "or__0" [7 :any "op < on a non-number"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom vs.core/num-ge"]]] [12 :any "op throw"] [13 :const nil]] [14 :let "_'1" [15 :call "eve.array/-aset!" [16 :var "arr"] [17 :var "idx"] [18 :var "val"]] [19 :var "val"]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name eve.obj.impl/type-sizes
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:7bff5434df1751685dee62547e5a196b1a54959ed85e1f60bc8c3d65933c2a23 245
 module value value.wasm sha256:ebe864cfa4c5d47ca9fe16c9e1cfff36748ac51e14c03c01b8ba610e29118ed9 712 kind=2
-module meta meta.wasm sha256:5dc8297d701a77e63a203824e4c551421f7417bd3763264b54626166e57b3ea8 761 kind=0
 leaf value 0 "eve.obj.impl/type-sizes"
 leaf value 1 "\x02:int8"
 leaf value 2 "\x02:uint8"
@@ -17,23 +16,10 @@ leaf value 9 "\x02:obj"
 leaf value 10 "\x02:array"
 leaf value 11 "zipmap"
 leaf value 12 "vs.core/rt-def-set!"
-leaf meta 0 "eve.obj.impl/type-sizes"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj.impl"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01type-sizes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Byte sizes for each supported type"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:named {:array :long :float32 :long :float64 :long :int16 :long :int32 :long :int8 :long :obj :long :uint16 :long :uint32 :long :uint8 :long}]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj.impl/type-sizes" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

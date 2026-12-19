@@ -1,4 +1,5 @@
-bit-xor
 clojure.core/nth
 java.lang.Number/split64
+vs.core/num-bxor
+vs.core/num-uint
 vs.macros/defn-core

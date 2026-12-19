@@ -5,14 +5,16 @@ span sha256:b9eae7fd26edb4402e92d2b722816eeb4526a5c144672306b2b11ae63abeb73c 68
 module fn fn.wasm sha256:475daff1376873aa8fcc0df52c0aba5d3bd94dd0fbcc7d956a2fc502b255c4be 538 kind=1 arity=65
 leaf fn 0 "clo-60c8cccb521c1580"
 leaf fn 1 "make-variadic-fn"
-type 1 [:all [t0 t1 t2] [[:Get t1 [:key :st] [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]] [:fn [[t0] [:fn [[t1 & t2] [:any :apply-unknown]]]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :st] [:atom t3]]] [:fn [[t0] [:fn [[t1 & t2] [:any :apply-unknown]]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.BufferedReader/dm" ["f"] [1 :fn []]]
 cost lp c.1 1
 cost lp s.1 136
 cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

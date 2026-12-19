@@ -3,7 +3,6 @@ name vs.analyzer/literal-meta-form
 source src/vs/analyzer.vs
 span sha256:21b878ccd72280237dae650f036dae1cf597fe7234117d3a8014911bc67f380f 682
 module fn fn.wasm sha256:e4a72bbbe9f388e6288148b8c2db59fe1376e9b53826c943c61fede71c60b948 1964 kind=1
-module meta meta.wasm sha256:6c0da0ac1802c8b11ab64a2e4d4870ed79015f4ad3adb9217eb73b9b4e78a654 685 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -20,21 +19,8 @@ leaf fn 12 "vs.analyzer/reader-symbol"
 leaf fn 13 "vs.analyzer/accumulator-2"
 leaf fn 14 "vs.analyzer/make-list"
 leaf fn 15 "vs.analyzer/reader-map"
-leaf meta 0 "vs.analyzer/literal-meta-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01literal-meta-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

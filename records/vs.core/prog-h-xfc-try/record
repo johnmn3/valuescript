@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xfc-try
 source src/vs/core.vs
 span sha256:80fd542eefc2316c7aa7375813617bc1aa85dc3c76fc22bc373e34311bf4971b 432
-module fn fn.wasm sha256:8576a7609ad9dc33fbe4ad01347a574a7908ea7842b327e8d647b5e676d0e439 4421 kind=1
+module fn fn.wasm sha256:63ec996058b52796aa88be0386eaa306bbad8f9441c963b7016bcb1c81794f99 4733 kind=1
 module meta meta.wasm sha256:355cd4eee6548bb81165e010b22b7a43414d42f0a5ae1586c3782d9979c4eb23 685 kind=0
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/prog-h-xfc-ops"
@@ -43,5 +43,6 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--quot--2
 inline vs.core/prog-h-c9-small?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any :recursive-type] [:any :call-any]] [:any :recursive-type]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

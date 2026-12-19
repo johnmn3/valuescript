@@ -1,12 +1,10 @@
 assoc
 clojure.core/identical?
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 empty?
 eve.deftype.registry/field-size
 first
-list
 rest
 vs.core/num-add
 vs.core/num-mod
@@ -14,12 +12,9 @@ vs.core/num-sub
 vs.core/num-zero?
 vs.core/prog--conj!--2
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-conj-door
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

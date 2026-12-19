@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/invoke*
 source src/vs/interop.vs
 span sha256:01a3bf5c14841f25f32acae7e20f0c5ad0f7a14f8221d2f55ad9d39a85ff11c5 1675
-module fn fn.wasm sha256:d2ff6509361f41abf43ed20f5f723d5f7da2fac71210b83522d8df5bc9ad7f28 3300 kind=1 arity=67
+module fn fn.wasm sha256:9bbfc7aeb60f4ee8be68821990e9d1f0b19e895bb3e7c02ec56f77e4886d83d7 3871 kind=1 arity=67
 leaf fn 0 "Cannot invoke \""
 leaf fn 1 "()\" because the receiver is null"
 leaf fn 2 "str"
@@ -28,29 +28,32 @@ leaf fn 21 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 22 "vs.interop/object-method"
 leaf fn 23 " vs-dot-method"
 leaf fn 24 "vs.core/rt-var-find"
-leaf fn 25 "count"
-leaf fn 26 "values-equal"
+leaf fn 25 "vs.core/rt-count-raw"
+leaf fn 26 "vs.core/char-count"
 leaf fn 27 "string?"
 leaf fn 28 "/"
-leaf fn 29 "clojure.string/includes?"
+leaf fn 29 "vs.core/char-includes?"
 leaf fn 30 "keyword"
 leaf fn 31 "\x02:vs-no-field"
-leaf fn 32 "_"
-leaf fn 33 "-"
-leaf fn 34 "clojure.string/replace"
-leaf fn 35 "No matching field found: "
-leaf fn 36 " for class "
-leaf fn 37 "java.lang.IllegalArgumentException"
-leaf fn 38 "No matching method "
-leaf fn 39 " found taking "
-leaf fn 40 " args for class "
-leaf fn 41 "vs.interop/-call-method"
-leaf fn 42 "vs.interop/-calls"
-leaf fn 43 "assoc-in"
+leaf fn 32 "identical?"
+leaf fn 33 "_"
+leaf fn 34 "-"
+leaf fn 35 "vs.core/char-replace"
+leaf fn 36 "No matching field found: "
+leaf fn 37 " for class "
+leaf fn 38 "java.lang.IllegalArgumentException"
+leaf fn 39 "No matching method "
+leaf fn 40 " found taking "
+leaf fn 41 " args for class "
+leaf fn 42 "vs.interop/-call-method"
+leaf fn 43 "vs.interop/-calls"
+leaf fn 44 "assoc-in"
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2]] [:fn [[[:or :nil t0] :string t1] [:any :apply-unknown]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/invoke*" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :let "cn" [7 :call "vs.interop/class-name-of" [8 :var "obj"]] [9 :let "k" [10 :any "no-axiom str"] [11 :let "f0" [12 :call "vs.interop/-find-method-k" [13 :var "k"] [14 :var "cn"] [15 :var "mname"]] [16 :let "f" [17 :let "or__0" [18 :var "f0"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.interop/object-method" [23 :var "obj"] [24 :var "mname"] [25 :var "args"]]]] [26 :if [27 :any "no-axiom nil?"] [28 :let "h" [29 :any "no-axiom vs.core/rt-var-find"] [30 :let "pf" [31 :if [32 :any "no-axiom nil?"] [33 :const nil] [34 :any "lcall"]] [35 :if [36 :any "no-axiom nil?"] [37 :let "fv" [38 :if [39 :any "no-axiom ="] [40 :call "vs.interop/-instance-field" [41 :var "obj"] [42 :var "mname"]] [43 :const :kw]] [44 :if [45 :any "no-axiom ="] [46 :call "vs.interop/-no-method!" [47 :var "mname"] [48 :var "cn"] [49 :var "args"]] [50 :var "fv"]]] [51 :call "vs.interop/-call-method" [52 :var "pf"] [53 :var "obj"] [54 :var "mname"] [55 :var "cn"] [56 :var "args"] [57 :var "k"]]]]] [58 :let "r" [59 :call "vs.interop/-call-method" [60 :var "f"] [61 :var "obj"] [62 :var "mname"] [63 :var "cn"] [64 :var "args"] [65 :var "k"]] [66 :let "_" [67 :if [68 :any "no-axiom nil?"] [69 :const nil] [70 :any "no-axiom vs.core/prog-h-state-swap-stmt4"]] [71 :var "r"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/invoke*" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :let "cn" [7 :call "vs.interop/class-name-of" [8 :var "obj"]] [9 :let "k" [10 :any "no-axiom str"] [11 :let "f0" [12 :call "vs.interop/-find-method-k" [13 :var "k"] [14 :var "cn"] [15 :var "mname"]] [16 :let "f" [17 :let "or__0" [18 :var "f0"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.interop/object-method" [23 :var "obj"] [24 :var "mname"] [25 :var "args"]]]] [26 :if [27 :any "no-axiom nil?"] [28 :let "h" [29 :any "no-axiom vs.core/rt-var-find"] [30 :let "pf" [31 :if [32 :any "no-axiom nil?"] [33 :const nil] [34 :any "lcall"]] [35 :if [36 :any "no-axiom nil?"] [37 :let "fv" [38 :if [39 :any "= of other than numbers and chars"] [40 :call "vs.interop/-instance-field" [41 :var "obj"] [42 :var "mname"]] [43 :const ":vs-no-field"]] [44 :if [45 :op "identical?" ["any" "any"] [46 :var "fv"] [47 :const ":vs-no-field"]] [48 :call "vs.interop/-no-method!" [49 :var "mname"] [50 :var "cn"] [51 :var "args"]] [52 :var "fv"]]] [53 :call "vs.interop/-call-method" [54 :var "pf"] [55 :var "obj"] [56 :var "mname"] [57 :var "cn"] [58 :var "args"] [59 :var "k"]]]]] [60 :let "r" [61 :call "vs.interop/-call-method" [62 :var "f"] [63 :var "obj"] [64 :var "mname"] [65 :var "cn"] [66 :var "args"] [67 :var "k"]] [68 :let "_" [69 :if [70 :any "no-axiom nil?"] [71 :const nil] [72 :any "no-axiom vs.core/prog-h-state-swap-stmt4"]] [73 :var "r"]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

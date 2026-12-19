@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2fa7581df45700c8
+source src/java/util/zip/CRC32.vs
+span sha256:a1f0a2a2a6f6e3d6e15c3548c354e92c5b2b87686204bb0bc42727dcdd4f264c 484
+module clo-2fa7581df45700c8 clo-2fa7581df45700c8.wasm sha256:362ed464abbb1f18f155376947c05f40361a7341a8ff0e68484dab405da57fd4 545 kind=1 cid=clo-2fa7581df45700c8 capc=0 argc=1 arity=65
+leaf clo-2fa7581df45700c8 0 "\x02:state"
+leaf clo-2fa7581df45700c8 1 "vs.core/rt-get-door"
+leaf clo-2fa7581df45700c8 2 "vs.core/prog--get--2"
+leaf clo-2fa7581df45700c8 3 "deref"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

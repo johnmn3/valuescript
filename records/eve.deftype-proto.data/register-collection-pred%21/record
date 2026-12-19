@@ -2,26 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/register-collection-pred!
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:de253c372942c4c03981826721ebbd68268eedad17af4fe01ccc868686ddcf6b 173
-module meta meta.wasm sha256:0ef09132f148693366a5c05da6141eb9509dadf94702f2a03ef00abc7474a98c 928 kind=0
 module fn fn.wasm sha256:a68f91d4a68f7db0c1533fb6e67d283b943ac1f39d217dd4aeb5b81b11aa24b1 700 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.data/register-collection-pred!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.data"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01register-collection-pred!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Register pred under kind (:vector or :set) for eve->clj materialization."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01kind"
-leaf meta 12 "\x01pred"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
 leaf fn 2 "vs.core/rt-win-q2"
@@ -30,9 +11,11 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "assoc"
 leaf fn 6 "vs.core/prog-h-state-swap-stmt4"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t1]]]
-pipeline abi modules 230 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 220 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.data/register-collection-pred!" ["kind" "pred"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [3 :var "pred"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

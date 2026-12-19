@@ -1,12 +1,9 @@
-clojure.core/merge
-list
 not
 vs.core/-atom-or-volatile?
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/prog-h-iatom-swap
 vs.core/prog-h-state-cap-exhausted
 vs.core/prog-h-state-pinned-apply
@@ -17,9 +14,6 @@ vs.core/rt-atom-peek
 vs.core/rt-atom-retire!
 vs.core/rt-epoch-pin
 vs.core/rt-epoch-unpin
-vs.core/rt-kvmap-own
 vs.core/rt-nil
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

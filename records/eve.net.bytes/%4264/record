@@ -3,26 +3,14 @@ name eve.net.bytes/B64
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:f82fb966fc22f55847117bfa19630336643cd929c0a3279da54369f7ea4f65ec 86
 module value value.wasm sha256:18e4776d21eda9b0dc5ea131463c17d5376a5d2f17630af91403d6bd1764ca0f 523 kind=2
-module meta meta.wasm sha256:d9f90f6c81d51deaf06a9af41c6ee4747cbf86951a450e02f59f4e23a0b90098 682 kind=0
 leaf value 0 "eve.net.bytes/B64"
 leaf value 1 "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 leaf value 2 "vs.core/rt-def-set!"
-leaf meta 0 "eve.net.bytes/B64"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bytes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01B64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 431 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bytes/B64" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,13 +2,16 @@ vs-record 1
 name java.lang.Math/multiplyExact
 source src/java/lang/Math.vs
 span sha256:b6cbd30c089fdd8342780dac2a6232e2c7659cf3e34ab319a3da7edeb4856b4c 49
+order 1000000
 module fn fn.wasm sha256:41b6c76e739e7c1fd93c89cfd10e4e7c33cbb2b2c62fecb6036320bf880b5864 554 kind=1 arity=66
 leaf fn 0 "multiplyExact"
 leaf fn 1 "java.lang.StrictMath/-longs!"
 leaf fn 2 "vs.core/num-mulx"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-mulx"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/multiplyExact" ["a" "b"] [1 :call "java.lang.StrictMath/multiplyExact" [2 :var "a"] [3 :var "b"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

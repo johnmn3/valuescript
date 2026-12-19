@@ -3,7 +3,6 @@ name vs.analyzer/eo-ent-summary
 source src/vs/analyzer.vs
 span sha256:208d1735142a7999449a34248ada9abff3a9645b2aef81a38ef80b7767b40487 584
 module fn fn.wasm sha256:efd6030fbeb9a119cbe46725085f2c41a7306c1bde72c1d898aa4aca340e3eb9 2966 kind=1
-module meta meta.wasm sha256:9d4b4541c3ebdc59fe2fb258f7413380d8ff2d29a813a0de242bb296d2d17862 666 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:arity"
 leaf fn 2 "\x02:rest"
@@ -36,22 +35,10 @@ leaf fn 28 "vs.core/rt-supersede"
 leaf fn 29 "\x02:params"
 leaf fn 30 "\x02:result"
 leaf fn 31 "vs.analyzer/eo-result-data"
-leaf meta 0 "vs.analyzer/eo-ent-summary"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-ent-summary"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-cells-set
 inline vs.analyzer/eo-latent-set
 type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

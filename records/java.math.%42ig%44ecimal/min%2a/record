@@ -2,12 +2,14 @@ vs-record 1
 name java.math.BigDecimal/min*
 source src/java/math/BigDecimal.vs
 span sha256:198b79f8d27b1b879cbf4b3a7c98ea3e66daa5b544f6ce6805d6ede63d5fbb53 56
-module fn fn.wasm sha256:30080a237fa79c37c803db50934d7c36b67a24407cce6441655c320dffbf4301 522 kind=1 arity=66
+module fn fn.wasm sha256:d69b43a0163492d6c0489479e22da589de82e5dcea0bebbaa9e9582ee3cd8913 613 kind=1 arity=66
 leaf fn 0 "compare"
+leaf fn 1 "vs.core/num-le"
 type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.math.BigDecimal/min*" ["this" "o"] [1 :if [2 :any "no-axiom <="] [3 :var "this"] [4 :var "o"]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.math.BigDecimal/min*" ["this" "o"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :var "this"] [4 :var "o"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

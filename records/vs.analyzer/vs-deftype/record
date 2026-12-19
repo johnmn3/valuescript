@@ -3,7 +3,6 @@ name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
 span sha256:3ebec2418caae308745def1eda0db8d40e16ae1ba0da4c9c27574cbb84a47e3f 5441
 module fn fn.wasm sha256:2381c67994699eca69a2cc96cb3e1d7a5e85d554af059137ce935ac150929285 8369 kind=1
-module meta meta.wasm sha256:d702d67df3046b46dd4d913fc52edfee20bd615832690c53fbd1f2b41739b59e 705 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -53,29 +52,14 @@ leaf fn 45 "vs.analyzer/native-field-hints"
 leaf fn 46 "vs.macros/expand-deftype-leg-kh"
 leaf fn 47 "vs.analyzer/view-methods"
 leaf fn 48 "vs.analyzer/rvm-type-methods"
-leaf meta 0 "vs.analyzer/vs-deftype"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-deftype"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-note-record!
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/leg-field-names
 inline vs.analyzer/rvm-note!
 inline vs.analyzer/ty-struct-impls-note!
 inline vs.analyzer/view-type-add!
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

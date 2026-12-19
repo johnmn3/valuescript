@@ -3,7 +3,6 @@ name vs.macros/flush-xfs
 source src/vs/macros.vs
 span sha256:ee62d9b248ff62499a866c06dbdd337fd03a3156b27ca6f66dc64079947d144b 158
 module fn fn.wasm sha256:32636cb23f9b9a74705778a1949a909fb166ce2a0ad91d34111bd6ee051bd96d 2063 kind=1
-module meta meta.wasm sha256:ab2649b867ebbaae803d44bd6f8b13713d1b54d69e093bbb926773000c6485d6 671 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "sequence"
@@ -18,25 +17,12 @@ leaf fn 10 "vs.macros/-fnth"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.form-runtime/makeList"
 leaf fn 13 "vs.macros/-form-conj"
-leaf meta 0 "vs.macros/flush-xfs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flush-xfs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01result"
-leaf meta 10 "\x01grp"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/arr-push
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-daddddc0b1f177ca
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:478c93645485e41edcb535de968893eded5dc52b53e9e3541481c9c19c8b6382 115
+module clo-daddddc0b1f177ca clo-daddddc0b1f177ca.wasm sha256:0872cca49ff9805213a3497f82831809ef51ca64e7a9f1287312b16c915ef904 563 kind=1 cid=clo-daddddc0b1f177ca capc=0 argc=2 arity=66
+leaf clo-daddddc0b1f177ca 0 "eve.net.bignum/BASE"
+leaf clo-daddddc0b1f177ca 1 "lookup-value"
+leaf clo-daddddc0b1f177ca 2 "vs.core/num-mul"
+leaf clo-daddddc0b1f177ca 3 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

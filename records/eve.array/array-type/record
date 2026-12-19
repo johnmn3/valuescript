@@ -2,25 +2,7 @@ vs-record 1
 name eve.array/array-type
 source vendor/eve/src/eve/array.cljc
 span sha256:cde9f945e541848700879c367e4fd6d9b7f58fc6d1053cc4ab652546b9ab04f0 127
-module meta meta.wasm sha256:052a8fed93277282c28d3e8a0ed5846c41ffa90bc309a5938bc72553c846ac0d 845 kind=0
 module fn fn.wasm sha256:53640fe27eeca16055d7fbe0c6778827deae8549f911215126e09037bd55169e 4124 kind=1 arity=65
-leaf meta 0 "eve.array/array-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01array-type"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Get the type keyword for this array (:int32, :float64, etc.)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-int"
@@ -41,11 +23,10 @@ leaf fn 16 "vs.core/rt-str2-door"
 leaf fn 17 "vs.core/prog--str--2"
 leaf fn 18 "vs.core/prog-h-throwable"
 leaf fn 19 "throw-error"
-inline eve.array/-subtype
-inline eve.array/subtype->type-kw
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/array-type" ["arr"] [1 :call "eve.array/subtype->type-kw" [2 :call "eve.array/-subtype" [3 :var "arr"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

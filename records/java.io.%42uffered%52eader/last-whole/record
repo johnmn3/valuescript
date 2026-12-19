@@ -2,17 +2,22 @@ vs-record 1
 name java.io.BufferedReader/last-whole
 source src/java/io/BufferedReader.vs
 span sha256:9714f500fa5aa45fb804d81c52e0d67d91a6c0eac29a65bebad0489db0bf3df0 662
-module fn fn.wasm sha256:889a0067892caa08c916840348712b9971119572284d5d43730397414bce7b3d 1581 kind=1 arity=66
+module fn fn.wasm sha256:b34d1e2f8cc2a1150bb4e1b390fa2e3fddd13fed53454e8d08327a4b9cb7e909 3485 kind=1 arity=66
 leaf fn 0 "\x0a"
 leaf fn 1 "vs.core/rt-str-find-last"
-leaf fn 2 "less-than"
-leaf fn 3 "greater-than"
-leaf fn 4 "vs.core/rt-str-byte-at"
-leaf fn 5 "values-equal"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-dec"
+leaf fn 5 "vs.core/rt-str-byte-at"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/num-inc"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-str-find-last"]]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/last-whole" ["tb" "p"] [1 :let "e" [2 :any "no-axiom vs.core/rt-str-find-last"] [3 :if [4 :let "or__0" [5 :any "no-axiom nil?"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom <"]]] [10 :var "p"] [11 :loop [["e'1" [12 :var "e"]]] [13 :let "t" [14 :if [15 :let "and__0" [16 :any "no-axiom >"] [17 :if [18 :var "and__0"] [19 :any "no-axiom ="] [20 :var "and__0"]]] [21 :any "no-axiom dec"] [22 :var "e'1"]] [23 :if [24 :any "no-axiom <="] [25 :var "p"] [26 :if [27 :any "no-axiom ="] [28 :recur [29 :any "no-axiom dec"]] [30 :any "no-axiom inc"]]]]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/last-whole" ["tb" "p"] [1 :let "e" [2 :any "no-axiom vs.core/rt-str-find-last"] [3 :if [4 :let "or__0" [5 :any "no-axiom nil?"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :op "<" ["raw" "raw"] [10 :var "e"] [11 :var "p"]]]] [12 :var "p"] [13 :loop [["e'1" [14 :var "e"]]] [15 :let "t" [16 :if [17 :let "and__0" [18 :op ">" ["raw" "raw"] [19 :var "e'1"] [20 :var "p"]] [21 :if [22 :var "and__0"] [23 :any "= of other than numbers and chars"] [24 :var "and__0"]]] [25 :op "dec" ["raw"] [26 :var "e'1"]] [27 :var "e'1"]] [28 :if [29 :any "no-axiom vs.core/num-le"] [30 :var "p"] [31 :if [32 :any "= of other than numbers and chars"] [33 :recur [34 :op "dec" ["raw"] [35 :var "t"]]] [36 :op "inc" ["raw"] [37 :var "e'1"]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--find--2
 source src/vs/core.vs
 span sha256:9d77f51a104226dc7a008da3e26e7a7916cb1775af839da718e2168070fb4a0a 1391
-module fn fn.wasm sha256:5c1f27b5c5dec9dae25dffff9bdb9bdade4b467b40e3d44fb653e5f1e73f704f 3158 kind=1
+module fn fn.wasm sha256:ae38afb62a015ff554de3dc97792cc67623cae63e4687de9a06932b8eb370f7a 3314 kind=1
 module meta meta.wasm sha256:c1d485cd15a31b67ebe80c2f1490264308ff9dbbb5c5d7e67bec902e2d20e2c5 668 kind=0
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "entryAt"
@@ -58,5 +58,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-vec?
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

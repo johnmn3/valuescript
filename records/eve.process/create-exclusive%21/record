@@ -2,25 +2,7 @@ vs-record 1
 name eve.process/create-exclusive!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:83c8beeadf405f124fd4a214799749baba44b70875151fc4d9143598113557bf 542
-module meta meta.wasm sha256:3b1d8ff794d36c0c90c0baa9902fea53c737b87501ff4cca7739cdaacf56551f 1021 kind=0
 module fn fn.wasm sha256:1e410efdecaa9628a6f50f4001d275cf09d88f5be8e39020a9b76e5b7b1b570f 1199 kind=1 arity=65
-leaf meta 0 "eve.process/create-exclusive!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.process"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01create-exclusive!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create the file at path, empty, if no file is there \xe2\x80\x94 one atomic step\x0a   against every other process (wasi/path-write's create-exclusive mode):\x0a   true for the process that created it, false when it already existed."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01path"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 ""
 leaf fn 1 "wasi/path-write"
 leaf fn 2 "vs.core/num-zero?"
@@ -35,9 +17,15 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
 type 1 [:fn [[:string] :boolean]]
-pipeline abi modules 290 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 227 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.process/create-exclusive!" ["path"] [1 :let "r" [2 :call "wasi/path-write" [3 :var "path"] [4 :const :other] [5 :const 2]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :const :true] [9 :if [10 :any "= of other than numbers and chars"] [11 :const :false] [12 :any "op throw"]]]]]
 cost none :callee 2
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-direct wasi:filesystem/preopens wasi/path-write
+caps-direct wasi:filesystem/types wasi/path-write
+caps-path wasi:filesystem/preopens eve.process/create-exclusive! wasi/path-write
+caps-path wasi:filesystem/types eve.process/create-exclusive! wasi/path-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

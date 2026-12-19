@@ -3,27 +3,12 @@ name vs.analyzer/lu-bound-before?
 source src/vs/analyzer.vs
 span sha256:ab7af449f6427700e77fdf559961c63de61ffe4534efa4e853af33e9d0a2e2f5 127
 module fn fn.wasm sha256:b917869833b620cc1d49735386030cd22a12bae0ab254101bc38302728557c8e 1807 kind=1
-module meta meta.wasm sha256:9ad8da9a87e62d750bda4865676360e7ab8810e05558c9778ac64ef993ef9c26 696 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/lu-mentions?"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/lu-bound-before?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-bound-before?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bv"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01hn"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/rd-hook?
 source src/vs/analyzer.vs
 span sha256:fb11b6189157e99ed68281701971d88ffcbfba1359c27d58b33dcb809c9cf00f 645
 module fn fn.wasm sha256:cabbec434c088fe4e78f2c4d14a9d1488308353b626a4496b219c8b4adec292d 2089 kind=1
-module meta meta.wasm sha256:7a64c614b9351962237905ba73f8b9288c0c564448c1379780b6543a92a3f851 701 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/sc-parent"
 leaf fn 2 "vs.analyzer/opt-allow-unresolved"
@@ -17,23 +16,9 @@ leaf fn 9 "vs.analyzer/rd-forms"
 leaf fn 10 "conj"
 leaf fn 11 "reset!"
 leaf fn 12 "vs.analyzer/rd-pending"
-leaf meta 0 "vs.analyzer/rd-hook?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-hook?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

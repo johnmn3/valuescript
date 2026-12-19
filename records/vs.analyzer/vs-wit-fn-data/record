@@ -3,7 +3,6 @@ name vs.analyzer/vs-wit-fn-data
 source src/vs/analyzer.vs
 span sha256:cc4e05f81511a7279048286fbb210b0bf59329c51dd2cc8755bbec4a26539a4a 526
 module fn fn.wasm sha256:d5969fd3019be75bd126c692837ba1267bf18dbea3a9efee7cf086b38db4b22a 1745 kind=1
-module meta meta.wasm sha256:7afa22fc5b011579cd98e4851dc48188ee94c7fd91d9f0570ded6376447fd1c3 696 kind=0
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -24,24 +23,10 @@ leaf fn 16 "vs.analyzer/wit-result"
 leaf fn 17 "vs.analyzer/accumulator-2"
 leaf fn 18 "vs.analyzer/accumulator-concat"
 leaf fn 19 "vs.reader-host/makeMap"
-leaf meta 0 "vs.analyzer/vs-wit-fn-data"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-wit-fn-data"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01iface"
-leaf meta 11 "\x01mns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/reader-map
 inline vs.analyzer/vs-kw
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] :string] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

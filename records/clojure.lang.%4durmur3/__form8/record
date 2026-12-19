@@ -1,11 +1,11 @@
 vs-record 1
 name clojure.lang.Murmur3/__form8
 source src/clojure/lang/Murmur3.vs
-span sha256:2e557d12cfbc818813462a95cfe20fb6743a822eeeb3220c513cca01f022711c 288
-module meta meta.wasm sha256:d322b297fdc4b5b760905b522ceddd3fde85926842f5893e90d56ed1a2134134 484 kind=0
-leaf meta 0 "clojure.lang.Murmur3/fmix"
+span sha256:4e8934f1b9a6313e2087d6e5c467420c44178323ec5a34ddb9ee39cc4d559568 79
+module meta meta.wasm sha256:a37e7971116d9f7a61081edbb37e91c8d787227a4d192c0486c57dc81eb5b16d 486 kind=0
+leaf meta 0 "clojure.lang.Murmur3/mix-h1"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 107 stream
+pipeline abi modules 104 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

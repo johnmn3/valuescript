@@ -1,0 +1,12 @@
+vs-record 1
+name clo-c83be49ed2e19017
+source src/java/util/UUID.vs
+span sha256:20a0fc76f1beaad6d4ed3da086e9e438076fa964df78b708771ddf142762b0f8 617
+module clo-c83be49ed2e19017 clo-c83be49ed2e19017.wasm sha256:7c649d8268a4f983546ccba72403ba9893cb4c27507a7c50f108e796c9ed8f76 675 kind=1 cid=clo-c83be49ed2e19017 capc=1 argc=0 arity=65
+leaf clo-c83be49ed2e19017 0 "nextInt"
+leaf clo-c83be49ed2e19017 1 "vs.interop/invoke"
+leaf clo-c83be49ed2e19017 2 "vs.core/num-neg?"
+leaf clo-c83be49ed2e19017 3 "vs.core/rt-lng-bits"
+leaf clo-c83be49ed2e19017 4 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,23 +3,9 @@ name vs.jit-wasm/w6k-scratch
 source src/vs/jit_wasm.vs
 span sha256:d257b96dac739afdb1474c1ed2a00f78763b03857840dc76641d6a7a45cc3074 49
 module fn fn.wasm sha256:2647bda7c1b161b6ad14460226a982cc34ed799fbc1cca848354c84f17eafb38 402 kind=1
-module meta meta.wasm sha256:fda737bfb6e60769244eb246be094eb910484e70cca3351b96c8c16827cde0dd 661 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
-leaf meta 0 "vs.jit-wasm/w6k-scratch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6k-scratch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "_numboxScratch"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

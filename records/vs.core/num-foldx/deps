@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-addx
 vs.core/num-equals
@@ -9,10 +7,6 @@ vs.core/num-negx
 vs.core/num-subx
 vs.core/prog--str--2
 vs.core/prog-h-cast-number
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-seqat
-vs.core/rt-var-of-fn
 vs.core/rt-vcount
 vs.macros/defn-core

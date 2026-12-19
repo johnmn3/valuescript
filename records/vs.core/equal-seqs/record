@@ -3,7 +3,6 @@ name vs.core/equal-seqs
 source src/vs/core.vs
 span sha256:03e4acd1102ad48f718eaac941114a62ee556ccc2179e9a564e0c2a35b90adbc 771
 module fn fn.wasm sha256:574f812f5d9959e87bf17a78f9caae0bfd1a53683d19352f4e37a1afb110d51e 8760 kind=1
-module meta meta.wasm sha256:cf7f228b8006b8bd7ece17926f563fdf508572527a74f3f00a48cb16718a7939 1080 kind=0
 leaf fn 0 "vs.core/vector-count"
 leaf fn 1 "vs.core/list-count"
 leaf fn 2 "vs.core/num-not-equals"
@@ -17,28 +16,10 @@ leaf fn 9 "vs.core/vs-equal"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-equals"
-leaf meta 0 "vs.core/equal-seqs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01equal-seqs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Positional (order-dependent) equality over two sequential Refs.\x0a   Handles vec/list in any combination \xe2\x80\x94 Clojure `=` treats a vector\x0a   and a list of the same elements as equal. Equal counts, then\x0a   element-wise recursive `vs-equal`. Lists materialize their element\x0a   array once via `__vs-listSeqArm`; vecs index via `vector-nth-arm`."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "\x01tba"
-leaf meta 14 "\x01tbb"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.core/seq-count
 inline vs.core/seq-nth
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

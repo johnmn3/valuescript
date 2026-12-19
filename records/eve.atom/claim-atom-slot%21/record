@@ -2,27 +2,7 @@ vs-record 1
 name eve.atom/claim-atom-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:1b5e13480d29ee2c9e0cdb980986111ca122793d3465fd77108bfb53ec8d57dd 1757
-module meta meta.wasm sha256:7dbbe0b62dfdf3b9fc62fda756f2ef1a0896b53d49ed637c7fcce266f7ce3381 997 kind=0
 module fn fn.wasm sha256:0495e1a9f20f8c865e92cc9c884a9b30d31e9adb1de4bb9e9d498d021e3fedae 2476 kind=1 arity=66
-leaf meta 0 "eve.atom/claim-atom-slot!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim-atom-slot!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "CAS-claim the first free atom slot (from 1; 0 is the registry) with the\x0a   CLAIMED sentinel, write the name hash, return the index."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01name-hash"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_ATOM_TABLE_CAPACITY"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--load-i32"
@@ -57,13 +37,10 @@ leaf fn 30 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
 leaf fn 31 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf fn 32 "vs.core/rt-ptc-call3"
 leaf fn 33 "vs.core/num-inc"
-inline eve.deftype-proto.data/atom-slot-offset
-inline eve.mem/-cas-i32!
-inline eve.mem/-load-i32
-inline eve.mem/-store-i32!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/claim-atom-slot!" ["root-r" "name-hash"] [1 :let "cap" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :any "op var"]] [5 :let "cap'1" [6 :if [7 :any "no-axiom vs.core/num-pos?"] [8 :var "cap"] [9 :any "op var"]] [10 :let "reach" [11 :any "no-axiom vs.core/num-min"] [12 :let "hint" [13 :call "eve.mem/-load-i32" [14 :var "root-r"] [15 :any "op var"]] [16 :loop [["i" [17 :any "no-axiom vs.core/num-max"]]] [18 :let "_" [19 :if [20 :any "no-axiom vs.core/num-ge"] [21 :any "op throw"] [22 :const nil]] [23 :let "ptr-off" [24 :call "eve.deftype-proto.data/atom-slot-offset" [25 :var "i"] [26 :any "op var"]] [27 :let "cur-ptr" [28 :call "eve.mem/-load-i32" [29 :var "root-r"] [30 :var "ptr-off"]] [31 :if [32 :let "or__0" [33 :any "no-axiom =="] [34 :if [35 :var "or__0"] [36 :var "or__0"] [37 :any "no-axiom =="]]] [38 :let "w" [39 :call "eve.mem/-cas-i32!" [40 :var "root-r"] [41 :var "ptr-off"] [42 :var "cur-ptr"] [43 :any "op var"]] [44 :if [45 :any "no-axiom =="] [46 :let "_'1" [47 :call "eve.mem/-store-i32!" [48 :var "root-r"] [49 :call "eve.deftype-proto.data/atom-slot-offset" [50 :var "i"] [51 :any "op var"]] [52 :var "name-hash"]] [53 :let "_'2" [54 :call "eve.mem/-store-i32!" [55 :var "root-r"] [56 :any "op var"] [57 :op "inc" ["box"] [58 :var "i"]]] [59 :var "i"]]] [60 :recur [61 :op "inc" ["raw"] [62 :var "i"]]]]] [63 :recur [64 :op "inc" ["raw"] [65 :var "i"]]]]]]]]]]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/claim-atom-slot!" ["root-r" "name-hash"] [1 :let "cap" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :const "#'eve.deftype-proto.data/ROOT_ATOM_TABLE_CAPACITY"]] [5 :let "cap'1" [6 :if [7 :any "no-axiom vs.core/num-pos?"] [8 :var "cap"] [9 :const "#'eve.deftype-proto.data/MAX_ATOM_SLOTS"]] [10 :let "reach" [11 :any "no-axiom vs.core/num-min"] [12 :let "hint" [13 :call "eve.mem/-load-i32" [14 :var "root-r"] [15 :const "#'eve.deftype-proto.data/ROOT_SLOT_HINT_OFFSET"]] [16 :loop [["i" [17 :any "no-axiom vs.core/num-max"]]] [18 :let "_" [19 :if [20 :any "no-axiom vs.core/num-ge"] [21 :any "op throw"] [22 :const nil]] [23 :let "ptr-off" [24 :call "eve.deftype-proto.data/atom-slot-offset" [25 :var "i"] [26 :const "#'eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"]] [27 :let "cur-ptr" [28 :call "eve.mem/-load-i32" [29 :var "root-r"] [30 :var "ptr-off"]] [31 :if [32 :let "or__0" [33 :any "no-axiom =="] [34 :if [35 :var "or__0"] [36 :var "or__0"] [37 :any "no-axiom =="]]] [38 :let "w" [39 :call "eve.mem/-cas-i32!" [40 :var "root-r"] [41 :var "ptr-off"] [42 :var "cur-ptr"] [43 :const "#'eve.atom/CLAIMED_SENTINEL"]] [44 :if [45 :any "no-axiom =="] [46 :let "_'1" [47 :call "eve.mem/-store-i32!" [48 :var "root-r"] [49 :call "eve.deftype-proto.data/atom-slot-offset" [50 :var "i"] [51 :const "#'eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"]] [52 :var "name-hash"]] [53 :let "_'2" [54 :call "eve.mem/-store-i32!" [55 :var "root-r"] [56 :const "#'eve.deftype-proto.data/ROOT_SLOT_HINT_OFFSET"] [57 :op "inc" ["box"] [58 :var "i"]]] [59 :var "i"]]] [60 :recur [61 :op "inc" ["raw"] [62 :var "i"]]]]] [63 :recur [64 :op "inc" ["raw"] [65 :var "i"]]]]]]]]]]]]]
+cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

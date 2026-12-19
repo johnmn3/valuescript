@@ -2,26 +2,7 @@ vs-record 1
 name eve.read-region/run
 source vendor/eve/src/eve/read_region.cljc
 span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
-module meta meta.wasm sha256:d7883ca40254363bdd817de0f42558773752c59a8f6ea70f1adb3ed5cefb4a78 1031 kind=0
 module fn fn.wasm sha256:ce18ca4331a9f87f6d9cb44658933cab77a3596334e9d5b8d2df3d65c367296d 888 kind=1 arity=66
-leaf meta 0 "eve.read-region/run"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.read-region"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01run"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "(f) as a read region: its result passed through materialize while everything read is still held, then every hold\x0a   released (when f throws too). Inside a region already, (f) joins it: the outer region materializes and releases."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01materialize"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.read-region/*region*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:held"
@@ -32,8 +13,10 @@ leaf fn 6 "clo-5c7290c135eea576"
 leaf fn 7 "clo-0a151a6ec6152559"
 leaf fn 8 "try-runtime"
 type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[[:fn [[] t0]] [:fn [[t0] t1]]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.read-region/run" ["f" "materialize"] [1 :if [2 :any "op var"] [3 :any "lcall"] [4 :let "region" [5 :any "map-items"] [6 :any "op try"]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.read-region/run" ["f" "materialize"] [1 :if [2 :const "#'eve.read-region/*region*"] [3 :call "@f"] [4 :let "region" [5 :any "map-items"] [6 :any "op try"]]]]
+cost none :any 5
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-t1-door-l
 source src/vs/wasm/backend.vs
 span sha256:a846a87bc4ed68b3d3efbc7cf3bd216eec7b9ab995dd28a25891ed3c9f4e647d 1566
-module fn fn.wasm sha256:d6858604ca6c5a194dd30d7c5c42d694e9cc5031348701e86b2f96257bd8cace 4982 kind=1
-module meta meta.wasm sha256:9674b1f12781ec98d618234e6ed9bb5397a9f723b6293395d82367af4639f969 1258 kind=0
+module fn fn.wasm sha256:8bd6a1161d8636ce65eef6bad79abd1303025e9a2f55e2535b8cc74ebfb278b9 5161 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-t1-carry-j"
 leaf fn 2 "l"
@@ -51,35 +50,13 @@ leaf fn 43 "vs.jit-wasm/w5-range-safe-env?"
 leaf fn 44 "\x01wasm\x00+"
 leaf fn 45 "\x01wasm\x00-"
 leaf fn 46 "vs.wasm.backend/d-long-checked"
-leaf fn 47 "vs.core/num-double"
-leaf meta 0 "vs.wasm.backend/d-t1-door-l"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-t1-door-l"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-t1-door-l: (+ acc x) / (- acc x) in a rung copy \xe2\x80\x94 the carry, then x boxed into the derived i32 scratch t; a Long in\x0a   any representation (d-long-test, THE LONG ARM) read as its long, anything else the node's own row over the boxed carry and t, its answer held (the frame's\x0a   hold imports) into the bail local and 0 in x's place; then the long op over the carry and that \xe2\x80\x94 bare (unit N: it wraps),\x0a   or d-long-checked under the throw mode's name (jw/w5-range-safe-env?)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01op"
-leaf meta 15 "\x01j"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
-typed 0 any,any,any,any,long>any fn$t0
-typed 1 any,any,any,any,double>any fn$t1
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]] [:any [:no-summary "vs.jit-wasm/w5-t1-door-j"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,7 @@ vs-record 1
 name eve.atom/make-domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:b67463a5d4a66f544ea28f4fd4cb93bf0de78fc70bf8be542a8a8d3b6fb9637c 1685
-module meta meta.wasm sha256:f3553e46b961b806a27ad426e944237fc3a11ff73fbc0552230e2c6b3e72e68c 900 kind=0
 module fn fn.wasm sha256:5dacaa962995c4d984f04791e6d2ba5eef5c24536ac090bb04dd23aaab9e8e10 1502 kind=1 arity=70
-leaf meta 0 "eve.atom/make-domain-state"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01make-domain-state"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01root-r"
-leaf meta 10 "\x01rmap-r"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01base-path"
-leaf meta 13 "\x01slot-idx"
-leaf meta 14 "\x01heartbeat"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
 leaf fn 1 "\x02:rmap-r"
 leaf fn 2 "\x02:sio"
@@ -53,10 +31,11 @@ leaf fn 24 "eve.atom/park-fn"
 leaf fn 25 "lookup-value"
 leaf fn 26 "eve.tally/register-parker!"
 leaf fn 27 "vs.core/rt-drop-own"
-inline eve.mem/-atomic-rmw?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/make-domain-state" ["root-r" "rmap-r" "sio" "base-path" "slot-idx" "heartbeat"] [1 :let "ds" [2 :any "map-items"] [3 :let "_" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :var "ds"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.cell/pop-q!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:64b6c29e1d906e75249e7342120f16b2910654cae3907262efcbeca0abbdf72a 275
-module meta meta.wasm sha256:9d33e33e34aced269658e7d107482623ef83f398650f7ac6793c7e82dedc6fdd 895 kind=0
 module fn fn.wasm sha256:03505cc4a63469ecd949364ec36479b74e27abccf905871d93d74e23a3716b84 1160 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/pop-q!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pop-q!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The first entry of queue atom qa, taken out; nil when empty."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01qa"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "deref"
 leaf fn 1 "seq?"
 leaf fn 2 "seq-to-map-for-destructuring"
@@ -36,8 +17,9 @@ leaf fn 10 "dissoc"
 leaf fn 11 "assoc"
 leaf fn 12 "compare-and-set!"
 type 1 [:fn [[[:atom [:any [:arity "assoc" 5]]]] [:any [:arity "assoc" 5]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/pop-q!" ["qa"] [1 :loop [] [2 :let "map__0" [3 :any "dom deref"] [4 :let "map__0'1" [5 :if [6 :any "no-axiom clojure.core/seq?"] [7 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [8 :var "map__0"]] [9 :let "h" [10 :any "dom get"] [11 :let "t" [12 :any "dom get"] [13 :let "q" [14 :any "dom get"] [15 :let "old" [16 :var "map__0'1"] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "h"] [20 :var "t"]] [21 :if [22 :any "no-axiom compare-and-set!"] [23 :any "dom get"] [24 :recur]] [25 :const nil]]]]]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

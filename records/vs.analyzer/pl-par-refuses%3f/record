@@ -3,7 +3,6 @@ name vs.analyzer/pl-par-refuses?
 source src/vs/analyzer.vs
 span sha256:e32e70d7ad26aa8c63a1d5cbae2eabc19771ae70fa8213e001bcf0a69cfa3a63 320
 module fn fn.wasm sha256:ced0a21e8a00fc83c4b79aa80fffec37dc22f2317c6b5179e4d387d77f8016c2 3000 kind=1
-module meta meta.wasm sha256:8f1f32a54693354762bb0fac72d5c916c3edce87902c167e2e03415b586b952f 701 kind=0
 leaf fn 0 "vs.analyzer/pl-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,24 +22,11 @@ leaf fn 15 "vs.analyzer/pl-range-parts"
 leaf fn 16 "vs.analyzer/pl-cursor"
 leaf fn 17 "gen"
 leaf fn 18 "inf"
-leaf meta 0 "vs.analyzer/pl-par-refuses?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-par-refuses?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-stops-early?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-par-refuses? vs.analyzer/pl-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

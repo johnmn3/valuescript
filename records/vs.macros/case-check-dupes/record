@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/case-check-dupes
 source src/vs/macros.vs
 span sha256:57aa03cf7da30dbe23ee5383916bf90929e8d772b886528047a19cbb2f3e4cc1 388
-module fn fn.wasm sha256:a033090aa0ffb9f999a1c5fbad16e56b80d12950d6bc81795c878f0d3c9299ea 10977 kind=1
-module meta meta.wasm sha256:2729b2ce5efa196b10b1a5ec37f6fe49c2fa3e2c3e6fdc2362798f84ec410331 685 kind=0
+module fn fn.wasm sha256:5e9333fe4202d1ea63f571c729b99577a2d6eecfd96297870e860ef848af0644 10899 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -14,29 +13,15 @@ leaf fn 6 "vs.kernel-collections/reader_accum_push"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.form-runtime/makeVector"
 leaf fn 9 "vs.macros/case-const-eq?"
-leaf fn 10 "vs.reader/reader-error!"
-leaf fn 11 "lookup-value"
-leaf fn 12 "Duplicate case test constant: "
-leaf fn 13 "vs.macros/case-const-text"
-leaf fn 14 "str"
-leaf fn 15 "vs.macros/-form-conj"
-leaf meta 0 "vs.macros/case-check-dupes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01case-check-dupes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01clauses"
-leaf meta 10 "\x01np"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 10 "Duplicate case test constant: "
+leaf fn 11 "vs.macros/case-const-text"
+leaf fn 12 "str"
+leaf fn 13 "vs.reader/reader-error!"
+leaf fn 14 "vs.macros/-form-conj"
 inline vs.macros/-vec0
 inline vs.macros/case-see
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,23 @@
+vs-record 1
+name clo-6ff7306a854d10e0
+source src/java/lang/Class.vs
+span sha256:ce11e79aba1b72e427fe1bc2e955d51ccfc219432f75ebeb430688ef353afb65 1979
+module clo-6ff7306a854d10e0 clo-6ff7306a854d10e0.wasm sha256:676c676632cff289faa4e8c7bf71e4085187571529c03bdf52bcec2febdbf0b9 1294 kind=1 cid=clo-6ff7306a854d10e0 capc=0 argc=1 arity=65
+leaf clo-6ff7306a854d10e0 0 "vs.interop/class-for"
+leaf clo-6ff7306a854d10e0 1 "make-fn-value"
+leaf clo-6ff7306a854d10e0 2 "\x02:name"
+leaf clo-6ff7306a854d10e0 3 "vs.core/rt-get-door"
+leaf clo-6ff7306a854d10e0 4 "vs.core/prog--get--2"
+leaf clo-6ff7306a854d10e0 5 "vs.interop/-builtin"
+leaf clo-6ff7306a854d10e0 6 "lookup-value"
+leaf clo-6ff7306a854d10e0 7 "deref"
+leaf clo-6ff7306a854d10e0 8 "vs.interop/-read-builtin"
+leaf clo-6ff7306a854d10e0 9 "reset!"
+leaf clo-6ff7306a854d10e0 10 "get"
+leaf clo-6ff7306a854d10e0 11 "vs.interop/registry"
+leaf clo-6ff7306a854d10e0 12 "merge"
+leaf clo-6ff7306a854d10e0 13 "\x02:interfaces"
+leaf clo-6ff7306a854d10e0 14 "vec"
+leaf clo-6ff7306a854d10e0 15 "mapv"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

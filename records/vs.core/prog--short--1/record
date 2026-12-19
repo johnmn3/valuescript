@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--short--1
 source src/vs/core.vs
 span sha256:5eab58c00bca1e6f23e9c68b0db02aea2a88ee499da8990fce046d390e0d2b3f 348
-module fn fn.wasm sha256:32c9042273ef82756db5de4b70ec8419a5e56e01a6586161d840b44fa16dc9ee 1221 kind=1
+module fn fn.wasm sha256:bef805c677dd5aa62b89d14da97ea5f84c20cd864e9ef22ed6ec99d787c79c20 1383 kind=1
 module meta meta.wasm sha256:44be089b24442705767e66a5bafbd4c3b8e20ee58bc85cfc17840c169a7c17af 658 kind=0
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-ch-code"
@@ -34,5 +34,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cast-num
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-trunc"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

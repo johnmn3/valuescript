@@ -3,7 +3,6 @@ name vs.wasm.encode/fimp
 source src/vs/wasm/encode.vs
 span sha256:d9a59e4d42ff2f1f2356d028e33ca740ed9d7a8c0eb0f7337815d347ed4e1eed 100
 module fn fn.wasm sha256:95869c6193e1a030975ab7c3503d2862e80343510d2ac4556e35db955749bb93 1599 kind=1
-module meta meta.wasm sha256:259763c2a541060edc19627663b6f367254930e2cd7588bd9e7f6fbed173d8db 740 kind=0
 leaf fn 0 "vs.wasm.encode/name-bytes"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
@@ -19,26 +18,10 @@ leaf fn 11 "vs.core/byte-count"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 14 "vs.wasm.encode/__vs-rt-strput"
-leaf meta 0 "vs.wasm.encode/fimp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fimp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mod"
-leaf meta 10 "\x01fld"
-leaf meta 11 "\x01ti"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
-type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[[:any :call-any] [:any :call-any] t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+type 1 [:all [t0 t1 t2] [[:Join t2 :long :long]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

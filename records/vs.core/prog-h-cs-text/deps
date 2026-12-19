@@ -1,16 +1,10 @@
-clojure.core/merge
-list
 vs.core/num-equals
 vs.core/prog--string?--1
 vs.core/prog-h-class-name
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-char?
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-scat
 vs.core/rt-ssub
 vs.core/rt-str1
-vs.core/rt-var-of-fn
 vs.macros/defn-core

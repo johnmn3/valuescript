@@ -3,7 +3,6 @@ name vs.analyzer/ksr-all-bound
 source src/vs/analyzer.vs
 span sha256:07a3cea5f535d27784d3c68f6d964d1f54839666b456c8a92bbc9c354942dc44 5370
 module fn fn.wasm sha256:a0508d5078df7961bde4fb583e0abcd3529499cac1d54cb44fca6a642c442937 14623 kind=1
-module meta meta.wasm sha256:b32af3bd7bb2a886edb27f74d6968da139a613263ac80eebec4db1c7dffe5c23 667 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -28,21 +27,9 @@ leaf fn 20 "defn-"
 leaf fn 21 "def"
 leaf fn 22 "letfn"
 leaf fn 23 "vs.analyzer/form-set?"
-leaf meta 0 "vs.analyzer/ksr-all-bound"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-all-bound"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-acc-cat
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

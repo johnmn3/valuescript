@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-get
 source src/vs/core.vs
 span sha256:423df8a4196bcced3aec920bb36aba03dcbf9d727d0bd646db88f3198bae6979 728
-module fn fn.wasm sha256:6ca3a11c901176f0c64a2cca51e221bb1f9ecdcec458783216f228658231825b 2737 kind=1
+module fn fn.wasm sha256:88e7861580326a680581a51beab0e1e87b98a6ae3a5bb2bf0be5718b6f889e6a 2893 kind=1
 module meta meta.wasm sha256:deb06d0e91ffca49179285e890fbd41201ad1f654b39109c407bb51c21e0609d 680 kind=0
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"
@@ -37,5 +37,7 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-vconj"]]]]]
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

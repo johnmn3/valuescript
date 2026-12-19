@@ -2,26 +2,31 @@ vs-record 1
 name clojure.lang.PersistentHashMap/createWithCheck
 source src/clojure/lang/PersistentHashMap.vs
 span sha256:5bdbd0a98cefeacf73ce664092293a1cfb943cef6aa0516f05e66c2c27878046 53
-module fn fn.wasm sha256:fbee35f00a62000cebb795b678402bc3d940d22bffcf7b6af43ff08f3f22b6e9 1102 kind=1 arity=65
+module fn fn.wasm sha256:ec51ecadbd6ab1d112297722f3e2637deb27ce6a49d852b4c53865f07054837c 1454 kind=1 arity=65
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-kvmap-own"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "contains?"
-leaf fn 5 "Duplicate key: "
-leaf fn 6 "pr-str"
-leaf fn 7 "str"
-leaf fn 8 "\x02:vs-type"
-leaf fn 9 "java.lang.IllegalArgumentException"
-leaf fn 10 "\x02:message"
-leaf fn 11 "\x02:cause"
-leaf fn 12 "throw-error"
-leaf fn 13 "assoc"
-leaf fn 14 "vs.core/rt-supersede"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "contains?"
+leaf fn 8 "Duplicate key: "
+leaf fn 9 "pr-str"
+leaf fn 10 "vs.core/rt-str2-door"
+leaf fn 11 "vs.core/prog--str--2"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.lang.IllegalArgumentException"
+leaf fn 14 "\x02:message"
+leaf fn 15 "\x02:cause"
+leaf fn 16 "throw-error"
+leaf fn 17 "assoc"
+leaf fn 18 "vs.core/rt-supersede"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 124 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 121 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.PersistentHashMap/createWithCheck" ["kvs"] [1 :call "clojure.lang.PersistentArrayMap/createWithCheck" [2 :var "kvs"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

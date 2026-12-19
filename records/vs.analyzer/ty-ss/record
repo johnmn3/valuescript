@@ -3,11 +3,8 @@ name vs.analyzer/ty-ss
 source src/vs/analyzer.vs
 span sha256:db89c3ed9db9a86f502e82490c43e668ec62a7256aff1e62ddb82ed11163635e 22
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:1b6818fd8df6d5d881a3781aeab3d44cc9c44b9fad9099541312884ec62dd2f7 407 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/ty-ss"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

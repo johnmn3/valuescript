@@ -3,7 +3,6 @@ name vs.macros/-agg-core-shadowed?
 source src/vs/macros.vs
 span sha256:0ea4169672773f0083b9ce84b1eb17a1d1c23983b35490ec77943d42a49d2134 423
 module fn fn.wasm sha256:e22d9bfe2d8aa6ac4350b0dd129181e77ff0c3f1cf6933058f3a3fe68b1c9513 3930 kind=1
-module meta meta.wasm sha256:154b54541340700be95a7e31c6ee612b17b37f21f9fcd346213131eae25d0f4b 752 kind=0
 leaf fn 0 "min"
 leaf fn 1 "max"
 leaf fn 2 "+"
@@ -32,24 +31,9 @@ leaf fn 24 "vs.macros/-fnth"
 leaf fn 25 "str"
 leaf fn 26 "vs.core/num-lt"
 leaf fn 27 "vs.macros/-strict-eq"
-leaf meta 0 "vs.macros/-agg-core-shadowed?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-core-shadowed?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01defs"
-leaf meta 10 "\x01qprefix"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-name?
 type 1 [:all [t0] [] [:fn [[t0 [:any [:interop "undefined"]]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

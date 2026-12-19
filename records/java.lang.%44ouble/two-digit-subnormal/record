@@ -1,21 +1,27 @@
 vs-record 1
 name java.lang.Double/two-digit-subnormal
 source src/java/lang/Double.vs
-span sha256:c094dbbb9568c01385c4cfeaddf9d80b2b5ec24f75968c172199f43e4795c033 545
-module fn fn.wasm sha256:54cbe2ee493fa8a66e1662f58f7dc567596d4403e21a2c5c7e553ecf2842df2e 1472 kind=1 arity=65
-leaf fn 0 "vs.core/rt-vec-lit"
-leaf fn 1 "nth"
-leaf fn 2 "quot"
-leaf fn 3 "1"
-leaf fn 4 "str"
-leaf fn 5 "0"
-leaf fn 6 "clojure.string/ends-with?"
-leaf fn 7 "subs"
-leaf fn 8 "identity"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t1 :double t2] [:Arith :div t3 :long t4] [:Arith :mul t1 :double t5] [:Join t0 t5 t6] [:Join t5 t4 t3] [:Join t6 t2 t7] [:Join t7 t5 t8] [:Join t8 t2 t1]] [:fn [[t0] [:tuple :string [:any [:no-instance :Num ":nil"]]]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/two-digit-subnormal" ["a"] [1 :let "v" [2 :any "no-axiom *"] [3 :let "vec__0" [4 :loop [["v'1" [5 :var "v"]] ["e" [6 :const -324]]] [7 :if [8 :any "no-axiom >="] [9 :recur [10 :call "/" [11 :var "v'1"] [12 :const 10]] [13 :any "no-axiom +"]] [14 :op "vector" ["any" "any"] [15 :var "v'1"] [16 :var "e"]]]] [17 :let "v'2" [18 :any "no-axiom clojure.core/nth"] [19 :let "e'1" [20 :any "no-axiom clojure.core/nth"] [21 :let "r" [22 :any "no-axiom quot"] [23 :if [24 :any "no-axiom >="] [25 :any "vector-items"] [26 :any "vector-items"]]]]]]]]
-cost none :any 2
+span sha256:70de3896294b472af3fcc88e2bec457a4c314c2dc9ff011319bdea166072c07d 621
+module fn fn.wasm sha256:c2a609b5d0f1776c29b9454a19b3ba7d53ddbf903d846eb5ab5161f6db060614 4789 kind=1 arity=65
+leaf fn 0 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "1"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "str"
+leaf fn 10 "0"
+leaf fn 11 "vs.core/char-ends-with?"
+leaf fn 12 "vs.core/rt-text-subs3"
+leaf fn 13 "identity"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t1 :double t2] [:Arith :div t3 :long t4] [:Arith :mul t1 :double t5] [:Join t0 t5 t6] [:Join t5 t4 t3] [:Join t6 t2 t7] [:Join t7 t5 t8] [:Join t8 t2 t1]] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-text-subs3"]] [:any [:no-instance :Num ":nil"]]]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/two-digit-subnormal" ["a"] [1 :let "v" [2 :op "*" ["raw" "raw"] [3 :call "java.lang.Double/scale2" [4 :var "a"] [5 :const 1074]] [6 :const :other]] [7 :let "vec__0" [8 :loop [["v'1" [9 :var "v"]] ["e" [10 :const -324]]] [11 :if [12 :any "no-axiom vs.core/num-ge"] [13 :recur [14 :any "no-axiom vs.core/num-div"] [15 :any "op + on a non-number"]] [16 :op "vector" ["any" "any"] [17 :var "v'1"] [18 :var "e"]]]] [19 :let "v'2" [20 :any "no-axiom clojure.core/nth"] [21 :let "e'1" [22 :any "no-axiom clojure.core/nth"] [23 :let "r" [24 :op "long" ["raw"] [25 :op "quot" ["raw" "raw"] [26 :op "+" ["raw" "raw"] [27 :any "op * on a non-number"] [28 :const :other]] [29 :const 1]]] [30 :if [31 :any "no-axiom vs.core/num-ge"] [32 :any "vector-items"] [33 :any "vector-items"]]]]]]]]
+cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

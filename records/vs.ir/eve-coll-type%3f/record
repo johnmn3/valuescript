@@ -3,23 +3,9 @@ name vs.ir/eve-coll-type?
 source src/vs/ir.vs
 span sha256:27d96c6d65fb23c60a6ee3798d509f18dbfeeb2971269a6447b387902ea186e7 70
 module fn fn.wasm sha256:71d5dc67a8c9fde4dc32b194843fc9fe1b1f8ba7973376e959ba25482258187e 1824 kind=1
-module meta meta.wasm sha256:e9e401fa97ad27f456adc422054b35f52ea5efa13e04c425f97571829bf69edb 654 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.ir/eve-coll-type?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eve-coll-type?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

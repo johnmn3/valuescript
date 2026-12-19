@@ -2,13 +2,14 @@ vs-record 1
 name java.lang.Character/isBmpCodePoint
 source src/java/lang/Character.vs
 span sha256:a7c593b321ac8e8a7fd34c32f44ab3155fc3b141f2074602adfc5d0e98654427 52
-module fn fn.wasm sha256:dd10f46271651833e5713b347b6a1d9c0f132cee928ae96b0895bf0376e9925d 573 kind=1 arity=65
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "less-than"
+module fn fn.wasm sha256:ef20d2941bdf913685ad33ffcadcfcca66449e7941d5f9e2b64df52a8683b620 606 kind=1 arity=65
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/isBmpCodePoint" ["p"] [1 :let "and__0" [2 :any "no-axiom >="] [3 :if [4 :var "and__0"] [5 :any "no-axiom <"] [6 :var "and__0"]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/isBmpCodePoint" ["p"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-ge"] [3 :if [4 :var "and__0"] [5 :op "<" ["raw" "raw"] [6 :var "p"] [7 :const 65536]] [8 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

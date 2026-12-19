@@ -3,32 +3,13 @@ name vs.wasm.backend/ld32
 source src/vs/wasm/backend.vs
 span sha256:0d25018f9ab1c7cd5a55b97296e14568375929b88734a747d30ef4da718b2683 203
 module fn fn.wasm sha256:c14428b2c58276f40c93236cdfa72a9c884c5ad2d961fd929f3db07bd714fde4 986 kind=1
-module meta meta.wasm sha256:2fa0906e606540e447a22ec555ba23139a4bc977b8fe80298419cacd8c5ec216 857 kind=0
 leaf fn 0 "\x01wasm\x00i32-load"
 leaf fn 1 "vs.compiler-utils/dsl-list2"
 leaf fn 2 "\x02:offset"
 leaf fn 3 "vs.compiler-utils/dsl-list4"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/ld32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ld32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "i32.load of the address form p at byte offset o (natural alignment; no offset immediate at 0)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01o"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

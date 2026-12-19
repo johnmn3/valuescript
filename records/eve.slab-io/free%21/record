@@ -2,23 +2,7 @@ vs-record 1
 name eve.slab-io/free!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:a8acb8d4db6fb2b452e0efc7c14804cd5a7ec9398a10ba86aafa52efc25ae91f 156
-module meta meta.wasm sha256:87af6c4fa7e50e5896a8bdda4d48a5627c79db9b0d35aa25ed65e2be303d2ff2 746 kind=0
 module fn fn.wasm sha256:f3424fbcbcab18b76391ead285a909889760ad53bc68d74c8fe8ca25f9e84b67 1626 kind=1 arity=66
-leaf meta 0 "eve.slab-io/free!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.slab-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01free!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01slab-off"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "eve.slab-io/domains"
 leaf fn 2 "lookup-value"
@@ -30,10 +14,11 @@ leaf fn 7 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-free!"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "mmap/i32"
-inline eve.slab-io/ctx-of
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t2]] [:fn [[t0 t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.slab-io/free!" ["s" "slab-off"] [1 :if [2 :any "no-axiom number?"] [3 :call "eve.deftype-proto.alloc/ctx-free!" [4 :call "eve.slab-io/ctx-of" [5 :var "s"]] [6 :var "slab-off"]] [7 :call "eve.deftype-proto.alloc/-sio-free!" [8 :var "s"] [9 :var "slab-off"]]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

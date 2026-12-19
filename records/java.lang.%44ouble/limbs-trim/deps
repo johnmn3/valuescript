@@ -1,7 +1,7 @@
-=
->
-count
 peek
 pop
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-gt
 vs.macros/and-core
 vs.macros/defn-core

@@ -2,15 +2,19 @@ vs-record 1
 name java.lang.String/match-at?
 source src/java/lang/String.vs
 span sha256:ce8780eaa9652935722821e7683b4ce86624ed7815b41a13a679f91c0146d567 195
-module fn fn.wasm sha256:a9e0b45d1c2a0d24526869606c2d608c7b885dfa94a10471897d094d8bc3605c 977 kind=1 arity=67
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
-leaf fn 2 "nth"
-leaf fn 3 "values-not-equal"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long :long] [:Counted t1] [:Seqable t0 t3] [:Seqable t1 t4]] [:fn [[t0 t1 t2] :boolean]]]
-pipeline abi modules 132 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/match-at?" ["hay" "needle" "k"] [1 :let "m" [2 :any "no-axiom count"] [3 :loop [["j" [4 :const 0]]] [5 :if [6 :any "no-axiom ="] [7 :const :true] [8 :if [9 :any "no-axiom not="] [10 :const :false] [11 :recur [12 :any "no-axiom +"]]]]]]]
+module fn fn.wasm sha256:a16515bd5ce7f3f232c274c5060a4ab740253be58a39fcdd64004f67bd543691 1648 kind=1 arity=67
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-not-equals"
+leaf fn 6 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3] [:Counted t1]] [:fn [[t0 t1 t2] :boolean]]]
+pipeline abi modules 146 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/match-at?" ["hay" "needle" "k"] [1 :let "m" [2 :any "count-receiver"] [3 :loop [["j" [4 :const 0]]] [5 :if [6 :op "=" ["raw" "raw"] [7 :var "j"] [8 :var "m"]] [9 :const :true] [10 :if [11 :any "no-axiom vs.core/num-not-equals"] [12 :const :false] [13 :recur [14 :op "+" ["raw" "raw"] [15 :var "j"] [16 :const 1]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

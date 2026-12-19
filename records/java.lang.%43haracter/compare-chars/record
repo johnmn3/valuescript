@@ -2,26 +2,30 @@ vs-record 1
 name java.lang.Character/compare-chars
 source src/java/lang/Character.vs
 span sha256:3c020d3db0790cb2b23a1e83f5f4ccd4c4223cb3da4b5199ff0ba6bd8dc96988 44
-module fn fn.wasm sha256:509a4a0b11cf77e93b99d9f307f477c39f2f1990f34c2a502a60244113aadcbd 1847 kind=1 arity=66
+module fn fn.wasm sha256:91c97dc26b8291c222f9f432a697b342e3a5104e6e48cdc614121738924aa6a7 1818 kind=1 arity=66
 leaf fn 0 "char?"
-leaf fn 1 "int"
+leaf fn 1 "vs.core/num-int"
 leaf fn 2 "string?"
-leaf fn 3 "number?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 " cannot be cast to class java.lang.Character"
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub t3 t4 t2] [:Join :long [:or :nil t0] t5] [:Join :long [:or :nil t1] t6] [:Join :long t5 t3] [:Join :long t6 t4]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/compare-chars" ["a" "b"] [1 :any "no-axiom -"]]
-cost none :any 1
+leaf fn 3 "vs.core/rt-char-code"
+leaf fn 4 "number?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "class "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " cannot be cast to class java.lang.Character"
+leaf fn 14 "str"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "vs.core/num-sub"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.core/rt-char-code"]]]]]
+pipeline abi modules 86 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/compare-chars" ["a" "b"] [1 :op "-" ["raw" "raw"] [2 :call "java.lang.Character/cp" [3 :var "a"]] [4 :call "java.lang.Character/cp" [5 :var "b"]]]]
+cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

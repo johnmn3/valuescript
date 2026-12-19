@@ -3,7 +3,6 @@ name vs.core/prog-h-pm-key
 source src/vs/core.vs
 span sha256:0d28a3bb2360855f863a55ed54f7594932a35eef11b9d2aa5dc5351b64f161ff 517
 module fn fn.wasm sha256:4b0fe4318ab653a97549f255c844e77610fb3281f9a8c4dd0dd7b9e2505b7697 1906 kind=1
-module meta meta.wasm sha256:548f8a0b947e0bc72b2378499724f02844964f5e309cff83ddc8508636b06952 669 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog--meta--1"
@@ -22,23 +21,10 @@ leaf fn 14 "vs.core/rt-str?"
 leaf fn 15 "vs.core/rt-sym?"
 leaf fn 16 "vs.core/rt-kw?"
 leaf fn 17 "\x02:default"
-leaf meta 0 "vs.core/prog-h-pm-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pm-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-pm-type-key
 type 1 [:fn [[[:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

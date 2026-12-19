@@ -1,6 +1,5 @@
 assoc
 clojure.core/map?
-clojure.core/merge
 clojure.core/meta
 clojure.core/nil?
 clojure.core/persistent!
@@ -13,7 +12,6 @@ eve.hamt-util/read-u64le
 eve.hamt-util/s64
 eve.hamt-util/xor64
 first
-list
 second
 vs.core/num-add
 vs.core/num-bxor
@@ -22,12 +20,8 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/prog--assoc!--3
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-assoc-door
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

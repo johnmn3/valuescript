@@ -3,30 +3,18 @@ name vs.core/wasm-memory-write-s16
 source src/vs/core.vs
 span sha256:fae199a689d6c2112098cf384ff83697e940d842e552fbde310c48eae4f0bdfb 88
 module fn fn.wasm sha256:feaa9424c46646a2bb05b5627a4bdcfe6b279a54e961c94d8837f7016281626e 880 kind=1
-module meta meta.wasm sha256:2b28e2b04762f6823484a428f90be0510ed04fc189d3b19e14912dba2b044c95 697 kind=0
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "mmap/u16!"
 leaf fn 4 "vs.core/num-double"
-leaf meta 0 "vs.core/wasm-memory-write-s16"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasm-memory-write-s16"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mem"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :add [:any :call-any] t0 t2]] [:fn [[[:any :recursive-type] t0 t1] :long]]]
 typed 0 any,long,any>long fn$t0
 typed 1 any,double,any>long fn$t1
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/wasm-memory-write-s16 vs.core/wasm-mem-base vs.core/wasm-mem-scratch-base vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/wasm-memory-write-s16 vs.core/wasm-mem-base vs.core/wasm-mem-scratch-base vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/wasm-memory-write-s16 vs.core/wasm-mem-base vs.core/wasm-mem-scratch-base vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

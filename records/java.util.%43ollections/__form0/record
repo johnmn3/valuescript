@@ -1,13 +1,13 @@
 vs-record 1
 name java.util.Collections/__form0
 source src/java/util/Collections.vs
-span sha256:65a36d8a21090e12351782fd104fee827f40dc1f012cbd46120924c784ee0a52 1995
+span sha256:3d25990d96ee2da41a7418600af2aa98284f4ce07d1736f568cc6e1619247a57 1979
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:8c01cb1a33b75e4218d1484bf65aeb8d3777948a463387f3c5b96a4be98c895b 570 kind=0
 leaf meta.1 0 "java.util.Collections"
 leaf meta.1 1 "i vs.interop ac java.util.AbstractCollection it java.util.Iterator en java.util.Enumeration"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
-pipeline abi modules 120 stream
+pipeline abi modules 111 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

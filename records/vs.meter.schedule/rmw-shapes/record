@@ -3,7 +3,6 @@ name vs.meter.schedule/rmw-shapes
 source src/vs/meter/schedule.vs
 span sha256:54017ce4cd659daeea00ac3160a5abcff80d1973c25bac15358a3c0b9ecf399f 212
 module value value.wasm sha256:076b908841dddab91e706c3e7177c83633640495f886c4a6ff6d91546662a13b 584 kind=2
-module meta meta.wasm sha256:19cec424a701984bf12825d510fdc6a955dd79015a7f6230352d1bfdbc691fa8 629 kind=0
 leaf value 0 "i32.atomic.rmw."
 leaf value 1 ""
 leaf value 2 "vs.core/rt-vec-lit"
@@ -14,18 +13,7 @@ leaf value 6 "i32.atomic.rmw16."
 leaf value 7 "i64.atomic.rmw8."
 leaf value 8 "i64.atomic.rmw16."
 leaf value 9 "i64.atomic.rmw32."
-leaf meta 0 "vs.meter.schedule/rmw-shapes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rmw-shapes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

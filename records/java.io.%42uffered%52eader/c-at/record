@@ -2,14 +2,17 @@ vs-record 1
 name java.io.BufferedReader/c-at
 source src/java/io/BufferedReader.vs
 span sha256:6d6700167a302a8a635f5cb91fbd04ce615db3b5a6167e592df66551f8d8b08a 38
-module fn fn.wasm sha256:3f097c70abad638f443842af079b48549ee7a4ce77245c1bb2baada652f0dbfc 486 kind=1 arity=66
+module fn fn.wasm sha256:b1b8fdf638dfb7a229928ef2281ca3b22b237be1edce43cc94e69c55154025d3 641 kind=1 arity=66
 leaf fn 0 "\x02:cb"
-leaf fn 1 "get"
-leaf fn 2 "nth"
-type 1 [:all [t0 t1 t2] [[:Get t0 [:key :cb] t2] [:Seqable t2 t1]] [:fn [[t0 :long] t1]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "vs.core/rt-nth-door"
+leaf fn 4 "vs.core/prog--nth--2"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :cb] t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.BufferedReader/c-at" ["s" "k"] [1 :any "dom nth"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

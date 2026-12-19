@@ -3,25 +3,12 @@ name vs.jit.wasm-builder/wasm-buffer-fixed5
 source src/vs/jit/wasm_builder.vs
 span sha256:7a646a5f01270780f7d6a21762e27d6119be035eb0ebfe6c084476ff262f946c 173
 module fn fn.wasm sha256:b8eab34ae2212df5848b6c4a5fdfc6a183897e7c1ae8ba77aea28b6b79f927d6 477 kind=1
-module meta meta.wasm sha256:f689acd6aa27a18ba8b5a1a20fede1349d2de61ecde6a386edd613334ccdf51c 691 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
-leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-fixed5"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasm-buffer-fixed5"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

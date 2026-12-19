@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3dd464e281ac582c
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:276d9631413d590d9a9bb0a8856053b24378af1da0749c47bdaff5288463b48e 581
+module clo-3dd464e281ac582c clo-3dd464e281ac582c.wasm sha256:35843c04246b64fda4c0e725c3a8afe531bcae22168d89a9664cf528c38547a7 599 kind=1 cid=clo-3dd464e281ac582c capc=0 argc=2 arity=66
+leaf clo-3dd464e281ac582c 0 "clo-6cf7de332a8d6253"
+leaf clo-3dd464e281ac582c 1 "vs.core/rt-lng-bits"
+leaf clo-3dd464e281ac582c 2 "reduce"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,10 +2,42 @@ vs-record 1
 name vs.base.thread/worker-id*
 source src/vs/base/thread.vs
 span sha256:01e2747c660a17247333df047b8b6e58fe28dfbb8b3a8fb45abf3183eb15c6f2 22
+module meta meta.wasm sha256:65c7a8d0f12b487b66824cfca815323c3f34dc281f1e95c13698750ea4e3b4ff 726 kind=0
+module value value.wasm sha256:03a4de42c8ed6761c38879303e6ee50d287a0d612f3d84fc086a6c8b5e187786 520 kind=2
+module meta.1 meta.1.wasm sha256:28b3ba4f858b90291648e937a7ba76368ea3c8816b04ad096a5836afd73948ea 702 kind=0
 module fn fn.wasm sha256:57e2516ac2a1b6d32de32e4ee96ef5e9e8ca2fcc6df4eb83a6c1b5df4b732556 393 kind=1 arity=64
+leaf meta 0 "vs.base.thread/worker-id*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.base.thread"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01worker-id*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf value 0 "vs.base.thread/worker-id*"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta.1 0 "vs.base.thread/worker-id*"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "vs.base.thread"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01worker-id*"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
-pipeline abi modules 154 stream
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 152 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.thread/worker-id*" [] [1 :const 0]]
 cost lp c.1 0
 cost lp b.1 0
@@ -14,5 +46,6 @@ cost bound blocks 0
 cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

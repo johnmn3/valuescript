@@ -3517,3 +3517,55 @@ changes either way.
     now holds the BigInt once, at creation (the memory model's RUN-KEPT rule). Written, NOT BUILT: no call redirect
     emulates an added hold.
 
+
+### The ninth run: the first generation installed, 2026-12-18 (9:55 PM ET) – 12-19; its macro image and its re-stamp
+
+- **The run** (`bin/vs build --jobs 4 --land` at `055a101fb05`, 9:55 – 11:56 PM ET, `/home/user/land-29.log`). Stale
+  set 7 records in 4 files (10:12:58 PM; the 17 minutes before it rebuilt a native tool cache I had cleared for disk).
+  `RECORDS-CHECK: definitions 23975 · stale 0 · doubled 0` (10:40:30 PM). Linked `a110cc08e1293196` (10:56:30 PM).
+  `SPEED-GATE: new a110cc08e1293196 26.90 s · previous 69b9c0351eaaff28 27.92 s · ratio 0.96 (tolerance 1.036) -> PASS`
+  (11:20:51 PM). `INSTALLED builder a110cc08e1293196 core 90822ce02d7621ea kernel 7087696801130898 runtime
+  cba89232d69736b6` (11:20:54 PM). `UNRESOLVED-CALLEES: sites=2026 names=42 allowed=2026 stale=0 -> CLEAN` (11:24:58 PM).
+  The build committed its own records, `b1ddfc499e6` (6,669 paths, 11:30:58 PM). My 2-hour job limit then killed the
+  process in the dev image's link (11:56 PM): the install tail's dev image, re-stamp and tests did not run in it.
+- **The first generation is not a pair to ship.** It is this unit's source compiled by landing 21's compiler, so every
+  corpus def is a Var with a root made at start: about 39,700 functions; every program it compiles is 46 – 50 MB (a
+  link tool, `unresolved.wasm`: 46,217,333 B) and starts 1.3 – 1.6 s later than the installed pair's did.
+- **Its macro image, twice past the link's two-times stop** (`link-redef`, 524 s, stop at 1,048 s). The first link
+  (11:57 PM – 12:24 AM ET) spent its time compiling the link's tools by this pair. The second (12:26 – 12:45:53 AM
+  ET): template in 46 s, `pairlink rc=0 wall=203s`, `DROPDEL-VERIFY … 39701 of 39701 functions reachable … -> OK`,
+  `byform VALID: 50745830 B sha b07e643546385e0c` (12:38:27 AM), then the `unresolved` tool's compile by this pair, 5
+  min 36 s (12:38:27 – 12:44:03), and the stop in the two report reads. The diagnosis the stop asks for: nothing in the
+  link is wrong; the tools are the first generation's, each 46 MB, and a tool's first compile by it is minutes. The
+  image was written and VALID before the stop, so it was not linked a third time: its two reads were run by hand with
+  the link's own tool and command lines (`unresolved rc=0 in 156s: UNRESOLVED-CALLEES: sites=2026 names=42 allowed=2026
+  stale=0 -> CLEAN`; `arms rc=0 in 34s: ARM-CHECK: sites=32768 names=43 arms=562 unserved=1 -> CLEAN`; 1:12:18 –
+  1:15:28 AM ET), and the image was installed by dev-image!'s own copies, by hand
+  (1:14 AM ET): `valuescript-dev.{wasm,symtab,key}`, key `a110cc08e1293196-350a620027128188`, and the cache directory
+  of that key.
+- **The universe re-minted by the first generation** (`bin/vs build mint … --into-existing --jobs 4 universe`, 12:46 –
+  1:06 AM ET, rc 0): 18 files, 9,140 records changed, diverged 0, refused 0; sessions 672.5 s wall, the whole mint
+  1,184.3 s (the price row's 733 s is a lean pair's). These are the lean records the second generation links from.
+- **Why the plan then read 12,722 stale in 154 files** (`bin/vs build --plan`, 1:06 – 1:08 AM ET): not a defect. The
+  9,140 universe records name `a110cc08`, eve's 14,832 still name `69b9c035`, so the builder of record by count is
+  still `69b9c035` and every universe record reads minted-by-another; and 3,582 eve records read "built against an
+  older" universe record. It is THE RE-STAMP half done: eve's closure minted on the installed pair's macro image is the
+  other half, and `--land` stops at its records check ("the eve family is stale") until it has run.
+- **Eve's closure on the first generation's image**, unit N's 70 files at their unmarked text
+  (`git checkout 97c8a4f76d7 -- <the 70>`), `bin/vs build eve-mint`, started 1:15:00 AM ET: 149 sources, 4,409 requests.
+  Its image compiled natively first (46 C files, about 12 minutes), then `session rc 0 · 5072 s · V 7609 · E 0`, the
+  last form at 23,057 of the session's 32,768 pages; `RECORDS-WRITE: units 11006 · records changed 11006 · diverged
+  0`, provenance carried over 10,522 re-written records; `RECORDS-CHECK: definitions 23982 · stale 0 · doubled 0 · …
+  · minter a110cc08e1293196 20043` (rc 0, 2:47 AM ET). The landing-21 pair's same mint was 4,445 s.
+- **A slow form, measured in that session**: `eve.map/hamt-assoc` (8,613 bytes) took 6 min 50 s (2:05:11 – 2:12:01 AM
+  ET) where no form before it had passed 17 s; its T row counts 1.2 s of it (analyze 1,207,077 us · ir 4,539 · emit
+  36,612). Two stacks of the busy thread, taken a minute apart, were both in the emitter's rung typing:
+  `w5-init-mt` → `w5-rung-let-mt` → `w5-sc-elide?` → `w5-sc-pure?` → `w5-rung-mt` → `w5-rung-call-mt` →
+  `w5-rung-fold-mt` → `w5-rung-dd-fold-mt` → … → `w5-env-get` → `num-equals/2`. The walk asks an operand's class again
+  at every level that asks (the fold, then the double door, then the door's operand test), so its cost multiplies with
+  the nesting of calls, and the first generation's own `w5-env-get` compares slots through the generic `num-equals`.
+  NOT FIXED here; the form to measure again on the second generation.
+- **The first generation is kept** on `r8-artifacts/ts-gen1-a110cc08` (`c45572b6799`: the pair's nine files and the
+  macro image's three), not on this branch. **Defect 4 on it** (1:17 – 1:20 AM ET): `(println 12345678901234567890)`
+  compiles (rc 0, 14 s), `(let [a (pr-str 12345678901234567890)] (println a))` compiles (13 s), and
+  `test/vs/pkt_a2_numbers_test.vs` compiles (241 s); landing 21's pair trapped on the first two.

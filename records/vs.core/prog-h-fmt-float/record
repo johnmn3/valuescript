@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-float
 source src/vs/core.vs
 span sha256:cd512cffba55e9d28902ea041e6767f4f6947b2725be439199c3e79834d627c2 783
-module fn fn.wasm sha256:28ce6b6d1610cc2f6e395efb7cb9176ab2b91cb3fb816555c841949e5a92249b 9563 kind=1
-module meta meta.wasm sha256:82d1139f6a5817f76702e6f43fb388ac8e2afbfc1a556e6aceb5d340bafbcab6 710 kind=0
+module fn fn.wasm sha256:d68e213dd299b86362b6545a44bf55359501b27bf5523ae0ca5147bfed25ee31 9875 kind=1
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -29,29 +28,13 @@ leaf fn 21 "vs.core/num-lt"
 leaf fn 22 "vs.core/num-zero?"
 leaf fn 23 "vs.core/num-sub"
 leaf fn 24 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-fmt-float"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-float"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x01v"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01w"
-leaf meta 13 "\x01p"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-lead
 inline vs.core/prog-h-fmt-trail
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75] [[:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t7 t9] [:Arith :add t11 :long t12] [:Arith :add t14 :long t15] [:Arith :add t16 :long t17] [:Arith :add t18 :long t19] [:Arith :add t21 [:any [:no-summary "vs.core/rt-seqat"]] t22] [:Arith :add t5 :double t6] [:Arith :add t7 :long t8] [:Arith :add t7 [:any [:no-summary "vs.core/rt-seqat"]] t20] [:Arith :add t8 :long t13] [:Arith :add t9 :long t10] [:Arith :div t23 :double t24] [:Arith :div t25 :double t26] [:Arith :div t27 :double t28] [:Arith :div t29 :double t30] [:Arith :div t31 :double t32] [:Arith :mul :long t11 t33] [:Arith :mul t24 :double t5] [:Arith :mul t31 :double t40] [:Arith :mul t34 :double t35] [:Arith :mul t36 :double t37] [:Arith :mul t38 :double t39] [:Arith :mul t41 :long t42] [:Arith :sub :long t1 t44] [:Arith :sub :long t33 t43] [:Arith :sub t11 :long t48] [:Arith :sub t11 [:any [:no-summary "vs.core/rt-seqat"]] t21] [:Arith :sub t11 [:any [:no-summary "vs.core/rt-strlen"]] t65] [:Arith :sub t11 t18 t57] [:Arith :sub t14 :long t50] [:Arith :sub t16 :long t51] [:Arith :sub t18 :long t52] [:Arith :sub t21 [:any [:no-summary "vs.core/rt-strlen"]] t66] [:Arith :sub t3 :long t68] [:Arith :sub t3 [:any [:no-summary "vs.core/rt-strlen"]] t45] [:Arith :sub t3 [:any [:no-summary "vs.core/rt-text-count"]] t69] [:Arith :sub t45 :long t46] [:Arith :sub t48 [:any [:no-summary "vs.core/rt-strlen"]] t67] [:Arith :sub t53 :long t54] [:Arith :sub t55 :long t56] [:Arith :sub t57 :long t58] [:Arith :sub t59 :long t41] [:Arith :sub t60 [:any [:no-summary "vs.core/rt-strlen"]] t61] [:Arith :sub t62 [:any [:no-summary "vs.core/rt-strlen"]] t63] [:Arith :sub t7 [:any [:no-summary "vs.core/rt-strlen"]] t64] [:Arith :sub t8 :long t49] [:Arith :sub t8 t14 t53] [:Arith :sub t9 :long t47] [:Arith :sub t9 t16 t55] [:Join :long t1 t70] [:Join :long t4 t7] [:Join :long t7 t11] [:Join t23 t26 t25] [:Join t23 t28 t27] [:Join t23 t35 t34] [:Join t23 t37 t36] [:Join t3 t71 t60] [:Join t34 t25 t72] [:Join t36 t27 t74] [:Join t38 t29 t59] [:Join t44 t70 t23] [:Join t46 t45 t71] [:Join t47 t51 t16] [:Join t48 t52 t18] [:Join t49 t50 t14] [:Join t68 t3 t62] [:Join t72 t23 t73] [:Join t73 t30 t29] [:Join t73 t32 t75] [:Join t73 t39 t38] [:Join t75 t40 t31]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-scat"]]]]]
 typed 0 any,long,any,long,any>any fn$t0
 typed 1 any,double,any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

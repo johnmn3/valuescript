@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.encode/import-sig
 source src/vs/wasm/encode.vs
 span sha256:b8428ab59f870c8aa64dbd18db492e972cc0e2ac6333e3faaae0f69844ca92fb 221
-module fn fn.wasm sha256:a3c74318e30ba4c4a4c8f9f0ecfc45a5ee10a9b05c60ddaffd4a8f255471a025 2796 kind=1
-module meta meta.wasm sha256:0d85c078d501b94307eca547d644422d82cd59507c9bc0dfbf26a6329721fd7a 835 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:b85ce62466b9ce76a013948d96452b777f048eff35e546d0fe2bc28868327f5c 2962 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "vs.core/rt-kwblk?"
@@ -20,28 +19,12 @@ leaf fn 12 "vs.core/rt-supersede"
 leaf fn 13 "identity"
 leaf fn 14 "\x02:none"
 leaf fn 15 "identical?"
-leaf meta 0 "vs.wasm.encode/import-sig"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01import-sig"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "(wasm/import m/f [ps] :- r) -> [ps r] (r :i32 when unsaid, nil for :none)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/fidx
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 inline vs.wasm.encode/vec-of
 type 1 [:all [t0] [] [:fn [[t0] [:tuple [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:any [:no-summary "vs.core/rt-kw-text"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,27 +3,14 @@ name vs.jit-wasm/-cid-hex
 source src/vs/jit_wasm.vs
 span sha256:4549b3fc1bedd974b11e8da2741c41d10170d3c1e0d2a57f5d6091d595837752 260
 module fn fn.wasm sha256:c1f449a884aaeb327654df31af791f3ab125a421717d305c8e70d7283a3b54eb 4364 kind=1
-module meta meta.wasm sha256:8ea46e07067d9dac6a113896a4138a813cd102d329d0baf3edd9cfefff359228 655 kind=0
 leaf fn 0 "clo-"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.ir/-ir-hex-digit"
 leaf fn 4 "str"
-leaf meta 0 "vs.jit-wasm/-cid-hex"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-cid-hex"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-cid-hex4
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

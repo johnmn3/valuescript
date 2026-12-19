@@ -2,26 +2,7 @@ vs-record 1
 name eve.codec/encode-sab-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:fb67b9e970a5727fce59fd93cc7fe1f76b110312314b83b6d81fa65df3e5299e 597
-module meta meta.wasm sha256:bf371add627ebcf8b7d7182bca91284cd3fde322e622786fc53fb59a12caa321 899 kind=0
 module fn fn.wasm sha256:d5779a1b8f892c85e7a78f55148ec47a93c2e28674636798ed50adb98b0594c8 3219 kind=1 arity=66
-leaf meta 0 "eve.codec/encode-sab-pointer"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01encode-sab-pointer"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Encode a slab pointer: [0xEE 0xDB tag off0 off1 off2 off3], a fresh byte\x0a   array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tag"
-leaf meta 12 "\x01offset"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
 leaf fn 1 "vs.core/num-ubyte"
 leaf fn 2 "vs.core/rt-store!"
@@ -30,9 +11,10 @@ leaf fn 4 "aset"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-long"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:array :long]]]]
-pipeline abi modules 456 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 405 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.codec/encode-sab-pointer" ["tag" "offset"] [1 :let "b" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "off" [4 :op "long" ["raw"] [5 :var "offset"]] [6 :let "_" [7 :any "no-axiom clojure.core/aset"] [8 :let "_'1" [9 :any "no-axiom clojure.core/aset"] [10 :let "_'2" [11 :any "no-axiom clojure.core/aset"] [12 :let "_'3" [13 :any "no-axiom clojure.core/aset"] [14 :let "_'4" [15 :any "no-axiom clojure.core/aset"] [16 :let "_'5" [17 :any "no-axiom clojure.core/aset"] [18 :let "_'6" [19 :any "no-axiom clojure.core/aset"] [20 :var "b"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

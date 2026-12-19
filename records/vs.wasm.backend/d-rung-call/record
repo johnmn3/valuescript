@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-call
 source src/vs/wasm/backend.vs
 span sha256:fe9f4d9863d2ca188ea61c46e1c6f62a8da6197a4e5b76c200013b8065709a3b 1743
-module fn fn.wasm sha256:464a13edc3090d150c647271aa8cc13dfe173defd6aae0349c2dd1b289ce4298 13973 kind=1
-module meta meta.wasm sha256:b83f910e30bc49e1828f1204ec103a700d5469daaa449693b3cbd7d1d1e63555 764 kind=0
+module fn fn.wasm sha256:0689bd7b4fab84fcb1ca082c3ef5cd05d987eb7c22a66a7adba1ec24b44ead74 14129 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-op"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -54,31 +53,14 @@ leaf fn 46 "vs.jit-wasm/emit-gap"
 leaf fn 47 "\x02:dsl-gap"
 leaf fn 48 "vs.core/rt-kvmap-own"
 leaf fn 49 "throw-error"
-leaf meta 0 "vs.wasm.backend/d-rung-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-call"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-rung-count
 inline vs.wasm.backend/d-rung-int
 inline vs.wasm.backend/d-rung-neg
 inline vs.wasm.backend/d-rung-todbl
 inline vs.wasm.backend/d-rung-unchecked
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

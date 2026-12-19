@@ -73,5 +73,7 @@ inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-sym-named?
 inline vs.analyzer/ksr-val-seq
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join :nil [:or :nil t0] [:or :nil t3]] [:Join :nil [:or :nil t3] t1] [:Join :nil t1 t2] [:Join [:or :nil t0] :nil [:or :nil t5]] [:Join t2 :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

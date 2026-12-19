@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 vs.core/num-lt
 vs.core/num-sub
 vs.core/prog-h-aiter
 vs.core/prog-h-aiter-end
 vs.core/prog-h-async-step
-vs.core/prog-h-def-meta!
 vs.core/prog-h-vfuture-done
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-seqat
-vs.core/rt-var-of-fn
 vs.macros/defn-core

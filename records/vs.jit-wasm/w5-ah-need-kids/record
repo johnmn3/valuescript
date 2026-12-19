@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-need-kids
 source src/vs/jit_wasm.vs
 span sha256:f94d8e742795610f723aeb4c196f737618f8fa630e67d8ed0f6296b3aa39500c 806
-module fn fn.wasm sha256:8533da23999bea8a99a9e1689625f0035f68694863ecc9ae26cb99449ceedc5e 8553 kind=1
-module meta meta.wasm sha256:8d27801c95d0dcff1c0bc5ad43d11d06635bce88ea3dda2ab23c2b8fa310cd09 684 kind=0
+module fn fn.wasm sha256:e083783bb35524fea0ba80070b4c9667a66ccb4ea154bb5a245a44bff729ef58 8525 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref"
@@ -16,24 +15,10 @@ leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 10 "vs.core/num-equals"
 leaf fn 11 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-ah-need-kids"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-ah-need-kids"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01tk"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-nth
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] :long]]]
-typed 0 any,any>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

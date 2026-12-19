@@ -8,7 +8,6 @@ module clo-e066a8bf426ff9b8 clo-e066a8bf426ff9b8.wasm sha256:7fb7b16ebe287f0cc1f
 module clo-a078f6380b1a2cbf clo-a078f6380b1a2cbf.wasm sha256:12624fc89b6d8d111dc4d286d8a3c37dd4e5feb50d41aab930351b814f3befbd 374 kind=1 cid=clo-a078f6380b1a2cbf capc=0 argc=2
 module clo-27a6b0364df7b955 clo-27a6b0364df7b955.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-27a6b0364df7b955 capc=0 argc=2
 module clo-619d689605985df9 clo-619d689605985df9.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-619d689605985df9 capc=0 argc=2
-module meta meta.wasm sha256:f6533bae09acde8cecb33eda902d914b13ab2fb59a5d8c099760ae1ec7378447 676 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -48,23 +47,10 @@ leaf clo-a078f6380b1a2cbf 0 "nth"
 leaf clo-a078f6380b1a2cbf 1 "vs.analyzer/ty-vars-walk"
 leaf clo-27a6b0364df7b955 0 "vs.analyzer/ty-vars-walk"
 leaf clo-619d689605985df9 0 "vs.analyzer/ty-vars-walk"
-leaf meta 0 "vs.analyzer/ty-vars-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-vars-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01acc"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-in?
 type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]] [:tuple]] [:tuple]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,6 @@ vs-record 1
 name eve.thread/bind-pool*
 source vendor/eve/src/eve/thread.cljc
 span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
-order 1
 module fn fn.wasm sha256:c45405480feb7c1e52b39a08947b882eea434bfb9aa3a4fc547e3c39b6876b03 754 kind=1 arity=66
 leaf fn 0 "eve.thread/*pool*"
 leaf fn 1 "vs.core/rt-var-of"
@@ -12,8 +11,9 @@ leaf fn 4 "clo-c13912a58bea9191"
 leaf fn 5 "clo-162e40408396c845"
 leaf fn 6 "try-runtime"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or t0 t1] [:fn [[] t2]]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread/bind-pool*" ["p" "f"] [1 :let "_" [2 :any "no-axiom push-thread-bindings"] [3 :any "op try"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

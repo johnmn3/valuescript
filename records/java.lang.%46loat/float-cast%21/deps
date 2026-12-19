@@ -1,10 +1,12 @@
--
-<
->
 java.lang.Double/toString
 java.lang.Float/MAX_VALUE
 java.lang.Number/number-arg!
-str
+vs.core/num-gt
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog--str--2
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.interop/throw!
 vs.macros/defn-core
 vs.macros/or-core

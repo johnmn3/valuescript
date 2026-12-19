@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:10c20f9058cc8a39ca87836f4352169d4e92caa8f42898f22ac62df2471e3967 233
 module fn fn.wasm sha256:3e75991a330cc6e58b12e6955068eedd7fa36e8986bdc6d0c99c736adb2b6ab2 446 kind=1
 module clo-761bee270099b5f3 clo-761bee270099b5f3.wasm sha256:23884170dfcca69cf5174c112aa4677500c3e447ddf7f4ccf6218d32f4e5e4d0 822 kind=1 cid=clo-761bee270099b5f3 capc=2 argc=0
-module meta meta.wasm sha256:991ee8dc7cddb70442423c13f08fe621fb4b420df46289d569d8c6b62c10edda 673 kind=0
 leaf fn 0 "clo-761bee270099b5f3"
 leaf fn 1 "clojure.lang.Cycle"
 leaf fn 2 "vs.core/lazy-seq-named"
@@ -14,22 +13,9 @@ leaf clo-761bee270099b5f3 2 "vs.core/prog--first"
 leaf clo-761bee270099b5f3 3 "vs.core/prog--rest"
 leaf clo-761bee270099b5f3 4 "vs.core/prog-h-lzcycle"
 leaf clo-761bee270099b5f3 5 "vs.core/frame-create"
-leaf meta 0 "vs.core/prog-h-lzcycle"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lzcycle"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cur"
-leaf meta 10 "\x01s0"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

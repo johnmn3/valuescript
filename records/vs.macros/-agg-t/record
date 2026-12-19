@@ -3,28 +3,12 @@ name vs.macros/-agg-t
 source src/vs/macros.vs
 span sha256:a76acdfba43a8fc78aa8a3da30c74feebe544fbf69ae761bf82f56644a9e2654 53
 module fn fn.wasm sha256:0433125475b536b798dd794a1eff3ca62a56cb8f959c4f0188d46438f84b1ee8 401 kind=1
-module meta meta.wasm sha256:ee62ed70f84aacbd5d23240fb37aae8fddddce18f2b4886e28062820e3f9125e 720 kind=0
 leaf fn 0 "__agg"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
-leaf meta 0 "vs.macros/-agg-t"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-t"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01base"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-sym
 type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader-host/sym"]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

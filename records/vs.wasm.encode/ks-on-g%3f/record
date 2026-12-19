@@ -2,34 +2,14 @@ vs-record 1
 name vs.wasm.encode/ks-on-g?
 source src/vs/wasm/encode.vs
 span sha256:38ff0dba3805f1230fe92b9b8473ac7a05437ac6a0b4ffbe4288051bebbb85a9 269
-module fn fn.wasm sha256:0c62aca91cee38ac9e9a87588caee185584a14308e9252cdc4e239cb3d00b7fd 1283 kind=1
-module meta meta.wasm sha256:dfe0641877793774d9384c01955357e4cfd1f4cf5709eda2ac470641ac8d40dc 837 kind=0
-leaf fn 0 "vs.form-runtime/formNth"
-leaf fn 1 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:0ec5758d516ab0d493cf50f8ea5cd6af0bb47e22a249fa1d45d1120f91928d35 1286 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "\x01KS_ON_G"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/num-ge"
-leaf meta 0 "vs.wasm.encode/ks-on-g?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ks-on-g?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "K1 INLINE: the module context defines KS_ON_G (transpile.vs ks-inline-module?)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01mx"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

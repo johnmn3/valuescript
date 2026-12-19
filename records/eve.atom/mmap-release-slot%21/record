@@ -2,27 +2,7 @@ vs-record 1
 name eve.atom/mmap-release-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5080d74e2a1b13d344d7a2769ed30960aec4a245c2ad0091e1cd3376b88fce7f 309
-module meta meta.wasm sha256:90906410d633dd1ab01650c3bb3818a8c417492161182686f01c7501720d40fa 921 kind=0
 module fn fn.wasm sha256:10110138bc411cf8e5fcefdcc3ea46cf2dc8d4af63a8f5f0ce6d750920ce7825 1131 kind=1 arity=66
-leaf meta 0 "eve.atom/mmap-release-slot!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mmap-release-slot!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Clear CURRENT_EPOCH then set STATUS back to INACTIVE."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01slot-idx"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
@@ -33,11 +13,10 @@ leaf fn 6 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf fn 7 "vs.core/rt-ptc-call3"
 leaf fn 8 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 9 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
-inline eve.atom/worker-slot-offset
-inline eve.mem/-store-i32!
 type 1 [:all [t0 t1 t2] [[:Arith :mul t1 :long t2]] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/mmap-release-slot!" ["root-r" "slot-idx"] [1 :let "_" [2 :call "eve.mem/-store-i32!" [3 :var "root-r"] [4 :call "eve.atom/worker-slot-offset" [5 :var "slot-idx"] [6 :any "op var"]] [7 :const 0]] [8 :call "eve.mem/-store-i32!" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "slot-idx"] [12 :any "op var"]] [13 :any "op var"]]]]
-cost none :any 6
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/mmap-release-slot!" ["root-r" "slot-idx"] [1 :let "_" [2 :call "eve.mem/-store-i32!" [3 :var "root-r"] [4 :call "eve.atom/worker-slot-offset" [5 :var "slot-idx"] [6 :const "#'eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"]] [7 :const 0]] [8 :call "eve.mem/-store-i32!" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "slot-idx"] [12 :const "#'eve.deftype-proto.data/OFFSET_WS_STATUS"]] [13 :const "#'eve.deftype-proto.data/WORKER_STATUS_INACTIVE"]]]]
+cost none :callee 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

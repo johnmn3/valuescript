@@ -2,28 +2,7 @@ vs-record 1
 name eve.atom/create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8c6ebfa157a85152e20ff153a94ff0bf93e9ae8f74ebc8333afeeda78db81e5d 1190
-module meta meta.wasm sha256:2813b374311e795deeeaed8df8c2e7315ea573bb65ddbe16adce7a9cb91bbd43 1282 kind=0
 module fn fn.wasm sha256:7dd617c146685804f8991c08fe9658e154627aa79c898961431448bd44ba9503 2628 kind=1 arity=67
-leaf meta 0 "eve.atom/create-mmap-atom!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01create-mmap-atom!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create the atom named kw-str in a domain, or open the one another process\x0a   created under that name first: claim a slot, write initial-val into it\x0a   while no other process can name it, then register the name\x0a   (register-name!). A process that lost frees its slot \xe2\x80\x94 the value retired as\x0a   any swap retires it \xe2\x80\x94 and opens the winner's, whose value it leaves alone.\x0a   Returns the MmapAtom."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01domain"
-leaf meta 12 "\x01kw-str"
-leaf meta 13 "\x01initial-val"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "\x02:root-r"
@@ -69,14 +48,12 @@ leaf fn 41 "eve.atom/MmapAtom--vs-shape"
 leaf fn 42 "\x02:vs-lay--1739884453"
 leaf fn 43 "vs.core/rt-struct-alloc-t"
 leaf fn 44 "vs.core/rt-struct-set-mut"
-inline eve.atom/-registry-cache
-inline eve.atom/MmapAtom--vs-new
-inline eve.atom/atom-domain-state
-inline eve.atom/jlog-note-claim!
-inline eve.atom/jlog?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil [:seq t3]] [:or :nil [:seq t4]] [:or :nil t5]] [:Seqable t1 t3] [:Seqable t5 t4]] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/create-mmap-atom!" ["domain" "kw-str" "initial-val"] [1 :let "ds" [2 :call "eve.atom/atom-domain-state" [3 :var "domain"]] [4 :let "root-r" [5 :any "dom get"] [6 :let "mine" [7 :call "eve.atom/with-domain-write" [8 :var "ds"] [9 :const :false] [10 :fn []]] [11 :let "_" [12 :if [13 :call "eve.atom/jlog?" [14 :var "ds"]] [15 :call "eve.atom/jlog-note-claim!" [16 :var "ds"] [17 :var "mine"]] [18 :const nil]] [19 :let "_'1" [20 :if [21 :any "no-axiom some?"] [22 :call "eve.atom/mmap-swap!" [23 :var "ds"] [24 :var "mine"] [25 :any "no-axiom constantly"] [26 :op "vector" []] [27 :const :false] [28 :const :false]] [29 :const nil]] [30 :let "slot" [31 :call "eve.atom/register-name!" [32 :var "ds"] [33 :var "kw-str"] [34 :var "mine"]] [35 :let "_'2" [36 :if [37 :any "no-axiom not"] [38 :call "eve.atom/mmap-swap!" [39 :var "ds"] [40 :var "mine"] [41 :any "no-axiom constantly"] [42 :op "vector" []] [43 :const :false] [44 :const :false]] [45 :const nil]] [46 :let "_'3" [47 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [48 :call "eve.atom/MmapAtom--vs-new" [49 :var "ds"] [50 :var "slot"]]]]]]]]]]]
 cost none :callee 2
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.atom/create-mmap-atom! eve.atom/jlog-note-claim! eve.atom/jlog-await! eve.atom/jlog-stale? eve.atom/heartbeat-stale? eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,16 +2,18 @@ vs-record 1
 name java.lang.Double/limbs-trim
 source src/java/lang/Double.vs
 span sha256:df18139500f476db5a68ac3d305fd62e7b07efdc51cee8c5289ce7d9625d3f93 82
-module fn fn.wasm sha256:2abf5d5bbfcf564592433e9c4a67bffc54cdfa7d128762da92a3175a71fff3d8 737 kind=1 arity=65
-leaf fn 0 "count"
-leaf fn 1 "greater-than"
+module fn fn.wasm sha256:86a1f7f1753f87ff13c4eea552a75b7056c01e8c90aee59908cc9471e6aa83df 1096 kind=1 arity=65
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
 leaf fn 2 "peek"
-leaf fn 3 "values-equal"
-leaf fn 4 "pop"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "pop"
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] t0]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/limbs-trim" ["l"] [1 :if [2 :let "and__0" [3 :any "no-axiom >"] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :recur [9 :any "no-axiom pop"]] [10 :var "l"]]]
-cost none :any 3
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/limbs-trim" ["l"] [1 :if [2 :let "and__0" [3 :op ">" ["raw" "raw"] [4 :any "count-receiver"] [5 :const 1]] [6 :if [7 :var "and__0"] [8 :any "= of other than numbers and chars"] [9 :var "and__0"]]] [10 :recur [11 :any "no-axiom pop"]] [12 :var "l"]]]
+cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

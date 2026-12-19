@@ -24,5 +24,8 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t4 t5] [:Join t1 :long t6] [:Join t4 :long t7] [:Join t6 :long t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-vconj"]]]]]
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock vs.core/prog--js--setTimeout--4 vs.core/task-set! vs.core/task-now System/currentTimeMillis
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

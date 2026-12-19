@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c816b1e60b512931
+source src/clojure/lang/Symbol.vs
+span sha256:66ad83f5eda13c0dad3ffad85b0449790aedf6be5b070debb926e9872e856731 679
+module clo-c816b1e60b512931 clo-c816b1e60b512931.wasm sha256:000bca69dc7b1c54e47fda36b207ae7401d32ed02392d3c1504364dc9d6acca8 565 kind=1 cid=clo-c816b1e60b512931 capc=0 argc=3 arity=67
+leaf clo-c816b1e60b512931 0 "vs.core/rt-get-door"
+leaf clo-c816b1e60b512931 1 "vs.core/prog--get--3"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

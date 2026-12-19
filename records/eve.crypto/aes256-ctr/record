@@ -2,27 +2,7 @@ vs-record 1
 name eve.crypto/aes256-ctr
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:b69afc40a15b3279146bdb5a58916cb03555cb2df3955cb88a148b7d142c409a 423
-module meta meta.wasm sha256:84017310dfee5c1b5e668cdf5f5587b167b091a6a2d479b69b4ca8f65195a8f4 1012 kind=0
 module fn fn.wasm sha256:07eb1d3a7869e173a2766ff85affcdb5208469b89a8ccd673e655132f5804b08 1972 kind=1 arity=67
-leaf meta 0 "eve.crypto/aes256-ctr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01aes256-ctr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "data XOR the AES-256-CTR keystream from the 16-byte iv under a 32-byte key: the kernel's row (VS's layering U1b,\x0a   2026-11-26 \xe2\x80\x94 the portable cipher ran a block at a time over persistent vectors)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01key"
-leaf meta 12 "\x01iv"
-leaf meta 13 "\x01data"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "aes256-ctr"
 leaf fn 1 "eve.crypto/b1"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -51,11 +31,10 @@ leaf fn 24 "\x02:view-bytes"
 leaf fn 25 "vs.core/rt-get-door"
 leaf fn 26 "vs.core/prog--get--2"
 leaf fn 27 "vs.core/rt-lng-bits"
-inline eve.crypto/out
-inline eve.crypto/sized!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get [:or :nil t0] [:key :c] t3] [:Get [:or :nil t0] [:key :n] t4] [:Get [:or :nil t0] [:key :off] t5] [:Get [:or :nil t1] [:key :c] t6] [:Get [:or :nil t1] [:key :n] t7] [:Get [:or :nil t1] [:key :off] t8] [:Get [:or :nil t2] [:key :c] t9] [:Get [:or :nil t2] [:key :n] t10] [:Get [:or :nil t2] [:key :off] t11]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto/aes256-ctr" ["key" "iv" "data"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-aes-ctr"]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

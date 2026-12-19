@@ -5,7 +5,6 @@ span sha256:d57d7e83db7da59a449832892308c598df3648e5c1449a88101b8c73bea46244 993
 module fn fn.wasm sha256:81d7cda9c6f47c43f7a42802dd78bc1a0dd5e379abbbd2aef6fd016d4bfe30f2 3142 kind=1
 module clo-4a590bd8c7fe2aa3 clo-4a590bd8c7fe2aa3.wasm sha256:9e5a1facf15750f274b0951f0c3b571a1608c8b4dabde7af438a5ec1bc7f3ed4 1069 kind=1 cid=clo-4a590bd8c7fe2aa3 capc=0 argc=1
 module clo-19c9837b6a4cd4db clo-19c9837b6a4cd4db.wasm sha256:e1683e424a417d9f6438bbecbf7c619ac2b327d4dc81e22bdb30b52235bfdb9c 351 kind=1 cid=clo-19c9837b6a4cd4db capc=0 argc=1
-module meta meta.wasm sha256:a6e2da7e424ee6298bae16d67e2d2df2678370298ee5f36c091366287a67c086 695 kind=0
 leaf fn 0 "vs.analyzer/wit-type-or-bare"
 leaf fn 1 "void"
 leaf fn 2 "vs.analyzer/accumulator-1"
@@ -40,22 +39,10 @@ leaf clo-4a590bd8c7fe2aa3 1 "prim"
 leaf clo-4a590bd8c7fe2aa3 2 "vs.core/num-equals"
 leaf clo-4a590bd8c7fe2aa3 3 "vs.analyzer/wit-name"
 leaf clo-19c9837b6a4cd4db 0 "vs.analyzer/wit-name"
-leaf meta 0 "vs.analyzer/vs-classify-tuple-param"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-classify-tuple-param"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01type-or-pair"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-is-wit-primitive
 inline vs.analyzer/vs-prim-size
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

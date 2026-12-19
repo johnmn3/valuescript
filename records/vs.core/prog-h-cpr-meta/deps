@@ -1,16 +1,10 @@
-clojure.core/merge
-list
 vs.core/num-equals
 vs.core/prog--meta--1
 vs.core/prog-h-cpr
 vs.core/prog-h-cpr-coll?
-vs.core/prog-h-def-meta!
 vs.core/rt-count
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-scat
 vs.core/rt-seqat
 vs.core/rt-sym?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

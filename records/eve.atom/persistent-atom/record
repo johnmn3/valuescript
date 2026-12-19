@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/persistent-atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:0deaae8b4969de6b97f756bd0167a0d238106dbfc635a57a101ae947c9f46d8d 431
-module meta meta.wasm sha256:c53a66ab129133774e7624eae6f07b82cda887dccee5f74ff0e505073279d689 1013 kind=0
 module fn fn.wasm sha256:4d4a6ce06235243b014885c7ac9f0f217fbdc1a7b2ae6fad8420533affa8cda2 3273 kind=1 arity=65 rest=1
-leaf meta 0 "eve.atom/persistent-atom"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01persistent-atom"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create or look up a named persistent atom in an mmap domain.\x0a     (persistent-atom ::counter 0)\x0a     (persistent-atom {:id ::counter :persistent \"./my-db\"} 0)\x0a     (persistent-atom 0)\x0a   Returns an MmapAtom."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01args"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "=="
 leaf fn 2 "\x02:value"
@@ -69,13 +50,15 @@ leaf fn 43 "vs.core/rt-win-q2"
 leaf fn 44 "assoc"
 leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 46 "eve.atom/create-mmap-atom!"
-inline eve.atom/atom-name
-inline eve.atom/lookup-or-create-mmap-atom!
-inline eve.atom/parse-persistent-atom-args
-inline eve.atom/resolve-domain
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/persistent-atom" [] [1 :any "no typed core"]]
 cost none :any 1
+caps wasi:cli/environment wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:cli/environment eve.atom/persistent-atom eve.atom/resolve-domain eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.region/open-mmap-region vs.base.region/map-file! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+caps-path wasi:clocks/wall-clock eve.atom/persistent-atom eve.atom/resolve-domain eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/claim-live-slot! eve.atom/write-heartbeat! eve.process/now-ms System/currentTimeMillis
+caps-path wasi:filesystem/preopens eve.atom/persistent-atom eve.atom/resolve-domain eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+caps-path wasi:filesystem/types eve.atom/persistent-atom eve.atom/resolve-domain eve.atom/persistent-atom-domain eve.atom/open-mmap-domain! eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

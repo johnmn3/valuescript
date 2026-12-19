@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-served-long-if?
 source src/vs/jit_wasm.vs
 span sha256:ca8fe0ec9b5b213e5c267bc2a57a7e6b6a71e15fc6d694f1819c371a94f3c400 326
-module fn fn.wasm sha256:b27dbc44656c71c4557337dd82689c1c629b68e31808e36392234482f693bada 1782 kind=1
+module fn fn.wasm sha256:48e04886a6961d5673310a4b0d6f1abf599b2f785ff92ad7946df20b5e9eabe6 1938 kind=1
 module meta meta.wasm sha256:f6609648765da58e0cca011f6afb651647fb3f926ee8856566b51d057ce00530 691 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
@@ -38,5 +38,7 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-f3h?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-served-long-if? vs.jit-wasm/w5-f3h? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

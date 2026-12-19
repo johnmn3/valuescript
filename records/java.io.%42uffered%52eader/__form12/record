@@ -1,11 +1,11 @@
 vs-record 1
 name java.io.BufferedReader/__form12
 source src/java/io/BufferedReader.vs
-span sha256:56acdd75e2c0572e46852da3d9dfe7d76d39bf07d5081cc487fa53ab6cf81f2d 1131
+span sha256:87ce89bc4ad6ffc0f491210669561a713f2ec6727dfaf5bc64e5d998a9ab744f 1157
 module meta meta.wasm sha256:1d147ead77233da2bf62c97ecf1ff81a1f417c9048993c3370dbe0def9f95d4a 491 kind=0
 leaf meta 0 "java.io.BufferedReader/text-line"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 139 stream
+pipeline abi modules 135 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

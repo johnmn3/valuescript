@@ -2,28 +2,7 @@ vs-record 1
 name eve.thread.pool/submit-through!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:dd9cb4ca12711c29507f935bf9fcda1eb37d832bb9da591fc66b310d79ad741b 558
-module meta meta.wasm sha256:e700e64093cf9179c44be640c6eb128b3ceb746ee180a9b0b56329298326e9fd 1092 kind=0
 module fn fn.wasm sha256:cbe56f960ad217738edfa7fd8af51693b1722ae7e34656a1ed13bd63af907d6d 1404 kind=1 arity=67
-leaf meta 0 "eve.thread.pool/submit-through!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01submit-through!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Submit the calls of pmap-calls' cursor st until index upto is submitted or the calls end; each call realized and\x0a   submitted once, the cursor holding what is submitted (by index) and the calls not yet realized."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01st"
-leaf meta 13 "\x01upto"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "assoc"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -44,8 +23,9 @@ leaf fn 16 "conj"
 leaf fn 17 "rest"
 leaf fn 18 "swap!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t3 [:any :call-any] :keyword] [:Counted t3] [:Get t4 [:key :futs] t3] [:Get t4 [:key :more] t5] [:Join [:map :keyword t6] t1 t4] [:Seqable [:or :nil t7] t8] [:Seqable t1 [:tuple :keyword t6]] [:Seqable t5 t7]] [:fn [[t0 [:atom t1] t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/submit-through!" ["p" "st" "upto"] [1 :let "assoc__h8" [2 :any "op var"] [3 :loop [] [4 :let "map__0" [5 :any "dom deref"] [6 :let "map__0'1" [7 :if [8 :any "no-axiom clojure.core/seq?"] [9 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [10 :var "map__0"]] [11 :let "futs" [12 :any "dom get"] [13 :let "more" [14 :any "dom get"] [15 :if [16 :let "and__0" [17 :any "no-axiom vs.core/num-le"] [18 :if [19 :var "and__0"] [20 :any "no-axiom some?"] [21 :var "and__0"]]] [22 :let "_" [23 :let "if_let__0" [24 :any "no-axiom seq"] [25 :if [26 :var "if_let__0"] [27 :let "s" [28 :var "if_let__0"] [29 :let "vec__0" [30 :any "no-axiom first"] [31 :let "f" [32 :any "no-axiom clojure.core/nth"] [33 :let "args" [34 :any "no-axiom clojure.core/nth"] [35 :any "no-axiom swap!"]]]]] [36 :any "no-axiom swap!"]]] [37 :recur]] [38 :const nil]]]]]]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/submit-through!" ["p" "st" "upto"] [1 :let "assoc__h8" [2 :const :other] [3 :loop [] [4 :let "map__0" [5 :any "dom deref"] [6 :let "map__0'1" [7 :if [8 :any "no-axiom clojure.core/seq?"] [9 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [10 :var "map__0"]] [11 :let "futs" [12 :any "dom get"] [13 :let "more" [14 :any "dom get"] [15 :if [16 :let "and__0" [17 :any "no-axiom vs.core/num-le"] [18 :if [19 :var "and__0"] [20 :any "no-axiom some?"] [21 :var "and__0"]]] [22 :let "_" [23 :let "if_let__0" [24 :any "no-axiom seq"] [25 :if [26 :var "if_let__0"] [27 :let "s" [28 :var "if_let__0"] [29 :let "vec__0" [30 :any "no-axiom first"] [31 :let "f" [32 :any "no-axiom clojure.core/nth"] [33 :let "args" [34 :any "no-axiom clojure.core/nth"] [35 :any "no-axiom swap!"]]]]] [36 :any "no-axiom swap!"]]] [37 :recur]] [38 :const nil]]]]]]]]]
+cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

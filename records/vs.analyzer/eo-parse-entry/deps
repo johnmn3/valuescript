@@ -1,6 +1,4 @@
-clojure.core/merge
 conj
-list
 nth
 string-ends-with?
 string-length
@@ -17,12 +15,8 @@ vs.core/num-equals
 vs.core/num-lt
 vs.core/num-shl
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-supersede
 vs.core/rt-text-subs3
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

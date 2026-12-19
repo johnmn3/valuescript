@@ -1,11 +1,10 @@
 vs-record 1
 name java.util.Random/__form29
 source src/java/util/Random.vs
-span sha256:3d9571c062c5f9afc13b055ea51386375e41e9c043a495a0d56cecabf8b554b8 521
+span sha256:4c0968014061dd07d3f1369ff3a4f267ea0935827c16efe5dbc21d5c64600b57 523
 module meta meta.wasm sha256:3f06fbd43bbea4dcc9fc53adfc81f6cfdbf419f997aa6dbaf687d71f16db6d12 491 kind=0
 leaf meta 0 "java.util.Random/-next-gaussian!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 21 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

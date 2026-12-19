@@ -3,25 +3,12 @@ name vs.jit-wasm/body-has-formread
 source src/vs/jit_wasm.vs
 span sha256:80c3f2dfe5dbf430e423c84ca758c0cff77419f9b2195e017f7cb264555b0c8a 50
 module fn fn.wasm sha256:a84870ea6e3c4803cd7902a45c4363a0313cfcaf0ca60c83f56f517374db8c4a 398 kind=1
-module meta meta.wasm sha256:b037172dd4619036bca5662edda1ce6b08e297808fb2c9614a00da0481add103 675 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w8-walk"
-leaf meta 0 "vs.jit-wasm/body-has-formread"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01body-has-formread"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w8-body
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

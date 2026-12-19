@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-unbox-one
 source src/vs/jit_wasm.vs
 span sha256:b13fc10fcd3da9c364f8594d45579da08a48478e28a2fccaad600723ed3dc4b3 474
-module fn fn.wasm sha256:d6397ba90372c1cd91188fd53678e15339c5d60c961caf23e6b11319ea8d857a 898 kind=1
-module meta meta.wasm sha256:3f5e6ad62a6b852480653852759256ee65ca02f5fbf46611d6829ea64857e3f6 709 kind=0
+module fn fn.wasm sha256:893e23897fe91f976f05b780ed52bcb736dd2896a9dad8f3c905eb192f155368 781 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
@@ -13,25 +12,8 @@ leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 6 "vs.jit.wasm-builder/i32-load"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 8 "vs.jit.wasm-builder/local-set"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-emit-guard-unbox-one"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-guard-unbox-one"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01p"
-leaf meta 11 "\x01a"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
-typed 0 any,long,long>any fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/local-set"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

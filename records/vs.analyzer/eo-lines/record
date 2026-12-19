@@ -3,26 +3,13 @@ name vs.analyzer/eo-lines
 source src/vs/analyzer.vs
 span sha256:fd9ea0fc1fe6783f677e14f4a364a6bfe72fd394cca8f9d215d4d1574de3422b 158
 module fn fn.wasm sha256:2f4a2545f0fba0907a1fb6e841448c811cd003dec315f368e3e9b9841675bae8 488 kind=1
-module meta meta.wasm sha256:f583bf3a850b9ffbf75f0fa8e4b2cd3a8d3181a2ed0e5813a8112c5ae6ada4d4 660 kind=0
 leaf fn 0 "vs.analyzer/eo-summary-entry"
 leaf fn 1 "vs.analyzer/eo-effect-line"
 leaf fn 2 "vs.analyzer/eo-own-line"
 leaf fn 3 "vector"
 leaf fn 4 "vs.core/rt-drop-own"
-leaf meta 0 "vs.analyzer/eo-lines"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-lines"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01summary"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t1] [:Get t0 [:key :arity] t8] [:Get t0 [:key :effect] t2] [:Get t0 [:key :own] t6] [:Get t0 [:key :rest] t9] [:Get t2 [:key :cells] t3] [:Get t2 [:key :labels] t4] [:Get t2 [:key :latent] t5] [:Get t6 [:key :params] t1] [:Get t6 [:key :result] t7] [:Seqable t1 t10] [:Seqable t7 :string]] [:fn [[t0] [:vec :string]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

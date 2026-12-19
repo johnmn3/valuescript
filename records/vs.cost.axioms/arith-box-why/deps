@@ -1,8 +1,3 @@
-clojure.core/merge
 str
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.axioms/box-around
 vs.cost.axioms/box-result

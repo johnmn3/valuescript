@@ -3,7 +3,6 @@ name vs.analyzer/pl-push!
 source src/vs/analyzer.vs
 span sha256:ba08c492d6090d22cc7a237c41669e7f12bf4f0840e2d000c606ae74e69b698d 167
 module fn fn.wasm sha256:f71b04206aa5f8b75a59fe26007dd1e4b4fbcfc74df0f4074be5c53d9a9aaadc 1097 kind=1
-module meta meta.wasm sha256:06f7bdbc4ab27b394ab6f5d2fd41c5a9149782ae3b0c60278dca24f02324cac2 655 kind=0
 leaf fn 0 "vs.analyzer/pl-out"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,21 +14,9 @@ leaf fn 7 "js-nth"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.analyzer/make-vector"
 leaf fn 10 "reset!"
-leaf meta 0 "vs.analyzer/pl-push!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-push!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ir"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

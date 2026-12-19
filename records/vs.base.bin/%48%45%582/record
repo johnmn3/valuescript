@@ -2,17 +2,18 @@ vs-record 1
 name vs.base.bin/HEX2
 source src/vs/base/bin.vs
 span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
-module value value.wasm sha256:6869dda40fae814cf3e54abf18bc554825383042d0ba4c02f1e837e107c3b0f2 664 kind=2
+module value value.wasm sha256:ae8b982be8817c82793fed0daac0347c71251021dba7c45fe319b9746ca90327 664 kind=2
 leaf value 0 "vs.base.bin/HEX2"
 leaf value 1 "0123456789abcdef"
 leaf value 2 "identity"
-leaf value 3 "clo-eefe16dca5062877"
+leaf value 3 "clo-c985f38505a08f96"
 leaf value 4 "range"
 leaf value 5 "vec"
 leaf value 6 "vs.core/rt-def-set!"
 type 1 [:vec [:any [:no-summary "lazy-seq*"]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.bin/HEX2" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

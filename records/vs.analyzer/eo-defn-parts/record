@@ -3,7 +3,6 @@ name vs.analyzer/eo-defn-parts
 source src/vs/analyzer.vs
 span sha256:911e7d1552ce14c34e654724168a95482ec6a3e9264a4bc1a040c3a4f293fec1 768
 module fn fn.wasm sha256:d95be6c6f4d29ad3dcc8d1ada4643e456c5fa5d2b39aa4d85f292c25b619e06f 3405 kind=1
-module meta meta.wasm sha256:62cac68b4d363378ffe93b3deb72af16e5c406450ae6b1aac090af87497ed4b1 667 kind=0
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "vs.analyzer/f6-row-hn"
 leaf fn 2 "defn"
@@ -20,22 +19,10 @@ leaf fn 12 "vs.analyzer/reader-accum-push"
 leaf fn 13 "vs.analyzer/make-list"
 leaf fn 14 "vs.analyzer/accumulator-2"
 leaf fn 15 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/eo-defn-parts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-defn-parts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

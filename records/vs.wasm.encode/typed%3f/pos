@@ -1,12 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+112 2 2 6 2 42 vs.compiler-utils/form-nth-or
-b0+290 2 2 3 2 46
-b0+296 0 0 0 0 0
-b0+297 2 2 27 2 37
-b0+307 2 2 6 2 42 vs.compiler-utils/form-nth-or
-b0+417 2 2 3 2 46
-b0+423 0 0 0 0 0
-b1+35 2 2 6 2 42 vs.compiler-utils/form-nth-or
-b1+213 2 2 3 2 46
-b1+219 0 0 0 0 0
+b0+25 2 2 6 2 42
+b0+27 2 2 27 2 37
+b0+37 2 2 6 2 42
+b0+45 2 2 3 2 46
+b0+51 0 0 0 0 0

@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/set-foreign-policy!
 source vendor/eve/src/eve/atom.cljc
 span sha256:98631403dacef9ee05ceffd02777480e45bd8c53385e311c413ae740fbf74e75 405
-module meta meta.wasm sha256:e687a6d3263d7c4456fc8cff50ae0750f7efee1e2e39e91a3c60effafed1ac1d 1078 kind=0
 module fn fn.wasm sha256:071bdccf8eae7588848a4dfe3f8ddc459ae733b2b5093adc8369134e17b7fe3d 1369 kind=1 arity=66
-leaf meta 0 "eve.atom/set-foreign-policy!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01set-foreign-policy!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "What swap! on a's domain does with a slab-backed value of another domain:\x0a   :throw (default), :copy (materialize it through the host and write it\x0a   here) or :zip (lane T1: detach and place it block for block, no host\x0a   collection built \xe2\x80\x94 eve.flat.transfer)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01policy"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "*assert*"
 leaf fn 1 "vs.core/rt-dyn"
 leaf fn 2 "\x02:throw"
@@ -45,10 +26,11 @@ leaf fn 19 "vs.core/rt-get-door"
 leaf fn 20 "vs.core/prog--get--2"
 leaf fn 21 "vs.core/rt-reset-door"
 leaf fn 22 "vs.core/prog--reset!--2"
-inline eve.atom/atom-domain-state
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/set-foreign-policy!" ["a" "policy"] [1 :let "_" [2 :if [3 :any "no-axiom vs.core/rt-dyn"] [4 :if [5 :any "no-axiom not"] [6 :any "op throw"] [7 :const nil]] [8 :const nil]] [9 :any "dom reset!"]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

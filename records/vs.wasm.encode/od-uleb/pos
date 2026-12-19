@@ -6,7 +6,7 @@ b0+211 2 1 55 1 74 vs.wasm.encode/od-put-uleb
 b0+448 2 1 20 1 77
 b0+451 0 0 0 0 0
 b0+452 2 1 28 1 53 vs.wasm.encode/od-leaf
-b0+903 2 1 20 1 77
-b0+905 2 1 55 1 74 vs.wasm.encode/od-put-uleb
-b0+1613 2 1 20 1 77
-b0+1616 0 0 0 0 0
+b0+1062 2 1 20 1 77
+b0+1064 2 1 55 1 74 vs.wasm.encode/od-put-uleb
+b0+1931 2 1 20 1 77
+b0+1934 0 0 0 0 0

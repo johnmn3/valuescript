@@ -2,32 +2,15 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-lo-eq
 source src/vs/jit_wasm.vs
 span sha256:684bcb570a3cb0f03e04286e94ab52478f9ef4986684c0a84e00c060607ed244 124
-module fn fn.wasm sha256:b4e999c080213f1b5862448be678a398aa21131dcdcc0223bfcca2c8c4064c80 800 kind=1
-module meta meta.wasm sha256:d88e816b9d46fa31ff0af55b8a350fdf26a3089f4f5fb943f25f4b29af1b43e4 679 kind=0
+module fn fn.wasm sha256:8b41d70d40e58b7169451c7b99ea04184ed722de10cfd5e00da619f9ed427b3c 579 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.jit.wasm-builder/local-get"
 leaf fn 3 "vs.jit.wasm-builder/i32-load"
 leaf fn 4 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 5 "vs.jit.wasm-builder/i32-eq"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w6k-emit-lo-eq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6k-emit-lo-eq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w6k-emit-lo
-type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
-typed 0 any,long>any fn$t0
-layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/i32-eq"]]]]]
+caps
+layout none
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

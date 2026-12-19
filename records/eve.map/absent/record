@@ -3,26 +3,14 @@ name eve.map/absent
 source vendor/eve/src/eve/map.cljc
 span sha256:eaad29588734c775589be582e8dceec62256f9521885bcb727911a4f6473786f 50
 module value value.wasm sha256:4ab0fa4dca3cce0496c5558471d8ed694442f410f17666ed7078240d1e6fb4f8 491 kind=2
-module meta meta.wasm sha256:c409ccc56334b5d1b8b992c92b225dd3b21d35831da8e721a0f6acc8e0fa8984 676 kind=0
 leaf value 0 "eve.map/absent"
 leaf value 1 "\x02:eve.map/absent"
 leaf value 2 "volatile!"
 leaf value 3 "vs.core/rt-def-set!"
-leaf meta 0 "eve.map/absent"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01absent"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:volatile :keyword]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/absent" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

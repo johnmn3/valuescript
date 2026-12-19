@@ -2,21 +2,25 @@ vs-record 1
 name java.util.UUID/-nibble
 source src/java/util/UUID.vs
 span sha256:efdd92b38e3b37a675e3399f83651b54b24ca7414a0999a6975be1cb9dd28199 84
-module fn fn.wasm sha256:40313b8168634756d8394c3c8326712f5f644717bddc16047ec8e7cd4dcc0411 755 kind=1 arity=66
+module fn fn.wasm sha256:87f81af0d6644748f5b34b90d38fd1b5c4a413746a55a1e706b09d60180ae7d6 812 kind=1 arity=66
 leaf fn 0 "\x02:uuid"
-leaf fn 1 "get"
-leaf fn 2 "-"
-leaf fn 3 ""
-leaf fn 4 "clojure.string/replace"
-leaf fn 5 "subs"
-leaf fn 6 "java.util.UUID/-hex-digits"
-leaf fn 7 "lookup-value"
-leaf fn 8 "clojure.string/lower-case"
-leaf fn 9 "clojure.string/index-of"
-type 1 [:all [t0 t1] [[:Get t0 [:key :uuid] t1]] [:fn [[t0 :long] [:any [:no-summary "clojure.string/index-of"]]]]]
-pipeline abi modules 24 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/-nibble" ["u" "k"] [1 :call "java.util.UUID/-hex-value" [2 :any "no-axiom subs"]]]
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "-"
+leaf fn 4 ""
+leaf fn 5 "vs.core/char-replace"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/rt-text-subs3"
+leaf fn 8 "java.util.UUID/-hex-digits"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/char-lower-case"
+leaf fn 11 "vs.core/char-index-of"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long t2] [:Get t0 [:key :uuid] t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/char-index-of"]]]]]
+pipeline abi modules 20 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/-nibble" ["u" "k"] [1 :call "java.util.UUID/-hex-value" [2 :any "no-axiom vs.core/rt-text-subs3"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

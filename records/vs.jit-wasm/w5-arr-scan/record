@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-arr-scan
 source src/vs/jit_wasm.vs
 span sha256:90211cde8d683ed20d7cac9d11ee61fd600f15abf622593a4c57bdfffdc73cb5 903
 module fn fn.wasm sha256:3a45fb66a3bd095f7867741973ec14def82198d96b7660e57df8baf6fe736673 7982 kind=1
-module meta meta.wasm sha256:b6d80ae235b9b53aef6ff054890ca4af33f9a5a27ee54d4c54d3a69ecf301771 690 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/w5-arr-scan-mark"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref-count"
@@ -15,23 +14,9 @@ leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 9 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 10 "vs.jit-wasm/ir-count"
-leaf meta 0 "vs.jit-wasm/w5-arr-scan"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-arr-scan"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01mask"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1 :long] :long]]]
 typed 0 any,any,long>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-arr-scan vs.jit-wasm/w5-arr-scan-mark vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

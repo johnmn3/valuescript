@@ -1,0 +1,14 @@
+vs-record 1
+name clo-974540b609968aa2
+source src/java/lang/Class.vs
+span sha256:ce11e79aba1b72e427fe1bc2e955d51ccfc219432f75ebeb430688ef353afb65 1979
+module clo-974540b609968aa2 clo-974540b609968aa2.wasm sha256:e8b4137fb6d6354736bdca5d1017f9a4d3dd24ad34ded915377380e83a7dcc75 770 kind=1 cid=clo-974540b609968aa2 capc=0 argc=1 arity=65
+leaf clo-974540b609968aa2 0 "\x02:name"
+leaf clo-974540b609968aa2 1 "vs.core/rt-get-door"
+leaf clo-974540b609968aa2 2 "vs.core/prog--get--2"
+leaf clo-974540b609968aa2 3 "."
+leaf clo-974540b609968aa2 4 "vs.core/char-last-index-of"
+leaf clo-974540b609968aa2 5 ""
+leaf clo-974540b609968aa2 6 "vs.core/rt-text-subs3"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

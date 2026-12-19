@@ -42,8 +42,9 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/ICell--vs-sat?" ["this"] [1 :let "k__" [2 :if [3 :any "no-axiom vs.core/prog-h-vs-type"] [4 :any "no-axiom vs.core/prog-h-vs-type"] [5 :if [6 :any "no-axiom clojure.core/map?"] [7 :const :other] [8 :if [9 :any "no-axiom clojure.core/string?"] [10 :const :other] [11 :if [12 :any "no-axiom clojure.core/number?"] [13 :const :other] [14 :if [15 :any "no-axiom clojure.core/boolean?"] [16 :const :other] [17 :if [18 :any "no-axiom clojure.core/nil?"] [19 :const :other] [20 :if [21 :any "no-axiom clojure.core/fn?"] [22 :const :other] [23 :if [24 :any "no-axiom clojure.core/keyword?"] [25 :const :other] [26 :if [27 :op "vector?" ["any"] [28 :var "this"]] [29 :const :other] [30 :if [31 :any "no-axiom clojure.core/symbol?"] [32 :const :other] [33 :if [34 :any "no-axiom clojure.core/set?"] [35 :const :other] [36 :if [37 :any "no-axiom clojure.core/list?"] [38 :const :other] [39 :if [40 :any "no-axiom clojure.core/seq?"] [41 :const :other] [42 :if [43 :any "no-axiom vs.core/rt-regex?"] [44 :const :other] [45 :const :other]]]]]]]]]]]]]]] [46 :loop [["ms__" [47 :any "no-axiom clojure.core/vals"]]] [48 :if [49 :any "no-axiom clojure.core/seq"] [50 :if [51 :let "t__" [52 :any "no-axiom clojure.core/first"] [53 :let "or__0" [54 :any "no-axiom clojure.core/contains?"] [55 :if [56 :var "or__0"] [57 :var "or__0"] [58 :let "or__1" [59 :any "no-axiom clojure.core/some?"] [60 :if [61 :var "or__1"] [62 :var "or__1"] [63 :let "and__0" [64 :any "no-axiom clojure.core/some?"] [65 :if [66 :var "and__0"] [67 :any "no-axiom clojure.core/contains?"] [68 :var "and__0"]]]]]]]] [69 :const :true] [70 :recur [71 :any "no-axiom clojure.core/rest"]]] [72 :const :false]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

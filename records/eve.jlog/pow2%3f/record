@@ -2,30 +2,14 @@ vs-record 1
 name eve.jlog/pow2?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:b59e102615a2ce5399c286dfa5b02bd5fbbfc19b0ba7a2b3c6b98dbc37f2e3a5 60
-module meta meta.wasm sha256:f9d69a51e6796a2e141d17cee16cfd6467d359ae4fe6c2557e2db5e512d4becd 780 kind=0
 module fn fn.wasm sha256:38ec595139f2c24d794a0b563e25747fd13f6e9a9009300b3be7089d79861362 976 kind=1 arity=65
-leaf meta 0 "eve.jlog/pow2?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pow2?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-pos?"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/num-dec"
 type 1 [:fn [[:long] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/pow2?" ["n"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-pos?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-zero?"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

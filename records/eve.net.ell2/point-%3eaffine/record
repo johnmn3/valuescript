@@ -2,29 +2,7 @@ vs-record 1
 name eve.net.ell2/point->affine
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:0c5f21250dc2553384c9e95f927a658eac1272f81202a52b85feaaf3d205dab0 127
-module meta meta.wasm sha256:d224e684cb263266752c3fdd8dddf4e5c81a4ca5fd3f9a8a85aef24bf2b89829 880 kind=0
 module fn fn.wasm sha256:a648b9caa47831326a92fe4c4c8f54f13b76f97211b0cefcc722631c2653c6d2 820 kind=1 arity=66
-leaf meta 0 "eve.net.ell2/point->affine"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ell2"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01point->affine"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[x y] (limbs) of a point"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01modpow"
-leaf meta 12 "\x01x"
-leaf meta 13 "\x01y"
-leaf meta 14 "\x01z"
-leaf meta 15 "\x01_"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.net.ell2/P-2-BE"
 leaf fn 2 "lookup-value"
@@ -34,10 +12,11 @@ leaf fn 5 "vec"
 leaf fn 6 "eve.net.ell2/P-BE"
 leaf fn 7 "eve.net.ed25519/unpack25519"
 leaf fn 8 "eve.net.ed25519/fmul"
-inline eve.net.ell2/finv
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ell2/point->affine" ["modpow" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "x" [4 :any "no-axiom clojure.core/nth"] [5 :let "y" [6 :any "no-axiom clojure.core/nth"] [7 :let "z" [8 :any "no-axiom clojure.core/nth"] [9 :let "_" [10 :any "no-axiom clojure.core/nth"] [11 :let "zi" [12 :call "eve.net.ell2/finv" [13 :var "modpow"] [14 :var "z"]] [15 :any "vector-items"]]]]]]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

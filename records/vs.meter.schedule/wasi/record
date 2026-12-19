@@ -3,7 +3,6 @@ name vs.meter.schedule/wasi
 source src/vs/meter/schedule.vs
 span sha256:cbd63423b38057065ac8026d8fd395dca8166611c23846a8040f934a8cb6c2d5 129
 module fn fn.wasm sha256:024b123f8b0784c71059be0811ef821bea6d3fcf681aff044332bc7e082300d4 523 kind=1
-module meta meta.wasm sha256:90f87fae83bf4dafef843f903fd86e6e5816e594e6620ad9c71a7e8169168df7 714 kind=0
 leaf fn 0 "\x02:sig"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "\x02:unit"
@@ -12,23 +11,8 @@ leaf fn 4 "\x02:charge"
 leaf fn 5 "\x02:status"
 leaf fn 6 "\x02:uncalibrated"
 leaf fn 7 "vs.core/rt-kvmap-own"
-leaf meta 0 "vs.meter.schedule/wasi"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasi"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01params"
-leaf meta 10 "\x01results"
-leaf meta 11 "\x01unit"
-leaf meta 12 "\x01measure"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-lazy-ctor-name?
 source src/vs/jit_wasm.vs
 span sha256:ee4046881104502403bf999973412f6cf616941b7087751db65e1f9cc9777d33 432
 module fn fn.wasm sha256:d2f9cc1fdd7706560b4e0e37697761a70c7fb99682a7129b723d958aa7f35624 2638 kind=1
-module meta meta.wasm sha256:b9a0932f711bae35125dd2c33595c47ee8e1d237c30f991d0a6c54ac6f5790a5 675 kind=0
 leaf fn 0 "take"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "drop"
@@ -26,20 +25,7 @@ leaf fn 18 "distinct"
 leaf fn 19 "dedupe"
 leaf fn 20 "reductions"
 leaf fn 21 "interpose"
-leaf meta 0 "vs.jit-wasm/w5-lazy-ctor-name?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-lazy-ctor-name?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

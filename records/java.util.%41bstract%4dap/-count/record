@@ -2,17 +2,19 @@ vs-record 1
 name java.util.AbstractMap/-count
 source src/java/util/AbstractMap.vs
 span sha256:62f8d5f47f3340b2fde8151cd01b57ab6ffae78ea9579b5f4de4c2ae988bc45d 89
-module fn fn.wasm sha256:f59698b0b8b3d535a1ef88acce36d4daeb788915f3fc573bea6234744936091b 603 kind=1 arity=65
+module fn fn.wasm sha256:f5910cb94b3bc8742435d02c0a7bb898170b64a847c920e8ef5a1978abe3abf8 749 kind=1 arity=65
 leaf fn 0 "\x02:sorted"
-leaf fn 1 "get"
-leaf fn 2 "true?"
-leaf fn 3 "\x02:es"
-leaf fn 4 "count"
-leaf fn 5 "\x02:m"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "true?"
+leaf fn 4 "\x02:es"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "\x02:m"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Counted t2] [:Get t0 [:key :es] t1] [:Get t0 [:key :m] t2] [:Get t0 [:key :sorted] t3]] [:fn [[t0] :long]]]
 pipeline abi modules 7 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractMap/-count" ["st"] [1 :if [2 :any "no-axiom true?"] [3 :any "no-axiom count"] [4 :any "no-axiom count"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractMap/-count" ["st"] [1 :if [2 :any "no-axiom true?"] [3 :any "count-receiver"] [4 :any "count-receiver"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

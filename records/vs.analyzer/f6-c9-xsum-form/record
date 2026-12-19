@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-xsum-form
 source src/vs/analyzer.vs
 span sha256:1ef03638da2ff5f50c2719f1dfd5ea6041592e5c62c7ea3548dd3e651e8fc83c 1622
-module fn fn.wasm sha256:c9bf86bea624c8bbf355f8b0c324c6e8e68a1d7cc792688fa6d46990312236d2 5248 kind=1
-module meta meta.wasm sha256:25c4d8ce6a7086b18938e912556292d054987bf76fde78f14192181aa8f539ee 725 kind=0
+module fn fn.wasm sha256:3edc744d726bddf094422efa76a7776e6be23507135f7c97b471837ff8618882 5560 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -32,24 +31,8 @@ leaf fn 24 "vs.fold"
 leaf fn 25 "vs.reader-host/keyword"
 leaf fn 26 "vs.analyzer/accumulator-3"
 leaf fn 27 "vs.analyzer/accumulator-4"
-leaf meta 0 "vs.analyzer/f6-c9-xsum-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-xsum-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01init"
-leaf meta 11 "\x01ch"
-leaf meta 12 "\x01ed"
-leaf meta 13 "\x01cx"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join :long t1 t5]] [:fn [[t0 [:or :nil t1] t2 t3 t4] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

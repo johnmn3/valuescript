@@ -3,30 +3,15 @@ name vs.macros/for-next-group
 source src/vs/macros.vs
 span sha256:81ce792225fd107ebc050da0a9cd08f35abb8dff0e6e1cf4e2c1b12b14a9db8b 269
 module fn fn.wasm sha256:49e4cbf46cf542aef6a15e3308e9f49ddddd33487e1d7f4370170ab9c4a718cf 1805 kind=1
-module meta meta.wasm sha256:3071b8165906ef0ae1eae6756303b25c644dc8c3cac468957bfd71454bd9f519 681 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-double"
-leaf meta 0 "vs.macros/for-next-group"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01for-next-group"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t3] [:Arith :add t2 :long t4] [:Join t3 t4 t2]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>double fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

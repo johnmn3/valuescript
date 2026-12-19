@@ -2,14 +2,19 @@ vs-record 1
 name clojure.lang.Murmur3/mix-k1
 source src/clojure/lang/Murmur3.vs
 span sha256:129417312c83caa25b29d4a27899684f4a4a504f87f85829584ea50ffc637c2b 51
-module fn fn.wasm sha256:96ed0ca91f396dc4a0073933268d928a8be2c88b64a5d36fbfa78e7f42d806bc 881 kind=1 arity=65
+module fn fn.wasm sha256:a2fea9d4290c967bf2471cc00f85664167442c1608e2ee0e08c5c1b56030822c 1769 kind=1 arity=65
 leaf fn 0 "clojure.lang.Murmur3/C1"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clojure.lang.Murmur3/C2"
-type 1 [:fn [[:long] :long]]
-pipeline abi modules 108 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/mix-k1" ["k1"] [1 :call "clojure.lang.Murmur3/imul" [2 :call "clojure.lang.Murmur3/rotl" [3 :call "clojure.lang.Murmur3/imul" [4 :var "k1"] [5 :any "op var"]] [6 :const 15]] [7 :any "op var"]]]
-cost none :any 5
+leaf fn 2 "vs.core/num-uint"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "clojure.lang.Murmur3/C2"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-uint"]]]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/mix-k1" ["k1"] [1 :call "clojure.lang.Murmur3/imul" [2 :call "clojure.lang.Murmur3/rotl" [3 :call "clojure.lang.Murmur3/imul" [4 :var "k1"] [5 :const "#'clojure.lang.Murmur3/C1"]] [6 :const 15]] [7 :const "#'clojure.lang.Murmur3/C2"]]]
+cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

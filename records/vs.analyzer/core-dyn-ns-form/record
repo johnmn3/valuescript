@@ -3,7 +3,6 @@ name vs.analyzer/core-dyn-ns-form
 source src/vs/analyzer.vs
 span sha256:723887d9ed82a1ea855bd6e697cc460bc52bb8c9c1bd872101bfbfc3db1cd1c2 229
 module fn fn.wasm sha256:046feb3774adbe5d2b55e106f373d4f1393409581ebdda72b4e7b751b50f4a31 512 kind=1
-module meta meta.wasm sha256:035ff5e86f128bfa697d78bb491ef54b15a661e68930acd7f2ed79a24c6ef9a4 671 kind=0
 leaf fn 0 "rt-ns-cur"
 leaf fn 1 "vs.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -11,20 +10,8 @@ leaf fn 3 "prog-h-load-ns"
 leaf fn 4 "vs.analyzer/accumulator-1"
 leaf fn 5 "vs.analyzer/make-list"
 leaf fn 6 "vs.analyzer/accumulator-2"
-leaf meta 0 "vs.analyzer/core-dyn-ns-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01core-dyn-ns-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

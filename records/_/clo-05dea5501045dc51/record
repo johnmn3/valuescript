@@ -1,0 +1,10 @@
+vs-record 1
+name clo-05dea5501045dc51
+source src/clojure/lang/ExceptionInfo.vs
+span sha256:4a156c8f8521ae5cd48a81a02c9f8bee60bfe5c08530e6357dd01decf41fb8bb 402
+module clo-05dea5501045dc51 clo-05dea5501045dc51.wasm sha256:bb3776e344217a36ea8795fa98630072ae81da32d1709d930a81b36c850b80a2 529 kind=1 cid=clo-05dea5501045dc51 capc=0 argc=1 arity=65
+leaf clo-05dea5501045dc51 0 "\x02:data"
+leaf clo-05dea5501045dc51 1 "vs.core/rt-get-door"
+leaf clo-05dea5501045dc51 2 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

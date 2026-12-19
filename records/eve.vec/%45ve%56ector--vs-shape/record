@@ -51,14 +51,14 @@ module meta.43 meta.43.wasm sha256:8873b25470a12c86f6b5484cd14419c1b1089c78c0ad4
 module meta.44 meta.44.wasm sha256:f21672d5f66bebc5fcfb024f2f5c8a25509b8c6bf8e7bdc0efa633e8c205eec6 563 kind=0
 module meta.45 meta.45.wasm sha256:3ffa8f500ca6860453fa7fa14386b29caedbd1bb1ad8ad909801b11d33225c82 914 kind=0
 module meta.46 meta.46.wasm sha256:3dc0a1d53691dbff5c20866295f2a657bd52525e9b1cd3758d6f3ad8f82bd852 560 kind=0
-module meta.47 meta.47.wasm sha256:74ae3de9444f1914ca07adc68832d978ce5af4ca5399f3569531b1ff6eeb6402 899 kind=0
+module meta.47 meta.47.wasm sha256:3c8ed1a454cabcc5a09d8106e3eba2807e8c7965253f8a5492e32ccbfc6b1db9 899 kind=0
 module meta.48 meta.48.wasm sha256:89ed3e59e8b36c9e160e53e5d12b223a329b6ded15e96839319079043cd4f9a5 572 kind=0
 module meta.49 meta.49.wasm sha256:11684265db4c47122f8006722205be787890a2fd9dcdff3272760abb2923803e 885 kind=0
 module meta.50 meta.50.wasm sha256:e8804df3beb5a5a64de4971590f6a505e140d9bc66f27c4474e655018cf6a4ca 571 kind=0
 module meta.51 meta.51.wasm sha256:b49cea655f4c7b345ca225503aad5160afebd351e2017b4a5ef5b48153ea6eaf 919 kind=0
 module meta.52 meta.52.wasm sha256:e6c4cb701cc205668dfa237b19f232950b8d20b498e724db1b0f304405194e24 559 kind=0
 module meta.53 meta.53.wasm sha256:411fc345d60142cc8ef8b0916725fdb48df171a8c2a1baced55df32507c28d0b 913 kind=0
-module meta.54 meta.54.wasm sha256:4fe16c5561fd97fb5ecf325a58bd861984255d28e3ad51b991256352e45c94d9 2995 kind=0
+module meta.54 meta.54.wasm sha256:d2d343d8566569b0d67387efa216d966c41bd2c6ee710de65d5bcd2be5bb4c0e 2995 kind=0
 leaf value 0 "eve.vec/EveVector--vs-shape"
 leaf value 1 "eve.vec/EveVector"
 leaf value 2 "sio__"
@@ -519,7 +519,7 @@ leaf meta.47 0 "eve.vec/EveVector"
 leaf meta.47 1 "lookup-value"
 leaf meta.47 2 "vs.core/prog-h-type-key"
 leaf meta.47 3 "identity"
-leaf meta.47 4 "clo-f6a382014859395f"
+leaf meta.47 4 "clo-0e77815405e57aa1"
 leaf meta.47 5 "vs.core/rt-win-open"
 leaf meta.47 6 "vs.core/rt-win-q1"
 leaf meta.47 7 "vs.core/rt-win-q2"
@@ -642,7 +642,7 @@ leaf meta.54 56 "clo-59619a443141fee7"
 leaf meta.54 57 "-conj"
 leaf meta.54 58 "clo-5c963b2681608f03"
 leaf meta.54 59 "-seq"
-leaf meta.54 60 "clo-4650bf5ff76d80c6"
+leaf meta.54 60 "clo-362fa5ba263c6448"
 leaf meta.54 61 "-empty"
 leaf meta.54 62 "clo-84901c53a7d454a5"
 leaf meta.54 63 "-as-transient"
@@ -653,8 +653,9 @@ leaf meta.54 67 "vs.core/rt-kvmap-own"
 leaf meta.54 68 "zipmap"
 leaf meta.54 69 "vs.interop/register-class!"
 type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/EveVector--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

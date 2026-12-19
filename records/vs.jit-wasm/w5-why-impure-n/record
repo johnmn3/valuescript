@@ -3,26 +3,10 @@ name vs.jit-wasm/w5-why-impure-n
 source src/vs/jit_wasm.vs
 span sha256:85d8436d70777963e2c0be2f498e38306cfb7d73f6349228534bbe3f75641e1a 223
 module fn fn.wasm sha256:895641bd5edbf514c81233d95c83c4677c73af4a5eef1fcce4bc99c5230d89d3 1634 kind=1
-module meta meta.wasm sha256:50da95a8169ca8d465ddb152289b26aaae7c34356f350f5f12cc85ee2de5afc2 701 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/w5-why-impure"
 leaf fn 2 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-why-impure-n"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-why-impure-n"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nodes-of"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Join :nil t4 t5] [:Join :nil t6 t7] [:Join :nil t8 t9] [:Join :nil t9 [:or :nil t10]] [:Join :string t11 t6] [:Join [:or :nil t10] t10 t13] [:Join [:or :nil t10] t2 t4] [:Join [:or :nil t2] :string t11] [:Join [:or :nil t2] t16 t19] [:Join [:or :nil t2] t19 t18] [:Join t10 :nil [:or :nil t2]] [:Join t13 t10 t14] [:Join t13 t14 t17] [:Join t17 t18 t8] [:Join t5 :string t12] [:Join t5 t12 t15] [:Join t7 t15 t16] [:Seqable [:or :nil t1] t20]] [:fn [[[:fn [[:long] [:or :nil t0]]] [:any [:no-summary "vs.jit-wasm/frame-count"]] [:or :nil t1]] [:or :nil t2]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

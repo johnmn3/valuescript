@@ -5,7 +5,6 @@ span sha256:543aa252214cdfc70289917e8776488d6be4759c8b14652afac1c67b556d86a8 195
 module fn fn.wasm sha256:7c4a4bdee2caf158d3dd49f8b21e5b7ff0ef5f88ceb65d3d1501a6f09eca687d 1592 kind=1
 module clo-6f4a52eed405e83c clo-6f4a52eed405e83c.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c9d277b8b7 467 kind=1 cid=clo-6f4a52eed405e83c capc=0 argc=1
 module clo-a039e6a45d360cc9 clo-a039e6a45d360cc9.wasm sha256:04d04a631d5569b113d5a82934c495ab9c0628540dd5344d508178334346e92f 354 kind=1 cid=clo-a039e6a45d360cc9 capc=0 argc=1
-module meta meta.wasm sha256:9e40d8035954b58036d48aa2f601b6c1ab3d6079c5d9a9899712bd91b8a9a98b 665 kind=0
 leaf fn 0 "clo-6f4a52eed405e83c"
 leaf fn 1 "vs.ir/reader-accum-new"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -18,22 +17,10 @@ leaf fn 8 "vs.ir/emit-bindings-raw"
 leaf clo-6f4a52eed405e83c 0 "vs.ir/js-number?"
 leaf clo-6f4a52eed405e83c 1 "vs.ir/__vs-anodeViewOf"
 leaf clo-a039e6a45d360cc9 0 "vs.ir/emit-binding-init"
-leaf meta 0 "vs.ir/vs-emit-bindings"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-emit-bindings"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/anode-view-or-self
 inline vs.ir/map-form
-type 1 [:fn [[[:any [:interop "bindings"]]] [:any [:no-summary "vs.reader/make-list"]]]]
+type 1 [:fn [[[:any [:interop "bindings"]]] [:any [:no-summary "vs.reader/form-list-of"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

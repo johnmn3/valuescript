@@ -1,25 +1,29 @@
 vs-record 1
 name vs.interop/-java-hash
 source src/vs/interop.vs
-span sha256:9332f2288a8b10579d046e8ad93e33fa97527c2c9a671686a887f0fc2e247ec6 921
-module fn fn.wasm sha256:6c7998b26791771fdf8047d638442b5307a5cd262d153b2e5c235f7b266474e7 1766 kind=1 arity=65
+span sha256:a42b2b5f9ba4f062f88e67d54cdcf5efcf137d3262a58cbf07ba76a65dee3ff8 936
+module fn fn.wasm sha256:800610b847436adc62aa10abe68ff3b9b1141f724b3b8885caed142eda6d143c 2579 kind=1 arity=65
 leaf fn 0 "boolean?"
 leaf fn 1 "keyword?"
 leaf fn 2 "symbol?"
 leaf fn 3 "hash"
 leaf fn 4 "string?"
-leaf fn 5 "clo-88f4e1a3dbfb5c72"
-leaf fn 6 "int"
+leaf fn 5 "clo-6f075061bedd5318"
+leaf fn 6 "vs.core/num-int"
 leaf fn 7 "lookup-value"
 leaf fn 8 "map"
 leaf fn 9 "reduce"
 leaf fn 10 "vs.core/num-integer?"
-leaf fn 11 "less-than"
-leaf fn 12 "number-negative?"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-neg?"
+leaf fn 14 "vs.core/num-sub"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :sub :long [:or :nil t0] t2] [:Join :long t3 t4] [:Join :long t4 t1] [:Join :long t5 t3] [:Join t2 [:or :nil t0] t6] [:Join t6 :long t5] [:Seqable [:or :nil t0] t7]] [:fn [[[:or :nil t0]] t1]]]
-pipeline abi modules 1 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/-java-hash" ["x"] [1 :if [2 :any "no-axiom boolean?"] [3 :if [4 :var "x"] [5 :const 1231] [6 :const 1237]] [7 :if [8 :let "or__0" [9 :any "no-axiom keyword?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom symbol?"]]] [14 :any "no-axiom hash"] [15 :if [16 :any "no-axiom string?"] [17 :any "no-axiom reduce"] [18 :if [19 :let "and__0" [20 :any "no-axiom vs.core/num-integer?"] [21 :if [22 :var "and__0"] [23 :let "and__0'1" [24 :any "no-axiom <"] [25 :if [26 :var "and__0'1"] [27 :any "no-axiom <"] [28 :var "and__0'1"]]] [29 :var "and__0"]]] [30 :if [31 :any "no-axiom neg?"] [32 :any "no-axiom -"] [33 :var "x"]] [34 :any "no-axiom hash"]]]]]]
+pipeline abi modules 4 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/-java-hash" ["x"] [1 :if [2 :any "no-axiom boolean?"] [3 :if [4 :var "x"] [5 :const 1231] [6 :const 1237]] [7 :if [8 :let "or__0" [9 :any "no-axiom keyword?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom symbol?"]]] [14 :any "no-axiom hash"] [15 :if [16 :any "no-axiom string?"] [17 :any "no-axiom reduce"] [18 :if [19 :let "and__0" [20 :any "no-axiom vs.core/num-integer?"] [21 :if [22 :var "and__0"] [23 :let "and__0'1" [24 :any "op < on a non-number"] [25 :if [26 :var "and__0'1"] [27 :any "op < on a non-number"] [28 :var "and__0'1"]]] [29 :var "and__0"]]] [30 :if [31 :any "no-axiom vs.core/num-neg?"] [32 :any "op - on a non-number"] [33 :var "x"]] [34 :any "no-axiom hash"]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

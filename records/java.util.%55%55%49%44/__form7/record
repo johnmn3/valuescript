@@ -1,11 +1,11 @@
 vs-record 1
 name java.util.UUID/__form7
 source src/java/util/UUID.vs
-span sha256:81f8f7ec8d6316f415ed1a3ef1d462a487ffdc14d7b5b313dfd89b0076355266 314
+span sha256:eae5cb9f148b88da0ea8bed40c4bb9ace997f06655b4af82a3d983c5c067d68c 282
 module meta meta.wasm sha256:7978fc574ccf894be9d6848b0d3d305e63a84f4077633c4607ffa83dd79f3e8f 486 kind=0
 leaf meta 0 "java.util.UUID/-long->hex16"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 26 stream
+pipeline abi modules 20 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

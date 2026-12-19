@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-chain
 source src/vs/analyzer.vs
 span sha256:c5e9bba8ba74ae0e147974e06672e10112dea6c12e6d9d332f125017329f5bc7 2329
-module fn fn.wasm sha256:05092549f544c5bdf75696e062eea6787c939652479923029d3ed9ed2b08fd3d 8704 kind=1
-module meta meta.wasm sha256:93f0eb9eac69889bfdea11a54ae0297c0f18a4ac894d25b4b6272a169fcfcf3a 675 kind=0
+module fn fn.wasm sha256:153ab4f81fddc194495a346e581bcf9d65528d0b8ee09532bcddc570d61cb9ad 9016 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/f1-view-chain"
@@ -30,22 +29,9 @@ leaf fn 22 "vs.analyzer/f1-purity"
 leaf fn 23 "pure"
 leaf fn 24 "vs.analyzer/f1-arg-purity"
 leaf fn 25 "vs.macros/f6-reduced-scan"
-leaf meta 0 "vs.analyzer/f6-c9-chain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-chain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01src"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-step-pure?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Class/interface?
 source src/java/lang/Class.vs
 span sha256:0f494df69aacca0771aafa874a7acc0f851f2d2ed6117c5686a45c7db5f40dad 154
-module fn fn.wasm sha256:5b631e4099af7cce9af36c763b2bb8b8800208d423ebc3664fee71d029c8ba6d 1257 kind=1 arity=65
+module fn fn.wasm sha256:e89703d23bab30425c4577835687222e077d327d7446ebe4164b13cbdfa81e62 1337 kind=1 arity=65
 leaf fn 0 "java.lang.Class/interface-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "contains?"
@@ -14,11 +14,15 @@ leaf fn 7 "get"
 leaf fn 8 "vs.interop/registry"
 leaf fn 9 "merge"
 leaf fn 10 "\x02:interface"
-leaf fn 11 "true?"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--2"
+leaf fn 13 "true?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 12 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 10 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Class/interface?" ["fqcn"] [1 :let "or__0" [2 :any "no-axiom contains?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom true?"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

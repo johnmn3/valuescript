@@ -2,29 +2,7 @@ vs-record 1
 name eve.flat.chunk/scalar-len
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2b95cd0c0c023b7399ba2fa24c9df9cfe81a69ede1082d8106d6b596b9490dfc 878
-module meta meta.wasm sha256:a63b545039b959f4d18f35e2e18fac3b2d52997669a11385f3b4bd4649ba65fe 1016 kind=0
-module fn fn.wasm sha256:9a453ed6b3527523b6f845c11f703888ef288eb5ba782fc4412f0b79aa4333f3 39101 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/scalar-len"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scalar-len"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Byte length of the Eve scalar body at i of chunk b (tag + payload)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01i"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:c8fa46970471f20d7080eb77c5049122ec6c39255f974f17255a225cff941f61 39447 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-int"
@@ -44,12 +22,11 @@ leaf fn 15 "ex-info"
 leaf fn 16 "throw-error"
 leaf fn 17 "vs.core/num-ulong"
 leaf fn 18 "vs.core/num-long"
-inline eve.flat-io/u32
-inline eve.flat-io/u8
-inline eve.flat-io/varint
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/scalar-len" ["b" "i"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

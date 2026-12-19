@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.String/__form43
 source src/java/lang/String.vs
 span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
-module meta meta.wasm sha256:2ed28b72e4f7ef89f3bb8265a743f829d5161b7d4184daa57bd893248eb41f3d 4558 kind=0
+module meta meta.wasm sha256:11e3d14ff58d8420b41400173a2e2011c269b238a64bde4c8a18577a21ee8267 4558 kind=0
 leaf meta 0 "java.lang.String"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -16,9 +16,9 @@ leaf meta 9 "java.lang.String/new-string"
 leaf meta 10 "make-fn-value"
 leaf meta 11 "\x02:methods"
 leaf meta 12 "length"
-leaf meta 13 "clo-2cbc63c34365b008"
+leaf meta 13 "clo-b0395dc47ac5adcb"
 leaf meta 14 "isEmpty"
-leaf meta 15 "clo-7993d28e0c196ae0"
+leaf meta 15 "clo-7dd20562c4f93bca"
 leaf meta 16 "isBlank"
 leaf meta 17 "clo-d07e5177ac75577b"
 leaf meta 18 "charAt"
@@ -26,7 +26,7 @@ leaf meta 19 "clo-ed4c7c2049fd5ca1"
 leaf meta 20 "codePointAt"
 leaf meta 21 "clo-6bb7bd9633e93bfd"
 leaf meta 22 "codePointCount"
-leaf meta 23 "clo-3453037d7df73269"
+leaf meta 23 "clo-af237ed89efc3ebc"
 leaf meta 24 "substring"
 leaf meta 25 "clo-10f870a6e50cc391"
 leaf meta 26 "clo-97dc6ecdd29e5b29"
@@ -40,28 +40,28 @@ leaf meta 33 "lastIndexOf"
 leaf meta 34 "clo-ac5e40ae94dd598d"
 leaf meta 35 "clo-0f35968440546aa5"
 leaf meta 36 "contains"
-leaf meta 37 "clo-b7e688ee1be13f05"
+leaf meta 37 "clo-02bea091a61ab96c"
 leaf meta 38 "startsWith"
 leaf meta 39 "clo-6e92545baddcc864"
 leaf meta 40 "clo-613ae1f187841348"
 leaf meta 41 "endsWith"
 leaf meta 42 "clo-bcac8cc4e0b02367"
 leaf meta 43 "equals"
-leaf meta 44 "clo-baf918f9795eb052"
+leaf meta 44 "clo-b085e2b50beb28d8"
 leaf meta 45 "equalsIgnoreCase"
 leaf meta 46 "clo-13d0aacf33bae406"
 leaf meta 47 "contentEquals"
-leaf meta 48 "clo-8c564d1264443d94"
+leaf meta 48 "clo-99b662d483879816"
 leaf meta 49 "compareTo"
 leaf meta 50 "clo-1ec5e12491eeb026"
 leaf meta 51 "compareToIgnoreCase"
 leaf meta 52 "clo-68da0dd41953ba22"
 leaf meta 53 "concat"
-leaf meta 54 "clo-0819f21ae6a87e5f"
+leaf meta 54 "clo-e547a19d41d401d9"
 leaf meta 55 "replace"
 leaf meta 56 "clo-8ec721af37cd0126"
 leaf meta 57 "replaceAll"
-leaf meta 58 "clo-3fc0aa3734d08084"
+leaf meta 58 "clo-45ad9e255257675e"
 leaf meta 59 "replaceFirst"
 leaf meta 60 "clo-d624ecf0b5fb1a35"
 leaf meta 61 "matches"
@@ -84,9 +84,9 @@ leaf meta 77 "clo-b8eddeface8b61eb"
 leaf meta 78 "stripTrailing"
 leaf meta 79 "clo-785a4d4a9fd971eb"
 leaf meta 80 "repeat"
-leaf meta 81 "clo-d04e096fae4a8524"
+leaf meta 81 "clo-61c92e031955b413"
 leaf meta 82 "lines"
-leaf meta 83 "clo-c428846176d8d065"
+leaf meta 83 "clo-935a4c4807b644d7"
 leaf meta 84 "chars"
 leaf meta 85 "clo-b0ba402ccedb743e"
 leaf meta 86 "codePoints"
@@ -97,8 +97,8 @@ leaf meta 90 "getBytes"
 leaf meta 91 "clo-dfd076a93eb66897"
 leaf meta 92 "clo-088c422ffac21cd7"
 leaf meta 93 "regionMatches"
-leaf meta 94 "clo-2a5d7bd9ccafc504"
-leaf meta 95 "clo-06f2bac23edce3e6"
+leaf meta 94 "clo-546430924cbc42f0"
+leaf meta 95 "clo-24d31bf6b225c4a4"
 leaf meta 96 "formatted"
 leaf meta 97 "clo-b50655819a37f06c"
 leaf meta 98 "clo-51a6be5c9b07262c"
@@ -121,15 +121,11 @@ inline java.lang.String/ends-with?*
 inline java.lang.String/equalsIgnoreCase*
 inline java.lang.String/get-bytes
 inline java.lang.String/index-of-units
-inline java.lang.String/indexOf*
-inline java.lang.String/lastIndexOf*
 inline java.lang.String/npe!
 inline java.lang.String/regex-arg!
 inline java.lang.String/split*
 inline java.lang.String/starts-with?*
-inline java.lang.String/substring*
-inline java.lang.String/trim-by
 inline vs.interop/throw!
-pipeline abi modules 137 stream
+pipeline abi modules 134 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

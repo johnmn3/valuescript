@@ -2,23 +2,29 @@ vs-record 1
 name clojure.lang.Murmur3/hashUnencodedChars
 source src/clojure/lang/Murmur3.vs
 span sha256:bb159660ce761f538cb7b8e6e6dcf0bd604c929901dfb0f879704ba9253af3ab 502
-module fn fn.wasm sha256:5016670c30fe1b0d0f1c0341d2621f0c27824e9dd98b20c0b5f9887771e6386b 2386 kind=1 arity=65
+module fn fn.wasm sha256:ab44b487baabfc3185ed893b200d71a9152683fb501b4b1d70004667e00888a1 4270 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "toString"
 leaf fn 2 "vs.interop/invoke"
 leaf fn 3 "str"
 leaf fn 4 "clojure.lang.Murmur3/char-units"
-leaf fn 5 "count"
-leaf fn 6 "nth"
-leaf fn 7 "clojure.lang.Murmur3/C1"
-leaf fn 8 "lookup-value"
-leaf fn 9 "clojure.lang.Murmur3/C2"
-leaf fn 10 "rem"
-leaf fn 11 "values-equal"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "clojure.lang.Murmur3/C1"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/num-uint"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "clojure.lang.Murmur3/C2"
+leaf fn 16 "vs.core/num-rem"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t1] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t4]] [:or :nil t5]] [:Join [:or :nil t0] :string t1] [:Seqable t1 t3] [:Seqable t5 t4]] [:fn [[[:or :nil t0]] :long]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/hashUnencodedChars" ["input"] [1 :let "us" [2 :call "clojure.lang.Murmur3/char-units" [3 :if [4 :any "no-axiom string?"] [5 :var "input"] [6 :any "no-axiom str"]]] [7 :let "len" [8 :any "no-axiom count"] [9 :let "h1" [10 :loop [["k" [11 :const 1]] ["h1'1" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :call "clojure.lang.Murmur3/mix-h1" [18 :var "h1'1"] [19 :call "clojure.lang.Murmur3/mix-k1" [20 :any "no-axiom bit-or"]]]] [21 :var "h1'1"]]] [22 :let "h1'2" [23 :if [24 :any "no-axiom ="] [25 :any "no-axiom bit-xor"] [26 :var "h1"]] [27 :call "clojure.lang.Murmur3/fmix" [28 :var "h1'2"] [29 :any "no-axiom *"]]]]]]]
+pipeline abi modules 102 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/hashUnencodedChars" ["input"] [1 :let "us" [2 :call "clojure.lang.Murmur3/char-units" [3 :if [4 :any "no-axiom string?"] [5 :var "input"] [6 :any "no-axiom str"]]] [7 :let "len" [8 :any "count-receiver"] [9 :let "h1" [10 :loop [["k" [11 :const 1]] ["h1'1" [12 :const 0]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "k"] [16 :var "len"]] [17 :recur [18 :op "+" ["raw" "raw"] [19 :var "k"] [20 :const 2]] [21 :call "clojure.lang.Murmur3/mix-h1" [22 :var "h1'1"] [23 :call "clojure.lang.Murmur3/mix-k1" [24 :op "bit-or" ["box" "box"] [25 :any "dom nth"] [26 :any "no-axiom vs.core/num-shl"]]]]] [27 :var "h1'1"]]] [28 :let "h1'2" [29 :if [30 :op "=" ["raw" "raw"] [31 :op "rem" ["raw" "raw"] [32 :var "len"] [33 :const 2]] [34 :const 1]] [35 :op "bit-xor" ["raw" "raw"] [36 :var "h1"] [37 :call "clojure.lang.Murmur3/mix-k1" [38 :any "dom nth"]]] [39 :var "h1"]] [40 :call "clojure.lang.Murmur3/fmix" [41 :var "h1'2"] [42 :op "*" ["box" "box"] [43 :const 2] [44 :var "len"]]]]]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

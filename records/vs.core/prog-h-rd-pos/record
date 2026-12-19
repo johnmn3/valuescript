@@ -3,23 +3,9 @@ name vs.core/prog-h-rd-pos
 source src/vs/core.vs
 span sha256:570b6b1ee737e8be7e3a1d912bad22dc026e6f2be0f1ffe291cef332ad5bcf79 91
 module fn fn.wasm sha256:9c197c2903f84475f202279bb605a94b64c1da967ce49f867472ac64ef90281e 477 kind=1
-module meta meta.wasm sha256:97448166d1ce438b004ff370dad512ff2f1e0ede51d1ec8ca51e61643a4c974a 656 kind=0
 leaf fn 0 "vs.core/rt-stream-ref"
 leaf fn 1 "vs.core/rt-nil?"
-leaf meta 0 "vs.core/prog-h-rd-pos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rd-pos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-stream-ref"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

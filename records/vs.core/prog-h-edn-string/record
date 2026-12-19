@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-string
 source src/vs/core.vs
 span sha256:71276ef6054379a09e462095b8b7616cfbe34d0037e931f56fe649a5b015ed26 2089
-module fn fn.wasm sha256:5d7bf0ff7b7e1579ff9918a22400bd0278e5c75441c0760f7f7adc65f2076141 15020 kind=1
-module meta meta.wasm sha256:a7ed394506d4d44266f801e0c2b389171e9049d55dee7e7473a83b4c86ab7bed 676 kind=0
+module fn fn.wasm sha256:ac118514e8109ddad03966d9b3926da0d3d5e015a6698b621f027b1a61442a26 15338 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-vec-in?"
@@ -37,25 +36,12 @@ leaf fn 29 "vs.core/num-gt"
 leaf fn 30 "Octal escape sequence must be in range [0, 377]."
 leaf fn 31 "Unsupported escape character: \\"
 leaf fn 32 "vs.core/num-add"
-leaf meta 0 "vs.core/prog-h-edn-string"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-edn-string"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--3
 inline vs.core/prog-h-cs-acc-str
 inline vs.core/prog-h-edn-at
 inline vs.core/prog-h-edn-err
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

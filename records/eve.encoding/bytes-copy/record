@@ -2,25 +2,7 @@ vs-record 1
 name eve.encoding/bytes-copy
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:f7381350c49dfabbd668b68bc56788682b963f86f90a9a0bce3f25403fc782d4 192
-module meta meta.wasm sha256:30de61f9c7ed546c5a084888a02463b2e4ef5c67261b08a07841d5c71d60305f 919 kind=0
 module fn fn.wasm sha256:1a26de72423fb532aa6584cdbf877a92e81e68361ee59191abf59dcb9e65eeeb 1845 kind=1 arity=65
-leaf meta 0 "eve.encoding/bytes-copy"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bytes-copy"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A copy of byte array b, in b's own representation (what the codec and region read: a read's bytes, changed, handed\x0a   on as read)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "byte-array"
@@ -31,11 +13,11 @@ leaf fn 6 "aget"
 leaf fn 7 "aset"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/rt-drop-own"
-inline eve.encoding/copy-of-range
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-pipeline abi modules 436 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 388 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/bytes-copy" ["b"] [1 :call "eve.encoding/copy-of-range" [2 :var "b"] [3 :const 0] [4 :any "no-axiom clojure.core/alength"]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/ty-narrow
 source src/vs/analyzer.vs
 span sha256:d089ba4a52e52c8f705500c26b87d936e106956f117afeb2ed56b31448ab08f2 1198
 module fn fn.wasm sha256:55be9fd3c1874ebae543a7447e892967b62bc2d519d06eb7caf174b48df98702 5061 kind=1
-module meta meta.wasm sha256:2797591520e0901ff8b38df8c3ae7e63ef532af950f36b0926b8a57d21ef2c77 672 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.analyzer/ty-solve-plain!"
 leaf fn 2 "op"
@@ -44,25 +43,13 @@ leaf fn 36 "not"
 leaf fn 37 "vs.analyzer/ty-narrow"
 leaf fn 38 "nil?"
 leaf fn 39 "seq"
-leaf meta 0 "vs.analyzer/ty-narrow"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-narrow"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cx"
-leaf meta 10 "\x01test"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bare
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 inline vs.analyzer/ty-slot!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Assoc t0 [:key :g] t4 t13] [:Assoc t0 [:key :g] t8 t12] [:Assoc t10 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t10] [:Assoc t11 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t11] [:Assoc t2 [:any [:interop "slot"]] [:any :ambiguous] t2] [:Assoc t3 [:any [:interop "slot"]] [:any :ambiguous] t4] [:Assoc t3 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t8] [:Assoc t5 [:any [:interop "slot"]] [:any :ambiguous] t5] [:Assoc t6 [:any [:interop "slot"]] [:any :ambiguous] t6] [:Assoc t7 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t7] [:Assoc t9 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t9] [:Get t0 [:key :g] t3] [:Get t0 [:key :slots] [:or :nil [:atom t10]]] [:Get t0 [:key :slots] [:or :nil [:atom t11]]] [:Get t0 [:key :slots] [:or :nil [:atom t2]]] [:Get t0 [:key :slots] [:or :nil [:atom t5]]] [:Get t0 [:key :slots] [:or :nil [:atom t6]]] [:Get t0 [:key :slots] [:or :nil [:atom t7]]] [:Get t0 [:key :slots] [:or :nil [:atom t9]]] [:Get t3 [:any [:interop "slot"]] :nil] [:Join [:tuple t0 t0] [:tuple t12 t13] t21] [:Join [:tuple t0 t0] t29 t23] [:Join [:tuple t12 t0] [:tuple t0 t0] t27] [:Join [:tuple t12 t13] t27 t28] [:Join [:tuple t13 t12] t28 t29] [:Join [:tuple t30 t30] t24 t25] [:Join t10 :nil t18] [:Join t11 :nil t20] [:Join t2 :nil t15] [:Join t21 t22 t1] [:Join t23 [:tuple t0 t0] t24] [:Join t25 [:tuple t0 t0] t26] [:Join t26 [:tuple t0 t0] t22] [:Join t5 :nil t16] [:Join t6 :nil t19] [:Join t7 :nil t14] [:Join t9 :nil t17] [:Seqable t1 t30]] [:fn [[t0 [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]] t1]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-narrow vs.analyzer/ty-solve-plain! vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

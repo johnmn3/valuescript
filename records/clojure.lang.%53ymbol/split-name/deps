@@ -1,7 +1,8 @@
-+
-=
-clojure.string/index-of
 nil?
-subs
+vs.core/char-index-of
+vs.core/num-add
+vs.core/num-equals
+vs.core/rt-text-subs2
+vs.core/rt-text-subs3
 vs.macros/defn-core
 vs.macros/or-core

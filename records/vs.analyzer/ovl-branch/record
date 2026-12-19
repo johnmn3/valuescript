@@ -3,7 +3,6 @@ name vs.analyzer/ovl-branch
 source src/vs/analyzer.vs
 span sha256:80e259e9cc4b36b53e09e18ac8c33df2f15d7785ba7ece5ddb29870e907f47eb 409
 module fn fn.wasm sha256:79795d67358cc6c2fdb3a3dc136e56445f048bc6985efc22e96ed1a50432d756 2837 kind=1
-module meta meta.wasm sha256:74a9ad357a6a1bb72485c58d8f85800fbf28829859a16e6cd41bd5c675bb302a 671 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -14,24 +13,11 @@ leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "let"
 leaf fn 8 "vs.analyzer/reader-symbol"
 leaf fn 9 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/ovl-branch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ovl-branch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01ps"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

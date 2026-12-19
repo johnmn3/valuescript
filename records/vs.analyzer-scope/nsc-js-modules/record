@@ -3,28 +3,15 @@ name vs.analyzer-scope/nsc-js-modules
 source src/vs/analyzer_scope.vs
 span sha256:9fcb3ec17932b2863e94337576b71991f8491d50d5e304b18007834fa6bbfb18 57
 module fn fn.wasm sha256:07d39f740cf634f017ef77bd094c668f1ce2a87e49f0d145496ef7fd7e86fc36 953 kind=1
-module meta meta.wasm sha256:6341db5c01723c3d06a51f4080a8045b062cbe07870831095493ce8bfe775416 679 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "nsc: not an NsContext (no NSCTX)"
 leaf fn 4 "ex-info"
 leaf fn 5 "throw-error"
-leaf meta 0 "vs.analyzer-scope/nsc-js-modules"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01nsc-js-modules"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-nx
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

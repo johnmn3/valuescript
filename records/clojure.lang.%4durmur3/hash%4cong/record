@@ -2,23 +2,23 @@ vs-record 1
 name clojure.lang.Murmur3/hashLong
 source src/clojure/lang/Murmur3.vs
 span sha256:68efe80ecd12b39b40652fad3835360e12d254e98bb5b050fcf92ca4a5fba3fb 221
-module fn fn.wasm sha256:5c0b72772d9204737e943e39aafbdbaf126b3b81d48467da2314a626e01e81e9 2984 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-litkind"
-leaf fn 2 "vs.core/rt-litbits-lo"
-leaf fn 3 "vs.core/rt-litbits-hi"
-leaf fn 4 "java.lang.Number/two32"
-leaf fn 5 "lookup-value"
-leaf fn 6 "quot"
-leaf fn 7 "less-than"
-leaf fn 8 "values-not-equal"
-leaf fn 9 "nth"
-leaf fn 10 "clojure.lang.Murmur3/C1"
-leaf fn 11 "clojure.lang.Murmur3/C2"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub t0 t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[t0] :long]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/hashLong" ["input"] [1 :if [2 :any "no-axiom ="] [3 :const 0] [4 :let "vec__0" [5 :call "java.lang.Number/split64" [6 :var "input"]] [7 :let "hi" [8 :any "no-axiom clojure.core/nth"] [9 :let "lo" [10 :any "no-axiom clojure.core/nth"] [11 :call "clojure.lang.Murmur3/fmix" [12 :call "clojure.lang.Murmur3/mix-h1" [13 :call "clojure.lang.Murmur3/mix-h1" [14 :const 0] [15 :call "clojure.lang.Murmur3/mix-k1" [16 :call "clojure.lang.Murmur3/int32" [17 :var "lo"]]]] [18 :call "clojure.lang.Murmur3/mix-k1" [19 :call "clojure.lang.Murmur3/int32" [20 :var "hi"]]]] [21 :const 8]]]]]]]
+module fn fn.wasm sha256:e756e66452858aca188d8248d95d4ece0a5fca8e6359f3a662b2c7b0503c18a5 6900 kind=1 arity=65
+leaf fn 0 "vs.core/num-float?"
+leaf fn 1 "clojure.lang.Murmur3/C1"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-uint"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "clojure.lang.Murmur3/C2"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-long"
+type 1 [:all [t0] [[:Join :long t0 :long]] [:fn [[t0] :long]]]
+pipeline abi modules 104 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/hashLong" ["input"] [1 :if [2 :any "= of other than numbers and chars"] [3 :const 0] [4 :let "vec__0" [5 :call "java.lang.Number/split64" [6 :var "input"]] [7 :let "hi" [8 :any "no-axiom clojure.core/nth"] [9 :let "lo" [10 :any "no-axiom clojure.core/nth"] [11 :call "clojure.lang.Murmur3/fmix" [12 :call "clojure.lang.Murmur3/mix-h1" [13 :call "clojure.lang.Murmur3/mix-h1" [14 :const 0] [15 :call "clojure.lang.Murmur3/mix-k1" [16 :call "clojure.lang.Murmur3/int32" [17 :var "lo"]]]] [18 :call "clojure.lang.Murmur3/mix-k1" [19 :call "clojure.lang.Murmur3/int32" [20 :var "hi"]]]] [21 :const 8]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

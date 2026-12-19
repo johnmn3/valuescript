@@ -3,27 +3,13 @@ name vs.core/prog-h-sr-fold
 source src/vs/core.vs
 span sha256:6cdc50f9d3b025f1ba86d68c6c2d110bb132737cbc3f5f85ba846a134e57e365 193
 module fn fn.wasm sha256:99be914b8cdca1cdc7defea4f2f858398098aac0a2beb1288faa961a1a7f89e3 1183 kind=1
-module meta meta.wasm sha256:27a3099f0a6e997b0bc8c4420add4a6738430f2a7a2c7ae06279e14805e94708 670 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/prog-h-sr-op2"
 leaf fn 4 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-sr-fold"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-sr-fold"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] [:any :call-any]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

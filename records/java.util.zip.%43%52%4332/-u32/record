@@ -2,13 +2,42 @@ vs-record 1
 name java.util.zip.CRC32/-u32
 source src/java/util/zip/CRC32.vs
 span sha256:f71ff5e9b329c9626c9ed24f1c75184378bea749a0c443606a2aa0deda0e1082 82
-module fn fn.wasm sha256:2a577845a92e299cf6dc4911dc8999fafebceb5a1ffd1d14c6b7c99cf4aba477 635 kind=1 arity=65
+module fn fn.wasm sha256:fcc444a631e9864e791098d78e09da8105cae1c36bb5bc685f10c86b30bdfb71 911 kind=1 arity=65
 leaf fn 0 "java.util.zip.CRC32/-p32"
 leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-lt"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.zip.CRC32/-u32" ["s"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom +"] [4 :var "s"]]]
-cost none :any 2
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.zip.CRC32/-u32" ["s"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "s"] [4 :const 0]] [5 :op "+" ["raw" "raw"] [6 :var "s"] [7 :const "#'java.util.zip.CRC32/-p32"]] [8 :var "s"]]]
+cost lp c.1 3
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 3
+cost lp c.6 0
+cost lp c.7 0
+cost lp c.8 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp b.6 0
+cost lp b.7 0
+cost lp b.8 0
+cost lp s.1 184
+cost lp s.2 24
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 24
+cost lp s.6 8
+cost lp s.7 8
+cost lp s.8 8
+cost bound blocks 3
+cost bound c15 0
+cost bound sigma 184
+cost kept blocks 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

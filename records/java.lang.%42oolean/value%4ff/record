@@ -2,16 +2,18 @@ vs-record 1
 name java.lang.Boolean/valueOf
 source src/java/lang/Boolean.vs
 span sha256:a0ba1e1ed7d0023c034c7b278ff948d2810bd16782c5d7519205589c35537815 99
-module fn fn.wasm sha256:d7e533c763137bde9142e34e837d8a8fb9a4a634c1277d20c33ec018575f70dc 707 kind=1 arity=65
+module fn fn.wasm sha256:026cb0273b594764adf854bdb74aa0be7c1cbf5f3c754aefc35c6beb4ae5ce09 741 kind=1 arity=65
 leaf fn 0 "boolean?"
 leaf fn 1 "string?"
-leaf fn 2 "clojure.string/lower-case"
+leaf fn 2 "vs.core/char-lower-case"
 leaf fn 3 "true"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 type 1 [:all [t0 t1] [[:Join t0 :boolean t1]] [:fn [[t0] t1]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Boolean/valueOf" ["x"] [1 :if [2 :any "no-axiom boolean?"] [3 :var "x"] [4 :call "java.lang.Boolean/parseBoolean" [5 :var "x"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

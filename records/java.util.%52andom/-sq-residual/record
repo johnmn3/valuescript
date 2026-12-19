@@ -2,14 +2,19 @@ vs-record 1
 name java.util.Random/-sq-residual
 source src/java/util/Random.vs
 span sha256:20e8800b33e122e66bcbac695a9adf2ad741d085805d9db947ec99fe7293437b 234
-module fn fn.wasm sha256:61c7faa99c9d26b7f1bd64259dcc2a8be28d99ecab7c386f24dab477c6170d5a 1084 kind=1 arity=66
-leaf fn 0 "first"
-leaf fn 1 "second"
-leaf fn 2 "vs.core/rt-drop-own"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t3 [:any [:arity "*" 3]] t4] [:Arith :add t4 [:any [:no-summary "second"]] t5] [:Arith :mul :long t1 t6] [:Arith :mul t1 t1 t7] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t7 t3] [:Arith :sub t0 t7 t10] [:Arith :sub t1 t9 t11] [:Arith :sub t10 t5 t2] [:Arith :sub t6 t1 t8] [:Arith :sub t6 t8 t9]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 21 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Random/-sq-residual" ["x" "y"] [1 :let "p" [2 :any "no-axiom *"] [3 :let "sp" [4 :call "java.util.Random/-split" [5 :var "y"]] [6 :let "yh" [7 :any "no-axiom first"] [8 :let "yl" [9 :any "no-axiom second"] [10 :let "e" [11 :any "no-axiom +"] [12 :let "lu__retf917993945_0" [13 :any "no-axiom -"] [14 :let "_" [15 :any "no-axiom vs.core/rt-drop-own"] [16 :var "lu__retf917993945_0"]]]]]]]]]
-cost none :any 2
+module fn fn.wasm sha256:fd87f34483716db4cb652f71d5e7b0c6002e6111117c444d2e709dae4eb891bf 1176 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "first"
+leaf fn 2 "second"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/rt-drop-own"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add t3 [:any [:arity "vs.core/num-mul" 3]] t4] [:Arith :add t4 [:any [:no-summary "second"]] t5] [:Arith :mul :long t1 t6] [:Arith :mul t1 t1 t7] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t7 t3] [:Arith :sub t0 t7 t10] [:Arith :sub t1 t9 t11] [:Arith :sub t10 t5 t2] [:Arith :sub t6 t1 t8] [:Arith :sub t6 t8 t9]] [:fn [[t0 t1] t2]]]
+pipeline abi modules 20 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Random/-sq-residual" ["x" "y"] [1 :let "p" [2 :op "*" ["raw" "raw"] [3 :var "y"] [4 :var "y"]] [5 :let "sp" [6 :call "java.util.Random/-split" [7 :var "y"]] [8 :let "yh" [9 :any "no-axiom first"] [10 :let "yl" [11 :any "no-axiom second"] [12 :let "e" [13 :op "+" ["raw" "raw"] [14 :op "+" ["raw" "raw"] [15 :op "-" ["raw" "raw"] [16 :op "*" ["raw" "raw"] [17 :var "yh"] [18 :var "yh"]] [19 :var "p"]] [20 :op "*" ["raw" "raw" "raw"] [21 :const 2] [22 :var "yh"] [23 :var "yl"]]] [24 :op "*" ["raw" "raw"] [25 :var "yl"] [26 :var "yl"]]] [27 :let "lu__retf917993945_0" [28 :op "-" ["raw" "raw"] [29 :op "-" ["raw" "raw"] [30 :var "x"] [31 :var "p"]] [32 :var "e"]] [33 :let "_" [34 :any "no-axiom vs.core/rt-drop-own"] [35 :var "lu__retf917993945_0"]]]]]]]]]
+cost none :callee 6
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

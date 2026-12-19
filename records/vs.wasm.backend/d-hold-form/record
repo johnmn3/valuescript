@@ -3,31 +3,13 @@ name vs.wasm.backend/d-hold-form
 source src/vs/wasm/backend.vs
 span sha256:c6ae03dfba49cdfa2d72780941b4cb9771e029f47a591a96a7e106def11cbaa5 156
 module fn fn.wasm sha256:0b28a888cd16673026cd10b1831f1d53d56099672d8612ffb02759342a6035ed 473 kind=1
-module meta meta.wasm sha256:cb66a1361964dfd38b8d3fed986cba82e82b4e776d33eb6681371d567f63fc50 812 kind=0
 leaf fn 0 "vs.jit-wasm/w5-hold-fi"
 leaf fn 1 "vs.compiler-utils/dsl-list1"
 leaf fn 2 "vs.wasm.backend/callee"
 leaf fn 3 "vs.compiler-utils/dsl-list*"
-leaf meta 0 "vs.wasm.backend/d-hold-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-hold-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-hold: the value form x held \xe2\x80\x94 a call of the frame's r.h"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01env"
-leaf meta 13 "\x01x"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

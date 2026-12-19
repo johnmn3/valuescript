@@ -2,22 +2,25 @@ vs-record 1
 name java.util.AbstractList/-last-or-throw
 source src/java/util/AbstractList.vs
 span sha256:a9c5fcc898e8861b4737df96773c58ac9d1910ac9d7fe88f6877d29f7c8bd90c 125
-module fn fn.wasm sha256:85d3b60a0b245b1f6a25f9a99a9e1e45708f51977acfde45380dd486797f5a47 748 kind=1 arity=65
+module fn fn.wasm sha256:c2099da5dfed5b065b4d76e6abc3180f89b77031b9f7ebc14d63448d37c546ff 815 kind=1 arity=65
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "empty?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.util.NoSuchElementException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "peek"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "empty?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.util.NoSuchElementException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "peek"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t2]] [:Seqable t2 t1]] [:fn [[t0] [:or :nil t1]]]]
-pipeline abi modules 75 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 69 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractList/-last-or-throw" ["this"] [1 :let "v" [2 :call "java.util.AbstractList/-v" [3 :var "this"]] [4 :if [5 :any "no-axiom empty?"] [6 :call "vs.interop/throw!" [7 :const :other] [8 :const nil]] [9 :any "no-axiom peek"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

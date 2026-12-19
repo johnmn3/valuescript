@@ -2,28 +2,7 @@ vs-record 1
 name eve.retire/hamt-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:6fcac58a9eebb8bbc6302b347dec906d291d0d021d7356c0f32e0d5648cdb5d1 1996
-module meta meta.wasm sha256:970dc07b0e4ad9769e45adce92d3112ec327492f2682472613582faba57552af 1089 kind=0
 module fn fn.wasm sha256:b1697d447a7001bb216f0678e690aa6593c5ae248c74925777f413cfd713cb9e 54091 kind=1 arity=67
-leaf meta 0 "eve.retire/hamt-children"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.retire"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hamt-children"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A HAMT node's pointers: its child nodes by hash-slot bit (positions 0-31), and for a map the values among its\x0a   entries that point at a value (32 + bit; a collision node's, 64 + entry). A set's elements are keys: flat."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01map?"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/u8"
@@ -53,15 +32,10 @@ leaf fn 25 "meta"
 leaf fn 26 "vs.core/num-add"
 leaf fn 27 "\x02:val"
 leaf fn 28 "conj"
-inline eve.hamt-util/popcount32
-inline eve.retire/bit-pos
-inline eve.retire/inline-pointer
-inline eve.retire/u32
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long [:or :nil t1]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.retire/hamt-children" ["sio" "off" "map?"] [1 :let "t" [2 :call "eve.slab-io/read-u8" [3 :var "sio"] [4 :var "off"] [5 :const 0]] [6 :if [7 :any "no-axiom =="] [8 :let "data-bm" [9 :call "eve.retire/u32" [10 :call "eve.slab-io/read-i32" [11 :var "sio"] [12 :var "off"] [13 :const 4]]] [14 :let "node-bm" [15 :call "eve.retire/u32" [16 :call "eve.slab-io/read-i32" [17 :var "sio"] [18 :var "off"] [19 :const 8]]] [20 :let "nc" [21 :call "eve.hamt-util/popcount32" [22 :var "node-bm"]] [23 :let "kids" [24 :loop [["r" [25 :var "node-bm"]] ["i" [26 :const 0]] ["acc" [27 :op "vector" []]]] [28 :if [29 :any "no-axiom vs.core/num-zero?"] [30 :var "acc"] [31 :let "c" [32 :call "eve.slab-io/read-i32" [33 :var "sio"] [34 :var "off"] [35 :op "+" ["box" "box"] [36 :const 12] [37 :op "*" ["box" "box"] [38 :const 4] [39 :var "i"]]]] [40 :recur [41 :op "bit-and" ["raw" "raw"] [42 :var "r"] [43 :op "dec" ["raw"] [44 :var "r"]]] [45 :op "inc" ["raw"] [46 :var "i"]] [47 :if [48 :any "no-axiom =="] [49 :var "acc"] [50 :let "t__tdf1237955415_0" [51 :var "acc"] [52 :let "x__tdf1237955415_0" [53 :any "vector-items"] [54 :op "conj" ["any" "any"] [55 :var "t__tdf1237955415_0"] [56 :var "x__tdf1237955415_0"]]]]]]]]] [57 :if [58 :var "map?"] [59 :if [60 :if [61 :op "vector?" ["any"] [62 :var "kids"]] [63 :const :true] [64 :if [65 :any "no-axiom clojure.core/map?"] [66 :if [67 :any "no-axiom clojure.core/record?"] [68 :const :false] [69 :any "no-axiom clojure.core/nil?"]] [70 :const :false]]] [71 :loop [["r'1" [72 :var "data-bm"]] ["pos" [73 :op "+" ["raw" "raw" "raw"] [74 :const 12] [75 :op "*" ["raw" "raw"] [76 :const 4] [77 :var "nc"]] [78 :op "*" ["raw" "raw"] [79 :const 4] [80 :call "eve.hamt-util/popcount32" [81 :var "data-bm"]]]]] ["acc'1" [82 :var "kids"]]] [83 :if [84 :any "no-axiom vs.core/num-zero?"] [85 :var "acc'1"] [86 :let "klen" [87 :call "eve.slab-io/read-i32" [88 :var "sio"] [89 :var "off"] [90 :var "pos"]] [91 :let "vpos" [92 :any "op + on a non-number"] [93 :let "vlen" [94 :call "eve.slab-io/read-i32" [95 :var "sio"] [96 :var "off"] [97 :var "vpos"]] [98 :let "p" [99 :if [100 :any "no-axiom =="] [101 :call "eve.retire/inline-pointer" [102 :var "sio"] [103 :var "off"] [104 :op "+" ["box" "box"] [105 :var "vpos"] [106 :const 4]]] [107 :const nil]] [108 :recur [109 :op "bit-and" ["raw" "raw"] [110 :var "r'1"] [111 :op "dec" ["raw"] [112 :var "r'1"]]] [113 :any "op + on a non-number"] [114 :if [115 :var "p"] [116 :let "t__tdf1237955415_2" [117 :var "acc'1"] [118 :let "x__tdf1237955415_2" [119 :any "vector-items"] [120 :any "conj-receiver"]]] [121 :var "acc'1"]]]]]]]]] [122 :loop [["r'2" [123 :var "data-bm"]] ["pos'1" [124 :op "+" ["raw" "raw" "raw"] [125 :const 12] [126 :op "*" ["raw" "raw"] [127 :const 4] [128 :var "nc"]] [129 :op "*" ["raw" "raw"] [130 :const 4] [131 :call "eve.hamt-util/popcount32" [132 :var "data-bm"]]]]] ["acc'2" [133 :var "kids"]]] [134 :if [135 :any "no-axiom vs.core/num-zero?"] [136 :var "acc'2"] [137 :let "klen'1" [138 :call "eve.slab-io/read-i32" [139 :var "sio"] [140 :var "off"] [141 :var "pos'1"]] [142 :let "vpos'1" [143 :any "op + on a non-number"] [144 :let "vlen'1" [145 :call "eve.slab-io/read-i32" [146 :var "sio"] [147 :var "off"] [148 :var "vpos'1"]] [149 :let "p'1" [150 :if [151 :any "no-axiom =="] [152 :call "eve.retire/inline-pointer" [153 :var "sio"] [154 :var "off"] [155 :op "+" ["box" "box"] [156 :var "vpos'1"] [157 :const 4]]] [158 :const nil]] [159 :recur [160 :op "bit-and" ["raw" "raw"] [161 :var "r'2"] [162 :op "dec" ["raw"] [163 :var "r'2"]]] [164 :any "op + on a non-number"] [165 :if [166 :var "p'1"] [167 :any "conj-receiver"] [168 :var "acc'2"]]]]]]]]]] [169 :var "kids"]]]]]] [170 :if [171 :let "and__0" [172 :var "map?"] [173 :if [174 :var "and__0"] [175 :any "no-axiom =="] [176 :var "and__0"]]] [177 :let "cnt" [178 :call "eve.slab-io/read-u8" [179 :var "sio"] [180 :var "off"] [181 :const 1]] [182 :loop [["i'1" [183 :const 0]] ["pos'2" [184 :const 8]] ["acc'3" [185 :op "vector" []]]] [186 :if [187 :any "no-axiom =="] [188 :var "acc'3"] [189 :let "klen'2" [190 :call "eve.slab-io/read-i32" [191 :var "sio"] [192 :var "off"] [193 :var "pos'2"]] [194 :let "vpos'2" [195 :op "+" ["raw" "raw" "raw"] [196 :var "pos'2"] [197 :const 4] [198 :var "klen'2"]] [199 :let "vlen'2" [200 :call "eve.slab-io/read-i32" [201 :var "sio"] [202 :var "off"] [203 :var "vpos'2"]] [204 :let "p'2" [205 :if [206 :any "no-axiom =="] [207 :call "eve.retire/inline-pointer" [208 :var "sio"] [209 :var "off"] [210 :op "+" ["box" "box"] [211 :var "vpos'2"] [212 :const 4]]] [213 :const nil]] [214 :recur [215 :op "inc" ["raw"] [216 :var "i'1"]] [217 :op "+" ["raw" "raw" "raw"] [218 :var "vpos'2"] [219 :const 4] [220 :var "vlen'2"]] [221 :if [222 :var "p'2"] [223 :let "t__tdf1237955415_4" [224 :var "acc'3"] [225 :let "x__tdf1237955415_4" [226 :any "vector-items"] [227 :op "conj" ["any" "any"] [228 :var "t__tdf1237955415_4"] [229 :var "x__tdf1237955415_4"]]]] [230 :var "acc'3"]]]]]]]]]] [231 :op "vector" []]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

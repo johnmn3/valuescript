@@ -12,9 +12,12 @@ leaf fn 5 "contains?"
 leaf fn 6 "java.util.TimeZone/-aliases"
 leaf fn 7 "UTC"
 type 1 [:fn [[] [:any [:no-summary "System/getenv"]]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.TimeZone/-env-default" [] [1 :let "tz" [2 :call "System/getenv" [3 :const :other]] [4 :if [5 :let "and__0" [6 :any "no-axiom string?"] [7 :if [8 :var "and__0"] [9 :let "or__0" [10 :any "no-axiom contains?"] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom contains?"]]] [15 :var "and__0"]]] [16 :var "tz"] [17 :const :other]]]]
 cost none :callee 2
+caps wasi:cli/environment
+caps-direct wasi:cli/environment System/getenv
+caps-path wasi:cli/environment java.util.TimeZone/-env-default System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,30 +2,16 @@ vs-record 1
 name eve.net.ell2/fneg
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:0dce04109d5b882e3eefa7e36b642c36150723f2de8dacd94373fd11448e9809 34
-module meta meta.wasm sha256:530707b7fb2329a07b8bec63647f979e6bcfc78d959765a6a42852efc9feea01 726 kind=0
 module fn fn.wasm sha256:2a03f01c8de7ee16ce09e467e7f6dcf1faf0e6526a4a81d3b57385222f8368ec 515 kind=1 arity=65
-leaf meta 0 "eve.net.ell2/fneg"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ell2"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fneg"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/gf0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "mapv"
-inline eve.net.ed25519/fsub
 type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "mapv" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.ell2/fneg" ["a"] [1 :call "eve.net.ed25519/fsub" [2 :any "op var"] [3 :var "a"]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.ell2/fneg" ["a"] [1 :call "eve.net.ed25519/fsub" [2 :const "#'eve.net.ed25519/gf0"] [3 :var "a"]]]
+cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

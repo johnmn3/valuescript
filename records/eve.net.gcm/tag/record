@@ -2,29 +2,7 @@ vs-record 1
 name eve.net.gcm/tag
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:0a68b9a70ef35c285b2020301eda531e91699809597d63ee9c79da2a0a29ecbc 182
-module meta meta.wasm sha256:6e9daa88c35d0b497f4c351c50201e28de3af3207b132d9fabe02ebb43516d46 851 kind=0
 module fn fn.wasm sha256:513deb43d80be03ac60ca6e8dc724b69330034cab94d7dd4803125eba782d31b 6179 kind=1 arity=70
-leaf meta 0 "eve.net.gcm/tag"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.gcm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tag"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctr"
-leaf meta 10 "\x01key"
-leaf meta 11 "\x01j0"
-leaf meta 12 "\x01h"
-leaf meta 13 "\x01aad"
-leaf meta 14 "\x01ct"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -45,11 +23,10 @@ leaf fn 16 "vs.core/num-equals"
 leaf fn 17 "vs.core/num-odd?"
 leaf fn 18 "eve.net.gcm/shift-right-1"
 leaf fn 19 "eve.net.gcm/R-BLOCK"
-inline eve.net.gcm/ghash
-inline eve.net.gcm/pad16
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Conj t10 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] [:vec t11]] [:Conj t7 t8 t9] [:Conj t9 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] t10] [:Counted t4] [:Counted t5] [:Join [:vec t12] [:vec [:or :long t12]] t7] [:Join [:vec t13] [:vec [:or :long t13]] t14] [:Seqable t14 t8] [:Seqable t2 t6] [:Seqable t4 t12] [:Seqable t5 t13]] [:fn [[[:fn [[t0 t1 [:any [:arity "mapv" 3]]] t2]] t0 t1 t3 t4 t5] [:vec t6]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.gcm/tag" ["ctr" "key" "j0" "h" "aad" "ct"] [1 :let "s" [2 :call "eve.net.gcm/ghash" [3 :var "h"] [4 :any "no-axiom into"]] [5 :any "no-axiom vec"]]]
 cost none :any 4
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

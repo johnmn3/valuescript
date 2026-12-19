@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/task-run-micro!
 source src/vs/core.vs
 span sha256:57b4e12f522361057a73df388cab8bb44257baeb4ca29eaf15a63ddb69b32f0f 382
-module fn fn.wasm sha256:a0d294a82b801fb760bb32d62d1859c7742b4e1a6f439a38b960403ed77d63be 1829 kind=1
-module meta meta.wasm sha256:ba92ec85c3867e3cba6a9db782eb36a7dafc634f50d5994a9f6bba2a24bcb8ae 644 kind=0
+module fn fn.wasm sha256:0ba64d8633299293c2f2f1afab6a9ef1caf213f6f450c95cfd7c5496fa550049 1985 kind=1
 leaf fn 0 " vs-task-micro"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -23,21 +22,13 @@ leaf fn 15 "vs.core/rt-seqat"
 leaf fn 16 "vs.core/task-run!"
 leaf fn 17 "vs.core/rt-nil"
 leaf fn 18 "vs.core/num-lt"
-leaf meta 0 "vs.core/task-run-micro!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01task-run-micro!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/reset!
 inline vs.core/task-micro
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:io/streams vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

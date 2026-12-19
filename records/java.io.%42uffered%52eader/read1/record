@@ -2,33 +2,30 @@ vs-record 1
 name java.io.BufferedReader/read1
 source src/java/io/BufferedReader.vs
 span sha256:eccba32e324c708b79d95c5ef62ccd2776c167e7889860b9d03ba45a3d33880d 353
-module fn fn.wasm sha256:359baf52da021d8c887e4a02553f4e309634b1266a51ac57e0b05ce4ae7c97b0 2289 kind=1 arity=66
+module fn fn.wasm sha256:5fcfd419a7284723a04a9c7881d56a61f0581c671c00742e98b171034caf7168 1537 kind=1 arity=66
 leaf fn 0 "deref"
 leaf fn 1 "\x02:nx"
-leaf fn 2 "get"
-leaf fn 3 "\x02:nc"
-leaf fn 4 "\x02:cap"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "\x02:mk"
-leaf fn 7 "less-than"
-leaf fn 8 "\x02:slf"
-leaf fn 9 "\x02:in"
-leaf fn 10 "-readChars"
-leaf fn 11 "vs.interop/invoke"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "\x02:lim"
-leaf fn 14 "assoc"
-leaf fn 15 "\x02:cb"
-leaf fn 16 "subvec"
-leaf fn 17 "nth"
-leaf fn 18 "into"
-leaf fn 19 "count"
-leaf fn 20 "reset!"
-leaf fn 21 "java.io.BufferedReader/read1-buffered"
-type 1 [:all [t0 t1] [[:Arith :add :long t1 :long] [:Arith :min t0 [:any [:arity "assoc" 5]] t1]] [:fn [[[:atom [:any [:arity "assoc" 5]]] t0] [:any :apply-unknown]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/read1" ["st" "len"] [1 :let "s" [2 :any "dom deref"] [3 :if [4 :any "no-axiom >="] [5 :if [6 :let "and__0" [7 :any "no-axiom >="] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom <"] [12 :if [13 :var "and__1"] [14 :any "no-axiom not"] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :call "java.io.Reader/-read-chars" [18 :any "dom get"] [19 :var "len"]] [20 :let "_" [21 :any "dom reset!"] [22 :call "java.io.BufferedReader/read1-buffered" [23 :var "st"] [24 :var "len"]]]] [25 :call "java.io.BufferedReader/read1-buffered" [26 :var "st"] [27 :var "len"]]]]]
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "\x02:nc"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "\x02:cap"
+leaf fn 7 "\x02:mk"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "\x02:slf"
+leaf fn 10 "\x02:in"
+leaf fn 11 "-readChars"
+leaf fn 12 "vs.interop/invoke"
+leaf fn 13 "java.io.BufferedReader/fill"
+leaf fn 14 "vs.core/rt-reset-door"
+leaf fn 15 "vs.core/prog--reset!--2"
+leaf fn 16 "java.io.BufferedReader/read1-buffered"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :add :long t2 :long] [:Arith :min t1 [:any [:arity "assoc" 5]] t2] [:Assoc t0 [:key :slf] :boolean t3] [:Assoc t3 [:key :nx] t4 t5] [:Get [:or :nil t12] :keyword :keyword] [:Get [:or :nil t12] [:key :vs-type] t13] [:Get t0 [:key :cap] t14] [:Get t0 [:key :cb] [:vec t15]] [:Get t0 [:key :in] [:or :nil t12]] [:Get t0 [:key :lim] t16] [:Get t0 [:key :mk] :long] [:Get t0 [:key :nc] t17] [:Get t0 [:key :nx] :long] [:Get t0 [:key :slf] t18] [:Get t3 [:key :cb] t7] [:Get t3 [:key :nx] t4] [:Get t5 [:key :cap] t6] [:Get t5 [:key :cb] [:vec t8]] [:Get t5 [:key :cb] [:vec t9]] [:Get t5 [:key :lim] t10] [:Get t5 [:key :mk] :long] [:Get t5 [:key :nc] t11] [:Get t5 [:key :nx] :long] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t15]] t25] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t8]] t21] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t9]] t23] [:Join [:tuple t0 :long [:tuple]] t25 t26] [:Join [:tuple t5 :long [:tuple]] t21 t22] [:Join [:tuple t5 :long [:tuple]] t23 t24] [:Join t14 t16 t19] [:Join t6 t10 t20] [:Num t4] [:Seqable t22 t28] [:Seqable t24 t29] [:Seqable t26 t27]] [:fn [[[:atom t0] t1] [:any :apply-unknown]]]]
+pipeline abi modules 136 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/read1" ["st" "len"] [1 :let "s" [2 :any "dom deref"] [3 :if [4 :any "no-axiom vs.core/num-ge"] [5 :if [6 :let "and__0" [7 :any "no-axiom vs.core/num-ge"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :op "<" ["raw" "raw"] [12 :any "dom get"] [13 :const 0]] [14 :if [15 :var "and__1"] [16 :any "no-axiom not"] [17 :var "and__1"]]] [18 :var "and__0"]]] [19 :call "java.io.Reader/-read-chars" [20 :any "dom get"] [21 :var "len"]] [22 :let "_" [23 :any "dom reset!"] [24 :call "java.io.BufferedReader/read1-buffered" [25 :var "st"] [26 :var "len"]]]] [27 :call "java.io.BufferedReader/read1-buffered" [28 :var "st"] [29 :var "len"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

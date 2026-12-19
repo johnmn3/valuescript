@@ -3,7 +3,6 @@ name vs.wasm.backend/boxed-float-pred-form
 source src/vs/wasm/backend.vs
 span sha256:b5c24f71382d5a54d0dc5ed5a5b513935d320e7bf4f07f9483a635f5510db1a5 732
 module fn fn.wasm sha256:19fa7b751ca09a6cdd98ace9b060dd1dfc0f3d1aaf2c0416fb11b0509c69cc2f 1266 kind=1
-module meta meta.wasm sha256:98a71e7827c1aee581c823384685d11231826e22161dabd61b771b9e47b09bd0 1072 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.jit-wasm/boxbool-fi"
@@ -26,31 +25,12 @@ leaf fn 18 "\x01wasm\x00+"
 leaf fn 19 "vs.compiler-utils/dsl-list6"
 leaf fn 20 "vs.wasm.backend/callee"
 leaf fn 21 "vs.compiler-utils/dsl-list*"
-leaf meta 0 "vs.wasm.backend/boxed-float-pred-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01boxed-float-pred-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the js-nan? / quote-finite? arms' host-offset leg over the operand form off: a handle -> 0, a FLOAT64 box -> the f64\x0a   test over its payload (fl, given the payload form), an INT box -> int-v; boxed through r.bb (uni) or the wext\x0a   box-bool"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01fl"
-leaf meta 14 "\x01int-v"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/slab-end
 inline vs.wasm.backend/unbox-f64-inline-form
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.core/rt-flist2"]]] t2]] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.compiler-utils/dsl-list2"]]] t2]] t3] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

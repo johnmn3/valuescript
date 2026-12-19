@@ -1,6 +1,8 @@
-<
->=
-get
 some?
+vs.core/num-ge
+vs.core/num-lt
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/and-core
 vs.macros/defn-core

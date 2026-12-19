@@ -2,10 +2,12 @@ assoc
 deref
 java.io.BufferedReader/-state
 java.io.Reader/-st
-reset!
+vs.core/prog--reset!--2
 vs.core/prog-h-rd-pos
 vs.core/prog-h-rd-text
 vs.core/prog-h-state-swap-stmt4
+vs.core/rt-reset-door
+vs.core/rt-same?
 vs.core/rt-stream-ref
 vs.core/rt-stream-set!
 vs.core/rt-stream?

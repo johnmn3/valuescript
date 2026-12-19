@@ -1,8 +1,8 @@
--
 java.util.TimeZone/-hour
 java.util.TimeZone/-pad
-mod
-neg?
-quot
 str
+vs.core/num-mod
+vs.core/num-neg?
+vs.core/num-quot
+vs.core/num-sub
 vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-reduce-xview
 source src/vs/core.vs
 span sha256:1d6e3f6a87219dfb540cbfb963b407ee1ffbf1155769c313052d22974a736834 603
-module fn fn.wasm sha256:bf57ad26dcc1c174e17cb448f27cf25786bfb739c25dea3b1a93fda771b393fc 4236 kind=1
+module fn fn.wasm sha256:94172b11ccefad3a08809c404d3a646d571b01c339f2fdaa2994eca4d684d55f 4548 kind=1
 module meta meta.wasm sha256:e47635fd259eb330d4186371737ee8badde8d34fa625b60229adbba538e5fe2d 712 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-call0"
@@ -34,5 +34,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-realize
 inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-call0"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

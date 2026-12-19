@@ -3,24 +3,10 @@ name vs.core/prog-h-cycle-next
 source src/vs/core.vs
 span sha256:79e20173b9d239d4c89ff7ab72d9a52552a22ef8304fadc1e0cbb162347eb302 86
 module fn fn.wasm sha256:b971b797f289324894f6ab11c1708047f9b7458ddfb27b6fa0d194956555332d 468 kind=1
-module meta meta.wasm sha256:ab96ad17f26ecb11c2ec9fea4172c6f435c8522f980ad73178f44e71a0a5bc65 677 kind=0
 leaf fn 0 "vs.core/prog--next"
 leaf fn 1 "vs.core/rt-nil?"
-leaf meta 0 "vs.core/prog-h-cycle-next"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-cycle-next"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01s0"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-scan-args
 source src/vs/jit_wasm.vs
 span sha256:e3c4989754d73eb980c832748ef6b49a07365e9abdbe57ec4c5336a67f8c522d 632
-module fn fn.wasm sha256:539b7f95d43a8ef7cf50475428454ad5b523e5ef12bd12928fcb0165fac840d4 6877 kind=1
-module meta meta.wasm sha256:ee8d062b88e8fbc5da2f5255d2427eab78ce9efee946c055889d6a1be5e29ff4 722 kind=0
+module fn fn.wasm sha256:a95ed741538c99fb205fc144200d0992f992915d0c7a77b7754e7343c298b59d 7033 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -18,28 +17,12 @@ leaf fn 10 "vs.jit-wasm/w9-pure-cap?"
 leaf fn 11 "vs.core/num-int"
 leaf fn 12 "vs.core/num-inc"
 leaf fn 13 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w9-scan-args"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w9-scan-args"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ba"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01i"
-leaf meta 12 "\x01pslot"
-leaf meta 13 "\x01elem-pos"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w9-el?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join :long t4 t7] [:Join :long t5 t6] [:Join t2 t8 t4] [:Join t4 :long t5] [:Join t7 t6 t8] [:Num t2]] [:fn [[[:or :nil t0] t1 t2 t3 t2] t4]]]
 typed 0 any,any,long,any,long>any fn$t0
 typed 1 any,any,double,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

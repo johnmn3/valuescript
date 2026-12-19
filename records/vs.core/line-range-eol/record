@@ -3,27 +3,11 @@ name vs.core/line-range-eol
 source src/vs/core.vs
 span sha256:2803170fa8bba3bc25b8fadc190b464a20f3ceaeb89810d305fd069bd67290a9 130
 module fn fn.wasm sha256:54cf8402fdd3527a97627f67b3a04faaf119dea80629bdef796559f42dbe8cac 911 kind=1
-module meta meta.wasm sha256:19e52b569bc73d05af1b7cd180c88b9c0610ce6718f652d7ac8115de4754c2d7 686 kind=0
 leaf fn 0 "\x0a"
 leaf fn 1 "vs.core/rt-str-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.core/line-range-eol"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-range-eol"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01leaf"
-leaf meta 10 "\x01p"
-leaf meta 11 "\x01hi"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-str-find"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

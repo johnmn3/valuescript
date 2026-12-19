@@ -2,33 +2,16 @@ vs-record 1
 name eve.types/existing-def
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:d6fba108fd91b139466cefc49baec3960584fde7bea18f11f7378d1ccc07620c 155
-module meta meta.wasm sha256:92dfda309ed21eea0b04bf9dc249e0ee8a83ff2210fdf6cec50ffb2c193a0d71 878 kind=0
 module fn fn.wasm sha256:200ea70bd8919b5394b2caeee216d5b6e79fab9bef23a5d64ae119d0eefa9df9 645 kind=1 arity=66
-leaf meta 0 "eve.types/existing-def"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.types"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01existing-def"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "{:value v} when the namespace being compiled already defines sym, else nil."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01_env"
-leaf meta 12 "\x01sym"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "resolve"
 leaf fn 1 "\x02:value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.types/existing-def" ["_env" "sym"] [1 :let "when_let__0" [2 :any "no-axiom resolve"] [3 :if [4 :var "when_let__0"] [5 :let "v" [6 :var "when_let__0"] [7 :any "map-items"]] [8 :const nil]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

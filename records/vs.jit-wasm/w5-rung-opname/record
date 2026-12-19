@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rung-opname
 source src/vs/jit_wasm.vs
 span sha256:d0aa77b38b5212721aef13342871c90496db43c51f8d0fedd673ecf582129044 4979
-module fn fn.wasm sha256:e8d419259e1a11093d50bccd5b1c1bce3eb93b1818045ced2fadf0e2739e2538 43834 kind=1
-module meta meta.wasm sha256:364af2200baf1cb293782f5f63a6eac26874da22748bed67da04c12f20592b08 667 kind=0
+module fn fn.wasm sha256:3f62a3aa2424e02fb54d56f4f42fa481b4934b48933b8d2ec692c89287ec7e2e 44770 kind=1
 leaf fn 0 "vs.core/rt-dbl-bits"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -100,24 +99,12 @@ leaf fn 92 "vs.core/num-quot"
 leaf fn 93 "vs.core/num-mod"
 leaf fn 94 "vs.core/num-min"
 leaf fn 95 "vs.core/num-max"
-leaf meta 0 "vs.jit-wasm/w5-rung-opname"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rung-opname"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-f3d?
 inline vs.jit-wasm/w5-f3h?
 inline vs.jit-wasm/w5-f5?
-type 1 [:fn [[[:any :call-any]] :long]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

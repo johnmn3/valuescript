@@ -2,30 +2,16 @@ vs-record 1
 name eve.crc32/table
 source vendor/eve/src/eve/crc32.cljc
 span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
-module value value.wasm sha256:0315d8732fa268ee9f87580fe51699e053b636af262557534f10dc019f76d415 615 kind=2
-module meta meta.wasm sha256:7cf6fa46683feb21e731ddbd5e5bc1e84ea7b28585e0a3d7fcd4ea572d9cae8f 784 kind=0
+module value value.wasm sha256:229bd40b866aec390dc6d401211e960fe5041afa8b4800302cedda35688e15ea 615 kind=2
 leaf value 0 "eve.crc32/table"
-leaf value 1 "clo-7d7bb336f3cbcf6f"
+leaf value 1 "clo-039cf3b5297511a4"
 leaf value 2 "range"
 leaf value 3 "vec"
 leaf value 4 "vs.core/rt-def-set!"
-leaf meta 0 "eve.crc32/table"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crc32"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01table"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "The 256-entry table of the reflected polynomial, each entry in [0, 2^32)."
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:vec [:any [:no-summary "lazy-seq*"]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crc32/table" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/ty-cyc-unmake
 source src/vs/analyzer.vs
 span sha256:4290ab95fd85a572e904b35dac9b5f91b6297e1e7592cf746f5aff94d39a899c 984
-module fn fn.wasm sha256:00937c17228fd12805d58e743517e340ac7f10400ca19b703f51d48c7f944a30 2140 kind=1
-module meta meta.wasm sha256:cd9285595ccc8c0761fef61b932db71dfd36d19a555cf5f8599f7dc1ba14d100 705 kind=0
+module fn fn.wasm sha256:b35abd48bd7e08457292d9a20f408f65a0542ad5de7a6aeaf31deebfd883b4ee 2296 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -15,23 +14,8 @@ leaf fn 7 "assoc"
 leaf fn 8 "vs.core/rt-vec-lit"
 leaf fn 9 "conj"
 leaf fn 10 "identity"
-leaf meta 0 "vs.analyzer/ty-cyc-unmake"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cyc-unmake"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01ov"
-leaf meta 11 "\x01wat"
-leaf meta 12 "\x01mk"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Arith :sub t7 :long t8] [:Assoc t6 t12 :long t13] [:Assoc t6 t12 t8 t14] [:Assoc t9 t10 :boolean t11] [:Conj t15 t10 t16] [:Counted t17] [:Counted t18] [:Counted t1] [:Get t2 t12 [:or :nil t18]] [:Get t3 t12 [:or :nil t17]] [:Get t6 t12 [:or :nil t20]] [:Get t9 t10 t19] [:Join :long t20 t7] [:Join [:tuple t4 t5] [:tuple t9 t15] t31] [:Join t21 t9 t9] [:Join t22 t15 t15] [:Join t23 t14 t24] [:Join t24 t13 t6] [:Join t25 t26 t4] [:Join t27 t26 t5] [:Join t28 t4 t29] [:Join t28 t5 t30] [:Join t28 t6 t23] [:Join t29 t4 t25] [:Join t30 t5 t27] [:Join t4 t11 t21] [:Join t5 t16 t22] [:Seqable t0 t28] [:Seqable t1 t12] [:Seqable t18 t10] [:Seqable t31 t26]] [:fn [[t0 t1 t2 t3] [:tuple t4 t5 t6]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

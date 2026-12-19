@@ -1,0 +1,22 @@
+vs-record 1
+name clo-ae0e6c3b0776cb64
+source src/java/nio/charset/cjk.vs
+span sha256:e16ff09ab2a5495ca9a3c27af8a53268dffb6fb130d66371b0a89fb297d71711 510
+module clo-ae0e6c3b0776cb64 clo-ae0e6c3b0776cb64.wasm sha256:13c8114f61bfe44489fbf9bdce8f7d995be2d2e4dfacee4fa72b446617ae96b5 2820 kind=1 cid=clo-ae0e6c3b0776cb64 capc=0 argc=1 arity=65
+leaf clo-ae0e6c3b0776cb64 0 "byte"
+leaf clo-ae0e6c3b0776cb64 1 "vs.core/rt-lng-bits"
+leaf clo-ae0e6c3b0776cb64 2 "bytes"
+leaf clo-ae0e6c3b0776cb64 3 "vs.core/rt-vec-lit"
+leaf clo-ae0e6c3b0776cb64 4 "zipmap"
+leaf clo-ae0e6c3b0776cb64 5 "identity"
+leaf clo-ae0e6c3b0776cb64 6 "vs.core/rt-get-door"
+leaf clo-ae0e6c3b0776cb64 7 "vs.core/prog--get--2"
+leaf clo-ae0e6c3b0776cb64 8 "first"
+leaf clo-ae0e6c3b0776cb64 9 "vs.core/num-add"
+leaf clo-ae0e6c3b0776cb64 10 "second"
+leaf clo-ae0e6c3b0776cb64 11 "vs.core/num-lt"
+leaf clo-ae0e6c3b0776cb64 12 "vs.core/num-ge"
+leaf clo-ae0e6c3b0776cb64 13 "vs.core/num-le"
+leaf clo-ae0e6c3b0776cb64 14 "vs.core/num-sub"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

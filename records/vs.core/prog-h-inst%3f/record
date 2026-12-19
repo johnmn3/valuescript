@@ -3,7 +3,6 @@ name vs.core/prog-h-inst?
 source src/vs/core.vs
 span sha256:950df4429f3aabd379ac34ad95a21fc0558d09a2e08e7225806634cbba0e2186 150
 module fn fn.wasm sha256:b8df26e4e2e725f2ca6237b903ca75686a0c5b615162667a96a9f9417a12b915 703 kind=1
-module meta meta.wasm sha256:716d7c2d1e9020a780f15efa0b23f0cf09d4c275cd8ed646d41ba9982d0a64b1 654 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -11,20 +10,7 @@ leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.Date"
 leaf fn 6 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-inst?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-inst?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

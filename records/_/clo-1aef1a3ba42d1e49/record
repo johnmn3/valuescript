@@ -1,0 +1,19 @@
+vs-record 1
+name clo-1aef1a3ba42d1e49
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-1aef1a3ba42d1e49 clo-1aef1a3ba42d1e49.wasm sha256:f3a51ed1fe1afabf59ef5cb1ff684afd0f9c2d34b8a8487095090769cffb243b 1904 kind=1 cid=clo-1aef1a3ba42d1e49 capc=0 argc=1 arity=65
+leaf clo-1aef1a3ba42d1e49 0 "\x02:millis"
+leaf clo-1aef1a3ba42d1e49 1 "vs.core/rt-get-door"
+leaf clo-1aef1a3ba42d1e49 2 "vs.core/prog--get--2"
+leaf clo-1aef1a3ba42d1e49 3 "vs.core/rt-lng-bits"
+leaf clo-1aef1a3ba42d1e49 4 "vs.core/num-quot"
+leaf clo-1aef1a3ba42d1e49 5 "vs.core/num-mul"
+leaf clo-1aef1a3ba42d1e49 6 "vs.core/num-equals"
+leaf clo-1aef1a3ba42d1e49 7 "vs.core/num-neg?"
+leaf clo-1aef1a3ba42d1e49 8 "vs.core/num-sub"
+leaf clo-1aef1a3ba42d1e49 9 "vs.core/num-mod"
+leaf clo-1aef1a3ba42d1e49 10 "vs.core/num-ge"
+leaf clo-1aef1a3ba42d1e49 11 "vs.core/num-bnot"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

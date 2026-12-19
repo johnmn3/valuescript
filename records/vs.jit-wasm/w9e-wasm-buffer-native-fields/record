@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-native-fields
 source src/vs/jit_wasm.vs
 span sha256:4991bdde9208bc5fb499d85589441f8b2da84627a50a86359b907f24416265c0 987
-module fn fn.wasm sha256:3b2e666b09d86418bb3b89d27ccd812763ca6c7e6ca63294cde24fdcdb26b3d3 14187 kind=1
+module fn fn.wasm sha256:260b2c5435781743ebdfb1fc7b7b755a3b34099dff530073007462b685ac816c 15747 kind=1
 module meta meta.wasm sha256:448424be9db1dcd4aae3422aad52b5a3ccec2f46d9ebfd62a198ed615d533282 724 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.core/num-lt"
@@ -36,5 +36,7 @@ inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-tri-or
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] :long] :long]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

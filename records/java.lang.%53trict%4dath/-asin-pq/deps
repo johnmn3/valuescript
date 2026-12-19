@@ -1,3 +1,4 @@
-*
-+
+vs.core/num-add
+vs.core/num-mul
+vs.core/rt-dbl-bits
 vs.macros/defn-core

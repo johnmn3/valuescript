@@ -3,26 +3,9 @@ name vs.compiler-utils/pair-form
 source src/vs/compiler_utils.vs
 span sha256:8f47ac402acc97ddf301c01086e7759bf4352562b7d654957200d9fc28f2e9bb 60
 module fn fn.wasm sha256:2c2a0e928939ca64eaf39fbfb0e5ecdce1d437331791b1d466be01d586d84f5f 358 kind=1
-module meta meta.wasm sha256:d55bf8485828e61dc4e2c8f648f1422abb80698abd21f933bb8e01b53b4d9ea1 739 kind=0
 leaf fn 0 "vs.form-runtime/formNth"
-leaf meta 0 "vs.compiler-utils/pair-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.compiler-utils"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pair-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the form of the pair p"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/form-nth
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

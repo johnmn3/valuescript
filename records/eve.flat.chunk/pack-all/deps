@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 empty?
@@ -7,7 +6,6 @@ eve.flat.chunk/CHUNK-TARGET
 eve.flat.chunk/byte-len
 eve.flat.chunk/pack-rep
 eve.flat.chunk/to-rep
-list
 mapv
 subvec
 vec
@@ -20,10 +18,6 @@ vs.core/num-long
 vs.core/num-quot
 vs.core/num-sub
 vs.core/prog--conj!--2
-vs.core/prog-h-def-meta!
 vs.core/rt-conj-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

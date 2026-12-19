@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/body-has-value-self-ref
 source src/vs/jit_wasm.vs
 span sha256:7b9f3e478049a430295d92f31cf403f1c7b2f1396ed8ac9a486fa35f588b1c88 132
-module fn fn.wasm sha256:3141f8b4df143547ce24bb6150b825f6326b057665789169d3f94bf611c87e3e 1041 kind=1
+module fn fn.wasm sha256:f70a28b521ca43bcdd7fafa52a572a55e160f6354856862e0410807900b589e6 1197 kind=1
 module meta meta.wasm sha256:ad68db54a5ae3b8c739c7f8cabbd9a781b95b266eb31a822d3e5e5039a67a60d 687 kind=0
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -27,5 +27,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w7i-self-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

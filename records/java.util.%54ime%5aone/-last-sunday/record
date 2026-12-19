@@ -2,15 +2,22 @@ vs-record 1
 name java.util.TimeZone/-last-sunday
 source src/java/util/TimeZone.vs
 span sha256:2e4a46afa11d29b72ae1d790f368fdb0c1a46f98b125585c934ca1cfcc360d3e 183
-module fn fn.wasm sha256:a119cef2e94a2c525620d3e5ab6fadafc7212ad968f9cb54dd570956503a88db 2758 kind=1 arity=66
-leaf fn 0 "values-equal"
-leaf fn 1 "mod"
-leaf fn 2 "quot"
-leaf fn 3 "number-negative?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add t1 :long t6] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :mod t0 :long t7] [:Arith :mul :long t8 t2] [:Arith :mul t11 :long t12] [:Arith :mul t13 :long t14] [:Arith :mul t9 :long t10] [:Arith :quot t11 :long t16] [:Arith :quot t15 :long t13] [:Arith :quot t3 :long t4] [:Arith :sub t0 :long t18] [:Arith :sub t1 :long t19] [:Arith :sub t13 :long t17] [:Arith :sub t15 t10 t11] [:Join t17 t13 t9] [:Join t18 t0 t15] [:Join t19 t6 t8]] [:fn [[t0 t1] [:any [:arity "+" 3]]]]]
-pipeline abi modules 13 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-last-sunday" ["y" "m"] [1 :let "dl" [2 :call "java.util.TimeZone/-days-from-civil" [3 :var "y"] [4 :var "m"] [5 :call "java.util.TimeZone/-month-length" [6 :var "y"] [7 :var "m"]]] [8 :any "no-axiom -"]]]
+module fn fn.wasm sha256:4eb5fc6e7fc01a434b912356c794e5a127c677d357887b149eb8b802c1f477ad 6310 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mod"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-neg?"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/num-add"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add t1 :long t6] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :mod t0 :long t7] [:Arith :mul :long t8 t2] [:Arith :mul t11 :long t12] [:Arith :mul t13 :long t14] [:Arith :mul t9 :long t10] [:Arith :quot t11 :long t16] [:Arith :quot t15 :long t13] [:Arith :quot t3 :long t4] [:Arith :sub t0 :long t18] [:Arith :sub t1 :long t19] [:Arith :sub t13 :long t17] [:Arith :sub t15 t10 t11] [:Join t17 t13 t9] [:Join t18 t0 t15] [:Join t19 t6 t8]] [:fn [[t0 t1] [:any [:arity "vs.core/num-add" 3]]]]]
+pipeline abi modules 11 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-last-sunday" ["y" "m"] [1 :let "dl" [2 :call "java.util.TimeZone/-days-from-civil" [3 :var "y"] [4 :var "m"] [5 :call "java.util.TimeZone/-month-length" [6 :var "y"] [7 :var "m"]]] [8 :op "-" ["raw" "raw"] [9 :var "dl"] [10 :op "-" ["raw" "raw"] [11 :call "java.util.TimeZone/-day-of-week" [12 :var "dl"]] [13 :const 1]]]]]
 cost none :callee 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

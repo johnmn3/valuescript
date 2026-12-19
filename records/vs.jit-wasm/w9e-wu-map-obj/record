@@ -3,26 +3,9 @@ name vs.jit-wasm/w9e-wu-map-obj
 source src/vs/jit_wasm.vs
 span sha256:80f604a150dda9b5ad1f50e02c049923608fc5b14173af1baa92863b56273054 107
 module fn fn.wasm sha256:defde1a4dd75522a3054d5f1b556df429487061a9ffe19f07bcb4d47bb6ca579 357 kind=1
-module meta meta.wasm sha256:46f47132db842dad5a165d2948b32cb43db0e1ad10a2fd58d9d20b5198531e93 744 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.jit-wasm/w9e-wu-map-obj"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w9e-wu-map-obj"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kind"
-leaf meta 10 "\x01gname"
-leaf meta 11 "\x01field-off"
-leaf meta 12 "\x01self-slot"
-leaf meta 13 "\x01cap-node"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:tuple t0 t1 t2 t3 t4]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

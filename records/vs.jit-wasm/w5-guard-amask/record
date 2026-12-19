@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-amask
 source src/vs/jit_wasm.vs
 span sha256:eda340d226b25188e785e23499b6fca040fd7cee6f774cc6dbb0bd3561f81f87 101
-module fn fn.wasm sha256:ea0f2eb278c3ad3c2405687c651a19b1d534c95db0af979c7e6907aa7949e285 543 kind=1
+module fn fn.wasm sha256:f4f468a6a78e86419a35a6b9cccc82cf7b99ba728bc34db250c24ee37af40781 699 kind=1
 module meta meta.wasm sha256:fd856172b8c3049a6afda900e7425f548c974831048f56c6c94fd72cf6ca8543 668 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
@@ -23,5 +23,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-amask-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

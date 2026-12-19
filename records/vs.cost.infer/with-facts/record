@@ -12,7 +12,6 @@ module clo-7397cee4f19fb8f9 clo-7397cee4f19fb8f9.wasm sha256:581c8ca797cb49ee554
 module clo-a71547bb6a3a0910 clo-a71547bb6a3a0910.wasm sha256:d5c115bf555d0dd4ae21bcc1bcf3a02889e08eaf55bd0f488962fdf284dfd4ea 336 kind=1 cid=clo-a71547bb6a3a0910 capc=0 argc=1
 module clo-695505882357cf4d clo-695505882357cf4d.wasm sha256:4bc3523dd61f183de0c0f18c16cd4d00b81ce1201c2e728f29d83644c398bc57 358 kind=1 cid=clo-695505882357cf4d capc=1 argc=1
 module clo-cd08a386b3adc6e3 clo-cd08a386b3adc6e3.wasm sha256:712cdfd18b049d42d6be050a34b682159b6fa97b14bf5292459b718fa88ee0f1 358 kind=1 cid=clo-cd08a386b3adc6e3 capc=1 argc=1
-module meta meta.wasm sha256:b5a91fc999e5c7c5fed9f71e366918db30e39e32bd86c2c6bad03d71d8da1f73 1049 kind=0
 leaf fn 0 "clo-75d0689928e3ea5c"
 leaf fn 1 "vs.cost.infer/nodes-into"
 leaf fn 2 "vs.cost.infer/v-filter"
@@ -66,28 +65,11 @@ leaf clo-7397cee4f19fb8f9 0 "vs.cost.infer/in?"
 leaf clo-a71547bb6a3a0910 0 "first"
 leaf clo-695505882357cf4d 0 "vs.cost.infer/raw-number?"
 leaf clo-cd08a386b3adc6e3 0 "vs.cost.infer/heap-value?"
-leaf meta 0 "vs.cost.infer/with-facts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01with-facts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "ctx with what S1-S6 read: :held (the parameters and every name an op takes as \"any\" or \"box\"), :raws (the names\x0a   some op takes as \"raw\", less those held), :boxed (unless raw-result?, the results that may answer a raw number:\x0a   S6, their box made in the body) and :heap"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01body"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/all-nodes
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-map2
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :params] t1] [:Seqable t1 t2]] [:fn [[t0 [:any :loop-widen]] [:any [:arity "assoc" 5]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

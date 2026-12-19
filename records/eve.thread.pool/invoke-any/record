@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.pool/invoke-any
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:f08521a9a5f3be4b1d05cf1080b161e37ecd466f5405d156cfa31cb03d853f15 589
-module meta meta.wasm sha256:7d0a154debc69e20b47596556a766acbba2aaf26b946777368e352be62a64c98 917 kind=0
 module fn fn.wasm sha256:1c3027c5b0abd43d7eab6747fd6e5ad19110af49af4ae72efb4395c7cbad9192 3632 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/invoke-any"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke-any"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Each fn of fs on p; the value of the first to succeed (the others then cancelled), or the last failure thrown."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01fs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-235ad0ec67829a86"
 leaf fn 1 "mapv"
 leaf fn 2 "eve.thread.future/-entry"
@@ -72,12 +53,10 @@ leaf fn 46 "\x02:error"
 leaf fn 47 "\x02:message"
 leaf fn 48 "\x02:eve.thread/failed"
 leaf fn 49 "assoc"
-inline eve.thread.cell/await-any!
-inline eve.thread.future/future-cancel
-inline eve.thread.future/outcome
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/invoke-any" ["p" "fs"] [1 :let "futs" [2 :any "no-axiom mapv"] [3 :loop [["left" [4 :var "futs"]]] [5 :let "e" [6 :call "eve.thread.cell/await-any!" [7 :any "no-axiom mapv"]] [8 :let "f" [9 :any "no-axiom first"] [10 :let "dd" [11 :any "dom deref"] [12 :if [13 :op "identical?" ["any" "any"] [14 :const :kw] [15 :any "dom get"]] [16 :let "_" [17 :let "_'1" [18 :loop [["doseq__0" [19 :let "doseq-c__0" [20 :var "futs"] [21 :if [22 :any "no-axiom vs.core/rt-kvec?"] [23 :if [24 :op "<" ["raw" "raw"] [25 :const 0] [26 :op "count" ["any"] [27 :var "doseq-c__0"]]] [28 :var "doseq-c__0"] [29 :const nil]] [30 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [31 :if [32 :any "no-axiom vs.core/rt-kvec?"] [33 :const 0] [34 :const -1]]] ["doseq-n__0" [35 :if [36 :op "<" ["raw" "raw"] [37 :var "doseq-i__0"] [38 :const 0]] [39 :const 0] [40 :op "count" ["any"] [41 :var "doseq__0"]]]]] [42 :if [43 :var "doseq__0"] [44 :let "g" [45 :if [46 :op "<" ["raw" "raw"] [47 :var "doseq-i__0"] [48 :const 0]] [49 :any "no-axiom clojure.core/first"] [50 :any "dom nth"]] [51 :let "_'2" [52 :call "eve.thread.future/future-cancel" [53 :var "g"]] [54 :recur [55 :if [56 :op "<" ["raw" "raw"] [57 :var "doseq-i__0"] [58 :const 0]] [59 :any "no-axiom clojure.core/next"] [60 :if [61 :op "<" ["raw" "raw"] [62 :op "+" ["raw" "raw"] [63 :var "doseq-i__0"] [64 :const 1]] [65 :var "doseq-n__0"]] [66 :var "doseq__0"] [67 :const nil]]] [68 :if [69 :op "<" ["raw" "raw"] [70 :var "doseq-i__0"] [71 :const 0]] [72 :const -1] [73 :op "+" ["raw" "raw"] [74 :var "doseq-i__0"] [75 :const 1]]] [76 :var "doseq-n__0"]]]] [77 :const nil]]] [78 :const nil]] [79 :any "dom get"]] [80 :let "more" [81 :any "no-axiom vec"] [82 :if [83 :any "no-axiom empty?"] [84 :call "eve.thread.future/outcome" [85 :var "dd"]] [86 :recur [87 :var "more"]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/invoke-any" ["p" "fs"] [1 :let "futs" [2 :any "no-axiom mapv"] [3 :loop [["left" [4 :var "futs"]]] [5 :let "e" [6 :call "eve.thread.cell/await-any!" [7 :any "no-axiom mapv"]] [8 :let "f" [9 :any "no-axiom first"] [10 :let "dd" [11 :any "dom deref"] [12 :if [13 :op "identical?" ["any" "any"] [14 :const ":done"] [15 :any "dom get"]] [16 :let "_" [17 :let "_'1" [18 :loop [["doseq__0" [19 :let "doseq-c__0" [20 :var "futs"] [21 :if [22 :any "no-axiom vs.core/rt-kvec?"] [23 :if [24 :op "<" ["raw" "raw"] [25 :const 0] [26 :op "count" ["any"] [27 :var "doseq-c__0"]]] [28 :var "doseq-c__0"] [29 :const nil]] [30 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [31 :if [32 :any "no-axiom vs.core/rt-kvec?"] [33 :const 0] [34 :const -1]]] ["doseq-n__0" [35 :if [36 :op "<" ["raw" "raw"] [37 :var "doseq-i__0"] [38 :const 0]] [39 :const 0] [40 :op "count" ["any"] [41 :var "doseq__0"]]]]] [42 :if [43 :var "doseq__0"] [44 :let "g" [45 :if [46 :op "<" ["raw" "raw"] [47 :var "doseq-i__0"] [48 :const 0]] [49 :any "no-axiom clojure.core/first"] [50 :any "dom nth"]] [51 :let "_'2" [52 :call "eve.thread.future/future-cancel" [53 :var "g"]] [54 :recur [55 :if [56 :op "<" ["raw" "raw"] [57 :var "doseq-i__0"] [58 :const 0]] [59 :any "no-axiom clojure.core/next"] [60 :if [61 :op "<" ["raw" "raw"] [62 :op "+" ["raw" "raw"] [63 :var "doseq-i__0"] [64 :const 1]] [65 :var "doseq-n__0"]] [66 :var "doseq__0"] [67 :const nil]]] [68 :if [69 :op "<" ["raw" "raw"] [70 :var "doseq-i__0"] [71 :const 0]] [72 :const -1] [73 :op "+" ["raw" "raw"] [74 :var "doseq-i__0"] [75 :const 1]]] [76 :var "doseq-n__0"]]]] [77 :const nil]]] [78 :const nil]] [79 :any "dom get"]] [80 :let "more" [81 :any "no-axiom vec"] [82 :if [83 :any "no-axiom empty?"] [84 :call "eve.thread.future/outcome" [85 :var "dd"]] [86 :recur [87 :var "more"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

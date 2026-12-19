@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.aes/aes256-encrypt-block
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:9620feb2cba89de112a18d99ae306e04943af08a4871782934e3a65a7327fb6b 117
-module meta meta.wasm sha256:4e5e796a999364f73f443cac8bb71fddf7d446d1b8d89d29abfad211a13eb37b 861 kind=0
 module fn fn.wasm sha256:9c28ac4a306229a0742ea9bc109b31fbfebd5c4b577be367306267efa0cfbdfe 1176 kind=1 arity=66
-leaf meta 0 "eve.net.aes/aes256-encrypt-block"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.aes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01aes256-encrypt-block"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "one 16-byte block under a 32-byte key"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01key"
-leaf meta 12 "\x01block"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.aes/expand-key"
 leaf fn 1 "vec"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -32,10 +13,10 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "mapv"
 leaf fn 8 "eve.net.aes/sub-shift"
 leaf fn 9 "eve.net.aes/mix"
-inline eve.net.aes/encrypt-with
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:vec [:vec t2]] [:vec [:any [:arity "mapv" 3]]] [:vec t3]] [:Seqable t0 t2] [:Seqable t1 t5] [:Seqable t3 t4]] [:fn [[t0 t1] [:any [:arity "mapv" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.aes/aes256-encrypt-block" ["key" "block"] [1 :call "eve.net.aes/encrypt-with" [2 :call "eve.net.aes/expand-key" [3 :var "key"]] [4 :var "block"]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

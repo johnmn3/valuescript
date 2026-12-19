@@ -1,0 +1,12 @@
+vs-record 1
+name clo-dfe592453dd4954d
+source vendor/eve/src/eve/jlog.cljc
+span sha256:e28596454140615d9604026c7d2ecd01105b92bb8b1e84dd3036348fb0376de3 229
+module clo-dfe592453dd4954d clo-dfe592453dd4954d.wasm sha256:b821a2d80a349666f254abfa7643b5233f1be493ad4ecb0862e2684417a66d96 592 kind=1 cid=clo-dfe592453dd4954d capc=0 argc=1 arity=65
+leaf clo-dfe592453dd4954d 0 "\x02:bytes"
+leaf clo-dfe592453dd4954d 1 "vs.core/rt-get-door"
+leaf clo-dfe592453dd4954d 2 "vs.core/prog--get--2"
+leaf clo-dfe592453dd4954d 3 "alength"
+leaf clo-dfe592453dd4954d 4 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

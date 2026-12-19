@@ -3,7 +3,6 @@ name vs.analyzer/agg-fresh-defs
 source src/vs/analyzer.vs
 span sha256:948a2960c3f232d71699d670f6a75dd9ec2526e4b018af199d46f9a18751e56d 745
 module fn fn.wasm sha256:e630f5a94c439ad36d41a2039e7f219a4fb0c35e707513ccdf9832b479484340 1884 kind=1
-module meta meta.wasm sha256:4afc437e08af050d4325e21a7445f73f2a43e7188f7712635ae23edfeedbb92f 698 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,22 +13,8 @@ leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-vector"
 leaf fn 9 "vs.analyzer/accumulator-2"
-leaf meta 0 "vs.analyzer/agg-fresh-defs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-fresh-defs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01defs"
-leaf meta 10 "\x01seen"
-leaf meta 11 "\x01nsq"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "reader-symbol-name"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,23 +3,9 @@ name vs.jit-wasm/w5-emit-trunc-sat
 source src/vs/jit_wasm.vs
 span sha256:4008a88036539c770de736190c30dd95c0ae519d21c8f2fa8b2595231ef5c6a6 61
 module fn fn.wasm sha256:0340703bc50d49a1256c64d71d959dc3db7205f85c665c2d1e656d35eec6365e 383 kind=1
-module meta meta.wasm sha256:feb350d8d48f170a924ff1f262d7d9107683ba943ee6b8cd5574ab04d50a9843 673 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf meta 0 "vs.jit-wasm/w5-emit-trunc-sat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-trunc-sat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

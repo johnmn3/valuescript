@@ -2,10 +2,9 @@ vs-record 1
 name eve.flat.chunk/host-num
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c0102ec10cea07457279c13cc4614c70f71dd7b66519a6d856dd3c4f5fec812c 151
-order 1
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/host-num" ["x"] [1 :var "x"]]
 cost lp c.1 0
 cost lp b.1 0
@@ -14,5 +13,6 @@ cost bound blocks 0
 cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

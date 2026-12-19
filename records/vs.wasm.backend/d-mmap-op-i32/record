@@ -3,7 +3,6 @@ name vs.wasm.backend/d-mmap-op-i32
 source src/vs/wasm/backend.vs
 span sha256:a852540c742ce501b95a80481e0bbf91c2e38f7b51dcf3882a90e32e3e85c028 344
 module fn fn.wasm sha256:1e39c86dad1568e492b3a9bc91bce3ad1ac442a6b509f3a1a04aa04b463a0fd0 1803 kind=1
-module meta meta.wasm sha256:7a8a892fe8f8c2ec009b81f45a6a6225352e18d6749ed14401a8d8e2d6042a81 840 kind=0
 leaf fn 0 "\x01wasm\x00atomic-load"
 leaf fn 1 "\x02:i32"
 leaf fn 2 "vs.compiler-utils/dsl-list3"
@@ -13,24 +12,7 @@ leaf fn 5 "\x01wasm\x00i32-load8-u"
 leaf fn 6 "\x01wasm\x00i32-load16-u"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/d-mmap-op-i32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-mmap-op-i32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-mmap-op-i32: a memory load arm's i32 over the i32 address form a (40 load-i32 41 i32 42 u8 43 u16)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01op"
-leaf meta 12 "\x01a"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

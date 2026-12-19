@@ -1,7 +1,7 @@
-+
->=
 binary-ubyte
-inc
+vs.core/num-add
+vs.core/num-ge
+vs.core/num-inc
+vs.core/num-zero?
 vs.macros/cond-core
 vs.macros/defn-core
-zero?

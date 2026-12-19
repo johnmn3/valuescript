@@ -3,7 +3,6 @@ name vs.analyzer/eo-trace!
 source src/vs/analyzer.vs
 span sha256:6ba134468a7c75a8d8af2552929ac77adf23ac6f574a30908f8725fb7e5b72cc 81
 module fn fn.wasm sha256:58e2c9fbcdb4cde91a7e8cedc83d40718146c86c2a986dcd355ed56dbeb274c7 1488 kind=1
-module meta meta.wasm sha256:281fe16a199ccb7f61cd3faad2b02a57f47ab07b095103e25b9180de1cc2304b 659 kind=0
 leaf fn 0 "vs.analyzer/eo-trace-on"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,21 +15,10 @@ leaf fn 8 "reset!"
 leaf fn 9 "VS_OWN_TRACE "
 leaf fn 10 "str"
 leaf fn 11 "println"
-leaf meta 0 "vs.analyzer/eo-trace!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-trace!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01what"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-trace?
 type 1 [:fn [[:string] :nil]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-trace! vs.analyzer/eo-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

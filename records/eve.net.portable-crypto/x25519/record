@@ -2,31 +2,14 @@ vs-record 1
 name eve.net.portable-crypto/x25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:6f79a0a427d0ba7ce9358fb958eecd29d751b7395905d34ec6e454c90bb05113 133
-module meta meta.wasm sha256:8ffee10d13f4cf6ed0a2da478f3e5c9f9aa62867541951ce49e63c5ef3066dde 897 kind=0
 module fn fn.wasm sha256:975827b3e2e21b382030079aa1b76ca68fcdc72331283490a67d585f6d8cb81e 497 kind=1 arity=66
-leaf meta 0 "eve.net.portable-crypto/x25519"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.portable-crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01x25519"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "X25519 (RFC 7748): the 32-byte u-coordinate of [k]u, k and u 32 little-endian bytes"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01k"
-leaf meta 12 "\x01u"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "eve.net.ed25519/x25519"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.portable-crypto/x25519" ["k" "u"] [1 :call "eve.net.ed25519/x25519" [2 :any "no-axiom vec"] [3 :any "no-axiom vec"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

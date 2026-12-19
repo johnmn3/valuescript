@@ -1,13 +1,8 @@
-clojure.core/merge
-list
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/dsl-list4
 vs.compiler-utils/dsl-list6
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
+vs.core/rt-dbl-bits
 vs.macros/defn-core
 vs.wasm.backend/d-pow2
 vs.wasm.backend/int-form

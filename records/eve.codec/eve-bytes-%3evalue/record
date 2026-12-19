@@ -2,31 +2,8 @@ vs-record 1
 name eve.codec/eve-bytes->value
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c648ba7ec4f2599e21ef3a3486a334c467c2c2d570a2617a70a9786796467897 8079
-module meta meta.wasm sha256:712c7984d8002eeea7d60ac202c6f101a621e272d4d21447c005d35c19d166ae 1622 kind=0
 module fn fn.wasm sha256:651ca8d6652036526a1855c5c0c4ba221e29c12bc3da86e4f5957796f61d03eb 477 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0141e40dd902282939cdd37b119d5dad161a8fde76eb5ca794fdaa55d761abc3 147417 kind=1 arity=67
-leaf meta 0 "eve.codec/eve-bytes->value"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eve-bytes->value"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Decode an EVE-format byte array into a Clojure value.\x0a\x0a   1-arity [b]: primitives only.\x0a     Handles: nil (0-byte array), boolean, long (int32/int64), double (float64),\x0a     String, Keyword, Symbol, java.util.Date, java.util.UUID.\x0a     Throws UnsupportedOperationException for SAB pointer tags (0x10\xe2\x80\x930x13).\x0a\x0a   3-arity [b sio coll-factory]: also handles collection types.\x0a     sio          \xe2\x80\x94 ISlabIO context (e.g. JvmSlabCtx from alloc/make-jvm-slab-ctx)\x0a     coll-factory \xe2\x80\x94 (fn [tag sio slab-offset] \xe2\x86\x92 collection)\x0a                     tag 0x10 \xe2\x86\x92 EveHashMap, 0x11 \xe2\x86\x92 EveHashSet,\x0a                     0x12 \xe2\x86\x92 SabVec,        0x13 \xe2\x86\x92 SabList"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01sio"
-leaf meta 17 "\x01coll-factory"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+module fn.1 fn.1.wasm sha256:55979fa6526017dec8c30e6740a4b2cb5c02a6a9c667ae798e4d99d0aa66ddb5 147755 kind=1 arity=67
 leaf fn 0 "eve.codec/eve-bytes->value"
 leaf fn.1 0 "alength"
 leaf fn.1 1 "vs.core/num-zero?"
@@ -119,25 +96,11 @@ leaf fn.1 87 "eve.deftype-proto.serialize/get-type-constructor"
 leaf fn.1 88 "Unknown EVE type tag"
 leaf fn.1 89 "\x02:tag"
 leaf fn.1 90 "vs.core/num-double"
-inline eve.codec/read-f64-le
-inline eve.codec/read-i32-le
-inline eve.codec/read-i64-le
-inline eve.codec/read-u32-le
-inline eve.codec/read-u8
-inline eve.codec/read-utf8
-inline eve.codec/read-varint
-inline eve.deftype-proto.serialize/bin-view
-inline eve.deftype-proto.serialize/get-type-constructor
-inline eve.deftype-proto.serialize/handle->ref
-inline eve.deftype-proto.serialize/read-value-block
-inline eve.encoding/make-bigdec
-inline eve.encoding/make-ratio
-inline eve.encoding/ms->date
-inline eve.encoding/unsupported
 type 1 [:all [t0 t1 t2] [[:Join [:fn [[t0] t1]] :nil t2]] [:fn [[:none] [:any [:arity "vs.core/num-bor" 4]]] [[:none :nil [:or :nil [:fn [[:long :nil t0] t1]]]] [:any [:arity "vs.core/num-bor" 4]]]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 416 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.codec/eve-bytes->value" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

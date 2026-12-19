@@ -2,35 +2,15 @@ vs-record 1
 name vs.wasm.encode/kernel-fn-ret
 source src/vs/wasm/encode.vs
 span sha256:2040581d9b3760ebe4be56a25defb7f3f4f99c2b39a1c6e819bd6970bb927526 261
-module fn fn.wasm sha256:dea87ac55e32d99d41741aa2078504cd3b25c60f607184b257afe2c3c943d013 1205 kind=1
-module meta meta.wasm sha256:ea1b0c6b7ac71a4d6862a8be435ba44d31e9153d73c8d04ef298505eaaffcb5f 811 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.form-runtime/formNth"
-leaf fn 3 "map?"
-leaf fn 4 "\x02:return"
-leaf fn 5 "get"
-leaf fn 6 "\x02:i32"
-leaf fn 7 "\x02:none"
-leaf fn 8 "identical?"
-leaf meta 0 "vs.wasm.encode/kernel-fn-ret"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kernel-fn-ret"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a kernel defn's return type: its opts' :return, :i32 when it has none, nil for :none"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01defn-form"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-nth-or
+module fn fn.wasm sha256:0cb62beb930ffb78db9d9fa05ee9b646e6fdc28fa404436ed202be0379a92986 1046 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth-or"
+leaf fn 1 "map?"
+leaf fn 2 "\x02:return"
+leaf fn 3 "get"
+leaf fn 4 "\x02:i32"
+leaf fn 5 "\x02:none"
+leaf fn 6 "identical?"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

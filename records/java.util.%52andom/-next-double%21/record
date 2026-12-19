@@ -1,13 +1,18 @@
 vs-record 1
 name java.util.Random/-next-double!
 source src/java/util/Random.vs
-span sha256:3f16e451cae4240f6d9092315aa8efe2cfc2a677cf68a6b8f06214669a04531a 122
-module fn fn.wasm sha256:d51373493afae6db6e4d3b8655c1f9e856237656fd5a15adb991922b3f5ceaca 603 kind=1 arity=65
+span sha256:6e4c383d6938414e4ff2e299149e795cedb5814a47c00a66d736ccc6a13ef6a0 133
+module fn fn.wasm sha256:e0b7056864e9ad322e1c94a5d71a2b0cf4a0e775f72ec9baaf553b074e4f14d0 802 kind=1 arity=65
 leaf fn 0 "java.util.Random/-next!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add t1 t2 t3] [:Arith :add t4 t5 t6] [:Arith :mod t3 :long t7] [:Arith :mod t6 :long t8] [:Arith :mul t10 :long t2] [:Arith :mul t11 :long t4] [:Arith :mul t12 :long t5] [:Arith :mul t7 :long t13] [:Arith :mul t8 :long t14] [:Arith :mul t9 :long t1] [:Arith :quot t15 :long t9] [:Arith :quot t16 :long t11] [:Arith :sub t15 t1 t10] [:Arith :sub t16 t4 t12] [:Get t0 [:key :state] [:atom t17]] [:Get t0 [:key :state] [:atom t18]] [:Get t17 [:key :seed] t15] [:Get t18 [:key :seed] t16]] [:fn [[t0] [:any [:arity "+" 3]]]]]
-pipeline abi modules 19 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Random/-next-double!" ["this"] [1 :let "a" [2 :call "java.util.Random/-next!" [3 :var "this"] [4 :const 26]] [5 :let "b" [6 :call "java.util.Random/-next!" [7 :var "this"] [8 :const 27]] [9 :call "/" [10 :any "no-axiom +"] [11 :const :other]]]]]
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "double"
+leaf fn 4 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add t1 t2 t3] [:Arith :add t4 t5 t6] [:Arith :mod t3 :long t7] [:Arith :mod t6 :long t8] [:Arith :mul t10 :long t2] [:Arith :mul t11 :long t4] [:Arith :mul t12 :long t5] [:Arith :mul t7 :long t13] [:Arith :mul t8 :long t14] [:Arith :mul t9 :long t1] [:Arith :quot t15 :long t9] [:Arith :quot t16 :long t11] [:Arith :sub t15 t1 t10] [:Arith :sub t16 t4 t12] [:Get t0 [:key :state] [:atom t17]] [:Get t0 [:key :state] [:atom t18]] [:Get t17 [:key :seed] t15] [:Get t18 [:key :seed] t16]] [:fn [[t0] :double]]]
+pipeline abi modules 17 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Random/-next-double!" ["this"] [1 :let "a" [2 :call "java.util.Random/-next!" [3 :var "this"] [4 :const 26]] [5 :let "b" [6 :call "java.util.Random/-next!" [7 :var "this"] [8 :const 27]] [9 :any "no-axiom vs.core/num-div"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

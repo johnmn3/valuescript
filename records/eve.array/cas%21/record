@@ -2,28 +2,7 @@ vs-record 1
 name eve.array/cas!
 source vendor/eve/src/eve/array.cljc
 span sha256:58b16e32b28a1a47c1883e7b869bc8015e6d311b2d91bf55d2c6f48e5ee6f0ba 272
-module meta meta.wasm sha256:1045937606209b86e0284b9ca9c096b09f6e3f9b7246936b311246bc8e608345 901 kind=0
 module fn fn.wasm sha256:5ff40b241e738dda1c4d346a4515e804d7e7dfd1f1dd5698e3bfeb01abc7c0a7 2323 kind=1 arity=68
-leaf meta 0 "eve.array/cas!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cas!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Compare-and-swap at index. Returns true if successful.\x0a   Integer types only."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01idx"
-leaf meta 13 "\x01expected"
-leaf meta 14 "\x01new-val"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-int"
@@ -51,12 +30,11 @@ leaf fn 23 "clo-dcc834974bef5cb4"
 leaf fn 24 "eve.array/IEveArray--vs-t--update-elem!"
 leaf fn 25 "vs.core/rt-ptc-call3"
 leaf fn 26 "=="
-inline eve.array/-update-elem!
-inline eve.array/bounds-check!
-inline eve.array/require-atomic!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil :string] t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/cas!" ["arr" "idx" "expected" "new-val"] [1 :let "_" [2 :call "eve.array/require-atomic!" [3 :var "arr"] [4 :const :other]] [5 :let "_'1" [6 :call "eve.array/bounds-check!" [7 :var "arr"] [8 :var "idx"] [9 :const :other]] [10 :any "no-axiom =="]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

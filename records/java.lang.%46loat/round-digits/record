@@ -1,18 +1,32 @@
 vs-record 1
 name java.lang.Float/round-digits
 source src/java/lang/Float.vs
-span sha256:9f685aba837c39770011fe7dfaa0b4ebb56d3013987fb5e68798441e88c5af3e 370
-module fn fn.wasm sha256:be5d53d60f941df0a026669e91d008c37683e875cc22bfa05e41f8fdbd6ba6b6 1078 kind=1 arity=67
-leaf fn 0 "count"
-leaf fn 1 "vs.core/rt-vec-lit"
-leaf fn 2 "subs"
-leaf fn 3 "int"
-leaf fn 4 "parse-long"
-leaf fn 5 "str"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Join [:tuple :string t0] t3 t4] [:Join [:tuple :string t0] t4 t1] [:Join [:tuple :string t2] [:tuple :string t0] t3]] [:fn [[:string t0 :long] t1]]]
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Float/round-digits" ["digs" "e" "p"] [1 :if [2 :any "no-axiom <="] [3 :op "vector" ["any" "any"] [4 :var "digs"] [5 :var "e"]] [6 :let "head" [7 :any "no-axiom subs"] [8 :if [9 :any "no-axiom <"] [10 :op "vector" ["any" "any"] [11 :var "head"] [12 :var "e"]] [13 :let "t" [14 :any "no-axiom str"] [15 :if [16 :any "no-axiom >"] [17 :any "vector-items"] [18 :op "vector" ["any" "any"] [19 :var "t"] [20 :var "e"]]]]]]]]
+span sha256:b4a36a8ba6dbb47a648c8a7137be5b26723f0d1e585bb3e5fba41036bc12b8fd 363
+module fn fn.wasm sha256:b22d3fd0372ef2e22b2b9c062281ba8d9a42dabc51dba8d88e017a191c6b837c 2480 kind=1 arity=67
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 5 "charCodeAt"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "parse-long"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "str"
+leaf fn 10 "vs.core/num-le"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--2"
+leaf fn 15 "vs.interop/invoke"
+leaf fn 16 "vs.core/rt-long-of"
+leaf fn 17 "vs.core/num-gt"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t1 :long t4] [:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t5] [:Join [:tuple :string t1] t7 t8] [:Join [:tuple [:any [:no-summary "vs.core/rt-text-subs3"]] t4] [:tuple :string t1] t7] [:Join [:tuple [:or :nil t0] t1] t8 t3] [:Join t5 :boolean t6]] [:fn [[[:or :nil t0] t1 t2] t3]]]
+pipeline abi modules 85 stream
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Float/round-digits" ["digs" "e" "p"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :op "vector" ["any" "any"] [4 :var "digs"] [5 :var "e"]] [6 :let "head" [7 :any "no-axiom vs.core/rt-text-subs3"] [8 :if [9 :op "<" ["raw" "raw"] [10 :if [11 :if [12 :op "rt-map?" ["any"] [13 :var "digs"]] [14 :any "dom get"] [15 :const :false]] [16 :call "vs.interop/invoke" [17 :var "digs"] [18 :const :other] [19 :var "p"]] [20 :any "op interop"]] [21 :const 53]] [22 :op "vector" ["any" "any"] [23 :var "head"] [24 :var "e"]] [25 :let "t" [26 :any "no-axiom str"] [27 :if [28 :op ">" ["raw" "raw"] [29 :op "count-text" ["any"] [30 :var "t"]] [31 :var "p"]] [32 :any "vector-items"] [33 :op "vector" ["any" "any"] [34 :var "t"] [35 :var "e"]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

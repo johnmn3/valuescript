@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-check
 source src/vs/core.vs
 span sha256:dd26416acb36edcd1d121a2ebc9b6224301b3f6be9f7a18d65aa07515c816f89 2139
-module fn fn.wasm sha256:f7eaadd4951cbf0b1e051d8031150cd6067d89e172464f2415db28a24692a25f 13295 kind=1
-module meta meta.wasm sha256:bbbdec0c0d94822295d40e4c41d83300392eb7616760f7466d3d03afb71a28ee 663 kind=0
+module fn fn.wasm sha256:899d25ceb3ae4c322ba3e6d8bd0265778d947d3282548c011f90ee7903cfd172 15011 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -41,20 +40,6 @@ leaf fn 33 "Flags = '"
 leaf fn 34 "IllegalFormatFlagsException"
 leaf fn 35 "IllegalFormatWidthException"
 leaf fn 36 "\x02:width"
-leaf meta 0 "vs.core/prog-h-fmt-check"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-check"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sp"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-bad-flags
 inline vs.core/prog-h-fmt-bad-precision
 inline vs.core/prog-h-fmt-bad-width
@@ -65,5 +50,7 @@ inline vs.core/prog-h-fmt-missing-width
 inline vs.core/prog-h-fmt-sp
 inline vs.core/prog-h-fmt-unknown
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

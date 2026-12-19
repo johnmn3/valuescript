@@ -3,21 +3,9 @@ name vs.cost.infer/var-of-name
 source src/vs/cost/infer.vs
 span sha256:1f66921c258b6d797766b99b23221bc5bf9d7f5ee55442b8382a222ee57f1088 60
 module value value.wasm sha256:a77dffc466a2e0ae525048fa03a1c610aabaa6eb0f0efa68ea165e6b14b94dac 384 kind=2
-module meta meta.wasm sha256:0daa44cb16b7ae5b4e67f0afc8e5d053718c6327dd9318cf849b5b976026f825 623 kind=0
 leaf value 0 "vs.core/rt-var-of "
 leaf value 1 "vs.core/rt-text-subs3"
-leaf meta 0 "vs.cost.infer/var-of-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01var-of-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:any [:no-summary "vs.core/rt-text-subs3"]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

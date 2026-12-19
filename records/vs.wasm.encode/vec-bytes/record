@@ -3,7 +3,6 @@ name vs.wasm.encode/vec-bytes
 source src/vs/wasm/encode.vs
 span sha256:756150705ad999d7760eb161c45679b5e60401eaac35c7f5fb26127a6914553b 139
 module fn fn.wasm sha256:6258d3d52834f84724692eceac3d92aa92cf684a6e1b37e3d95c538ca64a9641 1741 kind=1
-module meta meta.wasm sha256:449588a8f0e053aa4a50416488ddd705988bd4f8e394b12c758b454dba5f3374 725 kind=0
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "vs.wasm.encode/od-uleb"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -15,23 +14,9 @@ leaf fn 7 "vs.core/byte-count"
 leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 10 "vs.wasm.encode/__vs-rt-strput"
-leaf meta 0 "vs.wasm.encode/vec-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vec-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01items"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/bcat
-type 1 [:all [t0 t1 t2 t3] [[:Conj t1 t2 t3] [:Counted t0] [:Counted t1] [:Join [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]] t3 t1] [:Seqable t0 t2] [:Seqable t1 [:any :call-any]]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t1 t2 t3] [:Counted t0] [:Counted t1] [:Join [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]] t3 t1] [:Seqable t0 t2] [:Seqable t1 t4]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

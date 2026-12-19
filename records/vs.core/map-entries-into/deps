@@ -1,7 +1,5 @@
 aget
 alength
-clojure.core/merge
-list
 nil?
 type-byte
 vs.core/-c2-assoc3
@@ -11,8 +9,4 @@ vs.core/__vs-amKeysArm
 vs.core/__vs-hmKeysArm
 vs.core/num-add
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

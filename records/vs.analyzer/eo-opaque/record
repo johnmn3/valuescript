@@ -3,7 +3,6 @@ name vs.analyzer/eo-opaque
 source src/vs/analyzer.vs
 span sha256:92a4d871b60237e414ffd5785d7300e06010b162ea967d8bdc4293f96a23e071 77
 module fn fn.wasm sha256:d74b4b7cfae8e8d8b2b4c8ec459d68f6a6bf66704e460162720ae43b2da1216b 1241 kind=1
-module meta meta.wasm sha256:48bcedb63d8e8f800e9e0c5a37481735077d455a11e8f45b452082238de67191 670 kind=0
 leaf fn 0 "vs.analyzer/eo-lab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -17,23 +16,10 @@ leaf fn 9 "nth"
 leaf fn 10 "vs.analyzer/lu-mentions?"
 leaf fn 11 "vs.analyzer/eo-fate!"
 leaf fn 12 "vs.analyzer/eo-unknown"
-leaf meta 0 "vs.analyzer/eo-opaque"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-opaque"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-label!
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:tuple [:tuple :long :long :string]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

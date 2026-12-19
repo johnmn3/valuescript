@@ -2,44 +2,48 @@ vs-record 1
 name java.util.AbstractList/-sequential-items
 source src/java/util/AbstractList.vs
 span sha256:c83d72cedf1d180ee3d918fe3f66564a6816c722e118080b655900b3d00a4023 319
-module fn fn.wasm sha256:52b950c29d58e143b80fe69bb0644f0906e060070b18da1e88727933907eda0f 4114 kind=1 arity=65
+module fn fn.wasm sha256:c8debd9588de33a38e3b340fb07aa70e2e532cce8d37b35d5ef98753525a376f 4262 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "string?"
-leaf fn 4 "java.util.List"
-leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:name"
-leaf fn 8 "vs.interop/class-name-of"
-leaf fn 9 "vs.interop/linearize"
-leaf fn 10 "empty?"
-leaf fn 11 "first"
-leaf fn 12 "rest"
-leaf fn 13 "#"
-leaf fn 14 "toArray"
-leaf fn 15 "str"
-leaf fn 16 "vs.interop/-methods"
-leaf fn 17 "lookup-value"
-leaf fn 18 "deref"
-leaf fn 19 "contains?"
-leaf fn 20 "vs.interop/find-method*"
-leaf fn 21 "vs.core/rt-win-open"
-leaf fn 22 "vs.core/rt-win-q1"
-leaf fn 23 "vs.core/rt-win-q2"
-leaf fn 24 "assoc"
-leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 26 "vs.interop/invoke"
-leaf fn 27 "vec"
-leaf fn 28 "entrySet"
-leaf fn 29 "vector?"
-leaf fn 30 "seq"
-leaf fn 31 "seq?"
-leaf fn 32 "list?"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "string?"
+leaf fn 5 "java.util.List"
+leaf fn 6 "get"
+leaf fn 7 "java.lang.Class"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "\x02:name"
+leaf fn 10 "vs.interop/class-name-of"
+leaf fn 11 "vs.interop/linearize"
+leaf fn 12 "empty?"
+leaf fn 13 "first"
+leaf fn 14 "rest"
+leaf fn 15 "#"
+leaf fn 16 "toArray"
+leaf fn 17 "str"
+leaf fn 18 "vs.interop/-methods"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "contains?"
+leaf fn 22 "vs.interop/find-method*"
+leaf fn 23 "vs.core/rt-win-open"
+leaf fn 24 "vs.core/rt-win-q1"
+leaf fn 25 "vs.core/rt-win-q2"
+leaf fn 26 "assoc"
+leaf fn 27 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 28 "vs.interop/invoke"
+leaf fn 29 "vec"
+leaf fn 30 "entrySet"
+leaf fn 31 "vector?"
+leaf fn 32 "seq"
+leaf fn 33 "seq?"
+leaf fn 34 "list?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join :nil t3 t1] [:Join [:or :nil t0] [:vec t6] t7] [:Join [:tuple] t8 t4] [:Join [:vec [:any :apply-unknown]] t7 t9] [:Join [:vec [:any :apply-unknown]] t9 t8] [:Join [:vec t6] :nil t5] [:Join t4 t5 t3] [:Seqable [:or :nil t0] t6]] [:fn [[[:or :nil t0]] t1]]]
-pipeline abi modules 72 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 68 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractList/-sequential-items" ["o"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :let "and__0" [6 :call "java.util.AbstractCollection/-shim?" [7 :var "o"]] [8 :if [9 :var "and__0"] [10 :call "vs.interop/instance-of?" [11 :const :other] [12 :var "o"]] [13 :var "and__0"]]] [14 :call "java.util.AbstractCollection/-items" [15 :var "o"]] [16 :if [17 :let "and__0'1" [18 :any "no-axiom not"] [19 :if [20 :var "and__0'1"] [21 :let "or__0" [22 :any "no-axiom vector?"] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :let "or__1" [27 :any "no-axiom seq?"] [28 :if [29 :var "or__1"] [30 :var "or__1"] [31 :any "no-axiom list?"]]]]] [32 :var "and__0'1"]]] [33 :any "no-axiom vec"] [34 :const nil]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

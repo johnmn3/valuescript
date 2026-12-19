@@ -2,18 +2,20 @@ vs-record 1
 name java.util.UUID/-words
 source src/java/util/UUID.vs
 span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
-module fn fn.wasm sha256:1faff36b18a5b1124bf44cd5cf317aa83d87291e1ef64fcd7806c5b5e7df147e 681 kind=1 arity=65
+module fn fn.wasm sha256:51960b67838f1ebbde9c2d90473bc2a27cf8830c8a723d6762c2d619fede60c4 761 kind=1 arity=65
 leaf fn 0 "\x02:uuid"
-leaf fn 1 "get"
-leaf fn 2 "-"
-leaf fn 3 ""
-leaf fn 4 "clojure.string/replace"
-leaf fn 5 "identity"
-leaf fn 6 "clo-7b072b20192f6776"
-type 1 [:all [t0 t1] [[:Get t0 [:key :uuid] t1]] [:fn [[t0] [:tuple :long :long :long :long]]]]
-pipeline abi modules 24 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/-words" ["u"] [1 :let "h" [2 :call "clojure.string/replace" [3 :any "dom get"] [4 :const :other] [5 :const :other]] [6 :let "w" [7 :fn []] [8 :any "vector-items"]]]]
-cost none :any 3
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "-"
+leaf fn 4 ""
+leaf fn 5 "vs.core/char-replace"
+leaf fn 6 "identity"
+leaf fn 7 "clo-c259ead70fd8d1fa"
+type 1 [:all [t0 t1] [[:Get t0 [:key :uuid] t1]] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/char-index-of"]] [:any [:no-summary "vs.core/char-index-of"]] [:any [:no-summary "vs.core/char-index-of"]] [:any [:no-summary "vs.core/char-index-of"]]]]]]
+pipeline abi modules 20 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/-words" ["u"] [1 :let "h" [2 :any "no-axiom vs.core/char-replace"] [3 :let "w" [4 :fn []] [5 :any "vector-items"]]]]
+cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

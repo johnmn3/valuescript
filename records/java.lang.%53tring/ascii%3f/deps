@@ -1,3 +1,4 @@
-=
-count
+vs.core/byte-count
+vs.core/char-count
+vs.core/num-equals
 vs.macros/defn-core

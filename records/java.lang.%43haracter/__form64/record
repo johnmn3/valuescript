@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Character/__form64
 source src/java/lang/Character.vs
 span sha256:6ab24f6a233168925ce272c64c7f64a3f128e35d486f06c5a30a4fdd91cbde38 415
-module meta meta.wasm sha256:ee6773dc90aafd9bc9246fc32e9be8da564853d3866768e1c29fc101d738e87f 1093 kind=0
+module meta meta.wasm sha256:2613861a78e411f39c942f1e2876312a090184a7b69bb63487b3cd34ef3bab7b 1107 kind=0
 leaf meta 0 "java.lang.Character"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -17,7 +17,7 @@ leaf meta 10 "charValue"
 leaf meta 11 "compareTo"
 leaf meta 12 "clo-2d947e286b2fa435"
 leaf meta 13 "equals"
-leaf meta 14 "clo-ace59c53e86c727e"
+leaf meta 14 "clo-3b16a794b51f19c0"
 leaf meta 15 "hashCode"
 leaf meta 16 "clo-c148eceaf774cbfc"
 leaf meta 17 "toString"
@@ -27,6 +27,6 @@ leaf meta 20 "vs.interop/register-class!"
 inline java.lang.Character/compare-chars
 inline java.lang.Character/hashCode
 inline java.lang.Character/toString
-pipeline abi modules 85 stream
+pipeline abi modules 83 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

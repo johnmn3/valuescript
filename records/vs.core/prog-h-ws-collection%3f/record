@@ -3,7 +3,6 @@ name vs.core/prog-h-ws-collection?
 source src/vs/core.vs
 span sha256:aee63ba5039b13d77ecf488749a337e5d39ad2f70ca56f46c92908f60c15d9d6 309
 module fn fn.wasm sha256:701d5746548862fafaec1ae1e2ad1c5b200c143aa65e61e5229b28557d53f93d 1032 kind=1
-module meta meta.wasm sha256:51fd6500f0dbcf736b66d46e60aff590dbe590dc6a053c44aba7306f498920ba 672 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-lazy?"
 leaf fn 2 "vs.core/rt-seqkind"
@@ -13,20 +12,7 @@ leaf fn 5 "vs.core/rt-map?"
 leaf fn 6 "\x02:vs-type"
 leaf fn 7 "vs.core/rt-nil"
 leaf fn 8 "vs.core/-c2-get3"
-leaf meta 0 "vs.core/prog-h-ws-collection?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ws-collection?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil?"]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

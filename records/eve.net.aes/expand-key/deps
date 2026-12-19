@@ -1,10 +1,8 @@
 assoc
-clojure.core/merge
 conj
 eve.net.aes/RCON
 eve.net.aes/SBOX
 identity
-list
 mapcat
 mapv
 range
@@ -22,11 +20,7 @@ vs.core/num-quot
 vs.core/num-sub
 vs.core/num-zero?
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

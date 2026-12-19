@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:cb26e0550c7bd585ac93bc063c72c9bc5661b4c1c9751ed6eb2453d7638e99df 3478
 module fn fn.wasm sha256:95b4aa09d82b3222e39a655b80e2aa0882d78e711ffe5e97fa87aaa0084b0cc7 13008 kind=1
 module clo-2deca1a0c7259aaf clo-2deca1a0c7259aaf.wasm sha256:88bec3613664202687998410517274b3c60770f8ffe115ca9f15d56cb4e2cccd 402 kind=1 cid=clo-2deca1a0c7259aaf capc=0 argc=3
-module meta meta.wasm sha256:85b9ea04e1020c6d934eda3d5e6568db40a235a4b4cd273f26f34d08637b0b32 883 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
@@ -46,33 +45,15 @@ leaf clo-2deca1a0c7259aaf 0 "\x01wasm\x00if"
 leaf clo-2deca1a0c7259aaf 1 "\x02:-"
 leaf clo-2deca1a0c7259aaf 2 "\x02:i32"
 leaf clo-2deca1a0c7259aaf 3 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-w6k-emit-key-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6k-emit-key-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6k-emit-key-off: the kernel map-key leaf of the operand through k.tkn/tks/tkb/tkz/tkr (ombase+4..8)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01operand"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01ombase"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-w6k-emit-handle-p
 inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:any [:interop "_objmodelArmFi"]]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/objmodel-arm-fi"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

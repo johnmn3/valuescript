@@ -2,14 +2,16 @@ vs-record 1
 name java.lang.Float/two128
 source src/java/lang/Float.vs
 span sha256:025636494c3b82ab1f5b7a1c110038d1c326ca4872f122db6768209d1971750d 31
-module value value.wasm sha256:ed7e137652ba190949c35a4737d4cdb04a106d27833d0a88f97a155ac20a0861 722 kind=2
+module value value.wasm sha256:0bf484c60d409b46aabc8850deba6cd95d04ea03963294dabed6cf45975f2662 733 kind=2
 leaf value 0 "java.lang.Float/two128"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/num-double"
+leaf value 2 "vs.core/rt-def-set!"
 inline java.lang.Double/scale2
 type 1 :double
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Float/two128" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

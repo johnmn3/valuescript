@@ -3,7 +3,6 @@ name vs.macros/f6-identity-wrap
 source src/vs/macros.vs
 span sha256:2fe4a565bb35764742888cd7ec0e316d7be39e70e73e6e5cc09be63aa0983da8 862
 module fn fn.wasm sha256:6b93d8e1783c017c69dea77597689984c21b2596fbd2f6606fcca9a3acb5a51a 4518 kind=1
-module meta meta.wasm sha256:783e94e60207f326ecaefea20c1e0608b3bc2b3fd775472fa0b82207971f9ab6 710 kind=0
 leaf fn 0 "\x02:step"
 leaf fn 1 "\x02:combiner"
 leaf fn 2 "\x02:wrapper"
@@ -25,22 +24,6 @@ leaf fn 17 "if"
 leaf fn 18 "vs.reader-host/sym"
 leaf fn 19 "and"
 leaf fn 20 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/f6-identity-wrap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-identity-wrap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01descriptor"
-leaf meta 10 "\x01fused"
-leaf meta 11 "\x01original"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-list4
@@ -48,5 +31,7 @@ inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:interop "undefined"]] :nil]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

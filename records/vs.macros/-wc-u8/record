@@ -3,7 +3,6 @@ name vs.macros/-wc-u8
 source src/vs/macros.vs
 span sha256:0892a8dc22d284dcf42f9f3990112b5fda398759ef9ed8794e723b0426259c7c 96
 module fn fn.wasm sha256:b5667f284f300e408c147d41942e1dc9fee5c5a4a2c49f487a38ca74634bec1b 2492 kind=1
-module meta meta.wasm sha256:59aa1738946b5b1a3fe92f0fcb77cad598a2b39712c9e36d0f49d9ebd0509cb6 722 kind=0
 leaf fn 0 "u8"
 leaf fn 1 "mmap"
 leaf fn 2 "vs.reader-host/sym"
@@ -17,26 +16,11 @@ leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.macros/-fnth"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/-wc-u8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wc-u8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01base"
-leaf meta 10 "\x01off"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

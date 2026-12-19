@@ -2,28 +2,34 @@ vs-record 1
 name clojure.lang.Var/-tag
 source src/clojure/lang/Var.vs
 span sha256:50d68fa2afb1b516076c28eb34e3d97f64120f944cdaef1fc4c832b7c517abbc 430
-module fn fn.wasm sha256:64f9abdfa80411e9b9ad5c9eaff17c5e33f1bd9e1302fa58d117a331cad781f4 2271 kind=1 arity=65
+module fn fn.wasm sha256:93c13cf680532ab9170683c684f63c54923b0bc66460ed1c72c52db02a16109f 2432 kind=1 arity=65
 leaf fn 0 "meta"
 leaf fn 1 "\x02:tag"
-leaf fn 2 "get"
-leaf fn 3 "symbol?"
-leaf fn 4 "str"
-leaf fn 5 "java.lang."
-leaf fn 6 "vs.interop/-builtin"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "vs.interop/-read-builtin"
-leaf fn 10 "reset!"
-leaf fn 11 "vs.interop/registry"
-leaf fn 12 "merge"
-leaf fn 13 "\x02:vs-type"
-leaf fn 14 "java.lang.Class"
-leaf fn 15 "\x02:name"
-leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "symbol?"
+leaf fn 5 "str"
+leaf fn 6 "java.lang."
+leaf fn 7 "vs.core/rt-str2-door"
+leaf fn 8 "vs.core/prog--str--2"
+leaf fn 9 "vs.interop/-builtin"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.interop/-read-builtin"
+leaf fn 13 "reset!"
+leaf fn 14 "get"
+leaf fn 15 "vs.interop/registry"
+leaf fn 16 "merge"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "java.lang.Class"
+leaf fn 19 "\x02:name"
+leaf fn 20 "vs.core/rt-kvmap-own"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 39 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Var/-tag" ["v"] [1 :let "t" [2 :any "dom get"] [3 :if [4 :any "no-axiom symbol?"] [5 :let "n" [6 :any "no-axiom str"] [7 :let "jl" [8 :any "str of other than a text and a raw number"] [9 :call "vs.interop/class-for" [10 :if [11 :call "vs.interop/known-class?" [12 :var "n"]] [13 :var "n"] [14 :if [15 :call "vs.interop/known-class?" [16 :var "jl"]] [17 :var "jl"] [18 :var "n"]]]]]] [19 :var "t"]]]]
+pipeline abi modules 32 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Var/-tag" ["v"] [1 :let "t" [2 :any "dom get"] [3 :if [4 :any "no-axiom symbol?"] [5 :let "n" [6 :any "no-axiom str"] [7 :let "jl" [8 :let "a__sdf910782055_1" [9 :const :other] [10 :let "b__sdf910782055_1" [11 :var "n"] [12 :any "str of other than a text and a raw number"]]] [13 :call "vs.interop/class-for" [14 :if [15 :call "vs.interop/known-class?" [16 :var "n"]] [17 :var "n"] [18 :if [19 :call "vs.interop/known-class?" [20 :var "jl"]] [21 :var "jl"] [22 :var "n"]]]]]] [23 :var "t"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

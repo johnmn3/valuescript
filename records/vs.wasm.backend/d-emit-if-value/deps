@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 nil?
 vs.compiler-utils/dsl-list6
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/ir-if-else
 vs.jit-wasm/ir-if-test
 vs.jit-wasm/ir-if-then

@@ -2,7 +2,9 @@ conj
 contains?
 pr-str
 reduce
-str
+vs.core/prog--str--2
+vs.core/rt-same?
 vs.core/rt-setof-own
+vs.core/rt-str2-door
 vs.interop/throw!
 vs.macros/defn-core

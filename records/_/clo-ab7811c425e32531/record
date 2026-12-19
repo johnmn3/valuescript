@@ -1,0 +1,31 @@
+vs-record 1
+name clo-ab7811c425e32531
+source src/java/util/HashMap.vs
+span sha256:98336bb12e09830580b299c73b81f369216d4668f1b17016aaa535dd54ace436 498
+module clo-ab7811c425e32531 clo-ab7811c425e32531.wasm sha256:6e280055d54098687aa68edfe6ff5a93e44dc7449661e4721f37c2b91176d0a0 1986 kind=1 cid=clo-ab7811c425e32531 capc=1 argc=1 arity=66
+leaf clo-ab7811c425e32531 0 "number?"
+leaf clo-ab7811c425e32531 1 "Illegal initial capacity: "
+leaf clo-ab7811c425e32531 2 "vs.core/rt-str2-door-l"
+leaf clo-ab7811c425e32531 3 "vs.core/rt-lng-bits"
+leaf clo-ab7811c425e32531 4 "vs.core/prog--str--2"
+leaf clo-ab7811c425e32531 5 "\x02:vs-type"
+leaf clo-ab7811c425e32531 6 "java.lang.IllegalArgumentException"
+leaf clo-ab7811c425e32531 7 "\x02:message"
+leaf clo-ab7811c425e32531 8 "\x02:cause"
+leaf clo-ab7811c425e32531 9 "vs.core/rt-kvmap-own"
+leaf clo-ab7811c425e32531 10 "throw-error"
+leaf clo-ab7811c425e32531 11 "\x02:state"
+leaf clo-ab7811c425e32531 12 "\x02:sorted"
+leaf clo-ab7811c425e32531 13 "\x02:cmp"
+leaf clo-ab7811c425e32531 14 "\x02:es"
+leaf clo-ab7811c425e32531 15 "\x02:m"
+leaf clo-ab7811c425e32531 16 "\x02:ks"
+leaf clo-ab7811c425e32531 17 "zipmap"
+leaf clo-ab7811c425e32531 18 "identity"
+leaf clo-ab7811c425e32531 19 "atom"
+leaf clo-ab7811c425e32531 20 "assoc"
+leaf clo-ab7811c425e32531 21 "java.util.AbstractMap/-from"
+leaf clo-ab7811c425e32531 22 "vs.core/num-lt"
+leaf clo-ab7811c425e32531 23 "vs.core/rt-str2-door"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

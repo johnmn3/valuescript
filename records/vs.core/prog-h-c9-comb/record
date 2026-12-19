@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-c9-comb
 source src/vs/core.vs
 span sha256:54ea8357002d2a8d0c7496cc18a5126c29a7f2e4ccd2eb462fbc557b2781ce01 1163
-module fn fn.wasm sha256:44f4a5c7293a89fc468a0b75118b73636d2703cb609e61aa5abb6bb9480954e9 4767 kind=1
+module fn fn.wasm sha256:27c5c87d633fba94624e58d3338885fd14483c2e4f479879035282ebb38e3107 5079 kind=1
 module clo-e3a9296c7426d74a clo-e3a9296c7426d74a.wasm sha256:a70b95696aa69c625a18d9f27554ee95591e102969a13c7bdaa084f3aa4d476f 351 kind=1 cid=clo-e3a9296c7426d74a capc=0 argc=2
 module clo-87a12315f687f13f clo-87a12315f687f13f.wasm sha256:b97732cffcd864b185bb72250a12379478fc652e8a043de404fc24588769c598 1619 kind=1 cid=clo-87a12315f687f13f capc=0 argc=3
 module clo-675196f3965e6137 clo-675196f3965e6137.wasm sha256:721e9d86d246f22d7b51349249c93c1643d1112e592a7f2302bbcf400f78c050 455 kind=1 cid=clo-675196f3965e6137 capc=0 argc=3
-module meta meta.wasm sha256:f9f2ad651ea30af09f00955c33c7027505c1693572c4d6d5b0d4763c451f363c 699 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -45,27 +44,12 @@ leaf clo-675196f3965e6137 0 "vs.core/-c2-get3"
 leaf clo-675196f3965e6137 1 "vs.core/rt-num"
 leaf clo-675196f3965e6137 2 "vs.core/num-add"
 leaf clo-675196f3965e6137 3 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog-h-c9-comb"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-c9-comb"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01rf"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01p0"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--into
 inline vs.core/prog--reduced--1
 type 1 [:fn [[:long [:any [:no-summary "vs.core/rt-nil"]] [:any :recursive-type] [:any :recursive-type]] [:any :recursive-type]]]
 typed 0 long,any,long,any>any fn$t0
 typed 1 double,any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

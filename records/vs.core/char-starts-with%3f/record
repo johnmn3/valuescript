@@ -3,27 +3,13 @@ name vs.core/char-starts-with?
 source src/vs/core.vs
 span sha256:810682732bb23e959b89f475f658f5d6b15c21e417fbb57dc689a3e1b6b5fffd 202
 module fn fn.wasm sha256:59d0206e3514abad3e0662dd7668117393a888f870ee139e52ab7b9eb64febfb 619 kind=1
-module meta meta.wasm sha256:45321143dd9da6ae4c312c92c7427a8c32cbd250f3fb0c0332d3b4c051ae2701 676 kind=0
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "vs.core/rt-ssub"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.core/char-starts-with?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01char-starts-with?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] [:any :call-any]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

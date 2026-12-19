@@ -2,31 +2,7 @@ vs-record 1
 name eve.thread.cell/run-routed-task!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:efe784de9a57b823ea27447fb12769f3b2deacb2df5b15983b80bd4a488565f1 797
-module meta meta.wasm sha256:76d91580d41d986501619e6fec2e61581905875aee4a0cf6c3cf8b3e1263e8ff 1265 kind=0
 module fn fn.wasm sha256:4c78dbca978f4237e8f56ebd385bae00f952ea0d3d12355e601ea3e621d54cd1 2244 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/run-routed-task!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01run-routed-task!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A descriptor routed to this thread: run it inside its pool \xe2\x80\x94 the one the message names the first time a home routes\x0a   here, else this thread's own (a member runs only its pool's work) \xe2\x80\x94 its result sent home. (No binding frame\x0a   crosses to an isolate, so this loop's state stays bound as it is.)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x01id"
-leaf meta 13 "\x01token"
-leaf meta 14 "\x01home"
-leaf meta 15 "\x01work"
-leaf meta 16 "\x01pool"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "zipmap"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:id"
@@ -64,12 +40,11 @@ leaf fn 33 "ex-message"
 leaf fn 34 "\x02:data"
 leaf fn 35 "ex-data"
 leaf fn 36 "eve.thread.cell/reply!"
-inline eve.thread.cell/find-pool
-inline eve.thread.cell/member-pool
-inline eve.thread.cell/result-message
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :mul :long t1 t2] [:Get t11 [:key :name] t12] [:Get t3 [:key :args] t4] [:Get t3 [:key :conveyed] t5] [:Get t3 [:key :fargs] t6] [:Get t3 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t3 [:key :form] [:or :nil t7]] [:Get t3 [:key :frame] t8] [:Get t3 [:key :hash] :string] [:Get t3 [:key :task] :string] [:Get t9 [:key :home] t1] [:Get t9 [:key :id] t10] [:Get t9 [:key :pool] [:or :nil t11]] [:Get t9 [:key :token] t13] [:Get t9 [:key :work] t3] [:Join [:map :keyword t14] t0 t9] [:Seqable t0 [:tuple :keyword t14]] [:Seqable t15 t16] [:Seqable t5 t15]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/run-routed-task!" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "id" [9 :any "dom get"] [10 :let "token" [11 :any "dom get"] [12 :let "home" [13 :any "dom get"] [14 :let "work" [15 :any "dom get"] [16 :let "pool" [17 :any "dom get"] [18 :let "own" [19 :call "eve.thread.cell/member-pool"] [20 :let "view" [21 :if [22 :var "pool"] [23 :let "or__0" [24 :call "eve.thread.cell/find-pool" [25 :any "dom get"]] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :let "when_let__0" [30 :any "dom get"] [31 :if [32 :var "when_let__0"] [33 :let "mk" [34 :var "when_let__0"] [35 :any "lcall"]] [36 :const nil]]]]] [37 :var "own"]] [38 :let "vec__0" [39 :call "eve.thread-host/attempt" [40 :fn []]] [41 :let "ok?" [42 :any "no-axiom clojure.core/nth"] [43 :let "v" [44 :any "no-axiom clojure.core/nth"] [45 :call "eve.thread.cell/reply!" [46 :var "home"] [47 :call "eve.thread.cell/result-message" [48 :var "id"] [49 :var "token"] [50 :var "ok?"] [51 :var "v"]]]]]]]]]]]]]]]]
 cost none :any 5
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

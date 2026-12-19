@@ -3,29 +3,14 @@ name vs.analyzer/mx-set=
 source src/vs/analyzer.vs
 span sha256:dd7fdc8efd561f7e0fa210212b44f889a3c9ac8ecf532c2d5b0ceb80a40a8c79 184
 module fn fn.wasm sha256:8e12b8d2bbc59e6916d8e603421c58024a106be23219b33c10f3ba40fddba6de 1663 kind=1
-module meta meta.wasm sha256:9885253d036eac505b344cb6be1fa690282fd8fe7c4c5fdcf5b66934d9757b49 664 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/mx="
-leaf meta 0 "vs.analyzer/mx-set="
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-set="
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-set-has?
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] :boolean]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

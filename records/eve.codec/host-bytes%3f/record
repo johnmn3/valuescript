@@ -2,34 +2,17 @@ vs-record 1
 name eve.codec/host-bytes?
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:a727d6093f7bef2399f66b11b87d8774ac9b3b951bc9cc3a6526bc0f29d73d28 184
-module meta meta.wasm sha256:dbd3d86972a9ec5cc2f491bc7f1267e348bb3c06cd223eea8b049eae4641f595 888 kind=0
 module fn fn.wasm sha256:a4e95414d48f7f168e37b91d8686c33c0b1ea8276ddc08d3b247eb9ec911c58e 628 kind=1 arity=65
-leaf meta 0 "eve.codec/host-bytes?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01host-bytes?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "v is a host byte array: written as the bytes scalar (tag 0x28), never as a\x0a   reference or an eve array."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "some?"
 leaf fn 1 "eve.codec/bytes-type"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.interop/type-of"
 leaf fn 4 "identical?"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 454 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 417 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.codec/host-bytes?" ["v"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom identical?"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

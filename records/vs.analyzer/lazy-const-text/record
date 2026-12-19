@@ -3,7 +3,6 @@ name vs.analyzer/lazy-const-text
 source src/vs/analyzer.vs
 span sha256:1596bd2c7fe46373d26452062bbbe6620b0aef19665bcd25a5640575a88eecf7 792
 module fn fn.wasm sha256:27eaba646acc6e2d1262a8a6f99ddc4615d927a16511d5ec7e65073ec5b0ed14 7394 kind=1
-module meta meta.wasm sha256:5fa2f2d687253ffe4cf397a375bd5e68b03e256f9f4034f1e77779759a611cf0 681 kind=0
 leaf fn 0 "nil"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -25,23 +24,10 @@ leaf fn 17 "["
 leaf fn 18 "]"
 leaf fn 19 "{"
 leaf fn 20 "}"
-leaf meta 0 "vs.analyzer/lazy-const-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lazy-const-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01q?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lazy-quote-form?
 inline vs.analyzer/lazy-sym-text
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :boolean :nil]] [:or :nil :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

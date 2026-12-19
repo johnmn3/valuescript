@@ -1,6 +1,5 @@
 apply
 clojure.core/conj!
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/str
 clojure.core/transient
@@ -10,14 +9,9 @@ eve.host/transient
 eve.net.bytes/HEX2
 eve.net.bytes/bcount
 eve.net.bytes/ub
-list
 vs.core/num-inc
 vs.core/num-lt
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

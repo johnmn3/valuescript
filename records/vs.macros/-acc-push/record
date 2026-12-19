@@ -3,25 +3,9 @@ name vs.macros/-acc-push
 source src/vs/macros.vs
 span sha256:39d1dff2052495cfb1f8dd620c8970fc64d702c94fe5548a895e207feb5170b6 69
 module fn fn.wasm sha256:333b8f1e25886732a6ac2e9c41f9bae5cbb59bea5e35901a5d5bd22e7fdc12bc 372 kind=1
-module meta meta.wasm sha256:65afffa4886052bb3edb70c4ef8e6a7c83e617edc566652e648bee32f05dbc80 723 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_push"
-leaf meta 0 "vs.macros/-acc-push"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-acc-push"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.wasm.backend/d-emit-compare
 source src/vs/wasm/backend.vs
 span sha256:d7b22ac1a1ab13bed69c281c5819ef96735e6ae1572d009f628f36acc9982b87 379
 module fn fn.wasm sha256:3309d7efff66c4f092fe7949853bb18ea1f36972f016f7438d8179dc69adf782 1952 kind=1
-module meta meta.wasm sha256:e87a3ae672b4e94e2f110d19ea2066dd4f8a29184ef343b6103c7bbe6c4d67b2 983 kind=0
 leaf fn 0 "<"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -14,25 +13,7 @@ leaf fn 6 "<="
 leaf fn 7 "\x01wasm\x00<="
 leaf fn 8 "\x01wasm\x00>="
 leaf fn 9 "vs.compiler-utils/dsl-list3"
-leaf meta 0 "vs.wasm.backend/d-emit-compare"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-compare"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-compare: the numeric compare `name` (< > <= >=) over the operand forms a b \xe2\x80\x94 i32.lt_s \xe2\x80\xa6 at i32 operands,\x0a   f64.lt \xe2\x80\xa6 at f64 (the DSL head is type-generic: the operands' type picks the instruction, as mt picks it there)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01name"
-leaf meta 12 "\x01a"
-leaf meta 13 "\x01b"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

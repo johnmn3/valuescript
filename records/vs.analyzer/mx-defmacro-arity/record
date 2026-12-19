@@ -3,7 +3,6 @@ name vs.analyzer/mx-defmacro-arity
 source src/vs/analyzer.vs
 span sha256:8dabaf5fbafdce2d734866fb193e8b347030edb44dbb9dfe047b46eaf9a49cd4 537
 module fn fn.wasm sha256:4bb24ce6a0db6c6273a7e8b85fe6ec7081f94b1fd71dad1c4c89379e0b7b12bf 1635 kind=1
-module meta meta.wasm sha256:3018151b4e6fa1a123f5185235524ae2b23267e16ac65c2a657f5e74ef3d9004 672 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "&form"
 leaf fn 2 "vs.reader-host/sym"
@@ -15,23 +14,11 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.analyzer/make-vector"
 leaf fn 10 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/mx-defmacro-arity"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-defmacro-arity"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01d"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/mx-acc-onto
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

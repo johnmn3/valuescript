@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-mul
@@ -13,7 +11,6 @@ vs.core/prog--seq
 vs.core/prog--sequential?--1
 vs.core/prog--str--1
 vs.core/prog--string?--1
-vs.core/prog-h-def-meta!
 vs.core/prog-h-fmt-bigdec-hash
 vs.core/prog-h-fmt-bigint-hash
 vs.core/prog-h-fmt-double-hash
@@ -26,17 +23,14 @@ vs.core/rt-bool?
 vs.core/rt-ch-code
 vs.core/rt-char?
 vs.core/rt-dbl-bits
-vs.core/rt-kvmap-own
 vs.core/rt-kw?
 vs.core/rt-lng-bits
 vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-nkind
-vs.core/rt-ns-of
 vs.core/rt-num?
 vs.core/rt-set?
 vs.core/rt-sym?
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

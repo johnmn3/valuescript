@@ -11,6 +11,6 @@ leaf meta 4 "\x02:ctor"
 leaf meta 5 "clo-e438b35ad5697cbc"
 leaf meta 6 "vs.core/rt-kvmap-own"
 leaf meta 7 "vs.interop/register-class!"
-pipeline abi modules 114 stream
+pipeline abi modules 109 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

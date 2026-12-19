@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vs-core--char-index-of--3
 source src/vs/core.vs
 span sha256:8ebaa4cf859ded67e5dec30ac7526ef7fe7c783f6c773bf4102cdc59b4ef97a3 340
-module fn fn.wasm sha256:042e05103a6a1c29a0c25f8f62b145c9f986aa2d5ef05d22bba74e80ffaf7c94 2288 kind=1
+module fn fn.wasm sha256:aaf20ebe5bb41ecc2aa4242eaefb9c2b589af18f8cc68ad3dc62706ae48cc8f6 2444 kind=1
 module meta meta.wasm sha256:30e9dd868cbff1c04724d8f28aed34dadf5c80219203636c04463c2f47c09540 719 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-text-count"
@@ -36,5 +36,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-string--index-of
 inline vs.core/prog-h-cs-cidx
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-str-cidx"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

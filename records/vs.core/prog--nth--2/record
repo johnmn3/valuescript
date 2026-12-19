@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--nth--2
 source src/vs/core.vs
 span sha256:6c3ec181e6424724563f12127641c2712263ecb9c46c8344cfd3d4f9e6d12515 3768
-module fn fn.wasm sha256:d84269a8372ad7f868f1aa51b46f3773298e521ef0a536159ddcefadc5babae5 9243 kind=1
+module fn fn.wasm sha256:23e8e0320c47a1baa3bf422d501cdfd27d22b10f9e97e99744c2be9edc038c16 9555 kind=1
 module meta meta.wasm sha256:fb63008473b36f317141c151913eb9c2b2c9a3aeec2e48ab3c7c6b04477f9cd2 666 kind=0
 leaf fn 0 "vs.core/rt-int32?"
 leaf fn 1 "vs.core/rt-kvec?"
@@ -70,5 +70,7 @@ inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
 inline vs.core/tuple-nth
 type 1 [:fn [[[:any :recursive-type] [:or :long :nil]] [:any [:no-summary "vs.core/vector-nth2"]]]]
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

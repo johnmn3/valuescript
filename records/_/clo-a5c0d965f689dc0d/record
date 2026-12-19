@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a5c0d965f689dc0d
+source src/java/util/Collections.vs
+span sha256:0ef5908ad9b6255f354fceb7ea3f0c45412f42cef57a1d1d29b875c20bf360a9 282
+module clo-a5c0d965f689dc0d clo-a5c0d965f689dc0d.wasm sha256:0f397cd6547cc5e1c1e3b4edecef8857a3fae40f6d319fb168ebc76b7037c6f1 713 kind=1 cid=clo-a5c0d965f689dc0d capc=3 argc=1 arity=68
+leaf clo-a5c0d965f689dc0d 0 "vs.core/num-sub"
+leaf clo-a5c0d965f689dc0d 1 "vs.core/num-mod"
+leaf clo-a5c0d965f689dc0d 2 "vs.core/rt-nth-door"
+leaf clo-a5c0d965f689dc0d 3 "vs.core/prog--nth--2"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

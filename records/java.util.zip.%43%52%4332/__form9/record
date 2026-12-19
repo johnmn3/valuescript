@@ -2,7 +2,7 @@ vs-record 1
 name java.util.zip.CRC32/__form9
 source src/java/util/zip/CRC32.vs
 span sha256:a1f0a2a2a6f6e3d6e15c3548c354e92c5b2b87686204bb0bc42727dcdd4f264c 484
-module meta meta.wasm sha256:8a1f0fc9907e7d40880142a1bbaf1a2e3d7139baf86044c23d6edfd5fb5839c7 1075 kind=0
+module meta meta.wasm sha256:1821ebe198cb75c34ceb53c4dd9e030f8b6d3cddac20c8df5728645983afda7e 1075 kind=0
 leaf meta 0 "java.util.zip.CRC32"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -18,12 +18,12 @@ leaf meta 11 "clo-8396e7bc91586208"
 leaf meta 12 "cons"
 leaf meta 13 "make-arity-fn"
 leaf meta 14 "getValue"
-leaf meta 15 "clo-8d65724366899f63"
+leaf meta 15 "clo-2fa7581df45700c8"
 leaf meta 16 "reset"
-leaf meta 17 "clo-69610bda1e725b7c"
+leaf meta 17 "clo-a343c5e35657d7ea"
 leaf meta 18 "vs.core/rt-kvmap-own"
 leaf meta 19 "vs.interop/register-class!"
 inline vs.interop/new-object
-pipeline abi modules 140 stream
+pipeline abi modules 136 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

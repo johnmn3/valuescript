@@ -4,8 +4,8 @@ source src/java/lang/Boolean.vs
 span sha256:625a256a3754038a5a6df07d45d8c50d7ce5a821a92a061e97f1ec695fd2040b 33
 module fn fn.wasm sha256:8fb790291adb5fa43a5ab65e5f72111fa912bb7319602ecfd13a3bda9f64f395 533 kind=1 arity=66
 type 1 [:all [t0 t1 t2] [[:Join t1 :nil t2]] [:fn [[[:or :nil t0] t1] t2]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 105 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Boolean/logicalAnd" ["a" "b"] [1 :let "and__0" [2 :var "a"] [3 :if [4 :var "and__0"] [5 :var "b"] [6 :var "and__0"]]]]
 cost lp c.1 3
 cost lp c.2 0
@@ -29,5 +29,6 @@ cost bound blocks 3
 cost bound c15 0
 cost bound sigma 168
 cost kept blocks 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

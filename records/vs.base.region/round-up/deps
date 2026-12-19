@@ -1,6 +1,6 @@
-*
-+
-dec
-quot
 vs.base.region/WASM_PAGE
+vs.core/num-add
+vs.core/num-dec
+vs.core/num-mul
+vs.core/num-quot
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.macros/-mm-reader-kw
 source src/vs/macros.vs
 span sha256:b73cc8e6e7a465108a1aef1208108d08deb9cc0747e32eb283767dd23cc7cc28 1165
 module fn fn.wasm sha256:6e265624867289a134e5e23b7d88ceb66a9df83dcea5e4f1f99c72a0210efb34 4560 kind=1
-module meta meta.wasm sha256:2385ebaf0c54f81b2363410375415d6908cb6c7cf8540d376ea55f525841b0c7 719 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -11,23 +10,9 @@ leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "fn"
 leaf fn 5 "vs.form-runtime/isVector"
 leaf fn 6 "&"
-leaf meta 0 "vs.macros/-mm-reader-kw"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-mm-reader-kw"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01d"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,7 @@
-=
 empty?
 first
 rest
+vs.core/num-equals
 vs.interop/linearize
 vs.macros/cond-core
 vs.macros/defn-core

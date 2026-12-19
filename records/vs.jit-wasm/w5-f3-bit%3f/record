@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-f3-bit?
 source src/vs/jit_wasm.vs
 span sha256:1c0f6f5e601973a2999077fc2014c12cc366b1ddb8b318127aa2e04bafcdb687 62
-module fn fn.wasm sha256:d8cdd055baf69c8180cc8ddba6a744c266c291177fb9d6e040f77b11de64c5f3 1763 kind=1
-module meta meta.wasm sha256:87653533343c5ad8f6c2bdc74b8d36673a5304a5f221b7927681257276d3f065 660 kind=0
+module fn fn.wasm sha256:e1c716f6955ee06f61ad1a613a224da11c799f9977f28b12c687cd9ddb7d4f17 2231 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -11,22 +10,10 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
 leaf fn 5 "reset!"
 leaf fn 6 "vs.core/num-bnot"
-leaf meta 0 "vs.jit-wasm/w5-f3-bit?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-f3-bit?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bit"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-f3-mask
 type 1 [:fn [[:long] :boolean]]
 typed 0 long>any fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

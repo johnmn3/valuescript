@@ -1,4 +1,4 @@
-java.lang.StrictMath/-d
 java.lang.StrictMath/-dbl
+java.lang.StrictMath/-dd
 java.lang.StrictMath/-sin
 vs.macros/defn-core

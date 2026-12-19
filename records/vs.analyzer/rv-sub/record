@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rv-sub
 source src/vs/analyzer.vs
 span sha256:660fc0399c507028ac8e92e485a01169a5cd2c6546c7fa9c8735cefd6a3d4fe5 2177
-module fn fn.wasm sha256:565551863c09f25cfe9385f7cf09293b2de186cfbd42669bbdedf844f55537aa 24112 kind=1
+module fn fn.wasm sha256:f6349fdb8472872e0ba6eaf2875238831e2ccfad29532a4ec69ac276cec38724 24450 kind=1
 module meta meta.wasm sha256:fb740444d79f15b701a2f37a6286138a813a7b2731518412eac230250c1e6d2a 723 kind=0
 leaf fn 0 "vs.analyzer/form-mentions?"
 leaf fn 1 "form-count"
@@ -63,6 +63,8 @@ inline vs.analyzer/rv-index
 inline vs.analyzer/rv-sub-from
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

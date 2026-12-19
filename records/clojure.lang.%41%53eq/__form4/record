@@ -12,6 +12,6 @@ leaf meta 5 "clo-66d4407855536914"
 leaf meta 6 "assoc"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "vs.interop/register-class!"
-pipeline abi modules 123 stream
+pipeline abi modules 120 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

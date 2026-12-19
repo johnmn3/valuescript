@@ -2,25 +2,10 @@ vs-record 1
 name vs.core/prog-h-byte-clamp
 source src/vs/core.vs
 span sha256:2febc943cdc912be56f64a308217a784a839e77a7edead8a5108bcebb141fce4 62
-module fn fn.wasm sha256:30e4b3f3edabcf70677c9a12b1ad0fc80a75e48e544c44d0e228df35884e13a4 779 kind=1
-module meta meta.wasm sha256:620979a91c37010e852e26578a317bd99532ba88d034fa4080e8a1d465024b6f 676 kind=0
+module fn fn.wasm sha256:a769d7735a93ecc00fca672066cfd68eb9717ecdc2858ba7b85e52e5e30643c8 935 kind=1
 leaf fn 0 "vs.core/num-lt"
 leaf fn 1 "vs.core/num-gt"
-leaf meta 0 "vs.core/prog-h-byte-clamp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-byte-clamp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t3 t2] [:Join t0 t1 t3]] [:fn [[t0 t1] t2]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

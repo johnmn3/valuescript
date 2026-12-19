@@ -2,27 +2,7 @@ vs-record 1
 name eve.atom/write-plain-collection!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c20974d8c7876ba35462418c5065d19e96304066194348f910332fe59529cea8 860
-module meta meta.wasm sha256:a9a911a887aa2547527539d077057a3ef0561d64cbd4c02b1d0c47cdc7a0523b 1077 kind=0
 module fn fn.wasm sha256:de57a540791d2e0a1e82825971b9a2cedcbdfe066f1647d1fcf955be816ce03d 2755 kind=1 arity=66
-leaf meta 0 "eve.atom/write-plain-collection!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-plain-collection!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A plain collection as a slab value in sio: the host's direct writer when\x0a   one is registered (the JVM codec's HAMT/trie writers), else a builder.\x0a   Returns the header offset, or nil when v is no collection."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01v"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "eve.deftype-proto.serialize/coll-writers"
 leaf fn 2 "lookup-value"
@@ -48,12 +28,10 @@ leaf fn 21 "nth"
 leaf fn 22 "eve.deftype-proto.serialize/default-sio-fn"
 leaf fn 23 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 24 "vs.core/rt-ptc-call1"
-inline eve.deftype-proto.data/-root-header-off
-inline eve.deftype-proto.serialize/convert-to-eve
-inline eve.deftype-proto.serialize/get-coll-writer
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/write-plain-collection!" ["sio" "v"] [1 :let "direct" [2 :if [3 :any "no-axiom map?"] [4 :call "eve.deftype-proto.serialize/get-coll-writer" [5 :const :kw]] [6 :if [7 :any "no-axiom set?"] [8 :call "eve.deftype-proto.serialize/get-coll-writer" [9 :const :kw]] [10 :if [11 :any "no-axiom vector?"] [12 :call "eve.deftype-proto.serialize/get-coll-writer" [13 :const :kw]] [14 :if [15 :let "or__0" [16 :any "no-axiom list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom seq?"]]] [21 :call "eve.deftype-proto.serialize/get-coll-writer" [22 :const :kw]] [23 :const nil]]]]] [24 :if [25 :var "direct"] [26 :any "lcall"] [27 :if [28 :any "no-axiom not"] [29 :let "some__0" [30 :call "eve.deftype-proto.serialize/convert-to-eve" [31 :var "sio"] [32 :var "v"]] [33 :if [34 :any "no-axiom nil?"] [35 :const nil] [36 :call "eve.deftype-proto.data/-root-header-off" [37 :var "some__0"]]]] [38 :const nil]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/write-plain-collection!" ["sio" "v"] [1 :let "direct" [2 :if [3 :any "no-axiom map?"] [4 :call "eve.deftype-proto.serialize/get-coll-writer" [5 :const ":map"]] [6 :if [7 :any "no-axiom set?"] [8 :call "eve.deftype-proto.serialize/get-coll-writer" [9 :const ":set"]] [10 :if [11 :any "no-axiom vector?"] [12 :call "eve.deftype-proto.serialize/get-coll-writer" [13 :const ":vec"]] [14 :if [15 :let "or__0" [16 :any "no-axiom list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom seq?"]]] [21 :call "eve.deftype-proto.serialize/get-coll-writer" [22 :const ":list"]] [23 :const nil]]]]] [24 :if [25 :var "direct"] [26 :any "lcall"] [27 :if [28 :any "no-axiom not"] [29 :let "some__0" [30 :call "eve.deftype-proto.serialize/convert-to-eve" [31 :var "sio"] [32 :var "v"]] [33 :if [34 :any "no-axiom nil?"] [35 :const nil] [36 :call "eve.deftype-proto.data/-root-header-off" [37 :var "some__0"]]]] [38 :const nil]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

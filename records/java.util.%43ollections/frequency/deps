@@ -1,5 +1,5 @@
-count
 filter
 java.util.AbstractCollection/-items
 java.util.AbstractCollection/-java-equals
+vs.core/char-count
 vs.macros/defn-core

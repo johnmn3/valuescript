@@ -1,8 +1,6 @@
-clojure.core/merge
 form-count
 form-nth
 form-vector?
-list
 nil?
 str
 vs.analyzer/accumulator-1
@@ -26,9 +24,5 @@ vs.analyzer/zh-sym
 vs.core/num-band
 vs.core/num-equals
 vs.core/num-gt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/add-binding-locals
 vs.macros/defn-core

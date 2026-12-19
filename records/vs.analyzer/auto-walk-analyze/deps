@@ -1,7 +1,5 @@
-clojure.core/merge
 deref
 identical?
-list
 nil?
 not
 reset!
@@ -40,10 +38,6 @@ vs.analyzer/zh-seed-syms
 vs.analyzer/zh-splice
 vs.analyzer/zh-upd-helpers
 vs.analyzer/zh-walk-top
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/auto-walk-form
 vs.macros/defn-core
 vs.macros/f6-on?

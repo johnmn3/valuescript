@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Float/__form12
 source src/java/lang/Float.vs
-span sha256:e0d66d04a4cf73b5c8dad85f310e1b034bd0a605209c93f3e216e184f1fefb8c 252
+span sha256:c560c35f01f9c6c66803c546573d6b9aef60e2144bd66c8da18eb67691153e8a 253
 module meta meta.wasm sha256:332d11e85ffa7e107a60bf684363c43ba64b2d2f8ea61f7e18707e611d22bd3e 490 kind=0
 leaf meta 0 "java.lang.Float/round-half-even"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 89 stream
+pipeline abi modules 84 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

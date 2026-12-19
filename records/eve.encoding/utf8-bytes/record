@@ -2,22 +2,7 @@ vs-record 1
 name eve.encoding/utf8-bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:0ae9629c255cbdf08d8a79333842d4c628d6ad4d01076b8e067ff07e8a009840 183
-module meta meta.wasm sha256:48f97b153bd386582f4eb8c369af6e2130698574f6417ac25cd036ef608ddb2b 738 kind=0
 module fn fn.wasm sha256:aee0c76cf43fbf0343be3931848ea93680a23fe8f8987eb7b10e22f0332bc67b 2023 kind=1 arity=65
-leaf meta 0 "eve.encoding/utf8-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01utf8-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -35,11 +20,10 @@ leaf fn 13 "vs.core/rt-store!"
 leaf fn 14 "vs.core/rt-acc-set"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/num-lt"
-inline eve.encoding/cell
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-pipeline abi modules 420 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/utf8-bytes" ["s"] [1 :let "c" [2 :call "eve.encoding/cell"] [3 :let "n" [4 :call "mmap/bytes!" [5 :var "c"] [6 :var "s"]] [7 :let "out" [8 :any "no-axiom clojure.core/byte-array"] [9 :let "_" [10 :loop [["i" [11 :const 0]]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "i"] [15 :var "n"]] [16 :let "_'1" [17 :any "no-axiom clojure.core/aset"] [18 :recur [19 :op "inc" ["raw"] [20 :var "i"]]]] [21 :const nil]]] [22 :var "out"]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

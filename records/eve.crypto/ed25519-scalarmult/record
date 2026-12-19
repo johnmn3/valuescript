@@ -2,26 +2,7 @@ vs-record 1
 name eve.crypto/ed25519-scalarmult
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:bc27b07ef85181fed349147356ad2dd1ab6bcb128258a9361ad28c1ffdb9ddbc 323
-module meta meta.wasm sha256:5558b1d95a3edd14b46e57a81450b7204722c0807a145ed83d39daf35493a15b 923 kind=0
 module fn fn.wasm sha256:de66f6de75584d192c5386c8e3f590eaf8e641f105bcbb54602c6668a1e1ae2d 1703 kind=1 arity=66
-leaf meta 0 "eve.crypto/ed25519-scalarmult"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ed25519-scalarmult"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the encoding of [s]P: s 32 little-endian bytes, P a 32-byte encoding; nil when P is no point (the kernel's row)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "\x01p"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "ed25519-scalarmult"
 leaf fn 1 "eve.crypto/b1"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -41,10 +22,10 @@ leaf fn 15 "\x02:view-bytes"
 leaf fn 16 "vs.core/rt-get-door"
 leaf fn 17 "vs.core/prog--get--2"
 leaf fn 18 "vs.core/rt-lng-bits"
-inline eve.crypto/out
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto/ed25519-scalarmult" ["s" "p"] [1 :let "s'1" [2 :call "eve.crypto/b1" [3 :var "s"] [4 :const :other]] [5 :let "p'1" [6 :call "eve.crypto/b1" [7 :var "p"] [8 :const :other]] [9 :if [10 :let "and__0" [11 :any "= of other than numbers and chars"] [12 :if [13 :var "and__0"] [14 :any "= of other than numbers and chars"] [15 :var "and__0"]]] [16 :call "eve.crypto/out" [17 :any "no-axiom vs.core/rt-crypto-ed25519-scalarmult"]] [18 :const nil]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

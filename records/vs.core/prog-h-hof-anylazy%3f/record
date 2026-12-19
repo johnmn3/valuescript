@@ -3,27 +3,12 @@ name vs.core/prog-h-hof-anylazy?
 source src/vs/core.vs
 span sha256:fe550f4bfc0f06891ee845118f80b720d67e3074cd505cbc7ef4465461feee90 148
 module fn fn.wasm sha256:f021f2c375e107b6287ddb8961d60212258cb686f79518564163c24657fb749d 1596 kind=1
-module meta meta.wasm sha256:98a494b35d8f1d1f449bdb252f2b21cba6dc772603c5a6da819031938192c464 680 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/rt-lazy?"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-hof-anylazy?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-anylazy?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01o"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-nth
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

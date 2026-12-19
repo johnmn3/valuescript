@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rel-all
 source src/vs/jit_wasm.vs
 span sha256:371f5a29a399f03dd22bcb87ca3749a2532b905cb410302d0218f76d8e9f61a0 757
-module fn fn.wasm sha256:1403bc0b1e2a16400179cc4a8bfee349969e6c1919685b56dcc9c0beea4bbea5 9342 kind=1
-module meta meta.wasm sha256:8c6272a38fd20a05d82cc18c29c6657a8f06cf06ce4f066d4734649b4d9fc247 713 kind=0
+module fn fn.wasm sha256:ba4d7a320a90d19274bfafef48c11b09ede7e5074a26f99b39dd51ec75233ca2 12150 kind=1
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -25,28 +24,13 @@ leaf fn 17 "vs.core/num-le"
 leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-drop"
 leaf fn 20 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-emit-rel-all"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-rel-all"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01env"
-leaf meta 11 "\x01slots"
-leaf meta 12 "\x01rmt"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-emit-rel-neutral
 inline vs.jit-wasm/w5-emit-rel-pass
 inline vs.jit-wasm/w5-rung-type?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:or :keyword :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

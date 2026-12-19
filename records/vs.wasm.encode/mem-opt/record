@@ -2,17 +2,16 @@ vs-record 1
 name vs.wasm.encode/mem-opt
 source src/vs/wasm/encode.vs
 span sha256:87d09ce7c98d846fba933153212ebf6abc6a9511289fb7f48b00ff372759b4c0 936
-module fn fn.wasm sha256:a15e67d36949f40abb05ccb01786f6739bc393b481895000ede005d822780b8d 6045 kind=1
-module meta meta.wasm sha256:ac96759daaf30e4b83817d4b731a5e6276e17ce8b64c48df134ae6b8990e375a 970 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:9932c7e9db8ce6c5b9e6f058a401cb547a57f9107d94059b319feecec7461eda 5707 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.form-runtime/formNth"
+leaf fn 2 "vs.compiler-utils/form-nth"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "\x02:offset"
 leaf fn 5 "identical?"
 leaf fn 6 "\x02:align"
 leaf fn 7 "\x02:memory"
-leaf fn 8 "vs.core/num-lt"
+leaf fn 8 "vs.compiler-utils/form-nth-or"
 leaf fn 9 "symbol?"
 leaf fn 10 "memory op option "
 leaf fn 11 "str"
@@ -31,32 +30,11 @@ leaf fn 23 "vs.core/num-ge"
 leaf fn 24 "vs.core/num-add"
 leaf fn 25 "vs.core/num-inc"
 leaf fn 26 "vs.core/num-double"
-leaf meta 0 "vs.wasm.encode/mem-opt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mem-opt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a load's / store's option k (:offset or :align) among the keyword pairs after its n operands, in either order\x0a   (transpile.vs extract-kw-opts), nil when absent; any other option refused"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01n"
-leaf meta 13 "\x01k"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-nth-or
 inline vs.wasm.encode/refuse!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t1 t3] [:Arith :add t4 :long t5] [:Join t3 t5 t6] [:Join t6 t5 t4] [:Num t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t1 t3] [:Arith :add t4 :long t5] [:Join t3 t5 t6] [:Join t6 t5 t4] [:Num t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

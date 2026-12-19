@@ -3,32 +3,15 @@ name vs.wasm.backend/w6k-s
 source src/vs/wasm/backend.vs
 span sha256:5a48d2f83f36e36172e8a7acb6da7f9f513eb317b7d17befb22c0ddeea3f49aa 90
 module fn fn.wasm sha256:2ae0f476d4c2ac4ed20fc40ff36115d110140e72ee2f6f14764b0c6c5e6d0c1c 475 kind=1
-module meta meta.wasm sha256:56852537a9d196e5a0d304a945f2d1b474f0cca25ef9a453fefe870f359fea93 789 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf meta 0 "vs.wasm.backend/w6k-s"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6k-s"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the w6k scratch local (numbox + 1)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

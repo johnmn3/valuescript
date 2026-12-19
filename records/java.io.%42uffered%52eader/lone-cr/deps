@@ -1,10 +1,12 @@
-=
->=
-count
-get
-inc
 nil?
 some?
+vs.core/byte-count
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-inc
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.core/rt-str-byte-at
 vs.core/rt-str-find
 vs.core/rt-str-find-last

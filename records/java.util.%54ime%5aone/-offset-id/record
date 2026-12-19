@@ -2,23 +2,30 @@ vs-record 1
 name java.util.TimeZone/-offset-id
 source src/java/util/TimeZone.vs
 span sha256:386149f63cb6ddbe034c82a2db31b63bf80825d202084c208bf3cec544c18276 263
-module fn fn.wasm sha256:5c91a2d15bbb1e9aca82901aeadf2a43e5d162713fe90995ce384274f3e8fc62 1709 kind=1 arity=65
-leaf fn 0 "number-negative?"
+module fn fn.wasm sha256:6aec8bd255cbaf8c7ad73665e5fffcad4c291327d401e409e71a52f858a4b442 3098 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "java.util.TimeZone/-hour"
 leaf fn 2 "lookup-value"
-leaf fn 3 "quot"
-leaf fn 4 "mod"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "vs.core/num-mod"
 leaf fn 5 "GMT"
 leaf fn 6 "-"
 leaf fn 7 "+"
-leaf fn 8 "str"
-leaf fn 9 "count"
-leaf fn 10 "0"
-leaf fn 11 ":"
+leaf fn 8 "vs.core/num-neg?"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "str"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "0"
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 ":"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-offset-id" ["off"] [1 :let "a" [2 :if [3 :any "no-axiom neg?"] [4 :any "no-axiom -"] [5 :var "off"]] [6 :let "h" [7 :any "no-axiom quot"] [8 :let "m" [9 :any "no-axiom quot"] [10 :any "no-axiom str"]]]]]
+pipeline abi modules 11 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-offset-id" ["off"] [1 :let "a" [2 :if [3 :any "no-axiom vs.core/num-neg?"] [4 :op "-" ["raw"] [5 :var "off"]] [6 :var "off"]] [7 :let "h" [8 :op "quot" ["raw" "raw"] [9 :var "a"] [10 :const "#'java.util.TimeZone/-hour"]] [11 :let "m" [12 :op "quot" ["raw" "raw"] [13 :any "no-axiom vs.core/num-mod"] [14 :const 60000]] [15 :any "no-axiom str"]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

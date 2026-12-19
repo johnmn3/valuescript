@@ -1,0 +1,11 @@
+vs-record 1
+name clo-67431ead9e6cee1c
+source src/java/util/Arrays.vs
+span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
+module clo-67431ead9e6cee1c clo-67431ead9e6cee1c.wasm sha256:9f9f48c79872f3711aac2507003b917f4ebff450d09979ead54e775677ea29aa 558 kind=1 cid=clo-67431ead9e6cee1c capc=0 argc=1 arity=65
+leaf clo-67431ead9e6cee1c 0 "\x02:array"
+leaf clo-67431ead9e6cee1c 1 "vs.core/rt-get-door"
+leaf clo-67431ead9e6cee1c 2 "vs.core/prog--get--2"
+leaf clo-67431ead9e6cee1c 3 "vs.core/char-count"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,40 +2,39 @@ vs-record 1
 name eve.flat.sister/record-descriptor?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:7b9589e02a0dabb8c7b7e2a4a5eab3d34251f354613a89350040949e52a42ce8 573
-module meta meta.wasm sha256:ae426559c5c673d461b030f0e01f0068c2936fa2c3af8562dda16f7921bd2314 1115 kind=0
-module fn fn.wasm sha256:5b8dccdc6d07872257f0da3ca0f9b0d445ac6cc95681f9f4e2deeaf21ea703ec 918 kind=1 arity=65
-leaf meta 0 "eve.flat.sister/record-descriptor?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.sister"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01record-descriptor?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A descriptor for an eve.record type: defrecord's expansion adds\x0a      the two hidden fields record-extmap__ / record-meta__ to every\x0a      record type's slab fields, and they ride the descriptor. The\x0a      collection types' descriptors never carry them."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01desc"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:f4effb3a98e5b082d8055ac3511fc582033233d3571e14599e28478f25d08012 2227 kind=1 arity=65
 leaf fn 0 "\x02:record?"
 leaf fn 1 "contains?"
 leaf fn 2 "vs.core/rt-get-door"
 leaf fn 3 "vs.core/prog--get--2"
 leaf fn 4 "vs.core/rt-setof-own"
-leaf fn 5 "\x02:keyword"
-leaf fn 6 "map"
+leaf fn 5 "transient"
+leaf fn 6 "identity"
 leaf fn 7 "\x02:fields"
-leaf fn 8 "into"
-leaf fn 9 "\x02:record-extmap__"
-leaf fn 10 "\x02:record-meta__"
-type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :fields] t2] [:Get t0 [:key :record?] t3] [:Join t3 :boolean t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.flat.sister/record-descriptor?" ["desc"] [1 :if [2 :any "no-axiom contains?"] [3 :any "dom get"] [4 :let "ks" [5 :any "no-axiom into"] [6 :let "and__0" [7 :any "no-axiom contains?"] [8 :if [9 :var "and__0"] [10 :any "no-axiom contains?"] [11 :var "and__0"]]]]]]
+leaf fn 8 "clo-43844ad3fbba9a17"
+leaf fn 9 "vs.core/prog-h-worker?"
+leaf fn 10 "vs.core/prog--available-processors--0"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/prog-h-fold-counted?"
+leaf fn 13 "vs.core/rt-count-raw"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "clo-43d3584a3b8876b3"
+leaf fn 16 "clo-d41bcd3a3d77eb35"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/num-quot"
+leaf fn 22 "vs.core/split"
+leaf fn 23 "vs.core/prog-h-fold-site"
+leaf fn 24 "conj!"
+leaf fn 25 "persistent!"
+leaf fn 26 "\x02:record-extmap__"
+leaf fn 27 "\x02:record-meta__"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t2] [:Get [:or :nil t3] [:key :keyword] t4] [:Get t0 [:key :fields] t2] [:Get t0 [:key :record?] t5] [:Join [:or :nil [:seq t6]] [:or :nil [:seq t3]] [:or :nil t7]] [:Join t5 :boolean t1] [:Seqable t2 t6] [:Seqable t7 t3]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.flat.sister/record-descriptor?" ["desc"] [1 :if [2 :any "no-axiom contains?"] [3 :any "dom get"] [4 :let "ks" [5 :any "no-axiom clojure.core/persistent!"] [6 :let "and__0" [7 :any "no-axiom contains?"] [8 :if [9 :var "and__0"] [10 :any "no-axiom contains?"] [11 :var "and__0"]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

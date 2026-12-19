@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b63cd2f73a859bca
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:69a43e6c06276280bded5dd019bdab16fabdf5802faacff9291adb7639c49317 757
+module clo-b63cd2f73a859bca clo-b63cd2f73a859bca.wasm sha256:a37482eee6d27e79d7bb6c083af22b2b1e7234db3befe6d2aa8b7af1945f2d81 543 kind=1 cid=clo-b63cd2f73a859bca capc=0 argc=1 arity=65
+leaf clo-b63cd2f73a859bca 0 "nth"
+leaf clo-b63cd2f73a859bca 1 "alength"
+leaf clo-b63cd2f73a859bca 2 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

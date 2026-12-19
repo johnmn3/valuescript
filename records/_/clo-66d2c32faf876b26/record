@@ -1,0 +1,9 @@
+vs-record 1
+name clo-66d2c32faf876b26
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
+module clo-66d2c32faf876b26 clo-66d2c32faf876b26.wasm sha256:741d64518d70f667829a2bed2708d436592972466375457d1c7bc33ecdb138a7 554 kind=1 cid=clo-66d2c32faf876b26 capc=1 argc=1 arity=66
+leaf clo-66d2c32faf876b26 0 "nth"
+leaf clo-66d2c32faf876b26 1 "clo-f44f403d1146748b"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

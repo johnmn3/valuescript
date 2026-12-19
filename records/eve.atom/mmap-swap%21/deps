@@ -1,5 +1,4 @@
 clojure.core/identical?
-clojure.core/merge
 clojure.core/not
 clojure.core/nth
 eve.atom/cas-backoff!
@@ -14,19 +13,15 @@ eve.deftype-proto.data/MAX_SWAP_RETRIES
 eve.deftype-proto.data/atom-slot-offset
 ex-info
 first
-list
 not
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-inc
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.interop/java-str
 vs.macros/and-core
 vs.macros/case-core

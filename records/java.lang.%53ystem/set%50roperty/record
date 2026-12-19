@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.System/setProperty
 source src/java/lang/System.vs
 span sha256:de4b9ac4df7c40a0e202e4354c2d919c93356a60f82bfab44db17623a6b34937 143
-module fn fn.wasm sha256:0a07c6595a32b0e2a91b3703f6f5eb1cb150faee16e556859b86dcafdaef8e2b 2231 kind=1 arity=66
+module fn fn.wasm sha256:bf6fae741adb3be0ae044307c9adedeca14f5a9d945420943c3eeee62a14be2b 3866 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -17,30 +17,36 @@ leaf fn 10 " cannot be cast to class java.lang.String"
 leaf fn 11 "str"
 leaf fn 12 "java.lang.ClassCastException"
 leaf fn 13 ""
-leaf fn 14 "values-equal"
-leaf fn 15 "java.lang.IllegalArgumentException"
-leaf fn 16 "key can't be empty"
-leaf fn 17 "java.lang.System/overrides"
-leaf fn 18 "lookup-value"
-leaf fn 19 "deref"
-leaf fn 20 "contains?"
-leaf fn 21 "get"
-leaf fn 22 "user.home"
-leaf fn 23 "HOME"
-leaf fn 24 "java.lang.System/getenv"
-leaf fn 25 "/"
-leaf fn 26 "user.name"
-leaf fn 27 "USER"
-leaf fn 28 "java.lang.System/defaults"
-leaf fn 29 "vs.core/rt-win-open"
-leaf fn 30 "vs.core/rt-win-q1"
-leaf fn 31 "vs.core/rt-win-q2"
-leaf fn 32 "assoc"
-leaf fn 33 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "java.lang.IllegalArgumentException"
+leaf fn 17 "key can't be empty"
+leaf fn 18 "java.lang.System/overrides"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "contains?"
+leaf fn 22 "vs.core/rt-get-door"
+leaf fn 23 "vs.core/prog--get--2"
+leaf fn 24 "user.home"
+leaf fn 25 "HOME"
+leaf fn 26 "java.lang.System/getenv"
+leaf fn 27 "/"
+leaf fn 28 "user.name"
+leaf fn 29 "USER"
+leaf fn 30 "java.lang.System/defaults"
+leaf fn 31 "vs.core/rt-same?"
+leaf fn 32 "vs.core/rt-win-open"
+leaf fn 33 "vs.core/rt-win-q1"
+leaf fn 34 "vs.core/rt-win-q2"
+leaf fn 35 "assoc"
+leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 137 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.System/setProperty" ["k" "v"] [1 :let "old" [2 :call "java.lang.System/property" [3 :call "java.lang.System/key!" [4 :var "k"]]] [5 :let "_" [6 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [7 :var "old"]]]]
 cost none :callee 3
+caps wasi:cli/environment
+caps-path wasi:cli/environment java.lang.System/setProperty java.lang.System/property java.lang.System/getenv System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

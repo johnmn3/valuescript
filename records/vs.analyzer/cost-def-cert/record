@@ -36,6 +36,9 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-wants-cert?
-type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 [:any [:no-summary "form-nth"]] t1 [:any [:no-summary "form-nth"]] t2] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t4] [:Join t4 :nil t5]] [:fn [[t0 t1 [:any [:no-summary "form-nth"]] t2 [:any [:no-summary "form-nth"]] t3] [:any [:no-summary "vs.cost.infer/analyzer-certificate"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/cost-def-cert vs.analyzer/cost-typed-core vs.analyzer/ty-infer-root-now! vs.analyzer/ty-infer-def! vs.analyzer/ty-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

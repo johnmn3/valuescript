@@ -2,25 +2,7 @@ vs-record 1
 name eve.type-readers/reader-options
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:ee17b66cde1523d2f9ad2b3901ed5ddea4e092084ab3013a89d3c262acfd170e 836
-module meta meta.wasm sha256:cb41c53464265d8a801046e061c75209975b7a2cc6f880efeccd9e664f94823b 873 kind=0
 module fn fn.wasm sha256:5f0697b893c86d1504140dc1c2d572bfc79d7490f0328839b7e4b80a6658cb94 682 kind=1 arity=65
-leaf meta 0 "eve.type-readers/reader-options"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.type-readers"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01reader-options"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Eve registrations, then the caller's dynamic and explicit readers."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01opts"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype.registry/data-readers"
 leaf fn 1 "*data-readers*"
 leaf fn 2 "hash-map"
@@ -31,8 +13,10 @@ leaf fn 6 "vs.core/prog--get--2"
 leaf fn 7 "merge"
 leaf fn 8 "assoc"
 type 1 [:all [t0 t1 t2 t3] [[:Assoc t0 [:key :readers] [:map t2 t3] t1] [:Get t0 [:key :readers] [:map t2 t3]]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.type-readers/reader-options" ["opts"] [1 :let "readers" [2 :any "no-axiom merge"] [3 :let "opts'1" [4 :any "no-axiom assoc"] [5 :var "opts'1"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

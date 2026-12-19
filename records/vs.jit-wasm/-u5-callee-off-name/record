@@ -3,25 +3,12 @@ name vs.jit-wasm/-u5-callee-off-name
 source src/vs/jit_wasm.vs
 span sha256:c090a218d6b8ea065dc26e94468b31522b04c60000fe980bc007aa5c39c94908 170
 module fn fn.wasm sha256:150ed5b83d27189189b67ad65838c65ac294210ae067a8ee5c4e88f817bf3b1c 564 kind=1
-module meta meta.wasm sha256:6281b56fd865a8b9dba622d9cb9004fe812e0133aa2ac1984d187d57189021a4 677 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-tail-after-slash"
 leaf fn 1 "jit-lookup-string"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.ir/vs-lookup-string"
-leaf meta 0 "vs.jit-wasm/-u5-callee-off-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-u5-callee-off-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Join :string t0 t1]] [:fn [[t0] t1]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

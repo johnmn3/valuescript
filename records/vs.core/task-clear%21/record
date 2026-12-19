@@ -3,7 +3,6 @@ name vs.core/task-clear!
 source src/vs/core.vs
 span sha256:0d72c2abc02189ece62e68931f28335b541c124cdc248cd8534bcc40a4b5a8c4 327
 module fn fn.wasm sha256:b10f6923e64888a1fd01b4d78199666151f60cb44579c5092d053ca092c10d19 4329 kind=1
-module meta meta.wasm sha256:30baed5befbe7ec662a176644e9f4a7cdde480d5b4a3409a215111a47197d484 653 kind=0
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -22,22 +21,10 @@ leaf fn 14 "reset!"
 leaf fn 15 "vs.core/prog-h-iatom-reset"
 leaf fn 16 "vs.core/rt-nil"
 leaf fn 17 "vs.core/num-lt"
-leaf meta 0 "vs.core/task-clear!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01task-clear!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01id"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/reset!
 inline vs.core/task-timers
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

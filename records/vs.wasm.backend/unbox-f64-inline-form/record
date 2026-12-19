@@ -3,28 +3,11 @@ name vs.wasm.backend/unbox-f64-inline-form
 source src/vs/wasm/backend.vs
 span sha256:45df6f8496ab0a80dc0aaf054ed782a81a88b7c01c24f1a8885e5b71edd86913 172
 module fn fn.wasm sha256:4dacf8bf165499596d4752c2291c12abeee08937896bb2216ab1a19a2e010396 436 kind=1
-module meta meta.wasm sha256:07d9448b790e35aa3c3d34e8b69a89564578cb4ef77852ba266b14d85a481819 810 kind=0
 leaf fn 0 "\x01wasm\x00f64-load"
 leaf fn 1 "\x01wasm\x00+"
 leaf fn 2 "vs.compiler-utils/dsl-list3"
 leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf meta 0 "vs.wasm.backend/unbox-f64-inline-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unbox-f64-inline-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-unbox-f64-inline: a FLOAT box's f64 payload, read as f64.load (v + 16)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

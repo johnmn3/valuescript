@@ -3,7 +3,6 @@ name vs.analyzer/f6-c9-opaque-head?
 source src/vs/analyzer.vs
 span sha256:9ab8d43840f39487a8525f421366a0b19363f85399130cc99c707ab752fe7c23 364
 module fn fn.wasm sha256:cf6ece4f7e3159144be40141803f0f91244509c28f30851346d0f9caf678159b 2388 kind=1
-module meta meta.wasm sha256:2fee05f36d70a737bc9ec0ffdb950876398e20ab22a9bd42f041045f1e4c6761 675 kind=0
 leaf fn 0 "->"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "->>"
@@ -24,20 +23,7 @@ leaf fn 16 "extend-type"
 leaf fn 17 "extend-protocol"
 leaf fn 18 "proxy"
 leaf fn 19 "letfn"
-leaf meta 0 "vs.analyzer/f6-c9-opaque-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-opaque-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

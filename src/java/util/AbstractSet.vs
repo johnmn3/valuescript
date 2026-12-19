@@ -3,7 +3,7 @@
    java.util.HashSet, LinkedHashSet and TreeSet register as its subclasses. A set is java.util.AbstractMap's state
    with the elements as keys — insertion order (HashSet, LinkedHashSet) or comparator order (TreeSet) — in an atom:
    {:vs-type \"<fqcn>\" :state <atom>}, mutable as the JDK's. equals compares with any Set (a set shim, or a
-   ValueScript set). Named limit: HashSet iterates in insertion order, not the JDK's hash order." {:vs/lang true}
+   ValueScript set). Named limit: HashSet iterates in insertion order, not the JDK's hash order."
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]
             [java.util.AbstractMap :as am]

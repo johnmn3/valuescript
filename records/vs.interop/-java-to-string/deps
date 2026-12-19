@@ -1,4 +1,3 @@
-=
 boolean?
 get
 keyword?
@@ -13,6 +12,7 @@ str
 string?
 symbol?
 vector?
+vs.core/num-equals
 vs.interop/-hex
 vs.interop/-java-hash
 vs.interop/class-name-of

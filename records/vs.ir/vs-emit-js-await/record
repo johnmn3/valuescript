@@ -3,24 +3,10 @@ name vs.ir/vs-emit-js-await
 source src/vs/ir.vs
 span sha256:ee0a46d42f0be684e376a0a694ceb0ced26b2c4e8451411f330a28549e02c889 94
 module fn fn.wasm sha256:92c1d4dea533d4d9fb14124d88bf943d5cc615aa76a8376598caee496f7d55f4 488 kind=1
-module meta meta.wasm sha256:2dcb0c5b28c68638e7ae0a1853c2477ea49249379a0221f1271d5946df2cc397 665 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "expr"
 leaf fn 2 "vs.ir/vs-emit-ir-inner"
-leaf meta 0 "vs.ir/vs-emit-js-await"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-emit-js-await"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01analyzed"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.ir/ir-js-await-create"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

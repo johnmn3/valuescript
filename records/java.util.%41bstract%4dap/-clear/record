@@ -2,21 +2,24 @@ vs-record 1
 name java.util.AbstractMap/-clear
 source src/java/util/AbstractMap.vs
 span sha256:3735942901f9daf6e13d17b85b50303f39b85097e6019cbfde5489d07f5079ce 72
-module fn fn.wasm sha256:eae3c98b0a9cef53b37a3f5f790a9501218ae42dfcad288e79ab8ef0e9a44c81 723 kind=1 arity=65
+module fn fn.wasm sha256:c0de390b8306a60e7ee2dae0ee23628c47e92e9271226cbd423de90fa65e997a 815 kind=1 arity=65
 leaf fn 0 "\x02:sorted"
-leaf fn 1 "get"
-leaf fn 2 "true?"
-leaf fn 3 "\x02:cmp"
-leaf fn 4 "\x02:es"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "\x02:m"
-leaf fn 7 "\x02:ks"
-leaf fn 8 "zipmap"
-leaf fn 9 "identity"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "true?"
+leaf fn 4 "\x02:cmp"
+leaf fn 5 "\x02:es"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "\x02:m"
+leaf fn 8 "\x02:ks"
+leaf fn 9 "zipmap"
+leaf fn 10 "identity"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :cmp] t1] [:Get t0 [:key :sorted] t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 pipeline abi modules 6 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-clear" ["st"] [1 :call "java.util.AbstractMap/-empty-state" [2 :any "no-axiom true?"] [3 :any "dom get"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

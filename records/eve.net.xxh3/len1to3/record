@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.xxh3/len1to3
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:7df552de5761ec696754351c4d5d37ebf5789703fa3cf2c3afee97b6e6b9efc1 335
-module meta meta.wasm sha256:2bbb89dff4471c8cb8722ff566f8415a3b892f42f01722e0da81f1dd01c8d9d2 805 kind=0
 module fn fn.wasm sha256:94d3a0a89276c1f6a456b6ee997af6045d352202b47611328ac350aa9d889775 11834 kind=1 arity=66
-leaf meta 0 "eve.net.xxh3/len1to3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.xxh3"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01len1to3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bs"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-nth-door"
 leaf fn 2 "vs.core/prog--nth--2"
@@ -38,14 +20,11 @@ leaf fn 13 "identity"
 leaf fn 14 "vs.core/rt-vec-lit"
 leaf fn 15 "eve.net.xxh3/avalanche64"
 leaf fn 16 "vs.core/num-dec"
-inline eve.net.u64/bswap32
-inline eve.net.u64/rotl32
-inline eve.net.u64/u32
-inline eve.net.u64/xor
-inline eve.net.xxh3/s32
 type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :long t2] [:Arith :quot t1 :long t3] [:Num t1]] [:fn [[t0 t1] [:tuple [:tuple :long :long] [:tuple :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.xxh3/len1to3" ["bs" "n"] [1 :let "c1" [2 :any "dom nth"] [3 :let "c2" [4 :any "dom nth"] [5 :let "c3" [6 :any "dom nth"] [7 :let "cl" [8 :call "eve.net.u64/u32" [9 :op "+" ["box" "box" "box" "box"] [10 :op "*" ["box" "box"] [11 :var "c1"] [12 :const 65536]] [13 :op "*" ["box" "box"] [14 :var "c2"] [15 :const 16777216]] [16 :var "c3"] [17 :op "*" ["box" "box"] [18 :var "n"] [19 :const 256]]]] [20 :let "ch" [21 :call "eve.net.u64/rotl32" [22 :call "eve.net.u64/bswap32" [23 :var "cl"]] [24 :const 13]] [25 :let "lo" [26 :call "eve.net.xxh3/avalanche64" [27 :call "eve.net.u64/xor" [28 :op "vector" ["any" "any"] [29 :const 0] [30 :var "cl"]] [31 :call "eve.net.u64/xor" [32 :call "eve.net.xxh3/s32" [33 :const 0]] [34 :call "eve.net.xxh3/s32" [35 :const 4]]]]] [36 :let "hi" [37 :call "eve.net.xxh3/avalanche64" [38 :call "eve.net.u64/xor" [39 :op "vector" ["any" "any"] [40 :const 0] [41 :var "ch"]] [42 :call "eve.net.u64/xor" [43 :call "eve.net.xxh3/s32" [44 :const 8]] [45 :call "eve.net.xxh3/s32" [46 :const 12]]]]] [47 :op "vector" ["any" "any"] [48 :var "hi"] [49 :var "lo"]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

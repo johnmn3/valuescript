@@ -1,0 +1,21 @@
+vs-record 1
+name clo-c259ead70fd8d1fa
+source src/java/util/UUID.vs
+span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
+module clo-c259ead70fd8d1fa clo-c259ead70fd8d1fa.wasm sha256:acd207a9e54d3404fcb25470e26813aaa8c955fda9b6ff4c4faf822e3085de7a 2808 kind=1 cid=clo-c259ead70fd8d1fa capc=1 argc=1 arity=66
+leaf clo-c259ead70fd8d1fa 0 "vs.core/rt-lng-bits"
+leaf clo-c259ead70fd8d1fa 1 "vs.core/num-int?"
+leaf clo-c259ead70fd8d1fa 2 "vs.core/num-mul"
+leaf clo-c259ead70fd8d1fa 3 "vs.core/rt-text-subs3"
+leaf clo-c259ead70fd8d1fa 4 "java.util.UUID/-hex-digits"
+leaf clo-c259ead70fd8d1fa 5 "lookup-value"
+leaf clo-c259ead70fd8d1fa 6 "vs.core/char-lower-case"
+leaf clo-c259ead70fd8d1fa 7 "vs.core/char-index-of"
+leaf clo-c259ead70fd8d1fa 8 "vs.core/num-add"
+leaf clo-c259ead70fd8d1fa 9 "range"
+leaf clo-c259ead70fd8d1fa 10 "seq"
+leaf clo-c259ead70fd8d1fa 11 "first"
+leaf clo-c259ead70fd8d1fa 12 "next"
+leaf clo-c259ead70fd8d1fa 13 "vs.core/num-long"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

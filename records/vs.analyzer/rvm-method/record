@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/rvm-method
 source src/vs/analyzer.vs
 span sha256:600cbb4dcecf7a59b9828ed2d52275be2286c11f1748b1333b0ea3d204087145 1598
-module fn fn.wasm sha256:3ff747a6a8a43dd136252e9a0d4cdba8efa2e212ed3354cab440bc114ac0c817 13313 kind=1
-module meta meta.wasm sha256:ac5d903a33990313ec4ee8d1f44e14134483a64aff6dded3bae67853fa3813ca 688 kind=0
+module fn fn.wasm sha256:fc44a6c6bb8c0fe3b024ce87d43b2741d30fec9b9b229dbf1bb52caf52e15d9b 13625 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -29,25 +28,11 @@ leaf fn 21 "vs.analyzer/reader-accum-push"
 leaf fn 22 "vs.analyzer/make-vector"
 leaf fn 23 "vs.analyzer/make-list"
 leaf fn 24 "vs.analyzer/accumulator-4"
-leaf meta 0 "vs.analyzer/rvm-method"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rvm-method"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01proto"
-leaf meta 11 "\x01nsn"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/rvm-find
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

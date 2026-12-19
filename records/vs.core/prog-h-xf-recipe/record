@@ -3,7 +3,6 @@ name vs.core/prog-h-xf-recipe
 source src/vs/core.vs
 span sha256:d1b0d5e40c721fb4d7d84b3ad3b4147f2896e614db93a3b0cf257b494913ec45 914
 module fn fn.wasm sha256:e7fffbed705b55898f2e6f0056f182739216efffdac61025e79e7f56b18ba064 8500 kind=1
-module meta meta.wasm sha256:8cdc7169ad67931eea571223eb20e911e9c75bedda40bca24fe70f0de36c24c3 1237 kind=0
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-xf-kind"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -19,25 +18,10 @@ leaf fn 11 "\x02:split-merge"
 leaf fn 12 "\x02:sequential"
 leaf fn 13 "identical?"
 leaf fn 14 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-xf-recipe"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xf-recipe"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A transducer's recipe: the worst recipe over its stage list \xe2\x80\x94 any :sequential\x0a  stage makes the whole :sequential; else any :split-merge stage makes it\x0a  :split-merge; else :stateless. A fn transducer is one stage of kind 19 and\x0a  reads :sequential. The engine (F6c-4) and par-xf-apply (F6c-5) read this\x0a  column for stage legality, together with F6a-4's compile-time veto (the\x0a  column says how a stage may split; the veto says a fold may not split at all\x0a  when an early-stop stage is present outside a :per-chunk site)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01xf"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-kind-recipe
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

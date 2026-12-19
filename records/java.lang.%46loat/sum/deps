@@ -1,3 +1,4 @@
-+
+double
 java.lang.Float/round-float
+vs.core/num-add
 vs.macros/defn-core

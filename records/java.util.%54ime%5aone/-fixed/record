@@ -2,7 +2,7 @@ vs-record 1
 name java.util.TimeZone/-fixed
 source src/java/util/TimeZone.vs
 span sha256:5fc2d045262ba25ac40531195e5ca946ee36496b7b454cb6cfb39d779ac0ad17 359
-module value value.wasm sha256:ee136e6dac0d905ac38bd7cd4065732f714ff43f962c5aa1812c242ae1534b69 1177 kind=2
+module value value.wasm sha256:9be439eedd649493207c5f00a894636c0c61409896680e97a0a97e864a8a8493 995 kind=2
 leaf value 0 "java.util.TimeZone/-fixed"
 leaf value 1 "EST"
 leaf value 2 "MST"
@@ -10,20 +10,22 @@ leaf value 3 "HST"
 leaf value 4 "\x02:raw"
 leaf value 5 "java.util.TimeZone/-hour"
 leaf value 6 "lookup-value"
-leaf value 7 "\x02:dst"
-leaf value 8 "\x02:rule"
-leaf value 9 "\x02:names"
-leaf value 10 "Eastern Standard Time"
-leaf value 11 "vs.core/rt-vec-lit"
-leaf value 12 "vs.core/rt-kvmap-own"
-leaf value 13 "Mountain Standard Time"
-leaf value 14 "Hawaii Standard Time"
-leaf value 15 "zipmap"
-leaf value 16 "vs.core/rt-def-set!"
+leaf value 7 "vs.core/num-mul"
+leaf value 8 "\x02:dst"
+leaf value 9 "\x02:rule"
+leaf value 10 "\x02:names"
+leaf value 11 "Eastern Standard Time"
+leaf value 12 "vs.core/rt-vec-lit"
+leaf value 13 "vs.core/rt-kvmap-own"
+leaf value 14 "Mountain Standard Time"
+leaf value 15 "Hawaii Standard Time"
+leaf value 16 "zipmap"
+leaf value 17 "vs.core/rt-def-set!"
 type 1 [:map :string [:any [:no-summary "vs.core/rt-kvmap-own"]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.TimeZone/-fixed" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,30 +2,7 @@ vs-record 1
 name eve.map/validate-hamt-node
 source vendor/eve/src/eve/map.cljc
 span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
-module meta meta.wasm sha256:4f920e6cae839cc6077562acaa788a4f363a182e1f884bd10b9642d55a6329a2 946 kind=0
 module fn fn.wasm sha256:2f8000936e842c1a7f06602850deefc37657b72d2477b00c60251994de736f46 10892 kind=1 arity=69
-leaf meta 0 "eve.map/validate-hamt-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01validate-hamt-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Validate a single HAMT node."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01slab-off"
-leaf meta 13 "\x01depth"
-leaf meta 14 "\x01visited"
-leaf meta 15 "\x01errors-acc"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "=="
@@ -73,13 +50,11 @@ leaf fn 43 "range"
 leaf fn 44 "mapv"
 leaf fn 45 "invalid node type "
 leaf fn 46 "vs.core/num-add"
-inline eve.hamt-util/popcount32
-inline eve.map/validate-slab-offset
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Conj t1 [:or :nil :string] t5] [:Conj t2 [:any :apply-unknown] t6]] [:fn [[t0 [:or :nil :string] [:or :nil :string] [:atom t1] t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.map/validate-hamt-node" ["sio" "slab-off" "depth" "visited" "errors-acc"] [1 :if [2 :any "no-axiom =="] [3 :any "map-items"] [4 :if [5 :any "op > on a non-number"] [6 :any "map-items"] [7 :if [8 :any "no-axiom contains?"] [9 :any "map-items"] [10 :let "offset-err" [11 :call "eve.map/validate-slab-offset" [12 :var "slab-off"]] [13 :if [14 :var "offset-err"] [15 :any "map-items"] [16 :let "_" [17 :let "volf847139409_r0" [18 :var "visited"] [19 :any "no-axiom clojure.core/vreset!"]] [20 :let "node-type" [21 :call "eve.slab-io/read-u8" [22 :var "sio"] [23 :var "slab-off"] [24 :const 0]] [25 :let "case__0" [26 :any "no-axiom vs.core/num-int"] [27 :if [28 :op "=" ["raw" "raw"] [29 :var "case__0"] [30 :const 1]] [31 :let "node-bm" [32 :call "eve.slab-io/read-i32" [33 :var "sio"] [34 :var "slab-off"] [35 :const 8]] [36 :let "child-count" [37 :call "eve.hamt-util/popcount32" [38 :var "node-bm"]] [39 :let "children" [40 :any "no-axiom mapv"] [41 :op "map" ["any" "any" "any" "any" "any" "any"] [42 :const :kw] [43 :const :true] [44 :const :kw] [45 :var "children"] [46 :const :kw] [47 :var "visited"]]]]] [48 :if [49 :op "=" ["raw" "raw"] [50 :var "case__0"] [51 :const 3]] [52 :any "map-items"] [53 :any "map-items"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.map/validate-hamt-node" ["sio" "slab-off" "depth" "visited" "errors-acc"] [1 :if [2 :any "no-axiom =="] [3 :any "map-items"] [4 :if [5 :any "op > on a non-number"] [6 :any "map-items"] [7 :if [8 :any "no-axiom contains?"] [9 :any "map-items"] [10 :let "offset-err" [11 :call "eve.map/validate-slab-offset" [12 :var "slab-off"]] [13 :if [14 :var "offset-err"] [15 :any "map-items"] [16 :let "_" [17 :let "volf847139409_r0" [18 :var "visited"] [19 :any "no-axiom clojure.core/vreset!"]] [20 :let "node-type" [21 :call "eve.slab-io/read-u8" [22 :var "sio"] [23 :var "slab-off"] [24 :const 0]] [25 :let "case__0" [26 :any "no-axiom vs.core/num-int"] [27 :if [28 :op "=" ["raw" "raw"] [29 :var "case__0"] [30 :const 1]] [31 :let "node-bm" [32 :call "eve.slab-io/read-i32" [33 :var "sio"] [34 :var "slab-off"] [35 :const 8]] [36 :let "child-count" [37 :call "eve.hamt-util/popcount32" [38 :var "node-bm"]] [39 :let "children" [40 :any "no-axiom mapv"] [41 :op "map" ["any" "any" "any" "any" "any" "any"] [42 :const ":valid?"] [43 :const :true] [44 :const ":children"] [45 :var "children"] [46 :const ":visited"] [47 :var "visited"]]]]] [48 :if [49 :op "=" ["raw" "raw"] [50 :var "case__0"] [51 :const 3]] [52 :any "map-items"] [53 :any "map-items"]]]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

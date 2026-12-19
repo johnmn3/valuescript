@@ -6,7 +6,6 @@ chunk-first
 chunk-rest
 chunked-seq?
 clojure.core/first
-clojure.core/merge
 clojure.core/rest
 clojure.core/seq
 cons
@@ -23,13 +22,9 @@ vs.core/num-lt
 vs.core/num-ushr
 vs.core/num-zero?
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of
 vs.macros/expand-for
 vs.macros/lazy-seq-core
 vs.macros/when-core

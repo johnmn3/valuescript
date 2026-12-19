@@ -2,36 +2,15 @@ vs-record 1
 name vs.wasm.encode/vform
 source src/vs/wasm/encode.vs
 span sha256:269ab32186ec7116c73962c730f32dc8fc655113e052b1780cf1d3c5d5432994 150
-module fn fn.wasm sha256:397066cbfd4fb60b39f91e213e72e0498269c1a11b7aea6a8790af7984ef62d1 822 kind=1
-module meta meta.wasm sha256:fa558a8bfc236daa9e53a00f06c9c4197a4c18faf61f7ea9cfc1a04d7b7b3ea4 782 kind=0
-leaf fn 0 "vs.kernel-collections/reader_accum_new"
+module fn fn.wasm sha256:046f9f292c799bb6d7ed4426adc4c7beeda0f4047c9774e887ff5f0db975ca96 783 kind=1
+leaf fn 0 "vs.compiler-utils/acc"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "nth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf meta 0 "vs.wasm.encode/vform"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vform"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "core vector v as a vector form"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-vec
-type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+leaf fn 5 "vs.compiler-utils/acc+"
+leaf fn 6 "vs.compiler-utils/acc-vec"
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-vec"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

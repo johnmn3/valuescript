@@ -2,26 +2,7 @@ vs-record 1
 name eve.codec/ratio->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ccbb7f4f778c5a586b7ce722a48046ca870decbf828501da51c91f776eaa2d41 313
-module meta meta.wasm sha256:97d601b074f2b32fdec8d166854b6bb0798545ec9a4364f1be6c4d46055eb6e1 913 kind=0
 module fn fn.wasm sha256:e125b0ddc82d0a92f5c5d19a854d6e9d24592444145cf80b25debe4dc94870c1 3915 kind=1 arity=65
-leaf meta 0 "eve.codec/ratio->eve-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ratio->eve-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "RATIO: [0xEE][0xDB][0x17][len:u32LE][numerator][len:u32LE][denominator]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01r"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-numerator"
 leaf fn 1 "vs.core/num-denominator"
 leaf fn 2 "vs.core/num-bigint"
@@ -47,13 +28,11 @@ leaf fn 21 "vs.core/rt-acc-set"
 leaf fn 22 "aset"
 leaf fn 23 "eve.codec/MAGIC-1"
 leaf fn 24 "eve.codec/put-twos!"
-inline eve.codec/tagged
-inline eve.encoding/integer->twos
-inline eve.encoding/ratio-parts
 type 1 [:fn [[:ratio] [:array :long]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.codec/ratio->eve-bytes" ["r"] [1 :let "vec__0" [2 :call "eve.encoding/ratio-parts" [3 :var "r"]] [4 :let "n" [5 :any "no-axiom clojure.core/nth"] [6 :let "d" [7 :any "no-axiom clojure.core/nth"] [8 :let "nb" [9 :call "eve.encoding/integer->twos" [10 :var "n"]] [11 :let "db" [12 :call "eve.encoding/integer->twos" [13 :var "d"]] [14 :let "b" [15 :call "eve.codec/tagged" [16 :any "op var"] [17 :op "+" ["box" "box" "box"] [18 :const 11] [19 :op "count" ["any"] [20 :var "nb"]] [21 :op "count" ["any"] [22 :var "db"]]]] [23 :let "_" [24 :call "eve.codec/put-twos!" [25 :var "b"] [26 :call "eve.codec/put-twos!" [27 :var "b"] [28 :const 3] [29 :var "nb"]] [30 :var "db"]] [31 :var "b"]]]]]]]]]
+pipeline abi modules 417 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.codec/ratio->eve-bytes" ["r"] [1 :let "vec__0" [2 :call "eve.encoding/ratio-parts" [3 :var "r"]] [4 :let "n" [5 :any "no-axiom clojure.core/nth"] [6 :let "d" [7 :any "no-axiom clojure.core/nth"] [8 :let "nb" [9 :call "eve.encoding/integer->twos" [10 :var "n"]] [11 :let "db" [12 :call "eve.encoding/integer->twos" [13 :var "d"]] [14 :let "b" [15 :call "eve.codec/tagged" [16 :const "#'eve.codec/TAG-RATIO"] [17 :op "+" ["box" "box" "box"] [18 :const 11] [19 :op "count" ["any"] [20 :var "nb"]] [21 :op "count" ["any"] [22 :var "db"]]]] [23 :let "_" [24 :call "eve.codec/put-twos!" [25 :var "b"] [26 :call "eve.codec/put-twos!" [27 :var "b"] [28 :const 3] [29 :var "nb"]] [30 :var "db"]] [31 :var "b"]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ea-aset
 source src/vs/core.vs
 span sha256:edce164fec72bd0dfa0abfe2558b76d0615a92a83063e535ff619669aa3a5fcb 1407
-module fn fn.wasm sha256:e8363eba07d09734bf9a05e66085f857e00dcafa68e6045cf2f0266b2c804c51 4774 kind=1
+module fn fn.wasm sha256:a18d6702d59e5036ef2d7da90b03dd771e2d959f130aec595b90e7d461cdb5af 5398 kind=1
 module meta meta.wasm sha256:726c24dc116d4da198cf93d323b51bb9be55bd265a6cde5018342069d406a1a8 682 kind=0
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "vs.core/rt-win-open"
@@ -67,5 +67,7 @@ inline vs.core/prog-h-ea-fill!
 inline vs.core/prog-h-ea-limit
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

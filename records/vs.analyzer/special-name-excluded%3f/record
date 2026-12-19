@@ -3,27 +3,12 @@ name vs.analyzer/special-name-excluded?
 source src/vs/analyzer.vs
 span sha256:68e5461a92a7b98673cb06597740d719cc2b1b15e3ae8e9cb0a535fdad0e420c 164
 module fn fn.wasm sha256:92b7c6a8989f3d621a8cab697cb8d7ceafa46a2b77316f89ba128085db674b45 2071 kind=1
-module meta meta.wasm sha256:4b2921c0db1267064737a075f8f836d8f49767b567791ab0ecda4e8164890f2e 696 kind=0
 leaf fn 0 "syntax-quote"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer/head-never-shadowed?"
 leaf fn 3 "vs.analyzer-scope/nsc-excluded?"
-leaf meta 0 "vs.analyzer/special-name-excluded?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01special-name-excluded?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0] [] [:fn [[t0 :string] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-excluded?"]]]]]
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

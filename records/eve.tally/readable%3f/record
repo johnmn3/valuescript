@@ -2,28 +2,7 @@ vs-record 1
 name eve.tally/readable?
 source vendor/eve/src/eve/tally.cljc
 span sha256:a90fdcf87df6335cd6aac72288cbec949c1096028ac0bd5e8d8fe8d049fe9f16 253
-module meta meta.wasm sha256:02d5a54d94ac225bfb2438a0eac0e018e5682b211978c8668a0eb415c9a42f00 990 kind=0
 module fn fn.wasm sha256:2d8ac3f64ee1f17fa782b8e678d19c3701e0fab20667d07012c169ca2d451549 9302 kind=1 arity=67
-leaf meta 0 "eve.tally/readable?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01readable?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "True when this process reads what a block of kind at off references (an eve-deftype's type loaded here; never\x0a   an opaque block)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01kind"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:opaque"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "\x02:deftype"
@@ -41,10 +20,11 @@ leaf fn 13 "vs.core/prog--get--2"
 leaf fn 14 "some?"
 leaf fn 15 "vs.core/num-add"
 leaf fn 16 "mmap/i32"
-inline eve.tally/type-layout
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.tally/readable?" ["sio" "off" "kind"] [1 :let "case__0" [2 :var "kind"] [3 :if [4 :any "= of other than numbers and chars"] [5 :const :false] [6 :if [7 :any "= of other than numbers and chars"] [8 :any "no-axiom some?"] [9 :const :true]]]]]
 cost none :any 4
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

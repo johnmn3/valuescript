@@ -3,7 +3,6 @@ name vs.analyzer/agg-census-pack
 source src/vs/analyzer.vs
 span sha256:cf13afcd801acf430dbba7abe4e8ec1f6ea5927908caebecdcdb8bcec0722060 580
 module fn fn.wasm sha256:b45ef6a696fe64234a1a3b599359737fb5836666aa8ca61fd430dd726c1052c9 1189 kind=1
-module meta meta.wasm sha256:8e4b62bec2f71770e131b0b4275bb7404b4f978a982d538ab0cfd0d748ae3249 652 kind=0
 leaf fn 0 "vs.analyzer/agg-census"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,19 +14,8 @@ leaf fn 7 "vs.analyzer/agg-mark-epoch"
 leaf fn 8 "vs.analyzer/agg-root-count"
 leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.analyzer/accumulator-5"
-leaf meta 0 "vs.analyzer/agg-census-pack"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-census-pack"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

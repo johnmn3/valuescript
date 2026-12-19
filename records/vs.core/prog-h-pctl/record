@@ -3,7 +3,6 @@ name vs.core/prog-h-pctl
 source src/vs/core.vs
 span sha256:7f2212fe921f94fc7daeb6dbff34b6473f7322c7cfbafdea10cb06f1633e7faa 587
 module fn fn.wasm sha256:37ad4a7499390899716d9f0edc4ed70f3f47e0832afeda8a8ce03d0da7622655 1899 kind=1
-module meta meta.wasm sha256:db9b49c0d23610982dcfdbd6bae7f59084b89a51602f30dd28b0985a49a2bf5e 657 kind=0
 leaf fn 0 "*print-length*"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-dyn"
@@ -19,21 +18,9 @@ leaf fn 11 "vs.core/prog-h-mm-methods"
 leaf fn 12 "vs.core/rt-count"
 leaf fn 13 "vs.core/num-gt"
 leaf fn 14 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.core/prog-h-pctl"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pctl"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01print?"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pm-user
 type 1 [:fn [[[:or :boolean :nil]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

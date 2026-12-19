@@ -3,7 +3,6 @@ name vs.analyzer/f1-hof?
 source src/vs/analyzer.vs
 span sha256:2708a9e17d6825ae92a3566e90e97fe37e8579c09b8808e161f9661b10febf3d 879
 module fn fn.wasm sha256:3ee65026d79e3c82fa7a57a4d14d117b69245c9e703ec81f1955a5d7889d71f1 5516 kind=1
-module meta meta.wasm sha256:f739eabdc73996684a128e51f3d2cbd8bbb0838e33f00727b723e22f999187f2 653 kind=0
 leaf fn 0 "map"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "mapv"
@@ -52,20 +51,7 @@ leaf fn 44 "merge-with"
 leaf fn 45 "trampoline"
 leaf fn 46 "swap!"
 leaf fn 47 "vswap!"
-leaf meta 0 "vs.analyzer/f1-hof?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-hof?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

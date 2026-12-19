@@ -2,34 +2,15 @@ vs-record 1
 name eve.digest/ensure-block!
 source vendor/eve/src/eve/digest.cljc
 span sha256:5a5454ebd469c0859be4250146c2fe19e4c1ad92db4407f6a5b520b5afa8ec60 1172
-module meta meta.wasm sha256:78770d90e7364f7ce18eeebc210066255d515e5a4d2ac8572018ec76f0aa6d2f 1282 kind=0
 module fn fn.wasm sha256:181786f03d63683f82074180457cc06cca9095aae8f31aabce6b1b159c04cca0 849 kind=1 arity=66
-leaf meta 0 "eve.digest/ensure-block!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.digest"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ensure-block!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The root header hdr's cache block, allocating and stamping one on first\x0a   use: the block's magic + back-pointer are written BEFORE the one CAS\x0a   that publishes the pointer, and a racing stamp's loser frees its own\x0a   (never-published) block and takes the winner's. nil when the header has\x0a   no descriptor row, or the stamp cannot be made (the cache then simply\x0a   does not exist for this root \xe2\x80\x94 callers compute as before)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01hdr"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/cache-block"
 leaf fn 1 "clo-05f34cb610d9b34e"
 leaf fn 2 "eve.thread-host/attempt"
 leaf fn 3 "nth"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.digest/ensure-block!" ["sio" "hdr"] [1 :let "or__0" [2 :call "eve.digest/cache-block" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "vec__0" [9 :call "eve.thread-host/attempt" [10 :fn []]] [11 :let "ok?" [12 :any "no-axiom clojure.core/nth"] [13 :let "blk" [14 :any "no-axiom clojure.core/nth"] [15 :if [16 :var "ok?"] [17 :var "blk"] [18 :const nil]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

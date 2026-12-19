@@ -2,61 +2,42 @@ vs-record 1
 name eve.crypto/modinv
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:64d894178b0d7e98d7f2d14558981d41700f4072554f82086da32e3985c507e7 193
-module meta meta.wasm sha256:d2a2cfc317e7b26bdfb9816192ceb1f023e2a4dc0fdc11077624c9d984c19428 849 kind=0
-module fn fn.wasm sha256:c42503f582a1b3133f6459a88197456ffb3bfa469a504a58e347b5faf8c8c3e9 2357 kind=1 arity=66
-leaf meta 0 "eve.crypto/modinv"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01modinv"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a^-1 mod n over big-endian bytes, or nil when gcd(a, n) \xe2\x89\xa0 1"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:e7d15d1eb8f0c828c3818b7697abc42f2a89fda854b5ee1617c1a25bf3944484 2658 kind=1 arity=66
 leaf fn 0 "eve.crypto/OPS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "modinv"
 leaf fn 3 "eve.crypto/b1"
 leaf fn 4 "vs.base.bin/bin"
-leaf fn 5 "count"
-leaf fn 6 "transient"
-leaf fn 7 "binary-ubyte"
-leaf fn 8 "conj!"
-leaf fn 9 "persistent!"
-leaf fn 10 "seq?"
-leaf fn 11 "seq-to-map-for-destructuring"
-leaf fn 12 "\x02:from-be"
-leaf fn 13 "vs.core/rt-get-door"
-leaf fn 14 "vs.core/prog--get--2"
-leaf fn 15 "\x02:to-be"
-leaf fn 16 "\x02:modinv"
-leaf fn 17 "vs.core/char-count"
-leaf fn 18 "some?"
-leaf fn 19 "vs.base.bin/of-ints"
-leaf fn 20 "eve.deftype-proto.serialize/bin-impl"
-leaf fn 21 "deref"
-leaf fn 22 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
-leaf fn 23 "\x02:type"
-leaf fn 24 "\x02:eve/no-bin"
-leaf fn 25 "zipmap"
-leaf fn 26 "ex-info"
-leaf fn 27 "throw-error"
-leaf fn 28 "\x02:view-bytes"
-inline eve.crypto/out
-inline eve.crypto/vints
-inline eve.net.bigops/modinv-bytes
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "transient"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "binary-ubyte"
+leaf fn 10 "conj!"
+leaf fn 11 "persistent!"
+leaf fn 12 "seq?"
+leaf fn 13 "seq-to-map-for-destructuring"
+leaf fn 14 "\x02:from-be"
+leaf fn 15 "vs.core/rt-get-door"
+leaf fn 16 "vs.core/prog--get--2"
+leaf fn 17 "\x02:to-be"
+leaf fn 18 "\x02:modinv"
+leaf fn 19 "some?"
+leaf fn 20 "vs.base.bin/of-ints"
+leaf fn 21 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 22 "deref"
+leaf fn 23 "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin"
+leaf fn 24 "\x02:type"
+leaf fn 25 "\x02:eve/no-bin"
+leaf fn 26 "zipmap"
+leaf fn 27 "ex-info"
+leaf fn 28 "throw-error"
+leaf fn 29 "\x02:view-bytes"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.crypto/modinv" ["a" "n"] [1 :let "r" [2 :call "eve.net.bigops/modinv-bytes" [3 :any "op var"] [4 :call "eve.crypto/vints" [5 :var "a"] [6 :const :other]] [7 :call "eve.crypto/vints" [8 :var "n"] [9 :const :other]]] [10 :if [11 :any "no-axiom some?"] [12 :call "eve.crypto/out" [13 :call "vs.base.bin/of-ints" [14 :var "r"]]] [15 :const nil]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.crypto/modinv" ["a" "n"] [1 :let "r" [2 :call "eve.net.bigops/modinv-bytes" [3 :const "#'eve.crypto/OPS"] [4 :call "eve.crypto/vints" [5 :var "a"] [6 :const :other]] [7 :call "eve.crypto/vints" [8 :var "n"] [9 :const :other]]] [10 :if [11 :any "no-axiom some?"] [12 :call "eve.crypto/out" [13 :call "vs.base.bin/of-ints" [14 :var "r"]]] [15 :const nil]]]]
+cost none :callee 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

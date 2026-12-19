@@ -1,7 +1,7 @@
-+
-<
->
 str
+vs.core/num-add
+vs.core/num-gt
+vs.core/num-lt
 vs.interop/throw!
 vs.macros/defn-core
 vs.macros/or-core

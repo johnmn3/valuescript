@@ -1,4 +1,7 @@
-/
-=
+==
+vs.core/num-div
+vs.core/num-equals
+vs.core/num-float?
+vs.core/rt-dbl-bits
 vs.macros/and-core
 vs.macros/defn-core

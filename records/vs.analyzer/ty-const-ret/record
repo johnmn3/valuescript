@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/ty-const-ret
 source src/vs/analyzer.vs
 span sha256:3b4391c0865ed15e2e51de9589a4f3e627d4a2d119411299755eda27f33d0563 835
-module fn fn.wasm sha256:bfdaa1ed0642d8876856bfc56170d540ac0cebb4e6387ec0c63f10ad30afff50 7040 kind=1
-module meta meta.wasm sha256:a4d14cd64a287eec626464c9b9e347212245e08e33f4ec7dc964b6d636390a07 674 kind=0
+module fn fn.wasm sha256:f9d27086b59ce98eb4c9c67b74218ee14544fbad6038fd14af3237e5025d092b 7352 kind=1
 leaf fn 0 "vector?"
 leaf fn 1 "nth"
 leaf fn 2 ":all"
@@ -22,22 +21,9 @@ leaf fn 14 "assoc"
 leaf fn 15 "vs.core/rt-supersede"
 leaf fn 16 "vs.analyzer/ty-gr?"
 leaf fn 17 "vs.core/num-le"
-leaf meta 0 "vs.analyzer/ty-const-ret"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-const-ret"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-distinct-vars?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Conj t10 t4 t11] [:Conj t12 t13 t14] [:Conj t15 t16 t17] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t13] [:Counted t18] [:Counted t4] [:Counted t6] [:Join :nil t19 t20] [:Join [:tuple :string] t14 t12] [:Join [:tuple] t11 t10] [:Join [:tuple] t17 t15] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join [:vec t23] [:vec t13] [:tuple]] [:Join t20 :nil t21] [:Join t21 :nil t2] [:Join t22 :nil t19] [:Join t4 :nil t22] [:Seqable t0 t18] [:Seqable t13 t16] [:Seqable t15 t23] [:Seqable t18 t24] [:Seqable t24 t4] [:Seqable t4 t4] [:Seqable t6 t13]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

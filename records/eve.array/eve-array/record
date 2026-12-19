@@ -77,8 +77,10 @@ leaf fn.2 0 "vs.core/num-int"
 leaf fn.2 1 "eve.array/make-eve-array"
 inline eve.array/default-sio
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t2 :long t5] [:Arith :add t5 :long t6] [:Join [:vec t7] [:vec :char] t8] [:Join [:vec t9] [:vec :char] t10] [:Join t0 :long t11] [:Join t0 [:or :double :long] t7] [:Join t1 :long t12] [:Join t1 [:or :double :long] t9] [:Join t4 :long t13] [:Seqable [:or :nil t0] t14]] [:fn [[:string [:or :nil t0]] [:any :call-any]] [[:string :string [:or :nil t1]] [:any [:no-summary "vs.core/rt-typed-t"]]] [[t2 :string t3 [:or :nil t4]] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/eve-array" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

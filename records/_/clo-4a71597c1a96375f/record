@@ -1,0 +1,10 @@
+vs-record 1
+name clo-4a71597c1a96375f
+source src/java/util/Random.vs
+span sha256:4c0968014061dd07d3f1369ff3a4f267ea0935827c16efe5dbc21d5c64600b57 523
+module clo-4a71597c1a96375f clo-4a71597c1a96375f.wasm sha256:41ca9624e75e8f025e845cf3ab9382fa67a017ee879410de686af7120eea0eba 556 kind=1 cid=clo-4a71597c1a96375f capc=2 argc=1 arity=67
+leaf clo-4a71597c1a96375f 0 "\x02:gauss"
+leaf clo-4a71597c1a96375f 1 "vs.core/num-mul"
+leaf clo-4a71597c1a96375f 2 "assoc"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

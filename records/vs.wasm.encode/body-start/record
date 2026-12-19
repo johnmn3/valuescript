@@ -2,38 +2,17 @@ vs-record 1
 name vs.wasm.encode/body-start
 source src/vs/wasm/encode.vs
 span sha256:b43a07182cfcd63b82efac6e356b4cb182700512e9fa7b43290bf320c20eecfa 158
-module fn fn.wasm sha256:a68e4815f6c841b762f7840a3de86ee5aaf2644424c99708ed3c2f46951178c9 1575 kind=1
-module meta meta.wasm sha256:356588410ebef5d413ebb5b4df1a35c751bfa9d9efe8ad89049001009c1b0977 857 kind=0
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.form-runtime/formNth"
-leaf fn 4 "\x02:-"
-leaf fn 5 "identical?"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "vs.core/num-double"
-leaf meta 0 "vs.wasm.encode/body-start"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01body-start"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the index of the first form after the leading args and the annotation, if any"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01skip"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:abdffcc983ffc3e6b59747ab97dddfd45eade676af75560499952713096bae0e 705 kind=1
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "vs.compiler-utils/form-nth-or"
+leaf fn 2 "\x02:-"
+leaf fn 3 "identical?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
 inline vs.wasm.encode/typed?
 type 1 [:all [t0 t1 t2] [[:Arith :add :long t1 t2]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>double fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

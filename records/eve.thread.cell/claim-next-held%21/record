@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.cell/claim-next-held!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:8f7ad6df1c2b84b41676f268e15ecb8239d74be24e32ee4351e8a4572a842731 383
-module meta meta.wasm sha256:ede0fb1e92730c87811d4042bc3084b28b98b91b194c1da91f624fb7c88c0acd 1016 kind=0
 module fn fn.wasm sha256:b928c0294c81e022243fb719e77acd29604b2554f8b74bc792e9dcce340f47c8 1851 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/claim-next-held!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01claim-next-held!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Claim the next queued entry of local cell c for this thread and hold it (on this thread's running stack) without\x0a   running it: the entry, or nil. What a thread that is about to die holds (the adoption tests)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01c"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:queue"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -45,11 +27,10 @@ leaf fn 20 "\x02:running"
 leaf fn 21 "conj"
 leaf fn 22 "vs.core/rt-vec-lit"
 leaf fn 23 "swap!"
-inline eve.thread.cell/pop-q!
-inline eve.thread.cell/running-push!
 type 1 [:all [t0] [[:Get t0 [:key :queue] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/claim-next-held!" ["c"] [1 :loop [] [2 :let "when_let__0" [3 :call "eve.thread.cell/pop-q!" [4 :any "dom get"]] [5 :if [6 :var "when_let__0"] [7 :let "e" [8 :var "when_let__0"] [9 :let "if_let__0" [10 :call "eve.thread.cell/claim!" [11 :var "e"]] [12 :if [13 :var "if_let__0"] [14 :let "token" [15 :var "if_let__0"] [16 :let "_" [17 :call "eve.thread.cell/running-push!" [18 :var "e"] [19 :var "token"]] [20 :var "e"]]] [21 :recur]]]] [22 :const nil]]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,26 +2,7 @@ vs-record 1
 name eve.map/validate-slab-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:83b0c7b1fa3315e7c82712ee2c69a14ed633d8d03f4a97fdfbd4ba65de0a41eb 555
-module meta meta.wasm sha256:abbb99b86884a17899619ad190b90b2bf2edc911e291ce7b947ab15c1894b5bb 920 kind=0
 module fn fn.wasm sha256:7944b6f4681049442708d8ad56ea9d35adfdba4f5658de386733aa5811f9ded6 3155 kind=1 arity=65
-leaf meta 0 "eve.map/validate-slab-offset"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01validate-slab-offset"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Check if a slab-qualified offset looks valid. Returns nil if valid."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01slab-off"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -37,11 +18,11 @@ leaf fn 11 "vs.interop/java-str"
 leaf fn 12 "negative block-idx="
 leaf fn 13 "suspiciously large block-idx="
 leaf fn 14 "vs.core/num-long"
-inline eve.deftype-proto.alloc/decode-block-idx
-inline eve.deftype-proto.alloc/decode-class-idx
 type 1 [:all [t0] [] [:fn [[t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/validate-slab-offset" ["slab-off"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "class-idx" [4 :call "eve.deftype-proto.alloc/decode-class-idx" [5 :var "slab-off"]] [6 :let "block-idx" [7 :call "eve.deftype-proto.alloc/decode-block-idx" [8 :var "slab-off"]] [9 :if [10 :let "or__0" [11 :op "<" ["raw" "raw"] [12 :var "class-idx"] [13 :const 0]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :op ">" ["raw" "raw"] [18 :var "class-idx"] [19 :const 5]]]] [20 :call "vs.interop/java-str" [21 :const :other] [22 :var "class-idx"] [23 :const :other]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "block-idx"] [27 :const 0]] [28 :call "vs.interop/java-str" [29 :const :other] [30 :var "block-idx"]] [31 :if [32 :op ">" ["raw" "raw"] [33 :var "block-idx"] [34 :const 10000000]] [35 :call "vs.interop/java-str" [36 :const :other] [37 :var "block-idx"]] [38 :const nil]]]]]] [39 :const nil]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

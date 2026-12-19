@@ -1,0 +1,12 @@
+vs-record 1
+name clo-e96019fcc9f449c7
+source src/vs/base/region.vs
+span sha256:b1c473bda163d76bbcad34efb0d64489ab13f2f64ba5d956dd24004688f67ef1 1702
+module clo-e96019fcc9f449c7 clo-e96019fcc9f449c7.wasm sha256:354550fc3fe72facf2738419576b55a769e2050323b35a884bea57c0825c8bf5 1434 kind=1 cid=clo-e96019fcc9f449c7 capc=1 argc=1 arity=66
+leaf clo-e96019fcc9f449c7 0 "vs.core/num-quot"
+leaf clo-e96019fcc9f449c7 1 "vs.core/num-add"
+leaf clo-e96019fcc9f449c7 2 "mmap/u8"
+leaf clo-e96019fcc9f449c7 3 "vs.core/num-rem"
+leaf clo-e96019fcc9f449c7 4 "vs.core/num-bnot"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

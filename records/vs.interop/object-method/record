@@ -2,26 +2,29 @@ vs-record 1
 name vs.interop/object-method
 source src/vs/interop.vs
 span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
-module fn fn.wasm sha256:69fdb61e0aa997ba42230192cfb4fdc0b2e6f2650c798b98eff7bff6749040b3 1829 kind=1 arity=67
+module fn fn.wasm sha256:bfcc34ec9ef4a9564ee3f923437fdb910d034b39a0588277f10f33384445a53e 4909 kind=1 arity=67
 leaf fn 0 "getClass"
-leaf fn 1 "values-equal"
-leaf fn 2 "clo-889fd891c48fcc67"
-leaf fn 3 "equals"
-leaf fn 4 "clo-5440b1f599d3c6e6"
-leaf fn 5 "hashCode"
-leaf fn 6 "clo-aee03eed9b0557d9"
-leaf fn 7 "toString"
-leaf fn 8 "clo-d3ea1438c0ddbdc3"
-leaf fn 9 "vs.core/prog-h-throwable?"
-leaf fn 10 "getMessage"
-leaf fn 11 "getLocalizedMessage"
-leaf fn 12 "clo-626b13be1e8031e4"
-leaf fn 13 "getCause"
-leaf fn 14 "clo-378285155d0a63b6"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "clo-889fd891c48fcc67"
+leaf fn 4 "equals"
+leaf fn 5 "clo-cff294244b1638d4"
+leaf fn 6 "hashCode"
+leaf fn 7 "clo-aee03eed9b0557d9"
+leaf fn 8 "toString"
+leaf fn 9 "clo-d3ea1438c0ddbdc3"
+leaf fn 10 "vs.core/prog-h-throwable?"
+leaf fn 11 "getMessage"
+leaf fn 12 "getLocalizedMessage"
+leaf fn 13 "clo-626b13be1e8031e4"
+leaf fn 14 "getCause"
+leaf fn 15 "clo-378285155d0a63b6"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/object-method" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom ="] [3 :fn []] [4 :if [5 :any "no-axiom ="] [6 :fn []] [7 :if [8 :any "no-axiom ="] [9 :fn []] [10 :if [11 :any "no-axiom ="] [12 :fn []] [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/prog-h-throwable?"] [16 :if [17 :var "and__0"] [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :var "and__0"]]] [25 :fn []] [26 :if [27 :let "and__0'1" [28 :any "no-axiom vs.core/prog-h-throwable?"] [29 :if [30 :var "and__0'1"] [31 :any "no-axiom ="] [32 :var "and__0'1"]]] [33 :fn []] [34 :const nil]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/object-method" ["obj" "mname" "args"] [1 :if [2 :any "= of other than numbers and chars"] [3 :fn []] [4 :if [5 :any "= of other than numbers and chars"] [6 :fn []] [7 :if [8 :any "= of other than numbers and chars"] [9 :fn []] [10 :if [11 :any "= of other than numbers and chars"] [12 :fn []] [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/prog-h-throwable?"] [16 :if [17 :var "and__0"] [18 :let "or__0" [19 :any "= of other than numbers and chars"] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "= of other than numbers and chars"]]] [24 :var "and__0"]]] [25 :fn []] [26 :if [27 :let "and__0'1" [28 :any "no-axiom vs.core/prog-h-throwable?"] [29 :if [30 :var "and__0'1"] [31 :any "= of other than numbers and chars"] [32 :var "and__0'1"]]] [33 :fn []] [34 :const nil]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

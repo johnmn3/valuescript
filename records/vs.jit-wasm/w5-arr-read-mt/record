@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arr-read-mt
 source src/vs/jit_wasm.vs
 span sha256:8f187d90e405d50cb4ca35072947d23b75a57910a384908e0851f647605bb28e 307
-module fn fn.wasm sha256:fe7bff4b5e69e3c4739c0db074238b1131a1950435b6384cd42d06b085e7b052 2844 kind=1
-module meta meta.wasm sha256:bbb706e64478b7ac54be83d6af7b6d1a20017aafc69116f31df2582731fbd2ce 683 kind=0
+module fn fn.wasm sha256:8004439bf83e43c9d43cb969835d457dd1e48d1145dcb5d4b58c3216cc59369a 3156 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
@@ -21,21 +20,6 @@ leaf fn 13 "vs.jit-wasm/w5-rung-mt"
 leaf fn 14 "slot"
 leaf fn 15 "vs.jit-wasm/w5-guard-arr-param?"
 leaf fn 16 "vs.jit-wasm/w5-guard-darr-param?"
-leaf meta 0 "vs.jit-wasm/w5-arr-read-mt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-arr-read-mt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arr-param-mt
@@ -43,5 +27,6 @@ inline vs.jit-wasm/w5-guard-amask
 inline vs.jit-wasm/w5-guard-dmask
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
 typed 0 any,any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

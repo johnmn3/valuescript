@@ -3,26 +3,12 @@ name vs.analyzer/eo-repeat
 source src/vs/analyzer.vs
 span sha256:9a102b12291d837c0d56f9ba2346aa09a6b13779b4f31783e2fa61e3eb0c31dc 88
 module fn fn.wasm sha256:e7df13a42ad89a0360b0a646ac7e37db17e90593ee8e4ae0ba9cce1f50fd5556 1242 kind=1
-module meta meta.wasm sha256:6b31c778780ac6fced2c6149ea403180acf33ec8c108b9d088a1c53dbff28602 668 kind=0
 leaf fn 0 "conj"
 leaf fn 1 "vs.core/rt-supersede"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/eo-repeat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-repeat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Conj t2 t0 t3] [:Join [:tuple] t3 t2]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,21 +3,8 @@ name vs.analyzer/ty-typed-rows-arm!
 source src/vs/analyzer.vs
 span sha256:a8b7551a83e3a8936a11110a83b3ba5f90cf81e27b8d97201dbf6caed5ae23e5 61
 module fn fn.wasm sha256:b9cde7e648c432c67052a7b7528dbe1d09369db080fba1f6984f25ab318b8474 359 kind=1
-module meta meta.wasm sha256:dc54576766a4edfc7c36bc25485788e39909d8f101bd2e2784a11d5ad6fa8bd2 658 kind=0
 leaf fn 0 "vs.jit-wasm/w5-typed-rows-arm!"
-leaf meta 0 "vs.analyzer/ty-typed-rows-arm!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-typed-rows-arm!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[] :nil]]
+type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/w5-typed-rows-arm!"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

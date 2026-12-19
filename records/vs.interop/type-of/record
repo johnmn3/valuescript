@@ -2,16 +2,16 @@ vs-record 1
 name vs.interop/type-of
 source src/vs/interop.vs
 span sha256:29d7a4837787954ca2acd6c50e4fcaa77f3efd1f099a44f62ee0df6f3de2fa90 112
-module fn fn.wasm sha256:7f3c7dd5591fbfda0e177d7d014f1c0ae298b6adcac822969982723aebda38e5 1419 kind=1 arity=65
+module fn fn.wasm sha256:1636a347b4f9fb69981f3240e6cfaedffa5f5634d06af15068a12809120e75fd 1438 kind=1 arity=65
 leaf fn 0 "meta"
 leaf fn 1 "\x02:type"
 leaf fn 2 "get"
 leaf fn 3 "vs.core/prog-h-vs-type"
 leaf fn 4 "string?"
 leaf fn 5 "/"
-leaf fn 6 "clojure.string/includes?"
+leaf fn 6 "vs.core/char-includes?"
 leaf fn 7 "vs.core/rt-typed-kind"
-leaf fn 8 "less-than"
+leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/prog-h-struct?"
 leaf fn 10 "vs.core/prog-h-type-object"
 leaf fn 11 "vs.interop/class-name-of"
@@ -21,8 +21,10 @@ leaf fn 14 "\x02:name"
 leaf fn 15 "vs.core/rt-kvmap-own"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/prog-h-type-object"]]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/type-of" ["x"] [1 :let "or__0" [2 :any "dom get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :call "vs.interop/class-of" [7 :var "x"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,5 +1,3 @@
-=
-count
 every?
 first
 identical?
@@ -11,6 +9,8 @@ java.util.AbstractMap/-st
 nil?
 not
 second
+vs.core/char-count
+vs.core/num-equals
 vs.core/rt-drop-own
 vs.macros/and-core
 vs.macros/defn-core

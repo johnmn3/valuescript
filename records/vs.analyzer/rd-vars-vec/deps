@@ -1,12 +1,6 @@
-clojure.core/merge
 deref
-list
 nil?
 vs.analyzer/make-vector
 vs.analyzer/rd-vars
 vs.analyzer/reader-accum-new
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

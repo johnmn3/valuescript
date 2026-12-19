@@ -2,26 +2,7 @@ vs-record 1
 name eve.codec/flat-set->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:0bef031cf64b8f9a3fc8be16f9f2bb74606a31f0be99b0511605fb895cd9cc92 664
-module meta meta.wasm sha256:4f740f3a2104e9e6a853ea2d7584d4495e1ed3422539951bb2fec8eafed6cc28 1095 kind=0
 module fn fn.wasm sha256:09074e0dde27572cf65f9d6bb33e9b526a42027f9cad683d62fdc9a1a322d8c3 2147 kind=1 arity=65
-leaf meta 0 "eve.codec/flat-set->eve-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-set->eve-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Encode a Clojure set as a FLAT_SET byte[].\x0a   Format: [0xEE][0xDB][0xEE][count:i32LE]([e-len:i32LE][e-bytes])*\x0a   Elements in ascending order of their bytes (d/compare-bytes) \xe2\x80\x94 the\x0a   canonical order every host writes (FORMAT-DECISIONS.md \xc2\xa72)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.data/compare-bytes"
 leaf fn 2 "make-fn-value"
@@ -45,11 +26,11 @@ leaf fn 19 "eve.codec/TAG-FLAT-SET"
 leaf fn 20 "vs.core/rt-lng-bits"
 leaf fn 21 "vs.core/num-ubyte"
 leaf fn 22 "eve.codec/put-flat-elements!"
-inline eve.codec/put-i32-le!
 type 1 [:fn [[[:or :nil :ratio]] [:array :long]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 418 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.codec/flat-set->eve-bytes" ["s"] [1 :let "items" [2 :any "no-axiom seq"] [3 :let "encoded" [4 :any "no-axiom sort"] [5 :let "cnt" [6 :any "count-receiver"] [7 :let "body" [8 :any "no-axiom reduce"] [9 :let "b" [10 :any "no-axiom clojure.core/byte-array"] [11 :let "_" [12 :any "no-axiom clojure.core/aset"] [13 :let "_'1" [14 :any "no-axiom clojure.core/aset"] [15 :let "_'2" [16 :any "no-axiom clojure.core/aset"] [17 :let "_'3" [18 :call "eve.codec/put-i32-le!" [19 :var "b"] [20 :const 3] [21 :var "cnt"]] [22 :let "_'4" [23 :call "eve.codec/put-flat-elements!" [24 :var "b"] [25 :const 7] [26 :var "encoded"]] [27 :var "b"]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

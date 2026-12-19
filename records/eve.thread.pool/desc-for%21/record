@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.pool/desc-for!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:0d6af9c553e8b06e832e237831a7607b28583444ffe84dabb9369ed1ff3bdfe6 563
-module meta meta.wasm sha256:7e0eeae64d08413d9cf09dbdce19eb0010fb364dba2c792d9037ecacf824dcd6 1249 kind=0
 module fn fn.wasm sha256:068a275ca0e09688dfe86b29d09382c48ea3f110fa008dcf33bdb4d08f05a5f3 1007 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/desc-for!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01desc-for!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The pool as a routed task message carries it to member to: the whole descriptor the first time this isolate routes\x0a   to to (a member binds it as *pool*), nothing after that \xe2\x80\x94 each pair of threads is first in, first out, so to has it\x0a   by then, and a member runs only its own pool's work. (A whole descriptor costs the Node adapter's send ~4\xc3\x97 a\x0a   name: 188 against 43 \xc2\xb5s on nbb, measured.)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01to"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -38,10 +18,11 @@ leaf fn 11 "fnil"
 leaf fn 12 "swap!"
 leaf fn 13 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 14 "vs.core/rt-ptc-call1"
-inline eve.thread.pool/pool-descriptor
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] [:atom t1]] [:Get t0 [:key :state] [:atom t3]] [:Get t1 [:key :told] t2]] [:fn [[t0 :keyword] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/desc-for!" ["p" "to"] [1 :if [2 :any "no-axiom contains?"] [3 :op "map" []] [4 :let "_" [5 :any "no-axiom swap!"] [6 :call "eve.thread.pool/pool-descriptor" [7 :var "p"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

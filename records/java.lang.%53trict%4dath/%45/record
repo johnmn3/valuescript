@@ -2,12 +2,14 @@ vs-record 1
 name java.lang.StrictMath/E
 source src/java/lang/StrictMath.vs
 span sha256:427d2c6581c66a64f79051e8406e4fb71978b33e2409a4cb953301597e628420 25
-module value value.wasm sha256:8103a9999e0e45a477e318ad34254438e4b20cb936c8f09b09e2145ecebb831c 512 kind=2
+module value value.wasm sha256:9428b5bcbe127af85838260f30466eda09fe0319b0156d700f257785099331ff 501 kind=2
 leaf value 0 "java.lang.StrictMath/E"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-dbl-bits"
+leaf value 2 "vs.core/rt-def-set!"
 type 1 :double
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/E" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

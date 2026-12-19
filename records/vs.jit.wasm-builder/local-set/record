@@ -3,29 +3,15 @@ name vs.jit.wasm-builder/local-set
 source src/vs/jit/wasm_builder.vs
 span sha256:0e2652e43d7e6a68a0268735d02a605dcc349f4e3fd502a54737d7d5056ddcbd 88
 module fn fn.wasm sha256:7f464a7bca8f7acb02590dd63a29599b1ef5885db88ece66c3b71e093957fb86 1329 kind=1
-module meta meta.wasm sha256:b57564a40b89ddd84e0a9bfa375d9978f040b9128dc6be3dd4ff2b7368a52fa2 688 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "\x02:ok"
 leaf fn 4 "vs.core/num-bnot"
-leaf meta 0 "vs.jit.wasm-builder/local-set"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01local-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01slot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
 typed 0 any,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/caps-def-row
 source src/vs/analyzer.vs
 span sha256:ea2a269415828772613cb5bdbefb483ae678cd594bab9bbe490fe1769011805e 323
 module fn fn.wasm sha256:582276e545c677d68788f0c30359a76d1bb557a9706d5544757acb4e973ad8dc 1804 kind=1
-module meta meta.wasm sha256:6e9e9a57fbc6947c8c6872b859006f8654ed943e4a077e9ccddc111d1bb6622c 679 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -14,23 +13,11 @@ leaf fn 6 "def"
 leaf fn 7 "vs.analyzer/eo-note-top!"
 leaf fn 8 "vs.analyzer/eo-entries-of"
 leaf fn 9 "vs.analyzer/caps-row-of"
-leaf meta 0 "vs.analyzer/caps-def-row"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-def-row"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nsc"
-leaf meta 10 "\x01form"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-def-form?
 inline vs.analyzer/caps-row
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t2] [:Join [:tuple] t2 t1] [:Seqable t1 t3] [:Seqable t3 [:any [:no-summary "form-nth"]]]] [:fn [[:nil t0] [:or :nil [:tuple :string [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/caps-def-row vs.analyzer/eo-note-top! vs.analyzer/eo-note-arities! vs.analyzer/eo-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

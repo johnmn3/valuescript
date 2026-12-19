@@ -1,13 +1,13 @@
-=
 deref
 nth
-pos?
 vreset!
 vs.base.thread/join-settled
 vs.base.thread/mesh-await
 vs.base.thread/mesh-claim
 vs.base.thread/mesh-result
 vs.base.thread/mesh-rethrow
+vs.core/num-equals
+vs.core/num-pos?
 vs.core/prog-h-vfuture-cell
 vs.core/rt-thrown-value
 vs.core/rt-thrown?

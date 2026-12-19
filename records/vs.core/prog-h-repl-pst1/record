@@ -3,7 +3,6 @@ name vs.core/prog-h-repl-pst1
 source src/vs/core.vs
 span sha256:c45a60836056f120bb961bddbccd6ffe2d8d2fc9732bf5e7b17bae8ac6a8d80f 522
 module fn fn.wasm sha256:cdefca9ea63030a4cbd42bceb84ec2b2acb4a72f14883fcd74e8078aaa627838 975 kind=1
-module meta meta.wasm sha256:5be8d07788568cddbb83513eab6511af5ac93cd30a0bcbf634c26234959e373b 677 kind=0
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -22,22 +21,12 @@ leaf fn 14 ""
 leaf fn 15 "vs.core/vs-pr-str"
 leaf fn 16 "\x0a"
 leaf fn 17 "vs.core/rt-write"
-leaf meta 0 "vs.core/prog-h-repl-pst1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-repl-pst1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01lead"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-println
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-write"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-repl-pst1 vs.core/prog-h-println vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-repl-pst1 vs.core/prog-h-println vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-repl-pst1 vs.core/prog-h-println vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

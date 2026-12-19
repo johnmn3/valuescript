@@ -8,9 +8,11 @@ leaf fn 0 "clo-11a62f42a2fe9a57"
 leaf fn.1 0 "java.util.Collections/reverseOrder"
 leaf fn.1 1 "clo-c173b120faa3c149"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :long t3 t5] [:Join :long t5 t6] [:Join [:fn [[:none :none] :long]] [:fn [[t2 t2] [:any :apply-unknown]]] t4]] [:fn [[] [:fn [[t0 t1] :long]]] [[[:or :nil [:fn [[t2 t2] t3]]]] t4]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/reverseOrder" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

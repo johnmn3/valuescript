@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rel-neutral
 source src/vs/wasm/backend.vs
 span sha256:b95c9cb5a00ed73d2873ba3e682bb78b147b730deb680be24be013d314619234 467
-module fn fn.wasm sha256:2aa59fcc95c6cd8b5d3ca24c271680d753dee0d226d2396d4c9e68008286bcc8 1488 kind=1
-module meta meta.wasm sha256:0bca32dce6187a6aa6d7d36cd2c5e021967e535414f7987a091318d9a5e78f1c 891 kind=0
+module fn fn.wasm sha256:0185995067a41a2c2a1480b266c5ac84bae5176f5f3cc3351981dd99f40bc69b 1800 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-hold-fi"
 leaf fn 2 "vs.jit-wasm/-vcount"
@@ -20,29 +19,11 @@ leaf fn 12 "vs.compiler-utils/dsl-list2"
 leaf fn 13 "vs.wasm.backend/callee"
 leaf fn 14 "vs.compiler-utils/dsl-list*"
 leaf fn 15 "vs.compiler-utils/form-conj"
-leaf meta 0 "vs.wasm.backend/d-rel-neutral"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rel-neutral"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-rel-neutral over slots, the last first: statement forms \xe2\x80\x94 r.l (x, x) \xc2\xb7 drop \xe2\x80\x94 appended to the form list acc"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01env"
-leaf meta 13 "\x01slots"
-leaf meta 14 "\x01acc"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

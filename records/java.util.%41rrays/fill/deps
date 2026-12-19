@@ -1,7 +1,7 @@
--
-count
 java.util.Arrays/-range-check
 java.util.Arrays/-writable!
 java.util.Arrays/-write!
 repeat
+vs.core/char-count
+vs.core/num-sub
 vs.macros/defn-core

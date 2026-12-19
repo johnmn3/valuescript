@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d807b131c25504a4
+source src/java/util/AbstractMap.vs
+span sha256:ac8a7466aae16e7318ccb38a99d044a1a19388e2da3367269266a7b17b6e8676 545
+module clo-d807b131c25504a4 clo-d807b131c25504a4.wasm sha256:43fa713a8485f3553b5ac2950e513ad9fe9f5014bece78d337f6b8bb531834a8 577 kind=1 cid=clo-d807b131c25504a4 capc=1 argc=1 arity=66
+leaf clo-d807b131c25504a4 0 "vs.core/rt-get-door"
+leaf clo-d807b131c25504a4 1 "vs.core/prog--get--2"
+leaf clo-d807b131c25504a4 2 "vs.core/rt-map-entry"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

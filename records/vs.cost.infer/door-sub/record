@@ -5,7 +5,6 @@ span sha256:850449a7fd6e23fb369022615cffdd6f1007895fc7aebfcecac22aea14c0ad12 524
 module fn fn.wasm sha256:0314a05b7d66503d8290d19b0a5959c81340afd630723f78200f5e93e495f391 1801 kind=1
 module clo-85cd54e1a510f2aa clo-85cd54e1a510f2aa.wasm sha256:a91c2a3a2237e68469597858ec632071ce1ac4c59359809568316ccf07d1d4a4 506 kind=1 cid=clo-85cd54e1a510f2aa capc=1 argc=1
 module clo-9c4427325ed8ab45 clo-9c4427325ed8ab45.wasm sha256:b362dcfbab0b5469b844b5f6d0b00618f946b0d3dc6a421e0726b2f854a686fc 355 kind=1 cid=clo-9c4427325ed8ab45 capc=1 argc=1
-module meta meta.wasm sha256:008987e5711199886d2bc86ad97127d6dbd882ff836b15b80fe0ad1b51e8a795 992 kind=0
 leaf fn 0 "first"
 leaf fn 1 "\x02:local"
 leaf fn 2 "vs.core/num-equals"
@@ -22,25 +21,8 @@ leaf clo-85cd54e1a510f2aa 0 "nth"
 leaf clo-85cd54e1a510f2aa 1 "second"
 leaf clo-85cd54e1a510f2aa 2 "vs.core/num-equals"
 leaf clo-9c4427325ed8ab45 0 "vs.cost.infer/door-sub"
-leaf meta 0 "vs.cost.infer/door-sub"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01door-sub"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x with each local bs binds read as its init, in place, through a call's arguments too: an operand's own operands are\x0a   bound first as well (a record's (R. a b) is (R--vs-new vw--v--a vw--v--b), its fields bound before it)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t1 :nil t2] [:Join t3 t2 [:or :nil t3]] [:Seqable t0 t1] [:Seqable t1 t4] [:Seqable t3 [:any [:no-summary "second"]]]] [:fn [[t0 [:any [:no-summary "second"]]] [:any [:no-summary "second"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

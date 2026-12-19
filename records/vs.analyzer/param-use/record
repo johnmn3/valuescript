@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/param-use
 source src/vs/analyzer.vs
 span sha256:224a1a05f0f15a02d973bc8a74e73733a34bf9cc2df7222c1307862b130c4547 1191
-module fn fn.wasm sha256:7c75422f3f977769772aefe14910c0cd3071102a02eec7219f61974c3726e1f7 11134 kind=1
-module meta meta.wasm sha256:40033d1ca79b7ca8d80048c52d8bd553c84c3bfc955d859a92fa3bda3889db4f 674 kind=0
+module fn fn.wasm sha256:cf5b280d7b3692c01a48d0b4a13791420f15cf990b86f8cf1ae0633288b67714 11446 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -32,25 +31,12 @@ leaf fn 24 "vs.core/num-bnot"
 leaf fn 25 "r:"
 leaf fn 26 "w:"
 leaf fn 27 "\x02:borrowed-read"
-leaf meta 0 "vs.analyzer/param-use"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01param-use"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn-form"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-arities
 inline vs.analyzer/eo-unt?
 inline vs.analyzer/fn-form?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t1] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t1] [:Join t2 :nil [:or :nil t3]] [:Seqable t1 t2] [:Seqable t2 t5] [:Seqable t3 [:any [:no-summary "form-nth"]]]] [:fn [[t0 :string] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

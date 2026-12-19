@@ -1,9 +1,11 @@
-<
->
 clojure.core/nth
 java.lang.Number/limbs->string
 java.lang.Number/neg-limbs
 java.lang.Number/split64
-str
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog--str--2
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.macros/defn-core
 vs.macros/or-core

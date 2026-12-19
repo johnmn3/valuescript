@@ -3,27 +3,13 @@ name vs.core/prog-h-inst-pad
 source src/vs/core.vs
 span sha256:9ba680a27dde777fde56828087484625127814f8be7e4cb24ac5fee2349314a0 128
 module fn fn.wasm sha256:7f2db59caf5d79cd66e060920a7a832a0401f8e152cf17d2f25c529c30609968 902 kind=1
-module meta meta.wasm sha256:1c43c0f581beb4547593e456793c99cded795e11a6b0066561fb1479b11d381d 672 kind=0
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "0"
 leaf fn 4 "vs.core/rt-scat"
-leaf meta 0 "vs.core/prog-h-inst-pad"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-inst-pad"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01w"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-str1"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

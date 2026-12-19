@@ -2,15 +2,15 @@ vs-record 1
 name eve.flat.chunk/node-digest-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-order 1
 module fn fn.wasm sha256:46b5135df5370b6151d3e8738c202938365727e8bff5d233b25f24319d163b1a 583 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.flat.chunk/IHandlePos--vs-t--hoff"
 leaf fn 3 "eve.flat.chunk/handle-digest"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/node-digest-of" ["h"] [1 :call "eve.flat.chunk/handle-digest" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :call "eve.flat.chunk/handle-off" [5 :var "h"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/zh-splice
 source src/vs/analyzer.vs
 span sha256:a766663d43e612225999154ce02d4f81ff9f26ae611bbc93e35c7c621c4bd8f4 170
 module fn fn.wasm sha256:b96c99f5d7844f712976ef7101e2eb926fc170a99cedcd44ec2ede17020cd284 1194 kind=1
-module meta meta.wasm sha256:0a36d3871ad99c49e0cf2149f0a4bea8ae00e5d082cf74cf3d5550b4b3d8336d 672 kind=0
 leaf fn 0 "do"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.analyzer/accumulator-1"
@@ -13,22 +12,9 @@ leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "js-nth"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/zh-splice"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-splice"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hs"
-leaf meta 10 "\x01form"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-onto
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

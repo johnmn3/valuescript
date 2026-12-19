@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.pool/run-local-pump!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:de5a8699c0084d40b5112bc308b8112769baffaf9f7ff7d8216766d0a4a19c08 447
-module meta meta.wasm sha256:318b9cbde70efcad9661aabc1ab831ce6407bdab2afb7ba9cc9e42d867d98b52 893 kind=0
 module fn fn.wasm sha256:8388fe20204ada5e4e817bcb73a89fbd02297d700ce1e64e72ecb519de440b20 2254 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/run-local-pump!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01run-local-pump!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The loop a local pool's thread runs (local-entry's body; a wrapper entry may run it too)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread-host/*self*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.base.thread/worker-id*"
@@ -55,10 +37,11 @@ leaf fn 30 "\x02:retired"
 leaf fn 31 "identical?"
 leaf fn 32 "eve.thread.pool/left!"
 leaf fn 33 "vs.core/rt-drop-own"
-inline eve.thread-host/self
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22] [[:Assoc t1 [:key :state] :keyword t2] [:Get t0 [:key :cell] t17] [:Get t0 [:key :opts] t5] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t1]] [:Get t0 [:key :state] [:atom t3]] [:Get t1 [:key :live] t9] [:Get t1 [:key :state] t12] [:Get t1 [:key :timer-done] t14] [:Get t1 [:key :timer] t16] [:Get t10 [:key :state] t11] [:Get t10 [:key :timer-done] t13] [:Get t10 [:key :timer] t15] [:Get t3 :keyword t4] [:Get t3 [:key :live] t8] [:Get t5 [:key :core] [:or :nil t6]] [:Get t5 [:key :keep-alive-ms] t7] [:Join :boolean t14 t18] [:Join :nil [:tuple t3 t3] t19] [:Join t18 :boolean t20] [:Join t2 t1 t1] [:Join t20 :boolean t21] [:Join t3 :nil [:or :nil t3]] [:Join t6 :long t22] [:Num t4]] [:fn [[t0] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/run-local-pump!" ["p"] [1 :let "me" [2 :call "eve.thread-host/self"] [3 :let "r" [4 :call "eve.thread.cell/pump-local!" [5 :var "p"] [6 :var "me"] [7 :any "map-items"]] [8 :let "_" [9 :any "no-axiom vs.core/rt-drop-own"] [10 :var "r"]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

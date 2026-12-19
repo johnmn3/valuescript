@@ -3,7 +3,6 @@ name vs.analyzer/eo-fncall!
 source src/vs/analyzer.vs
 span sha256:25a1fe6ea7bec4e200ef7063f794eea09e68290adbe2dbdb3ce915f07feddc7b 969
 module fn fn.wasm sha256:8d47d931b5fa2d44e281d6cb4602011890c32752981b534428f25ab1d07e7ac8 5698 kind=1
-module meta meta.wasm sha256:7d9c69112c98dbe93fc0c20a2888631760a97ec02773fabf187abaa31cec9ce0 698 kind=0
 leaf fn 0 "vs.analyzer/eo-unknown"
 leaf fn 1 "lookup-value"
 leaf fn 2 "?"
@@ -29,28 +28,13 @@ leaf fn 21 "vs.analyzer/eo-core?"
 leaf fn 22 "vs.analyzer/eo-lab"
 leaf fn 23 "vs.core/num-bnot"
 leaf fn 24 "reset!"
-leaf meta 0 "vs.analyzer/eo-fncall!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-fncall!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01v"
-leaf meta 11 "\x01all"
-leaf meta 12 "\x01env"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-all-params?
 inline vs.analyzer/eo-builder-call?
 inline vs.analyzer/eo-env-get
 inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-label!
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous] [:or :nil [:list [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]] [:vec [:or [:tuple :long :long :string] [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]]] [:vec [:tuple :long :long :string]]] [:any :ambiguous]] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

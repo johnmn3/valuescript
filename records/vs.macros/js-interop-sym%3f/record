@@ -3,7 +3,6 @@ name vs.macros/js-interop-sym?
 source src/vs/macros.vs
 span sha256:ca07fe869ed8e26b53271959b579d1cbb2946c8efa9c4577f5a68af3dc971067 283
 module fn fn.wasm sha256:2088c2f9ce5d7db5b427691b56a93da6e2653f28b7442fdbd0e146ecbef63a61 1885 kind=1
-module meta meta.wasm sha256:1e3c70dcead51ac70855f8e5b401487e35985546e14182de9cddf2eccfe2a7b0 665 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "length"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -13,22 +12,10 @@ leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "endsWith"
 leaf fn 7 "js/"
 leaf fn 8 "js"
-leaf meta 0 "vs.macros/js-interop-sym?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01js-interop-sym?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

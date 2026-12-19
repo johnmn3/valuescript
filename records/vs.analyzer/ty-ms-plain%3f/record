@@ -3,7 +3,6 @@ name vs.analyzer/ty-ms-plain?
 source src/vs/analyzer.vs
 span sha256:685dcf75ae50442ae810e17491c0b9f62336985bccd45cab457b289c9e9db170 549
 module fn fn.wasm sha256:1f0ff75cb04012797c64edecb97ee79f38a2b8abf80c2f8078e6d115fb55c652 1407 kind=1
-module meta meta.wasm sha256:7f4c51e18330027b4cf62b4da57c80c661d2c9cf912cde435b46d2b253677030 663 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,20 +12,7 @@ leaf fn 5 ":or"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 ":any"
 leaf fn 8 ":none"
-leaf meta 0 "vs.analyzer/ty-ms-plain?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-ms-plain?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

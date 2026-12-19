@@ -2,16 +2,17 @@ vs-record 1
 name java.util.zip.CRC32/-table
 source src/java/util/zip/CRC32.vs
 span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
-module value value.wasm sha256:1bfbc011fe0cf9b811964c0cbbbfc2775eae0b0cccfc69770eb2b3cc614d6f19 626 kind=2
+module value value.wasm sha256:5572141a0f881ee42359a4391fcddc0b41642d5eb96f5e11d2c27b12fa72e24b 626 kind=2
 leaf value 0 "java.util.zip.CRC32/-table"
-leaf value 1 "clo-b2c97779d4f2922d"
+leaf value 1 "clo-9bce763f80447e5e"
 leaf value 2 "range"
 leaf value 3 "vec"
 leaf value 4 "vs.core/rt-def-set!"
 type 1 [:vec [:any [:no-summary "lazy-seq*"]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 137 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.zip.CRC32/-table" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

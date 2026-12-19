@@ -3,7 +3,6 @@ name vs.cost.infer/fn-arg
 source src/vs/cost/infer.vs
 span sha256:3707b19dfac42d3af203e224d082ec0b87f0d4bf536fd1f064e0f3c8770ecc71 397
 module fn fn.wasm sha256:08106077b8b95ac5c02c7ca97f4301610f8907d814d46bde5b4ec961305391ef 1557 kind=1
-module meta meta.wasm sha256:ce2525e84e4f08d0586db4024df2cb91ccad583188dcfd7585107aca2975628a 930 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:const"
 leaf fn 2 "identical?"
@@ -20,27 +19,9 @@ leaf fn 12 "\x02:coef"
 leaf fn 13 "vs.cost.infer/m-keys"
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "vs.cost.infer/lf"
-leaf meta 0 "vs.cost.infer/fn-arg"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fn-arg"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "@j's value at a call: argument x a definition's value (\"#'q\", cir-walk :other) whose `r` bound in callees is a\x0a   constant, that constant; else nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01callees"
-leaf meta 13 "\x01r"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t3] [:Get t1 [:any [:no-summary "vs.core/rt-text-subs2"]] t7] [:Get t4 [:key :coef] t5] [:Get t4 [:key :const] t6] [:Get t7 t2 t8] [:Join t8 :nil t4] [:Seqable t0 t3] [:Seqable t5 t9] [:Seqable t9 t10]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

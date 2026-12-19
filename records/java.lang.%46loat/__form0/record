@@ -1,13 +1,13 @@
 vs-record 1
 name java.lang.Float/__form0
 source src/java/lang/Float.vs
-span sha256:92e1fa79672f1c935a764861015bb95c42f10480d4f4dd69806432007f59ba9b 753
+span sha256:ad192fd1d3fec9bafb8fb0e00bf0cfd6b570f4069a133528f947269339102f71 737
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:294d6190b65c34d6562b7fe1843709eb1353b3e892732897d4ad75bb58609561 523 kind=0
 leaf meta.1 0 "java.lang.Float"
 leaf meta.1 1 "i vs.interop n java.lang.Number d java.lang.Double"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
-pipeline abi modules 89 stream
+pipeline abi modules 84 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

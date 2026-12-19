@@ -2,14 +2,15 @@ vs-record 1
 name java.util.Set/-set-of
 source src/java/util/Set.vs
 span sha256:8e1ecd64f94552d97cf933a10b190a3e498e94d6ac2f2466f0c6ba990071aa28 296
-module fn fn.wasm sha256:1eb6ec4bd2f813b4a8366a0df5fdf7efa7bdd0af4f387a7050cdbeb97a8abcc6 572 kind=1 arity=65
-leaf fn 0 "clo-13f8f1e6311c08bf"
+module fn fn.wasm sha256:029218c60b02de638f132ae440abdbe0df2634487c7a3e75c450a22801785682 572 kind=1 arity=65
+leaf fn 0 "clo-6d91a812bfc11c31"
 leaf fn 1 "vs.core/rt-setof-own"
 leaf fn 2 "reduce"
 type 1 [:all [t0 t1] [[:Seqable t0 [:or :nil t1]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Set/-set-of" ["xs"] [1 :any "no-axiom reduce"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

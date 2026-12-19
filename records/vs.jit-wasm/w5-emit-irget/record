@@ -2,33 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-emit-irget
 source src/vs/jit_wasm.vs
 span sha256:2d54a956623d0bb4aeb51c95a6a5a16b9f9439a9fd75e88bc0723b47c1b53fb0 265
-module fn fn.wasm sha256:c802060ecc8111c927d09702c9adb0610658f68a9ea6d60ee6e970765082160b 1254 kind=1
-module meta meta.wasm sha256:37992a5db322a9385eff4e9acd7bc067ef9701068cb655b6c0923ca305130529 708 kind=0
+module fn fn.wasm sha256:63425c1f35c64b0467e38bc9fa4efaebe76da211d6d5935da0e3fbfd48ff2d95 1189 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-guarded-node-i32-read"
 leaf fn 3 "vs.jit-wasm/w6-mt-host"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-emit-irget"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-irget"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :long]]]
-typed 0 any,any,any,long>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

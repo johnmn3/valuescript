@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.ed25519/well-formed?
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3d8e97dfd554b0f67a767672accad056a0313748d55af4c53e6c37d8aa1051cd 770
-module meta meta.wasm sha256:2ca866390a588a76e5812773869fdf1c888a62093ecdf07d4fbf2cbc46bbf87b 1174 kind=0
 module fn fn.wasm sha256:b673a830599663820d99e35ee6bbd14c9657cc2ff292b094b6394fe5b9cfe438 2599 kind=1 arity=66
-leaf meta 0 "eve.net.ed25519/well-formed?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01well-formed?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the refusals verify makes on the bytes alone, before any curve arithmetic: a 32-byte key and a 64-byte signature,\x0a   the key's y < p, S < L, not x = 0 with the sign bit set, and not a small-order key. A native adapter answers\x0a   (and (well-formed? pub sig) (its platform's verify)), so a platform that accepts what eve refuses cannot change\x0a   verify's answer"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01pub"
-leaf meta 12 "\x01sig"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -42,10 +23,11 @@ leaf fn 16 "vs.core/num-gt"
 leaf fn 17 "eve.net.ed25519/X0-SIGN"
 leaf fn 18 "contains?"
 leaf fn 19 "eve.net.ed25519/SMALL-ORDER"
-inline eve.net.ed25519/below-l?
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ed25519/well-formed?" ["pub" "sig"] [1 :let "pub'1" [2 :any "no-axiom vec"] [3 :let "sig'1" [4 :any "no-axiom vec"] [5 :let "and__0" [6 :any "= of other than numbers and chars"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "= of other than numbers and chars"] [11 :if [12 :var "and__1"] [13 :let "and__2" [14 :any "= of other than numbers and chars"] [15 :if [16 :var "and__2"] [17 :let "and__3" [18 :call "eve.net.ed25519/below-l?" [19 :any "no-axiom subvec"]] [20 :if [21 :var "and__3"] [22 :let "and__4" [23 :any "no-axiom not"] [24 :if [25 :var "and__4"] [26 :any "no-axiom not"] [27 :var "and__4"]]] [28 :var "and__3"]]] [29 :var "and__2"]]] [30 :var "and__1"]]] [31 :var "and__0"]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

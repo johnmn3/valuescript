@@ -1,6 +1,4 @@
 clojure.core/identical?
-clojure.core/merge
-list
 not
 pr-str
 str
@@ -9,10 +7,6 @@ vs.compiler-utils/form-every?
 vs.compiler-utils/form-nth
 vs.core/num-equals
 vs.core/num-le
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit.runtime-abi/wuni-arity-typeidx
 vs.macros/and-core
 vs.macros/cond-core

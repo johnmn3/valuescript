@@ -3,28 +3,14 @@ name vs.analyzer/vs-wasm-op
 source src/vs/analyzer.vs
 span sha256:c57ff72e3ce373d40f471044f618dfcb2ffe6c97c5708bc52308859ac5915d8a 514
 module fn fn.wasm sha256:b267412b4b81980c4d65b83af274ee5775b4afeec93eb2b51cf9d7246b8280dd 1556 kind=1
-module meta meta.wasm sha256:ef1ac92705cdc69f4a49208ddf66d632c549129fb7019b647c8c0092444da2bc 674 kind=0
 leaf fn 0 "vs.wasm"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 3 "wasm"
 leaf fn 4 "w"
 leaf fn 5 "deflayout"
-leaf meta 0 "vs.analyzer/vs-wasm-op"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-wasm-op"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "reader-symbol-name"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

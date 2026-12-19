@@ -1,7 +1,11 @@
-get
 meta
 str
 symbol?
+vs.core/prog--get--2
+vs.core/prog--str--2
+vs.core/rt-get-door
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.interop/class-for
 vs.interop/known-class?
 vs.macros/cond-core

@@ -2,28 +2,13 @@ vs-record 1
 name vs.jit-wasm/-cid-byte
 source src/vs/jit_wasm.vs
 span sha256:cc44367d40da7c26cd406e88594d93875ccbcfe541c5c6b533c977118d3b2e28 970
-module fn fn.wasm sha256:9180366c5ebe71e458a7e98226127f05bbc04d19920117126be9839839e70ea3 8717 kind=1
-module meta meta.wasm sha256:33a2132b31f45dc9add82d3e352207b0dd0cafdba4e30e85304f290a996be6ca 669 kind=0
+module fn fn.wasm sha256:0db3a5ddf0c3978f9c5fd35ad13e29b3adb59001ec3834881e90e99fcea416f0 7469 kind=1
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-add"
-leaf meta 0 "vs.jit-wasm/-cid-byte"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-cid-byte"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :long] t0]]]
 typed 0 any,long>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

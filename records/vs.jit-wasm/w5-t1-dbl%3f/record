@@ -3,25 +3,11 @@ name vs.jit-wasm/w5-t1-dbl?
 source src/vs/jit_wasm.vs
 span sha256:60b25b0962011a488d7fc510b997770c50a82c4e87770fe5f8ab2188ed9a16fe 44
 module fn fn.wasm sha256:03fa5502c59a3ed943e4e9b24a5774538c55a36f9f7b45d20f8839217474af37 800 kind=1
-module meta meta.wasm sha256:4d5cbf81f45023fbc061fa97b0a1b81e3210fefb6ea0b63d6e18cb479b73e14b 660 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-t1-dbl?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-t1-dbl?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-t1-dbl-j?
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

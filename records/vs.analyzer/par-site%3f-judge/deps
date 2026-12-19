@@ -1,8 +1,6 @@
-clojure.core/merge
 deref
 form-count
 form-nth
-list
 not
 reset!
 vs.analyzer/f1-step-pure?
@@ -13,8 +11,4 @@ vs.analyzer/par-wide
 vs.analyzer/pl-par-refuses?
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

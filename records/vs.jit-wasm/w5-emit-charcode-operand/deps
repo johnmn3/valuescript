@@ -1,11 +1,5 @@
-clojure.core/merge
-list
 vs.core/num-equals
-vs.core/prog-h-def-meta!
 vs.core/rt-dbl-bits
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/-w6noff
 vs.jit-wasm/interop-arg
 vs.jit-wasm/ir-interop-target

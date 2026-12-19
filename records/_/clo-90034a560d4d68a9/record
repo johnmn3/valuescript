@@ -1,0 +1,24 @@
+vs-record 1
+name clo-90034a560d4d68a9
+source src/java/util/TimeZone.vs
+span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
+module clo-90034a560d4d68a9 clo-90034a560d4d68a9.wasm sha256:cebb27aa4c69e2a955088c515d5b80de5a29c431034d81d5356e6c3c383f5b5a 3063 kind=1 cid=clo-90034a560d4d68a9 capc=0 argc=2 arity=66
+leaf clo-90034a560d4d68a9 0 "string?"
+leaf clo-90034a560d4d68a9 1 "\x02:id"
+leaf clo-90034a560d4d68a9 2 "vs.core/rt-get-door"
+leaf clo-90034a560d4d68a9 3 "vs.core/prog--get--2"
+leaf clo-90034a560d4d68a9 4 "java.util.TimeZone/-zones"
+leaf clo-90034a560d4d68a9 5 "lookup-value"
+leaf clo-90034a560d4d68a9 6 "vs.core/rt-same?"
+leaf clo-90034a560d4d68a9 7 "java.util.TimeZone/-fixed"
+leaf clo-90034a560d4d68a9 8 "java.util.TimeZone/-custom-offset"
+leaf clo-90034a560d4d68a9 9 "GMT"
+leaf clo-90034a560d4d68a9 10 "\x02:raw"
+leaf clo-90034a560d4d68a9 11 "\x02:dst"
+leaf clo-90034a560d4d68a9 12 "\x02:rule"
+leaf clo-90034a560d4d68a9 13 "\x02:names"
+leaf clo-90034a560d4d68a9 14 "vs.core/rt-vec-lit"
+leaf clo-90034a560d4d68a9 15 "vs.core/rt-kvmap-own"
+leaf clo-90034a560d4d68a9 16 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

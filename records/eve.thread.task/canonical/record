@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.task/canonical
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:8f702c6f46e77e5468bec308dd90441775e75ff1cc2bda24f1291551d64f0e7d 876
-module meta meta.wasm sha256:d3710508851e13d3d5c92299e28028627730c311c7c5d73115c1e6a72769040c 1171 kind=0
 module fn fn.wasm sha256:15d3c0556ebbb69feefd2146fc868dae539877e8822a67782f4f450294528989 1874 kind=1 arity=65
-leaf meta 0 "eve.thread.task/canonical"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.task"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01canonical"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "form printed the same on every host: a map's entries and a set's elements sorted, by UTF-16 units (a host prints a\x0a   map in its own order \xe2\x80\x94 insertion on one, hash order on another); a symbol of the core vocabulary unqualified (the\x0a   reader qualifies @x's deref with its own host's core namespace); #(...)'s params by position."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "{"
 leaf fn 2 " "
@@ -55,8 +36,9 @@ leaf fn 29 "contains?"
 leaf fn 30 "name"
 leaf fn 31 "pr-str"
 type 1 [:fn [[:nil] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.task/canonical" ["x"] [1 :if [2 :any "no-axiom map?"] [3 :any "no-axiom str"] [4 :if [5 :any "no-axiom set?"] [6 :any "no-axiom str"] [7 :if [8 :any "no-axiom vector?"] [9 :any "no-axiom str"] [10 :if [11 :any "no-axiom seq?"] [12 :let "x'1" [13 :if [14 :let "and__0" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vector?"] [19 :var "and__0"]]] [20 :call "eve.thread.task/fn-literal" [21 :var "x"]] [22 :var "x"]] [23 :any "no-axiom str"]] [24 :if [25 :any "no-axiom symbol?"] [26 :if [27 :any "no-axiom contains?"] [28 :any "no-axiom name"] [29 :any "no-axiom str"]] [30 :any "no-axiom pr-str"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

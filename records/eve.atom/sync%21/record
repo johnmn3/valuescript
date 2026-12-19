@@ -2,32 +2,15 @@ vs-record 1
 name eve.atom/sync!
 source vendor/eve/src/eve/atom.cljc
 span sha256:05e3295107d3e5f4b913877e0aa9addea554ab8b81356bfc05bc6d92586ffd38 533
-module meta meta.wasm sha256:068821876b4e3f4084f62db78e1508281dd82b997e9cda33fbb86c302b35394a 1231 kind=0
 module fn fn.wasm sha256:3faa4ebe7b14e333ad5e1fe52eab775c35d55432d258e59a34df8678de5b75b9 535 kind=1 arity=65
-leaf meta 0 "eve.atom/sync!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sync!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Force everything this atom's (or domain's) domain has written to\x0a   durable storage: when sync! returns, every commit so far survives a\x0a   system crash or power loss, not only a process crash. Commits on a\x0a   disk domain are already forced one by one as they publish\x0a   (persistent-atom-domain's :durable?, default true); sync! is the\x0a   explicit barrier for a domain opened :durable? false \xe2\x80\x94 the\x0a   group-commit shape, one force for many commits. Returns x."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.atom/journal-checkpoint!"
-inline eve.atom/atom-domain-state
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/sync!" ["x"] [1 :let "_" [2 :call "eve.atom/journal-checkpoint!" [3 :call "eve.atom/atom-domain-state" [4 :var "x"]]] [5 :var "x"]]]
 cost none :callee 3
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

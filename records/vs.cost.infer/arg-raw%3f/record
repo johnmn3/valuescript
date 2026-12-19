@@ -3,7 +3,6 @@ name vs.cost.infer/arg-raw?
 source src/vs/cost/infer.vs
 span sha256:5d53774fa422fe102d6df5e358dc5a34ad7cd4eaaaf898c44a13e7f5440a94b3 756
 module fn fn.wasm sha256:497e9306d5bdfc6368b34af68e451a607c9271ed206a369ad601f4c0915334c2 1270 kind=1
-module meta meta.wasm sha256:9f7211ba594447d6e73c419b5c53cc52338079924701e3dc2b42e8d69f421a75 1322 kind=0
 leaf fn 0 "second"
 leaf fn 1 "\x02:const"
 leaf fn 2 "identical?"
@@ -12,25 +11,8 @@ leaf fn 4 "\x02:var"
 leaf fn 5 "\x02:src"
 leaf fn 6 "get"
 leaf fn 7 "vs.cost.infer/fresh-src?"
-leaf meta 0 "vs.cost.infer/arg-raw?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01arg-raw?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "S7: may call argument x be a number in raw flight, which the call boxes on its way into the callee's generic entry: a\x0a   constant past the permanent boxes, or a local no op holds whose sources are fresh numbers (raw-result?'s test; a\x0a   parameter is its own box, already made). MEASURED before (2026-12-16, pair pmt4 8f583ced2c4e2f53): (defn down3 [n]\x0a   (if (< n 1) 0 (let [m (dec n)] (down3 m)))) was certified bound 0 and read 0 blocks at n = 1,000 and 68,899 at\x0a   100,000 \xe2\x80\x94 class 3 34,464, a box of each m past 65,535, all freed; class 5 34,435"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :held] t5] [:Get t0 [:key :src] t1] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2] [:Seqable t5 t6]] [:fn [[t0 [:any [:no-instance :Seqable ":keyword"]]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

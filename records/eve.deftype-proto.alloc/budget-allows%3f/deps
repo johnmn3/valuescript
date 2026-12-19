@@ -1,6 +1,3 @@
-clojure.core/list
-clojure.core/merge
-clojure.core/with-meta
 eve.deftype-proto.alloc/ctx-domain-bytes
 eve.host/field
 eve.host/long
@@ -9,10 +6,6 @@ vs.core/num-add
 vs.core/num-le
 vs.core/num-long
 vs.core/num-pos?
-vs.core/prog-h-def-meta!
 vs.core/rt-field
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

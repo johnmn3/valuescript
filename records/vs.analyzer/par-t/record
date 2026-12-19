@@ -3,26 +3,12 @@ name vs.analyzer/par-t
 source src/vs/analyzer.vs
 span sha256:2fa46008743ad0f7eb59d1538e373a38a9610ff43e807c9c57d795eb7798abc4 46
 module fn fn.wasm sha256:41792390f880122a92cc43374183acdcdb01678dd71c6a4f6b0a0f43f92db566 401 kind=1
-module meta meta.wasm sha256:08704500e680dc31cb65adab63d19ec3163929c734d3093b9adf5d53a1a2ad15 661 kind=0
 leaf fn 0 "par__"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
-leaf meta 0 "vs.analyzer/par-t"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-t"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/par-s
 type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader-host/sym"]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

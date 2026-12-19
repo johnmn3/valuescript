@@ -2,24 +2,26 @@ vs-record 1
 name java.util.AbstractMap/-to-string
 source src/java/util/AbstractMap.vs
 span sha256:9a2f090a6b715e090364aac8b469aa0bf8d5e8555fd7b300db70fc238fd46393 209
-module fn fn.wasm sha256:193121a58e31682262b7985fccde0ee19742e34a778583c31527a7b42f13d34a 778 kind=1 arity=65
+module fn fn.wasm sha256:a312218bbcaf95e70a30a138edf0dee7d9706ae548fb240feb3608481a2d7ed1 860 kind=1 arity=65
 leaf fn 0 "clo-7f5a00b33ea131c5"
 leaf fn 1 "identity"
 leaf fn 2 "{"
 leaf fn 3 ", "
 leaf fn 4 "clo-c52837ab0809fbc2"
 leaf fn 5 "\x02:state"
-leaf fn 6 "get"
-leaf fn 7 "deref"
-leaf fn 8 "java.util.AbstractMap/-entries"
-leaf fn 9 "mapv"
-leaf fn 10 "clojure.string/join"
-leaf fn 11 "}"
-leaf fn 12 "str"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :state] [:atom t4]] [:Get t1 t2 t3] [:Get t4 [:key :es] t5] [:Get t4 [:key :ks] t6] [:Get t4 [:key :m] t1] [:Get t4 [:key :sorted] t7] [:Seqable t5 t8] [:Seqable t6 t2] [:Seqable t8 t9]] [:fn [[t0] :string]]]
-pipeline abi modules 9 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "deref"
+leaf fn 9 "java.util.AbstractMap/-entries"
+leaf fn 10 "mapv"
+leaf fn 11 "clojure.string/join"
+leaf fn 12 "}"
+leaf fn 13 "str"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :state] [:atom t4]] [:Get t1 t2 t3] [:Get t4 [:key :es] t5] [:Get t4 [:key :ks] t6] [:Get t4 [:key :m] t1] [:Get t4 [:key :sorted] t7] [:Seqable t5 t8] [:Seqable t6 t2]] [:fn [[t0] :string]]]
+pipeline abi modules 6 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-to-string" ["this"] [1 :let "s" [2 :fn []] [3 :any "no-axiom str"]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

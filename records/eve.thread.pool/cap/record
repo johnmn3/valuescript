@@ -2,24 +2,7 @@ vs-record 1
 name eve.thread.pool/cap
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:6a29a5412b7e11aa879f858c14e6a9e47ae15172d5771178c3e4e83e4b6338fe 65
-module meta meta.wasm sha256:7fabd0fbd2407fd8f909c53720668d41d423dc8d95d97ed9f4795e3deee322a3 790 kind=0
 module fn fn.wasm sha256:1dfeaf34e8da5a2e810778b53effdaa2a7f34f2b6e4a478d08fd4959860ca7d6 1347 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/cap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.base.thread/mesh-active?*"
 leaf fn 1 "\x02:block"
 leaf fn 2 "\x02:thread"
@@ -40,10 +23,11 @@ leaf fn 16 "identity"
 leaf fn 17 "vs.core/rt-get-door"
 leaf fn 18 "vs.core/prog--get--2"
 leaf fn 19 "vs.core/num-min"
-inline eve.thread.pool/max-threads
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/cap" ["n"] [1 :let "m" [2 :call "eve.thread.pool/max-threads"] [3 :if [4 :any "no-axiom nil?"] [5 :var "n"] [6 :any "no-axiom vs.core/num-min"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

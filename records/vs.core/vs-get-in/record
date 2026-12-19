@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:4221787912134e9b76bf3c538c3fc2015502f748ae87c97c055640fe0f5f40f9 1100
 module fn fn.wasm sha256:ec9b3dd8ac4dfb8daa56b1301b4c4c329038086bca8341b37028c390191b4ba9 368 kind=1
 module fn.1 fn.1.wasm sha256:5d30d5a445f02d1fa74ddec353d309418bed7372b8bdffadd50807139123b974 5030 kind=1
-module meta meta.wasm sha256:c0bddf7a0ad119ca6ca5757f31d1f560b51a7644aaf3617c2a4a5f2e64f6cb35 702 kind=0
 leaf fn 0 "vs.core/vs-get-in"
 leaf fn.1 0 "vs.core/as-host-array"
 leaf fn.1 1 "vs.core/vs-count"
@@ -12,22 +11,7 @@ leaf fn.1 2 "vs.core/rt-lng-bits"
 leaf fn.1 3 "vs.core/num-equals"
 leaf fn.1 4 "vs.core/-c2-nth2"
 leaf fn.1 5 "vs.core/-c2-get3"
-leaf meta 0 "vs.core/vs-get-in"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-get-in"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "\x01path"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x01not-found"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1]] [:any :call-any]] [[t2 [:or :nil t3] [:any [:no-summary "vs.core/rt-nil"]]] [:any :call-any]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

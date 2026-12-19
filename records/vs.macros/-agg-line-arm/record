@@ -3,7 +3,6 @@ name vs.macros/-agg-line-arm
 source src/vs/macros.vs
 span sha256:83a40437bc30269f88e7311de2eaa84d5a0ec15b8a701fb074978570def1444b 3594
 module fn fn.wasm sha256:97d7e32e9d56f010583670b5d5e386466d507835546f5982ccb936bce21bac75 30808 kind=1
-module meta meta.wasm sha256:faf99d2d68283039a2ac4c3976e45f67cc15121343b845742dc3663bb0d0dae6 785 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "lf"
 leaf fn 2 "__agg"
@@ -60,26 +59,6 @@ leaf fn 52 "vs.macros/-vec6"
 leaf fn 53 "vs.macros/-acc6"
 leaf fn 54 "vs.macros/-make-list"
 leaf fn 55 "vs.macros/-agg-byte-trace"
-leaf meta 0 "vs.macros/-agg-line-arm"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-line-arm"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rg"
-leaf meta 10 "\x01site"
-leaf meta 11 "\x01wrapped"
-leaf meta 12 "\x01helper"
-leaf meta 13 "\x01sv"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc6
 inline vs.macros/-agg-promote-form
@@ -93,5 +72,8 @@ inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/-vec3
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.macros/-agg-line-arm vs.macros/-agg-byte-trace vs.macros/byterow-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

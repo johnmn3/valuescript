@@ -2,28 +2,32 @@ vs-record 1
 name java.lang.Character/isLowSurrogate
 source src/java/lang/Character.vs
 span sha256:6000dea03a5e7d4ae051e388038b8d9b8d9ad2317d5012bf7803f73283ef626f 74
-module fn fn.wasm sha256:d26275f0e973361b32948cd42057518976ff42be1fa0fd60cac62ada4099e980 1382 kind=1 arity=65
+module fn fn.wasm sha256:906a430a7eaf85aeb80a4c0347b4ccdc841f68b14a65a49b5154f0428e036a40 2049 kind=1 arity=65
 leaf fn 0 "char?"
-leaf fn 1 "int"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "string?"
-leaf fn 3 "number?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 " cannot be cast to class java.lang.Character"
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "greater-or-equal"
-leaf fn 16 "less-or-equal"
-type 1 [:all [t0 t1 t2] [[:Join :long [:or :nil t0] t1] [:Join :long t1 t2]] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/isLowSurrogate" ["c"] [1 :let "p" [2 :call "java.lang.Character/cp" [3 :var "c"]] [4 :let "and__0" [5 :any "no-axiom >="] [6 :if [7 :var "and__0"] [8 :any "no-axiom <="] [9 :var "and__0"]]]]]
+leaf fn 3 "vs.core/rt-char-code"
+leaf fn 4 "number?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "class "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " cannot be cast to class java.lang.Character"
+leaf fn 14 "str"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/num-int"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/isLowSurrogate" ["c"] [1 :let "p" [2 :call "java.lang.Character/cp" [3 :var "c"]] [4 :let "and__0" [5 :any "no-axiom vs.core/num-ge"] [6 :if [7 :var "and__0"] [8 :any "no-axiom vs.core/num-le"] [9 :var "and__0"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

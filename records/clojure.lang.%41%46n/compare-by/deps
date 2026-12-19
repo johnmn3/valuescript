@@ -1,7 +1,7 @@
-bit-or
 false?
 nil?
 true?
+vs.core/num-uint
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

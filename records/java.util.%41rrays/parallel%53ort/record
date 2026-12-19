@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Arrays/parallelSort
 source src/java/util/Arrays.vs
 span sha256:9d3103a2b327a9792f96ec13004bf201ef466a9f0c151866ef9319a3497d9782 163
-module fn fn.wasm sha256:4dfe2239fe1c22b807a6cfbb30b4e43d5d53856777e199ae71dcb83901d41fa3 2063 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:fe506eed84971595c46f50fee53c62b82d8bc8d5028adcfde89dbaeb66316f5d 2088 kind=1 arity=66
+module fn fn.wasm sha256:708324fb02e796e6987076da90854eba59c238725abb4a3efc2e0ce8d4681a75 2288 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7975d36c94c8ce8da980a6823a1b5d551ceab4f18181db15bc56e17bcb7d23f1 2313 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:494b1b02bd9561e1efeb172fa1f9650ffa12edb4a20464e22a794b74a85541f4 541 kind=1 arity=67
 module fn.3 fn.3.wasm sha256:a31b2e521699d3100942058d89946e8bb01803552ac93d6578858ef6c85dbbc8 599 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
@@ -23,13 +23,17 @@ leaf fn 13 "vector"
 leaf fn 14 "lookup-value"
 leaf fn 15 "map-indexed"
 leaf fn 16 "vs.core/rt-kvec?"
-leaf fn 17 "count"
-leaf fn 18 "seq"
-leaf fn 19 "first"
-leaf fn 20 "nth"
-leaf fn 21 "second"
-leaf fn 22 "aset"
-leaf fn 23 "next"
+leaf fn 17 "vs.core/rt-count-raw"
+leaf fn 18 "vs.core/char-count"
+leaf fn 19 "seq"
+leaf fn 20 "first"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/rt-nth-door"
+leaf fn 23 "vs.core/prog--nth--2"
+leaf fn 24 "vs.core/num-add"
+leaf fn 25 "second"
+leaf fn 26 "aset"
+leaf fn 27 "next"
 leaf fn.1 0 "\x02:vs-type"
 leaf fn.1 1 "java.lang.NullPointerException"
 leaf fn.1 2 "\x02:message"
@@ -47,19 +51,24 @@ leaf fn.1 13 "vector"
 leaf fn.1 14 "lookup-value"
 leaf fn.1 15 "map-indexed"
 leaf fn.1 16 "vs.core/rt-kvec?"
-leaf fn.1 17 "count"
-leaf fn.1 18 "seq"
-leaf fn.1 19 "first"
-leaf fn.1 20 "nth"
-leaf fn.1 21 "second"
-leaf fn.1 22 "aset"
-leaf fn.1 23 "next"
+leaf fn.1 17 "vs.core/rt-count-raw"
+leaf fn.1 18 "vs.core/char-count"
+leaf fn.1 19 "seq"
+leaf fn.1 20 "first"
+leaf fn.1 21 "vs.core/rt-lng-bits"
+leaf fn.1 22 "vs.core/rt-nth-door"
+leaf fn.1 23 "vs.core/prog--nth--2"
+leaf fn.1 24 "vs.core/num-add"
+leaf fn.1 25 "second"
+leaf fn.1 26 "aset"
+leaf fn.1 27 "next"
 leaf fn.2 0 "java.util.Arrays/-sort-array"
 leaf fn.3 0 "java.util.Arrays/-sort-array"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Counted [:or :nil t4]] [:Counted [:or :nil t5]] [:Join :long t10 t11] [:Join :long t3 t8] [:Join :long t7 t10] [:Join :long t8 t9] [:Seqable [:or :nil t0] t12] [:Seqable [:or :nil t1] t13] [:Seqable [:or :nil t4] t14] [:Seqable [:or :nil t5] t15]] [:fn [[[:or :nil t0]] :nil] [[[:or :nil t1] [:or :nil [:fn [[t2 t2] t3]]]] :nil] [[[:or :nil t4] :long :long] :nil] [[[:or :nil t5] :long :long [:or :nil [:fn [[t6 t6] t7]]]] :nil]]]
-pipeline abi modules 25 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 21 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Arrays/parallelSort" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

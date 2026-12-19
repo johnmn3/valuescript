@@ -1,0 +1,11 @@
+vs-record 1
+name clo-9ada0a44700b799f
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-9ada0a44700b799f clo-9ada0a44700b799f.wasm sha256:e76b3a96d045a8750a60f9049a9ea36c2a81770d54f723df8fa11dbe86abf365 621 kind=1 cid=clo-9ada0a44700b799f capc=0 argc=1 arity=65
+leaf clo-9ada0a44700b799f 0 "clojure.lang.MapEntry"
+leaf clo-9ada0a44700b799f 1 "vs.core/rt-nth-door"
+leaf clo-9ada0a44700b799f 2 "vs.core/prog--nth--2"
+leaf clo-9ada0a44700b799f 3 "vs.interop/construct"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

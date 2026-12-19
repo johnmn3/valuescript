@@ -3,7 +3,6 @@ name vs.analyzer/link-word-free-in-ns?
 source src/vs/analyzer.vs
 span sha256:9f7cf9d7dfa8ef25de7777657b444e806430a78217b59616ded4c2bf190432d9 474
 module fn fn.wasm sha256:92eedff6920ae84020dc08ba5ea5e60df7d0c8f173abda0830f05595f1100cba 2343 kind=1
-module meta meta.wasm sha256:471a2b5788c7a80d19172ab12b131ab714580b66338c247f07052b2cafd6e32c 695 kind=0
 leaf fn 0 "user"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "less-than"
@@ -22,21 +21,7 @@ leaf fn 14 "make-arity-fn"
 leaf fn 15 "seq-rest"
 leaf fn 16 "parse-number"
 leaf fn 17 "array-push"
-leaf meta 0 "vs.analyzer/link-word-free-in-ns?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01link-word-free-in-ns?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nsn"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,8 +1,4 @@
-*
-+
--
 System/getenv
-inc
 mapv
 nil?
 parse-long
@@ -10,6 +6,10 @@ range
 vs.base.region/REGION
 vs.base.region/WASM_PAGE
 vs.base.region/reserve!
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-mul
+vs.core/num-sub
 vs.macros/defn-core
 vs.macros/or-core
 vs.macros/some-chain

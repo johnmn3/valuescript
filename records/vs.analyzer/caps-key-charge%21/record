@@ -3,7 +3,6 @@ name vs.analyzer/caps-key-charge!
 source src/vs/analyzer.vs
 span sha256:a573e11cfa77aad44b919d703c3228be8fe9a858de4bc8da9bb52c30612aee9f 678
 module fn fn.wasm sha256:f6bf3f04b16cd7ae893019f0535fcb9f1a62e5ed677c4baf0fa9f823f6f68424 1906 kind=1
-module meta meta.wasm sha256:cdf16593f704f0e30a10d2c9993fba7aac28ca3e1bf0ef90166504bfb609d329 670 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/eo-ns"
 leaf fn 2 "lookup-value"
@@ -24,21 +23,9 @@ leaf fn 16 "vs.core/num-lt"
 leaf fn 17 "vs.analyzer/caps-key-type-add!"
 leaf fn 18 "vs.core/rt-drop-own"
 leaf fn 19 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/caps-key-charge!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-key-charge!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-key
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,4 +1,5 @@
-+
--
-mod
+vs.core/num-add
+vs.core/num-mod
+vs.core/num-sub
+vs.core/rt-lng-bits
 vs.macros/defn-core

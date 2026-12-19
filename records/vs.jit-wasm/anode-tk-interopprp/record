@@ -3,22 +3,9 @@ name vs.jit-wasm/anode-tk-interopprp
 source src/vs/jit_wasm.vs
 span sha256:a42851bc3e971f052f9a956ba9fb205f66f3a1950d1605a30cf61afaffe68358 72
 module fn fn.wasm sha256:c6a6f1eb926fbf8f702d3b1c31a3fa5dfe96d2ba06fc0da06d72216b5c27e5a0 424 kind=1
-module meta meta.wasm sha256:e872b9229f418b36013396068825d7fbec3e3c7d81bd24f064e91aca28b332a2 660 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/anode-tk-interopprp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01anode-tk-interopprp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

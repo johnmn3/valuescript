@@ -2,32 +2,9 @@ vs-record 1
 name eve.jlog/encode-anchor-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d9e18ef4fbe5c1b0b975dd5481c4db754af2735b8e4a1a5b8a62ad76a354626e 1125
-module meta meta.wasm sha256:d5c2aa8a8faa9f5bf955f8b6302d7c30968d6b7f70d465d801174f2fcf40eab2 1288 kind=0
 module fn fn.wasm sha256:daf8affb84ce2800ee178a8e6a37ae1befecf197517a37969f5c796c8fbf5868 478 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:730130d5a9870c72df66cb45cfac493e686161cfdc00c67cd8f38c32c640884c 503 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:ca90d19d849e664d13c148cc86d5558f74ab42396c07202198ac325b63d3ec85 3649 kind=1 arity=67
-leaf meta 0 "eve.jlog/encode-anchor-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01encode-anchor-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An ANCHOR body: the whole atom table; with RIDS ({client seq}, at most ANCHOR_RIDS_MAX clients: the highest\x0a   clients kept), the request-id table after it; with BLOCKS ([loc root hash] each: an atom block's key, its root\x0a   pointer, its name hash \xe2\x80\x94 FORMAT-DECISIONS \xc2\xa713), the block statements after that, BLK_TAG count then the triples."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01table"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01rids"
-leaf meta 14 "\x02:tag"
-leaf meta 15 "\x01bytes"
-leaf meta 16 "zipmap"
-leaf meta 17 "with-meta"
-leaf meta 18 "\x01blocks"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/encode-anchor-body"
 leaf fn.1 0 "eve.jlog/encode-anchor-body"
 leaf fn.2 0 "seq"
@@ -54,8 +31,9 @@ leaf fn.2 20 "vs.core/prog--nth--2"
 leaf fn.2 21 "next"
 leaf fn.2 22 "eve.jlog/BLK_TAG"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37] [[:Counted t6] [:Counted t7] [:Counted t8] [:Join [:or :nil [:seq t27]] t13 t19] [:Join [:or :nil [:seq t28]] t15 t21] [:Join [:or :nil [:seq t29]] t17 t23] [:Join [:seq [:tuple t30 t31]] :nil [:or :nil t6]] [:Join [:seq [:tuple t32 t33]] :nil [:or :nil t7]] [:Join [:vec t34] :nil [:or :nil t8]] [:Join t10 [:or :nil [:seq t25]] t20] [:Join t11 [:or :nil [:seq t26]] t22] [:Join t12 :nil t13] [:Join t14 :nil t15] [:Join t16 :nil t17] [:Join t18 t19 [:or :nil t12]] [:Join t20 t21 [:or :nil t14]] [:Join t22 t23 [:or :nil t16]] [:Join t6 :nil t9] [:Join t7 :nil t10] [:Join t8 :nil t11] [:Join t9 [:or :nil [:seq t24]] t18] [:Seqable [:or :nil t2] t35] [:Seqable [:or :nil t4] t36] [:Seqable [:or :nil t5] t37] [:Seqable t12 t27] [:Seqable t14 t28] [:Seqable t16 t29] [:Seqable t2 [:tuple t30 t31]] [:Seqable t4 [:tuple t32 t33]] [:Seqable t5 t34] [:Seqable t6 t24] [:Seqable t7 t25] [:Seqable t8 t26]] [:fn [[t0] :nil] [[t1 [:or :nil t2]] :nil] [[t3 [:or :nil t4] [:or :nil t5]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/encode-anchor-body" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

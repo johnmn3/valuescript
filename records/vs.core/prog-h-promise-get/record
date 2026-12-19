@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-promise-get
 source src/vs/core.vs
 span sha256:f71250bfbc3407e15b475de98240736148fa730b47f57198ff7cec600f3e1e71 356
-module fn fn.wasm sha256:ca0bdf2ac0162f7f75b1534395128683a5e78eb1f8d6abdc63e1927ac8088070 1547 kind=1
+module fn fn.wasm sha256:650a79f589c8e3a0116170356a0966cdc37b46519275d936815619fc02efb5ef 1703 kind=1
 module meta meta.wasm sha256:3a3068c97af3a2dd0cb18d1f83ac2e1f05236ff282d3620697cfd5685d28a2de 692 kind=0
 leaf fn 0 "vs.core/rt-nano-time"
 leaf fn 1 "vs.core/rt-num"
@@ -30,5 +30,10 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :double t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+caps wasi:clocks/monotonic-clock wasi:io/poll
+caps-direct wasi:clocks/monotonic-clock vs.core/rt-nano-time
+caps-direct wasi:io/poll Thread/sleep
+caps-path wasi:clocks/monotonic-clock vs.core/prog-h-promise-get vs.core/rt-nano-time
+caps-path wasi:io/poll vs.core/prog-h-promise-get Thread/sleep
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

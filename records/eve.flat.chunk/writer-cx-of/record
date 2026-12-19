@@ -2,29 +2,7 @@ vs-record 1
 name eve.flat.chunk/writer-cx-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b1bc184e8287e8dd605587cf9b2b91770d3c4507c9617ebacc25fb843b9e05e2 454
-module meta meta.wasm sha256:434213354cd3c7324875ea316d685def0a793e7399effdaf13a0b5ef5050de0a 1073 kind=0
 module fn fn.wasm sha256:ed6d74f6388dba911f976f6b1ed3dcdb6c3af3b9a8315345e9be722aa6f57822 1662 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/writer-cx-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01writer-cx-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A writer context (scan-shaped map) naming ctx's existing tables, so\x0a   appended nodes resolve symbols and shapes to the codes already in\x0a   the chunk."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:sym"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -41,8 +19,10 @@ leaf fn 12 "clo-edc0906a8568aa5e"
 leaf fn 13 "\x02:type-list"
 leaf fn 14 "vs.core/rt-kvmap-own"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/writer-cx-of" ["ctx"] [1 :any "map-items"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name eve.deftype.registry/primitive-types
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:f856601051f2c4db06f63e6831289f0b94fb2a76a670ae506ea3c136d0a30eda 87
 module value value.wasm sha256:c390814fd9496a02bec39b187735d0cf06a11e8b06bae0c65e589da95ee17046 626 kind=2
-module meta meta.wasm sha256:b59a3e071e552ff7204e0276902ed292c0ab06a62b6700d0d15318f8503e9a13 501 kind=0
 leaf value 0 "eve.deftype.registry/primitive-types"
 leaf value 1 "\x02:int8"
 leaf value 2 "\x02:uint8"
@@ -15,12 +14,10 @@ leaf value 7 "\x02:float32"
 leaf value 8 "\x02:float64"
 leaf value 9 "set"
 leaf value 10 "vs.core/rt-def-set!"
-leaf meta 0 "eve.deftype.registry/primitive-types"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:set :keyword]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype.registry/primitive-types" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

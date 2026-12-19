@@ -3,7 +3,6 @@ name vs.analyzer/f1-why-xs-off!
 source src/vs/analyzer.vs
 span sha256:fe081389d2630d887a1aa35599817425017098648d4c8f042cf2f47de0bd2950 422
 module fn fn.wasm sha256:ac871535f5001c534fbbfa122915cc3af83eb85ad6c8cb168c4f9aafd44fad26 1484 kind=1
-module meta meta.wasm sha256:0661c271558e178f4e4784ea96b93c798b71b5e2e9658be18ccd19f7ff9c8631 697 kind=0
 leaf fn 0 "vs.analyzer/f1-why?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-gt"
@@ -14,22 +13,8 @@ leaf fn 6 "vs.analyzer/f1-core-head?"
 leaf fn 7 "head"
 leaf fn 8 "vs.analyzer/f1-why-off!"
 leaf fn 9 "vs.analyzer/f1-why-step-off!"
-leaf meta 0 "vs.analyzer/f1-why-xs-off!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-why-xs-off!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01xf"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

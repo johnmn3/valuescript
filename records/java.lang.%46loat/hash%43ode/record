@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Float/hashCode
 source src/java/lang/Float.vs
 span sha256:d42fb616b87f2362431a445d229bb114c70107e60b875299c1c18de839087d53 38
-module fn fn.wasm sha256:1e1ff241b7eb9add9e0a9f82ba0bb5c27ac06526188b7ce6d62d79d85a892548 1385 kind=1 arity=65
+module fn fn.wasm sha256:8e38b6b4f9f0c2f54a88077e963869858bd65f0484996d4605c6d22b1fc7da0d 1437 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -17,17 +17,22 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "java.lang.Float/MAX_VALUE"
 leaf fn 13 "lookup-value"
-leaf fn 14 "less-than"
-leaf fn 15 "greater-than"
-leaf fn 16 "Value out of range for float: "
-leaf fn 17 "java.lang.Double/toString"
-leaf fn 18 "java.lang.IllegalArgumentException"
-leaf fn 19 "java.lang.Float/round-float"
-leaf fn 20 "java.lang.Float/float-bits"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45] [[:Arith :add t1 :long t2] [:Arith :div :long [:or :nil t0] t3] [:Arith :div t10 :double t11] [:Arith :div t13 :long t14] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t6 :long t12] [:Arith :div t8 :double t9] [:Arith :mul t10 :double t18] [:Arith :mul t4 :double t15] [:Arith :mul t6 :double t17] [:Arith :mul t6 :long t19] [:Arith :mul t8 :double t16] [:Arith :quot t8 :long t20] [:Arith :rem t1 :long t21] [:Arith :sub :long [:or :nil t0] t26] [:Arith :sub :long t22 t23] [:Arith :sub :long t24 t25] [:Arith :sub t20 :long t27] [:Arith :sub t8 t1 t28] [:Join :double t10 t24] [:Join t1 t2 t39] [:Join t1 t39 t40] [:Join t15 t14 t13] [:Join t2 t40 t41] [:Join t22 t12 t29] [:Join t22 t15 t30] [:Join t22 t16 t31] [:Join t23 t22 t32] [:Join t25 t24 t45] [:Join t26 [:or :nil t0] t22] [:Join t27 t20 t1] [:Join t29 t7 t35] [:Join t30 t5 t33] [:Join t31 t9 t34] [:Join t33 t15 t36] [:Join t34 t16 t37] [:Join t35 t19 t38] [:Join t36 t5 t4] [:Join t37 t9 t8] [:Join t38 t17 t6] [:Join t41 t18 t42] [:Join t42 t11 t43] [:Join t43 t18 t44] [:Join t44 t11 t10]] [:fn [[[:or :nil t0]] [:any [:no-instance :Num ":nil"]]]]]
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "Value out of range for float: "
+leaf fn 18 "java.lang.Double/toString"
+leaf fn 19 "vs.core/rt-str2-door"
+leaf fn 20 "vs.core/prog--str--2"
+leaf fn 21 "java.lang.IllegalArgumentException"
+leaf fn 22 "java.lang.Float/round-float"
+leaf fn 23 "java.lang.Float/float-bits"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43] [[:Arith :add t1 :long t2] [:Arith :div :double [:or :nil t0] t3] [:Arith :div t10 :double t11] [:Arith :div t12 :long t13] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul t10 :double t17] [:Arith :mul t4 :double t16] [:Arith :mul t6 :double t14] [:Arith :mul t8 :double t15] [:Arith :quot t8 :long t18] [:Arith :rem t1 :long t19] [:Arith :sub :long [:or :nil t0] t24] [:Arith :sub :long t20 t21] [:Arith :sub :long t22 t23] [:Arith :sub t18 :long t25] [:Arith :sub t8 t1 t26] [:Join :double t10 t22] [:Join t1 t2 t37] [:Join t1 t37 t38] [:Join t14 t13 t12] [:Join t2 t38 t39] [:Join t20 t14 t27] [:Join t20 t15 t28] [:Join t20 t5 t29] [:Join t21 t20 t30] [:Join t23 t22 t43] [:Join t24 [:or :nil t0] t20] [:Join t25 t18 t1] [:Join t27 t7 t31] [:Join t28 t9 t33] [:Join t29 t5 t32] [:Join t31 t14 t34] [:Join t32 t16 t36] [:Join t33 t15 t35] [:Join t34 t7 t6] [:Join t35 t9 t8] [:Join t36 t16 t4] [:Join t39 t17 t40] [:Join t40 t11 t41] [:Join t41 t17 t42] [:Join t42 t11 t10]] [:fn [[[:or :nil t0]] [:any [:no-instance :Num ":nil"]]]]]
+pipeline abi modules 86 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Float/hashCode" ["x"] [1 :call "java.lang.Float/floatToIntBits" [2 :var "x"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

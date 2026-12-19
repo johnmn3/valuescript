@@ -2,16 +2,23 @@ vs-record 1
 name java.util.TimeZone/-pad
 source src/java/util/TimeZone.vs
 span sha256:dedd4a36b8a69740fc955d73a860d354228b00b5e7c8ed469b9e9b962aed95e8 256
-module fn fn.wasm sha256:aa3838de8f5b4faf5e2de71bbca22a2c28f3138984643f68a345b7f88d5ff215 953 kind=1 arity=66
-leaf fn 0 "number-negative?"
+module fn fn.wasm sha256:45e31c94b0e7ccaa683eebdeda01296d25fec59e13c28b9383aaa4f83d9ec166 2136 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "str"
-leaf fn 2 "count"
-leaf fn 3 "0"
-leaf fn 4 "-"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :string]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/-pad" ["n" "w"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "z" [4 :loop [["z'1" [5 :var "s"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "str of other than a text and a raw number"]] [10 :var "z'1"]]] [11 :if [12 :any "no-axiom neg?"] [13 :any "str of other than a text and a raw number"] [14 :var "z"]]]]]
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "0"
+leaf fn 5 "vs.core/rt-str2-door"
+leaf fn 6 "vs.core/prog--str--2"
+leaf fn 7 "-"
+leaf fn 8 "vs.core/num-neg?"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-lt"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/-pad" ["n" "w"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "z" [4 :loop [["z'1" [5 :var "s"]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :any "count-receiver"] [9 :var "w"]] [10 :recur [11 :let "a__sdf1693649866_0" [12 :const :other] [13 :let "b__sdf1693649866_0" [14 :var "z'1"] [15 :any "str of other than a text and a raw number"]]]] [16 :var "z'1"]]] [17 :if [18 :any "no-axiom vs.core/num-neg?"] [19 :let "a__sdf1693649866_1" [20 :const :other] [21 :let "b__sdf1693649866_1" [22 :var "z"] [23 :any "str of other than a text and a raw number"]]] [24 :var "z"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

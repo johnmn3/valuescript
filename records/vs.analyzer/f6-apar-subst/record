@@ -57,5 +57,7 @@ inline vs.analyzer/f6-apar-drop-last
 inline vs.analyzer/f6-apar-lines-form?
 inline vs.analyzer/f6-direct-l3
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

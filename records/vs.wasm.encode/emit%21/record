@@ -3,7 +3,6 @@ name vs.wasm.encode/emit!
 source src/vs/wasm/encode.vs
 span sha256:160423f6f9c7b1b2a58551a215c1c1485b463f4e3a48eab21d167474f0908059 1179
 module fn fn.wasm sha256:ffde7150279caad8b7f80dfdd39103b3f080af3b9e880e8ff5dc4b412a218b07 959 kind=1
-module meta meta.wasm sha256:eb64de9e7099fc49d192b88f1acafa658c2cb44c151a1b0f01e80ddd481f609a 1543 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.reader/read-string"
 leaf fn 2 "slurp"
@@ -15,25 +14,14 @@ leaf fn 7 "name"
 leaf fn 8 "str"
 leaf fn 9 "vs.wasm.encode/__vs-kernel-rowname"
 leaf fn 10 "vs.core/rt-drop-own"
-leaf meta 0 "vs.wasm.encode/emit!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "THE SESSION's kernel arm (model-migration U4.4b items 3 and 5): spec [pns ctx dtext out k1? k] \xe2\x80\x94 kernel defn text dtext\x0a   of port pns, against the port's context file ctx \xe2\x80\x94 encoded IN THE RUNNING BUILDER and written to out as its one-defn\x0a   module (K1 when k1?) -> the report's ONEDEFN line. Read by the builder's own reader (vs.reader/read-string: forms, as\x0a   the builder reads every form it compiles; core `read-string` trips vs.core/num-read-string in a member \xe2\x80\x94 MEASURED).\x0a   With k (the record index the loader will be handed: vs-embed `kload` / `kecall`), the record is NAMED first \xe2\x80\x94\x0a   `__vs-kernel-rowname` (program-runtime rowname: \"\\x01rn:\"<k> -> the qualified `<pns>/<defn>`), as THE SESSION names a\x0a   fn definition's record \xe2\x80\x94 so the loader's `vr-row-record(k, R)` publishes the new body through the name's Var."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01spec"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple [:any [:no-summary \"vs.wasm.encode/__vs-rt-strleaf\"]] [:vec [:any [:no-instance :Seqable \"[:tuple [:any [:no-summary \\\"vs.wasm.encode/__vs-rt-strleaf\\\"]] :string]\"]]]]"]]]]]
+caps wasi:filesystem/preopens wasi:filesystem/types
+caps-direct wasi:filesystem/preopens slurp
+caps-direct wasi:filesystem/types slurp
+caps-path wasi:filesystem/preopens vs.wasm.encode/emit! slurp
+caps-path wasi:filesystem/types vs.wasm.encode/emit! slurp
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

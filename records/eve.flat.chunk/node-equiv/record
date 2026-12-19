@@ -56,8 +56,10 @@ leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "eve.flat.chunk/node-equiv-walk"
 leaf fn 8 "vs.core/num-long"
 type 1 [:fn [[[:any [:open-protocol "eve.flat.chunk/IHandlePos"]] [:any [:no-summary "vs.core/num-ulong"]] [:or :nil :ratio]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/node-equiv" ["ctx" "off" "other"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]] ["other'1" [5 :var "other"]]] [6 :if [7 :any "no-axiom nil?"] [8 :const :false] [9 :let "da" [10 :call "eve.flat.chunk/handle-digest" [11 :var "ctx'1"] [12 :var "off'1"]] [13 :let "db" [14 :if [15 :call "eve.flat.chunk/flat-handle?" [16 :var "other'1"]] [17 :call "eve.flat.chunk/digest-of" [18 :var "other'1"]] [19 :call "eve.flat.chunk/eve-digest" [20 :var "other'1"]]] [21 :if [22 :let "and__0" [23 :var "da"] [24 :if [25 :var "and__0"] [26 :var "db"] [27 :var "and__0"]]] [28 :any "= of other than numbers and chars"] [29 :call "eve.flat.chunk/node-equiv-walk" [30 :var "ctx'1"] [31 :var "off'1"] [32 :var "other'1"]]]]]]]]
 cost none :any 7
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

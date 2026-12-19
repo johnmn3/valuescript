@@ -1,0 +1,23 @@
+vs-record 1
+name clo-1d8831b119ef3d55
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module clo-1d8831b119ef3d55 clo-1d8831b119ef3d55.wasm sha256:e79d4b1afe7ae2b81cddaed675bdfa7a1c2819b6a3258144f73ed82dd87b613f 4427 kind=1 cid=clo-1d8831b119ef3d55 capc=2 argc=0 arity=66
+leaf clo-1d8831b119ef3d55 0 "vs.core/rt-indexed?"
+leaf clo-1d8831b119ef3d55 1 "vs.core/rt-count-raw"
+leaf clo-1d8831b119ef3d55 2 "vs.core/char-count"
+leaf clo-1d8831b119ef3d55 3 "vs.core/rt-lng-bits"
+leaf clo-1d8831b119ef3d55 4 "vs.core/rt-nth-door"
+leaf clo-1d8831b119ef3d55 5 "vs.core/prog--nth--2"
+leaf clo-1d8831b119ef3d55 6 "vs.core/num-long"
+leaf clo-1d8831b119ef3d55 7 "\x02:vs.fold/none"
+leaf clo-1d8831b119ef3d55 8 "identical?"
+leaf clo-1d8831b119ef3d55 9 "vs.core/num-min"
+leaf clo-1d8831b119ef3d55 10 "reduced?"
+leaf clo-1d8831b119ef3d55 11 "unreduced"
+leaf clo-1d8831b119ef3d55 12 "vs.core/rt-range-parts"
+leaf clo-1d8831b119ef3d55 13 "seq"
+leaf clo-1d8831b119ef3d55 14 "first"
+leaf clo-1d8831b119ef3d55 15 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

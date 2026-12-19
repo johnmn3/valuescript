@@ -2,45 +2,39 @@ vs-record 1
 name eve.obj.impl/encode-obj-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:69a43e6c06276280bded5dd019bdab16fabdf5802faacff9291adb7639c49317 757
-order 1
-module fn fn.wasm sha256:0ae18e1c618ea01360b4a12a6f6fcade344945ee39dbabde4381b278c65a41aa 3552 kind=1 arity=65
+module fn fn.wasm sha256:c8d4ef548367a3c860cb8747a4a0d7facd8b04842c5d16432407d42d750216ac 3056 kind=1 arity=65
 leaf fn 0 "clo-9c85c8f02d28a55c"
 leaf fn 1 "mapv"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "lookup-value"
-leaf fn 4 "clo-474451ce9d768216"
-leaf fn 5 "reduce"
-leaf fn 6 "vs.core/rt-var-of"
-leaf fn 7 "deref"
-leaf fn 8 "eve.obj.impl/zhcap_c_reduce"
-leaf fn 9 "identical?"
-leaf fn 10 "map"
-leaf fn 11 "eve.obj.impl/zhcap_c_map"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/prog-h-reduce-vmap"
-leaf fn 14 "vs.core/num-mod"
-leaf fn 15 "vs.core/num-zero?"
-leaf fn 16 "vs.core/num-sub"
-leaf fn 17 "byte-array"
-leaf fn 18 "vs.core/char-count"
-leaf fn 19 "vs.core/num-ubyte"
-leaf fn 20 "vs.core/rt-store!"
-leaf fn 21 "vs.core/rt-acc-set"
-leaf fn 22 "aset"
-leaf fn 23 "seq"
-leaf fn 24 "first"
-leaf fn 25 "nth"
-leaf fn 26 "alength"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "vs.core/rt-scope-open-mark"
-leaf fn 29 "vs.core/num-double"
-leaf fn 30 "aget"
-leaf fn 31 "vs.core/num-lt"
-leaf fn 32 "vs.core/rt-drop-own"
-leaf fn 33 "next"
+leaf fn 4 "clo-b63cd2f73a859bca"
+leaf fn 5 "map"
+leaf fn 6 "reduce"
+leaf fn 7 "vs.core/num-mod"
+leaf fn 8 "vs.core/num-zero?"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "byte-array"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "vs.core/rt-store!"
+leaf fn 14 "vs.core/rt-acc-set"
+leaf fn 15 "aset"
+leaf fn 16 "seq"
+leaf fn 17 "first"
+leaf fn 18 "nth"
+leaf fn 19 "alength"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "vs.core/rt-scope-open-mark"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-double"
+leaf fn 24 "aget"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "vs.core/rt-drop-own"
+leaf fn 27 "next"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.obj.impl/encode-obj-schema" ["field-map"] [1 :let "entries" [2 :any "no-axiom mapv"] [3 :let "len" [4 :op "+" ["raw" "raw"] [5 :const 1] [6 :let "rf__rm" [7 :any "op var"] [8 :let "ri__rm" [9 :const 0] [10 :let "rm__rm" [11 :fn []] [12 :let "rv__rm" [13 :var "entries"] [14 :if [15 :if [16 :op "identical?" ["any" "any"] [17 :any "no-axiom clojure.core/deref"] [18 :any "op var"]] [19 :op "identical?" ["any" "any"] [20 :any "no-axiom clojure.core/deref"] [21 :any "op var"]] [22 :const :false]] [23 :any "no-axiom vs.core/prog-h-reduce-vmap"] [24 :any "op call"]]]]]]] [25 :let "buf" [26 :call "eve.encoding/make-bytes" [27 :op "-" ["box" "box"] [28 :call "eve.obj.impl/align-offset" [29 :op "+" ["box" "box"] [30 :const 4] [31 :var "len"]] [32 :const 8]] [33 :const 4]]] [34 :let "_" [35 :any "no-axiom clojure.core/aset"] [36 :let "_'1" [37 :loop [["pos" [38 :const 1]] ["es" [39 :any "no-axiom seq"]]] [40 :if [41 :var "es"] [42 :let "vec__0" [43 :any "no-axiom first"] [44 :let "nb" [45 :any "no-axiom clojure.core/nth"] [46 :let "code" [47 :any "no-axiom clojure.core/nth"] [48 :let "nlen" [49 :any "no-axiom clojure.core/alength"] [50 :let "_'2" [51 :any "no-axiom clojure.core/aset"] [52 :let "_'3" [53 :any "no-axiom vs.core/rt-drop-own"] [54 :let "_'4" [55 :any "no-axiom clojure.core/aset"] [56 :recur [57 :op "+" ["raw" "raw" "raw"] [58 :var "pos"] [59 :const 2] [60 :var "nlen"]] [61 :any "no-axiom next"]]]]]]]]] [62 :const nil]]] [63 :var "buf"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.obj.impl/encode-obj-schema" ["field-map"] [1 :let "entries" [2 :any "no-axiom mapv"] [3 :let "len" [4 :op "+" ["raw" "raw"] [5 :const 1] [6 :any "no-axiom reduce"]] [7 :let "buf" [8 :call "eve.encoding/make-bytes" [9 :op "-" ["box" "box"] [10 :call "eve.obj.impl/align-offset" [11 :op "+" ["box" "box"] [12 :const 4] [13 :var "len"]] [14 :const 8]] [15 :const 4]]] [16 :let "_" [17 :any "no-axiom clojure.core/aset"] [18 :let "_'1" [19 :loop [["pos" [20 :const 1]] ["es" [21 :any "no-axiom seq"]]] [22 :if [23 :var "es"] [24 :let "vec__0" [25 :any "no-axiom first"] [26 :let "nb" [27 :any "no-axiom clojure.core/nth"] [28 :let "code" [29 :any "no-axiom clojure.core/nth"] [30 :let "nlen" [31 :any "no-axiom clojure.core/alength"] [32 :let "_'2" [33 :any "no-axiom clojure.core/aset"] [34 :let "_'3" [35 :any "no-axiom vs.core/rt-drop-own"] [36 :let "_'4" [37 :any "no-axiom clojure.core/aset"] [38 :recur [39 :op "+" ["raw" "raw" "raw"] [40 :var "pos"] [41 :const 2] [42 :var "nlen"]] [43 :any "no-axiom next"]]]]]]]]] [44 :const nil]]] [45 :var "buf"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

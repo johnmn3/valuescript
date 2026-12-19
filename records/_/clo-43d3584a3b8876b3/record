@@ -1,0 +1,15 @@
+vs-record 1
+name clo-43d3584a3b8876b3
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:7b9589e02a0dabb8c7b7e2a4a5eab3d34251f354613a89350040949e52a42ce8 573
+module clo-43d3584a3b8876b3 clo-43d3584a3b8876b3.wasm sha256:9543a77af74edda003be78e1782e1c35ff535b632d02834ceb2efc2f05b5c2b8 1647 kind=1 cid=clo-43d3584a3b8876b3 capc=0 argc=2 arity=66
+leaf clo-43d3584a3b8876b3 0 "vs.core/rt-count-raw"
+leaf clo-43d3584a3b8876b3 1 "vs.core/char-count"
+leaf clo-43d3584a3b8876b3 2 "vs.core/rt-lng-bits"
+leaf clo-43d3584a3b8876b3 3 "vs.core/rt-nth-door"
+leaf clo-43d3584a3b8876b3 4 "vs.core/prog--nth--2"
+leaf clo-43d3584a3b8876b3 5 "vs.core/rt-conj-door"
+leaf clo-43d3584a3b8876b3 6 "vs.core/prog--conj!--2"
+leaf clo-43d3584a3b8876b3 7 "reduced?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

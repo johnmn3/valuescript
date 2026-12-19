@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+27 2 2 7 2 25 vs.jit-wasm/w5-lit-i32?
-b0+746 2 2 3 2 48
-b0+748 2 2 26 2 43 vs.jit-wasm/ir-lit-int
-b0+756 2 2 3 2 48
-b0+762 0 0 0 0 0
+b0+754 2 2 3 2 48
+b0+756 2 2 26 2 43 vs.jit-wasm/ir-lit-int
+b0+764 2 2 3 2 48
+b0+770 0 0 0 0 0

@@ -2,15 +2,21 @@ vs-record 1
 name java.lang.Character/toChars
 source src/java/lang/Character.vs
 span sha256:4b09fcf6c84159ff1c9aa2d9db002d230409848c2b84def4ad768e6ce5ace68a 296
-module fn fn.wasm sha256:200f3fca45484d86d6ed3c48e4b548fff19c34a02d5fd0110291ed9455dd50ac 872 kind=1 arity=65
+module fn fn.wasm sha256:109811513c667f3a082fa79e9f495a12ebd8508779e5f51586238587fb4c59fe 1391 kind=1 arity=65
 leaf fn 0 "char"
-leaf fn 1 "quot"
-leaf fn 2 "rem"
-leaf fn 3 "char-array"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-rem"
+leaf fn 4 "char-array"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add :long t1 t2] [:Arith :add :long t3 t4] [:Arith :quot t5 :long t1] [:Arith :rem t5 :long t3] [:Arith :sub t0 :long t5]] [:fn [[t0] [:any [:no-summary "char-array"]]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Character/toChars" ["p"] [1 :any "no-axiom char-array"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

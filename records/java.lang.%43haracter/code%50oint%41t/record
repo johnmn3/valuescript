@@ -2,15 +2,18 @@ vs-record 1
 name java.lang.Character/codePointAt
 source src/java/lang/Character.vs
 span sha256:3ae8d223372ce2c4d9f662a02837230e497e3ee74c024c0c7528fbbc9f009e18 173
-module fn fn.wasm sha256:166392e8dfe967e26088f239bcb6a8487d90437ccd38b264f99f9749faeb413a 526 kind=1 arity=66
+module fn fn.wasm sha256:77c2b75a3fea8915a550d366d65500e74d92b249f8d6799bf389bfef4344bfc1 618 kind=1 arity=66
 leaf fn 0 "toCharArray"
 leaf fn 1 "vs.interop/invoke"
-leaf fn 2 "nth"
-leaf fn 3 "int"
-type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0] :long] :long]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/codePointAt" ["s" "k"] [1 :let "units" [2 :call "vs.interop/invoke" [3 :var "s"] [4 :const :other]] [5 :any "no-axiom int"]]]
+leaf fn 2 "vs.core/rt-nth-door"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/num-int"
+type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2]] [:fn [[[:or :nil t0] t1] :long]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/codePointAt" ["s" "k"] [1 :let "units" [2 :call "vs.interop/invoke" [3 :var "s"] [4 :const :other]] [5 :any "no-axiom vs.core/num-int"]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/ty-cyc-round
 source src/vs/analyzer.vs
 span sha256:c9a3b1565c35d95f34acb1e8a082e13e02b6964f81585b85b3b5585912783ef1 470
 module fn fn.wasm sha256:7cf6f0ea8750d386b596d419850eb1d56479eea8db0cfc17c970ee4e7768c896 4245 kind=1
-module meta meta.wasm sha256:9f79d2d6172f657a53296d3bec6e735d6f5cbf678dee1aa0c0e0157b89558232 675 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -28,23 +27,11 @@ leaf fn 20 "vs.analyzer/ty-zk"
 leaf fn 21 "vs.analyzer/ty-gr?"
 leaf fn 22 "get"
 leaf fn 23 "vs.analyzer/ty-join-terms"
-leaf meta 0 "vs.analyzer/ty-cyc-round"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cyc-round"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "\x01g"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Assoc t3 :none [:any [:no-instance :Seqable "[:tuple]"]] t4] [:Counted t0] [:Get t1 :none [:or :nil t6]] [:Get t3 :none t5] [:Join :nil t3 t2] [:Join t1 t4 t3] [:Seqable t0 :none]] [:fn [[t0 t1] t2]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-cyc-round vs.analyzer/ty-ready-in? vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

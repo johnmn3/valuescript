@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-lazy-arg-scope?
 source src/vs/jit_wasm.vs
 span sha256:57b7b8efadb6361431ad62889096b99e4357300b1308d38be5ed9985abc30d96 91
-module fn fn.wasm sha256:e674ec127653337e8cd24f46fc12b629b13791a403ac57beefbfbfc6dac27f30 3754 kind=1
-module meta meta.wasm sha256:ba557f3b58e9055fc1c0125832b70597658bbda3fb19aa78b8a0df0bdec4ddd2 704 kind=0
+module fn fn.wasm sha256:2870f43406c39ecdba7ba38585567f1ead427e80d4b8df20edccabf126564d23 3910 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/-u5-core-name"
 leaf fn 2 "vs.jit-wasm/w5-lazy-ctor-name?"
@@ -17,24 +16,9 @@ leaf fn 9 "vs.jit-wasm/w5-sc-on?"
 leaf fn 10 "vs.jit-wasm/w5-env-get"
 leaf fn 11 "vs.core/num-le"
 leaf fn 12 "vs.core/num-sub"
-leaf meta 0 "vs.jit-wasm/w5-lazy-arg-scope?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-lazy-arg-scope?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-lazy-arg-call?
 inline vs.jit-wasm/w5-sc-room?
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t3]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

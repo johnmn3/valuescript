@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-field-int32?
 source src/vs/jit_wasm.vs
 span sha256:d0f968d081a189f11856448e8b3d24fec5045752411394f6600a0535432c1a7b 685
 module fn fn.wasm sha256:c90931f94cc3f8bf942a5dae30dcc876937d63d872a66a9977fe067d6863e352 4925 kind=1
-module clo-003a9efe343cad6a clo-003a9efe343cad6a.wasm sha256:b835ab3d08264e9b15d5bdb3f3bf4488acaf568817f5da9c211d60d3ee73e096 1664 kind=1 cid=clo-003a9efe343cad6a capc=1 argc=1
+module clo-003a9efe343cad6a clo-003a9efe343cad6a.wasm sha256:9400f1822aafbe1d774bb4d85344f8a7a3a26e8bee4382f6d6b3cbc995aa845a 1697 kind=1 cid=clo-003a9efe343cad6a capc=1 argc=1
 module meta meta.wasm sha256:132ee543051cc3fae422889b55d6654edd3b0a99836803b8e4ced7a6f5b22e24 671 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -24,9 +24,10 @@ leaf clo-003a9efe343cad6a 2 "vs.core/num-equals"
 leaf clo-003a9efe343cad6a 3 "kind"
 leaf clo-003a9efe343cad6a 4 "vs.core/rt-lng-bits"
 leaf clo-003a9efe343cad6a 5 "value"
-leaf clo-003a9efe343cad6a 6 "vs.core/num-ge"
-leaf clo-003a9efe343cad6a 7 "vs.core/num-le"
-leaf clo-003a9efe343cad6a 8 "vs.core/num-bnot"
+leaf clo-003a9efe343cad6a 6 "vs.core/rt-dbl-bits"
+leaf clo-003a9efe343cad6a 7 "vs.core/num-ge"
+leaf clo-003a9efe343cad6a 8 "vs.core/num-le"
+leaf clo-003a9efe343cad6a 9 "vs.core/num-bnot"
 leaf meta 0 "vs.jit-wasm/w5-field-int32?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +47,7 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--vs-core--char-last-index-of--3
 source src/vs/core.vs
 span sha256:a76b7860bc3b2a6990793dc8d0c77dfa9d398e68353a2183ec324766a1bbb3c0 375
-module fn fn.wasm sha256:8d4c04cb62377087c9730321aaf7fb4c98e75901b32debd4fac1c73855852c94 990 kind=1
+module fn fn.wasm sha256:82640f222a95d2938228a9416293be5865d49b6ecee490b82ace04a71be46a0d 1146 kind=1
 module meta meta.wasm sha256:6e5c3528c6b383aa2eeff508186c2017a1ce175bd2bcd753b7d688a31ec857ef 729 kind=0
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-idx"
@@ -33,5 +33,7 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cs-cidx
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any :call-any] t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

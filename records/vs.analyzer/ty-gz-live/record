@@ -3,7 +3,6 @@ name vs.analyzer/ty-gz-live
 source src/vs/analyzer.vs
 span sha256:638551db389bdaaa92ed9dd38bf34dbf77ee67c19bdb06be67e3b9460960b630 217
 module fn fn.wasm sha256:90f7b82d8dccb899bfeb18428f7dd628507d82ff2c0aa8af33cd485e60491d3e 1369 kind=1
-module meta meta.wasm sha256:693a864e9b73203111777efe9e0f0f82421f25b993aceb68e292f2a2b97c7fff 675 kind=0
 leaf fn 0 "vs.analyzer/ty-gz-live-ix"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -13,22 +12,9 @@ leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
 leaf fn 7 "identity"
 leaf fn 8 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.analyzer/ty-gz-live"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-gz-live"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01dd"
-leaf meta 10 "\x01bvars"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-gz-pick
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Counted t1] [:Counted t4] [:Counted t8] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join t0 [:tuple t3 t6] t2] [:Seqable t0 t8] [:Seqable t1 t9] [:Seqable t4 :none] [:Seqable t8 t4]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

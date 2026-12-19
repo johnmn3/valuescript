@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.ell2/map-to-curve-elligator2-edwards25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:b420c92dc78b2e3a4633d2a016c6046e1bac22a5a58347a85dba0a4a453b6743 459
-module meta meta.wasm sha256:7fc0d6a28c5ce1db71610d961eaeb22e4c7b7d603a44725a90368b54cb29d647 902 kind=0
 module fn fn.wasm sha256:52c929ed46f5009df89062d2ffa0e496a55297c3a996beea4ee959a47abfe4da 1407 kind=1 arity=66
-leaf meta 0 "eve.net.ell2/map-to-curve-elligator2-edwards25519"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ell2"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01map-to-curve-elligator2-edwards25519"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Appendix G.2.2: (xn xd yn yd) on edwards25519"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01modpow"
-leaf meta 12 "\x01u"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ell2/map-to-curve-elligator2-curve25519"
 leaf fn 1 "nth"
 leaf fn 2 "eve.net.ed25519/fmul"
@@ -36,13 +17,11 @@ leaf fn 10 "vs.core/num-equals"
 leaf fn 11 "identity"
 leaf fn 12 "eve.net.ed25519/gf1"
 leaf fn 13 "vs.core/rt-vec-lit"
-inline eve.net.ed25519/fadd
-inline eve.net.ed25519/fsub
-inline eve.net.ell2/cmov
-inline eve.net.ell2/fe=
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:any [:arity "mapv" 3]] [:any [:arity "mapv" 3]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.ell2/map-to-curve-elligator2-edwards25519" ["modpow" "u"] [1 :let "vec__0" [2 :call "eve.net.ell2/map-to-curve-elligator2-curve25519" [3 :var "modpow"] [4 :var "u"]] [5 :let "xmn" [6 :any "no-axiom clojure.core/nth"] [7 :let "xmd" [8 :any "no-axiom clojure.core/nth"] [9 :let "ymn" [10 :any "no-axiom clojure.core/nth"] [11 :let "ymd" [12 :any "no-axiom clojure.core/nth"] [13 :let "xn" [14 :call "eve.net.ed25519/fmul" [15 :var "xmn"] [16 :var "ymd"]] [17 :let "xn'1" [18 :call "eve.net.ed25519/fmul" [19 :var "xn"] [20 :any "op var"]] [21 :let "xd" [22 :call "eve.net.ed25519/fmul" [23 :var "xmd"] [24 :var "ymn"]] [25 :let "yn" [26 :call "eve.net.ed25519/fsub" [27 :var "xmn"] [28 :var "xmd"]] [29 :let "yd" [30 :call "eve.net.ed25519/fadd" [31 :var "xmn"] [32 :var "xmd"]] [33 :let "tv1" [34 :call "eve.net.ed25519/fmul" [35 :var "xd"] [36 :var "yd"]] [37 :let "e" [38 :call "eve.net.ell2/fe=" [39 :var "tv1"] [40 :any "op var"]] [41 :any "vector-items"]]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.ell2/map-to-curve-elligator2-edwards25519" ["modpow" "u"] [1 :let "vec__0" [2 :call "eve.net.ell2/map-to-curve-elligator2-curve25519" [3 :var "modpow"] [4 :var "u"]] [5 :let "xmn" [6 :any "no-axiom clojure.core/nth"] [7 :let "xmd" [8 :any "no-axiom clojure.core/nth"] [9 :let "ymn" [10 :any "no-axiom clojure.core/nth"] [11 :let "ymd" [12 :any "no-axiom clojure.core/nth"] [13 :let "xn" [14 :call "eve.net.ed25519/fmul" [15 :var "xmn"] [16 :var "ymd"]] [17 :let "xn'1" [18 :call "eve.net.ed25519/fmul" [19 :var "xn"] [20 :const "#'eve.net.ell2/C1-ED"]] [21 :let "xd" [22 :call "eve.net.ed25519/fmul" [23 :var "xmd"] [24 :var "ymn"]] [25 :let "yn" [26 :call "eve.net.ed25519/fsub" [27 :var "xmn"] [28 :var "xmd"]] [29 :let "yd" [30 :call "eve.net.ed25519/fadd" [31 :var "xmn"] [32 :var "xmd"]] [33 :let "tv1" [34 :call "eve.net.ed25519/fmul" [35 :var "xd"] [36 :var "yd"]] [37 :let "e" [38 :call "eve.net.ell2/fe=" [39 :var "tv1"] [40 :const "#'eve.net.ed25519/gf0"]] [41 :any "vector-items"]]]]]]]]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

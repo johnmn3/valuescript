@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-lzix
 source src/vs/core.vs
 span sha256:a63a30226e524edd04497d63378da242f3685623b9327e324deb5a979b00af98 570
-module fn fn.wasm sha256:4c73ff27dfeb14daa2e7c5f1923630b03d702c7a3ba11fda0822e98d9ef4d128 4643 kind=1
+module fn fn.wasm sha256:f279d65f516dcdd8b5cea4ec6992d990a5b282c9d1a7f5dbe214b8d08c59cafb 4955 kind=1
 module clo-8d66d513f4d1fd3f clo-8d66d513f4d1fd3f.wasm sha256:3bf9851b44027a5f93a86b4ac40149cbc9750ba694a74af1a084692385a49f28 379 kind=1 cid=clo-8d66d513f4d1fd3f capc=4 argc=0
 module clo-01432aa8e5b44419 clo-01432aa8e5b44419.wasm sha256:723562cf4f2395cf4f318b3062d62cbdcf8b827f1eaa0da916912021681ccbd4 424 kind=1 cid=clo-01432aa8e5b44419 capc=4 argc=0
-module meta meta.wasm sha256:bc417d0a54755378de2d1ebbff55e861aab4370988ed7c01f238a5f151eba386 690 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "identity"
@@ -24,26 +23,11 @@ leaf fn 14 "vs.core/num-bnot"
 leaf clo-8d66d513f4d1fd3f 0 "vs.core/prog-h-lzix"
 leaf clo-01432aa8e5b44419 0 "vs.core/num-add"
 leaf clo-01432aa8e5b44419 1 "vs.core/prog-h-lzix"
-leaf meta 0 "vs.core/prog-h-lzix"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lzix"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01it"
-leaf meta 10 "\x01j"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01ch"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzchunk
 type 1 [:all [t0 t1] [[:Join :long t1 :long]] [:fn [[t0 :long t1 [:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]]
 typed 0 any,long,any,any>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,23 +2,7 @@ vs-record 1
 name eve.net.bignum/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:1a5b7331ce8c69fdefc21de8d0750f574c49cf9b0c9d5d56a7e13d6ef57d8a4f 345
-module meta meta.wasm sha256:c9fd278cfc6a754093c01851adf3f05ead43136e49bc46eea951436efa1c3b6c 741 kind=0
 module fn fn.wasm sha256:a3ff9b4653656382a9513eff2ad6c8a6cff96e64f7b8558d7122e4488d6dde5e 2181 kind=1 arity=66
-leaf meta 0 "eve.net.bignum/add"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bignum"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01add"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "transient"
@@ -40,10 +24,11 @@ leaf fn 17 "seq"
 leaf fn 18 "peek"
 leaf fn 19 "vs.core/num-zero?"
 leaf fn 20 "pop"
-inline eve.net.bignum/norm
 type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.bignum/add" ["a" "b"] [1 :let "n" [2 :any "no-axiom vs.core/num-max"] [3 :loop [["i" [4 :const 0]] ["carry" [5 :const 0]] ["acc" [6 :op "vector" []]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "t" [12 :op "+" ["raw" "raw" "raw"] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :any "count-receiver"]] [17 :any "dom nth"] [18 :const 0]] [19 :if [20 :op "<" ["raw" "raw"] [21 :var "i"] [22 :any "count-receiver"]] [23 :any "dom nth"] [24 :const 0]] [25 :var "carry"]] [26 :recur [27 :op "inc" ["raw"] [28 :var "i"]] [29 :op "quot" ["raw" "raw"] [30 :var "t"] [31 :any "op var"]] [32 :op "conj" ["any" "any"] [33 :var "acc"] [34 :any "no-axiom vs.core/num-mod"]]]] [35 :call "eve.net.bignum/norm" [36 :any "no-axiom clojure.core/persistent!"]]]]]]
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.bignum/add" ["a" "b"] [1 :let "n" [2 :any "no-axiom vs.core/num-max"] [3 :loop [["i" [4 :const 0]] ["carry" [5 :const 0]] ["acc" [6 :op "vector" []]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "t" [12 :op "+" ["raw" "raw" "raw"] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :any "count-receiver"]] [17 :any "dom nth"] [18 :const 0]] [19 :if [20 :op "<" ["raw" "raw"] [21 :var "i"] [22 :any "count-receiver"]] [23 :any "dom nth"] [24 :const 0]] [25 :var "carry"]] [26 :recur [27 :op "inc" ["raw"] [28 :var "i"]] [29 :op "quot" ["raw" "raw"] [30 :var "t"] [31 :const "#'eve.net.bignum/BASE"]] [32 :op "conj" ["any" "any"] [33 :var "acc"] [34 :any "no-axiom vs.core/num-mod"]]]] [35 :call "eve.net.bignum/norm" [36 :any "no-axiom clojure.core/persistent!"]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

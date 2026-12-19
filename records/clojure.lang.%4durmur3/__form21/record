@@ -1,14 +1,11 @@
 vs-record 1
 name clojure.lang.Murmur3/__form21
 source src/clojure/lang/Murmur3.vs
-span sha256:e91f4e1d113a3f5e895751216995b3cddd2fc8f6c06b82fa62403e4be92cb074 85
-module meta meta.wasm sha256:c5966a1cb585b30f1e2c6e9ae24141d908cf9b41fa71edd48822eb76677d535e 550 kind=0
-leaf meta 0 "clojure.lang.Murmur3"
-leaf meta 1 "\x02:super"
-leaf meta 2 "\x02:interfaces"
-leaf meta 3 "java.lang.Object"
-leaf meta 4 "zipmap"
-leaf meta 5 "vs.interop/register-class!"
-pipeline abi modules 107 stream
+span sha256:597ce12abfc4b5c0e05ac2d8320ab53d8b4abc06d31145238e8c2817eed3cf84 805
+module meta meta.wasm sha256:0f392e93bdc5faaac82f30532bbef761989dbd589140c30ea92b8a50d7a41247 487 kind=0
+leaf meta 0 "clojure.lang.Murmur3/hasheq*"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+pipeline abi modules 102 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/cost/infer.vs
 span sha256:a97546068399d25d1a86f26bdba5b7a929800e6251e3bbbdba00b06c93d687b2 492
 module fn fn.wasm sha256:d36a640a7e4c13a816163220beb406dc7c03b81ba176addb00efdb4c07f928e5 1605 kind=1
 module clo-7009f3caae5cf0c3 clo-7009f3caae5cf0c3.wasm sha256:a91c2a3a2237e68469597858ec632071ce1ac4c59359809568316ccf07d1d4a4 506 kind=1 cid=clo-7009f3caae5cf0c3 capc=1 argc=1
-module meta meta.wasm sha256:db41251721ba764df5c1276386a11dfccea079b12e6a6ea78419dd4b3592b076 907 kind=0
 leaf fn 0 "vector?"
 leaf fn 1 "\x02:local"
 leaf fn 2 "first"
@@ -20,26 +19,8 @@ leaf fn 11 "vs.cost.infer/slot-clash?"
 leaf clo-7009f3caae5cf0c3 0 "nth"
 leaf clo-7009f3caae5cf0c3 1 "second"
 leaf clo-7009f3caae5cf0c3 2 "vs.core/num-equals"
-leaf meta 0 "vs.cost.infer/slot-clash?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01slot-clash?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "does core node x read a slot of ps ([[slot name nil] \xe2\x80\xa6]) under another name than the param's, or at all (any? true)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01ps"
-leaf meta 13 "\x01any?"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :boolean t3 t4] [:Join t1 :boolean t3] [:Join t4 :boolean t5] [:Join t5 :boolean t2] [:Join t6 :nil t7] [:Join t8 t7 [:or :nil t8]] [:Seqable t0 t6] [:Seqable t6 t9] [:Seqable t8 t10]] [:fn [[:none t0 [:or :nil t1]] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

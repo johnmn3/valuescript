@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-re-seq-cells
 source src/vs/core.vs
 span sha256:476aa57a93f4f6e2effcda02af80516493110a55a67bf0f9e9539a00491a834f 647
-module fn fn.wasm sha256:aac8480d2b57183812cb10bdbbb6586fd8cfe57de36a6778806949687a691cf8 3920 kind=1
-module meta meta.wasm sha256:80949e522e4f84607b308e7b21962fb5b1bc1e1fe5389d13b8de57a27a0ed335 705 kind=0
+module fn fn.wasm sha256:791feb2460a7c129593999e41174761009b15d4ae6bc8c25aa3d72966c3cc716 4391 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.core/rt-accnew"
@@ -17,25 +16,10 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/frame-create"
 leaf fn 12 "vs.core/num-mul"
-leaf meta 0 "vs.core/prog-h-re-seq-cells"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-re-seq-cells"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01re"
-leaf meta 10 "\x01s"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell-cons
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-re-seq-from"]] :long] [:any [:no-summary "vs.core/frame-create"]]]]
 typed 0 any,any,any,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

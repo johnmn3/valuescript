@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/prog--conj
 vs.core/prog--swap!--3
-vs.core/prog-h-def-meta!
 vs.core/prog-h-defmulti
 vs.core/prog-h-defonce-rooted?
 vs.core/prog-h-mm-atom
-vs.core/rt-kvmap-own
 vs.core/rt-mfn?
-vs.core/rt-ns-of
 vs.core/rt-var-get
-vs.core/rt-var-of-fn
 vs.macros/defn-core

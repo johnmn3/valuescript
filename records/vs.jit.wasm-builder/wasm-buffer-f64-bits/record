@@ -2,32 +2,21 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-f64-bits
 source src/vs/jit/wasm_builder.vs
 span sha256:4ad5a8b5bb070d19be118dce0032a7cf5bd0f7298bb7ca7d7495f84f5693e654 2484
-module fn fn.wasm sha256:383f83e0f7aabfa1f8c064c7fb16228e2ff50c437d01e7f902863214ef345276 9299 kind=1
-module meta meta.wasm sha256:5c7d9464604eae9f48bf003faff5a2ae5d5539eda576a74c5782284c0d166c4f 694 kind=0
+module fn fn.wasm sha256:c430817bd29bad96e54142f7599d363b829cc7f65f3f1853250fe1efa220c7cd 9988 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-ge"
-leaf fn 4 "vs.core/num-double"
-leaf fn 5 "vs.core/num-le"
-leaf fn 6 "vs.core/num-sub"
-leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-f64-bits"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasm-buffer-f64-bits"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 1 "vs.core/rt-dbl-bits"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.core/num-sub"
 inline vs.jit.wasm-builder/wasm-buffer-pow2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :div :double t0 t1] [:Arith :mul t2 :double t3] [:Arith :mul t3 :double t4] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Arith :sub :long t0 t11] [:Arith :sub t12 :double t13] [:Arith :sub t3 :double t7] [:Arith :sub t9 :double t12] [:Join t11 t0 t2] [:Join t13 t12 t15] [:Join t14 t6 t5] [:Join t3 t6 t14] [:Join t8 t4 t9]] [:fn [[t0] [:tuple :long :long]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :div :double t0 t1] [:Arith :mul t2 :double t3] [:Arith :mul t3 :double t4] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Arith :sub :long t0 t11] [:Arith :sub t12 :double t13] [:Arith :sub t3 :double t7] [:Arith :sub t9 :double t12] [:Join t11 t0 t2] [:Join t13 t12 t15] [:Join t14 t6 t5] [:Join t3 t6 t14] [:Join t8 t4 t9]] [:fn [[t0] [:tuple :long [:or :double :long]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

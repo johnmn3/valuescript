@@ -3,27 +3,8 @@ name vs.core/vs-slab-struct-set
 source src/vs/core.vs
 span sha256:4694f2c55db2aae4128f8a2db5bb685a41560bb386aa6b326bb1bc9cfd51e785 145
 module fn fn.wasm sha256:f7ad69109b74d0f146423444d25e3cf3880ced368a0a5ebfe5d2c9a863376790 358 kind=1
-module meta meta.wasm sha256:72f27afe701d7a8181bb37689ddf9a22419d2601d3eed58e6111a8484ea02330 799 kind=0
 leaf fn 0 "vs.core/slab-struct-set"
-leaf meta 0 "vs.core/vs-slab-struct-set"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-slab-struct-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Write a field on a slab-struct (returns a Ref)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ref"
-leaf meta 12 "\x01field-name"
-leaf meta 13 "\x01val"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/slab-struct-set"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

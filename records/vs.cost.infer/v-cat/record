@@ -4,28 +4,12 @@ source src/vs/cost/infer.vs
 span sha256:2de1be05be809c3bb2afa0306678aa5f4c16fe0d96c5742296d34631c11f10c0 65
 module fn fn.wasm sha256:7999b3faa1016dabdfaae65c3ec4efdb665641f00bbb3cdca709688c34bb7d9a 432 kind=1
 module clo-61cfe8b2565c33e7 clo-61cfe8b2565c33e7.wasm sha256:d34341dadf80ddc8aec1a14f1f1641c13f6fffad0950dc401e549d9aa4c26b0c 337 kind=1 cid=clo-61cfe8b2565c33e7 capc=0 argc=2
-module meta meta.wasm sha256:0a43b9fc1762120981185e2e5843c47162f9270848f6c27e7806c669db2a64b6 723 kind=0
 leaf fn 0 "clo-61cfe8b2565c33e7"
 leaf fn 1 "vs.cost.infer/v-of"
 leaf fn 2 "reduce"
 leaf clo-61cfe8b2565c33e7 0 "conj"
-leaf meta 0 "vs.cost.infer/v-cat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01v-cat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

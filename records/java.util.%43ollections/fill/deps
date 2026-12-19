@@ -1,5 +1,5 @@
-count
 java.util.AbstractCollection/-items
 java.util.Collections/-write-all!
 repeat
+vs.core/char-count
 vs.macros/defn-core

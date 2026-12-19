@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-loop-at2
 source src/vs/wasm/backend.vs
 span sha256:af67d70a77a5fe43b5c8eb726a0760e5db4d024829a6a46230f8206f1690c553 6533
-module fn fn.wasm sha256:bb4b47a007f1b0bf61cf9b454b64d8ca2c0a606163fa1da3e8080b5fc72cbdcf 22034 kind=1
+module fn fn.wasm sha256:55e78897a383f31ad158ceb6749b671f7a4515ecbbe34127838ca125d5a19b4a 22383 kind=1
 module clo-a42715b8ca86479c clo-a42715b8ca86479c.wasm sha256:43d29106116456f793779e4ea403949d147093a96886d5ca8c9bc8be3c31d999 460 kind=1 cid=clo-a42715b8ca86479c capc=3 argc=1
 module meta meta.wasm sha256:05d7e518c37be0bc3a5e618fd02dc1cac82100ff25eed116e09ef3b73c2700cd 1588 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
@@ -102,6 +102,8 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long [:any [:arity "vs.core/num-add" 3]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] :long [:any [:no-summary "vs.jit-wasm/w5-t1-bx-j"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

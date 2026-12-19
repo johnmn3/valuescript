@@ -2,22 +2,7 @@ vs-record 1
 name eve.net.ell2/fe-of-int
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:48d778ce6ce10200d1523d65dca3e74631db0b0da07b7a2432e85fdb1d6d8bfe 46
-module meta meta.wasm sha256:5271d67ae3557799d84bf05846db7dd4fb3e9d4f2836c5c26223bd3b89c4a8a9 736 kind=0
 module fn fn.wasm sha256:0b7804678593263446dd8d1f95079a88875863b697e8c399257a28f6dc70991c 2415 kind=1 arity=65
-leaf meta 0 "eve.net.ell2/fe-of-int"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ell2"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fe-of-int"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "transient"
 leaf fn 1 "vs.core/num-zero?"
 leaf fn 2 "persistent!"
@@ -36,11 +21,10 @@ leaf fn 14 "vs.core/rt-count-raw"
 leaf fn 15 "vs.core/char-count"
 leaf fn 16 "vs.core/rt-lng-bits"
 leaf fn 17 "repeat"
-inline eve.net.bignum/from-int
-inline eve.net.ell2/limbs16
 type 1 [:all [t0 t1 t2 t3] [[:Arith :mod t1 :long t2] [:Arith :quot t1 :long t3] [:Join t0 t3 t1]] [:fn [[t0] [:vec [:any :ambiguous]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ell2/fe-of-int" ["n"] [1 :call "eve.net.ell2/limbs16" [2 :call "eve.net.bignum/from-int" [3 :var "n"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

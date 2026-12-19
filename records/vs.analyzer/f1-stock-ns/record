@@ -3,7 +3,6 @@ name vs.analyzer/f1-stock-ns
 source src/vs/analyzer.vs
 span sha256:b147816e9a98ee4735333a5ac3c1f83eb8aa513dba5e02328bbbecbdd4cad87a 126
 module fn fn.wasm sha256:e54116e0f95370725b1760167c08f1d123f65b2ddbfa2e3e1deab498adaa4f08 2380 kind=1
-module meta meta.wasm sha256:27cf21b8cf3e74a29fe9e520ba74586fdf88e8bf114cfa3f1c17c081fdc0d01b 660 kind=0
 leaf fn 0 "clojure.core"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -11,21 +10,8 @@ leaf fn 3 "cljs.core"
 leaf fn 4 "cohost.core"
 leaf fn 5 "cohost.string"
 leaf fn 6 "clojure.string"
-leaf meta 0 "vs.analyzer/f1-stock-ns"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-stock-ns"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-ns-name?
 type 1 [:all [t0 t1 t2] [[:Join :string t0 t2] [:Join :string t2 t1]] [:fn [[t0] t1]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,6 @@
-<
->
 NaN?
 java.lang.Double/neg-zero?
+vs.core/num-gt
+vs.core/num-lt
 vs.macros/cond-core
 vs.macros/defn-core

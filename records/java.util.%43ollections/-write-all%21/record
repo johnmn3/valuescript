@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/-write-all!
 source src/java/util/Collections.vs
 span sha256:60bb49b55b92883da0f5c58f372a12e645dc092196ba3b56d065df7959bf06c5 206
-module fn fn.wasm sha256:6bf7bddf1e6df13bd7a68a82d572a7219f385255bb8ca7a97a8d4d5f0ff9ca1f 2640 kind=1 arity=66
+module fn fn.wasm sha256:9417bc08e340b9c41a4c01cc29a03da966df8d0fed52097b3083eeec337e4945 2993 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -10,37 +10,43 @@ leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
 leaf fn 6 "map?"
-leaf fn 7 "get"
-leaf fn 8 "string?"
-leaf fn 9 "vs.interop/class-name-of"
-leaf fn 10 "#"
-leaf fn 11 "set"
-leaf fn 12 "str"
-leaf fn 13 "vs.interop/-methods"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "contains?"
-leaf fn 17 "vs.interop/find-method*"
-leaf fn 18 "vs.core/rt-win-open"
-leaf fn 19 "vs.core/rt-win-q1"
-leaf fn 20 "vs.core/rt-win-q2"
-leaf fn 21 "assoc"
-leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 23 "java.lang.UnsupportedOperationException"
-leaf fn 24 "vector"
-leaf fn 25 "map-indexed"
-leaf fn 26 "vs.core/rt-kvec?"
-leaf fn 27 "count"
-leaf fn 28 "seq"
-leaf fn 29 "first"
-leaf fn 30 "nth"
-leaf fn 31 "second"
-leaf fn 32 "vs.interop/invoke"
-leaf fn 33 "next"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "string?"
+leaf fn 10 "vs.interop/class-name-of"
+leaf fn 11 "#"
+leaf fn 12 "set"
+leaf fn 13 "str"
+leaf fn 14 "vs.interop/-methods"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "contains?"
+leaf fn 18 "get"
+leaf fn 19 "vs.interop/find-method*"
+leaf fn 20 "vs.core/rt-win-open"
+leaf fn 21 "vs.core/rt-win-q1"
+leaf fn 22 "vs.core/rt-win-q2"
+leaf fn 23 "assoc"
+leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 25 "java.lang.UnsupportedOperationException"
+leaf fn 26 "vector"
+leaf fn 27 "map-indexed"
+leaf fn 28 "vs.core/rt-kvec?"
+leaf fn 29 "vs.core/rt-count-raw"
+leaf fn 30 "vs.core/char-count"
+leaf fn 31 "seq"
+leaf fn 32 "first"
+leaf fn 33 "vs.core/rt-lng-bits"
+leaf fn 34 "vs.core/rt-nth-door"
+leaf fn 35 "vs.core/prog--nth--2"
+leaf fn 36 "second"
+leaf fn 37 "vs.interop/invoke"
+leaf fn 38 "next"
 type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Seqable t1 t3]] [:fn [[[:or :nil t0] t1] :nil]]]
-pipeline abi modules 114 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Collections/-write-all!" ["l" "xs"] [1 :let "_" [2 :call "java.util.Collections/-writable!" [3 :var "l"]] [4 :let "_'1" [5 :let "_'2" [6 :loop [["doseq__0" [7 :let "doseq-c__0" [8 :any "no-axiom map-indexed"] [9 :if [10 :any "no-axiom vs.core/rt-kvec?"] [11 :if [12 :any "no-axiom clojure.core/<"] [13 :var "doseq-c__0"] [14 :const nil]] [15 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [16 :if [17 :any "no-axiom vs.core/rt-kvec?"] [18 :const 0] [19 :const -1]]] ["doseq-n__0" [20 :if [21 :any "no-axiom clojure.core/<"] [22 :const 0] [23 :any "no-axiom clojure.core/count"]]]] [24 :if [25 :var "doseq__0"] [26 :let "kx" [27 :if [28 :any "no-axiom clojure.core/<"] [29 :any "no-axiom clojure.core/first"] [30 :any "no-axiom clojure.core/nth"]] [31 :let "_'3" [32 :call "vs.interop/invoke" [33 :var "l"] [34 :const :other] [35 :any "no-axiom first"] [36 :any "no-axiom second"]] [37 :recur [38 :if [39 :any "no-axiom clojure.core/<"] [40 :any "no-axiom clojure.core/next"] [41 :if [42 :any "no-axiom clojure.core/<"] [43 :var "doseq__0"] [44 :const nil]]] [45 :if [46 :any "no-axiom clojure.core/<"] [47 :const -1] [48 :any "no-axiom clojure.core/+"]] [49 :var "doseq-n__0"]]]] [50 :const nil]]] [51 :const nil]] [52 :const nil]]]]
+pipeline abi modules 111 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Collections/-write-all!" ["l" "xs"] [1 :let "_" [2 :call "java.util.Collections/-writable!" [3 :var "l"]] [4 :let "_'1" [5 :let "_'2" [6 :loop [["doseq__0" [7 :let "doseq-c__0" [8 :any "no-axiom map-indexed"] [9 :if [10 :any "no-axiom vs.core/rt-kvec?"] [11 :if [12 :op "<" ["raw" "raw"] [13 :const 0] [14 :any "count-receiver"]] [15 :var "doseq-c__0"] [16 :const nil]] [17 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [18 :if [19 :any "no-axiom vs.core/rt-kvec?"] [20 :const 0] [21 :const -1]]] ["doseq-n__0" [22 :if [23 :op "<" ["raw" "raw"] [24 :var "doseq-i__0"] [25 :const 0]] [26 :const 0] [27 :any "count-receiver"]]]] [28 :if [29 :var "doseq__0"] [30 :let "kx" [31 :if [32 :op "<" ["raw" "raw"] [33 :var "doseq-i__0"] [34 :const 0]] [35 :any "no-axiom clojure.core/first"] [36 :any "dom nth"]] [37 :let "_'3" [38 :call "vs.interop/invoke" [39 :var "l"] [40 :const :other] [41 :any "no-axiom first"] [42 :any "no-axiom second"]] [43 :recur [44 :if [45 :op "<" ["raw" "raw"] [46 :var "doseq-i__0"] [47 :const 0]] [48 :any "no-axiom clojure.core/next"] [49 :if [50 :op "<" ["raw" "raw"] [51 :op "+" ["raw" "raw"] [52 :var "doseq-i__0"] [53 :const 1]] [54 :var "doseq-n__0"]] [55 :var "doseq__0"] [56 :const nil]]] [57 :if [58 :op "<" ["raw" "raw"] [59 :var "doseq-i__0"] [60 :const 0]] [61 :const -1] [62 :op "+" ["raw" "raw"] [63 :var "doseq-i__0"] [64 :const 1]]] [65 :var "doseq-n__0"]]]] [66 :const nil]]] [67 :const nil]] [68 :const nil]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

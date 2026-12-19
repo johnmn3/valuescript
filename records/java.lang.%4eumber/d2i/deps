@@ -1,6 +1,6 @@
-<=
->=
 java.lang.Number/nan?*
-quot
+vs.core/num-ge
+vs.core/num-le
+vs.core/num-long
 vs.macros/cond-core
 vs.macros/defn-core

@@ -5,29 +5,13 @@ span sha256:ac94dce61c86344edd6829bed6266261c5e4ab27f255009986c726e1b3cf9f7e 92
 module fn fn.wasm sha256:426e732b7151bd8b5ca274aeca983646fa88d72c72b110ace528db20a10571ee 434 kind=1
 module clo-fd4ebd30585f107c clo-fd4ebd30585f107c.wasm sha256:736aee8b2e25b2d8577d4908cb444bde46cbebe54a2c6101145e58a46b3cb46f 436 kind=1 cid=clo-fd4ebd30585f107c capc=1 argc=2
 module clo-0958eb190b032d47 clo-0958eb190b032d47.wasm sha256:d34341dadf80ddc8aec1a14f1f1641c13f6fffad0950dc401e549d9aa4c26b0c 337 kind=1 cid=clo-0958eb190b032d47 capc=0 argc=2
-module meta meta.wasm sha256:b3e0e7a075efa22443cccb77052eda99b2b62c4fd46a65623cb5338d69069cec 729 kind=0
 leaf fn 0 "clo-fd4ebd30585f107c"
 leaf fn 1 "reduce"
 leaf clo-fd4ebd30585f107c 0 "clo-0958eb190b032d47"
 leaf clo-fd4ebd30585f107c 1 "reduce"
 leaf clo-0958eb190b032d47 0 "conj"
-leaf meta 0 "vs.cost.infer/v-mapcat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01v-mapcat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 t3] [:Seqable t2 t0]] [:fn [[[:fn [[t0] t1]] t2] [:tuple]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

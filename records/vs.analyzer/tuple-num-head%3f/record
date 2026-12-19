@@ -3,7 +3,6 @@ name vs.analyzer/tuple-num-head?
 source src/vs/analyzer.vs
 span sha256:06dccb2b8de0786d94abb81778286d88e9624d54c8cfec857583d4f7be7cd26a 512
 module fn fn.wasm sha256:2b7e7162c491f1eaa8648cd89cb3d9cc8f38f1d8c41c6fe79fcce801572f797e 3185 kind=1
-module meta meta.wasm sha256:a90aa7302da048d4c3a64d645b37b10d39e6116da4b1270902e494e2792772b2 669 kind=0
 leaf fn 0 "+"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "-"
@@ -31,20 +30,7 @@ leaf fn 23 "bit-xor"
 leaf fn 24 "bit-shift-left"
 leaf fn 25 "bit-shift-right"
 leaf fn 26 "unsigned-bit-shift-right"
-leaf meta 0 "vs.analyzer/tuple-num-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tuple-num-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

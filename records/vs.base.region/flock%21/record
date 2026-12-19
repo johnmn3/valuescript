@@ -2,27 +2,31 @@ vs-record 1
 name vs.base.region/flock!
 source src/vs/base/region.vs
 span sha256:fbed2ae6a39066c355f44f8032280199fcd57ad17e67db8fd46c28fe7fcde091 811
-module fn fn.wasm sha256:df4e55b747f5733e52dfa03d27404c5cbb0fee1566880fd49d4515fa4586c0cf 1877 kind=1 arity=67
+module fn fn.wasm sha256:2b43d26b56ed58d630b46d13ec748cc7562b5f60a9f595773ac0ee1b73a3a959 1641 kind=1 arity=67
 leaf fn 0 "vs.base.region/OP_FLOCK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.base.region/request!"
 leaf fn 3 "number?"
-leaf fn 4 "less-than"
-leaf fn 5 "vs.base.region/EAGAIN"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.base.region/EACCES"
-leaf fn 8 "vs.mmap: "
-leaf fn 9 "cannot lock "
-leaf fn 10 ": errno "
-leaf fn 11 "str"
-leaf fn 12 "\x02:errno"
-leaf fn 13 "\x02:path"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "ex-info"
-leaf fn 16 "throw-error"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.base.region/EAGAIN"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.base.region/EACCES"
+leaf fn 9 "vs.mmap: "
+leaf fn 10 "cannot lock "
+leaf fn 11 ": errno "
+leaf fn 12 "str"
+leaf fn 13 "\x02:errno"
+leaf fn 14 "\x02:path"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
 type 1 [:all [t0 t1] [] [:fn [[:string t0 t1] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/flock!" ["addr" "off" "len"] [1 :let "r" [2 :call "vs.base.region/request!" [3 :any "op var"] [4 :var "addr"] [5 :const 0] [6 :var "off"] [7 :var "len"] [8 :const nil]] [9 :if [10 :any "no-axiom not"] [11 :const :true] [12 :if [13 :let "or__0" [14 :any "no-axiom ="] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "no-axiom ="]]] [19 :const :false] [20 :call "vs.base.region/check!" [21 :const :other] [22 :var "addr"] [23 :var "r"]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/flock!" ["addr" "off" "len"] [1 :let "r" [2 :call "vs.base.region/request!" [3 :const "#'vs.base.region/OP_FLOCK"] [4 :var "addr"] [5 :const 0] [6 :var "off"] [7 :var "len"] [8 :const nil]] [9 :if [10 :any "no-axiom not"] [11 :const :true] [12 :if [13 :let "or__0" [14 :any "= of other than numbers and chars"] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "= of other than numbers and chars"]]] [19 :const :false] [20 :call "vs.base.region/check!" [21 :const :other] [22 :var "addr"] [23 :var "r"]]]]]]
+cost none :callee 2
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/flock! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

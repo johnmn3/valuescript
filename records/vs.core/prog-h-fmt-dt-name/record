@@ -3,7 +3,6 @@ name vs.core/prog-h-fmt-dt-name
 source src/vs/core.vs
 span sha256:58b8178cecbb1b0ce992a4ff66d9267471d3813b8168fa2875fad9182d566c58 599
 module fn fn.wasm sha256:770719f64ad5dcc7f2537db93797f1c980b9078203b9c4eb4cabd9d288c71d27 2362 kind=1
-module meta meta.wasm sha256:e52e2bb5d94b1234a757283eb84c98910f1d44db4276adf9d9a73575e3f04183 678 kind=0
 leaf fn 0 ""
 leaf fn 1 "Sunday"
 leaf fn 2 "Monday"
@@ -45,21 +44,8 @@ leaf fn 37 "Dec"
 leaf fn 38 "vs.core/rt-seqat"
 leaf fn 39 "vs.core/rt-lng-bits"
 leaf fn 40 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-fmt-dt-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-dt-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

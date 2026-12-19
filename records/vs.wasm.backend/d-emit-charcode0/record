@@ -3,7 +3,6 @@ name vs.wasm.backend/d-emit-charcode0
 source src/vs/wasm/backend.vs
 span sha256:347574f49e744a4496bba38e41dbaf92d0b7785bed2af63aa19ac5d766a6cbb3 1206
 module fn fn.wasm sha256:b720a94e61f221b29d3b2b4c5a89142e68420b6f21e301a9df16cccee1e19137 1923 kind=1
-module meta meta.wasm sha256:cf8961c226e5dc9f5302ccc83a6ec18c02030f6aebafaef39ca745cca0def2f6 996 kind=0
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "vs.compiler-utils/dsl-list1"
 leaf fn 2 "vs.jit-wasm/-wcoff"
@@ -34,30 +33,13 @@ leaf fn 26 "vs.compiler-utils/dsl-list6"
 leaf fn 27 "vs.wasm.backend/host-type"
 leaf fn 28 "lookup-value"
 leaf fn 29 "vs.compiler-utils/pair"
-leaf meta 0 "vs.wasm.backend/d-emit-charcode0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-charcode0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-charcode0: an ASCII-led non-empty STRING_LEAF's byte0, -1 for an empty string or a non-string block, the\x0a   host leg for 0 / a HANDLE / a non-ASCII lead byte / a ROPE; each native leg boxed through r.bi (funcidx 0)\x0a   -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-emit-jstype-host-leg
 inline vs.wasm.backend/d-eq-emit-bad?
 inline vs.wasm.backend/d-eq-emit-word-eq
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

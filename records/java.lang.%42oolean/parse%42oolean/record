@@ -2,15 +2,17 @@ vs-record 1
 name java.lang.Boolean/parseBoolean
 source src/java/lang/Boolean.vs
 span sha256:4942ca62672c973b31b9eae43e72a47863e7f802821566a51e9c4e832e70573d 173
-module fn fn.wasm sha256:8dd7e06f638a5d47fdea706955df05c8242c078250d9055f98a9163e59805cf3 600 kind=1 arity=65
+module fn fn.wasm sha256:c52226c5d9a626a4963a70a5d3ba496b065d40bcac15c73c20b4332719926bb6 635 kind=1 arity=65
 leaf fn 0 "string?"
-leaf fn 1 "clojure.string/lower-case"
+leaf fn 1 "vs.core/char-lower-case"
 leaf fn 2 "true"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Boolean/parseBoolean" ["s"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Boolean/parseBoolean" ["s"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :any "= of other than numbers and chars"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

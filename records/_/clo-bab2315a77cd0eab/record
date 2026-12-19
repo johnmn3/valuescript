@@ -1,0 +1,10 @@
+vs-record 1
+name clo-bab2315a77cd0eab
+source src/java/nio/charset/Charset.vs
+span sha256:577c76060a13c77bb521376b45c2884b6c81839de88e4c06c08c955832aaf712 652
+module clo-bab2315a77cd0eab clo-bab2315a77cd0eab.wasm sha256:3bb506b2f83ab1513bb95a1ae431ed4373cc6d063cd6d6e0b8d7573c78a96350 556 kind=1 cid=clo-bab2315a77cd0eab capc=0 argc=2 arity=66
+leaf clo-bab2315a77cd0eab 0 "\x02:name"
+leaf clo-bab2315a77cd0eab 1 "vs.core/rt-get-door"
+leaf clo-bab2315a77cd0eab 2 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name eve.thread.fold/transducers
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:1055e2c0dc057a0aed0f8b20b1304dbee9d02f7063fe42147c12d0f2e42bb1c0 1425
 module value value.wasm sha256:7b84cd7976ea174f6a6d95565d6e550af453a859525889414cf388ca2430379f 1767 kind=2
-module meta meta.wasm sha256:81063ef639d5ae0176360f98c9ddbff5209bbfccf75b00f44ff3d7c928c1460e 1039 kind=0
 leaf value 0 "eve.thread.fold/transducers"
 leaf value 1 "\x02:map"
 leaf value 2 "\x02:filter"
@@ -32,22 +31,10 @@ leaf value 24 "set"
 leaf value 25 "zipmap"
 leaf value 26 "\x02:bare"
 leaf value 27 "vs.core/rt-def-set!"
-leaf meta 0 "eve.thread.fold/transducers"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01transducers"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "injest's registry (injest.data def-regs, read from injest 0.1.0-beta.8) less disj! and dissoc!: each name with the\x0a   argument counts that make its form a transducer (:bare \xe2\x80\x94 the symbol itself, cat), and :parallel when applying it to\x0a   each chunk and concatenating equals applying it to the whole: no state across elements, no early end, no draws."
-leaf meta 10 "zipmap"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:named {:cat [:named {:arities [:set :keyword] :parallel :boolean}] :dedupe [:named {:arities [:set :long] :parallel :boolean}] :distinct [:named {:arities [:set :long] :parallel :boolean}] :drop [:named {:arities [:set :long] :parallel :boolean}] :drop-while [:named {:arities [:set :long] :parallel :boolean}] :filter [:named {:arities [:set :long] :parallel :boolean}] :halt-when [:named {:arities [:set :long] :parallel :boolean}] :interpose [:named {:arities [:set :long] :parallel :boolean}] :keep [:named {:arities [:set :long] :parallel :boolean}] :keep-indexed [:named {:arities [:set :long] :parallel :boolean}] :map [:named {:arities [:set :long] :parallel :boolean}] :map-indexed [:named {:arities [:set :long] :parallel :boolean}] :mapcat [:named {:arities [:set :long] :parallel :boolean}] :partition-all [:named {:arities [:set :long] :parallel :boolean}] :partition-by [:named {:arities [:set :long] :parallel :boolean}] :random-sample [:named {:arities [:set :long] :parallel :boolean}] :remove [:named {:arities [:set :long] :parallel :boolean}] :replace [:named {:arities [:set :long] :parallel :boolean}] :take [:named {:arities [:set :long] :parallel :boolean}] :take-nth [:named {:arities [:set :long] :parallel :boolean}] :take-while [:named {:arities [:set :long] :parallel :boolean}]}]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/transducers" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

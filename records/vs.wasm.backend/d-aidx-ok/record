@@ -3,7 +3,6 @@ name vs.wasm.backend/d-aidx-ok
 source src/vs/wasm/backend.vs
 span sha256:b01c384928b1b1c80e036e56e3c0596fb7a06f5383ebe7cea1247f21d82e2785 303
 module fn fn.wasm sha256:bc03f1b9be622d47b8bc6bca0fe4a9806a1d418e2c629f902031f8626e6e5fca 894 kind=1
-module meta meta.wasm sha256:5b88c42c19c9fb4f6902617de7fc354b88c38a50697302cfc82dcc1d802dbbd8 824 kind=0
 leaf fn 0 "\x01wasm\x00if"
 leaf fn 1 "\x02:-"
 leaf fn 2 "\x02:i32"
@@ -19,26 +18,10 @@ leaf fn 11 "\x01wasm\x00i32-load"
 leaf fn 12 "\x02:offset"
 leaf fn 13 "vs.compiler-utils/dsl-list4"
 leaf fn 14 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-aidx-ok"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-aidx-ok"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-aidx-ok: local p (index p) holds a Long in i32 below the length of the builder in local lw"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01lw"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

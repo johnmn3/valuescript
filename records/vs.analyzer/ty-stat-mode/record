@@ -3,11 +3,8 @@ name vs.analyzer/ty-stat-mode
 source src/vs/analyzer.vs
 span sha256:fefe7f6b908a328a5bfe16603713e39a2b9ee0326a31fc0a552629da000042c8 27
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
-module meta meta.wasm sha256:5da6dd2d1550ea0f769f3320df5bbf09af8f8765d48ba8a88157481017c1c49a 414 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/ty-stat-mode"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

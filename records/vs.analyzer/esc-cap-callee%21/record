@@ -3,7 +3,6 @@ name vs.analyzer/esc-cap-callee!
 source src/vs/analyzer.vs
 span sha256:38977503039dbf7d11afcc29a441d89c1c231084286f877c17a491e1f8be2e91 1263
 module fn fn.wasm sha256:7770c1b875bb9668e3b24c6d18d1d5efa6db1fbbb42e835eadf46d5019743808 11037 kind=1
-module meta meta.wasm sha256:994e646137897dfa1e9e906f1865897e2ed45dc6378394501b14b028f1ce0a52 698 kind=0
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -35,26 +34,12 @@ leaf fn 27 "vs.reader-host/sym"
 leaf fn 28 "vs.analyzer/zh-cap!"
 leaf fn 29 "vs.analyzer/esc-cap-calls"
 leaf fn 30 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/esc-cap-callee!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-cap-callee!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hn"
-leaf meta 10 "\x01ns"
-leaf meta 11 "\x01depth"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-bare-name
 inline vs.analyzer/esc-name-in?
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
 type 1 [:all [t0] [] [:fn [[:string t0 :string] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Date/__form10
 source src/java/util/Date.vs
 span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
-module meta meta.wasm sha256:0c8b9f5ea729d5fca94dc54149d8a6312bc0d1ad3e53586d64a76d9e8f0e631e 2584 kind=0
+module meta meta.wasm sha256:6356c977d4e15eafe7d4630a66ce7cdf7e1a164b60fd45c043eab650020abdcb 2584 kind=0
 leaf meta 0 "java.util.Date"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -21,39 +21,39 @@ leaf meta 14 "cons"
 leaf meta 15 "make-arity-fn"
 leaf meta 16 "\x02:methods"
 leaf meta 17 "getTime"
-leaf meta 18 "clo-6ce9f36c09d391ea"
+leaf meta 18 "clo-48c6d886c9ee3bd1"
 leaf meta 19 "before"
-leaf meta 20 "clo-b92c8248e498200b"
+leaf meta 20 "clo-d4de45e5953fb157"
 leaf meta 21 "after"
-leaf meta 22 "clo-a7501a8599d72d95"
+leaf meta 22 "clo-055a8db25a1849ec"
 leaf meta 23 "compareTo"
 leaf meta 24 "clo-05c34031e1ee304f"
 leaf meta 25 "equals"
-leaf meta 26 "clo-c72298b57c3271c1"
+leaf meta 26 "clo-0b1e1928062bc38f"
 leaf meta 27 "hashCode"
-leaf meta 28 "clo-253df25fc9bfb182"
+leaf meta 28 "clo-1aef1a3ba42d1e49"
 leaf meta 29 "clone"
 leaf meta 30 "clo-3ef319f67bfac53d"
 leaf meta 31 "toString"
 leaf meta 32 "clo-879fc4cf2419f44d"
 leaf meta 33 "getYear"
-leaf meta 34 "clo-4fba7573b2d2725f"
+leaf meta 34 "clo-f60bbcfcff51dd99"
 leaf meta 35 "getMonth"
-leaf meta 36 "clo-bcec1935dff72d60"
+leaf meta 36 "clo-03995f3d8178705f"
 leaf meta 37 "getDate"
-leaf meta 38 "clo-7bfbf900dd7a1c2a"
+leaf meta 38 "clo-2ee2ee857e34ab5f"
 leaf meta 39 "getDay"
-leaf meta 40 "clo-991312a984164dd5"
+leaf meta 40 "clo-9692979194a588d7"
 leaf meta 41 "getHours"
-leaf meta 42 "clo-3601ce1ac2f3ee51"
+leaf meta 42 "clo-d5dff28b7b0a90d7"
 leaf meta 43 "getMinutes"
-leaf meta 44 "clo-7af953b6c7771be9"
+leaf meta 44 "clo-dcfca493eca7795f"
 leaf meta 45 "getSeconds"
-leaf meta 46 "clo-8a93e8dc2bb4ad89"
+leaf meta 46 "clo-6801646de1aeaf13"
 leaf meta 47 "getTimezoneOffset"
-leaf meta 48 "clo-d8b2424477f606c4"
+leaf meta 48 "clo-75760185e91fb4e0"
 leaf meta 49 "toGMTString"
-leaf meta 50 "clo-78bb6a68aa1bf27d"
+leaf meta 50 "clo-0024f22a3d36ac0f"
 leaf meta 51 "toInstant"
 leaf meta 52 "clo-11c5c321f5085aea"
 leaf meta 53 "setTime"
@@ -69,7 +69,6 @@ leaf meta 62 "vs.interop/register-class!"
 inline java.util.Date/-compare
 inline java.util.Date/-date
 inline java.util.Date/-hash
-inline java.util.Date/-local-fields
 inline java.util.Date/-local-millis
 inline java.util.Date/-millis-of
 inline java.util.TimeZone/-offset-at
@@ -77,6 +76,6 @@ inline java.util.TimeZone/-pad
 inline java.util.TimeZone/-utc-of-local
 inline java.util.TimeZone/getDefault
 inline vs.interop/throw!
-pipeline abi modules 17 stream
+pipeline abi modules 14 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

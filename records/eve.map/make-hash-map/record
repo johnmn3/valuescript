@@ -31,8 +31,10 @@ leaf fn 5 "vs.core/rt-struct-alloc-t"
 leaf fn 6 "vs.core/rt-struct-set-mut"
 leaf fn 7 "vs.core/num-long"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/make-hash-map" ["sio" "cnt" "root-off"] [1 :loop [["sio'1" [2 :var "sio"]] ["cnt'1" [3 :op "long" ["raw"] [4 :var "cnt"]]] ["root-off'1" [5 :op "long" ["raw"] [6 :var "root-off"]]]] [7 :let "hdr" [8 :call "eve.map/write-map-header!" [9 :var "sio'1"] [10 :var "cnt'1"] [11 :var "root-off'1"]] [12 :call "eve.map/EveHashMap--vs-new" [13 :var "sio'1"] [14 :var "hdr"]]]]]
 cost none :callee 8
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

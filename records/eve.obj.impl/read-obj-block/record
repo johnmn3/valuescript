@@ -2,26 +2,7 @@ vs-record 1
 name eve.obj.impl/read-obj-block
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:949b04b022c7d760b2814ab267c0b8c6630ab6b122a848c3d0a769a7163a3053 315
-module meta meta.wasm sha256:be2579659e5039760580c89a102f1e39ccdcffed94303a61836dd580a4e606ff 889 kind=0
 module fn fn.wasm sha256:91330b1fd83900c21b877d6aedb308e5829178fcb6a31cb71a53f0c05a7a2481 6950 kind=1 arity=66
-leaf meta 0 "eve.obj.impl/read-obj-block"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj.impl"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-obj-block"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The 0x1E block at slab-off as {:schema field-map :values {field value}}."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01slab-off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/u16"
@@ -63,11 +44,10 @@ leaf fn 37 "map"
 leaf fn 38 "into"
 leaf fn 39 "vs.core/num-bnot"
 leaf fn 40 "mmap/i32"
-inline eve.obj.impl/-obj-parts
-inline eve.obj.impl/obj-from-offset
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.obj.impl/read-obj-block" ["sio" "slab-off"] [1 :let "o" [2 :call "eve.obj.impl/obj-from-offset" [3 :var "sio"] [4 :var "slab-off"]] [5 :let "schema" [6 :any "no-axiom first"] [7 :any "map-items"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,32 +2,7 @@ vs-record 1
 name eve.thread.cell/accept-result!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:87d6954eb071802950f673fbbd5a5cdbb55ea6be906f017a82288bc7f427b2de 606
-module meta meta.wasm sha256:39075950eb61af0b1e19b3077242556c0df86f3b47c6b30cfa75e6b72ab514ab 1162 kind=0
 module fn fn.wasm sha256:76415e48a51bf752f0c26cd99dc0ceaf87d8a97d62d0cc0faa96af95330e4a25 5204 kind=1 arity=65
-leaf meta 0 "eve.thread.cell/accept-result!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01accept-result!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A member's result for a descriptor routed from here: settled with the token it was routed with (or cancelled, when\x0a   the member ended it so: a periodic run at its pool's shutdown)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x01id"
-leaf meta 13 "\x01token"
-leaf meta 14 "\x01ok"
-leaf meta 15 "\x01value"
-leaf meta 16 "\x01error"
-leaf meta 17 "\x01cancelled"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "zipmap"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:id"
@@ -99,12 +74,12 @@ leaf fn 67 "vs.core/rt-setof-own"
 leaf fn 68 "vs.core/rt-reset-door"
 leaf fn 69 "vs.core/prog--reset!--2"
 leaf fn 70 "eve.thread.cell/wake!"
-inline eve.thread.cell/cancel!
-inline eve.thread.cell/now
-inline eve.thread.descriptor/complete
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t1 [:key :cancelled] [:or :nil t2]] [:Get t1 [:key :error] t3] [:Get t1 [:key :id] :keyword] [:Get t1 [:key :ok] [:or :nil t4]] [:Get t1 [:key :token] t5] [:Get t1 [:key :value] t6] [:Join [:map :keyword t8] t0 t1] [:Join t6 t3 t7] [:Seqable t0 [:tuple :keyword t8]]] [:fn [[t0] [:any [:open-protocol "eve.thread.cell/IRemoteEntry"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/accept-result!" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "id" [9 :any "dom get"] [10 :let "token" [11 :any "dom get"] [12 :let "ok" [13 :any "dom get"] [14 :let "value" [15 :any "dom get"] [16 :let "error" [17 :any "dom get"] [18 :let "cancelled" [19 :any "dom get"] [20 :let "when_let__0" [21 :any "dom get"] [22 :if [23 :var "when_let__0"] [24 :let "e" [25 :var "when_let__0"] [26 :let "_" [27 :any "no-axiom vs.core/prog-h-state-swap-stmt3"] [28 :if [29 :var "cancelled"] [30 :call "eve.thread.cell/cancel!" [31 :var "e"]] [32 :let "dd" [33 :any "dom deref"] [34 :let "n" [35 :call "eve.thread.descriptor/complete" [36 :var "dd"] [37 :var "token"] [38 :var "ok"] [39 :if [40 :var "ok"] [41 :var "value"] [42 :var "error"]] [43 :call "eve.thread.cell/now"]] [44 :if [45 :any "no-axiom not"] [46 :let "_'1" [47 :any "dom reset!"] [48 :call "eve.thread.cell/wake!" [49 :var "id"] [50 :any "dom get"]]] [51 :const nil]]]]]]] [52 :const nil]]]]]]]]]]]]
 cost none :any 5
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.cell/accept-result! eve.thread.cell/cancel! eve.thread.cell/cancel-local! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

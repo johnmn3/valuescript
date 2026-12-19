@@ -3,7 +3,6 @@ name vs.analyzer/f1-tl-rewrite
 source src/vs/analyzer.vs
 span sha256:d888f1ad883bb19935e57e16500323a60e781eecf6c214e8c7d47056d11261a2 1244
 module fn fn.wasm sha256:91cdb18f34ea31422d08726e764f19dd56925d13d3990729786ee8023225f99c 3824 kind=1
-module meta meta.wasm sha256:2c3da3bb4a7459bb043317c535242173dc4a57a3f63abb2c0b68ffef025d760d 691 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -26,24 +25,10 @@ leaf fn 18 "vs.reader-host/sym"
 leaf fn 19 "vs.analyzer/f1-tl-rewrite"
 leaf fn 20 "vs.analyzer/reader-accum-push"
 leaf fn 21 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/f1-tl-rewrite"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-tl-rewrite"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01acc"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f1-tl-mut-name
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

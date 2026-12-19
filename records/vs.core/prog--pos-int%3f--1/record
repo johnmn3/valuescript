@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--pos-int?--1
 source src/vs/core.vs
 span sha256:a9fee82253c23c5390a34409e844dbdb922d35e1eefd323a5bb531b305b38df1 158
-module fn fn.wasm sha256:5a576d03d28580805d6b73548c9cd625b27c6a20acee2b74aee53e5261d3daf2 1842 kind=1
+module fn fn.wasm sha256:b3df60067168984671c3a32e69b67d45ee285eb3b315e15a413c41f80326c6a8 1998 kind=1
 module meta meta.wasm sha256:2c15d7170a6cfd14804b3a558261ad3962003195d7de764fc995198500456d9b 664 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-float?"
@@ -27,5 +27,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-int?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,14 +2,13 @@ vs-record 1
 name eve.flat.chunk/class-satisfies?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6ee6b80f9dbae9f6082e0aecbd17b6efb7bc82b3f2674c19c96e304d524fc18a 619
-order 1
-module fn fn.wasm sha256:c3d9a3673da1f4e465f1f1c00194d4dd8404e8b3fc60901b6bbfc318d5db112e 2162 kind=1 arity=67
+module fn fn.wasm sha256:0d2b32ba4b20023f99cece2bc1943c0d877ca470b2b9921b5f516a5446bf8ba9 2181 kind=1 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"
 leaf fn 2 "/"
-leaf fn 3 "clojure.string/includes?"
+leaf fn 3 "vs.core/char-includes?"
 leaf fn 4 "vs.core/rt-typed-kind"
-leaf fn 5 "less-than"
+leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/prog-h-struct?"
 leaf fn 7 "vs.core/prog-h-type-object"
 leaf fn 8 "vs.interop/class-name-of"
@@ -33,8 +32,10 @@ leaf fn 25 "vs.core/rt-win-q2"
 leaf fn 26 "assoc"
 leaf fn 27 "vs.core/prog-h-state-swap-stmt4"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "boolean"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/class-satisfies?" ["k" "p" "x"] [1 :let "c" [2 :call "vs.interop/class-of" [3 :var "x"]] [4 :let "key" [5 :op "vector" ["any" "any"] [6 :var "k"] [7 :var "c"]] [8 :let "hit" [9 :let "c__gdf1669296072_1" [10 :any "dom deref"] [11 :let "k__gdf1669296072_1" [12 :var "key"] [13 :let "r__gdf1669296072_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--3"] [18 :var "r__gdf1669296072_1"]]]]] [19 :if [20 :any "no-axiom identical?"] [21 :let "r" [22 :any "no-axiom boolean"] [23 :let "_" [24 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [25 :var "r"]]] [26 :var "hit"]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

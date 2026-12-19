@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--drop--1
 source src/vs/core.vs
 span sha256:21368f6eb0d0bfd0c1f7d5f40efae6385f9a7eb2fc27fada558094b62304116e 85
-module fn fn.wasm sha256:1759f613d6c4e15320030b4b9b24071f7e8bf725108bc04c6f8140aa5652a8e4 1782 kind=1
+module fn fn.wasm sha256:1211247f15a1025dad5cb8b4bb835194ef4094b3c64d2cd93dd5cbf16c5b0e43 2106 kind=1
 module meta meta.wasm sha256:cd573f8c2940ae3500488a4be01cea4d2bd938571ca4b360b01721a091168d1b 656 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nkind"
@@ -33,5 +33,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-xf-count
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -6,7 +6,6 @@ module fn fn.wasm sha256:f8335b193cf1629ee2bde104a58b1eb1e47f0b7d492cc34d55b99b5
 module clo-975e9d879e94b05b clo-975e9d879e94b05b.wasm sha256:bfe9c5bc53c1e5cbe05427a66d5c0561ac00397f1205a8475ea4507e8223ee69 741 kind=1 cid=clo-975e9d879e94b05b capc=3 argc=1
 module clo-4f716f9430745ca8 clo-4f716f9430745ca8.wasm sha256:fe3a3f74e1cf580c52e2141b1f32712a25bcf2c10f5434a7704525c68b54b2d6 1939 kind=1 cid=clo-4f716f9430745ca8 capc=2 argc=1
 module clo-b74b8c169e30da87 clo-b74b8c169e30da87.wasm sha256:03b95d56b8d624d6ea7177e1c2f62a2ab49110ced9bb9333903f724cfac99120 991 kind=1 cid=clo-b74b8c169e30da87 capc=0 argc=2
-module meta meta.wasm sha256:2eb77969023c52c69a55b67ec3f2fa07e246f1161009e2d455a132b0b4df4ba4 665 kind=0
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -56,23 +55,11 @@ leaf clo-b74b8c169e30da87 3 "vs.core/rt-count-raw"
 leaf clo-b74b8c169e30da87 4 "vs.core/char-count"
 leaf clo-b74b8c169e30da87 5 "vs.core/rt-lng-bits"
 leaf clo-b74b8c169e30da87 6 "conj"
-leaf meta 0 "vs.analyzer/ty-typed-sigs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-typed-sigs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-name-in?
 inline vs.analyzer/ty-typed-any-scalar?
 inline vs.analyzer/ty-typed-scalar-name
 type 1 [:all [t0] [] [:fn [[t0] [:tuple]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/ty-kn?
 source src/vs/analyzer.vs
 span sha256:b7a4702b5d5a5dc1568587b93cd7cd1b71848195d7fd9f495dbd77eeefbfe71b 547
 module fn fn.wasm sha256:71eed7732cae4f9520cc2ff62055de2ef1c8a1d207a9c8b4649976a1ec60f530 2171 kind=1
-module meta meta.wasm sha256:349ea3a1b6c1d4e80181be21e0f33f498cd1e7dc2aa5b5310a438a60c33474d7 664 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "string?"
 leaf fn 2 "charCodeAt"
@@ -19,23 +18,10 @@ leaf fn 11 "vs.analyzer/ty-zk"
 leaf fn 12 "vs.analyzer/ty-tv?"
 leaf fn 13 "vs.core/rt-count-raw"
 leaf fn 14 "vs.core/char-count"
-leaf meta 0 "vs.analyzer/ty-kn?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-kn?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sub"
-leaf meta 10 "\x01t"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Conj t10 t1 t11] [:Conj t12 t1 t13] [:Conj t14 t1 t15] [:Conj t2 t3 t4] [:Conj t5 t6 t7] [:Conj t8 t1 t9] [:Counted t12] [:Counted t1] [:Counted t3] [:Get t0 t1 [:or :nil t1]] [:Join [:tuple :string] t4 t2] [:Join [:tuple] t11 t10] [:Join [:tuple] t13 t12] [:Join [:tuple] t15 t14] [:Join [:tuple] t7 t5] [:Join [:tuple] t9 t8] [:Join [:vec t16] [:vec t3] [:tuple]] [:Seqable t1 t1] [:Seqable t12 t3] [:Seqable t3 t6] [:Seqable t5 t16]] [:fn [[t0 t1] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

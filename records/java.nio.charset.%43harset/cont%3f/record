@@ -2,11 +2,30 @@ vs-record 1
 name java.nio.charset.Charset/cont?
 source src/java/nio/charset/Charset.vs
 span sha256:bd332ebea96c840c4f035020369005052e5560840349032c9873f1400862d295 41
-module fn fn.wasm sha256:d53e9d78d6d3412438605d6d0e41664fb895e1fdaa8434b06ae46b60bb4f998b 519 kind=1 arity=65
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:cc0e14f3b852575cef218195db45c34ea95e37ea0e3527c0e72caf26f23e6133 653 kind=1 arity=65
+leaf fn 0 "vs.core/num-bnot"
 type 1 [:fn [[:long] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.Charset/cont?" ["b"] [1 :any "no-axiom ="]]
-cost none :any 1
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.Charset/cont?" ["b"] [1 :op "=" ["raw" "raw"] [2 :const 128] [3 :op "bit-and" ["raw" "raw"] [4 :var "b"] [5 :const 192]]]]
+cost lp c.1 6
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp s.1 168
+cost lp s.2 8
+cost lp s.3 24
+cost lp s.4 8
+cost lp s.5 8
+cost bound blocks 6
+cost bound c15 0
+cost bound sigma 168
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

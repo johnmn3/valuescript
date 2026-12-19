@@ -3,7 +3,6 @@ name vs.core/prog-h-fold-k
 source src/vs/core.vs
 span sha256:2f3d7a34ddcb6a43927765c89787e258eca99b258a2ae2cd88785c826ba8582e 335
 module fn fn.wasm sha256:d2a84a974e88231c2e93855d0894d71b1f496a62ae251b077ab4009bdacc0d4e 1862 kind=1
-module meta meta.wasm sha256:80bb7b2e2fbff971bbb3cf37cffd690fd3dbd5b74b82aec6e48fb28f482c3858 953 kind=0
 leaf fn 0 "vs.core/prog-h-fold-floor"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-num"
@@ -17,28 +16,11 @@ leaf fn 9 "vs.core/num-ge"
 leaf fn 10 "vs.core/num-dec"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-fold-k"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fold-k"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "F6c-2: the run-time chunk size from the source's count n and the worker count w:\x0a  (max floor (ceil-div n w)). A K that covers the source (the floor past n included)\x0a  leaves one slice \xe2\x80\x94 the W = 1 path by arithmetic, not by a branch."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01w"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--max--2
 inline vs.core/prog--quot--2
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 t1 t2] [:Num t1]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-trunc-div"]]]]]
 typed 0 long,long>any fn$t0
 typed 1 double,double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

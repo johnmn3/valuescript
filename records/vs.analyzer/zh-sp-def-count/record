@@ -3,7 +3,6 @@ name vs.analyzer/zh-sp-def-count
 source src/vs/analyzer.vs
 span sha256:be456ea1ba6b4a9e8d6d46e1891a6c6084d596e97182e3d2b4ca48c746578ae6 737
 module fn fn.wasm sha256:6c28ce1f4f4801aeb4b23ab891cc8f8900e8200b8fa0813a8d396a7c2e943dba 1272 kind=1
-module meta meta.wasm sha256:6cd6487bf66e407ba1bf37f7daeac64ab290c5ce3093ab79babf67c46621b99f 652 kind=0
 leaf fn 0 "s"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "c"
@@ -33,19 +32,6 @@ leaf fn 25 "rel"
 leaf fn 26 "recur"
 leaf fn 27 "inc"
 leaf fn 28 "vs.analyzer/accumulator-3"
-leaf meta 0 "vs.analyzer/zh-sp-def-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-sp-def-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-h
 inline vs.analyzer/zh-sp-l2
 inline vs.analyzer/zh-sp-l3
@@ -56,5 +42,7 @@ inline vs.analyzer/zh-sp-seq
 inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sym
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/make-list"]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

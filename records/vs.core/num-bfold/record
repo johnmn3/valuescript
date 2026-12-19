@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/num-bfold
 source src/vs/core.vs
 span sha256:5b465ffe4b940aafd882750b8c1bc1503cd464e59c963aed52d0bc4e181ed6c9 183
-module fn fn.wasm sha256:dbcc62a84be0e50c0e1eeb4a7a21505382f97acc060f69d69c3402ce1cd9ed6e 9912 kind=1
+module fn fn.wasm sha256:e7f79f7927f52ccf677ee6d22b79d26d4b4db1d01bdddcc21978a373d73a5238 10224 kind=1
 module meta meta.wasm sha256:e1689a4fdf7a6ac526bfac23c13bfe47609de8263a57ffcdb5691682e5d637e3 660 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
@@ -27,5 +27,6 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/num-bop2
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :long]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

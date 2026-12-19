@@ -1,5 +1,5 @@
-count
 java.lang.String/last-index-of-units
 java.lang.String/needle-units
 java.lang.String/units
+vs.core/char-count
 vs.macros/defn-core

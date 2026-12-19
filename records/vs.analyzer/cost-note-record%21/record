@@ -3,7 +3,6 @@ name vs.analyzer/cost-note-record!
 source src/vs/analyzer.vs
 span sha256:b8b618e91e473869b513e270212fbb7d514b3c5dcdf4dd2d36299de6e86746f1 180
 module fn fn.wasm sha256:396ee9674bfb8df3aa6dbfa127789e3e0bbdd53dc3f6656f2e1c973f5f421a23 1001 kind=1
-module meta meta.wasm sha256:aa2ebdf3ebf2ec2e2ba4a3396eedebfd721bfadab675157df4e0e2e72cad110d 688 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -13,21 +12,8 @@ leaf fn 5 "str"
 leaf fn 6 "conj"
 leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "vs.cost.infer/note-record-type!"
-leaf meta 0 "vs.analyzer/cost-note-record!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-note-record!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01names"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.cost.infer/note-record-type!"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

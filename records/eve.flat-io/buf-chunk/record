@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat-io/buf-chunk
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:5f4c07608d16d5a96360dfd6655323952c73a75dd20864c247e27a9e5652d701 192
-module meta meta.wasm sha256:cf8f475c4b9083ebd95c6674921c1a95444abf97cbdb94af5f47c33a3eba32a2 871 kind=0
 module fn fn.wasm sha256:5637b1e047da97a9560b4a3f9dc0c1b4f3659b5e1a7d89e1b95b1abf379135df 2486 kind=1 arity=66
-leaf meta 0 "eve.flat-io/buf-chunk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01buf-chunk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The chunk of the writer's first n bytes: a binary of exactly those n bytes."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01w"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:b"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -35,10 +16,10 @@ leaf fn 9 "aset"
 leaf fn 10 "vs.core/rt-drop-own"
 leaf fn 11 "binary"
 leaf fn 12 "vs.core/num-lt"
-inline eve.encoding/arraycopy
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :b] [:atom t2]]] [:fn [[t0 t1] [:any [:no-summary "binary"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/buf-chunk" ["w" "n"] [1 :let "b" [2 :any "dom deref"] [3 :let "out" [4 :any "no-axiom byte-array"] [5 :let "_" [6 :any "no-axiom vs.core/rt-drop-own"] [7 :any "no-axiom binary"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

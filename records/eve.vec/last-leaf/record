@@ -2,29 +2,7 @@ vs-record 1
 name eve.vec/last-leaf
 source vendor/eve/src/eve/vec.cljc
 span sha256:8c5146f44e20fcd58cf3b506b49b4f09569edab916f69f0f4ac2fc8112be92e2 414
-module meta meta.wasm sha256:caf5fce9e505140fabeca82174823f455413a876ac44f8dba289875d56a4d4f2 1015 kind=0
 module fn fn.wasm sha256:93e1ad772a75646023556a07ea5c6c587f5d2afa9d661728922e3b56fc8176fb 2671 kind=1 arity=68
-leaf meta 0 "eve.vec/last-leaf"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01last-leaf"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The trie's leaf holding element toff-1, or NIL_OFFSET for an empty trie: where\x0a   conj puts a full tail (the old tail node itself, push-tail)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01root"
-leaf meta 13 "\x01shift"
-leaf meta 14 "\x01toff"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-zero?"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "eve.vec/MASK"
@@ -36,10 +14,10 @@ leaf fn 7 "vs.core/num-sub"
 leaf fn 8 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 9 "vs.core/num-pos?"
 leaf fn 10 "vs.core/num-dec"
-inline eve.vec/node-get
 type 1 [:all [t0 t1 t2] [[:Join t2 :long :long]] [:fn [[t0 t1 t2 :long] [:any [:no-summary "vs.core/num-ulong"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/last-leaf" ["sio" "root" "shift" "toff"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :loop [["node" [4 :var "root"]] ["sh" [5 :var "shift"]]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :var "node"] [9 :recur [10 :call "eve.vec/node-get" [11 :var "sio"] [12 :var "node"] [13 :op "bit-and" ["box" "box"] [14 :any "no-axiom vs.core/num-ushr"] [15 :any "op var"]]] [16 :op "-" ["raw" "raw"] [17 :var "sh"] [18 :any "op var"]]]]] [19 :any "op var"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/last-leaf" ["sio" "root" "shift" "toff"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :loop [["node" [4 :var "root"]] ["sh" [5 :var "shift"]]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :var "node"] [9 :recur [10 :call "eve.vec/node-get" [11 :var "sio"] [12 :var "node"] [13 :op "bit-and" ["box" "box"] [14 :any "no-axiom vs.core/num-ushr"] [15 :const "#'eve.vec/MASK"]]] [16 :op "-" ["raw" "raw"] [17 :var "sh"] [18 :const "#'eve.vec/SHIFT_STEP"]]]]] [19 :const "#'eve.deftype-proto.alloc/NIL_OFFSET"]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

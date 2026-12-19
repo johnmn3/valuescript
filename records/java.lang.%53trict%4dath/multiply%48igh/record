@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.StrictMath/multiplyHigh
 source src/java/lang/StrictMath.vs
-span sha256:edf80ac839b1ff5b3a21b37c89bc24b19ea9d8274febabb0d01d8654dc15cee1 841
-module fn fn.wasm sha256:fc2d154a6703baaa6f8c1f95a9c3c55f32f64b414fbb1aed67efdcac75f77290 3773 kind=1 arity=66
+span sha256:665fcf116bf6aa6a9c2032ca0581f72a1ce8e936eda51a5b8838ad9b0fc0f1a8 691
+module fn fn.wasm sha256:59a4effdcf22dd9f9e8732797b5e43bf2031c2b56411a5358ce3a1b712bc7306 2565 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -15,21 +15,20 @@ leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "class "
 leaf fn 10 " cannot be cast to class java.lang.Number ("
 leaf fn 11 "java."
-leaf fn 12 "clojure.string/starts-with?"
+leaf fn 12 "vs.core/char-starts-with?"
 leaf fn 13 " and java.lang.Number are in module java.base of loader 'bootstrap')"
-leaf fn 14 "str"
-leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "quot"
-leaf fn 18 "nth"
-leaf fn 19 "NaN?"
-leaf fn 20 "values-equal"
-leaf fn 21 "greater-or-equal"
-leaf fn 22 "less-or-equal"
-leaf fn 23 "vs.core/rt-drop-own"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t2 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t3] [:Arith :add t3 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t4] [:Arith :add t4 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t5] [:Arith :mul :double t6 t7] [:Arith :mul :double t8 t9] [:Arith :mul t6 t8 t10] [:Arith :quot [:or :nil t0] :long t6] [:Arith :quot [:or :nil t1] :long t8] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t10 t2] [:Arith :sub t6 t11 t12] [:Arith :sub t7 t15 t11] [:Arith :sub t7 t6 t15] [:Arith :sub t8 t13 t14] [:Arith :sub t9 t16 t13] [:Arith :sub t9 t8 t16]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/multiplyHigh" ["a" "b"] [1 :let "pe" [2 :call "java.lang.StrictMath/-two-product" [3 :any "no-axiom quot"] [4 :any "no-axiom quot"]] [5 :let "p" [6 :any "dom nth"] [7 :let "e" [8 :any "dom nth"] [9 :let "lu__retf1205561062_0" [10 :let "hp" [11 :any "no-axiom *"] [12 :let "q" [13 :call "java.lang.StrictMath/-floor" [14 :var "hp"]] [15 :let "r" [16 :any "no-axiom *"] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom -"] [20 :var "q"]]]]] [21 :let "_" [22 :any "no-axiom vs.core/rt-drop-own"] [23 :var "lu__retf1205561062_0"]]]]]]]
-cost none :any 3
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/multiplyHigh" ["a" "b"] [1 :let "a'1" [2 :op "long" ["raw"] [3 :call "java.lang.StrictMath/-d" [4 :var "a"]]] [5 :let "b'1" [6 :op "long" ["raw"] [7 :call "java.lang.StrictMath/-d" [8 :var "b"]]] [9 :let "a1" [10 :any "no-axiom vs.core/num-shr"] [11 :let "a2" [12 :op "bit-and" ["raw" "raw"] [13 :var "a'1"] [14 :const 4294967295]] [15 :let "b1" [16 :any "no-axiom vs.core/num-shr"] [17 :let "b2" [18 :op "bit-and" ["raw" "raw"] [19 :var "b'1"] [20 :const 4294967295]] [21 :let "z2" [22 :any "no-axiom vs.core/num-umul"] [23 :let "t" [24 :any "no-axiom vs.core/num-uadd"] [25 :let "z1" [26 :any "no-axiom vs.core/num-uadd"] [27 :let "z0" [28 :any "no-axiom vs.core/num-shr"] [29 :any "no-axiom vs.core/num-uadd"]]]]]]]]]]]]
+cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,26 +2,10 @@ vs-record 1
 name vs.core/prog-h-coll-pathk
 source src/vs/core.vs
 span sha256:ce6c46d0bdff3ced492d089a8cfbdac4bd44aa02519ce11ce7ac151935939097 76
-module fn fn.wasm sha256:91a2e1051d696a25a0a4b7a5e59509a7da1301b1bed7fcc8dc3463ae7a6b4da1 610 kind=1
-module meta meta.wasm sha256:41e59f5cb527be60752334cd3c4b45f78e64e83e40bdc7381a2d67eedb197e56 690 kind=0
+module fn fn.wasm sha256:ed2100ea6940848bd426ae2678f5991e39db004debbd829a87436a3a472130e0 766 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-coll-pathk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-coll-pathk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ks"
-leaf meta 10 "\x01sn"
-leaf meta 11 "\x01i"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

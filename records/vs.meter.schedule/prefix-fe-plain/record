@@ -3,7 +3,6 @@ name vs.meter.schedule/prefix-fe-plain
 source src/vs/meter/schedule.vs
 span sha256:fd976b0dfd390a8310aa6db1b0ddd8662d3e8560b28a26e863b667610f24d68d 626
 module value value.wasm sha256:a5b1c6e2caee73745e590a1fde6f35a7d46fd770790206bf7005f7ab18f5b77f 986 kind=2
-module meta meta.wasm sha256:e8496e9e86fc54cdc28ce2a6471ef54aea22d50a3536d4c83935ea84965ed8f1 639 kind=0
 leaf value 0 "memory.atomic.notify"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "memory.atomic.wait32"
@@ -23,18 +22,7 @@ leaf value 15 "i32.atomic.store16"
 leaf value 16 "i64.atomic.store8"
 leaf value 17 "i64.atomic.store16"
 leaf value 18 "i64.atomic.store32"
-leaf meta 0 "vs.meter.schedule/prefix-fe-plain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.meter.schedule"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prefix-fe-plain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

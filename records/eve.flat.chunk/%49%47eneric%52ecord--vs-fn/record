@@ -3,7 +3,7 @@ name eve.flat.chunk/IGenericRecord--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4ffbaa49bc948eb58f3518493d0f00e601d590324bf4ecf1b5e9470f0245df90 28
 order 1000000
-module fn fn.wasm sha256:73a38fdf313dc98365792be73996bacc1e2e78059d7c891ff5156f2ddd20a399 5709 kind=1 arity=66
+module fn fn.wasm sha256:288b6d1cf17438f96148a7527c47c6dc922ac9279a208e590c1a6f97ad18bb22 5865 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IGenericRecord"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,8 +74,9 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] [:any :ambiguous]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/IGenericRecord--vs-fn" ["m__" "this"] [1 :let "t__" [2 :any "dom get"] [3 :let "or__0" [4 :any "dom get"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom vs.core/prog-h-proto-find"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :let "or__2" [14 :any "no-axiom vs.core/prog-h-iface-method"] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :let "or__3" [19 :if [20 :any "no-axiom clojure.core/nil?"] [21 :const nil] [22 :any "dom get"]] [23 :if [24 :var "or__3"] [25 :var "or__3"] [26 :any "op throw"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

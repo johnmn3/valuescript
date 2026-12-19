@@ -3,26 +3,14 @@ name eve.thread-host/selves
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a0a17c1ca0e666fdec9276986e295006127a9481295d4c8410528148d13a1d84 32
 module value value.wasm sha256:385b9130b37d0883b655873518ee3bf9d687ebdad30deca8885868d00bd331ef 518 kind=2
-module meta meta.wasm sha256:cdbaab307659341b4a10c0d124b2fa468fd56f3a9e3f1111cceced22fb9b4ed2 692 kind=0
 leaf value 0 "eve.thread-host/selves"
 leaf value 1 "vs.core/rt-kvmap-own"
 leaf value 2 "atom"
 leaf value 3 "vs.core/rt-def-set!"
-leaf meta 0 "eve.thread-host/selves"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread-host"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01selves"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread-host/selves" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.macros/defrecord-core
 source src/vs/macros.vs
 span sha256:e88b081700478ea8f3f8508cc436ddee7bb64f88fabfa95d76ce2030d5701d4e 2547
 module fn fn.wasm sha256:384c14315a749e5cf4dd0be1caec789036eff52154cba812bbc492080b36b000 22327 kind=1
-module meta meta.wasm sha256:9459362f36a78d5dc5a9e1dd4c71fb76f544ac4a8a20f6eeb6c077b3add64a24 697 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "defrecord requires a symbol name"
 leaf fn 2 "vs.core/prog-h-throwable"
@@ -41,22 +40,6 @@ leaf fn 33 "defn"
 leaf fn 34 "map->"
 leaf fn 35 "merge"
 leaf fn 36 "dissoc"
-leaf meta 0 "vs.macros/defrecord-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01defrecord-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "\x01fields"
-leaf meta 11 "\x01rest"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-acc2
@@ -75,5 +58,7 @@ inline vs.macros/-vec3
 inline vs.macros/arr-push
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

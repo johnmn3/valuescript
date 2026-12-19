@@ -1,5 +1,5 @@
-=
 get
 map?
+vs.core/num-equals
 vs.macros/and-core
 vs.macros/defn-core

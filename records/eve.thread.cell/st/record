@@ -2,23 +2,7 @@ vs-record 1
 name eve.thread.cell/st
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:8f8f9689d16498ba2d2485a797ca8c810bdae3711f99cfca2df902747feda562 26
-module meta meta.wasm sha256:ad46ec3723871a8768c38b40d20aad97cb71b96030f5a0b59c72f8e196b8f7f3 772 kind=0
 module fn fn.wasm sha256:53ba8c65917651a5bf8b72d183626befdd77acffb826515825c7395131821c42 672 kind=1 arity=64
-leaf meta 0 "eve.thread.cell/st"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01st"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:st"
@@ -26,8 +10,9 @@ leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/rt-same?"
 leaf fn 5 "vs.core/prog--get--2"
 type 1 [:fn [[] [:any [:dynamic "eve.thread.cell/*loop*"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/st" [] [1 :any "dom get"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

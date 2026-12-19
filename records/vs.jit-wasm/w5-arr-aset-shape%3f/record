@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-arr-aset-shape?
 source src/vs/jit_wasm.vs
 span sha256:d5953e9792af8a07c2648910718eb17d942edda2ae6679ff0cc3dd69a8159257 560
-module fn fn.wasm sha256:18ac2d0eb19f0ee87a78581697e91a1aa3398306aecdd39b86737b487ddeb617 4774 kind=1
-module meta meta.wasm sha256:1d6483c5b79b3023a7169cb8b6ea157d582d2d5bf1b1b8554e8a03ca077edc2c 691 kind=0
+module fn fn.wasm sha256:e39266f10ea819aecf8af05100a25ef6943189213adb799a7b1e877f204ce50f 5086 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
@@ -24,21 +23,6 @@ leaf fn 16 "vs.jit-wasm/w5-guard-arr-param?"
 leaf fn 17 "vs.jit-wasm/w5-guard-darr-param?"
 leaf fn 18 "vs.jit-wasm/w5-rung-mt"
 leaf fn 19 "vs.jit-wasm/w5-arr-dbl-pure?"
-leaf meta 0 "vs.jit-wasm/w5-arr-aset-shape?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-arr-aset-shape?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arr-param-mt
@@ -48,5 +32,7 @@ inline vs.jit-wasm/w5-guard-dmask
 inline vs.jit-wasm/w5-rung-simple?
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-arr-aset-shape? vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

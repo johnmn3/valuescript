@@ -3,7 +3,6 @@ name vs.analyzer/zh-push-seed!
 source src/vs/analyzer.vs
 span sha256:a6977690ddaf2aeb85a52576d172189b78bd4f601caa9ce2e87f4b81b161dd8e 229
 module fn fn.wasm sha256:85c9dace13a798cbfe44d38daf9387afbb493ad124492ca98a3e136df9ee8ea5 1248 kind=1
-module meta meta.wasm sha256:169a9e98c38d65f9c9e368f89fe867ba1b603a664c07a965be7df5b26c977a22 664 kind=0
 leaf fn 0 "vs.analyzer/zh-seed-syms"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -15,21 +14,9 @@ leaf fn 7 "js-nth"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.analyzer/make-vector"
 leaf fn 10 "reset!"
-leaf meta 0 "vs.analyzer/zh-push-seed!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-push-seed!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

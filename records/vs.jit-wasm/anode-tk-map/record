@@ -3,22 +3,9 @@ name vs.jit-wasm/anode-tk-map
 source src/vs/jit_wasm.vs
 span sha256:106a83fac5a30d62113d3a8cf548bbc80dab3445cd2dbe5704ad6989ec7fc197 65
 module fn fn.wasm sha256:3b1216492cc9af1a940173b9bab2bc4347c4c426d51f62d42396dca6142e07a8 424 kind=1
-module meta meta.wasm sha256:f682125511486e20e0293afb5ee78c5d5ee36379c772c716b301716dd198ead1 646 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/anode-tk-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01anode-tk-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

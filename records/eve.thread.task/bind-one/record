@@ -2,34 +2,17 @@ vs-record 1
 name eve.thread.task/bind-one
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:2ae6bfc563d0b1f793aa92aba2d1754b0affbdd6e2ad5f458b0f072b4c7f6ce0 54
-module meta meta.wasm sha256:a911cbaaf76637fc5f06c20e12ccf936dcf539f00fca9d9151a841b9bff02249 831 kind=0
 module fn fn.wasm sha256:2d5fcbd42a42fb42d765754bc97ef3eede4830684687dd478fd5759e77cee3b2 602 kind=1 arity=67
-leaf meta 0 "eve.thread.task/bind-one"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.task"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bind-one"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bind"
-leaf meta 10 "\x01v"
-leaf meta 11 "\x01thunk"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-2f5af183ff01a7f5"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[t0 t1] t2]] t0 t1] [:fn [[] t2]]]]]
-cost v1 resources=blocks,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.task/bind-one" ["bind" "v" "thunk"] [1 :fn []]]
 cost lp c.1 1
 cost lp s.1 136
 cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

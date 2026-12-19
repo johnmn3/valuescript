@@ -3,7 +3,6 @@ name vs.analyzer/esc-unh8
 source src/vs/analyzer.vs
 span sha256:c68e3972571171d84d6205afa8e33bbcc707bc4373ab851eb4b2d6e5182a599f 1453
 module fn fn.wasm sha256:be8b5a6f86880308ed5de76259d320ccf8c7df707b40d6f4da84d3985dbf2b78 5236 kind=1
-module meta meta.wasm sha256:911748ecac66bc41a66d8116ba8659dd44ea61c3782bcbcdd52c5d138d1ddeac 654 kind=0
 leaf fn 0 "vs.analyzer/esc-h8-wrap?"
 leaf fn 1 "js-nth"
 leaf fn 2 "form-count"
@@ -26,22 +25,10 @@ leaf fn 18 "cljs.core"
 leaf fn 19 "quote"
 leaf fn 20 "syntax-quote"
 leaf fn 21 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/esc-unh8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-unh8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-l
 inline vs.analyzer/ua-hn
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

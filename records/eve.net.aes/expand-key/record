@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.aes/expand-key
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:7c89ccf8057fc372505d296c310e089b791fa8c880621ed38513951be1eec1e3 819
-module meta meta.wasm sha256:c95f71b07a4b2151a740a313d8dc486f49c7c485d110e95dacdbcae302b14270 886 kind=0
 module fn fn.wasm sha256:abd9fbf700caacf00f76d5890610e9d712464d0e6b2f0263a6138e9ae7928925 2775 kind=1 arity=65
-leaf meta 0 "eve.net.aes/expand-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.aes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the 15 round keys (16 bytes each) of a 32-byte key"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01key"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/num-bxor"
@@ -42,8 +23,9 @@ leaf fn 16 "assoc"
 leaf fn 17 "conj"
 leaf fn 18 "clo-39bf430ff091ab9b"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:vec [:vec t2]] [:vec [:any [:arity "mapv" 3]]] [:vec t3]] [:Seqable t0 t2] [:Seqable t3 t1]] [:fn [[t0] [:vec [:vec t1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.aes/expand-key" ["key"] [1 :let "key'1" [2 :any "no-axiom vec"] [3 :let "ws" [4 :let "bit-xor__h8" [5 :any "op var"] [6 :loop [["i" [7 :const 8]] ["w" [8 :any "no-axiom mapv"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :const 60]] [13 :let "prev" [14 :any "dom nth"] [15 :let "t" [16 :if [17 :any "no-axiom vs.core/num-zero?"] [18 :let "sub" [19 :any "no-axiom mapv"] [20 :any "no-axiom assoc"]] [21 :if [22 :any "= of other than numbers and chars"] [23 :any "no-axiom mapv"] [24 :var "prev"]]] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]] [28 :op "conj" ["any" "any"] [29 :var "w"] [30 :any "no-axiom mapv"]]]]] [31 :var "w"]]]] [32 :any "no-axiom mapv"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.aes/expand-key" ["key"] [1 :let "key'1" [2 :any "no-axiom vec"] [3 :let "ws" [4 :let "bit-xor__h8" [5 :const :other] [6 :loop [["i" [7 :const 8]] ["w" [8 :any "no-axiom mapv"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :const 60]] [13 :let "prev" [14 :any "dom nth"] [15 :let "t" [16 :if [17 :any "no-axiom vs.core/num-zero?"] [18 :let "sub" [19 :any "no-axiom mapv"] [20 :any "no-axiom assoc"]] [21 :if [22 :any "= of other than numbers and chars"] [23 :any "no-axiom mapv"] [24 :var "prev"]]] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]] [28 :op "conj" ["any" "any"] [29 :var "w"] [30 :any "no-axiom mapv"]]]]] [31 :var "w"]]]] [32 :any "no-axiom mapv"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

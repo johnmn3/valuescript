@@ -2,29 +2,7 @@ vs-record 1
 name eve.tally/placed-counts
 source vendor/eve/src/eve/tally.cljc
 span sha256:e59ce2cb084be68368857e3ec1e11f07b53fa674a3f066b43de2af91c718a37b 1001
-module meta meta.wasm sha256:ccf697a0b1bc82b8b896a67ce941c98993dae657836d0f1493baf86d6b72f5eb 1310 kind=0
 module fn fn.wasm sha256:7a576990e07e230acc3974b2de33cfb0652f8b13a39368ab23e81bcfe4313f2e 2007 kind=1 arity=68
-leaf meta 0 "eve.tally/placed-counts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01placed-counts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The counts the walk would write over a freshly placed tree, computed\x0a   from its tables: {off count}. The propagation is hold!'s own shape,\x0a   minus the CASes: from the root (the slot's hold) each arrival at a\x0a   block raises its count once, and a block's edges are followed once,\x0a   when it is first reached -- and only when the block is read here (a\x0a   block held as a leaf is counted and not descended, as in hold!)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01root-off"
-leaf meta 13 "\x01blocks"
-leaf meta 14 "\x01edges"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-fd2f20e92652b26c"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "transient"
@@ -47,8 +25,9 @@ leaf fn 18 "eve.tally/readable?"
 leaf fn 19 "into"
 leaf fn 20 "conj"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t0 :long t5] [:Arith :add t5 :long t6] [:Get t2 [:or :long :nil] t7] [:Seqable t3 t8] [:Seqable t8 t9]] [:fn [[t0 t1 t2 t3] t4]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.tally/placed-counts" ["sio" "root-off" "blocks" "edges"] [1 :let "out" [2 :any "no-axiom clojure.core/persistent!"] [3 :loop [["work" [4 :op "vector" ["any"] [5 :var "root-off"]]] ["counts" [6 :op "map" []]] ["descended" [7 :any "no-axiom vs.core/rt-setof-own"]]] [8 :if [9 :any "no-axiom empty?"] [10 :var "counts"] [11 :let "o" [12 :any "no-axiom peek"] [13 :let "work'1" [14 :any "no-axiom pop"] [15 :let "counts'1" [16 :let "t__tdf864117815_3" [17 :var "counts"] [18 :let "k__tdf864117815_3" [19 :var "o"] [20 :let "x__tdf864117815_3" [21 :op "inc" ["raw"] [22 :let "c__gdf864117815_4" [23 :var "counts"] [24 :let "k__gdf864117815_4" [25 :var "o"] [26 :let "d__gdf864117815_4" [27 :const 0] [28 :let "r__gdf864117815_4" [29 :any "no-axiom vs.core/rt-get-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--get--3"] [33 :var "r__gdf864117815_4"]]]]]]] [34 :op "assoc!" ["any" "any" "raw"] [35 :var "t__tdf864117815_3"] [36 :var "k__tdf864117815_3"] [37 :var "x__tdf864117815_3"]]]]] [38 :let "down" [39 :let "and__0" [40 :any "no-axiom not"] [41 :if [42 :var "and__0"] [43 :call "eve.tally/readable?" [44 :var "sio"] [45 :var "o"] [46 :any "dom get"]] [47 :var "and__0"]]] [48 :recur [49 :if [50 :var "down"] [51 :any "no-axiom into"] [52 :var "work'1"]] [53 :var "counts'1"] [54 :if [55 :var "down"] [56 :any "conj-receiver"] [57 :var "descended"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

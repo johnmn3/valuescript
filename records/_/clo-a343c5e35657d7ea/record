@@ -1,0 +1,12 @@
+vs-record 1
+name clo-a343c5e35657d7ea
+source src/java/util/zip/CRC32.vs
+span sha256:a1f0a2a2a6f6e3d6e15c3548c354e92c5b2b87686204bb0bc42727dcdd4f264c 484
+module clo-a343c5e35657d7ea clo-a343c5e35657d7ea.wasm sha256:9dacdbe3b0e4f43937912db7ac87371159c11e3f8d10d1d738d743254e51b70a 632 kind=1 cid=clo-a343c5e35657d7ea capc=0 argc=1 arity=65
+leaf clo-a343c5e35657d7ea 0 "\x02:state"
+leaf clo-a343c5e35657d7ea 1 "vs.core/rt-get-door"
+leaf clo-a343c5e35657d7ea 2 "vs.core/prog--get--2"
+leaf clo-a343c5e35657d7ea 3 "vs.core/rt-reset-door"
+leaf clo-a343c5e35657d7ea 4 "vs.core/prog--reset!--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

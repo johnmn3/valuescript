@@ -1,44 +1,51 @@
 vs-record 1
 name java.lang.String/substring*
 source src/java/lang/String.vs
-span sha256:bdf3ad24dd14a42541ba0f961e73692630613fa0e5a5b119cf985c8a59bbd91b 393
-module fn fn.wasm sha256:a09604b60a897870d69e0896932ea17752428c55105842d7754ef60300bd3e8a 534 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:04ae67c6d65dd4fadb8da207b1b2f2ac564e94aef4bb365d20a0763a4f31aab7 2531 kind=1 arity=67
+span sha256:8bb5d24ddd2957976848722a5c9782e62b32b2c9ff66510399301d8e55209f61 406
+module fn fn.wasm sha256:30bd107d49591bcabfff3fb3817c0f2bcaecc564339a199c4d388d563211d4be 547 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9395fa900feadb502510fb7cfb90eb2c76bdba5d461bc04e3f9ab1780f44a281 3428 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
-leaf fn 1 "count"
+leaf fn 1 "vs.core/char-count"
 leaf fn 2 "java.lang.String/substring*"
 leaf fn.1 0 "java.lang.String/units"
-leaf fn.1 1 "count"
-leaf fn.1 2 "less-than"
-leaf fn.1 3 "greater-than"
-leaf fn.1 4 "begin "
-leaf fn.1 5 ", end "
-leaf fn.1 6 ", length "
-leaf fn.1 7 "str"
-leaf fn.1 8 "\x02:vs-type"
-leaf fn.1 9 "java.lang.StringIndexOutOfBoundsException"
-leaf fn.1 10 "\x02:message"
-leaf fn.1 11 "\x02:cause"
-leaf fn.1 12 "vs.core/rt-kvmap-own"
-leaf fn.1 13 "throw-error"
-leaf fn.1 14 "values-equal"
-leaf fn.1 15 "subs"
-leaf fn.1 16 "subvec"
-leaf fn.1 17 "lookup-value"
-leaf fn.1 18 "char"
-leaf fn.1 19 "transient"
-leaf fn.1 20 "persistent!"
-leaf fn.1 21 "nth"
-leaf fn.1 22 "greater-or-equal"
-leaf fn.1 23 "less-or-equal"
-leaf fn.1 24 "conj!"
-leaf fn.1 25 "map"
-leaf fn.1 26 "apply"
-type 1 [:fn [[:string :string] [:any :apply-unknown]] [[:string :string :string] [:any :apply-unknown]]]
-pipeline abi modules 168 stream
-pipeline abi modules 135 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.1 1 "vs.core/rt-count-raw"
+leaf fn.1 2 "vs.core/char-count"
+leaf fn.1 3 "vs.core/num-lt"
+leaf fn.1 4 "vs.core/num-gt"
+leaf fn.1 5 "vs.core/rt-lng-bits"
+leaf fn.1 6 "begin "
+leaf fn.1 7 ", end "
+leaf fn.1 8 ", length "
+leaf fn.1 9 "str"
+leaf fn.1 10 "\x02:vs-type"
+leaf fn.1 11 "java.lang.StringIndexOutOfBoundsException"
+leaf fn.1 12 "\x02:message"
+leaf fn.1 13 "\x02:cause"
+leaf fn.1 14 "vs.core/rt-kvmap-own"
+leaf fn.1 15 "throw-error"
+leaf fn.1 16 "vs.core/byte-count"
+leaf fn.1 17 "vs.core/num-equals"
+leaf fn.1 18 "vs.core/byte-subs"
+leaf fn.1 19 "subvec"
+leaf fn.1 20 "lookup-value"
+leaf fn.1 21 "char"
+leaf fn.1 22 "transient"
+leaf fn.1 23 "persistent!"
+leaf fn.1 24 "vs.core/rt-nth-door"
+leaf fn.1 25 "vs.core/prog--nth--2"
+leaf fn.1 26 "vs.core/num-ge"
+leaf fn.1 27 "vs.core/num-le"
+leaf fn.1 28 "vs.core/num-sub"
+leaf fn.1 29 "vs.core/num-mul"
+leaf fn.1 30 "vs.core/num-add"
+leaf fn.1 31 "vs.core/rt-conj-door"
+leaf fn.1 32 "vs.core/prog--conj!--2"
+leaf fn.1 33 "map"
+leaf fn.1 34 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t0] [:Counted t1] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t5]] [:or :nil t6]] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t0 t2] [:Seqable t1 t7] [:Seqable t4 t3] [:Seqable t6 t5] [:Seqable t9 t8]] [:fn [[t0 :string] [:any [:no-summary "vs.core/byte-subs"]]] [[t1 :string :string] [:any [:no-summary "vs.core/byte-subs"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/substring*" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

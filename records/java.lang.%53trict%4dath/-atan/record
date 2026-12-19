@@ -2,20 +2,31 @@ vs-record 1
 name java.lang.StrictMath/-atan
 source src/java/lang/StrictMath.vs
 span sha256:f511e66e3f232147c88498a60162951c9d369d824ed8fd52a981c59e77a1d9d1 1753
-module fn fn.wasm sha256:b09d80f362f4ea60ca664dfd1c79500ce54cc3bc45bc415176245e20c9f38b88 4327 kind=1 arity=65
+module fn fn.wasm sha256:623a213aa2b1896a7f7edbdaae6a1b92d7db5ca90f93e609ac533ff8e46764bd 14277 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "vs.core/rt-vec-lit"
-leaf fn 2 "values-equal"
-leaf fn 3 "less-than"
-leaf fn 4 "quot"
-leaf fn 5 "java.lang.StrictMath/-bexp"
-leaf fn 6 "nth"
-leaf fn 7 "java.lang.StrictMath/-atanhi"
-leaf fn 8 "lookup-value"
-leaf fn 9 "java.lang.StrictMath/-atanlo"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72] [[:Arith :add :double t1 t2] [:Arith :add :double t3 t4] [:Arith :add t1 :double t5] [:Arith :add t6 :long t7] [:Arith :add t8 t9 t10] [:Arith :div :double t1 t11] [:Arith :div :long t0 t12] [:Arith :div t13 t2 t14] [:Arith :div t15 t4 t17] [:Arith :div t15 t5 t16] [:Arith :mul :double t1 t3] [:Arith :mul t1 :double t18] [:Arith :mul t18 :long t47] [:Arith :mul t19 :double t20] [:Arith :mul t21 :double t22] [:Arith :mul t23 :double t24] [:Arith :mul t25 :double t26] [:Arith :mul t27 :double t28] [:Arith :mul t29 :double t30] [:Arith :mul t31 :double t32] [:Arith :mul t33 :double t34] [:Arith :mul t35 :double t36] [:Arith :mul t37 :double t38] [:Arith :mul t39 :double t40] [:Arith :mul t39 :long t52] [:Arith :mul t41 :double t42] [:Arith :mul t43 :double t44] [:Arith :mul t45 :double t46] [:Arith :mul t48 :long t49] [:Arith :mul t50 :long t51] [:Arith :mul t7 :long t8] [:Arith :mul t9 :long t53] [:Arith :quot t47 :long t48] [:Arith :quot t51 :long t9] [:Arith :sub :long t0 t54] [:Arith :sub t1 :double t15] [:Arith :sub t3 :double t13] [:Arith :sub t47 t49 t57] [:Arith :sub t51 t53 t58] [:Arith :sub t55 :long t56] [:Arith :sub t6 :double t50] [:Join [:tuple :long :long] t61 t62] [:Join [:tuple :long :long] t63 t64] [:Join [:tuple :long :long] t64 t65] [:Join [:tuple :long t0] t67 t71] [:Join [:tuple :long t14] t66 t67] [:Join [:tuple :long t16] t68 t66] [:Join [:tuple :long t17] [:tuple :long t11] t68] [:Join [:tuple :long t1] [:tuple :long t59] t69] [:Join [:tuple :long t60] t69 t70] [:Join [:tuple t48 t57] [:tuple t10 t58] t61] [:Join [:tuple t56 t55] t62 t63] [:Join t0 :double t72] [:Join t18 t1 t19] [:Join t20 t19 t21] [:Join t22 t21 t25] [:Join t24 t23 t59] [:Join t26 t25 t33] [:Join t28 t27 t23] [:Join t30 t29 t60] [:Join t32 t31 t29] [:Join t34 t33 t39] [:Join t36 t35 t27] [:Join t38 t37 t31] [:Join t40 t39 t43] [:Join t42 t41 t35] [:Join t44 t43 t37] [:Join t46 t45 t41] [:Join t52 t39 t45] [:Join t54 t0 t1] [:Seqable t62 t55] [:Seqable t65 :long] [:Seqable t70 t6] [:Seqable t71 :long]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple :double :double :double :double]"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-atan" ["x"] [1 :let "hx" [2 :call "java.lang.StrictMath/-hi" [3 :var "x"]] [4 :let "ix" [5 :any "no-axiom bit-and"] [6 :if [7 :any "no-axiom >="] [8 :if [9 :any "no-axiom NaN?"] [10 :var "x"] [11 :if [12 :any "no-axiom >"] [13 :any "no-axiom +"] [14 :any "no-axiom -"]]] [15 :if [16 :let "and__0" [17 :any "no-axiom <"] [18 :if [19 :var "and__0"] [20 :any "no-axiom <"] [21 :var "and__0"]]] [22 :var "x"] [23 :let "r" [24 :if [25 :any "no-axiom <"] [26 :op "vector" ["any" "any"] [27 :const -1] [28 :var "x"]] [29 :let "x'1" [30 :call "java.lang.StrictMath/-fabs" [31 :var "x"]] [32 :if [33 :any "no-axiom <"] [34 :any "vector-items"] [35 :if [36 :any "no-axiom <"] [37 :any "vector-items"] [38 :if [39 :any "no-axiom <"] [40 :any "vector-items"] [41 :any "vector-items"]]]]]] [42 :let "id" [43 :any "dom nth"] [44 :let "x'2" [45 :any "dom nth"] [46 :let "z" [47 :any "no-axiom *"] [48 :let "w" [49 :any "no-axiom *"] [50 :let "s1" [51 :any "no-axiom *"] [52 :let "s2" [53 :any "no-axiom *"] [54 :if [55 :any "no-axiom <"] [56 :any "no-axiom -"] [57 :let "z'1" [58 :any "no-axiom -"] [59 :if [60 :any "no-axiom <"] [61 :any "no-axiom -"] [62 :var "z'1"]]]]]]]]]]]]]]]]
+leaf fn 2 "vs.core/rt-dbl"
+leaf fn 3 "vs.core/rt-litbits-hi"
+leaf fn 4 "vs.core/rt-litbits-lo"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/num-gt"
+leaf fn 10 "vs.core/num-double"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "java.lang.StrictMath/-atanhi"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/rt-same?"
+leaf fn 16 "java.lang.StrictMath/-atanlo"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add :double t1 t2] [:Arith :add :double t3 t4] [:Arith :add t1 :double t5] [:Arith :div :double t1 t6] [:Arith :div t7 t2 t8] [:Arith :div t9 t4 t11] [:Arith :div t9 t5 t10] [:Arith :mul :double t1 t3] [:Arith :sub :long t0 t12] [:Arith :sub t1 :double t9] [:Arith :sub t3 :double t7] [:Join [:tuple :long t0] t14 t16] [:Join [:tuple :long t10] t15 t13] [:Join [:tuple :long t11] [:tuple :long t6] t15] [:Join [:tuple :long t8] t13 t14] [:Join t0 :double t17] [:Join t12 t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-atan" ["x"] [1 :let "hx" [2 :call "java.lang.StrictMath/-hi" [3 :var "x"]] [4 :let "ix" [5 :op "bit-and" ["raw" "raw"] [6 :var "hx"] [7 :const 2147483647]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :if [11 :any "no-axiom NaN?"] [12 :var "x"] [13 :if [14 :op ">" ["raw" "raw"] [15 :var "hx"] [16 :const 0]] [17 :op "+" ["raw" "raw"] [18 :const :other] [19 :const :other]] [20 :op "-" ["raw" "raw"] [21 :const :other] [22 :const :other]]]] [23 :if [24 :let "and__0" [25 :op "<" ["raw" "raw"] [26 :var "ix"] [27 :const 1071382528]] [28 :if [29 :var "and__0"] [30 :op "<" ["raw" "raw"] [31 :var "ix"] [32 :const 1042284544]] [33 :var "and__0"]]] [34 :var "x"] [35 :let "r" [36 :if [37 :op "<" ["raw" "raw"] [38 :var "ix"] [39 :const 1071382528]] [40 :op "vector" ["any" "any"] [41 :const -1] [42 :var "x"]] [43 :let "x'1" [44 :call "java.lang.StrictMath/-fabs" [45 :var "x"]] [46 :if [47 :op "<" ["raw" "raw"] [48 :var "ix"] [49 :const 1072037888]] [50 :any "vector-items"] [51 :if [52 :op "<" ["raw" "raw"] [53 :var "ix"] [54 :const 1072889856]] [55 :any "vector-items"] [56 :if [57 :op "<" ["raw" "raw"] [58 :var "ix"] [59 :const 1073971200]] [60 :any "vector-items"] [61 :any "vector-items"]]]]]] [62 :let "id" [63 :any "dom nth"] [64 :let "x'2" [65 :any "dom nth"] [66 :let "z" [67 :op "*" ["raw" "raw"] [68 :var "x'2"] [69 :var "x'2"]] [70 :let "w" [71 :op "*" ["raw" "raw"] [72 :var "z"] [73 :var "z"]] [74 :let "s1" [75 :op "*" ["raw" "raw"] [76 :var "z"] [77 :op "+" ["raw" "raw"] [78 :const :other] [79 :op "*" ["raw" "raw"] [80 :var "w"] [81 :op "+" ["raw" "raw"] [82 :const :other] [83 :op "*" ["raw" "raw"] [84 :var "w"] [85 :op "+" ["raw" "raw"] [86 :const :other] [87 :op "*" ["raw" "raw"] [88 :var "w"] [89 :op "+" ["raw" "raw"] [90 :const :other] [91 :op "*" ["raw" "raw"] [92 :var "w"] [93 :op "+" ["raw" "raw"] [94 :const :other] [95 :op "*" ["raw" "raw"] [96 :var "w"] [97 :const :other]]]]]]]]]]]] [98 :let "s2" [99 :op "*" ["raw" "raw"] [100 :var "w"] [101 :op "+" ["raw" "raw"] [102 :const :other] [103 :op "*" ["raw" "raw"] [104 :var "w"] [105 :op "+" ["raw" "raw"] [106 :const :other] [107 :op "*" ["raw" "raw"] [108 :var "w"] [109 :op "+" ["raw" "raw"] [110 :const :other] [111 :op "*" ["raw" "raw"] [112 :var "w"] [113 :op "+" ["raw" "raw"] [114 :const :other] [115 :op "*" ["raw" "raw"] [116 :var "w"] [117 :const :other]]]]]]]]]] [118 :if [119 :op "<" ["raw" "raw"] [120 :var "id"] [121 :const 0]] [122 :op "-" ["raw" "raw"] [123 :var "x'2"] [124 :op "*" ["raw" "raw"] [125 :var "x'2"] [126 :op "+" ["raw" "raw"] [127 :var "s1"] [128 :var "s2"]]]] [129 :let "z'1" [130 :op "-" ["raw" "raw"] [131 :any "dom nth"] [132 :op "-" ["raw" "raw"] [133 :op "-" ["raw" "raw"] [134 :op "*" ["raw" "raw"] [135 :var "x'2"] [136 :op "+" ["raw" "raw"] [137 :var "s1"] [138 :var "s2"]]] [139 :any "dom nth"]] [140 :var "x'2"]]] [141 :if [142 :op "<" ["raw" "raw"] [143 :var "hx"] [144 :const 0]] [145 :op "-" ["raw" "raw"] [146 :const 0] [147 :var "z'1"]] [148 :var "z'1"]]]]]]]]]]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

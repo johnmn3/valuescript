@@ -1,11 +1,11 @@
 vs-record 1
 name java.nio.charset.cjk/__form5
 source src/java/nio/charset/cjk.vs
-span sha256:0109d88c1cf4ae4667ae0a3a9a84f1abe62e29d520b4023f8d8f15a656ecd099 620
+span sha256:4b2c97c9d4e2d4a153436d8668b3bbd4adf5daac84c3b9f67b4248d4f2c7ff97 660
 module meta meta.wasm sha256:eb983eddf05a2b875452c98005d20f446d348a48ace4f2594bb7dca5f17f3847 491 kind=0
 leaf meta 0 "java.nio.charset.cjk/sjis-encode"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 123 stream
+pipeline abi modules 120 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

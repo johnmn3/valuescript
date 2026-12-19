@@ -3,7 +3,6 @@ name vs.analyzer/stmt-swap-form
 source src/vs/analyzer.vs
 span sha256:8cb4fef4537d3552ad6114d62b90d5446ddf89d1fece3f7688eb36acf8cdadd2 816
 module fn fn.wasm sha256:00bc15fd1064d1aeba718cf359086ebf812203f76719895d499a2d3160a4f15e 1424 kind=1
-module meta meta.wasm sha256:02dcf2d437c621670b5114d2f971a49247609ae22fdec3df6370c28c2a2c06ef 669 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "prog-h-state-swap-stmt2"
@@ -21,20 +20,8 @@ leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "vs.core/num-lt"
 leaf fn 15 "js-nth"
 leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/stmt-swap-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01stmt-swap-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

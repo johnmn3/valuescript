@@ -4,28 +4,13 @@ source src/vs/core.vs
 span sha256:45eef98748176832b79ca60e8ceee6b412dd06b590429441b2a454d62afda4e8 168
 module fn fn.wasm sha256:56eebe3bdf62a8b532ca0b99d2c262f035ae75435b01cb10a599f3cfd8f4e0fc 450 kind=1
 module clo-ee94e46d2b15e2fc clo-ee94e46d2b15e2fc.wasm sha256:11f482abecc6e6a6c1d1c9e1ce71d60900b2ee5b9508fe8260fe295def2567b5 431 kind=1 cid=clo-ee94e46d2b15e2fc capc=3 argc=0
-module meta meta.wasm sha256:48256cc706337b8b561db5cbb8d69ecddbcb4187445ebbba7ab5c54e0e604944 694 kind=0
 leaf fn 0 "clo-ee94e46d2b15e2fc"
 leaf fn 1 "vs.core/lazy-seq-gen-w"
 leaf clo-ee94e46d2b15e2fc 0 "vs.core/prog-h-line-vec"
 leaf clo-ee94e46d2b15e2fc 1 "vs.core/rt-vcount"
 leaf clo-ee94e46d2b15e2fc 2 "vs.core/prog-h-lzpvcells"
-leaf meta 0 "vs.core/prog-h-line-chunk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-line-chunk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01leaf"
-leaf meta 10 "\x01lo"
-leaf meta 11 "\x01end"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/frame-create"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

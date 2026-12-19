@@ -1,0 +1,9 @@
+vs-record 1
+name clo-7dd20562c4f93bca
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-7dd20562c4f93bca clo-7dd20562c4f93bca.wasm sha256:507cdebe7fc0e70950163ad4b080919dc5aa1d808eaa82fe1a3902b98c5dab2f 485 kind=1 cid=clo-7dd20562c4f93bca capc=0 argc=1 arity=65
+leaf clo-7dd20562c4f93bca 0 ""
+leaf clo-7dd20562c4f93bca 1 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

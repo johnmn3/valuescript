@@ -2,26 +2,7 @@ vs-record 1
 name eve.codec/bigint->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:488d1bfe5eaaceed0db500f656649da2870f4a7d7841a013dd202ab26507d4c0 224
-module meta meta.wasm sha256:3ed9daef8500a778b5cb8d83ffbd27c4c7cfabf7111f047d95d1365f6b2d94a2 920 kind=0
 module fn fn.wasm sha256:21db946420eb111154ec68cf623424333228c31eedf1904e07d9b73661bd823d 2627 kind=1 arity=65
-leaf meta 0 "eve.codec/bigint->eve-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bigint->eve-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "BIGINT: [0xEE][0xDB][0x16][len:u32LE][two's complement, big-endian, minimal]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bigint"
 leaf fn 1 "list"
 leaf fn 2 "vs.core/num-mod"
@@ -45,12 +26,11 @@ leaf fn 19 "vs.core/rt-acc-set"
 leaf fn 20 "aset"
 leaf fn 21 "eve.codec/MAGIC-1"
 leaf fn 22 "eve.codec/put-twos!"
-inline eve.codec/tagged
-inline eve.encoding/integer->twos
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.codec/bigint->eve-bytes" ["n"] [1 :let "bs" [2 :call "eve.encoding/integer->twos" [3 :var "n"]] [4 :let "b" [5 :call "eve.codec/tagged" [6 :any "op var"] [7 :op "+" ["box" "box"] [8 :const 7] [9 :op "count" ["any"] [10 :var "bs"]]]] [11 :let "_" [12 :call "eve.codec/put-twos!" [13 :var "b"] [14 :const 3] [15 :var "bs"]] [16 :var "b"]]]]]
+pipeline abi modules 417 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.codec/bigint->eve-bytes" ["n"] [1 :let "bs" [2 :call "eve.encoding/integer->twos" [3 :var "n"]] [4 :let "b" [5 :call "eve.codec/tagged" [6 :const "#'eve.codec/TAG-BIGINT"] [7 :op "+" ["box" "box"] [8 :const 7] [9 :op "count" ["any"] [10 :var "bs"]]]] [11 :let "_" [12 :call "eve.codec/put-twos!" [13 :var "b"] [14 :const 3] [15 :var "bs"]] [16 :var "b"]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

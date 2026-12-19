@@ -2,39 +2,17 @@ vs-record 1
 name eve.map/kv-data-start-off
 source vendor/eve/src/eve/map.cljc
 span sha256:e811133923c60de97084efff00ac66af24b9fceefc091a238a3998f7198664aa 191
-module meta meta.wasm sha256:73050bf1021108722b2253f85cce97d9a56faa979e76dc389a36dd2ced082755 1046 kind=0
 module fn fn.wasm sha256:a35466f657e03e2e75d3c4cf3a348d5d182d2a9d18a040c67fb151f98e172205 1921 kind=1 arity=66
-leaf meta 0 "eve.map/kv-data-start-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kv-data-start-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Byte offset within node where KV data starts."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01data-bm"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01long"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01node-bm"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-ulong"
 leaf fn 5 "vs.core/num-long"
-inline eve.hamt-util/popcount32
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/kv-data-start-off" ["data-bm" "node-bm"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

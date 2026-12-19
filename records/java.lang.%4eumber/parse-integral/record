@@ -2,26 +2,34 @@ vs-record 1
 name java.lang.Number/parse-integral
 source src/java/lang/Number.vs
 span sha256:67ba737eafc6ba52a11daa98c6fb653b1175158c30d57680c01084e607ceb5a0 1189
-module fn fn.wasm sha256:296e7bd9f01252cb4da5fec9ec0557a0134f8595cfab5b4e841429fe49483595 5849 kind=1 arity=70
-leaf fn 0 "int"
+module fn fn.wasm sha256:c4356804fa97bf262b9414a2b2aa62fc71cf870222f0c5c94380a9fc212d671f 11972 kind=1 arity=70
+leaf fn 0 "vs.core/num-int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
-leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "values-equal"
-leaf fn 6 "java.lang.Number/two32"
-leaf fn 7 "less-than"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-or-equal"
-leaf fn 11 "java.lang.Character/digit-zeros"
-leaf fn 12 "identity"
-leaf fn 13 "quot"
-leaf fn 14 "greater-than"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Arith :add t10 t11 t12] [:Arith :add t13 [:any [:no-instance :Seqable "[:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]"]] t14] [:Arith :add t7 t8 t9] [:Arith :mul t11 t1 t13] [:Arith :mul t15 :long t10] [:Arith :mul t15 t1 t7] [:Arith :mul t16 :long t17] [:Arith :mul t8 :long t18] [:Arith :quot t14 :long t8] [:Arith :sub :long t15 t16] [:Arith :sub t14 t18 t20] [:Arith :sub t17 t11 t19] [:Join :long t20 t11] [:Join :long t21 t22] [:Join :long t9 t15] [:Join :nil t23 t6] [:Join t12 :long t24] [:Join t19 t24 t21] [:Join t22 :nil t23] [:Join t4 t2 t25] [:Join t5 t3 t26] [:Seqable t0 t27]] [:fn [[t0 t1 t2 t3 t4 t5] t6]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/parse-integral" ["s" "radix" "pos-hi" "pos-lo" "neg-hi" "neg-lo"] [1 :let "cps" [2 :any "no-axiom mapv"] [3 :let "n" [4 :any "no-axiom count"] [5 :let "c0" [6 :if [7 :any "no-axiom >"] [8 :any "dom nth"] [9 :const 0]] [10 :let "neg" [11 :any "no-axiom ="] [12 :let "k0" [13 :if [14 :let "or__0" [15 :var "neg"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :const 1] [21 :const 0]] [22 :let "lh" [23 :if [24 :var "neg"] [25 :var "neg-hi"] [26 :var "pos-hi"]] [27 :let "ll" [28 :if [29 :var "neg"] [30 :var "neg-lo"] [31 :var "pos-lo"]] [32 :if [33 :any "no-axiom >="] [34 :const nil] [35 :loop [["k" [36 :var "k0"]] ["hi" [37 :const 0]] ["lo" [38 :const 0]]] [39 :if [40 :any "no-axiom ="] [41 :if [42 :let "and__0" [43 :any "no-axiom ="] [44 :if [45 :var "and__0"] [46 :any "no-axiom ="] [47 :var "and__0"]]] [48 :const 0] [49 :if [50 :var "neg"] [51 :any "no-axiom -"] [52 :call "java.lang.Number/join64" [53 :var "hi"] [54 :var "lo"]]]] [55 :let "d" [56 :call "java.lang.Number/digit-value" [57 :any "dom nth"] [58 :var "radix"]] [59 :if [60 :any "no-axiom <"] [61 :const nil] [62 :let "t" [63 :any "no-axiom +"] [64 :let "tq" [65 :any "no-axiom quot"] [66 :let "lo2" [67 :any "no-axiom -"] [68 :let "hi2" [69 :any "no-axiom +"] [70 :if [71 :let "or__0'1" [72 :any "no-axiom >"] [73 :if [74 :var "or__0'1"] [75 :var "or__0'1"] [76 :let "and__0'1" [77 :any "no-axiom ="] [78 :if [79 :var "and__0'1"] [80 :any "no-axiom >"] [81 :var "and__0'1"]]]]] [82 :const nil] [83 :recur [84 :any "no-axiom +"] [85 :var "hi2"] [86 :var "lo2"]]]]]]]]]]]]]]]]]]]]
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "java.lang.Number/two32"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-le"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "java.lang.Character/digit-zeros"
+leaf fn 17 "vs.core/rt-same?"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/num-quot"
+leaf fn 21 "vs.core/num-gt"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t6 [:any [:no-summary "vs.core/prog--nth--2"]] t9] [:Arith :add t6 t7 t8] [:Arith :mul :long t1 t6] [:Arith :mul t7 :long t10] [:Arith :quot t9 :long t7] [:Arith :sub t9 t10 t11] [:Join :long t11 :long] [:Join :long t8 :long] [:Join t4 t2 t12] [:Join t5 t3 t13] [:Seqable t0 t14]] [:fn [[t0 t1 t2 t3 t4 t5] [:or :long :nil]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/parse-integral" ["s" "radix" "pos-hi" "pos-lo" "neg-hi" "neg-lo"] [1 :let "cps" [2 :any "no-axiom mapv"] [3 :let "n" [4 :op "count" ["any"] [5 :var "cps"]] [6 :let "c0" [7 :if [8 :op ">" ["raw" "raw"] [9 :var "n"] [10 :const 0]] [11 :any "dom nth"] [12 :const 0]] [13 :let "neg" [14 :any "= of other than numbers and chars"] [15 :let "k0" [16 :if [17 :let "or__0" [18 :var "neg"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "= of other than numbers and chars"]]] [23 :const 1] [24 :const 0]] [25 :let "lh" [26 :if [27 :var "neg"] [28 :var "neg-hi"] [29 :var "pos-hi"]] [30 :let "ll" [31 :if [32 :var "neg"] [33 :var "neg-lo"] [34 :var "pos-lo"]] [35 :if [36 :any "no-axiom vs.core/num-ge"] [37 :const nil] [38 :loop [["k" [39 :var "k0"]] ["hi" [40 :const 0]] ["lo" [41 :const 0]]] [42 :if [43 :op "=" ["raw" "raw"] [44 :var "k"] [45 :var "n"]] [46 :if [47 :let "and__0" [48 :op "=" ["raw" "raw"] [49 :var "hi"] [50 :const 0]] [51 :if [52 :var "and__0"] [53 :op "=" ["raw" "raw"] [54 :var "lo"] [55 :const 0]] [56 :var "and__0"]]] [57 :const 0] [58 :if [59 :var "neg"] [60 :op "-" ["raw" "raw"] [61 :op "*" ["raw" "raw"] [62 :op "-" ["raw" "raw"] [63 :const 0] [64 :var "hi"]] [65 :const "#'java.lang.Number/two32"]] [66 :var "lo"]] [67 :call "java.lang.Number/join64" [68 :var "hi"] [69 :var "lo"]]]] [70 :let "d" [71 :call "java.lang.Number/digit-value" [72 :any "dom nth"] [73 :var "radix"]] [74 :if [75 :op "<" ["raw" "raw"] [76 :var "d"] [77 :const 0]] [78 :const nil] [79 :let "t" [80 :op "+" ["raw" "raw"] [81 :op "*" ["raw" "raw"] [82 :var "lo"] [83 :var "radix"]] [84 :var "d"]] [85 :let "tq" [86 :op "quot" ["raw" "raw"] [87 :var "t"] [88 :const "#'java.lang.Number/two32"]] [89 :let "lo2" [90 :op "-" ["raw" "raw"] [91 :var "t"] [92 :op "*" ["raw" "raw"] [93 :var "tq"] [94 :const "#'java.lang.Number/two32"]]] [95 :let "hi2" [96 :op "+" ["raw" "raw"] [97 :op "*" ["raw" "raw"] [98 :var "hi"] [99 :var "radix"]] [100 :var "tq"]] [101 :if [102 :let "or__0'1" [103 :op ">" ["raw" "raw"] [104 :var "hi2"] [105 :var "lh"]] [106 :if [107 :var "or__0'1"] [108 :var "or__0'1"] [109 :let "and__0'1" [110 :any "= of other than numbers and chars"] [111 :if [112 :var "and__0'1"] [113 :op ">" ["raw" "raw"] [114 :var "lo2"] [115 :var "ll"]] [116 :var "and__0'1"]]]]] [117 :const nil] [118 :recur [119 :op "+" ["raw" "raw"] [120 :var "k"] [121 :const 1]] [122 :var "hi2"] [123 :var "lo2"]]]]]]]]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

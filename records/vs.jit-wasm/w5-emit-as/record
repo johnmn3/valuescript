@@ -2,12 +2,12 @@ vs-record 1
 name vs.jit-wasm/w5-emit-as
 source src/vs/jit_wasm.vs
 span sha256:f789df1e8440ee0c0458c045cecd8015f2998a4557a79d5ffb14334284f97976 160
-module fn fn.wasm sha256:8b62c4afa42996ccec526e9b0d9afb035656eb8be79472925d12c4bf34e3aa54 1343 kind=1
+module fn fn.wasm sha256:9420172c167fcf196a450bf50b20ce81b4d07f04df38ac34cd4ac35cb03bff50 1203 kind=1
 module meta meta.wasm sha256:7389fc5f47614a555a57fece8616bd18c28591b29015e2d091de4a153b4aaf8f 705 kind=0
-leaf fn 0 "vs.jit-wasm/w5-emit-rung"
-leaf fn 1 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-equals"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.jit-wasm/w5-emit-rung"
+leaf fn 3 "vs.jit-wasm/w5-emit-as-boxed"
 leaf meta 0 "vs.jit-wasm/w5-emit-as"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,6 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

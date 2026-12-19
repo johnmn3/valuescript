@@ -2,31 +2,14 @@ vs-record 1
 name eve.encoding/big-integer?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2d90b01d2b029622745fa10d310027aa2144fb5731c1dff6e8f88758e4c94238 173
-module meta meta.wasm sha256:d363d571218e126e33231f7b228bc40d7e7de5afd773181738ff8dde331ac307 899 kind=0
 module fn fn.wasm sha256:09e7f42855dab850e010319f0d7b96d4ffbad39ddb18bba459803d8a9a80d9c4 666 kind=1 arity=65
-leaf meta 0 "eve.encoding/big-integer?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01big-integer?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An integer of an arbitrary-precision type (VS's clojure.lang.BigInt): eve.codec writes it by its magnitude."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "vs.core/num-int?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 420 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 387 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/big-integer?" ["v"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-integer?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

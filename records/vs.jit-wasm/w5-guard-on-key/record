@@ -3,21 +3,8 @@ name vs.jit-wasm/w5-guard-on-key
 source src/vs/jit_wasm.vs
 span sha256:a31833dbd6030612c91c9986580531c15a620b62c62aca0c04e7c11f3d5138e1 31
 module fn fn.wasm sha256:ff27922bbaf093b82e75a6149c2245673aa75e2e504f51029e49d1969a716c9b 338 kind=1
-module meta meta.wasm sha256:f832b88117e601e84c6f8c2b97d801867b0ec2aedb0b426c342aaa82254a70cf 652 kind=0
-leaf meta 0 "vs.jit-wasm/w5-guard-on-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-guard-on-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.core/prog-h-clf-dir
 source src/vs/core.vs
 span sha256:4dd9de1da462cefac15f0d9759a6661e4c3e9b5dc3f8da0f1db555e125cce851 1540
 module fn fn.wasm sha256:b2e694cff231fd4fe7428b43aecbc965d444bf1e3841b1c0e1b16def06910d72 9120 kind=1
-module meta meta.wasm sha256:92d7c3d5cc6a33d56b19432733b0c580f31586d95316c9730028a8965cd54ad7 670 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-strlen-gt?"
 leaf fn 2 "vs.core/num-add"
@@ -50,25 +49,12 @@ leaf fn 42 "vs.core/prog-h-cs-case"
 leaf fn 43 "vs.core/rt-strlen"
 leaf fn 44 "vs.core/num-lt"
 leaf fn 45 "vs.core/rt-first-char"
-leaf meta 0 "vs.core/prog-h-clf-dir"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-clf-dir"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-clf-digit?
 inline vs.core/prog-h-cs-char-at
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-throwable
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/rt-vec0"]] :boolean :boolean [:any [:no-summary "vs.core/rt-str-all"]] [:any [:no-summary "vs.core/rt-seqat"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

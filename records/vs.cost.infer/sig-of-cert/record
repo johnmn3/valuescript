@@ -10,7 +10,6 @@ module clo-679f471a777a50b2 clo-679f471a777a50b2.wasm sha256:c7959ddccbd186d530c
 module clo-13234fb944f60443 clo-13234fb944f60443.wasm sha256:acbeb2fa066d8223478338cc978e3f801680ea77a6a1e40731efaee58b4c9726 422 kind=1 cid=clo-13234fb944f60443 capc=1 argc=1
 module clo-c71ca76cbd61b47b clo-c71ca76cbd61b47b.wasm sha256:eaff63574f3cdb984412b403a0e8610d3264057b9c3e2e117ed96533b7078b1c 437 kind=1 cid=clo-c71ca76cbd61b47b capc=0 argc=1
 module clo-0e58532eaaf8ee42 clo-0e58532eaaf8ee42.wasm sha256:68232951e8947a2799538534f4e27ebde6717b7973b6d73da1d43b4a73ded910 369 kind=1 cid=clo-0e58532eaaf8ee42 capc=1 argc=1
-module meta meta.wasm sha256:dad8c4eae97b1da1395e3fa0554cb8871d6c55c75dd893af03164902c6133b57 723 kind=0
 leaf fn 0 "\x02:cir"
 leaf fn 1 "get"
 leaf fn 2 "nth"
@@ -75,26 +74,12 @@ leaf clo-13234fb944f60443 0 "nth"
 leaf clo-c71ca76cbd61b47b 0 "nth"
 leaf clo-0e58532eaaf8ee42 0 "nth"
 leaf clo-0e58532eaaf8ee42 1 "get"
-leaf meta 0 "vs.cost.infer/sig-of-cert"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sig-of-cert"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-starts?
 inline vs.cost.infer/v-join
 inline vs.cost.infer/v-map2
 inline vs.cost.infer/v-range
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t0 [:key :bound] [:or :nil t1]] [:Get t0 [:key :c15] [:or :nil t1]] [:Get t0 [:key :cir] t4] [:Get t0 [:key :dom] t5] [:Get t0 [:key :kept] [:or :nil t1]] [:Get t0 [:key :sigma] [:or :nil t1]] [:Get t1 [:key :coef] t2] [:Get t1 [:key :const] t3] [:Seqable t10 t11] [:Seqable t2 t10] [:Seqable t4 t6] [:Seqable t5 t7] [:Seqable t6 t9] [:Seqable t7 t8]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

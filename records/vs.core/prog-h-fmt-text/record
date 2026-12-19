@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-text
 source src/vs/core.vs
 span sha256:1d0ff41cfe703c53f4c8d841e2541682018d6b3182cc36c8bb109fae7e4386bf 214
-module fn fn.wasm sha256:457055ccc4432c1e94e0dbdd6351a8bd49a040a2fa56bfc347ba040f9be15ae5 2071 kind=1
-module meta meta.wasm sha256:85573996dfc913e5925b401106a58407ebcff2282d73b420519588da628dc9c7 696 kind=0
+module fn fn.wasm sha256:52a7d0c0fed850d5b5aeda3f8b98562f0b3766f9be01536b5db9c1948200cdde 2227 kind=1
 leaf fn 0 "vs.core/rt-text-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.core/rt-text-subs3"
@@ -14,27 +13,12 @@ leaf fn 6 "vs.core/char-upper-case"
 leaf fn 7 "vs.core/prog-h-fmt-justify"
 leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-fmt-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01w"
-leaf meta 12 "\x01p"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-upper
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t2 [:any [:no-summary "vs.core/rt-text-count"]] t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-scat"]]]]]
 typed 0 any,any,long,any>any fn$t0
 typed 1 any,any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

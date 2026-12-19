@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6k-emit-coll-abs-of-local
 source src/vs/wasm/backend.vs
 span sha256:a465c1a6064648359b6a26c0a5f2189d230433cd7ff913e28534064e6a7db983 228
 module fn fn.wasm sha256:7a12275756c746c82304a6ada87ba21f404de67d8dcb9ce3857d356b941f5eff 621 kind=1
-module meta meta.wasm sha256:87b3f09585e0bfa612c41f8506b1b5727b3db11b497f002f42ff63ff4b1df421 839 kind=0
 leaf fn 0 "\x01wasm\x00do"
 leaf fn 1 "\x01wasm\x00set!"
 leaf fn 2 "vs.compiler-utils/form-nth"
@@ -13,26 +12,10 @@ leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
 leaf fn 7 "vs.compiler-utils/dsl-list3"
 leaf fn 8 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
-leaf meta 0 "vs.wasm.backend/d-w6k-emit-coll-abs-of-local"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6k-emit-coll-abs-of-local"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6k-emit-coll-abs-of-local: coll-ref-abs of the value in wasm local slot"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01slot"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

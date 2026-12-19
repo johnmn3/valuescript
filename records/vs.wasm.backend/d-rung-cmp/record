@@ -3,7 +3,6 @@ name vs.wasm.backend/d-rung-cmp
 source src/vs/wasm/backend.vs
 span sha256:ac257405d77f3ea781ba66550accbf410763e7e9ae641947d7e17241c4b01f06 1121
 module fn fn.wasm sha256:7b521adbe7de81c19dd17f1047fed289b6266c142b5b33c5ea1b42f45fe880bb 7994 kind=1
-module meta meta.wasm sha256:5ece51abc4ed0949326df81167c64d1f810127bdd70243eb82da8c25c2a480c6 1105 kind=0
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.wasm.backend/d-rung-eq-door"
@@ -19,26 +18,8 @@ leaf fn 11 "\x01wasm\x00not="
 leaf fn 12 "vs.compiler-utils/dsl-list3"
 leaf fn 13 "\x01wasm\x00f64-convert-i64"
 leaf fn 14 "vs.compiler-utils/dsl-list2"
-leaf meta 0 "vs.wasm.backend/d-rung-cmp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-cmp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-cmp: a fused two-operand test \xe2\x80\x94 both long: the i64 compare (11 lt 12 gt 13 le 14 ge 15 eq 16 ne); a Double in the mix:\x0a   both operands as f64 (a long converted), the f64 compare. 78 (unit N): (== a b), eq in either class. Pair 2: an operand the\x0a   rung does not class (jw/w5-rung-test? admits it for 15 / 16 only) is THE EQ DOOR"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01test"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01op"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

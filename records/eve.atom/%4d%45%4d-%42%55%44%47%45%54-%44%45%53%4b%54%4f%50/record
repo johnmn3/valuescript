@@ -3,26 +3,13 @@ name eve.atom/MEM-BUDGET-DESKTOP
 source vendor/eve/src/eve/atom.cljc
 span sha256:803a2251bdd4366e16d428f59660a42d19f6a9b972d895024e0c889b979dad97 416
 module value value.wasm sha256:79687ccda534c3b60b02239940a2d0aebb785dac520ef99898bdfdcbf40dedbc 555 kind=2
-module meta meta.wasm sha256:9794240bfa69ff427628588c7c855ceb7b9f928f80efd32ab237b03c81ead39b 1053 kind=0
 leaf value 0 "eve.atom/MEM-BUDGET-DESKTOP"
 leaf value 1 "vs.core/rt-lng-bits"
 leaf value 2 "vs.core/rt-def-set!"
-leaf meta 0 "eve.atom/MEM-BUDGET-DESKTOP"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01MEM-BUDGET-DESKTOP"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The desktop per-domain in-mem budget default: 2 GB. A developer-settable\x0a   DEFAULT for a domain's :mem-budget \xe2\x80\x94 pass it (or your own byte count) to\x0a   persistent-atom-domain / atom-domain; nothing applies it for you, and it\x0a   is a parameter, not a ceiling compiled into the allocator: growth past\x0a   it is refused with a named error, never the host's hard OOM."
-leaf meta 10 "zipmap"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:any [:arity "vs.core/num-mul" 4]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/MEM-BUDGET-DESKTOP" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

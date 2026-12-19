@@ -2,26 +2,7 @@ vs-record 1
 name eve.set/collect-retire-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:89dcd93bbae9b7ee6cdb1a0df309ab6602618c3c21f794982a210ab75cf3a5c9 834
-module meta meta.wasm sha256:fe882afb390391eec8920cf8ca12cb1cd2865abb50dd1160f64bdc5b21947ab6 968 kind=0
 module fn fn.wasm sha256:ade6ee01773031de8362386b29880c6a6cf6a1ac80abbb8433ba714b2cffdb1b 3831 kind=1 arity=66
-leaf meta 0 "eve.set/collect-retire-diff-offsets"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01collect-retire-diff-offsets"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Collect all slab offsets that would be freed by -sab-retire-diff!.\x0a   Returns a vector of offsets to free when the epoch is safe."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01old-set"
-leaf meta 12 "\x01new-value"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
@@ -45,12 +26,11 @@ leaf fn 19 "deref"
 leaf fn 20 "conj!"
 leaf fn 21 "vreset!"
 leaf fn 22 "persistent!"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.set/collect-retire-diff-offsets" ["old-set" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :let "result" [13 :any "no-axiom clojure.core/volatile!"] [14 :let "_" [15 :if [16 :call "eve.set/eve-hash-set?" [17 :var "new-value"]] [18 :let "new-root-off" [19 :call "eve.slab-io/read-i32" [20 :var "sio"] [21 :call "eve.deftype-proto.data/-root-header-off" [22 :var "new-value"]] [23 :any "op var"]] [24 :call "eve.set/collect-hamt-diff-offsets" [25 :var "sio"] [26 :var "root-off"] [27 :var "new-root-off"] [28 :var "result"]]] [29 :call "eve.set/collect-hamt-offsets" [30 :var "sio"] [31 :var "root-off"] [32 :var "result"]]] [33 :let "_'1" [34 :if [35 :any "no-axiom vs.core/num-not-equals"] [36 :let "volf1359264912_r0" [37 :var "result"] [38 :any "no-axiom clojure.core/vreset!"]] [39 :const nil]] [40 :any "no-axiom clojure.core/persistent!"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.set/collect-retire-diff-offsets" ["old-set" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :const "#'eve.set/SABSETROOT_ROOT_OFF_OFFSET"]] [12 :let "result" [13 :any "no-axiom clojure.core/volatile!"] [14 :let "_" [15 :if [16 :call "eve.set/eve-hash-set?" [17 :var "new-value"]] [18 :let "new-root-off" [19 :call "eve.slab-io/read-i32" [20 :var "sio"] [21 :call "eve.deftype-proto.data/-root-header-off" [22 :var "new-value"]] [23 :const "#'eve.set/SABSETROOT_ROOT_OFF_OFFSET"]] [24 :call "eve.set/collect-hamt-diff-offsets" [25 :var "sio"] [26 :var "root-off"] [27 :var "new-root-off"] [28 :var "result"]]] [29 :call "eve.set/collect-hamt-offsets" [30 :var "sio"] [31 :var "root-off"] [32 :var "result"]]] [33 :let "_'1" [34 :if [35 :any "no-axiom vs.core/num-not-equals"] [36 :let "volf1359264912_r0" [37 :var "result"] [38 :any "no-axiom clojure.core/vreset!"]] [39 :const nil]] [40 :any "no-axiom clojure.core/persistent!"]]]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

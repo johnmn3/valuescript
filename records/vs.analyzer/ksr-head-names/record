@@ -3,7 +3,6 @@ name vs.analyzer/ksr-head-names
 source src/vs/analyzer.vs
 span sha256:dc4e3b467dbd26daf93e1b3ccfeeae751937a5854b4313c1778423c83c9c7f55 530
 module value value.wasm sha256:9562cf1e8a87797caf91e6ae9f1906841683a490e8b477fed6516a132d06dfec 1289 kind=2
-module meta meta.wasm sha256:b2f51508787ed18de9a884bb65e1995999e9c3e6729463e62fa4133d844e05e3 416 kind=0
 leaf value 0 "vs.analyzer/reader-accum-new"
 leaf value 1 "let"
 leaf value 2 "loop"
@@ -41,9 +40,7 @@ leaf value 33 "nth"
 leaf value 34 "vs.analyzer/reader-symbol"
 leaf value 35 "vs.analyzer/reader-accum-push"
 leaf value 36 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/ksr-head-names"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:any [:no-summary "vs.analyzer/make-vector"]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

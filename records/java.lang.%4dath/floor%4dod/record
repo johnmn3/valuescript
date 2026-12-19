@@ -2,10 +2,10 @@ vs-record 1
 name java.lang.Math/floorMod
 source src/java/lang/Math.vs
 span sha256:1162b77fe188f01cdc5c418bcb8169d11cf06084090c11ad2abad0fab8146624 39
-module fn fn.wasm sha256:6b872661af788bc8afa090096083b0d2526fc92645451d3c72703a998b142930 1165 kind=1 arity=66
+module fn fn.wasm sha256:2c4195855f436c837ac584a927dbea9d7faad200a6a3510a6d9ee31be90f03dd 1399 kind=1 arity=66
 leaf fn 0 "floorMod"
 leaf fn 1 "java.lang.StrictMath/-longs!"
-leaf fn 2 "values-equal"
+leaf fn 2 "=="
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "java.lang.ArithmeticException"
 leaf fn 5 "\x02:message"
@@ -13,12 +13,16 @@ leaf fn 6 "/ by zero"
 leaf fn 7 "\x02:cause"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "throw-error"
-leaf fn 10 "rem"
-leaf fn 11 "values-not-equal"
-leaf fn 12 "less-than"
+leaf fn 10 "vs.core/num-rem"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-not-equals"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 t1 t4] [:Arith :rem t0 t1 t3] [:Join t4 t3 t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/floorMod" ["x" "y"] [1 :call "java.lang.StrictMath/floorMod" [2 :var "x"] [3 :var "y"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

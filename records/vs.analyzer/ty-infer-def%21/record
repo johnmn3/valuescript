@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:2c0064bf5eb0b269a4bcbca4e606518c7a9fd5833069473801e9fa9d828b19ab 3862
 module fn fn.wasm sha256:c2c88d77384239830a7ebb5af96fae54d97f0a6f9d8b871dd71166ef2b8d6336 11677 kind=1
 module clo-676eee4a0f294bd2 clo-676eee4a0f294bd2.wasm sha256:2608d1be2cf39817fe0292e2c39365662b5cc148ce5e5dc91bf471784f88eb70 400 kind=1 cid=clo-676eee4a0f294bd2 capc=0 argc=2
-module meta meta.wasm sha256:ba549366963f8a44c09677a382e8bb06d41fb06b6cf7ab379cf3c53c47daa878 710 kind=0
 leaf fn 0 "name"
 leaf fn 1 "/"
 leaf fn 2 "vs.analyzer/ty-in-str?"
@@ -98,23 +97,6 @@ leaf fn 89 "vs.analyzer/ty-memo-on"
 leaf clo-676eee4a0f294bd2 0 "nth"
 leaf clo-676eee4a0f294bd2 1 "vs.analyzer/ty-slot-texts"
 leaf clo-676eee4a0f294bd2 2 "assoc"
-leaf meta 0 "vs.analyzer/ty-infer-def!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-infer-def!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01d"
-leaf meta 10 "\x01nsc"
-leaf meta 11 "\x01flags"
-leaf meta 12 "\x01proto"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-fn-cs
 inline vs.analyzer/ty-in?
@@ -128,5 +110,8 @@ inline vs.analyzer/ty-text
 inline vs.analyzer/ty-trace?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t4] [:Get t2 :string [:or :nil t5]] [:Get t2 [:any [:no-summary "vs.core/rt-text-subs2"]] [:or :nil t6]] [:Join [:tuple] t6 t7] [:Join t7 t5 t4] [:Seqable t4 t8]] [:fn [[t0 t1 t2 t3] :long]]]
 typed 0 any,any,any,any>long fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-infer-def! vs.analyzer/ty-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

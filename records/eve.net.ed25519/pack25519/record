@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.ed25519/pack25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:a948849d926a91f8adae5f24c77bfd67a6deac091f1c3a41363c60574974d217 757
-module meta meta.wasm sha256:51ea2da2a0a2ce9bbede54e8739b7b54473cf0fcf4577abaebe0eee97f96ca9c 853 kind=0
 module fn fn.wasm sha256:9c312e597aafcc2270999793641655315aea223ccb7b633adb4603ab4dbde109 2394 kind=1 arity=65
-leaf meta 0 "eve.net.ed25519/pack25519"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pack25519"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the 32 little-endian bytes of the canonical value (in [0, p))"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-d156738a912d081e"
 leaf fn 1 "transient"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -40,10 +22,11 @@ leaf fn 15 "reduce"
 leaf fn 16 "clo-c029e6c802b21abf"
 leaf fn 17 "mapcat"
 leaf fn 18 "vec"
-inline eve.net.ed25519/car
 type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ed25519/pack25519" ["n"] [1 :let "minus-p" [2 :fn []] [3 :let "t" [4 :any "no-axiom reduce"] [5 :any "no-axiom vec"]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

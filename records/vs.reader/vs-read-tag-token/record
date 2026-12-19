@@ -3,7 +3,6 @@ name vs.reader/vs-read-tag-token
 source src/vs/reader.vs
 span sha256:4004803682a5f116e9e58c0d7580fb3ce391c8c1586023d6aef2cf034df34a69 552
 module fn fn.wasm sha256:6b5f04cdb91f123f8f457674c08e0d9f2faad7385bf5915be199c49f16f34f9f 2679 kind=1
-module meta meta.wasm sha256:3beeae1f9ee990f7ef3b4b38fe9f29c028b6c3a29965b4b14f7ece28c9bd6364 673 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-lt"
@@ -15,20 +14,8 @@ leaf fn 7 "'"
 leaf fn 8 "str"
 leaf fn 9 "vs.reader/reader-error!"
 leaf fn 10 "vs.reader/cursor-slice"
-leaf meta 0 "vs.reader/vs-read-tag-token"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-tag-token"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

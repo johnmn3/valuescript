@@ -2,29 +2,7 @@ vs-record 1
 name eve.set/set-equiv?
 source vendor/eve/src/eve/set.cljc
 span sha256:1d1a98906a5eeb5b67b73a1bcec934b028d52a9f640c230c8a49935fe5c4a2fc 507
-module meta meta.wasm sha256:dd19f693aa76f3d96e0ca30398d27f2571e731be0028b57e2e3bff18a25c664d 977 kind=0
 module fn fn.wasm sha256:7c80f8023770cbb3456445ffaf1c3f2cad8f5a043fc64ca9e750d508acc63be2 1293 kind=1 arity=68
-leaf meta 0 "eve.set/set-equiv?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01set-equiv?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The set at root-off (cnt values) equals other: a set of as many values,\x0a   each of them in this one."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01root-off"
-leaf meta 13 "\x01cnt"
-leaf meta 14 "\x01other"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.set/eve-set?"
 leaf fn 1 "eve.core/ICounted--vs-t--count"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -34,11 +12,10 @@ leaf fn 5 "eve.core/ISeqable--vs-t--seq"
 leaf fn 6 "seq?"
 leaf fn 7 "eve.core/host-seq"
 leaf fn 8 "every?"
-inline eve.core/count
-inline eve.core/seq
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5]] [:fn [[t0 t1 t2 t3] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/set-equiv?" ["sio" "root-off" "cnt" "other"] [1 :let "and__0" [2 :call "eve.set/eve-set?" [3 :var "other"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :any "no-axiom every?"] [11 :var "and__1"]]] [12 :var "and__0"]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

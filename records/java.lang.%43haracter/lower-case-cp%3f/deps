@@ -1,5 +1,5 @@
-=
 java.lang.Character/upper-cp
-not=
+vs.core/num-equals
+vs.core/num-not-equals
 vs.macros/defn-core
 vs.macros/or-core

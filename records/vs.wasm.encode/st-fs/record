@@ -3,24 +3,8 @@ name vs.wasm.encode/st-fs
 source src/vs/wasm/encode.vs
 span sha256:772e19abd13ded75b1bee7fbfc3f8347e561364d48997df836c2559244bb7318 37
 module fn fn.wasm sha256:529cf9a5deb49cb7929cf461af4dcbd72c1501b56d11445805314f3cf788f208 368 kind=1
-module meta meta.wasm sha256:745f700a7adb540cbde8eb1aa6fdf4d0177ec6f9edda57cac119a5b4d5e0bdda 714 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf meta 0 "vs.wasm.encode/st-fs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01st-fs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

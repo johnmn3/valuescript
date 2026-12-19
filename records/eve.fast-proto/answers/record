@@ -3,28 +3,15 @@ name eve.fast-proto/answers
 source vendor/eve/src/eve/fast_proto.cljc
 span sha256:7447ff1ca5aedaadc3192c58b459f988c2769c5e9364bc8d5615d338c21a867f 260
 module value value.wasm sha256:911de0e7de8b3aeb25a7c5889fb6a19d9def1a01b3f723062e292945b827158b 532 kind=2
-module meta meta.wasm sha256:f795ba4f8bec79dc10f9ed8d8bf345a3ce6b56394fd59c94bc33424d1135c830 732 kind=0
 leaf value 0 "eve.fast-proto/answers"
 leaf value 1 "java.util.concurrent.ConcurrentHashMap"
 leaf value 2 "vs.interop/construct"
 leaf value 3 "vs.core/rt-def-set!"
-leaf meta 0 "eve.fast-proto/answers"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.fast-proto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01answers"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:tag"
-leaf meta 9 "\x01java.util.concurrent.ConcurrentHashMap"
-leaf meta 10 "\x02:private"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:any :apply-unknown]
-pipeline abi modules 163 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 167 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.fast-proto/answers" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

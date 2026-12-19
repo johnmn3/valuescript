@@ -3,7 +3,6 @@ name vs.analyzer/zh-sp-fresh-comb?
 source src/vs/analyzer.vs
 span sha256:b2e19aa837b10c52d0e215840560daaf63e203e41d1efe8ab08365b37babdbdd 186
 module fn fn.wasm sha256:669a7193daf0f79ab238ea141620ce49f32e254b92a61786796eadcc00a8c1ce 8268 kind=1
-module meta meta.wasm sha256:b47119ff6ce517870e1421041946387edd9d3595a0e65bd281fe5d532bbc2fa0 673 kind=0
 leaf fn 0 "take"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -24,21 +23,8 @@ leaf fn 16 "keep-indexed"
 leaf fn 17 "reductions"
 leaf fn 18 "take-nth"
 leaf fn 19 "drop-while"
-leaf meta 0 "vs.analyzer/zh-sp-fresh-comb?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-sp-fresh-comb?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-comb
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

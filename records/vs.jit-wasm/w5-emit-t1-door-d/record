@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-t1-door-d
 source src/vs/jit_wasm.vs
 span sha256:d751bc60a958532c5e8d5bd15b3e94ad863254b6111d21813d9fb409e0f27920 1259
-module fn fn.wasm sha256:62117217efc8ae1596cdc17786362139299aedf5c5baea36d861c90e2d840ad2 8690 kind=1
-module meta meta.wasm sha256:2ffae95b641d03323c0dabf8a5a8c80ae50414d1fecf238bf8526396560c77e0 727 kind=0
+module fn fn.wasm sha256:7069af56c4f958c79eca8a7fc66703438ea6916a452e155d7ab4549d27a43b8a 11042 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.core/num-le"
@@ -56,24 +55,6 @@ leaf fn 48 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 49 "long"
 leaf fn 50 "vs.core/num-mul"
 leaf fn 51 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-emit-t1-door-d"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-t1-door-d"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01op"
-leaf meta 13 "\x01j"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-emit-dbl-op
@@ -91,5 +72,8 @@ inline vs.jit-wasm/w6-mt-dbl
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-emit-t1-door-d vs.jit-wasm/w5-t1-x-idx vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

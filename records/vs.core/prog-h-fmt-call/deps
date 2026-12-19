@@ -1,12 +1,6 @@
-clojure.core/merge
-list
-vs.core/prog-h-def-meta!
 vs.core/rt-call3
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-var-find
-vs.core/rt-var-of-fn
 vs.core/rt-vconj
 vs.core/rt-vec0
 vs.macros/defn-core

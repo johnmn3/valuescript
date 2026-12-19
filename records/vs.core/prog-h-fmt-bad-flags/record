@@ -3,7 +3,6 @@ name vs.core/prog-h-fmt-bad-flags
 source src/vs/core.vs
 span sha256:d76600166e59f5109fcdafc628359a05bd0ed6e052f97bafa3de3da732d0bd51 212
 module fn fn.wasm sha256:e67fbd793ad74e0c4bba2ab901f7222dafb2aca867656664d0d0d86ee4ffc04b 580 kind=1
-module meta meta.wasm sha256:57feb9405a9d5ba0e9cf25b3221a6be2f0afbab42fdcd44ec350d92f7c064d23 670 kind=0
 leaf fn 0 "vs.core/prog-h-fmt-flags-str"
 leaf fn 1 "Flags = '"
 leaf fn 2 "vs.core/rt-scat"
@@ -14,21 +13,9 @@ leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "\x02:flags"
 leaf fn 8 "vs.core/rt-passoc"
 leaf fn 9 "throw-error"
-leaf meta 0 "vs.core/prog-h-fmt-bad-flags"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-bad-flags"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-ex
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6k-emit-type-byte
 source src/vs/wasm/backend.vs
 span sha256:4380ac214a8649edfa783b68dfcf8f08405642f239a1ce1d8f7314657e028c1d 1883
 module fn fn.wasm sha256:1b7931447f844600ace843791513277260b36c3304d47b0bf29f7f54216542f2 2327 kind=1
-module meta meta.wasm sha256:29816283798da554e927358531c8b8d12c9f41622df51d0d7ad07a137225ba97 1105 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
@@ -34,31 +33,14 @@ leaf fn 26 "vs.compiler-utils/dsl-list6"
 leaf fn 27 "\x01wasm\x00bit-or"
 leaf fn 28 "\x01wasm\x00unreachable"
 leaf fn 29 "vs.compiler-utils/pair"
-leaf meta 0 "vs.wasm.backend/d-w6k-emit-type-byte"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6k-emit-type-byte"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6k-emit-type-byte: a slab value's collection type byte \xe2\x80\x94 MAP 237 (238 with the SET flag @+325, hamt.vs ROOT_FLAGS_OFF), VEC 18, LIST 19,\x0a   an RB root's tag (20 / 23, any other tag traps), a CID-0 block 26 (T_SSTRUCT tag) or 0 \xe2\x80\x94 and -1 for nil, a handle\x0a   or any other block; the operand set once into the w6k scratch -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01operand"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-w6k-emit-handle-p
 inline vs.wasm.backend/d-w6k-emit-lo
 inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/d-w6k-emit-tag
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

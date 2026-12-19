@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-promise-ms
 source src/vs/core.vs
 span sha256:39f130570d67ef1a093073b20e1dbb6bd03aab270268156e3d5897a69ef51479 85
-module fn fn.wasm sha256:01d0fbacb401c1d48d52d0724fe090637123e45a7c05c500aeaf1fa41901dfdd 841 kind=1
+module fn fn.wasm sha256:797c5dd9e02fa6d67614f6c522ce7690dfa8973e175bab01eb2e683cfc79a773 1153 kind=1
 module meta meta.wasm sha256:7b294f57b6099401ee9d2f186217d022b3daebb3df81f5f9fd0bd07ab59ab0c0 665 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-trunc"
@@ -27,5 +27,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-await-timeout-ms
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-trunc"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

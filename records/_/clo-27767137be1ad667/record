@@ -1,0 +1,14 @@
+vs-record 1
+name clo-27767137be1ad667
+source src/clojure/lang/Util.vs
+span sha256:547bafb5001d82517e632384034f650c8b3663afc9636fa0949c885152f1b80a 988
+module clo-27767137be1ad667 clo-27767137be1ad667.wasm sha256:2845e1093b97475e1102ef0d00e29778183801ccc802566546cf7b011880c3e3 1536 kind=1 cid=clo-27767137be1ad667 capc=0 argc=2 arity=66
+leaf clo-27767137be1ad667 0 "first"
+leaf clo-27767137be1ad667 1 "clojure.lang.Util/java-hash"
+leaf clo-27767137be1ad667 2 "vs.core/num-bnot"
+leaf clo-27767137be1ad667 3 "second"
+leaf clo-27767137be1ad667 4 "vs.core/rt-lng-bits"
+leaf clo-27767137be1ad667 5 "vs.core/num-add"
+leaf clo-27767137be1ad667 6 "vs.core/num-uint"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

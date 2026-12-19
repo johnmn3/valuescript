@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-let-core
 source src/vs/analyzer.vs
 span sha256:34dbf4d3b7794da440d3d3fe4538448b29365730a7ffe8067fe81738e8c955c3 1335
-module fn fn.wasm sha256:2ac19ea9d2a420cd85177723f2214a82999c2719ea7743f97d4a3e4a7da106c6 4049 kind=1
+module fn fn.wasm sha256:df96d4dff4945780857273d7a22504aa1ecbf43892591e8b7d96c78e2a717fb5 4205 kind=1
 module meta meta.wasm sha256:4b2132aaebbcad346fbaebd6516984f7957eebdd40a5327d18b6f935a621711f 708 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"
@@ -49,6 +49,9 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[:nil [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/vs-let-core vs.analyzer/sbv-let-hit? vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

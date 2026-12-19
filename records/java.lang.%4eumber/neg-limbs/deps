@@ -1,4 +1,4 @@
--
-=
 java.lang.Number/two32
+vs.core/num-equals
+vs.core/num-sub
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.analyzer/rd-text-rewrite
 source src/vs/analyzer.vs
 span sha256:ba34ec469c6a73452ed2937b794d87ba40d15dd5a14d4aca081cce50a9575736 1063
 module fn fn.wasm sha256:49e9fb0165da757519c12e6b6a7e2aa9fb04efce2a5fd90b7c101f558cfadba4 8094 kind=1
-module meta meta.wasm sha256:9105e8920eef36518501cf40f3c0ec4cd0321c3244402010f4e82bdad864a8dd 684 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 2 "fn"
@@ -52,26 +51,14 @@ leaf fn 44 "vs.analyzer/make-vector"
 leaf fn 45 "vs.analyzer/rd-record-e!"
 leaf fn 46 "vs.analyzer/rd-slurp-arm"
 leaf fn 47 ": deferred"
-leaf meta 0 "vs.analyzer/rd-text-rewrite"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-text-rewrite"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-binders-ok?
 inline vs.analyzer/rd-earlier-reads?
 inline vs.analyzer/rd-name-ok?
 inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
 type 1 [:all [t0 t1 t2] [[:Join :nil t0 t2]] [:fn [[t0 [:or :nil t1]] t2]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/rd-text-rewrite vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:eec4410cccb5a243206b599e996c4887ff600abcef77e826cb16959b974967ac 292
 module fn fn.wasm sha256:60ecfb5b4fc6065653e9d4e152efafd843491076fca960cc64a9776802b9a31e 1160 kind=1
 module clo-56e5786cd3e60bf1 clo-56e5786cd3e60bf1.wasm sha256:2570d04ea6b2dd5b60f2322817a5abdc679e7467cb2e82b96014a3212e8abdc8 358 kind=1 cid=clo-56e5786cd3e60bf1 capc=1 argc=0
-module meta meta.wasm sha256:58afc6e07ab5df454073bce85fd9dfe8bbb350b565840b70ade38ae74dbbfb50 662 kind=0
 leaf fn 0 "clo-56e5786cd3e60bf1"
 leaf fn 1 "vs.core/rt-try0"
 leaf fn 2 "vs.core/rt-thrown?"
@@ -18,21 +17,15 @@ leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "throw-error"
 leaf fn 11 "vs.core/rt-rethrow"
 leaf clo-56e5786cd3e60bf1 0 "vs.core/prog-h-future-deref"
-leaf meta 0 "vs.core/prog-h-pool-join"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pool-join"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-cell
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-call0"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:clocks/monotonic-clock vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:clocks/wall-clock vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-now System/currentTimeMillis
+caps-path wasi:io/poll vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:io/streams vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

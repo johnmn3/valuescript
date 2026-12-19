@@ -2,29 +2,15 @@ vs-record 1
 name eve.encoding/bytes-of
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c1f17b70c0356dae5d94135e54c6a867dc27f84a55942d328fbd1258232660ea 70
-module meta meta.wasm sha256:8277f9c910af164fadebca209bb435a6f3311e856c315cc5216ffe1844f6a803 735 kind=0
 module fn fn.wasm sha256:2a517d64a0a7d798200a3bcb73da1f25bcedaa2dadf6e3c52e11e2b91917ad5a 541 kind=1 arity=65
-leaf meta 0 "eve.encoding/bytes-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bytes-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01xs"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-fa7f975568829729"
 leaf fn 1 "map"
 leaf fn 2 "byte-array"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array :long]]]]
-pipeline abi modules 437 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 390 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/bytes-of" ["xs"] [1 :any "no-axiom clojure.core/byte-array"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

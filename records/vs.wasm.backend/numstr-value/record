@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:fe69fe1a0b8d087e194dedca240fa978bdef345982605e4ebe5a6e4a10c30ed0 1137
 module fn fn.wasm sha256:e6bedb84bc8e42e5a6ee5cc695654411ab380b4814591691384b1e1386b56025 4364 kind=1
 module clo-550237224fa511ac clo-550237224fa511ac.wasm sha256:3bd944ac4af545f7199ade7785b9580be6a00991f44764916e6c581cf976ccea 1146 kind=1 cid=clo-550237224fa511ac capc=1 argc=1
-module meta meta.wasm sha256:536fb6637b377071368ccaafba96837f812413a17e11727d0320b165305266bb 1025 kind=0
 leaf fn 0 "vs.ir/vs-lookup-string"
 leaf fn 1 "identity"
 leaf fn 2 "clo-550237224fa511ac"
@@ -30,25 +29,9 @@ leaf fn 21 "vs.core/num-double"
 leaf fn 22 "w5-emit-literal#numstr: a non-digit (the current frame gaps)"
 leaf clo-550237224fa511ac 0 "vs.core/num-bnot"
 leaf clo-550237224fa511ac 1 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.wasm.backend/numstr-value"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01numstr-value"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a LIT_NUMSTR literal's value (ir.vs `wide-int`: an integer past the i32 slot, its decimal text an interned leaf):\x0a   an optional '-' then at most 15 digits, read as the f64 it denotes \xe2\x80\x94 w5-emit-literal's kind-8 reading, which\x0a   gaps on any other text"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01node"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

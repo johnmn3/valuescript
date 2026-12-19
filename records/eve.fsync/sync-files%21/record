@@ -2,25 +2,7 @@ vs-record 1
 name eve.fsync/sync-files!
 source vendor/eve/src/eve/fsync.cljc
 span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
-module meta meta.wasm sha256:9db1cce5b0169923042d3bbeb82d05b72dc95383bcfaa4d271074e1f6547a80d 1118 kind=0
-module fn fn.wasm sha256:ee53f60e4559607b2420c577403b63dbf7364f709b787a3689f4f2e79961cc7b 5042 kind=1 arity=65
-leaf meta 0 "eve.fsync/sync-files!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.fsync"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sync-files!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Force the files at PATHS (those that exist) to durable storage: trusted files written back with sync_file_range\x0a   and made durable by one fdatasync, every other file by its own fdatasync. Answers the fdatasync calls made (the\x0a   device flushes), or nil when the host has no file syscalls (the caller forces its regions instead)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01paths"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:e11a24c25717439c27e5d5f0dff07446979ade8156ea80666a8e21579a28dd96 5039 kind=1 arity=65
 leaf fn 0 "eve.fsync/provider"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -36,7 +18,7 @@ leaf fn 11 "\x02:sync-range"
 leaf fn 12 "\x02:fdatasync"
 leaf fn 13 "\x02:close"
 leaf fn 14 "identity"
-leaf fn 15 "transient"
+leaf fn 15 "vs.core/rt-accnew"
 leaf fn 16 "distinct"
 leaf fn 17 "vs.core/rt-indexed?"
 leaf fn 18 "vs.core/rt-count-raw"
@@ -46,25 +28,21 @@ leaf fn 21 "vs.core/rt-nth-door"
 leaf fn 22 "vs.core/prog--nth--2"
 leaf fn 23 "vs.core/num-ge"
 leaf fn 24 "vs.core/rt-vec-lit"
-leaf fn 25 "vs.core/rt-conj-door"
-leaf fn 26 "vs.core/prog--conj!--2"
-leaf fn 27 "reduced?"
-leaf fn 28 "unreduced"
-leaf fn 29 "vs.core/rt-range-parts"
-leaf fn 30 "vs.core/num-long"
-leaf fn 31 "seq"
-leaf fn 32 "first"
-leaf fn 33 "next"
-leaf fn 34 "conj!"
-leaf fn 35 "persistent!"
-leaf fn 36 "vector"
-leaf fn 37 "clo-d03c4eaf870e858c"
-leaf fn 38 "clo-b0147f8ce6ee5ff9"
-leaf fn 39 "try-runtime"
-inline eve.fsync/file-syscalls
+leaf fn 25 "vs.core/rt-accpush"
+leaf fn 26 "vs.core/rt-range-parts"
+leaf fn 27 "vs.core/num-long"
+leaf fn 28 "seq"
+leaf fn 29 "first"
+leaf fn 30 "next"
+leaf fn 31 "persistent!"
+leaf fn 32 "vector"
+leaf fn 33 "clo-6be1bb4e8d2eff3b"
+leaf fn 34 "clo-66c6a5e74a29967c"
+leaf fn 35 "try-runtime"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add [:or :nil t1] :long t2] [:Join :long t2 t3] [:Join [:or :nil [:seq t6]] [:or :nil [:seq t1]] t4] [:Join t3 t2 [:or :nil t1]] [:Join t4 [:or :nil [:seq t1]] [:or :nil t5]] [:Seqable t0 t6] [:Seqable t5 t1]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.fsync/sync-files!" ["paths"] [1 :let "when_let__0" [2 :call "eve.fsync/file-syscalls"] [3 :if [4 :var "when_let__0"] [5 :let "map__0" [6 :var "when_let__0"] [7 :let "map__0'1" [8 :if [9 :any "no-axiom clojure.core/seq?"] [10 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [11 :var "map__0"]] [12 :let "open-ro" [13 :any "dom get"] [14 :let "fstat" [15 :any "dom get"] [16 :let "seek-hole" [17 :any "dom get"] [18 :let "fs-type" [19 :any "dom get"] [20 :let "sync-range" [21 :any "dom get"] [22 :let "fdatasync" [23 :any "dom get"] [24 :let "close" [25 :any "dom get"] [26 :let "opened" [27 :any "no-axiom clojure.core/persistent!"] [28 :any "op try"]]]]]]]]]]] [29 :const nil]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

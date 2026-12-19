@@ -3,28 +3,12 @@ name vs.macros/expand-or
 source src/vs/macros.vs
 span sha256:cc85ca7907ba700b0a60a66200184cbbecfd0947c8b17faf36f95c937910ef7b 42
 module fn fn.wasm sha256:9e4b339c18f4da6e79c8be359fd293cdcbc995daad3e2bacdc212a0bee5fac94 830 kind=1
-module meta meta.wasm sha256:ccf3d9a64537feb431eae95f2283081e1685d5b2c06565faf52c9ffd497fc817 724 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/or-chain"
-leaf meta 0 "vs.macros/expand-or"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.macros"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01expand-or"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01forms"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/or-core
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:interop "undefined"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

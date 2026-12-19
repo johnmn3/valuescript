@@ -2,10 +2,9 @@ vs-record 1
 name vs.wasm.backend/d-emit-jsobj-fold
 source src/vs/wasm/backend.vs
 span sha256:758815aaa55bdb13798d1161fbce6c8feeb0c10629cffda7833d589a394bdb41 939
-module fn fn.wasm sha256:3adc18647a5c9aebf225cf049a06ffcd0a3d6627e58f4902a33687adab1a7d0c 3200 kind=1
+module fn fn.wasm sha256:cfa0f8a9701f0eb21220996a1e0fab624a30a465018fd8cce5886952a0407f50 3356 kind=1
 module clo-97bb78c816d9e92e clo-97bb78c816d9e92e.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-97bb78c816d9e92e capc=3 argc=1
 module clo-cb3cf6284a1c5e19 clo-cb3cf6284a1c5e19.wasm sha256:de5a2d01d4e4da681ff61853aa2143d2a4951f424fed210d29e5282b0d7446ce 408 kind=1 cid=clo-cb3cf6284a1c5e19 capc=1 argc=1
-module meta meta.wasm sha256:953fd197635df0b8482bfad106eae4787e5f54e8c419eb9b7fecf5f977b59f92 1032 kind=0
 leaf fn 0 "clo-97bb78c816d9e92e"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/num-bnot"
@@ -40,32 +39,11 @@ leaf fn 30 "vs.compiler-utils/dsl-list3"
 leaf clo-97bb78c816d9e92e 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-cb3cf6284a1c5e19 0 "\x01wasm\x00drop"
 leaf clo-cb3cf6284a1c5e19 1 "vs.compiler-utils/dsl-list2"
-leaf meta 0 "vs.wasm.backend/d-emit-jsobj-fold"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-jsobj-fold"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-jsobj-fold: a wide js-obj \xe2\x80\x94 an odd count evaluates every operand and ends in (js-obj <last>); an even\x0a   count is (js-obj k1 v1) then (object-assign acc k v) per pair -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01noff"
-leaf meta 15 "\x01fi1"
-leaf meta 16 "\x01fi2"
-leaf meta 17 "\x01fi3"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "list"
-leaf meta 20 "zipmap"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] :string :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-wcoff"]] :string :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

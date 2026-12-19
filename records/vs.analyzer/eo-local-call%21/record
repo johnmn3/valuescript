@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-local-call!
 source src/vs/analyzer.vs
 span sha256:bf1112213975cf9e67ff3b7ed64d8c23eb8b5c41d33b27d333eeb8b5f8255c9a 486
-module fn fn.wasm sha256:bfe004025e0e1c3e5879b458111f2fa6c92f9bff2392704b509a9190a8563c7b 3099 kind=1
-module meta meta.wasm sha256:1198199798ffa81774557b45819950cfc3beab05e79ab33d71689b92ef8ab66a 685 kind=0
+module fn fn.wasm sha256:8cf34059415257781dd87df1f23c4347bf6d5850c582945a158fdcaeffc44cc8 3255 kind=1
 leaf fn 0 "vs.analyzer/eo-lab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,22 +18,8 @@ leaf fn 11 "vs.analyzer/eo-rk"
 leaf fn 12 "vs.analyzer/eo-rn"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.analyzer/eo-lat"
-leaf meta 0 "vs.analyzer/eo-local-call!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-local-call!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01lv"
-leaf meta 10 "\x01direct?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-label!
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2] [:Seqable t2 :long]] [:fn [[t0 [:or :nil t1]] :nil]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

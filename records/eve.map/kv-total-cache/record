@@ -2,27 +2,10 @@ vs-record 1
 name eve.map/kv-total-cache
 source vendor/eve/src/eve/map.cljc
 span sha256:5111460dd8a2272a329ad26293c253e3ea896371e48135f8348d73cca48d5717 47
-module meta meta.wasm sha256:468f3fe7f8a1b7b42dd8b39257b5574c48cdae6e028b7c8095ba84a9d7d2d732 796 kind=0
-module fn fn.wasm sha256:b3fda09b5c6083014088c25c0cc6b4189dfe6415d7c00bd402c5b58dc1837df1 680 kind=1 arity=65
-leaf meta 0 "eve.map/kv-total-cache"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kv-total-cache"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:3a3690fbb4667e920e937d1ac97fcc6a9a1d0c540740dbcce45c9d71c8692d7d 851 kind=1 arity=65
 leaf fn 0 "vs.core/num-lt"
 type 1 [:all [t0 t1] [[:Join t0 :long t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/kv-total-cache" ["n"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "n"] [4 :const 65536]] [5 :var "n"] [6 :const 0]]]
 cost lp c.1 0
 cost lp c.2 0
@@ -46,5 +29,6 @@ cost bound blocks 0
 cost bound c15 0
 cost bound sigma 168
 cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

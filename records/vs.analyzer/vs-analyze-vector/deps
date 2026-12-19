@@ -1,8 +1,6 @@
-clojure.core/merge
 deref
 form-count
 form-nth
-list
 reset!
 vs.analyzer/accumulator-2
 vs.analyzer/form-vec
@@ -19,9 +17,5 @@ vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-child
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

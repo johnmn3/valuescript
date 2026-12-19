@@ -2,22 +2,26 @@ vs-record 1
 name java.util.Arrays/-compare-arrays
 source src/java/util/Arrays.vs
 span sha256:beeb1740b9c3e672ee9136dbead52b795d2dea46f69fa55164fe4c538748ad88 455
-module fn fn.wasm sha256:b4689176694065c3b0648c1465567e48f09ae3871ce0846063335f554ec98cbf 2257 kind=1 arity=67
+module fn fn.wasm sha256:d35b73ead77c9a97bd34032cc89df7e36b4b037848ad339ca6b0d265253a5203 2790 kind=1 arity=67
 leaf fn 0 "identical?"
 leaf fn 1 "java.util.Arrays/mismatch"
-leaf fn 2 "count"
-leaf fn 3 "less-than"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/char-count"
 leaf fn 4 "vec"
-leaf fn 5 "nth"
-leaf fn 6 "compare"
-leaf fn 7 "fn?"
-leaf fn 8 "true?"
-leaf fn 9 "false?"
-leaf fn 10 "vs.interop/invoke"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Counted t1] [:Join :long t3 t4] [:Join :long t4 t5] [:Seqable t0 [:or :nil t2]] [:Seqable t1 [:or :nil t2]]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil [:fn [[[:or :nil t2] [:or :nil t2]] t3]]]] [:any :apply-unknown]]]]
-pipeline abi modules 39 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Arrays/-compare-arrays" ["a" "b" "c"] [1 :if [2 :any "no-axiom identical?"] [3 :const 0] [4 :if [5 :any "no-axiom nil?"] [6 :const -1] [7 :if [8 :any "no-axiom nil?"] [9 :const 1] [10 :let "m" [11 :call "java.util.Arrays/mismatch" [12 :var "a"] [13 :var "b"]] [14 :if [15 :any "no-axiom <"] [16 :const 0] [17 :if [18 :let "and__0" [19 :any "no-axiom <"] [20 :if [21 :var "and__0"] [22 :any "no-axiom <"] [23 :var "and__0"]]] [24 :call "java.util.AbstractCollection/-compare-with" [25 :var "c"] [26 :any "dom nth"] [27 :any "dom nth"]] [28 :any "no-axiom -"]]]]]]]]
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "compare"
+leaf fn 8 "fn?"
+leaf fn 9 "true?"
+leaf fn 10 "false?"
+leaf fn 11 "vs.interop/invoke"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t0] [:Counted t1] [:Join :long t2 t3] [:Join :long t3 t4] [:Seqable t0 t5] [:Seqable t1 t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t2]]]] [:any :apply-unknown]]]]
+pipeline abi modules 27 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Arrays/-compare-arrays" ["a" "b" "c"] [1 :if [2 :any "no-axiom identical?"] [3 :const 0] [4 :if [5 :any "no-axiom nil?"] [6 :const -1] [7 :if [8 :any "no-axiom nil?"] [9 :const 1] [10 :let "m" [11 :call "java.util.Arrays/mismatch" [12 :var "a"] [13 :var "b"]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "m"] [17 :const 0]] [18 :const 0] [19 :if [20 :let "and__0" [21 :op "<" ["raw" "raw"] [22 :var "m"] [23 :any "count-receiver"]] [24 :if [25 :var "and__0"] [26 :op "<" ["raw" "raw"] [27 :var "m"] [28 :any "count-receiver"]] [29 :var "and__0"]]] [30 :call "java.util.AbstractCollection/-compare-with" [31 :var "c"] [32 :any "dom nth"] [33 :any "dom nth"]] [34 :op "-" ["raw" "raw"] [35 :any "count-receiver"] [36 :any "count-receiver"]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

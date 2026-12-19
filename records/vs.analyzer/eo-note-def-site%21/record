@@ -36,5 +36,8 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-on?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t2 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t3] [:Seqable t3 t5] [:Seqable t5 [:any [:no-summary "form-nth"]]]] [:fn [[:string t0 [:or :nil t1] t2 :nil] :nil]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-note-def-site! vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

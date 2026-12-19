@@ -2,31 +2,36 @@ vs-record 1
 name vs.base.region/extend-file!
 source src/vs/base/region.vs
 span sha256:e86453c440e9a629603e83f682f1df67850b5a83e3c701cccdc855bbe4440e3b 251
-module fn fn.wasm sha256:f5e1b639c56812ca6fa57f516e1fa0f438f4b0abd90fcef01dc455a6c3fbcef1 1403 kind=1 arity=66
+module fn fn.wasm sha256:9f35b80ef7be60706266d1ebcd7939526dd09b476f9767a68f13469a23ff0ed5 1881 kind=1 arity=66
 leaf fn 0 "\x02:len"
 leaf fn 1 "get"
-leaf fn 2 "vs.mmap: "
-leaf fn 3 "\x02:path"
-leaf fn 4 " must reach "
-leaf fn 5 " B, past its "
-leaf fn 6 " B window"
-leaf fn 7 "str"
-leaf fn 8 "\x02:w"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
-leaf fn 12 "vs.base.region/OP_EXTEND"
-leaf fn 13 "lookup-value"
-leaf fn 14 "\x02:addr"
-leaf fn 15 "vs.base.region/request!"
-leaf fn 16 "number?"
-leaf fn 17 "less-than"
-leaf fn 18 "cannot extend "
-leaf fn 19 ": errno "
-leaf fn 20 "\x02:errno"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.mmap: "
+leaf fn 4 "\x02:path"
+leaf fn 5 " must reach "
+leaf fn 6 " B, past its "
+leaf fn 7 " B window"
+leaf fn 8 "str"
+leaf fn 9 "\x02:w"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.base.region/OP_EXTEND"
+leaf fn 14 "lookup-value"
+leaf fn 15 "\x02:addr"
+leaf fn 16 "vs.base.region/request!"
+leaf fn 17 "number?"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "cannot extend "
+leaf fn 20 ": errno "
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "\x02:errno"
 type 1 [:all [t0 t1] [[:Get t0 [:key :addr] t1] [:Get t0 [:key :len] :string] [:Get t0 [:key :path] :string]] [:fn [[t0 :string] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.region/extend-file!" ["w" "size"] [1 :let "_" [2 :if [3 :any "no-axiom >"] [4 :any "op throw"] [5 :const nil]] [6 :call "vs.base.region/check!" [7 :const :other] [8 :any "dom get"] [9 :call "vs.base.region/request!" [10 :any "op var"] [11 :any "dom get"] [12 :const 0] [13 :var "size"] [14 :const 0] [15 :const nil]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.region/extend-file!" ["w" "size"] [1 :let "_" [2 :if [3 :any "op > on a non-number"] [4 :any "op throw"] [5 :const nil]] [6 :call "vs.base.region/check!" [7 :const :other] [8 :any "dom get"] [9 :call "vs.base.region/request!" [10 :const "#'vs.base.region/OP_EXTEND"] [11 :any "dom get"] [12 :const 0] [13 :var "size"] [14 :const 0] [15 :const nil]]]]]
 cost none :any 3
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/extend-file! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

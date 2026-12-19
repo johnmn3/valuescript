@@ -1,4 +1,4 @@
--
-=
-rem
+vs.core/num-equals
+vs.core/num-rem
+vs.core/num-sub
 vs.macros/defn-core

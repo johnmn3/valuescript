@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/try-dispatch-form
 source src/vs/analyzer.vs
 span sha256:c9fc48c71c84d873491cd82a641d23ec20e3c2506e43dfaeef5bc563f08e3c9d 1728
-module fn fn.wasm sha256:899adb664461baade6863d5ff16262b781215de43301c161e0f17b79edd83241 5205 kind=1
+module fn fn.wasm sha256:e779022143a0e95b223354ebd02a7d0add240b86b40ab611d44310403cec3b0c 5361 kind=1
 module meta meta.wasm sha256:6270ebdea200416d39ad8389371a4b0ace742bdbf40ab1ba3e6fc2cbfc33f58b 704 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "e__vsx"
@@ -48,6 +48,8 @@ inline vs.analyzer/accumulator-4
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/form-slice
 inline vs.analyzer/try-op
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

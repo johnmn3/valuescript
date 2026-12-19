@@ -2,30 +2,8 @@ vs-record 1
 name eve.map/edit
 source vendor/eve/src/eve/map.cljc
 span sha256:6b0b7ef47ad38dd12352e04ec20735f7e0d6eb37f1763ea00cdea3f02fa96f5c 725
-module meta meta.wasm sha256:adaab3749efd4657cf774856a6a481bc3898d36934161284c1e492b4cc214b53 1294 kind=0
 module fn fn.wasm sha256:af65502f66b35c5cc8f07b0cedb881ae2417fe515de44cee15fe73cf13efe7d9 572 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:4eade9312a30f35996b0d8a5ff05f3519acdef137a3d486d06bd7465495ce279 5929 kind=1 arity=68
-leaf meta 0 "eve.map/edit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01edit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "(f m), m read through sio (a transient's allocation log), and the blocks of\x0a   m it superseded that sio made freed \xe2\x80\x94 by (walk m m'), the full walk unless\x0a   given one \xe2\x80\x94 the walk between two versions only the transient holds, never\x0a   a block of the map it began from (the operator's\x0a   ruling of 2026-10-21 ET). A value an op replaces that is a collection\x0a   stays: a value read out of the transient may be in use."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01m"
-leaf meta 13 "\x01f"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x01walk"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/collect-retire-diff-offsets"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.map/edit"
@@ -60,11 +38,11 @@ leaf fn.1 27 "eve.deftype-proto.alloc/-sio-free!"
 leaf fn.1 28 "next"
 leaf fn.1 29 "vs.core/num-add"
 leaf fn.1 30 "mmap/i32"
-inline eve.deftype-proto.alloc/free-owned!
-inline eve.deftype-proto.data/-root-header-off
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add t0 :long t7] [:Arith :add t3 :long t8] [:Counted t6] [:Join [:or :nil [:seq t15]] t10 t12] [:Join t11 t12 [:or :nil t9]] [:Join t13 [:or :nil [:seq t14]] t11] [:Join t6 :nil t13] [:Join t9 :nil t10] [:Seqable t6 t14] [:Seqable t9 t15]] [:fn [[t0 t1 [:fn [[t1] t2]]] t2] [[t3 t4 [:fn [[t4] t5]] [:fn [[t4 t5] t6]]] t5]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/edit" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

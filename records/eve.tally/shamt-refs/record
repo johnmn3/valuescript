@@ -2,27 +2,7 @@ vs-record 1
 name eve.tally/shamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:727222f655bb9a49f56fb48f86a100b9797384b5251b63d53fe5fac3f1043f93 221
-module meta meta.wasm sha256:928d0518033848e2ba2df016795eaea13644527715fcad4ec7de31ff2a38eb8d 914 kind=0
 module fn fn.wasm sha256:b9ef057d5f899441cba996e59602ceac378408ea98ac36617383d7b58162f1fc 4831 kind=1 arity=66
-leaf meta 0 "eve.tally/shamt-refs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01shamt-refs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A set's HAMT node: a bitmap node's children (its elements are flat)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/u8"
@@ -36,12 +16,11 @@ leaf fn 9 "\x02:shamt"
 leaf fn 10 "eve.tally/children"
 leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "vs.core/num-add"
-inline eve.hamt-util/popcount32
-inline eve.slab-io/read-i32
-inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.tally/shamt-refs" ["sio" "off"] [1 :if [2 :any "no-axiom =="] [3 :call "eve.tally/children" [4 :var "sio"] [5 :var "off"] [6 :call "eve.hamt-util/popcount32" [7 :call "eve.slab-io/read-i32" [8 :var "sio"] [9 :var "off"] [10 :const 8]]] [11 :const :kw] [12 :op "vector" []]] [13 :op "vector" []]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.tally/shamt-refs" ["sio" "off"] [1 :if [2 :any "no-axiom =="] [3 :call "eve.tally/children" [4 :var "sio"] [5 :var "off"] [6 :call "eve.hamt-util/popcount32" [7 :call "eve.slab-io/read-i32" [8 :var "sio"] [9 :var "off"] [10 :const 8]]] [11 :const ":shamt"] [12 :op "vector" []]] [13 :op "vector" []]]]
 cost none :any 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

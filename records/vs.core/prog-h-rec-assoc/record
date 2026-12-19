@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-rec-assoc
 source src/vs/core.vs
 span sha256:9a250f66188a0380565b9419c2ec9a6c125f486fba84ee83b41439d5406bc144 224
-module fn fn.wasm sha256:a2578d9535fd39415e09433acf233f5a0c4cc7490fb73d23747590bfbbe035e1 1090 kind=1
+module fn fn.wasm sha256:cca7c5fcf251c0b018e0e0145b07dc4684b139214e8c02e82aea330ba8220a87 1246 kind=1
 module meta meta.wasm sha256:f57576e99a90b450bfffd5bfccc5665668d53f60ed92d6c754dfded9a07b6e73 686 kind=0
 leaf fn 0 "vs.core/rt-kw?"
 leaf fn 1 "vs.core/prog--namespace--1"
@@ -35,5 +35,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rec-key
 inline vs.core/prog-h-rec-mat
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

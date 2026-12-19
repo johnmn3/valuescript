@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/par-light-form?
 source src/vs/analyzer.vs
 span sha256:304ab5481c7e2c00e894552b47e120f44c1babafc7e0842ba8d903e8fbae5e6b 886
-module fn fn.wasm sha256:8f6561e2287396b68fa7e064182b1de7f57a33d39c0bce979812d546944207ae 5587 kind=1
+module fn fn.wasm sha256:c9c65d98bebbdfd68bdc71970026d759f0cb87e89733128c2487e35ad41eb484 5743 kind=1
 module meta meta.wasm sha256:9ed10c49e48dc3e8419a68d64209e9d3914108459d6fe8b9630277e6eb4bbeca 698 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
@@ -42,6 +42,8 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/par-light-kids?
 inline vs.analyzer/par-light-q?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

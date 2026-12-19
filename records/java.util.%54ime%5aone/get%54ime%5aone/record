@@ -2,41 +2,48 @@ vs-record 1
 name java.util.TimeZone/getTimeZone
 source src/java/util/TimeZone.vs
 span sha256:5cfb5a912700a1504c3f526e7f7229895b68ac24fdff3948e90a2b15a0c0ca4f 536
-module fn fn.wasm sha256:cac31c5738a3eb8443c07866a0a8fe5d4cce4e3eddd5646006e77295a1b894a8 3005 kind=1 arity=65
+module fn fn.wasm sha256:5fce8b2832b1c1d3564be839580ac01d91a9a1162f5944d9fab495f9be67963e 3278 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "java.util.TimeZone"
-leaf fn 4 "values-equal"
-leaf fn 5 "string?"
-leaf fn 6 "java.lang.NullPointerException"
-leaf fn 7 "\x02:message"
-leaf fn 8 "\x02:cause"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "throw-error"
-leaf fn 11 "java.util.TimeZone/-zones"
-leaf fn 12 "lookup-value"
-leaf fn 13 "contains?"
-leaf fn 14 "\x02:id"
-leaf fn 15 "assoc"
-leaf fn 16 "java.util.TimeZone/-fixed"
-leaf fn 17 "java.util.TimeZone/-aliases"
-leaf fn 18 "java.util.TimeZone/-custom-offset"
-leaf fn 19 "GMT"
-leaf fn 20 "number-negative?"
-leaf fn 21 "java.util.TimeZone/-hour"
-leaf fn 22 "quot"
-leaf fn 23 "mod"
-leaf fn 24 "-"
-leaf fn 25 "+"
-leaf fn 26 "str"
-leaf fn 27 "count"
-leaf fn 28 "0"
-leaf fn 29 ":"
-type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.TimeZone/getTimeZone" ["id"] [1 :if [2 :let "and__0" [3 :any "no-axiom map?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :var "id"] [9 :if [10 :any "no-axiom not"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :const nil]] [14 :if [15 :any "no-axiom contains?"] [16 :call "java.util.TimeZone/-zone" [17 :var "id"]] [18 :if [19 :any "no-axiom contains?"] [20 :call "java.util.TimeZone/-zone" [21 :var "id"]] [22 :if [23 :any "no-axiom contains?"] [24 :call "java.util.TimeZone/-zone" [25 :var "id"]] [26 :let "off" [27 :call "java.util.TimeZone/-custom-offset" [28 :var "id"]] [29 :if [30 :any "no-axiom nil?"] [31 :call "java.util.TimeZone/-zone" [32 :const :other]] [33 :call "java.util.TimeZone/-zone" [34 :call "java.util.TimeZone/-offset-id" [35 :var "off"]]]]]]]]]]]
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "java.util.TimeZone"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "string?"
+leaf fn 7 "java.lang.NullPointerException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "java.util.TimeZone/-zones"
+leaf fn 13 "lookup-value"
+leaf fn 14 "contains?"
+leaf fn 15 "\x02:id"
+leaf fn 16 "assoc"
+leaf fn 17 "java.util.TimeZone/-fixed"
+leaf fn 18 "java.util.TimeZone/-aliases"
+leaf fn 19 "java.util.TimeZone/-custom-offset"
+leaf fn 20 "GMT"
+leaf fn 21 "vs.core/num-neg?"
+leaf fn 22 "vs.core/num-sub"
+leaf fn 23 "java.util.TimeZone/-hour"
+leaf fn 24 "vs.core/num-quot"
+leaf fn 25 "vs.core/num-mod"
+leaf fn 26 "-"
+leaf fn 27 "+"
+leaf fn 28 "str"
+leaf fn 29 "vs.core/rt-count-raw"
+leaf fn 30 "vs.core/char-count"
+leaf fn 31 "0"
+leaf fn 32 "vs.core/rt-str2-door"
+leaf fn 33 "vs.core/prog--str--2"
+leaf fn 34 ":"
+type 1 [:all [t0 t1] [[:Counted t0] [:Get t0 [:key :vs-type] t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.TimeZone/getTimeZone" ["id"] [1 :if [2 :let "and__0" [3 :any "no-axiom map?"] [4 :if [5 :var "and__0"] [6 :any "= of other than numbers and chars"] [7 :var "and__0"]]] [8 :var "id"] [9 :if [10 :any "no-axiom not"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :const nil]] [14 :if [15 :any "no-axiom contains?"] [16 :call "java.util.TimeZone/-zone" [17 :var "id"]] [18 :if [19 :any "no-axiom contains?"] [20 :call "java.util.TimeZone/-zone" [21 :var "id"]] [22 :if [23 :any "no-axiom contains?"] [24 :call "java.util.TimeZone/-zone" [25 :var "id"]] [26 :let "off" [27 :call "java.util.TimeZone/-custom-offset" [28 :var "id"]] [29 :if [30 :any "no-axiom nil?"] [31 :call "java.util.TimeZone/-zone" [32 :const :other]] [33 :call "java.util.TimeZone/-zone" [34 :call "java.util.TimeZone/-offset-id" [35 :var "off"]]]]]]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

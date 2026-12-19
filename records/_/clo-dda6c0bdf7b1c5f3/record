@@ -1,0 +1,11 @@
+vs-record 1
+name clo-dda6c0bdf7b1c5f3
+source src/java/util/TimeZone.vs
+span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
+module clo-dda6c0bdf7b1c5f3 clo-dda6c0bdf7b1c5f3.wasm sha256:99cf2a5ea3380d0309977d26ecec0ce9bc8de382947721a9f4bf028b80387795 541 kind=1 cid=clo-dda6c0bdf7b1c5f3 capc=0 argc=1 arity=65
+leaf clo-dda6c0bdf7b1c5f3 0 "\x02:id"
+leaf clo-dda6c0bdf7b1c5f3 1 "vs.core/rt-get-door"
+leaf clo-dda6c0bdf7b1c5f3 2 "vs.core/prog--get--2"
+leaf clo-dda6c0bdf7b1c5f3 3 "hash"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

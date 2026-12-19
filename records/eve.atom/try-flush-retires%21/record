@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/try-flush-retires!
 source vendor/eve/src/eve/atom.cljc
 span sha256:980c1b195f70bac45229459707c243936f6a34dbcc4ef654579c411f5d801f66 758
-module meta meta.wasm sha256:db17832c9508eccf8607782bbf1dd709055f191b90624ab3339cce1fc1dda1bb 1101 kind=0
 module fn fn.wasm sha256:90e18be9115e4307dd65bf1ac7d750c6d5053be429d8a40dc6e42ec818d99252 1780 kind=1 arity=65
-leaf meta 0 "eve.atom/try-flush-retires!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01try-flush-retires!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The zero queue's flush, throttled: the 256-slot pin scan runs when the last one is FLUSH_INTERVAL_MS old, or\x0a   FLUSH_COMMIT_THRESHOLD commits ago with the queue past FLUSH_QUEUE_THRESHOLD, or the queue is past\x0a   FLUSH_QUEUE_CAP. Only ever delays a free."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ds"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:retire-q"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -45,10 +26,10 @@ leaf fn 19 "eve.atom/FLUSH_QUEUE_CAP"
 leaf fn 20 "vs.core/rt-reset-door"
 leaf fn 21 "vs.core/prog--reset!--2"
 leaf fn 22 "eve.atom/flush-zero-queue!"
-inline eve.process/now-ms
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Arith :sub [:any [:no-summary "System/currentTimeMillis"]] t5 t6] [:Counted t7] [:Get t0 [:key :base-path] [:or :nil t8]] [:Get t0 [:key :durable-commits?] [:or :nil t9]] [:Get t0 [:key :flush-n] [:atom t10]] [:Get t0 [:key :flush-ts] [:atom t5]] [:Get t0 [:key :journal] t11] [:Get t0 [:key :retire-q] [:atom [:tuple]]] [:Get t0 [:key :retire-q] [:atom t7]] [:Get t0 [:key :root-r] t12] [:Get t0 [:key :sio] t2] [:Get t0 [:key :unforced] [:or :nil [:atom t13]]] [:Join t13 :nil t14] [:Join t14 :nil t15] [:Join t15 :nil t1] [:Num t10]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/try-flush-retires!" ["ds"] [1 :let "retire-q" [2 :any "dom get"] [3 :let "flush-ts" [4 :any "dom get"] [5 :let "flush-n" [6 :any "dom get"] [7 :let "now" [8 :call "eve.process/now-ms"] [9 :let "n" [10 :let "volf706892718_r0" [11 :var "flush-n"] [12 :any "no-axiom clojure.core/vreset!"]] [13 :if [14 :let "or__0" [15 :op ">" ["raw" "raw"] [16 :op "-" ["raw" "raw"] [17 :var "now"] [18 :any "dom deref"]] [19 :any "op var"]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :let "q" [24 :any "count-receiver"] [25 :let "or__0'1" [26 :let "and__0" [27 :any "no-axiom vs.core/num-ge"] [28 :if [29 :var "and__0"] [30 :op ">" ["raw" "raw"] [31 :var "q"] [32 :any "op var"]] [33 :var "and__0"]]] [34 :if [35 :var "or__0'1"] [36 :var "or__0'1"] [37 :op ">" ["raw" "raw"] [38 :var "q"] [39 :any "op var"]]]]]]] [40 :let "_" [41 :any "dom reset!"] [42 :let "_'1" [43 :any "no-axiom vreset!"] [44 :call "eve.atom/flush-zero-queue!" [45 :var "ds"]]]] [46 :const nil]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/try-flush-retires!" ["ds"] [1 :let "retire-q" [2 :any "dom get"] [3 :let "flush-ts" [4 :any "dom get"] [5 :let "flush-n" [6 :any "dom get"] [7 :let "now" [8 :call "eve.process/now-ms"] [9 :let "n" [10 :let "volf706892718_r0" [11 :var "flush-n"] [12 :any "no-axiom clojure.core/vreset!"]] [13 :if [14 :let "or__0" [15 :op ">" ["raw" "raw"] [16 :op "-" ["raw" "raw"] [17 :var "now"] [18 :any "dom deref"]] [19 :const "#'eve.atom/FLUSH_INTERVAL_MS"]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :let "q" [24 :any "count-receiver"] [25 :let "or__0'1" [26 :let "and__0" [27 :any "no-axiom vs.core/num-ge"] [28 :if [29 :var "and__0"] [30 :op ">" ["raw" "raw"] [31 :var "q"] [32 :const "#'eve.atom/FLUSH_QUEUE_THRESHOLD"]] [33 :var "and__0"]]] [34 :if [35 :var "or__0'1"] [36 :var "or__0'1"] [37 :op ">" ["raw" "raw"] [38 :var "q"] [39 :const "#'eve.atom/FLUSH_QUEUE_CAP"]]]]]]] [40 :let "_" [41 :any "dom reset!"] [42 :let "_'1" [43 :any "no-axiom vreset!"] [44 :call "eve.atom/flush-zero-queue!" [45 :var "ds"]]]] [46 :const nil]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

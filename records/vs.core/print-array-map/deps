@@ -1,14 +1,8 @@
 aget
 alength
-clojure.core/merge
-list
 vs.core/__vs-amGetArm
 vs.core/__vs-strConcat
 vs.core/num-add
 vs.core/num-ge
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/vs-pr-str
 vs.macros/defn-core

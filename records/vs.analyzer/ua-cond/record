@@ -3,7 +3,6 @@ name vs.analyzer/ua-cond
 source src/vs/analyzer.vs
 span sha256:6804f59c1f6261823143b2bf258c7fc7a04b86f85dd913beac8625c65969b861 1016
 module fn fn.wasm sha256:e81be411ab86317afe8dd589da0e5a6b588592d2529958cc59db317c1604a629 5621 kind=1
-module meta meta.wasm sha256:0e06701dbb88491a604eb75c506732bfc10fe4ed37f18eb33f4bc006ace9dbe6 726 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/ua-read"
 leaf fn 2 "js-length"
@@ -26,28 +25,11 @@ leaf fn 18 "vs.analyzer/accumulator-3"
 leaf fn 19 "vs.reader-host/sym"
 leaf fn 20 "vs.analyzer/make-vector"
 leaf fn 21 "vs.analyzer/ua-rebind"
-leaf meta 0 "vs.analyzer/ua-cond"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ua-cond"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01ix"
-leaf meta 11 "\x01rest"
-leaf meta 12 "\x01names"
-leaf meta 13 "\x01scope"
-leaf meta 14 "\x01ns"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-do2
 inline vs.analyzer/ua-mods
 inline vs.analyzer/ua-tuple
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.analyzer/make-vector"]] :nil t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.analyzer/make-vector"]] :nil t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

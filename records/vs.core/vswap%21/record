@@ -3,31 +3,9 @@ name vs.core/vswap!
 source src/vs/core.vs
 span sha256:c045b2cfc16992ba6f51a7b945c956a5b0ce717bf318a5c3ce4a72bb832e590e 214
 module fn fn.wasm sha256:cff157a3a066980dc77c4792d861407e40952fa538b3e743e4ecccafa343dcca 554 kind=1
-module meta meta.wasm sha256:58ba50c9d418b080949fc5e9147b4ed7cb1aa21ea1398e72723d5a5185f935f1 895 kind=0
 leaf fn 0 "vs.core/prog--swap!--2"
 leaf fn 1 "vs.core/prog-h-state-swapn"
-leaf meta 0 "vs.core/vswap!"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01vswap!"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Swap the value of a Volatile: (f current & args), re-applied on a lost commit; returns the value written."
-leaf meta 12 "\x02:arglists"
-leaf meta 13 "\x01vol"
-leaf meta 14 "\x01f"
-leaf meta 15 "\x01&"
-leaf meta 16 "\x01args"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-atom-new"]] [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-passoc"]]]] & t0] [:any [:no-summary "vs.core/rt-call2"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

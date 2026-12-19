@@ -2,31 +2,7 @@ vs-record 1
 name eve.tally/free-claimed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:bb07bda4c1fb835d470a28efb26e3316c859fbe7accd980824191ea784219b0f 889
-module meta meta.wasm sha256:5ea63794367339cb1eeee320571c402b3023b2d3e99e46a3831be1c21fae0eb5 1313 kind=0
 module fn fn.wasm sha256:019dcee700da2f07ae999a860f0038c331e430b230590c41a6d4f113deafe9cf 7316 kind=1 arity=70
-leaf meta 0 "eve.tally/free-claimed!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01free-claimed!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Block off, claimed at 0 (its flags t as read before the claim, row its row): its references read, the block freed,\x0a   then its references dropped. A block held as a leaf has none read. A block whose references this process cannot\x0a   read (opaque, an eve-deftype not loaded here) and that was not held as a leaf is never freed here: its claimed\x0a   count goes back to 0, uncounted. Answers 1 freed, 0 not."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01kind"
-leaf meta 14 "\x01row"
-leaf meta 15 "\x01t"
-leaf meta 16 "\x01park!"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:opaque"
 leaf fn 1 "identical?"
 leaf fn 2 "eve.tally/F_LEAF"
@@ -55,11 +31,11 @@ leaf fn 24 "nth"
 leaf fn 25 "eve.tally/drop-one!"
 leaf fn 26 "next"
 leaf fn 27 "mmap/i32"
-inline eve.slab-io/free!
-inline eve.slab-io/region-store-i32!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5] [:Join t3 :nil t6] [:Seqable t1 t7]] [:fn [[t0 :long t1 t2 :long [:fn [[:nil :nil] t3]]] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.tally/free-claimed!" ["sio" "off" "kind" "row" "t" "park!"] [1 :if [2 :let "or__0" [3 :op "identical?" ["any" "any"] [4 :var "kind"] [5 :const :kw]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "and__0" [10 :any "no-axiom vs.core/num-zero?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom not"] [14 :var "and__0"]]]]] [15 :let "_" [16 :call "eve.slab-io/region-store-i32!" [17 :any "dom nth"] [18 :any "dom nth"] [19 :const 0]] [20 :const 0]] [21 :let "rs" [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :call "eve.tally/refs" [25 :var "sio"] [26 :var "off"] [27 :var "kind"]] [28 :op "vector" []]] [29 :let "freed?" [30 :call "eve.slab-io/free!" [31 :var "sio"] [32 :var "off"]] [33 :let "_'1" [34 :let "_'2" [35 :loop [["doseq__0" [36 :let "doseq-c__0" [37 :var "rs"] [38 :if [39 :any "no-axiom vs.core/rt-kvec?"] [40 :if [41 :op "<" ["raw" "raw"] [42 :const 0] [43 :any "count-receiver"]] [44 :var "doseq-c__0"] [45 :const nil]] [46 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [47 :if [48 :any "no-axiom vs.core/rt-kvec?"] [49 :const 0] [50 :const -1]]] ["doseq-n__0" [51 :if [52 :op "<" ["raw" "raw"] [53 :var "doseq-i__0"] [54 :const 0]] [55 :const 0] [56 :any "count-receiver"]]]] [57 :if [58 :var "doseq__0"] [59 :let "vec__0" [60 :if [61 :op "<" ["raw" "raw"] [62 :var "doseq-i__0"] [63 :const 0]] [64 :any "no-axiom clojure.core/first"] [65 :any "dom nth"]] [66 :let "o" [67 :any "no-axiom clojure.core/nth"] [68 :let "k" [69 :any "no-axiom clojure.core/nth"] [70 :let "_'3" [71 :call "eve.tally/drop-one!" [72 :var "sio"] [73 :var "o"] [74 :var "k"] [75 :var "park!"]] [76 :recur [77 :if [78 :op "<" ["raw" "raw"] [79 :var "doseq-i__0"] [80 :const 0]] [81 :any "no-axiom clojure.core/next"] [82 :if [83 :op "<" ["raw" "raw"] [84 :op "+" ["raw" "raw"] [85 :var "doseq-i__0"] [86 :const 1]] [87 :var "doseq-n__0"]] [88 :var "doseq__0"] [89 :const nil]]] [90 :if [91 :op "<" ["raw" "raw"] [92 :var "doseq-i__0"] [93 :const 0]] [94 :const -1] [95 :op "+" ["raw" "raw"] [96 :var "doseq-i__0"] [97 :const 1]]] [98 :var "doseq-n__0"]]]]]] [99 :const nil]]] [100 :const nil]] [101 :if [102 :var "freed?"] [103 :const 1] [104 :const 0]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.tally/free-claimed!" ["sio" "off" "kind" "row" "t" "park!"] [1 :if [2 :let "or__0" [3 :op "identical?" ["any" "any"] [4 :var "kind"] [5 :const ":opaque"]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "and__0" [10 :any "no-axiom vs.core/num-zero?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom not"] [14 :var "and__0"]]]]] [15 :let "_" [16 :call "eve.slab-io/region-store-i32!" [17 :any "dom nth"] [18 :any "dom nth"] [19 :const 0]] [20 :const 0]] [21 :let "rs" [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :call "eve.tally/refs" [25 :var "sio"] [26 :var "off"] [27 :var "kind"]] [28 :op "vector" []]] [29 :let "freed?" [30 :call "eve.slab-io/free!" [31 :var "sio"] [32 :var "off"]] [33 :let "_'1" [34 :let "_'2" [35 :loop [["doseq__0" [36 :let "doseq-c__0" [37 :var "rs"] [38 :if [39 :any "no-axiom vs.core/rt-kvec?"] [40 :if [41 :op "<" ["raw" "raw"] [42 :const 0] [43 :any "count-receiver"]] [44 :var "doseq-c__0"] [45 :const nil]] [46 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [47 :if [48 :any "no-axiom vs.core/rt-kvec?"] [49 :const 0] [50 :const -1]]] ["doseq-n__0" [51 :if [52 :op "<" ["raw" "raw"] [53 :var "doseq-i__0"] [54 :const 0]] [55 :const 0] [56 :any "count-receiver"]]]] [57 :if [58 :var "doseq__0"] [59 :let "vec__0" [60 :if [61 :op "<" ["raw" "raw"] [62 :var "doseq-i__0"] [63 :const 0]] [64 :any "no-axiom clojure.core/first"] [65 :any "dom nth"]] [66 :let "o" [67 :any "no-axiom clojure.core/nth"] [68 :let "k" [69 :any "no-axiom clojure.core/nth"] [70 :let "_'3" [71 :call "eve.tally/drop-one!" [72 :var "sio"] [73 :var "o"] [74 :var "k"] [75 :var "park!"]] [76 :recur [77 :if [78 :op "<" ["raw" "raw"] [79 :var "doseq-i__0"] [80 :const 0]] [81 :any "no-axiom clojure.core/next"] [82 :if [83 :op "<" ["raw" "raw"] [84 :op "+" ["raw" "raw"] [85 :var "doseq-i__0"] [86 :const 1]] [87 :var "doseq-n__0"]] [88 :var "doseq__0"] [89 :const nil]]] [90 :if [91 :op "<" ["raw" "raw"] [92 :var "doseq-i__0"] [93 :const 0]] [94 :const -1] [95 :op "+" ["raw" "raw"] [96 :var "doseq-i__0"] [97 :const 1]]] [98 :var "doseq-n__0"]]]]]] [99 :const nil]]] [100 :const nil]] [101 :if [102 :var "freed?"] [103 :const 1] [104 :const 0]]]]]]]
 cost none :any 10
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

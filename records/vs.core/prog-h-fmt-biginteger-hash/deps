@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.core/num-neg?
 vs.core/num-sub
 vs.core/num-subp
-vs.core/prog-h-def-meta!
 vs.core/prog-h-fmt-i32
 vs.core/prog-h-fmt-mag-hash
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.analyzer/cljs-core-protocol?
 source src/vs/analyzer.vs
 span sha256:a8e1e7b9b74078da345fc12c447df49b7cfd041877ca1b3fad7e42f606374164 1107
 module fn fn.wasm sha256:6e20a1d46d1de5cca6f8c1fa5a3507ad0ccf5ccae5b268d3fa957bf2503ea816 6378 kind=1
-module meta meta.wasm sha256:58385835772507baf86dd2841b9bebc676cabc00b4cf6ccdd027d6b28f21997c 677 kind=0
 leaf fn 0 "IFn"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "ICloneable"
@@ -59,20 +58,7 @@ leaf fn 51 "IIterable"
 leaf fn 52 "IDrop"
 leaf fn 53 "IUUID"
 leaf fn 54 "Fn"
-leaf meta 0 "vs.analyzer/cljs-core-protocol?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-core-protocol?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

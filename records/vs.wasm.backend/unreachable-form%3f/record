@@ -3,31 +3,13 @@ name vs.wasm.backend/unreachable-form?
 source src/vs/wasm/backend.vs
 span sha256:01f7eb4bb3516a5528e95e72076969acba2a8f423e5210b19512bc612d6cec1f 227
 module fn fn.wasm sha256:0e72b0fefb25c04950906bebe04a0248d1958596db3986bac7e9298f456cc7c4 1006 kind=1
-module meta meta.wasm sha256:b2a5519ed9411901185a05ffa52e284ab7265b5a29a1959eb499e0e154e9097b 871 kind=0
 leaf fn 0 "vs.compiler-utils/dsl-form?"
 leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.compiler-utils/form-nth"
 leaf fn 5 "\x01wasm\x00unreachable"
-leaf meta 0 "vs.wasm.backend/unreachable-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unreachable-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "form is `(wasm/unreachable)` \xe2\x80\x94 tested element by element: `=` of two list forms is false"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

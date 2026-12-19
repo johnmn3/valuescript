@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+27 2 2 14 2 28 vs.jit-wasm/w5-rung-why?
-b0+342 2 2 9 2 50 and
-b0+348 2 2 29 2 49 vs.jit-wasm/w5-rung-frame?
-b0+704 2 2 9 2 50 and
-b0+708 0 0 0 0 0
-b0+710 2 2 73 2 91
-b0+720 0 0 0 0 0
+b0+498 2 2 9 2 50 and
+b0+504 2 2 29 2 49 vs.jit-wasm/w5-rung-frame?
+b0+860 2 2 9 2 50 and
+b0+864 0 0 0 0 0
+b0+866 2 2 73 2 91
+b0+876 0 0 0 0 0

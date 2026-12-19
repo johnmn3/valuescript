@@ -2,36 +2,15 @@ vs-record 1
 name eve.jlog/body-slot
 source vendor/eve/src/eve/jlog.cljc
 span sha256:6cfa39bbbca70b32ed7a5769796c4c42f3d914c19e06e90ef5c1921b932f151d 252
-module meta meta.wasm sha256:3da709054c4a43b7a8551932924286f9d2ff097379cf8fc2d7c55e2ab590c414 1060 kind=0
 module fn fn.wasm sha256:53d3b3e4240425e4e1d2eeb67b452bf62cd203de149fbe76b150c55ae319260c 2299 kind=1 arity=65
-leaf meta 0 "eve.jlog/body-slot"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01body-slot"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A COMMIT or NOREDO body's delta key: a slot index, or (negative) an atom block's (- -1 block) \xe2\x80\x94 a delta keyed by\x0a   block (FORMAT-DECISIONS \xc2\xa713), which fold skips and recovery replays onto the block."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/rt-long-of"
 leaf fn 3 "vs.core/num-bnot"
-inline eve.jlog/get-i32
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/body-slot" ["b"] [1 :call "eve.jlog/get-i32" [2 :var "b"] [3 :const 0]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,26 +3,12 @@ name vs.jit.wasm-numtype/ordered-compare?
 source src/vs/jit/wasm_numtype.vs
 span sha256:277f445bd97912ae0640b1d84f39595d11d144eb146adc773474d87b4dbeb6b8 89
 module fn fn.wasm sha256:058fa0296506adf8f61f808fa834d14d367f20822143373963b83e7bb03ef7d3 673 kind=1
-module meta meta.wasm sha256:3c0743d64d0eea990789f0f30ca0867a24d8d2601a286beb645e569bc07acb22 687 kind=0
 leaf fn 0 "\x02:lt"
 leaf fn 1 "identical?"
 leaf fn 2 "\x02:gt"
 leaf fn 3 "\x02:le"
 leaf fn 4 "\x02:ge"
-leaf meta 0 "vs.jit.wasm-numtype/ordered-compare?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-numtype"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ordered-compare?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fk"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

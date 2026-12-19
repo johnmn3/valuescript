@@ -1,6 +1,4 @@
-clojure.core/merge
 form-nth
-list
 nil?
 reader-symbol-ns
 reader-symbol?
@@ -8,9 +6,5 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-4
 vs.analyzer/zh-l
 vs.analyzer/zh-sym
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

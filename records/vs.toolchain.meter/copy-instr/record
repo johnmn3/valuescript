@@ -2,8 +2,7 @@ vs-record 1
 name vs.toolchain.meter/copy-instr
 source src/vs/toolchain/meter.vs
 span sha256:8515698a3e70f1afea4506b8f6b14cf19e0cd1ce01ec120d3e774de9267aadc6 198
-module fn fn.wasm sha256:302296dcbc14fdd905ddf7ed52ead65699d38f15407003f39ef55932595ed518 5554 kind=1
-module meta meta.wasm sha256:2b6a5359e65329fcc363eab113c97562342c9901388b274a1d9cfd75fdf3f381 784 kind=0
+module fn fn.wasm sha256:a4e4ddd9574b76c96233d78dfc5ae85359b0e900848901ef08561ea97139e1b7 6184 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -18,26 +17,6 @@ leaf fn 10 "vs.core/num-quot"
 leaf fn 11 "vs.core/num-gt"
 leaf fn 12 "vs.core/rt-count-raw"
 leaf fn 13 "vs.core/char-count"
-leaf meta 0 "vs.toolchain.meter/copy-instr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01copy-instr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01out"
-leaf meta 10 "\x01bs"
-leaf meta 11 "\x01q"
-leaf meta 12 "\x01r"
-leaf meta 13 "\x01k"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.toolchain.meter/enc-u
 inline vs.toolchain.meter/moved
 inline vs.toolchain.meter/put
@@ -45,5 +24,7 @@ inline vs.toolchain.meter/put-range
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :add t9 t10 t5] [:Arith :add t9 t11 t12] [:Arith :mul t13 :long t10] [:Arith :mul t14 :long t11] [:Arith :quot t15 :long t16] [:Arith :rem t15 :long t7] [:Arith :sub t13 :long t14] [:Conj t0 t13 t25] [:Conj t17 t18 t19] [:Conj t20 t13 t21] [:Conj t22 t7 t23] [:Conj t22 t8 t24] [:Counted t23] [:Join :long t12 t9] [:Join [:tuple] t24 t22] [:Join t0 t21 t20] [:Join t17 t20 t4] [:Join t25 t19 t17] [:Join t26 t16 t15] [:Join t6 t5 t26] [:Seqable t1 t13] [:Seqable t23 t18]] [:fn [[t0 t1 :long t2 t3] t4]]]
 typed 0 any,any,long,any,any>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

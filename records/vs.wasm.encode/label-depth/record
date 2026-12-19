@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.encode/label-depth
 source src/vs/wasm/encode.vs
 span sha256:6060649af2e34bf0d6f759f7df78b361af16ee1365776a2a8a4e7fd8d5035b26 342
-module fn fn.wasm sha256:5b4a699d6a70cc291dea8ac910a400292b358d5221846739a8bb65fe0833b391 2766 kind=1
-module meta meta.wasm sha256:820e3271164373216f6eba976737af35752a0258566921a323a72ed9e7aa7414 872 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:c97293e1cfe4e82f0ba6778efae26ca3fe5a5d85c701c932af18d72ddd24a3e0 3091 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "label "
@@ -23,30 +22,11 @@ leaf fn 15 "\x02:encode"
 leaf fn 16 "vs.wasm.encode: "
 leaf fn 17 "vs.core/rt-kvmap-own"
 leaf fn 18 "throw-error"
-leaf fn 19 "vs.form-runtime/formNth"
+leaf fn 19 "vs.compiler-utils/form-nth"
 leaf fn 20 "vs.core/num-dec"
-leaf meta 0 "vs.wasm.encode/label-depth"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01label-depth"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the br depth of label lbl: its distance from the end of the enclosing labels, innermost 0"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01labels"
-leaf meta 12 "\x01lbl"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

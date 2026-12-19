@@ -2,30 +2,15 @@ vs-record 1
 name vs.core/line-view-offs-done?
 source src/vs/core.vs
 span sha256:dd8b366ac5c42d28b82a7e3cdf5776d586fce525d27615850ba0ed3202d566f7 145
-module fn fn.wasm sha256:0b84ef2fe812e9a162e1481135b0d94b84a7e9d9977ccec8c49411a4aef06bef 710 kind=1
-module meta meta.wasm sha256:895e9ff0e6e81f38f52c28e35c69aef8aa7cc3bec56f2d12dcd6dcc96ce0ad35 688 kind=0
+module fn fn.wasm sha256:f219fb5408690ad013e07c5c82c915b305bac4e280481f9923f27bb3de6d8899 866 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "vs.core/rt-seqat"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.core/line-view-offs-done?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-view-offs-done?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01offs"
-leaf meta 10 "\x01rlim"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-offs-count
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

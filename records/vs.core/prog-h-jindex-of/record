@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-jindex-of
 source src/vs/core.vs
 span sha256:af57b772bd358baa43652e8d5f82db60b822f8b10eef620783449b6b1aec522b 711
-module fn fn.wasm sha256:30719ef53f0715f69378c4a6aa34698308ab61f9d50a4417116947674357c182 4070 kind=1
-module meta meta.wasm sha256:326733686f25763bc535733bfe24bdb85c018784bfc228a93cc4797957c4e535 689 kind=0
+module fn fn.wasm sha256:16d29381c40072d650db4008c2c9515f1b5275da92c8f338d93c93ea40542cc9 4226 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "vs.core/rt-nil"
@@ -27,25 +26,11 @@ leaf fn 19 "vs.core/rt-str-find"
 leaf fn 20 "vs.core/rt-str-cidx"
 leaf fn 21 "vs.core/num-add"
 leaf fn 22 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-jindex-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-jindex-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01from"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-string--index-of
 inline vs.core/prog-h-cs-cidx
 inline vs.core/prog-h-jindex-needle
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t3 [:any [:no-summary "vs.core/rt-str-cidx"]] t4] [:Join :long t2 t3] [:Join :long t4 t5] [:Join :long t5 t6]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-text-count"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

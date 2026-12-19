@@ -2,27 +2,7 @@ vs-record 1
 name eve.read-region/hold!
 source vendor/eve/src/eve/read_region.cljc
 span sha256:1a5ac2106ff56d15889c4b3909bfb8b6cc079a987d4863f363d07429e4bc2066 376
-module meta meta.wasm sha256:d5aafdf1692eb75e0e87389c33cc339b8c5ec9240f3636dde8e72d41152be50a 998 kind=0
 module fn fn.wasm sha256:6964ea887570effc644452515317bc1e44acd886889ffe67836f1b5d83afdae7 1387 kind=1 arity=67
-leaf meta 0 "eve.read-region/hold!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.read-region"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hold!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Inside a `$`: (acquire) the first time k (compared by identity) is held in this region, and (release) once at the\x0a   region's exit; answers true. Outside one: nothing done, nil."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01k"
-leaf meta 12 "\x01acquire"
-leaf meta 13 "\x01release"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.read-region/*region*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "seq?"
@@ -40,8 +20,9 @@ leaf fn 13 "conj"
 leaf fn 14 "vs.core/rt-vec-lit"
 leaf fn 15 "vs.core/prog-h-state-swap-stmt3"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:fn [[] t1]] t2] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.read-region/hold!" ["k" "acquire" "release"] [1 :let "when_let__0" [2 :any "op var"] [3 :if [4 :var "when_let__0"] [5 :let "map__0" [6 :var "when_let__0"] [7 :let "map__0'1" [8 :if [9 :any "no-axiom clojure.core/seq?"] [10 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [11 :var "map__0"]] [12 :let "held" [13 :any "dom get"] [14 :let "_" [15 :if [16 :any "no-axiom not"] [17 :let "_'1" [18 :any "lcall"] [19 :any "no-axiom vs.core/prog-h-state-swap-stmt3"]] [20 :const nil]] [21 :const :true]]]]] [22 :const nil]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.read-region/hold!" ["k" "acquire" "release"] [1 :let "when_let__0" [2 :const "#'eve.read-region/*region*"] [3 :if [4 :var "when_let__0"] [5 :let "map__0" [6 :var "when_let__0"] [7 :let "map__0'1" [8 :if [9 :any "no-axiom clojure.core/seq?"] [10 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [11 :var "map__0"]] [12 :let "held" [13 :any "dom get"] [14 :let "_" [15 :if [16 :any "no-axiom not"] [17 :let "_'1" [18 :call "@acquire"] [19 :any "no-axiom vs.core/prog-h-state-swap-stmt3"]] [20 :const nil]] [21 :const :true]]]]] [22 :const nil]]]]
+cost none :any 9
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

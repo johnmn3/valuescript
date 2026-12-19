@@ -2,32 +2,7 @@ vs-record 1
 name eve.map/hamt-get
 source vendor/eve/src/eve/map.cljc
 span sha256:32828d36c0f81c3a73b15b974933ec51b3e492c66ec9a97719724bf985ef6ed2 2130
-module meta meta.wasm sha256:08246f090e95397126c3a2f18423620cccdee8064c4c9b1ef4c06e31ff798f2b 2065 kind=0
 module fn fn.wasm sha256:f794ab22c580c20e1c5f1238ff9f43fce1e24d64cbb2937a5e34616825d01d02 6232 kind=1 arity=68
-leaf meta 0 "eve.map/hamt-get"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01hamt-get"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Find key k in HAMT rooted at root-off. Returns value or not-found.\x0a   The descent resolves each node once and reads its words through\x0a   the resolved view (alloc/node-view) when the sio is a JvmSlabCtx\x0a   under its wrappers \xe2\x80\x94 the per-word readers re-pay the wrapper\x0a   walk, the region lookup, and the offset arithmetic on every\x0a   word (tier-repair round 2, adder A4). Any other sio, and any\x0a   node a view cannot resolve, walks per-word (hamt-get-words).\x0a\x0a   History: a fused per-node-view variant (one bulk read per node\x0a   into a fresh byte array, walked locally) was built and measured\x0a   in round 1 and REVERTED the same night: engagement was total\x0a   (599/599 nodes viewed) but it priced ~2x the per-word path -- a\x0a   bulk region read costs ~0.61us, about two plain word loads, and\x0a   the view pays it twice per node (header, then whole node) plus\x0a   the array copies. That shape wanted a zero-copy region view;\x0a   the resolved view above is it (no copies \xe2\x80\x94 the node's words are\x0a   read in place through the one resolution). The round-1 finding\x0a   is banked in the sweep STATUS (adder A4)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01root-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01k"
-leaf meta 18 "\x01not-found"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "keyword?"
 leaf fn 2 "eve.map/key-memo"
@@ -63,11 +38,11 @@ leaf fn 31 "eve.map/hamt-get-words"
 leaf fn 32 "vs.core/num-long"
 leaf fn 33 "vs.core/num-neg?"
 leaf fn 34 "vs.core/num-int"
-inline eve.deftype-proto.alloc/node-viewable?
-inline eve.map/key-bytes+hash
 type 1 [:all [t0 t1] [] [:fn [[:nil t0 [:or :nil :ratio] t1] [:any [:arity "vs.core/num-bor" 4]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/hamt-get" ["sio" "root-off" "k" "not-found"] [1 :loop [["sio'1" [2 :var "sio"]] ["root-off'1" [3 :op "long" ["raw"] [4 :var "root-off"]]] ["k'1" [5 :var "k"]] ["not-found'1" [6 :var "not-found"]]] [7 :let "kbkh" [8 :call "eve.map/key-bytes+hash" [9 :var "k'1"]] [10 :if [11 :any "no-axiom =="] [12 :var "not-found'1"] [13 :if [14 :call "eve.deftype-proto.alloc/node-viewable?" [15 :var "sio'1"]] [16 :call "eve.map/hamt-get-view" [17 :var "sio'1"] [18 :var "root-off'1"] [19 :var "kbkh"] [20 :var "not-found'1"]] [21 :call "eve.map/hamt-get-words" [22 :var "sio'1"] [23 :var "root-off'1"] [24 :var "kbkh"] [25 :var "not-found'1"]]]]]]]
 cost none :callee 8
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

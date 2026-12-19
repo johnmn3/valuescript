@@ -2,25 +2,7 @@ vs-record 1
 name eve.set/build-batch-set
 source vendor/eve/src/eve/set.cljc
 span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
-module meta meta.wasm sha256:546ae9d7c6f229687e90c323d602b9dde736852127f09149646c2397e019e23e 818 kind=0
 module fn fn.wasm sha256:e7f5766c883f4a918518b4c70beb162019df96ad34c61b4439d12387eb35e523 959 kind=1 arity=66
-leaf meta 0 "eve.set/build-batch-set"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01build-batch-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01entries"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-batch/unique-entries"
 leaf fn 1 "empty?"
 leaf fn 2 "eve.deftype-proto.alloc/NIL_OFFSET"
@@ -32,8 +14,9 @@ leaf fn 7 "vs.core/char-count"
 leaf fn 8 "eve.set/write-set-header!"
 leaf fn 9 "eve.set/hash-set-from-header"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Seqable t1 t4] [:Seqable t4 t5]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.set/build-batch-set" ["sio" "entries"] [1 :let "entries'1" [2 :call "eve.hamt-batch/unique-entries" [3 :var "entries"]] [4 :let "root" [5 :if [6 :any "no-axiom empty?"] [7 :any "op var"] [8 :call "eve.hamt-batch/build" [9 :var "entries'1"] [10 :const 0] [11 :fn []] [12 :fn []]]] [13 :call "eve.set/hash-set-from-header" [14 :var "sio"] [15 :call "eve.set/write-set-header!" [16 :var "sio"] [17 :any "count-receiver"] [18 :var "root"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.set/build-batch-set" ["sio" "entries"] [1 :let "entries'1" [2 :call "eve.hamt-batch/unique-entries" [3 :var "entries"]] [4 :let "root" [5 :if [6 :any "no-axiom empty?"] [7 :const "#'eve.deftype-proto.alloc/NIL_OFFSET"] [8 :call "eve.hamt-batch/build" [9 :var "entries'1"] [10 :const 0] [11 :fn []] [12 :fn []]]] [13 :call "eve.set/hash-set-from-header" [14 :var "sio"] [15 :call "eve.set/write-set-header!" [16 :var "sio"] [17 :any "count-receiver"] [18 :var "root"]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

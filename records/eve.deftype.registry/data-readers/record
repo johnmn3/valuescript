@@ -2,34 +2,35 @@ vs-record 1
 name eve.deftype.registry/data-readers
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:c125a78c0e6887d2caf2d0c2834b5d0c824440045024cadf90b1f7926defba55 293
-module meta meta.wasm sha256:3575ebe32cf71f51e142047dfe371e84e73e1a73891832d25872e308a1005384 858 kind=0
-module fn fn.wasm sha256:5f1547b3036421b494c39622b4fb63646f0291dd6c931e216a3747bfa22960c3 636 kind=1 arity=64
-leaf meta 0 "eve.deftype.registry/data-readers"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype.registry"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01data-readers"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Derive active readers from the canonical per-type runtime entries."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:35d13c326132206cb6b7a158391b44862687dc027fb7b690df063f1d040b6017 1876 kind=1 arity=64
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "clo-38bfcb3478856aa9"
-leaf fn 2 "keep"
+leaf fn 1 "transient"
+leaf fn 2 "identity"
 leaf fn 3 "eve.deftype.registry/registry"
 leaf fn 4 "lookup-value"
 leaf fn 5 "deref"
-leaf fn 6 "into"
-type 1 [:fn [[] [:any [:arity "into" 3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype.registry/data-readers" [] [1 :any "no-axiom into"]]
+leaf fn 6 "clo-e861704a23b15d64"
+leaf fn 7 "vs.core/prog-h-worker?"
+leaf fn 8 "vs.core/prog--available-processors--0"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/prog-h-fold-counted?"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "clo-96620c1630829b46"
+leaf fn 14 "clo-6f0ba28adc5b7a91"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "vs.core/num-quot"
+leaf fn 20 "vs.core/split"
+leaf fn 21 "vs.core/prog-h-fold-site"
+leaf fn 22 "conj!"
+leaf fn 23 "persistent!"
+type 1 [:all [t0] [] [:fn [[] t0]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype.registry/data-readers" [] [1 :any "no-axiom clojure.core/persistent!"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

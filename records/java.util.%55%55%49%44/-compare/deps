@@ -1,7 +1,9 @@
-=
 java.util.UUID/-cmp
 java.util.UUID/-signed32
 java.util.UUID/-words
 not
-nth
+vs.core/num-equals
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/defn-core

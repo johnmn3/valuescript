@@ -4,8 +4,8 @@ source src/java/util/Collections.vs
 span sha256:f62da4dd2976db6c9a6930c379e998a249035f306b407fc79c1dc0613e4825cf 28
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-pipeline abi modules 114 stream
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 111 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/synchronizedSet" ["s"] [1 :var "s"]]
 cost lp c.1 0
 cost lp b.1 0
@@ -14,5 +14,6 @@ cost bound blocks 0
 cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,30 +2,7 @@ vs-record 1
 name eve.array/fill-elements!
 source vendor/eve/src/eve/array.cljc
 span sha256:640ec59a1d2136ffca12f378babe601d9fb8bb072384ccaf0adf9748a3d07fba 516
-module meta meta.wasm sha256:459edd6640d5f32c9fce7c575e95678b2f5def01bb115c3c31507e0f69b1b1ae 998 kind=0
 module fn fn.wasm sha256:f2567d56a3ed83f0d68e48aad6af9e8f6285c2a3b631c53e9fb83203a61fbd3a 11631 kind=1 arity=69
-leaf meta 0 "eve.array/fill-elements!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fill-elements!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Write val into elements [0, n): element 0 written, then copied over the\x0a   rest in doubling runs."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01offset"
-leaf meta 13 "\x01subtype"
-leaf meta 14 "\x01n"
-leaf meta 15 "\x01val"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/write-element!"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "No matching clause: "
@@ -50,11 +27,10 @@ leaf fn 20 "vs.core/num-mul"
 leaf fn 21 "vs.core/num-lt"
 leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "vs.core/num-min"
-inline eve.array/subtype->elem-size
-inline eve.slab-io/copy-block!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add :long t4 t5] [:Arith :add t0 :long t6] [:Arith :add t4 t8 t9] [:Arith :add t6 :long t7] [:Arith :min t4 t10 t8] [:Arith :mul t2 :long t11] [:Arith :sub t11 t4 t10] [:Join :long t9 t4]] [:fn [[t0 :long t1 t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.array/fill-elements!" ["sio" "offset" "subtype" "n" "val"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :let "_" [4 :call "eve.array/write-element!" [5 :var "sio"] [6 :var "offset"] [7 :const 0] [8 :var "subtype"] [9 :var "val"]] [10 :let "total" [11 :op "*" ["raw" "raw"] [12 :var "n"] [13 :call "eve.array/subtype->elem-size" [14 :var "subtype"]]] [15 :loop [["have" [16 :call "eve.array/subtype->elem-size" [17 :var "subtype"]]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "have"] [21 :var "total"]] [22 :let "len" [23 :any "no-axiom vs.core/num-min"] [24 :let "_'1" [25 :call "eve.slab-io/copy-block!" [26 :var "sio"] [27 :var "offset"] [28 :op "+" ["box" "box"] [29 :any "op var"] [30 :var "have"]] [31 :var "offset"] [32 :any "op var"] [33 :var "len"]] [34 :recur [35 :op "+" ["raw" "raw"] [36 :var "have"] [37 :var "len"]]]]] [38 :const nil]]]]] [39 :const nil]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.array/fill-elements!" ["sio" "offset" "subtype" "n" "val"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :let "_" [4 :call "eve.array/write-element!" [5 :var "sio"] [6 :var "offset"] [7 :const 0] [8 :var "subtype"] [9 :var "val"]] [10 :let "total" [11 :op "*" ["raw" "raw"] [12 :var "n"] [13 :call "eve.array/subtype->elem-size" [14 :var "subtype"]]] [15 :loop [["have" [16 :call "eve.array/subtype->elem-size" [17 :var "subtype"]]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "have"] [21 :var "total"]] [22 :let "len" [23 :any "no-axiom vs.core/num-min"] [24 :let "_'1" [25 :call "eve.slab-io/copy-block!" [26 :var "sio"] [27 :var "offset"] [28 :op "+" ["box" "box"] [29 :const "#'eve.array/HEADER_SIZE"] [30 :var "have"]] [31 :var "offset"] [32 :const "#'eve.array/HEADER_SIZE"] [33 :var "len"]] [34 :recur [35 :op "+" ["raw" "raw"] [36 :var "have"] [37 :var "len"]]]]] [38 :const nil]]]]] [39 :const nil]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

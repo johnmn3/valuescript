@@ -1,0 +1,20 @@
+vs-record 1
+name clo-a11fb42ab382ddf4
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-a11fb42ab382ddf4 clo-a11fb42ab382ddf4.wasm sha256:3f30af96c89f9f1a6392780a0860c64eef45314a9cf8f4459f2a130ecf9751e3 2090 kind=1 cid=clo-a11fb42ab382ddf4 capc=0 argc=1 arity=65
+leaf clo-a11fb42ab382ddf4 0 "\x02:type-class"
+leaf clo-a11fb42ab382ddf4 1 "vs.core/rt-get-door"
+leaf clo-a11fb42ab382ddf4 2 "vs.core/prog--get--2"
+leaf clo-a11fb42ab382ddf4 3 "\x02:eve-type"
+leaf clo-a11fb42ab382ddf4 4 "vs.core/num-equals"
+leaf clo-a11fb42ab382ddf4 5 "\x02:offset"
+leaf clo-a11fb42ab382ddf4 6 "identity"
+leaf clo-a11fb42ab382ddf4 7 "\x02:ref"
+leaf clo-a11fb42ab382ddf4 8 "vs.core/rt-vec-lit"
+leaf clo-a11fb42ab382ddf4 9 "\x02:serialized"
+leaf clo-a11fb42ab382ddf4 10 "\x02:value"
+leaf clo-a11fb42ab382ddf4 11 "\x02:primitive"
+leaf clo-a11fb42ab382ddf4 12 "\x02:pointer?"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

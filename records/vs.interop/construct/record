@@ -17,9 +17,11 @@ leaf fn.3 1 "vs.interop/construct*"
 leaf fn.4 0 "vs.core/rt-vec-lit"
 leaf fn.4 1 "vs.interop/construct*"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [] [:fn [[:string] [:any :apply-unknown]] [[:string t0] [:any :apply-unknown]] [[:string t1 t2] [:any :apply-unknown]] [[:string t3 t4 t5] [:any :apply-unknown]] [[:string t6 t7 t8 t9] [:any :apply-unknown]] [[:string t10 t11 t12 t13 t14 & t15] [:any :apply-unknown]]]]
-pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 3 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/construct" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

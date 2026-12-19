@@ -3,7 +3,6 @@ name vs.core/prog-h-vfuture-status
 source src/vs/core.vs
 span sha256:df1c065df3698d220e9cbc653be061cbcf5a66632d2e416f1c6f9cff1b65c513 168
 module fn fn.wasm sha256:f18a823d823ba2ba6eea635da38622280a55e08a77e2acd837bffddc7ea11076 730 kind=1
-module meta meta.wasm sha256:16983d7b4e17f03dc56dc93c2e087cb797108888a33d5bfeee0f560cc8e4e260 673 kind=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -12,22 +11,9 @@ leaf fn 4 "vs.core/-volatile?"
 leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 "vs.core/rt-atom-peek"
 leaf fn 7 "vs.core/rt-seqat"
-leaf meta 0 "vs.core/prog-h-vfuture-status"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vfuture-status"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01vf"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-vfuture-cell
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-seqat"]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

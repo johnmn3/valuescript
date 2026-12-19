@@ -3,7 +3,6 @@ name vs.analyzer/esc-inline-call
 source src/vs/analyzer.vs
 span sha256:c73b057fa81a1263c99f197b015df91bfcdcbed46c1e9cfd902d3c7efc8c2fdd 4141
 module fn fn.wasm sha256:d253960247f9151ab942ee05fd6fe16a46c56f5b47c70974e74f3ab1a5e90b77 39122 kind=1
-module meta meta.wasm sha256:15fffb04cd1c4fd03b55df3f702445ab084568edde5727e0b2e18910201a19eb 737 kind=0
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -72,25 +71,6 @@ leaf fn 64 "vs.analyzer/make-vector"
 leaf fn 65 "vs.analyzer/accumulator-3"
 leaf fn 66 "vs.analyzer/make-list"
 leaf fn 67 ": not hygienic"
-leaf meta 0 "vs.analyzer/esc-inline-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-inline-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01hn"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01lets"
-leaf meta 13 "\x01scope"
-leaf meta 14 "\x01ns"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-capped?
 inline vs.analyzer/esc-fresh
 inline vs.analyzer/esc-l
@@ -100,6 +80,9 @@ inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 inline vs.analyzer/local-head?
 inline vs.analyzer/ua-names-has?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 :string t1 [:any [:no-summary "form-nth"]] [:or :nil t2] t3] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/esc-inline-call vs.analyzer/esc-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

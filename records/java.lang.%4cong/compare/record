@@ -2,11 +2,30 @@ vs-record 1
 name java.lang.Long/compare
 source src/java/lang/Long.vs
 span sha256:54f3427f89929495552d94e1b90fec2ad7cac5c075eaee08968b172a72ec6d6c 40
-module fn fn.wasm sha256:b0a62167f41d090f9dd513e4831aed5def6dc9eacfd3f6dc7d92366ad829428d 598 kind=1 arity=66
+module fn fn.wasm sha256:26e9677c3e787ac6cfd31da096c2706970e372535391e830b2ee8f8c4aee3e7c 901 kind=1 arity=66
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
-pipeline abi modules 90 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 85 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Long/compare" ["x" "y"] [1 :call "java.lang.Long/compare-longs" [2 :var "x"] [3 :var "y"]]]
-cost none :callee 1
+cost callee java.lang.Long/compare-longs blocks 0
+cost callee java.lang.Long/compare-longs c15 0
+cost callee java.lang.Long/compare-longs sigma 200
+cost callee java.lang.Long/compare-longs kept 0
+cost lp c.1 1/2
+cost lp c.2 0
+cost lp c.3 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp s.1 352
+cost lp s.2 8
+cost lp s.3 8
+cost bound blocks 1/2
+cost bound c15 0
+cost bound sigma 352
+cost kept blocks 0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

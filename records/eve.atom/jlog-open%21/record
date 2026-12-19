@@ -2,30 +2,7 @@ vs-record 1
 name eve.atom/jlog-open!
 source vendor/eve/src/eve/atom.cljc
 span sha256:e41354b252d020a4aa0ceec5c71ad642b434bbe59f319c76b352f43cf613a75b 1766
-module meta meta.wasm sha256:fb0784b0bee55cb99bf3a74055860340c7e7290fb23cf396e04f5c7ee23e2bfa 1426 kind=0
 module fn fn.wasm sha256:f278f0a3855f3d525577426557a7cb879dbef9ed3ba5b4401be5a51b1f655471 3042 kind=1 arity=69
-leaf meta 0 "eve.atom/jlog-open!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jlog-open!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The jlog side of opening a domain. A creator \xe2\x80\x94 whose root went down under HOLD_RECOVERING (init-domain-root!) \xe2\x80\x94\x0a   lays the log down with its first ANCHOR, claims its slot, then lets the hold go. A joiner takes the recovery hold: a\x0a   live domain is joined as it stands; a domain no process holds is recovered (jlog-recover!) \xe2\x80\x94 and so is one whose\x0a   root this open read fresh from storage (eve.mem/fresh-region?: a browser's OPFS file no live worker holds), whatever\x0a   its heartbeats say. Answers {:log\x0a   :slot-idx}."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01sio"
-leaf meta 13 "\x01base-path"
-leaf meta 14 "\x01create?"
-leaf meta 15 "\x01opts"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 ".jlog"
 leaf fn 1 "vs.core/rt-str2-door"
 leaf fn 2 "vs.core/prog--str--2"
@@ -69,16 +46,15 @@ leaf fn 39 "ex-info"
 leaf fn 40 "throw-error"
 leaf fn 41 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 42 "eve.jlog/open"
-inline eve.atom/jlog-create-opts
-inline eve.atom/jlog-path
-inline eve.atom/jlog-region-opts
-inline eve.mem/-atomic-rmw?
-inline eve.mem/-cas-i32!
-inline eve.mem/-store-i32!
-inline eve.process/file-exists?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t1 :long t4] [:Arith :add t4 :long t5] [:Get t3 [:key :jlog-slots] [:or :nil t6]] [:Get t3 [:key :jlog-slots] [:or :nil t7]] [:Get t3 [:key :lustre?] t8] [:Join t6 :long t9] [:Join t7 :long t10]] [:fn [[[:or :nil t0] t1 :string [:or :nil t2] t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/jlog-open!" ["root-r" "sio" "base-path" "create?" "opts"] [1 :if [2 :var "create?"] [3 :let "log" [4 :call "eve.jlog/create!" [5 :call "eve.atom/jlog-path" [6 :var "base-path"]] [7 :call "eve.atom/jlog-create-opts" [8 :var "opts"]]] [9 :let "_" [10 :call "eve.atom/jlog-anchor-fresh!" [11 :var "root-r"] [12 :var "log"]] [13 :let "slot-idx" [14 :call "eve.atom/claim-live-slot!" [15 :var "root-r"] [16 :const :true]] [17 :let "_'1" [18 :if [19 :call "eve.mem/-atomic-rmw?" [20 :var "root-r"]] [21 :call "eve.mem/-cas-i32!" [22 :var "root-r"] [23 :any "op var"] [24 :any "op var"] [25 :const 0]] [26 :call "eve.mem/-store-i32!" [27 :var "root-r"] [28 :any "op var"] [29 :const 0]]] [30 :op "map" ["any" "any" "any" "any"] [31 :const :kw] [32 :var "log"] [33 :const :kw] [34 :var "slot-idx"]]]]]] [35 :let "res" [36 :call "eve.atom/with-recovery-hold*" [37 :var "root-r"] [38 :fn []]] [39 :if [40 :op "identical?" ["any" "any"] [41 :const :kw] [42 :var "res"]] [43 :let "path" [44 :call "eve.atom/jlog-path" [45 :var "base-path"]] [46 :let "_'2" [47 :if [48 :any "no-axiom not"] [49 :any "op throw"] [50 :const nil]] [51 :let "log'1" [52 :call "eve.jlog/open" [53 :var "path"] [54 :any "op var"] [55 :call "eve.atom/jlog-region-opts" [56 :var "opts"]]] [57 :any "map-items"]]]] [58 :var "res"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/jlog-open!" ["root-r" "sio" "base-path" "create?" "opts"] [1 :if [2 :var "create?"] [3 :let "log" [4 :call "eve.jlog/create!" [5 :call "eve.atom/jlog-path" [6 :var "base-path"]] [7 :call "eve.atom/jlog-create-opts" [8 :var "opts"]]] [9 :let "_" [10 :call "eve.atom/jlog-anchor-fresh!" [11 :var "root-r"] [12 :var "log"]] [13 :let "slot-idx" [14 :call "eve.atom/claim-live-slot!" [15 :var "root-r"] [16 :const :true]] [17 :let "_'1" [18 :if [19 :call "eve.mem/-atomic-rmw?" [20 :var "root-r"]] [21 :call "eve.mem/-cas-i32!" [22 :var "root-r"] [23 :const "#'eve.deftype-proto.data/ROOT_HOLD_OFFSET"] [24 :const "#'eve.atom/HOLD_RECOVERING"] [25 :const 0]] [26 :call "eve.mem/-store-i32!" [27 :var "root-r"] [28 :const "#'eve.deftype-proto.data/ROOT_HOLD_OFFSET"] [29 :const 0]]] [30 :op "map" ["any" "any" "any" "any"] [31 :const ":log"] [32 :var "log"] [33 :const ":slot-idx"] [34 :var "slot-idx"]]]]]] [35 :let "res" [36 :call "eve.atom/with-recovery-hold*" [37 :var "root-r"] [38 :fn []]] [39 :if [40 :op "identical?" ["any" "any"] [41 :const ":eve.atom/live"] [42 :var "res"]] [43 :let "path" [44 :call "eve.atom/jlog-path" [45 :var "base-path"]] [46 :let "_'2" [47 :if [48 :any "no-axiom not"] [49 :any "op throw"] [50 :const nil]] [51 :let "log'1" [52 :call "eve.jlog/open" [53 :var "path"] [54 :const "#'eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"] [55 :call "eve.atom/jlog-region-opts" [56 :var "opts"]]] [57 :any "map-items"]]]] [58 :var "res"]]]]]
 cost none :callee 5
+caps wasi:cli/environment wasi:clocks/wall-clock wasi:filesystem/preopens wasi:filesystem/types
+caps-path wasi:cli/environment eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.jlog/magic eve.region/open-mmap-region eve.region/open-mmap-region vs.base.region/map-file! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+caps-path wasi:clocks/wall-clock eve.atom/jlog-open! eve.atom/claim-live-slot! eve.atom/write-heartbeat! eve.process/now-ms System/currentTimeMillis
+caps-path wasi:filesystem/preopens eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+caps-path wasi:filesystem/types eve.atom/jlog-open! eve.atom/jlog-recover! eve.atom/jlog-for-recovery eve.process/file-exists? wasi/path-filestat
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

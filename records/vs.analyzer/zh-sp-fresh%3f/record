@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-sp-fresh?
 source src/vs/analyzer.vs
 span sha256:e2dca5452db6ac045b6f3447853a8a17c5a287c3fbaf7c8b0fec9c8d174d7e98 1160
-module fn fn.wasm sha256:d3916dc2e1282ed0daaf34c85adfc7fbca460e4a76a996a5dbe93ac0ac99b226 7680 kind=1
+module fn fn.wasm sha256:42352e24d8a111557a37e416513d9b94fa450606e13585e9617062ac94f071fe 7836 kind=1
 module meta meta.wasm sha256:846723bae93dcb57fcc413c4eb85c0044e03a18d2d432ccf4b7165828b9f6ffa 723 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
@@ -41,6 +41,8 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-sp-comb-multi?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] :none :string] [:or :boolean :nil]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] :none :string] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,5 @@
-clojure.core/merge
 form-list?
 form-nth
-list
 nil?
 not
 reader-symbol-name
@@ -11,8 +9,4 @@ vs.analyzer/f1-core-head?
 vs.analyzer/zh-push-var!
 vs.analyzer/zh-sp-fresh?
 vs.analyzer/zh-sp-pipe
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,30 +1,42 @@
 vs-record 1
 name java.lang.StrictMath/-krem-ih
 source src/java/lang/StrictMath.vs
-span sha256:36ead15463a2e2f813a41723023e7453cfad9c10d46fc270cbfadd98f7ac7044 1364
-module fn fn.wasm sha256:d475de23a33750d1f6ec8461f1a003ad43918f40f4aec08b465dba27073df072 6773 kind=1 arity=69
-leaf fn 0 "nth"
-leaf fn 1 "assoc"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "vector?"
-leaf fn 5 "map?"
-leaf fn 6 "record?"
-leaf fn 7 "meta"
-leaf fn 8 "transient"
-leaf fn 9 "persistent!"
-leaf fn 10 "values-not-equal"
-leaf fn 11 "assoc!"
-leaf fn 12 "identity"
-leaf fn 13 "NaN?"
-leaf fn 14 "rem"
-leaf fn 15 "less-than"
-leaf fn 16 "java.lang.StrictMath/-pow2"
-leaf fn 17 "java.lang.StrictMath/-nz"
-leaf fn 18 "lookup-value"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :add t4 :long t9] [:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :rem t10 :long :none] [:Arith :sub :double t3 t11] [:Arith :sub :long t12 t13] [:Arith :sub :long t2 :long] [:Arith :sub t1 :long :long] [:Arith :sub t10 :none t15] [:Arith :sub t11 [:any [:arity "-" 1]] t16] [:Arith :sub t7 :long t14] [:Assoc t0 :long :long t19] [:Assoc t17 :long t13 t18] [:Join :long t2 t20] [:Join :long t20 t10] [:Join [:tuple t9 t19 :long] [:tuple t4 t0 :long] t26] [:Join t15 t14 t24] [:Join t16 t11 t21] [:Join t21 t3 t25] [:Join t22 t18 t23] [:Join t23 t17 t17] [:Join t24 t8 t7] [:Join t5 t18 t22] [:Seqable t0 :long] [:Seqable t17 t12] [:Seqable t26 t5]] [:fn [[t0 t1 t2 t3 t4] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-krem-ih" ["iq" "jz" "q0" "z" "n"] [1 :let "last" [2 :any "no-axiom -"] [3 :let "st" [4 :if [5 :any "no-axiom >"] [6 :let "v" [7 :any "dom nth"] [8 :let "i" [9 :any "no-axiom bit-shift-right"] [10 :let "v'1" [11 :any "no-axiom -"] [12 :any "vector-items"]]]] [13 :if [14 :any "no-axiom ="] [15 :any "vector-items"] [16 :if [17 :any "no-axiom >="] [18 :op "vector" ["any" "any" "any"] [19 :var "n"] [20 :var "iq"] [21 :const 2]] [22 :op "vector" ["any" "any" "any"] [23 :var "n"] [24 :var "iq"] [25 :const 0]]]]] [26 :let "n'1" [27 :any "dom nth"] [28 :let "iq'1" [29 :any "dom nth"] [30 :let "ih" [31 :any "dom nth"] [32 :if [33 :any "no-axiom >"] [34 :let "cr" [35 :if [36 :if [37 :op "vector?" ["any"] [38 :var "iq'1"]] [39 :const :true] [40 :if [41 :any "no-axiom clojure.core/map?"] [42 :if [43 :any "no-axiom clojure.core/record?"] [44 :const :false] [45 :any "no-axiom clojure.core/nil?"]] [46 :const :false]]] [47 :loop [["i'1" [48 :const 0]] ["carry" [49 :const 0]] ["iq'2" [50 :var "iq'1"]]] [51 :if [52 :any "no-axiom >="] [53 :op "vector" ["raw" "any"] [54 :var "carry"] [55 :var "iq'2"]] [56 :let "j" [57 :any "dom nth"] [58 :if [59 :any "no-axiom not="] [60 :recur [61 :any "no-axiom +"] [62 :const 1] [63 :any "no-axiom clojure.core/assoc!"]] [64 :if [65 :any "no-axiom not="] [66 :recur [67 :any "no-axiom +"] [68 :const 1] [69 :any "no-axiom clojure.core/assoc!"]] [70 :recur [71 :any "no-axiom +"] [72 :const 0] [73 :var "iq'2"]]]]]]] [74 :loop [["i'2" [75 :const 0]] ["carry'1" [76 :const 0]] ["iq'3" [77 :var "iq'1"]]] [78 :if [79 :any "no-axiom >="] [80 :op "vector" ["raw" "any"] [81 :var "carry'1"] [82 :var "iq'3"]] [83 :let "j'1" [84 :any "dom nth"] [85 :if [86 :any "no-axiom not="] [87 :recur [88 :any "no-axiom +"] [89 :const 1] [90 :any "no-axiom assoc"]] [91 :if [92 :any "no-axiom not="] [93 :recur [94 :any "no-axiom +"] [95 :const 1] [96 :any "no-axiom assoc"]] [97 :recur [98 :any "no-axiom +"] [99 :const 0] [100 :var "iq'3"]]]]]]]] [101 :let "carry'2" [102 :any "dom nth"] [103 :let "iq'4" [104 :any "dom nth"] [105 :let "iq'5" [106 :if [107 :any "no-axiom ="] [108 :any "no-axiom assoc"] [109 :if [110 :any "no-axiom ="] [111 :any "no-axiom assoc"] [112 :var "iq'4"]]] [113 :let "z'1" [114 :if [115 :any "no-axiom ="] [116 :let "z'2" [117 :any "no-axiom -"] [118 :if [119 :any "no-axiom not="] [120 :any "no-axiom -"] [121 :var "z'2"]]] [122 :var "z"]] [123 :any "vector-items"]]]]]] [124 :op "vector" ["any" "any" "any" "any"] [125 :var "n'1"] [126 :var "z"] [127 :var "ih"] [128 :var "iq'1"]]]]]]]]]
-cost none :any 2
+span sha256:6a2cf08fdc1c6a7c1275acccbc058f8d2814dae8ee3240a40c1d6d8469d78b6d 1368
+module fn fn.wasm sha256:f9cbc571a76a47aacba64b05e7e32e2ff65eac1c23417786fcabf2a33a00c282 19895 kind=1 arity=69
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-nth-door"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vector?"
+leaf fn 10 "map?"
+leaf fn 11 "record?"
+leaf fn 12 "meta"
+leaf fn 13 "transient"
+leaf fn 14 "persistent!"
+leaf fn 15 "vs.core/rt-assoc-door"
+leaf fn 16 "vs.core/prog--assoc!--3"
+leaf fn 17 "vs.core/num-not-equals"
+leaf fn 18 "identity"
+leaf fn 19 "=="
+leaf fn 20 "vs.core/num-double"
+leaf fn 21 "NaN?"
+leaf fn 22 "vs.core/num-rem"
+leaf fn 23 "java.lang.StrictMath/-pow2"
+leaf fn 24 "vs.core/num-float?"
+leaf fn 25 "vs.core/rt-dbl-bits"
+leaf fn 26 "java.lang.StrictMath/-nz"
+leaf fn 27 "lookup-value"
+leaf fn 28 "vs.core/num-ge"
+leaf fn 29 "vs.core/num-lt"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add t4 :long t8] [:Arith :add t6 :long t7] [:Arith :rem t9 :long :none] [:Arith :sub :double t3 t10] [:Arith :sub :long t2 :long] [:Arith :sub t1 :long t14] [:Arith :sub t10 [:any [:arity "vs.core/num-sub" 1]] t13] [:Arith :sub t6 :long t11] [:Arith :sub t9 :none t12] [:Assoc t0 t14 :long t15] [:Join :long t16 t9] [:Join :long t2 t16] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t19 [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t3 [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t5] [:Join [:tuple t8 t15 :long] [:tuple t4 t0 :long] t20] [:Join t12 t11 t18] [:Join t13 t10 t17] [:Join t17 t3 t19] [:Join t18 t7 t6]] [:fn [[t0 t1 t2 t3 t4] t5]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-krem-ih" ["iq" "jz" "q0" "z" "n"] [1 :let "last" [2 :op "-" ["raw" "raw"] [3 :var "jz"] [4 :const 1]] [5 :let "st" [6 :if [7 :op ">" ["raw" "raw"] [8 :var "q0"] [9 :const 0]] [10 :let "v" [11 :any "dom nth"] [12 :let "i" [13 :any "no-axiom vs.core/num-shr"] [14 :let "v'1" [15 :op "-" ["raw" "raw"] [16 :var "v"] [17 :any "no-axiom vs.core/num-shl"]] [18 :any "vector-items"]]]] [19 :if [20 :any "no-axiom =="] [21 :any "vector-items"] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :op "vector" ["any" "any" "any"] [25 :var "n"] [26 :var "iq"] [27 :const 2]] [28 :op "vector" ["any" "any" "any"] [29 :var "n"] [30 :var "iq"] [31 :const 0]]]]] [32 :let "n'1" [33 :any "dom nth"] [34 :let "iq'1" [35 :any "dom nth"] [36 :let "ih" [37 :any "dom nth"] [38 :if [39 :op ">" ["raw" "raw"] [40 :var "ih"] [41 :const 0]] [42 :let "cr" [43 :if [44 :if [45 :op "vector?" ["any"] [46 :var "iq'1"]] [47 :const :true] [48 :if [49 :any "no-axiom clojure.core/map?"] [50 :if [51 :any "no-axiom clojure.core/record?"] [52 :const :false] [53 :any "no-axiom clojure.core/nil?"]] [54 :const :false]]] [55 :loop [["i'1" [56 :const 0]] ["carry" [57 :const 0]] ["iq'2" [58 :var "iq'1"]]] [59 :if [60 :any "no-axiom vs.core/num-ge"] [61 :op "vector" ["raw" "any"] [62 :var "carry"] [63 :var "iq'2"]] [64 :let "j" [65 :any "dom nth"] [66 :if [67 :any "no-axiom vs.core/num-not-equals"] [68 :recur [69 :op "+" ["raw" "raw"] [70 :var "i'1"] [71 :const 1]] [72 :const 1] [73 :let "t__tdf919519243_6" [74 :var "iq'2"] [75 :let "k__tdf919519243_6" [76 :var "i'1"] [77 :let "x__tdf919519243_6" [78 :op "-" ["raw" "raw"] [79 :const 16777215] [80 :var "j"]] [81 :any "assoc!-receiver"]]]]] [82 :if [83 :any "no-axiom vs.core/num-not-equals"] [84 :recur [85 :op "+" ["raw" "raw"] [86 :var "i'1"] [87 :const 1]] [88 :const 1] [89 :let "t__tdf919519243_7" [90 :var "iq'2"] [91 :let "k__tdf919519243_7" [92 :var "i'1"] [93 :let "x__tdf919519243_7" [94 :op "-" ["raw" "raw"] [95 :const 16777216] [96 :var "j"]] [97 :any "assoc!-receiver"]]]]] [98 :recur [99 :op "+" ["raw" "raw"] [100 :var "i'1"] [101 :const 1]] [102 :const 0] [103 :var "iq'2"]]]]]]] [104 :loop [["i'2" [105 :const 0]] ["carry'1" [106 :const 0]] ["iq'3" [107 :var "iq'1"]]] [108 :if [109 :any "no-axiom vs.core/num-ge"] [110 :op "vector" ["raw" "any"] [111 :var "carry'1"] [112 :var "iq'3"]] [113 :let "j'1" [114 :any "dom nth"] [115 :if [116 :any "no-axiom vs.core/num-not-equals"] [117 :recur [118 :op "+" ["raw" "raw"] [119 :var "i'2"] [120 :const 1]] [121 :const 1] [122 :any "no-axiom assoc"]] [123 :if [124 :any "no-axiom vs.core/num-not-equals"] [125 :recur [126 :op "+" ["raw" "raw"] [127 :var "i'2"] [128 :const 1]] [129 :const 1] [130 :any "no-axiom assoc"]] [131 :recur [132 :op "+" ["raw" "raw"] [133 :var "i'2"] [134 :const 1]] [135 :const 0] [136 :var "iq'3"]]]]]]]] [137 :let "carry'2" [138 :any "dom nth"] [139 :let "iq'4" [140 :any "dom nth"] [141 :let "iq'5" [142 :if [143 :any "no-axiom =="] [144 :any "no-axiom assoc"] [145 :if [146 :any "no-axiom =="] [147 :any "no-axiom assoc"] [148 :var "iq'4"]]] [149 :let "z'1" [150 :if [151 :any "no-axiom =="] [152 :let "z'2" [153 :op "-" ["raw" "raw"] [154 :const :other] [155 :var "z"]] [156 :if [157 :any "no-axiom vs.core/num-not-equals"] [158 :op "-" ["raw" "raw"] [159 :var "z'2"] [160 :call "java.lang.StrictMath/-scalb" [161 :const :other] [162 :var "q0"]]] [163 :var "z'2"]]] [164 :var "z"]] [165 :any "vector-items"]]]]]] [166 :op "vector" ["any" "any" "any" "any"] [167 :var "n'1"] [168 :var "z"] [169 :var "ih"] [170 :var "iq'1"]]]]]]]]]
+cost none :any 11
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

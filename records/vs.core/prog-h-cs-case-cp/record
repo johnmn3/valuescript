@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-cs-case-cp
 source src/vs/core.vs
 span sha256:468087b8246576cbd6ac7c2b35eccc20b59061410f132e5e57031ad95b92b628 2806
-module fn fn.wasm sha256:8f76423e039ba20658ad55e4f3895da0fce7751031a61fe0455893589fe2852b 29666 kind=1
-module meta meta.wasm sha256:1da9a2b9a7fdf91f77ff98a5111313356694dd637a487e96aa8f7ff1192f5cda 677 kind=0
+module fn fn.wasm sha256:54f74ce8c88233f30d1af1d367a8082fe09f53496dccccd55bda38c590246f7d 36191 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-num"
 leaf fn 2 "vs.core/num-zero?"
@@ -20,24 +19,10 @@ leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.core/num-add"
 leaf fn 15 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-cs-case-cp"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-cs-case-cp"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01up"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--rem--2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50] [[:Arith :add t0 :long t2] [:Arith :sub t0 :long t3] [:Join :long t10 t11] [:Join :long t12 t13] [:Join :long t14 t15] [:Join :long t15 t16] [:Join :long t17 t4] [:Join :long t18 t19] [:Join :long t20 t21] [:Join :long t22 t10] [:Join :long t4 t5] [:Join :long t6 t7] [:Join :long t8 t9] [:Join t0 t11 t47] [:Join t0 t48 t49] [:Join t0 t5 t6] [:Join t0 t9 t34] [:Join t2 t0 t36] [:Join t2 t19 t20] [:Join t2 t21 t43] [:Join t2 t36 t37] [:Join t2 t40 t41] [:Join t2 t41 t42] [:Join t2 t42 t18] [:Join t2 t47 t48] [:Join t2 t49 t50] [:Join t23 t24 t25] [:Join t23 t25 t26] [:Join t23 t26 t27] [:Join t23 t30 t31] [:Join t23 t31 t32] [:Join t23 t32 t33] [:Join t23 t33 t17] [:Join t3 t0 t23] [:Join t3 t13 t14] [:Join t3 t16 t30] [:Join t3 t23 t24] [:Join t3 t27 t28] [:Join t3 t28 t29] [:Join t3 t29 t12] [:Join t3 t34 t35] [:Join t3 t7 t8] [:Join t35 t50 t1] [:Join t36 t37 t38] [:Join t36 t38 t39] [:Join t36 t39 t40] [:Join t36 t43 t44] [:Join t36 t44 t45] [:Join t36 t45 t46] [:Join t36 t46 t22]] [:fn [[t0 [:or :boolean :nil]] t1]]]
 typed 0 long,any>any fn$t0
 typed 1 double,any>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

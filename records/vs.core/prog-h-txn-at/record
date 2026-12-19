@@ -3,28 +3,13 @@ name vs.core/prog-h-txn-at
 source src/vs/core.vs
 span sha256:1a4609d72090cc605220fa598d6d787186cb5fdeccf77979cbe365fb1c590a09 163
 module fn fn.wasm sha256:b42175d2799202a46a5cf8f492b55798ee9318e086b88b73a9c2acf1b1bd9cc0 1313 kind=1
-module meta meta.wasm sha256:188caaf9182f039239ad19f8e451c9437a12a3d283d0818288f7f9c8933efeca 668 kind=0
 leaf fn 0 "vs.core/rt-seqn"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 "vs.core/rt-ident?"
 leaf fn 4 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-txn-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-txn-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01w"
-leaf meta 10 "\x01r"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

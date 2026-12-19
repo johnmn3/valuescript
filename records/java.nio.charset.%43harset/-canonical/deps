@@ -1,9 +1,11 @@
-=
-get
 java.nio.charset.Charset/-lookup
 map?
 nil?
 str
+vs.core/num-equals
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.interop/throw!
 vs.macros/and-core
 vs.macros/cond-core

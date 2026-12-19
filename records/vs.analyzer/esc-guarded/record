@@ -3,7 +3,6 @@ name vs.analyzer/esc-guarded
 source src/vs/analyzer.vs
 span sha256:4d51075cfb74af026bb44612eec3cac9ee2bd1a9d876007e2c618ad01fb1e1c5 351
 module fn fn.wasm sha256:c31ceab8c856ef4d994bdf1c9edd0b80611e7e7598f220225967c45927d7cbe7 2781 kind=1
-module meta meta.wasm sha256:2e64650c76e637d698d6b619e6ea7b83af5111f32d9adb8803098c589f4b99c3 677 kind=0
 leaf fn 0 "vs.analyzer/esc-guard-heads"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,23 +23,11 @@ leaf fn 16 "println"
 leaf fn 17 "vs.analyzer/esc-guard-ixs"
 leaf fn 18 "vs.analyzer/esc-fallback"
 leaf fn 19 "vs.analyzer/esc-guard"
-leaf meta 0 "vs.analyzer/esc-guarded"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-guarded"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01cur"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/esc-guarded vs.analyzer/esc-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

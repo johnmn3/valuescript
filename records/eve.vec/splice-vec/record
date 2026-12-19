@@ -2,30 +2,7 @@ vs-record 1
 name eve.vec/splice-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:a54d4273d7f43e3596d23c1303fc2866c03fa138cf8971557141452850c5fef6 683
-module meta meta.wasm sha256:9b6da6f5b7d2ed9e8f7f4487931686965db5087979a3a70f46ab50ee900c4ae9 1235 kind=0
 module fn fn.wasm sha256:da7f8e1ef7d637c9279310ec5d07ae0d8824da7fcecf0185f929c717768001d2 1000 kind=1 arity=70
-leaf meta 0 "eve.vec/splice-vec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01splice-vec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A new EveVector: v[from, splice-from) ++ xs ++ v[splice-to, to),\x0a   built at the block level. Carried-over elements keep their value\x0a   blocks \xe2\x80\x94 no decode, no re-encode, no re-wrap; each x in xs (host\x0a   values) is wrapped once. The block population of the result is its\x0a   trie + tail + header plus one value block per x, independent of\x0a   how many elements carry over."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x01from"
-leaf meta 13 "\x01splice-from"
-leaf meta 14 "\x01splice-to"
-leaf meta 15 "\x01to"
-leaf meta 16 "\x01xs"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -37,11 +14,10 @@ leaf fn 7 "subvec"
 leaf fn 8 "into"
 leaf fn 9 "eve.vec/assemble-vec!"
 leaf fn 10 "eve.vec/vec-from-header"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.vec/build-vec
 type 1 [:all [t0 t1] [[:Seqable t1 [:or :nil :ratio]]] [:fn [[t0 :long :long :long :long t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/splice-vec" ["v" "from" "splice-from" "splice-to" "to" "xs"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "v"]] [4 :let "offs" [5 :call "eve.vec/elem-block-offsets" [6 :var "v"]] [7 :let "mid" [8 :any "no-axiom mapv"] [9 :call "eve.vec/build-vec" [10 :var "sio"] [11 :any "no-axiom into"]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

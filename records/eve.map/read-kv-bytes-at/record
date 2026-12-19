@@ -2,31 +2,7 @@ vs-record 1
 name eve.map/read-kv-bytes-at
 source vendor/eve/src/eve/map.cljc
 span sha256:9ea60a4c0e31071cceaad727a3cd7229c49d6279236f4762c059e99898f4e521 394
-module meta meta.wasm sha256:e29145e9b7806900cd38cbc31c003458964477692ade79363dcd0c7f57801de0 1062 kind=0
 module fn fn.wasm sha256:6335f51e37ddddb21c3bef621c6d40828018622cde195b1e5c77ac055622b34f 8103 kind=1 arity=67
-leaf meta 0 "eve.map/read-kv-bytes-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01read-kv-bytes-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Read key and value byte arrays at pos. Returns [kb vb next-pos]."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01node-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01pos"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.alloc/node-i32"
 leaf fn 2 "number?"
@@ -41,10 +17,11 @@ leaf fn 10 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "mmap/i32"
 leaf fn 13 "vs.core/num-long"
-inline eve.slab-io/read-bytes
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:tuple [:any :call-any] [:any :call-any] [:any [:arity "vs.core/num-add" 3]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/read-kv-bytes-at" ["sio" "node-off" "pos"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :op "long" ["raw"] [4 :var "node-off"]]] ["pos'1" [5 :op "long" ["raw"] [6 :var "pos"]]]] [7 :let "klen" [8 :call "eve.deftype-proto.alloc/node-i32" [9 :var "sio'1"] [10 :var "node-off'1"] [11 :var "pos'1"]] [12 :let "kb" [13 :call "eve.slab-io/read-bytes" [14 :var "sio'1"] [15 :var "node-off'1"] [16 :op "+" ["box" "box"] [17 :var "pos'1"] [18 :const 4]] [19 :var "klen"]] [20 :let "voff" [21 :op "+" ["raw" "raw" "raw"] [22 :var "pos'1"] [23 :const 4] [24 :var "klen"]] [25 :let "vlen" [26 :call "eve.deftype-proto.alloc/node-i32" [27 :var "sio'1"] [28 :var "node-off'1"] [29 :var "voff"]] [30 :let "vb" [31 :call "eve.slab-io/read-bytes" [32 :var "sio'1"] [33 :var "node-off'1"] [34 :op "+" ["box" "box"] [35 :var "voff"] [36 :const 4]] [37 :var "vlen"]] [38 :any "vector-items"]]]]]]]]
 cost none :callee 8
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

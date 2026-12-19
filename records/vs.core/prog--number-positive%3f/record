@@ -3,24 +3,10 @@ name vs.core/prog--number-positive?
 source src/vs/core.vs
 span sha256:77fae2e182e5359e3493deb5ef3ef5f59554fdd77d69e85a3990d6facee82d83 48
 module fn fn.wasm sha256:5c2f6dc610ea6ff97720f9d9e693ee91755e305431d5085f6f61166cebec234c 497 kind=1
-module meta meta.wasm sha256:50771c7c95e709b17ab42fb5ddbee0f0d01faae1180ac49f03406af7ce557627 674 kind=0
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/num-gt"
-leaf meta 0 "vs.core/prog--number-positive?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--number-positive?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--pos?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,24 +3,10 @@ name vs.reader/vs-number-end?
 source src/vs/reader.vs
 span sha256:07919b11a993c81be0053dc772ec090d4274f6714992b5b36565122fd7f9834f 210
 module fn fn.wasm sha256:bb75f4ed72f326b4a35be466f2b2147b15d4f58b965f64e6a35ba2d8af79bf83 6949 kind=1
-module meta meta.wasm sha256:642e0cd4a0b52fa37a2955c0a58ee5c1a4a3102684629730dead95727605f278 662 kind=0
 leaf fn 0 "vs.core/num-lt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf meta 0 "vs.reader/vs-number-end?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-number-end?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

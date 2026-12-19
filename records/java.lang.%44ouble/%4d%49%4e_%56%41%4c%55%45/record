@@ -2,14 +2,16 @@ vs-record 1
 name java.lang.Double/MIN_VALUE
 source src/java/lang/Double.vs
 span sha256:7318d8e83cfca9391025182e2303960dddaeba478b074e83c3cebc130a07ecc9 41
-module value value.wasm sha256:1af3a26c14e9bbe22300cf2ca295d608e41951c68351f3bd3f84cd2126ba4067 540 kind=2
+module value value.wasm sha256:8ccec312644023db845424fd4fe58882be121537dd8b38587f58bdd0c1c58caa 521 kind=2
 leaf value 0 "java.lang.Double/MIN_VALUE"
-leaf value 1 "vs.core/rt-dbl"
-leaf value 2 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-dbl-bits"
+leaf value 2 "vs.core/rt-dbl"
+leaf value 3 "vs.core/rt-def-set!"
 type 1 [:any [:no-summary "vs.core/rt-dbl"]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Double/MIN_VALUE" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.crc32/crc32
 source vendor/eve/src/eve/crc32.cljc
 span sha256:e2c10bb67dde6acc4b5807d60b22a01fcd80c4a6dace69f7faa4d9ff6b2e3bba 547
-module meta meta.wasm sha256:e67f63d3b66df17ba45dede6e866d7252192f68a7d424065cbd3b85f9e619560 890 kind=0
 module fn fn.wasm sha256:7cfa1fed2f59d98da1176e28abda96ae40c48ba50f28822c54d2b8fa17bbb933 713 kind=1 arity=67
-leaf meta 0 "eve.crc32/crc32"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crc32"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01crc32"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "CRC-32 of byte array B from OFF for LEN bytes, by the host's fastest arm. A\x0a   signed i32."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01len"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "java.util.zip.CRC32"
 leaf fn 1 "vs.interop/construct"
 leaf fn 2 "update"
@@ -31,10 +11,10 @@ leaf fn 4 "vs.interop/invoke"
 leaf fn 5 "getValue"
 leaf fn 6 "vs.core/num-uint"
 leaf fn 7 "vs.core/num-long"
-inline eve.int32/i32
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crc32/crc32" ["b" "off" "len"] [1 :let "c" [2 :call "vs.interop/construct" [3 :const :other]] [4 :let "_" [5 :call "vs.interop/invoke" [6 :var "c"] [7 :const :other] [8 :var "b"] [9 :any "no-axiom vs.core/num-int"] [10 :any "no-axiom vs.core/num-int"]] [11 :call "eve.int32/i32" [12 :call "vs.interop/invoke" [13 :var "c"] [14 :const :other]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

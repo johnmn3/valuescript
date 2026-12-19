@@ -3,7 +3,6 @@ name vs.core/coll-keys-vals-heap
 source src/vs/core.vs
 span sha256:54df97562e6679f613bd8ee5f5ae95a3a9ee0c6692c5bddb649eb085de591b04 1128
 module fn fn.wasm sha256:ae131353effb05219dda81db0d0ac735ed152482072d96efb685af3d731f2b1e 9683 kind=1
-module meta meta.wasm sha256:6f04f6301062499b6fce978407d714855ad6440fb0a5e6ec04049e8b589c15d1 699 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "js/Array.isArray"
 leaf fn 2 "alength"
@@ -31,25 +30,11 @@ leaf fn 23 "object"
 leaf fn 24 "a plain JS object enumerates through Object.keys/values, and a deftype through its backing-map offset"
 leaf fn 25 "java.lang.IllegalArgumentException"
 leaf fn 26 "Don't know how to create ISeq from: "
-leaf meta 0 "vs.core/coll-keys-vals-heap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-keys-vals-heap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "\x01col"
-leaf meta 11 "\x01who"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] :long t1] :nil]]]
 typed 0 any,long,any>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

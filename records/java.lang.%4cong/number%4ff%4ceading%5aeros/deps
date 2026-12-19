@@ -1,10 +1,11 @@
-+
-=
->=
 clojure.core/nth
 java.lang.Long/-unsigned32
 java.lang.Number/number-arg!
 java.lang.Number/split64
-quot
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-quot
+vs.core/rt-lng-bits
 vs.macros/defn-core
 vs.macros/or-core

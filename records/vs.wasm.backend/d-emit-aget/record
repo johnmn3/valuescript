@@ -3,7 +3,6 @@ name vs.wasm.backend/d-emit-aget
 source src/vs/wasm/backend.vs
 span sha256:9ee20681efdb62707a38ab624f92f72217e76678844045d2976d3c332886205d 1797
 module fn fn.wasm sha256:96d860bcbe1ba9731c8ab7f2a0b35ef2e9f218f6952c4bb6cf95e39ea576ca4f 2237 kind=1
-module meta meta.wasm sha256:859a89bd496e8013065d542d7600c9cf9c165e4699f2cb902c4226d5234a7326 1002 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 2 "l"
@@ -41,29 +40,12 @@ leaf fn 33 "\x01wasm\x00+"
 leaf fn 34 "\x01wasm\x00shl"
 leaf fn 35 "vs.wasm.backend/d-emit-raw-boxed-read"
 leaf fn 36 "vs.compiler-utils/pair"
-leaf meta 0 "vs.wasm.backend/d-emit-aget"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-aget"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-aget: an array read inline (jit_wasm.vs THE ARRAY READ / WRITE INLINE) -> [form host-type]: the index once (a rung long into\x0a   s0, else boxed into t), then a builder whose length bounds it answers its slot in place, anything else the row by name"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

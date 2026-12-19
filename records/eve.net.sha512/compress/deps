@@ -1,5 +1,6 @@
-clojure.core/merge
 clojure.core/nth
+clojure.core/reduced?
+clojure.core/unreduced
 eve.net.sha512/K
 eve.net.sha512/add
 eve.net.sha512/rotr
@@ -8,15 +9,10 @@ eve.net.u64/add
 eve.net.u64/and*
 eve.net.u64/not*
 eve.net.u64/xor
-list
 mapv
-range
-reduce
+vs.core/num-inc
+vs.core/num-lt
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

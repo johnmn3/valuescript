@@ -3,28 +3,13 @@ name vs.analyzer/f6-row-core-head?
 source src/vs/analyzer.vs
 span sha256:9e5bc604b2f61da012e2912dd965039635b70ccc927bb08a470e3a826693e4b0 366
 module fn fn.wasm sha256:d07f5383fd8ffdf8e5a6ed7d943bfc364d149b3a4d05f064cd34b0b1e494ba35 1386 kind=1
-module meta meta.wasm sha256:b354239dc6fb2f57d0160d1e81ae215c1926c7d4963b3f0cac5ad97dea101c49 696 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "clojure.core"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/f6-row-core-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-row-core-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

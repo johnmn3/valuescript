@@ -2,27 +2,13 @@ vs-record 1
 name eve.encoding/floating?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:aaf9db74c8221ee215f412aaeb2408aedfef649735f14d4caaf305a8b14b57cd 32
-module meta meta.wasm sha256:7040db9e34e9b88516068f89943a8d1d172d120148dbc7eb20f5c25b742bb2e1 736 kind=0
 module fn fn.wasm sha256:96e11f1d5e42d56363710475c59e9268c27d90e2c04a5160b3b0e88871d15030 447 kind=1 arity=65
-leaf meta 0 "eve.encoding/floating?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01floating?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-float?"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 420 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 385 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/floating?" ["v"] [1 :any "no-axiom vs.core/num-float?"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

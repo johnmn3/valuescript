@@ -1,6 +1,8 @@
-<
->
-get
 java.util.Date/-millis-of
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/cond-core
 vs.macros/defn-core

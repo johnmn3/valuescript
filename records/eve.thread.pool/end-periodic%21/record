@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.pool/end-periodic!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:d6cd9afb7a78a6a2a2b125af2fb44d56f5a72d2301753ce62ae8208faa1ad848 297
-module meta meta.wasm sha256:a8381eeb174a56136b7906b592de866d8c945a5f279e6028ee2a8f79f0d3cbb8 965 kind=0
 module fn fn.wasm sha256:a7a7c63873d6d38be794d007b34a1888fe35f5c8c366e59d37db392318031495 4336 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/end-periodic!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01end-periodic!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A periodic item ends with the pool's shutdown: its future cancelled (at its home, for a routed one)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01local?"
-leaf meta 12 "\x01i"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:entry"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -96,11 +76,12 @@ leaf fn 69 "vs.core/num-mul"
 leaf fn 70 "vs.core/num-add"
 leaf fn 71 "mmap/add-i32!"
 leaf fn 72 "mmap/notify!"
-inline eve.thread.cell/cancel!
-inline eve.thread.pool/tell-home!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :mul :long t2 t3] [:Assoc t4 [:key :cancel-requested] :boolean t5] [:Assoc t4 [:key :state] :string [:map t6 t7]] [:Assoc t8 [:key :waiters] [:any [:no-summary "vs.core/rt-setof-own"]] t9] [:Get t1 [:key :entry] [:or :nil [:atom t4]]] [:Get t1 [:key :home] t2] [:Get t1 [:key :id] t11] [:Get t1 [:key :token] t12] [:Get t4 [:key :cancel-requested] t10] [:Get t4 [:key :id] :string] [:Get t4 [:key :state] :string] [:Join :nil [:tuple t4 t4] [:or :nil t13]] [:Join [:map t6 t7] t14 t8] [:Join t5 t4 t14] [:Join t9 :nil [:or :nil t4]] [:Seqable t13 t15]] [:fn [[[:or :nil t0] t1] [:any [:open-protocol "eve.thread.cell/IRemoteEntry"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/end-periodic!" ["local?" "i"] [1 :if [2 :var "local?"] [3 :call "eve.thread.cell/cancel!" [4 :any "dom get"]] [5 :call "eve.thread.pool/tell-home!" [6 :var "i"] [7 :any "op map"]]]]
 cost none :any 4
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.pool/end-periodic! eve.thread.cell/cancel! eve.thread.cell/cancel-local! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

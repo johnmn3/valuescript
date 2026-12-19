@@ -2,22 +2,7 @@ vs-record 1
 name eve.thread-host/receive!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:ae93c1a613c86ca72d0196ebab65d192c613eb5de55a02478c1892fb601f1b07 1242
-module meta meta.wasm sha256:9c204515ce93d5005601961461d930b819cc5cb579bb56877af0d91131965655 741 kind=0
-module fn fn.wasm sha256:357243f59785cd5f2af279d9ea16d6f8104fa26edcb8ef905d199044f1f88de4 7497 kind=1 arity=65
-leaf meta 0 "eve.thread-host/receive!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread-host"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01receive!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:c0ca2598d322ae004617a2fb6720023721e25297cd7dbcd36ae17fb94b85de58 7809 kind=1 arity=65
 leaf fn 0 "eve.thread-host/*self*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.base.thread/worker-id*"
@@ -59,14 +44,10 @@ leaf fn 37 "mmap/wait-i32"
 leaf fn 38 "vs.core/num-zero?"
 leaf fn 39 "vs.core/num-lt"
 leaf fn 40 "vs.core/num-gt"
-inline eve.thread-host/futex-of
-inline eve.thread-host/mailbox-of
-inline eve.thread-host/mesh?
-inline eve.thread-host/now-ms
-inline eve.thread-host/self
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t0 t1] [:Arith :max :long t2 t3] [:Arith :sub t4 [:any [:no-summary "System/currentTimeMillis"]] t2] [:Join t1 :nil [:or :nil t4]] [:Join t3 :long t5]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread-host/receive!" ["ms"] [1 :let "mb" [2 :call "eve.thread-host/mailbox-of" [3 :call "eve.thread-host/self"]] [4 :if [5 :any "no-axiom not"] [6 :let "or__0" [7 :call "eve.thread-host/pop-queue!" [8 :any "dom get"]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :if [13 :any "no-axiom vs.core/num-zero?"] [14 :const :kw] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "ms"] [18 :const 0]] [19 :any "op throw"] [20 :let "_" [21 :call "Thread/sleep" [22 :var "ms"]] [23 :let "or__0'1" [24 :call "eve.thread-host/pop-queue!" [25 :any "dom get"]] [26 :if [27 :var "or__0'1"] [28 :var "or__0'1"] [29 :const :kw]]]]]]]] [30 :let "q" [31 :any "dom get"] [32 :let "f" [33 :call "eve.thread-host/futex-of" [34 :call "eve.thread-host/self"]] [35 :if [36 :any "no-axiom vs.core/num-zero?"] [37 :let "or__0'2" [38 :call "eve.thread-host/pop-queue!" [39 :var "q"]] [40 :if [41 :var "or__0'2"] [42 :var "or__0'2"] [43 :const :kw]]] [44 :let "deadline" [45 :if [46 :op ">" ["raw" "raw"] [47 :var "ms"] [48 :const 0]] [49 :op "+" ["raw" "raw"] [50 :call "eve.thread-host/now-ms"] [51 :var "ms"]] [52 :const nil]] [53 :loop [] [54 :let "v" [55 :call "mmap/load-i32" [56 :var "f"]] [57 :let "or__0'3" [58 :call "eve.thread-host/pop-queue!" [59 :var "q"]] [60 :if [61 :var "or__0'3"] [62 :var "or__0'3"] [63 :if [64 :let "and__0" [65 :var "deadline"] [66 :if [67 :var "and__0"] [68 :any "no-axiom vs.core/num-ge"] [69 :var "and__0"]]] [70 :const :kw] [71 :let "_'1" [72 :call "mmap/wait-i32" [73 :var "f"] [74 :var "v"] [75 :if [76 :var "deadline"] [77 :any "no-axiom vs.core/num-max"] [78 :const -1]]] [79 :recur]]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread-host/receive!" ["ms"] [1 :let "mb" [2 :call "eve.thread-host/mailbox-of" [3 :call "eve.thread-host/self"]] [4 :if [5 :any "no-axiom not"] [6 :let "or__0" [7 :call "eve.thread-host/pop-queue!" [8 :any "dom get"]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :if [13 :any "no-axiom vs.core/num-zero?"] [14 :const ":eve.thread/timeout"] [15 :if [16 :op "<" ["raw" "raw"] [17 :var "ms"] [18 :const 0]] [19 :any "op throw"] [20 :let "_" [21 :call "Thread/sleep" [22 :var "ms"]] [23 :let "or__0'1" [24 :call "eve.thread-host/pop-queue!" [25 :any "dom get"]] [26 :if [27 :var "or__0'1"] [28 :var "or__0'1"] [29 :const ":eve.thread/timeout"]]]]]]]] [30 :let "q" [31 :any "dom get"] [32 :let "f" [33 :call "eve.thread-host/futex-of" [34 :call "eve.thread-host/self"]] [35 :if [36 :any "no-axiom vs.core/num-zero?"] [37 :let "or__0'2" [38 :call "eve.thread-host/pop-queue!" [39 :var "q"]] [40 :if [41 :var "or__0'2"] [42 :var "or__0'2"] [43 :const ":eve.thread/timeout"]]] [44 :let "deadline" [45 :if [46 :op ">" ["raw" "raw"] [47 :var "ms"] [48 :const 0]] [49 :op "+" ["raw" "raw"] [50 :call "eve.thread-host/now-ms"] [51 :var "ms"]] [52 :const nil]] [53 :loop [] [54 :let "v" [55 :call "mmap/load-i32" [56 :var "f"]] [57 :let "or__0'3" [58 :call "eve.thread-host/pop-queue!" [59 :var "q"]] [60 :if [61 :var "or__0'3"] [62 :var "or__0'3"] [63 :if [64 :let "and__0" [65 :var "deadline"] [66 :if [67 :var "and__0"] [68 :any "no-axiom vs.core/num-ge"] [69 :var "and__0"]]] [70 :const ":eve.thread/timeout"] [71 :let "_'1" [72 :call "mmap/wait-i32" [73 :var "f"] [74 :var "v"] [75 :if [76 :var "deadline"] [77 :any "no-axiom vs.core/num-max"] [78 :const -1]]] [79 :recur]]]]]]]]]]]]]]
 cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

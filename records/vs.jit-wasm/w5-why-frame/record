@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-why-frame
 source src/vs/jit_wasm.vs
 span sha256:d0c98935d0cf47badb5bcf632d25af7ee0a18e7887efd2f0f005aed75de9b9c0 107
 module fn fn.wasm sha256:790df28cc72ed2c4fadccfe0b5fb042002a8eccff6cce966d562efc3c461e240 804 kind=1
-module meta meta.wasm sha256:20b0b5ece198c4c46550242c5d21ce0b245b27e5bbeb8132c08650ac6fca97a8 663 kind=0
 leaf fn 0 "vs.jit-wasm/w5-why-def"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,21 +12,9 @@ leaf fn 5 "params"
 leaf fn 6 "vs.jit-wasm/ir-get"
 leaf fn 7 "vs.jit-wasm/ir-count"
 leaf fn 8 "str"
-leaf meta 0 "vs.jit-wasm/w5-why-frame"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-why-frame"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :string]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

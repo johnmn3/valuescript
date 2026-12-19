@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/sbv-loop-form
 source src/vs/analyzer.vs
 span sha256:b3354181b14800650a5ae722632f722ab74946d03365a7bf78fb7e4a46f639ba 2609
-module fn fn.wasm sha256:604181dc69e4e6bc651f6dd14f081ee5ce127809d4c0f9275e3c11cf2918fca5 5139 kind=1
-module meta meta.wasm sha256:32345111a6dfac82ad8866a381e9c1cf306617da6c3f46633a81b7956be3eb39 697 kind=0
+module fn fn.wasm sha256:5164284297f3768b553b53362e4b46007d9836ae8f2abb5cc778f9381b918fe5 5295 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/sbv-loop-plan"
 leaf fn 2 "form-count"
@@ -26,22 +25,9 @@ leaf fn 18 "loop*"
 leaf fn 19 "vs.analyzer/accumulator-2"
 leaf fn 20 "vs.analyzer/mx-acc-onto"
 leaf fn 21 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/sbv-loop-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sbv-loop-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nsc"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/sbv-loop-form vs.analyzer/sbv-loop-plan vs.analyzer/sbv-shape-on? vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

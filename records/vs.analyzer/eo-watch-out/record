@@ -3,11 +3,8 @@ name vs.analyzer/eo-watch-out
 source src/vs/analyzer.vs
 span sha256:7b6123f7595b6ef12d1e91da2b80f03559b834fc60b924ebf45ef6481f2637f3 29
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:478f02c3c53ef47429980bb35681c9daa287488b7ed3316a61895258366682d8 414 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/eo-watch-out"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

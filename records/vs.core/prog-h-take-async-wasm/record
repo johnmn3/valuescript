@@ -3,8 +3,7 @@ name vs.core/prog-h-take-async-wasm
 source src/vs/core.vs
 span sha256:5ec94682eda7d33d789906941f56d9d00326f240a10d0ddea0cca42cdef2a035 346
 module fn fn.wasm sha256:6ee7ae2041b93ff9d3c6691662db0722c5612b6fb5dee240840eba423b778dec 526 kind=1
-module clo-1839cc478ab19058 clo-1839cc478ab19058.wasm sha256:a48cdedb4a12ae70d60927143b44054b2eef40f14fb44bbf8ff0d5ba21ac614b 1375 kind=1 cid=clo-1839cc478ab19058 capc=2 argc=0
-module meta meta.wasm sha256:99725c4affd7cfff164734306d676b1365704fd31deccee85f049f3e97b5e989 689 kind=0
+module clo-1839cc478ab19058 clo-1839cc478ab19058.wasm sha256:89d1b7773263110109a367a6c5574006a55498ac115c834e59a9408cf2299ca4 1531 kind=1 cid=clo-1839cc478ab19058 capc=2 argc=0
 leaf fn 0 "clo-1839cc478ab19058"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -24,25 +23,12 @@ leaf clo-1839cc478ab19058 9 "vs.core/rt-lng-bits"
 leaf clo-1839cc478ab19058 10 "vs.core/prog-h-take-async-wasm"
 leaf clo-1839cc478ab19058 11 "vs.core/num-lt"
 leaf clo-1839cc478ab19058 12 "vs.core/num-sub"
-leaf meta 0 "vs.core/prog-h-take-async-wasm"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-take-async-wasm"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01coll"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-aiter
 inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-async-step
 inline vs.core/prog-h-vfuture-done
 type 1 [:fn [[:none [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

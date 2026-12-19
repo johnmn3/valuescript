@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.bytes/from-b64-portable
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:a8e764380f7178cafb423e98e6ac873f11ae737aad686d9c8537ad18e03ed1d3 1579
-module meta meta.wasm sha256:70c3b5bf7c64fb4adb5c7dec071a43670e90f380c28d809899d2435fd923c9b6 977 kind=0
-module fn fn.wasm sha256:5a7a54b9dd49ae1330d99dfa3e395074691cd421a3ba5653a8aee3c6d80cc6cc 5240 kind=1 arity=65
-leaf meta 0 "eve.net.bytes/from-b64-portable"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bytes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01from-b64-portable"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the binary of base64 text (characters outside the alphabet \xe2\x80\x94 padding, line breaks \xe2\x80\x94 are skipped) \xe2\x80\x94 the portable\x0a   reference eve.encoding's b64->bytes plug is held to"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:27a7cc633d919c692c94ef21ad92b335ae42d730cbec97e61110d28660f02f04 5561 kind=1 arity=65
 leaf fn 0 "seq"
 leaf fn 1 "transient"
 leaf fn 2 "first"
@@ -64,12 +46,11 @@ leaf fn 39 "eve.net.bytes/B64-OF-UNIT"
 leaf fn 40 "vs.core/rt-same?"
 leaf fn 41 "vs.core/num-neg?"
 leaf fn 42 "vs.core/num-bnot"
-inline eve.encoding/make-bytes
-inline eve.encoding/utf16-units
-inline eve.net.bytes/fresh
 type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 452 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bytes/from-b64-portable" ["s"] [1 :let "us" [2 :call "eve.encoding/utf16-units" [3 :var "s"]] [4 :let "m" [5 :any "count-receiver"] [6 :let "out" [7 :call "eve.encoding/make-bytes" [8 :op "*" ["box" "box"] [9 :const 3] [10 :op "quot" ["box" "box"] [11 :op "+" ["box" "box"] [12 :var "m"] [13 :const 3]] [14 :const 4]]]] [15 :let "put" [16 :fn []] [17 :loop [["j" [18 :const 0]] ["x" [19 :const 0]] ["k" [20 :const 0]] ["p" [21 :const 0]]] [22 :if [23 :any "no-axiom vs.core/num-ge"] [24 :call "eve.net.bytes/fresh" [25 :var "out"] [26 :let "case__0" [27 :var "k"] [28 :if [29 :any "= of other than numbers and chars"] [30 :let "p'1" [31 :var "p"] [32 :let "x'1" [33 :op "bit-and" ["raw" "raw"] [34 :any "no-axiom vs.core/num-shl"] [35 :const 255]] [36 :let "_" [37 :any "no-axiom clojure.core/aset"] [38 :op "inc" ["box"] [39 :var "p'1"]]]]] [40 :if [41 :any "= of other than numbers and chars"] [42 :let "p'2" [43 :var "p"] [44 :let "x'2" [45 :any "no-axiom vs.core/num-shr"] [46 :let "_'1" [47 :any "no-axiom clojure.core/aset"] [48 :op "inc" ["box"] [49 :var "p'2"]]]]] [50 :if [51 :any "= of other than numbers and chars"] [52 :let "p'3" [53 :any "lcall"] [54 :let "x'3" [55 :op "bit-and" ["raw" "raw"] [56 :any "no-axiom vs.core/num-shr"] [57 :const 255]] [58 :let "_'2" [59 :any "no-axiom clojure.core/aset"] [60 :op "inc" ["box"] [61 :var "p'3"]]]]] [62 :var "p"]]]]]] [63 :let "u" [64 :any "dom nth"] [65 :let "d" [66 :if [67 :op "<" ["raw" "raw"] [68 :var "u"] [69 :const 128]] [70 :any "dom nth"] [71 :const -1]] [72 :if [73 :any "no-axiom vs.core/num-neg?"] [74 :recur [75 :op "inc" ["raw"] [76 :var "j"]] [77 :var "x"] [78 :var "k"] [79 :var "p"]] [80 :if [81 :op "=" ["raw" "raw"] [82 :var "k"] [83 :const 3]] [84 :let "x'4" [85 :op "bit-or" ["raw" "raw"] [86 :any "no-axiom vs.core/num-shl"] [87 :var "d"]] [88 :recur [89 :op "inc" ["raw"] [90 :var "j"]] [91 :const 0] [92 :const 0] [93 :let "p'4" [94 :any "lcall"] [95 :let "x'5" [96 :op "bit-and" ["raw" "raw"] [97 :var "x'4"] [98 :const 255]] [99 :let "_'3" [100 :any "no-axiom clojure.core/aset"] [101 :op "inc" ["raw"] [102 :var "p'4"]]]]]]] [103 :recur [104 :op "inc" ["raw"] [105 :var "j"]] [106 :op "bit-or" ["raw" "raw"] [107 :any "no-axiom vs.core/num-shl"] [108 :var "d"]] [109 :op "inc" ["raw"] [110 :var "k"]] [111 :var "p"]]]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

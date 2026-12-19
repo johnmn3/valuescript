@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:9dda259dcdfaa8e4a806b9e6bd1e8ed01c83d6dbaeb71b909f40d7dce97f7181 15032
 module fn fn.wasm sha256:aa1947e32bac6e97f35e456cee3671d70f216f6e01e4a964270244c3e76990ed 30784 kind=1
 module clo-d99275937758f0d9 clo-d99275937758f0d9.wasm sha256:ba7df104cfded51c945157d9b4f0ef099a06568b2c4421b07e05bcf7e5eb4a55 406 kind=1 cid=clo-d99275937758f0d9 capc=0 argc=1
-module meta meta.wasm sha256:0c5e48f76a513ca9e535a0be9f3b09f519a6fea66a4defadd25c0b27aab92f97 1602 kind=0
 leaf fn 0 "vs.jit.runtime-abi/wuni-entry-typeidx"
 leaf fn 1 "vs.jit.runtime-abi/body-has-mapcap?"
 leaf fn 2 "vs.jit.runtime-abi/body-has-reduce?"
@@ -218,25 +217,10 @@ leaf fn 209 "\x01wasm\x00typed"
 leaf fn 210 "vs.compiler-utils/dsl-list4"
 leaf clo-d99275937758f0d9 0 "vs.compiler-utils/form-nth"
 leaf clo-d99275937758f0d9 1 "vs.reader-host/sym"
-leaf meta 0 "vs.wasm.backend/uni-module"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-module"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the UNI frame's module for irfn (an IRFn) as a DSL form; a node the frame does not frame is a gap! (the namespace\x0a   docstring: the frame's own gap in the builder, a thrown {:dsl-gap why} under gap-mode 1 or 2). The frame is\x0a   wuni-module-for's own computation: its import layout (mod name typeidx) in funcidx order and the bases the arms read,\x0a   every predicate its own (ra/ jw/), every base the same sum; the state it marks on a 'WBUF' record of its own, by the\x0a   same mark-* defns in the same order, is what the analysis and the arms read \xe2\x80\x94 no byte is written there. The rows,\x0a   the callee table and the module are list forms (vs.compiler-utils: a vector or a map costs a member kilobytes, and a\x0a   compile frees nothing). The param is not `fn`: a local shadows the macro of its name (sim-fixes-2 F3, analyzer.vs\x0a   local-head?), so each `(fn [r] \xe2\x80\xa6)` below called the IRFn"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01irfn"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/imp+
-type 1 [:all [t0 t1] [[:Join :long t0 t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

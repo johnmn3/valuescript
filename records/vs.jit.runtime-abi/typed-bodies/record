@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/typed-bodies
 source src/vs/jit/runtime_abi.vs
 span sha256:6a0601299f78367e51c8c9cabce9c33c6220e3f54c3a3b39d76ce152f057bd86 719
-module fn fn.wasm sha256:017d9f2eb00d1db62c59bf428fbbb72e6285aafc3f05f46fced750c62a83b09f 1845 kind=1
-module meta meta.wasm sha256:502331b6b0889d85aa51a3119d94baca74c8a01f7d1acc7ad799f8e29ecf5ecb 1132 kind=0
+module fn fn.wasm sha256:d3b45bb5b955321ed7f1a32e648b9de4e6b41622a9cda31e7a3e243bfb0a9c75 1073 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,33 +12,10 @@ leaf fn 5 "vs.jit-wasm/w5-typed-def-qn"
 leaf fn 6 "fn$t"
 leaf fn 7 "str"
 leaf fn 8 "vs.jit-wasm/w5-typed-note!"
-leaf fn 9 "vs.core/rt-drop-own"
-leaf fn 10 "vs.jit.runtime-abi/typed-bodies-close"
-leaf fn 11 "\x02:ok"
-leaf fn 12 "vs.core/num-double"
-leaf meta 0 "vs.jit.runtime-abi/typed-bodies"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.runtime-abi"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01typed-bodies"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the instances' code entries after the frame's own `nown` (vs.jit-wasm/w5-emit-typed-instance over $entry efi), the code\x0a   section's count byte (positions 1) rewritten to nown + the signatures and its 5-byte size (positions 0) re-patched;\x0a   each instance noted as the record's typed row (vs.jit-wasm/w5-typed-note!). No signature: nothing"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01mb"
-leaf meta 12 "\x01positions"
-leaf meta 13 "\x01efi"
-leaf meta 14 "\x01nown"
-leaf meta 15 "\x01sigs"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long :long] [:Counted t3] [:Seqable [:or :nil t1] t5] [:Seqable t3 t4] [:Seqable t4 :string]] [:fn [[t0 [:or :nil t1] :long t2 t3] :keyword]]]
-typed 0 any,any,long,long,any>any fn$t0
-typed 1 any,any,long,double,any>any fn$t1
+leaf fn 9 "vs.jit.runtime-abi/typed-bodies-close"
+leaf fn 10 "\x02:ok"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t3 :long t5] [:Counted t4] [:Seqable t4 t6]] [:fn [[t0 t1 t2 t3 t4] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

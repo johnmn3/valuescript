@@ -1,8 +1,8 @@
-=
 nil?
 not
 str
 string?
+vs.core/num-equals
 vs.interop/class-name-of
 vs.interop/throw!
 vs.macros/cond-core

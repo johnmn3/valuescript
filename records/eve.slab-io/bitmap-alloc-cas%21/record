@@ -2,27 +2,7 @@ vs-record 1
 name eve.slab-io/bitmap-alloc-cas!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:020c1770bbdc6817bcc6f99418e21efec3410533863eb7adb94b29f2063d6804 501
-module meta meta.wasm sha256:517a9e66c005082924e5e8f6e1dae3e320f9abb96e553e215f0541508fae67ae 886 kind=0
 module fn fn.wasm sha256:75c409195425a70e17d4bb71729285dd12da2f75481f1258be86cc13f3e9a207 2127 kind=1 arity=67
-leaf meta 0 "eve.slab-io/bitmap-alloc-cas!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.slab-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bitmap-alloc-cas!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "bit set 0 -> 1: true, or false when it was set already."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01r"
-leaf meta 12 "\x01bm-off"
-leaf meta 13 "\x01bit"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "eve.mem/imr-bitmap-alloc-cas!"
 leaf fn 2 "vs.core/num-bnot"
@@ -31,8 +11,9 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "mmap/load-i32"
 leaf fn 6 "mmap/cas-i32!"
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :long] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.slab-io/bitmap-alloc-cas!" ["r" "bm-off" "bit"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw" "raw"] [5 :var "r"] [6 :var "bm-off"] [7 :op "*" ["raw" "raw"] [8 :const 4] [9 :any "no-axiom vs.core/num-ushr"]]] [10 :let "mask" [11 :any "no-axiom vs.core/num-shl"] [12 :loop [] [13 :let "old" [14 :call "mmap/load-i32" [15 :var "a"]] [16 :if [17 :any "no-axiom not"] [18 :const :false] [19 :if [20 :any "= of other than numbers and chars"] [21 :const :true] [22 :recur]]]]]]] [23 :call "eve.mem/imr-bitmap-alloc-cas!" [24 :var "r"] [25 :var "bm-off"] [26 :var "bit"]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

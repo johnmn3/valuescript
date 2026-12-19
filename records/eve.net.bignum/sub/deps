@@ -1,5 +1,4 @@
 clojure.core/conj!
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 eve.host/conj!
@@ -8,7 +7,6 @@ eve.host/transient
 eve.net.bignum/BASE
 eve.net.bignum/norm
 ex-info
-list
 vs.core/char-count
 vs.core/num-add
 vs.core/num-inc
@@ -17,11 +15,8 @@ vs.core/num-neg?
 vs.core/num-pos?
 vs.core/num-sub
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

@@ -1,9 +1,10 @@
-*
-+
--
-<
->
-bit-and
 java.lang.StrictMath/-from-words
 java.lang.StrictMath/-hi
+vs.core/num-add
+vs.core/num-band
+vs.core/num-gt
+vs.core/num-lt
+vs.core/num-mul
+vs.core/num-sub
+vs.core/rt-dbl-bits
 vs.macros/defn-core

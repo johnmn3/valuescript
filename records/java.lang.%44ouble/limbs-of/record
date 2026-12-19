@@ -1,20 +1,20 @@
 vs-record 1
 name java.lang.Double/limbs-of
 source src/java/lang/Double.vs
-span sha256:1b97ab025b7cb431514185e7718b0b563995abb852e7cf2b853026b7ada2b646 265
-module fn fn.wasm sha256:9384656faf347313e59e81a1c8ee20ca99435d33355c129313aa2289fa68a66d 1479 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "empty?"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 "quot"
-leaf fn 4 "less-than"
-leaf fn 5 "values-not-equal"
-leaf fn 6 "conj"
-leaf fn 7 "vs.core/rt-supersede"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :div t2 :long t3] [:Arith :mul t4 :long t5] [:Arith :quot t3 :long t6] [:Arith :sub t2 t5 t8] [:Arith :sub t6 :long t7] [:Conj t9 t8 t10] [:Join [:tuple :long] t9 t1] [:Join [:tuple] t10 t9] [:Join t0 t4 t2] [:Join t7 t6 t4]] [:fn [[t0] t1]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/limbs-of" ["m"] [1 :loop [["m'1" [2 :var "m"]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom ="] [6 :if [7 :any "no-axiom empty?"] [8 :op "vector" ["any"] [9 :const 0]] [10 :var "acc"]] [11 :let "q" [12 :call "java.lang.Number/floor-num" [13 :call "/" [14 :var "m'1"] [15 :const 65536]]] [16 :recur [17 :var "q"] [18 :any "conj-receiver"]]]]]]
-cost none :any 5
+span sha256:6ef5701548e0aa1a96181c1e0e7e93dae00cc11b93accc04bfc6df7705fd3860 339
+module fn fn.wasm sha256:12844e79fc3d64da32f3053c69bb83055d50079e89db3efac2150bd23510d63a 1612 kind=1 arity=65
+leaf fn 0 "empty?"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-quot"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+leaf fn 6 "vs.core/num-long"
+type 1 [:all [t0] [] [:fn [[t0] [:vec :long]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/limbs-of" ["m"] [1 :loop [["m'1" [2 :op "long" ["raw"] [3 :var "m"]]] ["acc" [4 :op "vector" []]]] [5 :if [6 :op "=" ["raw" "raw"] [7 :var "m'1"] [8 :const 0]] [9 :if [10 :any "no-axiom empty?"] [11 :op "vector" ["any"] [12 :const 0]] [13 :var "acc"]] [14 :let "q" [15 :op "quot" ["raw" "raw"] [16 :var "m'1"] [17 :const 65536]] [18 :recur [19 :var "q"] [20 :op "conj" ["any" "box"] [21 :var "acc"] [22 :op "-" ["box" "box"] [23 :var "m'1"] [24 :op "*" ["box" "box"] [25 :var "q"] [26 :const 65536]]]]]]]]]
+cost none :any 10
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

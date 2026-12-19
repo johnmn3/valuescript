@@ -1,0 +1,15 @@
+vs-record 1
+name clo-289b68e67be15e17
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
+module clo-289b68e67be15e17 clo-289b68e67be15e17.wasm sha256:c96fb8d7e9a024086c32f4eda82d3d47d2b2e83febc77d33463a550f8178a4a5 981 kind=1 cid=clo-289b68e67be15e17 capc=4 argc=0 arity=68
+leaf clo-289b68e67be15e17 0 "vs.core/num-add"
+leaf clo-289b68e67be15e17 1 "deref"
+leaf clo-289b68e67be15e17 2 "\x02:futs"
+leaf clo-289b68e67be15e17 3 "vs.core/rt-get-door"
+leaf clo-289b68e67be15e17 4 "vs.core/prog--get--2"
+leaf clo-289b68e67be15e17 5 "vs.core/num-inc"
+leaf clo-289b68e67be15e17 6 "clo-7c32b380aefe7618"
+leaf clo-289b68e67be15e17 7 "cons"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

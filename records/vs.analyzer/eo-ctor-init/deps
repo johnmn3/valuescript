@@ -1,9 +1,7 @@
-clojure.core/merge
 conj
 form-count
 form-list?
 form-nth
-list
 vs.analyzer/eo-bare-sym-name
 vs.analyzer/eo-ctor-seen
 vs.analyzer/eo-vhas?
@@ -11,9 +9,5 @@ vs.core/num-add
 vs.core/num-band
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-supersede
-vs.core/rt-var-of-fn
 vs.macros/defn-core

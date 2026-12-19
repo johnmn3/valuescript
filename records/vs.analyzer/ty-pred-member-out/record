@@ -5,7 +5,6 @@ span sha256:ea2e3951d1a58fda647112077906293f88cbd1797175a4e84834b818f5b9a36f 132
 module fn fn.wasm sha256:081dc81808294e7040de8e24a46359e0f2d413745abbc3259c6e400ab64bd380 12331 kind=1
 module clo-18e0bdddd626c2c5 clo-18e0bdddd626c2c5.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-18e0bdddd626c2c5 capc=0 argc=1
 module clo-ffa84a067f018b3c clo-ffa84a067f018b3c.wasm sha256:61902fe90028e31bdbd2e1d440daa564a7d384a215ddb32feebe90c812b5c5b4 982 kind=1 cid=clo-ffa84a067f018b3c capc=1 argc=2
-module meta meta.wasm sha256:93073bf81489004e6636f1c81dd64447b67fe8160d200769a08bc98d80792077 698 kind=0
 leaf fn 0 ":none"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -43,27 +42,13 @@ leaf clo-ffa84a067f018b3c 0 "nth"
 leaf clo-ffa84a067f018b3c 1 "vs.core/rt-lng-bits"
 leaf clo-ffa84a067f018b3c 2 "vs.core/num-equals"
 leaf clo-ffa84a067f018b3c 3 "conj"
-leaf meta 0 "vs.analyzer/ty-pred-member-out"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-pred-member-out"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01p"
-leaf meta 11 "\x01m"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-key-lit
 inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-named-get
 inline vs.analyzer/ty-vmap
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted [:or :nil t4]] [:Counted t3] [:Join :string t5 t6] [:Join [:tuple] [:vec t12] [:tuple]] [:Join t10 :string t11] [:Join t7 :nil t5] [:Join t8 :nil t9] [:Join t9 :nil [:or :nil t4]] [:Seqable t1 t7] [:Seqable t12 t10] [:Seqable t2 t3] [:Seqable t3 t12] [:Seqable t5 t8]] [:fn [[t0 t1 t2] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

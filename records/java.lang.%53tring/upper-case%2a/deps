@@ -1,11 +1,11 @@
-=
 apply
 char
-clojure.string/upper-case
 java.lang.Character/upper-cp
 java.lang.String/ascii?
 java.lang.String/code-points
 java.lang.String/units
 map
 str
+vs.core/char-upper-case
+vs.core/num-equals
 vs.macros/defn-core

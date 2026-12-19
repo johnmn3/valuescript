@@ -3,25 +3,11 @@ name vs.jit-wasm/w5-scanread-callee?
 source src/vs/jit_wasm.vs
 span sha256:2e2367147a17cab4ecf0b3a6bc1b1d1766ac9adfba3a0db6e561827982d0ccd2 120
 module fn fn.wasm sha256:20cf6193efea524875495bfab5795eee6f494185c341f3fcbe5442ce838e9cd3 643 kind=1
-module meta meta.wasm sha256:1348cfbf3ee992cbc5c3b1a212c1daf0c5c7bc6cd134b2be9fdb807f3d069a4e 679 kind=0
 leaf fn 0 "ns-defs-has?"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "ns-resolve-alias"
 leaf fn 3 "ns-resolve-refer"
-leaf meta 0 "vs.jit-wasm/w5-scanread-callee?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-scanread-callee?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

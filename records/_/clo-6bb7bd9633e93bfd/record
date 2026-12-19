@@ -2,13 +2,13 @@ vs-record 1
 name clo-6bb7bd9633e93bfd
 source src/java/lang/String.vs
 span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
-module clo-6bb7bd9633e93bfd clo-6bb7bd9633e93bfd.wasm sha256:4862fc5be7d2100bb86b32d7dd722147a731ffb991e4f6fea3ec435b5e0094ec 1978 kind=1 cid=clo-6bb7bd9633e93bfd capc=0 argc=2 arity=66
+module clo-6bb7bd9633e93bfd clo-6bb7bd9633e93bfd.wasm sha256:8dd53b2802c9c7f136c980cf69470fc4926c87594e058852f157bdc9a3ba772c 3220 kind=1 cid=clo-6bb7bd9633e93bfd capc=0 argc=2 arity=66
 leaf clo-6bb7bd9633e93bfd 0 "java.lang.String/units"
-leaf clo-6bb7bd9633e93bfd 1 "count"
-leaf clo-6bb7bd9633e93bfd 2 "less-than"
-leaf clo-6bb7bd9633e93bfd 3 "greater-or-equal"
-leaf clo-6bb7bd9633e93bfd 4 "Index "
-leaf clo-6bb7bd9633e93bfd 5 " out of bounds for length "
+leaf clo-6bb7bd9633e93bfd 1 "vs.core/rt-count-raw"
+leaf clo-6bb7bd9633e93bfd 2 "vs.core/char-count"
+leaf clo-6bb7bd9633e93bfd 3 "Index "
+leaf clo-6bb7bd9633e93bfd 4 " out of bounds for length "
+leaf clo-6bb7bd9633e93bfd 5 "vs.core/rt-lng-bits"
 leaf clo-6bb7bd9633e93bfd 6 "str"
 leaf clo-6bb7bd9633e93bfd 7 "\x02:vs-type"
 leaf clo-6bb7bd9633e93bfd 8 "java.lang.StringIndexOutOfBoundsException"
@@ -16,7 +16,13 @@ leaf clo-6bb7bd9633e93bfd 9 "\x02:message"
 leaf clo-6bb7bd9633e93bfd 10 "\x02:cause"
 leaf clo-6bb7bd9633e93bfd 11 "vs.core/rt-kvmap-own"
 leaf clo-6bb7bd9633e93bfd 12 "throw-error"
-leaf clo-6bb7bd9633e93bfd 13 "nth"
-leaf clo-6bb7bd9633e93bfd 14 "less-or-equal"
+leaf clo-6bb7bd9633e93bfd 13 "vs.core/rt-nth-door"
+leaf clo-6bb7bd9633e93bfd 14 "vs.core/prog--nth--2"
+leaf clo-6bb7bd9633e93bfd 15 "vs.core/num-ge"
+leaf clo-6bb7bd9633e93bfd 16 "vs.core/num-le"
+leaf clo-6bb7bd9633e93bfd 17 "vs.core/num-sub"
+leaf clo-6bb7bd9633e93bfd 18 "vs.core/num-mul"
+leaf clo-6bb7bd9633e93bfd 19 "vs.core/num-add"
+leaf clo-6bb7bd9633e93bfd 20 "vs.core/num-lt"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

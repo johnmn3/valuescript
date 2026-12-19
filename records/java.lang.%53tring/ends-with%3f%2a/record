@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.String/ends-with?*
 source src/java/lang/String.vs
 span sha256:97256845a33420dd35d17fbd1cbd1a71ee2b9550ea5c85c5a865951fea475af4 172
-module fn fn.wasm sha256:d9d6616f84ed232cac37708854f091559a416fe81bcff717014411475bf28c12 3045 kind=1 arity=66
+module fn fn.wasm sha256:c2dbac38659b37ae717baac9d10db12dea7c3a2636d9422b57b4834c3f4ad4ff 3569 kind=1 arity=66
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "string?"
 leaf fn 2 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
@@ -16,30 +16,34 @@ leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "map?"
-leaf fn 13 "get"
-leaf fn 14 "some?"
-leaf fn 15 "java.lang.CharSequence"
-leaf fn 16 "java.lang.Class"
-leaf fn 17 "values-equal"
-leaf fn 18 "\x02:name"
-leaf fn 19 "vs.interop/class-name-of"
-leaf fn 20 "vs.interop/linearize"
-leaf fn 21 "empty?"
-leaf fn 22 "first"
-leaf fn 23 "rest"
-leaf fn 24 "toString"
-leaf fn 25 "vs.interop/invoke"
-leaf fn 26 "class "
-leaf fn 27 " cannot be cast to class java.lang.String"
-leaf fn 28 "java.lang.ClassCastException"
-leaf fn 29 "count"
-leaf fn 30 "less-or-equal"
-leaf fn 31 "nth"
-leaf fn 32 "values-not-equal"
+leaf fn 13 "vs.core/rt-get-door"
+leaf fn 14 "vs.core/prog--get--2"
+leaf fn 15 "some?"
+leaf fn 16 "java.lang.CharSequence"
+leaf fn 17 "get"
+leaf fn 18 "java.lang.Class"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "\x02:name"
+leaf fn 21 "vs.interop/class-name-of"
+leaf fn 22 "vs.interop/linearize"
+leaf fn 23 "empty?"
+leaf fn 24 "first"
+leaf fn 25 "rest"
+leaf fn 26 "toString"
+leaf fn 27 "vs.interop/invoke"
+leaf fn 28 "class "
+leaf fn 29 " cannot be cast to class java.lang.String"
+leaf fn 30 "java.lang.ClassCastException"
+leaf fn 31 "vs.core/rt-count-raw"
+leaf fn 32 "vs.core/char-count"
+leaf fn 33 "vs.core/rt-lng-bits"
+leaf fn 34 "vs.core/rt-nth-door"
+leaf fn 35 "vs.core/prog--nth--2"
+leaf fn 36 "vs.core/num-not-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t2] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t4]] [:or :nil t5]] [:Seqable t0 t3] [:Seqable t5 t4]] [:fn [[t0 [:or :nil t1]] :boolean]]]
-pipeline abi modules 144 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/ends-with?*" ["s" "suffix"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "ps" [5 :call "java.lang.String/units" [6 :call "java.lang.String/cs-arg!" [7 :var "suffix"] [8 :const :other]]] [9 :let "and__0" [10 :any "no-axiom <="] [11 :if [12 :var "and__0"] [13 :call "java.lang.String/match-at?" [14 :var "us"] [15 :var "ps"] [16 :any "no-axiom -"]] [17 :var "and__0"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/ends-with?*" ["s" "suffix"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "ps" [5 :call "java.lang.String/units" [6 :call "java.lang.String/cs-arg!" [7 :var "suffix"] [8 :const :other]]] [9 :let "and__0" [10 :any "no-axiom vs.core/num-le"] [11 :if [12 :var "and__0"] [13 :call "java.lang.String/match-at?" [14 :var "us"] [15 :var "ps"] [16 :op "-" ["box" "box"] [17 :any "count-receiver"] [18 :any "count-receiver"]]] [19 :var "and__0"]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

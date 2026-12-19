@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-nth-d
 source src/vs/core.vs
 span sha256:dc5501996eaef96d55fdbd05576a6c656ae1e4bad7d9f28b3c602e6b9079543a 576
-module fn fn.wasm sha256:75059ef18f2c30e3d7d2eed9c2a7173ba82f3a2afab6b7b23cd24bc421b2cd6c 2774 kind=1
+module fn fn.wasm sha256:2bbfab7399efc2e6c11c98764643d21367382dc1da53bb1b987335444e63c178 3242 kind=1
 module meta meta.wasm sha256:14e0f3dbba523cb5c2e4d3af3bde9d345c4eda39ecec5a39aa41f4bd8f952a2e 684 kind=0
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/rt-seqat"
@@ -36,5 +36,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-offs-count
 inline vs.core/line-view-past?
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-trunc"]] [:any :recursive-type]] [:any :recursive-type]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

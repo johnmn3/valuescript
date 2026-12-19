@@ -2,16 +2,23 @@ vs-record 1
 name java.nio.charset.cjk/jis->cp
 source src/java/nio/charset/cjk.vs
 span sha256:ba7ac4e001c1503215e8d4ac511dc936e7e232bdf12ccc1634f8b20f20d1d1e4 250
-module fn fn.wasm sha256:7b86f0a57f96d5501a36cc9f1e88ac3e923a08dfab78a418fa0a5fbed598fc5a 1488 kind=1 arity=66
-leaf fn 0 "values-equal"
-leaf fn 1 "greater-or-equal"
-leaf fn 2 "less-or-equal"
-leaf fn 3 "zipmap"
-leaf fn 4 "get"
+module fn fn.wasm sha256:f6777b1cd2017b8fc6c0f7b3a4fdc4824c566451b8bce8d61502f3f88a527b3d 2996 kind=1 arity=66
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "zipmap"
+leaf fn 5 "identity"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add :long t3 t4] [:Arith :sub t1 :long t3] [:Join t4 [:or :long :nil] t5] [:Join t4 t5 t2]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 123 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.cjk/jis->cp" ["j1" "j2"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >="] [8 :if [9 :var "and__1"] [10 :any "no-axiom <="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :any "no-axiom +"] [14 :if [15 :let "and__0'1" [16 :any "no-axiom ="] [17 :if [18 :var "and__0'1"] [19 :let "and__1'1" [20 :any "no-axiom >="] [21 :if [22 :var "and__1'1"] [23 :any "no-axiom <="] [24 :var "and__1'1"]]] [25 :var "and__0'1"]]] [26 :any "no-axiom +"] [27 :if [28 :any "no-axiom ="] [29 :any "dom get"] [30 :const nil]]]]]
+pipeline abi modules 120 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.cjk/jis->cp" ["j1" "j2"] [1 :if [2 :let "and__0" [3 :any "= of other than numbers and chars"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-ge"] [8 :if [9 :var "and__1"] [10 :any "no-axiom vs.core/num-le"] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :op "+" ["raw" "raw"] [14 :const 12353] [15 :op "-" ["raw" "raw"] [16 :var "j2"] [17 :const 33]]] [18 :if [19 :let "and__0'1" [20 :any "= of other than numbers and chars"] [21 :if [22 :var "and__0'1"] [23 :let "and__1'1" [24 :any "no-axiom vs.core/num-ge"] [25 :if [26 :var "and__1'1"] [27 :any "no-axiom vs.core/num-le"] [28 :var "and__1'1"]]] [29 :var "and__0'1"]]] [30 :op "+" ["raw" "raw"] [31 :const 12449] [32 :op "-" ["raw" "raw"] [33 :var "j2"] [34 :const 33]]] [35 :if [36 :any "= of other than numbers and chars"] [37 :any "dom get"] [38 :const nil]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

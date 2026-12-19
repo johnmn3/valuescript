@@ -1,5 +1,4 @@
 clojure.core/conj!
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
@@ -9,11 +8,6 @@ eve.host/persistent!
 eve.host/transient
 eve.net.bytes/bcount
 eve.net.bytes/decode-cp
-list
 vs.core/num-add
 vs.core/num-ge
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

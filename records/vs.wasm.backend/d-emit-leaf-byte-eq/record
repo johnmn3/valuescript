@@ -3,7 +3,6 @@ name vs.wasm.backend/d-emit-leaf-byte-eq
 source src/vs/wasm/backend.vs
 span sha256:a2ff8dded362ec637eeecfd6cef45ec58a360187e095bbbe3d3e178ef976f5b0 1353
 module fn fn.wasm sha256:ab666bff51f9572d469853bae6783d1e3c4377c0c97b1cc0a89a9b76f0464cb3 1076 kind=1
-module meta meta.wasm sha256:98bdec7e6e3b47c0c12dd99508d75fb700975cfa0886687344621a66d06fcf29 991 kind=0
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -27,27 +26,9 @@ leaf fn 19 "\x01wasm\x00i32-load8-u"
 leaf fn 20 "\x01wasm\x00+"
 leaf fn 21 "vs.compiler-utils/dsl-list6"
 leaf fn 22 "vs.compiler-utils/dsl-list5"
-leaf meta 0 "vs.wasm.backend/d-emit-leaf-byte-eq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-leaf-byte-eq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-leaf-byte-eq: byte-compare the STRING_LEAFs held in locals la / lb (len@+16, bytes@+24), the 0/1 verdict\x0a   written to local sout, sj the byte index \xe2\x80\x94 a statement (void blocks, nothing left on the stack)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01la"
-leaf meta 12 "\x01lb"
-leaf meta 13 "\x01sj"
-leaf meta 14 "\x01sout"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/lsym
-type 1 [:fn [[:string :string :string :string] [:any [:no-summary "vs.core/rt-flist3"]]]]
+type 1 [:fn [[:string :string :string :string] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

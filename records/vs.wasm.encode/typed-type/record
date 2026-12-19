@@ -2,36 +2,16 @@ vs-record 1
 name vs.wasm.encode/typed-type
 source src/vs/wasm/encode.vs
 span sha256:cda8dcd0ca0830efc829b7389fa827dfeada56b89a7e69f2b18ff461fcee5c96 134
-module fn fn.wasm sha256:b35d8c958fd60684fed1423e49358d6a9f097e36977fad8f5870278ecf98561b 1795 kind=1
-module meta meta.wasm sha256:0eb4ffbc04d8002e2546d6ebc53a02c2f7aee2382cf4fa1698cae19af1f16df5 816 kind=0
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.form-runtime/formNth"
+module fn fn.wasm sha256:7dd884dabbc8669f84420c08d9c34c86b75075a46127cd4e76092a37c4bf5fce 938 kind=1
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "\x02:none"
 leaf fn 3 "identical?"
-leaf fn 4 "vs.core/num-add"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-double"
-leaf meta 0 "vs.wasm.encode/typed-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01typed-type"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the annotation's type, nil for :none"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01skip"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-nth
-type 1 [:all [t0 t1 t2] [[:Arith :add :long t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+type 1 [:all [t0 t1 t2] [[:Arith :add :long t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

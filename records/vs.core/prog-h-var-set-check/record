@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-set-check
 source src/vs/core.vs
 span sha256:01759abbe191700e01f9045e52f448c87cfc9e9192398ea8054318a79eeed0ed 588
-module fn fn.wasm sha256:8f87ffe1af2c9897bda9469f703c8b6d930b5ccb3b3aff8f3fe285d2eaceb46a 2476 kind=1
+module fn fn.wasm sha256:f0a771eea23d19a41fdc88b53c42548d25e52effc0b62e32e2fb3da7998504f6 2632 kind=1
 module meta meta.wasm sha256:e20364082de0078f46de8ef2e17072daa2be1a7bd17be552898ce431f60aaa9d 670 kind=0
 leaf fn 0 "vs.core/prog-h-bind-frame"
 leaf fn 1 "vs.core/num-lt"
@@ -42,5 +42,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-tail
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

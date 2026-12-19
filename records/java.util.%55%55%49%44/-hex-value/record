@@ -2,15 +2,17 @@ vs-record 1
 name java.util.UUID/-hex-value
 source src/java/util/UUID.vs
 span sha256:9a1d11fb0db4b133d482d15f58e06f95f4b5b01af35ee46018b0b521dae283b4 134
-module fn fn.wasm sha256:5a5f33f08db01a46ee99935b1a7614fe160abded8bcc415c8fd91c899e27bfab 549 kind=1 arity=65
+module fn fn.wasm sha256:723e7c2ad040b77eb58774adc606e3ee9bac1df8f6471464a4a884b68da1bdd1 545 kind=1 arity=65
 leaf fn 0 "java.util.UUID/-hex-digits"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clojure.string/lower-case"
-leaf fn 3 "clojure.string/index-of"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "clojure.string/index-of"]]]]]
-pipeline abi modules 21 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.UUID/-hex-value" ["c"] [1 :let "k" [2 :call "clojure.string/index-of" [3 :any "op var"] [4 :call "clojure.string/lower-case" [5 :var "c"]]] [6 :var "k"]]]
-cost none :any 3
+leaf fn 2 "vs.core/char-lower-case"
+leaf fn 3 "vs.core/char-index-of"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/char-index-of"]]]]]
+pipeline abi modules 26 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.UUID/-hex-value" ["c"] [1 :let "k" [2 :any "no-axiom vs.core/char-index-of"] [3 :var "k"]]]
+cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

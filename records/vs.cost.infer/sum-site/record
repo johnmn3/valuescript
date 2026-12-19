@@ -5,7 +5,6 @@ span sha256:1fb1b51dd18f1dd5e5a4f7bebd53446cedee7a5524bb0a623912f9b5c67201c9 142
 module fn fn.wasm sha256:22073fd3627be31bb5a813ed85beb6a5dc51f72bcffee2e1e0e0046de7a23e0a 5415 kind=1
 module clo-a955f0158760af2e clo-a955f0158760af2e.wasm sha256:f91b9cdf3ffd794b4cb213df44161074fc37dd7c8e31c59e6e50f8c4a4482508 958 kind=1 cid=clo-a955f0158760af2e capc=1 argc=1
 module clo-9a692cae65cf5d85 clo-9a692cae65cf5d85.wasm sha256:aa4d7852b2b429c2b74984e4b867ee37b9e039c60cf7e6a4836b75ff6d4e85f1 504 kind=1 cid=clo-9a692cae65cf5d85 capc=1 argc=1
-module meta meta.wasm sha256:cb2ae9db270f7fe8679db8721a5e638f8346db3d7bcc2d53256bff66464874d6 837 kind=0
 leaf fn 0 "second"
 leaf fn 1 "nth"
 leaf fn 2 "\x02:let"
@@ -38,27 +37,10 @@ leaf clo-a955f0158760af2e 2 "vs.core/num-equals"
 leaf clo-9a692cae65cf5d85 0 "second"
 leaf clo-9a692cae65cf5d85 1 "first"
 leaf clo-9a692cae65cf5d85 2 "vs.core/num-equals"
-leaf meta 0 "vs.cost.infer/sum-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sum-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[COLL ACC] of core node n, a let, when it is such a site; else nil"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01var?"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/local-of?
 inline vs.cost.infer/s-ends?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join :nil t2 t3] [:Seqable t0 t4] [:Seqable t3 [:any [:no-summary "second"]]] [:Seqable t4 t2]] [:fn [[t0 [:or :nil t1]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

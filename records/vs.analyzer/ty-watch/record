@@ -3,7 +3,6 @@ name vs.analyzer/ty-watch
 source src/vs/analyzer.vs
 span sha256:205c78683480a6bd75a5282a62c6246d2aadf04ef75cbcb4be0ebd734c41ddda 474
 module fn fn.wasm sha256:8b1e9c5bd515cf62c706798f02726a86735053a95f4e35c134b003e0960b99d3 1323 kind=1
-module meta meta.wasm sha256:3006984541fce5757451d775e3d62761b2fb87255bd39d0bcfe88472068a7ee3 668 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":Call"
 leaf fn 2 "vs.core/num-equals"
@@ -15,21 +14,8 @@ leaf fn 7 "vs.core/rt-vec-lit"
 leaf fn 8 ":Join"
 leaf fn 9 "vs.analyzer/ty-walk-in"
 leaf fn 10 "vs.analyzer/ty-tv?"
-leaf meta 0 "vs.analyzer/ty-watch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-watch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sub"
-leaf meta 10 "\x01p"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77] [[:Conj t10 t4 t11] [:Conj t12 t4 t13] [:Conj t14 t15 t16] [:Conj t17 t18 t19] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t15] [:Counted t20] [:Counted t4] [:Counted t6] [:Get t0 t4 [:or :nil t4]] [:Join :nil [:or :nil t23] [:or :nil t24]] [:Join :nil [:or :nil t25] [:or :nil t26]] [:Join :nil t21 t22] [:Join [:or :nil t23] t24 t56] [:Join [:or :nil t23] t26 t57] [:Join [:or :nil t25] t55 t29] [:Join [:or :nil t25] t58 t21] [:Join [:tuple :string] t16 t14] [:Join [:tuple t20] t54 t38] [:Join [:tuple] t11 t10] [:Join [:tuple] t12 [:tuple]] [:Join [:tuple] t19 t17] [:Join [:tuple] t35 t2] [:Join [:tuple] t41 [:tuple]] [:Join [:tuple] t5 t3] [:Join [:tuple] t54 [:tuple]] [:Join [:tuple] t59 t68] [:Join [:tuple] t61 t69] [:Join [:tuple] t63 t70] [:Join [:tuple] t68 t71] [:Join [:tuple] t69 t73] [:Join [:tuple] t7 t6] [:Join [:tuple] t70 t75] [:Join [:tuple] t71 t72] [:Join [:tuple] t72 t65] [:Join [:tuple] t73 t74] [:Join [:tuple] t74 t66] [:Join [:tuple] t75 t76] [:Join [:tuple] t76 t67] [:Join [:tuple] t9 t8] [:Join [:vec t4] t12 t62] [:Join [:vec t4] t41 t60] [:Join [:vec t4] t54 t64] [:Join [:vec t77] [:vec t15] [:tuple]] [:Join t12 [:tuple] t61] [:Join t12 t37 t12] [:Join t12 t44 t45] [:Join t12 t45 t46] [:Join t12 t46 t47] [:Join t12 t48 t44] [:Join t13 t37 t49] [:Join t23 :nil [:or :nil t25]] [:Join t27 :nil t28] [:Join t28 t30 [:or :nil t23]] [:Join t29 :nil t30] [:Join t31 :nil t32] [:Join t32 t22 t55] [:Join t33 t34 t35] [:Join t36 t4 t20] [:Join t37 t12 t48] [:Join t37 t38 t34] [:Join t39 t40 t41] [:Join t4 [:or :nil t23] t27] [:Join t4 t20 t36] [:Join t41 [:tuple t23] t33] [:Join t41 [:tuple] t59] [:Join t42 t43 t12] [:Join t47 t12 t51] [:Join t49 t12 t50] [:Join t50 t51 t37] [:Join t52 t53 t54] [:Join t54 [:tuple] t63] [:Join t56 t25 [:or :nil t31]] [:Join t57 [:or :nil t25] t58] [:Join t60 [:tuple] t39] [:Join t62 [:tuple] t42] [:Join t64 [:tuple] t52] [:Join t65 [:tuple] t40] [:Join t66 [:tuple] t43] [:Join t67 [:tuple] t53] [:Seqable t1 t4] [:Seqable t15 t18] [:Seqable t17 t77] [:Seqable t4 t4] [:Seqable t6 t15]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,5 @@
 assoc
 assoc-in
-clojure.core/merge
 conj
 eve.deftype-proto.serialize/*shared-write*
 eve.deftype-proto.serialize/issued
@@ -9,17 +8,12 @@ eve.deftype-proto.serialize/refs
 eve.deftype-proto.serialize/refuse-reference!
 eve.process/identity-hash
 fnil
-list
 swap!
 update-in
 vs.core/num-inc
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-auto-thread-first
 vs.macros/when-core

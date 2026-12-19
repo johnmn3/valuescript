@@ -2,24 +2,7 @@ vs-record 1
 name eve.array/flat-subtype
 source vendor/eve/src/eve/array.cljc
 span sha256:639295c7b4bcc6528d738fe0dfac351c7fbe72623fcddeafb3558e4d2f704d65 150
-module meta meta.wasm sha256:9f2b1c0e7e924c3d7067f0bff371ba4c1d35773bec3ac74d3f4c9c8bb3cb0812 796 kind=0
 module fn fn.wasm sha256:efec38df3d39f31f9ddbf068f19a787017316b0a03c22792c9eb3a96cd002cce 798 kind=1 arity=65
-leaf meta 0 "eve.array/flat-subtype"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-subtype"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "meta"
 leaf fn 1 "\x02:eve/array-subtype"
 leaf fn 2 "vs.core/rt-get-door"
@@ -31,8 +14,10 @@ leaf fn 7 "zipmap"
 leaf fn 8 "ex-info"
 leaf fn 9 "throw-error"
 type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/flat-subtype" ["v"] [1 :let "or__0" [2 :any "dom get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "op throw"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

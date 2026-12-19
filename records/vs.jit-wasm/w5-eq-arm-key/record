@@ -3,21 +3,8 @@ name vs.jit-wasm/w5-eq-arm-key
 source src/vs/jit_wasm.vs
 span sha256:e42c62fb8630a8137c72a423091a9ba5d7630b2fe36f3b96574686ca7667baf2 29
 module fn fn.wasm sha256:bb14832f85a91ef1bd6e444aeab2aeea2f7940ccddde7572effe2d39621c7d50 338 kind=1
-module meta meta.wasm sha256:edbd7e20ce5c000d789ce9eeed4a2a91c27e1e3a9bf124ede2fbeb5c158fd5c7 648 kind=0
-leaf meta 0 "vs.jit-wasm/w5-eq-arm-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-eq-arm-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

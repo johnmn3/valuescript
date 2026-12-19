@@ -2,28 +2,7 @@ vs-record 1
 name eve.jlog/sowner-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:eca774a0e840be6fb9f3dde6556de44e2b944d9d779c43241c6ba6287912c219 83
-module meta meta.wasm sha256:76012837a64c739bb8c1311c863e836b003009300f351bc51085073cfaa6f01d 875 kind=0
 module fn fn.wasm sha256:e3125866fdfcd82d11dab5ccebe489172802537c96a203ffdf674bb948d1b1cc 928 kind=1 arity=67
-leaf meta 0 "eve.jlog/sowner-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sowner-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:keys"
-leaf meta 10 "\x01n"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "zipmap"
-leaf meta 14 "\x01k"
-leaf meta 15 "\x01i"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:n"
@@ -35,8 +14,9 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t3 t2 t4] [:Arith :mul :long t4 t5] [:Arith :mul t1 t6 t3] [:Get t7 [:key :n] t6] [:Get t7 [:key :s] t8] [:Join [:map :keyword t9] t0 t7] [:Seqable t0 [:tuple :keyword t9]]] [:fn [[t0 t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/sowner-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :any "dom get"] [10 :let "s" [11 :any "dom get"] [12 :op "+" ["raw" "raw" "raw"] [13 :any "op var"] [14 :op "*" ["raw" "raw" "raw"] [15 :const 4] [16 :var "s"] [17 :var "n"]] [18 :op "*" ["raw" "raw"] [19 :const 4] [20 :op "+" ["raw" "raw"] [21 :op "*" ["raw" "raw"] [22 :var "k"] [23 :var "n"]] [24 :var "i"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/sowner-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :any "dom get"] [10 :let "s" [11 :any "dom get"] [12 :op "+" ["raw" "raw" "raw"] [13 :const "#'eve.jlog/STATE_BASE"] [14 :op "*" ["raw" "raw" "raw"] [15 :const 4] [16 :var "s"] [17 :var "n"]] [18 :op "*" ["raw" "raw"] [19 :const 4] [20 :op "+" ["raw" "raw"] [21 :op "*" ["raw" "raw"] [22 :var "k"] [23 :var "n"]] [24 :var "i"]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,4 @@
-clojure.core/merge
 form-nth
-list
 nil?
 reader-symbol-name
 str
@@ -11,8 +9,4 @@ vs.analyzer/f6-direct-split-lines-arg
 vs.analyzer/f6-direct-unit-def
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

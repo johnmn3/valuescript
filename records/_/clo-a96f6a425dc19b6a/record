@@ -1,0 +1,14 @@
+vs-record 1
+name clo-a96f6a425dc19b6a
+source src/vs/base/region.vs
+span sha256:2f44eb2b74683074cb93eda27c8591c79b45a986c10003c131e8d419db717956 420
+module clo-a96f6a425dc19b6a clo-a96f6a425dc19b6a.wasm sha256:719558feccfb212761cd227d4a38ebcac0b86ef4b749232d117b26a89545aebd 885 kind=1 cid=clo-a96f6a425dc19b6a capc=0 argc=1 arity=65
+leaf clo-a96f6a425dc19b6a 0 "\x02:remaps"
+leaf clo-a96f6a425dc19b6a 1 "vs.core/rt-lng-bits"
+leaf clo-a96f6a425dc19b6a 2 "mmap/i64"
+leaf clo-a96f6a425dc19b6a 3 "\x02:page-files"
+leaf clo-a96f6a425dc19b6a 4 "\x02:rss-file"
+leaf clo-a96f6a425dc19b6a 5 "vs.core/rt-kvmap-own"
+leaf clo-a96f6a425dc19b6a 6 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

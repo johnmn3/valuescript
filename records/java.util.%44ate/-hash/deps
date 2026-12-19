@@ -1,7 +1,8 @@
-*
--
->=
-bit-xor
 java.util.TimeZone/-floor-div
-mod
+vs.core/num-bxor
+vs.core/num-ge
+vs.core/num-mod
+vs.core/num-mul
+vs.core/num-sub
+vs.core/rt-lng-bits
 vs.macros/defn-core

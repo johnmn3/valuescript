@@ -2,31 +2,15 @@ vs-record 1
 name eve.net.ed25519/inv
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:b1204408c1c89c5b3e0d562983a208da54a510cb5d13d550f69bd04968cc0c2b 118
-module meta meta.wasm sha256:fd60e26afb7140c6ca0f0147e51a5bd8a7f44cae4c1e9de87d3a659f6bc1c068 789 kind=0
-module fn fn.wasm sha256:548fdab85ac4a9dcf7807e98cdf5a5b4afd6d0460d330ba9726867ef0e7715f3 575 kind=1 arity=65
-leaf meta 0 "eve.net.ed25519/inv"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01inv"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a^(p\xe2\x88\x922)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-ff8beff98528e7d3"
-leaf fn 1 "eve.net.ed25519/down"
+module fn fn.wasm sha256:0a1889e0e79890edec800bd90e7fd71204afd71558f2401a6afdda9d1748089d 585 kind=1 arity=65
+leaf fn 0 "eve.net.ed25519/down"
+leaf fn 1 "clo-93d0bb2c6a580f89"
 leaf fn 2 "reduce"
 type 1 [:fn [[[:any :ambiguous]] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.ed25519/inv" ["a"] [1 :any "no-axiom reduce"]]
-cost none :any 1
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.ed25519/inv" ["a"] [1 :let "init__f1" [2 :var "a"] [3 :let "s__f1" [4 :call "eve.net.ed25519/down" [5 :const 254]] [6 :any "no-axiom clojure.core/reduce"]]]]
+cost none :callee 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

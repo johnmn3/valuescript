@@ -1,0 +1,28 @@
+vs-record 1
+name clo-c4d4792e3353194a
+source src/java/util/Collections.vs
+span sha256:1c31cc7e960a8567604cb09469622fab7351f0d12b1a2c70ce6f0203fe7a2165 122
+module clo-c4d4792e3353194a clo-c4d4792e3353194a.wasm sha256:a1bffb00ff4b988b845aa8bab5608272f325eaffbd3d91a01c7cadfa25ea9b04 2817 kind=1 cid=clo-c4d4792e3353194a capc=3 argc=1 arity=68
+leaf clo-c4d4792e3353194a 0 "vs.core/rt-nth-door"
+leaf clo-c4d4792e3353194a 1 "vs.core/prog--nth--2"
+leaf clo-c4d4792e3353194a 2 "vs.core/rt-lng-bits"
+leaf clo-c4d4792e3353194a 3 "vs.interop/class-name-of"
+leaf clo-c4d4792e3353194a 4 "#"
+leaf clo-c4d4792e3353194a 5 "equals"
+leaf clo-c4d4792e3353194a 6 "str"
+leaf clo-c4d4792e3353194a 7 "vs.interop/-methods"
+leaf clo-c4d4792e3353194a 8 "lookup-value"
+leaf clo-c4d4792e3353194a 9 "deref"
+leaf clo-c4d4792e3353194a 10 "contains?"
+leaf clo-c4d4792e3353194a 11 "get"
+leaf clo-c4d4792e3353194a 12 "vs.interop/find-method*"
+leaf clo-c4d4792e3353194a 13 "vs.core/rt-win-open"
+leaf clo-c4d4792e3353194a 14 "vs.core/rt-win-q1"
+leaf clo-c4d4792e3353194a 15 "vs.core/rt-win-q2"
+leaf clo-c4d4792e3353194a 16 "assoc"
+leaf clo-c4d4792e3353194a 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-c4d4792e3353194a 18 "vs.core/num-equals"
+leaf clo-c4d4792e3353194a 19 "true?"
+leaf clo-c4d4792e3353194a 20 "vs.core/num-add"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

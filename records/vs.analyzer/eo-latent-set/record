@@ -3,27 +3,14 @@ name vs.analyzer/eo-latent-set
 source src/vs/analyzer.vs
 span sha256:310aaa5fdd6fd845de2102849b6bb418b455d4bcf61b403d7b9ddd235d915307 131
 module fn fn.wasm sha256:da3cc34896e0eb4de69dbb3411dd892f93e6a676794d6a35660c17e2e7d93387 1582 kind=1
-module meta meta.wasm sha256:dbfb369ea2ad18e09abe0e6bc3120f149a4209881a2a7e89f4afd87e8720b9c4 667 kind=0
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-set-assoc"
 leaf fn 3 "vs.core/num-bnot"
-leaf meta 0 "vs.analyzer/eo-latent-set"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-latent-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bits"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-lat?
 type 1 [:fn [[:long] [:any [:no-summary "vs.core/rt-setof-own"]]]]
 typed 0 long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

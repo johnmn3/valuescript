@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 eve.deftype-proto.alloc/desc-row
 eve.tally/F_LEAF
 eve.tally/F_PUB
@@ -8,15 +7,10 @@ eve.tally/flags
 eve.tally/hold!
 eve.tally/note-touch!
 eve.tally/parker
-list
 not
 vs.core/num-band
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

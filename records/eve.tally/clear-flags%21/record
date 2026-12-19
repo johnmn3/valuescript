@@ -2,27 +2,7 @@ vs-record 1
 name eve.tally/clear-flags!
 source vendor/eve/src/eve/tally.cljc
 span sha256:8991e0716f62ccc8d4f7ff3a44186b7ea9f9c346fb717c9225748468cd8cdc37 204
-module meta meta.wasm sha256:85690fcea5b0adec06d5abb95c61b363e636f3291050a9955f44857970889fb0 901 kind=0
 module fn fn.wasm sha256:fcd78b2cfd65d25cc263a077d6b02d1f83814f3146a699e7f7eeee5b462df52d 3953 kind=1 arity=66
-leaf meta 0 "eve.tally/clear-flags!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01clear-flags!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "fs cleared on the row's flags, every other bit kept."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01row"
-leaf meta 12 "\x01fs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-nth-door"
 leaf fn 2 "vs.core/prog--nth--2"
@@ -36,11 +16,10 @@ leaf fn 9 "vs.core/num-uint"
 leaf fn 10 "mmap/cas-i32!"
 leaf fn 11 "eve.mem/-cas-i32!"
 leaf fn 12 "=="
-inline eve.tally/fcas
-inline eve.tally/flags
 type 1 [:all [t0] [] [:fn [[t0 :long] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.tally/clear-flags!" ["row" "fs"] [1 :loop [] [2 :let "t" [3 :call "eve.tally/flags" [4 :var "row"]] [5 :if [6 :any "no-axiom not"] [7 :recur] [8 :const nil]]]]]
 cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

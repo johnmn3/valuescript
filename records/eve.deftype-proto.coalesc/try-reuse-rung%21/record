@@ -2,31 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/try-reuse-rung!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:a4945f349df31fff6d180e928b43e41e8ddbf49b7df4b73ef74fe70765bafe5a 1237
-module meta meta.wasm sha256:ecf4f04b5dc1582ec3a1c275932ec1ae74b129f1ba40c26a9274816dfd3a477e 1218 kind=0
 module fn fn.wasm sha256:e0d82d55d8c5f02ad2e9136efeacf50831b77c30303762f6e8024e8faf92c4be 45988 kind=1 arity=70
-leaf meta 0 "eve.deftype-proto.coalesc/try-reuse-rung!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.coalesc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01try-reuse-rung!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Descriptor i is a candidate rung-free block: lock it, verify it is\x0a   still FREE, stamped with field, and exactly size; publish it\x0a   ALLOCATED and return its data offset. Any other outcome: nil (the\x0a   caller keeps scanning); a lock we took is always released."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01region"
-leaf meta 12 "\x01dt-off"
-leaf meta 13 "\x01max-desc"
-leaf meta 14 "\x01i"
-leaf meta 15 "\x01size"
-leaf meta 16 "\x01field"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/DESC_STATUS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "=="
@@ -58,14 +34,11 @@ leaf fn 27 "eve.deftype-proto.coalesc/LOCK_CLEAR"
 leaf fn 28 "vs.core/rt-drop-own"
 leaf fn 29 "vs.core/num-mul"
 leaf fn 30 "vs.core/num-add"
-inline eve.deftype-proto.coalesc/desc-load
-inline eve.deftype-proto.coalesc/desc-rung-field
-inline eve.deftype-proto.coalesc/desc-store!
-inline eve.deftype-proto.coalesc/try-lock!
-inline eve.deftype-proto.coalesc/unlock!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t6] [:Arith :mul t3 :long t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.coalesc/try-reuse-rung!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :if [2 :let "and__0" [3 :any "no-axiom =="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :call "eve.deftype-proto.coalesc/try-lock!" [11 :var "region"] [12 :var "dt-off"] [13 :var "max-desc"] [14 :var "i"]] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :let "ok?" [18 :let "and__0'1" [19 :any "no-axiom =="] [20 :if [21 :var "and__0'1"] [22 :let "and__1'1" [23 :any "no-axiom =="] [24 :if [25 :var "and__1'1"] [26 :any "no-axiom =="] [27 :var "and__1'1"]]] [28 :var "and__0'1"]]] [29 :let "data-off" [30 :if [31 :var "ok?"] [32 :call "eve.deftype-proto.coalesc/desc-load" [33 :var "region"] [34 :var "dt-off"] [35 :var "max-desc"] [36 :var "i"] [37 :any "op var"]] [38 :const nil]] [39 :let "_" [40 :if [41 :var "ok?"] [42 :let "_'1" [43 :call "eve.deftype-proto.coalesc/desc-store!" [44 :var "region"] [45 :var "dt-off"] [46 :var "max-desc"] [47 :var "i"] [48 :any "op var"] [49 :const 0]] [50 :let "_'2" [51 :call "eve.deftype-proto.coalesc/desc-store!" [52 :var "region"] [53 :var "dt-off"] [54 :var "max-desc"] [55 :var "i"] [56 :any "op var"] [57 :const -1]] [58 :let "_'3" [59 :call "eve.deftype-proto.coalesc/desc-store!" [60 :var "region"] [61 :var "dt-off"] [62 :var "max-desc"] [63 :var "i"] [64 :any "op var"] [65 :const 0]] [66 :call "eve.deftype-proto.coalesc/desc-store!" [67 :var "region"] [68 :var "dt-off"] [69 :var "max-desc"] [70 :var "i"] [71 :any "op var"] [72 :any "op var"]]]]] [73 :const nil]] [74 :let "_'4" [75 :any "no-axiom vs.core/rt-drop-own"] [76 :var "data-off"]]]]] [77 :const nil]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.coalesc/try-reuse-rung!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :if [2 :let "and__0" [3 :any "no-axiom =="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :call "eve.deftype-proto.coalesc/try-lock!" [11 :var "region"] [12 :var "dt-off"] [13 :var "max-desc"] [14 :var "i"]] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :let "ok?" [18 :let "and__0'1" [19 :any "no-axiom =="] [20 :if [21 :var "and__0'1"] [22 :let "and__1'1" [23 :any "no-axiom =="] [24 :if [25 :var "and__1'1"] [26 :any "no-axiom =="] [27 :var "and__1'1"]]] [28 :var "and__0'1"]]] [29 :let "data-off" [30 :if [31 :var "ok?"] [32 :call "eve.deftype-proto.coalesc/desc-load" [33 :var "region"] [34 :var "dt-off"] [35 :var "max-desc"] [36 :var "i"] [37 :const "#'eve.deftype-proto.coalesc/DESC_DATA_OFFSET"]] [38 :const nil]] [39 :let "_" [40 :if [41 :var "ok?"] [42 :let "_'1" [43 :call "eve.deftype-proto.coalesc/desc-store!" [44 :var "region"] [45 :var "dt-off"] [46 :var "max-desc"] [47 :var "i"] [48 :const "#'eve.deftype-proto.coalesc/DESC_DATA_LENGTH"] [49 :const 0]] [50 :let "_'2" [51 :call "eve.deftype-proto.coalesc/desc-store!" [52 :var "region"] [53 :var "dt-off"] [54 :var "max-desc"] [55 :var "i"] [56 :const "#'eve.deftype-proto.coalesc/DESC_RESERVED"] [57 :const -1]] [58 :let "_'3" [59 :call "eve.deftype-proto.coalesc/desc-store!" [60 :var "region"] [61 :var "dt-off"] [62 :var "max-desc"] [63 :var "i"] [64 :const "#'eve.deftype-proto.coalesc/DESC_RESERVED2"] [65 :const 0]] [66 :call "eve.deftype-proto.coalesc/desc-store!" [67 :var "region"] [68 :var "dt-off"] [69 :var "max-desc"] [70 :var "i"] [71 :const "#'eve.deftype-proto.coalesc/DESC_STATUS"] [72 :const "#'eve.deftype-proto.coalesc/STATUS_ALLOCATED"]]]]] [73 :const nil]] [74 :let "_'4" [75 :any "no-axiom vs.core/rt-drop-own"] [76 :var "data-off"]]]]] [77 :const nil]]]
 cost none :any 3
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

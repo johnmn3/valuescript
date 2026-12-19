@@ -3,7 +3,7 @@ name eve.thread.cell/IPoolEngine--vs-fn
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:efd8419aa3d83b8a3ff9a70b2af5da3dc982415df5be94863fc5b50f9f997d43 482
 order 1000000
-module fn fn.wasm sha256:3511f0bd0930812558054d3bb1e218138e1cf655a8ed9adb374e75e692d8092f 5703 kind=1 arity=66
+module fn fn.wasm sha256:d1bb59650476b3824531885bb7c61d3bac530bc184ac9482f105e773b6fcf1ec 5859 kind=1 arity=66
 leaf fn 0 "eve.thread.cell/IPoolEngine"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -74,8 +74,9 @@ leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
 type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] [:any :ambiguous]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/IPoolEngine--vs-fn" ["m__" "this"] [1 :let "t__" [2 :any "dom get"] [3 :let "or__0" [4 :any "dom get"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom vs.core/prog-h-proto-find"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :let "or__2" [14 :any "no-axiom vs.core/prog-h-iface-method"] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :let "or__3" [19 :if [20 :any "no-axiom clojure.core/nil?"] [21 :const nil] [22 :any "dom get"]] [23 :if [24 :var "or__3"] [25 :var "or__3"] [26 :any "op throw"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.cost.infer/resources
 source src/vs/cost/infer.vs
 span sha256:d4962845e37e532295772695d6a16b8b26da2ff0386670353f93a51ebdc7cefd 196
 module value value.wasm sha256:a4ed3a62e656130403923b8faeb85f28457bed0669c0fc465eae1339e1104ea0 717 kind=2
-module meta meta.wasm sha256:d8855b5884f1c3ece5fdbbdba0f7b05c1368083c1cdde34edde05b1641068708 619 kind=0
 leaf value 0 "\x02:name"
 leaf value 1 "\x02:c"
 leaf value 2 "\x02:p"
@@ -26,18 +25,7 @@ leaf value 18 "r."
 leaf value 19 "\x02:sigma"
 leaf value 20 "\x02:sigma-size"
 leaf value 21 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.cost.infer/resources"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01resources"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:private"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple [:named {:A :keyword :B :keyword :c :string :name :string :p :string}] [:named {:A :keyword :B :keyword :c :string :name :string :p :string}] [:named {:A :keyword :B :keyword :c :string :name :string :p :string}]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

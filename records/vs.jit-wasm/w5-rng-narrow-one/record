@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-rng-narrow-one
 source src/vs/jit_wasm.vs
 span sha256:c85adaafc77edb8cf89c9146318322c9bf6afe07baf972281cfbda20254fddd6 779
 module fn fn.wasm sha256:fa2454f3be9ba7026e98ae7e91f2b1a2e238871950d24fd615ad6d78e1615cf9 13013 kind=1
-module meta meta.wasm sha256:9c5b25b80159d1b31758ff90d1770145404b7db4429505b9c36f49fea74ed9d6 730 kind=0
 leaf fn 0 "vs.core/num-ge"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
@@ -17,24 +16,6 @@ leaf fn 9 "vs.core/num-gt"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.jit-wasm/w5-rng-env-replace"
 leaf fn 12 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-rng-narrow-one"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-narrow-one"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01slot"
-leaf meta 11 "\x01B"
-leaf meta 12 "\x01op"
-leaf meta 13 "\x01then?"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rng-env-get
 inline vs.jit-wasm/w5-rng-max
 inline vs.jit-wasm/w5-rng-min
@@ -42,5 +23,7 @@ inline vs.jit-wasm/w5-rng-mk
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t5 :long t6] [:Arith :sub :long t1 t7] [:Arith :sub t5 :long t8] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t9] [:Seqable t2 t5]] [:fn [[[:or :nil t0] t1 t2 t3 [:or :nil t4]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,long,any,any,any>any fn$t0
 typed 1 any,double,any,any,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,23 +3,9 @@ name vs.jit-wasm/ir-local-slot
 source src/vs/jit_wasm.vs
 span sha256:504d8a2ffaffd3b8305fc9258366fb6272587c66d7ad6af2c543573d298af425 48
 module fn fn.wasm sha256:7a66d73b3cae828a72089c9e22be6a8a06216d0edad2e700eff5fcc9d09f86ec 361 kind=1
-module meta meta.wasm sha256:dfebc31a248844e975bd33229bcb2e750e149dc5f9f1556eaa2dba34b2ca812b 667 kind=0
 leaf fn 0 "slot"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf meta 0 "vs.jit-wasm/ir-local-slot"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ir-local-slot"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,27 +3,12 @@ name vs.reader/vs-utf8-cont?
 source src/vs/reader.vs
 span sha256:24e3f649b467bebf7eb99d607b552e6fa99eb30b7713b943323657c546f782fe 181
 module fn fn.wasm sha256:44bc0d2af74ca64e2d274e4304ca354b77a249d4e2c9e78dad8804e85775a5be 2579 kind=1
-module meta meta.wasm sha256:6e1464e3fc1f35171e342ff3f6393a5ec174a630016bd0289835eaeae30cd3e5 677 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "vs.core/num-le"
 leaf fn 4 "vs.core/num-lt"
-leaf meta 0 "vs.reader/vs-utf8-cont?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-utf8-cont?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

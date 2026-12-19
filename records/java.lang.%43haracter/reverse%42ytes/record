@@ -2,29 +2,35 @@ vs-record 1
 name java.lang.Character/reverseBytes
 source src/java/lang/Character.vs
 span sha256:f1729f242dd5291ce7931e9ddbd8561afbaec5bd047195235d69acd51a19e91e 89
-module fn fn.wasm sha256:1bbb2051dad2fe0e8e6ba5a3338d36e5b6c62f3e3f920f7713b058c52ee54750 1685 kind=1 arity=65
+module fn fn.wasm sha256:829f260e1712950d64209c6ae36d38ca767d966eb87cca7034151cb80820849c 2346 kind=1 arity=65
 leaf fn 0 "char?"
-leaf fn 1 "int"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "string?"
-leaf fn 3 "number?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "\x02:message"
-leaf fn 7 "\x02:cause"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 " cannot be cast to class java.lang.Character"
-leaf fn 13 "str"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "rem"
-leaf fn 16 "quot"
-leaf fn 17 "char"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t2 t3 t4] [:Arith :mul t5 :long t2] [:Arith :quot t6 :long t3] [:Arith :rem t6 :long t5] [:Join :char t7 t1] [:Join :long [:or :nil t0] t8] [:Join :long t8 t6] [:Join :string t4 t7]] [:fn [[[:or :nil t0]] t1]]]
-pipeline abi modules 87 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/reverseBytes" ["c"] [1 :let "p" [2 :call "java.lang.Character/cp" [3 :var "c"]] [4 :call "java.lang.Character/in-kind" [5 :var "c"] [6 :any "no-axiom +"]]]]
+leaf fn 3 "vs.core/rt-char-code"
+leaf fn 4 "number?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "java.lang.NullPointerException"
+leaf fn 7 "\x02:message"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "class "
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 " cannot be cast to class java.lang.Character"
+leaf fn 14 "str"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "vs.core/num-rem"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-quot"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "char"
+leaf fn 21 "vs.core/num-int"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-char-code"]]]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/reverseBytes" ["c"] [1 :let "p" [2 :call "java.lang.Character/cp" [3 :var "c"]] [4 :call "java.lang.Character/in-kind" [5 :var "c"] [6 :op "+" ["box" "box"] [7 :op "*" ["box" "box"] [8 :op "rem" ["box" "box"] [9 :var "p"] [10 :const 256]] [11 :const 256]] [12 :op "quot" ["box" "box"] [13 :var "p"] [14 :const 256]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

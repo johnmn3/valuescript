@@ -9,8 +9,10 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1018063568"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/RoutedCell--vs-new" [] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :var "s__"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

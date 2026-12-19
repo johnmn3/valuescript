@@ -2,29 +2,7 @@ vs-record 1
 name eve.bin/pinned
 source vendor/eve/src/eve/bin.cljc
 span sha256:755e320094b6fbf65ac9b31437bf255de2ffe5db02728d250ca60f8a4edffa87 240
-module meta meta.wasm sha256:11fb3c4a14790a6daeae55c9ae34ee2f02424a0e1869ba873b6d026aa988d8c4 978 kind=0
 module fn fn.wasm sha256:003620314f6a88e629a113afe72a91e51b4864fa9ab47817116fcee21d7db8dd 1828 kind=1 arity=66
-leaf meta 0 "eve.bin/pinned"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.bin"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pinned"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "b holding the read's cell (eve.view), so the block it views is reclaimed after no reader; a chunk view as it is."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Bin"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01cell"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.bin/Bin"
 leaf fn 2 "lookup-value"
@@ -41,11 +19,10 @@ leaf fn 12 "\x02:n"
 leaf fn 13 "eve.bin/Bin--vs-shape"
 leaf fn 14 "vs.core/rt-struct-alloc-t"
 leaf fn 15 "vs.core/rt-struct-set-mut"
-inline eve.bin/Bin--vs-new
-inline eve.bin/slab-view?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.bin/pinned" ["b" "cell"] [1 :if [2 :call "eve.bin/slab-view?" [3 :var "b"]] [4 :call "eve.bin/Bin--vs-new" [5 :const nil] [6 :any "no-axiom vs.core/rt-field"] [7 :any "no-axiom vs.core/rt-field"] [8 :any "no-axiom vs.core/rt-field"] [9 :any "no-axiom vs.core/rt-field"] [10 :var "cell"]] [11 :var "b"]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

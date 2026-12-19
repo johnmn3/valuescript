@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-oc-helper
 source src/vs/analyzer.vs
 span sha256:3703455e1d0252fa7d89e87e61f3e3f5198874285591a9be26ad315b298403ea 475
-module fn fn.wasm sha256:a0dd81fea855de2793c8c7123e02153b71860c71157c94526b0331111cc8a8f9 7249 kind=1
-module meta meta.wasm sha256:5620369e575b147d7eadbc4a77ede4587abd5c178b9d2b4ac3461b95f20d090e 769 kind=0
+module fn fn.wasm sha256:aa1ef8779963c3442f34b8ff959eba88886dd7e73d966733e7c8c11e4a9c8430 7405 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "/"
 leaf fn 2 "s"
@@ -28,31 +27,14 @@ leaf fn 20 "vs.analyzer/eo-oc-check"
 leaf fn 21 "vs.core/num-lt"
 leaf fn 22 "vs.core/num-add"
 leaf fn 23 "vs.core/num-double"
-leaf meta 0 "vs.analyzer/eo-oc-helper"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-oc-helper"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01at"
-leaf meta 11 "\x01P"
-leaf meta 12 "\x01stmt"
-leaf meta 13 "\x01K"
-leaf meta 14 "\x01ns"
-leaf meta 15 "\x01depth"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/eo-oc-bad!
 inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[[:any [:no-summary "form-nth"]] :string [:any [:no-summary "form-nth"]] [:or :boolean :nil] t0 [:or :nil t1] :none] :nil]]]
 typed 0 any,any,any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,any,any,double>any fn$t1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-oc-helper vs.analyzer/eo-oc-parts vs.analyzer/eo-borrowed-at? vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

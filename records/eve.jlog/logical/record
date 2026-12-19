@@ -2,25 +2,7 @@ vs-record 1
 name eve.jlog/logical
 source vendor/eve/src/eve/jlog.cljc
 span sha256:0bb753dfb94079379c9e347dfeca1e42fdf58c219d9fc9aa76cfc799c7465e5e 1350
-module meta meta.wasm sha256:95002dfea8294832dfe5adf2b5bec347be0e5b04a4e3b4b0bc7b9922f79df323 1105 kind=0
-module fn fn.wasm sha256:e41f08bf96b091113c2d75bdfadf0cf2974ce4f14d7de08c16f417f116ef0518 2070 kind=1 arity=65
-leaf meta 0 "eve.jlog/logical"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01logical"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "RECS (consecutive records of a prefix, in seq order) as logical records: a run of CNT slots that carries one commit\x0a   (part i at seq s+i, one writer, kind and label) as one record at s whose body is its parts' bodies in order; a run\x0a   with a part missing, torn or voided drops out whole \xe2\x80\x94 its commit was never acknowledged."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01recs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:b7f2901061892cf1435f8945208d77ed680093a31999e077dafb406fc036f6fb 2226 kind=1 arity=65
 leaf fn 0 "seq"
 leaf fn 1 "transient"
 leaf fn 2 "first"
@@ -49,8 +31,9 @@ leaf fn 24 "eve.jlog/concat-bodies"
 leaf fn 25 "assoc"
 leaf fn 26 "persistent!"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil [:seq t2]] [:or :nil [:seq [:any [:no-summary "nthnext"]]]] t3] [:Seqable t0 t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/logical" ["recs"] [1 :loop [["rs" [2 :any "no-axiom seq"]] ["acc" [3 :op "vector" []]]] [4 :let "if_let__0" [5 :any "no-axiom first"] [6 :if [7 :var "if_let__0"] [8 :let "rec" [9 :var "if_let__0"] [10 :let "cnt" [11 :op "bit-and" ["raw" "raw"] [12 :any "dom get"] [13 :const 65535]] [14 :if [15 :any "no-axiom vs.core/num-le"] [16 :recur [17 :any "no-axiom next"] [18 :if [19 :any "no-axiom vs.core/num-zero?"] [20 :op "conj" ["any" "any"] [21 :var "acc"] [22 :var "rec"]] [23 :var "acc"]]] [24 :let "run" [25 :any "no-axiom vec"] [26 :let "ok?" [27 :let "and__0" [28 :any "no-axiom =="] [29 :if [30 :var "and__0"] [31 :any "no-axiom every?"] [32 :var "and__0"]]] [33 :if [34 :var "ok?"] [35 :recur [36 :any "no-axiom nthnext"] [37 :let "t__tdf210103907_13" [38 :var "acc"] [39 :let "x__tdf210103907_13" [40 :any "no-axiom assoc"] [41 :op "conj" ["any" "any"] [42 :var "t__tdf210103907_13"] [43 :var "x__tdf210103907_13"]]]]] [44 :recur [45 :any "no-axiom next"] [46 :var "acc"]]]]]]]] [47 :var "acc"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

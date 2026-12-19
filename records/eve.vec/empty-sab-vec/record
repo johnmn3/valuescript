@@ -3,17 +3,14 @@ name eve.vec/empty-sab-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:08e2b60f5ec4ff4886f3243b286b17cb210b3b832b10963effb2f6acaa47d7eb 66
 module value value.wasm sha256:d53cee1c7333b7a96ff611be60cee7ac5afacc232b652e8c23f748e7eca63a3e 503 kind=2
-module meta meta.wasm sha256:88f2edb11fa667c659aa7c6a7f07f9510cd7ed78e28d3859e7d31c9b774a843a 486 kind=0
 leaf value 0 "eve.vec/empty-sab-vec"
 leaf value 1 "eve.vec/empty-vec"
 leaf value 2 "make-fn-value"
 leaf value 3 "vs.core/rt-def-set!"
-leaf meta 0 "eve.vec/empty-sab-vec"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/empty-sab-vec" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

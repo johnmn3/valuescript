@@ -9,9 +9,11 @@ leaf fn 2 "vs.interop/class-name-of"
 leaf fn 3 ": "
 leaf fn 4 "str"
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] :string]]]
-pipeline abi modules 13 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 11 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Throwable/-to-string" ["t"] [1 :let "m" [2 :call "vs.interop/invoke" [3 :var "t"] [4 :const :other]] [5 :let "n" [6 :call "vs.interop/class-name-of" [7 :var "t"]] [8 :if [9 :any "no-axiom nil?"] [10 :var "n"] [11 :any "no-axiom str"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

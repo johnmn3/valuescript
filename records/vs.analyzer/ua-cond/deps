@@ -1,7 +1,5 @@
-clojure.core/merge
 form-nth
 js-length
-list
 vs.analyzer/accumulator-4
 vs.analyzer/make-list
 vs.analyzer/reader-accum-new
@@ -14,8 +12,4 @@ vs.analyzer/ua-rebind
 vs.analyzer/ua-tuple
 vs.analyzer/ua-union
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.encode/sig-typeidx
 source src/vs/wasm/encode.vs
 span sha256:fb8d8fd52dd87d5406fcd4824eadb0db589b8982d1da0f24e35ba1cf3e9ea56e 627
-module fn fn.wasm sha256:385e31cb2ba67aa87b45474adae26f2718f341331ed95c46d964ef5e12dc35e6 4867 kind=1
+module fn fn.wasm sha256:f6a7d903871bd8ba6f98be2326a6c6d9f0acd6e1ece02d2eb3991c04b3d51c5b 4280 kind=1
 module clo-e9e90f92f0a88038 clo-e9e90f92f0a88038.wasm sha256:62b254f53c605bb634930d45ccdc58f9f4181d952f892fd1a9a48252f559a988 346 kind=1 cid=clo-e9e90f92f0a88038 capc=0 argc=1
-module meta meta.wasm sha256:273dde5d8323e30a85de3aaa5486ff472b1fcd8e936f1a309904d5e83d4bffe1 954 kind=0
 leaf fn 0 "\x02:i32"
 leaf fn 1 "identical?"
 leaf fn 2 "a function returning "
@@ -22,11 +21,11 @@ leaf fn 13 "\x02:encode"
 leaf fn 14 "vs.wasm.encode: "
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "throw-error"
-leaf fn 17 "vs.form-runtime/formCount"
-leaf fn 18 "vs.form-runtime/formNth"
+leaf fn 17 "vs.compiler-utils/form-count"
+leaf fn 18 "vs.compiler-utils/form-nth"
 leaf fn 19 "\x02:f64"
 leaf fn 20 "clo-e9e90f92f0a88038"
-leaf fn 21 "vs.core/num-lt"
+leaf fn 21 "vs.compiler-utils/form-every?"
 leaf fn 22 "signature "
 leaf fn 23 "pr-str"
 leaf fn 24 "vs.core/num-le"
@@ -35,29 +34,9 @@ leaf fn 26 "a function of "
 leaf fn 27 " params"
 leaf clo-e9e90f92f0a88038 0 "\x02:i32"
 leaf clo-e9e90f92f0a88038 1 "identical?"
-leaf meta 0 "vs.wasm.encode/sig-typeidx"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sig-typeidx"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "an import's or the entry's signature as its index in the UNI frame's fixed type section (runtime_abi.vs\x0a   wuni-functypes / -wide): (i32^k)->i32 for k in 0..9, (f64)->i32"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01params"
-leaf meta 12 "\x01ret"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-every?
-inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

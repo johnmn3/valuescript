@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synthesize-wasm-bindings
 source src/vs/analyzer.vs
 span sha256:4beb219b8c3b2a37729bdd097d5dc074fce4b4f4e3c12f6672e586855120f0ef 1565
-module fn fn.wasm sha256:820af45461c90a2fe56826f8c2cb580ac47c83d979834ffe55b7ddf940b4380d 8699 kind=1
-module meta meta.wasm sha256:507559d0dde26c203f18936e045b6aa70d2ab533b41876b0501fbfcaaa3da1c2 745 kind=0
+module fn fn.wasm sha256:58876eeadc2c2d2a6738980c577818dc4a72016783bb5067099faa08793e27bd 9011 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"
 leaf fn 2 "vs.analyzer-scope/nsmod-count"
@@ -40,26 +39,11 @@ leaf fn 32 " in this context"
 leaf fn 33 "vs.analyzer-scope/sc-throw!"
 leaf fn 34 "vs.analyzer-scope/nsc-add-def!"
 leaf fn 35 "vs.analyzer/note-def"
-leaf meta 0 "vs.analyzer/vs-synthesize-wasm-bindings"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-synthesize-wasm-bindings"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mk-list"
-leaf meta 10 "\x01mk-vec"
-leaf meta 11 "\x01sym-fn"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ns-add-def
 inline vs.analyzer/vs-bind-sig-arity
 inline vs.analyzer/vs-str-index
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

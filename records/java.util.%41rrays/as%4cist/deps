@@ -1,8 +1,8 @@
-=
-count
 first
 java.util.Arrays/-arr?
 java.util.Arrays/-array-of
+vs.core/char-count
+vs.core/num-equals
 vs.core/rt-kvmap-own
 vs.interop/new-object
 vs.macros/and-core

@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:56b472d1a1b864355697bb38e3d7b010acbc61015b2680f9e40de7167f490f83 1861
 module fn fn.wasm sha256:4f4e7d58f29f7b2c2d00804e17a01b3da0def8aa838778e785304595679e5575 4743 kind=1
 module clo-f5e77e65392d0300 clo-f5e77e65392d0300.wasm sha256:bfe95330cad14bbf76abdbaa0a7bb7b0a777628694f5d266969901f86a1a129f 1103 kind=1 cid=clo-f5e77e65392d0300 capc=0 argc=1
-module meta meta.wasm sha256:2c1c3f98f2b8f47a262589245ebf3d8c924fca5648e9c0ec7d4a52afebcdbcec 738 kind=0
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 "record"
 leaf fn 2 "vs.core/num-equals"
@@ -39,25 +38,10 @@ leaf clo-f5e77e65392d0300 1 "vs.analyzer/wit-kind"
 leaf clo-f5e77e65392d0300 2 "prim"
 leaf clo-f5e77e65392d0300 3 "vs.core/num-equals"
 leaf clo-f5e77e65392d0300 4 "vs.analyzer/wit-name"
-leaf meta 0 "vs.analyzer/vs-synth-type-companions"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-synth-type-companions"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mk-list"
-leaf meta 10 "\x01mk-vec"
-leaf meta 11 "\x01sym-fn"
-leaf meta 12 "\x01t"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-is-wit-primitive
 inline vs.analyzer/vs-kw
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

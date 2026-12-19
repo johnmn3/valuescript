@@ -2,30 +2,7 @@ vs-record 1
 name eve.array/areduce
 source vendor/eve/src/eve/array.cljc
 span sha256:812f440d5637ddaf243d03bac192747840e3d27dffcf8f7e27bece2d72d7383b 386
-module meta meta.wasm sha256:7e98db965483bb3c8da6dee2d01334c690251e0c609b3c9fa2e36da191ca10c0 1005 kind=0
 module fn fn.wasm sha256:413edf228391b3335b37f65ffae9c38b28b5aaf8792ddc01a757e53bc8098672 3863 kind=1 arity=67
-leaf meta 0 "eve.array/areduce"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01areduce"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Reduce over array elements with index.\x0a   f is (fn [acc idx val] ...).\x0a   Returns the final accumulated value."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01EveArray"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01init"
-leaf meta 17 "\x01f"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -43,11 +20,10 @@ leaf fn 13 "vs.core/rt-ptc-call2"
 leaf fn 14 "reduced?"
 leaf fn 15 "deref"
 leaf fn 16 "vs.core/num-lt"
-inline eve.array/aget
-inline eve.core/count
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t1 [:atom t3] t2] [:Join t3 t2 t4]] [:fn [[t0 t1 [:fn [[t2 [:or :nil :string] [:any [:open-protocol "eve.array/IEveArray"]]] [:atom t3]]]] t4]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.array/areduce" ["arr" "init" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :var "init"]]] [7 :if [8 :any "op < on a non-number"] [9 :let "result" [10 :any "lcall"] [11 :if [12 :any "no-axiom reduced?"] [13 :any "dom deref"] [14 :recur [15 :any "op inc on a non-number"] [16 :var "result"]]]] [17 :var "acc"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.array/areduce" ["arr" "init" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :var "init"]]] [7 :if [8 :any "op < on a non-number"] [9 :let "result" [10 :call "@f" [11 :var "acc"] [12 :var "i"] [13 :call "eve.array/aget" [14 :var "arr"] [15 :var "i"]]] [16 :if [17 :any "no-axiom reduced?"] [18 :any "dom deref"] [19 :recur [20 :any "op inc on a non-number"] [21 :var "result"]]]] [22 :var "acc"]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

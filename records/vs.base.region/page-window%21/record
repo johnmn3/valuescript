@@ -3,28 +3,36 @@ name vs.base.region/page-window!
 source src/vs/base/region.vs
 span sha256:d6e625847d4bf4d7836604737b656eeb199c191fd6b3f522241d0a8d2bcd2cfa 461
 module fn fn.wasm sha256:35dced2975c9ad04b76d000f1b4f3e8a28818b44c1aa866b274a56109c3564b0 763 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:5b68150a2572e697336f6e89e4ee986a8c057de425b27606cf73fef91ca8af68 1417 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:4ae53c458ef039c81e5323eb183d6c3554fb5526eded9e2eb4aa1f90d9c0fb4f 1566 kind=1 arity=65
 leaf fn 0 "VS_EVE_WINDOW_MB"
 leaf fn 1 "System/getenv"
 leaf fn 2 "parse-long"
 leaf fn 3 "vs.base.region/page-window!"
-leaf fn.1 0 "vs.base.region/REGION"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.base.region/WASM_PAGE"
-leaf fn.1 3 "quot"
-leaf fn.1 4 "mmap/reserve!"
-leaf fn.1 5 "vs.mmap: no room for a window"
-leaf fn.1 6 "\x02:bytes"
-leaf fn.1 7 "vs.core/rt-kvmap-own"
-leaf fn.1 8 "ex-info"
-leaf fn.1 9 "throw-error"
-leaf fn.1 10 "identity"
-leaf fn.1 11 "clo-1f8448d621690260"
-leaf fn.1 12 "range"
-leaf fn.1 13 "mapv"
+leaf fn.1 0 "vs.core/rt-lng-bits"
+leaf fn.1 1 "vs.base.region/REGION"
+leaf fn.1 2 "lookup-value"
+leaf fn.1 3 "vs.core/num-mul"
+leaf fn.1 4 "vs.base.region/WASM_PAGE"
+leaf fn.1 5 "vs.core/num-dec"
+leaf fn.1 6 "vs.core/num-add"
+leaf fn.1 7 "vs.core/num-quot"
+leaf fn.1 8 "mmap/reserve!"
+leaf fn.1 9 "vs.mmap: no room for a window"
+leaf fn.1 10 "\x02:bytes"
+leaf fn.1 11 "vs.core/rt-kvmap-own"
+leaf fn.1 12 "ex-info"
+leaf fn.1 13 "throw-error"
+leaf fn.1 14 "vs.core/num-sub"
+leaf fn.1 15 "identity"
+leaf fn.1 16 "clo-c6271d0078897660"
+leaf fn.1 17 "range"
+leaf fn.1 18 "mapv"
+leaf fn.1 19 "vs.core/num-inc"
 type 1 [:fn [[] [:vec [:any :ambiguous]]] [[:long] [:vec [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.region/page-window!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

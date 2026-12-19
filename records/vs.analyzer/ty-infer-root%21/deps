@@ -1,11 +1,5 @@
-clojure.core/merge
-list
 vs.analyzer/cost-pending-flush!
 vs.analyzer/ty-infer-root-now!
 vs.analyzer/ty-on?
 vs.core/prog-h-catch?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

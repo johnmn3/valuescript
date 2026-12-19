@@ -1,12 +1,10 @@
 vs-record 1
 name java.lang.String/__form18
 source src/java/lang/String.vs
-span sha256:bdf3ad24dd14a42541ba0f961e73692630613fa0e5a5b119cf985c8a59bbd91b 393
+span sha256:8bb5d24ddd2957976848722a5c9782e62b32b2c9ff66510399301d8e55209f61 406
 module meta meta.wasm sha256:927bb56501f4fff8269454d41a9b4c93ac9604e24a8c6e2576c9bfed64fd9b58 486 kind=0
 leaf meta 0 "java.lang.String/substring*"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 168 stream
-pipeline abi modules 135 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

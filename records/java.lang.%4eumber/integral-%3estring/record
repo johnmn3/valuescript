@@ -2,29 +2,36 @@ vs-record 1
 name java.lang.Number/integral->string
 source src/java/lang/Number.vs
 span sha256:c7a8ff789d0a3896e40c4ffadd0f5c7d3705c87f69c21520162c956b4c82f3dd 383
-module fn fn.wasm sha256:6287e27aaaa29966c008d281917e990bb41d67ac714adcd4a4b51f03aa9b9787 3983 kind=1 arity=66
-leaf fn 0 "less-than"
-leaf fn 1 "greater-than"
-leaf fn 2 "vs.core/rt-litkind"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-litbits-lo"
-leaf fn 5 "vs.core/rt-litbits-hi"
-leaf fn 6 "java.lang.Number/two32"
-leaf fn 7 "lookup-value"
-leaf fn 8 "quot"
-leaf fn 9 "values-not-equal"
-leaf fn 10 "nth"
-leaf fn 11 "-"
-leaf fn 12 "str"
-leaf fn 13 "list"
+module fn fn.wasm sha256:da954cc661b01774e6564dc3a657f3147914c83839bc3ade6727f68874426e08 6566 kind=1 arity=66
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-float?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "java.lang.Number/two32"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "nth"
+leaf fn 8 "-"
+leaf fn 9 "str"
+leaf fn 10 "list"
+leaf fn 11 "vs.core/num-quot"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-add"
 leaf fn 14 "java.lang.Number/digit-chars"
-leaf fn 15 "subs"
+leaf fn 15 "vs.core/rt-text-subs3"
 leaf fn 16 "cons"
-leaf fn 17 "apply"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28] [[:Arith :add t2 t3 t4] [:Arith :add t5 t6 t7] [:Arith :div t0 :long t8] [:Arith :mul t11 :long t2] [:Arith :mul t12 :long t5] [:Arith :mul t13 t14 t15] [:Arith :mul t16 t14 t17] [:Arith :mul t18 t14 t19] [:Arith :mul t20 t14 t21] [:Arith :mul t9 :long t10] [:Arith :quot t23 t14 t13] [:Arith :quot t24 t14 t18] [:Arith :quot t4 t14 t16] [:Arith :quot t7 t14 t20] [:Arith :quot t8 :long t22] [:Arith :sub t0 t10 t26] [:Arith :sub t22 :long t25] [:Arith :sub t23 t15 t11] [:Arith :sub t24 t19 t12] [:Arith :sub t4 t17 :long] [:Arith :sub t7 t21 :long] [:Join :long t1 t14] [:Join :nil t13 t23] [:Join :nil t16 t3] [:Join :nil t18 t24] [:Join :nil t20 t6] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t9 t26] t27] [:Join t25 t22 t9] [:Seqable t27 t28]] [:fn [[t0 t1] [:any :apply-unknown]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/integral->string" ["n" "radix"] [1 :let "radix'1" [2 :if [3 :let "or__0" [4 :any "no-axiom <"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom >"]]] [9 :const 10] [10 :var "radix"]] [11 :let "vec__0" [12 :call "java.lang.Number/split64" [13 :var "n"]] [14 :let "hi" [15 :any "no-axiom clojure.core/nth"] [16 :let "lo" [17 :any "no-axiom clojure.core/nth"] [18 :if [19 :any "no-axiom <"] [20 :let "vec__0'1" [21 :call "java.lang.Number/neg-limbs" [22 :var "hi"] [23 :var "lo"]] [24 :let "mh" [25 :any "no-axiom clojure.core/nth"] [26 :let "ml" [27 :any "no-axiom clojure.core/nth"] [28 :any "str of other than a text and a raw number"]]]] [29 :call "java.lang.Number/limbs->string" [30 :var "hi"] [31 :var "lo"] [32 :var "radix'1"]]]]]]]]
-cost none :any 4
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "apply"
+leaf fn 19 "vs.core/rt-str2-door"
+leaf fn 20 "vs.core/prog--str--2"
+leaf fn 21 "vs.core/num-long"
+leaf fn 22 "vs.core/num-bnot"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 t7 t8] [:Arith :add t9 t10 t11] [:Arith :mul t12 :long t6] [:Arith :mul t13 :long t9] [:Arith :mul t14 t15 t16] [:Arith :mul t17 t15 t18] [:Arith :mul t19 t15 t20] [:Arith :mul t21 t15 t22] [:Arith :quot t11 t15 t19] [:Arith :quot t23 t15 t17] [:Arith :quot t24 t15 t21] [:Arith :quot t8 t15 t14] [:Arith :sub t11 t20 t4] [:Arith :sub t23 t18 t12] [:Arith :sub t24 t22 t13] [:Arith :sub t8 t16 t2] [:Join :long t0 :long] [:Join :long t1 t15] [:Join :nil t14 t7] [:Join :nil t17 t23] [:Join :nil t19 t10] [:Join :nil t21 t24]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/integral->string" ["n" "radix"] [1 :let "radix'1" [2 :if [3 :let "or__0" [4 :op "<" ["raw" "raw"] [5 :var "radix"] [6 :const 2]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :op ">" ["raw" "raw"] [11 :var "radix"] [12 :const 36]]]] [13 :const 10] [14 :var "radix"]] [15 :let "vec__0" [16 :call "java.lang.Number/split64" [17 :var "n"]] [18 :let "hi" [19 :any "no-axiom clojure.core/nth"] [20 :let "lo" [21 :any "no-axiom clojure.core/nth"] [22 :if [23 :any "op < on a non-number"] [24 :let "vec__0'1" [25 :call "java.lang.Number/neg-limbs" [26 :var "hi"] [27 :var "lo"]] [28 :let "mh" [29 :any "no-axiom clojure.core/nth"] [30 :let "ml" [31 :any "no-axiom clojure.core/nth"] [32 :let "a__sdf1885678313_2" [33 :const :other] [34 :let "b__sdf1885678313_2" [35 :call "java.lang.Number/limbs->string" [36 :var "mh"] [37 :var "ml"] [38 :var "radix'1"]] [39 :any "str of other than a text and a raw number"]]]]]] [40 :call "java.lang.Number/limbs->string" [41 :var "hi"] [42 :var "lo"] [43 :var "radix'1"]]]]]]]]
+cost none :callee 16
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

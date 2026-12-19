@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-box-local
 source src/vs/wasm/backend.vs
 span sha256:a43bb448ffabcad713c8096469b08aeb9a93d70d44e09bfd45f8a2da9d0e21bb 1320
-module fn fn.wasm sha256:23a69b1bf5d1d77919b1d69665a69606535d0693f695803197afac162c50e9c4 6107 kind=1
+module fn fn.wasm sha256:0343f6510089ee461ce1c1d96481f3c4ce9b2a0731969aabfba705d0750c14c0 6731 kind=1
 module meta meta.wasm sha256:9ea37e8dd1fdc204848aabeae2fe06cebc599e12cdb19b92bdde4e8cbcdbf35e 1080 kind=0
 leaf fn 0 "vs.jit-wasm/w6-mt-dbl"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -67,5 +67,7 @@ inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

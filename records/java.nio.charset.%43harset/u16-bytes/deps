@@ -1,4 +1,4 @@
-bit-shift-right
 byte
 bytes
+vs.core/num-shr
 vs.macros/defn-core

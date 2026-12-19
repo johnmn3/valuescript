@@ -1,9 +1,12 @@
-<
 assoc
-count
-get
 java.io.BufferedReader/sync-ts
 java.nio.charset.Charset/-code-points
 nil?
+vs.core/byte-count
+vs.core/char-count
+vs.core/num-lt
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.core/rt-ssub
 vs.macros/defn-core

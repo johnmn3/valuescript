@@ -2,7 +2,7 @@ vs-record 1
 name clo-472f7091577aeaef
 source src/java/io/BufferedReader.vs
 span sha256:c63c1b55f2994eec64dcd9d41c4496699953420cd7967815c172ab7839d78fea 768
-module clo-472f7091577aeaef clo-472f7091577aeaef.wasm sha256:b3169ca46c3f57b01ae6ad4e2db6dd555d24f37f11631467e49cada78e0ce46f 1597 kind=1 cid=clo-472f7091577aeaef capc=0 argc=1 arity=65
+module clo-472f7091577aeaef clo-472f7091577aeaef.wasm sha256:30b4924ff55c1044864c69c55708fb8ae0bd83e630534f0076df37db50cf8e9e 1620 kind=1 cid=clo-472f7091577aeaef capc=0 argc=1 arity=65
 leaf clo-472f7091577aeaef 0 "\x02:st"
 leaf clo-472f7091577aeaef 1 "\x02:vs-type"
 leaf clo-472f7091577aeaef 2 "java.lang.IllegalArgumentException"
@@ -23,7 +23,7 @@ leaf clo-472f7091577aeaef 16 "\x02:cap"
 leaf clo-472f7091577aeaef 17 "\x02:closed"
 leaf clo-472f7091577aeaef 18 "\x02:rt"
 leaf clo-472f7091577aeaef 19 "vs.core/rt-typed-kind"
-leaf clo-472f7091577aeaef 20 "less-than"
+leaf clo-472f7091577aeaef 20 "vs.core/num-lt"
 leaf clo-472f7091577aeaef 21 "map?"
 leaf clo-472f7091577aeaef 22 "get"
 leaf clo-472f7091577aeaef 23 "string?"
@@ -39,4 +39,4 @@ leaf clo-472f7091577aeaef 32 "atom"
 leaf clo-472f7091577aeaef 33 "java.io.BufferedReader"
 leaf clo-472f7091577aeaef 34 "assoc"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

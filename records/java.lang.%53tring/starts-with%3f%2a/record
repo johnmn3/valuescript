@@ -3,7 +3,7 @@ name java.lang.String/starts-with?*
 source src/java/lang/String.vs
 span sha256:7bba7ebe2ac1d43d91f5e34f1e012b284679bedf83b285a34c9ffbf2c4333e4c 221
 module fn fn.wasm sha256:4ca0cdc20112154db5db5ddad4680640c4dc20c9222554602033df269bdd27d5 492 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:70ebe9e3779f897dfd8658ff4ac0a0084829b9f8d516e8f1bf0753124d7ac1e3 3258 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:b8d3fe85a4681d85a3eafb36b84dff680b5239a15528ac5097cc81e53440722e 5559 kind=1 arity=67
 leaf fn 0 "java.lang.String/starts-with?*"
 leaf fn.1 0 "java.lang.String/units"
 leaf fn.1 1 "string?"
@@ -18,31 +18,38 @@ leaf fn.1 9 "\x02:cause"
 leaf fn.1 10 "vs.core/rt-kvmap-own"
 leaf fn.1 11 "throw-error"
 leaf fn.1 12 "map?"
-leaf fn.1 13 "get"
-leaf fn.1 14 "some?"
-leaf fn.1 15 "java.lang.CharSequence"
-leaf fn.1 16 "java.lang.Class"
-leaf fn.1 17 "values-equal"
-leaf fn.1 18 "\x02:name"
-leaf fn.1 19 "vs.interop/class-name-of"
-leaf fn.1 20 "vs.interop/linearize"
-leaf fn.1 21 "empty?"
-leaf fn.1 22 "first"
-leaf fn.1 23 "rest"
-leaf fn.1 24 "toString"
-leaf fn.1 25 "vs.interop/invoke"
-leaf fn.1 26 "class "
-leaf fn.1 27 " cannot be cast to class java.lang.String"
-leaf fn.1 28 "java.lang.ClassCastException"
-leaf fn.1 29 "greater-or-equal"
-leaf fn.1 30 "count"
-leaf fn.1 31 "less-or-equal"
-leaf fn.1 32 "nth"
-leaf fn.1 33 "values-not-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t4 :long :long] [:Counted t0] [:Counted t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t5] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t6] [:Join [:or :nil [:seq t10]] [:or :nil [:seq t11]] [:or :nil t12]] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] [:or :nil t9]] [:Seqable t0 t7] [:Seqable t12 t11] [:Seqable t2 t10] [:Seqable t9 t8]] [:fn [[t0 [:or :nil t1]] :boolean] [[t2 [:or :nil t3] t4] :boolean]]]
-pipeline abi modules 135 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.1 13 "vs.core/rt-get-door"
+leaf fn.1 14 "vs.core/prog--get--2"
+leaf fn.1 15 "some?"
+leaf fn.1 16 "java.lang.CharSequence"
+leaf fn.1 17 "get"
+leaf fn.1 18 "java.lang.Class"
+leaf fn.1 19 "vs.core/num-equals"
+leaf fn.1 20 "\x02:name"
+leaf fn.1 21 "vs.interop/class-name-of"
+leaf fn.1 22 "vs.interop/linearize"
+leaf fn.1 23 "empty?"
+leaf fn.1 24 "first"
+leaf fn.1 25 "rest"
+leaf fn.1 26 "toString"
+leaf fn.1 27 "vs.interop/invoke"
+leaf fn.1 28 "class "
+leaf fn.1 29 " cannot be cast to class java.lang.String"
+leaf fn.1 30 "java.lang.ClassCastException"
+leaf fn.1 31 "vs.core/rt-count-raw"
+leaf fn.1 32 "vs.core/char-count"
+leaf fn.1 33 "vs.core/rt-lng-bits"
+leaf fn.1 34 "vs.core/rt-nth-door"
+leaf fn.1 35 "vs.core/prog--nth--2"
+leaf fn.1 36 "vs.core/num-not-equals"
+leaf fn.1 37 "vs.core/num-ge"
+leaf fn.1 38 "vs.core/num-add"
+leaf fn.1 39 "vs.core/num-le"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t4 :long t5] [:Counted t0] [:Counted t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t6] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t7] [:Join [:or :nil [:seq t11]] [:or :nil [:seq t12]] [:or :nil t13]] [:Join [:or :nil [:seq t8]] [:or :nil [:seq t9]] [:or :nil t10]] [:Seqable t0 t8] [:Seqable t10 t9] [:Seqable t13 t12] [:Seqable t2 t11]] [:fn [[t0 [:or :nil t1]] :boolean] [[t2 [:or :nil t3] t4] :boolean]]]
+pipeline abi modules 147 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/starts-with?*" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

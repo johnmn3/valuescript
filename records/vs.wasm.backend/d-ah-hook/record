@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-ah-hook
 source src/vs/wasm/backend.vs
 span sha256:e80756638be61a307bbd63ee5d8140e48dbd7f809b3df400242c68fb01f0bfed 1041
-module fn fn.wasm sha256:e23f2662b57cff6d92ae1631e3261875f97cc06d6289453eaf54bc16a593b8b7 1302 kind=1
-module meta meta.wasm sha256:9abd721cb19125d7190681856b0850074ab28b93de403cea3b7771aeaedad47a 1014 kind=0
+module fn fn.wasm sha256:71870401e8e10d1d65fee1f573d472e16375f158aebba97a3dc3fd55f0e174f5 1458 kind=1
 leaf fn 0 "vs.compiler-utils/pair-mt"
 leaf fn 1 "vs.jit-wasm/w5-hold-mt?"
 leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
@@ -25,29 +24,11 @@ leaf fn 17 "vs.wasm.backend/callee"
 leaf fn 18 "vs.compiler-utils/dsl-list*"
 leaf fn 19 "vs.compiler-utils/dsl-list3"
 leaf fn 20 "vs.compiler-utils/pair"
-leaf meta 0 "vs.wasm.backend/d-ah-hook"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-ah-hook"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-ah-hook (THE CALL-ARGUMENT HOLDS, jit_wasm.vs): node's value pair r \xe2\x80\x94 when the call above marked node as a held argument (the\x0a   env carries its scratch index under its offset), the value form is held (r.h) and kept in its scratch local (local.tee)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01r"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

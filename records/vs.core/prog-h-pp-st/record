@@ -3,23 +3,11 @@ name vs.core/prog-h-pp-st
 source src/vs/core.vs
 span sha256:9d4afb5aa421cd54ae8beea1410bbfad0612f4dacf587417f6b78ef4786b4661 152
 module fn fn.wasm sha256:f8bc4083f30f602146ae4e1f2cc1777203fbd80f74bb000c22354238647e8088 543 kind=1
-module meta meta.wasm sha256:bd658f92f56f2f714369a23574e63fb55d640a125876028eda6d882e1c6a80e8 638 kind=0
 leaf fn 0 "vs.core/prog-h-pctl"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
-leaf meta 0 "vs.core/prog-h-pp-st"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pp-st"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:vec [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -6,7 +6,6 @@ module fn fn.wasm sha256:11844b9a3e80461dc77eef97333f3911a110e34e0e905a68324cfaf
 module clo-8f92489e2d3d8b08 clo-8f92489e2d3d8b08.wasm sha256:f566e97e683d700f12aec5db769a5996a3f4cee9ed61681539c5817c32365691 816 kind=1 cid=clo-8f92489e2d3d8b08 capc=0 argc=2
 module clo-19f3219a38af21de clo-19f3219a38af21de.wasm sha256:9aa1062b76e68bb66e96383a4ab6dcfab263793438333c2469ab692733160c29 418 kind=1 cid=clo-19f3219a38af21de capc=1 argc=2
 module clo-517541c0b653aa69 clo-517541c0b653aa69.wasm sha256:efaa2a544c8fc30bc3dde74c39b0ec868dc7e6969d161b9e5e524080491cea70 982 kind=1 cid=clo-517541c0b653aa69 capc=0 argc=2
-module meta meta.wasm sha256:1380a170bd6a5195fef1a9b4f81ab78417cc1fcbb296f8737062d56440e90c46 671 kind=0
 leaf fn 0 "vs.core/rt-var-find"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 " vs-pm-cpr"
@@ -44,22 +43,9 @@ leaf clo-517541c0b653aa69 9 "java.lang.IllegalArgumentException"
 leaf clo-517541c0b653aa69 10 "print-method: the writer is no java.io.Writer"
 leaf clo-517541c0b653aa69 11 "vs.core/rt-call2"
 leaf clo-517541c0b653aa69 12 "vs.core/rt-nil"
-leaf meta 0 "vs.core/prog-h-pm-mfn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pm-mfn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01key"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pm-write
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

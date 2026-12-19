@@ -2,31 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/view-bytes-equal?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:8b4da910759e72a11537558acc38889696f7661ae4e1186cedb5bebf0153b3c3 543
-module meta meta.wasm sha256:6dbf8a9eeb42fca53c785f6df1a31c4df2963de85a4f5747a880cf9fa5a7a89b 1069 kind=0
 module fn fn.wasm sha256:8992d40a06fff8fc9884aac876951301b91044828c4a95a675bf70e7cf4fda3f 6629 kind=1 arity=67
-leaf meta 0 "eve.deftype-proto.alloc/view-bytes-equal?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01view-bytes-equal?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Do the (alength b) bytes at field-off of a node view equal byte array b."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01view"
-leaf meta 12 "\x01field-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01b"
-leaf meta 18 "\x01bytes"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-nth-door"
 leaf fn 2 "vs.core/rt-same?"
@@ -41,11 +17,10 @@ leaf fn 10 "vs.core/num-ge"
 leaf fn 11 "vs.core/num-double"
 leaf fn 12 "aget"
 leaf fn 13 "vs.core/num-not-equals"
-inline eve.encoding/bytes=
-inline eve.mem/-read-bytes
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/view-bytes-equal?" ["view" "field-off" "b"] [1 :loop [["view'1" [2 :var "view"]] ["field-off'1" [3 :op "long" ["raw"] [4 :var "field-off"]]] ["b'1" [5 :var "b"]]] [6 :let "arr" [7 :any "dom nth"] [8 :let "base" [9 :op "long" ["raw"] [10 :any "dom nth"]] [11 :if [12 :any "no-axiom nil?"] [13 :call "eve.encoding/bytes=" [14 :call "eve.mem/-read-bytes" [15 :any "dom nth"] [16 :op "+" ["box" "box"] [17 :var "base"] [18 :var "field-off'1"]] [19 :any "no-axiom clojure.core/alength"]] [20 :var "b'1"]] [21 :let "a" [22 :var "arr"] [23 :let "n" [24 :any "no-axiom clojure.core/alength"] [25 :let "i0" [26 :op "+" ["raw" "raw"] [27 :var "base"] [28 :var "field-off'1"]] [29 :loop [["j" [30 :const 0]]] [31 :if [32 :any "no-axiom =="] [33 :const :true] [34 :if [35 :any "no-axiom =="] [36 :recur [37 :op "inc" ["raw"] [38 :var "j"]]] [39 :const :false]]]]]]]]]]]]
 cost none :any 7
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

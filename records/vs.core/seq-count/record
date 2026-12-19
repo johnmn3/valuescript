@@ -3,29 +3,11 @@ name vs.core/seq-count
 source src/vs/core.vs
 span sha256:bde93bc059ebe578df5c18e171c61846637347968277833cdc1a618c4d45613f 127
 module fn fn.wasm sha256:a857515b2b66b2563f6cf0e7403021c74d1dd568259a0c3db2a1f340e8a81670 1351 kind=1
-module meta meta.wasm sha256:192c71542d025c386d4442930287911cb4d6278cfab2059b5549cba0c9ce190f 754 kind=0
 leaf fn 0 "vs.core/vector-count"
 leaf fn 1 "vs.core/list-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
-leaf meta 0 "vs.core/seq-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01seq-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Element count for vec (0x12) or list (0x13)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01tb"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/vector-count"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

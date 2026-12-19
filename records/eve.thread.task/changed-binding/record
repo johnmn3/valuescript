@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.task/changed-binding
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:2fc81165a9e386d3d3c56e2e20981a87e387ae6f03e44dde3de096b7ffae58fe 91
-module meta meta.wasm sha256:d1776f8644ed712e4f7eb864bd8d27ce589b27149ea0408478fe8616a8d82482 900 kind=0
 module fn fn.wasm sha256:33eaab8d9ff7748a0ece3f75134685354142f91882a1dc7065279f32f9f52fa4 958 kind=1 arity=65
-leaf meta 0 "eve.thread.task/changed-binding"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.task"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01changed-binding"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x02:keys"
-leaf meta 11 "\x01get"
-leaf meta 12 "\x01init"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "zipmap"
-leaf meta 15 "\x02:private"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "seq?"
 leaf fn 2 "seq-to-map-for-destructuring"
@@ -34,8 +14,10 @@ leaf fn 7 "get"
 leaf fn 8 "vs.core/num-not-equals"
 leaf fn 9 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.task/changed-binding" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "s" [4 :any "no-axiom clojure.core/nth"] [5 :let "map__1" [6 :any "no-axiom clojure.core/nth"] [7 :let "map__1'1" [8 :if [9 :any "no-axiom clojure.core/seq?"] [10 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [11 :var "map__1"]] [12 :let "get" [13 :any "dom get"] [14 :let "init" [15 :any "no-axiom clojure.core/get"] [16 :let "v" [17 :any "lcall"] [18 :if [19 :any "no-axiom vs.core/num-not-equals"] [20 :op "vector" ["any" "any"] [21 :var "s"] [22 :var "v"]] [23 :const nil]]]]]]]]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

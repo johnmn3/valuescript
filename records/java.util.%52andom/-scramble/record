@@ -2,18 +2,24 @@ vs-record 1
 name java.util.Random/-scramble
 source src/java/util/Random.vs
 span sha256:f13d8d0c0181cb6d64ca31da8cc4b111e8b54a76bc31ca023c73f9d389d8a448 274
-module fn fn.wasm sha256:2aa1c1f109cee3b48091bb7b0cdc4750802c6a74a2ee07f846c9836753d8c1b5 1008 kind=1 arity=65
+module fn fn.wasm sha256:c6235498d653b85a4c1ac8f28334478bfce2d4c8d1d2526aa5ea6e106866f350 1578 kind=1 arity=65
 leaf fn 0 "java.util.Random/-p48"
 leaf fn 1 "lookup-value"
-leaf fn 2 "mod"
+leaf fn 2 "vs.core/num-mod"
 leaf fn 3 "java.util.Random/-p24"
-leaf fn 4 "quot"
-leaf fn 5 "java.util.Random/-mult-hi"
-leaf fn 6 "java.util.Random/-mult-lo"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "java.util.Random/-mult-hi"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "java.util.Random/-mult-lo"
+leaf fn 11 "vs.core/num-add"
 type 1 [:all [t0 t1] [[:Arith :mod t0 :long t1] [:Arith :quot t1 :long :long] [:Arith :sub t1 :long :long]] [:fn [[t0] :long]]]
 pipeline abi modules 17 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Random/-scramble" ["seed"] [1 :let "s" [2 :any "no-axiom mod"] [3 :let "hi" [4 :any "no-axiom quot"] [5 :let "lo" [6 :any "no-axiom -"] [7 :any "no-axiom +"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Random/-scramble" ["seed"] [1 :let "s" [2 :any "no-axiom vs.core/num-mod"] [3 :let "hi" [4 :op "quot" ["raw" "raw"] [5 :var "s"] [6 :const "#'java.util.Random/-p24"]] [7 :let "lo" [8 :op "-" ["raw" "raw"] [9 :var "s"] [10 :op "*" ["raw" "raw"] [11 :var "hi"] [12 :const "#'java.util.Random/-p24"]]] [13 :op "+" ["raw" "raw"] [14 :op "*" ["raw" "raw"] [15 :op "bit-xor" ["raw" "raw"] [16 :var "hi"] [17 :const "#'java.util.Random/-mult-hi"]] [18 :const "#'java.util.Random/-p24"]] [19 :op "bit-xor" ["raw" "raw"] [20 :var "lo"] [21 :const "#'java.util.Random/-mult-lo"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

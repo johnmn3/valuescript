@@ -1,0 +1,24 @@
+vs-record 1
+name clo-449401300a39bc50
+source src/java/lang/Double.vs
+span sha256:21a5827ccaf280ae8f893df33e8847afd593643de3dffafd6bfe60134ff77d6f 622
+module clo-449401300a39bc50 clo-449401300a39bc50.wasm sha256:0fa1b02a0a1ae25ed3e632429429c0054f30297e2944d8267156cfd0fe0b166b 3068 kind=1 cid=clo-449401300a39bc50 capc=2 argc=0 arity=66
+leaf clo-449401300a39bc50 0 "vs.core/rt-indexed?"
+leaf clo-449401300a39bc50 1 "vs.core/rt-count-raw"
+leaf clo-449401300a39bc50 2 "vs.core/char-count"
+leaf clo-449401300a39bc50 3 "vs.core/rt-lng-bits"
+leaf clo-449401300a39bc50 4 "vs.core/rt-nth-door"
+leaf clo-449401300a39bc50 5 "vs.core/prog--nth--2"
+leaf clo-449401300a39bc50 6 "vs.core/num-int"
+leaf clo-449401300a39bc50 7 "vs.core/num-sub"
+leaf clo-449401300a39bc50 8 "vs.core/rt-conj-door"
+leaf clo-449401300a39bc50 9 "vs.core/prog--conj!--2"
+leaf clo-449401300a39bc50 10 "reduced?"
+leaf clo-449401300a39bc50 11 "unreduced"
+leaf clo-449401300a39bc50 12 "vs.core/rt-range-parts"
+leaf clo-449401300a39bc50 13 "vs.core/num-long"
+leaf clo-449401300a39bc50 14 "seq"
+leaf clo-449401300a39bc50 15 "first"
+leaf clo-449401300a39bc50 16 "next"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/f6-apar-pipeline?
 source src/vs/analyzer.vs
 span sha256:07f74f28ec3608340a1a4afcbe5287b9d7ef7efe460dd1b4ea96483048e10bf4 295
 module fn fn.wasm sha256:cb0a48304098fe540eefad4b9a3292c624a7a4eddeaf5462838258c9f519af39 1157 kind=1
-module meta meta.wasm sha256:f47540b6ee5ac8f371563c83ad8a5506db72b9426e764d8f08d397c4a30d96df 690 kind=0
 leaf fn 0 "vs.analyzer/f6-walk-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -14,21 +13,8 @@ leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "vs.analyzer/f1-purity"
 leaf fn 8 "pure"
 leaf fn 9 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/f6-apar-pipeline?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-apar-pipeline?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rhs"
-leaf meta 10 "\x01bound"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

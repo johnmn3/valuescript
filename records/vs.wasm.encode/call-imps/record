@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/call-imps
 source src/vs/wasm/encode.vs
 span sha256:86762d9d3832165b1166c259287f2780f28c7d478aee7d9b432a0824a171336b 563
-module fn fn.wasm sha256:707ee6e777132f0824563d59875d4d3881cbbf7d6628e1f389532e10584117a0 2216 kind=1
-module meta meta.wasm sha256:f43a5803fbacb4e55ce4581fc9261cd33a7ee2edd676a52e9e7f56ebc7b8f20b 721 kind=0
+module fn fn.wasm sha256:e9483e8471a7923fb9a9131b0137485bca22437a4c6f5b29dbbe8e20b29a642a 2372 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -24,26 +23,12 @@ leaf fn 16 "k"
 leaf fn 17 "/"
 leaf fn 18 "name"
 leaf fn 19 "I func k "
-leaf meta 0 "vs.wasm.encode/call-imps"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01call-imps"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01P"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/strv
 inline vs.wasm.encode/vidx
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] [:vec [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]] :string]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.pool/default-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:2ee30a170ad3f5df691b6897e2d7331073ea3c96d10f3e4223ba0327b8e940ff 524
-module meta meta.wasm sha256:bc2f1c28819bb34ddba66967036b65a9660ee5e28a0f91ed07dc6ae979ede42c 947 kind=0
 module fn fn.wasm sha256:8f2565c6a7e0ed6ef08cfde4041720cff8213373d2e2bbfbd4a744bacc7818dc 5016 kind=1 arity=65
-leaf meta 0 "eve.thread.pool/default-pool"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01default-pool"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The default pool for a workload: :io (future: per-task) or :compute (pmap, pcalls: a fixed pool of the host's\x0a   parallelism), made on first use."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01kind"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/defaults"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -90,14 +72,11 @@ leaf fn 65 "compare-and-set!"
 leaf fn 66 "vs.core/rt-vec-lit"
 leaf fn 67 "eve.thread.pool/IExecutor--vs-t--shutdown!"
 leaf fn 68 "vs.core/rt-ptc-call1"
-inline eve.thread-host/parallelism
-inline eve.thread.cell/cas!
-inline eve.thread.pool/fixed-pool
-inline eve.thread.pool/per-task-pool
-inline eve.thread.pool/shutdown!
 type 1 [:all [t0 t1 t2 t3] [[:Assoc t1 t0 :nil t2] [:Join :nil [:tuple t1 t1] t3] [:Join t2 :nil [:or :nil t1]]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/default-pool" ["kind"] [1 :let "or__0" [2 :any "dom get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "p" [7 :let "case__0" [8 :var "kind"] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "eve.thread.pool/per-task-pool" [12 :any "op map"]] [13 :if [14 :any "= of other than numbers and chars"] [15 :call "eve.thread.pool/fixed-pool" [16 :call "eve.thread-host/parallelism"] [17 :any "op map"]] [18 :any "op throw"]]]] [19 :if [20 :call "eve.thread.cell/cas!" [21 :any "op var"] [22 :fn []]] [23 :var "p"] [24 :let "_" [25 :call "eve.thread.pool/shutdown!" [26 :var "p"]] [27 :any "dom get"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/default-pool" ["kind"] [1 :let "or__0" [2 :any "dom get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "p" [7 :let "case__0" [8 :var "kind"] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "eve.thread.pool/per-task-pool" [12 :any "op map"]] [13 :if [14 :any "= of other than numbers and chars"] [15 :call "eve.thread.pool/fixed-pool" [16 :call "eve.thread-host/parallelism"] [17 :any "op map"]] [18 :any "op throw"]]]] [19 :if [20 :call "eve.thread.cell/cas!" [21 :const "#'eve.thread.pool/defaults"] [22 :fn []]] [23 :var "p"] [24 :let "_" [25 :call "eve.thread.pool/shutdown!" [26 :var "p"]] [27 :any "dom get"]]]]]]]
 cost none :any 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

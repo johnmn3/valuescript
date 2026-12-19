@@ -1,10 +1,8 @@
-clojure.core/merge
 conj
 deref
 form-list?
 form-map?
 form-vector?
-list
 nil?
 reader-symbol?
 reset!
@@ -17,9 +15,5 @@ vs.analyzer/rd-busy
 vs.analyzer/rd-forms
 vs.analyzer/rd-pending
 vs.analyzer/rd-rewrite
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

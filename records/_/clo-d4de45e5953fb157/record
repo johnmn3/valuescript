@@ -1,0 +1,12 @@
+vs-record 1
+name clo-d4de45e5953fb157
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-d4de45e5953fb157 clo-d4de45e5953fb157.wasm sha256:7384e1a18c275b11eb9ada69fd174748807b666bd3fb060adf8e3ac1d126fc7d 738 kind=1 cid=clo-d4de45e5953fb157 capc=0 argc=2 arity=66
+leaf clo-d4de45e5953fb157 0 "\x02:millis"
+leaf clo-d4de45e5953fb157 1 "vs.core/rt-get-door"
+leaf clo-d4de45e5953fb157 2 "vs.core/prog--get--2"
+leaf clo-d4de45e5953fb157 3 "number?"
+leaf clo-d4de45e5953fb157 4 "vs.core/num-lt"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

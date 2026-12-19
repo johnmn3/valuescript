@@ -3,27 +3,14 @@ name vs.core/prog-h-ns-current
 source src/vs/core.vs
 span sha256:e3030151b77cc1b028353aa9baeaf464ac05b8a00a24bdf22da07b9d1af93e08 85
 module fn fn.wasm sha256:76bc898ac84137799914a5c8ba231f34feadaaccba60e73c31ae0de4c1a79ae2 552 kind=1
-module meta meta.wasm sha256:59a83bb39eadf4dbfd7532343b5cfe6ca88f24886672a2d92aa56cc8e9af60fc 648 kind=0
 leaf fn 0 " vs-load-ns"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "user"
 leaf fn 4 "vs.core/rt-ns-cur"
 leaf fn 5 "vs.core/rt-ns-name"
-leaf meta 0 "vs.core/prog-h-ns-current"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ns-current"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-load-ns
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-ns-name"]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

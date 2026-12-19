@@ -2,27 +2,7 @@ vs-record 1
 name eve.array/bor!
 source vendor/eve/src/eve/array.cljc
 span sha256:3080186f2003b53b832ba2e4a237286847f962840ef83196738710be6ae76dd5 236
-module meta meta.wasm sha256:deabbc16e78e77cdcb259601fcbf52703d26c20400bcd7e3ca3128de93a58c82 886 kind=0
 module fn fn.wasm sha256:93098e5ead7424e96f5439177dd2f0710b7598bb7079ee53384a204c0081e642 1669 kind=1 arity=67
-leaf meta 0 "eve.array/bor!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bor!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Atomically bitwise-OR value at index, returning the old value.\x0a   :int32 arrays only."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01idx"
-leaf meta 13 "\x01mask"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
@@ -48,12 +28,11 @@ leaf fn 21 "\x02:eve/index-out-of-bounds"
 leaf fn 22 "clo-6278e2906f513df7"
 leaf fn 23 "eve.array/IEveArray--vs-t--update-elem!"
 leaf fn 24 "vs.core/rt-ptc-call3"
-inline eve.array/-update-elem!
-inline eve.array/bounds-check!
-inline eve.array/require-int32!
 type 1 [:all [t0] [] [:fn [[t0 [:or :nil :string] :long] [:any [:open-protocol "eve.array/IEveArray"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/bor!" ["arr" "idx" "mask"] [1 :let "_" [2 :call "eve.array/require-int32!" [3 :var "arr"] [4 :const :other]] [5 :let "_'1" [6 :call "eve.array/bounds-check!" [7 :var "arr"] [8 :var "idx"] [9 :const :other]] [10 :call "eve.array/-update-elem!" [11 :var "arr"] [12 :var "idx"] [13 :fn []]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

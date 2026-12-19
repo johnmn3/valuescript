@@ -3,7 +3,6 @@ name vs.macros/f6-classify
 source src/vs/macros.vs
 span sha256:896cf391c49b56bbe4562fd08e0e0e1354367730b74108d7af2d1bed7ef34d90 1615
 module fn fn.wasm sha256:46b623f8cf4ab190cdb4d145cdac92274a0d97dd4d8e08ac5518198a8eecbb3b 6958 kind=1
-module meta meta.wasm sha256:fae262dfaf13a398c1d82e721ba5add303015601855fe8189d2edbf0d865b73e 659 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -29,25 +28,13 @@ leaf fn 21 "stateless"
 leaf fn 22 "vs.macros/f6-stage-recipe"
 leaf fn 23 "vs.macros/f6-combiner-decision"
 leaf fn 24 "vs.macros/f6-emit"
-leaf meta 0 "vs.macros/f6-classify"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-classify"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 inline vs.macros/f6-xf-purity
 inline vs.macros/f6-xf-recipe
 inline vs.macros/f6-xf-veto
 inline vs.macros/sym-named?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

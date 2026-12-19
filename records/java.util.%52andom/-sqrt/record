@@ -2,18 +2,26 @@ vs-record 1
 name java.util.Random/-sqrt
 source src/java/util/Random.vs
 span sha256:8256e085b5ba59383650aa1bd64df4d74d8e51754c49768927d0fa28e08832ca 604
-module fn fn.wasm sha256:68937c0560f42a036df385cb59ec4393398bdae4818f5504f9ccf754e5fe61fb 3576 kind=1 arity=65
-leaf fn 0 "mod"
-leaf fn 1 "values-equal"
-leaf fn 2 "quot"
-leaf fn 3 "identity"
-leaf fn 4 "first"
-leaf fn 5 "second"
-leaf fn 6 "vs.core/rt-drop-own"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :add t2 t3 t4] [:Arith :add t5 [:any [:arity "*" 3]] t6] [:Arith :add t6 [:any [:no-summary "second"]] t7] [:Arith :add t8 [:or :bigint :long :ratio] t9] [:Arith :div t0 [:or :bigint :long :ratio] t15] [:Arith :div t10 :double t11] [:Arith :div t12 :double t13] [:Arith :div t15 t2 t3] [:Arith :div t4 :long t14] [:Arith :mul :long t8 t16] [:Arith :mul t10 :double t17] [:Arith :mul t12 :double t18] [:Arith :mul t2 [:or :bigint :long :ratio] t8] [:Arith :mul t8 [:or :bigint :long :ratio] t20] [:Arith :mul t8 t8 t19] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t19 t5] [:Arith :sub t0 t19 t21] [:Arith :sub t16 t25 t23] [:Arith :sub t16 t8 t25] [:Arith :sub t21 t7 t22] [:Arith :sub t8 [:or :bigint :long :ratio] t26] [:Arith :sub t8 t23 t24] [:Join :double t14 t2] [:Join t0 t11 t28] [:Join t26 t8 t27] [:Join t28 t17 t10] [:Join t29 t18 t12] [:Join t8 t13 t29] [:Join t9 t27 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 23 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Random/-sqrt" ["x"] [1 :let "e" [2 :call "java.util.Random/-exponent" [3 :var "x"]] [4 :let "h" [5 :if [6 :any "no-axiom ="] [7 :any "no-axiom quot"] [8 :any "no-axiom quot"]] [9 :let "m" [10 :call "/" [11 :var "x"] [12 :call "java.util.Random/-pow2" [13 :any "no-axiom *"]]] [14 :let "y0" [15 :loop [["y" [16 :if [17 :any "no-axiom >="] [18 :const :other] [19 :const :other]]] ["k" [20 :const 0]]] [21 :if [22 :any "no-axiom ="] [23 :var "y"] [24 :recur [25 :call "/" [26 :any "no-axiom +"] [27 :const 2]] [28 :any "no-axiom +"]]]] [29 :let "y'1" [30 :any "no-axiom *"] [31 :let "u" [32 :call "java.util.Random/-pow2" [33 :any "no-axiom -"]] [34 :let "r" [35 :call "java.util.Random/-sq-residual" [36 :var "x"] [37 :var "y'1"]] [38 :if [39 :any "no-axiom >"] [40 :any "no-axiom +"] [41 :if [42 :any "no-axiom <="] [43 :any "no-axiom -"] [44 :var "y'1"]]]]]]]]]]]
+module fn fn.wasm sha256:c9956a4ae30149eead91ed923af6096dd83be5bb3cd9f8607a0431651c48b145 8280 kind=1 arity=65
+leaf fn 0 "vs.core/rt-dbl-bits"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/num-quot"
+leaf fn 7 "identity"
+leaf fn 8 "first"
+leaf fn 9 "second"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "vs.core/num-le"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :add t2 :double t3] [:Arith :add t4 t5 t6] [:Arith :add t7 [:any [:arity "vs.core/num-mul" 3]] t8] [:Arith :add t8 [:any [:no-summary "second"]] t9] [:Arith :div t0 :double t15] [:Arith :div t10 :double t11] [:Arith :div t12 :double t13] [:Arith :div t15 t4 t5] [:Arith :div t6 :long t14] [:Arith :mul :long t2 t16] [:Arith :mul t10 :double t18] [:Arith :mul t12 :double t19] [:Arith :mul t2 :double t17] [:Arith :mul t2 t2 t20] [:Arith :mul t4 :double t2] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t20 t7] [:Arith :sub t0 t20 t22] [:Arith :sub t16 t2 t26] [:Arith :sub t16 t26 t24] [:Arith :sub t2 :double t21] [:Arith :sub t2 t24 t25] [:Arith :sub t22 t9 t23] [:Join :double t14 t4] [:Join t0 t11 t28] [:Join t2 t13 t29] [:Join t21 t2 t27] [:Join t28 t18 t10] [:Join t29 t19 t12] [:Join t3 t27 t1]] [:fn [[t0] t1]]]
+pipeline abi modules 18 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Random/-sqrt" ["x"] [1 :let "e" [2 :call "java.util.Random/-exponent" [3 :var "x"]] [4 :let "h" [5 :if [6 :any "= of other than numbers and chars"] [7 :op "quot" ["raw" "raw"] [8 :var "e"] [9 :const 2]] [10 :op "quot" ["raw" "raw"] [11 :op "-" ["raw" "raw"] [12 :var "e"] [13 :const 1]] [14 :const 2]]] [15 :let "m" [16 :any "no-axiom vs.core/num-div"] [17 :let "y0" [18 :loop [["y" [19 :if [20 :any "no-axiom vs.core/num-ge"] [21 :const :other] [22 :const :other]]] ["k" [23 :const 0]]] [24 :if [25 :any "= of other than numbers and chars"] [26 :var "y"] [27 :recur [28 :any "no-axiom vs.core/num-div"] [29 :op "+" ["raw" "raw"] [30 :var "k"] [31 :const 1]]]]] [32 :let "y'1" [33 :op "*" ["raw" "raw"] [34 :var "y0"] [35 :call "java.util.Random/-pow2" [36 :var "h"]]] [37 :let "u" [38 :call "java.util.Random/-pow2" [39 :op "-" ["box" "box"] [40 :call "java.util.Random/-exponent" [41 :var "y'1"]] [42 :const 52]]] [43 :let "r" [44 :call "java.util.Random/-sq-residual" [45 :var "x"] [46 :var "y'1"]] [47 :if [48 :op ">" ["raw" "raw"] [49 :var "r"] [50 :op "*" ["raw" "raw"] [51 :var "y'1"] [52 :var "u"]]] [53 :op "+" ["raw" "raw"] [54 :var "y'1"] [55 :var "u"]] [56 :if [57 :any "no-axiom vs.core/num-le"] [58 :op "-" ["raw" "raw"] [59 :var "y'1"] [60 :var "u"]] [61 :var "y'1"]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

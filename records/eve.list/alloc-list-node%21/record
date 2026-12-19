@@ -2,28 +2,7 @@ vs-record 1
 name eve.list/alloc-list-node!
 source vendor/eve/src/eve/list.cljc
 span sha256:52899bbb0a161d6ddfa50b5b605c88d5e6d5d7c1195d9228a5c513ec6c3c9dc0 431
-module meta meta.wasm sha256:994e8f42265b3a99d4728c882afe4032ff133d3dff59b33068ee775c6db1fdfc 933 kind=0
 module fn fn.wasm sha256:b6000f6466fae2eca300dd252caccba2884966e88b489008525ec86168b8080d 12387 kind=1 arity=67
-leaf meta 0 "eve.list/alloc-list-node!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.list"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01alloc-list-node!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Allocate and write a list node. Returns slab offset."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01next-off"
-leaf meta 13 "\x01val-bytes"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "eve.list/NODE_VDATA_OFFSET"
 leaf fn 2 "lookup-value"
@@ -52,13 +31,11 @@ leaf fn 24 "mmap/u8!"
 leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "eve.deftype-proto.alloc/-sio-write-bytes!"
 leaf fn 27 "vs.core/num-double"
-inline eve.list/bytes-length
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-bytes!
-inline eve.slab-io/write-i32!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.list/alloc-list-node!" ["sio" "next-off" "val-bytes"] [1 :let "vlen" [2 :call "eve.list/bytes-length" [3 :var "val-bytes"]] [4 :let "node-off" [5 :call "eve.slab-io/alloc!" [6 :var "sio"] [7 :op "+" ["box" "box"] [8 :any "op var"] [9 :var "vlen"]]] [10 :let "_" [11 :call "eve.slab-io/write-i32!" [12 :var "sio"] [13 :var "node-off"] [14 :any "op var"] [15 :var "next-off"]] [16 :let "_'1" [17 :call "eve.slab-io/write-i32!" [18 :var "sio"] [19 :var "node-off"] [20 :any "op var"] [21 :var "vlen"]] [22 :let "_'2" [23 :if [24 :any "no-axiom vs.core/num-pos?"] [25 :call "eve.slab-io/write-bytes!" [26 :var "sio"] [27 :var "node-off"] [28 :any "op var"] [29 :var "val-bytes"]] [30 :const nil]] [31 :var "node-off"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.list/alloc-list-node!" ["sio" "next-off" "val-bytes"] [1 :let "vlen" [2 :call "eve.list/bytes-length" [3 :var "val-bytes"]] [4 :let "node-off" [5 :call "eve.slab-io/alloc!" [6 :var "sio"] [7 :op "+" ["box" "box"] [8 :const "#'eve.list/NODE_VDATA_OFFSET"] [9 :var "vlen"]]] [10 :let "_" [11 :call "eve.slab-io/write-i32!" [12 :var "sio"] [13 :var "node-off"] [14 :const "#'eve.list/NODE_NEXT_OFFSET"] [15 :var "next-off"]] [16 :let "_'1" [17 :call "eve.slab-io/write-i32!" [18 :var "sio"] [19 :var "node-off"] [20 :const "#'eve.list/NODE_VLEN_OFFSET"] [21 :var "vlen"]] [22 :let "_'2" [23 :if [24 :any "no-axiom vs.core/num-pos?"] [25 :call "eve.slab-io/write-bytes!" [26 :var "sio"] [27 :var "node-off"] [28 :const "#'eve.list/NODE_VDATA_OFFSET"] [29 :var "val-bytes"]] [30 :const nil]] [31 :var "node-off"]]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

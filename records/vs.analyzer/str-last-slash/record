@@ -2,26 +2,13 @@ vs-record 1
 name vs.analyzer/str-last-slash
 source src/vs/analyzer.vs
 span sha256:0f6ff00d61e7f2987f675ec04b58093e6db6b3036a872442c30d1e83d9e1a9ad 180
-module fn fn.wasm sha256:e6bfde922489560ba1b14b6f17ff385c6f0d10c62d6d9997aed69852c786c7e1 784 kind=1
-module meta meta.wasm sha256:98968eba3f0d385ed3db9936ce00269c56a8620ec1e4e978eaf56fb56b37c9a9 666 kind=0
+module fn fn.wasm sha256:e72f12e83bc3521c6ee683cbbdf8f2302862d61b40b312c043281ea8e841f49d 940 kind=1
 leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "/"
-leaf meta 0 "vs.analyzer/str-last-slash"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01str-last-slash"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] :long]]
 typed 0 any>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

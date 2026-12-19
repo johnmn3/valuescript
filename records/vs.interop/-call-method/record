@@ -2,8 +2,8 @@ vs-record 1
 name vs.interop/-call-method
 source src/vs/interop.vs
 span sha256:cbab9157f9e8d07a36009f0513c63992d88d963a78147f2d4606896f3c57c62e 684
-module fn fn.wasm sha256:75eb8bf5ab8238cd8c0d625d4c77eb2fc0810cf74d636f4d9b503174f178cc59 1805 kind=1 arity=70
-leaf fn 0 "count"
+module fn fn.wasm sha256:43aa89f328f3be4360d20349123aa0941a2cfde0349594f793ee1178f032c7e8 1862 kind=1 arity=70
+leaf fn 0 "vs.core/char-count"
 leaf fn 1 "identity"
 leaf fn 2 "vs.interop/-arity-ok"
 leaf fn 3 "lookup-value"
@@ -11,7 +11,7 @@ leaf fn 4 "deref"
 leaf fn 5 "get"
 leaf fn 6 "apply"
 leaf fn 7 "clo-6c842d67371234f6"
-leaf fn 8 "clo-d6c550c202344f05"
+leaf fn 8 "clo-5abaf4c838003bb7"
 leaf fn 9 "try-runtime"
 leaf fn 10 "nth"
 leaf fn 11 "vs.core/rt-win-open"
@@ -20,7 +20,7 @@ leaf fn 13 "vs.core/rt-win-q2"
 leaf fn 14 "assoc-in"
 leaf fn 15 "vs.core/rt-vec-lit"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 17 "values-equal"
+leaf fn 17 "vs.core/rt-count-raw"
 leaf fn 18 "No matching field found: "
 leaf fn 19 " for class "
 leaf fn 20 "str"
@@ -35,8 +35,10 @@ leaf fn 28 " found taking "
 leaf fn 29 " args for class "
 type 1 [:all [t0 t1 t2 t3] [[:Counted t2]] [:fn [[t0 t1 :string :string t2 t3] [:any :apply-unknown]]]]
 pipeline abi modules 2 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/-call-method" ["f" "obj" "mname" "cn" "args" "k"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :any "dom get"] [5 :any "no-axiom apply"] [6 :let "r" [7 :any "op try"] [8 :if [9 :any "dom nth"] [10 :let "_" [11 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [12 :any "dom nth"]] [13 :call "vs.interop/-no-method!" [14 :var "mname"] [15 :var "cn"] [16 :var "args"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/-call-method" ["f" "obj" "mname" "cn" "args" "k"] [1 :let "n" [2 :any "count-receiver"] [3 :if [4 :any "dom get"] [5 :any "no-axiom apply"] [6 :let "r" [7 :any "op try"] [8 :if [9 :any "dom nth"] [10 :let "_" [11 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [12 :any "dom nth"]] [13 :call "vs.interop/-no-method!" [14 :var "mname"] [15 :var "cn"] [16 :var "args"]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

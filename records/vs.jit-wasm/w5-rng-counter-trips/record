@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-counter-trips
 source src/vs/jit_wasm.vs
 span sha256:e6333e44a5c0c88d4ae6d951492d72d5ae43b877f69b1bc0370cf4de5307c110 1875
-module fn fn.wasm sha256:bc6b9f652ac38163b45c62bdff197adab794bae0be1797d91fa759a98ec2680c 19074 kind=1
-module meta meta.wasm sha256:bb6281f43a0f11ed9e70fbaff1e2b9308882274896daa46dcc7ab41ffb3a3599 750 kind=0
+module fn fn.wasm sha256:e71326d6f8cd34a98bda3cd56013cfd68f82f51d7c8c4b04d0a1d509243c3a9c 19386 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rng-tail-if"
@@ -30,25 +29,6 @@ leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "vs.core/num-add"
 leaf fn 24 "vs.core/num-lt"
 leaf fn 25 "vs.core/num-int"
-leaf meta 0 "vs.jit-wasm/w5-rng-counter-trips"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-counter-trips"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "\x01slots"
-leaf meta 12 "\x01cur"
-leaf meta 13 "\x01c"
-leaf meta 14 "\x01ec"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-body
@@ -60,5 +40,8 @@ inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t4]] [:Seqable [:or :nil t2] t5] [:Seqable [:or :nil t3] t6] [:Seqable [:or :nil t4] t7]] [:fn [[[:or :nil t0] t1 [:or :nil t2] [:or :nil t3] :long [:or :nil t4]] [:any :ambiguous]]]]
 typed 0 any,any,any,any,long,any>any fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-rng-counter-trips vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

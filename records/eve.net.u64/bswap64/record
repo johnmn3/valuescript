@@ -2,35 +2,18 @@ vs-record 1
 name eve.net.u64/bswap64
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:97d0c874c291c7944350c97f95891d57bdcd7849c2b041e619a9341467906ed0 77
-module meta meta.wasm sha256:4cc22945756d6375071d8fcb9a66e1f539d497e74089ef337d4cc78f220223c5 827 kind=0
 module fn fn.wasm sha256:81f85b46a923c556a8b01ce70eb9c9e9da5dd4c8d2c92eb77a3fc25d9ae591af 809 kind=1 arity=65
-leaf meta 0 "eve.net.u64/bswap64"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.u64"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bswap64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[hi lo]'s 8 bytes reversed"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01h"
-leaf meta 12 "\x01l"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-mod"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-quot"
 leaf fn 4 "vs.core/num-add"
-inline eve.net.u64/bswap32
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 455 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.u64/bswap64" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :any "vector-items"]]]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

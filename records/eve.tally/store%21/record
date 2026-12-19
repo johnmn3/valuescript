@@ -2,29 +2,7 @@ vs-record 1
 name eve.tally/store!
 source vendor/eve/src/eve/tally.cljc
 span sha256:2c95bb1c9e9df713734691bb373f6e12f39ba3b17b62a34b063f8a7343f59bc2 638
-module meta meta.wasm sha256:dd200561546b8f387d1af34011f61fb157aa4dc3ae5e2b44d03bc5ff69ddd822 1157 kind=0
 module fn fn.wasm sha256:603a28694d689754620fe17d756c2d80dcb9037335920652fd1c20a92c09091a 8452 kind=1 arity=69
-leaf meta 0 "eve.tally/store!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01store!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A reference written in place into block c (an eve-deftype's reference field, by set! or cas!): old out, new in\x0a   (offsets; -1 nil), of kind. A counted c holds new, then lets old go; an uncounted c holds nothing yet (its publish\x0a   counts what it holds then), nor does a c held as a leaf (its references were never counted)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01c"
-leaf meta 13 "\x01old"
-leaf meta 14 "\x01new"
-leaf meta 15 "\x01kind"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.tally/*touches*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-win-open"
@@ -64,13 +42,11 @@ leaf fn 35 "eve.tally/parker"
 leaf fn 36 "eve.tally/drop-one!"
 leaf fn 37 "=="
 leaf fn 38 "vs.core/num-long"
-inline eve.tally/drop!
-inline eve.tally/flags
-inline eve.tally/hold!
-inline eve.tally/note-touch!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t0 :long t5] [:Arith :add t5 :long t6] [:Conj t7 [:any :ambiguous] t8] [:Join [:tuple [:tuple t3 t4]] t9 [:or :nil t7]] [:Join t8 t7 t9] [:Seqable [:or :nil t10] t12] [:Seqable [:or :nil t7] t11] [:Seqable t7 t10]] [:fn [[t0 t1 t2 t3 t4] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.tally/store!" ["sio" "c" "old" "new" "kind"] [1 :if [2 :any "no-axiom not"] [3 :let "_" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :let "when_let__0" [6 :call "eve.deftype-proto.alloc/desc-row" [7 :var "sio"] [8 :var "c"]] [9 :if [10 :var "when_let__0"] [11 :let "row" [12 :var "when_let__0"] [13 :let "t" [14 :call "eve.tally/flags" [15 :var "row"]] [16 :if [17 :let "and__0" [18 :any "no-axiom not"] [19 :if [20 :var "and__0"] [21 :any "no-axiom vs.core/num-zero?"] [22 :var "and__0"]]] [23 :let "_'1" [24 :any "no-axiom vs.core/rt-drop-own"] [25 :call "eve.tally/drop!" [26 :var "sio"] [27 :var "old"] [28 :var "kind"] [29 :call "eve.tally/parker" [30 :var "sio"]]]] [31 :const nil]]]] [32 :const nil]]]] [33 :const nil]]]
 cost none :any 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

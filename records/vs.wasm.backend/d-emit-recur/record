@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-recur
 source src/vs/wasm/backend.vs
 span sha256:03227fa9925c528942df7278b9d4518cb682439904cad3ec4c5506d0da8c8ecc 3722
-module fn fn.wasm sha256:c0026766c30b620cc4580c82ce86353fa1c06a19d97491dbc6ff5dd9d38bd972 5772 kind=1
+module fn fn.wasm sha256:85f5917e853ff0d82c79c15f81c8f0893f01a9f59a27b5e1f5758115b3a18678 6240 kind=1
 module clo-c09980b82735b5fe clo-c09980b82735b5fe.wasm sha256:06a6dc5e43b385384873ebd0bd8064595a0a2d8bc1f6c4212f6b40c8ed6413e5 454 kind=1 cid=clo-c09980b82735b5fe capc=2 argc=1
-module meta meta.wasm sha256:532caf5956ac86983c14eb1f55d8d02a7570753ff7f65471be3ba3ff882d9b1f 1406 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
 leaf fn 2 "vs.jit-wasm/recur-argc"
@@ -71,32 +70,13 @@ leaf clo-c09980b82735b5fe 1 "vs.jit-wasm/windex"
 leaf clo-c09980b82735b5fe 2 "l"
 leaf clo-c09980b82735b5fe 3 "str"
 leaf clo-c09980b82735b5fe 4 "vs.reader-host/sym"
-leaf meta 0 "vs.wasm.backend/d-emit-recur"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-recur"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-recur: every arg at its loop slot's machine type \xe2\x80\x94 a held loop local's arg held where it is produced, and the previous\x0a   values of the held slots given back once EVERY arg is evaluated (they ride the LAST arg, which passes through the r.l calls:\x0a   round 3, the round-2b audit's M-1: a later arg may still read an old value) \xe2\x80\x94 the slots set, the held lets the branch leaves\x0a   released, then br to the loop's label lbl (the emitter's relative depth). The emitter pushes ALL the args and then local.sets\x0a   them in reverse \xe2\x80\x94 every arg read at its old value before any slot is written \xe2\x80\x94 which is wasm/set-all!"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01lbl"
-leaf meta 15 "\x01slots"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t8] [:Counted [:or :nil t2]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t2] t9] [:Seqable [:or :nil t3] t10]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.reader-host/sym"]] [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.compiler-utils/fresh-label"]] [:any [:no-summary "vs.jit-wasm/w5-loop-slots"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

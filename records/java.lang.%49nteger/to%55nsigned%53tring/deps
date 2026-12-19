@@ -1,6 +1,6 @@
-<
->
 java.lang.Number/number-arg!
 java.lang.Number/unsigned->string
+vs.core/num-gt
+vs.core/num-lt
 vs.macros/defn-core
 vs.macros/or-core

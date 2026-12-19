@@ -2,24 +2,7 @@ vs-record 1
 name eve.encoding/utf8-string
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:fec43da67443032d5cab6f0bdcccba36ffd9ab1c8e63301930d3c40cf95a2e88 175
-module meta meta.wasm sha256:12f499ac345c557f138d5c5d955e75975410f37df28784995c3ad217899e7e90 769 kind=0
 module fn fn.wasm sha256:c5a963598c51570049cd84558f71c674900ae2c568e49be65b8fa4b1de635f5b 6509 kind=1 arity=67
-leaf meta 0 "eve.encoding/utf8-string"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01utf8-string"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "\x01off"
-leaf meta 11 "\x01len"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/-cell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -36,11 +19,10 @@ leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "mmap/u8!"
 leaf fn 14 "mmap/bytes"
 leaf fn 15 "vs.core/num-lt"
-inline eve.encoding/cell
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long :long]] [:fn [[t0 t1 t2] [:any [:no-summary "mmap/bytes"]]]]]
-pipeline abi modules 420 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/utf8-string" ["b" "off" "len"] [1 :let "c" [2 :call "eve.encoding/cell"] [3 :let "_" [4 :loop [["i" [5 :const 0]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "len"]] [10 :let "_'1" [11 :call "mmap/u8!" [12 :op "+" ["box" "box"] [13 :var "c"] [14 :var "i"]] [15 :op "bit-and" ["box" "box"] [16 :any "no-axiom clojure.core/aget"] [17 :const 255]]] [18 :recur [19 :op "inc" ["raw"] [20 :var "i"]]]] [21 :const nil]]] [22 :call "mmap/bytes" [23 :var "c"] [24 :var "len"]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

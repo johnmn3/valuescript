@@ -1,5 +1,4 @@
 clojure.core/first
-clojure.core/merge
 clojure.core/next
 clojure.core/seq
 eve.thread.fold/arg-ref
@@ -7,16 +6,11 @@ eve.thread.fold/into-chunk
 eve.thread.fold/shares-heap?
 every?
 into
-list
 map
 mapv
 not
 rest
 some?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-core

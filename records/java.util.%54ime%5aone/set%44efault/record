@@ -2,14 +2,17 @@ vs-record 1
 name java.util.TimeZone/setDefault
 source src/java/util/TimeZone.vs
 span sha256:25dc8f5209ecc195419d6d9d042d47dbf55aa4b22ecc28c939ffae4d32482bba 118
-module fn fn.wasm sha256:fd7e57cc6c4589b223041eebc87f3d69e57e467477a2d3348d23f1342f0f9c39 511 kind=1 arity=65
+module fn fn.wasm sha256:0b1e674d4a10a5a79812a3d46a9891e54c56492630d7fa3c9a129737762c6759 694 kind=1 arity=65
 leaf fn 0 "java.util.TimeZone/-default"
 leaf fn 1 "lookup-value"
-leaf fn 2 "reset!"
-type 1 [:fn [[:nil] :nil]]
-pipeline abi modules 14 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 2 "vs.core/rt-reset-door"
+leaf fn 3 "vs.core/rt-same?"
+leaf fn 4 "vs.core/prog--reset!--2"
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.TimeZone/setDefault" ["z"] [1 :let "_" [2 :any "dom reset!"] [3 :const nil]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.flat.chunk/scalar-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce69a5b1450ec582a0e3a77d8eb1d2b7ab620bdfaf1cf3ec3f2891e59532bc9c 563
-module meta meta.wasm sha256:ff77b8d92ad45a2894428694bbae3fa6c1fafeec28bdad6e16d3f16e63148171 901 kind=0
-module fn fn.wasm sha256:4a398108383987479ebd5370a27a1c788708311857ec2ccbbeced6cf2028af9e 7112 kind=1 arity=66
-leaf meta 0 "eve.flat.chunk/scalar-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scalar-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The plain value of the scalar body at i of chunk b."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01i"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:a48bbabd434e40db6eac5185a589e1d7805edd7f6413a2627d897e55fba06196 7430 kind=1 arity=66
 leaf fn 0 "binary-ubyte"
 leaf fn 1 "=="
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -52,16 +32,11 @@ leaf fn 25 "aset"
 leaf fn 26 "vs.core/rt-drop-own"
 leaf fn 27 "eve.codec/eve-bytes->value"
 leaf fn 28 "vs.core/num-inc"
-inline eve.codec/decode
-inline eve.deftype-proto.serialize/bin-view
-inline eve.encoding/arraycopy
-inline eve.encoding/make-bytes
-inline eve.flat-io/chunk-bytes
-inline eve.flat-io/u8
-inline eve.flat-io/varint
 type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:arity "vs.core/num-bor" 4]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/scalar-at" ["b" "i"] [1 :let "t" [2 :call "eve.flat-io/u8" [3 :var "b"] [4 :var "i"]] [5 :if [6 :any "no-axiom =="] [7 :const nil] [8 :if [9 :any "no-axiom =="] [10 :let "vec__0" [11 :call "eve.flat-io/varint" [12 :var "b"] [13 :op "inc" ["box"] [14 :var "i"]]] [15 :let "n" [16 :any "no-axiom clojure.core/nth"] [17 :let "p" [18 :any "no-axiom clojure.core/nth"] [19 :call "eve.deftype-proto.serialize/bin-view" [20 :call "eve.flat-io/chunk-bytes" [21 :var "b"]] [22 :var "p"] [23 :var "n"]]]]] [24 :let "n'1" [25 :call "eve.flat.chunk/scalar-len" [26 :var "b"] [27 :var "i"]] [28 :let "bs" [29 :call "eve.encoding/make-bytes" [30 :op "+" ["box" "box"] [31 :const 2] [32 :var "n'1"]]] [33 :let "_" [34 :any "no-axiom vs.core/rt-drop-own"] [35 :let "_'1" [36 :any "no-axiom vs.core/rt-drop-own"] [37 :call "eve.codec/decode" [38 :const nil] [39 :var "bs"]]]]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

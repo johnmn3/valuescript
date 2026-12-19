@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 vs.core/prog--seq
-vs.core/prog-h-def-meta!
 vs.core/prog-h-lzix
 vs.core/rt-cell?
 vs.core/rt-hof-len
-vs.core/rt-kvmap-own
 vs.core/rt-lix
 vs.core/rt-nil?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

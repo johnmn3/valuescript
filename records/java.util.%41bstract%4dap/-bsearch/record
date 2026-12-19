@@ -2,27 +2,33 @@ vs-record 1
 name java.util.AbstractMap/-bsearch
 source src/java/util/AbstractMap.vs
 span sha256:5ca21309581bfbdb01ac1917f8d23ffbb04334d9899d8e5e187c94b16177a2e1 508
-module fn fn.wasm sha256:c4ab907ca7809b4a57e8b3b22708d70feb64889b80651f5c96403e8124a23ab2 2035 kind=1 arity=67
+module fn fn.wasm sha256:cf5a0ecce2f73b51b49026a96ebaedfb73a1ad4a6aeb37a3b813e8352dcd8192 2803 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
 leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "throw-error"
-leaf fn 6 "count"
-leaf fn 7 "vs.core/rt-vec-lit"
-leaf fn 8 "quot"
-leaf fn 9 "nth"
-leaf fn 10 "first"
-leaf fn 11 "compare"
-leaf fn 12 "fn?"
-leaf fn 13 "true?"
-leaf fn 14 "false?"
-leaf fn 15 "vs.interop/invoke"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Join :long t2 t3] [:Join :long t3 t4] [:Seqable t0 t5] [:Seqable t5 t1]] [:fn [[t0 [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t2]]] [:or :nil t1]] [:tuple :boolean :long]]]]
-pipeline abi modules 6 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractMap/-bsearch" ["es" "cmp" "k"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom nil?"] [8 :var "and__0"]]] [9 :call "vs.interop/throw!" [10 :const :other] [11 :const nil]] [12 :const nil]] [13 :loop [["lo" [14 :const 0]] ["hi" [15 :any "no-axiom -"]]] [16 :if [17 :any "no-axiom >"] [18 :op "vector" ["any" "raw"] [19 :const :false] [20 :var "lo"]] [21 :let "mid" [22 :any "no-axiom quot"] [23 :let "r" [24 :call "java.util.AbstractCollection/-compare-with" [25 :var "cmp"] [26 :any "no-axiom first"] [27 :var "k"]] [28 :if [29 :any "no-axiom <"] [30 :recur [31 :any "no-axiom +"] [32 :var "hi"]] [33 :if [34 :any "no-axiom >"] [35 :recur [36 :var "lo"] [37 :any "no-axiom -"]] [38 :op "vector" ["any" "any"] [39 :const :true] [40 :var "mid"]]]]]]]]]]
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/num-quot"
+leaf fn 11 "vs.core/rt-nth-door"
+leaf fn 12 "vs.core/prog--nth--2"
+leaf fn 13 "first"
+leaf fn 14 "compare"
+leaf fn 15 "fn?"
+leaf fn 16 "true?"
+leaf fn 17 "false?"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-gt"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join :long t1 t2] [:Join :long t2 t3]] [:fn [[t0 [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t1]]] [:any [:no-summary "vs.core/prog--nth--2"]]] [:tuple :boolean :long]]]]
+pipeline abi modules 9 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractMap/-bsearch" ["es" "cmp" "k"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom nil?"] [8 :var "and__0"]]] [9 :call "vs.interop/throw!" [10 :const :other] [11 :const nil]] [12 :const nil]] [13 :loop [["lo" [14 :const 0]] ["hi" [15 :op "-" ["raw" "raw"] [16 :any "count-receiver"] [17 :const 1]]]] [18 :if [19 :op ">" ["raw" "raw"] [20 :var "lo"] [21 :var "hi"]] [22 :op "vector" ["any" "raw"] [23 :const :false] [24 :var "lo"]] [25 :let "mid" [26 :op "quot" ["raw" "raw"] [27 :op "+" ["raw" "raw"] [28 :var "lo"] [29 :var "hi"]] [30 :const 2]] [31 :let "r" [32 :call "java.util.AbstractCollection/-compare-with" [33 :var "cmp"] [34 :any "no-axiom first"] [35 :var "k"]] [36 :if [37 :op "<" ["raw" "raw"] [38 :var "r"] [39 :const 0]] [40 :recur [41 :op "+" ["raw" "raw"] [42 :var "mid"] [43 :const 1]] [44 :var "hi"]] [45 :if [46 :op ">" ["raw" "raw"] [47 :var "r"] [48 :const 0]] [49 :recur [50 :var "lo"] [51 :op "-" ["raw" "raw"] [52 :var "mid"] [53 :const 1]]] [54 :op "vector" ["any" "raw"] [55 :const :true] [56 :var "mid"]]]]]]]]]]
 cost none :any 4
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

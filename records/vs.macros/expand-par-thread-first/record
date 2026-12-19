@@ -3,7 +3,6 @@ name vs.macros/expand-par-thread-first
 source src/vs/macros.vs
 span sha256:6b4989c750939401dd7d8376847f25d88c49b2aa0f3df6b043be402ffac20736 99
 module fn fn.wasm sha256:6681d43c7bf37e5a291e23d7cf81497c09e57564141c848a34f58b2bd44cf72e 2045 kind=1
-module meta meta.wasm sha256:aa75574b548283fd32db9695c7eb10d1d4612f48c2cf60b501de54be441e289e 764 kind=0
 leaf fn 0 "vs.macros/transducify-thread"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,25 +10,9 @@ leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "vs.macros/thread-last-head?"
 leaf fn 5 "vs.macros/path-step"
 leaf fn 6 "vs.core/num-lt"
-leaf meta 0 "vs.macros/expand-par-thread-first"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.macros"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01expand-par-thread-first"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01&"
-leaf meta 13 "\x01forms"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/fused-thread-first
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

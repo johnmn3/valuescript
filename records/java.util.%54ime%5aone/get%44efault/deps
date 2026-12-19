@@ -3,5 +3,7 @@ java.util.TimeZone/-default
 java.util.TimeZone/-env-default
 java.util.TimeZone/-zone
 nil?
-reset!
+vs.core/prog--reset!--2
+vs.core/rt-reset-door
+vs.core/rt-same?
 vs.macros/defn-core

@@ -2,27 +2,8 @@ vs-record 1
 name eve.thread.pool/fixed-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:dc59ee2ea7d645e0810b2fa7fae2cbbb22b822ef7c4ff0277ad35c07b6992664 505
-module meta meta.wasm sha256:af11af4f8b1c732ce91e21292ac139939627e2625e48100288e913137718f263 1158 kind=0
 module fn fn.wasm sha256:3d9ade8328d9fcdf6eaf2888872b634906c20167d9d79fff1991c3b40c494040 503 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:22b3703a85dc3980e313b381ceb4fa79e37e8beee07953ed32fb7782779d8b13 1929 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/fixed-pool"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fixed-pool"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "n threads. opts: :name, :kind (:platform / :virtual where the host has both), :requires (the namespaces an isolate's\x0a   thread loads: the tasks it runs), :forms (true: forms may cross to the threads, P\xc2\xa710 Q4), :retry (the default\x0a   restart type, :never), :entry (the symbol the pool's first threads run \xe2\x80\x94 a wrapper of local-entry)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01opts"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "eve.thread.pool/fixed-pool"
 leaf fn.1 0 "\x02:fixed"
@@ -52,10 +33,11 @@ leaf fn.1 23 "vs.core/rt-kvmap-own"
 leaf fn.1 24 "vs.core/prog-h-state-swap-stmt4"
 leaf fn.1 25 "\x02:entry"
 leaf fn.1 26 "eve.thread.pool/start-threads!"
-inline eve.thread.pool/creator!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t2 [:key :entry] [:or :nil t3]] [:Get t2 [:key :name] [:or :nil t4]] [:Join t3 :string t6] [:Join t4 :keyword t5]] [:fn [[t0] :nil] [[t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/fixed-pool" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

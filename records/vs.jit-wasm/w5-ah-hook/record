@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-hook
 source src/vs/jit_wasm.vs
 span sha256:30254fe77977b8d14bc0da6e134195053a1789623d20071cdf98d43464ba838a 309
-module fn fn.wasm sha256:e5c21cc8ce63256e751ae7037616bf6811b0fefd8aabd8f2453b57db8f25dc2d 2143 kind=1
+module fn fn.wasm sha256:9589e8a1a1d8bec8d5dad9d504cb7ea60cfccaac1306df218fbafb0077ebfbad 2455 kind=1
 module meta meta.wasm sha256:80b3f7edaf9ea5a1bf103c17e4526a2e1c69c51b9aed6baefac20f7005447cce 701 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
@@ -37,5 +37,6 @@ inline vs.jit-wasm/w5-ah-base
 inline vs.jit-wasm/w5-emit-hold
 inline vs.jit-wasm/w5-hold-mt?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] t3]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

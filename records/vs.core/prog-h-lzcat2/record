@@ -3,8 +3,7 @@ name vs.core/prog-h-lzcat2
 source src/vs/core.vs
 span sha256:21bb7ee82fa3d5cb81d1cf0a29e045274e57380803ef8c9bfec58af03dd3b501 584
 module fn fn.wasm sha256:1160f6b28f7a6b4cebb464026ba1e1c7a30e6535f107c63d6e203297f0c7e5e2 429 kind=1
-module clo-533f05e41b70d21b clo-533f05e41b70d21b.wasm sha256:84a6a1f6024c00329dafb6a5e55ac9f2e3f0ba94d1b9234f8d2e1c1abbf80863 2887 kind=1 cid=clo-533f05e41b70d21b capc=2 argc=0
-module meta meta.wasm sha256:6585be316f67362e0d457397f8144d0955f8e2d7cdea6db68637c4ac3181c307 668 kind=0
+module clo-533f05e41b70d21b clo-533f05e41b70d21b.wasm sha256:8650334b7f3001ef81c61ab5bffac83d3424b78a08c785dbdd75da42764a95fd 3043 kind=1 cid=clo-533f05e41b70d21b capc=2 argc=0
 leaf fn 0 "clo-533f05e41b70d21b"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-533f05e41b70d21b 0 "vs.core/rt-lzv"
@@ -28,26 +27,13 @@ leaf clo-533f05e41b70d21b 17 "vs.core/rt-accpush"
 leaf clo-533f05e41b70d21b 18 "vs.core/rt-lng-bits"
 leaf clo-533f05e41b70d21b 19 "vs.core/num-sub"
 leaf clo-533f05e41b70d21b 20 "vs.core/rt-hof-at"
-leaf meta 0 "vs.core/prog-h-lzcat2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lzcat2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01y"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzchunk
 inline vs.core/prog-h-lzcopy
 inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzstep
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any :call-any]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

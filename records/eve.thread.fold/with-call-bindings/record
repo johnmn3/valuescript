@@ -2,29 +2,7 @@ vs-record 1
 name eve.thread.fold/with-call-bindings
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:af8b42918e1ba25ddbe76fdcf3a06ab21d30753190770cbba722b78316fb0858 319
-module meta meta.wasm sha256:f63927f3f1938a4527e42b959cf1e65912f3bdb87b53a8311461460b652152c8 1126 kind=0
 module fn fn.wasm sha256:adf3b12eff2fc64bc7ed4516c6e1423a813ed43238c28e05dd6d948c849def89 901 kind=1 arity=66
-leaf meta 0 "eve.thread.fold/with-call-bindings"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01with-call-bindings"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "f run with the bindings of the call: the host's frame (threads of one heap capture it at submission) and the\x0a   declared conveyed vars' values (data work captures those at submission)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x01frame"
-leaf meta 13 "\x01conveyed"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "zipmap"
-leaf meta 16 "\x01f"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:frame"
@@ -34,10 +12,11 @@ leaf fn 5 "\x02:conveyed"
 leaf fn 6 "identity"
 leaf fn 7 "clo-475890b746cb9466"
 leaf fn 8 "with-bindings*"
-inline eve.thread-host/call-with-frame
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t2 [:key :conveyed] t3] [:Get t2 [:key :frame] t4] [:Join [:map :keyword t5] t0 t2] [:Seqable t0 [:tuple :keyword t5]] [:Seqable t3 t6] [:Seqable t6 t7]] [:fn [[t0 [:fn [[] t1]]] [:any [:no-summary "with-bindings*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/with-call-bindings" ["p__0" "f"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "frame" [9 :any "dom get"] [10 :let "conveyed" [11 :any "dom get"] [12 :call "eve.thread-host/call-with-frame" [13 :var "frame"] [14 :fn []]]]]]]]
 cost none :any 5
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

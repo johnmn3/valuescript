@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-native-walk
 source src/vs/jit_wasm.vs
 span sha256:fd5e9a2e2c231bdbdbee3098ee4617fa936619d02efadb354a04bce2c2724e1c 549
-module fn fn.wasm sha256:31eda99193b773bc4bed4911150638c30cb0ff4a0b8110f6d2b98d67f3a20f79 3771 kind=1
-module meta meta.wasm sha256:abd868c65e613f9741d7091d4b13efd1a9d01ec64837fd225125cbf756c4a04b 692 kind=0
+module fn fn.wasm sha256:2364520095b57d0f4c31e6bcbc51bdc98307b37333ad411b27226bc03a0da872 3746 kind=1
 leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.core/num-equals"
@@ -20,24 +19,11 @@ leaf fn 12 "vs.jit-wasm/w9e-wasm-buffer-intrinsic?"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.jit-wasm/w9e-wasm-buffer-native-fields"
 leaf fn 15 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w9e-wasm-buffer-native-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w9e-wasm-buffer-native-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-wasm-buffer-bridge?
 inline vs.jit-wasm/w9e-wasm-buffer-callee-bare
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] :long]]
-typed 0 any>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

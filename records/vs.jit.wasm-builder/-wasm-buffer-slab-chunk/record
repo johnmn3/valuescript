@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-slab-chunk
 source src/vs/jit/wasm_builder.vs
 span sha256:9608c6035a83485ea5c522e6469c3fe23cdde9dce0fada6fb39aad72e62b3e74 2827
-module fn fn.wasm sha256:af63d0872abd6f566c961105b827ac38df5b952fe9cd68c1e56913d258c71a6c 16708 kind=1
-module meta meta.wasm sha256:a64376b30776c579772032d4946b2ef7cb9650b6092dc03a5a6dcc9f893b9b03 713 kind=0
+module fn fn.wasm sha256:e46c842e3060e29b1b97985044c74cfe77f3c2cf92d8ac76e629d77e8a9f9da8 17186 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.jit.wasm-builder/-WBCT-TK"
@@ -16,24 +15,11 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.jit.wasm-builder/-WBCH-TK"
 leaf fn 10 "vs.core/rt-wb-chunk-free"
 leaf fn 11 "vs.core/num-bnot"
-leaf meta 0 "vs.jit.wasm-builder/-wasm-buffer-slab-chunk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-builder"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wasm-buffer-slab-chunk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-zero-slots
 type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.jit.wasm-builder/frame-create"]]]]]
 typed 0 any,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

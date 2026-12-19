@@ -1,0 +1,21 @@
+vs-record 1
+name clo-5abaf4c838003bb7
+source src/vs/interop.vs
+span sha256:cbab9157f9e8d07a36009f0513c63992d88d963a78147f2d4606896f3c57c62e 684
+module clo-5abaf4c838003bb7 clo-5abaf4c838003bb7.wasm sha256:2c1ff534058e08b24cf134b88f488187818a7e8fefd654196f3cfc5eee0b1504 1445 kind=1 cid=clo-5abaf4c838003bb7 capc=1 argc=1 arity=66
+leaf clo-5abaf4c838003bb7 0 "clojure.lang.ArityException"
+leaf clo-5abaf4c838003bb7 1 "\x02:vs-type"
+leaf clo-5abaf4c838003bb7 2 "get"
+leaf clo-5abaf4c838003bb7 3 "vs.core/num-equals"
+leaf clo-5abaf4c838003bb7 4 "ex-message"
+leaf clo-5abaf4c838003bb7 5 "Wrong number of args ("
+leaf clo-5abaf4c838003bb7 6 "> 20"
+leaf clo-5abaf4c838003bb7 7 "vs.core/rt-lng-bits"
+leaf clo-5abaf4c838003bb7 8 ") passed to a fn"
+leaf clo-5abaf4c838003bb7 9 "str"
+leaf clo-5abaf4c838003bb7 10 "vs.core/rt-vec-lit"
+leaf clo-5abaf4c838003bb7 11 "throw-error"
+leaf clo-5abaf4c838003bb7 12 "vs.core/num-inc"
+leaf clo-5abaf4c838003bb7 13 "vs.core/num-gt"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

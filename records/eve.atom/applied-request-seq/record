@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/applied-request-seq
 source vendor/eve/src/eve/atom.cljc
 span sha256:9f1a5aaa443af43839eeeb3d1cbf2e57a6f92544746645319a1fd5aecf23abfe 331
-module meta meta.wasm sha256:481fb3429f0c7a3c2979dd4871ce678beb241889ecb403742fcdd207b5f94dc4 1035 kind=0
 module fn fn.wasm sha256:688f3c1adde8d5698a0592e3270a8dfa15c2bbfbb3db03b861a01cef82b5ea9a 1761 kind=1 arity=66
-leaf meta 0 "eve.atom/applied-request-seq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01applied-request-seq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The highest seq of CLIENT's requests (*request-id*) the journaled DOMAIN (an MmapAtomDomain) applied, or nil:\x0a   what the newest anchor and the log after it say, kept by this process's commits after the first read."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01domain"
-leaf meta 12 "\x01client"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--965737891"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:vs-lay--1739884453"
@@ -44,10 +25,10 @@ leaf fn 18 "eve.jlog/fold-rids"
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "vs.core/rt-reset-door"
 leaf fn 21 "vs.core/prog--reset!--2"
-inline eve.atom/jlog-applied-seq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/applied-request-seq" ["domain" "client"] [1 :call "eve.atom/jlog-applied-seq" [2 :any "no-axiom vs.core/rt-field2"] [3 :var "client"]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

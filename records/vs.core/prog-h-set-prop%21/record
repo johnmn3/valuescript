@@ -3,28 +3,12 @@ name vs.core/prog-h-set-prop!
 source src/vs/core.vs
 span sha256:cbd73c8787c6e5830e1e8e79d06c1638d96cf13b5ca8b9d75789753da2424155 46
 module fn fn.wasm sha256:3fcf2355f53fcc8ba66c584ff341334702c291f4bb298aecdce57dc0783e095a 659 kind=1
-module meta meta.wasm sha256:09080695900bc2df5d9cb24bc909c69ebb3e0cd47933cdd19d1b742641eac95a 686 kind=0
 leaf fn 0 "vs.core/rt-store!"
 leaf fn 1 "vs.core/rt-acc-set"
 leaf fn 2 "aset"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/prog-h-set-prop!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-set-prop!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01o"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 :long t1] t1]]]
 typed 0 any,long,any>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

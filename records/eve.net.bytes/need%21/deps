@@ -1,11 +1,6 @@
-clojure.core/merge
 eve.deftype-proto.serialize/bin?
 ex-info
-list
 str
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.interop/type-of
 vs.macros/defn-core

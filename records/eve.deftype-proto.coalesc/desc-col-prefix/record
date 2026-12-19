@@ -2,26 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-col-prefix
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:1030f2977542c7989a72e128cb42b0305a8958b8d479779c0667a55ec618fd71 296
-module meta meta.wasm sha256:b941e9bf866951bd6388c0c9c6250a50e0ef11da29c6faf35d612b800d416176 933 kind=0
 module fn fn.wasm sha256:dddee49e1c0c0288657a654e777b13335e8382795eba7619d3ee0cb468a93c26 1182 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.coalesc/desc-col-prefix"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.coalesc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01desc-col-prefix"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The per-entry bytes of the columns before field's column."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01field"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.coalesc/DESC_STATUS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "=="
@@ -30,8 +11,9 @@ leaf fn 4 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
 leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
 leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-col-prefix" ["field"] [1 :if [2 :any "no-axiom =="] [3 :const 0] [4 :if [5 :any "no-axiom =="] [6 :const 12] [7 :if [8 :any "no-axiom =="] [9 :const 16] [10 :if [11 :any "no-axiom =="] [12 :const 20] [13 :if [14 :any "no-axiom =="] [15 :const 24] [16 :const 4]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

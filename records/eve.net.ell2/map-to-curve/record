@@ -2,26 +2,7 @@ vs-record 1
 name eve.net.ell2/map-to-curve
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:2b7716bf37cd16f3bf8e118a5099f2a15846d04009c23639414a13d77c415641 144
-module meta meta.wasm sha256:ee1021a97f964a9c144ad0542a15aa821330476be4b0996c1805821f62491b53 847 kind=0
 module fn fn.wasm sha256:6e1d647bf8f0c0b648bb140701ee696b4ff7670df46face3b8ca1b3c0aa84917 1643 kind=1 arity=66
-leaf meta 0 "eve.net.ell2/map-to-curve"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ell2"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01map-to-curve"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Q = map_to_curve(u), a point [X Y Z T]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01modpow"
-leaf meta 12 "\x01u"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ell2/map-to-curve-elligator2-curve25519"
 leaf fn 1 "nth"
 leaf fn 2 "eve.net.ed25519/fmul"
@@ -39,11 +20,11 @@ leaf fn 13 "rseq"
 leaf fn 14 "vec"
 leaf fn 15 "eve.net.ell2/P-BE"
 leaf fn 16 "eve.net.ed25519/unpack25519"
-inline eve.net.ell2/affine->point
-inline eve.net.ell2/map-to-curve-elligator2-edwards25519
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:tuple [:any :ambiguous] [:any :ambiguous] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long] [:any :ambiguous]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.ell2/map-to-curve" ["modpow" "u"] [1 :call "eve.net.ell2/affine->point" [2 :var "modpow"] [3 :call "eve.net.ell2/map-to-curve-elligator2-edwards25519" [4 :var "modpow"] [5 :var "u"]]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

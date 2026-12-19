@@ -1,6 +1,5 @@
 clojure.core/conj!
 clojure.core/deref
-clojure.core/merge
 clojure.core/persistent!
 clojure.core/transient
 clojure.core/volatile!
@@ -19,11 +18,6 @@ eve.set/collect-hamt-diff-offsets
 eve.set/collect-hamt-offsets
 eve.set/eve-hash-set?
 eve.slab-io/read-i32
-list
 vs.core/num-not-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

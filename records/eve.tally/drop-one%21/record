@@ -2,29 +2,7 @@ vs-record 1
 name eve.tally/drop-one!
 source vendor/eve/src/eve/tally.cljc
 span sha256:570e75e756a75a07a2db7762d97a6077f74d30e294f3ea36e7729f0ea317821d 789
-module meta meta.wasm sha256:aa19306a0daaedcd445ecc5da404925dc4971cebfe220dd0f783b1c83880c25f 1093 kind=0
 module fn fn.wasm sha256:f94c46cd961de957224e3d2947540869167dcdaea3afb1afb4df4b04cb61f3aa 6547 kind=1 arity=68
-leaf meta 0 "eve.tally/drop-one!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.tally"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01drop-one!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "One holder lets block off of kind go: :parked when its count reached 0 here (queued by park! unless its earlier\x0a   entry still is), :dropped, or nil (a hold never taken: an uncounted block, a second drop of one hold)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01kind"
-leaf meta 14 "\x01park!"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/desc-row"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-nth-door"
@@ -56,15 +34,10 @@ leaf fn 27 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 28 "vs.core/rt-drop-own"
 leaf fn 29 "eve.tally/F_QUEUED"
 leaf fn 30 "\x02:parked"
-inline eve.int32/i32
-inline eve.tally/ccas
-inline eve.tally/cnt
-inline eve.tally/flags
-inline eve.tally/note-touch!
-inline eve.tally/set-flag!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t3 :nil t4]] [:fn [[t0 t1 t2 [:fn [[t1 t2] t3]]] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.tally/drop-one!" ["sio" "off" "kind" "park!"] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "when_let__0"] [7 :let "row" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom not"] [11 :loop [] [12 :let "c" [13 :call "eve.tally/cnt" [14 :var "row"]] [15 :if [16 :any "no-axiom =="] [17 :const :kw] [18 :if [19 :let "or__0" [20 :any "no-axiom vs.core/num-zero?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom =="]]] [25 :const nil] [26 :if [27 :any "no-axiom not"] [28 :recur] [29 :if [30 :any "no-axiom not"] [31 :let "_" [32 :any "no-axiom vs.core/rt-drop-own"] [33 :const :kw]] [34 :let "_'1" [35 :any "no-axiom vs.core/rt-drop-own"] [36 :let "_'2" [37 :if [38 :any "no-axiom not"] [39 :any "lcall"] [40 :const nil]] [41 :const :kw]]]]]]]]] [42 :const nil]]] [43 :const nil]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.tally/drop-one!" ["sio" "off" "kind" "park!"] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "when_let__0"] [7 :let "row" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom not"] [11 :loop [] [12 :let "c" [13 :call "eve.tally/cnt" [14 :var "row"]] [15 :if [16 :any "no-axiom =="] [17 :const ":dropped"] [18 :if [19 :let "or__0" [20 :any "no-axiom vs.core/num-zero?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom =="]]] [25 :const nil] [26 :if [27 :any "no-axiom not"] [28 :recur] [29 :if [30 :any "no-axiom not"] [31 :let "_" [32 :any "no-axiom vs.core/rt-drop-own"] [33 :const ":dropped"]] [34 :let "_'1" [35 :any "no-axiom vs.core/rt-drop-own"] [36 :let "_'2" [37 :if [38 :any "no-axiom not"] [39 :call "@park!" [40 :var "off"] [41 :var "kind"]] [42 :const nil]] [43 :const ":parked"]]]]]]]]] [44 :const nil]]] [45 :const nil]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

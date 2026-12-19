@@ -3,7 +3,6 @@ name vs.jit-wasm/emit-wat-let
 source src/vs/jit_wasm.vs
 span sha256:0d2f8e225a04c5c7e05b05f74adf97117972a7ca8cb047a1976aedcf4f88f1a5 87
 module fn fn.wasm sha256:71e015a87fd7e37c8948b02707aa0a154ffc5ba9618cd7733c94d21c224cd8d5 996 kind=1
-module meta meta.wasm sha256:d084d25954a5e4122526fec0c5d6c3dd26d0a6c6d112d0c1a0c075d24beea02d 692 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
@@ -11,24 +10,10 @@ leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
 leaf fn 5 "vs.jit-wasm/w5-emit-let-at"
 leaf fn 6 "\x02:emitted"
-leaf meta 0 "vs.jit-wasm/emit-wat-let"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit-wat-let"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01pos"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-let-value
 inline vs.jit-wasm/w5-env-empty
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] :nil] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

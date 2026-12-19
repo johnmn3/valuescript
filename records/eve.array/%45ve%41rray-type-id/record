@@ -1,26 +1,21 @@
 vs-record 1
 name eve.array/EveArray-type-id
 source vendor/eve/src/eve/array.cljc
-span sha256:ef95308f63cb118a7998014db08130ae4d3544f0b3e9ccb198e023fad20cb4ec 35
-module value value.wasm sha256:f0e8d63d86f9e4ecf1e1cf30ffacfc4d45ac4bc68252ea9f031c356022230f55 464 kind=2
-module meta meta.wasm sha256:f6a0a1431c576d76d676171c24fa4bb5a139624e171b25ff3ce0b13f832f5b06 698 kind=0
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module value value.wasm sha256:4bd320c00d5a18b7128ab9a9b34117a56f165673d2178d671b62f5a0746c65fb 465 kind=2
+module meta meta.wasm sha256:a5c0844adb8b4f55ee77db59285b5334dee90b2791c56d77e3fab6bca070801d 491 kind=0
+module value.1 value.1.wasm sha256:f0e8d63d86f9e4ecf1e1cf30ffacfc4d45ac4bc68252ea9f031c356022230f55 464 kind=2
 leaf value 0 "eve.array/EveArray-type-id"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.array/EveArray-type-id"
 leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01EveArray-type-id"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:const"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "eve.array/EveArray-type-id"
+leaf value.1 1 "vs.core/rt-def-set!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/EveArray-type-id" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

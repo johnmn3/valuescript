@@ -2,27 +2,7 @@ vs-record 1
 name eve.codec/write-collection!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:a3d385e5d0a5c48bda1ccbbf2d0e323b458b56b718fc0dba62ad445ee1c6732a 397
-module meta meta.wasm sha256:3c226a792d07a7556cdfa8a9e7f9588c49c2a9d3bbaa5fde1087deace2834ed1 977 kind=0
 module fn fn.wasm sha256:2e4d3d7fed36c4d4e1f25b5e0a95e6e71fa9db668fa40015b6dfa1afb0830bf4 1097 kind=1 arity=67
-leaf meta 0 "eve.codec/write-collection!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.codec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-collection!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Serialize a Clojure collection to slab via the registered writer.\x0a   Returns the slab-qualified header offset.\x0a   tag \xe2\x80\x94 :map, :set, :vec, or :list."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01tag"
-leaf meta 12 "\x01sio"
-leaf meta 13 "\x01coll"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/coll-writers"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -36,11 +16,12 @@ leaf fn 9 "\x02:tag"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
-inline eve.deftype-proto.serialize/get-coll-writer
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2] t3]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 420 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.codec/write-collection!" ["tag" "sio" "coll"] [1 :let "writer" [2 :call "eve.deftype-proto.serialize/get-coll-writer" [3 :var "tag"]] [4 :if [5 :var "writer"] [6 :any "lcall"] [7 :any "op throw"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

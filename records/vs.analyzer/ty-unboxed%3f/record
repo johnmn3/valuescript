@@ -3,27 +3,13 @@ name vs.analyzer/ty-unboxed?
 source src/vs/analyzer.vs
 span sha256:abb180fb9cf36131739c2e09acf55832c489d6ca61ce39e222a1863d7a42e142 65
 module fn fn.wasm sha256:2eb6547db10940e70b258cd4a0bbe54691b8bdb675d0f1450bf72a2e927405cf 428 kind=1
-module meta meta.wasm sha256:713c9f50683cf3d4b79fa639d61985fb8ef97301d248cdf467c7f46723b65411 661 kind=0
 leaf fn 0 "vs.analyzer/ty-unboxed-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
 leaf fn 4 "some?"
-leaf meta 0 "vs.analyzer/ty-unboxed?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-unboxed?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-name-in?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

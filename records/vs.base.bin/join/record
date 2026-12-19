@@ -2,13 +2,13 @@ vs-record 1
 name vs.base.bin/join
 source src/vs/base/bin.vs
 span sha256:747e2f929593513425c69723407917488dcfe5f0bc440a89fbdc8cd65287ba57 742
-module fn fn.wasm sha256:4b7f8896dfd4540509edc7a1dd83c3c38e54f2df06236db8e3c8b6e84ef9f733 896 kind=1 arity=65
+module fn fn.wasm sha256:b68935f5c1ae5d43916521141d4a807ae998a3da85f80dac80c9a637875c3de6 896 kind=1 arity=65
 leaf fn 0 "empty?"
 leaf fn 1 "binary"
 leaf fn 2 "vs.base.bin/piece"
 leaf fn 3 "make-fn-value"
 leaf fn 4 "mapv"
-leaf fn 5 "clo-3865074101955be5"
+leaf fn 5 "clo-0059eed5155edf6f"
 leaf fn 6 "reduce"
 leaf fn 7 "vs.base.bin/__vs-rt-strleaf"
 leaf fn 8 "identity"
@@ -16,8 +16,10 @@ leaf fn 9 "clo-dc141804c30ae274"
 leaf fn 10 "vs.core/rt-strleaf-done"
 leaf fn 11 "vs.core/rt-bin-of"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "binary"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.bin/join" ["bs"] [1 :if [2 :any "no-axiom empty?"] [3 :any "no-axiom binary"] [4 :let "ps" [5 :any "no-axiom mapv"] [6 :let "out" [7 :call "vs.base.bin/__vs-rt-strleaf" [8 :any "no-axiom reduce"]] [9 :let "_" [10 :any "no-axiom reduce"] [11 :any "no-axiom vs.core/rt-bin-of"]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

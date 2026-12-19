@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.pool/submit*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:49983e0e6bfa3ac0d4bf1eb70def4060c4ab3ef6ea8819f5de8f35b3db596986 268
-module meta meta.wasm sha256:319b26aef1a4d3bc8843233c86ddc8520824388405d1741b683704ac4616f034 840 kind=0
 module fn fn.wasm sha256:bde465f94f188c8c913c6f6f87af3b74adfed83bafc1b2a938fdcb415bb32ee8 4047 kind=1 arity=68
-leaf meta 0 "eve.thread.pool/submit*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01submit*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01args"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:running"
 leaf fn 1 "\x02:state"
 leaf fn 2 "vs.core/rt-get-door"
@@ -93,14 +73,12 @@ leaf fn 66 "eve.thread.future/Future--vs-shape"
 leaf fn 67 "\x02:vs-lay--1479808203"
 leaf fn 68 "vs.core/rt-struct-alloc-t"
 leaf fn 69 "vs.core/rt-struct-set-mut"
-inline eve.thread.cell/-submit!
-inline eve.thread.future/future-of
-inline eve.thread.pool/refuse-if-shut!
-inline eve.thread.pool/route-next!
-inline eve.thread.pool/work-of
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :add t3 t4 t5] [:Arith :mod t6 :long t7] [:Arith :mul :long t8 t9] [:Counted t10] [:Get t0 [:key :cell] t25] [:Get t0 [:key :mode] t26] [:Get t0 [:key :name] :string] [:Get t0 [:key :opts] t15] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t18]] [:Get t0 [:key :state] [:atom t20]] [:Get t0 [:key :state] [:atom t23]] [:Get t0 [:key :state] [:atom t27]] [:Get t11 :keyword t12] [:Get t11 [:key :door] t8] [:Get t11 [:key :live] t3] [:Get t11 [:key :pending-grow] t4] [:Get t11 [:key :state] t22] [:Get t13 [:key :door] t14] [:Get t15 [:key :forms] [:or :nil t16]] [:Get t15 [:key :max] t17] [:Get t15 [:key :retry] t19] [:Get t18 [:key :members] t10] [:Get t18 [:key :rr] t6] [:Get t2 [:key :retry] [:or :nil t28]] [:Get t20 [:key :state] t21] [:Get t23 [:key :told] t24] [:Join :nil [:tuple t11 t11] t29] [:Join t11 :nil [:or :nil t11]] [:Join t14 :boolean t30] [:Join t28 t19 t31] [:Num t12] [:Seqable t1 t32]] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/submit*" ["p" "f" "args" "opts"] [1 :let "_" [2 :call "eve.thread.pool/refuse-if-shut!" [3 :var "p"]] [4 :let "e" [5 :call "eve.thread.pool/new-entry" [6 :var "p"] [7 :call "eve.thread.pool/work-of" [8 :var "p"] [9 :var "f"] [10 :var "args"]] [11 :var "opts"]] [12 :let "_'1" [13 :if [14 :op "identical?" ["any" "any"] [15 :const :kw] [16 :any "dom get"]] [17 :call "eve.thread.pool/route-next!" [18 :var "p"] [19 :var "e"]] [20 :if [21 :let "and__0" [22 :any "no-axiom not"] [23 :if [24 :var "and__0"] [25 :any "dom get"] [26 :var "and__0"]]] [27 :call "eve.thread.pool/grow!" [28 :var "p"]] [29 :const nil]]] [30 :call "eve.thread.future/future-of" [31 :var "e"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/submit*" ["p" "f" "args" "opts"] [1 :let "_" [2 :call "eve.thread.pool/refuse-if-shut!" [3 :var "p"]] [4 :let "e" [5 :call "eve.thread.pool/new-entry" [6 :var "p"] [7 :call "eve.thread.pool/work-of" [8 :var "p"] [9 :var "f"] [10 :var "args"]] [11 :var "opts"]] [12 :let "_'1" [13 :if [14 :op "identical?" ["any" "any"] [15 :const ":routed"] [16 :any "dom get"]] [17 :call "eve.thread.pool/route-next!" [18 :var "p"] [19 :var "e"]] [20 :if [21 :let "and__0" [22 :any "no-axiom not"] [23 :if [24 :var "and__0"] [25 :any "dom get"] [26 :var "and__0"]]] [27 :call "eve.thread.pool/grow!" [28 :var "p"]] [29 :const nil]]] [30 :call "eve.thread.future/future-of" [31 :var "e"]]]]]]
 cost none :callee 2
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.pool/submit* eve.thread.pool/new-entry eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

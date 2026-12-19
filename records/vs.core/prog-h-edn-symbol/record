@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-symbol
 source src/vs/core.vs
 span sha256:6b42d8a253c08dc4f8a4ccb070dadccfa2a872dbad9eee8bcb80b292b2cf1372 1657
-module fn fn.wasm sha256:487bc2edd6706fbafa94266f617af950914c9e887c993f5b65f53f83ebd0caff 6474 kind=1
-module meta meta.wasm sha256:0ca7e49641f3901fcd204ac95bd75f5569633ebc84743e52dc7155dc6f3853b0 664 kind=0
+module fn fn.wasm sha256:078bbfe846e42e526beae18aee83342138835ba88a12e9642c649298c4dd623e 6942 kind=1
 leaf fn 0 "vs.core/rt-str-byte?"
 leaf fn 1 "vs.core/rt-ssub-r"
 leaf fn 2 "vs.core/rt-strlen"
@@ -41,24 +40,12 @@ leaf fn 33 "java.lang.ClassCastException"
 leaf fn 34 "keyword: the namespace and name are strings"
 leaf fn 35 "vs.core/rt-mksym2"
 leaf fn 36 "symbol: the namespace and name are strings"
-leaf meta 0 "vs.core/prog-h-edn-symbol"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-edn-symbol"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--keyword--2
 inline vs.core/prog--symbol--2
 inline vs.core/prog-h-edn-err
 inline vs.core/prog-h-edn-tb
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kw-of"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

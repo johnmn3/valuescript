@@ -1,19 +1,29 @@
 vs-record 1
 name java.lang.StrictMath/-nextUp
 source src/java/lang/StrictMath.vs
-span sha256:37d7f272bef1ae8294dda7906a06a87a78f57dc0118eaa186ed333ae8c0e28b2 308
-module fn fn.wasm sha256:e6f7d755578a19bd372d22daaaa5d882b6b8f1c3a387f988951b39542e8cfdc9 2672 kind=1 arity=65
+span sha256:dd4b80fb1f055ea6f470df30e890f2234936191ed9329b4613a8e5e5a262fc6b 311
+module fn fn.wasm sha256:53f159aea602c0b0bcf2f83f0cf61f2aff8816ea362709e7eb66a5dfd7f63dd3 5053 kind=1 arity=65
 leaf fn 0 "NaN?"
-leaf fn 1 "values-equal"
-leaf fn 2 "java.lang.StrictMath/-bexp"
-leaf fn 3 "nth"
-leaf fn 4 "java.lang.StrictMath/-pow2"
-leaf fn 5 "greater-than"
-leaf fn 6 "java.lang.StrictMath/-nz"
-leaf fn 7 "lookup-value"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74] [[:Arith :add t0 :double t1] [:Arith :div :long t2 t3] [:Arith :mul t0 :double t64] [:Arith :mul t10 :double t11] [:Arith :mul t12 :double t13] [:Arith :mul t14 :double t15] [:Arith :mul t16 :double t17] [:Arith :mul t18 :double t19] [:Arith :mul t20 :double t21] [:Arith :mul t22 :double t23] [:Arith :mul t24 :double t25] [:Arith :mul t26 :double t27] [:Arith :mul t28 :double t29] [:Arith :mul t30 :double t31] [:Arith :mul t32 :double t33] [:Arith :mul t34 :double t35] [:Arith :mul t36 :double t37] [:Arith :mul t38 :double t39] [:Arith :mul t38 :long t62] [:Arith :mul t4 :double t5] [:Arith :mul t40 :double t41] [:Arith :mul t42 :double t43] [:Arith :mul t44 :double t45] [:Arith :mul t46 :double t47] [:Arith :mul t48 :double t49] [:Arith :mul t50 :double t51] [:Arith :mul t52 :double t53] [:Arith :mul t54 :double t55] [:Arith :mul t54 :long t63] [:Arith :mul t56 :double t57] [:Arith :mul t58 :double t59] [:Arith :mul t6 :double t7] [:Arith :mul t60 :double t61] [:Arith :mul t8 :double t9] [:Arith :sub :long t0 t6] [:Arith :sub t6 :double t2] [:Arith :sub t65 :long :none] [:Arith :sub t66 :long :none] [:Join [:tuple :long t0] [:tuple :long t67] t71] [:Join [:tuple :long t68] t71 t72] [:Join [:tuple :long t6] [:tuple :long t69] t73] [:Join [:tuple :long t70] t73 t74] [:Join t11 t10 t67] [:Join t13 t12 t20] [:Join t15 t14 t26] [:Join t17 t16 t10] [:Join t19 t18 t68] [:Join t21 t20 t34] [:Join t23 t22 t69] [:Join t25 t24 t18] [:Join t27 t26 t38] [:Join t29 t28 t16] [:Join t31 t30 t22] [:Join t33 t32 t70] [:Join t35 t34 t44] [:Join t37 t36 t24] [:Join t39 t38 t48] [:Join t41 t40 t28] [:Join t43 t42 t32] [:Join t45 t44 t54] [:Join t47 t46 t30] [:Join t49 t48 t36] [:Join t5 t4 t8] [:Join t51 t50 t40] [:Join t53 t52 t42] [:Join t55 t54 t58] [:Join t57 t56 t46] [:Join t59 t58 t52] [:Join t61 t60 t56] [:Join t62 t38 t50] [:Join t63 t54 t60] [:Join t64 t0 t4] [:Join t7 t6 t12] [:Join t9 t8 t14] [:Seqable t72 t65] [:Seqable t74 t66]] [:fn [[t0] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-nextUp" ["d"] [1 :if [2 :let "or__0" [3 :any "no-axiom NaN?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :var "d"] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :if [16 :any "no-axiom >"] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom +"] [20 :any "no-axiom +"]] [21 :call "java.lang.StrictMath/-neg" [22 :call "java.lang.StrictMath/-next-down-pos" [23 :any "no-axiom -"]]]]]]]]
+leaf fn 1 "vs.core/rt-dbl-bits"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "java.lang.StrictMath/-bexp"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "java.lang.StrictMath/-pow2"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "=="
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-float?"
+leaf fn 13 "java.lang.StrictMath/-nz"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/num-lt"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52] [[:Arith :add t0 :double t1] [:Arith :div :double t2 t3] [:Arith :mul t0 :double t46] [:Arith :mul t10 :double t11] [:Arith :mul t12 :double t13] [:Arith :mul t14 :double t15] [:Arith :mul t16 :double t17] [:Arith :mul t18 :double t19] [:Arith :mul t20 :double t21] [:Arith :mul t22 :double t23] [:Arith :mul t24 :double t25] [:Arith :mul t26 :double t27] [:Arith :mul t28 :double t29] [:Arith :mul t30 :double t31] [:Arith :mul t32 :double t33] [:Arith :mul t34 :double t35] [:Arith :mul t36 :double t37] [:Arith :mul t38 :double t39] [:Arith :mul t4 :double t5] [:Arith :mul t40 :double t41] [:Arith :mul t42 :double t43] [:Arith :mul t44 :double t45] [:Arith :mul t6 :double t7] [:Arith :mul t8 :double t9] [:Arith :sub :long t0 t6] [:Arith :sub t6 :double t2] [:Join [:tuple :long t0] [:tuple :long t47] t49] [:Join [:tuple :long t18] t51 t52] [:Join [:tuple :long t6] [:tuple :long t48] t51] [:Join [:tuple :long t8] t49 t50] [:Join t11 t10 t14] [:Join t13 t12 t20] [:Join t15 t14 t24] [:Join t17 t16 t8] [:Join t19 t18 t48] [:Join t21 t20 t28] [:Join t23 t22 t16] [:Join t25 t24 t32] [:Join t27 t26 t18] [:Join t29 t28 t36] [:Join t31 t30 t22] [:Join t33 t32 t38] [:Join t35 t34 t26] [:Join t37 t36 t42] [:Join t39 t38 t30] [:Join t41 t40 t34] [:Join t43 t42 t44] [:Join t45 t44 t40] [:Join t46 t0 t4] [:Join t5 t4 t10] [:Join t7 t6 t12] [:Join t9 t8 t47]] [:fn [[t0] [:any [:arity "vs.core/num-sub" 1]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-nextUp" ["d"] [1 :if [2 :let "or__0" [3 :any "no-axiom NaN?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom =="]]] [8 :var "d"] [9 :if [10 :any "no-axiom =="] [11 :const :other] [12 :if [13 :any "no-axiom =="] [14 :const :other] [15 :if [16 :op ">" ["raw" "raw"] [17 :var "d"] [18 :const 0]] [19 :if [20 :op "<" ["raw" "raw"] [21 :var "d"] [22 :const :other]] [23 :op "+" ["raw" "raw"] [24 :var "d"] [25 :const :other]] [26 :op "+" ["raw" "raw"] [27 :var "d"] [28 :call "java.lang.StrictMath/-pow2" [29 :op "-" ["box" "box"] [30 :any "dom nth"] [31 :const 52]]]]] [32 :call "java.lang.StrictMath/-neg" [33 :call "java.lang.StrictMath/-next-down-pos" [34 :op "-" ["box" "box"] [35 :const 0] [36 :var "d"]]]]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

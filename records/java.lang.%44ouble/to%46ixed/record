@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Double/toFixed
 source src/java/lang/Double.vs
 span sha256:903c9ca09b2b1994ef704f0508448ccfeb54d5509eb586ac870188fc46fcf356 1059
-module fn fn.wasm sha256:dc40320993f710199170d60754dc1abd29a025070fb7e9e0d556b2ff75f8c305 3612 kind=1 arity=66
+module fn fn.wasm sha256:9619f6f8557639ebd07899680e5a5e217248fdfe4d104a67c8d91d69d3f9d860 4821 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -16,39 +16,50 @@ leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "NaN?"
-leaf fn 13 "quot"
-leaf fn 14 "less-than"
-leaf fn 15 "greater-than"
-leaf fn 16 "toFixed"
-leaf fn 17 "() argument must be between "
-leaf fn 18 " and "
-leaf fn 19 "js.RangeError"
-leaf fn 20 "NaN"
-leaf fn 21 "values-equal"
-leaf fn 22 "Infinity"
-leaf fn 23 "-Infinity"
-leaf fn 24 "java.lang.Double/js-number-str"
-leaf fn 25 "java.lang.Double/exact-decimal"
-leaf fn 26 "nth"
-leaf fn 27 "lookup-value"
-leaf fn 28 "0"
-leaf fn 29 "repeat"
-leaf fn 30 "apply"
-leaf fn 31 "count"
-leaf fn 32 "java.lang.Double/round-digits"
-leaf fn 33 "first"
-leaf fn 34 "int"
-leaf fn 35 "mapv"
-leaf fn 36 "1"
-leaf fn 37 "-"
-leaf fn 38 ""
-leaf fn 39 "max"
-leaf fn 40 "subs"
-leaf fn 41 "."
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45] [[:Arith :add t2 :long t3] [:Arith :add t4 t5 t6] [:Arith :div t12 :long t13] [:Arith :div t6 :long t14] [:Arith :div t7 :double t8] [:Arith :div t7 :long t11] [:Arith :div t9 :double t10] [:Arith :max :long t15 :long] [:Arith :mul [:or :long t23] :double t4] [:Arith :mul t19 :long t20] [:Arith :mul t21 :long t22] [:Arith :mul t7 :double t17] [:Arith :mul t7 :long t18] [:Arith :mul t9 :double t16] [:Arith :quot [:or :nil t1] :long t26] [:Arith :quot t13 :long t24] [:Arith :quot t14 :long t25] [:Arith :sub :long [:or :nil t0] t29] [:Arith :sub :long t2 :long] [:Arith :sub :long t27 t28] [:Arith :sub t12 t20 t32] [:Arith :sub t2 :nil :long] [:Arith :sub t24 :long t30] [:Arith :sub t25 :long t31] [:Arith :sub t3 :long t15] [:Arith :sub t6 t22 t33] [:Conj t34 t32 t35] [:Join :long t21 t5] [:Join :long t26 t36] [:Join :long t36 t37] [:Join :long t37 t2] [:Join [:tuple :long] t34 t45] [:Join [:tuple] t35 t34] [:Join t27 t11 t40] [:Join t27 t16 t39] [:Join t28 t27 t38] [:Join t29 [:or :nil t0] t27] [:Join t30 t24 t19] [:Join t31 t25 t21] [:Join t39 t10 t42] [:Join t40 t8 t41] [:Join t41 t18 t44] [:Join t42 t16 t43] [:Join t43 t10 t9] [:Join t44 t17 t7] [:Join t9 t19 t12] [:Seqable t45 t23]] [:fn [[[:or :nil t0] [:or :nil t1]] :string]]]
-pipeline abi modules 94 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/toFixed" ["x" "f"] [1 :let "x'1" [2 :call "java.lang.Number/number-arg!" [3 :var "x"]] [4 :let "f'1" [5 :call "java.lang.Double/digits-arg!" [6 :var "f"] [7 :const 0] [8 :const 100] [9 :const :other]] [10 :if [11 :any "no-axiom NaN?"] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :let "neg" [20 :any "no-axiom <"] [21 :let "a" [22 :if [23 :var "neg"] [24 :any "no-axiom -"] [25 :var "x'1"]] [26 :if [27 :any "no-axiom >="] [28 :call "java.lang.Double/js-number-str" [29 :var "x'1"]] [30 :let "vec__0" [31 :call "java.lang.Double/exact-decimal" [32 :var "a"]] [33 :let "digs" [34 :any "no-axiom clojure.core/nth"] [35 :let "s" [36 :any "no-axiom clojure.core/nth"] [37 :let "shift" [38 :any "no-axiom -"] [39 :let "r" [40 :if [41 :any "no-axiom >="] [42 :any "str of other than a text and a raw number"] [43 :let "keep" [44 :any "no-axiom -"] [45 :if [46 :any "no-axiom >="] [47 :any "no-axiom first"] [48 :if [49 :any "no-axiom ="] [50 :if [51 :any "no-axiom >="] [52 :const :other] [53 :const :other]] [54 :const :other]]]]] [55 :call "java.lang.Double/fmt-fixed" [56 :var "neg"] [57 :var "r"] [58 :var "f'1"]]]]]]]]]]]]]]]]
+leaf fn 13 "vs.core/num-double"
+leaf fn 14 "vs.core/num-le"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "vs.core/num-long"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/num-gt"
+leaf fn 19 "toFixed"
+leaf fn 20 "() argument must be between "
+leaf fn 21 " and "
+leaf fn 22 "js.RangeError"
+leaf fn 23 "NaN"
+leaf fn 24 "vs.core/rt-dbl-bits"
+leaf fn 25 "vs.core/num-equals"
+leaf fn 26 "Infinity"
+leaf fn 27 "-Infinity"
+leaf fn 28 "vs.core/num-sub"
+leaf fn 29 "java.lang.Double/js-number-str"
+leaf fn 30 "java.lang.Double/exact-decimal"
+leaf fn 31 "nth"
+leaf fn 32 "lookup-value"
+leaf fn 33 "0"
+leaf fn 34 "repeat"
+leaf fn 35 "apply"
+leaf fn 36 "vs.core/rt-str2-door"
+leaf fn 37 "vs.core/prog--str--2"
+leaf fn 38 "vs.core/char-count"
+leaf fn 39 "java.lang.Double/round-digits"
+leaf fn 40 "first"
+leaf fn 41 "vs.core/rt-lng-bits"
+leaf fn 42 "vs.core/num-int"
+leaf fn 43 "mapv"
+leaf fn 44 "1"
+leaf fn 45 "-"
+leaf fn 46 ""
+leaf fn 47 "vs.core/num-add"
+leaf fn 48 "vs.core/num-max"
+leaf fn 49 "vs.core/rt-text-subs3"
+leaf fn 50 "."
+leaf fn 51 "vs.core/rt-text-subs2"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :mul t2 :double t7] [:Arith :mul t4 :double t6] [:Arith :sub :long [:or :nil t0] t10] [:Arith :sub :long t8 t9] [:Join t10 [:or :nil t0] t8] [:Join t12 t3 t16] [:Join t13 t5 t14] [:Join t14 t6 t15] [:Join t15 t5 t4] [:Join t16 t7 t17] [:Join t17 t7 t2] [:Join t8 t3 t12] [:Join t8 t6 t13] [:Join t9 t8 t11]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.core/prog--str--2"]]]]]
+pipeline abi modules 90 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/toFixed" ["x" "f"] [1 :let "x'1" [2 :call "java.lang.Number/number-arg!" [3 :var "x"]] [4 :let "f'1" [5 :call "java.lang.Double/digits-arg!" [6 :var "f"] [7 :const 0] [8 :const 100] [9 :const :other]] [10 :if [11 :any "no-axiom NaN?"] [12 :const :other] [13 :if [14 :any "= of other than numbers and chars"] [15 :const :other] [16 :if [17 :any "= of other than numbers and chars"] [18 :const :other] [19 :let "neg" [20 :any "op < on a non-number"] [21 :let "a" [22 :if [23 :var "neg"] [24 :any "op - on a non-number"] [25 :var "x'1"]] [26 :if [27 :any "no-axiom vs.core/num-ge"] [28 :call "java.lang.Double/js-number-str" [29 :var "x'1"]] [30 :let "vec__0" [31 :call "java.lang.Double/exact-decimal" [32 :var "a"]] [33 :let "digs" [34 :any "no-axiom clojure.core/nth"] [35 :let "s" [36 :any "no-axiom clojure.core/nth"] [37 :let "shift" [38 :any "op - on a non-number"] [39 :let "r" [40 :if [41 :any "no-axiom vs.core/num-ge"] [42 :let "a__sdf1099341539_0" [43 :var "digs"] [44 :let "b__sdf1099341539_0" [45 :any "no-axiom apply"] [46 :any "str of other than a text and a raw number"]]] [47 :let "keep" [48 :op "-" ["raw" "raw"] [49 :any "count-receiver"] [50 :op "-" ["raw"] [51 :var "shift"]]] [52 :if [53 :any "no-axiom vs.core/num-ge"] [54 :any "no-axiom first"] [55 :if [56 :any "= of other than numbers and chars"] [57 :if [58 :any "no-axiom vs.core/num-ge"] [59 :const :other] [60 :const :other]] [61 :const :other]]]]] [62 :call "java.lang.Double/fmt-fixed" [63 :var "neg"] [64 :var "r"] [65 :var "f'1"]]]]]]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

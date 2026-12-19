@@ -3,29 +3,15 @@ name vs.analyzer/f1-mentions-local?
 source src/vs/analyzer.vs
 span sha256:42991de766b17340e6cdd38c38f106d4f9a68ba09c0582caa5167649235077a6 336
 module fn fn.wasm sha256:f5e67bc3ffbbffe5b83b318cdbf0694185c411c64caee9f440130cf09b8cce07 2104 kind=1
-module meta meta.wasm sha256:52e1bae0ea168037e0490b491233cbfd91a4bd289579335d313f50ea95cbea62 691 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.analyzer/f1-mentions-local?"
-leaf meta 0 "vs.analyzer/f1-mentions-local?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-mentions-local?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01g"
-leaf meta 10 "\x01locals"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

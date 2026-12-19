@@ -2,25 +2,7 @@ vs-record 1
 name eve.host/unlock!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:07b22c742abb27a91a0d7209abb3e04b4ff2ceb0687ecfa5d3c9f29d4cf41b96 250
-module meta meta.wasm sha256:0436a28742ada2c9850a07f9f51766ebfdc796456da465e92e8be524f752b45a 844 kind=0
 module fn fn.wasm sha256:8a25547c28b49fe8b8eed6898303846eb981aeb20f9ac7ffbd5546af869465d7 1218 kind=1 arity=65
-leaf meta 0 "eve.host/unlock!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.host"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unlock!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The lock lock! took released once: free when every taking is released."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "mmap/notify!"
 leaf fn 2 "vs.core/num-add"
@@ -28,9 +10,12 @@ leaf fn 3 "mmap/i32"
 leaf fn 4 "mmap/i32!"
 leaf fn 5 "mmap/store-i32!"
 type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[t0] :nil]]]
-pipeline abi modules 163 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 166 stream
+pipeline abi modules 167 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.host/unlock!" ["s"] [1 :let "d" [2 :op "+" ["raw" "raw"] [3 :var "s"] [4 :const 8]] [5 :let "n" [6 :op "dec" ["raw"] [7 :call "mmap/i32" [8 :var "d"]]] [9 :let "_" [10 :call "mmap/i32!" [11 :var "d"] [12 :var "n"]] [13 :let "_'1" [14 :if [15 :any "no-axiom vs.core/num-zero?"] [16 :let "_'2" [17 :call "mmap/store-i32!" [18 :op "+" ["box" "box"] [19 :var "s"] [20 :const 4]] [21 :const 0]] [22 :call "mmap/notify!" [23 :op "+" ["box" "box"] [24 :var "s"] [25 :const 4]] [26 :const 1]]] [27 :const nil]] [28 :const nil]]]]]]
 cost none :callee 7
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

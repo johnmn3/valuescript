@@ -2,26 +2,7 @@ vs-record 1
 name eve.flat.chunk/rep-has-map?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1fea4374361040d48d7e28a5da326f4a12fc7847a65bd557fcff2da1809b6446 403
-module meta meta.wasm sha256:016631db00b0aab73710014709dd1657ea7664d26a54276020d10937f73b8ba9 944 kind=0
 module fn fn.wasm sha256:0ad82d37b809e617dd22ef82b4eae84d5ce4eddd930c6156c1a4902682796a6b 1719 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/rep-has-map?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rep-has-map?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A plain map or typed value anywhere in rep \xe2\x80\x94 either may need a\x0a   shape the chunk does not have."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01rep"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.flat.chunk/TypedVal"
@@ -41,8 +22,9 @@ leaf fn 15 "make-fn-value"
 leaf fn 16 "some"
 leaf fn 17 "boolean"
 type 1 [:all [t0 t1] [[:Join t0 [:or :nil t0] t1]] [:fn [[[:any [:no-summary "vs.core/rt-field"]]] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/rep-has-map?" ["rep"] [1 :if [2 :let "or__0" [3 :any "no-axiom map?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "= of other than numbers and chars"]]] [8 :const :true] [9 :if [10 :any "= of other than numbers and chars"] [11 :let "or__0'1" [12 :call "eve.flat.chunk/rep-has-map?" [13 :any "no-axiom vs.core/rt-field"]] [14 :if [15 :var "or__0'1"] [16 :var "or__0'1"] [17 :call "eve.flat.chunk/rep-has-map?" [18 :any "no-axiom vs.core/rt-field"]]]] [19 :if [20 :any "= of other than numbers and chars"] [21 :const :false] [22 :if [23 :any "no-axiom coll?"] [24 :any "no-axiom boolean"] [25 :const :false]]]]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

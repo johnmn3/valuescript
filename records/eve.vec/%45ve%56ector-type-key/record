@@ -3,16 +3,13 @@ name eve.vec/EveVector-type-key
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
 module value value.wasm sha256:dca14d945cf371bea3ecc3a1c9d2629a4a9ce4c2338262742708b3100e8c1731 485 kind=2
-module meta meta.wasm sha256:150336dc19d6ca66e3d739124d531ce60c71e9b024189979248cebd56f824e75 491 kind=0
 leaf value 0 "eve.vec/EveVector-type-key"
 leaf value 1 "eve.vec/EveVector"
 leaf value 2 "vs.core/rt-def-set!"
-leaf meta 0 "eve.vec/EveVector-type-key"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.vec/EveVector-type-key" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

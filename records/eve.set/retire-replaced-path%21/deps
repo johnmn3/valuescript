@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 eve.deftype-proto.alloc/NIL_OFFSET
 eve.hamt-util/popcount32
 eve.host/unsigned-bit-shift-right
@@ -10,7 +9,6 @@ eve.set/SHIFT_STEP
 eve.slab-io/free!
 eve.slab-io/read-i32
 eve.slab-io/read-u8
-list
 not
 vs.core/num-add
 vs.core/num-band
@@ -20,10 +18,6 @@ vs.core/num-not-equals
 vs.core/num-shl
 vs.core/num-ushr
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-dmask
 source src/vs/jit_wasm.vs
 span sha256:2cb29261e41a212b5af1cc5046193c16e120eb01c424128d6b85fdf5d109017a 101
-module fn fn.wasm sha256:84d68afc644ca9ef6525ddd8a77608d0de866d0daed458db61a32ff549ef6143 543 kind=1
+module fn fn.wasm sha256:01df79d819d7f57201145f7f11bd46a5b818747af2f49710abd0f2a12978e980 699 kind=1
 module meta meta.wasm sha256:e43f334e8241903e48691a6b2d2a3ec5a343075ea244b1523cdb5513fde20efd 668 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-lt"
@@ -23,5 +23,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-dmask-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

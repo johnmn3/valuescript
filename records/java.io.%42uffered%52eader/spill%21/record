@@ -2,30 +2,35 @@ vs-record 1
 name java.io.BufferedReader/spill!
 source src/java/io/BufferedReader.vs
 span sha256:07f569c6bbd35a25ddc2d604104bb3619220929f3edfb035d399385371f8f66a 98
-module fn fn.wasm sha256:b45a85ebcddc54bdace136ef8f2f1752e115a2ae4fd75986c2709bf2d20ce5ea 1339 kind=1 arity=65
+module fn fn.wasm sha256:1f6ab773e3578ab7f49b92f7ab8a18045bde680cc383403ce4b8ecea2fbcd4ed 1657 kind=1 arity=65
 leaf fn 0 "deref"
 leaf fn 1 "\x02:tb"
-leaf fn 2 "get"
-leaf fn 3 "\x02:ts"
-leaf fn 4 "\x02:tp"
-leaf fn 5 "vs.core/prog-h-rd-pos"
-leaf fn 6 "assoc"
-leaf fn 7 "count"
-leaf fn 8 "vs.core/rt-ssub"
-leaf fn 9 "int"
-leaf fn 10 "lookup-value"
-leaf fn 11 "seq"
-leaf fn 12 "mapv"
-leaf fn 13 "\x02:cr"
-leaf fn 14 "\x02:lcr"
-leaf fn 15 "\x02:cb"
-leaf fn 16 "\x02:nx"
-leaf fn 17 "\x02:nc"
-leaf fn 18 "reset!"
-type 1 [:fn [[[:atom [:any [:arity "assoc" 5]]]] [:any [:arity "assoc" 5]]]]
-pipeline abi modules 139 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "\x02:ts"
+leaf fn 5 "\x02:tp"
+leaf fn 6 "vs.core/prog-h-rd-pos"
+leaf fn 7 "assoc"
+leaf fn 8 "vs.core/byte-count"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/rt-ssub"
+leaf fn 11 "vs.core/num-int"
+leaf fn 12 "lookup-value"
+leaf fn 13 "seq"
+leaf fn 14 "mapv"
+leaf fn 15 "\x02:cr"
+leaf fn 16 "\x02:lcr"
+leaf fn 17 "\x02:cb"
+leaf fn 18 "\x02:nx"
+leaf fn 19 "\x02:nc"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.core/rt-reset-door"
+leaf fn 22 "vs.core/prog--reset!--2"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:key :tb] t1] [:Get t0 [:key :ts] [:or :nil t2]]] [:fn [[[:atom t0]] [:any [:arity "assoc" 5]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.BufferedReader/spill!" ["st"] [1 :let "s" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :var "s"] [6 :let "s2" [7 :call "java.io.BufferedReader/spill" [8 :var "s"]] [9 :let "_" [10 :any "dom reset!"] [11 :var "s2"]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

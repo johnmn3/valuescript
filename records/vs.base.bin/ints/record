@@ -2,16 +2,20 @@ vs-record 1
 name vs.base.bin/ints
 source src/vs/base/bin.vs
 span sha256:166c522ee38420be7ff1df3315ec57085db8d13d3b5db43cffa5f15c9757387a 216
-module fn fn.wasm sha256:a158fe6c684aa049fcd12a7bf50688ee1b6dd803ca84b00ad42e6244f3615df0 751 kind=1 arity=65
+module fn fn.wasm sha256:9405c5eccca86a5aef13b34d4cb45a6c06c4329a1607eb3849068ff16ddeca25 884 kind=1 arity=65
 leaf fn 0 "vs.base.bin/bin"
-leaf fn 1 "count"
-leaf fn 2 "transient"
-leaf fn 3 "binary-ubyte"
-leaf fn 4 "conj!"
-leaf fn 5 "persistent!"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "transient"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "binary-ubyte"
+leaf fn 6 "conj!"
+leaf fn 7 "persistent!"
 type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[[:or :nil t0]] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.base.bin/ints" ["b"] [1 :let "b'1" [2 :call "vs.base.bin/bin" [3 :var "b"]] [4 :let "n" [5 :any "no-axiom count"] [6 :loop [["i" [7 :const 0]] ["acc" [8 :any "no-axiom transient"]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom inc"] [13 :any "no-axiom conj!"]] [14 :any "no-axiom persistent!"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.base.bin/ints" ["b"] [1 :let "b'1" [2 :call "vs.base.bin/bin" [3 :var "b"]] [4 :let "n" [5 :any "count-receiver"] [6 :loop [["i" [7 :const 0]] ["acc" [8 :any "no-axiom transient"]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]] [16 :any "no-axiom conj!"]] [17 :any "no-axiom persistent!"]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

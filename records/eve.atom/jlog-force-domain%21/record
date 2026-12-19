@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/jlog-force-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c63a94f4091a0126d31276e8646b304ffa734d87604a809dff902d9fa552a71c 199
-module meta meta.wasm sha256:80b8399036cdecb7649af7f63039ad73a8daaf57b93d56edd86fce956b5d7e5c 954 kind=0
 module fn fn.wasm sha256:4e5ac5f8f87eee9f10f71b71bdec84b1a533893e45dc277ff67ee5d49cd254ee 1377 kind=1 arity=65
-leaf meta 0 "eve.atom/jlog-force-domain!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jlog-force-domain!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The whole domain forced: every slab region (data, bitmap, the three descriptor columns, the coalesced class)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ds"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:unforced"
@@ -37,11 +18,11 @@ leaf fn 11 "lookup-value"
 leaf fn 12 "\x02:sync-domain-sio!"
 leaf fn 13 "eve.deftype-proto.alloc/sio-root"
 leaf fn 14 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
-inline eve.atom/take-unforced!
-inline eve.deftype-proto.alloc/sync-sio!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t2] [:Get t0 [:key :sio] t1] [:Get t3 [:key :unforced] [:or :nil [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]] [:Join [:map :keyword t4] t0 t3] [:Seqable t0 [:tuple :keyword t4]]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/jlog-force-domain!" ["ds"] [1 :let "_" [2 :call "eve.atom/take-unforced!" [3 :var "ds"]] [4 :call "eve.deftype-proto.alloc/sync-sio!" [5 :any "dom get"]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

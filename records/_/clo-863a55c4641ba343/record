@@ -1,0 +1,37 @@
+vs-record 1
+name clo-863a55c4641ba343
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:ca91ef213a337ad5c00c0bb1ac1b548e5759ff199c2f5856a73db670667d89cf 12104
+module clo-863a55c4641ba343 clo-863a55c4641ba343.wasm sha256:9ea45e24b01d387c9f04e6166581ff8eceb3c549f43a44010d38e1627545b410 3972 kind=1 cid=clo-863a55c4641ba343 capc=1 argc=1 arity=66
+leaf clo-863a55c4641ba343 0 "nth"
+leaf clo-863a55c4641ba343 1 "vs.core/rt-addr"
+leaf clo-863a55c4641ba343 2 "vs.core/rt-dbl-bits"
+leaf clo-863a55c4641ba343 3 "vs.core/rt-lng-bits"
+leaf clo-863a55c4641ba343 4 "vs.core/num-mul"
+leaf clo-863a55c4641ba343 5 "vs.core/num-bnot"
+leaf clo-863a55c4641ba343 6 "eve.host/LOCKS"
+leaf clo-863a55c4641ba343 7 "lookup-value"
+leaf clo-863a55c4641ba343 8 "vs.core/num-ge"
+leaf clo-863a55c4641ba343 9 "eve.host/locking: no lock slot left"
+leaf clo-863a55c4641ba343 10 "\x02:slots"
+leaf clo-863a55c4641ba343 11 "vs.core/rt-kvmap-own"
+leaf clo-863a55c4641ba343 12 "ex-info"
+leaf clo-863a55c4641ba343 13 "throw-error"
+leaf clo-863a55c4641ba343 14 "eve.host/lock-table"
+leaf clo-863a55c4641ba343 15 "vs.core/num-add"
+leaf clo-863a55c4641ba343 16 "mmap/load-i32"
+leaf clo-863a55c4641ba343 17 "vs.core/num-equals"
+leaf clo-863a55c4641ba343 18 "mmap/cas-i32!"
+leaf clo-863a55c4641ba343 19 "vs.core/num-zero?"
+leaf clo-863a55c4641ba343 20 "vs.core/num-dec"
+leaf clo-863a55c4641ba343 21 "vs.base.thread/worker-id*"
+leaf clo-863a55c4641ba343 22 "vs.core/num-inc"
+leaf clo-863a55c4641ba343 23 "mmap/i32"
+leaf clo-863a55c4641ba343 24 "mmap/i32!"
+leaf clo-863a55c4641ba343 25 "mmap/wait-i32"
+leaf clo-863a55c4641ba343 26 "identity"
+leaf clo-863a55c4641ba343 27 "clo-1a021ed3e855218f"
+leaf clo-863a55c4641ba343 28 "clo-e1a3bdedae965830"
+leaf clo-863a55c4641ba343 29 "try-runtime"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

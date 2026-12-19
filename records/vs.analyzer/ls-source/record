@@ -3,27 +3,14 @@ name vs.analyzer/ls-source
 source src/vs/analyzer.vs
 span sha256:edcdd20c55d24aa88ee17e24d04a6bbea4c96d7cfdfe27eb76e5ed57673b1934 123
 module fn fn.wasm sha256:75b5cf9e9a172bce13337cdf752af3c24a3992414cb8023fdf6bed4749363393 501 kind=1
-module meta meta.wasm sha256:a2027d56f34995af82ebdb5ce33e7ee36b88d569aa3eb70cb645742f9f9c4eaf 656 kind=0
 leaf fn 0 "line-source"
 leaf fn 1 "vs.interop"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/accumulator-2"
 leaf fn 5 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/ls-source"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ls-source"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

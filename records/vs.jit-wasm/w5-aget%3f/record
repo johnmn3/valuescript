@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-aget?
 source src/vs/jit_wasm.vs
 span sha256:182480a4b1c8ceca6281958f2c012196698571d4ddb95e67598aaef88ea15864 538
-module fn fn.wasm sha256:3288a5c0d7a841ada2c46e41f3d44dbf491e92badc3afa18478e1fc95173aa4f 4412 kind=1
-module meta meta.wasm sha256:846dec379b987d48bc892481c9cbda29665c17597b5d8f7ef2e02452bb4d7bc2 684 kind=0
+module fn fn.wasm sha256:78bd64057ef6469d0beb72c3e02deeeae051fe328c7041f3bdca88bbf025d27a 4724 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
@@ -34,22 +33,6 @@ leaf fn 26 "vs.jit-wasm/w6-mt-host"
 leaf fn 27 "vs.jit-wasm/w5-ah-locals"
 leaf fn 28 "vs.jit-wasm/-ACCB-TK"
 leaf fn 29 "vs.core/char-count"
-leaf meta 0 "vs.jit-wasm/w5-aget?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-aget?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
@@ -57,5 +40,7 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-arr-local?
 inline vs.jit-wasm/w5-f3j?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-aget? vs.jit-wasm/w5-f3j? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

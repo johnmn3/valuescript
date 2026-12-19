@@ -2,29 +2,7 @@ vs-record 1
 name eve.net.gcm/seal
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:a6380f1e18b57018ac318987a06d397c38b0292b47c508f6634a2510024290be 249
-module meta meta.wasm sha256:57ce5e4269efbd4f89e28ac60d9adab5bfc92ff28e2471bbf2b983fb9a36ca23 870 kind=0
 module fn fn.wasm sha256:15812934d76faedf33948fbef472427838f72dc3b9318e63db1aec76547deb37 4603 kind=1 arity=69
-leaf meta 0 "eve.net.gcm/seal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.gcm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01seal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "AES-256-GCM: ciphertext \xe2\x80\x96 16-byte tag"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctr"
-leaf meta 12 "\x01key"
-leaf meta 13 "\x01iv"
-leaf meta 14 "\x01aad"
-leaf meta 15 "\x01pt"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -60,11 +38,10 @@ leaf fn 31 "vs.core/num-equals"
 leaf fn 32 "vs.core/num-odd?"
 leaf fn 33 "eve.net.gcm/shift-right-1"
 leaf fn 34 "eve.net.gcm/R-BLOCK"
-inline eve.net.gcm/setup
-inline eve.net.gcm/tag
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t10 t11 t6] [:Conj t12 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] [:vec t13]] [:Conj t7 t8 t9] [:Conj t9 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] t12] [:Counted t10] [:Join [:tuple] [:vec t11] t10] [:Join [:vec t14] [:vec [:or :long t14]] t7] [:Join [:vec t15] [:vec [:or :long t15]] t16] [:Seqable t1 t11] [:Seqable t10 t15] [:Seqable t16 t8] [:Seqable t2 t0] [:Seqable t3 t17] [:Seqable t4 t14] [:Seqable t5 :long]] [:fn [[[:fn [[[:vec t0] [:vec :long] [:vec :long]] t1]] t2 t3 t4 t5] t6]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.gcm/seal" ["ctr" "key" "iv" "aad" "pt"] [1 :let "key'1" [2 :any "no-axiom vec"] [3 :let "map__0" [4 :call "eve.net.gcm/setup" [5 :var "ctr"] [6 :var "key'1"] [7 :any "no-axiom vec"]] [8 :let "map__0'1" [9 :if [10 :any "no-axiom clojure.core/seq?"] [11 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [12 :var "map__0"]] [13 :let "h" [14 :any "dom get"] [15 :let "j0" [16 :any "dom get"] [17 :let "ctr1" [18 :any "dom get"] [19 :let "ct" [20 :if [21 :any "no-axiom empty?"] [22 :op "vector" []] [23 :any "no-axiom vec"]] [24 :any "no-axiom into"]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

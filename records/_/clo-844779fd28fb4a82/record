@@ -1,0 +1,15 @@
+vs-record 1
+name clo-844779fd28fb4a82
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+module clo-844779fd28fb4a82 clo-844779fd28fb4a82.wasm sha256:a9aea3567df085806f9cbe8a162694848821fe4b8875f76fab5f3ddc03ceeebb 671 kind=1 cid=clo-844779fd28fb4a82 capc=0 argc=1 arity=65
+leaf clo-844779fd28fb4a82 0 "\x02:vs-type"
+leaf clo-844779fd28fb4a82 1 "vs.core/rt-get-door"
+leaf clo-844779fd28fb4a82 2 "vs.core/prog--get--2"
+leaf clo-844779fd28fb4a82 3 "\x02:state"
+leaf clo-844779fd28fb4a82 4 "deref"
+leaf clo-844779fd28fb4a82 5 "atom"
+leaf clo-844779fd28fb4a82 6 "vs.core/rt-kvmap-own"
+leaf clo-844779fd28fb4a82 7 "assoc"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

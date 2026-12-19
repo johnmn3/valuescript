@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 nil?
 not
 vs.analyzer/pl-gen-parts
 vs.analyzer/pl-has-kind?
 vs.analyzer/pl-on?
 vs.analyzer/pl-range-parts
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

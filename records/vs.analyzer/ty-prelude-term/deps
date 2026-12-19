@@ -1,8 +1,6 @@
 assoc
-clojure.core/merge
 deref
 get
-list
 nil?
 nth
 reset!
@@ -11,10 +9,6 @@ vs.analyzer/ty-prelude-scheme
 vs.analyzer/ty-prelude-terms
 vs.analyzer/ty-starts?
 vs.analyzer/ty-term
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-subs2
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

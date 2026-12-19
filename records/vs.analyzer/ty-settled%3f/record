@@ -3,7 +3,6 @@ name vs.analyzer/ty-settled?
 source src/vs/analyzer.vs
 span sha256:b77478e446d999a594add489d10a753a4644e0518c793388721da1fb1c7e7db9 91
 module fn fn.wasm sha256:c219922efa4ce52a198e57833626023a7573b9908116d82a4f863e8311e70e02 906 kind=1
-module meta meta.wasm sha256:09677bb361c1ccca92b569989b811535146f9472e62b3498aea293b585a8a0dd 644 kind=0
 leaf fn 0 "vs.analyzer/ty-settled"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,20 +12,9 @@ leaf fn 5 "vs.core/char-count"
 leaf fn 6 "vs.analyzer/ty-preds"
 leaf fn 7 "nth"
 leaf fn 8 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/ty-settled?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-settled?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

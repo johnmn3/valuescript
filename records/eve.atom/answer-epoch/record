@@ -2,38 +2,16 @@ vs-record 1
 name eve.atom/answer-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:7214712b749a35aa6b96c671a8d1b4693b5ec673bc4b97dec686f16f2b24a863 822
-module meta meta.wasm sha256:6016b5ce260177b0ab4b27552e5de8b002150830dc75f276ea2881ed012cc7ce 1540 kind=0
 module fn fn.wasm sha256:d98eaa8aa9bf150fad02f1b371de23d69bec9adecfefeb1b61f80dba46f51bdb 832 kind=1 arity=68
-leaf meta 0 "eve.atom/answer-epoch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01answer-epoch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The epoch a view of the root at ptr (atom slot word ptr-off) may pin, read\x0a   under the caller's pin at pin-e: the epoch now when the slot still holds ptr\x0a   after that load \xe2\x80\x94 a commit that unlinks the root comes later and stamps\x0a   what it lets go above it \xe2\x80\x94 else pin-e, loaded before ptr was. Not the epoch\x0a   now alone: two commits between ptr's load and the view's pin put it above\x0a   the stamp of the root they let go, and the flush freed the root under the\x0a   view (jolt\xc3\x972 shootout: \"Unknown EVE type tag\" after a commit). The\x0a   caller's pin keeps the root's blocks from reuse meanwhile, so a slot that\x0a   holds ptr again holds the same root."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01pin-e"
-leaf meta 13 "\x01ptr-off"
-leaf meta 14 "\x01ptr"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 3 "vs.core/rt-ptc-call2"
 leaf fn 4 "=="
-inline eve.mem/-load-i32
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/answer-epoch" ["root-r" "pin-e" "ptr-off" "ptr"] [1 :let "e" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :any "op var"]] [5 :if [6 :any "no-axiom =="] [7 :var "e"] [8 :var "pin-e"]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/answer-epoch" ["root-r" "pin-e" "ptr-off" "ptr"] [1 :let "e" [2 :call "eve.mem/-load-i32" [3 :var "root-r"] [4 :const "#'eve.deftype-proto.data/ROOT_EPOCH_OFFSET"]] [5 :if [6 :any "no-axiom =="] [7 :var "e"] [8 :var "pin-e"]]]]
+cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

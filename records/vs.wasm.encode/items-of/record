@@ -2,12 +2,11 @@ vs-record 1
 name vs.wasm.encode/items-of
 source src/vs/wasm/encode.vs
 span sha256:4b6e13714c630d65981eae5bc774dfa7fb75a8b172bfc677205a2d2546781200 828
-module fn fn.wasm sha256:439b53155e802eeb22ea1901b710e28cc176efaf5189e37b7c4b6c6dc243ed7f 8491 kind=1
-module meta meta.wasm sha256:a67efdfc2840e6a294d8a462ed29f847b1bf5c5354b6997c2da391e79ac9b962 1148 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:636a72b2dfcd4be32dc224bd6612fae226860394bd9944e4e09e369de6bbcbd3 8506 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.form-runtime/formNth"
-leaf fn 3 "vs.form-runtime/isList"
+leaf fn 3 "vs.compiler-utils/dsl-form?"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "\x01wasm\x00import"
 leaf fn 6 "vs.core/num-equals"
@@ -22,30 +21,12 @@ leaf fn 14 "\x02:defn"
 leaf fn 15 "\x01wasm\x00defn"
 leaf fn 16 "\x01wasm\x00defn-"
 leaf fn 17 "conj"
-leaf meta 0 "vs.wasm.encode/items-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01items-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the items of module form m (from index 1) of kind k, a core vector \xe2\x80\x94 :fimp a function import, :mimp the memory import,\x0a   :defn a defn, else the items headed by symbol k (no predicate argument: THE SESSION's frame takes a gap on a call of a\x0a   fn-valued local or parameter, and on a closure \xe2\x80\x94 MEASURED 2026-10-31 on d5b8d09f, so nothing above the tool's form\x0a   has either)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01m"
-leaf meta 12 "\x01k"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
 inline vs.wasm.encode/defn?
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/head
 inline vs.wasm.encode/mem-import?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

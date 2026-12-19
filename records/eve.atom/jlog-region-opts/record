@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/jlog-region-opts
 source vendor/eve/src/eve/atom.cljc
 span sha256:4a29051f4fa06b118623bc1e1fb370d069e1dbeea35ddf36dfe5a37e4e27dd10 218
-module meta meta.wasm sha256:3cf668801f8f5ac4960a03336af17e6e4b479e381c71231a9b00ebee69c00df8 995 kind=0
 module fn fn.wasm sha256:e4faac94d275e4afdbd1114cd98510f1f639e2a7a1bc13c94adf2d9d5b2b2138 614 kind=1 arity=65
-leaf meta 0 "eve.atom/jlog-region-opts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jlog-region-opts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The log's region options: the domain's own (a Lustre domain's log is a Lustre region, its atomics byte-range\x0a   locks across nodes, as its root's are)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01opts"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:lustre?"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -29,8 +10,10 @@ leaf fn 3 "identity"
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1] [[:Get t0 [:key :lustre?] t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/jlog-region-opts" ["opts"] [1 :any "map-items"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

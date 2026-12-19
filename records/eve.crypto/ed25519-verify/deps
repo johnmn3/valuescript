@@ -1,13 +1,7 @@
 boolean
-clojure.core/merge
 eve.crypto/b1
 eve.net.ed25519/well-formed?
-list
 vs.base.bin/ints
-vs.core/prog-h-def-meta!
 vs.core/rt-crypto-ed25519-verify
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

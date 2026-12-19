@@ -41,5 +41,7 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-lzpath
 inline vs.core/prog-h-coll-map0
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-zipmap"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

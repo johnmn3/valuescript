@@ -2,21 +2,7 @@ vs-record 1
 name eve.thread.cell/current-pool
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:078bd4e0c59952e52b49c55059ad20679a5d079c126a7cabf30af3da017ef145 59
-module meta meta.wasm sha256:86c630be16dd8f00904c31f9289586a9d21693eaf210b999a6f60ffdedddcd7f 732 kind=0
 module fn fn.wasm sha256:d460bf58dc8d79f2becbbc42cff6265322fc8a8166de00541a2f5072e7e7fd34 710 kind=1 arity=64
-leaf meta 0 "eve.thread.cell/current-pool"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01current-pool"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/hooks"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,8 +10,9 @@ leaf fn 3 "\x02:current"
 leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
 type 1 [:fn [[] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/current-pool" [] [1 :let "when_let__0" [2 :any "dom get"] [3 :if [4 :var "when_let__0"] [5 :let "f" [6 :var "when_let__0"] [7 :any "lcall"]] [8 :const nil]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

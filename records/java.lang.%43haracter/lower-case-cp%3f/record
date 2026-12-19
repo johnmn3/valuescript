@@ -2,14 +2,16 @@ vs-record 1
 name java.lang.Character/lower-case-cp?
 source src/java/lang/Character.vs
 span sha256:8436fe6647d42e170cff9eae839c917878c66e6a0e15b505c75a78cfd3f0c5ef 92
-module fn fn.wasm sha256:0cbc70e56ccd5217484f85b2168c43c022e8872b287258c51d2d4cfbb6360756 911 kind=1 arity=65
+module fn fn.wasm sha256:3739ae3b7e9624d472f9c2888ae8f1595edc0d0111e5a929a2c2dd7dac9efe42 2088 kind=1 arity=65
 leaf fn 0 "java.lang.Character/upper-cp"
-leaf fn 1 "values-not-equal"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/num-not-equals"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Arith :rem t1 :long t2] [:Arith :sub t0 :long t1] [:Join :long t11 t12] [:Join :long t12 t13] [:Join :long t14 t3] [:Join :long t3 t4] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t9 t10] [:Join t0 t4 t5] [:Join t0 t8 t26] [:Join t1 t0 t15] [:Join t1 t10 t11] [:Join t1 t13 t20] [:Join t1 t15 t16] [:Join t1 t19 t24] [:Join t1 t24 t25] [:Join t1 t25 t9] [:Join t1 t26 t27] [:Join t1 t6 t7] [:Join t15 t16 t17] [:Join t15 t17 t18] [:Join t15 t18 t19] [:Join t15 t20 t21] [:Join t15 t21 t22] [:Join t15 t22 t23] [:Join t15 t23 t14]] [:fn [[t0] :boolean]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/lower-case-cp?" ["p"] [1 :let "or__0" [2 :any "no-axiom not="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :any "no-axiom ="]]]]]]]]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/lower-case-cp?" ["p"] [1 :let "or__0" [2 :any "no-axiom vs.core/num-not-equals"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "= of other than numbers and chars"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "= of other than numbers and chars"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "= of other than numbers and chars"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :any "= of other than numbers and chars"]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

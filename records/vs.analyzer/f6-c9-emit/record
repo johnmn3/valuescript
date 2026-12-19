@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
 span sha256:81cfa7db0185b95d6891e3842aa2394a01b8eafc7aa3f5e7901ed1e7fb47ae5f 7712
-module fn fn.wasm sha256:8f0f9f858148771d1188e0b64ccd4eab09f0ca0b7ca08167cbac1c6f54652e74 12733 kind=1
-module meta meta.wasm sha256:2609cf1a15d55781c722eeb416d9e43c496fa0882fe9c496aee12a692b61579d 730 kind=0
+module fn fn.wasm sha256:88c997cdaddda92f5256999c5eece2cb5f2db460d2aecba86b2f10dc9562fe8c 13201 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -45,27 +44,11 @@ leaf fn 37 "identical?"
 leaf fn 38 "clojure.core"
 leaf fn 39 "rs--vs-c9"
 leaf fn 40 "prog-h-c9-vsum"
-leaf meta 0 "vs.analyzer/f6-c9-emit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-emit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01code"
-leaf meta 10 "\x01site"
-leaf meta 11 "\x01rf"
-leaf meta 12 "\x01init"
-leaf meta 13 "\x01ch"
-leaf meta 14 "\x01cx"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 type 1 [:all [t0] [] [:fn [[[:or :long :nil] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f6-c9-emit vs.analyzer/f6-c9-walk-f1 vs.analyzer/f1-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:7425d59b8fa0b5fa878ab2d8166442c309c2895079ea44adf10f465cb5744792 1011
 module fn fn.wasm sha256:e15fc9798d764d9097f243c4115c1dceab6d0cc589cb5e0ef3ab85096b707d76 2216 kind=1
 module clo-af7865788720a42f clo-af7865788720a42f.wasm sha256:7d1c909907ba8d10b96e09c23fecf94a932c14f6ad27659e36eec882a435be72 745 kind=1 cid=clo-af7865788720a42f capc=3 argc=0
-module meta meta.wasm sha256:4b4d7ad8d4343b553907d7d9bf2869c01b6ef57fe05abb10e45e8c495dda238b 675 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:length"
 leaf fn 2 "*print-length*"
@@ -41,23 +40,13 @@ leaf clo-af7865788720a42f 4 "vs.core/rt-truthy?"
 leaf clo-af7865788720a42f 5 "vs.core/prog-h-pp-text"
 leaf clo-af7865788720a42f 6 "vs.core/rt-vec-lit"
 leaf clo-af7865788720a42f 7 "vs.core/prog-h-pr-join"
-leaf meta 0 "vs.core/prog-h-pp-write"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pp-write"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01opts"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--pr-str--1
 inline vs.core/prog-h-pp-opt
 type 1 [:fn [[[:any :call-any] [:any :recursive-type]] [:any [:no-summary "vs.core/rt-call0"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-pp-write vs.core/prog-h-pp-to vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-pp-write vs.core/prog-h-pp-to vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-pp-write vs.core/prog-h-pp-to vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

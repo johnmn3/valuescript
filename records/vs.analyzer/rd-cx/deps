@@ -1,6 +1,4 @@
-clojure.core/merge
 deref
-list
 nil?
 str
 vs.analyzer-scope/nsc-name
@@ -8,8 +6,4 @@ vs.analyzer/accumulator-6
 vs.analyzer/agg-defs
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.macros/-agg-try-site
 source src/vs/macros.vs
 span sha256:46007fdced98d70b74481c3ad62349c5747e01b937edbec56062ce1fe7a46226 10728
 module fn fn.wasm sha256:3d7fec63f0f0017ac5b6addc344dc4bcdb822aa305b0a29896bb17807439ad4c 36987 kind=1
-module meta meta.wasm sha256:ce7ac3f86cfbded5dc3a943b20f8e5d5950e2cce8cc30abe52aa33295112b12c 842 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.form-runtime/formCount"
@@ -51,28 +50,6 @@ leaf fn 43 "vs.macros/-agg-cap-defn"
 leaf fn 44 "identity"
 leaf fn 45 "lowered"
 leaf fn 46 "vs.macros/agg-emit-site"
-leaf meta 0 "vs.macros/-agg-try-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-try-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01site"
-leaf meta 11 "\x01wrapped"
-leaf meta 12 "\x01wctx"
-leaf meta 13 "\x01locals"
-leaf meta 14 "\x01st"
-leaf meta 15 "\x01emit?"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "zipmap"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc1
@@ -89,5 +66,8 @@ inline vs.macros/-vec2
 inline vs.macros/-vec3
 inline vs.macros/byterow-on?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[t0 t1 t2 t3 t4 t5 [:or :nil t6]] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.macros/-agg-try-site vs.macros/-agg-splice-of vs.macros/f5-splice-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

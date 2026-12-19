@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.descriptor/cancel
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:306bfa990df210d9a1c2b854dbfe7a44735ae7c749129a124ca6a03b7ba5f81e 343
-module meta meta.wasm sha256:e7424435e2f77c085038f78bafebc6fe22564a15a9e79638ebe899eb15eac0c4 1001 kind=0
 module fn fn.wasm sha256:3a2fff0acc60ef04668724b994abfeadbcb9aecfa7282b2a22be00faf8ea41d0 1869 kind=1 arity=66
-leaf meta 0 "eve.thread.descriptor/cancel"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.descriptor"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cancel"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A cancel: a queued descriptor is :cancelled (it never runs); a running or blocked one is marked :cancel-requested\x0a   (its owner's stack is never taken from it); a settled one is unchanged."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01d"
-leaf meta 12 "\x01now"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -49,10 +30,11 @@ leaf fn 23 "throw-error"
 leaf fn 24 "\x02:running"
 leaf fn 25 "\x02:blocked"
 leaf fn 26 "\x02:cancel-requested"
-inline eve.thread.descriptor/step
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Assoc t0 [:key :cancel-requested] :boolean t3] [:Assoc t0 [:key :state] :string [:map t4 t5]] [:Get t0 [:key :id] :string] [:Get t0 [:key :state] :string] [:Join [:map t4 t5] t6 t2] [:Join t3 t0 t6]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.descriptor/cancel" ["d" "now"] [1 :let "case__0" [2 :any "dom get"] [3 :if [4 :any "= of other than numbers and chars"] [5 :call "eve.thread.descriptor/step" [6 :var "d"] [7 :const :kw] [8 :op "map" ["any" "any"] [9 :const :kw] [10 :var "now"]]] [11 :if [12 :let "or__0" [13 :any "= of other than numbers and chars"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "= of other than numbers and chars"]]] [18 :any "no-axiom assoc"] [19 :var "d"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.descriptor/cancel" ["d" "now"] [1 :let "case__0" [2 :any "dom get"] [3 :if [4 :any "= of other than numbers and chars"] [5 :call "eve.thread.descriptor/step" [6 :var "d"] [7 :const ":cancelled"] [8 :op "map" ["any" "any"] [9 :const ":done"] [10 :var "now"]]] [11 :if [12 :let "or__0" [13 :any "= of other than numbers and chars"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "= of other than numbers and chars"]]] [18 :any "no-axiom assoc"] [19 :var "d"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

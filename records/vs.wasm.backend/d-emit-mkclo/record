@@ -3,8 +3,7 @@ name vs.wasm.backend/d-emit-mkclo
 source src/vs/wasm/backend.vs
 span sha256:49287b86b8d89baea97d53a0689bf6417639ea3c07b3f7be57de0fdde0d66b75 4351
 module fn fn.wasm sha256:68a0730e220f344b27b41d8f7ac4154e775a33e84bfb574d0bbe60baab8268c7 2855 kind=1
-module clo-be126907539ea90f clo-be126907539ea90f.wasm sha256:0f5a4deb12b3518485440a76f352676704e5ba487553223f6ea9db873fb3ccff 2607 kind=1 cid=clo-be126907539ea90f capc=4 argc=1
-module meta meta.wasm sha256:41004e6610b1b851ffd3f984247d0d8f7a206537dffba0079e5404e24e864798 3844 kind=0
+module clo-be126907539ea90f clo-be126907539ea90f.wasm sha256:7dd80a0867ad00c4dda076eab80be1b18feb39ed13922af6d560b5eb49218164 2763 kind=1 cid=clo-be126907539ea90f capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
 leaf fn 2 "vs.jit-wasm/closed-count"
@@ -72,29 +71,12 @@ leaf clo-be126907539ea90f 21 "str"
 leaf clo-be126907539ea90f 22 "vs.reader-host/sym"
 leaf clo-be126907539ea90f 23 "vs.jit-wasm/w5-rung-type?"
 leaf clo-be126907539ea90f 24 "vs.wasm.backend/d-box-local"
-leaf meta 0 "vs.wasm.backend/d-emit-mkclo"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-mkclo"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-mkclo: a value-position closure \xe2\x80\x94 its cid leaf, its captures, then u.C<capc> (mkclo-fi + capc).\x0a   NF2 DOCUMENTED LIMITATION (2026-10-11; corrected 2026-10-14, L12 round 5): capc > 4 gaps. The u.C0..C4 import family (clo0..clo4 in\x0a   closures.wat) only spans 0-4 captures; extending it needs new clo5+ functions, new u.C5+ imports, and frame changes. This is\x0a   the DSL-backend path (value position under vs.wasm.backend/uni-module); the linked program's frame never mints a closure of more than\x0a   four captures: program-runtime sv_pack packs five or more into `(let [pk (vector ..)] (fn ..))`, so the fn captures pk alone\x0a   (jit_wasm.vs w5-emit-mkclo has the full account, including the immediately-applied shape that used to emit an invalid module and\x0a   its fix, w5-collect-pairs scanning a call's callee). Tracked: test-xfail/jit-backend/jit_closure_width_dsl_test.vs.\x0a   THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31): under THE SESSION's exec the mint's cid is `clo-cid` (+20) of\x0a   h.V(cid) \xe2\x80\x94 the loader's fn value for the lifted closure (stage 4 lifts it into a def NAMED by its cid, program-runtime\x0a   clolift; boot.vs rec_add names its record so; the loader's vr-row-record(k, R) publishes clo0(R) through that Var), so the\x0a   block's cid is its row R and clo-invoke<k> reaches the row's invoke.d<k> (invoke-defns above: captures first). A cid no\x0a   load published (a lifted def with no row: arity past 3) reads h.V's miss, the name's own fn value \xe2\x80\x94 whose cid is the\x0a   content cid, as before. A session module is loaded \xe2\x80\x94 and, since THE MACRO LOAD, also dumped and linked into the program:\x0a   there THE LINK rewrites every constant whose text keys a closure row to the row (boot.vs $lk_dsite, rule (3)), so the\x0a   site is `(if (< cid 65536) cid (clo-cid (h.V cid)))` \xe2\x80\x94 the row as it stands in a linked program (what a program's own\x0a   mint passes), the loader's fn value in the session, where the cid is its name leaf. In a link the row decides the\x0a   `if`, and rule (3) writes the whole operand as `i32.const <the row>` (boot.vs $lk_sesscid): left in, the core walk\x0a   read the `if` as an unknown cid and took the coarse fallback for every program the Java stream serves (unit 6,\x0a   2026-12-14).\x0a   MEASURED before (the macro lane, image 24f2bb5a): a loaded value def holding closures \xe2\x80\x94 java.util.AbstractMap's\x0a   -methods, which a program's (java.util.HashMap.) composes \xe2\x80\x94 linked `i32.const 439 \xc2\xb7 call var-or-fn-value \xc2\xb7 i32.load +20`,\x0a   and the program trapped out of bounds (`(let [m (java.util.HashMap.)] \xe2\x80\xa6 (.clear m) \xe2\x80\xa6)` with a defmacro beside it;\x0a   eve's flat1 the same, at form268); the shipped builder alone runs it. MEASURED before (probe a63ab7aa, m7 under VS_UNI_FRAME=why: 0 UNI-GAP, 5/11): six requests threw their closure's\x0a   content cid at the chain's wall (`ran-trapped thrown Wasm exception word=82224896 text=clo-3ef319f67bfac53d row=6269`,\x0a   82224896 the cid `i32.const` h8's module passes to u.C0) while the lifted body sat loaded at row 6266. Outside the\x0a   session nothing changes (the records tree's bytes never move)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t3]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

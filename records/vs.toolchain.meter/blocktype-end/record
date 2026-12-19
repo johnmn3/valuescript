@@ -3,7 +3,6 @@ name vs.toolchain.meter/blocktype-end
 source src/vs/toolchain/meter.vs
 span sha256:513675a7918d9f22465e88cec35e068544e81c883937223759a5be182e998e2a 125
 module fn fn.wasm sha256:6e51ffa89047692224dd423144d3dc67bd014b7788024b804aa0956113143a6a 1847 kind=1
-module meta meta.wasm sha256:78575841abcb503c88d21d393432d451538b16b25513163f2650185d493b42f1 750 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -11,24 +10,8 @@ leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.core/num-le"
 leaf fn 5 "vs.toolchain.meter/leb-end"
 leaf fn 6 "vs.core/num-add"
-leaf meta 0 "vs.toolchain.meter/blocktype-end"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01blocktype-end"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bs"
-leaf meta 10 "\x01p"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0 :long] :long]]]
 typed 0 any,long>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

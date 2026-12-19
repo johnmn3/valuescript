@@ -2,22 +2,7 @@ vs-record 1
 name eve.encoding/bytes->hex
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:44df5ecd4431a668acb2f1e61a73dfd5b0170855f3aa984e1f75bbc2970a479d 195
-module meta meta.wasm sha256:c698a0ff5327ab7b2b6bf021b35f22af93088c2d509d596cfa38f8775ed8b33a 738 kind=0
 module fn fn.wasm sha256:e1fe8675bb63825d2249b0e90a8818811ba1991e3c124769d48fac14ebfa719f 3996 kind=1 arity=65
-leaf meta 0 "eve.encoding/bytes->hex"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bytes->hex"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "str"
 leaf fn 2 "lookup-value"
@@ -37,9 +22,10 @@ leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "vs.core/num-double"
 leaf fn 17 "vs.core/num-bnot"
 type 1 [:all [t0] [] [:fn [[t0] [:any :apply-unknown]]]]
-pipeline abi modules 456 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.encoding/bytes->hex" ["b"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "str__h8" [4 :any "op var"] [5 :loop [["i" [6 :const 0]] ["acc" [7 :any "no-axiom transient"]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n"]] [12 :recur [13 :op "inc" ["raw"] [14 :var "i"]] [15 :let "t__tdf103431462_0" [16 :var "acc"] [17 :let "x__tdf103431462_0" [18 :any "dom nth"] [19 :let "r__tdf103431462_0" [20 :any "no-axiom vs.core/rt-conj-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :var "r__tdf103431462_0"] [24 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [25 :any "no-axiom apply"]]]]]]
+pipeline abi modules 398 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.encoding/bytes->hex" ["b"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "str__h8" [4 :const :other] [5 :loop [["i" [6 :const 0]] ["acc" [7 :any "no-axiom transient"]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n"]] [12 :recur [13 :op "inc" ["raw"] [14 :var "i"]] [15 :let "t__tdf103431462_0" [16 :var "acc"] [17 :let "x__tdf103431462_0" [18 :any "dom nth"] [19 :let "r__tdf103431462_0" [20 :any "no-axiom vs.core/rt-conj-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :var "r__tdf103431462_0"] [24 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [25 :any "no-axiom apply"]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

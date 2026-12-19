@@ -1,10 +1,10 @@
-<
 concat
 java.util.Set/-set-of
 map?
 not
 seq?
 vector?
+vs.core/num-lt
 vs.core/rt-arr-kind
 vs.core/rt-setof-own
 vs.macros/and-core

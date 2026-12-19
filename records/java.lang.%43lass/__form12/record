@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Class/__form12
 source src/java/lang/Class.vs
 span sha256:ce11e79aba1b72e427fe1bc2e955d51ccfc219432f75ebeb430688ef353afb65 1979
-module meta meta.wasm sha256:56893d37cea714b923531935923b7d43455c5bc5fabc60aad97d103df82f16c6 2189 kind=0
+module meta meta.wasm sha256:67c6457238595ac4eb77b1ff8fc4d5cbebcb94d589b265fdc160d3c7ee8174dd 2189 kind=0
 leaf meta 0 "java.lang.Class"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -14,11 +14,11 @@ leaf meta 7 "getName"
 leaf meta 8 "clo-5dff787d370fe482"
 leaf meta 9 "getTypeName"
 leaf meta 10 "getCanonicalName"
-leaf meta 11 "clo-bf16dcac02d05770"
+leaf meta 11 "clo-755481dc8a883832"
 leaf meta 12 "getSimpleName"
 leaf meta 13 "clo-42511ead728c7140"
 leaf meta 14 "getPackageName"
-leaf meta 15 "clo-1495229049feedb4"
+leaf meta 15 "clo-974540b609968aa2"
 leaf meta 16 "isInstance"
 leaf meta 17 "clo-43c36020bea1f415"
 leaf meta 18 "isAssignableFrom"
@@ -26,7 +26,7 @@ leaf meta 19 "clo-3fee98fddcc7f4c5"
 leaf meta 20 "getSuperclass"
 leaf meta 21 "clo-cbcb0efb5f98d60c"
 leaf meta 22 "getInterfaces"
-leaf meta 23 "clo-5fbd44b656610ada"
+leaf meta 23 "clo-6ff7306a854d10e0"
 leaf meta 24 "isInterface"
 leaf meta 25 "clo-6b725c16f7f05db1"
 leaf meta 26 "isArray"
@@ -45,11 +45,11 @@ leaf meta 38 "cast"
 leaf meta 39 "clo-669bda1da7c4a4d7"
 leaf meta 40 "desiredAssertionStatus"
 leaf meta 41 "toString"
-leaf meta 42 "clo-7bd96c7edade5b5f"
+leaf meta 42 "clo-1367214e9eb62753"
 leaf meta 43 "hashCode"
 leaf meta 44 "clo-ccc597d227ae3e8e"
 leaf meta 45 "equals"
-leaf meta 46 "clo-ace59c53e86c727e"
+leaf meta 46 "clo-3b16a794b51f19c0"
 leaf meta 47 "vs.core/rt-kvmap-own"
 leaf meta 48 "zipmap"
 leaf meta 49 "vs.interop/register-class!"
@@ -63,6 +63,6 @@ inline vs.interop/class-for
 inline vs.interop/class-info
 inline vs.interop/instance-of?
 inline vs.interop/subclass?
-pipeline abi modules 14 stream
+pipeline abi modules 12 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

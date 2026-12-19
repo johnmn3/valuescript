@@ -2,32 +2,51 @@ vs-record 1
 name java.lang.System/getProperties
 source src/java/lang/System.vs
 span sha256:ec0e3868f71f7eb591b6555010c05f89142992a6840542f7f891c1281eb8f1dd 217
-module fn fn.wasm sha256:267d0e7c0b994c05f16793aa03c81156f24c132f54788e68431a73ff1bd093fd 1899 kind=1 arity=64
+module fn fn.wasm sha256:2311866373a964822db0fde08185525a8e9bb86bb6dd4886fda0a314b6a9707f 3471 kind=1 arity=64
 leaf fn 0 "java.lang.System/defaults"
 leaf fn 1 "lookup-value"
 leaf fn 2 "java.lang.System/overrides"
 leaf fn 3 "deref"
 leaf fn 4 "user.home"
 leaf fn 5 "contains?"
-leaf fn 6 "get"
-leaf fn 7 "values-equal"
-leaf fn 8 "HOME"
-leaf fn 9 "java.lang.System/getenv"
-leaf fn 10 "/"
-leaf fn 11 "user.name"
-leaf fn 12 "USER"
-leaf fn 13 ""
-leaf fn 14 "identity"
-leaf fn 15 "vs.core/rt-vec-lit"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "clo-d3cbd8db7a144017"
-leaf fn 18 "remove"
-leaf fn 19 "into"
-leaf fn 20 "merge"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "HOME"
+leaf fn 10 "java.lang.System/getenv"
+leaf fn 11 "/"
+leaf fn 12 "user.name"
+leaf fn 13 "USER"
+leaf fn 14 ""
+leaf fn 15 "vs.core/rt-same?"
+leaf fn 16 "identity"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "transient"
+leaf fn 20 "clo-91825a5ab4032a47"
+leaf fn 21 "vs.core/prog-h-worker?"
+leaf fn 22 "vs.core/prog--available-processors--0"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.core/prog-h-fold-counted?"
+leaf fn 25 "vs.core/rt-count-raw"
+leaf fn 26 "vs.core/char-count"
+leaf fn 27 "clo-6d016dfa1ee532de"
+leaf fn 28 "clo-17ff597d0d11668d"
+leaf fn 29 "vs.core/num-mul"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "vs.core/num-sub"
+leaf fn 32 "vs.core/num-add"
+leaf fn 33 "vs.core/num-quot"
+leaf fn 34 "vs.core/split"
+leaf fn 35 "vs.core/prog-h-fold-site"
+leaf fn 36 "conj!"
+leaf fn 37 "persistent!"
+leaf fn 38 "merge"
 type 1 [:fn [[] [:map :string :string]]]
-pipeline abi modules 142 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 138 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.System/getProperties" [] [1 :any "no-axiom merge"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

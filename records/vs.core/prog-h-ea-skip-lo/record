@@ -3,25 +3,13 @@ name vs.core/prog-h-ea-skip-lo
 source src/vs/core.vs
 span sha256:60acb30c15d93242d692f3ff0d642555e304c35e2659c93e9fc3b6e7259c1553 177
 module fn fn.wasm sha256:7b2bf2f1394fd36f694d21f7d53afdc8b04398a137eddf1bb16216305bd00e3d 561 kind=1
-module meta meta.wasm sha256:d4d4f96228f70ed87d77512ec035cb29e59cb34345a34c4e0b63ea29ef12b609 648 kind=0
 leaf fn 0 " vs-arr-skip-lo"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-atom-new"
 leaf fn 4 "vs.core/rt-var-put-absent!"
-leaf meta 0 "vs.core/prog-h-ea-skip-lo"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ea-skip-lo"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

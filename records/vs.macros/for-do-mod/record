@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/for-do-mod
 source src/vs/macros.vs
 span sha256:f2e10957e091690dd04d7c1337fe70beefe3d3b8a899f0a34f6f0f90e4b29de3 1466
-module fn fn.wasm sha256:849c6a1315540a45714f276dcd96f434998c73af047692a8e56761c6447fec97 43934 kind=1
-module meta meta.wasm sha256:2db197392d9d9278c9cef3c18fe64f452416d2f807ebeb2ea4f93dd1c0723761 729 kind=0
+module fn fn.wasm sha256:14f66ae6710c49fdee5e3a6da09e574a4d8f5cfdaecb024225de8a4bb3d271ea 44073 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "recur"
 leaf fn 2 "vs.reader-host/sym"
@@ -42,25 +41,7 @@ leaf fn 34 "vs.form-runtime/makeVector"
 leaf fn 35 "concat"
 leaf fn 36 "iter__"
 leaf fn 37 "cons"
-leaf meta 0 "vs.macros/for-do-mod"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01for-do-mod"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "\x01j"
-leaf meta 11 "\x01g"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01body"
-leaf meta 14 "\x01chunk?"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 38 "vs.core/num-double"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -70,5 +51,9 @@ inline vs.macros/-throw-err
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 :none :none :string t1 [:or :boolean :nil]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+typed 0 any,any,long,any,any,any>any fn$t0
+typed 1 any,any,double,any,any,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

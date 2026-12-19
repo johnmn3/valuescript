@@ -1,0 +1,14 @@
+vs-record 1
+name clo-a26aafaebea516f2
+source src/java/util/Collections.vs
+span sha256:887f9adf900dcf71c2ada4eb3bf7db3b17e555a1e9d2d0e5de5bf08d6f102255 585
+module clo-a26aafaebea516f2 clo-a26aafaebea516f2.wasm sha256:79547cfe983efdb2eeabab16832354ad0bbf95ba27588fd2b448fa5e414905bf 829 kind=1 cid=clo-a26aafaebea516f2 capc=0 argc=1 arity=65
+leaf clo-a26aafaebea516f2 0 "clo-8d0ba1d0c3b058ae"
+leaf clo-a26aafaebea516f2 1 "clo-4e3f00476aeac775"
+leaf clo-a26aafaebea516f2 2 "clo-c1c4c8cf3b69e780"
+leaf clo-a26aafaebea516f2 3 "clo-8d8079d5f116ca9b"
+leaf clo-a26aafaebea516f2 4 "clo-70b5f8d6dfc5aa42"
+leaf clo-a26aafaebea516f2 5 "cons"
+leaf clo-a26aafaebea516f2 6 "make-arity-fn"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

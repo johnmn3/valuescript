@@ -2,13 +2,17 @@ vs-record 1
 name clo-13d0aacf33bae406
 source src/java/lang/String.vs
 span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
-module clo-13d0aacf33bae406 clo-13d0aacf33bae406.wasm sha256:9f34fb7d2848a972205d190793a26cd2d0bc24bdd0161d611b8e85b4fdb4521c 1523 kind=1 cid=clo-13d0aacf33bae406 capc=0 argc=2 arity=66
+module clo-13d0aacf33bae406 clo-13d0aacf33bae406.wasm sha256:44b6ce2b57acf43a3c94612c14bbfcd506c3f007671a8c2106b3774405844627 2095 kind=1 cid=clo-13d0aacf33bae406 capc=0 argc=2 arity=66
 leaf clo-13d0aacf33bae406 0 "string?"
 leaf clo-13d0aacf33bae406 1 "java.lang.String/units"
-leaf clo-13d0aacf33bae406 2 "count"
-leaf clo-13d0aacf33bae406 3 "values-equal"
-leaf clo-13d0aacf33bae406 4 "nth"
-leaf clo-13d0aacf33bae406 5 "java.lang.Character/upper-cp"
-leaf clo-13d0aacf33bae406 6 "java.lang.Character/lower-cp"
+leaf clo-13d0aacf33bae406 2 "vs.core/rt-count-raw"
+leaf clo-13d0aacf33bae406 3 "vs.core/char-count"
+leaf clo-13d0aacf33bae406 4 "vs.core/rt-lng-bits"
+leaf clo-13d0aacf33bae406 5 "vs.core/rt-nth-door"
+leaf clo-13d0aacf33bae406 6 "vs.core/prog--nth--2"
+leaf clo-13d0aacf33bae406 7 "java.lang.Character/upper-cp"
+leaf clo-13d0aacf33bae406 8 "java.lang.Character/lower-cp"
+leaf clo-13d0aacf33bae406 9 "vs.core/num-equals"
+leaf clo-13d0aacf33bae406 10 "vs.core/num-sub"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

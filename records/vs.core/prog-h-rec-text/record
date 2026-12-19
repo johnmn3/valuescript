@@ -3,7 +3,6 @@ name vs.core/prog-h-rec-text
 source src/vs/core.vs
 span sha256:d3eba7a5f8f290a8e13fbe14bf42e72d219021449a93facc3df321bd665130b5 496
 module fn fn.wasm sha256:e717d6e0b0c42cfaa60a75ce2cd398b562a4c7ed114b0215994e02d2c70fd783 931 kind=1
-module meta meta.wasm sha256:a80ad6fd6fd2ae38ab65df63f71c9a694c1f5c9d5a456b260a9096b22c8bd1a7 673 kind=0
 leaf fn 0 "vs.core/prog-h-rec-entries"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -17,21 +16,8 @@ leaf fn 9 "#"
 leaf fn 10 "vs.core/prog-h-rec-class"
 leaf fn 11 "{"
 leaf fn 12 "}"
-leaf meta 0 "vs.core/prog-h-rec-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rec-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01fs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type] [:any :recursive-type]] [:any [:no-summary "vs.core/rt-scat"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

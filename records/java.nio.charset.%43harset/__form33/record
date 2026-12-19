@@ -2,7 +2,7 @@ vs-record 1
 name java.nio.charset.Charset/__form33
 source src/java/nio/charset/Charset.vs
 span sha256:577c76060a13c77bb521376b45c2884b6c81839de88e4c06c08c955832aaf712 652
-module meta meta.wasm sha256:db2e1062dc335e63df0038c4fe50a4be6c9d654c805ae7b1a96d5b9e6a5aa184 1295 kind=0
+module meta meta.wasm sha256:867490e84db9e1aed4400aa7fe892e633321508be5da293f557fb1cf0f5ed4c0 1295 kind=0
 leaf meta 0 "java.nio.charset.Charset"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -11,24 +11,24 @@ leaf meta 4 "java.lang.Object"
 leaf meta 5 "java.lang.Comparable"
 leaf meta 6 "vs.core/rt-vec-lit"
 leaf meta 7 "name"
-leaf meta 8 "clo-42af6abf7821319d"
+leaf meta 8 "clo-6213f57a9ee58e5b"
 leaf meta 9 "displayName"
-leaf meta 10 "clo-d6fba36e7e05ae78"
+leaf meta 10 "clo-bab2315a77cd0eab"
 leaf meta 11 "cons"
 leaf meta 12 "make-arity-fn"
 leaf meta 13 "toString"
 leaf meta 14 "aliases"
-leaf meta 15 "clo-db288ba160ce0e38"
+leaf meta 15 "clo-36acd318f6926b60"
 leaf meta 16 "canEncode"
 leaf meta 17 "clo-66d4407855536914"
 leaf meta 18 "isRegistered"
 leaf meta 19 "equals"
-leaf meta 20 "clo-ace59c53e86c727e"
+leaf meta 20 "clo-3b16a794b51f19c0"
 leaf meta 21 "compareTo"
-leaf meta 22 "clo-432074b49868b66d"
+leaf meta 22 "clo-4f4f57116ba73c1c"
 leaf meta 23 "vs.core/rt-kvmap-own"
 leaf meta 24 "zipmap"
 leaf meta 25 "vs.interop/register-class!"
-pipeline abi modules 135 stream
+pipeline abi modules 128 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

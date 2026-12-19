@@ -2,30 +2,9 @@ vs-record 1
 name eve.thread.pool/submit
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:cf91806d15cb32f37f9a88da30b02c18d4349411acd6a2acd0d7cf580783911e 228
-module meta meta.wasm sha256:33c4db8a8f2fccf9112cc2613e756b1ae4c61bccb9ff2f11f8b08b9681c45d03 962 kind=0
 module fn fn.wasm sha256:e9c3ce2ed4334aa41fc43f08c7909ac14260e97d4951b84e1252d0417f247b34 593 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:f6ed2be34ea674f4523dea3d5f4b911a31d6b7e2c1d25c7338fdc32b07cf363e 622 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:03cca8512df122f5109ecebb7d3f3e0c0d9d81e2834145b6bdb77a61456fbd0b 680 kind=1 arity=68
-leaf meta 0 "eve.thread.pool/submit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01submit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A future of (apply f args) on pool p (f: a fn, a tfn, or a registered task's name). opts: :retry."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01f"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01args"
-leaf meta 15 "\x01opts"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/IExecutor--vs-t--submit"
 leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -38,10 +17,10 @@ leaf fn.2 0 "eve.thread.pool/IExecutor--vs-t--submit"
 leaf fn.2 1 "vs.core/rt-ptc-fn"
 leaf fn.2 2 "vs.core/rt-vec-lit"
 leaf fn.2 3 "apply"
-inline eve.thread.pool/-submit
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [] [:fn [[t0 t1] [:any :call-any]] [[t2 t3 t4] [:any :call-any]] [[t5 t6 t7 t8] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/submit" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

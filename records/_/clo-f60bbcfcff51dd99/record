@@ -1,0 +1,12 @@
+vs-record 1
+name clo-f60bbcfcff51dd99
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-f60bbcfcff51dd99 clo-f60bbcfcff51dd99.wasm sha256:22e3a9085ac7e844a82a60b5596e5e65f10ead0df039c3c0cfa2cc722c3c1c93 618 kind=1 cid=clo-f60bbcfcff51dd99 capc=0 argc=1 arity=65
+leaf clo-f60bbcfcff51dd99 0 "java.util.Date/-local-fields"
+leaf clo-f60bbcfcff51dd99 1 "\x02:year"
+leaf clo-f60bbcfcff51dd99 2 "vs.core/rt-get-door"
+leaf clo-f60bbcfcff51dd99 3 "vs.core/prog--get--2"
+leaf clo-f60bbcfcff51dd99 4 "vs.core/num-sub"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

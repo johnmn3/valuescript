@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/esc-sra-let
 source src/vs/analyzer.vs
 span sha256:57b98061c26e648e2de8884ed77a7ac1ffb141ba28863bc63859f10ff8362cae 3683
-module fn fn.wasm sha256:886f7dbbff88b5d73c6be4fc4dfaa011618674ce04796edd29e751f2361300ea 26446 kind=1
-module meta meta.wasm sha256:f6d7fe8f4d3415e6fa57d9deb6dbb4cda2ee89c155a5e7ed24d7df9bf67343e3 708 kind=0
+module fn fn.wasm sha256:b21c02d2d9116da973f0666866f2afa06b95051cab6c662636b03af511d161c0 27382 kind=1
 leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -49,29 +48,15 @@ leaf fn 41 "vs.analyzer/esc-sra-rw"
 leaf fn 42 "vs.analyzer/esc-guard-note!"
 leaf fn 43 "vs.analyzer/make-list"
 leaf fn 44 "vs.analyzer/esc-guarded"
-leaf meta 0 "vs.analyzer/esc-sra-let"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-sra-let"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01uname"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/esc-fresh
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
 inline vs.analyzer/ls-core-name?
 inline vs.analyzer/shape-off?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/esc-sra-let vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

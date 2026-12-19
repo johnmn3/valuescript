@@ -2,34 +2,7 @@ vs-record 1
 name eve.vec/trie-diff!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d841a61dcbee19e6d69ea4a2496100c9793e4d9ef6e9ce219df0024c1fdf0311 1026
-module meta meta.wasm sha256:50174b69c6c07fd0c13e4ae38604b71c38f6819bfbefa408683192fa7f6e15cb 1349 kind=0
-module fn fn.wasm sha256:7f24844815ace6031b356dab6658d3c27e0a512cd90dab9a1ea1d04c330c4630 6993 kind=1 arity=71 rest=1
-leaf meta 0 "eve.vec/trie-diff!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01trie-diff!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The old trie's blocks under old-off that the new trie does not hold in the same\x0a   place \xe2\x80\x94 both tries of one shift, each node's live slots read from its own trie's\x0a   element count (toff0, toff1). A shared subtree is pruned whole; a node in keep\x0a   (one conj or pop moved between trie and tail) is the new vector's and is skipped\x0a   with everything under it."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01old-off"
-leaf meta 13 "\x01new-off"
-leaf meta 14 "\x01sh"
-leaf meta 15 "\x01base"
-leaf meta 16 "\x01toff0"
-leaf meta 17 "\x01toff1"
-leaf meta 18 "\x01keep"
-leaf meta 19 "\x01result"
-leaf meta 20 "vs.core/rt-vec-lit"
-leaf meta 21 "\x02:private"
-leaf meta 22 "zipmap"
-leaf meta 23 "list"
-leaf meta 24 "merge"
-leaf meta 25 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:9091de379f1e7fb3a8f5888034577a2646772b2f392a1e4f4b78c597467a301f 7461 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-not-equals"
 leaf fn 2 "contains?"
@@ -54,11 +27,10 @@ leaf fn 20 "seq-rest"
 leaf fn 21 "eve.vec/trie-diff!"
 leaf fn 22 "vs.core/num-bnot"
 leaf fn 23 "vs.core/num-zero?"
-inline eve.vec/live-slots
-inline eve.vec/node-get
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :min :long t10 t11] [:Arith :min :long t8 t9] [:Arith :quot t5 :long t8] [:Arith :quot t7 :long t10] [:Arith :sub t1 :none t6] [:Arith :sub t2 :none t4] [:Join :long t11 t13] [:Join :long t12 t14] [:Join :long t9 t12]] [:fn [[t0 [:any [:no-summary "vs.core/num-ulong"]] [:any [:no-summary "vs.core/num-ulong"]] :long :none t1 t2 t3 [:atom [:any [:no-summary "vs.core/num-ulong"]]]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/trie-diff!" ["sio" "old-off" "new-off" "sh" "base" "toff0" "toff1" "keep" "result"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :let "_" [9 :let "volf755920268_r0" [10 :var "result"] [11 :any "no-axiom clojure.core/vreset!"]] [12 :let "w" [13 :any "no-axiom vs.core/num-shl"] [14 :let "k1" [15 :if [16 :any "no-axiom =="] [17 :const 0] [18 :call "eve.vec/live-slots" [19 :var "toff1"] [20 :var "base"] [21 :var "sh"]]] [22 :let "n__0" [23 :call "eve.vec/live-slots" [24 :var "toff0"] [25 :var "base"] [26 :var "sh"]] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :op "<" ["raw" "raw"] [31 :var "i"] [32 :var "n__0"]] [33 :let "_'1" [34 :let "oc" [35 :call "eve.vec/node-get" [36 :var "sio"] [37 :var "old-off"] [38 :var "i"]] [39 :let "nc" [40 :if [41 :op "<" ["raw" "raw"] [42 :var "i"] [43 :var "k1"]] [44 :call "eve.vec/node-get" [45 :var "sio"] [46 :var "new-off"] [47 :var "i"]] [48 :any "op var"]] [49 :if [50 :any "no-axiom vs.core/num-zero?"] [51 :if [52 :let "and__0'1" [53 :any "no-axiom vs.core/num-not-equals"] [54 :if [55 :var "and__0'1"] [56 :any "no-axiom vs.core/num-not-equals"] [57 :var "and__0'1"]]] [58 :let "volf755920268_r1" [59 :var "result"] [60 :any "no-axiom clojure.core/vreset!"]] [61 :const nil]] [62 :call "eve.vec/trie-diff!" [63 :var "sio"] [64 :var "oc"] [65 :var "nc"] [66 :op "-" ["box" "box"] [67 :var "sh"] [68 :any "op var"]] [69 :any "op + on a non-number"] [70 :var "toff0"] [71 :var "toff1"] [72 :var "keep"] [73 :var "result"]]]]] [74 :recur [75 :op "inc" ["raw"] [76 :var "i"]]]] [77 :const nil]]]]]]] [78 :const nil]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/trie-diff!" ["sio" "old-off" "new-off" "sh" "base" "toff0" "toff1" "keep" "result"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :let "_" [9 :let "volf755920268_r0" [10 :var "result"] [11 :any "no-axiom clojure.core/vreset!"]] [12 :let "w" [13 :any "no-axiom vs.core/num-shl"] [14 :let "k1" [15 :if [16 :any "no-axiom =="] [17 :const 0] [18 :call "eve.vec/live-slots" [19 :var "toff1"] [20 :var "base"] [21 :var "sh"]]] [22 :let "n__0" [23 :call "eve.vec/live-slots" [24 :var "toff0"] [25 :var "base"] [26 :var "sh"]] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :op "<" ["raw" "raw"] [31 :var "i"] [32 :var "n__0"]] [33 :let "_'1" [34 :let "oc" [35 :call "eve.vec/node-get" [36 :var "sio"] [37 :var "old-off"] [38 :var "i"]] [39 :let "nc" [40 :if [41 :op "<" ["raw" "raw"] [42 :var "i"] [43 :var "k1"]] [44 :call "eve.vec/node-get" [45 :var "sio"] [46 :var "new-off"] [47 :var "i"]] [48 :const "#'eve.deftype-proto.alloc/NIL_OFFSET"]] [49 :if [50 :any "no-axiom vs.core/num-zero?"] [51 :if [52 :let "and__0'1" [53 :any "no-axiom vs.core/num-not-equals"] [54 :if [55 :var "and__0'1"] [56 :any "no-axiom vs.core/num-not-equals"] [57 :var "and__0'1"]]] [58 :let "volf755920268_r1" [59 :var "result"] [60 :any "no-axiom clojure.core/vreset!"]] [61 :const nil]] [62 :call "eve.vec/trie-diff!" [63 :var "sio"] [64 :var "oc"] [65 :var "nc"] [66 :op "-" ["box" "box"] [67 :var "sh"] [68 :const "#'eve.vec/SHIFT_STEP"]] [69 :any "op + on a non-number"] [70 :var "toff0"] [71 :var "toff1"] [72 :var "keep"] [73 :var "result"]]]]] [74 :recur [75 :op "inc" ["raw"] [76 :var "i"]]]] [77 :const nil]]]]]]] [78 :const nil]]]
 cost none :any 3
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

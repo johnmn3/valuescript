@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Long/toUnsignedString
 source src/java/lang/Long.vs
 span sha256:7d61aa691306e78c4bd09df01e27424298bf71c4b73b1312f6139b8066b8834e 176
-module fn fn.wasm sha256:228c62c891f0999d192039627428d964ba38897cb3c9e92d538bb61583f946e6 3778 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:ba635ef59fbb8f2d82431ab732082170cb6deddb303c1cd2c661b7f262d91391 4125 kind=1 arity=66
+module fn fn.wasm sha256:a93b08d1d9f0e56bdc4f686aebdcb5555bb9a2675ebf3455a77105a1928a7180 3551 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:6aed08fb3d6c53720652fab1eb131191573a97b73655a2206638e9105df587bc 4044 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -16,21 +16,22 @@ leaf fn 8 "\x02:message"
 leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/rt-litkind"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.core/rt-litbits-lo"
-leaf fn 15 "vs.core/rt-litbits-hi"
-leaf fn 16 "java.lang.Number/two32"
-leaf fn 17 "lookup-value"
-leaf fn 18 "quot"
-leaf fn 19 "less-than"
-leaf fn 20 "values-not-equal"
-leaf fn 21 "nth"
-leaf fn 22 "list"
+leaf fn 12 "vs.core/num-float?"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "list"
+leaf fn 18 "vs.core/num-quot"
+leaf fn 19 "java.lang.Number/two32"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "java.lang.Number/digit-chars"
-leaf fn 24 "subs"
+leaf fn 24 "vs.core/rt-text-subs3"
 leaf fn 25 "cons"
-leaf fn 26 "apply"
+leaf fn 26 "vs.core/num-equals"
+leaf fn 27 "apply"
 leaf fn.1 0 "number?"
 leaf fn.1 1 "class "
 leaf fn.1 2 "vs.interop/class-name-of"
@@ -43,26 +44,30 @@ leaf fn.1 8 "\x02:message"
 leaf fn.1 9 "\x02:cause"
 leaf fn.1 10 "vs.core/rt-kvmap-own"
 leaf fn.1 11 "throw-error"
-leaf fn.1 12 "less-than"
-leaf fn.1 13 "greater-than"
-leaf fn.1 14 "vs.core/rt-litkind"
-leaf fn.1 15 "values-equal"
-leaf fn.1 16 "vs.core/rt-litbits-lo"
-leaf fn.1 17 "vs.core/rt-litbits-hi"
-leaf fn.1 18 "java.lang.Number/two32"
-leaf fn.1 19 "lookup-value"
-leaf fn.1 20 "quot"
-leaf fn.1 21 "values-not-equal"
-leaf fn.1 22 "nth"
-leaf fn.1 23 "list"
-leaf fn.1 24 "java.lang.Number/digit-chars"
-leaf fn.1 25 "subs"
-leaf fn.1 26 "cons"
-leaf fn.1 27 "apply"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36] [[:Arith :add t3 t4 t5] [:Arith :add t6 t7 t8] [:Arith :div [:or :nil t0] :long t9] [:Arith :div [:or :nil t1] :long t10] [:Arith :mul t11 :long t12] [:Arith :mul t13 :long t14] [:Arith :mul t15 :long t3] [:Arith :mul t16 :long t6] [:Arith :mul t17 t18 t19] [:Arith :mul t20 t18 t21] [:Arith :mul t22 t18 t23] [:Arith :mul t24 t18 t25] [:Arith :quot [:any [:no-instance :Num ":nil"]] t18 t22] [:Arith :quot t10 :long t27] [:Arith :quot t28 t18 t17] [:Arith :quot t5 t18 t20] [:Arith :quot t8 t18 t24] [:Arith :quot t9 :long t26] [:Arith :sub [:any [:no-instance :Num ":nil"]] t23 t16] [:Arith :sub [:or :nil t0] t12 t31] [:Arith :sub [:or :nil t1] t14 t32] [:Arith :sub t26 :long t29] [:Arith :sub t27 :long t30] [:Arith :sub t28 t19 t15] [:Arith :sub t5 t21 :long] [:Arith :sub t8 t25 :long] [:Join :long t17 t28] [:Join :long t2 t18] [:Join :nil t20 t4] [:Join :nil t24 t7] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t11 t31] t33] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t13 t32] t34] [:Join t29 t26 t11] [:Join t30 t27 t13] [:Seqable t33 t35] [:Seqable t34 t36]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[[:or :nil t1] t2] [:any :apply-unknown]]]]
-pipeline abi modules 90 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.1 12 "vs.core/num-lt"
+leaf fn.1 13 "vs.core/num-gt"
+leaf fn.1 14 "vs.core/num-float?"
+leaf fn.1 15 "vs.core/num-long"
+leaf fn.1 16 "vs.core/num-bnot"
+leaf fn.1 17 "lookup-value"
+leaf fn.1 18 "vs.core/rt-lng-bits"
+leaf fn.1 19 "list"
+leaf fn.1 20 "vs.core/num-quot"
+leaf fn.1 21 "vs.core/num-mul"
+leaf fn.1 22 "vs.core/num-sub"
+leaf fn.1 23 "java.lang.Number/two32"
+leaf fn.1 24 "vs.core/num-add"
+leaf fn.1 25 "java.lang.Number/digit-chars"
+leaf fn.1 26 "vs.core/rt-text-subs3"
+leaf fn.1 27 "cons"
+leaf fn.1 28 "vs.core/num-equals"
+leaf fn.1 29 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add t10 t11 t12] [:Arith :add t3 :long t4] [:Arith :add t5 :long t6] [:Arith :add t7 t8 t9] [:Arith :mul t13 :long t10] [:Arith :mul t14 :long t7] [:Arith :mul t15 t16 t17] [:Arith :mul t18 t16 t19] [:Arith :mul t20 t16 t21] [:Arith :mul t22 t16 t23] [:Arith :quot [:any [:no-instance :Num ":nil"]] t16 t22] [:Arith :quot t12 t16 t15] [:Arith :quot t24 t16 t18] [:Arith :quot t9 t16 t20] [:Arith :sub [:any [:no-instance :Num ":nil"]] t23 t14] [:Arith :sub t12 t17 t3] [:Arith :sub t24 t19 t13] [:Arith :sub t9 t21 t5] [:Join :long [:or :nil t0] :long] [:Join :long [:or :nil t1] :long] [:Join :long t18 t24] [:Join :long t2 t16] [:Join :nil t15 t11] [:Join :nil t20 t8]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[[:or :nil t1] t2] [:any :apply-unknown]]]]
+pipeline abi modules 86 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Long/toUnsignedString" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

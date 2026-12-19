@@ -1,8 +1,8 @@
 vs-record 1
 name java.util.UUID/__form20
 source src/java/util/UUID.vs
-span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
-module meta meta.wasm sha256:14d8212c15c4151201082fa56e788321ce3f58b373b4794dba2344552433e8db 1550 kind=0
+span sha256:23109e0ffdd117b42897c0157e057685ce49a9da1c7447a74fd3d8edf1ed5c3b 1655
+module meta meta.wasm sha256:164bf0705c6861d6d1c3082fb37bd11955280c3fb89e4de64aa588ab90484144 1564 kind=0
 leaf meta 0 "java.util.UUID"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -14,11 +14,11 @@ leaf meta 7 "\x02:ctor"
 leaf meta 8 "clo-faee6e6ab3e728f9"
 leaf meta 9 "\x02:methods"
 leaf meta 10 "toString"
-leaf meta 11 "clo-7207ed07c8f4b9fd"
+leaf meta 11 "clo-1a6db5d6f23380db"
 leaf meta 12 "equals"
-leaf meta 13 "clo-de81d94acfcf8bce"
+leaf meta 13 "clo-bd89a8fde54bbe4a"
 leaf meta 14 "hashCode"
-leaf meta 15 "clo-e66188112ca180fb"
+leaf meta 15 "clo-77c9d9655ddaf612"
 leaf meta 16 "compareTo"
 leaf meta 17 "clo-d39146c169d7f41e"
 leaf meta 18 "version"
@@ -26,22 +26,26 @@ leaf meta 19 "clo-f49f60e796a60fa4"
 leaf meta 20 "variant"
 leaf meta 21 "clo-11ee60b78661424a"
 leaf meta 22 "getMostSignificantBits"
-leaf meta 23 "clo-2304b54bafa9a532"
+leaf meta 23 "clo-57dc8f4e3ad8ffe8"
 leaf meta 24 "getLeastSignificantBits"
-leaf meta 25 "clo-6ad720bcefeb10d2"
+leaf meta 25 "clo-c18db110f1feebec"
 leaf meta 26 "timestamp"
-leaf meta 27 "clo-bbe4ecf722dc4757"
+leaf meta 27 "clo-f9d6b1d935c1530c"
 leaf meta 28 "clockSequence"
-leaf meta 29 "clo-0689a83743e63a68"
+leaf meta 29 "clo-5b6f38459628052a"
 leaf meta 30 "node"
-leaf meta 31 "clo-03a07ce15523d3d9"
+leaf meta 31 "clo-4400e413fe6c4c83"
 leaf meta 32 "vs.core/rt-kvmap-own"
 leaf meta 33 "vs.interop/register-class!"
-inline java.util.UUID/-compare
+inline java.util.UUID/-hex-value
 inline java.util.UUID/-long-of
 inline java.util.UUID/-nibble
+inline java.util.UUID/-of-longs
 inline java.util.UUID/-time-based!
 inline java.util.UUID/-variant
-pipeline abi modules 25 stream
+pipeline 1 {:vs/pipeline 1 :site 1 :ctx :reduce :source {:form (range 15) :cursor :range :counted :static} :stages [] :sink {:kind :rf :rf (fn [acc j] (+ (* acc 16) (-hex-value (subs t j (+ j 1))))) :init 0 :prealloc :none :completion false} :exit :tag :legal {:context :chunked :rule :silent-stages :by :rows} :laws [[:law/beta {:rf true}] [:law/cursor {:kind :range}]]}
+pipeline 2 {:vs/pipeline 1 :site 2 :ctx :reduce :source {:form (range 16 20) :cursor :range :counted :static} :stages [] :sink {:kind :rf :rf (fn [acc j] (+ (* acc 16) (-hex-value (subs h j (+ j 1))))) :init 0 :prealloc :none :completion false} :exit :tag :legal {:context :chunked :rule :silent-stages :by :rows} :laws [[:law/beta {:rf true}] [:law/cursor {:kind :range}]]}
+pipeline 3 {:vs/pipeline 1 :site 3 :ctx :reduce :source {:form (range 20 32) :cursor :range :counted :static} :stages [] :sink {:kind :rf :rf (fn [acc j] (+ (* acc 16) (-hex-value (subs h j (+ j 1))))) :init 0 :prealloc :none :completion false} :exit :tag :legal {:context :chunked :rule :silent-stages :by :rows} :laws [[:law/beta {:rf true}] [:law/cursor {:kind :range}]]}
+pipeline abi modules 21 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

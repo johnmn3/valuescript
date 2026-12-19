@@ -2,8 +2,7 @@ vs-record 1
 name eve.atom/jlog-plan
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
-order 1
-module fn fn.wasm sha256:3941d059cd17405eb98801970434610f8b62695d60c9d635c1ea8614930e3967 2680 kind=1 arity=69
+module fn fn.wasm sha256:a2bb801425c17a60e25807a238421509091c8d2a7fa42766de74dfd418f2ebde 2194 kind=1 arity=69
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "eve.atom/u32"
 leaf fn 2 "make-fn-value"
@@ -20,34 +19,29 @@ leaf fn 12 "clo-b82aa6e4fc772c3c"
 leaf fn 13 "distinct"
 leaf fn 14 "vs.core/num-add"
 leaf fn 15 "lookup-value"
-leaf fn 16 "clo-050d439560aea6c3"
+leaf fn 16 "clo-616e5dbd09de3203"
 leaf fn 17 "reduce"
-leaf fn 18 "vs.core/rt-var-of"
-leaf fn 19 "deref"
-leaf fn 20 "eve.atom/zhcap_c_reduce"
-leaf fn 21 "identical?"
-leaf fn 22 "eve.atom/zhcap_c_map"
-leaf fn 23 "vs.core/rt-lng-bits"
-leaf fn 24 "vs.core/prog-h-reduce-vmap"
-leaf fn 25 "vs.core/rt-count-raw"
-leaf fn 26 "vs.core/char-count"
-leaf fn 27 "eve.atom/*request-id*"
-leaf fn 28 "eve.jlog/RID_BYTES"
-leaf fn 29 "eve.jlog/REC_MAX_BODY"
-leaf fn 30 "vs.core/num-dec"
-leaf fn 31 "vs.core/num-quot"
-leaf fn 32 "vs.core/num-max"
-leaf fn 33 "\x02:n"
-leaf fn 34 "vs.core/rt-get-door"
-leaf fn 35 "vs.core/prog--get--2"
-leaf fn 36 "vs.core/num-gt"
-leaf fn 37 "\x02:cnt"
-leaf fn 38 "\x02:kept"
-leaf fn 39 "\x02:pins"
-leaf fn 40 "vs.core/rt-kvmap-own"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "eve.atom/*request-id*"
+leaf fn 22 "eve.jlog/RID_BYTES"
+leaf fn 23 "eve.jlog/REC_MAX_BODY"
+leaf fn 24 "vs.core/num-dec"
+leaf fn 25 "vs.core/num-quot"
+leaf fn 26 "vs.core/num-max"
+leaf fn 27 "\x02:n"
+leaf fn 28 "vs.core/rt-get-door"
+leaf fn 29 "vs.core/prog--get--2"
+leaf fn 30 "vs.core/num-gt"
+leaf fn 31 "\x02:cnt"
+leaf fn 32 "\x02:kept"
+leaf fn 33 "\x02:pins"
+leaf fn 34 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :quot t5 :long t6] [:Get t1 [:key :n] t5] [:Seqable t2 t7] [:Seqable t3 t8] [:Seqable t4 t9]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/jlog-plan" ["sio" "log" "allocs" "touches" "writes"] [1 :let "mine" [2 :any "no-axiom into"] [3 :if [4 :let "or__0" [5 :any "no-axiom some"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom some"]]] [10 :const :kw] [11 :let "kept" [12 :any "no-axiom filterv"] [13 :let "pins" [14 :any "no-axiom filterv"] [15 :let "body" [16 :op "+" ["raw" "raw" "raw" "raw"] [17 :const 24] [18 :let "rf__rm" [19 :any "op var"] [20 :let "ri__rm" [21 :const 0] [22 :let "rm__rm" [23 :fn []] [24 :let "rv__rm" [25 :var "kept"] [26 :if [27 :if [28 :op "identical?" ["any" "any"] [29 :any "no-axiom clojure.core/deref"] [30 :any "op var"]] [31 :op "identical?" ["any" "any"] [32 :any "no-axiom clojure.core/deref"] [33 :any "op var"]] [34 :const :false]] [35 :any "no-axiom vs.core/prog-h-reduce-vmap"] [36 :any "op call"]]]]]] [37 :op "*" ["raw" "raw"] [38 :const 8] [39 :op "count" ["any"] [40 :var "pins"]]] [41 :if [42 :any "op var"] [43 :any "op var"] [44 :const 0]]] [45 :let "cnt" [46 :any "no-axiom vs.core/num-max"] [47 :if [48 :op ">" ["raw" "raw"] [49 :var "cnt"] [50 :op "quot" ["raw" "raw"] [51 :any "dom get"] [52 :const 4]]] [53 :const :kw] [54 :op "map" ["any" "any" "any" "any" "any" "any"] [55 :const :kw] [56 :var "cnt"] [57 :const :kw] [58 :var "kept"] [59 :const :kw] [60 :var "pins"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/jlog-plan" ["sio" "log" "allocs" "touches" "writes"] [1 :let "mine" [2 :any "no-axiom into"] [3 :if [4 :let "or__0" [5 :any "no-axiom some"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom some"]]] [10 :const ":fallback"] [11 :let "kept" [12 :any "no-axiom filterv"] [13 :let "pins" [14 :any "no-axiom filterv"] [15 :let "body" [16 :op "+" ["raw" "raw" "raw" "raw"] [17 :const 24] [18 :any "no-axiom reduce"] [19 :op "*" ["raw" "raw"] [20 :const 8] [21 :op "count" ["any"] [22 :var "pins"]]] [23 :if [24 :const "#'eve.atom/*request-id*"] [25 :const "#'eve.jlog/RID_BYTES"] [26 :const 0]]] [27 :let "cnt" [28 :any "no-axiom vs.core/num-max"] [29 :if [30 :op ">" ["raw" "raw"] [31 :var "cnt"] [32 :op "quot" ["raw" "raw"] [33 :any "dom get"] [34 :const 4]]] [35 :const ":fallback"] [36 :op "map" ["any" "any" "any" "any" "any" "any"] [37 :const ":cnt"] [38 :var "cnt"] [39 :const ":kept"] [40 :var "kept"] [41 :const ":pins"] [42 :var "pins"]]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

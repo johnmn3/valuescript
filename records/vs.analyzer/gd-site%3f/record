@@ -3,22 +3,8 @@ name vs.analyzer/gd-site?
 source src/vs/analyzer.vs
 span sha256:1c96096eda31ff40e81d32cea475abc264d22484ae9c686e71a369d0c8243eb0 40
 module fn fn.wasm sha256:c039e6248ada07c1cc1afc2ac6da32c883f0464a6760a8f77ce9c35330e15340 357 kind=1
-module meta meta.wasm sha256:f644c2003f110d55695e7826e7dd96c371c21d55bd1a94beaaf5f807baa10ddf 655 kind=0
 leaf fn 0 "vs.analyzer/java-lowering?"
-leaf meta 0 "vs.analyzer/gd-site?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01gd-site?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

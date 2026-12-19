@@ -1,12 +1,6 @@
-clojure.core/merge
 deref
-list
 nil?
 vs.analyzer/ty-quiet
 vs.analyzer/ty-state-sig
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

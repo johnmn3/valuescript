@@ -1,10 +1,10 @@
-+
 System/getenv
 ex-info
 mmap/load-i32
 nil?
-not=
 parse-long
+vs.core/num-add
+vs.core/num-not-equals
 vs.core/rt-kvmap-own
 vs.macros/defn-core
 vs.macros/when-core

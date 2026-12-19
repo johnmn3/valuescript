@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--nth--3
 source src/vs/core.vs
 span sha256:4623e7b66d986e6db5a1dd37bb4678c599b674e14658573858e21305cb61b073 2315
-module fn fn.wasm sha256:21bed7f9a449ecbc735905f2ff881152b5dab7782ea3c732b860eef307a92a1c 9742 kind=1
+module fn fn.wasm sha256:460b2310e2d9bb11f554596e920e7679eff98d03ea0e825d757fcd9d35d10d64 10678 kind=1
 module meta meta.wasm sha256:9c0aa2d4239ab07b1d30e176d3f31a11bb1df1d9aee6506f546153212e6e9914 678 kind=0
 leaf fn 0 "vs.core/rt-int32?"
 leaf fn 1 "vs.core/rt-kvec?"
@@ -73,5 +73,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-index-error
 inline vs.core/prog-h-lznth
 type 1 [:fn [[[:any :recursive-type] :long [:any [:no-summary "vs.core/rt-nil"]]] :nil]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

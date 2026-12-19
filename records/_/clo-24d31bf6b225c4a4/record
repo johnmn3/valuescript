@@ -1,0 +1,17 @@
+vs-record 1
+name clo-24d31bf6b225c4a4
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-24d31bf6b225c4a4 clo-24d31bf6b225c4a4.wasm sha256:10a395896530c78cff4cc0bd057976154b4e66480c8e6b29a9b5c51b9e9f27d7 1464 kind=1 cid=clo-24d31bf6b225c4a4 capc=0 argc=6 arity=70
+leaf clo-24d31bf6b225c4a4 0 "vs.core/num-ge"
+leaf clo-24d31bf6b225c4a4 1 "vs.core/num-add"
+leaf clo-24d31bf6b225c4a4 2 "java.lang.String/units"
+leaf clo-24d31bf6b225c4a4 3 "vs.core/char-count"
+leaf clo-24d31bf6b225c4a4 4 "vs.core/num-le"
+leaf clo-24d31bf6b225c4a4 5 "java.lang.String/fold-case"
+leaf clo-24d31bf6b225c4a4 6 "make-fn-value"
+leaf clo-24d31bf6b225c4a4 7 "subvec"
+leaf clo-24d31bf6b225c4a4 8 "mapv"
+leaf clo-24d31bf6b225c4a4 9 "vs.core/num-equals"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

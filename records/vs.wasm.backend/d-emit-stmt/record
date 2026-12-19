@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:fe1b5706c41a07bf115f3dd78d6491ffb31cc3ee3811ee3f2864a039845787ce 1349
 module fn fn.wasm sha256:8ac31500371dbff0983ba091d46393077d4b10fc90240ac6965aa114460c17c1 2350 kind=1
 module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
-module meta meta.wasm sha256:93c98dcf3c81d14e98cca2d6dd5ff4e8689fdb0cbc3083eb237f6b0de87b9f73 1045 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "\x01wasm\x00do"
 leaf fn 2 "vs.compiler-utils/dsl-list1"
@@ -32,26 +31,9 @@ leaf fn 23 "vs.compiler-utils/pair-form"
 leaf fn 24 "vs.compiler-utils/dsl-list2"
 leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
 leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
-leaf meta 0 "vs.wasm.backend/d-emit-stmt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-stmt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-stmt (THE STATEMENT POSITION, perf-1brc-emitter E7): a do's non-final form, its value discarded \xe2\x80\x94 an `if` a void if\x0a   (wasm/when when it has no else) whose arms are statements, a `do` its forms as statements, a literal nothing (the empty\x0a   wasm/do), any other form produced and dropped"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist1"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list1"]]]]]
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

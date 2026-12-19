@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/child-sha
 source src/vs/core.vs
 span sha256:e24af0735c3d867a770a7e0ae2a35a9fa2a073ba04f73a140966a32e0b11a20c 750
-module fn fn.wasm sha256:25a8aa10f3e1fc52cefa7c8960faeec5b3248c34b37f159ed66ee5b2d5d1e0eb 3055 kind=1
+module fn fn.wasm sha256:cf21a0512567db6e37064ce975c6ed7f5bff68264ae22d38126457af65ba76e3 3226 kind=1
 module clo-27cbe8a1537a6bf7 clo-27cbe8a1537a6bf7.wasm sha256:8bdbeac86f1edb8a1e9066f4b9b4c8e4e358a3fcc9d3af6c28332b725311e039 375 kind=1 cid=clo-27cbe8a1537a6bf7 capc=2 argc=1
 module meta meta.wasm sha256:4155e29663c72886f146e76d6ac97591f3d40ab2e7ef5e2583092f7dd3dd7790 660 kind=0
 leaf fn 0 "vs.core/rt-extcid-core"
@@ -63,5 +63,10 @@ inline vs.core/prog-h-child-cache
 inline vs.core/prog-h-child-ref
 inline vs.core/prog-h-nonzero32?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul [:any [:no-summary "vs.core/rt-extcid-core"]] t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/child-sha vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/child-sha vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/child-sha vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/eo-borrowed-at?
 source src/vs/analyzer.vs
 span sha256:51f7fd3ba9f6ca3d7bc8caa1d9f27b254ec9af721be740540227fb04c4e831e3 320
 module fn fn.wasm sha256:e569e35ac4286cd0fff80a029466ee5ea3d87d6b119533299442807ea867d618 4761 kind=1
-module meta meta.wasm sha256:1cbf8e0c26d9e120e9b4053a80d104fdd826929bf974006f66e4afa018efe510 695 kind=0
 leaf fn 0 "vs.analyzer/eo-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,24 +18,10 @@ leaf fn 11 "nth"
 leaf fn 12 "vs.core/char-count"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.core/rt-count-raw"
-leaf meta 0 "vs.analyzer/eo-borrowed-at?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-borrowed-at?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01argc"
-leaf meta 11 "\x01i"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-on?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] :boolean]]]
 typed 0 any,any,long>any fn$t0
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-borrowed-at? vs.analyzer/eo-on? System/getenv
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

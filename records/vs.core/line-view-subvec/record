@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-subvec
 source src/vs/core.vs
 span sha256:303a6058bdf0b979d2bf72b46b749c9715bcd1845d4326486e700dc1b1415150 855
-module fn fn.wasm sha256:1a02364d503212c4754dcb1c6d9defeed1778f315f5165e0fc45f0ddcd2783bf 5213 kind=1
+module fn fn.wasm sha256:2a5c300910d49e2d1abcebf3ec46b5abe7c5e85ec2b057b8badeb0940062fb2d 5369 kind=1
 module meta meta.wasm sha256:58cb1b1a53122fab6c6fd6a32d6377f04647d2ae16c5e4679aea7b3d749d81ef 686 kind=0
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/line-view-count"
@@ -53,5 +53,10 @@ inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] :long :nil] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/line-view-subvec vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/line-view-subvec vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/line-view-subvec vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

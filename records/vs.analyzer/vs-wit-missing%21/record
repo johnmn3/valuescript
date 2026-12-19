@@ -3,7 +3,6 @@ name vs.analyzer/vs-wit-missing!
 source src/vs/analyzer.vs
 span sha256:4c1d91f4cb658e57761c481b7be9121d61b62a933d51617eb9011ed5079d96f3 291
 module fn fn.wasm sha256:8ed31683f1189379020e2e1453af13c857dcb9776a8fd1f35d96abaf5764a777 2165 kind=1
-module meta meta.wasm sha256:b0d624cb957dfdaea234d9d827c74b3813d278e306a094d01367d45720309b95 716 kind=0
 leaf fn 0 ":require-wit "
 leaf fn 1 " \xe2\x80\x94 "
 leaf fn 2 " has no function export \""
@@ -22,26 +21,11 @@ leaf fn 14 " "
 leaf fn 15 ")"
 leaf fn 16 "vs.core/rt-scat"
 leaf fn 17 "vs.reader/reader-error!"
-leaf meta 0 "vs.analyzer/vs-wit-missing!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-wit-missing!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01exports"
-leaf meta 11 "\x01mns"
-leaf meta 12 "\x01path"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-join-names
 inline vs.analyzer/wm-export-names
 type 1 [:all [t0] [] [:fn [[:string t0 :string :string] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

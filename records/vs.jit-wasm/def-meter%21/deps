@@ -1,10 +1,8 @@
-clojure.core/merge
 conj
 ex-data
 ex-info
 ex-message
 get
-list
 nth
 some?
 str
@@ -15,11 +13,8 @@ vs.core/num-add
 vs.core/num-gt
 vs.core/num-lt
 vs.core/prog-h-catch?
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-supersede
-vs.core/rt-var-of-fn
 vs.jit-wasm/-u5-strget
 vs.jit-wasm/def-name-id
 vs.jit.wasm-builder/-wasm-buffer-slab-byte-at

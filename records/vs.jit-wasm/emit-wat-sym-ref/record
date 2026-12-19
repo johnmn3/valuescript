@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/emit-wat-sym-ref
 source src/vs/jit_wasm.vs
 span sha256:6ecc5e524e29b6add60b36a7d60d2ecca3a297d28619b48bb9bcba0b1f703288 347
-module fn fn.wasm sha256:2285213b2c1486a6fe7c92bc35916dc676a3e609155e1d89b115cfa8d57d5f41 1103 kind=1
-module meta meta.wasm sha256:1a5558f9fab2553676ac6a794c5389afb416227c382022426dc400a9d3b00b14 700 kind=0
+module fn fn.wasm sha256:9b3be9b7b76e9c1aa225d4f0f57443c63c9d20cb6f1b044c0042c7d4875736b9 1259 kind=1
 leaf fn 0 "vs.jit-wasm/symref-const-machine-type"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -13,22 +12,7 @@ leaf fn 5 "\x02:emitted"
 leaf fn 6 "vs.jit-wasm/symref-fnidx"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/emit-gap"
-leaf meta 0 "vs.jit-wasm/emit-wat-sym-ref"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit-wat-sym-ref"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01pos"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

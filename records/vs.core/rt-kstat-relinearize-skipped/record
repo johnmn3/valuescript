@@ -3,7 +3,6 @@ name vs.core/rt-kstat-relinearize-skipped
 source src/vs/core.vs
 span sha256:960b1bf0f38182e0c366ada3e6061f5cdb7d22c311b377c74667ced7709c52da 137
 module fn fn.wasm sha256:c62972d26ce9dce154137f664a1d71164454e61ce4012efb4ae91e936c6c83d8 800 kind=1
-module meta meta.wasm sha256:47a54bc650352410eed806181b659c8a2f4da7e74ee0985c1bafbb44f7666d00 670 kind=0
 leaf fn 0 " vs-arr-skip-lo"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -13,21 +12,10 @@ leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 " vs-arr-skip-hi"
 leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "vs.core/num-add"
-leaf meta 0 "vs.core/rt-kstat-relinearize-skipped"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rt-kstat-relinearize-skipped"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-skip-hi
 inline vs.core/prog-h-ea-skip-lo
 type 1 [:fn [[] [:any :call-any]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

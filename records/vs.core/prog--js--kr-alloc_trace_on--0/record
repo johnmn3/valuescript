@@ -3,21 +3,8 @@ name vs.core/prog--js--kr-alloc_trace_on--0
 source src/vs/core.vs
 span sha256:ad5a58a68ee004470abb05346e6d49e9de0c598b5207150bfe285d04e9a655ce 68
 module fn fn.wasm sha256:813b9ce47a787fc2a3dbeed448fbc893b6f159523926de3d16dc1b6da590cca6 354 kind=1
-module meta meta.wasm sha256:4e2657e162716dc336b7b5f8a93b5edcd0e960c475cad8dc546b000335b12b50 674 kind=0
 leaf fn 0 "vs.core/rt-alloc-trace-on"
-leaf meta 0 "vs.core/prog--js--kr-alloc_trace_on--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--js--kr-alloc_trace_on--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-alloc-trace-on"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

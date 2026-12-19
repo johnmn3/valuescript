@@ -1,9 +1,9 @@
 vs-record 1
 name java.nio.charset.cjk/iso2022jp-encode
 source src/java/nio/charset/cjk.vs
-span sha256:cefb2bb1b3452b4b1a715d8909b9311895a0c8dc47afdbfb4960ffc44783d385 704
-module fn fn.wasm sha256:5ab2bf85ae1712da3846c03eb57e68ad702ef9f8bc3ea1a066d50508c71ba168 2582 kind=1 arity=65
-leaf fn 0 "int"
+span sha256:60e5c1d519b367d3016db4245185adf64c507788c76c38a7a8a1b7ceef8705b5 626
+module fn fn.wasm sha256:aaa92df4456475965136b2857dc64870d39138763abb1ea22a5b0f4fe1eac2eb 3245 kind=1 arity=65
+leaf fn 0 "vs.core/num-int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "seq"
 leaf fn 3 "mapv"
@@ -11,22 +11,30 @@ leaf fn 4 "transient"
 leaf fn 5 "empty?"
 leaf fn 6 "persistent!"
 leaf fn 7 "bytes"
-leaf fn 8 "byte"
+leaf fn 8 "java.nio.charset.cjk/-esc-ascii"
 leaf fn 9 "conj"
 leaf fn 10 "apply"
 leaf fn 11 "first"
-leaf fn 12 "greater-or-equal"
-leaf fn 13 "less-or-equal"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "zipmap"
-leaf fn 16 "get"
-leaf fn 17 "rest"
-leaf fn 18 "conj!"
-leaf fn 19 "second"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-le"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "zipmap"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/rt-get-door"
+leaf fn 21 "vs.core/prog--get--2"
+leaf fn 22 "rest"
+leaf fn 23 "vs.core/rt-conj-door"
+leaf fn 24 "vs.core/prog--conj!--2"
+leaf fn 25 "byte"
+leaf fn 26 "java.nio.charset.cjk/-esc-jis"
+leaf fn 27 "second"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
-pipeline abi modules 123 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.cjk/iso2022jp-encode" ["s"] [1 :let "zh__seed1" [2 :call "java.nio.charset.cjk/code-points" [3 :var "s"]] [4 :loop [["cs" [5 :var "zh__seed1"]] ["jis?" [6 :const :false]] ["out" [7 :op "vector" []]]] [8 :if [9 :any "no-axiom empty?"] [10 :any "no-axiom apply"] [11 :let "c" [12 :any "no-axiom first"] [13 :let "j" [14 :if [15 :any "no-axiom <"] [16 :const nil] [17 :call "java.nio.charset.cjk/cp->jis" [18 :var "c"]]] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :any "no-axiom rest"] [23 :const :false] [24 :any "no-axiom clojure.core/conj!"]] [25 :if [26 :any "no-axiom nil?"] [27 :recur [28 :any "no-axiom rest"] [29 :const :false] [30 :any "no-axiom clojure.core/conj!"]] [31 :recur [32 :any "no-axiom rest"] [33 :const :true] [34 :any "no-axiom clojure.core/conj!"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.cjk/iso2022jp-encode" ["s"] [1 :let "zh__seed1" [2 :call "java.nio.charset.cjk/code-points" [3 :var "s"]] [4 :loop [["cs" [5 :var "zh__seed1"]] ["jis?" [6 :const :false]] ["out" [7 :op "vector" []]]] [8 :if [9 :any "no-axiom empty?"] [10 :any "no-axiom apply"] [11 :let "c" [12 :any "no-axiom first"] [13 :let "j" [14 :if [15 :any "op < on a non-number"] [16 :const nil] [17 :call "java.nio.charset.cjk/cp->jis" [18 :var "c"]]] [19 :if [20 :any "op < on a non-number"] [21 :recur [22 :any "no-axiom rest"] [23 :const :false] [24 :let "t__tdf331155934_0" [25 :if [26 :var "jis?"] [27 :op "conj" ["any" "any"] [28 :var "out"] [29 :const "#'java.nio.charset.cjk/-esc-ascii"]] [30 :var "out"]] [31 :let "x__tdf331155934_0" [32 :any "no-axiom byte"] [33 :let "r__tdf331155934_0" [34 :any "no-axiom vs.core/rt-conj-door"] [35 :if [36 :any "no-axiom vs.core/rt-same?"] [37 :var "r__tdf331155934_0"] [38 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [39 :if [40 :any "no-axiom nil?"] [41 :recur [42 :any "no-axiom rest"] [43 :const :false] [44 :let "t__tdf331155934_2" [45 :if [46 :var "jis?"] [47 :op "conj" ["any" "any"] [48 :var "out"] [49 :const "#'java.nio.charset.cjk/-esc-ascii"]] [50 :var "out"]] [51 :let "x__tdf331155934_2" [52 :any "no-axiom byte"] [53 :let "r__tdf331155934_2" [54 :any "no-axiom vs.core/rt-conj-door"] [55 :if [56 :any "no-axiom vs.core/rt-same?"] [57 :var "r__tdf331155934_2"] [58 :any "no-axiom vs.core/prog--conj!--2"]]]]]] [59 :recur [60 :any "no-axiom rest"] [61 :const :true] [62 :let "t__tdf331155934_4" [63 :if [64 :var "jis?"] [65 :var "out"] [66 :op "conj" ["any" "any"] [67 :var "out"] [68 :const "#'java.nio.charset.cjk/-esc-jis"]]] [69 :let "x__tdf331155934_4" [70 :any "no-axiom bytes"] [71 :let "r__tdf331155934_4" [72 :any "no-axiom vs.core/rt-conj-door"] [73 :if [74 :any "no-axiom vs.core/rt-same?"] [75 :var "r__tdf331155934_4"] [76 :any "no-axiom vs.core/prog--conj!--2"]]]]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

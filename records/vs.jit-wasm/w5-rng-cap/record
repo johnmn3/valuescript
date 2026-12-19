@@ -3,22 +3,9 @@ name vs.jit-wasm/w5-rng-cap
 source src/vs/jit_wasm.vs
 span sha256:b0d365f213697365aecbd3d3c39a7e47a13f9866c233b39c7505588be3e227ca 40
 module fn fn.wasm sha256:cdeb6dd4954aecdb2edb9317739c74349c4e54c8eb7b32eabf4fda10e81a3ef8 385 kind=1
-module meta meta.wasm sha256:795964d521fa9cf61a09069f57374be89e2f4a9d9e437314cae5ddb54b2fa4c0 642 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-rng-cap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-cap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

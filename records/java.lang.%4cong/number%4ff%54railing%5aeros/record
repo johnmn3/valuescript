@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Long/numberOfTrailingZeros
 source src/java/lang/Long.vs
 span sha256:77474701c5ecb6fd6f2098412538cf9cacea100588f96da1031edf0661fd14fe 397
-module fn fn.wasm sha256:dcccfbd162ebba29953b3401bcb9fcb27dec11218485fb424b0e9d144658e407 2779 kind=1 arity=65
+module fn fn.wasm sha256:eb6dfe2cce0636dd4b0929183ee70508038d9b65889ef7dc3931b3a47bde69c0 1779 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -15,20 +15,16 @@ leaf fn 8 "\x02:message"
 leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/rt-litkind"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.core/rt-litbits-lo"
-leaf fn 15 "vs.core/rt-litbits-hi"
-leaf fn 16 "java.lang.Number/two32"
-leaf fn 17 "lookup-value"
-leaf fn 18 "quot"
-leaf fn 19 "less-than"
-leaf fn 20 "values-not-equal"
-leaf fn 21 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div [:or :nil t0] :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub [:or :nil t0] t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] :long]]]
-pipeline abi modules 90 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Long/numberOfTrailingZeros" ["x"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "x"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :let "u" [10 :if [11 :any "no-axiom ="] [12 :call "java.lang.Long/-unsigned32" [13 :var "hi"]] [14 :var "lo"]] [15 :loop [["k" [16 :if [17 :any "no-axiom ="] [18 :const 32] [19 :const 0]]] ["u'1" [20 :var "u"]]] [21 :if [22 :any "no-axiom ="] [23 :const 64] [24 :if [25 :any "no-axiom ="] [26 :var "k"] [27 :recur [28 :any "no-axiom +"] [29 :any "no-axiom quot"]]]]]]]]]]
+leaf fn 12 "vs.core/num-float?"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-quot"
+type 1 [:all [t0] [[:Join :long [:or :nil t0] :long]] [:fn [[[:or :nil t0]] :long]]]
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Long/numberOfTrailingZeros" ["x"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :call "java.lang.Number/number-arg!" [4 :var "x"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :let "u" [10 :if [11 :any "= of other than numbers and chars"] [12 :call "java.lang.Long/-unsigned32" [13 :var "hi"]] [14 :var "lo"]] [15 :loop [["k" [16 :if [17 :any "= of other than numbers and chars"] [18 :const 32] [19 :const 0]]] ["u'1" [20 :var "u"]]] [21 :if [22 :any "= of other than numbers and chars"] [23 :const 64] [24 :if [25 :op "=" ["raw" "raw"] [26 :op "-" ["raw" "raw"] [27 :var "u'1"] [28 :op "*" ["raw" "raw"] [29 :const 2] [30 :op "quot" ["raw" "raw"] [31 :var "u'1"] [32 :const 2]]]] [33 :const 1]] [34 :var "k"] [35 :recur [36 :op "+" ["raw" "raw"] [37 :var "k"] [38 :const 1]] [39 :op "quot" ["raw" "raw"] [40 :var "u'1"] [41 :const 2]]]]]]]]]]]
 cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

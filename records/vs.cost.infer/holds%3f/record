@@ -3,7 +3,6 @@ name vs.cost.infer/holds?
 source src/vs/cost/infer.vs
 span sha256:f7a896319eed3fe6b3b6e494576e6bff8909654f48f501a65235643fb56c5d44 659
 module fn fn.wasm sha256:125653a34c061c185b7a35fcbb7a0b84d436a1225b6ccc5f70336db78cf770c2 1995 kind=1
-module meta meta.wasm sha256:453180cfa98467982050728938fc010e80ffda35462dea86b6df21cb638c634e 1158 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:no-alloc"
 leaf fn 2 "vs.core/num-equals"
@@ -15,25 +14,9 @@ leaf fn 7 "\x02:alloc"
 leaf fn 8 "\x02:sink-only"
 leaf fn 9 "\x02:unboxed"
 leaf fn 10 "\x02:balanced"
-leaf meta 0 "vs.cost.infer/holds?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01holds?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "true when a blocks bound (nil: none) satisfies the claim: :no-alloc a zero bound, [:alloc lf] a bound under lf term\x0a   by term, :sink-only any bound. :unboxed and :balanced are not statements about the blocks bound (the checker proves\x0a   them from the CIR and the kept line), so they hold here; a :sigma claim is a statement about the \xcf\x83 bound, never the\x0a   blocks bound, so it holds of no blocks bound (`unproved` reads the \xcf\x83 bound)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01claim"
-leaf meta 12 "\x01bound"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/lf-zero?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t1 [:key :coef] t2] [:Get t1 [:key :const] t3] [:Seqable t0 t7] [:Seqable t2 t4] [:Seqable t3 t5] [:Seqable t4 t6]] [:fn [[t0 t1] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

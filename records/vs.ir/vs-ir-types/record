@@ -3,21 +3,8 @@ name vs.ir/vs-ir-types
 source src/vs/ir.vs
 span sha256:77df56f4d6067ff09465b693da8894b3d56ba36b798ccdb457a93de1bf37af26 44
 module fn fn.wasm sha256:823e3a1d1da68d5e9e82c823e93db6d11f226db3fc7d271579bf0feb7996e3c1 355 kind=1
-module meta meta.wasm sha256:5b7b2ff5b51ea4276f9963832a75b3a4cb31fa38a2d5e56fdfaa5d9a27ea6537 632 kind=0
 leaf fn 0 "vs.ir/__vs-irTypesRegistry"
-leaf meta 0 "vs.ir/vs-ir-types"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-ir-types"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.ir/__vs-irTypesRegistry"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

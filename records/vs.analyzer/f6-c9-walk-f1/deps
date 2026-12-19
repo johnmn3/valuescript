@@ -1,7 +1,5 @@
-clojure.core/merge
 deref
 form-nth
-list
 nil?
 not
 reset!
@@ -11,8 +9,4 @@ vs.analyzer/f1-on?
 vs.analyzer/f1-sites
 vs.analyzer/f1-walk
 vs.analyzer/par-inner
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

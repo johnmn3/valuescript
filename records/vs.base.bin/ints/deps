@@ -1,9 +1,9 @@
-<
 binary-ubyte
 conj!
-count
-inc
 persistent!
 transient
 vs.base.bin/bin
+vs.core/char-count
+vs.core/num-inc
+vs.core/num-lt
 vs.macros/defn-core

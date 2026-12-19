@@ -1,0 +1,11 @@
+vs-record 1
+name clo-dcfca493eca7795f
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-dcfca493eca7795f clo-dcfca493eca7795f.wasm sha256:74de5bebc879683b918a3c1d9846d3dba7f57223ebeaf23e949ff3455d85951f 573 kind=1 cid=clo-dcfca493eca7795f capc=0 argc=1 arity=65
+leaf clo-dcfca493eca7795f 0 "java.util.Date/-local-fields"
+leaf clo-dcfca493eca7795f 1 "\x02:minute"
+leaf clo-dcfca493eca7795f 2 "vs.core/rt-get-door"
+leaf clo-dcfca493eca7795f 3 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

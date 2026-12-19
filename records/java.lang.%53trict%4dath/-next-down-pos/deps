@@ -1,9 +1,12 @@
--
-<
-=
->
+==
 java.lang.StrictMath/-bexp
 java.lang.StrictMath/-pow2
-nth
+vs.core/num-gt
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog--nth--2
+vs.core/rt-dbl-bits
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/and-core
 vs.macros/defn-core

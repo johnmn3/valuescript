@@ -50,6 +50,8 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Counted [:or :nil t2]] [:Join :nil [:tuple t3 :boolean] :nil] [:Seqable [:or :nil t2] t8]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:tuple [:any [:no-summary "vs.kernel-collections/reader_accum_new"]] [:any [:no-summary "vs.form-runtime/formNth"]] [:any [:no-summary "vs.form-runtime/formNth"]] [:any :ambiguous]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t2] [:tuple [:any [:no-summary "vs.compiler-utils/acc"]] [:any [:no-summary "vs.compiler-utils/pair-form"]] [:any [:no-summary "vs.compiler-utils/pair-form"]] [:any [:no-summary "vs.jit-wasm/w5-typed-raw-noted?"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.macros/-leg-field-impls
 source src/vs/macros.vs
 span sha256:6eda3ffbb3c9b6c607d6d602b70d4c4bfcfe765b703282a1f82903c15e9b3ee0 78
 module fn fn.wasm sha256:45e2ccc14b2a2011b81c711bf15c919f68fd1d89e405a644f2c6715f870186c1 1560 kind=1
-module meta meta.wasm sha256:556c9cf615798c9546c144da049b9d32994b5e0aef15735ff8efa14208f4660b 745 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -14,25 +13,10 @@ leaf fn 6 "vs.kernel-collections/reader_accum_push"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.form-runtime/makeVector"
 leaf fn 9 "vs.macros/-leg-field-impls-l"
-leaf meta 0 "vs.macros/-leg-field-impls"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-leg-field-impls"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01names"
-leaf meta 10 "\x01impls"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-leg-field-impls*
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

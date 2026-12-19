@@ -2,26 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/jvm-read-scalar-block
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:aff6ff626aa7bb18fa94b153d80a1cd19221536a6152666188c398e85e3fc7c4 362
-module meta meta.wasm sha256:a550369f88c31e86bfbc7655938b79232eee96c0dd1e77b190b6e3d27cd0b2b5 941 kind=0
 module fn fn.wasm sha256:acc09f46695f4da9bb7464aba87317b2b79b5e85c90b7ca86cca8c6fb0b8ae25 4218 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.alloc/jvm-read-scalar-block"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jvm-read-scalar-block"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Read the primitive value from a scalar value block (JVM).\x0a        Takes an explicit sio."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01slab-off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
@@ -44,13 +25,10 @@ leaf fn 18 "eve.codec/eve-bytes->value"
 leaf fn 19 "vs.core/num-long"
 leaf fn 20 "vs.core/num-add"
 leaf fn 21 "mmap/i32"
-inline eve.codec/decode
-inline eve.deftype-proto.alloc/decode-class-idx
-inline eve.deftype-proto.data/slab-size
-inline eve.slab-io/read-bytes
 type 1 [:fn [[:nil :long] [:any [:arity "vs.core/num-bor" 4]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/jvm-read-scalar-block" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

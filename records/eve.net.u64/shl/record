@@ -2,27 +2,7 @@ vs-record 1
 name eve.net.u64/shl
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:e99e6e22bfa75756ef1fcb3b7e26597007dce01acc4768b3120fae4a60986eca 200
-module meta meta.wasm sha256:6823243a95008bfb4aa63895989208110d13666679b92ba04e67b0a26f000ad6 834 kind=0
-module fn fn.wasm sha256:d00946f5896251f4b9454bb7abc42905e132e76405e9419b8dd12513bc4686a2 2847 kind=1 arity=66
-leaf meta 0 "eve.net.u64/shl"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.u64"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01shl"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a << n mod 2^64, 0 \xe2\x89\xa4 n < 64"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01h"
-leaf meta 12 "\x01l"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01n"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:27d34c075fcbaf9118ee34562797009f919f576960bf28f391d6770cb1796fc7 3003 kind=1 arity=66
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "eve.net.u64/POW2"
@@ -40,11 +20,12 @@ leaf fn 13 "identity"
 leaf fn 14 "vs.core/num-zero?"
 leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "vs.core/num-sub"
-inline eve.net.u64/shl32
-inline eve.net.u64/u32
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t1 t4] [:Arith :sub :long t2 t3] [:Arith :sub t1 :long t2] [:Seqable t0 t5]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 454 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.u64/shl" ["p__0" "n"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :any "no-axiom vs.core/num-zero?"] [9 :op "vector" ["any" "any"] [10 :var "h"] [11 :var "l"]] [12 :if [13 :op "<" ["raw" "raw"] [14 :var "n"] [15 :const 32]] [16 :any "vector-items"] [17 :any "vector-items"]]]]]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

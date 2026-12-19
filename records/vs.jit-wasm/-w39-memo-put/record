@@ -3,30 +3,12 @@ name vs.jit-wasm/-w39-memo-put
 source src/vs/jit_wasm.vs
 span sha256:741adca9a1408d4b0dcaea517870646053cbff402123bca32a8ab029cabbff81 252
 module fn fn.wasm sha256:7c967cd8980ddb2ec753d106014e0a37337eafe647f0268ee5886ad3eded5c47 1540 kind=1
-module meta meta.wasm sha256:f6a6ddd7f820036c9ccd1fd309a8ce48ac3fbca6392e3f8a40b03758eb57eb6d 724 kind=0
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/num-gt"
-leaf meta 0 "vs.jit-wasm/-w39-memo-put"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-w39-memo-put"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01kslot"
-leaf meta 11 "\x01vslot"
-leaf meta 12 "\x01key0"
-leaf meta 13 "\x01v"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-w39-key
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join :long t3 t5]] [:fn [[t0 t1 t2 [:or :nil t3] t4] t4]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

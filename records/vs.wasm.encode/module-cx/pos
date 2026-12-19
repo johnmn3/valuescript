@@ -15,54 +15,53 @@ b0+183 2 3 37 3 53
 b0+296 2 3 16 3 157
 b0+305 2 3 69 3 152
 b0+307 2 3 91 3 101
-b0+346 2 3 77 3 151 vs.compiler-utils/dsl-list2
-b0+348 2 3 138 3 148
-b0+387 2 3 115 3 149 vs.wasm.encode/item
-b0+883 2 3 102 3 150 vs.wasm.encode/global-type
-b0+2104 2 3 77 3 151 vs.compiler-utils/dsl-list2
-b0+2114 2 3 69 3 152
-b0+2118 2 3 16 3 157
-b0+2157 2 3 11 3 158 vs.wasm.encode/lst
-b0+2421 2 3 5 8 118 vs.wasm.encode/lst
-b0+2427 2 4 16 6 38
-b0+2440 2 4 29 4 31
-b0+2442 2 4 16 6 38
-b0+2479 2 4 37 4 55
-b0+2592 2 4 33 6 37
-b0+2599 2 5 58 5 70
-b0+2638 2 5 50 5 129
-b0+2640 2 5 72 5 128
-b0+2642 2 5 86 5 95
-b0+2652 2 5 80 5 127 vs.wasm.encode/lst
-b0+2658 2 5 105 5 114
-b0+2668 2 5 98 5 115 vs.wasm.encode/vform
-b0+2932 2 5 80 5 127 vs.wasm.encode/lst
-b0+2938 2 5 85 5 126
-b0+2983 2 5 116 5 125
-b0+2993 2 5 85 5 126
-b0+2995 2 5 80 5 127 vs.wasm.encode/lst
-b0+3259 2 5 72 5 128
-b0+3263 2 4 33 6 37
-b0+3297 2 4 16 6 38
-b0+3298 2 4 11 6 39 vs.wasm.encode/lst
-b0+3562 2 3 5 8 118 vs.wasm.encode/lst
-b0+3568 2 7 11 7 19 vs.wasm.encode/lst
-b0+3830 2 3 5 8 118 vs.wasm.encode/lst
-b0+3836 2 7 20 7 28 vs.wasm.encode/lst
-b0+4098 2 3 5 8 118 vs.wasm.encode/lst
-b0+4104 2 8 16 8 115
-b0+4117 2 8 29 8 31
-b0+4119 2 8 16 8 115
-b0+4156 2 8 37 8 56
-b0+4269 2 8 16 8 115
-b0+4278 2 8 72 8 110
-b0+4280 2 8 92 8 105
-b0+4319 2 8 87 8 108
-b0+4327 2 8 80 8 109 vs.wasm.encode/vform
-b0+4591 2 8 72 8 110
-b0+4595 2 8 16 8 115
-b0+4634 2 8 11 8 116 vs.wasm.encode/lst
-b0+4898 2 3 5 8 118 vs.wasm.encode/lst
-b0+4904 2 3 10 8 117
-b0+4918 2 3 5 8 118 vs.wasm.encode/lst
-b0+5182 0 0 0 0 0
+b0+346 2 3 138 3 148
+b0+385 2 3 115 3 149 vs.wasm.encode/item
+b0+881 2 3 102 3 150 vs.wasm.encode/global-type
+b0+2258 2 3 77 3 151
+b0+2262 2 3 69 3 152
+b0+2266 2 3 16 3 157
+b0+2305 2 3 11 3 158 vs.wasm.encode/lst
+b0+2565 2 3 5 8 118 vs.wasm.encode/lst
+b0+2571 2 4 16 6 38
+b0+2584 2 4 29 4 31
+b0+2586 2 4 16 6 38
+b0+2623 2 4 37 4 55
+b0+2736 2 4 33 6 37
+b0+2743 2 5 58 5 70
+b0+2782 2 5 50 5 129
+b0+2784 2 5 72 5 128
+b0+2786 2 5 86 5 95
+b0+2796 2 5 80 5 127 vs.wasm.encode/lst
+b0+2802 2 5 105 5 114
+b0+2812 2 5 98 5 115 vs.wasm.encode/vform
+b0+3072 2 5 80 5 127 vs.wasm.encode/lst
+b0+3078 2 5 85 5 126
+b0+3123 2 5 116 5 125
+b0+3133 2 5 85 5 126
+b0+3135 2 5 80 5 127 vs.wasm.encode/lst
+b0+3395 2 5 72 5 128
+b0+3399 2 4 33 6 37
+b0+3433 2 4 16 6 38
+b0+3434 2 4 11 6 39 vs.wasm.encode/lst
+b0+3694 2 3 5 8 118 vs.wasm.encode/lst
+b0+3700 2 7 11 7 19 vs.wasm.encode/lst
+b0+3958 2 3 5 8 118 vs.wasm.encode/lst
+b0+3964 2 7 20 7 28 vs.wasm.encode/lst
+b0+4222 2 3 5 8 118 vs.wasm.encode/lst
+b0+4228 2 8 16 8 115
+b0+4241 2 8 29 8 31
+b0+4243 2 8 16 8 115
+b0+4280 2 8 37 8 56
+b0+4393 2 8 16 8 115
+b0+4402 2 8 72 8 110
+b0+4404 2 8 92 8 105
+b0+4443 2 8 87 8 108
+b0+4451 2 8 80 8 109 vs.wasm.encode/vform
+b0+4711 2 8 72 8 110
+b0+4715 2 8 16 8 115
+b0+4754 2 8 11 8 116 vs.wasm.encode/lst
+b0+5014 2 3 5 8 118 vs.wasm.encode/lst
+b0+5020 2 3 10 8 117
+b0+5034 2 3 5 8 118 vs.wasm.encode/lst
+b0+5294 0 0 0 0 0

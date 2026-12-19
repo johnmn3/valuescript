@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/ses-ns-has-macro?
 source src/vs/analyzer.vs
 span sha256:c9d7398be4585a0ac6a9db69d57d485fc6595fd9501c9863d33dcc514f214365 268
-module fn fn.wasm sha256:7d157c1c95710cc07dfe9b4c88fe786bc084e781d325138126846128ce16f8c0 1400 kind=1
-module meta meta.wasm sha256:0b1aca77f81a7899f7807599aa8c317e46837b7765f02d620cb593146f7b279c 674 kind=0
+module fn fn.wasm sha256:3e39dc67a875655e83632e6a6e3893b89f6e8c32b1f8dce3abc7207790b01d60 1556 kind=1
 leaf fn 0 "vs.analyzer/mx-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,20 +12,8 @@ leaf fn 5 "form-count"
 leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "js-nth"
-leaf meta 0 "vs.analyzer/ses-ns-has-macro?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ses-ns-has-macro?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nsn"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

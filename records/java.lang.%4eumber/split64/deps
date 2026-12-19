@@ -1,12 +1,6 @@
-*
-+
--
-/
-<
-=
-java.lang.Number/floor-num
-java.lang.Number/two32
-vs.core/rt-litbits-hi
-vs.core/rt-litbits-lo
-vs.core/rt-litkind
+vs.core/num-band
+vs.core/num-float?
+vs.core/num-long
+vs.core/num-shr
+vs.core/rt-lng-bits
 vs.macros/defn-core

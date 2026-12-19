@@ -1,0 +1,27 @@
+vs-record 1
+name clo-edfd28873778dbae
+source src/java/util/Iterator.vs
+span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
+module clo-edfd28873778dbae clo-edfd28873778dbae.wasm sha256:c7ee99c6a1d9faabce7a772329fa85c409d079f80c9ca3c8ffeef189f7a1f856 1637 kind=1 cid=clo-edfd28873778dbae capc=0 argc=1 arity=65
+leaf clo-edfd28873778dbae 0 "\x02:remove"
+leaf clo-edfd28873778dbae 1 "vs.core/rt-get-door"
+leaf clo-edfd28873778dbae 2 "vs.core/prog--get--2"
+leaf clo-edfd28873778dbae 3 "\x02:last"
+leaf clo-edfd28873778dbae 4 "deref"
+leaf clo-edfd28873778dbae 5 "\x02:vs-type"
+leaf clo-edfd28873778dbae 6 "java.lang.UnsupportedOperationException"
+leaf clo-edfd28873778dbae 7 "\x02:message"
+leaf clo-edfd28873778dbae 8 "remove"
+leaf clo-edfd28873778dbae 9 "\x02:cause"
+leaf clo-edfd28873778dbae 10 "vs.core/rt-kvmap-own"
+leaf clo-edfd28873778dbae 11 "throw-error"
+leaf clo-edfd28873778dbae 12 "vs.core/num-lt"
+leaf clo-edfd28873778dbae 13 "java.lang.IllegalStateException"
+leaf clo-edfd28873778dbae 14 "\x02:items"
+leaf clo-edfd28873778dbae 15 "vs.core/rt-nth-door"
+leaf clo-edfd28873778dbae 16 "vs.core/prog--nth--2"
+leaf clo-edfd28873778dbae 17 "vs.core/rt-lng-bits"
+leaf clo-edfd28873778dbae 18 "vs.core/rt-reset-door"
+leaf clo-edfd28873778dbae 19 "vs.core/prog--reset!--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/coll-hex-byte
 source src/vs/core.vs
 span sha256:5f704f7cc75309f1242162307c4b361e39ca4756315570b40b77a08797ecc7ec 271
-module fn fn.wasm sha256:1306e194ab9056eb93782b15001c4956ffcecebc1c1e92620a47128c6a6a28ac 1184 kind=1
-module meta meta.wasm sha256:c74070f10b12ffcf68072c55aed0d4520a8f5b6a1c994314b5545c2598a7aaeb 656 kind=0
+module fn fn.wasm sha256:b4dfbcc1438948785e02b42e02e64ccb5949679391479cf23a9221f35de71625 1496 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "0123456789abcdef"
 leaf fn 2 "charAt"
@@ -12,21 +11,9 @@ leaf fn 4 "vs.core/__vs-strConcat"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/num-sub"
-leaf meta 0 "vs.core/coll-hex-byte"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-hex-byte"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2] [:Join t0 t2 t1]] [:fn [[t0] [:any [:interop "charAt"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

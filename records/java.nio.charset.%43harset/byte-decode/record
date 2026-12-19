@@ -1,17 +1,19 @@
 vs-record 1
 name java.nio.charset.Charset/byte-decode
 source src/java/nio/charset/Charset.vs
-span sha256:79c1a4514431714eb964cf3ab4883f7a95993ec92edc1d96a98e55f8ebf27035 105
-module fn fn.wasm sha256:9c0829d777f1189eb4dbf3e60e0971e0cdd4277a9f7ea47e037ddc93991255ba 685 kind=1 arity=66
-leaf fn 0 "clo-75873a9353e3c532"
-leaf fn 1 "count"
+span sha256:18111b9f693599de1e43c05d1cd9576c094d541f37e5431856f608fa7d2a6beb 118
+module fn fn.wasm sha256:75fd0b2aaab08fe070eecc090ef0b43d152956672ace6dd7224f4d9f5e8b3696 698 kind=1 arity=66
+leaf fn 0 "clo-5cec4e381d4e03fe"
+leaf fn 1 "vs.core/byte-count"
 leaf fn 2 "range"
 leaf fn 3 "map"
 leaf fn 4 "java.nio.charset.Charset/-from-code-points"
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join t2 :boolean t3]] [:fn [[[:or :nil t0] [:fn [[[:any [:interop "charCodeAt"]]] t1]]] [:any :apply-unknown]]]]
-pipeline abi modules 132 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join t2 :boolean t3]] [:fn [[[:or :nil t0] [:fn [[[:any [:interop "charCodeAt"]]] t1]]] [:any :apply-unknown]]]]
+pipeline abi modules 129 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/byte-decode" ["bs" "f"] [1 :call "java.nio.charset.Charset/-from-code-points" [2 :any "no-axiom map"]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

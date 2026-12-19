@@ -2,7 +2,6 @@ clojure.core/apply
 clojure.core/concat
 clojure.core/hash-map
 clojure.core/list
-clojure.core/merge
 clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -12,7 +11,6 @@ first
 gensym
 interleave
 into
-list
 map
 mapcat
 mapv
@@ -21,13 +19,9 @@ symbol?
 vs.core/num-equals
 vs.core/prog--get--2
 vs.core/prog--str--2
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-str2-door
-vs.core/rt-var-of-fn
 vs.macros/case-core
 vs.macros/defn-core

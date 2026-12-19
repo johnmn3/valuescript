@@ -3,7 +3,6 @@ name vs.core/prog-h-xf-span
 source src/vs/core.vs
 span sha256:f8b7e5274dec31ebc026d66df27aaf66b7ce67621bbdf4fe5776cd87407f27b1 411
 module fn fn.wasm sha256:c30ff3301ae7efc5c931966a62bd791fe498f428c2a0eb2c1c6fb119f0229907 1326 kind=1
-module meta meta.wasm sha256:8afae18b946fb255ba6243b1ed49e9fc4bb20c34b46dd6919733523cd5fa24df 919 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,27 +11,10 @@ leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-xf-span"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xf-span"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The transducer of a stage list's stages [i, j), composed in order; nil for an\x0a  empty span. par-xf-apply's split-merge arm cuts a transducer at its first\x0a  non-stateless stage with this."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sg"
-leaf meta 12 "\x01i"
-leaf meta 13 "\x01j"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t5] [:Arith :add t3 :long t4] [:Join t5 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-nil"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

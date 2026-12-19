@@ -3,7 +3,6 @@ name vs.toolchain.meter/remap
 source src/vs/toolchain/meter.vs
 span sha256:893c847242ebb8e1f84acc23c575bfbc4b91de722ac77211000f68029bb2485e 489
 module fn fn.wasm sha256:e5d0a46911231f93e81422ee9383bcea15e0efbc31f23f06920f954ea2a99e4f 2287 kind=1
-module meta meta.wasm sha256:503eb218ecf4d53abf3d810522727e8594a338f64bac67031e609c7aef5f8115 865 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -14,26 +13,9 @@ leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-le"
 leaf fn 9 "vs.core/num-double"
-leaf meta 0 "vs.toolchain.meter/remap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01remap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the new offset of old offset o, by breakpoints bps [old new \xe2\x80\xa6] ascending in old: the last breakpoint at or before\x0a   o, moved as it moved"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bps"
-leaf meta 12 "\x01o"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 t4 t5] [:Arith :sub t1 t3 t4] [:Counted t0] [:Join t1 t5 t2] [:Seqable t0 t3]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

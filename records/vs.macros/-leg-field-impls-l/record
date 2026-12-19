@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-leg-field-impls-l
 source src/vs/macros.vs
 span sha256:bc3686d8d2574936971d5c517c3bce50426df9a83f6c53e16977ad625a1a9ea4 826
-module fn fn.wasm sha256:502769be34f640a49dd101b67f8b5b002bdb781c925416733f68d75755187f5c 4263 kind=1
+module fn fn.wasm sha256:c7c07f970739a10c1f656a9ac1b49fd24b7575f897ede1d73adf503e59f66b5a 4575 kind=1
 module meta meta.wasm sha256:721812ebcdee38c583869cea5f32d8d0e148648174ba54e3c332522b4c24616a 778 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
@@ -40,5 +40,7 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

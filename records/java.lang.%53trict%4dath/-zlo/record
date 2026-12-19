@@ -1,17 +1,24 @@
 vs-record 1
 name java.lang.StrictMath/-zlo
 source src/java/lang/StrictMath.vs
-span sha256:6533cab469395c0953655b3f605b29890ed1ceb0a05e1311ca35e42f348f65c1 556
-module fn fn.wasm sha256:66e3e7608b54d67ccff843a9144932b48d5086c51c2537e810c0776d87319afa 1647 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "NaN?"
-leaf fn 2 "quot"
-leaf fn 3 "java.lang.StrictMath/-bexp"
-leaf fn 4 "nth"
-leaf fn 5 "java.lang.StrictMath/-pow2"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42] [[:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t17 :double t18] [:Arith :mul t19 :double t20] [:Arith :mul t2 :double t3] [:Arith :mul t21 :double t22] [:Arith :mul t23 :double t24] [:Arith :mul t25 :double t26] [:Arith :mul t27 :double t28] [:Arith :mul t27 :long t35] [:Arith :mul t29 :double t30] [:Arith :mul t3 :double t4] [:Arith :mul t31 :double t32] [:Arith :mul t33 :double t34] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Arith :quot t4 :long t5] [:Arith :sub :long t0 t37] [:Arith :sub :long t6 t36] [:Join [:tuple :long t2] [:tuple :long t39] t41] [:Join [:tuple :long t40] t41 t42] [:Join t0 t38 t1] [:Join t10 t9 t13] [:Join t12 t11 t39] [:Join t14 t13 t21] [:Join t16 t15 t11] [:Join t18 t17 t40] [:Join t20 t19 t17] [:Join t22 t21 t27] [:Join t24 t23 t15] [:Join t26 t25 t19] [:Join t28 t27 t31] [:Join t3 t2 t7] [:Join t30 t29 t23] [:Join t32 t31 t25] [:Join t34 t33 t29] [:Join t35 t27 t33] [:Join t36 t6 t38] [:Join t37 t0 t2] [:Join t8 t7 t9] [:Seqable t42 :none]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-zlo" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom NaN?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom ="] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom ="]]]]]]] [18 :var "x"] [19 :let "a" [20 :call "java.lang.StrictMath/-fabs" [21 :var "x"]] [22 :let "r" [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom *"] [26 :let "em" [27 :call "java.lang.StrictMath/-bexp" [28 :var "a"]] [29 :any "no-axiom *"]]] [30 :if [31 :any "no-axiom <"] [32 :any "no-axiom -"] [33 :var "r"]]]]]]
-cost none :any 3
+span sha256:73caf98e22108cec88d16c6bf1e1edb0b2295c7cab456d1afa9d9dc20bb87e97 286
+module fn fn.wasm sha256:5e0a8758ad0e657363bf462c671ec14302e916457277e4937e93586bc453dd8b 1293 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-dbl"
+leaf fn 3 "vs.core/rt-litbits-hi"
+leaf fn 4 "vs.core/rt-litbits-lo"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-nth-door"
+leaf fn 8 "vs.core/prog--nth--2"
+leaf fn 9 "vs.core/num-uint"
+leaf fn 10 "vs.core/rt-dbl-bits"
+type 1 [:all [t0 t1] [[:Join t0 :double t1]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-zlo" ["x"] [1 :if [2 :any "no-axiom NaN?"] [3 :var "x"] [4 :call "java.lang.StrictMath/-from-words" [5 :call "java.lang.StrictMath/-hi" [6 :var "x"]] [7 :const 0]]]]
+cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

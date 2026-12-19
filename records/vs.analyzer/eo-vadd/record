@@ -3,29 +3,15 @@ name vs.analyzer/eo-vadd
 source src/vs/analyzer.vs
 span sha256:cc4b223424a4452c0ad82801e994661076b81982a44d8b4b4d17cb21f06abaa2 53
 module fn fn.wasm sha256:a5d7a14efb8e22737f701771015af57dc0c83343a41d3736d1b3ee55132e0597 1598 kind=1
-module meta meta.wasm sha256:318720a4a029fdf6b02ebab25ba654d809c8537526bf8e1e0214dc01e117d794 664 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "conj"
-leaf meta 0 "vs.analyzer/eo-vadd"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-vadd"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t0 t1 t3] [:Counted t0] [:Join t0 t3 t2] [:Seqable t0 t4]] [:fn [[t0 t1] t2]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/esc-subst
 source src/vs/analyzer.vs
 span sha256:3d494a0cc759b80532b688c484f355b2cfe2b2a64fa804413891c004c93820cc 598
 module fn fn.wasm sha256:2075b12c4acae1b25b528162aaa1b9e8015e5dd32843cd3c075ff7b32188e166 2399 kind=1
-module meta meta.wasm sha256:68028dc4b8a22c66223863c2db3bd956e41adeb9bd43b111079946bcd076c3a6 684 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -14,24 +13,10 @@ leaf fn 6 "vs.analyzer/esc-subst"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-list"
 leaf fn 9 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/esc-subst"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-subst"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01from"
-leaf meta 11 "\x01to"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

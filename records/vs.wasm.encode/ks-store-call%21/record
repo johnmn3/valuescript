@@ -3,7 +3,6 @@ name vs.wasm.encode/ks-store-call!
 source src/vs/wasm/encode.vs
 span sha256:71efce23a3c4972c9c75e26a00bf49ee9af2e9db468beb72d246110e4f5f2479 760
 module fn fn.wasm sha256:31c13ab96ce7b903a9b983da5b3c2ade6954bf9145021fe8fa021193954ab3c9 5464 kind=1
-module meta meta.wasm sha256:0408f98bf39f03466e2680d9a8f7ec014a5d930a3fd46553c5449c023c7034b3 892 kind=0
 leaf fn 0 "\x01ks_store32"
 leaf fn 1 "vs.wasm.encode/ks-call!"
 leaf fn 2 "\x01ks_store8"
@@ -28,28 +27,10 @@ leaf fn 20 "\x02:encode"
 leaf fn 21 "vs.wasm.encode: "
 leaf fn 22 "vs.core/rt-kvmap-own"
 leaf fn 23 "throw-error"
-leaf meta 0 "vs.wasm.encode/ks-store-call!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ks-store-call!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a lowered store's shim call over the address and value on the stack (transpile.vs ks-store-call)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01op"
-leaf meta 13 "\x01h"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-uleb"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

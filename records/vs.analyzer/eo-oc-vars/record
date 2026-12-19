@@ -3,11 +3,8 @@ name vs.analyzer/eo-oc-vars
 source src/vs/analyzer.vs
 span sha256:317f002e1fafc0692a72d5bafd7c3646da5934ecdb8545eac19a9d1bb3504792 26
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
-module meta meta.wasm sha256:9c8d7129a18f4b990a362544fb1b63687b3eb9f48a7dc2bf2384257b839c2512 412 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/eo-oc-vars"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:tuple]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

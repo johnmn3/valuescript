@@ -3,7 +3,6 @@ name vs.analyzer/rd-em-walk
 source src/vs/analyzer.vs
 span sha256:9540f7699ebec07888f0e5263e48f2ca13cb745e973c3b55169bff42c84f6182 675
 module fn fn.wasm sha256:c0fd5f434bc086d38bfc22f5eaa213b7c324eb23ceaa528095c82afbdb7c786f 2771 kind=1
-module meta meta.wasm sha256:f51874fabe4492c6618f0d43301d88ab388afebbb339edebcb105e52540c7df1 671 kind=0
 leaf fn 0 "vs.analyzer/rd-em-has?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/rd-em-consumer"
@@ -21,24 +20,11 @@ leaf fn 13 "vs.analyzer/accumulator-3"
 leaf fn 14 "vs.analyzer/make-list"
 leaf fn 15 "vs.analyzer/reader-accum-push"
 leaf fn 16 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/rd-em-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-em-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-em-map?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

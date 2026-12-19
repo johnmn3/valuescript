@@ -3,29 +3,14 @@ name vs.core/prog-h-takedrop-nonfinite
 source src/vs/core.vs
 span sha256:f84983ee68de312725f038dd3c51edff89fbd8b9fe24ceffeb379497ad2b5dcb 234
 module fn fn.wasm sha256:f4d25498aeba073e6f72425ac294f355469dd3c257d893d6246d8915c8e90737 939 kind=1
-module meta meta.wasm sha256:cba7638d05590dc27f80eaa15a0e066870e0fb1e460eb6270ad2dea6b95bba06 709 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-list0"
 leaf fn 3 "vs.core/rt-num"
 leaf fn 4 "vs.core/num-gt"
-leaf meta 0 "vs.core/prog-h-takedrop-nonfinite"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-takedrop-nonfinite"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nn"
-leaf meta 10 "\x01c"
-leaf meta 11 "\x01drop?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--pos?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-idx"]] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-list0"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

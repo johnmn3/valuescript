@@ -3,7 +3,6 @@ name vs.analyzer/vs-let*
 source src/vs/analyzer.vs
 span sha256:9a6a6edba0b122dbf32589cd89b868fa9b07ee34c3cc2205bfdf3da88a46ad14 356
 module fn fn.wasm sha256:f0c6d095d83136ff07568df551fe045e94134d2927f7b4fd98202ad4819be343 1860 kind=1
-module meta meta.wasm sha256:90f60867ab545b9927998211d01a68a36af02f0d8b86b8299f5a8f7862f4d192 700 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -19,25 +18,10 @@ leaf fn 11 "Bad binding form, expected symbol, got: "
 leaf fn 12 "vs.analyzer/vs-form-to-string"
 leaf fn 13 "str"
 leaf fn 14 "vs.analyzer/ns-op-throw"
-leaf meta 0 "vs.analyzer/vs-let*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-let*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nsc"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/let*-bad-binding
 inline vs.analyzer/vs-let
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[:nil [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,16 +1,10 @@
 clojure.core/identical?
-clojure.core/merge
 clojure.core/nth
 get
-list
 nil?
 not
 string?
 vs.core/num-not-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.infer/in?
 vs.cost.infer/s-starts?
 vs.cost.infer/scalar

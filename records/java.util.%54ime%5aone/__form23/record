@@ -6,6 +6,6 @@ module meta meta.wasm sha256:4e928c6082c6754f449552de947cf9a9f6b851913ed69a09f87
 leaf meta 0 "java.util.TimeZone/-last-sunday"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 13 stream
+pipeline abi modules 11 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

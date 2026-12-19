@@ -3,7 +3,6 @@ name vs.cost.axioms/rows
 source src/vs/cost/axioms.vs
 span sha256:037e4b49adcbb648335a1d2fafb0fa605e001dc57a830c8b9d6b2e6b9b4bc43e 37478
 module value value.wasm sha256:289908326c88ab4af11ae5e7b71969830249a98ffbbe0c66dbf623031ada2e6b 35753 kind=2
-module meta meta.wasm sha256:b24e9878e82c64ae0e4182636f793f6e11c5f7648c2b21d47ebcba4180dfb1a7 409 kind=0
 leaf value 0 "vector"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "conj"
@@ -250,9 +249,7 @@ leaf value 242 "u7_axiom_pins_test/sigma-node"
 leaf value 243 "src/vs/toolchain/meter.vs inject: sigma v1 (docs/metering.md) charges each block of a metered module, at its start, the S0 weights of its instructions (1 each; 0 for nop drop block loop unreachable return else end): a CIR node's own instructions in the definition's module, at most 8 a node, and a counted loop's trip one node more (its test and its branch back). An op's or a call's work in another module (a core fn reached by name, a callee) is not this module's: an op row's :sigma is 0, a callee's is its certificate's. MEASURED (pair P1 of ts/unit-7, 2026-12-14, vs.toolchain.meter/profile of a counted long loop's module): a trip 29, over its 10 charges"
 leaf value 244 "u7_axiom_pins_test/sigma-entry"
 leaf value 245 "src/vs/toolchain/meter.vs inject: the S2 entry fee (1 a function entered) and what the module runs around the body's nodes once a call (its generic entry and the arguments' reads, the frame's scopes opened and closed, the answer), at most 128. MEASURED (pair P1, the same profile): the entry's blocks 36, the exit's 13 and 2"
-leaf meta 0 "vs.cost.axioms/rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:map [:any :union-width] [:any :union-width]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

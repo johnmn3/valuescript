@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-rem
 source src/vs/jit_wasm.vs
 span sha256:75dded813e452a8478dd1ca7eb953f683b911a2b95d50006a029f9f1030d9049 193
-module fn fn.wasm sha256:3c6e0f6fad29b5d0e35c05ca23efa85ef606b098651b98a2f2bf8fb310a07107 2749 kind=1
-module meta meta.wasm sha256:f1eef76ca79a28fa4710a3cda93f186349fe05a0910bae33a06374687e500bba 670 kind=0
+module fn fn.wasm sha256:23a7bf257afef30811909db94c608083683f76bb2ca5909b5241739b2740ccfb 2905 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,24 +12,11 @@ leaf fn 5 "vs.core/rt-vec-lit"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/num-sub"
 leaf fn 8 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-rng-rem"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-rem"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rng-min
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :sub :long t1 t5] [:Arith :sub :long t3 t4] [:Arith :sub t6 :long t3] [:Join :nil t7 t2] [:Join [:tuple :long t9] [:tuple t4 t3] t7] [:Join t5 t1 t6] [:Join t8 t3 t9] [:Seqable t0 t8]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

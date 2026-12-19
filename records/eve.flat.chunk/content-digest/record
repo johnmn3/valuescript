@@ -2,31 +2,13 @@ vs-record 1
 name eve.flat.chunk/content-digest
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ccb3b0556957d9ae7dfad4e843d483f99bfee19cfbef746955ddedf3a0a758df 117
-module meta meta.wasm sha256:89b43c292823576a9d2521920701812c4324a205dcedbdaaedfc2e0feebc8193 869 kind=0
 module fn fn.wasm sha256:d6d2be0a1fa31eed1bfb00f6b65eb20471de7eb2e47080fa3d3baaa902cf2038 497 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/content-digest"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01content-digest"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The handle's content digest (FORMAT-V1 \xc2\xa78), or nil when it has none."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01h"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IFlatDigest--vs-t--digest"
 leaf fn 1 "vs.core/rt-ptc-call1"
-inline eve.flat.chunk/digest-of
 type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.flat.chunk/IFlatDigest"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/content-digest" ["h"] [1 :call "eve.flat.chunk/digest-of" [2 :var "h"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

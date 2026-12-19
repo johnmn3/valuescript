@@ -3,7 +3,6 @@ name vs.wasm.backend/d-emit-nsdefshas-arm
 source src/vs/wasm/backend.vs
 span sha256:be89c558c5a79c52e4952f2556654855bbf07c5bbbfeedcea29eff6586d9e4f9 2218
 module fn fn.wasm sha256:12fd2851d88c8628a3704d461b62279ac318482033ae8ad1de55e8e171546b43 5013 kind=1
-module meta meta.wasm sha256:4178dc264cdf1aeee6ac85d750be6c8859ac07d837ca1212d49b8171f0950ed5 1017 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "l"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -51,33 +50,15 @@ leaf fn 43 "lookup-value"
 leaf fn 44 "vs.compiler-utils/pair"
 leaf fn 45 "vs.core/num-add"
 leaf fn 46 "vs.core/num-double"
-leaf meta 0 "vs.wasm.backend/d-emit-nsdefshas-arm"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-nsdefshas-arm"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-nsdefshas-arm: ns-defs-has? \xe2\x80\x94 resolve the NSCTX abs, then a native byte-compare scan of its defs SET form\x0a   (@+32) for the name, the 0/1 verdict boxed to a BOOL; abs < 0 is unreachable. Scratch locals from base -> [form mt]"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01base"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-nsctx-abs
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:interop "_scanBase"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/scan-base"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

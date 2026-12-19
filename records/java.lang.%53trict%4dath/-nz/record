@@ -2,13 +2,14 @@ vs-record 1
 name java.lang.StrictMath/-nz
 source src/java/lang/StrictMath.vs
 span sha256:2cfc9493f785b0cadaf6182a356d0bdf5562fe2e11a367483d70b76c7936014d 14
-module value value.wasm sha256:094d4ce0594c96238ddd0e342ef47905f47216809cdea152847d091ec2e2806a 480 kind=2
+module value value.wasm sha256:bfaab07bcdeb3dd9fb3f544a2cbe6686cc0bca564e6581c11b0686787ae10ced 499 kind=2
 leaf value 0 "java.lang.StrictMath/-nz"
-leaf value 1 "vs--neg-zero"
+leaf value 1 "vs.core/rt-dbl-bits"
 leaf value 2 "vs.core/rt-def-set!"
 type 1 :double
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.StrictMath/-nz" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

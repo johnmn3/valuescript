@@ -1,0 +1,9 @@
+vs-record 1
+name clo-f243db4d5147a092
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
+module clo-f243db4d5147a092 clo-f243db4d5147a092.wasm sha256:b84015c4113b6a49221fe2b1e626c9c4e19ddf397786baad2fa91a9cdbaf682e 607 kind=1 cid=clo-f243db4d5147a092 capc=2 argc=1 arity=67
+leaf clo-f243db4d5147a092 0 "clo-37a55cd3529cff95"
+leaf clo-f243db4d5147a092 1 "lazy-seq*"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

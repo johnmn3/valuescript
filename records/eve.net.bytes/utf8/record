@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.bytes/utf8
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:64f5c3c5aeef13ac26a708192756a7d0cb439dc2858533ef1c015e1bffaf8f67 1316
-module meta meta.wasm sha256:796c8da1b84f1eb52e584eaf6854c1680cd0741dd2b7c2e0992ec4bd6e6c53d6 969 kind=0
-module fn fn.wasm sha256:448afbac90aa6399a1e8c64c9bbb32ee4e31d65706a31da217fd81d3d78259a6 5621 kind=1 arity=65
-leaf meta 0 "eve.net.bytes/utf8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bytes"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01utf8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the UTF-8 bytes of a string, a binary \xe2\x80\x94 by code point, so a host's string type does not matter (a lone surrogate\x0a   is encoded as its own three bytes, as the portable reference always has)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:dc1ce096617d0defd16a188c247d3f45a3514c05b26ab81e2f67556ab332417b 6272 kind=1 arity=65
 leaf fn 0 "seq"
 leaf fn 1 "transient"
 leaf fn 2 "first"
@@ -63,12 +45,11 @@ leaf fn 38 "vs.core/rt-store!"
 leaf fn 39 "vs.core/rt-acc-set"
 leaf fn 40 "aset"
 leaf fn 41 "vs.core/num-inc"
-inline eve.encoding/make-bytes
-inline eve.encoding/utf16-units
-inline eve.net.bytes/fresh
 type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 452 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bytes/utf8" ["s"] [1 :let "us" [2 :call "eve.encoding/utf16-units" [3 :var "s"]] [4 :let "n" [5 :any "count-receiver"] [6 :let "out" [7 :call "eve.encoding/make-bytes" [8 :op "*" ["box" "box"] [9 :const 3] [10 :var "n"]]] [11 :let "put" [12 :fn []] [13 :loop [["i" [14 :const 0]] ["p" [15 :const 0]]] [16 :if [17 :any "no-axiom vs.core/num-ge"] [18 :call "eve.net.bytes/fresh" [19 :var "out"] [20 :var "p"]] [21 :let "c" [22 :any "dom nth"] [23 :let "pair?" [24 :let "and__0" [25 :any "no-axiom vs.core/num-ge"] [26 :if [27 :var "and__0"] [28 :let "and__1" [29 :any "no-axiom vs.core/num-le"] [30 :if [31 :var "and__1"] [32 :op "<" ["raw" "raw"] [33 :op "inc" ["raw"] [34 :var "i"]] [35 :var "n"]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :let "cp" [39 :if [40 :var "pair?"] [41 :op "+" ["raw" "raw" "raw"] [42 :const 65536] [43 :op "*" ["raw" "raw"] [44 :op "-" ["raw" "raw"] [45 :var "c"] [46 :const 55296]] [47 :const 1024]] [48 :op "-" ["raw" "raw"] [49 :any "dom nth"] [50 :const 56320]]] [51 :var "c"]] [52 :recur [53 :if [54 :var "pair?"] [55 :op "+" ["raw" "raw"] [56 :var "i"] [57 :const 2]] [58 :op "inc" ["raw"] [59 :var "i"]]] [60 :if [61 :op "<" ["raw" "raw"] [62 :var "cp"] [63 :const 128]] [64 :let "p'1" [65 :var "p"] [66 :let "x" [67 :var "cp"] [68 :let "_" [69 :any "no-axiom clojure.core/aset"] [70 :op "inc" ["raw"] [71 :var "p'1"]]]]] [72 :if [73 :op "<" ["raw" "raw"] [74 :var "cp"] [75 :const 2048]] [76 :let "p'2" [77 :any "lcall"] [78 :let "x'1" [79 :op "+" ["raw" "raw"] [80 :const 128] [81 :any "no-axiom vs.core/num-mod"]] [82 :let "_'1" [83 :any "no-axiom clojure.core/aset"] [84 :op "inc" ["raw"] [85 :var "p'2"]]]]] [86 :if [87 :op "<" ["raw" "raw"] [88 :var "cp"] [89 :const 65536]] [90 :let "p'3" [91 :any "lcall"] [92 :let "x'2" [93 :op "+" ["raw" "raw"] [94 :const 128] [95 :any "no-axiom vs.core/num-mod"]] [96 :let "_'2" [97 :any "no-axiom clojure.core/aset"] [98 :op "inc" ["raw"] [99 :var "p'3"]]]]] [100 :let "p'4" [101 :any "lcall"] [102 :let "x'3" [103 :op "+" ["raw" "raw"] [104 :const 128] [105 :any "no-axiom vs.core/num-mod"]] [106 :let "_'3" [107 :any "no-axiom clojure.core/aset"] [108 :op "inc" ["raw"] [109 :var "p'4"]]]]]]]]]]]]]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,9 @@ vs-record 1
 name eve.jlog/open
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c15ee0514c5fdaa935f15e50863de46f9ed26ddde4eeb7b4cf32d279e627a2ef 1236
-module meta meta.wasm sha256:563792c63932565187a662c6440dc72cfdcaba8241527c2ff374f3f1b25e86d9 1140 kind=0
 module fn fn.wasm sha256:c00ad5a0553b57d964950bae0935297a33926dafb994d1607017c21e54d34694 533 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:de61d2d5f18b19cb401e703df5828858fce522ebf5da3e530a076039ffce45ec 489 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:7b13202a77acbaf5217e1a4e3fa4b68324b3c51ece673b82aa8d20688dfabe36 7437 kind=1 arity=67
-leaf meta 0 "eve.jlog/open"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01open"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Open the existing log at PATH (waiting up to TIMEOUT-MS for its creator to\x0a   finish), mapped with REGION-OPTS (create!'s :region). Throws on a wrong\x0a   magic, version or layout: a log is never overwritten (a version-1 log, the snapshot log of a development build of\x0a   this log, is refused too)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01path"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01timeout-ms"
-leaf meta 14 "\x01region-opts"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.jlog/open"
@@ -95,17 +75,12 @@ leaf fn.2 62 "\x02:r"
 leaf fn.2 63 "\x02:mask"
 leaf fn.2 64 "\x02:nonce"
 leaf fn.2 65 "\x02:data-off"
-inline eve.jlog/await-magic
-inline eve.jlog/check-syncable!
-inline eve.jlog/data-offset
-inline eve.jlog/file-bytes
-inline eve.jlog/handle
-inline eve.jlog/pow2?
-inline eve.mem/-load-i32
-inline eve.region/open-mmap-region
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil :string] t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil :string] t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/open" [] [1 :any "no typed core"]]
 cost none :any 1
+caps wasi:cli/environment
+caps-path wasi:cli/environment eve.jlog/open eve.jlog/open eve.region/open-mmap-region vs.base.region/map-file! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

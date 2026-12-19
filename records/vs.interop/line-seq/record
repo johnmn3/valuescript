@@ -2,28 +2,31 @@ vs-record 1
 name vs.interop/line-seq
 source src/vs/interop.vs
 span sha256:a2594ffcce2d0a427e513611c6c0ea808b0bd36a13e2be182b424ed5de04cbb0 1131
-module fn fn.wasm sha256:4dfd3f52b9566bc8e9204699de4ebc961ebd224458f4bebfcfffa618de0711c8 1986 kind=1 arity=65
+module fn fn.wasm sha256:418f8f398717d7a59c9422bb9eef3e01f41ec047e50e75f423110e8fb1989968 2551 kind=1 arity=65
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/prog-h-lines-view"
-leaf fn 4 "vs.core/prog-h-stream-lines"
-leaf fn 5 "map?"
-leaf fn 6 "java.io.BufferedReader"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "get"
-leaf fn 9 "\x02:st"
-leaf fn 10 "vs.core/-atom?"
-leaf fn 11 "deref"
-leaf fn 12 "readLine"
-leaf fn 13 "vs.interop/invoke"
-leaf fn 14 "clo-0bd21a470aad969d"
-leaf fn 15 "lazy-seq*"
-leaf fn 16 "cons"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/prog-h-lines-view"
+leaf fn 5 "vs.core/prog-h-stream-lines"
+leaf fn 6 "map?"
+leaf fn 7 "java.io.BufferedReader"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "get"
+leaf fn 10 "\x02:st"
+leaf fn 11 "vs.core/-atom?"
+leaf fn 12 "deref"
+leaf fn 13 "readLine"
+leaf fn 14 "vs.interop/invoke"
+leaf fn 15 "clo-0bd21a470aad969d"
+leaf fn 16 "lazy-seq*"
+leaf fn 17 "cons"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :st] [:atom t1]] [:Get [:or :nil t0] [:key :st] [:atom t2]] [:Get [:or :nil t0] [:key :st] [:atom t3]] [:Get [:or :nil t0] [:key :vs-type] t4]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/prog-h-lines-view"]]]]]
-pipeline abi modules 3 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.interop/line-seq" ["rdr"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/rt-stream?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :any "no-axiom vs.core/prog-h-lines-view"] [9 :if [10 :any "no-axiom vs.core/rt-stream?"] [11 :any "no-axiom vs.core/prog-h-stream-lines"] [12 :if [13 :let "and__0'1" [14 :any "no-axiom map?"] [15 :if [16 :var "and__0'1"] [17 :let "and__1" [18 :any "no-axiom ="] [19 :if [20 :var "and__1"] [21 :let "and__2" [22 :any "no-axiom vs.core/-atom?"] [23 :if [24 :var "and__2"] [25 :let "and__3" [26 :any "no-axiom vs.core/rt-stream?"] [27 :if [28 :var "and__3"] [29 :any "no-axiom not"] [30 :var "and__3"]]] [31 :var "and__2"]]] [32 :var "and__1"]]] [33 :var "and__0'1"]]] [34 :any "no-axiom vs.core/prog-h-lines-view"] [35 :let "line" [36 :call "vs.interop/invoke" [37 :var "rdr"] [38 :const :other]] [39 :if [40 :any "no-axiom nil?"] [41 :const nil] [42 :any "no-axiom cons"]]]]]]]
+pipeline abi modules 2 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "vs.interop/line-seq" ["rdr"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/rt-stream?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :any "no-axiom vs.core/prog-h-lines-view"] [9 :if [10 :any "no-axiom vs.core/rt-stream?"] [11 :any "no-axiom vs.core/prog-h-stream-lines"] [12 :if [13 :let "and__0'1" [14 :any "no-axiom map?"] [15 :if [16 :var "and__0'1"] [17 :let "and__1" [18 :any "= of other than numbers and chars"] [19 :if [20 :var "and__1"] [21 :let "and__2" [22 :any "no-axiom vs.core/-atom?"] [23 :if [24 :var "and__2"] [25 :let "and__3" [26 :any "no-axiom vs.core/rt-stream?"] [27 :if [28 :var "and__3"] [29 :any "no-axiom not"] [30 :var "and__3"]]] [31 :var "and__2"]]] [32 :var "and__1"]]] [33 :var "and__0'1"]]] [34 :any "no-axiom vs.core/prog-h-lines-view"] [35 :let "line" [36 :call "vs.interop/invoke" [37 :var "rdr"] [38 :const :other]] [39 :if [40 :any "no-axiom nil?"] [41 :const nil] [42 :any "no-axiom cons"]]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,26 +3,8 @@ name vs.wasm.encode/od-put-str
 source src/vs/wasm/encode.vs
 span sha256:93b6c41ac026d0fc60b0ab2ec464db205d2d3e15c9cf11ff626129b4ef1f323f 53
 module fn fn.wasm sha256:17ed5288df4fae28c901a921135fdc4ff524996c10d6cc2d36db17301ed3a88a 364 kind=1
-module meta meta.wasm sha256:0127d477cfebd293db9b8175102f04d9b4e678c6b2fbf1b5f78d9a2eccc3ce69 749 kind=0
 leaf fn 0 "vs.wasm.encode/__vs-rt-strput"
-leaf meta 0 "vs.wasm.encode/od-put-str"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01od-put-str"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01buf"
-leaf meta 10 "\x01p"
-leaf meta 11 "\x01s"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.wasm.encode/__vs-rt-strput"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,5 @@
-clojure.core/merge
 form-count
 form-nth
-list
 nil?
 not
 vs.analyzer/__vs-jsConcat
@@ -38,10 +36,6 @@ vs.analyzer/wit-result
 vs.analyzer/wit-type
 vs.core/num-equals
 vs.core/num-gt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

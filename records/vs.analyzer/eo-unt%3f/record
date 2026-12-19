@@ -3,7 +3,6 @@ name vs.analyzer/eo-unt?
 source src/vs/analyzer.vs
 span sha256:bfdd48f981377bb6943127516b4440150f550b4bb961b1968bc85860651ebbef 333
 module fn fn.wasm sha256:46b9e0dc03271ba29b4e9a28e03745eeda8e7c7db6c8891fa952cdc2f9675453 2792 kind=1
-module meta meta.wasm sha256:e225d7e3a6935228670eeb4354f8a6ce331bc0e0718ba871a084d8c5f0c3de8a 666 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "r:"
@@ -12,23 +11,9 @@ leaf fn 4 "vs.core/rt-count-raw"
 leaf fn 5 "vs.core/char-count"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/eo-unt?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-unt?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01bit"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-has?
 type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0 :long] :boolean]]]
 typed 0 any,long>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

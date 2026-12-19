@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.bigops/modmul-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:98a22abee2bb936da2741567b66e0766ebc7ffe25322697c958cfa03f782b32e 171
-module meta meta.wasm sha256:81f5b2d7dd9a9d8ce5f0ce32c8034d7c1364c83042afc68b7de8b0679b2d7d93 785 kind=0
 module fn fn.wasm sha256:6c74dbe337225708b9de18acf78d5cbe4b952771195974ffa57bff2324b39d27 1063 kind=1 arity=68
-leaf meta 0 "eve.net.bigops/modmul-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bigops"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01modmul-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ops"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:from-be"
@@ -31,9 +13,9 @@ leaf fn 6 "\x02:mul"
 leaf fn 7 "\x02:mod"
 leaf fn 8 "vs.core/char-count"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t1] [:Get t3 [:key :from-be] [:fn [[t1] t4]]] [:Get t3 [:key :mod] [:fn [[t4 t4] t5]]] [:Get t3 [:key :mul] [:fn [[t5 t5] t4]]] [:Get t3 [:key :to-be] [:fn [[t5 :long] t2]]] [:Join [:map :keyword t6] t0 t3] [:Seqable t0 [:tuple :keyword t6]]] [:fn [[t0 t1 t1 t1] t2]]]
-pipeline abi modules 451 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bigops/modmul-bytes" ["ops" "a" "b" "n"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "from-be" [9 :any "dom get"] [10 :let "to-be" [11 :any "dom get"] [12 :let "mul" [13 :any "dom get"] [14 :let "mod" [15 :any "dom get"] [16 :let "n'" [17 :any "lcall"] [18 :any "lcall"]]]]]]]]]
 cost none :any 5
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

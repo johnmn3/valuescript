@@ -1,0 +1,14 @@
+vs-record 1
+name clo-546430924cbc42f0
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-546430924cbc42f0 clo-546430924cbc42f0.wasm sha256:7694330f6e8ac2f8669e7e8d2f8f10d49dc866b2deaf8f3d2f7d0f08dc31fe12 1228 kind=1 cid=clo-546430924cbc42f0 capc=0 argc=5 arity=69
+leaf clo-546430924cbc42f0 0 "vs.core/num-ge"
+leaf clo-546430924cbc42f0 1 "vs.core/num-add"
+leaf clo-546430924cbc42f0 2 "java.lang.String/units"
+leaf clo-546430924cbc42f0 3 "vs.core/char-count"
+leaf clo-546430924cbc42f0 4 "vs.core/num-le"
+leaf clo-546430924cbc42f0 5 "subvec"
+leaf clo-546430924cbc42f0 6 "vs.core/num-equals"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

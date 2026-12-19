@@ -2,9 +2,9 @@ vs-record 1
 name vs.interop/java-hash
 source src/vs/interop.vs
 span sha256:804f7a48c22fa5b0fa4aff2a96d6318b3fe7c8202fa23a90018d6023cb1221e5 339
-module fn fn.wasm sha256:84be1e57aac0f6a892b925937161bd45cf580854285a31f5f6792ca537740706 1227 kind=1 arity=65
+module fn fn.wasm sha256:86351191ceab0a7674087e3207cae429bf3c74bdcf6dd19ce9fa0b067a664356 1248 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
-leaf fn 1 "less-than"
+leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
@@ -15,9 +15,11 @@ leaf fn 8 "hashCode"
 leaf fn 9 "vs.interop/-own-method"
 leaf fn 10 "hash"
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-pipeline abi modules 3 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 1 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/java-hash" ["x"] [1 :if [2 :call "vs.interop/-object?" [3 :var "x"]] [4 :let "f" [5 :call "vs.interop/-own-method" [6 :call "vs.interop/class-name-of" [7 :var "x"]] [8 :const :other]] [9 :if [10 :any "no-axiom nil?"] [11 :any "no-axiom hash"] [12 :any "lcall"]]] [13 :any "no-axiom hash"]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

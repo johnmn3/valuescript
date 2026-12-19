@@ -3,7 +3,6 @@ name vs.macros/flush-split-merge
 source src/vs/macros.vs
 span sha256:457497eb42854d14e4054324bf93ef6c0a29ba6a962a4ea5de5c42681bbcae29 953
 module fn fn.wasm sha256:083fb9b500aaa6d6e8b2c2f2ecb400765e0e00b2c8bef3e48c05995349e26c15 14133 kind=1
-module meta meta.wasm sha256:c15f94e5f90deffd594504137a1143e1a0c22a2e051955d321e555dfaed83114 789 kind=0
 leaf fn 0 "chunk__sm"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.macros/-step-head-name"
@@ -36,25 +35,6 @@ leaf fn 28 "vs.macros/compose-xfs"
 leaf fn 29 "apply"
 leaf fn 30 "concat"
 leaf fn 31 "vs.macros/-form-conj3"
-leaf meta 0 "vs.macros/flush-split-merge"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flush-split-merge"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01result"
-leaf meta 10 "\x01prefix"
-leaf meta 11 "\x01stateful"
-leaf meta 12 "\x01followups"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list1
 inline vs.macros/-list2
@@ -65,5 +45,7 @@ inline vs.macros/-vec1
 inline vs.macros/arr-push
 inline vs.macros/m-auto-par-chunk-size-get
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

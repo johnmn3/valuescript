@@ -3,25 +3,13 @@ name eve.deftype-proto.serialize/FAST_TAG_SAB_VEC
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:db89d0492ee79ac599b20a31de03bd1359bb8dfec96695c4fdf39717dcdf5ba3 35
 module value value.wasm sha256:9d413fd383d53231a1aad3d011f76ff544524f2aca63cd027591771d16763bed 482 kind=2
-module meta meta.wasm sha256:547bb9df286f7150acd0129faf410a0f1fb96cec7625427883956d40b59604bb 734 kind=0
 leaf value 0 "eve.deftype-proto.serialize/FAST_TAG_SAB_VEC"
 leaf value 1 "vs.core/rt-def-set!"
-leaf meta 0 "eve.deftype-proto.serialize/FAST_TAG_SAB_VEC"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.serialize"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01FAST_TAG_SAB_VEC"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:const"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :long
-pipeline abi modules 326 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 244 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/FAST_TAG_SAB_VEC" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

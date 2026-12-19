@@ -1,0 +1,21 @@
+vs-record 1
+name clo-9ebea5fb25d1d210
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-9ebea5fb25d1d210 clo-9ebea5fb25d1d210.wasm sha256:73ed095c157a86eddaefd8d699f9f2db63440131548dde57bc494897c19e45d2 903 kind=1 cid=clo-9ebea5fb25d1d210 capc=0 argc=1 arity=65
+leaf clo-9ebea5fb25d1d210 0 "\x02:derive"
+leaf clo-9ebea5fb25d1d210 1 "vs.core/rt-get-door"
+leaf clo-9ebea5fb25d1d210 2 "vs.core/prog--get--2"
+leaf clo-9ebea5fb25d1d210 3 "\x01reify"
+leaf clo-9ebea5fb25d1d210 4 "\x01eve.flat.source\x00IFieldSource"
+leaf clo-9ebea5fb25d1d210 5 "\x01-field"
+leaf clo-9ebea5fb25d1d210 6 "\x01_"
+leaf clo-9ebea5fb25d1d210 7 "\x01kw"
+leaf clo-9ebea5fb25d1d210 8 "vs.core/rt-vec-lit"
+leaf clo-9ebea5fb25d1d210 9 "\x01get"
+leaf clo-9ebea5fb25d1d210 10 "\x01vals__"
+leaf clo-9ebea5fb25d1d210 11 "list"
+leaf clo-9ebea5fb25d1d210 12 "\x01-field-map"
+leaf clo-9ebea5fb25d1d210 13 "\x01-source-bytes"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

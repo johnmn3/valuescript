@@ -2,11 +2,17 @@ vs-record 1
 name java.lang.Double/binary-exponent
 source src/java/lang/Double.vs
 span sha256:1bcb06357d4bc7777a0bdd7dc3747f120d3de4b4d70d9f78ff5d77dcb3b2f46b 354
-module fn fn.wasm sha256:958acf80dc8cf76d9b32801c15c299b45adac61204268b6435168accf9ca7aa9 880 kind=1 arity=65
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t1 :double t2] [:Arith :div t1 :long t3] [:Arith :mul t1 :double t4] [:Arith :mul t1 :long t5] [:Join t0 t3 t6] [:Join t6 t2 t7] [:Join t7 t5 t8] [:Join t8 t4 t1]] [:fn [[t0] :long]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/binary-exponent" ["a"] [1 :loop [["a'1" [2 :var "a"]] ["e" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :recur [7 :call "/" [8 :var "a'1"] [9 :const :other]] [10 :any "no-axiom +"]] [11 :if [12 :any "no-axiom >="] [13 :recur [14 :call "/" [15 :var "a'1"] [16 :const :other]] [17 :any "no-axiom +"]] [18 :if [19 :any "no-axiom <"] [20 :recur [21 :any "no-axiom *"] [22 :any "no-axiom -"]] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom *"] [27 :any "no-axiom -"]] [28 :var "e"]]]]]]]
+module fn fn.wasm sha256:518ad4303492b7760e1e0a2246805cf7a00add988b8b278728451a6599aac830 3612 kind=1 arity=65
+leaf fn 0 "vs.core/rt-dbl-bits"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :div t1 :double t2] [:Arith :mul t1 :double t3] [:Join t0 t2 t4] [:Join t4 t2 t5] [:Join t5 t3 t6] [:Join t6 t3 t1]] [:fn [[t0] :long]]]
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/binary-exponent" ["a"] [1 :loop [["a'1" [2 :var "a"]] ["e" [3 :const 0]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :recur [7 :any "no-axiom vs.core/num-div"] [8 :op "+" ["raw" "raw"] [9 :var "e"] [10 :const 32]]] [11 :if [12 :any "no-axiom vs.core/num-ge"] [13 :recur [14 :any "no-axiom vs.core/num-div"] [15 :op "+" ["raw" "raw"] [16 :var "e"] [17 :const 1]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "a'1"] [21 :const :other]] [22 :recur [23 :op "*" ["raw" "raw"] [24 :var "a'1"] [25 :const :other]] [26 :op "-" ["raw" "raw"] [27 :var "e"] [28 :const 32]]] [29 :if [30 :op "<" ["raw" "raw"] [31 :var "a'1"] [32 :const :other]] [33 :recur [34 :op "*" ["raw" "raw"] [35 :var "a'1"] [36 :const :other]] [37 :op "-" ["raw" "raw"] [38 :var "e"] [39 :const 1]]] [40 :var "e"]]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

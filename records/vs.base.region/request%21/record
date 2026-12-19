@@ -3,7 +3,7 @@ name vs.base.region/request!
 source src/vs/base/region.vs
 span sha256:1b94f44937d30afb441bd585c764ea7d0854bd2e788c5ef104042a6b88adf5b6 2015
 module fn fn.wasm sha256:be1772b54656e0a515d55e2461b20bcb5726a3f34ba8949503f21e67ad28ddde 705 kind=1 arity=70
-module fn.1 fn.1.wasm sha256:78c48ec3db1680b5ba033398e231d39fc3f97ca5a5815ad5b7aace76624e696b 3643 kind=1 arity=71
+module fn.1 fn.1.wasm sha256:b2d0e5dd6696e5e73364c334cf511c4510c6d2ee9e307dad413b98ae83c8a776 6864 kind=1 arity=71
 leaf fn 0 "vs.base.region/request!"
 leaf fn.1 0 "vs.base.region/-doorbell"
 leaf fn.1 1 "lookup-value"
@@ -15,24 +15,28 @@ leaf fn.1 6 "vs.core/rt-kvmap-own"
 leaf fn.1 7 "ex-info"
 leaf fn.1 8 "throw-error"
 leaf fn.1 9 "parse-long"
-leaf fn.1 10 "mmap/load-i32"
-leaf fn.1 11 "values-not-equal"
+leaf fn.1 10 "vs.core/num-add"
+leaf fn.1 11 "mmap/load-i32"
 leaf fn.1 12 "vs.mmap: the doorbell is not served (version word is not 1)"
 leaf fn.1 13 "\x02:doorbell"
 leaf fn.1 14 "reset!"
 leaf fn.1 15 "mmap/cas-i32!"
-leaf fn.1 16 "mmap/wait-i32"
-leaf fn.1 17 "vs.core/rt-drop-own"
-leaf fn.1 18 "mmap/store-i32!"
-leaf fn.1 19 "mmap/i64!"
-leaf fn.1 20 "vs.base.region/-path!"
-leaf fn.1 21 "values-equal"
-leaf fn.1 22 "vs.mmap: the host did not answer the doorbell within 10 s"
-leaf fn.1 23 "vs.base.region/-answer!"
-leaf fn.1 24 "mmap/i64"
+leaf fn.1 16 "vs.core/rt-lng-bits"
+leaf fn.1 17 "vs.core/rt-dbl-bits"
+leaf fn.1 18 "mmap/wait-i32"
+leaf fn.1 19 "vs.core/rt-drop-own"
+leaf fn.1 20 "mmap/store-i32!"
+leaf fn.1 21 "mmap/i64!"
+leaf fn.1 22 "vs.base.region/-path!"
+leaf fn.1 23 "vs.mmap: the host did not answer the doorbell within 10 s"
+leaf fn.1 24 "vs.base.region/-answer!"
+leaf fn.1 25 "mmap/i64"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [] [:fn [[t0 t1 t2 t3 t4 [:or :nil t5]] [:any [:no-summary "mmap/load-i32"]]] [[t6 t7 t8 t9 t10 [:or :nil t11] [:or :nil [:fn [[[:any :ambiguous]] t12]]]] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.region/request!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

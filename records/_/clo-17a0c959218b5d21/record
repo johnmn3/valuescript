@@ -1,0 +1,10 @@
+vs-record 1
+name clo-17a0c959218b5d21
+source src/java/lang/Class.vs
+span sha256:bd48bf1dcf604a4c039f57ee1033157124f4f96760e18b98ba8c2b867d2a30ab 583
+module clo-17a0c959218b5d21 clo-17a0c959218b5d21.wasm sha256:c7f9d016e40a6abb4a6698f0cd37c9f276c08a8bd6c759497b7407ea22f0c62b 557 kind=1 cid=clo-17a0c959218b5d21 capc=0 argc=2 arity=66
+leaf clo-17a0c959218b5d21 0 "\x02:value"
+leaf clo-17a0c959218b5d21 1 "vs.core/rt-get-door"
+leaf clo-17a0c959218b5d21 2 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

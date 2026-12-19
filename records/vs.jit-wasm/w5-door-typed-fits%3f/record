@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-door-typed-fits?
 source src/vs/jit_wasm.vs
 span sha256:b8427abe14a7f7edc539528c6d67b455516fd541f83213e811516fb3db6e68be 222
 module fn fn.wasm sha256:db33b8d33d2b1ea7ad137871dc60f01bb5677027f8b9c50f3ca3586f28ddb16a 1298 kind=1
-module meta meta.wasm sha256:058557d61fe3a69903e93f2881ac5d8cce3f84b46d242832ed6895bb6bac585e 693 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-typed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -14,21 +13,7 @@ leaf fn 6 "long"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "double"
 leaf fn 9 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-door-typed-fits?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-door-typed-fits?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01sig"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

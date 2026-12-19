@@ -2,33 +2,15 @@ vs-record 1
 name eve.deftype-proto.alloc/region-opts
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:dca6017a86263495a3f6ca6f9840191546ec64f50d75065df140fef333c65c6c 226
-module meta meta.wasm sha256:4d2276da3e4f5c9ce75e4b2b5162190d03aa0183ce45f231821b3be079d75b64 1004 kind=0
 module fn fn.wasm sha256:c8312e9db3c1972b928483626829dfe6d34c5f7b4fb917889f9fc29589bdd43d 588 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.alloc/region-opts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01region-opts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The open-mmap-region opts that reopen a file the way r was opened \xe2\x80\x94 a\x0a   slab class grown by another process is re-mapped with the same kind."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01r"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:lustre?"
 leaf fn 1 "zipmap"
 leaf fn 2 "identity"
-inline eve.region/lustre-region?
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil [:named {:lustre? :boolean}]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/region-opts" ["r"] [1 :if [2 :call "eve.region/lustre-region?" [3 :var "r"]] [4 :any "op map"] [5 :const nil]]]
 cost none :any 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

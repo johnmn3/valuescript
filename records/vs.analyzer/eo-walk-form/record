@@ -43,5 +43,8 @@ inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/eo-vhas?
 inline vs.analyzer/eo-walk-kids
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Join [:or :nil t2] :nil [:or :nil t3]] [:Seqable t0 t4]] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:or :nil t2]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/eo-walk-form vs.analyzer/eo-walk-let vs.analyzer/eo-ctor-init vs.analyzer/eo-ctor-seen vs.analyzer/eo-fresh-result? vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

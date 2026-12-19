@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 not
 vs.analyzer/num-decx-name
 vs.analyzer/num-incx-name
@@ -7,10 +5,6 @@ vs.core/byte-count
 vs.core/byte-subs
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/w5-f3d?
 vs.jit-wasm/w5-f3h?
 vs.jit-wasm/w5-f5?

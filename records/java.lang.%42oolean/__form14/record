@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Boolean/__form14
 source src/java/lang/Boolean.vs
 span sha256:a16ac0f05ad0963f5c1f8dbf141cc1b350f26899d930a08652ceeae1c5a618df 485
-module meta meta.wasm sha256:0f8ea2e081d56edc469f254eb612544681f7d07ee1e6c1203a8dab2b3bef33ca 1120 kind=0
+module meta meta.wasm sha256:b1ef5322862c1d18550688c75b0ac1b89b7c8ac451ba497b1e889b497d4f0c37 1134 kind=0
 leaf meta 0 "java.lang.Boolean"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -18,7 +18,7 @@ leaf meta 11 "clo-3ef319f67bfac53d"
 leaf meta 12 "compareTo"
 leaf meta 13 "clo-24e33ad5f3eea151"
 leaf meta 14 "equals"
-leaf meta 15 "clo-20e472608c65fb36"
+leaf meta 15 "clo-4b97b5bcb2481594"
 leaf meta 16 "hashCode"
 leaf meta 17 "clo-3a83a7de1bd9ec37"
 leaf meta 18 "toString"
@@ -29,6 +29,6 @@ inline java.lang.Boolean/compare-booleans
 inline java.lang.Boolean/hashCode
 inline java.lang.Boolean/parseBoolean
 inline java.lang.Boolean/toString
-pipeline abi modules 107 stream
+pipeline abi modules 103 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

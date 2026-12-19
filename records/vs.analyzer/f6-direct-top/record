@@ -3,7 +3,6 @@ name vs.analyzer/f6-direct-top
 source src/vs/analyzer.vs
 span sha256:4718c265d4b8dcb7a6d1d0a17366cf5032de2943bce198faa3bcb0a049c89ee1 1033
 module fn fn.wasm sha256:f4e7626ebfd39db7a9774bd663b7f2a4a084dc536baa486b40f7da8fbba67dc7 1281 kind=1
-module meta meta.wasm sha256:597e27a383fd6c7f212b2f4a2316dd66d13a2e05c0b74dbaf58f642931640168 692 kind=0
 leaf fn 0 "vs.macros/f6-on?"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/make-vector"
@@ -19,22 +18,9 @@ leaf fn 11 "/"
 leaf fn 12 "str"
 leaf fn 13 "vs.analyzer/accumulator-6"
 leaf fn 14 "vs.analyzer/f6-direct-walk"
-leaf meta 0 "vs.analyzer/f6-direct-top"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-direct-top"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01w"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]] :nil] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/f6-direct-top vs.analyzer/f6-direct-walk vs.analyzer/f6-direct-arm-a vs.analyzer/f6-direct-a-site vs.analyzer/rd-f1-site vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

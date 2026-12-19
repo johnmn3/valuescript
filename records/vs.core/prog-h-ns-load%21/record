@@ -7,7 +7,6 @@ module clo-9554de41b82fc42e clo-9554de41b82fc42e.wasm sha256:1e31e0b415028819bd8
 module clo-7f201ca0b9cf9db3 clo-7f201ca0b9cf9db3.wasm sha256:33d7decc5d48478efb33fa32e1bdf560b9f5f845e4e0ef86a8b550493610b937 1843 kind=1 cid=clo-7f201ca0b9cf9db3 capc=2 argc=1
 module clo-a15f8aeb85ef3feb clo-a15f8aeb85ef3feb.wasm sha256:ad5a5fe0d08780930fe2bed76724b51e988fc4663ca90981e01cfd33c6b54151 1676 kind=1 cid=clo-a15f8aeb85ef3feb capc=2 argc=1
 module clo-083e3095d1dc93bb clo-083e3095d1dc93bb.wasm sha256:6453b0f07b93e49fa255a85f4c832d36dd4e2fdf15c0bbf59bc9b137ec1ebfcd 1814 kind=1 cid=clo-083e3095d1dc93bb capc=3 argc=1
-module meta meta.wasm sha256:0d32b601811c5f608a7a318a0372c645664d636b4e781a3d1fb529a91e3c6dae 727 kind=0
 leaf fn 0 " vs-load-ns"
 leaf fn 1 "vs.core/rt-var-set!"
 leaf fn 2 " "
@@ -65,25 +64,12 @@ leaf clo-083e3095d1dc93bb 1 "vs.core/rt-seqat"
 leaf clo-083e3095d1dc93bb 2 "vs.core/prog--contains?--2"
 leaf clo-083e3095d1dc93bb 3 "vs.core/rt-passoc"
 leaf clo-083e3095d1dc93bb 4 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-ns-load!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ns-load!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "\x01aliases"
-leaf meta 11 "\x01excl"
-leaf meta 12 "\x01refers"
-leaf meta 13 "\x01onlys"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-core-map
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-ns-load! vs.core/prog-h-ns-assoc-in! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-ns-load! vs.core/prog-h-ns-assoc-in! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-ns-load! vs.core/prog-h-ns-assoc-in! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

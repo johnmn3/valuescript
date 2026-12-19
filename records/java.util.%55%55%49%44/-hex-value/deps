@@ -1,4 +1,4 @@
-clojure.string/index-of
-clojure.string/lower-case
 java.util.UUID/-hex-digits
+vs.core/char-index-of
+vs.core/char-lower-case
 vs.macros/defn-core

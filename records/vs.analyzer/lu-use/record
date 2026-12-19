@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use
 source src/vs/analyzer.vs
 span sha256:ed43585da6d484ce0ce1b8743a5a2f84e5858906d5626de1a1ce95169d598ede 1270
-module fn fn.wasm sha256:42e54e9990a11f7a566405c873a1b51c01f945ad5b009ff08f4d1f92d68a2696 10933 kind=1
+module fn fn.wasm sha256:9af9cf6396ac36b6ee4127e5978799db0bc640fe562af26b68878579ba35e143 11245 kind=1
 module meta meta.wasm sha256:22a78f8c79b9251b114bd7faf67d0f54aee02b986b3954194a29ef9a7961d539 719 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.analyzer/form-set?"
@@ -50,6 +50,9 @@ inline vs.analyzer/lu-max
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :boolean :nil] :nil] :long]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2] [:or :boolean :nil] :nil] :long]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/lu-use vs.analyzer/lu-use-call vs.analyzer/eo-borrowed-at? vs.analyzer/eo-on? System/getenv
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

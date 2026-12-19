@@ -1,11 +1,11 @@
 vs-record 1
 name vs.interop/__form44
 source src/vs/interop.vs
-span sha256:9332f2288a8b10579d046e8ad93e33fa97527c2c9a671686a887f0fc2e247ec6 921
+span sha256:a42b2b5f9ba4f062f88e67d54cdcf5efcf137d3262a58cbf07ba76a65dee3ff8 936
 module meta meta.wasm sha256:7a511f6464827541a961dfaad7026aaec7f410f842dd08740d1f8c4fc5853005 480 kind=0
 leaf meta 0 "vs.interop/-java-hash"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 1 stream
+pipeline abi modules 4 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

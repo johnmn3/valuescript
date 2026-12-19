@@ -3,7 +3,6 @@ name vs.cost.infer/rat-of
 source src/vs/cost/infer.vs
 span sha256:6f439b97e807fd1485259cabd268d1862e837ac684eb3f172c1c4ce55a04ea15 139
 module fn fn.wasm sha256:1fe431d855a12b2c2307d22948363ca93223ff0391e0889b655ab8f6f25781d8 1942 kind=1
-module meta meta.wasm sha256:e99daddb216d254369409dcb8ba42eac51765c60879cb5f377e49e61113b0028 713 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "/"
@@ -27,24 +26,10 @@ leaf fn 19 "ex-info"
 leaf fn 20 "throw-error"
 leaf fn 21 "vs.core/num-inc"
 leaf fn 22 "vs.core/rt-text-subs2"
-leaf meta 0 "vs.cost.infer/rat-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rat-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/rat
 inline vs.cost.infer/s-index
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/char-code-at-0"]] [:any [:no-summary "vs.core/char-code-at-0"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

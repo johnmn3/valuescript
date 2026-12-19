@@ -3,13 +3,10 @@ name vs.core/prog-h-c9-nlim52
 source src/vs/core.vs
 span sha256:ee490b8ef72fc82901312956bd7ff9ea2394c0401f910b238510c2aacef29606 58
 module value value.wasm sha256:9a2cba1d66f111e484533e67e85000f38a88023958e5642b4aa2d0f6a0be792d 417 kind=2
-module meta meta.wasm sha256:126c70a9e46d23b76b2b277b03983e3b53884aaaab705f9c6ec8fc7089ff99dd 414 kind=0
 leaf value 0 "vs.core/prog-h-c9-lim52"
 leaf value 1 "lookup-value"
 leaf value 2 "vs.core/num-sub"
-leaf meta 0 "vs.core/prog-h-c9-nlim52"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

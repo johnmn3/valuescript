@@ -3,7 +3,6 @@ name vs.analyzer/sq-core-macro?
 source src/vs/analyzer.vs
 span sha256:020875c2b4d50ef37d41baff4dde1b34daf089566991ae6187899c837572bde4 515
 module fn fn.wasm sha256:e49d29a2bde906a86cc61df66d16b6a87b9f5234d1fd43d0d1d3455729da762c 3406 kind=1
-module meta meta.wasm sha256:689bf1da7a53ff7231dd09ce8d60313d035b4f5b9f4d046741123dcd419f464d 666 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "let"
@@ -33,20 +32,7 @@ leaf fn 25 "defstruct"
 leaf fn 26 "definline"
 leaf fn 27 "unquote"
 leaf fn 28 "unquote-splicing"
-leaf meta 0 "vs.analyzer/sq-core-macro?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sq-core-macro?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

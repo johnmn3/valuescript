@@ -3,7 +3,6 @@ name vs.wasm.encode/vt
 source src/vs/wasm/encode.vs
 span sha256:d2d2fe136a6cac934eb24165f8ead4beb10a8d4ee986c8e463d890bd2aea5b64 174
 module fn fn.wasm sha256:4efc433eb6eb60aa0f4eb23f4d5ae787d380b499f2613ebcc2a7bc41d2a181ab 2328 kind=1
-module meta meta.wasm sha256:a8a5b902c4b0a9eb5408bebfaaf9f168e6bf48d300e80bc1afa7b493b0012f90 708 kind=0
 leaf fn 0 "vs.core/rt-kwblk?"
 leaf fn 1 "vs.core/rt-kw-text"
 leaf fn 2 "\x02:i32"
@@ -15,24 +14,10 @@ leaf fn 7 "\x02:v128"
 leaf fn 8 "kernel-onedefn: value type "
 leaf fn 9 "str"
 leaf fn 10 "throw-error"
-leaf meta 0 "vs.wasm.encode/vt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t0"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/kwv
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

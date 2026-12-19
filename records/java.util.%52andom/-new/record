@@ -2,27 +2,34 @@ vs-record 1
 name java.util.Random/-new
 source src/java/util/Random.vs
 span sha256:747aacea533911b39c2d0eb9bf6208bf2c45d6185637d084c3a85d9f3f2703cd 106
-module fn fn.wasm sha256:f98602eb973c2bc187718bd60c7339c746e49b522b660db78d33890de43ced3f 1238 kind=1 arity=65
+module fn fn.wasm sha256:8c205d8249ce99c965a6adf825b5ee6a360207363b6305cf198fd5b67e711f4e 1804 kind=1 arity=65
 leaf fn 0 "\x02:state"
 leaf fn 1 "java.util.Random/-p48"
 leaf fn 2 "lookup-value"
-leaf fn 3 "mod"
+leaf fn 3 "vs.core/num-mod"
 leaf fn 4 "java.util.Random/-p24"
-leaf fn 5 "quot"
-leaf fn 6 "java.util.Random/-mult-hi"
-leaf fn 7 "java.util.Random/-mult-lo"
-leaf fn 8 "identity"
-leaf fn 9 "\x02:seed"
-leaf fn 10 "\x02:gauss"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "atom"
-leaf fn 14 "\x02:vs-type"
-leaf fn 15 "java.util.Random"
-leaf fn 16 "assoc"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "java.util.Random/-mult-hi"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "java.util.Random/-mult-lo"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "identity"
+leaf fn 14 "\x02:seed"
+leaf fn 15 "\x02:gauss"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "atom"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "java.util.Random"
+leaf fn 21 "assoc"
 type 1 [:all [t0 t1] [[:Arith :mod t0 :long t1] [:Arith :quot t1 :long :long] [:Arith :sub t1 :long :long]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Random/-new" ["seed"] [1 :call "vs.interop/new-object" [2 :const :other] [3 :any "map-items"]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

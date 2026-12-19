@@ -6,6 +6,6 @@ module meta meta.wasm sha256:7d38d62d8e3d08df50af5e36f1768c6b0ecf1c934cfdd9ef26c
 leaf meta 0 "java.math.BigDecimal/signum"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 108 stream
+pipeline abi modules 103 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

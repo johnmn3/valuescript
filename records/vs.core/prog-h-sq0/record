@@ -3,7 +3,6 @@ name vs.core/prog-h-sq0
 source src/vs/core.vs
 span sha256:8192e3e63befef9fde4ba6584439e7cc01ec84c28f64dbccc1ea4d3afb05af03 1140
 module fn fn.wasm sha256:e048dda4a37ad9901070b92f2038feb7c411e1f2f20054b612162122ce259e3c 6551 kind=1
-module meta meta.wasm sha256:d1d3d13b2aa856eded66e61f161fc03090c34121371b8281415e61c4c4490ba6 664 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "quote"
@@ -63,21 +62,6 @@ leaf fn 55 "vs.core/line-range?"
 leaf fn 56 "list"
 leaf fn 57 "vs.core/rt-num?"
 leaf fn 58 "vs.core/rt-char?"
-leaf meta 0 "vs.core/prog-h-sq0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-sq0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--number?--1
 inline vs.core/prog--seq?--1
 inline vs.core/prog--vector?--1
@@ -91,5 +75,7 @@ inline vs.core/prog-h-sq-c
 inline vs.core/prog-h-sq-flat
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

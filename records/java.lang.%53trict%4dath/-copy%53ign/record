@@ -2,15 +2,22 @@ vs-record 1
 name java.lang.StrictMath/-copySign
 source src/java/lang/StrictMath.vs
 span sha256:f8adf0a807ca2c7cb5843587c6651a6c31fe14de183bc232f16dcd72b9fdc4d1 253
-module fn fn.wasm sha256:b8f25a3b8ef7ffea8e9ff345b0473d0596691f2d01a340870e753772111dba75 1931 kind=1 arity=66
+module fn fn.wasm sha256:66840823ce8c427fba1137f7c8159e1ad88dd167aa8a29505605ee4901b1dccf 3797 kind=1 arity=66
 leaf fn 0 "NaN?"
-leaf fn 1 "less-than"
-leaf fn 2 "values-equal"
-leaf fn 3 "java.lang.StrictMath/-nz"
-leaf fn 4 "lookup-value"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :div :long t1 t4] [:Arith :div :long t2 t3] [:Arith :sub :long t0 t5] [:Join t0 t6 t2] [:Join t5 t0 t6]] [:fn [[t0 t1] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-copySign" ["magnitude" "sign"] [1 :let "m" [2 :if [3 :any "no-axiom NaN?"] [4 :var "magnitude"] [5 :call "java.lang.StrictMath/-fabs" [6 :var "magnitude"]]] [7 :if [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :let "or__0" [13 :any "no-axiom <"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :call "java.lang.StrictMath/-negz?" [18 :var "sign"]]]] [19 :var "and__0"]]] [20 :call "java.lang.StrictMath/-neg" [21 :var "m"]] [22 :var "m"]]]]
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-float?"
+leaf fn 3 "=="
+leaf fn 4 "vs.core/num-double"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-dbl-bits"
+leaf fn 7 "java.lang.StrictMath/-nz"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :div :double t1 t4] [:Arith :div :double t2 t3] [:Arith :sub :long t0 t5] [:Join t0 t6 t2] [:Join t5 t0 t6]] [:fn [[t0 t1] [:any [:arity "vs.core/num-sub" 1]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-copySign" ["magnitude" "sign"] [1 :let "m" [2 :if [3 :any "no-axiom NaN?"] [4 :var "magnitude"] [5 :call "java.lang.StrictMath/-fabs" [6 :var "magnitude"]]] [7 :if [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :let "or__0" [13 :op "<" ["raw" "raw"] [14 :var "sign"] [15 :const 0]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :call "java.lang.StrictMath/-negz?" [20 :var "sign"]]]] [21 :var "and__0"]]] [22 :call "java.lang.StrictMath/-neg" [23 :var "m"]] [24 :var "m"]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

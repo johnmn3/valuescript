@@ -2,13 +2,13 @@ vs-record 1
 name clo-889fd891c48fcc67
 source src/vs/interop.vs
 span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
-module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:8d075f36aa5608265fc328eb7f77f3b313344165e88f71fa012401799ebaeb73 1286 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1 arity=65
+module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:7d88639e776e1a5c0e73d2d75f72bfd8ab02000797bd479a4a019099c00bd418 1305 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1 arity=65
 leaf clo-889fd891c48fcc67 0 "vs.core/prog-h-vs-type"
 leaf clo-889fd891c48fcc67 1 "string?"
 leaf clo-889fd891c48fcc67 2 "/"
-leaf clo-889fd891c48fcc67 3 "clojure.string/includes?"
+leaf clo-889fd891c48fcc67 3 "vs.core/char-includes?"
 leaf clo-889fd891c48fcc67 4 "vs.core/rt-typed-kind"
-leaf clo-889fd891c48fcc67 5 "less-than"
+leaf clo-889fd891c48fcc67 5 "vs.core/num-lt"
 leaf clo-889fd891c48fcc67 6 "vs.core/prog-h-struct?"
 leaf clo-889fd891c48fcc67 7 "vs.core/prog-h-type-object"
 leaf clo-889fd891c48fcc67 8 "vs.interop/class-name-of"
@@ -17,4 +17,4 @@ leaf clo-889fd891c48fcc67 10 "java.lang.Class"
 leaf clo-889fd891c48fcc67 11 "\x02:name"
 leaf clo-889fd891c48fcc67 12 "vs.core/rt-kvmap-own"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

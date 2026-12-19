@@ -3,7 +3,6 @@ name vs.core/prog-h-demunge-char
 source src/vs/core.vs
 span sha256:252b245098c74206a3e3c7c96d95bb7bf7ff4ea257eb4e9016ba08f2d62f31a3 614
 module fn fn.wasm sha256:a29253fe8be563183593e4630eb4aeef07ba76ceca66ff903fd701b02b656912 11216 kind=1
-module meta meta.wasm sha256:b86752263399316e9a3d3edd676af0fd18f0aa7f40e06e1747240b8b80ecb770 668 kind=0
 leaf fn 0 "_DOUBLEQUOTE_"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -52,20 +51,7 @@ leaf fn 44 "_LT_"
 leaf fn 45 "<"
 leaf fn 46 "_EQ_"
 leaf fn 47 "="
-leaf meta 0 "vs.core/prog-h-demunge-char"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-demunge-char"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Join :string t0 t2] [:Join :string t10 t12] [:Join :string t11 t9] [:Join :string t12 t14] [:Join :string t13 t11] [:Join :string t14 t16] [:Join :string t15 t13] [:Join :string t16 t18] [:Join :string t17 t15] [:Join :string t18 t20] [:Join :string t19 t17] [:Join :string t2 t3] [:Join :string t20 t22] [:Join :string t21 t19] [:Join :string t22 t23] [:Join :string t23 t21] [:Join :string t3 t6] [:Join :string t4 t5] [:Join :string t5 t1] [:Join :string t6 t8] [:Join :string t7 t4] [:Join :string t8 t10] [:Join :string t9 t7]] [:fn [[t0] t1]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

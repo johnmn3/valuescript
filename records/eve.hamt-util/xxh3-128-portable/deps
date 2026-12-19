@@ -1,4 +1,3 @@
-clojure.core/merge
 eve.hamt-util/byte-len
 eve.hamt-util/digest->bytes
 eve.hamt-util/xxh3-len-0
@@ -8,12 +7,7 @@ eve.hamt-util/xxh3-len-1to3
 eve.hamt-util/xxh3-len-4to8
 eve.hamt-util/xxh3-len-9to16
 eve.hamt-util/xxh3-long
-list
 vs.core/num-le
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

@@ -2,27 +2,17 @@ vs-record 1
 name eve.process/sleep-ms!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:c0bea22041251d6d4e308cef2373f04401c5b19588f9cac9460c9331f7db2ea1 39
-module meta meta.wasm sha256:22a93285f0c50da85a15d6abfbb3ab1cd0869105d58af3b853f4ba672ca83a61 735 kind=0
 module fn fn.wasm sha256:64c670df1db9b69b8924264cdf0c14acb8a5284b1e85f18be4a68d7bde1ab68b 441 kind=1 arity=65
-leaf meta 0 "eve.process/sleep-ms!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.process"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sleep-ms!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "Thread/sleep"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "Thread/sleep"]]]]]
-pipeline abi modules 283 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 228 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.process/sleep-ms!" ["ms"] [1 :call "Thread/sleep" [2 :var "ms"]]]
 cost none :callee 1
+caps wasi:clocks/monotonic-clock wasi:io/poll
+caps-direct wasi:clocks/monotonic-clock Thread/sleep
+caps-direct wasi:io/poll Thread/sleep
+caps-path wasi:clocks/monotonic-clock eve.process/sleep-ms! Thread/sleep
+caps-path wasi:io/poll eve.process/sleep-ms! Thread/sleep
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

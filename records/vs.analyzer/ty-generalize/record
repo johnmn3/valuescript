@@ -63,5 +63,8 @@ inline vs.analyzer/ty-live?
 inline vs.analyzer/ty-stat-gz!
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0] [] [:fn [[[:any [:no-instance :Seqable "[:tuple]"]] [:or :nil t0]] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-generalize vs.analyzer/ty-settle! vs.analyzer/ty-solve! vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

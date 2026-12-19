@@ -3,7 +3,6 @@ name vs.analyzer/vs-wit-binding
 source src/vs/analyzer.vs
 span sha256:66e30b20a620b21e657b6e2d4041b63f82310f2dfafc600fcef4d6621d4d67e0 1266
 module fn fn.wasm sha256:0c0d03db7769d266661d24adc9ad1b62a59c718de7798c0a7b4ed9cf77f998d1 2138 kind=1
-module meta meta.wasm sha256:81595b71ced3b2764e84c907bc12fb2d0044918ad56de55f07e27c7d062d8583 745 kind=0
 leaf fn 0 "vs.analyzer/wit-name"
 leaf fn 1 "js-nth"
 leaf fn 2 "form-count"
@@ -33,26 +32,9 @@ leaf fn 25 "do"
 leaf fn 26 "wasm$$init!"
 leaf fn 27 "vs.analyzer/accumulator-1"
 leaf fn 28 "vs.analyzer/accumulator-3"
-leaf meta 0 "vs.analyzer/vs-wit-binding"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-wit-binding"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01path"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01ex-of"
-leaf meta 12 "\x01sig-of"
-leaf meta 13 "\x01fdata"
-leaf meta 14 "\x01init"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-foreign-body
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[:string t0 [:fn [[:string] :string]] [:fn [[:string] [:or :nil t1]]] [:fn [[t0] t2]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

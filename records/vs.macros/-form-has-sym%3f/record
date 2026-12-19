@@ -3,7 +3,6 @@ name vs.macros/-form-has-sym?
 source src/vs/macros.vs
 span sha256:c2540c7bc1b3d61da35554ed87115fceea782cd713cb17283566b6dfdda77ccb 392
 module fn fn.wasm sha256:cf48f5f8579b0598ec7b7b3e630a697015fe559fc3bcd4f05d0eb712909ef207 2026 kind=1
-module meta meta.wasm sha256:d18901b9fbdb4e91ee30f06d54cba96260e3d9dbc0dce0f14774824fd0107202 737 kind=0
 leaf fn 0 "vs.macros/-last-segment"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.form-runtime/isList"
@@ -13,24 +12,9 @@ leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.macros/-fnth"
 leaf fn 7 "vs.macros/-form-has-sym?"
 leaf fn 8 "vs.core/num-lt"
-leaf meta 0 "vs.macros/-form-has-sym?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-form-has-sym?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

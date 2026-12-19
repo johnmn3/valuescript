@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guard-test
 source src/vs/wasm/backend.vs
 span sha256:54150f2b9e39f6934d425a03342e3b3920d57825f759a3cb56b46c3d4a99c984 832
-module fn fn.wasm sha256:4ecd20e27064af46e26fc58ee7730e6a7c1c6a45f70dc4956de086744af4270d 4047 kind=1
-module meta meta.wasm sha256:17d865bf4059096475a47aff30764a83c736c481d9bd8c2fb08849f301e3f35c 945 kind=0
+module fn fn.wasm sha256:d7a741b7b50b63d1238b98cbf6df5aac589781379e47190e78e5d5b6965bfed2 2156 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/w5-guard-has?"
 leaf fn 2 "vs.wasm.backend/d-guard-test-one"
@@ -22,28 +21,9 @@ leaf fn 14 "vs.compiler-utils/dsl-list4"
 leaf fn 15 "vs.compiler-utils/dsl-list3"
 leaf fn 16 "vs.compiler-utils/dsl-list6"
 leaf fn 17 "\x01wasm\x00bit-and"
-leaf meta 0 "vs.wasm.backend/d-guard-test"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-guard-test"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-guard-test: the AND of the tests of every guarded parameter, in parameter order \xe2\x80\x94 a long (mask), a string (smask), an\x0a   i64 array (amask) or an f64 array (dmask)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01mask"
-leaf meta 12 "\x01smask"
-leaf meta 13 "\x01amask"
-leaf meta 14 "\x01dmask"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-guard-test-arr
-type 1 [:all [t0] [] [:fn [[:long :long :long :long] [:or :nil t0]]]]
-typed 0 long,long,long,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3] [:or :nil t4]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

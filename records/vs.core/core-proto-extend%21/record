@@ -3,7 +3,6 @@ name vs.core/core-proto-extend!
 source src/vs/core.vs
 span sha256:67684332641b1d6025904d0640788f22bd1f03ca87d65186849ca4d4800cc579 567
 module fn fn.wasm sha256:52d4a5f0d701d20648b3e49ff95852db914007134e1b3665af5b047736600254 1958 kind=1
-module meta meta.wasm sha256:223d28e49be51b264adf6aba92949558d277c6e9a6eef9a3a501ee870e353419 707 kind=0
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "map"
 leaf fn 2 "vs.core/num-equals"
@@ -34,26 +33,11 @@ leaf fn 26 "extend: not a protocol of clojure.core: "
 leaf fn 27 "vs.core/prog-h-class-name"
 leaf fn 28 "vs.core/prog-h-throwable"
 leaf fn 29 "throw-error"
-leaf meta 0 "vs.core/core-proto-extend!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01core-proto-extend!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01tk"
-leaf meta 11 "\x01mname"
-leaf meta 12 "\x01f"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/inst-protocol
 inline vs.core/prog--keyword--1
 inline vs.core/prog-h-inst-proto?
 type 1 [:all [t0 t1] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

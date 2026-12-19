@@ -1,6 +1,5 @@
 assoc
 clojure.core/first
-clojure.core/merge
 clojure.core/next
 clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
@@ -34,7 +33,6 @@ eve.mem/-load-i32
 eve.mem/-load-i64
 eve.mem/-store-i32!
 eve.region/open-mmap-region
-list
 mapv
 not
 range
@@ -48,16 +46,13 @@ vs.core/prog--get--2
 vs.core/prog--get--3
 vs.core/prog--nth--2
 vs.core/prog--str--2
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-get-door
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
 vs.core/rt-str2-door
-vs.core/rt-var-of-fn
 vs.macros/cond-thread-chain
 vs.macros/defn-core
 vs.macros/doseq-core

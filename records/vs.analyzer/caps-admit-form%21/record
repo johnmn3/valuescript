@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:1f0325bd7d46b8bf093259f6f438393f117cc017ee13d7782758aea62733a691 1463
 module fn fn.wasm sha256:83552b9f8d8e29d1937c61d02d863ba0ef5c1689793ebadeaec02bee698aba8e 3863 kind=1
 module clo-0542c4c17fb599ce clo-0542c4c17fb599ce.wasm sha256:e8a8d83a0f8884158bcefeb4229daadfb2430c9f787fb630493b0febef0e1054 440 kind=1 cid=clo-0542c4c17fb599ce capc=0 argc=1
-module meta meta.wasm sha256:4676bbc1fe53eaf181a045ef07de106ccb74695fa98c5e9ba2d2b7a76cd5cb81 703 kind=0
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
 leaf fn 2 "vs.core/rt-win-q2"
@@ -73,26 +72,13 @@ leaf clo-0542c4c17fb599ce 1 "keyword"
 leaf clo-0542c4c17fb599ce 2 "get"
 leaf clo-0542c4c17fb599ce 3 "vs.core/num-add"
 leaf clo-0542c4c17fb599ce 4 "vs.core/rt-passoc"
-leaf meta 0 "vs.analyzer/caps-admit-form!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-admit-form!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nsc"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01where"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-ceiling-in-force
 inline vs.analyzer/caps-form-row
 inline vs.analyzer/caps-path-text
 inline vs.analyzer/caps-top?
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]] :string] [:any [:no-summary "form-nth"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/caps-admit-form! vs.analyzer/caps-form-row vs.analyzer/eo-note-arities! vs.analyzer/eo-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

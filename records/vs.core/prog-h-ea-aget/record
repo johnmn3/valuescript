@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ea-aget
 source src/vs/core.vs
 span sha256:c3622843db1bf0a379052fad6cc85c0ee6f82a1635744aa3ed4f441ed21e0df2 483
-module fn fn.wasm sha256:150dbaecb30e9b6bba3acdfdf7736567c3c37c3523040927027173930ebaef8c 1569 kind=1
+module fn fn.wasm sha256:906916032d3db450b8c613e44898c2b9fc257af9366c868699676a0af38eb020 2037 kind=1
 module meta meta.wasm sha256:67c8b7ba424104b944d713ac0730fb6f006b87f3835563c5164b0ad682e7a792 670 kind=0
 leaf fn 0 "vs.core/prog-h-int-cast"
 leaf fn 1 "vs.core/rt-epoch-pin"
@@ -45,5 +45,7 @@ inline vs.core/prog-h-aioobe
 inline vs.core/prog-h-ea-at
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Join t1 :long [:any [:no-summary "vs.core/rt-struct-shape"]]] [:Join t2 t1 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

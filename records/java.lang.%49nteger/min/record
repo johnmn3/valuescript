@@ -2,11 +2,13 @@ vs-record 1
 name java.lang.Integer/min
 source src/java/lang/Integer.vs
 span sha256:ada90566f879b67ed82a7f7e1785587dc39f4f064c496906b3e4e1651fdc6aec 34
-module fn fn.wasm sha256:48aaa18bea294f94750ae20d0a0f64357e961020200b078799e166c5168ba6ed 528 kind=1 arity=66
+module fn fn.wasm sha256:604b366b0861173240cc02b30a7c5924e241816e559bac337c621a294898e5da 772 kind=1 arity=66
+leaf fn 0 "vs.core/num-le"
 type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Integer/min" ["a" "b"] [1 :if [2 :any "no-axiom <="] [3 :var "a"] [4 :var "b"]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Integer/min" ["a" "b"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :var "a"] [4 :var "b"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

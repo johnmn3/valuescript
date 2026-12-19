@@ -3,7 +3,6 @@ name vs.analyzer/ty-pk-lt
 source src/vs/analyzer.vs
 span sha256:8cf73a0ef588deed54e1bb87bc1ee138312f8fdac9a923e6f0e4607ccd5d4302 1078
 module fn fn.wasm sha256:fe3ae3dc787d18b402608ed298684aae2046c15d6dbb5025725f81e8e9ebc5d0 3508 kind=1
-module meta meta.wasm sha256:ddc39f27c4e0dc5e79b230a5cb2561ed856213415824226540906562a86ef3ef 666 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -12,22 +11,9 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/rt-scope-open-mark"
 leaf fn 6 "charCodeAt"
 leaf fn 7 "vs.analyzer/ty-str-lt"
-leaf meta 0 "vs.analyzer/ty-pk-lt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-pk-lt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01y"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t2]] [:Counted [:or :nil t3]] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Seqable [:or :nil t2] t4] [:Seqable [:or :nil t3] t5] [:Seqable t0 [:or :nil t2]] [:Seqable t1 [:or :nil t3]] [:Seqable t2 t6] [:Seqable t3 t7]] [:fn [[t0 t1] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

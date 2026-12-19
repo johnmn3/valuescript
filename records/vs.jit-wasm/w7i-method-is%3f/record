@@ -2,27 +2,12 @@ vs-record 1
 name vs.jit-wasm/w7i-method-is?
 source src/vs/jit_wasm.vs
 span sha256:d6d6b4b042b5b2dfd3a93a2ef644dbd4ff52dd88f9c6ad07f26d5f8626bdb528 658
-module fn fn.wasm sha256:871ae88f3a23905c697d18207998103ce5de2b16d7ad52d33fd23cdc32de5ee9 573 kind=1
-module meta meta.wasm sha256:95d65e8c4d6483ccbd4cb3f0a55de3c226227f6209b52435d5ce6c5c6bb27b1b 684 kind=0
+module fn fn.wasm sha256:f17767605a77060978aadebec332a839050ed02ce95a08ae7e5c206afb0e7cbb 729 kind=1
 leaf fn 0 "vs.jit-wasm/-w6noff"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.jit-wasm/wasm-intern-str"
 leaf fn 3 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w7i-method-is?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w7i-method-is?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01name"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

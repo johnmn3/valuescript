@@ -3,7 +3,6 @@ name vs.core/caps-intern
 source src/vs/core.vs
 span sha256:8ca4ddc6cc2a89b473d2e51ecdb2ea57f677d1d8122ffdade34371b9e420a880 1012
 module fn fn.wasm sha256:ab56981a8ad608008c35b30afe8683bc82a49deba4ef3516aa05190a182d7dbe 4732 kind=1
-module meta meta.wasm sha256:e22bb215fb46445c22a599c40534ddeb4f3a77e20714c7143de035a01dc65315 711 kind=0
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/prog--find-ns--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -62,24 +61,6 @@ leaf fn 54 "\x02:capability"
 leaf fn 55 "\x02:where"
 leaf fn 56 "vs.core/rt-kvmap-own"
 leaf fn 57 "vs.core/prog--ex-info--2"
-leaf meta 0 "vs.core/caps-intern"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-intern"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01sym"
-leaf meta 11 "\x01root"
-leaf meta 12 "\x01row"
-leaf meta 13 "\x01where"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--intern--3
 inline vs.core/prog--the-ns--1
 inline vs.core/prog-h-caps-ceiling
@@ -88,5 +69,10 @@ inline vs.core/prog-h-caps-outside
 inline vs.core/prog-h-caps-refuse
 inline vs.core/prog-h-has-root?
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-cs-split"]] [:any [:no-summary "vs.core/rt-seq-from"]] :string] [:any [:no-summary "vs.core/rt-var-named"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/caps-intern vs.core/admit-store! vs.core/prog--alter-meta!--4 vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/caps-intern vs.core/admit-store! vs.core/prog--alter-meta!--4 vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/caps-intern vs.core/admit-store! vs.core/prog--alter-meta!--4 vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

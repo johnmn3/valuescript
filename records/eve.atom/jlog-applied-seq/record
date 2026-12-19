@@ -2,27 +2,7 @@ vs-record 1
 name eve.atom/jlog-applied-seq
 source vendor/eve/src/eve/atom.cljc
 span sha256:2cf850729656512e2b9398c106372340d91eee461c8cd1596cea64aaa528c4ad 586
-module meta meta.wasm sha256:2be01b86900908b974bb0a8c72a373a035173c2e4e02418f746e7691dcba04e2 1156 kind=0
 module fn fn.wasm sha256:c356b4d746dbc41567835c2d3b7e2c8038d949acae9599e2e4703cf5c2103b18 1466 kind=1 arity=66
-leaf meta 0 "eve.atom/jlog-applied-seq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jlog-applied-seq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The highest seq of CLIENT's requests the journaled domain DS applied (*request-id*), or nil: read from the log\x0a   (the newest anchor's table and the prefix after it) on first use, then kept by this process's commits \xe2\x80\x94 the\x0a   one process that writes request ids (the owner tab's follower server)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ds"
-leaf meta 12 "\x01client"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:journal"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -41,8 +21,9 @@ leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "vs.core/rt-reset-door"
 leaf fn 16 "vs.core/prog--reset!--2"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42] [[:Arith :add t11 t12 t13] [:Arith :add t14 t15 t16] [:Arith :add t17 t18 t19] [:Arith :add t20 t21 t22] [:Arith :add t3 :long t4] [:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mul :long t10 t18] [:Arith :mul :long t23 t3] [:Arith :mul :long t24 t5] [:Arith :mul :long t25 t7] [:Arith :mul :long t26 t9] [:Arith :mul :long t4 t21] [:Arith :mul :long t6 t12] [:Arith :mul :long t8 t15] [:Get t0 [:key :journal] [:or :nil t37]] [:Get t27 [:key :data-off] t20] [:Get t27 [:key :n] t23] [:Get t28 [:key :data-off] t11] [:Get t28 [:key :n] t24] [:Get t29 [:key :data-off] t14] [:Get t29 [:key :n] t25] [:Get t30 [:key :data-off] t17] [:Get t30 [:key :n] t26] [:Get t31 [:key :log] t32] [:Get t31 [:key :rids] [:atom t35]] [:Get t32 [:key :mask] :long] [:Get t32 [:key :n] :long] [:Get t32 [:key :nonce] t33] [:Get t32 [:key :r] t34] [:Get t35 t1 t36] [:Join [:map :keyword t38] t37 t31] [:Join [:map :keyword t39] t32 t27] [:Join [:map :keyword t40] t32 t28] [:Join [:map :keyword t41] t32 t29] [:Join [:map :keyword t42] t32 t30] [:Join t36 :nil t2] [:Seqable t32 [:tuple :keyword t39]] [:Seqable t32 [:tuple :keyword t40]] [:Seqable t32 [:tuple :keyword t41]] [:Seqable t32 [:tuple :keyword t42]] [:Seqable t37 [:tuple :keyword t38]]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/jlog-applied-seq" ["ds" "client"] [1 :let "when_let__0" [2 :any "dom get"] [3 :if [4 :var "when_let__0"] [5 :let "map__0" [6 :var "when_let__0"] [7 :let "map__0'1" [8 :if [9 :any "no-axiom clojure.core/seq?"] [10 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [11 :var "map__0"]] [12 :let "rids" [13 :any "dom get"] [14 :let "log" [15 :any "dom get"] [16 :let "_" [17 :if [18 :any "no-axiom nil?"] [19 :any "dom reset!"] [20 :const nil]] [21 :any "dom get"]]]]]] [22 :const nil]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

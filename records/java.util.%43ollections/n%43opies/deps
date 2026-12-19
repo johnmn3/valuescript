@@ -1,7 +1,9 @@
-<
 repeat
-str
 vec
+vs.core/num-lt
+vs.core/prog--str--2
+vs.core/rt-same?
+vs.core/rt-str2-door
 vs.interop/throw!
 vs.macros/defn-core
 vs.macros/when-core

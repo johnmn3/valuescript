@@ -3,7 +3,6 @@ name vs.analyzer/f6-c9-refused-stage?
 source src/vs/analyzer.vs
 span sha256:514c39a2b7d247df8f4af52a232df820e6bae8f380242116f7e419acd812b1ed 692
 module fn fn.wasm sha256:5430cbaf4ffd39e1ea978b902b1f00b69c131da959b25793ebadfb920ac3ab71 7950 kind=1
-module meta meta.wasm sha256:142f0a3de6ba4d8ae6a40fa0ea03e7c6061bf0ff65a27de4ec6cfbdf648abbfe 692 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-equals"
@@ -25,22 +24,9 @@ leaf fn 17 "dedupe"
 leaf fn 18 "distinct"
 leaf fn 19 "partition-by"
 leaf fn 20 "partition-all"
-leaf meta 0 "vs.analyzer/f6-c9-refused-stage?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-refused-stage?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ch"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-core?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

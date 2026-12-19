@@ -3,24 +3,12 @@ name eve.set/SABSETROOT_CNT_OFFSET
 source vendor/eve/src/eve/set.cljc
 span sha256:11516b0557b74d850f2193d844ab41532b0ef14af2306ccce0871735e57dad63 37
 module value value.wasm sha256:5594de056c7b918eb713496d7e5c2bc37420ceee791b03db28334cdf61f19118 467 kind=2
-module meta meta.wasm sha256:14c61f8cfae37c4888ac66dbb36065fbba72f26006048334f74af35b543adb02 704 kind=0
 leaf value 0 "eve.set/SABSETROOT_CNT_OFFSET"
 leaf value 1 "vs.core/rt-def-set!"
-leaf meta 0 "eve.set/SABSETROOT_CNT_OFFSET"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01SABSETROOT_CNT_OFFSET"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:const"
-leaf meta 9 "zipmap"
-leaf meta 10 "merge"
-leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/SABSETROOT_CNT_OFFSET" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

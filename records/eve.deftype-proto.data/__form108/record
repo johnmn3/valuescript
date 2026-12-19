@@ -6,6 +6,9 @@ module meta meta.wasm sha256:991e50d85f6a6b40003b122f960ca4198f4f0c0782aaa1df24f
 leaf meta 0 "eve.deftype-proto.data/register-unwrap!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 230 stream
+pipeline abi modules 350 stream
+pipeline abi modules 219 stream
+pipeline abi modules 218 stream
+pipeline abi modules 219 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

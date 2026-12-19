@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-fn-cx-positions
 source src/vs/jit_wasm.vs
 span sha256:5fa8d5816de43806ee81ba7106cb01ac305ea94843f3c2171d7fb017b87f68e4 195
 module fn fn.wasm sha256:4acbfc8bc86aa184daec615623667a876834c7a1f592b6c33449d4a3aaab9cd9 16163 kind=1
-module meta meta.wasm sha256:0f599af5bf9a8799a6b7ddc2a641d2ad7e4235b650a7415cff469223a57b52a1 693 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -20,26 +19,13 @@ leaf fn 12 "vs.jit-wasm/-acc-append"
 leaf fn 13 "vs.core/num-inc"
 leaf fn 14 "conj"
 leaf fn 15 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-fn-cx-positions"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-fn-cx-positions"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "\x01pslots"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-hold-mt?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t2] :long t3] [:Counted [:or :nil t0]] [:Counted [:or :nil t1]] [:Seqable [:or :nil t0] t4] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,13 +1,13 @@
 vs-record 1
 name java.util.AbstractCollection/__form0
 source src/java/util/AbstractCollection.vs
-span sha256:b72876e18d27da256a7fce08dfdeb1f02c9043f0d09270ac551beb303e5d2755 1216
+span sha256:5195261f1ae8b8a26d6379f1a352c3bd6a187b368267c43dd0971c969d93f559 1200
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:e089c35d93f425bd6a39774f453dd8b8d20a682c4fa2b6a1d858280199c86680 538 kind=0
 leaf meta.1 0 "java.util.AbstractCollection"
 leaf meta.1 1 "i vs.interop cs clojure.string it java.util.Iterator"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
-pipeline abi modules 4 stream
+pipeline abi modules 3 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

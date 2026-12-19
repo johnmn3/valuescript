@@ -1,7 +1,4 @@
-clojure.core/merge
-list
 vs.core/num-add
-vs.core/prog-h-def-meta!
 vs.core/prog-h-hof-applycoll
 vs.core/prog-h-hof-applyn
 vs.core/prog-h-hof-bytes?
@@ -15,12 +12,9 @@ vs.core/rt-bytes
 vs.core/rt-bytes-all
 vs.core/rt-hof-len
 vs.core/rt-items
-vs.core/rt-kvmap-own
 vs.core/rt-lix
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-seqkind
-vs.core/rt-var-of-fn
 vs.core/rt-vfn-call
 vs.core/rt-vfn?
 vs.macros/defn-core

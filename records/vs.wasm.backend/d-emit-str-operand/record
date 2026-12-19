@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-operand
 source src/vs/wasm/backend.vs
 span sha256:7477802f63a0f7a3500738302f18242067fc5be9657d508f633cc1ce6f11f625 225
-module fn fn.wasm sha256:437a1f81bda34aa71c5029bdaa36112eec7e31647dc0a0e121575520fb7368fa 2139 kind=1
-module meta meta.wasm sha256:93e48f3534d50e09e9fa4260fd734ea3dee640bf0a46518a5c6b4f23bee4118a 849 kind=0
+module fn fn.wasm sha256:e88d80a9a8cf84e2c3e9a3bc59c8b022023dbb8e9c12f026072670aa49e91271 2295 kind=1
 leaf fn 0 "vs.jit-wasm/w2-str-lit?"
 leaf fn 1 "vs.jit-wasm/-w1istr"
 leaf fn 2 "vs.core/num-lt"
@@ -28,27 +27,10 @@ leaf fn 20 "vs.wasm.backend/d-emit-rung"
 leaf fn 21 "vs.compiler-utils/pair"
 leaf fn 22 "vs.wasm.backend/d-emit-as-boxed"
 leaf fn 23 "vs.compiler-utils/pair-form"
-leaf meta 0 "vs.wasm.backend/d-emit-str-operand"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-str-operand"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-str-operand: a string/keyword literal's interned offset, else the operand at i32"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01item"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-interned
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

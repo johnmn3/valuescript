@@ -3,23 +3,12 @@ name vs.analyzer/ty-improve!
 source src/vs/analyzer.vs
 span sha256:4f9134beaf40037dbfa35f81986bae4d231bf17eb0cddbfdc7f8f1cbc167681d 139
 module fn fn.wasm sha256:b7afe6842f287ac2489e8fdbfe42df7de645c220b3c69f2b38e0216da18e0261 590 kind=1
-module meta meta.wasm sha256:d1e74e90fb0f1f4c9360ffa961a0f645e04bd17503e3487a077701468fc52bfe 644 kind=0
 leaf fn 0 "vs.analyzer/ty-improve-once!"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.analyzer/ty-solve!"
-leaf meta 0 "vs.analyzer/ty-improve!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-improve!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :nil]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-improve! vs.analyzer/ty-solve! vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

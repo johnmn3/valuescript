@@ -1,0 +1,25 @@
+vs-record 1
+name clo-5d3c4a5bb42aa56f
+source src/java/util/Enumeration.vs
+span sha256:5a7a47542cc20146a755544a628bf0470e59b5027477ba539398c50901b71e9e 617
+module clo-5d3c4a5bb42aa56f clo-5d3c4a5bb42aa56f.wasm sha256:01d596c2b88a6bdb15df7c30ce63b38f8dfd26a40f692ed9e9ea245d890be55d 1169 kind=1 cid=clo-5d3c4a5bb42aa56f capc=0 argc=1 arity=65
+leaf clo-5d3c4a5bb42aa56f 0 "\x02:pos"
+leaf clo-5d3c4a5bb42aa56f 1 "vs.core/rt-get-door"
+leaf clo-5d3c4a5bb42aa56f 2 "vs.core/prog--get--2"
+leaf clo-5d3c4a5bb42aa56f 3 "deref"
+leaf clo-5d3c4a5bb42aa56f 4 "\x02:items"
+leaf clo-5d3c4a5bb42aa56f 5 "vs.core/char-count"
+leaf clo-5d3c4a5bb42aa56f 6 "vs.core/num-lt"
+leaf clo-5d3c4a5bb42aa56f 7 "vs.core/num-add"
+leaf clo-5d3c4a5bb42aa56f 8 "vs.core/rt-reset-door"
+leaf clo-5d3c4a5bb42aa56f 9 "vs.core/prog--reset!--2"
+leaf clo-5d3c4a5bb42aa56f 10 "vs.core/rt-nth-door"
+leaf clo-5d3c4a5bb42aa56f 11 "vs.core/prog--nth--2"
+leaf clo-5d3c4a5bb42aa56f 12 "\x02:vs-type"
+leaf clo-5d3c4a5bb42aa56f 13 "java.util.NoSuchElementException"
+leaf clo-5d3c4a5bb42aa56f 14 "\x02:message"
+leaf clo-5d3c4a5bb42aa56f 15 "\x02:cause"
+leaf clo-5d3c4a5bb42aa56f 16 "vs.core/rt-kvmap-own"
+leaf clo-5d3c4a5bb42aa56f 17 "throw-error"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

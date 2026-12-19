@@ -2,34 +2,18 @@ vs-record 1
 name eve.jlog/magic
 source vendor/eve/src/eve/jlog.cljc
 span sha256:4ce67e6c0a00ebd94f9d202362a12f7e8fbeb0e53a43e0df395e89a7264c245b 220
-module meta meta.wasm sha256:e0bbbb462bdd832131e694d685d0c7c49688fcdfe99b279d4813713326f5100f 906 kind=0
 module fn fn.wasm sha256:e8819dbb73582789bd649ca1a15e79202413743e2cdd116dc76d72002ffb33d2 589 kind=1 arity=65
-leaf meta 0 "eve.jlog/magic"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01magic"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The magic word of the log at PATH as it stands (0 for a log not yet\x0a   created, or a file shorter than its header), without waiting."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01path"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.region/open-mmap-region"
 leaf fn 1 "eve.jlog/H_MAGIC"
 leaf fn 2 "lookup-value"
 leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 4 "vs.core/rt-ptc-call2"
-inline eve.mem/-load-i32
 type 1 [:fn [[[:or :nil :string]] [:any [:open-protocol "eve.mem/IMemRegion"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/magic" ["path"] [1 :call "eve.mem/-load-i32" [2 :call "eve.region/open-mmap-region" [3 :var "path"] [4 :const 4096]] [5 :any "op var"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/magic" ["path"] [1 :call "eve.mem/-load-i32" [2 :call "eve.region/open-mmap-region" [3 :var "path"] [4 :const 4096]] [5 :const "#'eve.jlog/H_MAGIC"]]]
 cost none :callee 2
+caps wasi:cli/environment
+caps-path wasi:cli/environment eve.jlog/magic eve.region/open-mmap-region eve.region/open-mmap-region vs.base.region/map-file! vs.base.region/request! vs.base.region/request! vs.base.region/doorbell vs.base.region/-doorbell! System/getenv
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

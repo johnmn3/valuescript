@@ -3,29 +3,12 @@ name vs.core/prog-h-hier-has?
 source src/vs/core.vs
 span sha256:8b32a84ba3e082ff989fec27bb837b2e4ae376aa06464e12aacea5922bfbacac 127
 module fn fn.wasm sha256:fb0abe36d785f7a785c395b2445173a2704df9b63790e254ec57267e8e466ade 558 kind=1
-module meta meta.wasm sha256:b9fcf276e11c5e968b8dd24580cdac89bb6f7d1cf9cb428a66f6683fa06944bb 700 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/prog--contains?--2"
-leaf meta 0 "vs.core/prog-h-hier-has?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hier-has?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01tag"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hier-get
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]] t0] [:any [:no-summary "vs.core/rt-map-has?"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-uni-unbox-int
 source src/vs/jit_wasm.vs
 span sha256:75f03532fd24e436dee19eb0f7acf26045e1035af262e2070326b13dfb6c0bd6 2641
-module fn fn.wasm sha256:f3bd65f6050ef31a039577b3b7917465490aca736d862f2168e2f1305ce2ed01 1550 kind=1
+module fn fn.wasm sha256:d295de5ece194083a207e93d57396f9dfd2774109e2249f19b3b91d5e8441a30 1706 kind=1
 module meta meta.wasm sha256:59499335750610914bb22b74db01025eb635cfc348df9c0309540d81158f50a2 686 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
@@ -38,6 +38,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-f64-toint32
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

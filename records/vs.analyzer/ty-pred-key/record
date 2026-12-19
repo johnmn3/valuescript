@@ -3,7 +3,6 @@ name vs.analyzer/ty-pred-key
 source src/vs/analyzer.vs
 span sha256:a69a285d0ef52b47599bb1043c18dd6bb16656554b21a0c841e298a58249185b 580
 module fn fn.wasm sha256:b9056b29ee7c49bac4bd8f1109b40b8f02a52e1cebfdf16d2f61e8a3b9b839f7 1520 kind=1
-module meta meta.wasm sha256:3038b147c061320f7cd0a469d8742eb0a3b94f53c3ff76b005112fc47aa4e26e 690 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/ty-pred-head?"
 leaf fn 2 ":Arith"
@@ -20,22 +19,8 @@ leaf fn 12 "str"
 leaf fn 13 " "
 leaf fn 14 "]"
 leaf fn 15 "identity"
-leaf meta 0 "vs.analyzer/ty-pred-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-pred-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01ren"
-leaf meta 11 "\x01qmark"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string :nil [:or :boolean :nil]] [:tuple :string [:or :nil [:vec :string]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

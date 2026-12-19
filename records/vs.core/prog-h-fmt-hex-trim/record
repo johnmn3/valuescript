@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-hex-trim
 source src/vs/core.vs
 span sha256:f418d03b27b979768b7ed12a86de8936dd7dc9c3ae7e61e6065206355f8981e3 52
-module fn fn.wasm sha256:656f143a8f52f2da7ee2a28b4ac3a547a5b513440a18429114f33613bbcfd127 768 kind=1
+module fn fn.wasm sha256:79ce5f7a4392d553a3f8a233972404c41e53e55e963106b3a8b06964c24d48f0 924 kind=1
 module meta meta.wasm sha256:927f73d5928a28dd7b335dc8891a2868f0b10a86343e74a7a520a825bea90f09 668 kind=0
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/num-gt"
@@ -25,5 +25,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-strip0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

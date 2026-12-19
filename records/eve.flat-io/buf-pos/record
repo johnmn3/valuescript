@@ -2,32 +2,15 @@ vs-record 1
 name eve.flat-io/buf-pos
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:da10980096c34207f9dd330ce994df62e6b58742cbca2238437709a811e1801e 48
-module meta meta.wasm sha256:db368d7c99158e44a49b8b746d59941b1e0fa90b5971fd2b0731b2483c4dac2c 799 kind=0
 module fn fn.wasm sha256:b46309169680a9f03afab5e70441ffed69b9aad5467afa62574905eaeab969b4 541 kind=1 arity=65
-leaf meta 0 "eve.flat-io/buf-pos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01buf-pos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The write position."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01w"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:p"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "deref"
 type 1 [:all [t0 t1] [[:Get t0 [:key :p] [:atom t1]]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat-io/buf-pos" ["w"] [1 :any "dom deref"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

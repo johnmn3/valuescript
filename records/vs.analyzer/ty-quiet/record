@@ -3,11 +3,8 @@ name vs.analyzer/ty-quiet
 source src/vs/analyzer.vs
 span sha256:1193c7bd4bf6d75ccbf953209e4acaa86cd0783b49d6a541953783febae138a4 25
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:e8f60999211335478627217c2171a4a497ff880e137c97080894898c74baff33 410 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/ty-quiet"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

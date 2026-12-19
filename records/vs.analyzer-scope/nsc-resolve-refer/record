@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer-scope/nsc-resolve-refer
 source src/vs/analyzer_scope.vs
 span sha256:233fca986409ec3fecbf67188fcad25e91d91c284c30ccbb291cd23c843d0446 83
-module fn fn.wasm sha256:eff7447cab426d69e8abe6473095b554f3b9e575bd69e9f216e25b0158b4eee7 4110 kind=1
-module meta meta.wasm sha256:78b2bc586068a3105251d756c7c25c42d73a01084b4e233fd08fbd75b1516753 699 kind=0
+module fn fn.wasm sha256:5431f28d3439a0248294f6ae8a006de75e1cdf9b9fc6f504ae0dd70376932046 4422 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -14,23 +13,10 @@ leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "identity"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-add"
-leaf meta 0 "vs.analyzer-scope/nsc-resolve-refer"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01nsc-resolve-refer"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01sym"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-map-get-str
 inline vs.analyzer-scope/-nx
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

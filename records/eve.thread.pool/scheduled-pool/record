@@ -2,27 +2,8 @@ vs-record 1
 name eve.thread.pool/scheduled-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:28c9834a4e9a5b917a9d45610377eb8bb331c01467c1bf7a389c688e1bba3e1d 987
-module meta meta.wasm sha256:d47ed9a1050b9f746824206458a54787658fbf433b17df33b8ddecd0de5f7404 1117 kind=0
 module fn fn.wasm sha256:f82a73322caec9d88a816aa6baef5b7539dd69bec4195f49702a7d78f8aa0446 507 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:01864e2c35792eb0278298a010ee0a12ce1810f668382fa2e2a2b32fb8e4b73a 3248 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/scheduled-pool"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scheduled-pool"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "n threads for due work and one timer thread (its receive! timed to the next deadline). Where threads are isolates\x0a   the timer runs the work itself (n is 1). After shutdown! delayed one-shots still run and periodic ones are cancelled\x0a   (the JVM's defaults); shutdown-now! cancels both."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01opts"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "eve.thread.pool/scheduled-pool"
 leaf fn.1 0 "\x02:scheduled"
@@ -79,11 +60,10 @@ leaf fn.1 50 "eve.thread-host/start-threads!"
 leaf fn.1 51 "clo-aea8c35e4822cfb8"
 leaf fn.1 52 "vs.core/prog-h-state-swap-stmt2"
 leaf fn.1 53 "eve.thread.cell/register-threads!"
-inline eve.thread.pool/creator!
-inline eve.thread.pool/thread-opts
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t2 [:key :entry] [:or :nil t3]] [:Get t2 [:key :name] [:or :nil t4]] [:Join t3 :string t6] [:Join t4 :keyword t5]] [:fn [[t0] :nil] [[t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/scheduled-pool" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

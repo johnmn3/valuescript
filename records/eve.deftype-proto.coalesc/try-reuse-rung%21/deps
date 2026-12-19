@@ -1,5 +1,4 @@
 ==
-clojure.core/merge
 eve.deftype-proto.coalesc/DESC_BLOCK_CAPACITY
 eve.deftype-proto.coalesc/DESC_DATA_LENGTH
 eve.deftype-proto.coalesc/DESC_DATA_OFFSET
@@ -13,12 +12,7 @@ eve.deftype-proto.coalesc/desc-rung-field
 eve.deftype-proto.coalesc/desc-store!
 eve.deftype-proto.coalesc/try-lock!
 eve.deftype-proto.coalesc/unlock!
-list
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

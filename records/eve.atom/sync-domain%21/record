@@ -2,31 +2,7 @@ vs-record 1
 name eve.atom/sync-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ae3b88df0667121e8c51efaefdf7e4df79b5f44ce7cca2c679e1fa7a2f920f8f 384
-module meta meta.wasm sha256:89a9b1364f75bcf9b99a69a256e910f4e012664bf8d69dad82d63b663f67bafc 1170 kind=0
 module fn fn.wasm sha256:e4a868c79d6adfb63b459e2792cd3437b041b8ce0c003594df596387bc40c29b 6361 kind=1 arity=65
-leaf meta 0 "eve.atom/sync-domain!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sync-domain!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Force a domain's whole mapped set \xe2\x80\x94 slabs, bitmaps, descriptor tables,\x0a   reader map, root \xe2\x80\x94 to durable storage (eve.mem/sync-region!: a region\x0a   that cannot force answers nil, so an in-process domain is a no-op)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x02:as"
-leaf meta 13 "\x01root-r"
-leaf meta 14 "\x01rmap-r"
-leaf meta 15 "\x01sio"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x01ds"
-leaf meta 18 "zipmap"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:root-r"
@@ -79,12 +55,11 @@ leaf fn 48 "default"
 leaf fn 49 "rest"
 leaf fn 50 "eve.mem/ISyncableRegion--vs-t--sync!"
 leaf fn 51 "vs.core/rt-ptc-call1"
-inline eve.atom/take-unforced!
-inline eve.deftype-proto.alloc/sync-sio!
-inline eve.mem/sync-region!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t1 :long t2] [:Get t3 [:key :rmap-r] [:or :nil t4]] [:Get t3 [:key :root-r] [:or :nil t5]] [:Get t3 [:key :sio] t1] [:Get t6 [:key :unforced] [:or :nil [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]] [:Join [:map :keyword t7] t3 t6] [:Join [:map :keyword t8] t0 t3] [:Seqable t0 [:tuple :keyword t8]] [:Seqable t3 [:tuple :keyword t7]]] [:fn [[t0] [:any [:open-protocol "eve.mem/ISyncableRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/sync-domain!" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "root-r" [9 :any "dom get"] [10 :let "rmap-r" [11 :any "dom get"] [12 :let "sio" [13 :any "dom get"] [14 :let "ds" [15 :var "map__0'1"] [16 :let "_" [17 :call "eve.atom/take-unforced!" [18 :var "ds"]] [19 :let "_'1" [20 :call "eve.deftype-proto.alloc/sync-sio!" [21 :var "sio"]] [22 :let "_'2" [23 :call "eve.mem/sync-region!" [24 :var "rmap-r"]] [25 :call "eve.mem/sync-region!" [26 :var "root-r"]]]]]]]]]]]]
 cost none :any 5
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

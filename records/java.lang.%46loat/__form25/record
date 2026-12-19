@@ -1,11 +1,11 @@
 vs-record 1
 name java.lang.Float/__form25
 source src/java/lang/Float.vs
-span sha256:9f685aba837c39770011fe7dfaa0b4ebb56d3013987fb5e68798441e88c5af3e 370
+span sha256:b4a36a8ba6dbb47a648c8a7137be5b26723f0d1e585bb3e5fba41036bc12b8fd 363
 module meta meta.wasm sha256:88b93aad51de61928cbef58220d6f36bad1e675560fe361e67dbd4873601cd4d 487 kind=0
 leaf meta 0 "java.lang.Float/round-digits"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 89 stream
+pipeline abi modules 85 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

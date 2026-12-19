@@ -3,22 +3,10 @@ name vs.analyzer/ty-bad
 source src/vs/analyzer.vs
 span sha256:686588c659ea4c9b689d9d287dd3338b1ce64012b893741105c57baa49fe2295 25
 module fn fn.wasm sha256:d2c1e224536e3a7416cd39e6f2da84fa4160ad760e0602230737d5f871a695a7 359 kind=1
-module meta meta.wasm sha256:5c71344fa4566faa0f126152cbae5bc8dcc6a60b4fb6628b5ce5d7760b737d9a 634 kind=0
 leaf fn 0 "$bad"
 leaf fn 1 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.analyzer/ty-bad"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-bad"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple :string]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

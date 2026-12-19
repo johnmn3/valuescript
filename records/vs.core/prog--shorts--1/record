@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog--shorts--1
 source src/vs/core.vs
 span sha256:1ce0828ca0b33e05bab7692d16d585e180123963a4e42ce938481dadaa2e7396 284
-module fn fn.wasm sha256:d29fe68550516cf57791adc98d1a0d53115a5231edbbd8ca1a73c7ef161194e8 1701 kind=1
-module meta meta.wasm sha256:a4c1ae1871b16cf5766d728060f377b934106d8bbd177a09bcfa8181c2f47f98 660 kind=0
+module fn fn.wasm sha256:8430fe5adfaa6de622d1bbf6608743dfa74fbf72c0d50f7d0881e078e176aaa9 1863 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-accnew"
@@ -26,21 +25,9 @@ leaf fn 18 "throw-error"
 leaf fn 19 "vs.core/rt-trunc"
 leaf fn 20 "vs.core/rt-accpush"
 leaf fn 21 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog--shorts--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--shorts--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--short--1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

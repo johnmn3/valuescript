@@ -1,8 +1,8 @@
-=
 deref
 get
 map?
 vs.core/-atom?
+vs.core/num-equals
 vs.core/prog-h-lines-source
 vs.core/rt-stream?
 vs.interop/line-seq

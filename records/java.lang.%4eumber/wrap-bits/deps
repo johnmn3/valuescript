@@ -1,11 +1,8 @@
-*
--
-/
-=
->=
-clojure.core/nth
-java.lang.Number/floor-num
-java.lang.Number/split64
-java.lang.Number/two32
+vs.core/num-equals
+vs.core/num-float?
+vs.core/num-long
+vs.core/num-ubyte
+vs.core/num-uint
+vs.core/num-ushort
 vs.macros/cond-core
 vs.macros/defn-core

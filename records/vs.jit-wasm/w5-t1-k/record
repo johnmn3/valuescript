@@ -2,29 +2,15 @@ vs-record 1
 name vs.jit-wasm/w5-t1-k
 source src/vs/jit_wasm.vs
 span sha256:1b777a6e85f84b9c5d3dfeb4f5a19232b88e9f86fc0f415319cd855e18ab53ff 89
-module fn fn.wasm sha256:d02d7779ca4f48cf26a65bf5a72304ae32e751119aff340ffaaa3976971568f6 1033 kind=1
-module meta meta.wasm sha256:2a7a5697b6e123a9ba4e7019af98d1a84b485f43e1f9f1e56f6323236370249e 654 kind=0
+module fn fn.wasm sha256:b97625ff2062f063bbe7df7532d0b3ac56a79cc5e06693883972e1e2ddfadd3f 1501 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-t1-k"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-t1-k"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-t1-slot
 inline vs.jit-wasm/w5-t1-slot-j
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

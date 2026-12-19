@@ -1,9 +1,9 @@
 clojure.core/sort
-count
 java.util.Arrays/-cmp-fn
 java.util.Arrays/-range-check
 java.util.Arrays/-writable!
 java.util.Arrays/-write!
 subvec
 vec
+vs.core/char-count
 vs.macros/defn-core

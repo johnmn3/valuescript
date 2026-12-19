@@ -3,7 +3,6 @@ name vs.analyzer/caps-wrap-arity
 source src/vs/analyzer.vs
 span sha256:d6046e68ab7ec9baa8f375b252366561f7f6e589e35d37e07f806ef1e22f6632 295
 module fn fn.wasm sha256:ebda45ca69e9c7973f8871bde44bf1b5085101af756c7e02cdfa977a826bca3e 1027 kind=1
-module meta meta.wasm sha256:c65947de77c509225fa5432aae26d8bc6ef2b1d3aeda16e8eb8c943df81d61aa 682 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -11,21 +10,8 @@ leaf fn 3 "js-nth"
 leaf fn 4 "conj"
 leaf fn 5 "vs.core/rt-supersede"
 leaf fn 6 "vs.analyzer/caps-narrow-binding"
-leaf meta 0 "vs.analyzer/caps-wrap-arity"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-wrap-arity"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ar"
-leaf meta 10 "\x01cf"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-list"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

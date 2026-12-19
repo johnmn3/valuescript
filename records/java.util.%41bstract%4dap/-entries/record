@@ -2,21 +2,24 @@ vs-record 1
 name java.util.AbstractMap/-entries
 source src/java/util/AbstractMap.vs
 span sha256:ac8a7466aae16e7318ccb38a99d044a1a19388e2da3367269266a7b17b6e8676 545
-module fn fn.wasm sha256:660bc2824847b5796bfe546bb48cdd88eb1f99c871e17e0a300abd7f0e4b7cd5 781 kind=1 arity=65
+module fn fn.wasm sha256:c5685eb322341cfaac7bc3cdfb4a162f76645c8c7191316e90b6a7603b790710 937 kind=1 arity=65
 leaf fn 0 "\x02:sorted"
-leaf fn 1 "get"
-leaf fn 2 "true?"
-leaf fn 3 "clo-3f9e615702fa2482"
-leaf fn 4 "\x02:es"
-leaf fn 5 "mapv"
-leaf fn 6 "\x02:m"
-leaf fn 7 "identity"
-leaf fn 8 "clo-bf714e45d6128d26"
-leaf fn 9 "\x02:ks"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :es] t4] [:Get t0 [:key :ks] t5] [:Get t0 [:key :m] t1] [:Get t0 [:key :sorted] t6] [:Get t1 t2 t3] [:Seqable t4 t7] [:Seqable t5 t2] [:Seqable t7 t8]] [:fn [[t0] [:vec [:any [:no-summary "vs.core/rt-map-entry"]]]]]]
-pipeline abi modules 7 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "true?"
+leaf fn 4 "clo-66f68dcb8bf5f694"
+leaf fn 5 "\x02:es"
+leaf fn 6 "mapv"
+leaf fn 7 "\x02:m"
+leaf fn 8 "identity"
+leaf fn 9 "clo-d807b131c25504a4"
+leaf fn 10 "\x02:ks"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :es] t4] [:Get t0 [:key :ks] t5] [:Get t0 [:key :m] t1] [:Get t0 [:key :sorted] t6] [:Get t1 t2 t3] [:Seqable t4 t7] [:Seqable t5 t2]] [:fn [[t0] [:vec [:any [:no-summary "vs.core/rt-map-entry"]]]]]]
+pipeline abi modules 6 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-entries" ["st"] [1 :if [2 :any "no-axiom true?"] [3 :any "no-axiom mapv"] [4 :let "m" [5 :any "dom get"] [6 :any "no-axiom mapv"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

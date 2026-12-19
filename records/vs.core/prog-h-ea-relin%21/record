@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-ea-relin!
 source src/vs/core.vs
 span sha256:d08dcca234c6c3be66c4eb51363951b607bde7c2d4bbb39d811c16cebf991ace 659
-module fn fn.wasm sha256:bad64b33565c28a4fc3eb1e8ff98c8f8f45b155b7a6b5dfe8a382fa04e3fe0d1 3186 kind=1
-module meta meta.wasm sha256:d65fff95928885f9df51744bbd2a07f554a3aefe9bd3fc7d490bbeb747fef223 662 kind=0
+module fn fn.wasm sha256:07a2960e9100300130b2cf561e8357741dfeab622722f1490d9cf33e3a23e933 3654 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/rt-map?"
@@ -27,22 +26,10 @@ leaf fn 19 "vs.core/rt-atom-retire!"
 leaf fn 20 "vs.core/num-ge"
 leaf fn 21 "vs.core/rt-epoch-unpin"
 leaf fn 22 "vs.core/prog-h-ea-skipped+!"
-leaf meta 0 "vs.core/prog-h-ea-relin!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ea-relin!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-fill!
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,29 +2,7 @@ vs-record 1
 name eve.deftype-proto.sio/clj-boilerplate
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:29bf1ca872a56390110616815f2bd28cf7c97480333fb56e1d42212dc27dcf2d 1230
-module meta meta.wasm sha256:ff3847f0f9c47fbf7b74629bfa88e9db88d8f2c2221362524e75450164d72fad 1181 kind=0
 module fn fn.wasm sha256:91c8aa4df89fec0330264483ff3bc170611855234467705630abaeb54a875ab1 2167 kind=1 arity=68
-leaf meta 0 "eve.deftype-proto.sio/clj-boilerplate"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.sio"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01clj-boilerplate"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Generate JVM boilerplate: IHashEq and Object when object? (a host's\x0a   :object-boilerplate? hook \xe2\x80\x94 bb's sci rejects IHashEq on a non-map type and\x0a   Object equals/hashCode everywhere; map-mode types supply their own\x0a   hasheq), and the type key."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-name"
-leaf meta 12 "\x01parsed-protos"
-leaf meta 13 "\x01type-key"
-leaf meta 14 "\x01object?"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.IHashEq"
 leaf fn 1 "eve.deftype-proto.vocab/user-provides-protocol?"
 leaf fn 2 "\x01hasheq"
@@ -56,8 +34,10 @@ leaf fn 27 "\x01-sabp-type-key"
 leaf fn 28 "\x01_"
 leaf fn 29 "concat"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t2 [:key :methods] t3] [:Get t2 [:key :protocol] t8] [:Get t4 [:key :name] t5] [:Get t6 [:key :protocol] t7] [:Join [:map :keyword t9] t6 t2] [:Seqable t0 t6] [:Seqable t3 t4] [:Seqable t6 [:tuple :keyword t9]]] [:fn [[:string t0 :string t1] [:lazy [:any [:no-instance :Seqable "[:tuple :string [:list :string]]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.sio/clj-boilerplate" ["type-name" "parsed-protos" "type-key" "object?"] [1 :any "no-axiom concat"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

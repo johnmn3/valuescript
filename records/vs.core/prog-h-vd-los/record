@@ -3,30 +3,16 @@ name vs.core/prog-h-vd-los
 source src/vs/core.vs
 span sha256:5e8db85c38e4c2e630ea9ade408c4a9775204aff7b7f30ca7fa4e33c43ba935d 125
 module fn fn.wasm sha256:52de5d0b9aeb987a688475b05f43540c172caf1e2a164bbf71c968901c7289a0 1115 kind=1
-module meta meta.wasm sha256:0c044223f6a15d842bf0566da12b6bc0f90afb19c08e49c3fab8dce0174c59a4 668 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-vconj"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-double"
-leaf meta 0 "vs.core/prog-h-vd-los"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vd-los"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 t1 t3] [:Join :long t3 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vec0"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

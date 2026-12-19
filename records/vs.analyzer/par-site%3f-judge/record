@@ -3,7 +3,6 @@ name vs.analyzer/par-site?-judge
 source src/vs/analyzer.vs
 span sha256:96ab4aacbed3bf6d9e0c720620f50bfd2e600a68a296e3866899fcfff2d8e93f 578
 module fn fn.wasm sha256:6cabce650e3b36ee0d856407586ae21d913cb82fca36ce5a16a56a111e475840 4284 kind=1
-module meta meta.wasm sha256:b0c5572c594f1106c95b43a9290a2d379feb44a7129b844275187c80d38c5e2b 701 kind=0
 leaf fn 0 "vs.analyzer/par-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -30,25 +29,12 @@ leaf fn 22 "fn*"
 leaf fn 23 "vs.analyzer/f1-purity"
 leaf fn 24 "pure"
 leaf fn 25 "vs.analyzer/f1-arg-purity"
-leaf meta 0 "vs.analyzer/par-site?-judge"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-site?-judge"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/par-kinds-split?
 inline vs.analyzer/par-on?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/par-site?-judge vs.analyzer/par-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

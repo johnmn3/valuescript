@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype.registry/parse-field
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:cf80d1a125560b76a0fe364e5fad5bdcfd3c3a1ddaeef8b08277307648539670 2515
-module meta meta.wasm sha256:72b75bd9be8aacab3e44e8422c24ccc5239cd119e313621f5a2c901a16eec570 1347 kind=0
 module fn fn.wasm sha256:c6f1138fa2f805a529b44778e913812e40bdaf7899ba4612c90f9c359a9dc82b 2234 kind=1 arity=65
-leaf meta 0 "eve.deftype.registry/parse-field"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype.registry"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parse-field"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Parse a field symbol with metadata into a field spec map.\x0a   Returns {:name sym :mutability :immutable|:mutable|:volatile-mutable\x0a            :type-hint kw-or-nil :type-class :primitive|:eve-type|:serialized\x0a            :pointer? bool :ref? bool} \xe2\x80\x94 :pointer? for an int32 field marked\x0a   ^:eve/pointer, which holds a block's offset (an int-map's children): the\x0a   retire walk follows it (eve.retire). :ref? for the same field marked ^:ref:\x0a   its value is another eve-deftype instance's offset, which eve.tally holds\x0a   and drops."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01field-sym"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "meta"
 leaf fn 1 "\x02:volatile-mutable"
 leaf fn 2 "vs.core/rt-get-door"
@@ -63,10 +45,10 @@ leaf fn 38 "\x02:pointer?"
 leaf fn 39 "boolean"
 leaf fn 40 "\x02:ref?"
 leaf fn 41 "vs.core/rt-kvmap-own"
-inline eve.deftype.registry/primitive-type?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype.registry/parse-field" ["field-sym"] [1 :let "m" [2 :any "no-axiom meta"] [3 :let "mutability" [4 :if [5 :any "dom get"] [6 :const :kw] [7 :if [8 :any "dom get"] [9 :const :kw] [10 :const :kw]]] [11 :let "hint-keys" [12 :any "no-axiom remove"] [13 :let "type-hint" [14 :any "no-axiom first"] [15 :let "type-class" [16 :if [17 :let "or__0" [18 :any "dom get"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "and__0" [23 :any "no-axiom nil?"] [24 :if [25 :var "and__0"] [26 :any "dom get"] [27 :var "and__0"]]]]] [28 :const :kw] [29 :if [30 :any "no-axiom nil?"] [31 :const :kw] [32 :if [33 :call "eve.deftype.registry/primitive-type?" [34 :var "type-hint"]] [35 :const :kw] [36 :const :kw]]]] [37 :any "map-items"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype.registry/parse-field" ["field-sym"] [1 :let "m" [2 :any "no-axiom meta"] [3 :let "mutability" [4 :if [5 :any "dom get"] [6 :const ":volatile-mutable"] [7 :if [8 :any "dom get"] [9 :const ":mutable"] [10 :const ":immutable"]]] [11 :let "hint-keys" [12 :any "no-axiom remove"] [13 :let "type-hint" [14 :any "no-axiom first"] [15 :let "type-class" [16 :if [17 :let "or__0" [18 :any "dom get"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "and__0" [23 :any "no-axiom nil?"] [24 :if [25 :var "and__0"] [26 :any "dom get"] [27 :var "and__0"]]]]] [28 :const ":host"] [29 :if [30 :any "no-axiom nil?"] [31 :const ":serialized"] [32 :if [33 :call "eve.deftype.registry/primitive-type?" [34 :var "type-hint"]] [35 :const ":primitive"] [36 :const ":eve-type"]]]] [37 :any "map-items"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

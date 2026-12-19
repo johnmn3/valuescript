@@ -3,7 +3,6 @@ name vs.analyzer/wm-exports
 source src/vs/analyzer.vs
 span sha256:47722a591f06a18f3b761c2f75dc2a85a4f2f5afe0556e30194bd8f193523d69 633
 module fn fn.wasm sha256:83cfc5a7abc416c638825ff3267a232b7f61abe39fe713ab8557a3f8979c27d7 8465 kind=1
-module meta meta.wasm sha256:aac0101f1ac56884b14204753289744217edbfd6516296c43d07bedb44da520c 658 kind=0
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.analyzer/wm-section"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -19,23 +18,11 @@ leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.core/byte-subs"
 leaf fn 13 "vs.analyzer/accumulator-3"
 leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/wm-exports"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wm-exports"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/wm-cursor
 inline vs.analyzer/wm-first
 inline vs.analyzer/wm-leb
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

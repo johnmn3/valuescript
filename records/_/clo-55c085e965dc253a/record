@@ -1,0 +1,11 @@
+vs-record 1
+name clo-55c085e965dc253a
+source src/java/nio/charset/Charset.vs
+span sha256:3cca773798cd37da563ae3f7d4c123ca38f1695b4315de0b728bc5553d82564c 691
+module clo-55c085e965dc253a clo-55c085e965dc253a.wasm sha256:b5e34733235fb116587ba91c82df0941a7186caa00314a57e50912cff4c9ed46 1139 kind=1 cid=clo-55c085e965dc253a capc=1 argc=1 arity=66
+leaf clo-55c085e965dc253a 0 "java.nio.charset.UnsupportedCharsetException"
+leaf clo-55c085e965dc253a 1 "vs.core/rt-lng-bits"
+leaf clo-55c085e965dc253a 2 "vs.core/num-equals"
+leaf clo-55c085e965dc253a 3 "throw-error"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

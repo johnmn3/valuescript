@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-lzhofix
 source src/vs/core.vs
 span sha256:66f375e5fbbeb4a649dba3ef9eb7ccf9234d424c92d0aa7e61ff41c2b1071085 1122
-module fn fn.wasm sha256:6a698a22d0cc794149c6d8384ad018a650d854296e15336473c2291ce985fa61 11725 kind=1
+module fn fn.wasm sha256:6dd10c39d5a6c55a7a16a4b624bc040a9842496042ba96d8dcc57ba7d1e6a6ef 12973 kind=1
 module clo-8f2c2e4ad131d23b clo-8f2c2e4ad131d23b.wasm sha256:2fcff5cf536edd23904390c9b8199ee642315b825b6b6609efd1410f48ff5d3e 374 kind=1 cid=clo-8f2c2e4ad131d23b capc=2 argc=0
 module clo-b841ca4453ab9af9 clo-b841ca4453ab9af9.wasm sha256:b330c75cac2ad345cefb90934efffefc6c520f70a31b4ec4a553ef4a24f75d5e 419 kind=1 cid=clo-b841ca4453ab9af9 capc=2 argc=0
-module meta meta.wasm sha256:639963949af1aebb6f0a9bc869013d6280928b1071afe589598166df27e9354c 672 kind=0
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/num-ge"
@@ -30,21 +29,6 @@ leaf fn 20 "clo-b841ca4453ab9af9"
 leaf clo-8f2c2e4ad131d23b 0 "vs.core/prog-h-lzhofix"
 leaf clo-b841ca4453ab9af9 0 "vs.core/num-add"
 leaf clo-b841ca4453ab9af9 1 "vs.core/prog-h-lzhofix"
-leaf meta 0 "vs.core/prog-h-lzhofix"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lzhofix"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01j0"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzcall
 inline vs.core/prog-h-lzchunk
@@ -52,5 +36,7 @@ inline vs.core/prog-h-lzemit?
 inline vs.core/prog-h-lzval
 type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-nil"]]]]]
 typed 0 any,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

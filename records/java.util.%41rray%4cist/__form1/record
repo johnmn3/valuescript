@@ -2,7 +2,7 @@ vs-record 1
 name java.util.ArrayList/__form1
 source src/java/util/ArrayList.vs
 span sha256:a41ad960ff036eb53ad026fd98f045facc3650a7711a2af38cb14fe3465eaebe 608
-module meta meta.wasm sha256:ed7c9f9e9e200dc5c1fd8d1e0e4142ff261cacd89a412d811e1769f69355b1d1 1011 kind=0
+module meta meta.wasm sha256:be374f9d0a38d154b3cc06221fee46be0f76a9a2dbd963832669e5841e3fbf66 1011 kind=0
 leaf meta 0 "java.util.ArrayList"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.util.AbstractList"
@@ -16,7 +16,7 @@ leaf meta 9 "java.util.Collection"
 leaf meta 10 "java.lang.Iterable"
 leaf meta 11 "\x02:ctor"
 leaf meta 12 "clo-81edc014dac6e69c"
-leaf meta 13 "clo-b6e7e6e0021b7b7d"
+leaf meta 13 "clo-93d5915d7f93829a"
 leaf meta 14 "cons"
 leaf meta 15 "make-arity-fn"
 leaf meta 16 "vs.core/rt-kvmap-own"
@@ -24,6 +24,6 @@ leaf meta 17 "vs.interop/register-class!"
 inline java.util.AbstractList/-from
 inline java.util.AbstractList/-new
 inline vs.interop/throw!
-pipeline abi modules 83 stream
+pipeline abi modules 78 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

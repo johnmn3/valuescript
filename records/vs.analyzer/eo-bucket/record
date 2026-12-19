@@ -2,23 +2,9 @@ vs-record 1
 name vs.analyzer/eo-bucket
 source src/vs/analyzer.vs
 span sha256:3be805a6b06383f54bba7b76c71af0ec27239ee6a96784ad24c55d55679498c2 67
-module fn fn.wasm sha256:79aaf7477ed0c0a9bd99be10d239b540ee2db44eaf86b845584c64f36c429fc5 482 kind=1
-module meta meta.wasm sha256:070c88569ecbe68b9230cacaf15c46e803e330d6703db1ef3a8b6eb3cd18d6f8 656 kind=0
+module fn fn.wasm sha256:9a4924bda62252182cc15495cc5edadeb9382bde2c17edf30801e7e9371e7057 638 kind=1
 leaf fn 0 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/eo-bucket"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-bucket"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "string-length"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

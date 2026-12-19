@@ -1,13 +1,13 @@
-=
 java.lang.Double/java-trim
 java.lang.Double/parse-hex
 java.lang.Number/class-cast!
 java.lang.Number/nfe!
 nil?
 not
-parse-double
 str
 string?
+vs.core/num-equals
+vs.core/num-parse-double
 vs.core/rt-dbl
 vs.interop/throw!
 vs.macros/cond-core

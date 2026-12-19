@@ -3,10 +3,7 @@ name vs.core/prog-h-vsum-floor
 source src/vs/core.vs
 span sha256:20b48add92356bf5f571ca4d26955c0b2dc3bb777836ed5fda52879c66cd286d 29
 module value value.wasm sha256:d930513000d4f04538240c67ba9bd222910c736b7c6fd81bc9648e71c2c6269f 317 kind=2
-module meta meta.wasm sha256:84ac478f88ea8b4e6cec5e6e5081a28a3863ec4dccd261d0c7e8670f7a0e2fee 415 kind=0
-leaf meta 0 "vs.core/prog-h-vsum-floor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

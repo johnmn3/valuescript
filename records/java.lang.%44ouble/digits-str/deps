@@ -1,6 +1,6 @@
-+
 apply
 char
 map
 str
+vs.core/num-add
 vs.macros/defn-core

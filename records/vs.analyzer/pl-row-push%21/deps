@@ -1,6 +1,4 @@
-clojure.core/merge
 deref
-list
 reset!
 str
 vs.analyzer/pl-edn
@@ -8,8 +6,4 @@ vs.analyzer/pl-rows
 vs.analyzer/pl-rows-n
 vs.analyzer/reader-accum-push
 vs.core/num-add
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

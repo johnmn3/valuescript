@@ -1,5 +1,8 @@
--
-bit-or
-bit-shift-left
-unsigned-bit-shift-right
+clojure.lang.Murmur3/int32
+clojure.lang.Murmur3/ushr32
+vs.core/num-band
+vs.core/num-bor
+vs.core/num-shl
+vs.core/num-sub
+vs.core/rt-lng-bits
 vs.macros/defn-core

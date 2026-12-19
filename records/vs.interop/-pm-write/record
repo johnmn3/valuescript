@@ -3,7 +3,7 @@ name vs.interop/-pm-write
 source src/vs/interop.vs
 span sha256:c4d91e7fb762724609c2d087f61c7d63dc4db2a090988204dd409e33ca1659f0 374
 module fn fn.wasm sha256:e9cad949e624e9e7ecd755075f5f664373578745f0429cbf28a87f2a4daa6b22 1127 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:65e27b488abae739777c74a1d05e541282a190255cd9d6500eede1f7e52d52d2 774 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:1c9e43c5b455e471cab22bd7a771462975e276101c48cdd6ebf7cb94a14d551b 727 kind=1 arity=68
 leaf fn 0 "string?"
 leaf fn 1 "vs.interop/-pm-append"
 leaf fn 2 "number?"
@@ -22,12 +22,15 @@ leaf fn.1 0 "str"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "seq"
 leaf fn.1 3 "apply"
-leaf fn.1 4 "subs"
-leaf fn.1 5 "vs.interop/-pm-append"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add :long t4 :long] [:Get t0 [:key :st] t5] [:Get t2 [:key :st] t6] [:Seqable t3 t7]] [:fn [[t0 [:or :nil t1]] :nil] [[t2 t3 :long t4] :nil]]]
-pipeline abi modules 4 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.1 4 "vs.core/num-add"
+leaf fn.1 5 "vs.core/rt-text-subs3"
+leaf fn.1 6 "vs.interop/-pm-append"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t4 t5 t6] [:Get t0 [:key :st] t7] [:Get t2 [:key :st] t8] [:Seqable t3 t9]] [:fn [[t0 [:or :nil t1]] :nil] [[t2 t3 t4 t5] :nil]]]
+pipeline abi modules 3 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/-pm-write" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,23 +2,7 @@ vs-record 1
 name eve.thread.cell/running-pop!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:742d061fbd640a52a848d2be7cd0c385959d5f5c5845af5f129e5b1011aaa58f 98
-module meta meta.wasm sha256:3b585be056debe5b66b10d207828c94918eead6eb51b82c0daef6d7f140e91f8 792 kind=0
 module fn fn.wasm sha256:e958a67bc7086a7375c67bb75d2ff709e7135f25cbb48530720a0108163f799e 905 kind=1 arity=64
-leaf meta 0 "eve.thread.cell/running-pop!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.cell"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01running-pop!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.cell/*loop*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:st"
@@ -29,10 +13,11 @@ leaf fn 6 "update"
 leaf fn 7 "\x02:running"
 leaf fn 8 "clo-4db41eede57246cb"
 leaf fn 9 "swap!"
-inline eve.thread.cell/st
 type 1 [:fn [[] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.cell/running-pop!" [] [1 :if [2 :any "op var"] [3 :any "no-axiom swap!"] [4 :const nil]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.cell/running-pop!" [] [1 :if [2 :const "#'eve.thread.cell/*loop*"] [3 :any "no-axiom swap!"] [4 :const nil]]]
+cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

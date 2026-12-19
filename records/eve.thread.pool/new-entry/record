@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.pool/new-entry
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:9dfd996cac7b826fb5aa816c09ca9e90861fb2ccab65bbebd05787b558d45ae4 223
-module meta meta.wasm sha256:448082b5fd3be68bb2de7d1b220d8b7d091703be588f3a8d065ebe228d364bb3 832 kind=0
 module fn fn.wasm sha256:16590508c96c2bfe70a6488ccb61d265b97f9a405b8c14f75bd06c1140a02942 3037 kind=1 arity=67
-leaf meta 0 "eve.thread.pool/new-entry"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01new-entry"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01work"
-leaf meta 11 "\x01opts"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 ""
 leaf fn 1 "eve.thread-host/*self*"
 leaf fn 2 "lookup-value"
@@ -59,13 +40,12 @@ leaf fn 33 "\x02:submitted"
 leaf fn 34 "eve.thread.descriptor/descriptor"
 leaf fn 35 "vs.core/rt-reset-door"
 leaf fn 36 "vs.core/prog--reset!--2"
-inline eve.thread-host/self
-inline eve.thread.cell/entry
-inline eve.thread.cell/next-id
-inline eve.thread.cell/now
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :name] t5] [:Get t0 [:key :opts] t3] [:Get t2 [:key :retry] [:or :nil t6]] [:Get t3 [:key :retry] t4] [:Join t6 t4 t7]] [:fn [[t0 t1 t2] [:atom :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/new-entry" ["p" "work" "opts"] [1 :call "eve.thread.cell/entry" [2 :call "eve.thread.descriptor/descriptor" [3 :call "eve.thread.cell/next-id" [4 :const :other]] [5 :var "work"] [6 :any "map-items"]]]]
 cost none :callee 3
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.pool/new-entry eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

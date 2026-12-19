@@ -1,7 +1,7 @@
-<=
 binary
-count
-min
 vs.base.bin/bin
+vs.core/char-count
+vs.core/num-le
+vs.core/num-min
 vs.core/rt-bin-sub
 vs.macros/defn-core

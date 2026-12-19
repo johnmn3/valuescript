@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Math/signum
 source src/java/lang/Math.vs
 span sha256:06eaa079bcdd8f2df5bfdbddd5930b1f9f0ac33899d399d4d8141c0989675c62 31
-module fn fn.wasm sha256:f2630c8bc228b52465be40ce7457bbbbdd3da6889665dffcc92c0eda6dd99d60 1136 kind=1 arity=65
+module fn fn.wasm sha256:5dbe8b0e4c22fef28c5d5b5e03318024c1adaa452ceafc39e63fbd67cfa49e01 1369 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "No matching method "
 leaf fn 2 "signum"
@@ -15,12 +15,16 @@ leaf fn 8 "\x02:message"
 leaf fn 9 "\x02:cause"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
-leaf fn 12 "values-equal"
+leaf fn 12 "=="
 leaf fn 13 "NaN?"
-leaf fn 14 "vs.core/rt-dbl"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.core/rt-dbl-bits"
+leaf fn 16 "vs.core/rt-dbl"
 type 1 [:all [t0 t1] [[:Join t0 :double t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Math/signum" ["d"] [1 :call "java.lang.StrictMath/signum" [2 :var "d"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

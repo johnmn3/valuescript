@@ -3,7 +3,6 @@ name vs.core/prog-h-rec-extmap
 source src/vs/core.vs
 span sha256:4b8c949c044035d00191e9a0ffe60ceb29483450bf406c1e3531891fec372067 468
 module fn fn.wasm sha256:bfdfba22eb06176ae9f8a4c7917836882f7e880a65360d49823d45ad5c979d72 3011 kind=1
-module meta meta.wasm sha256:28eaf9e62273c21cc8ab5a8b08c864eadc601a8f6dbafcb47cfa35dbd29f3079 664 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-nil"
@@ -26,22 +25,10 @@ leaf fn 18 "vs.core/rt-vec-in?"
 leaf fn 19 "vs.core/num-equals"
 leaf fn 20 "vs.core/prog--next"
 leaf fn 21 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog-h-rec-extmap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rec-extmap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rec-field?
 inline vs.core/prog-h-rec-fields
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

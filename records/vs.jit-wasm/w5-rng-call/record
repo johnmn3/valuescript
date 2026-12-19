@@ -3,22 +3,10 @@ name vs.jit-wasm/w5-rng-call
 source src/vs/jit_wasm.vs
 span sha256:229e8567762e0a7c5e6cbf25e2416a81fc3e7519c63aa48a3691e287e7b865ac 52
 module fn fn.wasm sha256:24898950493e49ddc54bb7b63c01a0299217804f3693815d0ada38e22f1c2c79 376 kind=1
-module meta meta.wasm sha256:f817c0a6ee81f95f0d18235526f7578b12eb0102f4c6eca1ece756052c1c827f 663 kind=0
 leaf fn 0 "vs.jit-wasm/w5-rng-call-env"
-leaf meta 0 "vs.jit-wasm/w5-rng-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.jit-wasm/w5-rng-call vs.jit-wasm/w5-rng-call-env vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

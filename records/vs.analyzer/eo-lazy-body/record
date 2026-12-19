@@ -3,7 +3,6 @@ name vs.analyzer/eo-lazy-body
 source src/vs/analyzer.vs
 span sha256:499c884fdf9f0837f38c9efa3598350ae0ac1fb7eecb0e0a39fd0ca2f06c28b2 345
 module fn fn.wasm sha256:b684820c1ea70269cacb707973cc07923dbee1deade8d7022360ca6af4e050de 3774 kind=1
-module meta meta.wasm sha256:e7e138e5a1d0a0f01bc73f27051c4dc81b8dbe5204639899de1567304ed9808d 708 kind=0
 leaf fn 0 "vs.analyzer/eo-lab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -29,23 +28,6 @@ leaf fn 21 "vs.analyzer/eo-scalar"
 leaf fn 22 "js-nth"
 leaf fn 23 "vs.analyzer/eo-walk"
 leaf fn 24 ""
-leaf meta 0 "vs.analyzer/eo-lazy-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-lazy-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01from"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01spawn?"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-body
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-escape!
@@ -53,5 +35,7 @@ inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-site-root!
 type 1 [:fn [[[:any [:no-summary "form-nth"]] :long [:any :ambiguous] [:or :boolean :nil]] [:tuple [:tuple :long :long :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

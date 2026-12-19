@@ -1,10 +1,7 @@
-clojure.core/merge
-list
 vs.core/prog--first
 vs.core/prog--next
 vs.core/prog--nth--2
 vs.core/prog--seq
-vs.core/prog-h-def-meta!
 vs.core/prog-h-l2
 vs.core/prog-h-rd-head?
 vs.core/prog-h-sq
@@ -12,9 +9,6 @@ vs.core/prog-h-sq-c
 vs.core/rt-acclist
 vs.core/rt-accnew
 vs.core/rt-accpush
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

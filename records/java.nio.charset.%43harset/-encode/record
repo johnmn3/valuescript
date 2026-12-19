@@ -2,60 +2,44 @@ vs-record 1
 name java.nio.charset.Charset/-encode
 source src/java/nio/charset/Charset.vs
 span sha256:a3ad2dd21e6b5aa244ea8326570fcdf2706d881a5bf121ec8a6eeb39b123a202 908
-module fn fn.wasm sha256:3a885b1e5801744f56e059bbdbbf41f560efd3320dce1cb5feaf0ee61d0f8635 4671 kind=1 arity=66
+module fn fn.wasm sha256:59fbde8b6c17889a8bd594e294a8cb49ddb032329384ba28588af90d6249d9c0 7457 kind=1 arity=66
 leaf fn 0 "UTF-8"
-leaf fn 1 "values-equal"
-leaf fn 2 "US-ASCII"
-leaf fn 3 "clo-023516fde5e6dd4b"
-leaf fn 4 "java.nio.charset.Charset/byte-encode"
-leaf fn 5 "ISO-8859-1"
-leaf fn 6 "clo-c52a4bca23ced4d4"
-leaf fn 7 "windows-1252"
-leaf fn 8 "clo-b5c28b76e4925a86"
-leaf fn 9 "UTF-16"
-leaf fn 10 "java.nio.charset.Charset/utf16-encode"
-leaf fn 11 "UTF-16BE"
-leaf fn 12 "UTF-16LE"
-leaf fn 13 "UTF-32"
-leaf fn 14 "UTF-32BE"
-leaf fn 15 "java.nio.charset.Charset/utf32-encode"
-leaf fn 16 "UTF-32LE"
-leaf fn 17 "Shift_JIS"
-leaf fn 18 "java.nio.charset.cjk/sjis-encode"
-leaf fn 19 "EUC-JP"
-leaf fn 20 "java.nio.charset.cjk/eucjp-encode"
-leaf fn 21 "ISO-2022-JP"
-leaf fn 22 "int"
-leaf fn 23 "lookup-value"
-leaf fn 24 "seq"
-leaf fn 25 "mapv"
-leaf fn 26 "transient"
-leaf fn 27 "empty?"
-leaf fn 28 "persistent!"
-leaf fn 29 "bytes"
-leaf fn 30 "byte"
-leaf fn 31 "conj"
-leaf fn 32 "apply"
-leaf fn 33 "first"
-leaf fn 34 "greater-or-equal"
-leaf fn 35 "less-or-equal"
-leaf fn 36 "vs.core/rt-vec-lit"
-leaf fn 37 "zipmap"
-leaf fn 38 "get"
-leaf fn 39 "rest"
-leaf fn 40 "conj!"
-leaf fn 41 "second"
-leaf fn 42 "str"
-leaf fn 43 "\x02:vs-type"
-leaf fn 44 "java.nio.charset.UnsupportedCharsetException"
-leaf fn 45 "\x02:message"
-leaf fn 46 "\x02:cause"
-leaf fn 47 "vs.core/rt-kvmap-own"
-leaf fn 48 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "US-ASCII"
+leaf fn 4 "clo-e18c9b7ab9946f7e"
+leaf fn 5 "java.nio.charset.Charset/byte-encode"
+leaf fn 6 "ISO-8859-1"
+leaf fn 7 "clo-e9f1ef985d4283ed"
+leaf fn 8 "windows-1252"
+leaf fn 9 "clo-d79179d144aeb886"
+leaf fn 10 "UTF-16"
+leaf fn 11 "java.nio.charset.Charset/utf16-encode"
+leaf fn 12 "UTF-16BE"
+leaf fn 13 "UTF-16LE"
+leaf fn 14 "UTF-32"
+leaf fn 15 "UTF-32BE"
+leaf fn 16 "java.nio.charset.Charset/utf32-encode"
+leaf fn 17 "UTF-32LE"
+leaf fn 18 "Shift_JIS"
+leaf fn 19 "java.nio.charset.cjk/sjis-encode"
+leaf fn 20 "EUC-JP"
+leaf fn 21 "java.nio.charset.cjk/eucjp-encode"
+leaf fn 22 "ISO-2022-JP"
+leaf fn 23 "java.nio.charset.cjk/iso2022jp-encode"
+leaf fn 24 "str"
+leaf fn 25 "\x02:vs-type"
+leaf fn 26 "java.nio.charset.UnsupportedCharsetException"
+leaf fn 27 "\x02:message"
+leaf fn 28 "\x02:cause"
+leaf fn 29 "vs.core/rt-kvmap-own"
+leaf fn 30 "throw-error"
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any :apply-unknown]]]]
-pipeline abi modules 132 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.nio.charset.Charset/-encode" ["cs" "text"] [1 :if [2 :any "no-axiom ="] [3 :var "text"] [4 :if [5 :any "no-axiom ="] [6 :call "java.nio.charset.Charset/byte-encode" [7 :var "text"] [8 :fn []]] [9 :if [10 :any "no-axiom ="] [11 :call "java.nio.charset.Charset/byte-encode" [12 :var "text"] [13 :fn []]] [14 :if [15 :any "no-axiom ="] [16 :call "java.nio.charset.Charset/byte-encode" [17 :var "text"] [18 :fn []]] [19 :if [20 :any "no-axiom ="] [21 :call "java.nio.charset.Charset/utf16-encode" [22 :var "text"] [23 :const :true] [24 :const :true]] [25 :if [26 :any "no-axiom ="] [27 :call "java.nio.charset.Charset/utf16-encode" [28 :var "text"] [29 :const :true] [30 :const :false]] [31 :if [32 :any "no-axiom ="] [33 :call "java.nio.charset.Charset/utf16-encode" [34 :var "text"] [35 :const :false] [36 :const :false]] [37 :if [38 :let "or__0" [39 :any "no-axiom ="] [40 :if [41 :var "or__0"] [42 :var "or__0"] [43 :any "no-axiom ="]]] [44 :call "java.nio.charset.Charset/utf32-encode" [45 :var "text"] [46 :const :true]] [47 :if [48 :any "no-axiom ="] [49 :call "java.nio.charset.Charset/utf32-encode" [50 :var "text"] [51 :const :false]] [52 :if [53 :any "no-axiom ="] [54 :call "java.nio.charset.cjk/sjis-encode" [55 :var "text"]] [56 :if [57 :any "no-axiom ="] [58 :call "java.nio.charset.cjk/eucjp-encode" [59 :var "text"]] [60 :if [61 :any "no-axiom ="] [62 :call "java.nio.charset.cjk/iso2022jp-encode" [63 :var "text"]] [64 :call "vs.interop/throw!" [65 :const :other] [66 :any "no-axiom str"]]]]]]]]]]]]]]]
+pipeline abi modules 128 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.nio.charset.Charset/-encode" ["cs" "text"] [1 :if [2 :any "= of other than numbers and chars"] [3 :var "text"] [4 :if [5 :any "= of other than numbers and chars"] [6 :call "java.nio.charset.Charset/byte-encode" [7 :var "text"] [8 :fn []]] [9 :if [10 :any "= of other than numbers and chars"] [11 :call "java.nio.charset.Charset/byte-encode" [12 :var "text"] [13 :fn []]] [14 :if [15 :any "= of other than numbers and chars"] [16 :call "java.nio.charset.Charset/byte-encode" [17 :var "text"] [18 :fn []]] [19 :if [20 :any "= of other than numbers and chars"] [21 :call "java.nio.charset.Charset/utf16-encode" [22 :var "text"] [23 :const :true] [24 :const :true]] [25 :if [26 :any "= of other than numbers and chars"] [27 :call "java.nio.charset.Charset/utf16-encode" [28 :var "text"] [29 :const :true] [30 :const :false]] [31 :if [32 :any "= of other than numbers and chars"] [33 :call "java.nio.charset.Charset/utf16-encode" [34 :var "text"] [35 :const :false] [36 :const :false]] [37 :if [38 :let "or__0" [39 :any "= of other than numbers and chars"] [40 :if [41 :var "or__0"] [42 :var "or__0"] [43 :any "= of other than numbers and chars"]]] [44 :call "java.nio.charset.Charset/utf32-encode" [45 :var "text"] [46 :const :true]] [47 :if [48 :any "= of other than numbers and chars"] [49 :call "java.nio.charset.Charset/utf32-encode" [50 :var "text"] [51 :const :false]] [52 :if [53 :any "= of other than numbers and chars"] [54 :call "java.nio.charset.cjk/sjis-encode" [55 :var "text"]] [56 :if [57 :any "= of other than numbers and chars"] [58 :call "java.nio.charset.cjk/eucjp-encode" [59 :var "text"]] [60 :if [61 :any "= of other than numbers and chars"] [62 :call "java.nio.charset.cjk/iso2022jp-encode" [63 :var "text"]] [64 :call "vs.interop/throw!" [65 :const :other] [66 :any "no-axiom str"]]]]]]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/ty-cyc-fed?
 source src/vs/analyzer.vs
 span sha256:7c58b300abdd5cd7c37c9c225911b614b0b89db86dc171d3c01c3504170f983a 826
 module fn fn.wasm sha256:b091ca5baf29ac0cf4c7e49430ccacfc5797766adc346fa2fc401c019af11cbf 2720 kind=1
-module meta meta.wasm sha256:4016703ae899edad6f94b6219f49e0c144c5cdfe7f344ad592d9bec7d0d6fb9d 661 kind=0
 leaf fn 0 "vs.analyzer/ty-ss"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -27,21 +26,9 @@ leaf fn 19 ":Associative"
 leaf fn 20 ":Call"
 leaf fn 21 "vs.analyzer/ty-walk-in"
 leaf fn 22 "string?"
-leaf meta 0 "vs.analyzer/ty-cyc-fed?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cyc-fed?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ps"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Counted t1] [:Join t1 t2 t3] [:Join t3 t1 t2] [:Seqable t0 t4] [:Seqable t4 t1]] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

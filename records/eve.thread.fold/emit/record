@@ -2,28 +2,7 @@ vs-record 1
 name eve.thread.fold/emit
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:3e6e0be75f6378de024318dd463acfd8c2d86687568c727a27bc5bbc2a9b5add 233
-module meta meta.wasm sha256:00f872aa4668ed08e3f591605cba5c8c87ba0d01751fbb51699e1bd3876c84da 972 kind=0
 module fn fn.wasm sha256:8ca45ef29bbf44b518e1e1c5c215714b634c41cb0edd63c015d32662ca3b7e46 1189 kind=1 arity=67
-leaf meta 0 "eve.thread.fold/emit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The elements of v (a vector, or anything vec takes) from i, then the seq (more) answers \xe2\x80\x94 each a cell of its own."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x01i"
-leaf meta 13 "\x01more"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-nth-door"
@@ -33,8 +12,9 @@ leaf fn 5 "lazy-seq*"
 leaf fn 6 "cons"
 leaf fn 7 "vs.core/num-lt"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:seq [:any [:no-summary "vs.core/prog--nth--2"]]] t2 t3] [:Num t1]] [:fn [[t0 t1 [:fn [[] t2]]] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.fold/emit" ["v" "i" "more"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "i"] [4 :any "count-receiver"]] [5 :any "no-axiom cons"] [6 :any "lcall"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.fold/emit" ["v" "i" "more"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "i"] [4 :any "count-receiver"]] [5 :any "no-axiom cons"] [6 :call "@more"]]]
 cost none :any 4
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

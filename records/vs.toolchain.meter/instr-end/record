@@ -2,8 +2,7 @@ vs-record 1
 name vs.toolchain.meter/instr-end
 source src/vs/toolchain/meter.vs
 span sha256:541325956f64b755a23f281d34bc772b06e3751d8ff93ea10b2cfd6cd689ed26 816
-module fn fn.wasm sha256:ffd371fcc0d898f4281a5b3db4cb6a9c1cbc6a77b4f3149454c147175f1a5ce3 18265 kind=1
-module meta meta.wasm sha256:4cb04ee00d0db75fcdce79e456b68383b5e88b2b1a8ebc3f09164806a4c09fea 815 kind=0
+module fn fn.wasm sha256:a3bd6317a8375d3fac09d0931fa12e8a343bbd87ea10819b848de61c88d858b8 19219 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -20,27 +19,10 @@ leaf fn 12 "vs.toolchain.meter/lebs-end"
 leaf fn 13 "vs.toolchain.meter/fc-end"
 leaf fn 14 "vs.toolchain.meter/memarg-end"
 leaf fn 15 "vs.toolchain.meter/bare?"
-leaf meta 0 "vs.toolchain.meter/instr-end"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01instr-end"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the offset after the instruction at p, or -1 at an operator the walk does not carry"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01bs"
-leaf meta 12 "\x01p"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.toolchain.meter/blocktype-end
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35] [[:Arith :add :long t2 t3] [:Arith :add t11 t17 t19] [:Arith :add t11 t7 t4] [:Arith :add t12 t17 t20] [:Arith :add t12 t7 t2] [:Arith :add t13 t17 t21] [:Arith :add t13 t7 t14] [:Arith :add t15 t17 t22] [:Arith :add t15 t7 t16] [:Arith :add t4 :long t5] [:Arith :add t6 t17 t23] [:Arith :add t6 t7 :long] [:Arith :add t8 t17 t24] [:Arith :add t8 t7 :long] [:Arith :add t9 t17 t18] [:Arith :add t9 t7 t10] [:Arith :mul t25 :long t7] [:Arith :mul t26 :long t17] [:Arith :sub t25 :long t26] [:Arith :sub t5 :long t27] [:Join :long t18 t9] [:Join :long t19 t11] [:Join :long t20 t12] [:Join :long t21 t13] [:Join :long t22 t15] [:Join :long t23 t6] [:Join :long t24 t8] [:Join :long t28 t29] [:Join :long t29 t1] [:Join :long t30 t28] [:Join :long t31 t30] [:Join :long t32 t31] [:Join :long t33 t34] [:Join :long t34 t35] [:Join :long t35 t32] [:Join t3 :long t33] [:Seqable t0 t25]] [:fn [[t0 :long] t1]]]
 typed 0 any,long>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

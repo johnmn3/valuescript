@@ -3,24 +3,11 @@ name vs.core/prog-h-invalid-state
 source src/vs/core.vs
 span sha256:974ae91f92f93efa90ce436ee07d615480c06135478ec2b0415c4c2a2113bf49 117
 module fn fn.wasm sha256:673b1dc7434f92b3b005513d83ded50804fc08ddea356b35fa4c3e97dbda6dc3 444 kind=1
-module meta meta.wasm sha256:eb0b49ceba089ad8c26089a4e0d89d8693154df59a5b8a7f54637dfaf51edf2b 654 kind=0
 leaf fn 0 "java.lang.IllegalStateException"
 leaf fn 1 "Invalid reference state"
 leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "throw-error"
-leaf meta 0 "vs.core/prog-h-invalid-state"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-invalid-state"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :none]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

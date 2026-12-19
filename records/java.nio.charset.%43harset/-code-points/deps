@@ -1,4 +1,4 @@
-int
 mapv
 seq
+vs.core/num-int
 vs.macros/defn-core

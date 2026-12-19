@@ -1,0 +1,10 @@
+vs-record 1
+name clo-172be26fc9afea77
+source src/java/util/Random.vs
+span sha256:f1f5363d5aee1c6a7de015c746f9081676c3a69c9f90cce6ef868b74e5ade727 1540
+module clo-172be26fc9afea77 clo-172be26fc9afea77.wasm sha256:4c3814b88a4af61b80f65f994129de183d1d3ab85a5494f05c144bbfca0fd97c 885 kind=1 cid=clo-172be26fc9afea77 capc=0 argc=1 arity=65
+leaf clo-172be26fc9afea77 0 "java.util.Random/-next!"
+leaf clo-172be26fc9afea77 1 "vs.core/rt-lng-bits"
+leaf clo-172be26fc9afea77 2 "vs.core/num-equals"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

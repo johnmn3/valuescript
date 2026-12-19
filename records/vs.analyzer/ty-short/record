@@ -3,7 +3,6 @@ name vs.analyzer/ty-short
 source src/vs/analyzer.vs
 span sha256:855aae9a54fa4ad76094bc3d0e099717963bff7d7a2fd9f374dfe9c0c6f9857a 125
 module fn fn.wasm sha256:5d1c8a6601701510bc1acb2e38aab1f49b78f2a5fbcfc3155707a4b5253b1292 886 kind=1
-module meta meta.wasm sha256:095ef6cf10aaf7321664f09d747d458c1cbe718602c0d352ef67604a26be120a 655 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,20 +10,8 @@ leaf fn 3 "vs.core/rt-text-subs3"
 leaf fn 4 "/"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/rt-text-subs2"
-leaf meta 0 "vs.analyzer/ty-short"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-short"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

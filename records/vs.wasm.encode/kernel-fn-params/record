@@ -2,40 +2,17 @@ vs-record 1
 name vs.wasm.encode/kernel-fn-params
 source src/vs/wasm/encode.vs
 span sha256:34025c4bd4d191086387cfe21855dcc4bc1003970e3a17313aadf961de684838 255
-module fn fn.wasm sha256:e8e55ebd975518c6552035add3701840f705d464df03e85d2ec2265238e7707b 1689 kind=1
-module clo-7363c1e19560bae2 clo-7363c1e19560bae2.wasm sha256:c3a48ff40d4500ac024ba4ce9c7cefc05639fbfab819d03c768010eaf61ac0f7 358 kind=1 cid=clo-7363c1e19560bae2 capc=0 argc=1
-module meta meta.wasm sha256:1ba298b39f3bcf11778e00fbf7bb93f2c22571b645630bbb1f7544eec3a7b00d 786 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.form-runtime/formNth"
-leaf fn 3 "map?"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "clo-7363c1e19560bae2"
-leaf fn 6 "vs.wasm.encode/kparam-rows"
-leaf fn 7 "vs.kernel-collections/reader_accum_new"
-leaf fn 8 "vs.kernel-collections/reader_accum_push"
-leaf fn 9 "vs.form-runtime/makeList"
-leaf clo-7363c1e19560bae2 0 "vs.form-runtime/formNth"
-leaf meta 0 "vs.wasm.encode/kernel-fn-params"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kernel-fn-params"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a kernel defn's param types, in order, as a list form"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01defn-form"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-map
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-nth-or
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+module fn fn.wasm sha256:f781b1a38f9c93e3c49806fe14c04659507000b0d0dfc0908163f9e725854b43 680 kind=1
+module clo-7363c1e19560bae2 clo-7363c1e19560bae2.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1 cid=clo-7363c1e19560bae2 capc=0 argc=1
+leaf fn 0 "vs.compiler-utils/form-nth-or"
+leaf fn 1 "map?"
+leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 3 "clo-7363c1e19560bae2"
+leaf fn 4 "vs.wasm.encode/kparam-rows"
+leaf fn 5 "vs.compiler-utils/form-map"
+leaf clo-7363c1e19560bae2 0 "vs.compiler-utils/form-nth"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-map"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

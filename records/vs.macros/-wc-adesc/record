@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/-wc-adesc
 source src/vs/macros.vs
 span sha256:006bffa5996c68bd135598be82a4327410236a7518e6f8b4fc6f25b40d4524ee 523
-module fn fn.wasm sha256:29dee0a0d04905c8202880ed817eece09a30e0a8894ebd0ee2afad3bb212b5b4 8191 kind=1
-module meta meta.wasm sha256:bd5f61d7b535d859868a236433b27f9ee69695aa8943bc7f54efebb9e50bcf52 725 kind=0
+module fn fn.wasm sha256:2d34f9376d71cc258983d2a01c4c4b9cb7c469ad98ab07c4868b4de529b82300 8506 kind=1
 leaf fn 0 "nil"
 leaf fn 1 "vs.reader-host/keyword"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -25,27 +24,12 @@ leaf fn 17 "s"
 leaf fn 18 "vs.macros/-finite-num?"
 leaf fn 19 "vs.core/rt-int32?"
 leaf fn 20 "n"
-leaf meta 0 "vs.macros/-wc-adesc"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wc-adesc"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-kw
 inline vs.macros/-vec1
 inline vs.macros/-vec2
 inline vs.macros/-wc-lookup
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

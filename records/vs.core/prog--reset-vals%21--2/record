@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--reset-vals!--2
 source src/vs/core.vs
 span sha256:943f5142594f941d1fd7679b0739d243ce431fe9135b5ed99686ff2f5ef18fbe 305
-module fn fn.wasm sha256:684fb3a24cfb135a6fb0b1348ac87daa6e64b45eb60c447c391d468577a268df 1596 kind=1
+module fn fn.wasm sha256:e85a1894cec47937b3f4439a03525582dbb9ec2dca370e3b5c6a726f83cb7c3d 1752 kind=1
 module meta meta.wasm sha256:3945540f743a5812fca38bd2476377602568ee03d6549aa298cd4ae7d80243b3 682 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
@@ -43,5 +43,7 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-iatom-reset-vals
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

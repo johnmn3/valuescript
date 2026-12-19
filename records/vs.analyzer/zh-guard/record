@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-guard
 source src/vs/analyzer.vs
 span sha256:89b5b05cd2a70b86eed862744e6275a60cc40d9b535083c3d2bd3f2f0100cce5 508
-module fn fn.wasm sha256:29c79baaaa773867e15050632eb46f379bea0bf8582fd455998330784f06e90b 2231 kind=1
+module fn fn.wasm sha256:a99a50fd52cb27f9d354301c344ef99dedaf753872137fe37c43fbce6b2e46d7 2387 kind=1
 module meta meta.wasm sha256:948ff0839ce9634da842d96eb2991d92f011e4e63b67f44002a438783357e001 704 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -44,5 +44,7 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-var-check
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

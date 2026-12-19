@@ -1,0 +1,32 @@
+vs-record 1
+name clo-f8c213163c4b2b8b
+source src/java/util/Arrays.vs
+span sha256:9de1bdc6276fc0f0d1c00b23162fd95c8e43c53bb8432287d1c78201ab201f8b 140
+module clo-f8c213163c4b2b8b clo-f8c213163c4b2b8b.wasm sha256:51a583bb2db4d41c943f8df59489647ccd91424383226354b5bdd7ce3e3899e2 2951 kind=1 cid=clo-f8c213163c4b2b8b capc=0 argc=2 arity=66
+leaf clo-f8c213163c4b2b8b 0 "vs.core/rt-lng-bits"
+leaf clo-f8c213163c4b2b8b 1 "vector?"
+leaf clo-f8c213163c4b2b8b 2 "vs.core/rt-arr-kind"
+leaf clo-f8c213163c4b2b8b 3 "vs.core/num-lt"
+leaf clo-f8c213163c4b2b8b 4 "java.util.Arrays/deepHashCode"
+leaf clo-f8c213163c4b2b8b 5 "vs.interop/class-name-of"
+leaf clo-f8c213163c4b2b8b 6 "#"
+leaf clo-f8c213163c4b2b8b 7 "hashCode"
+leaf clo-f8c213163c4b2b8b 8 "str"
+leaf clo-f8c213163c4b2b8b 9 "vs.interop/-methods"
+leaf clo-f8c213163c4b2b8b 10 "lookup-value"
+leaf clo-f8c213163c4b2b8b 11 "deref"
+leaf clo-f8c213163c4b2b8b 12 "contains?"
+leaf clo-f8c213163c4b2b8b 13 "get"
+leaf clo-f8c213163c4b2b8b 14 "vs.interop/find-method*"
+leaf clo-f8c213163c4b2b8b 15 "vs.core/rt-win-open"
+leaf clo-f8c213163c4b2b8b 16 "vs.core/rt-win-q1"
+leaf clo-f8c213163c4b2b8b 17 "vs.core/rt-win-q2"
+leaf clo-f8c213163c4b2b8b 18 "assoc"
+leaf clo-f8c213163c4b2b8b 19 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-f8c213163c4b2b8b 20 "hash"
+leaf clo-f8c213163c4b2b8b 21 "vs.core/num-add"
+leaf clo-f8c213163c4b2b8b 22 "vs.core/num-mod"
+leaf clo-f8c213163c4b2b8b 23 "vs.core/num-sub"
+leaf clo-f8c213163c4b2b8b 24 "vs.core/num-mul"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

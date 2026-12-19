@@ -3,7 +3,6 @@ name vs.macros/shape-walk-binding-arm
 source src/vs/macros.vs
 span sha256:cf4233bc6be52c4a44563d7195f9c94c425a2fb3377014b11f410084366a919e 793
 module fn fn.wasm sha256:678fe6c496b8f0580b3cdd3d6a578e558abef8b5f06e716b3da9ceddd85c6eb7 7354 kind=1
-module meta meta.wasm sha256:5f27e390cac2ead82c9ae10504a07ba38cdc20bb70ca5133d8cccbe48f56b662 696 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -16,26 +15,13 @@ leaf fn 8 "vs.form-runtime/makeVector"
 leaf fn 9 "vs.macros/-form-conj"
 leaf fn 10 "vs.macros/shape-walk"
 leaf fn 11 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/shape-walk-binding-arm"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01shape-walk-binding-arm"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01opts"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 inline vs.macros/arr-push
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

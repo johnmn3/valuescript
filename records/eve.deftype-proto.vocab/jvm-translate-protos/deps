@@ -10,7 +10,6 @@ chunked-seq?
 clojure.core/deref
 clojure.core/first
 clojure.core/identical?
-clojure.core/merge
 clojure.core/next
 clojure.core/nth
 clojure.core/rest
@@ -57,14 +56,11 @@ vs.core/num-lt
 vs.core/prog--get--2
 vs.core/prog--nth--2
 vs.core/prog-h-c9-site
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
 vs.core/rt-var-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/cond-thread-chain

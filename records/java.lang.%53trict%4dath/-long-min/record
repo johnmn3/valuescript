@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.StrictMath/-long-min
+source src/java/lang/StrictMath.vs
+span sha256:9d28021c887e335b3d55b4ae7ba65ee49bcc2d2805451d288b4b73fbbcc5e768 36
+module value value.wasm sha256:d843fd70ea55aed92c8a974cd0c3f7ad940a55bacaf759bf5106dd88b6275800 505 kind=2
+leaf value 0 "java.lang.StrictMath/-long-min"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
+type 1 :long
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-long-min" [] [1 :any "no typed core"]]
+cost none :any 1
+caps
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

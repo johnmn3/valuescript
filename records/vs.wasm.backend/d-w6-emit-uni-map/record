@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-uni-map
 source src/vs/wasm/backend.vs
 span sha256:89375908c1442dd3410d43af12416e73a6b6fa17acae3d4d6c3c26e8843b612b 952
-module fn fn.wasm sha256:c7d8c9c68e779ce9c6cb7684694d28fb48ff60425df475b5d4f8340ac1f0864c 2068 kind=1
-module meta meta.wasm sha256:137ad4c026b4060166bff198edf7b8f0c4c1f61ec3983c0bfa243bd93463bce4 934 kind=0
+module fn fn.wasm sha256:a55e9f1909f0a4e3607cc1019e3aab5142e5e4a0b2c085aa3c5f455424acdd0e 2224 kind=1
 leaf fn 0 "vs.jit-wasm/uni-map-kind"
 leaf fn 1 "vs.jit-wasm/ir-interop-target"
 leaf fn 2 "vs.wasm.backend/d-host-operand-c"
@@ -26,27 +25,10 @@ leaf fn 18 "vs.jit-wasm/wu-fi-mapprop"
 leaf fn 19 "vs.jit-wasm/uni-map-field-off"
 leaf fn 20 "vs.jit-wasm/wu-fi-map1"
 leaf fn 21 "vs.compiler-utils/dsl-list2"
-leaf meta 0 "vs.wasm.backend/d-w6-emit-uni-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6-emit-uni-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6-emit-uni-map: (.map arr (fn [p] \xe2\x80\xa6)) as the host map trampoline \xe2\x80\x94 u.mc (arr, g, cap), u.mp (arr, g, field) or\x0a   u.m1 (arr, g); g a named sibling or the def's self-name"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

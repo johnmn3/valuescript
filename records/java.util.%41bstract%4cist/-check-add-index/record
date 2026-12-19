@@ -2,11 +2,11 @@ vs-record 1
 name java.util.AbstractList/-check-add-index
 source src/java/util/AbstractList.vs
 span sha256:3a7755edb765691622fe2c4f0342022ef515835eafdadab11cedd978efb66b70 198
-module fn fn.wasm sha256:6f325e25426e15ec2533ba6f006251ab4427b4aa380e4cbfbefdad5c4593d4eb 1112 kind=1 arity=66
+module fn fn.wasm sha256:d6d52dbd3b82330fe0d94d7c1929caaf66714e9cfd8d41cdfed28ac507e3680c 1148 kind=1 arity=66
 leaf fn 0 "vs.core/num-integer?"
-leaf fn 1 "less-than"
-leaf fn 2 "count"
-leaf fn 3 "greater-than"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "Index: "
 leaf fn 5 ", Size: "
 leaf fn 6 "str"
@@ -17,9 +17,10 @@ leaf fn 10 "\x02:cause"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "throw-error"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0 :string] :nil]]]
-pipeline abi modules 72 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractList/-check-add-index" ["v" "index"] [1 :if [2 :let "or__0" [3 :any "no-axiom not"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom <"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :any "no-axiom >"]]]]] [13 :call "vs.interop/throw!" [14 :const :other] [15 :any "no-axiom str"]] [16 :const nil]]]
+pipeline abi modules 68 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractList/-check-add-index" ["v" "index"] [1 :if [2 :let "or__0" [3 :any "no-axiom not"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "op < on a non-number"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :any "op > on a non-number"]]]]] [13 :call "vs.interop/throw!" [14 :const :other] [15 :any "no-axiom str"]] [16 :const nil]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

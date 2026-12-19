@@ -3,7 +3,6 @@ name vs.analyzer/tc-code
 source src/vs/analyzer.vs
 span sha256:8ef686c71876e165907667264aedc6e6b6d38e5121942cbcf7e1fb4405edf2b1 212
 module fn fn.wasm sha256:24aeef2d6af25d2d1fa388f43b930cdcfcaa7e51922a36badc64605a44f4b33d 2944 kind=1
-module meta meta.wasm sha256:d9e0fd5fe43cc544799921f17783059b0acda3d6c12abd977d15e7022df6f173 694 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -12,25 +11,10 @@ leaf fn 4 "vs.analyzer/f1-core-head?"
 leaf fn 5 "long"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 ".charAt"
-leaf meta 0 "vs.analyzer/tc-code"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tc-code"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01s"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/tc-chat?
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :nil [:tuple [:any [:no-summary "form-nth"]]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,4 @@
-clojure.core/merge
 eve.mem/imr-bitmap-alloc-cas!
-list
 mmap/cas-i32!
 mmap/load-i32
 not
@@ -14,9 +12,5 @@ vs.core/num-shl
 vs.core/num-uint
 vs.core/num-ushr
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

@@ -2,28 +2,7 @@ vs-record 1
 name eve.crypto/ed25519-mul-add
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:478f4e637a2e0e09c3b57cca97b792b1b2d318c187d59fa8e7e42ed30dc9f01a 340
-module meta meta.wasm sha256:4f1642db01765d5d47d7651efb8bd4dd499b9d16d7d80fd3be4569f58d4ad57f 906 kind=0
 module fn fn.wasm sha256:fdcf40db0914b174e5c05315317086cbbb8329a2c1c436f751e81bb04591a1e4 1606 kind=1 arity=68
-leaf meta 0 "eve.crypto/ed25519-mul-add"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ed25519-mul-add"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the encoding of [a]P + [b]Q; nil when either is no point (the kernel's row)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01p"
-leaf meta 13 "\x01b"
-leaf meta 14 "\x01q"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "ed25519-mul-add"
 leaf fn 1 "eve.crypto/b1"
 leaf fn 2 "clo-a73aadc60c44b627"
@@ -44,10 +23,10 @@ leaf fn 16 "throw-error"
 leaf fn 17 "\x02:view-bytes"
 leaf fn 18 "vs.core/rt-get-door"
 leaf fn 19 "vs.core/prog--get--2"
-inline eve.crypto/out
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Get [:or :nil t0] [:key :c] t4] [:Get [:or :nil t0] [:key :n] t5] [:Get [:or :nil t0] [:key :off] t6] [:Get [:or :nil t1] [:key :c] t7] [:Get [:or :nil t1] [:key :n] t8] [:Get [:or :nil t1] [:key :off] t9] [:Get [:or :nil t2] [:key :c] t10] [:Get [:or :nil t2] [:key :n] t11] [:Get [:or :nil t2] [:key :off] t12] [:Get [:or :nil t3] [:key :c] t13] [:Get [:or :nil t3] [:key :n] t14] [:Get [:or :nil t3] [:key :off] t15]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.crypto/ed25519-mul-add" ["a" "p" "b" "q"] [1 :let "a'1" [2 :call "eve.crypto/b1" [3 :var "a"] [4 :const :other]] [5 :let "p'1" [6 :call "eve.crypto/b1" [7 :var "p"] [8 :const :other]] [9 :let "b'1" [10 :call "eve.crypto/b1" [11 :var "b"] [12 :const :other]] [13 :let "q'1" [14 :call "eve.crypto/b1" [15 :var "q"] [16 :const :other]] [17 :if [18 :any "no-axiom every?"] [19 :call "eve.crypto/out" [20 :any "no-axiom vs.core/rt-crypto-ed25519-mul-add"]] [21 :const nil]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,27 +3,9 @@ name vs.macros/expand-defrecord
 source src/vs/macros.vs
 span sha256:6269a318601a1439d2793f07e790cea7b905c30b61f5847493184aedb01a9075 78
 module fn fn.wasm sha256:1c46685834b9430d7df5c779c203416fe00d1df040110d375cc732056a9e1dfb 359 kind=1
-module meta meta.wasm sha256:8be72db2b741c14c21b7bdcebb5f16d03d35d7a508418e66eb2f5f9f55a6e0af 769 kind=0
 leaf fn 0 "vs.macros/defrecord-core"
-leaf meta 0 "vs.macros/expand-defrecord"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.macros"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01expand-defrecord"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01name"
-leaf meta 12 "\x01fields"
-leaf meta 13 "\x01&"
-leaf meta 14 "\x01rest"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 & t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

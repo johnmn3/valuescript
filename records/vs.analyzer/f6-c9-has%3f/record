@@ -3,7 +3,6 @@ name vs.analyzer/f6-c9-has?
 source src/vs/analyzer.vs
 span sha256:56b48e21ae276611f1f040729115a22848dfe33dcdd1e379bc2ceb99919a9c35 1023
 module fn fn.wasm sha256:b6b4548b4b42eb24c23d03188cd9038b294e2c6e4c2ed1889c599cb79f878a24 5420 kind=1
-module meta meta.wasm sha256:d449a3e1797c6893fda57b38e0f84f7de1c4b25f4ed1ddd1556b88febb2de7f7 661 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -23,21 +22,9 @@ leaf fn 15 "remove"
 leaf fn 16 "keep"
 leaf fn 17 "->>"
 leaf fn 18 "reduce-kv"
-leaf meta 0 "vs.analyzer/f6-c9-has?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-has?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-stage-head?
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

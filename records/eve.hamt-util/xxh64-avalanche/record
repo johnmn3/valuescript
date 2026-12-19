@@ -2,24 +2,7 @@ vs-record 1
 name eve.hamt-util/xxh64-avalanche
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:07cfee1e5304fec910b569473d42f9ff614e35fbc57cfa0fcd675394681132a3 194
-module meta meta.wasm sha256:40fbaf282b76427bbbb05fbaa433d89ee4cf94975744d89f49f0df143756fad3 810 kind=0
 module fn fn.wasm sha256:900a92c3ee85b486ea38e53de86a039cda65e09be61e0dc9d076587f3263f5de 5570 kind=1 arity=65
-leaf meta 0 "eve.hamt-util/xxh64-avalanche"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01xxh64-avalanche"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.hamt-util/pow2-table"
 leaf fn 2 "lookup-value"
@@ -38,12 +21,11 @@ leaf fn 14 "eve.hamt-util/prime64-2"
 leaf fn 15 "eve.hamt-util/mul128"
 leaf fn 16 "second"
 leaf fn 17 "eve.hamt-util/prime64-3"
-inline eve.hamt-util/mul64
-inline eve.hamt-util/shr64
-inline eve.hamt-util/xor64
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple :long :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.hamt-util/xxh64-avalanche" ["h"] [1 :let "h'1" [2 :call "eve.hamt-util/xor64" [3 :var "h"] [4 :call "eve.hamt-util/shr64" [5 :var "h"] [6 :const 33]]] [7 :let "h'2" [8 :call "eve.hamt-util/mul64" [9 :var "h'1"] [10 :any "op var"]] [11 :let "h'3" [12 :call "eve.hamt-util/xor64" [13 :var "h'2"] [14 :call "eve.hamt-util/shr64" [15 :var "h'2"] [16 :const 29]]] [17 :let "h'4" [18 :call "eve.hamt-util/mul64" [19 :var "h'3"] [20 :any "op var"]] [21 :let "h'5" [22 :call "eve.hamt-util/xor64" [23 :var "h'4"] [24 :call "eve.hamt-util/shr64" [25 :var "h'4"] [26 :const 32]]] [27 :var "h'5"]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.hamt-util/xxh64-avalanche" ["h"] [1 :let "h'1" [2 :call "eve.hamt-util/xor64" [3 :var "h"] [4 :call "eve.hamt-util/shr64" [5 :var "h"] [6 :const 33]]] [7 :let "h'2" [8 :call "eve.hamt-util/mul64" [9 :var "h'1"] [10 :const "#'eve.hamt-util/prime64-2"]] [11 :let "h'3" [12 :call "eve.hamt-util/xor64" [13 :var "h'2"] [14 :call "eve.hamt-util/shr64" [15 :var "h'2"] [16 :const 29]]] [17 :let "h'4" [18 :call "eve.hamt-util/mul64" [19 :var "h'3"] [20 :const "#'eve.hamt-util/prime64-3"]] [21 :let "h'5" [22 :call "eve.hamt-util/xor64" [23 :var "h'4"] [24 :call "eve.hamt-util/shr64" [25 :var "h'4"] [26 :const 32]]] [27 :var "h'5"]]]]]]]
 cost none :callee 4
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

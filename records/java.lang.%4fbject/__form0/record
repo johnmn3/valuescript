@@ -1,13 +1,13 @@
 vs-record 1
 name java.lang.Object/__form0
 source src/java/lang/Object.vs
-span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+span sha256:7fff6a6b9209075f300d22bdad8d63d7956111c1c16b965d62eae4f9034eb743 584
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:8536bc1987171e8516a2e8aeca3a37f482def121165f0ad2dd48a1c78d2e891d 486 kind=0
 leaf meta.1 0 "java.lang.Object"
 leaf meta.1 1 "i vs.interop"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
-pipeline abi modules 12 stream
+pipeline abi modules 10 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

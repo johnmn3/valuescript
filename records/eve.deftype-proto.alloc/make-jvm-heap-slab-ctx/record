@@ -2,31 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/make-jvm-heap-slab-ctx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:4d5985ff110102ce009fda067680841b0c16baf52459120ffcbd3ca86b7b340c 1420
-module meta meta.wasm sha256:798db98c19e2e09d54cd3236253166b478efed4a4458dbda86fbd41586c903f8 1287 kind=0
 module fn fn.wasm sha256:3eeffa795d04e9dc5db9e29831af8619dee524b04e6947f105ca455af9265563 501 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:c21adab18608531e4b4a84b0de0662d290c80ea5d414f5267cabfff6ca80f49b 2451 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.alloc"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01make-jvm-heap-slab-ctx"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create a JvmSlabCtx from fresh in-memory heap slabs (no mmap files).\x0a        Used for non-persistent JVM atom domains.\x0a\x0a        Options map (optional):\x0a          :capacities \xe2\x80\x94 {class-idx capacity-bytes}, defaults to 1 MB each"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x02:or"
-leaf meta 13 "\x01capacities"
-leaf meta 14 "\x01coalesc-descriptors"
-leaf meta 15 "\x01mem-budget"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "zipmap"
-leaf meta 18 "\x01coalesc\x00MAX_DESCRIPTORS"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx"
 leaf fn.1 0 "seq?"
@@ -71,11 +48,11 @@ leaf fn.1 38 "conj"
 leaf fn.1 39 "vs.core/num-long"
 leaf fn.1 40 "eve.deftype-proto.alloc/make-jvm-slab-ctx"
 leaf fn.1 41 "vs.core/rt-drop-own"
-inline eve.deftype-proto.coalesc/coalesc-layout
-inline eve.region/make-heap-region
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add :long t1 t2] [:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :mul t6 :long t1] [:Arith :mul t7 :long t4] [:Arith :quot t3 :long t7] [:Get t8 [:key :capacities] t9] [:Get t8 [:key :coalesc-descriptors] t10] [:Get t8 [:key :mem-budget] [:or :nil t11]] [:Join [:map :keyword t13] t0 t8] [:Join t10 :long t6] [:Join t11 :long t12] [:Num t6] [:Seqable t0 [:tuple :keyword t13]]] [:fn [[] [:any [:arity "vs.core/num-add" 3]]] [[t0] [:any [:arity "vs.core/num-add" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,20 +1,22 @@
 vs-record 1
 name java.nio.charset.Charset/byte-encode
 source src/java/nio/charset/Charset.vs
-span sha256:b120c465333f3ff64f1a3402ce29ffb8e3095135b27403033f50811eae36ab6e 115
-module fn fn.wasm sha256:4e3a0b4439f805bbde1454b67a876807dbe3dbc64d2ed8998f215b108c2f1471 693 kind=1 arity=66
+span sha256:8b6d62c3c0a345828404cc586278604cb5c8e294dca3797e184887092b39b9ac 123
+module fn fn.wasm sha256:e0337106fb83178ef80d81832d3bccfab91408aec844fe6f5e57878c24baf938 705 kind=1 arity=66
 leaf fn 0 "bytes"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-5aa2c2f2362aedcf"
-leaf fn 3 "int"
+leaf fn 3 "vs.core/num-int"
 leaf fn 4 "seq"
 leaf fn 5 "mapv"
 leaf fn 6 "map"
 leaf fn 7 "apply"
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t1 t2] [:Seqable t0 t3]] [:fn [[t0 [:fn [[:long] [:or :nil t1]]]] [:any :apply-unknown]]]]
-pipeline abi modules 132 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 129 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/byte-encode" ["s" "f"] [1 :any "no-axiom apply"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

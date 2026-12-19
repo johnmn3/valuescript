@@ -2,24 +2,26 @@ vs-record 1
 name java.util.AbstractSet/-equals
 source src/java/util/AbstractSet.vs
 span sha256:d675a1221345e88a1398f5bf7774db93f6acd9ac0d1e22051cfcd6b45f0b2414 181
-module fn fn.wasm sha256:24856f9eb845356f23e9519ac3ea78a7dc4e84c8623415f94b76d00c708a907f 1226 kind=1 arity=66
+module fn fn.wasm sha256:eebbdab9ed2a11a199b61c36da54aa148659fe879c3dae2c24db21c41d19475b 1457 kind=1 arity=66
 leaf fn 0 "identical?"
 leaf fn 1 "java.util.AbstractSet/-set-items"
-leaf fn 2 "count"
-leaf fn 3 "first"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x02:state"
-leaf fn 6 "get"
-leaf fn 7 "deref"
-leaf fn 8 "java.util.AbstractMap/-entries"
-leaf fn 9 "mapv"
-leaf fn 10 "values-equal"
-leaf fn 11 "clo-5f0a73c69e06e4e1"
-leaf fn 12 "every?"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Counted t2] [:Counted t3] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t17] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t7]] [:Get t10 [:key :es] t11] [:Get t10 [:key :ks] t12] [:Get t10 [:key :m] t4] [:Get t10 [:key :sorted] t14] [:Get t13 [:or :nil t8] t16] [:Get t4 t5 t6] [:Get t7 [:key :cmp] [:or :nil [:fn [[[:or :nil t8] [:or :nil t8]] t9]]]] [:Get t7 [:key :es] t2] [:Get t7 [:key :m] t13] [:Get t7 [:key :sorted] t15] [:Join :long t18 t19] [:Join :long t9 t18] [:Join :nil t20 t3] [:Join [:or :nil t1] [:vec t27] t28] [:Join [:tuple [:or :nil t8] t16] :nil t25] [:Join [:tuple] t29 t23] [:Join [:vec [:any :apply-unknown]] t28 t30] [:Join [:vec [:any :apply-unknown]] t30 t29] [:Join [:vec t27] :nil t24] [:Join t21 :nil t22] [:Join t22 t25 t26] [:Join t23 t24 t20] [:Seqable [:or :nil t1] t27] [:Seqable t11 t31] [:Seqable t12 t5] [:Seqable t2 t21] [:Seqable t21 t8] [:Seqable t3 [:or :nil t8]] [:Seqable t31 t32]] [:fn [[t0 [:or :nil t1]] :boolean]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.AbstractSet/-equals" ["this" "o"] [1 :let "or__0" [2 :any "no-axiom identical?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "b" [7 :call "java.util.AbstractSet/-set-items" [8 :var "o"]] [9 :let "and__0" [10 :any "no-axiom not"] [11 :if [12 :var "and__0"] [13 :let "and__1" [14 :any "no-axiom ="] [15 :if [16 :var "and__1"] [17 :any "no-axiom every?"] [18 :var "and__1"]]] [19 :var "and__0"]]]]]]]
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "first"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:state"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "deref"
+leaf fn 10 "java.util.AbstractMap/-entries"
+leaf fn 11 "mapv"
+leaf fn 12 "clo-5f0a73c69e06e4e1"
+leaf fn 13 "every?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Counted t2] [:Counted t3] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t16] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t9]] [:Get t11 [:key :es] t12] [:Get t11 [:key :ks] t13] [:Get t11 [:key :m] t4] [:Get t11 [:key :sorted] t14] [:Get t4 t5 t6] [:Get t7 [:any [:no-summary "vs.core/prog--nth--2"]] t8] [:Get t9 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t10]]]] [:Get t9 [:key :es] t2] [:Get t9 [:key :m] t7] [:Get t9 [:key :sorted] t15] [:Join :long t10 t17] [:Join :long t17 t18] [:Join :nil t19 t3] [:Join [:or :nil t1] [:vec t22] t23] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t8] :nil t24] [:Join [:tuple] t25 t20] [:Join [:vec [:any :apply-unknown]] t23 t26] [:Join [:vec [:any :apply-unknown]] t26 t25] [:Join [:vec t22] :nil t21] [:Join t20 t21 t19] [:Seqable [:or :nil t1] t22] [:Seqable t12 t27] [:Seqable t13 t5] [:Seqable t3 [:any [:no-summary "vs.core/prog--nth--2"]]]] [:fn [[t0 [:or :nil t1]] :boolean]]]
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.AbstractSet/-equals" ["this" "o"] [1 :let "or__0" [2 :any "no-axiom identical?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "b" [7 :call "java.util.AbstractSet/-set-items" [8 :var "o"]] [9 :let "and__0" [10 :any "no-axiom not"] [11 :if [12 :var "and__0"] [13 :let "and__1" [14 :any "= of other than numbers and chars"] [15 :if [16 :var "and__1"] [17 :any "no-axiom every?"] [18 :var "and__1"]]] [19 :var "and__0"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

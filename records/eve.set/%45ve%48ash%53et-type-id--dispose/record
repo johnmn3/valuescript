@@ -2,7 +2,6 @@ vs-record 1
 name eve.set/EveHashSet-type-id--dispose
 source vendor/eve/src/eve/set.cljc
 span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
-order 1
 module fn fn.wasm sha256:aac2262e98682441d0940a554484731d9ec6516123283409276717a137f89736 3206 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"
@@ -30,8 +29,10 @@ leaf fn 22 "vs.core/prog--nth--2"
 leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/EveHashSet-type-id--dispose" ["sio__f338752446_13__auto__" "header-off__f338752446_14__auto__"] [1 :call "eve.set/dispose!" [2 :call "eve.set/hash-set-from-header" [3 :var "sio__f338752446_13__auto__"] [4 :var "header-off__f338752446_14__auto__"]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

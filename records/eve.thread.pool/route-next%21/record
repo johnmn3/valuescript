@@ -2,25 +2,7 @@ vs-record 1
 name eve.thread.pool/route-next!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:2ad508a2a3b23ae6ebc0009befeaf5ff91bcff0636d6f28707c5f508bcf59dde 87
-module meta meta.wasm sha256:871c51a89692f8b0e0529633657fe676a99ee8ccd2bb30712728c6fd70a9f0f0 818 kind=0
 module fn fn.wasm sha256:819a572a5adeb81577e469c9a335620c47e9d4a68b4127c5bb7bda9172453216 1681 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/route-next!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01route-next!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01e"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:state"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -54,11 +36,12 @@ leaf fn 29 "fnil"
 leaf fn 30 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 31 "vs.core/rt-ptc-call1"
 leaf fn 32 "eve.thread.cell/route!"
-inline eve.thread.pool/desc-for!
-inline eve.thread.pool/next-member
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :mod t2 :long t3] [:Counted t4] [:Get t0 [:key :name] :string] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t6]] [:Get t0 [:key :state] [:atom t8]] [:Get t1 [:key :attempts] t9] [:Get t1 [:key :state] t10] [:Get t5 [:key :members] t4] [:Get t5 [:key :rr] t2] [:Get t6 [:key :told] t7] [:Num t9]] [:fn [[t0 [:atom t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/route-next!" ["p" "e"] [1 :let "to" [2 :call "eve.thread.pool/next-member" [3 :var "p"]] [4 :call "eve.thread.cell/route!" [5 :var "e"] [6 :var "to"] [7 :call "eve.thread.pool/desc-for!" [8 :var "p"] [9 :var "to"]]]]]
 cost none :callee 2
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.pool/route-next! eve.thread.cell/route! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

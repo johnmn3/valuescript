@@ -3,26 +3,9 @@ name vs.macros/expand-thread-first
 source src/vs/macros.vs
 span sha256:38e714763b74f1b1b3fb13bd259e52376ccb8071d4727b3a27160015442f4a87 66
 module fn fn.wasm sha256:ef52549e7e7442d3136d7428bb7825c5b09624052eb4c599a82015187b0b338c 360 kind=1
-module meta meta.wasm sha256:96eb4d0f5345c6acaa631694667e66638667e5821d9e667e26aa7d60de431982 756 kind=0
 leaf fn 0 "vs.macros/thread-first-core"
-leaf meta 0 "vs.macros/expand-thread-first"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.macros"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01expand-thread-first"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01&"
-leaf meta 13 "\x01forms"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

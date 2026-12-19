@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 vs.core/prog--reset!--2
 vs.core/prog--str--4
-vs.core/prog-h-def-meta!
 vs.core/prog-h-field-cell?
 vs.core/prog-h-raw-get
 vs.core/prog-h-throwable
 vs.core/prog-h-vs-type
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

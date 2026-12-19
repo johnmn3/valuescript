@@ -1,11 +1,11 @@
 vs-record 1
 name java.nio.charset.Charset/__form15
 source src/java/nio/charset/Charset.vs
-span sha256:7f41accbe2f083d5b66283e1dc89a24cf2b79f4ae83cf637aa1c4b1801e5ba5b 783
+span sha256:fbf2b583e81cde6699dc51a9b83534d7ea737e9ea52b8c95e40b0b3ef0c4f76f 848
 module meta meta.wasm sha256:6066ec46780f02812f26b4f189ffda033440f2e579b9d2ba8bc4f5a60b247964 501 kind=0
 leaf meta 0 "java.nio.charset.Charset/-utf8-decode-part"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 135 stream
+pipeline abi modules 127 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

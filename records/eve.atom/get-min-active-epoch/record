@@ -2,22 +2,7 @@ vs-record 1
 name eve.atom/get-min-active-epoch
 source vendor/eve/src/eve/atom.cljc
 span sha256:8765b7bd37382c64b37657e2c58738b0c8a4ee857cf78be36720784492bf1f04 71
-module meta meta.wasm sha256:4ca04b6df028ab62d3e09e5060544944a262b57f694093fb4a30332c25d09c50 752 kind=0
 module fn fn.wasm sha256:ca8bdeba69be89b22e756a529b672bacfb9bda16a7d73483ee4a0f37ae994802 2617 kind=1 arity=65
-leaf meta 0 "eve.atom/get-min-active-epoch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01get-min-active-epoch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -44,10 +29,10 @@ leaf fn 22 "vs.core/num-sub"
 leaf fn 23 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 24 "vs.core/num-gt"
 leaf fn 25 "vs.core/num-min"
-inline eve.atom/mmap-min-safe-epoch
 type 1 [:all [t0 t1 t2 t3] [[:Arith :min t1 [:any [:open-protocol "eve.mem/IMemRegion"]] t2] [:Get t0 [:key :root-r] t3]] [:fn [[t0] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/get-min-active-epoch" ["env"] [1 :call "eve.atom/mmap-min-safe-epoch" [2 :any "dom get"]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

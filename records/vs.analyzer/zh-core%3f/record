@@ -3,28 +3,12 @@ name vs.analyzer/zh-core?
 source src/vs/analyzer.vs
 span sha256:fb9d8f95840beec995deb3792f03850867d03075d2fa02fe8bdc234b50915e38 136
 module fn fn.wasm sha256:1045f7781fe5fff0f7e738dcbb1a0e42f59e88930677c1f5c6cd8c2674891b8d 781 kind=1
-module meta meta.wasm sha256:3627f6c59359611bbbf3426820e76681fc6feba870a3f429fa7e8246a02bb521 697 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/f1-core-head?"
-leaf meta 0 "vs.analyzer/zh-core?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-core?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 [:or :nil t2]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Throwable/add-suppressed
 source src/java/lang/Throwable.vs
 span sha256:62e3bc33d5b49c42735e03bddb04bf743ac349c2c08670bda062ad45c4f29232 418
-module fn fn.wasm sha256:0364ef46773b6b44a589ff68afe71855c0e87c5e440de6b2b030609346f0eb27 1351 kind=1 arity=66
+module fn fn.wasm sha256:7bb728a16c083aea69bf1a16104f1ada7edc205a5e85a0ce7ae5d756a5c36eb5 1649 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -10,22 +10,24 @@ leaf fn 3 "Cannot suppress a null exception."
 leaf fn 4 "\x02:cause"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "throw-error"
-leaf fn 7 "values-equal"
-leaf fn 8 "java.lang.IllegalArgumentException"
-leaf fn 9 "Self-suppression not permitted"
-leaf fn 10 "vs.interop/throw!"
-leaf fn 11 "vs.core/rt-win-open"
-leaf fn 12 "vs.core/rt-win-q1"
-leaf fn 13 "vs.core/rt-win-q2"
-leaf fn 14 "java.lang.Throwable/recorded-suppressed"
-leaf fn 15 "lookup-value"
-leaf fn 16 "update"
-leaf fn 17 "clo-9a053bd4b3c75272"
-leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "Self-suppression not permitted"
+leaf fn 9 "vs.interop/throw!"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "java.lang.Throwable/recorded-suppressed"
+leaf fn 14 "lookup-value"
+leaf fn 15 "update"
+leaf fn 16 "clo-9a053bd4b3c75272"
+leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 18 "vs.core/num-equals"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :nil]]]
-pipeline abi modules 13 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Throwable/add-suppressed" ["t" "s"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :const :other]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.interop/throw!" [9 :const :other] [10 :const :other] [11 :var "s"]] [12 :let "_" [13 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [14 :const nil]]]]]
+pipeline abi modules 12 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Throwable/add-suppressed" ["t" "s"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :const :other]] [6 :if [7 :any "= of other than numbers and chars"] [8 :call "vs.interop/throw!" [9 :const :other] [10 :const :other] [11 :var "s"]] [12 :let "_" [13 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [14 :const nil]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

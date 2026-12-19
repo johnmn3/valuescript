@@ -2,15 +2,31 @@ vs-record 1
 name java.util.Collections/-refuse
 source src/java/util/Collections.vs
 span sha256:b3ccc7e27d98f4567b481bc24fde540a5bd5e5bacf01f3bf72598ab9eb5f0f49 135
-module fn fn.wasm sha256:2ae85ccc15ac04dcb8f721788258b485e3844e1c25529e59bcc3fc589a148d16 583 kind=1 arity=65
+module fn fn.wasm sha256:7c9e30b15f8325c626d3e680696497b964e3cfd1477ced63d93fe7ae22bc53a6 2864 kind=1 arity=65
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "clo-6b597d8d6c4d9eca"
-leaf fn 2 "map"
-leaf fn 3 "into"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 114 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Collections/-refuse" ["names"] [1 :any "no-axiom into"]]
+leaf fn 1 "transient"
+leaf fn 2 "vs.core/rt-indexed?"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "clo-4575476634a82b46"
+leaf fn 9 "make-variadic-fn"
+leaf fn 10 "vs.core/rt-conj-door"
+leaf fn 11 "vs.core/prog--conj!--2"
+leaf fn 12 "vs.core/rt-range-parts"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "clo-f24c353ba46c6c96"
+leaf fn 15 "seq"
+leaf fn 16 "first"
+leaf fn 17 "next"
+leaf fn 18 "persistent!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Seqable t0 t2] [:Seqable t4 t3]] [:fn [[t0] t1]]]
+pipeline abi modules 111 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Collections/-refuse" ["names"] [1 :any "no-axiom clojure.core/persistent!"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,11 +2,15 @@ vs-record 1
 name java.lang.Long/-unsigned32
 source src/java/lang/Long.vs
 span sha256:7a3b978321609bdc2328ebd15dd3b6cde96f0e630759a126f5a3afa415a4c911 135
-module fn fn.wasm sha256:ace3ccf08247262768d11ce9b14909e063250402dece7b943524d7ee17a54b1b 560 kind=1 arity=65
+module fn fn.wasm sha256:996ba6949211b95f31c2c0c309560e06d4b13a6bc9a94db98c0ad4cf2f0548f0 930 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-add"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
-pipeline abi modules 90 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Long/-unsigned32" ["h"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom +"] [4 :var "h"]]]
-cost none :any 2
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Long/-unsigned32" ["h"] [1 :if [2 :op "<" ["raw" "raw"] [3 :var "h"] [4 :const 0]] [5 :op "+" ["raw" "raw"] [6 :var "h"] [7 :const 4294967296]] [8 :var "h"]]]
+cost none :overflow 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

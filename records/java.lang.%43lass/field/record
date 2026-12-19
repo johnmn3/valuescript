@@ -2,29 +2,34 @@ vs-record 1
 name java.lang.Class/field
 source src/java/lang/Class.vs
 span sha256:58b6566cfb0c9b2fda7464e86e097990fa75c2bbd30a4d0b9d7f00ccc501c01f 735
-module fn fn.wasm sha256:62e3d20d5d659bb6749d130c7899226200bdf9ca979397fa1c8594daacb13cb5 1116 kind=1 arity=66
+module fn fn.wasm sha256:424bac9f099b0f1524cf2e57348a7b42c56a6369e2c61f5a980795d97a919cc6 2139 kind=1 arity=66
 leaf fn 0 "TYPE"
-leaf fn 1 "values-equal"
-leaf fn 2 "java.lang.Class/box-types"
-leaf fn 3 "lookup-value"
-leaf fn 4 "get"
-leaf fn 5 "str"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "java.lang.NoSuchFieldException"
-leaf fn 8 "\x02:message"
-leaf fn 9 "\x02:cause"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "throw-error"
-leaf fn 12 "java.lang.reflect.Field"
-leaf fn 13 "\x02:class"
-leaf fn 14 "\x02:name"
-leaf fn 15 "\x02:type"
-leaf fn 16 "java.lang.Class"
-leaf fn 17 "\x02:value"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "java.lang.Class/box-types"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/rt-same?"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "str"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.lang.NoSuchFieldException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "\x02:cause"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "java.lang.reflect.Field"
+leaf fn 16 "\x02:class"
+leaf fn 17 "\x02:name"
+leaf fn 18 "\x02:type"
+leaf fn 19 "java.lang.Class"
+leaf fn 20 "\x02:value"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 12 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Class/field" ["fqcn" "n"] [1 :let "p" [2 :if [3 :any "no-axiom ="] [4 :any "dom get"] [5 :const nil]] [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.interop/throw!" [9 :const :other] [10 :any "no-axiom str"]] [11 :any "map-items"]]]]
+pipeline abi modules 16 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Class/field" ["fqcn" "n"] [1 :let "p" [2 :if [3 :any "= of other than numbers and chars"] [4 :any "dom get"] [5 :const nil]] [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.interop/throw!" [9 :const :other] [10 :any "no-axiom str"]] [11 :any "map-items"]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

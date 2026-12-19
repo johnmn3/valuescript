@@ -2,29 +2,7 @@ vs-record 1
 name eve.thread.fold/fold-call
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:5e3493586fbcb34a07c7c16d79ab1a4c0b1befaae67fbe73452a22a804bbf03d 638
-module meta meta.wasm sha256:e554144fd1ca5b7275a88d789755e703160a33feee5ce03ac05dec9037ff6b65 1150 kind=0
 module fn fn.wasm sha256:78db949e8f232c9f1b7bcefe6c760b9c5d744b88b80ea82eb53aa77fbc15908d 2646 kind=1 arity=68
-leaf meta 0 "eve.thread.fold/fold-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fold-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A fold chunk's [f args] on p: a closure where its threads share this heap; else the registered task reduce-chunk\x0a   with combinef's and reducef's names \xe2\x80\x94 or, when either is no registered task, the closure, which the pool refuses\x0a   with the rule's message."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01kv?"
-leaf meta 13 "\x01combinef"
-leaf meta 14 "\x01reducef"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:local"
 leaf fn 1 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -44,12 +22,11 @@ leaf fn 15 "vs.core/rt-vec-lit"
 leaf fn 16 "eve.thread.task/task-fn"
 leaf fn 17 "clo-b5580742ff259173"
 leaf fn 18 "clo-a6ad75cd74302a3b"
-inline eve.thread.fold/a-fn
-inline eve.thread.fold/fn-ref
-inline eve.thread.fold/shares-heap?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] :string :string] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.fold/fold-call" ["p" "kv?" "combinef" "reducef"] [1 :let "local?" [2 :call "eve.thread.fold/shares-heap?" [3 :var "p"]] [4 :let "cref" [5 :call "eve.thread.fold/fn-ref" [6 :var "combinef"]] [7 :let "rref" [8 :call "eve.thread.fold/fn-ref" [9 :var "reducef"]] [10 :let "cf" [11 :call "eve.thread.fold/a-fn" [12 :var "combinef"]] [13 :let "rf" [14 :call "eve.thread.fold/a-fn" [15 :var "reducef"]] [16 :if [17 :let "or__0" [18 :var "local?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :any "no-axiom nil?"] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :any "no-axiom nil?"]]]]] [28 :fn []] [29 :fn []]]]]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

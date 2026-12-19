@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.pool/invoke-all
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:abe0ac83605e84e6bc2bba5fe91732fccddb3466b3204f4d0d5794a66ab5d4a9 195
-module meta meta.wasm sha256:0b8683e5745f8c0f0cf9895db45cd9409309797274ad81b5443698b77ca8e5ef 865 kind=0
 module fn fn.wasm sha256:1d5ec8947e6c638eba4dc41248e62103968ec685425cd06b076065c838cc57a2 4280 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/invoke-all"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke-all"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Each fn of fs on p; their futures, once every one is done."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01fs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-235ad0ec67829a86"
 leaf fn 1 "mapv"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -73,11 +54,11 @@ leaf fn 47 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
 leaf fn 48 "vs.core/rt-ptc-call2"
 leaf fn 49 "eve.thread.cell/await-local!"
 leaf fn 50 "next"
-inline eve.thread.cell/await!
-inline eve.thread.future/-entry
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:vec [:any :call-any]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/invoke-all" ["p" "fs"] [1 :let "futs" [2 :any "no-axiom mapv"] [3 :let "_" [4 :let "_'1" [5 :loop [["doseq__0" [6 :let "doseq-c__0" [7 :var "futs"] [8 :if [9 :any "no-axiom vs.core/rt-kvec?"] [10 :if [11 :op "<" ["raw" "raw"] [12 :const 0] [13 :any "count-receiver"]] [14 :var "doseq-c__0"] [15 :const nil]] [16 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [17 :if [18 :any "no-axiom vs.core/rt-kvec?"] [19 :const 0] [20 :const -1]]] ["doseq-n__0" [21 :if [22 :op "<" ["raw" "raw"] [23 :var "doseq-i__0"] [24 :const 0]] [25 :const 0] [26 :any "count-receiver"]]]] [27 :if [28 :var "doseq__0"] [29 :let "f" [30 :if [31 :op "<" ["raw" "raw"] [32 :var "doseq-i__0"] [33 :const 0]] [34 :any "no-axiom clojure.core/first"] [35 :any "dom nth"]] [36 :let "_'2" [37 :call "eve.thread.cell/await!" [38 :call "eve.thread.future/-entry" [39 :var "f"]] [40 :const -1]] [41 :recur [42 :if [43 :op "<" ["raw" "raw"] [44 :var "doseq-i__0"] [45 :const 0]] [46 :any "no-axiom clojure.core/next"] [47 :if [48 :op "<" ["raw" "raw"] [49 :op "+" ["raw" "raw"] [50 :var "doseq-i__0"] [51 :const 1]] [52 :var "doseq-n__0"]] [53 :var "doseq__0"] [54 :const nil]]] [55 :if [56 :op "<" ["raw" "raw"] [57 :var "doseq-i__0"] [58 :const 0]] [59 :const -1] [60 :op "+" ["raw" "raw"] [61 :var "doseq-i__0"] [62 :const 1]]] [63 :var "doseq-n__0"]]]] [64 :const nil]]] [65 :const nil]] [66 :var "futs"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

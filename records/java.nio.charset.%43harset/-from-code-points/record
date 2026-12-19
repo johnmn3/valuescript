@@ -2,16 +2,17 @@ vs-record 1
 name java.nio.charset.Charset/-from-code-points
 source src/java/nio/charset/Charset.vs
 span sha256:c8764b9deda41cdb080e9419077d7aac5dd10aab812703c391e3ccb394e66e65 192
-module fn fn.wasm sha256:f19d04e7d4f1f1f213898ce3fc663bf9f16191b772ce006ab6e370c488377a64 569 kind=1 arity=65
+module fn fn.wasm sha256:667bd56bcad5000a1d22f912b6be39ee92722a3bb4503eb1bb50510647d149a5 583 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-331f4fbe4100e4d1"
+leaf fn 2 "clo-de9f039731dea3a0"
 leaf fn 3 "map"
 leaf fn 4 "apply"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
-pipeline abi modules 126 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/-from-code-points" ["cps"] [1 :any "no-axiom apply"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

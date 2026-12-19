@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog-h-num-lzrange
 source src/vs/core.vs
 span sha256:962d6bd4085961c8eb2340fc9325702be7536d6488ee9d7f2a7ccd872f56b96f 404
-module fn fn.wasm sha256:d2ceee3f49cd370ab898288c5e9f07c98607f5e65e4ef51849695af38fb53811 2343 kind=1
+module fn fn.wasm sha256:5c375a560d9a5256e5b9acae20193c7277542051c867f3ca2a448e0ce54bc23b 2143 kind=1
 module clo-340be2dc9b018475 clo-340be2dc9b018475.wasm sha256:906edaa9ffb83711f6951fa0a5b62fdc75e69b5e4029330988c0640b8e2d6930 409 kind=1 cid=clo-340be2dc9b018475 capc=4 argc=0
-module meta meta.wasm sha256:c2daaee8d1c9af131c9f225bbeb50554d6c7ed9fb32c52ec8667634197d327bd 703 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/num-lt"
@@ -20,26 +19,11 @@ leaf fn 11 "vs.core/frame-create"
 leaf fn 12 "vs.core/rt-nil"
 leaf fn 13 "vs.core/num-double"
 leaf clo-340be2dc9b018475 0 "vs.core/prog-h-num-lzrange"
-leaf meta 0 "vs.core/prog-h-num-lzrange"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-num-lzrange"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01s"
-leaf meta 12 "\x01up"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzchunk
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 t2 t4] [:Join t0 t4 t0]] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/frame-create"]]]]]
 typed 0 long,any,long,any>any fn$t0
 typed 1 double,any,double,any>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,11 +3,8 @@ name vs.analyzer/ty-exact-mode
 source src/vs/analyzer.vs
 span sha256:31f7c338e210edfca2d38f2cc14db83e20262c06c5203b64c7c2ea64c4ce52ea 28
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
-module meta meta.wasm sha256:a7edee72faa7fd2064d8ce98cc9345531aca8769a95e56b6581c054e9fc8b2b9 415 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/ty-exact-mode"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

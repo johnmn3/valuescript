@@ -2,25 +2,7 @@ vs-record 1
 name eve.encoding/integer->twos
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:420181ae105387179bcfb9c06e580fb441c4cbcd4765a9dce1ec435d8813d480 330
-module meta meta.wasm sha256:ee0490d0d886fa98201e99c246646544774aab0d91d9a6e6a276b8a5907d7741 872 kind=0
 module fn fn.wasm sha256:e66cbc9a7af16933b1b60c9b07cc697f3f5b578d40f196aac248700dd88b95e6 1750 kind=1 arity=65
-leaf meta 0 "eve.encoding/integer->twos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01integer->twos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Integer n's minimal two's-complement bytes, big-endian, as a vector of 0..255."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bigint"
 leaf fn 1 "list"
 leaf fn 2 "vs.core/num-mod"
@@ -33,9 +15,10 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "cons"
 leaf fn 10 "vec"
 type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:refused "literal"]]]]]]
-pipeline abi modules 420 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 389 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/integer->twos" ["n"] [1 :loop [["x" [2 :any "no-axiom vs.core/num-bigint"]] ["acc" [3 :const :other]]] [4 :let "b" [5 :op "long" ["raw"] [6 :any "no-axiom vs.core/num-mod"]] [7 :let "r" [8 :op "quot" ["raw" "raw"] [9 :any "op - on a non-number"] [10 :const 256]] [11 :if [12 :let "or__0" [13 :let "and__0" [14 :any "no-axiom vs.core/num-zero?"] [15 :if [16 :var "and__0"] [17 :op "<" ["raw" "raw"] [18 :var "b"] [19 :const 128]] [20 :var "and__0"]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "and__0'1" [25 :any "= of other than numbers and chars"] [26 :if [27 :var "and__0'1"] [28 :any "no-axiom vs.core/num-ge"] [29 :var "and__0'1"]]]]] [30 :any "no-axiom vec"] [31 :recur [32 :var "r"] [33 :any "no-axiom cons"]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

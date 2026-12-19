@@ -3,23 +3,9 @@ name vs.analyzer/f1-emit-names-ok?
 source src/vs/analyzer.vs
 span sha256:bb5331e96d89662c092398763c75e0b70184b9d923240c1de086167c982d78ab 79
 module fn fn.wasm sha256:d0626fe00d34e949718418a7005258ba9a33ec286378b411e2158622e4c52ff9 435 kind=1
-module meta meta.wasm sha256:f45e4cd6a987c899f82ee2dd11e21c0d23ec27ecfb1b9f5630621973bc9458b1 690 kind=0
 leaf fn 0 "vs.analyzer/f1-emit-names-culprit"
-leaf meta 0 "vs.analyzer/f1-emit-names-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-emit-names-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01locals"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

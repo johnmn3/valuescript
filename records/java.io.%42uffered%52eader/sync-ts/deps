@@ -1,5 +1,7 @@
 assoc
-get
 nil?
+vs.core/prog--get--2
 vs.core/prog-h-rd-pos
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/defn-core

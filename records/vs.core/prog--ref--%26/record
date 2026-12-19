@@ -3,7 +3,6 @@ name vs.core/prog--ref--&
 source src/vs/core.vs
 span sha256:88dca872bd400a22e0b75a59ca550c3250e3b846c539d4b5fbc31466e295220f 82
 module fn fn.wasm sha256:e84b73d5e8063cc67976ac8d8168dca20d93423839e83a62f6aa4e8f23aabb56 1657 kind=1
-module meta meta.wasm sha256:1a50ac3c59f15bf74841ddbceac5e84f8535999317aa35208281b265086366c1 654 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/num-sub"
@@ -18,21 +17,9 @@ leaf fn 10 "vs.core/prog--str--2"
 leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 leaf fn 13 "vs.core/prog-h-ref-new"
-leaf meta 0 "vs.core/prog--ref--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--ref--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-kvs
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-atom-new"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

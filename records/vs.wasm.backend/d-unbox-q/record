@@ -3,7 +3,6 @@ name vs.wasm.backend/d-unbox-q
 source src/vs/wasm/backend.vs
 span sha256:9dcd990ab81cb818639586e78be83e70adb79b5b7bcc9557a3b9788da1891034 327
 module fn fn.wasm sha256:bd4b0a8434afc24b7dd5dc8951806c9ba441932209ecea40a0422db5eb14cb5f 859 kind=1
-module meta meta.wasm sha256:852a14282fcbb34e353d573240e64656d65d17cac5bf50701e5fd1141d1a2ec9 832 kind=0
 leaf fn 0 "\x01wasm\x00if"
 leaf fn 1 "\x02:-"
 leaf fn 2 "\x02:i64"
@@ -18,25 +17,8 @@ leaf fn 10 "\x01wasm\x00i32-load"
 leaf fn 11 "\x02:offset"
 leaf fn 12 "vs.compiler-utils/dsl-list4"
 leaf fn 13 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-unbox-q"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-unbox-q"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-unbox-q: the i32 local q's Long as an i64 (q passed $i32p)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01lq"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

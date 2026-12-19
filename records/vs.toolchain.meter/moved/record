@@ -3,30 +3,13 @@ name vs.toolchain.meter/moved
 source src/vs/toolchain/meter.vs
 span sha256:a6e32610eb7bf0e46e66ca0bbce7d8584c75e4e0cf84428012bf97ff9da4b0da 43
 module fn fn.wasm sha256:5288d393a4bb7793753f049bef270f0f333b4b2c198ba052516843a030fc17f7 855 kind=1
-module meta meta.wasm sha256:0236ced66333a9e1593c721b8a6bb40dfc0be8c8adb9f2998e1b4540c4d0dd0d 733 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-double"
-leaf meta 0 "vs.toolchain.meter/moved"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01moved"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t3] [:Join t3 t0 t2]] [:fn [[t0 t1] t2]]]
 typed 0 long,any>any fn$t0
 typed 1 double,any>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

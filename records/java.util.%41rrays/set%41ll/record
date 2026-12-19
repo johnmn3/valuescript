@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Arrays/setAll
 source src/java/util/Arrays.vs
 span sha256:2ad064f5a8da8e8477a85166b9c0e12cfac9605c4f6479563fa297b556ea5992 161
-module fn fn.wasm sha256:d300db2e3deb9f3cce49869ebba4641520041394b27fefc376b6b7e111352a6c 2156 kind=1 arity=66
+module fn fn.wasm sha256:8c01912e20b458425592f15144f52790699822aea9f3ff0c3eef7037979c35e1 2381 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -14,23 +14,28 @@ leaf fn 7 "true?"
 leaf fn 8 "java.lang.UnsupportedOperationException"
 leaf fn 9 "a ValueScript vector is immutable: make the array with int-array / long-array / double-array / make-array"
 leaf fn 10 "clo-6423ad932a46d69f"
-leaf fn 11 "count"
+leaf fn 11 "vs.core/char-count"
 leaf fn 12 "range"
 leaf fn 13 "map"
 leaf fn 14 "vector"
 leaf fn 15 "lookup-value"
 leaf fn 16 "map-indexed"
 leaf fn 17 "vs.core/rt-kvec?"
-leaf fn 18 "seq"
-leaf fn 19 "first"
-leaf fn 20 "nth"
-leaf fn 21 "second"
-leaf fn 22 "aset"
-leaf fn 23 "next"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "seq"
+leaf fn 20 "first"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/rt-nth-door"
+leaf fn 23 "vs.core/prog--nth--2"
+leaf fn 24 "vs.core/num-add"
+leaf fn 25 "second"
+leaf fn 26 "aset"
+leaf fn 27 "next"
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]]] [:fn [[[:or :nil t0] [:fn [[:long] t1]]] :nil]]]
-pipeline abi modules 26 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 22 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Arrays/setAll" ["a" "f"] [1 :let "_" [2 :call "java.util.Arrays/-writable!" [3 :var "a"]] [4 :call "java.util.Arrays/-write!" [5 :var "a"] [6 :const 0] [7 :any "no-axiom map"]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

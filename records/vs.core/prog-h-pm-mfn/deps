@@ -1,8 +1,5 @@
 clojure.core/identical?
-clojure.core/merge
-list
 vs.core/-c2-get3
-vs.core/prog-h-def-meta!
 vs.core/prog-h-mm-methods
 vs.core/prog-h-mm-state0
 vs.core/prog-h-pm-call
@@ -10,15 +7,12 @@ vs.core/prog-h-pm-key
 vs.core/prog-h-pm-write
 vs.core/prog-h-pr-join
 vs.core/rt-atom-new
-vs.core/rt-kvmap-own
 vs.core/rt-map0
 vs.core/rt-mfn-new
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-passoc
 vs.core/rt-var-find
-vs.core/rt-var-of-fn
 vs.core/rt-var-put-absent!
 vs.core/rt-var-set!
 vs.macros/defn-core

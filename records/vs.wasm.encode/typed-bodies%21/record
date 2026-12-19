@@ -2,35 +2,31 @@ vs-record 1
 name vs.wasm.encode/typed-bodies!
 source src/vs/wasm/encode.vs
 span sha256:c228d59c8da0f53b009df7228b72015561606341a9f07e7bb0241de30c8688e7 1595
-module fn fn.wasm sha256:e4c7ec7b5e94b87da00b7f496ed74473139b38e0cbe4255d8e21b2bcfea8201b 8852 kind=1
-module clo-bf2f5870a94ad5df clo-bf2f5870a94ad5df.wasm sha256:712f7a260ea7709c3fca1ba1488dd579bcac0acf316f1f3f41899b5d4938fdfe 2959 kind=1 cid=clo-bf2f5870a94ad5df capc=1 argc=1
+module fn fn.wasm sha256:55086dae2aaf888baf6f13e78fcbe950faa5486b86c44b598570fb3cef9a6a50 2036 kind=1
+module clo-bf2f5870a94ad5df clo-bf2f5870a94ad5df.wasm sha256:894a57d50171f8c01bcb34f215f1f9b49d75fde3296c3aa48f2b57c8e470ea54 2969 kind=1 cid=clo-bf2f5870a94ad5df capc=1 argc=1
 module clo-a79053f934713081 clo-a79053f934713081.wasm sha256:39f1904a6606b7a5a5c6551dbc9c7b304e440fa69abcbb56ef0eac98c1d374ff 649 kind=1 cid=clo-a79053f934713081 capc=1 argc=1
-module meta meta.wasm sha256:2b78accc4e0ab359e35785d1f295f20e0b120b3ca5c7735756cfb52f5147813b 1433 kind=0
-leaf fn 0 "vs.form-runtime/formNth"
+leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
-leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 3 "vs.compiler-utils/form-count"
 leaf fn 4 "clo-bf2f5870a94ad5df"
-leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.compiler-utils/form-range"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "vs.form-runtime/makeList"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "nth"
-leaf fn 11 "identity"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.jit-wasm/w5-emit-typed-instance"
-leaf fn 14 "clo-a79053f934713081"
-leaf fn 15 "vs.core/rt-flist5"
-leaf fn 16 "vs.wasm.encode/typed-raw-body!"
-leaf fn 17 "vs.jit-wasm/w5-typed-def-qn"
-leaf fn 18 "fn$t"
-leaf fn 19 "str"
-leaf fn 20 "vs.jit-wasm/w5-typed-note!"
-leaf fn 21 "vs.jit.runtime-abi/typed-bodies-close"
-leaf fn 22 "vs.core/rt-drop-own"
-leaf fn 23 "\x02:ok"
-leaf clo-bf2f5870a94ad5df 0 "vs.form-runtime/formNth"
+leaf fn 7 "nth"
+leaf fn 8 "identity"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.jit-wasm/w5-emit-typed-instance"
+leaf fn 11 "clo-a79053f934713081"
+leaf fn 12 "vs.compiler-utils/form-concat"
+leaf fn 13 "vs.compiler-utils/dsl-list5"
+leaf fn 14 "vs.wasm.encode/typed-raw-body!"
+leaf fn 15 "vs.jit-wasm/w5-typed-def-qn"
+leaf fn 16 "fn$t"
+leaf fn 17 "str"
+leaf fn 18 "vs.jit-wasm/w5-typed-note!"
+leaf fn 19 "vs.jit.runtime-abi/typed-bodies-close"
+leaf fn 20 "\x02:ok"
+leaf clo-bf2f5870a94ad5df 0 "vs.compiler-utils/form-nth"
 leaf clo-bf2f5870a94ad5df 1 "\x02:i32"
 leaf clo-bf2f5870a94ad5df 2 "identical?"
 leaf clo-bf2f5870a94ad5df 3 "\x02:f64"
@@ -59,37 +55,10 @@ leaf clo-a79053f934713081 3 "\x02:i64"
 leaf clo-a79053f934713081 4 "double"
 leaf clo-a79053f934713081 5 "\x02:f64"
 leaf clo-a79053f934713081 6 "\x02:i32"
-leaf meta 0 "vs.wasm.encode/typed-bodies!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01typed-bodies!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "THE INSTANCES' code entries after the frame's own nown (runtime_abi.vs typed-bodies): per signature THE RAW INSTANCE when\x0a   raws has its [body tag] (typed-raw-body!, the instance's local types its params' valtypes then $entry's declared dt), else\x0a   the boxing adapter over $entry (funcidx efi); each noted as the record's typed row, then the section closed. tp: (nown ts\x0a   raws), one list \xe2\x80\x94 six operands at most (a seventh is packed through the rest ABI, whose cons is a HOST stub in the\x0a   linked builder: MEASURED, pair 6, every form's stage 4 stopped X 4 0 769 vs.core/cons-cell)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01dt"
-leaf meta 13 "\x01arity"
-leaf meta 14 "\x01positions"
-leaf meta 15 "\x01efi"
-leaf meta 16 "\x01tp"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list5
-inline vs.compiler-utils/form-concat
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-range
 inline vs.wasm.encode/typed-param-kw
 inline vs.wasm.encode/vt-byte
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Seqable [:or :nil t3] t5]] [:fn [[t0 t1 t2 [:or :nil t3] :long t4] :keyword]]]
-typed 0 any,any,any,any,long,any>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-valsym-scan
 source src/vs/jit_wasm.vs
 span sha256:3d3c9a0855ad8ccdd42114b74ca7598eecd76383d418b548f791cead78b59ea3 3867
 module fn fn.wasm sha256:878def4f63bb606242dd28eab506dc9a8da6aa3fcf2e660c8b71c315d5aa4ba8 15091 kind=1
-module meta meta.wasm sha256:81f8f005af8a31b05a6e9a4772cfd5afa00a84f0891b71d71d42bf801590f377 669 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -25,20 +24,6 @@ leaf fn 17 "keys"
 leaf fn 18 "vals"
 leaf fn 19 "target"
 leaf fn 20 "val"
-leaf meta 0 "vs.jit-wasm/w5-valsym-scan"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-valsym-scan"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
@@ -65,5 +50,6 @@ inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

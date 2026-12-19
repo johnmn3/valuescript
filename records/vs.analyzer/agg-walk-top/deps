@@ -1,8 +1,6 @@
-clojure.core/merge
 deref
 form-count
 form-nth
-list
 nil?
 reset!
 str
@@ -28,9 +26,5 @@ vs.analyzer/reader-symbol
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/agg-walk-form
 vs.macros/defn-core

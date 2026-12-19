@@ -3,7 +3,6 @@ name vs.analyzer/caps-literal-paths
 source src/vs/analyzer.vs
 span sha256:8a08467f555596bbc87d1b976ce8ee34ac61ad88e1aeea247f44f85cab20eb06 754
 module fn fn.wasm sha256:6f08cf4cc8467d05ce6fdbd39cc070cf5d0bb52b7e87876641624b21f5a7850c 3443 kind=1
-module meta meta.wasm sha256:44caba6a229abe2fe128d4090188d7e89122d697a015807f3d72bc2ef11876d6 674 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -33,21 +32,9 @@ leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.analyzer/caps-literal-paths"
 leaf fn 27 "into"
 leaf fn 28 "vs.analyzer/form-set?"
-leaf meta 0 "vs.analyzer/caps-literal-paths"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-literal-paths"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-path-call?
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:vec [:tuple [:any [:no-summary "reader-symbol-name"]] [:any [:no-summary "form-nth"]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

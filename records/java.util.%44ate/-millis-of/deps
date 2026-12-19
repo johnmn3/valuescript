@@ -1,3 +1,5 @@
-get
 number?
+vs.core/prog--get--2
+vs.core/rt-get-door
+vs.core/rt-same?
 vs.macros/defn-core

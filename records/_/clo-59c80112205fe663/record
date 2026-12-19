@@ -1,0 +1,15 @@
+vs-record 1
+name clo-59c80112205fe663
+source src/clojure/lang/ExceptionInfo.vs
+span sha256:4a156c8f8521ae5cd48a81a02c9f8bee60bfe5c08530e6357dd01decf41fb8bb 402
+module clo-59c80112205fe663 clo-59c80112205fe663.wasm sha256:3c566a821da700bec5c36e470fb74a945a59953eb7b907f198d14eba845b0217 652 kind=1 cid=clo-59c80112205fe663 capc=0 argc=1 arity=65
+leaf clo-59c80112205fe663 0 "clojure.lang.ExceptionInfo: "
+leaf clo-59c80112205fe663 1 "\x02:message"
+leaf clo-59c80112205fe663 2 "vs.core/rt-get-door"
+leaf clo-59c80112205fe663 3 "vs.core/prog--get--2"
+leaf clo-59c80112205fe663 4 " "
+leaf clo-59c80112205fe663 5 "\x02:data"
+leaf clo-59c80112205fe663 6 "pr-str"
+leaf clo-59c80112205fe663 7 "str"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

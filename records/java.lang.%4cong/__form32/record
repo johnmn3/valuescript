@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.Long/__form32
 source src/java/lang/Long.vs
-span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
-module meta meta.wasm sha256:42e407212b3c58d5558fd2bb1730d3ed4ef1de11ee88f93af5c8c74a7b191a86 1665 kind=0
+span sha256:9289b44988957aa57e0c3acac66e57bf6fbbf8adbef96030e6d1b9c5e42f508f 1366
+module meta meta.wasm sha256:34dc3c8262978f122e208b09c5e11249fc86c000fcf47c0bcac1851efb4eb16c 1679 kind=0
 leaf meta 0 "java.lang.Long"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Number"
@@ -26,7 +26,7 @@ leaf meta 19 "floatValue"
 leaf meta 20 "compareTo"
 leaf meta 21 "clo-c24b3c3c64229ae1"
 leaf meta 22 "equals"
-leaf meta 23 "clo-0cbfbb5f4c08ff0f"
+leaf meta 23 "clo-18b734a54c1ecb2f"
 leaf meta 24 "hashCode"
 leaf meta 25 "clo-f114905cf6b40588"
 leaf meta 26 "toString"
@@ -48,6 +48,6 @@ inline java.lang.Long/toString
 inline java.lang.Number/->double
 inline java.lang.Number/number-arg!
 inline java.lang.Number/wrap-bits
-pipeline abi modules 95 stream
+pipeline abi modules 90 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

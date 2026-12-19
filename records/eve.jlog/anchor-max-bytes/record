@@ -2,33 +2,16 @@ vs-record 1
 name eve.jlog/anchor-max-bytes
 source vendor/eve/src/eve/jlog.cljc
 span sha256:5657b659f89334e6979b8d098d89afc9798c2c3eb20c4e2778f5b4e9d104af34 211
-module meta meta.wasm sha256:f1c9107c8034036787fe5635ca84a80c93ee76b16ee6ddf31056bd96033aed58 909 kind=0
 module fn fn.wasm sha256:7b5475ab63b332f6e09bd30284f315de10bdcef32d95d171fefcd502a7e98071 591 kind=1 arity=65
-leaf meta 0 "eve.jlog/anchor-max-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01anchor-max-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The largest ANCHOR body that states N-BLOCKS block atoms (the table, a full request-id table, the statements)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01n-blocks"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/TABLE_BYTES"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.jlog/ANCHOR_RIDS_MAX"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
 type 1 [:all [t0 t1] [[:Arith :mul :long t0 t1]] [:fn [[t0] [:any [:arity "vs.core/num-add" 5]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/anchor-max-bytes" ["n-blocks"] [1 :op "+" ["raw" "raw" "raw" "raw" "raw"] [2 :any "op var"] [3 :const 8] [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :any "op var"]] [7 :const 8] [8 :op "*" ["raw" "raw"] [9 :const 12] [10 :var "n-blocks"]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/anchor-max-bytes" ["n-blocks"] [1 :op "+" ["raw" "raw" "raw" "raw" "raw"] [2 :const "#'eve.jlog/TABLE_BYTES"] [3 :const 8] [4 :op "*" ["raw" "raw"] [5 :const 8] [6 :const "#'eve.jlog/ANCHOR_RIDS_MAX"]] [7 :const 8] [8 :op "*" ["raw" "raw"] [9 :const 12] [10 :var "n-blocks"]]]]
+cost none :no-axiom 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

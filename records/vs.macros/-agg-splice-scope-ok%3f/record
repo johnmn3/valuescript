@@ -3,7 +3,6 @@ name vs.macros/-agg-splice-scope-ok?
 source src/vs/macros.vs
 span sha256:fc0ffecbb2fb7a65ddcc794c61c46c7208e67307b6c779c6f7e7a0aa784a8de8 1947
 module fn fn.wasm sha256:58214d8ba1e0986d17ac111f4953181a60be1788135792b5441663381970f032 26951 kind=1
-module meta meta.wasm sha256:7ac465e1b2f2cc444501b2b42912c7194268ce692acee1a492897fe7a1d93e70 779 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "indexOf"
 leaf fn 2 "__agg"
@@ -25,30 +24,13 @@ leaf fn 17 "vs.macros/-agg-splice-plain-let?"
 leaf fn 18 "vs.macros/-agg-splice-scope-ok?"
 leaf fn 19 ""
 leaf fn 20 "vs.macros/-agg-vec-push"
-leaf meta 0 "vs.macros/-agg-splice-scope-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-agg-splice-scope-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01sc"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01head?"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-head
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-coll-form?
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :boolean :nil]] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

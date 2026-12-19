@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w9-predcall?
 source src/vs/jit_wasm.vs
 span sha256:5d62e85fb242de853b2ad4d626484cffb7c7e1f8a44d7318d68d9f9a2ea10b8f 1830
-module fn fn.wasm sha256:897281c38c0a898dd78dc261f211f322061e01103d848ca42d300678b4fdd78f 13639 kind=1
-module meta meta.wasm sha256:3960d2f9c49860db9fe98309be7511fdbd9ea8a8007e21af56802a7a888b9fff 665 kind=0
+module fn fn.wasm sha256:b3e0f6ac0e09143093ac98320bd90c3761f75e0278516639737c76d646f243cb 13795 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -24,20 +23,6 @@ leaf fn 16 "nameId"
 leaf fn 17 "vs.ir/vs-lookup-string"
 leaf fn 18 "vs.jit-wasm/w7i-refs-slot?"
 leaf fn 19 "vs.jit-wasm/w9-pure-cap?"
-leaf meta 0 "vs.jit-wasm/w9-predcall?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w9-predcall?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-u5-strget
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
@@ -45,5 +30,7 @@ inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

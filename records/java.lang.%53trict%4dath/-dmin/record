@@ -1,13 +1,17 @@
 vs-record 1
 name java.lang.StrictMath/-dmin
 source src/java/lang/StrictMath.vs
-span sha256:060b48321b2ca25711866cb72930e5eb6ec71670861cb00630fd4c86255f4995 179
-module fn fn.wasm sha256:4b2d288aea6f4c96de6d33f4fa38d52b36efae9c87697d60f33d56b73b3ef664 1178 kind=1 arity=66
+span sha256:f3dd38209b01f0f3afe57eba329ba93c8b20b7627201cdcf348827a06156d09a 181
+module fn fn.wasm sha256:6061302976b0ab65b969174769bfa9ad01cd9665d7ee1872c0f5988ac405720f 1997 kind=1 arity=66
 leaf fn 0 "NaN?"
-leaf fn 1 "values-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :div :long t1 t3] [:Join t0 t1 t5] [:Join t0 t4 t2] [:Join t1 t5 t4]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/-dmin" ["a" "b"] [1 :if [2 :any "no-axiom NaN?"] [3 :var "a"] [4 :if [5 :let "and__0" [6 :any "no-axiom ="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom ="] [11 :if [12 :var "and__1"] [13 :call "java.lang.StrictMath/-negz?" [14 :var "b"]] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :var "b"] [18 :if [19 :any "no-axiom <="] [20 :var "a"] [21 :var "b"]]]]]
+leaf fn 1 "vs.core/num-float?"
+leaf fn 2 "=="
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "vs.core/num-le"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :div :double t1 t3] [:Join t0 t1 t5] [:Join t0 t4 t2] [:Join t1 t5 t4]] [:fn [[t0 t1] t2]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/-dmin" ["a" "b"] [1 :if [2 :any "no-axiom NaN?"] [3 :var "a"] [4 :if [5 :let "and__0" [6 :any "no-axiom =="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom =="] [11 :if [12 :var "and__1"] [13 :call "java.lang.StrictMath/-negz?" [14 :var "b"]] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :var "b"] [18 :if [19 :any "no-axiom vs.core/num-le"] [20 :var "a"] [21 :var "b"]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

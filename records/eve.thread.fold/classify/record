@@ -2,26 +2,7 @@ vs-record 1
 name eve.thread.fold/classify
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:4c12fc9a3890cafc84291b6e67e89aa4ae9b40ad4e557ef82230a721fab38419 562
-module meta meta.wasm sha256:4678036ff23134fdd09f1e363f1b2cf4be6b03ca5ba7633d3db19a057dd31886 1031 kind=0
 module fn fn.wasm sha256:8195881eaa280d271b859a4c87b38f3981e8684f5d9bf858aff9965156bd5d91 1989 kind=1 arity=66
-leaf meta 0 "eve.thread.fold/classify"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.fold"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01classify"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A thread form's kind, its head qualified (qhead: the symbol its head resolves to where the form is written, or nil):\x0a   [:par k] or [:seq k] for a registered transducer written with its transducer arity, else [:step nil]."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01qhead"
-leaf meta 12 "\x01form"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "symbol?"
 leaf fn 1 "eve.thread.fold/core-namespaces"
 leaf fn 2 "lookup-value"
@@ -44,11 +25,10 @@ leaf fn 18 "\x02:par"
 leaf fn 19 "\x02:seq"
 leaf fn 20 "\x02:step"
 leaf fn 21 "vs.core/rt-vec-lit"
-inline eve.thread.fold/parallel?
-inline eve.thread.fold/registered-key
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:tuple :keyword [:or :keyword :nil]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.fold/classify" ["qhead" "form"] [1 :let "k" [2 :call "eve.thread.fold/registered-key" [3 :var "qhead"]] [4 :let "arities" [5 :any "dom get"] [6 :let "xf?" [7 :let "and__0" [8 :var "k"] [9 :if [10 :var "and__0"] [11 :if [12 :any "no-axiom symbol?"] [13 :any "no-axiom contains?"] [14 :let "and__0'1" [15 :any "no-axiom seq?"] [16 :if [17 :var "and__0'1"] [18 :any "no-axiom contains?"] [19 :var "and__0'1"]]]] [20 :var "and__0"]]] [21 :if [22 :var "xf?"] [23 :any "vector-items"] [24 :op "vector" ["any" "any"] [25 :const :kw] [26 :const nil]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.fold/classify" ["qhead" "form"] [1 :let "k" [2 :call "eve.thread.fold/registered-key" [3 :var "qhead"]] [4 :let "arities" [5 :any "dom get"] [6 :let "xf?" [7 :let "and__0" [8 :var "k"] [9 :if [10 :var "and__0"] [11 :if [12 :any "no-axiom symbol?"] [13 :any "no-axiom contains?"] [14 :let "and__0'1" [15 :any "no-axiom seq?"] [16 :if [17 :var "and__0'1"] [18 :any "no-axiom contains?"] [19 :var "and__0'1"]]]] [20 :var "and__0"]]] [21 :if [22 :var "xf?"] [23 :any "vector-items"] [24 :op "vector" ["any" "any"] [25 :const ":step"] [26 :const nil]]]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

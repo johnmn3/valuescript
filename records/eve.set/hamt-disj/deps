@@ -1,6 +1,5 @@
 ==
 clojure.core/conj!
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
@@ -30,7 +29,6 @@ eve.slab-io/read-u8
 eve.slab-io/write-i32!
 eve.slab-io/write-u16!
 eve.slab-io/write-u8!
-list
 mapv
 not
 range
@@ -49,12 +47,8 @@ vs.core/num-not-equals
 vs.core/num-pos?
 vs.core/num-zero?
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/case-core
 vs.macros/cond-core

@@ -1,12 +1,14 @@
 vs-record 1
 name clojure.lang.Murmur3/int32
 source src/clojure/lang/Murmur3.vs
-span sha256:f9b6b9d023bfb1b2ead7b85a2fe85c60ceffe8ce10a411a57e53540e3424739f 29
-module fn fn.wasm sha256:a2be44f4c388eaaacaf510e51199f34c01829d053659d95dd9d70f7a36cf45a4 491 kind=1 arity=65
-type 1 [:fn [[:long] :long]]
-pipeline abi modules 107 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "clojure.lang.Murmur3/int32" ["x"] [1 :any "no-axiom bit-or"]]
+span sha256:954b08f999f71d72b2fd52c7b2a95b5309d3d36065c55f4dc30e9ff4178bedeb 150
+module fn fn.wasm sha256:f3cd34da3a33a427c391e4f1ab9c7901486be8eca5fcf7faae042e7ffd1c081c 461 kind=1 arity=65
+leaf fn 0 "vs.core/num-uint"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-uint"]]]]]
+pipeline abi modules 103 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "clojure.lang.Murmur3/int32" ["x"] [1 :any "no-axiom vs.core/num-uint"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

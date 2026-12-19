@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 not
 vs.core/file-range?
 vs.core/line-view?
 vs.core/num-lt
 vs.core/prog--available-processors--0
-vs.core/prog-h-def-meta!
 vs.core/prog-h-fold-k
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/rt-vcount
 vs.core/rt-vec?
 vs.macros/defn-core

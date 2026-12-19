@@ -2,25 +2,7 @@ vs-record 1
 name eve.guard/held-anywhere?
 source vendor/eve/src/eve/guard.clj
 span sha256:666b59f3fac9fcacc4b9288305f3616a8a8db8ee579769afb642eb666904d84e 174
-module meta meta.wasm sha256:e3d29d222f8cd91f5449e2b060dd8de31b3b14ac49248622a0ff031f68c779a4 814 kind=0
 module fn fn.wasm sha256:bb5cff864e8090263fdeee525e98eb3bbf94a848867716cbf63932d1dcbf994d 1042 kind=1 arity=66
-leaf meta 0 "eve.guard/held-anywhere?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.guard"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01held-anywhere?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ext"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-3bd1aec5f7159b6b"
 leaf fn 1 "\x02:held"
 leaf fn 2 "vs.core/rt-get-door"
@@ -29,8 +11,9 @@ leaf fn 4 "deref"
 leaf fn 5 "some"
 leaf fn 6 "\x02:parent"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t2 [:key :held] [:atom t3]] [:Get t2 [:key :parent] t4] [:Join t0 t4 [:or :nil t2]] [:Seqable t3 t5] [:Seqable t5 t6]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.guard/held-anywhere?" ["ext" "k"] [1 :loop [["e" [2 :var "ext"]]] [3 :if [4 :any "no-axiom nil?"] [5 :const :false] [6 :if [7 :any "no-axiom some"] [8 :const :true] [9 :recur [10 :any "dom get"]]]]]]
 cost none :any 4
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

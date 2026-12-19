@@ -2,25 +2,7 @@ vs-record 1
 name eve.encoding/bigdec-parts
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5790770a8e5d69f81a2118a609a0bfd747748d200424aa0180b3560642f38e75 1099
-module meta meta.wasm sha256:f67959b6d3fdb26b2e03ad1de514148867ba475eb3a14655f3e86265b22380e3 1005 kind=0
 module fn fn.wasm sha256:a9667c4493fe8390e52b737f6f9810798ee30172c575141b43cd6b58ada0a794 2606 kind=1 arity=65
-leaf meta 0 "eve.encoding/bigdec-parts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01bigdec-parts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "[unscaled scale] of decimal d in its canonical form: trailing zeros stripped down to scale 0 (so (= 1.5M 1.50M) has\x0a   one form), never a negative scale \xe2\x80\x94 read from d's printed digits ([-]int[.frac][E[+-]exp])."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01d"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "str"
 leaf fn 1 "-"
 leaf fn 2 "vs.core/char-starts-with?"
@@ -52,9 +34,10 @@ leaf fn 27 "vs.core/num-quot"
 leaf fn 28 "vs.core/num-dec"
 leaf fn 29 "vs.core/rt-vec-lit"
 type 1 [:all [t0] [] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-subp" 1]] [:any [:arity "vs.core/num-sub" 3]]]]]]
-pipeline abi modules 424 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 388 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/bigdec-parts" ["d"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "minus?" [4 :any "no-axiom vs.core/char-starts-with?"] [5 :let "s'1" [6 :if [7 :let "or__0" [8 :var "minus?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom vs.core/char-starts-with?"]]] [13 :any "no-axiom vs.core/rt-text-subs2"] [14 :var "s"]] [15 :let "e-at" [16 :let "or__0'1" [17 :any "no-axiom vs.core/char-index-of"] [18 :if [19 :var "or__0'1"] [20 :var "or__0'1"] [21 :any "no-axiom vs.core/char-index-of"]]] [22 :let "mant" [23 :if [24 :var "e-at"] [25 :any "no-axiom vs.core/rt-text-subs3"] [26 :var "s'1"]] [27 :let "ex" [28 :if [29 :var "e-at"] [30 :any "no-axiom parse-long"] [31 :const 0]] [32 :let "dot" [33 :any "no-axiom vs.core/char-index-of"] [34 :let "digits" [35 :if [36 :var "dot"] [37 :let "a__sdf769425268_0" [38 :any "no-axiom vs.core/rt-text-subs3"] [39 :let "b__sdf769425268_0" [40 :any "no-axiom vs.core/rt-text-subs2"] [41 :any "str of other than a text and a raw number"]]] [42 :var "mant"]] [43 :let "frac" [44 :if [45 :var "dot"] [46 :any "op - on a non-number"] [47 :const 0]] [48 :let "u" [49 :any "no-axiom vs.core/num-bigint"] [50 :loop [["u'1" [51 :if [52 :var "minus?"] [53 :any "no-axiom vs.core/num-subp"] [54 :var "u"]]] ["sc" [55 :any "op - on a non-number"]]] [56 :if [57 :any "no-axiom vs.core/num-zero?"] [58 :any "vector-items"] [59 :if [60 :any "no-axiom vs.core/num-neg?"] [61 :recur [62 :any "no-axiom vs.core/num-mulp"] [63 :op "inc" ["raw"] [64 :var "sc"]]] [65 :if [66 :let "and__0" [67 :any "no-axiom vs.core/num-pos?"] [68 :if [69 :var "and__0"] [70 :any "no-axiom vs.core/num-zero?"] [71 :var "and__0"]]] [72 :recur [73 :op "quot" ["raw" "raw"] [74 :var "u'1"] [75 :const 10]] [76 :op "dec" ["raw"] [77 :var "sc"]]] [78 :op "vector" ["any" "any"] [79 :var "u'1"] [80 :var "sc"]]]]]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

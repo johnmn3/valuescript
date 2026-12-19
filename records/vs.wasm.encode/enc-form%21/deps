@@ -1,8 +1,6 @@
 clojure.core/identical?
-clojure.core/merge
 deref
 js-string?
-list
 nil?
 not
 nth
@@ -28,12 +26,8 @@ vs.core/num-inc
 vs.core/num-lt
 vs.core/num-shr
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-str-byte-at
-vs.core/rt-var-of-fn
 vs.jit.wasm-builder/f64-const
 vs.macros/and-core
 vs.macros/cond-core

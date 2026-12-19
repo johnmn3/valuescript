@@ -3,7 +3,6 @@ name vs.core/equal-maps
 source src/vs/core.vs
 span sha256:7eee67bb7b5dd07f65f80dcf4a7942991349bcbf9944aa28c4a3936368794097 1194
 module fn fn.wasm sha256:168cce5382be0821abd724793aca4bf1cdb0b60e3a7ee25f34a03ad53a53a442 12965 kind=1
-module meta meta.wasm sha256:eb33141d20d50ade2976e2797d01d1504df68e739a38c7f0e3c369a364b0e119 964 kind=0
 leaf fn 0 "vs.core/__vs-amCount"
 leaf fn 1 "vs.core/hash-map-count"
 leaf fn 2 "vs.core/num-not-equals"
@@ -25,30 +24,12 @@ leaf fn 17 "vs.core/rt-hm-get3"
 leaf fn 18 "vs.core/hash-map-get-arm"
 leaf fn 19 "vs.core/vs-equal"
 leaf fn 20 "vs.core/num-add"
-leaf meta 0 "vs.core/equal-maps"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01equal-maps"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Order-independent map equality (any AM/HAMT mix). Equal counts, then\x0a   every key of `a` present in `b` with a recursively-`vs-equal` value.\x0a   ArrayMap-vs-ArrayMap and ArrayMap-vs-HAMT of the same entries\x0a   compare true."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "\x01tba"
-leaf meta 14 "\x01tbb"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.core/map-count
 inline vs.core/map-get
 inline vs.core/map-has
 inline vs.core/map-keys
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

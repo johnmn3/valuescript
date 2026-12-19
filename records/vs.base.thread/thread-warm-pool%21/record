@@ -2,16 +2,18 @@ vs-record 1
 name vs.base.thread/thread-warm-pool!
 source src/vs/base/thread.vs
 span sha256:4580e5c576d32ace61749355437ffdae486939858a7595c18eeeb42fac1ec85c 233
-module fn fn.wasm sha256:d4e5c535b6662e2fca657ab050044ce86d92a2169d76fc9f753f2ee27037e928 526 kind=1 arity=64
+module fn fn.wasm sha256:b5cf0a5b18cf2186d7fdadeee930659f8fcc544efb709c3f5a7071973d5f9ee0 554 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:292a2e9815a4fc2bbb729adc46c6fdb92cecc49b73b52c1f7181fdb376283cb9 459 kind=1 arity=65
-leaf fn 0 "clo-002a8b73b7a5491d"
+leaf fn 0 "clo-5c21fa1d6a2d7306"
 leaf fn 1 "delay*"
 leaf fn 2 "force"
 leaf fn.1 0 "vs.base.thread/thread-warm-pool!"
 type 1 [:all [t0] [] [:fn [[] [:any [:no-summary "delay*"]]] [[t0] [:any [:no-summary "delay*"]]]]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 151 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.thread/thread-warm-pool!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

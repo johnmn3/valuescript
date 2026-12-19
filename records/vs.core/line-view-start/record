@@ -3,29 +3,15 @@ name vs.core/line-view-start
 source src/vs/core.vs
 span sha256:c2600326b5e6869bfaeaaff1a53d11eb466f66b902d007d192bcecb64ebdfe21 231
 module fn fn.wasm sha256:f8bc794552d8122ee047453523852a39400095d6ae9b55b623059ce76d3eec6c 1081 kind=1
-module meta meta.wasm sha256:2fbb8da1af6a5d219e199b71e75355f9aa4861faa2815184c055f4ab26c0226d 672 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "js/kr.runtime_deref"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-vcount"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/line-view-grow-once!"
-leaf meta 0 "vs.core/line-view-start"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-view-start"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "\x01g"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-offs-count
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-seqat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

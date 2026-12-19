@@ -1,7 +1,7 @@
-*
-+
--
 java.util.TimeZone/-day-of-week
 java.util.TimeZone/-days-from-civil
-mod
+vs.core/num-add
+vs.core/num-mod
+vs.core/num-mul
+vs.core/num-sub
 vs.macros/defn-core

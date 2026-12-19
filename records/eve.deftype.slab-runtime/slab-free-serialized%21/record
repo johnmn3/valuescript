@@ -2,27 +2,7 @@ vs-record 1
 name eve.deftype.slab-runtime/slab-free-serialized!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:a6c4a6b1688449dbb56c2792ac1c7b8dc4ac8f0de1ec39d7dbbac39d95492bfb 220
-module meta meta.wasm sha256:0f0db99211534a956a040b24bcaf1264609b337de2e72168db38e70e1f64c9cb 915 kind=0
 module fn fn.wasm sha256:a3354eebbe03ba1e0d72e8398c8a61ba391fcb393aa4aff282eae98b617e1b2e 4294 kind=1 arity=67
-leaf meta 0 "eve.deftype.slab-runtime/slab-free-serialized!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype.slab-runtime"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01slab-free-serialized!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Free a serialized field's data block."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01slab-off"
-leaf meta 13 "\x01field-offset"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "mmap/load-i32"
@@ -38,11 +18,11 @@ leaf fn 11 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 12 "eve.deftype-proto.alloc/-sio-free!"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "vs.core/num-add"
-inline eve.slab-io/free!
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype.slab-runtime/slab-free-serialized!" ["sio" "slab-off" "field-offset"] [1 :let "ser-off" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "slab-off"] [5 :var "field-offset"]] [6 :if [7 :any "no-axiom vs.core/num-not-equals"] [8 :call "eve.slab-io/free!" [9 :var "sio"] [10 :var "ser-off"]] [11 :const nil]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

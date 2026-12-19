@@ -2,18 +2,18 @@ vs-record 1
 name vs.wasm.encode/klet-rows
 source src/vs/wasm/encode.vs
 span sha256:18e1986c4e75b4556e460772153408c88fc6b3ac9f54e1b7090bfa3cd01424ab 468
-module fn fn.wasm sha256:6e136751d262948152464751961c2d3d69fd90db64a0029f45b089416728d723 2401 kind=1
+module fn fn.wasm sha256:6cc5fea278eeea023f54d1cd8b3292c2222a23b35ff63b4ab48a52619c272cbe 2081 kind=1
 module meta meta.wasm sha256:5f9f20a705771e0e85f2eef11db61ec39f740b4cf2640665035c1d91333f7f61 821 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.kernel-collections/reader_accum_new"
-leaf fn 2 "vs.form-runtime/makeList"
+leaf fn 0 "vs.compiler-utils/form-count"
+leaf fn 1 "vs.compiler-utils/acc"
+leaf fn 2 "vs.compiler-utils/acc-list"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.form-runtime/formNth"
-leaf fn 6 "\x02:-"
-leaf fn 7 "identical?"
-leaf fn 8 "vs.core/rt-flist3"
-leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.compiler-utils/form-nth-or"
+leaf fn 5 "\x02:-"
+leaf fn 6 "identical?"
+leaf fn 7 "vs.compiler-utils/form-nth"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.compiler-utils/acc+"
 leaf fn 10 "\x02:i32"
 leaf fn 11 "vs.core/num-ge"
 leaf meta 0 "vs.wasm.encode/klet-rows"
@@ -34,13 +34,7 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-list
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
-inline vs.compiler-utils/form-nth-or
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

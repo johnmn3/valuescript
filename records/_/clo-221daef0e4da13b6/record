@@ -1,0 +1,10 @@
+vs-record 1
+name clo-221daef0e4da13b6
+source src/java/lang/Double.vs
+span sha256:84e46ce50d2b4b905d89845ef7e49cdae750699ac1459af0945dcfe243da655e 1854
+module clo-221daef0e4da13b6 clo-221daef0e4da13b6.wasm sha256:8311e1d45193b3e7e2ec9f2a22d476b26f63a8051801d9952973777af48eee84 917 kind=1 cid=clo-221daef0e4da13b6 capc=2 argc=1 arity=67
+leaf clo-221daef0e4da13b6 0 "vs.core/rt-nth-door"
+leaf clo-221daef0e4da13b6 1 "vs.core/prog--nth--2"
+leaf clo-221daef0e4da13b6 2 "vs.core/num-lt"
+layout value collection
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

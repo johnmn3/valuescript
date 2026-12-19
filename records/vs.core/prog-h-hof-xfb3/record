@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfb3
 source src/vs/core.vs
 span sha256:e86ba9fc525d0556d8e1af5a0615ea50ef9e28f912cf2f461fbe9ef4c9f58863 1811
-module fn fn.wasm sha256:30a0621486b77ebeb28c3d462a77e8da68b6139722c73212517a6a9e5aa541b0 7573 kind=1
+module fn fn.wasm sha256:4f7fc03f826b2c43ec400cede5652e5033042498b7d3591e19531d4cee9eae3c 8515 kind=1
 module meta meta.wasm sha256:f3c343ec96fb9a4c22aaa027521d84f8d69e5145ccdb61d4cd280b434fd8d801 698 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-seqat"
@@ -50,5 +50,7 @@ inline vs.core/prog--zero?
 inline vs.core/prog-h-hof-bump
 inline vs.core/prog-h-reduced?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

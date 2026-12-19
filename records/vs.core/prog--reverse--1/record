@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--reverse--1
 source src/vs/core.vs
 span sha256:6a79897baa9724012d9c4c2727535bffb4f166629f919f39ca83a16a23a02b66 47
-module fn fn.wasm sha256:46e6115dbd9b5de47d91e9de0855e07201cbe38e3bfd2793e7620faf0789bd83 1611 kind=1
+module fn fn.wasm sha256:e3363519c17844f8ebb5d4a3d584b8af71e3f0e00ac7097090da3b747438343e 1767 kind=1
 module meta meta.wasm sha256:d034fb32ade8a14f35d67d2cf9140b6e22df4de28ca622d54e25de2669c3456c 662 kind=0
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
@@ -33,5 +33,7 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-reversed
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-list0"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

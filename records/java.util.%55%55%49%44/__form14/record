@@ -6,6 +6,6 @@ module meta meta.wasm sha256:704a4c7c1c5034c8f097f113a6e2a7bd6198e464cd2f89fb9e9
 leaf meta 0 "java.util.UUID/-nibble"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 24 stream
+pipeline abi modules 20 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,30 +2,7 @@ vs-record 1
 name eve.jlog/reserve-run!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:f2d38b1dcdbb92456d6684d39930fe668e439918d58aded088cda89cc1a96199 2230
-module meta meta.wasm sha256:790d8a8efcc1ca4b6e9c101e0da17f7b9a2ff14dd30e33dffed84747012f8fdf 1268 kind=0
-module fn fn.wasm sha256:3814bea719831065f82e5e9dea2d0f101ea5c4bd060cb7b74d4f558f84516e42 15673 kind=1 arity=70
-leaf meta 0 "eve.jlog/reserve-run!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01reserve-run!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Reserve CNT consecutive seqs for worker ME \xe2\x80\x94 a commit whose redo takes CNT slots: once\x0a   every slot of the run is ready for its seq (a slot its previous lap still holds is waited on, and reclaimed from a\x0a   dead holder, as reserve! does), one CAS moves the tail past the run. GATE (fn [seq] ok?) is asked of the run's\x0a   last seq; a refusal answers :full. Answers {:seq (the run's first) :n :waits}."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01log"
-leaf meta 12 "\x01me"
-leaf meta 13 "\x01cnt"
-leaf meta 14 "\x01stale?"
-leaf meta 15 "\x01stale-ms"
-leaf meta 16 "\x01gate"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:970cead0d9493a3438eb0e5435e881d473c15d8d09a1d9ee74142fcefdb8e9ab 15841 kind=1 arity=70
 leaf fn 0 "eve.jlog/reserve!"
 leaf fn 1 "\x02:full"
 leaf fn 2 "identical?"
@@ -72,21 +49,10 @@ leaf fn 42 "vs.core/num-le"
 leaf fn 43 "vs.core/num-dec"
 leaf fn 44 "vs.core/num-lt"
 leaf fn 45 "vs.core/num-inc"
-inline eve.int32/i32
-inline eve.jlog/holder-dead?
-inline eve.jlog/owner-word
-inline eve.jlog/serial-
-inline eve.jlog/sowner-off
-inline eve.jlog/sstate-off
-inline eve.jlog/tail-off
-inline eve.mem/-cas-i32!
-inline eve.mem/-load-i32
-inline eve.mem/-store-i32!
-inline eve.process/now-ms
-inline eve.process/sleep-ms!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52] [[:Arith :add :long t5 t6] [:Arith :add :long t7 t8] [:Arith :add [:any [:open-protocol "eve.mem/IMemRegion"]] t1 t21] [:Arith :add t11 :long t12] [:Arith :add t13 :long t14] [:Arith :add t15 :long t16] [:Arith :add t17 :long t18] [:Arith :add t19 :long t20] [:Arith :add t9 :long t10] [:Arith :mul :long t10 t5] [:Arith :mul :long t12 t28] [:Arith :mul :long t14 t29] [:Arith :mul :long t16 t7] [:Arith :mul :long t18 t30] [:Arith :mul :long t20 t31] [:Arith :mul :long t22 t9] [:Arith :mul :long t23 t11] [:Arith :mul :long t24 t13] [:Arith :mul :long t25 t15] [:Arith :mul :long t26 t17] [:Arith :mul :long t27 t19] [:Get t0 [:key :mask] :long] [:Get t0 [:key :r] t42] [:Get t32 [:key :n] t22] [:Get t33 [:key :n] t23] [:Get t33 [:key :s] t38] [:Get t34 [:key :n] t24] [:Get t34 [:key :s] t39] [:Get t35 [:key :n] t25] [:Get t36 [:key :n] t26] [:Get t36 [:key :s] t40] [:Get t37 [:key :n] t27] [:Get t37 [:key :s] t41] [:Join [:map :keyword t45] t0 t32] [:Join [:map :keyword t46] t0 t33] [:Join [:map :keyword t47] t0 t34] [:Join [:map :keyword t48] t0 t35] [:Join [:map :keyword t49] t0 t36] [:Join [:map :keyword t50] t0 t37] [:Join [:tuple :long [:any [:open-protocol "eve.mem/IMemRegion"]] t8] :nil [:or :nil t51]] [:Join t2 :boolean t43] [:Join t43 :boolean t44] [:Num t1] [:Seqable t0 [:tuple :keyword t45]] [:Seqable t0 [:tuple :keyword t46]] [:Seqable t0 [:tuple :keyword t47]] [:Seqable t0 [:tuple :keyword t48]] [:Seqable t0 [:tuple :keyword t49]] [:Seqable t0 [:tuple :keyword t50]] [:Seqable t51 t52]] [:fn [[t0 :long t1 [:fn [[:long] t2]] t3 [:or :nil t4]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/reserve-run!" ["log" "me" "cnt" "stale?" "stale-ms" "gate"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :let "res" [4 :call "eve.jlog/reserve!" [5 :var "log"] [6 :const 0] [7 :var "me"] [8 :var "stale?"] [9 :var "stale-ms"] [10 :var "gate"]] [11 :if [12 :op "identical?" ["any" "any"] [13 :const :kw] [14 :var "res"]] [15 :var "res"] [16 :any "no-axiom assoc"]]] [17 :let "r" [18 :any "dom get"] [19 :let "to" [20 :call "eve.jlog/tail-off" [21 :const 0]] [22 :let "mask" [23 :any "dom get"] [24 :loop [["waits" [25 :const 0]] ["first-seen" [26 :const nil]]] [27 :let "t" [28 :call "eve.mem/-load-i32" [29 :var "r"] [30 :var "to"]] [31 :if [32 :let "and__0" [33 :var "gate"] [34 :if [35 :var "and__0"] [36 :any "no-axiom not"] [37 :var "and__0"]]] [38 :const :kw] [39 :let "blocked" [40 :loop [["i" [41 :const 0]]] [42 :if [43 :op "<" ["raw" "raw"] [44 :var "i"] [45 :var "cnt"]] [46 :let "s" [47 :call "eve.int32/i32" [48 :op "+" ["box" "box"] [49 :var "t"] [50 :var "i"]]] [51 :let "so" [52 :call "eve.jlog/sstate-off" [53 :var "log"] [54 :const 0] [55 :op "bit-and" ["box" "box"] [56 :var "s"] [57 :var "mask"]]] [58 :let "st" [59 :call "eve.mem/-load-i32" [60 :var "r"] [61 :var "so"]] [62 :if [63 :any "no-axiom =="] [64 :recur [65 :op "inc" ["raw"] [66 :var "i"]]] [67 :op "vector" ["any" "any" "any"] [68 :var "s"] [69 :var "st"] [70 :var "so"]]]]]] [71 :const nil]]] [72 :if [73 :any "no-axiom nil?"] [74 :if [75 :any "no-axiom =="] [76 :let "_" [77 :let "n__0" [78 :var "cnt"] [79 :loop [["i'1" [80 :const 0]]] [81 :if [82 :any "op < on a non-number"] [83 :let "_'1" [84 :let "s'1" [85 :call "eve.int32/i32" [86 :any "op + on a non-number"]] [87 :call "eve.mem/-store-i32!" [88 :var "r"] [89 :call "eve.jlog/sowner-off" [90 :var "log"] [91 :const 0] [92 :any "op bit-and on a non-number"]] [93 :call "eve.jlog/owner-word" [94 :var "s'1"] [95 :var "me"]]]] [96 :recur [97 :any "op inc on a non-number"]]] [98 :const nil]]]] [99 :op "map" ["any" "any" "any" "any" "any" "raw"] [100 :const :kw] [101 :var "t"] [102 :const :kw] [103 :var "cnt"] [104 :const :kw] [105 :var "waits"]]] [106 :recur [107 :var "waits"] [108 :const nil]]] [109 :if [110 :any "no-axiom vs.core/num-pos?"] [111 :let "vec__0" [112 :var "blocked"] [113 :let "s'2" [114 :any "no-axiom clojure.core/nth"] [115 :let "st'1" [116 :any "no-axiom clojure.core/nth"] [117 :let "so'1" [118 :any "no-axiom clojure.core/nth"] [119 :let "fs" [120 :let "or__0" [121 :var "first-seen"] [122 :if [123 :var "or__0"] [124 :var "or__0"] [125 :call "eve.process/now-ms"]]] [126 :if [127 :call "eve.jlog/holder-dead?" [128 :var "log"] [129 :const 0] [130 :any "op bit-and on a non-number"] [131 :var "st'1"] [132 :var "stale?"] [133 :var "stale-ms"] [134 :var "fs"]] [135 :let "_'2" [136 :call "eve.mem/-cas-i32!" [137 :var "r"] [138 :var "so'1"] [139 :var "st'1"] [140 :var "s'2"]] [141 :recur [142 :op "inc" ["raw"] [143 :var "waits"]] [144 :const nil]]] [145 :let "_'3" [146 :if [147 :op ">" ["raw" "raw"] [148 :var "waits"] [149 :const 64]] [150 :call "eve.process/sleep-ms!" [151 :const 1]] [152 :const nil]] [153 :recur [154 :op "inc" ["raw"] [155 :var "waits"]] [156 :var "fs"]]]]]]]]] [157 :recur [158 :var "waits"] [159 :const nil]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/reserve-run!" ["log" "me" "cnt" "stale?" "stale-ms" "gate"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :let "res" [4 :call "eve.jlog/reserve!" [5 :var "log"] [6 :const 0] [7 :var "me"] [8 :var "stale?"] [9 :var "stale-ms"] [10 :var "gate"]] [11 :if [12 :op "identical?" ["any" "any"] [13 :const ":full"] [14 :var "res"]] [15 :var "res"] [16 :any "no-axiom assoc"]]] [17 :let "r" [18 :any "dom get"] [19 :let "to" [20 :call "eve.jlog/tail-off" [21 :const 0]] [22 :let "mask" [23 :any "dom get"] [24 :loop [["waits" [25 :const 0]] ["first-seen" [26 :const nil]]] [27 :let "t" [28 :call "eve.mem/-load-i32" [29 :var "r"] [30 :var "to"]] [31 :if [32 :let "and__0" [33 :var "gate"] [34 :if [35 :var "and__0"] [36 :any "no-axiom not"] [37 :var "and__0"]]] [38 :const ":full"] [39 :let "blocked" [40 :loop [["i" [41 :const 0]]] [42 :if [43 :op "<" ["raw" "raw"] [44 :var "i"] [45 :var "cnt"]] [46 :let "s" [47 :call "eve.int32/i32" [48 :op "+" ["box" "box"] [49 :var "t"] [50 :var "i"]]] [51 :let "so" [52 :call "eve.jlog/sstate-off" [53 :var "log"] [54 :const 0] [55 :op "bit-and" ["box" "box"] [56 :var "s"] [57 :var "mask"]]] [58 :let "st" [59 :call "eve.mem/-load-i32" [60 :var "r"] [61 :var "so"]] [62 :if [63 :any "no-axiom =="] [64 :recur [65 :op "inc" ["raw"] [66 :var "i"]]] [67 :op "vector" ["any" "any" "any"] [68 :var "s"] [69 :var "st"] [70 :var "so"]]]]]] [71 :const nil]]] [72 :if [73 :any "no-axiom nil?"] [74 :if [75 :any "no-axiom =="] [76 :let "_" [77 :let "n__0" [78 :var "cnt"] [79 :loop [["i'1" [80 :const 0]]] [81 :if [82 :any "op < on a non-number"] [83 :let "_'1" [84 :let "s'1" [85 :call "eve.int32/i32" [86 :any "op + on a non-number"]] [87 :call "eve.mem/-store-i32!" [88 :var "r"] [89 :call "eve.jlog/sowner-off" [90 :var "log"] [91 :const 0] [92 :any "op bit-and on a non-number"]] [93 :call "eve.jlog/owner-word" [94 :var "s'1"] [95 :var "me"]]]] [96 :recur [97 :any "op inc on a non-number"]]] [98 :const nil]]]] [99 :op "map" ["any" "any" "any" "any" "any" "raw"] [100 :const ":seq"] [101 :var "t"] [102 :const ":n"] [103 :var "cnt"] [104 :const ":waits"] [105 :var "waits"]]] [106 :recur [107 :var "waits"] [108 :const nil]]] [109 :if [110 :any "no-axiom vs.core/num-pos?"] [111 :let "vec__0" [112 :var "blocked"] [113 :let "s'2" [114 :any "no-axiom clojure.core/nth"] [115 :let "st'1" [116 :any "no-axiom clojure.core/nth"] [117 :let "so'1" [118 :any "no-axiom clojure.core/nth"] [119 :let "fs" [120 :let "or__0" [121 :var "first-seen"] [122 :if [123 :var "or__0"] [124 :var "or__0"] [125 :call "eve.process/now-ms"]]] [126 :if [127 :call "eve.jlog/holder-dead?" [128 :var "log"] [129 :const 0] [130 :any "op bit-and on a non-number"] [131 :var "st'1"] [132 :var "stale?"] [133 :var "stale-ms"] [134 :var "fs"]] [135 :let "_'2" [136 :call "eve.mem/-cas-i32!" [137 :var "r"] [138 :var "so'1"] [139 :var "st'1"] [140 :var "s'2"]] [141 :recur [142 :op "inc" ["raw"] [143 :var "waits"]] [144 :const nil]]] [145 :let "_'3" [146 :if [147 :op ">" ["raw" "raw"] [148 :var "waits"] [149 :const 64]] [150 :call "eve.process/sleep-ms!" [151 :const 1]] [152 :const nil]] [153 :recur [154 :op "inc" ["raw"] [155 :var "waits"]] [156 :var "fs"]]]]]]]]] [157 :recur [158 :var "waits"] [159 :const nil]]]]]]]]]]]]]
 cost none :any 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

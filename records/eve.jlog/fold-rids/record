@@ -2,35 +2,17 @@ vs-record 1
 name eve.jlog/fold-rids
 source vendor/eve/src/eve/jlog.cljc
 span sha256:a93213a3dff13ef92d3b0948a46da1e1b39bea140e17a3f06ff790c7f241f518 443
-module meta meta.wasm sha256:9615772e352e5045d68642f6b05f56950712df74f3e5727f5d816185797be117 957 kind=0
 module fn fn.wasm sha256:7b44fbed8505aafc1fdc15beced6d47de25e3116276319dd4c1fc76a2e326102 820 kind=1 arity=66
-leaf meta 0 "eve.jlog/fold-rids"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fold-rids"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "{client seq}: ANCHOR's request-id table with the request ids of RECS' COMMIT and NOREDO records (logical records,\x0a   in log order), each client's highest seq."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01anchor"
-leaf meta 12 "\x01recs"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/anchor-rids"
 leaf fn 1 "vs.core/prog-h-lin-asis?"
 leaf fn 2 "clo-9fa93a143a1d27ed"
 leaf fn 3 "reduce"
 leaf fn 4 "clo-cd7a5331b199f2cf"
 leaf fn 5 "vs.core/prog-h-lin-seal"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :body] [:or :nil t5]] [:Get t2 [:key :body] t3] [:Get t2 [:key :kind] t4] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:arity "into" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :body] [:or :nil t5]] [:Get t2 [:key :body] t3] [:Get t2 [:key :kind] t4] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.jlog/fold-rids" ["anchor" "recs"] [1 :let "i--vs-lin" [2 :call "eve.jlog/anchor-rids" [3 :var "anchor"]] [4 :let "c--vs-lin" [5 :var "recs"] [6 :if [7 :any "no-axiom vs.core/prog-h-lin-asis?"] [8 :any "no-axiom reduce"] [9 :any "no-axiom vs.core/prog-h-lin-seal"]]]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

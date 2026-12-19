@@ -2,26 +2,7 @@ vs-record 1
 name eve.guard/valid?
 source vendor/eve/src/eve/guard.clj
 span sha256:4f88ea61a70df4e66cf962736d941304f6d65a6ffc3e00f1334d8bf77da49f11 141
-module meta meta.wasm sha256:1f53ac02df64c40df8965cd108d943f8fd31dc0b937fa9fe6e6232371be6601a 815 kind=0
 module fn fn.wasm sha256:acf7c0be5e366f1c82089bf6c4c91f51cb55885c9b9e3267ec06a0740c2fe0ce 1209 kind=1 arity=65
-leaf meta 0 "eve.guard/valid?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.guard"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01valid?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x02:tag"
-leaf meta 11 "\x01Cell"
-leaf meta 12 "zipmap"
-leaf meta 13 "with-meta"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--536323654"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:open?"
@@ -29,8 +10,9 @@ leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "deref"
 leaf fn 5 "\x02:parent"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.guard/valid?" ["c"] [1 :loop [["c'1" [2 :var "c"]]] [3 :if [4 :any "no-axiom nil?"] [5 :const :true] [6 :if [7 :any "no-axiom not"] [8 :const :false] [9 :recur [10 :any "no-axiom vs.core/rt-field"]]]]]]
 cost none :any 4
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

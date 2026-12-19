@@ -3,7 +3,6 @@ name vs.macros/when-first-core
 source src/vs/macros.vs
 span sha256:f74cd7ec0a71ff6ee0f00d2115a1380daa6f751e1b8e192e48adbcfe332d8f9a 321
 module fn fn.wasm sha256:952a09a43ec5502b274c28387251c5d4bbcd86fb243dcbf956b69fa422fe8a46 3310 kind=1
-module meta meta.wasm sha256:668037dd083cce8527cdad3aac08f908a9e3311d93911b902fa2d271e49d347e 686 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -23,26 +22,13 @@ leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "vs.form-runtime/makeList"
 leaf fn 17 "vs.form-runtime/makeVector"
 leaf fn 18 "vs.macros/when-let-core"
-leaf meta 0 "vs.macros/when-first-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01when-first-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "\x01body"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-throw-err
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

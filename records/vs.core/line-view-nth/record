@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-nth
 source src/vs/core.vs
 span sha256:a570c46b09217824da5214aba218df6e0b40b2b928082e5f59c78007eb024e7b 237
-module fn fn.wasm sha256:edafe4b5f2d700d85834098f1b8496511f6479a3f646298ef44d4f951826ad3d 1002 kind=1
+module fn fn.wasm sha256:5b361c3c89746f546aeba2854d7d54e8bcd224a439cbe77dbc750cd3bdd3d694 1158 kind=1
 module meta meta.wasm sha256:e5fd31d78d662d9db5336b6b386771822f68d40257fa91d4a3a7becf695b7d47 668 kind=0
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "java.lang.IndexOutOfBoundsException"
@@ -33,5 +33,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 type 1 [:fn [[[:any :recursive-type] [:or :long :nil]] [:any :recursive-type]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,28 @@
+vs-record 1
+name clo-09d98f63e5004a2b
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-09d98f63e5004a2b clo-09d98f63e5004a2b.wasm sha256:53312b3bbcbdf05d334f0f75cb4e3f10de9f8ecdc7e101f9dc80753781d5684d 2511 kind=1 cid=clo-09d98f63e5004a2b capc=2 argc=0 arity=66
+leaf clo-09d98f63e5004a2b 0 "vs.core/rt-lng-bits"
+leaf clo-09d98f63e5004a2b 1 "seq"
+leaf clo-09d98f63e5004a2b 2 "chunked-seq?"
+leaf clo-09d98f63e5004a2b 3 "chunk-first"
+leaf clo-09d98f63e5004a2b 4 "vs.core/rt-count-raw"
+leaf clo-09d98f63e5004a2b 5 "vs.core/char-count"
+leaf clo-09d98f63e5004a2b 6 "chunk-buffer"
+leaf clo-09d98f63e5004a2b 7 "nth"
+leaf clo-09d98f63e5004a2b 8 "vs.core/num-quot"
+leaf clo-09d98f63e5004a2b 9 "vs.core/num-inc"
+leaf clo-09d98f63e5004a2b 10 "vs.core/rt-text-subs3"
+leaf clo-09d98f63e5004a2b 11 "vs.core/num-mod"
+leaf clo-09d98f63e5004a2b 12 "str"
+leaf clo-09d98f63e5004a2b 13 "chunk-append"
+leaf clo-09d98f63e5004a2b 14 "chunk"
+leaf clo-09d98f63e5004a2b 15 "chunk-rest"
+leaf clo-09d98f63e5004a2b 16 "clo-c985f38505a08f96"
+leaf clo-09d98f63e5004a2b 17 "chunk-cons"
+leaf clo-09d98f63e5004a2b 18 "first"
+leaf clo-09d98f63e5004a2b 19 "rest"
+leaf clo-09d98f63e5004a2b 20 "cons"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

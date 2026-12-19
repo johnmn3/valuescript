@@ -2,8 +2,7 @@ vs-record 1
 name vs.toolchain.meter/memarg-end
 source src/vs/toolchain/meter.vs
 span sha256:a3d71f906c34ec3db6c5c55c117403d4ada41a9bc2f4bd1e0c544f49be65f4d0 122
-module fn fn.wasm sha256:8b6cb795b9caab9c3bf9a95c7de4e346969a54308c56aa991d4432b0c272b961 1792 kind=1
-module meta meta.wasm sha256:265e65ab855cfc97d8bcc77037ffa01afc97d35eff17b8b0ef07625f48d5acc7 744 kind=0
+module fn fn.wasm sha256:4e981c93a63a1e6febf46792c57c1b090d7fe4fd988a2f8e1b94ee0e63211a86 2110 kind=1
 leaf fn 0 "vs.toolchain.meter/leb-end"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "nth"
@@ -12,25 +11,9 @@ leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.core/num-bnot"
-leaf meta 0 "vs.toolchain.meter/memarg-end"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.toolchain.meter"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01memarg-end"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bs"
-leaf meta 10 "\x01p"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 t2 :long] [:Arith :add t1 t3 t4] [:Arith :mul t5 :long t2] [:Arith :mul t6 :long t3] [:Arith :sub t5 :long t6] [:Join :long t4 t1] [:Seqable t0 t5]] [:fn [[t0 :long] :long]]]
 typed 0 any,long>long fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,4 @@
-clojure.core/merge
 form-nth
-list
 nil?
 vs.analyzer/caps-meta-get
 vs.analyzer/caps-ns-add-require
@@ -9,12 +7,8 @@ vs.analyzer/caps-ns-grant
 vs.analyzer/caps-started
 vs.analyzer/eo-ns-form-name
 vs.analyzer/reader-symbol-meta-form
-vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt2
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-passoc
-vs.core/rt-var-of-fn
 vs.core/rt-win-open
 vs.core/rt-win-q1
 vs.core/rt-win-q2

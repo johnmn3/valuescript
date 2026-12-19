@@ -3,7 +3,6 @@ name vs.core/prog-h-make-type-object
 source src/vs/core.vs
 span sha256:95c2f26791292b6599fd21870b82f8b6f0eb05c250b189a2fc03606186ef6b72 158
 module fn fn.wasm sha256:29750c9e30c11a59048bdedca02ff03d67c935b3f6645f3544d6cf6f0fc1dedd 745 kind=1
-module meta meta.wasm sha256:fd7bfb9daaaa8aa495c43a2c43130df76c0620656f6143281ec5f7048933a2b5 680 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.Class"
@@ -17,21 +16,9 @@ leaf fn 9 "."
 leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/rt-strlen"
-leaf meta 0 "vs.core/prog-h-make-type-object"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-make-type-object"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qname"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-qname-cname
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

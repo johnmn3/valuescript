@@ -3,7 +3,6 @@ name vs.analyzer/ty-solve-plain!
 source src/vs/analyzer.vs
 span sha256:ebe88d88c85440c60c8bd51558924ed8977fc3eefdf904119f04dc47136d0a8d 3365
 module fn fn.wasm sha256:9a05e9e8b1fce418423bce766e15a33697eeeef3d9f0ccc23586fa41fb4cba63 10694 kind=1
-module meta meta.wasm sha256:1f925dbb42cbb06d7b193613cf142b14011f803e88acb25048f35d5bf10e10eb 652 kind=0
 leaf fn 0 "vs.analyzer/ty-lo2"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -53,19 +52,6 @@ leaf fn 45 "#"
 leaf fn 46 "vs.analyzer/ty-seen"
 leaf fn 47 "identity"
 leaf fn 48 "vs.analyzer/ty-unify!"
-leaf meta 0 "vs.analyzer/ty-solve-plain!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-solve-plain!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 inline vs.analyzer/ty-lo-flush!
 inline vs.analyzer/ty-out-ix
@@ -75,5 +61,8 @@ inline vs.analyzer/ty-ss-new
 inline vs.analyzer/ty-watch-into
 inline vs.analyzer/ty-zonk-in
 type 1 [:fn [[] :boolean]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-solve-plain! vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

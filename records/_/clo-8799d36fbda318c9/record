@@ -1,0 +1,12 @@
+vs-record 1
+name clo-8799d36fbda318c9
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-8799d36fbda318c9 clo-8799d36fbda318c9.wasm sha256:1cab086ce5b2ba8259da1c3664ccc6f7d776357c0277ad541fecb71a7598cb14 586 kind=1 cid=clo-8799d36fbda318c9 capc=0 argc=1 arity=65
+leaf clo-8799d36fbda318c9 0 "\x02:name"
+leaf clo-8799d36fbda318c9 1 "vs.core/rt-get-door"
+leaf clo-8799d36fbda318c9 2 "vs.core/prog--get--2"
+leaf clo-8799d36fbda318c9 3 "identity"
+leaf clo-8799d36fbda318c9 4 "vs.core/rt-vec-lit"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

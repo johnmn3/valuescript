@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-host-operand-c
 source src/vs/wasm/backend.vs
 span sha256:f6205b7ffdefc564b6ea7fdd89ffe9b8334b4bedb7609b0607a04e470edb6ff8 974
-module fn fn.wasm sha256:fb265466d4194817329b6b7c787387ad4eaa8655754382bb593e8df2c9f0b429 5000 kind=1
-module meta meta.wasm sha256:601f6883a7c1e7c424e0c5df6b1638693568005efe559a365c79cfda2dbe231e 1051 kind=0
+module fn fn.wasm sha256:06be7ca5931738b82c3c9241801f4cc8284104ffe7169781467731303e8e1d94 5312 kind=1
 leaf fn 0 "vs.jit-wasm/w6-string-literal?"
 leaf fn 1 "vs.jit-wasm/-w1istr"
 leaf fn 2 "vs.core/num-lt"
@@ -42,31 +41,13 @@ leaf fn 34 "vs.jit-wasm/uni-flag"
 leaf fn 35 "vs.wasm.backend/box-num-runtime-form"
 leaf fn 36 "vs.jit-wasm/wh-fi-box-f64"
 leaf fn 37 "w6-emit-host-operand: a non-offset, non-scalar operand"
-leaf meta 0 "vs.wasm.backend/d-host-operand-c"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-host-operand-c"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w6-emit-host-operand-c: node's value as a slab offset -> its form. A raw nil / boolean (jw/w5-nilbool-kind) boxes as\x0a   nil / a boolean when canon? and the frame imported the boxers; canon? false keeps box_i32 for an operand whose box is\x0a   unboxed straight back (lane p667)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01canon?"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-interned
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:or :boolean :nil]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

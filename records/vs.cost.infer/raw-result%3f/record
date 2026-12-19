@@ -5,7 +5,6 @@ span sha256:f1081228a37a3ae399c7e1f1704ef0b46cf134ec0d5bbf1fe3c1cff372396df9 101
 module fn fn.wasm sha256:a62a9d3457129f511124b19006a703a0ea6bbdf507753ea3207a6ea6d4eaad30 729 kind=1
 module clo-3600d78910aad0af clo-3600d78910aad0af.wasm sha256:50e0ca73070e8fb8d4f3066d79be7d6abdbfab45bc2879d9ddc0e84274e8b598 599 kind=1 cid=clo-3600d78910aad0af capc=1 argc=1
 module clo-6569f7a3bb32b696 clo-6569f7a3bb32b696.wasm sha256:9d4b8129b141da228ad2fecad90ab13098d6ab170395bb8990d674bebb444c1d 387 kind=1 cid=clo-6569f7a3bb32b696 capc=1 argc=1
-module meta meta.wasm sha256:196a3695cf2b02c6dcb2e714a2acd3b57fd92b359ba377560b0334e9cc70513a 1587 kind=0
 leaf fn 0 "clo-3600d78910aad0af"
 leaf fn 1 "vs.cost.infer/results"
 leaf fn 2 "vs.cost.infer/v-remove"
@@ -22,25 +21,8 @@ leaf clo-3600d78910aad0af 5 "vs.core/num-equals"
 leaf clo-6569f7a3bb32b696 0 "\x02:src"
 leaf clo-6569f7a3bb32b696 1 "get"
 leaf clo-6569f7a3bb32b696 2 "vs.cost.infer/fresh-src?"
-leaf meta 0 "vs.cost.infer/raw-result?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01raw-result?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "whether every value the definition answers is a number made in raw flight: an integer constant, an op whose row\x0a   answers a number, a local all of whose sources are (a let's init; a loop's init and its recurs' args). A local bound\x0a   to a parameter is not, even one some op takes raw (MEASURED, U7 \xc2\xa75 probes 14-15: a let of a parameter answers the\x0a   parameter's own box; a loop counting from a parameter answers a fresh box at 100,000 and, past 2^31, the\x0a   parameter's box, carried in a keep block). A self call answers what the others do. Then the definition answers raw,\x0a   and the box its number is put in on the way back through a fn value is the call shape's, the harness's row\x0a   (vs.cost.pin/call-shape; U7 \xc2\xa72.7, \xc2\xa77 Q10 ruling (ii)), which no rule charges. vs.cost.check's raw? is the same test"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01body"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :self] t5] [:Get t0 [:key :src] t1] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2]] [:fn [[t0 :nil] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

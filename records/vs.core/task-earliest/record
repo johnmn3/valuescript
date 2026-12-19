@@ -3,7 +3,6 @@ name vs.core/task-earliest
 source src/vs/core.vs
 span sha256:fc77d8592d275d050482eeedc76ca924c5c72fc93e478899a1fde99a6b366f97 310
 module fn fn.wasm sha256:e2b753a69b3504cf3df2bcd9347b891f75c3ff2498ca0c900faf1df1b2e20f57 1818 kind=1
-module meta meta.wasm sha256:4d27c3ed56b4ac96cf24376083d3f2a082fb1e6952f394207b092a16150a76d8 640 kind=0
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -15,21 +14,10 @@ leaf fn 7 "vs.core/rt-vcount"
 leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/rt-seqat"
 leaf fn 10 "vs.core/num-lt"
-leaf meta 0 "vs.core/task-earliest"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01task-earliest"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/task-timers
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

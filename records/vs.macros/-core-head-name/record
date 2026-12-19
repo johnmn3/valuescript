@@ -3,28 +3,13 @@ name vs.macros/-core-head-name
 source src/vs/macros.vs
 span sha256:3adcac9d38027be1ce21c304cf1667825d1472fa1b92a433069b130893f8a51b 205
 module fn fn.wasm sha256:ec276682cb3bb4805294c1ea2c175cd85186f44e399ed5ae591d8ba3ada4a95c 743 kind=1
-module meta meta.wasm sha256:ad40f0f6bd46325bd39243a904a815d22a705e210ec342bacb68904e00871dfd 723 kind=0
 leaf fn 0 "vs.macros/-last-segment"
 leaf fn 1 "vs.macros/-val-eq"
 leaf fn 2 "clojure.core/"
 leaf fn 3 "str"
 leaf fn 4 "cljs.core/"
-leaf meta 0 "vs.macros/-core-head-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-core-head-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Join [:or :nil t0] [:or :nil :string] t1]] [:fn [[[:or :nil t0]] t1]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

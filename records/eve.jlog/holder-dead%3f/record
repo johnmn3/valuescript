@@ -2,32 +2,7 @@ vs-record 1
 name eve.jlog/holder-dead?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9fcab8f9c667f7d8c70458c6c1b3e2dfb1557db4a945944a866cb8e22a443328 648
-module meta meta.wasm sha256:be99de77284adeab8d4a49735de637712149b18de355c0986e34cab018bd480e 1258 kind=0
 module fn fn.wasm sha256:40d6713b97250a7bbd10eab38e254a1369c0926007cc606dd7789e3f7386efe9 3063 kind=1 arity=71
-leaf meta 0 "eve.jlog/holder-dead?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01holder-dead?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Whether the holder of seq ST in stripe K's slot I is dead: its owner word\x0a   names ST and a worker STALE? judges dead, or (its owner word not yet naming\x0a   ST: the holder died between its tail CAS and its owner store) the slot has\x0a   not moved for longer than STALE-MS since this waiter first saw it held."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01log"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01i"
-leaf meta 14 "\x01st"
-leaf meta 15 "\x01stale?"
-leaf meta 16 "\x01stale-ms"
-leaf meta 17 "\x01first-seen"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "zipmap"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -46,12 +21,11 @@ leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "System/currentTimeMillis"
 leaf fn 16 "vs.core/num-sub"
 leaf fn 17 "vs.core/num-gt"
-inline eve.jlog/sowner-off
-inline eve.mem/-load-i32
-inline eve.process/now-ms
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t7 t2 t8] [:Arith :mul :long t8 t9] [:Arith :mul t1 t10 t7] [:Arith :sub [:any [:no-summary "System/currentTimeMillis"]] t5 t11] [:Get t0 [:key :r] t14] [:Get t12 [:key :n] t10] [:Get t12 [:key :s] t13] [:Join [:map :keyword t16] t0 t12] [:Join t15 :boolean t6] [:Join t3 :boolean t15] [:Seqable t0 [:tuple :keyword t16]]] [:fn [[t0 t1 t2 :long [:fn [[:long] t3]] t4 t5] t6]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/holder-dead?" ["log" "k" "i" "st" "stale?" "stale-ms" "first-seen"] [1 :let "w" [2 :call "eve.mem/-load-i32" [3 :any "dom get"] [4 :call "eve.jlog/sowner-off" [5 :var "log"] [6 :var "k"] [7 :var "i"]]] [8 :if [9 :any "no-axiom =="] [10 :let "owner" [11 :op "dec" ["raw"] [12 :op "bit-and" ["raw" "raw"] [13 :var "w"] [14 :const 16383]]] [15 :let "and__0" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__0"] [19 :any "lcall"] [20 :var "and__0"]]]] [21 :op ">" ["raw" "raw"] [22 :op "-" ["raw" "raw"] [23 :call "eve.process/now-ms"] [24 :var "first-seen"]] [25 :var "stale-ms"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/holder-dead?" ["log" "k" "i" "st" "stale?" "stale-ms" "first-seen"] [1 :let "w" [2 :call "eve.mem/-load-i32" [3 :any "dom get"] [4 :call "eve.jlog/sowner-off" [5 :var "log"] [6 :var "k"] [7 :var "i"]]] [8 :if [9 :any "no-axiom =="] [10 :let "owner" [11 :op "dec" ["raw"] [12 :op "bit-and" ["raw" "raw"] [13 :var "w"] [14 :const 16383]]] [15 :let "and__0" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__0"] [19 :call "@stale?" [20 :var "owner"]] [21 :var "and__0"]]]] [22 :op ">" ["raw" "raw"] [23 :op "-" ["raw" "raw"] [24 :call "eve.process/now-ms"] [25 :var "first-seen"]] [26 :var "stale-ms"]]]]]
 cost none :any 3
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.jlog/holder-dead? eve.process/now-ms System/currentTimeMillis
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

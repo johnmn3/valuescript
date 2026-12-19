@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/unbox-int-form
 source src/vs/wasm/backend.vs
 span sha256:4396bad4d24dc723f8c8a934ca68dc99a804beb0e030187e906d9360f29df5ac 1006
-module fn fn.wasm sha256:dccb79d91b7e7ebbe62ca87a90cd9945d198abc1447ce3f4c3c12077998d97e7 1542 kind=1
-module meta meta.wasm sha256:74a6215d7722c0ef18e009fc2f7b1a4207d23ccbe576e89868a3bf6ab9a1fa3e 913 kind=0
+module fn fn.wasm sha256:33953abb9e7f9d783b30c5849ddb3f65857635b37ef519a2bdba718a7c9ee63a 1698 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
@@ -33,30 +32,12 @@ leaf fn 25 "\x01wasm\x00i32-wrap-i64"
 leaf fn 26 "\x01wasm\x00i64-trunc-sat-f64-s"
 leaf fn 27 "\x01wasm\x00i32-trunc-f64-s"
 leaf fn 28 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/unbox-int-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unbox-int-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-uni-unbox-int over the form v: the discriminated INT32 / FLOAT64 / offset read through the derived i32 scratch"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01v"
-leaf meta 13 "\x01wrap"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/f64-toint32-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,6 +1,6 @@
-+
-bit-xor
 clojure.lang.Murmur3/imul
 clojure.lang.Murmur3/int32
 clojure.lang.Murmur3/rotl
+vs.core/num-add
+vs.core/num-bxor
 vs.macros/defn-core

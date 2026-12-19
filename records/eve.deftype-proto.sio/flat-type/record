@@ -2,37 +2,7 @@ vs-record 1
 name eve.deftype-proto.sio/flat-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
-module meta meta.wasm sha256:386b0f7069297b5d984c39635218f1d2d6706d3b745d4d9a47a77413d3c7e39d 1957 kind=0
 module fn fn.wasm sha256:5fdb8dba76bf681d2f5ec4335c2fce74d5fa4721f5bfc30239e1881110e3e04f 6150 kind=1 arity=66
-leaf meta 0 "eve.deftype-proto.sio/flat-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.sio"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-type"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "An eve-deftype's generated flat sister on a host whose types reach\x0a   eve memory through ISlabIO (eve.deftype.macros/eve-deftype* gives\x0a   ctx, the host's adapter hooks) \xe2\x80\x94 the second kind the same expansion\x0a   generates (FORMAT-V1 \xc2\xa76, lane H5).\x0a\x0a   A host deftype like the persistent kind's, with the same shape: the\x0a   cached fields as its own fields (read once, when the factory builds\x0a   it from a field source \xe2\x80\x94 as Type__from-slab reads them from the\x0a   block), the host-local fields nil, and [src__ sister-hash__] where\x0a   the persistent kind has [slab-off__ sio__]. The user's protocol\x0a   bodies are expanded against it, their live fields read from the\x0a   source. Its factory, Type__sister, is (fn [field-source] \xe2\x86\x92 sister):\x0a   the packed reader calls it for the type's records and batch rows."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x01type-name"
-leaf meta 13 "\x01inst-fields"
-leaf meta 14 "\x01live-fields"
-leaf meta 15 "\x01field-map"
-leaf meta 16 "\x01parsed-protos"
-leaf meta 17 "\x01type-key"
-leaf meta 18 "\x01provides?"
-leaf meta 19 "\x01flat-name"
-leaf meta 20 "\x01sister-name"
-leaf meta 21 "zipmap"
-leaf meta 22 "\x01normalize"
-leaf meta 23 "\x01define"
-leaf meta 24 "\x01build"
-leaf meta 25 "vs.core/rt-vec-lit"
-leaf meta 26 "list"
-leaf meta 27 "merge"
-leaf meta 28 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:type-name"
@@ -139,10 +109,10 @@ leaf fn 102 "apply"
 leaf fn 103 "\x01defn"
 leaf fn 104 "vector"
 leaf fn 105 "clo-06e4c858f3a26af9"
-inline eve.deftype-proto/parse-protocol-impls
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Get t11 [:key :impls] t12] [:Get t15 [:key :methods] t16] [:Get t15 [:key :protocol] t25] [:Get t17 [:key :methods] t18] [:Get t17 [:key :protocol] t26] [:Get t2 :keyword [:vec t3]] [:Get t2 [:key :protocol] t24] [:Get t20 [:key :name] :string] [:Get t3 [:key :body] t5] [:Get t3 [:key :name] t21] [:Get t4 [:key :args] [:seq [:any :apply-unknown]]] [:Get t4 [:key :body] t6] [:Get t4 [:key :name] [:seq [:any :apply-unknown]]] [:Get t7 [:key :build] [:fn [[:string [:vec [:any [:no-instance :Seqable "[:tuple :string :string]"]]] :string [:lazy [:or :nil [:list :string]]]] :string]]] [:Get t7 [:key :define] [:fn [[:string [:vec [:any [:no-instance :Seqable "[:tuple :string :string]"]]] [:any :ambiguous] [:lazy [:any [:no-instance :Seqable "[:tuple :string [:list :string]]"]]] :nil] [:list [:or :nil [:seq :string]]]]]] [:Get t7 [:key :normalize] [:fn [[t22] t23]]] [:Get t8 [:key :derive] :string] [:Get t8 [:key :mutability] t19] [:Get t8 [:key :name] :string] [:Get t8 [:key :type-class] t28] [:Get t9 [:key :field-map] t10] [:Get t9 [:key :flat-name] :string] [:Get t9 [:key :inst-fields] t13] [:Get t9 [:key :live-fields] t14] [:Get t9 [:key :parsed-protos] t22] [:Get t9 [:key :provides?] [:fn [[[:vec t2] :string :string] t27]]] [:Get t9 [:key :sister-name] :string] [:Get t9 [:key :type-key] :string] [:Get t9 [:key :type-name] t29] [:Join [:map :keyword t30] t23 t11] [:Join [:map :keyword t31] t32 t2] [:Join [:map :keyword t33] t2 t15] [:Join [:map :keyword t34] t2 t17] [:Join [:map :keyword t35] t36 t4] [:Join [:map :keyword t37] t0 t9] [:Join [:map :keyword t38] t1 t7] [:Seqable t0 [:tuple :keyword t37]] [:Seqable t1 [:tuple :keyword t38]] [:Seqable t12 t32] [:Seqable t13 t8] [:Seqable t14 t20] [:Seqable t18 t36] [:Seqable t2 [:tuple :keyword t33]] [:Seqable t2 [:tuple :keyword t34]] [:Seqable t23 [:tuple :keyword t30]] [:Seqable t32 [:tuple :keyword t31]] [:Seqable t36 [:tuple :keyword t35]] [:Seqable t6 :nil]] [:fn [[t0 t1] [:or :nil [:seq :string]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.sio/flat-type" ["p__0" "p__1"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "type-name" [9 :any "dom get"] [10 :let "inst-fields" [11 :any "dom get"] [12 :let "live-fields" [13 :any "dom get"] [14 :let "field-map" [15 :any "dom get"] [16 :let "parsed-protos" [17 :any "dom get"] [18 :let "type-key" [19 :any "dom get"] [20 :let "provides?" [21 :any "dom get"] [22 :let "flat-name" [23 :any "dom get"] [24 :let "sister-name" [25 :any "dom get"] [26 :let "map__0'2" [27 :var "p__1"] [28 :let "map__0'3" [29 :if [30 :any "no-axiom clojure.core/seq?"] [31 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [32 :var "map__0'2"]] [33 :let "normalize" [34 :any "dom get"] [35 :let "define" [36 :any "dom get"] [37 :let "build" [38 :any "dom get"] [39 :let "inst-syms" [40 :any "no-axiom mapv"] [41 :let "map__0'4" [42 :any "lcall"] [43 :let "map__0'5" [44 :if [45 :any "no-axiom clojure.core/seq?"] [46 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [47 :var "map__0'4"]] [48 :let "impls" [49 :any "dom get"] [50 :let "impls'1" [51 :any "no-axiom mapv"] [52 :let "impls'2" [53 :any "no-axiom vec"] [54 :let "obj-have" [55 :any "no-axiom into"] [56 :let "transformed-protos" [57 :any "no-axiom mapcat"] [58 :let "field-map-expr" [59 :any "no-axiom list"] [60 :let "boilerplate" [61 :any "no-axiom concat"] [62 :let "all-syms" [63 :any "no-axiom into"] [64 :let "build-form" [65 :fn []] [66 :let "body" [67 :any "no-axiom concat"] [68 :any "no-axiom clojure.core/seq"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

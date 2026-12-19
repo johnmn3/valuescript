@@ -3,8 +3,7 @@ name vs.core/prog-h-lztk
 source src/vs/core.vs
 span sha256:d9ea2f3cad659a16f761fa53cd5b1aff0077f82b3916155ee3ebf316b714e20c 267
 module fn fn.wasm sha256:874b0307cf9034968667881790908ab49cf8c64b9d25f622e9e92553b0575783 429 kind=1
-module clo-963fdd097f4d10fc clo-963fdd097f4d10fc.wasm sha256:ff223a818dc281e7cd3a3792d12dbb6705fe0bd9b6a33aa74c61ae44152bb7ec 1527 kind=1 cid=clo-963fdd097f4d10fc capc=2 argc=0
-module meta meta.wasm sha256:e1e0452d44e793a5b540cc4843228dd15f4de965872df3b405c90a7dc6f23605 664 kind=0
+module clo-963fdd097f4d10fc clo-963fdd097f4d10fc.wasm sha256:1f83ed6acf6743e8a8ed718761ef0c0c65749bd6c77f3b7e848136917cba5122 1683 kind=1 cid=clo-963fdd097f4d10fc capc=2 argc=0
 leaf fn 0 "clo-963fdd097f4d10fc"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-963fdd097f4d10fc 0 "vs.core/rt-nil"
@@ -17,22 +16,9 @@ leaf clo-963fdd097f4d10fc 6 "vs.core/prog-h-lztk"
 leaf clo-963fdd097f4d10fc 7 "vs.core/frame-create"
 leaf clo-963fdd097f4d10fc 8 "vs.core/num-lt"
 leaf clo-963fdd097f4d10fc 9 "vs.core/num-sub"
-leaf meta 0 "vs.core/prog-h-lztk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lztk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:fn [[:none [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

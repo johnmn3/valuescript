@@ -3,7 +3,6 @@ name vs.analyzer-scope/sc-bind!
 source src/vs/analyzer_scope.vs
 span sha256:773c00767dd90d5e8f94c73c372c127116c7f52e433db28d5b02665e8d0a195c 243
 module fn fn.wasm sha256:16048cdb02dbfe2efb733e289bebbbaaff44d3f7b2242bacd998dbca3ae79a9f 1922 kind=1
-module meta meta.wasm sha256:a6733bb04b59dd67b2ef6e3093d22d2c0685dd4d0924a1d68d2813a8130d32f8 711 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -15,25 +14,10 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.analyzer-scope/frame-create"
 leaf fn 9 "vs.analyzer-scope/-map-put"
 leaf fn 10 "vs.core/num-add"
-leaf meta 0 "vs.analyzer-scope/sc-bind!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sc-bind!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01name"
-leaf meta 11 "\x01type"
-leaf meta 12 "\x01rest"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sbind-new
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

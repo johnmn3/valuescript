@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Arrays/copyOf
 source src/java/util/Arrays.vs
 span sha256:9a97bb76c79078132da4ac444a178cba088fe0461df870e8d29d3319b3a285ce 399
-module fn fn.wasm sha256:85fcb8a2b25e649071cd27ddb3c2bba0db7600c3f25741d7345e520859477ac6 2025 kind=1 arity=66
+module fn fn.wasm sha256:2cd36ff3147b1317ad15fe9a1156c1029aa542ae8257e13f9b18fe8fc589cb7b 3685 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -15,25 +15,31 @@ leaf fn 8 "vec"
 leaf fn 9 "identity"
 leaf fn 10 "java.util.Arrays/-default-of"
 leaf fn 11 "make-array"
-leaf fn 12 "clo-405acfbf04c1cb75"
+leaf fn 12 "clo-1d2b874f86619a0d"
 leaf fn 13 "range"
 leaf fn 14 "map"
 leaf fn 15 "vector"
 leaf fn 16 "lookup-value"
 leaf fn 17 "map-indexed"
 leaf fn 18 "vs.core/rt-kvec?"
-leaf fn 19 "count"
-leaf fn 20 "seq"
-leaf fn 21 "first"
-leaf fn 22 "nth"
-leaf fn 23 "second"
-leaf fn 24 "aset"
-leaf fn 25 "next"
-leaf fn 26 "vs.core/rt-drop-own"
-type 1 [:all [t0 t1 t2] [[:Join t1 [:or :boolean :long :nil] t2] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :long] [:any [:no-summary "make-array"]]]]]
-pipeline abi modules 26 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.util.Arrays/copyOf" ["a" "n"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "_'1" [9 :if [10 :any "no-axiom <"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :any "no-axiom str"]] [14 :const nil]] [15 :let "v" [16 :any "no-axiom vec"] [17 :let "d" [18 :call "java.util.Arrays/-default-of" [19 :var "v"]] [20 :let "r" [21 :any "no-axiom make-array"] [22 :let "_'2" [23 :any "no-axiom vs.core/rt-drop-own"] [24 :var "r"]]]]]]]]
+leaf fn 19 "vs.core/rt-count-raw"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "seq"
+leaf fn 22 "first"
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "vs.core/rt-nth-door"
+leaf fn 25 "vs.core/prog--nth--2"
+leaf fn 26 "vs.core/num-add"
+leaf fn 27 "second"
+leaf fn 28 "aset"
+leaf fn 29 "next"
+leaf fn 30 "vs.core/rt-drop-own"
+leaf fn 31 "vs.core/num-lt"
+type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :long] [:any [:no-summary "make-array"]]]]]
+pipeline abi modules 22 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.util.Arrays/copyOf" ["a" "n"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "_'1" [9 :if [10 :op "<" ["raw" "raw"] [11 :var "n"] [12 :const 0]] [13 :call "vs.interop/throw!" [14 :const :other] [15 :any "no-axiom str"]] [16 :const nil]] [17 :let "v" [18 :any "no-axiom vec"] [19 :let "d" [20 :call "java.util.Arrays/-default-of" [21 :var "v"]] [22 :let "r" [23 :any "no-axiom make-array"] [24 :let "_'2" [25 :any "no-axiom vs.core/rt-drop-own"] [26 :var "r"]]]]]]]]
 cost none :any 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

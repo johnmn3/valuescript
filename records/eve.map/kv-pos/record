@@ -2,32 +2,7 @@ vs-record 1
 name eve.map/kv-pos
 source vendor/eve/src/eve/map.cljc
 span sha256:1a9825655635ebc40c638c8ae750f5fd9720d1cae033b45521d1fba93d4cdc6c 654
-module meta meta.wasm sha256:6f6c8d134df2babef68d82a229d450e5567ae0635138f1289a021435b5f779fa 1120 kind=0
 module fn fn.wasm sha256:b23630a9ce54f2b08aba4b2ea10a506cf417aa13074f503aa1f90cf56ff03cce 22320 kind=1 arity=68
-leaf meta 0 "eve.map/kv-pos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.map"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01kv-pos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The offset of the di-th KV pair in the node at node-off, its KV data starting at kvs."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01node-off"
-leaf meta 13 "\x02:tag"
-leaf meta 14 "\x01long"
-leaf meta 15 "zipmap"
-leaf meta 16 "with-meta"
-leaf meta 17 "\x01kvs"
-leaf meta 18 "\x01di"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -58,13 +33,10 @@ leaf fn 26 "vs.core/num-ulong"
 leaf fn 27 "vs.core/rt-scope-open-mark"
 leaf fn 28 "vs.core/num-double"
 leaf fn 29 "vs.core/num-uadd-int"
-inline eve.deftype-proto.alloc/bytes-i32
-inline eve.deftype-proto.alloc/node-base
-inline eve.deftype-proto.alloc/node-heap-array
-inline eve.map/skip-kv-at
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:arity "vs.core/num-add" 3]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/kv-pos" ["sio" "node-off" "kvs" "di"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :op "long" ["raw"] [4 :var "node-off"]]] ["kvs'1" [5 :op "long" ["raw"] [6 :var "kvs"]]] ["di'1" [7 :op "long" ["raw"] [8 :var "di"]]]] [9 :let "a" [10 :call "eve.deftype-proto.alloc/node-heap-array" [11 :var "sio'1"] [12 :var "node-off'1"]] [13 :if [14 :any "no-axiom nil?"] [15 :loop [["i" [16 :const 0]] ["p" [17 :var "kvs'1"]]] [18 :if [19 :any "no-axiom =="] [20 :var "p"] [21 :recur [22 :op "inc" ["raw"] [23 :var "i"]] [24 :call "eve.map/skip-kv-at" [25 :var "sio'1"] [26 :var "node-off'1"] [27 :var "p"]]]]] [28 :let "base" [29 :call "eve.deftype-proto.alloc/node-base" [30 :var "sio'1"] [31 :var "node-off'1"]] [32 :loop [["i'1" [33 :const 0]] ["p'1" [34 :var "kvs'1"]]] [35 :if [36 :any "no-axiom =="] [37 :var "p'1"] [38 :let "vo" [39 :op "+" ["raw" "raw" "raw"] [40 :var "p'1"] [41 :const 4] [42 :call "eve.deftype-proto.alloc/bytes-i32" [43 :var "a"] [44 :op "+" ["box" "box"] [45 :var "base"] [46 :var "p'1"]]]] [47 :recur [48 :op "inc" ["raw"] [49 :var "i'1"]] [50 :op "+" ["raw" "raw" "raw"] [51 :var "vo"] [52 :const 4] [53 :call "eve.deftype-proto.alloc/bytes-i32" [54 :var "a"] [55 :op "+" ["box" "box"] [56 :var "base"] [57 :var "vo"]]]]]]]]]]]]]
 cost none :callee 10
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

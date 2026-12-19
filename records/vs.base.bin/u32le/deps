@@ -1,4 +1,4 @@
 binary
-bit-and
-unsigned-bit-shift-right
+vs.core/num-band
+vs.core/num-ushr
 vs.macros/defn-core

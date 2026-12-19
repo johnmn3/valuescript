@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-let
 source src/vs/wasm/backend.vs
 span sha256:0ab0b3cf28eb0c6fc4a5b4e7ea89406ad77ff500e52fbb560a757aa4617d1448 712
-module fn fn.wasm sha256:863e3042dbe384576d2f01bebde097b4816292a7ecc18a9ed26b9637614e4d3c 3731 kind=1
+module fn fn.wasm sha256:377b5f0cc450f932a9815bb0bd2a2ac43c74e884f51298506942d81f1c2def82 3649 kind=1
 module meta meta.wasm sha256:96adfb2b954f41c48440d437845a2b2db22f433b45db441e4b760ead4ca5f514 880 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/nbinds"
@@ -52,6 +52,8 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

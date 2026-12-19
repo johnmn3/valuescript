@@ -3,7 +3,6 @@ name vs.analyzer/ty-free-from
 source src/vs/analyzer.vs
 span sha256:5808ca0ede8ac38de74f7692f0a0d46e9bf6909a528107b7f55bd6d0c3ea55fc 130
 module fn fn.wasm sha256:6745b2b24dbcaa91ad83a1ef397615fa229daad0f65d44dbe80eeca24e68f620 1170 kind=1
-module meta meta.wasm sha256:207fc199f6cbfbdaf617fc355c88d9780aab8babeac5097a201079856f99bdfc 705 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,23 +10,7 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/ty-free-into"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/ty-free-from"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-free-from"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sub"
-leaf meta 10 "\x01v"
-leaf meta 11 "\x01from"
-leaf meta 12 "\x01acc"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t2 t1 t3] [:Counted t1] [:Get t0 t1 [:or :nil t1]] [:Join t2 t10 t11] [:Join t2 t11 t12] [:Join t2 t12 t9] [:Join t2 t4 t2] [:Join t2 t8 t10] [:Join t3 t4 t5] [:Join t4 t2 t8] [:Join t5 t2 t6] [:Join t6 t7 t4] [:Join t9 t2 t7] [:Seqable t1 t1]] [:fn [[t0 t1 :long t2] t2]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

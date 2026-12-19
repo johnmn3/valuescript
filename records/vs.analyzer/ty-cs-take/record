@@ -3,7 +3,6 @@ name vs.analyzer/ty-cs-take
 source src/vs/analyzer.vs
 span sha256:3595cde2871a64ac6b097440e5459ac1038b98d4f91747b33f6a95a21664998e 442
 module fn fn.wasm sha256:d35f2659eaabfa5bb426779f35d06b283451ac7154039c07f81fd102fd6ca1c6 1583 kind=1
-module meta meta.wasm sha256:a9b5263874067f395b088c82d5703250e44886c54149297c19dbd2ac07c9706b 659 kind=0
 leaf fn 0 "vs.analyzer/ty-cs-force"
 leaf fn 1 "vs.analyzer/ty-exact-mode"
 leaf fn 2 "lookup-value"
@@ -19,21 +18,10 @@ leaf fn 11 "\x02:ty"
 leaf fn 12 "get"
 leaf fn 13 "\x02:preds"
 leaf fn 14 "\x02:slots"
-leaf meta 0 "vs.analyzer/ty-cs-take"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-cs-take"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cs"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33] [[:Conj t1 t2 t3] [:Conj t10 t11 t12] [:Conj t13 [:or :nil t14] t15] [:Conj t16 [:or :nil t14] t17] [:Conj t18 [:or :nil t14] t19] [:Conj t20 [:or :nil t14] t21] [:Conj t22 [:or :nil t14] t23] [:Conj t24 [:or :nil t14] t25] [:Conj t26 [:or :nil t14] t27] [:Conj t28 [:or :nil t14] t29] [:Conj t4 t5 t6] [:Conj t7 t8 t9] [:Counted [:or :nil t14]] [:Counted t18] [:Counted t26] [:Counted t2] [:Counted t5] [:Get [:or :nil t14] [:or :nil t14] [:or :nil t14]] [:Get t0 [:key :lz] [:or :nil t31]] [:Get t14 :long t30] [:Join [:tuple :string] t3 t1] [:Join [:tuple :string] t6 t4] [:Join [:tuple] t12 t10] [:Join [:tuple] t15 t13] [:Join [:tuple] t17 t16] [:Join [:tuple] t19 t18] [:Join [:tuple] t21 t20] [:Join [:tuple] t23 t22] [:Join [:tuple] t25 t24] [:Join [:tuple] t27 t26] [:Join [:tuple] t29 t28] [:Join [:tuple] t9 t7] [:Join [:vec t32] [:vec t2] [:tuple]] [:Join [:vec t33] [:vec t5] [:tuple]] [:Seqable [:or :nil t14] [:or :nil t14]] [:Seqable t10 t32] [:Seqable t18 t2] [:Seqable t2 t11] [:Seqable t26 t5] [:Seqable t31 [:or :nil t14]] [:Seqable t5 t8] [:Seqable t7 t33]] [:fn [[t0] [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ty-cs-take vs.analyzer/ty-exact? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

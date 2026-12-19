@@ -2,27 +2,7 @@ vs-record 1
 name eve.obj.impl/write-obj-block!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:e7a25ccbc16f9513134d1611222d8392337fde04ed8c0a63d48c1484bd235c5d 767
-module meta meta.wasm sha256:f1392f4d94be0d2e9f36094ef7ae003fb08784c570a35ad68d24729f8a28b666 980 kind=0
 module fn fn.wasm sha256:8ea4815fcfdcc13224f837f42a508d5631059950a8633ad366a91782310f467b 18474 kind=1 arity=67
-leaf meta 0 "eve.obj.impl/write-obj-block!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.obj.impl"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01write-obj-block!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A 0x1E block in sio holding an object of schema (or a field map) with\x0a   values (fields not given are 0); answers its slab offset."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01schema-or-field-map"
-leaf meta 13 "\x01values"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "\x02:layout"
 leaf fn 2 "vs.core/rt-get-door"
@@ -71,14 +51,11 @@ leaf fn 44 "next"
 leaf fn 45 "mmap/i32"
 leaf fn 46 "mmap/u8!"
 leaf fn 47 "mmap/u16!"
-inline eve.obj.impl/->schema
-inline eve.slab-io/alloc!
-inline eve.slab-io/write-bytes!
-inline eve.slab-io/write-u16!
-inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Get t1 [:key :layout] t5] [:Get t2 :nil t6] [:Join [:or :nil [:seq t8]] [:or :nil [:seq t9]] t10] [:Join t6 :long t7] [:Seqable t1 t8] [:Seqable t10 t9] [:Seqable t8 t11] [:Seqable t9 t12]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.obj.impl/write-obj-block!" ["sio" "schema-or-field-map" "values"] [1 :let "schema" [2 :call "eve.obj.impl/->schema" [3 :var "schema-or-field-map"]] [4 :let "sbytes" [5 :call "eve.obj.impl/encode-obj-schema" [6 :any "dom get"]] [7 :let "slen" [8 :any "no-axiom clojure.core/alength"] [9 :let "slab-off" [10 :call "eve.slab-io/alloc!" [11 :var "sio"] [12 :op "+" ["box" "box" "box"] [13 :const 4] [14 :var "slen"] [15 :any "dom get"]]] [16 :let "data-off" [17 :op "+" ["raw" "raw"] [18 :const 4] [19 :var "slen"]] [20 :let "_" [21 :call "eve.slab-io/write-u8!" [22 :var "sio"] [23 :var "slab-off"] [24 :const 0] [25 :any "op var"]] [26 :let "_'1" [27 :call "eve.slab-io/write-u8!" [28 :var "sio"] [29 :var "slab-off"] [30 :const 1] [31 :const 0]] [32 :let "_'2" [33 :call "eve.slab-io/write-u16!" [34 :var "sio"] [35 :var "slab-off"] [36 :const 2] [37 :var "slen"]] [38 :let "_'3" [39 :call "eve.slab-io/write-bytes!" [40 :var "sio"] [41 :var "slab-off"] [42 :const 4] [43 :var "sbytes"]] [44 :let "_'4" [45 :let "_'5" [46 :loop [["doseq__0" [47 :let "doseq-c__0" [48 :any "dom get"] [49 :if [50 :any "no-axiom vs.core/rt-kvec?"] [51 :if [52 :op "<" ["raw" "raw"] [53 :const 0] [54 :any "count-receiver"]] [55 :var "doseq-c__0"] [56 :const nil]] [57 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [58 :if [59 :any "no-axiom vs.core/rt-kvec?"] [60 :const 0] [61 :const -1]]] ["doseq-n__0" [62 :if [63 :op "<" ["raw" "raw"] [64 :var "doseq-i__0"] [65 :const 0]] [66 :const 0] [67 :any "count-receiver"]]]] [68 :if [69 :var "doseq__0"] [70 :let "vec__0" [71 :if [72 :op "<" ["raw" "raw"] [73 :var "doseq-i__0"] [74 :const 0]] [75 :any "no-axiom clojure.core/first"] [76 :any "dom nth"]] [77 :let "k" [78 :any "no-axiom clojure.core/nth"] [79 :let "info" [80 :any "no-axiom clojure.core/nth"] [81 :let "_'6" [82 :call "eve.obj.impl/write-field!" [83 :var "sio"] [84 :var "slab-off"] [85 :op "+" ["box" "box"] [86 :var "data-off"] [87 :any "dom get"]] [88 :any "dom get"] [89 :let "c__gdf1921167897_7" [90 :var "values"] [91 :let "k__gdf1921167897_7" [92 :var "k"] [93 :let "d__gdf1921167897_7" [94 :const 0] [95 :let "r__gdf1921167897_7" [96 :any "no-axiom vs.core/rt-get-door"] [97 :if [98 :any "no-axiom vs.core/rt-same?"] [99 :any "no-axiom vs.core/prog--get--3"] [100 :var "r__gdf1921167897_7"]]]]]]] [101 :recur [102 :if [103 :op "<" ["raw" "raw"] [104 :var "doseq-i__0"] [105 :const 0]] [106 :any "no-axiom clojure.core/next"] [107 :if [108 :op "<" ["raw" "raw"] [109 :op "+" ["raw" "raw"] [110 :var "doseq-i__0"] [111 :const 1]] [112 :var "doseq-n__0"]] [113 :var "doseq__0"] [114 :const nil]]] [115 :if [116 :op "<" ["raw" "raw"] [117 :var "doseq-i__0"] [118 :const 0]] [119 :const -1] [120 :op "+" ["raw" "raw"] [121 :var "doseq-i__0"] [122 :const 1]]] [123 :var "doseq-n__0"]]]]]] [124 :const nil]]] [125 :const nil]] [126 :var "slab-off"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.obj.impl/write-obj-block!" ["sio" "schema-or-field-map" "values"] [1 :let "schema" [2 :call "eve.obj.impl/->schema" [3 :var "schema-or-field-map"]] [4 :let "sbytes" [5 :call "eve.obj.impl/encode-obj-schema" [6 :any "dom get"]] [7 :let "slen" [8 :any "no-axiom clojure.core/alength"] [9 :let "slab-off" [10 :call "eve.slab-io/alloc!" [11 :var "sio"] [12 :op "+" ["box" "box" "box"] [13 :const 4] [14 :var "slen"] [15 :any "dom get"]]] [16 :let "data-off" [17 :op "+" ["raw" "raw"] [18 :const 4] [19 :var "slen"]] [20 :let "_" [21 :call "eve.slab-io/write-u8!" [22 :var "sio"] [23 :var "slab-off"] [24 :const 0] [25 :const "#'eve.deftype-proto.serialize/EVE_OBJ_SLAB_TYPE_ID"]] [26 :let "_'1" [27 :call "eve.slab-io/write-u8!" [28 :var "sio"] [29 :var "slab-off"] [30 :const 1] [31 :const 0]] [32 :let "_'2" [33 :call "eve.slab-io/write-u16!" [34 :var "sio"] [35 :var "slab-off"] [36 :const 2] [37 :var "slen"]] [38 :let "_'3" [39 :call "eve.slab-io/write-bytes!" [40 :var "sio"] [41 :var "slab-off"] [42 :const 4] [43 :var "sbytes"]] [44 :let "_'4" [45 :let "_'5" [46 :loop [["doseq__0" [47 :let "doseq-c__0" [48 :any "dom get"] [49 :if [50 :any "no-axiom vs.core/rt-kvec?"] [51 :if [52 :op "<" ["raw" "raw"] [53 :const 0] [54 :any "count-receiver"]] [55 :var "doseq-c__0"] [56 :const nil]] [57 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [58 :if [59 :any "no-axiom vs.core/rt-kvec?"] [60 :const 0] [61 :const -1]]] ["doseq-n__0" [62 :if [63 :op "<" ["raw" "raw"] [64 :var "doseq-i__0"] [65 :const 0]] [66 :const 0] [67 :any "count-receiver"]]]] [68 :if [69 :var "doseq__0"] [70 :let "vec__0" [71 :if [72 :op "<" ["raw" "raw"] [73 :var "doseq-i__0"] [74 :const 0]] [75 :any "no-axiom clojure.core/first"] [76 :any "dom nth"]] [77 :let "k" [78 :any "no-axiom clojure.core/nth"] [79 :let "info" [80 :any "no-axiom clojure.core/nth"] [81 :let "_'6" [82 :call "eve.obj.impl/write-field!" [83 :var "sio"] [84 :var "slab-off"] [85 :op "+" ["box" "box"] [86 :var "data-off"] [87 :any "dom get"]] [88 :any "dom get"] [89 :let "c__gdf1921167897_7" [90 :var "values"] [91 :let "k__gdf1921167897_7" [92 :var "k"] [93 :let "d__gdf1921167897_7" [94 :const 0] [95 :let "r__gdf1921167897_7" [96 :any "no-axiom vs.core/rt-get-door"] [97 :if [98 :any "no-axiom vs.core/rt-same?"] [99 :any "no-axiom vs.core/prog--get--3"] [100 :var "r__gdf1921167897_7"]]]]]]] [101 :recur [102 :if [103 :op "<" ["raw" "raw"] [104 :var "doseq-i__0"] [105 :const 0]] [106 :any "no-axiom clojure.core/next"] [107 :if [108 :op "<" ["raw" "raw"] [109 :op "+" ["raw" "raw"] [110 :var "doseq-i__0"] [111 :const 1]] [112 :var "doseq-n__0"]] [113 :var "doseq__0"] [114 :const nil]]] [115 :if [116 :op "<" ["raw" "raw"] [117 :var "doseq-i__0"] [118 :const 0]] [119 :const -1] [120 :op "+" ["raw" "raw"] [121 :var "doseq-i__0"] [122 :const 1]]] [123 :var "doseq-n__0"]]]]]] [124 :const nil]]] [125 :const nil]] [126 :var "slab-off"]]]]]]]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

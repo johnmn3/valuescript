@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/eo-subst
 source src/vs/analyzer.vs
 span sha256:43d81456f9aee8421fa85ebd4a2df5c3a30239039a0e5ab29a7febd78dde91ab 995
-module fn fn.wasm sha256:85c5bfab2be10cd0b5980da8f03ee905be49f338267947ce79367288ce7e7a65 5315 kind=1
-module meta meta.wasm sha256:8af177c7417b52faa5e234f767de435dfae125771dc7f5ffec8854456ba01da6 680 kind=0
+module fn fn.wasm sha256:ff710a7c9125cd3bf2ee02146281bde82c9f4bd19cb3b1d5eaef6ef8284bdf21 5471 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -23,24 +22,10 @@ leaf fn 15 "vs.analyzer/make-list"
 leaf fn 16 "vs.analyzer/make-vector"
 leaf fn 17 "vs.analyzer/form-set?"
 leaf fn 18 "vs.analyzer/eo-sym-names"
-leaf meta 0 "vs.analyzer/eo-subst"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-subst"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01ps"
-leaf meta 11 "\x01fs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-any-in?
 inline vs.analyzer/eo-bare-sym-name
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "form-nth"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

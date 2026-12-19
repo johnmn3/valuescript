@@ -2,28 +2,7 @@ vs-record 1
 name eve.vec/do-assoc
 source vendor/eve/src/eve/vec.cljc
 span sha256:1a431452e0e486c9d749dce27818c230a56a5800fab1816b806d71fe391d50b0 467
-module meta meta.wasm sha256:3e61b9a1094d672d9ebae062460841e19da127de4eb17b464360f97bcd0c86be 852 kind=0
 module fn fn.wasm sha256:97aed013ce8728ce4c8513500379c173f5e2a1319e2d6c4d3c87da30da1c1ee6 9601 kind=1 arity=69
-leaf meta 0 "eve.vec/do-assoc"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01do-assoc"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01shift"
-leaf meta 11 "\x01node-off"
-leaf meta 12 "\x01n"
-leaf meta 13 "\x01val-off"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/NODE_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
@@ -50,12 +29,11 @@ leaf fn 22 "mmap/i32!"
 leaf fn 23 "vs.core/num-add"
 leaf fn 24 "mmap/i32"
 leaf fn 25 "vs.core/num-zero?"
-inline eve.vec/clone-node!
-inline eve.vec/node-get
-inline eve.vec/node-set!
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long :long :long t1] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/do-assoc" ["sio" "shift" "node-off" "n" "val-off"] [1 :let "new-node-off" [2 :call "eve.vec/clone-node!" [3 :var "sio"] [4 :var "node-off"]] [5 :let "idx" [6 :op "bit-and" ["raw" "raw"] [7 :any "no-axiom vs.core/num-ushr"] [8 :any "op var"]] [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :let "_" [12 :call "eve.vec/node-set!" [13 :var "sio"] [14 :var "new-node-off"] [15 :var "idx"] [16 :var "val-off"]] [17 :var "new-node-off"]] [18 :let "child-off" [19 :call "eve.vec/node-get" [20 :var "sio"] [21 :var "node-off"] [22 :var "idx"]] [23 :let "new-child-off" [24 :call "eve.vec/do-assoc" [25 :var "sio"] [26 :op "-" ["box" "box"] [27 :var "shift"] [28 :any "op var"]] [29 :var "child-off"] [30 :var "n"] [31 :var "val-off"]] [32 :let "_'1" [33 :call "eve.vec/node-set!" [34 :var "sio"] [35 :var "new-node-off"] [36 :var "idx"] [37 :var "new-child-off"]] [38 :var "new-node-off"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/do-assoc" ["sio" "shift" "node-off" "n" "val-off"] [1 :let "new-node-off" [2 :call "eve.vec/clone-node!" [3 :var "sio"] [4 :var "node-off"]] [5 :let "idx" [6 :op "bit-and" ["raw" "raw"] [7 :any "no-axiom vs.core/num-ushr"] [8 :const "#'eve.vec/MASK"]] [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :let "_" [12 :call "eve.vec/node-set!" [13 :var "sio"] [14 :var "new-node-off"] [15 :var "idx"] [16 :var "val-off"]] [17 :var "new-node-off"]] [18 :let "child-off" [19 :call "eve.vec/node-get" [20 :var "sio"] [21 :var "node-off"] [22 :var "idx"]] [23 :let "new-child-off" [24 :call "eve.vec/do-assoc" [25 :var "sio"] [26 :op "-" ["box" "box"] [27 :var "shift"] [28 :const "#'eve.vec/SHIFT_STEP"]] [29 :var "child-off"] [30 :var "n"] [31 :var "val-off"]] [32 :let "_'1" [33 :call "eve.vec/node-set!" [34 :var "sio"] [35 :var "new-node-off"] [36 :var "idx"] [37 :var "new-child-off"]] [38 :var "new-node-off"]]]]]]]]
 cost none :callee 2
+caps
+cons raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

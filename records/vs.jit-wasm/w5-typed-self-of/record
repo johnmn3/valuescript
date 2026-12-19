@@ -3,27 +3,13 @@ name vs.jit-wasm/w5-typed-self-of
 source src/vs/jit_wasm.vs
 span sha256:327c4793dec0f5410f7c92729a38f93aa35bc8cf28aa0159384e1fdb249606c3 113
 module fn fn.wasm sha256:d675db4c43fb168645361d34a295975b6eae8c09506edcd4e11cce166dfd461b 647 kind=1
-module meta meta.wasm sha256:0a05cf698b58a341658681f242ae9c7be03f877246816f945f8a59c048b42f41 671 kind=0
 leaf fn 0 "vs.jit-wasm/w5-typed-self"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "some?"
 leaf fn 4 "nth"
 leaf fn 5 "identical?"
-leaf meta 0 "vs.jit-wasm/w5-typed-self-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-typed-self-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

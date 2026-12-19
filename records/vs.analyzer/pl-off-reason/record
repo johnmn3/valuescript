@@ -3,22 +3,8 @@ name vs.analyzer/pl-off-reason
 source src/vs/analyzer.vs
 span sha256:16b45499ff9feec523eef4a83ee071fcff4777841da757d161b2922848bf6d2b 42
 module fn fn.wasm sha256:2a84edf82c89f2fa6898c2b763b8b823f5be1ab2c575b987d9630c46c24be7fa 346 kind=1
-module meta meta.wasm sha256:35cd961eb5505a14f2e6b1fc66a7341ce5311d83b342e9e617446c174884de46 664 kind=0
 leaf fn 0 "nth"
-leaf meta 0 "vs.analyzer/pl-off-reason"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-off-reason"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01o"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t2] [:Seqable t2 t1]] [:fn [[t0] t1]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

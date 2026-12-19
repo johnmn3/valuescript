@@ -6,6 +6,6 @@ module meta meta.wasm sha256:94eaae50d9a9d0933d1b75d661d6d664f404e0ad5ffa62061ad
 leaf meta 0 "eve.crypto-io/refuse"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 451 stream
+pipeline abi modules 425 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

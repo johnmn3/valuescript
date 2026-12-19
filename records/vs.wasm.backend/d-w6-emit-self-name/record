@@ -3,7 +3,6 @@ name vs.wasm.backend/d-w6-emit-self-name
 source src/vs/wasm/backend.vs
 span sha256:0ae2119dc59dcf4d35edad75e3f727968c71e0edd3c2ba77eeb396c9ff391edf 401
 module fn fn.wasm sha256:918ba3335783a3fc7ddbd7aadfa9c7e8c339128ac689ca7859bb3c1f125f4ca2 2257 kind=1
-module meta meta.wasm sha256:f8b086e09b1c1f9361ec424a35d1f0d255dfb70a80ebdb938e07017bdd6899e9 979 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-self-name-off"
 leaf fn 2 "vs.core/num-lt"
@@ -21,28 +20,10 @@ leaf fn 13 "vs.jit-wasm/emit-gap"
 leaf fn 14 "\x02:dsl-gap"
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "throw-error"
-leaf meta 0 "vs.wasm.backend/d-w6-emit-self-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-w6-emit-self-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the self-recursive trampoline's g: the def's self-name leaf when the captured self-slot is the frame's (or the\x0a   frame's is unknown, 0), else the current frame gaps"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01sslot"
-leaf meta 13 "\x01why"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/uni-self-name-off"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

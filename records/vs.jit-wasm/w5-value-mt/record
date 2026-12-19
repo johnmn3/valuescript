@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-value-mt
 source src/vs/jit_wasm.vs
 span sha256:bc5e8326c0c55a1a9b1f7b0263cd91f775d956d58ad8fba70840e469dd7db142 8180
-module fn fn.wasm sha256:3f0ddf60e2a444a767ea40ffb6b38faae6bea35a13e5fb036245e3a5feefb315 10102 kind=1
+module fn fn.wasm sha256:24f4d88cba67d1672b279b47d40986ac2906b4e8212d6ced0505fd4ad359c0b2 10258 kind=1
 module meta meta.wasm sha256:22d4494a85831f4ac7e8bb943a35aeb6c31db12048c855031d5db40fedd9d891 677 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "forms"
@@ -59,5 +59,6 @@ inline vs.jit-wasm/w5-getvar-fi
 inline vs.jit-wasm/w5-join-pos
 inline vs.jit-wasm/w5-uni-env?
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t1] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

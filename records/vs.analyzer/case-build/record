@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/case-build
 source src/vs/analyzer.vs
 span sha256:a6c6c95e9acd7304e26098de71dd1d1152254ce8130cd955baa033ab287058ea 648
-module fn fn.wasm sha256:ebdc7dd278ad8db2b485691315ad207624a1e0cc8e3d13a473ce5a72e743d4dd 1723 kind=1
+module fn fn.wasm sha256:481a8f6ce7931433111644d6408f55f8b8032a8cdba0bde53a7c019167c4e685 2035 kind=1
 module meta meta.wasm sha256:0156b99048170ab1d64cfe0bf3a2e143ee0ce27e25b92ddb5ecd63c77e2b9182 701 kind=0
 leaf fn 0 "vs.analyzer/accumulator-count"
 leaf fn 1 "vs.core/num-sub"
@@ -28,5 +28,6 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/make-if-node"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

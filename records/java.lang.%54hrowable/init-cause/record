@@ -2,32 +2,38 @@ vs-record 1
 name java.lang.Throwable/init-cause
 source src/java/lang/Throwable.vs
 span sha256:22a1933da79f20bb497573142691159853d1d786ea932c829ce43910f31edbe6 516
-module fn fn.wasm sha256:0152b7e1cb2ee2e578659ab0e4929ed6364913e6a2b82df2b4684f86f3f8a270 1533 kind=1 arity=66
+module fn fn.wasm sha256:9c7b617a72165ad70877ff26c2f0e98d83cb954b80a9c8f7eccd1b63cdf9014e 2529 kind=1 arity=66
 leaf fn 0 "\x02:cause"
-leaf fn 1 "get"
-leaf fn 2 "java.lang.Throwable/recorded-causes"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "some?"
-leaf fn 6 "java.lang.IllegalStateException"
-leaf fn 7 "Can't overwrite cause with "
-leaf fn 8 "a null"
-leaf fn 9 "toString"
-leaf fn 10 "vs.interop/invoke"
-leaf fn 11 "str"
-leaf fn 12 "vs.interop/throw!"
-leaf fn 13 "values-equal"
-leaf fn 14 "java.lang.IllegalArgumentException"
-leaf fn 15 "Self-causation not permitted"
-leaf fn 16 "vs.core/rt-win-open"
-leaf fn 17 "vs.core/rt-win-q1"
-leaf fn 18 "vs.core/rt-win-q2"
-leaf fn 19 "assoc"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/rt-same?"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "java.lang.Throwable/recorded-causes"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "some?"
+leaf fn 9 "java.lang.IllegalStateException"
+leaf fn 10 "Can't overwrite cause with "
+leaf fn 11 "a null"
+leaf fn 12 "toString"
+leaf fn 13 "vs.interop/invoke"
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 "vs.interop/throw!"
+leaf fn 17 "java.lang.IllegalArgumentException"
+leaf fn 18 "Self-causation not permitted"
+leaf fn 19 "vs.core/rt-win-open"
+leaf fn 20 "vs.core/rt-win-q1"
+leaf fn 21 "vs.core/rt-win-q2"
+leaf fn 22 "assoc"
+leaf fn 23 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 24 "vs.core/num-equals"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Assoc t0 [:key :cause] [:or :nil t1] t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t3] [:Get t0 [:key :cause] [:or :nil t4]]] [:fn [[t0 [:or :nil t1]] t2]]]
-pipeline abi modules 13 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Throwable/init-cause" ["t" "c"] [1 :if [2 :any "no-axiom some?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "str of other than a text and a raw number"] [6 :var "t"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.interop/throw!" [10 :const :other] [11 :const :other] [12 :var "t"]] [13 :let "_" [14 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [15 :any "no-axiom assoc"]]]]]
+pipeline abi modules 11 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Throwable/init-cause" ["t" "c"] [1 :if [2 :any "no-axiom some?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :let "a__sdf258910954_0" [6 :const :other] [7 :let "b__sdf258910954_0" [8 :if [9 :any "no-axiom nil?"] [10 :const :other] [11 :call "vs.interop/invoke" [12 :var "c"] [13 :const :other]]] [14 :any "str of other than a text and a raw number"]]] [15 :var "t"]] [16 :if [17 :any "= of other than numbers and chars"] [18 :call "vs.interop/throw!" [19 :const :other] [20 :const :other] [21 :var "t"]] [22 :let "_" [23 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [24 :any "no-axiom assoc"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,13 +2,15 @@ vs-record 1
 name java.lang.Number/two32
 source src/java/lang/Number.vs
 span sha256:4e63a38ff849907a04c0f1a69061c26c6b5f93224a76b23e8ef806f004be2e3b 22
-module value value.wasm sha256:b7a1f8e1611226515807499892e8b39b475171e3cd7c547beb6725d4c21d1fc4 512 kind=2
+module value value.wasm sha256:437d076c2a58fd730b8a8fd4570e3c3df544dcd31c92a36b127b119a705c62a4 493 kind=2
 leaf value 0 "java.lang.Number/two32"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
 type 1 :long
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 81 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Number/two32" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

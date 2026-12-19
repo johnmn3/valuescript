@@ -3,25 +3,11 @@ name vs.analyzer-scope/-sframe-new
 source src/vs/analyzer_scope.vs
 span sha256:bd77c2165c71f8a602962cd9866f06e48cb86933e92de5681da8ed18b30cb087 299
 module fn fn.wasm sha256:4c46a898ebd3d8fbeaf0ccf6c721fdc62f483e1f45bf885116d856909127022c 1058 kind=1
-module meta meta.wasm sha256:7cc96f4d3fc93a507e790876be80a290ea666d61bcef7159d2378649c0dc6d23 701 kind=0
 leaf fn 0 "vs.analyzer-scope/-SFRAME-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.analyzer-scope/frame-create"
-leaf meta 0 "vs.analyzer-scope/-sframe-new"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-sframe-new"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01parent-abs"
-leaf meta 10 "\x01next-slot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

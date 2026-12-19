@@ -1,21 +1,18 @@
 vs-record 1
 name java.lang.Number/split64
 source src/java/lang/Number.vs
-span sha256:5f1b5cd634e61028fe16fffd49936e19f0b360e0a26827bb26342584a3252b0b 677
-module fn fn.wasm sha256:d86d66a947215b74b5e63555c2e6bbeceda45d0cc9555bdb921b60d5d92cab3f 1552 kind=1 arity=65
-leaf fn 0 "vs.core/rt-litkind"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-litbits-lo"
-leaf fn 3 "vs.core/rt-litbits-hi"
-leaf fn 4 "java.lang.Number/two32"
-leaf fn 5 "lookup-value"
-leaf fn 6 "quot"
-leaf fn 7 "less-than"
-leaf fn 8 "values-not-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :div t0 :long t2] [:Arith :mul t3 :long t4] [:Arith :quot t2 :long t5] [:Arith :sub t0 t4 t7] [:Arith :sub t5 :long t6] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t3 t7] t1] [:Join t6 t5 t3]] [:fn [[t0] t1]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Number/split64" ["n"] [1 :if [2 :any "no-axiom ="] [3 :let "lo" [4 :any "no-axiom vs.core/rt-litbits-lo"] [5 :any "vector-items"]] [6 :let "hi" [7 :call "java.lang.Number/floor-num" [8 :call "/" [9 :var "n"] [10 :any "op var"]]] [11 :any "vector-items"]]]]
-cost none :any 2
+span sha256:9f51927a210346ed78bd9fb425199a790b5db5f202f3aa01f616edd936c7ecc1 610
+module fn fn.wasm sha256:30410e2d3b02dd212da9569280b1f3c4e2c2e70764a1a59735b9374be5a277ce 1355 kind=1 arity=65
+leaf fn 0 "vs.core/num-float?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-bnot"
+type 1 [:all [t0] [[:Join :long t0 :long]] [:fn [[t0] [:tuple :long :long]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Number/split64" ["n"] [1 :let "n'1" [2 :if [3 :any "no-axiom vs.core/num-float?"] [4 :op "long" ["raw"] [5 :var "n"]] [6 :var "n"]] [7 :any "vector-items"]]]
+cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

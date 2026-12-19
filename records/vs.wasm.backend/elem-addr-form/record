@@ -3,31 +3,10 @@ name vs.wasm.backend/elem-addr-form
 source src/vs/wasm/backend.vs
 span sha256:0fa17ff3a8e17d11d8e04c5f9d476636be497496a8c3845c80b2766fd8a48a6a 243
 module fn fn.wasm sha256:96335c91aac2257d51d24c21d80d5f6ef81b1e647c4fd116f4bcecfccff2f282 404 kind=1
-module meta meta.wasm sha256:c2be06288b0399064ff353578f993de683d4143515dd64821bf6116263dbbcca 923 kind=0
 leaf fn 0 "\x01wasm\x00+"
 leaf fn 1 "vs.compiler-utils/dsl-list3"
 leaf fn 2 "\x01wasm\x00*"
-leaf meta 0 "vs.wasm.backend/elem-addr-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01elem-addr-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the indexed-element address the native read arms compute: base + k, then + idx * stride (base, idx forms)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01base"
-leaf meta 12 "\x01k"
-leaf meta 13 "\x01idx"
-leaf meta 14 "\x01stride"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

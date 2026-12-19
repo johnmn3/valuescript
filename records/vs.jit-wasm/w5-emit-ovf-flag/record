@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-ovf-flag
 source src/vs/jit_wasm.vs
 span sha256:48370f7420ca7e4aa90495f9c51708d85256eec0cb927d98281d9e29eead6555 1761
-module fn fn.wasm sha256:08c6588c4282f5af2a317aee295e6a3824e8e105e494d55f2751afd0160f6428 3079 kind=1
-module meta meta.wasm sha256:d2687b92a0128f1007dc0205eb678ed17762426073c3a7841a7610159de9129b 775 kind=0
+module fn fn.wasm sha256:0b7d32116bb383e2057988878d66f6b00011e3b2e086cc5f2fe9c6a07812c45a 2646 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-sleb"
@@ -15,30 +14,11 @@ leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-emit-ovf-flag"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-ovf-flag"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01op"
-leaf meta 11 "\x01s0"
-leaf meta 12 "\x01s1"
-leaf meta 13 "\x01s2"
-leaf meta 14 "\x01ks"
-leaf meta 15 "\x01kv"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t3 t4] [:Join t4 t3 t5]] [:fn [[t0 t1 :long :long :long t2 t3] :keyword]]]
-typed 0 any,any,long,long,long,any,long>any fn$t0
-typed 1 any,any,long,long,long,any,double>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :sub :long t6 t7] [:Join t2 t3 t9] [:Join t7 t6 t8]] [:fn [[t0 t1 t2 t3 t4 t5 t6] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+typed 0 any,any,any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,any,any,double>any fn$t1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,28 +3,15 @@ name vs.analyzer/ty-int-atom?
 source src/vs/analyzer.vs
 span sha256:290c330e178193ab948ebc612256d80e71731b8d04dc24c67855da37f78774e2 355
 module fn fn.wasm sha256:a84a5b2f4b965b54ce0c61a0f5dc3cd4768101f2cd2ce637a9073d1aabb5747f 1256 kind=1
-module meta meta.wasm sha256:30d71c2f1e1f3d63aae86c255ffa436b79dd529ddb08ccb30c24a850b572d704 662 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.core/rt-scope-open-mark"
 leaf fn 4 "charCodeAt"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.analyzer/ty-int-atom?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-int-atom?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:interop "charCodeAt"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

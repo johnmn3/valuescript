@@ -2,25 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/default-capacity-for-class
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:7dc28dea53521244fa2c3fa1426394e7a6185851a90acffb14686691073c8383 274
-module meta meta.wasm sha256:745b91b5bc8035b87c6471c250ef8be7761bca6a0b9e5cddcbdbc67bcaac32e7 902 kind=0
 module fn fn.wasm sha256:3d3934168957d5943bbd9ab517276930f0a0f76cf7222f36099a52dc29719701 1117 kind=1 arity=65
-leaf meta 0 "eve.deftype-proto.data/default-capacity-for-class"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.deftype-proto.data"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01default-capacity-for-class"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Get the default (max) capacity for a slab class index."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01class-idx"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/SLAB_CLASS_CAPACITIES"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-count-raw"
@@ -32,9 +14,10 @@ leaf fn 7 "vs.core/rt-nth-door"
 leaf fn 8 "vs.core/prog--nth--2"
 leaf fn 9 "eve.deftype-proto.data/DEFAULT_SLAB_CAPACITY"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
-pipeline abi modules 169 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.data/default-capacity-for-class" ["class-idx"] [1 :let "caps" [2 :any "op var"] [3 :let "len" [4 :op "count" ["any"] [5 :var "caps"]] [6 :if [7 :let "and__0" [8 :any "no-axiom vs.core/num-ge"] [9 :if [10 :var "and__0"] [11 :op "<" ["raw" "raw"] [12 :var "class-idx"] [13 :var "len"]] [14 :var "and__0"]]] [15 :any "dom nth"] [16 :any "op var"]]]]]
-cost none :any 2
+pipeline abi modules 172 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.data/default-capacity-for-class" ["class-idx"] [1 :let "caps" [2 :const "#'eve.deftype-proto.data/SLAB_CLASS_CAPACITIES"] [3 :let "len" [4 :op "count" ["any"] [5 :var "caps"]] [6 :if [7 :let "and__0" [8 :any "no-axiom vs.core/num-ge"] [9 :if [10 :var "and__0"] [11 :op "<" ["raw" "raw"] [12 :var "class-idx"] [13 :var "len"]] [14 :var "and__0"]]] [15 :any "dom nth"] [16 :const "#'eve.deftype-proto.data/DEFAULT_SLAB_CAPACITY"]]]]]
+cost none :any 8
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

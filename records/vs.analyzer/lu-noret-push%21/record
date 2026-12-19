@@ -3,27 +3,14 @@ name vs.analyzer/lu-noret-push!
 source src/vs/analyzer.vs
 span sha256:a4708f7a4967ccbb24130c1bd8096e5a0514c347cfcd6b2a37f6a4c5ed5ea5ad 154
 module fn fn.wasm sha256:348b2941ccc572aa2f533e310c683940ad973d434aba80c1b8dd15e2f6f61a18 656 kind=1
-module meta meta.wasm sha256:6e883f494349ba809b1533f19d2cfbf75dc6cc950a4110e258835c8480f2d7d6 666 kind=0
 leaf fn 0 "vs.analyzer/lu-noret"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "reset!"
 leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/lu-noret-push!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-noret-push!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01e"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

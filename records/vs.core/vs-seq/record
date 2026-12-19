@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/vs-seq
 source src/vs/core.vs
 span sha256:f45f7f99db8008b36b6cbb643a32b52b601155797e22d82f8f7c668e79a99b7a 7411
-module fn fn.wasm sha256:5de38dcf47d7064cc1e430a5843fd322829a158c98a19d4bdf5cb5eec91c4c0a 21799 kind=1
+module fn fn.wasm sha256:15063cb4ab4f4f33c2cd835410fcea3d6890624c3a1deace836d4198c6b9476a 23671 kind=1
 module meta meta.wasm sha256:9fb0e3e8b1b08e00898533f7d764aba1f5f6beb2bcd60aaaa3bb53ea068a9d6e 645 kind=0
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/coll-lazy?"
@@ -52,5 +52,7 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/cons-cell"]]]]]
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

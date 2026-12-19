@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-jdouble-big
 source src/vs/core.vs
 span sha256:2dc9161a335cae47d0ee920f5fab858867c11165d50e8be0efaf870191289490 1189
-module fn fn.wasm sha256:1726cb0362834c1161f4be5de02908427c1ccc0fe92be77ee08deaba2c057c63 2009 kind=1
-module meta meta.wasm sha256:f5e0824334b5401553793412a41ccf257de2c472a2e3c4d210a064ac2718c153 666 kind=0
+module fn fn.wasm sha256:9c7d503cb00109976934f9d33346ebb3fbe9b216bac343edc5aa25b3d9c2a070 2165 kind=1
 leaf fn 0 "vs.core/rt-finite?"
 leaf fn 1 "vs.core/rt-str1"
 leaf fn 2 "vs.core/prog-h-fmt-e-at"
@@ -23,20 +22,8 @@ leaf fn 15 "vs.core/rt-str-byte?"
 leaf fn 16 "0"
 leaf fn 17 "E"
 leaf fn 18 "Infinity"
-leaf meta 0 "vs.core/prog-h-jdouble-big"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-jdouble-big"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

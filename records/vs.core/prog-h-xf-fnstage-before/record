@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xf-fnstage-before
 source src/vs/core.vs
 span sha256:2b3dbc15e15de9373d4af8db6d6ea3bb26ce3d06b58d066fddb7e0f23ba9e9dc 155
-module fn fn.wasm sha256:d44b89fc79ca3e22427aed1abdf406c57b5b21f8fca99fa51856e8e68927c9f3 1653 kind=1
+module fn fn.wasm sha256:eb2381f4ec5addbf6436e34bc8da30a5cd3cd2cd1c05548b8928b16f713883fa 1809 kind=1
 module meta meta.wasm sha256:ee28355b257c4b9a3101f1b908152c92eab6232b3649e422c05e6a61a6a91445 691 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-seqat"
@@ -26,5 +26,6 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t1 :long t3] [:Arith :sub t2 :long t4] [:Join t3 t4 t2]] [:fn [[t0 t1] t2]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

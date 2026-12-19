@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.pool/fire-local!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:9fcf83ad7d36b1de97b158c960ec9ffaa634f302abceba7154215df58008b3b7 1135
-module meta meta.wasm sha256:179e8025680f2f79932795f7c7a1886370fd2a084e3e5b9e6b9c66b61d90e0f5 1046 kind=0
 module fn fn.wasm sha256:8de9944df539c49862a6d5a0b5a8e647cd7d80dae6a3100476ef716973b833d1 3352 kind=1 arity=66
-leaf meta 0 "eve.thread.pool/fire-local!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.pool"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fire-local!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A local scheduled item is due: a one-shot's entry put into the cell; a periodic run submitted as a run descriptor\x0a   that tells the timer when it ends. True when a periodic run went out."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01item"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:entry"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -68,13 +48,12 @@ leaf fn 41 "\x02:cell"
 leaf fn 42 "\x02:frame"
 leaf fn 43 "vs.core/rt-vec-lit"
 leaf fn 44 "eve.thread.pool/new-entry"
-inline eve.thread-host/self
-inline eve.thread.cell/-submit!
-inline eve.thread.cell/enqueue!
-inline eve.thread.descriptor/done?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Get t0 [:key :cell] t11] [:Get t0 [:key :name] t12] [:Get t0 [:key :opts] t8] [:Get t1 [:key :entry] [:atom t2]] [:Get t1 [:key :id] t13] [:Get t1 [:key :mode] t14] [:Get t1 [:key :work] t4] [:Get t2 [:key :cancel-requested] t3] [:Get t2 [:key :pool] t7] [:Get t2 [:key :state] t10] [:Get t4 [:key :fn] [:fn [[] t5]]] [:Get t4 [:key :frame] t6] [:Get t8 [:key :retry] t9]] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.pool/fire-local!" ["p" "item"] [1 :let "e" [2 :any "dom get"] [3 :if [4 :op "identical?" ["any" "any"] [5 :const :kw] [6 :any "dom get"]] [7 :let "_" [8 :if [9 :op "identical?" ["any" "any"] [10 :const :kw] [11 :any "dom get"]] [12 :call "eve.thread.cell/enqueue!" [13 :var "e"]] [14 :const nil]] [15 :const :false]] [16 :if [17 :any "no-axiom not"] [18 :let "timer" [19 :call "eve.thread-host/self"] [20 :let "call" [21 :any "dom get"] [22 :let "id" [23 :any "dom get"] [24 :let "run" [25 :fn []] [26 :let "_'1" [27 :call "eve.thread.cell/-submit!" [28 :any "dom get"] [29 :call "eve.thread.pool/new-entry" [30 :var "p"] [31 :any "map-items"] [32 :op "map" []]]] [33 :const :true]]]]]] [34 :const nil]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.pool/fire-local!" ["p" "item"] [1 :let "e" [2 :any "dom get"] [3 :if [4 :op "identical?" ["any" "any"] [5 :const ":once"] [6 :any "dom get"]] [7 :let "_" [8 :if [9 :op "identical?" ["any" "any"] [10 :const ":queued"] [11 :any "dom get"]] [12 :call "eve.thread.cell/enqueue!" [13 :var "e"]] [14 :const nil]] [15 :const :false]] [16 :if [17 :any "no-axiom not"] [18 :let "timer" [19 :call "eve.thread-host/self"] [20 :let "call" [21 :any "dom get"] [22 :let "id" [23 :any "dom get"] [24 :let "run" [25 :fn []] [26 :let "_'1" [27 :call "eve.thread.cell/-submit!" [28 :any "dom get"] [29 :call "eve.thread.pool/new-entry" [30 :var "p"] [31 :any "map-items"] [32 :op "map" []]]] [33 :const :true]]]]]] [34 :const nil]]]]]
 cost none :any 2
+caps wasi:clocks/wall-clock
+caps-path wasi:clocks/wall-clock eve.thread.pool/fire-local! eve.thread.pool/new-entry eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

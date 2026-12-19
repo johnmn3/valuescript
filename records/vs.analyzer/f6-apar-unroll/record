@@ -3,7 +3,6 @@ name vs.analyzer/f6-apar-unroll
 source src/vs/analyzer.vs
 span sha256:a552556a2c65ef4b42f2c2265ab2389ef8ffa389ec80c109ef13d8250ea5e8fa 2401
 module fn fn.wasm sha256:258a9d6044ba447a1fae282f03d6c8adccf4de424f6e9f042142a15cfb247e4c 7692 kind=1
-module meta meta.wasm sha256:41deaf3aa237d82e496d2446f93fd03835ea08a4e0786d92f3ef77344ed4126c 682 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/reader-accum-push"
@@ -20,25 +19,12 @@ leaf fn 12 "vs.analyzer/make-list"
 leaf fn 13 "vs.analyzer/f6-apar-stage?"
 leaf fn 14 "->"
 leaf fn 15 "vs.analyzer/f6-apar-unroll"
-leaf meta 0 "vs.analyzer/f6-apar-unroll"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-apar-unroll"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01bound"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f6-apar-drop-last
 inline vs.analyzer/f6-apar-thread-steps
 inline vs.analyzer/f6-apar-v3
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

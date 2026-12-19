@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ua-block
 source src/vs/analyzer.vs
 span sha256:a196f3f317b684b72da4d327b035b0a24e1783462da250b89d6b2e3fce6cf7ff 8074
-module fn fn.wasm sha256:45de5497a17dd52d4a2e783944dc0e926d7d1a7ef5a082744b2a1645e5955279 73603 kind=1
+module fn fn.wasm sha256:497c26f472b047f6bd49fa79567fabacdb9ccfeaaa626b21e9ef6be60dc6eec7 74279 kind=1
 module meta meta.wasm sha256:9637b660e9cb1fabbe30b1045f06d0cb1a51b2540c92fd95ad93c9f9f7f23a2b 783 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"
@@ -104,6 +104,7 @@ inline vs.analyzer/ua-sym
 inline vs.analyzer/ua-tracked
 inline vs.analyzer/ua-tuple
 inline vs.analyzer/ua-vols-now
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long :long t0 :nil :boolean [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :nil]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long :long t0 :nil :boolean [:or :nil t1] [:or :nil t2]] :nil]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

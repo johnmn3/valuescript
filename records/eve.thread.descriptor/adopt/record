@@ -2,27 +2,7 @@ vs-record 1
 name eve.thread.descriptor/adopt
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:8813d26e8095f9288a8dd8c40afe4a60e0e64237dbdf71a99314a31526163203 772
-module meta meta.wasm sha256:4a1520afea8f862c0593e76ea2280ed435ece7a9bbe14011c65850b767c5e98d 1109 kind=0
 module fn fn.wasm sha256:a66101c66f75b71575dfc6480dbf660fc585b506a58df31c090b31908cf4e074 2368 kind=1 arity=67
-leaf meta 0 "eve.thread.descriptor/adopt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.thread.descriptor"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01adopt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "d adopted from dead-owner, whose thread has died: with :retry :restart back to :queued (no owner, no claim \xe2\x80\x94 the\x0a   next claim makes attempt + 1), with :retry :never :failed with {:owner-died dead-owner}. Unchanged unless d is\x0a   running or blocked with dead-owner its owner."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01d"
-leaf meta 12 "\x01dead-owner"
-leaf meta 13 "\x01now"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:running"
 leaf fn 1 "\x02:blocked"
 leaf fn 2 "set"
@@ -65,10 +45,11 @@ leaf fn 38 "\x02:data"
 leaf fn 39 "\x02:owner-died"
 leaf fn 40 "\x02:done"
 leaf fn 41 "\x02:failed"
-inline eve.thread.descriptor/step
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t0 [:key :state] :string [:map t4 t5]] [:Assoc t0 [:key :state] :string [:map t6 t7]] [:Get t0 [:key :id] :string] [:Get t0 [:key :owner] t8] [:Get t0 [:key :retry] t9] [:Get t0 [:key :state] :string] [:Join [:map t4 t5] [:map t6 t7] t10] [:Join t10 t0 t3]] [:fn [[t0 t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.thread.descriptor/adopt" ["d" "dead-owner" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom contains?"] [4 :if [5 :var "and__0"] [6 :any "= of other than numbers and chars"] [7 :var "and__0"]]] [8 :if [9 :op "identical?" ["any" "any"] [10 :const :kw] [11 :any "dom get"]] [12 :call "eve.thread.descriptor/step" [13 :var "d"] [14 :const :kw] [15 :any "op map"]] [16 :call "eve.thread.descriptor/step" [17 :var "d"] [18 :const :kw] [19 :any "map-items"]]] [20 :var "d"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.thread.descriptor/adopt" ["d" "dead-owner" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom contains?"] [4 :if [5 :var "and__0"] [6 :any "= of other than numbers and chars"] [7 :var "and__0"]]] [8 :if [9 :op "identical?" ["any" "any"] [10 :const ":restart"] [11 :any "dom get"]] [12 :call "eve.thread.descriptor/step" [13 :var "d"] [14 :const ":queued"] [15 :any "op map"]] [16 :call "eve.thread.descriptor/step" [17 :var "d"] [18 :const ":failed"] [19 :any "map-items"]]] [20 :var "d"]]]
 cost none :any 3
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

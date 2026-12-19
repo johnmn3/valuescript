@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.compiler-utils/dsl-list4
 vs.compiler-utils/pair
 vs.core/num-ge
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/ir-interop-target
 vs.jit-wasm/uni-r1-fi
 vs.jit-wasm/uni-reduce-init

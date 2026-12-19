@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fmt-hexfloat
 source src/vs/core.vs
 span sha256:af7318e7510cc29ccddbd99b57347a0569bb4d0f6a33cf71727f0854cbd0b9e4 682
-module fn fn.wasm sha256:67f292e0ad66d00b98a9a75e468bbc4ed9c6865e6d5c5030fe45b5e5ec6d19ac 5762 kind=1
+module fn fn.wasm sha256:b96b0fcedbf05af4cc44ac38a8cc2a993290221e8ed380999d8c08dc1f359688 6074 kind=1
 module meta meta.wasm sha256:620dc8cb21a5fccd134db53ec0d4c81b0d2568ddf6ea0d735129c7689d754b2d 719 kind=0
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -48,5 +48,7 @@ inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-upper
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :div t11 :double t12] [:Arith :div t5 :double t6] [:Arith :div t7 :double t8] [:Arith :div t9 :double t10] [:Arith :mul :long t13 t14] [:Arith :mul t15 :double t16] [:Arith :mul t17 :double t18] [:Arith :mul t19 :double t20] [:Arith :mul t22 :long t23] [:Arith :mul t9 :double t21] [:Arith :sub :long t14 t24] [:Arith :sub t13 [:any [:no-summary "vs.core/rt-strlen"]] t26] [:Arith :sub t25 :long t22] [:Arith :sub t3 [:any [:no-summary "vs.core/rt-strlen"]] t27] [:Join :long t28 t13] [:Join :long t4 t28] [:Join t1 t16 t15] [:Join t1 t18 t17] [:Join t1 t6 t5] [:Join t1 t8 t7] [:Join t15 t5 t29] [:Join t17 t7 t30] [:Join t19 t11 t25] [:Join t29 t1 t31] [:Join t31 t10 t32] [:Join t31 t12 t11] [:Join t31 t20 t19] [:Join t32 t21 t9]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-scat"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

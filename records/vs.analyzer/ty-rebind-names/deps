@@ -1,4 +1,2 @@
 atom
-vs.core/prog-h-def-var!
 vs.core/rt-kvmap-own
-vs.core/rt-var-of-fn

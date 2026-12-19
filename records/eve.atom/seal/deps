@@ -1,6 +1,5 @@
 clojure.core/aget
 clojure.core/alength
-clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 distinct
@@ -23,7 +22,6 @@ eve.int32/i32
 eve.mem/-load-i32
 eve.retire/reach
 eve.slab-io/read-bytes
-list
 range
 reduce
 sort
@@ -31,12 +29,9 @@ vs.core/char-count
 vs.core/num-band
 vs.core/num-lt
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

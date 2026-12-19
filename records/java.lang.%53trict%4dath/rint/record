@@ -1,8 +1,8 @@
 vs-record 1
 name java.lang.StrictMath/rint
 source src/java/lang/StrictMath.vs
-span sha256:014285e3923bd26794d7469af6828b5b983648f4b2804efc1ce9de51c6e92d40 37
-module fn fn.wasm sha256:a520ecc7d8cfabf25b72c68d5ae6ac66629e75023f27bdcf525f10bca9d2c1b1 2694 kind=1 arity=65
+span sha256:9a8e4167b3b4bee6c72ceda241dde70eb19e853b1ba7fea290a0c81c1a1cd0d7 38
+module fn fn.wasm sha256:d27fc1b990e598d0189503c91ae9af058c6c199d95810671cdde8f6e3ed1f457 3098 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -15,20 +15,28 @@ leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "class "
 leaf fn 10 " cannot be cast to class java.lang.Number ("
 leaf fn 11 "java."
-leaf fn 12 "clojure.string/starts-with?"
+leaf fn 12 "vs.core/char-starts-with?"
 leaf fn 13 " and java.lang.Number are in module java.base of loader 'bootstrap')"
-leaf fn 14 "str"
-leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "NaN?"
-leaf fn 18 "values-equal"
-leaf fn 19 "less-than"
-leaf fn 20 "java.lang.StrictMath/-nz"
-leaf fn 21 "lookup-value"
-leaf fn 22 "vs.core/rt-dbl"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t1 t2] [:Arith :div :long t3 t4] [:Arith :sub :long [:or :nil t0] t5] [:Arith :sub t2 :long t6] [:Join t5 [:or :nil t0] t1] [:Join t6 t1 t3]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.StrictMath/rint" ["a"] [1 :call "java.lang.StrictMath/-dbl" [2 :call "java.lang.StrictMath/-rint" [3 :call "java.lang.StrictMath/-d" [4 :var "a"]]]]]
+leaf fn 14 "vs.core/rt-str2-door"
+leaf fn 15 "vs.core/prog--str--2"
+leaf fn 16 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 17 "str"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "vs.core/rt-dbl"
+leaf fn 20 "NaN?"
+leaf fn 21 "=="
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/num-sub"
+leaf fn 24 "vs.core/rt-dbl-bits"
+leaf fn 25 "vs.core/num-double"
+leaf fn 26 "vs.core/num-float?"
+leaf fn 27 "java.lang.StrictMath/-nz"
+leaf fn 28 "lookup-value"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.StrictMath/rint" ["a"] [1 :call "java.lang.StrictMath/-dbl" [2 :call "java.lang.StrictMath/-rint" [3 :call "java.lang.StrictMath/-dd" [4 :var "a"]]]]]
 cost none :callee 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

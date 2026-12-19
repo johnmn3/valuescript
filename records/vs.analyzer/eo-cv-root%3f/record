@@ -3,28 +3,13 @@ name vs.analyzer/eo-cv-root?
 source src/vs/analyzer.vs
 span sha256:df1f157de615a491b69b6dcb202471c6b640f7e560fdd3e4312e5bc12269a2b2 170
 module fn fn.wasm sha256:9bd63eb8bd40f0bb54ed776c84d0d7ffcf69e6efc3652054d717fc5531d61b7e 1535 kind=1
-module meta meta.wasm sha256:c03e1b50e36cfcaa68ef6746038c75ff646f4d3591a6ab87f28f3c6567aee354 673 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/eo-cv-root?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-cv-root?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cv"
-leaf meta 10 "\x01q"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-rooted?
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Seqable t0 t2] [:Seqable t2 t3]] [:fn [[t0 t1] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

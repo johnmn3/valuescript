@@ -2,41 +2,23 @@ vs-record 1
 name java.util.AbstractSet/-add!
 source src/java/util/AbstractSet.vs
 span sha256:eb9a02e3901436d7611175768ca720bdb739506c06b8bd4d7faef91f45c23538 115
-module fn fn.wasm sha256:2503b6f5ef4f38b439ccee8cb7a5f0e9ee44c837b618b7384a7031e596ca0f55 2927 kind=1 arity=66
+module fn fn.wasm sha256:0a14bc33d59e737de91a5ac1efe687efce14af9a7cdb3723192885247cde5f65 1090 kind=1 arity=66
 leaf fn 0 "\x02:state"
-leaf fn 1 "get"
-leaf fn 2 "deref"
-leaf fn 3 "\x02:sorted"
-leaf fn 4 "true?"
-leaf fn 5 "\x02:es"
-leaf fn 6 "\x02:cmp"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.NullPointerException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "count"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "quot"
-leaf fn 16 "nth"
-leaf fn 17 "first"
-leaf fn 18 "compare"
-leaf fn 19 "fn?"
-leaf fn 20 "false?"
-leaf fn 21 "vs.interop/invoke"
-leaf fn 22 "second"
-leaf fn 23 "\x02:m"
-leaf fn 24 "contains?"
-leaf fn 25 "vs.core/rt-win-open"
-leaf fn 26 "vs.core/rt-win-q1"
-leaf fn 27 "vs.core/rt-win-q2"
-leaf fn 28 "clo-712b01867a104a7c"
-leaf fn 29 "vs.core/prog-h-state-swap-stmt2"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t2] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t4]]]] [:Get t3 [:key :es] t2] [:Get t3 [:key :m] t5] [:Get t3 [:key :sorted] t6] [:Get t5 [:or :nil t1] t7] [:Join :long t4 t8] [:Join :long t8 t9] [:Join [:tuple [:or :nil t1] t7] :nil t12] [:Join t10 :nil t11] [:Join t11 t12 t13] [:Seqable t10 t1] [:Seqable t2 t10]] [:fn [[t0 [:or :nil t1]] :boolean]]]
-pipeline abi modules 114 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "deref"
+leaf fn 4 "java.util.AbstractMap/-find"
+leaf fn 5 "vs.core/rt-win-open"
+leaf fn 6 "vs.core/rt-win-q1"
+leaf fn 7 "vs.core/rt-win-q2"
+leaf fn 8 "clo-712b01867a104a7c"
+leaf fn 9 "vs.core/prog-h-state-swap-stmt2"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t1] [:Get t0 [:key :state] [:atom t4]] [:Get t2 [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Get t4 [:key :cmp] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t5]]]] [:Get t4 [:key :es] t1] [:Get t4 [:key :m] t2] [:Get t4 [:key :sorted] t6] [:Join :long t5 t7] [:Join :long t7 t8] [:Join [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] t3] :nil t9]] [:fn [[t0 [:any [:no-summary "vs.core/prog--nth--2"]]] :boolean]]]
+pipeline abi modules 110 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractSet/-add!" ["this" "x"] [1 :if [2 :call "java.util.AbstractSet/-has?" [3 :var "this"] [4 :var "x"]] [5 :const :false] [6 :let "_" [7 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [8 :const :true]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

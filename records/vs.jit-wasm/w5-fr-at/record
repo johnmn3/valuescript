@@ -3,25 +3,10 @@ name vs.jit-wasm/w5-fr-at
 source src/vs/jit_wasm.vs
 span sha256:357b2b073f977e32a206889358ff56469ad237765c1c1edb8ddfd50842a0d7ae 196
 module fn fn.wasm sha256:a1f4653a6cae91649468ce12df9b0f581f822ae52dc0d0d23e3228fb0ab76aab 2150 kind=1
-module meta meta.wasm sha256:1979af091beaa6777655cebba995eed768e5d5f3ef25cda1938cc0ebfd1e0179 667 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-fr-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-fr-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fr"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join t3 t4 t5] [:Join t3 t5 t6] [:Join t4 t6 t7] [:Join t4 t7 t2] [:Seqable t0 t8] [:Seqable t4 t3] [:Seqable t8 t4]] [:fn [[t0 t1] t2]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

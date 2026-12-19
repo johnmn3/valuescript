@@ -3,22 +3,9 @@ name vs.jit-wasm/uni-eq-off
 source src/vs/jit_wasm.vs
 span sha256:9671489cfd6aa663dca79373fb1b56f3187b55acd163bb8a5a7941011aadbd2f 54
 module fn fn.wasm sha256:200cd332096461f6a70c6aa6f1f676a2b70b4a0cc9aeea29c7bff36afddade47 365 kind=1
-module meta meta.wasm sha256:cf1d7f7388c2046a327f3683f2e8d98762bf13db5f4f3bf272f6305c42bbadde 642 kind=0
 leaf fn 0 "="
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
-leaf meta 0 "vs.jit-wasm/uni-eq-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-eq-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]
+caps
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

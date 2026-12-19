@@ -2,27 +2,8 @@ vs-record 1
 name eve.atom/init-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:cfde44ec45f3073a1aa600dfd95fdc39c2ae744e5a5ca18ed8da4e2ced2b8623 1815
-module meta meta.wasm sha256:fd302e13bcca1b831f9fb308219a69d1d9e14c0969f5b15c1bd0478b7300492d 1400 kind=0
 module fn fn.wasm sha256:4c5a05e98099c0a36e8555233f909ff00c0bfe0a5ebd6aeb72ca5309879fee93 459 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:667c0d2e3e6d0fdf035ba33a8049894672e2b763e6fcb1ba3c799e04872987fc 3347 kind=1 arity=66
-leaf meta 0 "eve.atom/init-domain-root!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01init-domain-root!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Write the V2 domain root header into root-r (any IMemRegion): epoch,\x0a   worker registry, atom table, the hold words, and the magic last \xe2\x80\x94 a\x0a   process joining a domain while its creator writes it reads the root once\x0a   the magic is there (await-domain-root!). Slab allocation is the caller's\x0a   job. HOLD (default 0) is the hold word's first value: a jlog domain's\x0a   creator writes HOLD_RECOVERING, so no joiner recovers the log or claims a\x0a   slot before the creator has laid the log down and holds its own slot\x0a   (eve-mmap-journal-plan \xc2\xa74.4 step 5). Returns root-r."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01hold"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/init-domain-root!"
 leaf fn.1 0 "eve.deftype-proto.data/ROOT_ATOM_PTR_OFFSET"
 leaf fn.1 1 "lookup-value"
@@ -52,11 +33,10 @@ leaf fn.1 24 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn.1 25 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
 leaf fn.1 26 "eve.deftype-proto.data/ROOT_MAGIC_OFFSET"
 leaf fn.1 27 "eve.deftype-proto.data/ROOT_MAGIC_V2"
-inline eve.deftype-proto.data/atom-slot-offset
-inline eve.mem/-store-i32!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0] t0] [[t1 t2] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/init-domain-root!" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

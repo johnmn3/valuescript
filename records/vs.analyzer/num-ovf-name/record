@@ -3,7 +3,6 @@ name vs.analyzer/num-ovf-name
 source src/vs/analyzer.vs
 span sha256:da608f36263a75cd260324b9e42db03b2fc03ec6121d8f07ed01822ea1889ba4 342
 module fn fn.wasm sha256:b60d9c256318f892b5c7ba9828c20e6503d7cf8ccb000293c050ea9e50df2df9 3863 kind=1
-module meta meta.wasm sha256:f602347340efeb14f04053e7db22e3cd54c4f90d7f38599a479a693d448f3fd6 675 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/__vs-long-overflow-throw?"
@@ -21,22 +20,8 @@ leaf fn 13 "vs.analyzer/num-incx-name"
 leaf fn 14 "lookup-value"
 leaf fn 15 "vs.core/num-dec"
 leaf fn 16 "vs.analyzer/num-decx-name"
-leaf meta 0 "vs.analyzer/num-ovf-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-ovf-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01t"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ovf-throw?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

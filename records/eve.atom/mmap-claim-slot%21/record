@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/mmap-claim-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:10d20dff3d74e1740cbe9a09d3b15ab4dde96dc3990b0b7db3b14133ab3e9da2 1437
-module meta meta.wasm sha256:ff62341d99b21cfdd4fe18ff5ca794ab617474677a83f7461a8ab8c9768cdf36 1048 kind=0
 module fn fn.wasm sha256:1fb5518399abbc409743cddbefbaa2bc529c7556160027a07d15d6a7cdb9ee7b 3239 kind=1 arity=65
-leaf meta 0 "eve.atom/mmap-claim-slot!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mmap-claim-slot!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "CAS-scan the worker registry for the first INACTIVE slot; failing that,\x0a   reclaim a stale ACTIVE one. Stores ACTIVE, zeroes CURRENT_EPOCH, returns\x0a   the slot index. Throws when all 256 slots are live."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.deftype-proto.data/MAX_WORKERS"
 leaf fn 2 "lookup-value"
@@ -54,14 +35,10 @@ leaf fn 28 "mmap-atom: no free worker slot in .root"
 leaf fn 29 "vs.core/rt-kvmap-own"
 leaf fn 30 "ex-info"
 leaf fn 31 "throw-error"
-inline eve.atom/heartbeat-stale?
-inline eve.atom/worker-slot-offset
-inline eve.mem/-cas-i32!
-inline eve.mem/-load-i32
-inline eve.mem/-store-i32!
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/mmap-claim-slot!" ["root-r"] [1 :let "or__0" [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "op < on a non-number"] [6 :let "status-off" [7 :call "eve.atom/worker-slot-offset" [8 :var "i"] [9 :any "op var"]] [10 :let "witness" [11 :call "eve.mem/-cas-i32!" [12 :var "root-r"] [13 :var "status-off"] [14 :any "op var"] [15 :any "op var"]] [16 :if [17 :any "no-axiom =="] [18 :let "_" [19 :call "eve.mem/-store-i32!" [20 :var "root-r"] [21 :call "eve.atom/worker-slot-offset" [22 :var "i"] [23 :any "op var"]] [24 :const 0]] [25 :var "i"]] [26 :recur [27 :any "op inc on a non-number"]]]]] [28 :const nil]]] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :let "or__1" [33 :loop [["i'1" [34 :const 0]]] [35 :if [36 :any "op < on a non-number"] [37 :let "status" [38 :call "eve.mem/-load-i32" [39 :var "root-r"] [40 :call "eve.atom/worker-slot-offset" [41 :var "i'1"] [42 :any "op var"]]] [43 :if [44 :let "and__0" [45 :any "no-axiom =="] [46 :if [47 :var "and__0"] [48 :call "eve.atom/heartbeat-stale?" [49 :var "root-r"] [50 :var "i'1"]] [51 :var "and__0"]]] [52 :let "witness'1" [53 :call "eve.mem/-cas-i32!" [54 :var "root-r"] [55 :call "eve.atom/worker-slot-offset" [56 :var "i'1"] [57 :any "op var"]] [58 :any "op var"] [59 :any "op var"]] [60 :if [61 :any "no-axiom =="] [62 :let "_'1" [63 :call "eve.mem/-store-i32!" [64 :var "root-r"] [65 :call "eve.atom/worker-slot-offset" [66 :var "i'1"] [67 :any "op var"]] [68 :const 0]] [69 :var "i'1"]] [70 :recur [71 :any "op inc on a non-number"]]]] [72 :recur [73 :any "op inc on a non-number"]]]] [74 :const nil]]] [75 :if [76 :var "or__1"] [77 :var "or__1"] [78 :any "op throw"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/mmap-claim-slot!" ["root-r"] [1 :let "or__0" [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "op < on a non-number"] [6 :let "status-off" [7 :call "eve.atom/worker-slot-offset" [8 :var "i"] [9 :const "#'eve.deftype-proto.data/OFFSET_WS_STATUS"]] [10 :let "witness" [11 :call "eve.mem/-cas-i32!" [12 :var "root-r"] [13 :var "status-off"] [14 :const "#'eve.deftype-proto.data/WORKER_STATUS_INACTIVE"] [15 :const "#'eve.deftype-proto.data/WORKER_STATUS_ACTIVE"]] [16 :if [17 :any "no-axiom =="] [18 :let "_" [19 :call "eve.mem/-store-i32!" [20 :var "root-r"] [21 :call "eve.atom/worker-slot-offset" [22 :var "i"] [23 :const "#'eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"]] [24 :const 0]] [25 :var "i"]] [26 :recur [27 :any "op inc on a non-number"]]]]] [28 :const nil]]] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :let "or__1" [33 :loop [["i'1" [34 :const 0]]] [35 :if [36 :any "op < on a non-number"] [37 :let "status" [38 :call "eve.mem/-load-i32" [39 :var "root-r"] [40 :call "eve.atom/worker-slot-offset" [41 :var "i'1"] [42 :const "#'eve.deftype-proto.data/OFFSET_WS_STATUS"]]] [43 :if [44 :let "and__0" [45 :any "no-axiom =="] [46 :if [47 :var "and__0"] [48 :call "eve.atom/heartbeat-stale?" [49 :var "root-r"] [50 :var "i'1"]] [51 :var "and__0"]]] [52 :let "witness'1" [53 :call "eve.mem/-cas-i32!" [54 :var "root-r"] [55 :call "eve.atom/worker-slot-offset" [56 :var "i'1"] [57 :const "#'eve.deftype-proto.data/OFFSET_WS_STATUS"]] [58 :const "#'eve.deftype-proto.data/WORKER_STATUS_ACTIVE"] [59 :const "#'eve.deftype-proto.data/WORKER_STATUS_ACTIVE"]] [60 :if [61 :any "no-axiom =="] [62 :let "_'1" [63 :call "eve.mem/-store-i32!" [64 :var "root-r"] [65 :call "eve.atom/worker-slot-offset" [66 :var "i'1"] [67 :const "#'eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"]] [68 :const 0]] [69 :var "i'1"]] [70 :recur [71 :any "op inc on a non-number"]]]] [72 :recur [73 :any "op inc on a non-number"]]]] [74 :const nil]]] [75 :if [76 :var "or__1"] [77 :var "or__1"] [78 :any "op throw"]]]]]]
 cost none :any 5
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

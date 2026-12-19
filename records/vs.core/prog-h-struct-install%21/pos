@@ -21,7 +21,7 @@ b0+139 0 0 0 0 0
 == clo-9e0f3103de4ff1ad
 vs-pos 1 relative
 b0+27 2 3 60 3 86 vs.core/prog-h-struct-get
-b0+968 0 0 0 0 0
+b0+1124 0 0 0 0 0
 == clo-1d446712ed2cd006
 vs-pos 1 relative
 b0+11 2 4 56 4 78 vs.core/prog-h-struct-type

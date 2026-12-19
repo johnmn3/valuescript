@@ -3,7 +3,6 @@ name vs.macros/-leg-layout
 source src/vs/macros.vs
 span sha256:d2dfa50f0ba7226da50ec386b32655cb2004645f0a71bba66d6168521c1d0f5f 446
 module fn fn.wasm sha256:0b519e09b7aa0eb2b0b380d0932e6532ecb1c40d749bb5f1c4eea69bc164928e 20178 kind=1
-module meta meta.wasm sha256:cae6e030e4051a4dfdad789ad8620b04dc875413ad9df584280f5fe70d211b04 692 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -26,22 +25,6 @@ leaf fn 18 "vs.reader-host/keyword"
 leaf fn 19 "vs.form-runtime/isVector"
 leaf fn 20 "vs.form-runtime/isList"
 leaf fn 21 "vs.form-runtime/makeVector"
-leaf meta 0 "vs.macros/-leg-layout"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-leg-layout"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qname"
-leaf meta 10 "\x01names"
-leaf meta 11 "\x01hints"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-kw
@@ -51,5 +34,7 @@ inline vs.macros/-leg-size
 inline vs.macros/-make-vector
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2] [[:Join t0 :string :string]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

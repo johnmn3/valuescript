@@ -3,7 +3,6 @@ name vs.analyzer/eo-flag!
 source src/vs/analyzer.vs
 span sha256:350aaca32c4de04a9037025f5fad92e676dc193ef8db65f357648bcfc4af252c 132
 module fn fn.wasm sha256:3306b6c863be6fbc09e3ad3eb9670ccf28232973b26e0151410874d4665d9fe9 2984 kind=1
-module meta meta.wasm sha256:ce94e48166d4856fc99a3d5b88c56983315d90cd4e4bc83b01c67a4d910d0268 666 kind=0
 leaf fn 0 "vs.analyzer/eo-rf"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,24 +15,11 @@ leaf fn 8 "conj"
 leaf fn 9 "vs.core/rt-supersede"
 leaf fn 10 "reset!"
 leaf fn 11 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/eo-flag!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-flag!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-vset
 type 1 [:fn [[:long :long] :nil]]
 typed 0 long,long>any fn$t0
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,27 +2,7 @@ vs-record 1
 name eve.digest/root-hash
 source vendor/eve/src/eve/digest.cljc
 span sha256:57871f2f7b309269e905847f8cfb4dde8d9260c86ae1f62aa9d6fcab730cf30a 683
-module meta meta.wasm sha256:fb066bd13c0a448a60d607ae1555f04a53b89e4dd092305285f319be1485c27c 1144 kind=0
 module fn fn.wasm sha256:e870b6bc24555ff313a3995fa47f98ce3986416babccbeb4a0e9e6404ee266c5 12882 kind=1 arity=67
-leaf meta 0 "eve.digest/root-hash"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.digest"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01root-hash"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The root's hash word: the latched word when the cache block carries\x0a   one, else (compute) \xe2\x80\x94 a 0-arg fn answering the resident hash exactly\x0a   as the caller computes it today \xe2\x80\x94 latched on the way out. The word is\x0a   stored and served verbatim. Always answers: with no cache (no row, a\x0a   full slab) it is exactly (compute)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01hdr"
-leaf meta 13 "\x01compute"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/cache-block"
 leaf fn 1 "eve.digest/FLAG_HASH"
 leaf fn 2 "lookup-value"
@@ -42,12 +22,11 @@ leaf fn 15 "vs.core/num-uint"
 leaf fn 16 "mmap/cas-i32!"
 leaf fn 17 "eve.deftype-proto.alloc/-sio-cas-i32!"
 leaf fn 18 "=="
-inline eve.digest/latch!
-inline eve.digest/latched?
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 [:fn [[] t2]]] [:any [:no-summary "mmap/load-i32"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.digest/root-hash" ["sio" "hdr" "compute"] [1 :let "blk" [2 :call "eve.digest/cache-block" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :let "and__0" [7 :var "blk"] [8 :if [9 :var "and__0"] [10 :call "eve.digest/latched?" [11 :var "sio"] [12 :var "blk"] [13 :any "op var"]] [14 :var "and__0"]]] [15 :call "eve.slab-io/read-i32" [16 :var "sio"] [17 :var "blk"] [18 :any "op var"]] [19 :let "h" [20 :any "lcall"] [21 :let "_" [22 :let "when_let__0" [23 :let "or__0" [24 :var "blk"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :call "eve.digest/ensure-block!" [29 :var "sio"] [30 :var "hdr"]]]] [31 :if [32 :var "when_let__0"] [33 :let "b" [34 :var "when_let__0"] [35 :call "eve.digest/latch!" [36 :var "sio"] [37 :var "b"] [38 :any "op var"] [39 :fn []]]] [40 :const nil]]] [41 :var "h"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.digest/root-hash" ["sio" "hdr" "compute"] [1 :let "blk" [2 :call "eve.digest/cache-block" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :let "and__0" [7 :var "blk"] [8 :if [9 :var "and__0"] [10 :call "eve.digest/latched?" [11 :var "sio"] [12 :var "blk"] [13 :const "#'eve.digest/FLAG_HASH"]] [14 :var "and__0"]]] [15 :call "eve.slab-io/read-i32" [16 :var "sio"] [17 :var "blk"] [18 :const "#'eve.digest/F_HASHWORD"]] [19 :let "h" [20 :call "@compute"] [21 :let "_" [22 :let "when_let__0" [23 :let "or__0" [24 :var "blk"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :call "eve.digest/ensure-block!" [29 :var "sio"] [30 :var "hdr"]]]] [31 :if [32 :var "when_let__0"] [33 :let "b" [34 :var "when_let__0"] [35 :call "eve.digest/latch!" [36 :var "sio"] [37 :var "b"] [38 :const "#'eve.digest/FLAG_HASH"] [39 :fn []]]] [40 :const nil]]] [41 :var "h"]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.jit-wasm/w7i-contains?
 source src/vs/jit_wasm.vs
 span sha256:4a2a1d9d6c3faaa152be8f6c79f0f1f810c8b83e574d53501660548e7715b70f 1309
 module fn fn.wasm sha256:8f29fc336f4fae17bb8822f494d001c2227d9c3047fae046f4522e0f31c829f1 9540 kind=1
-module meta meta.wasm sha256:35c2e732c1e5ef5f1a1da489cf33d24dc59d6e9cad31cad9cd04d974547a69df 701 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref-count"
@@ -14,22 +13,7 @@ leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 9 "vs.jit-wasm/ir-count"
-leaf meta 0 "vs.jit-wasm/w7i-contains?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w7i-contains?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01target"
-leaf meta 11 "\x01loop-stop"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

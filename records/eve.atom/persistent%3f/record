@@ -2,25 +2,7 @@ vs-record 1
 name eve.atom/persistent?
 source vendor/eve/src/eve/atom.cljc
 span sha256:bb9ef45fa254f8103ad450d4433973929ae9b68733f3670a11d8d79d780c62c5 583
-module meta meta.wasm sha256:40e6986c6366ad6bc992afc22ed9c6072525cb574a85d40af19090c28effa8fe 1082 kind=0
 module fn fn.wasm sha256:6d28da6a3c2c504edaad18b975dfa2a2528c6ac489e4e9b68c0356d91dc1c3cd 1842 kind=1 arity=65
-leaf meta 0 "eve.atom/persistent?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01persistent?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "True for a value inside an atom: slab-backed, rooted in a domain (built in\x0a   a swap!, or read inside a swap! or a $ region). False for flat data \xe2\x80\x94 what\x0a   every exit from an atom delivers, and what eve constructors give outside\x0a   every atom (the value model, docs/ds-in-eve/EVE-FIX-PLAN.md \xc2\xa70)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "some?"
 leaf fn 1 "string?"
 leaf fn 2 "number?"
@@ -36,11 +18,10 @@ leaf fn 11 "vs.core/rt-ptc-call1"
 leaf fn 12 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 13 "=="
 leaf fn 14 "boolean"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "boolean"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/persistent?" ["x"] [1 :any "no-axiom boolean"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -6,6 +6,6 @@ module meta meta.wasm sha256:70b8ef9cd6753a22d66768fd754edff5f989c9df7b679109de7
 leaf meta 0 "java.util.Collections/unmodifiableNavigableMap"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 114 stream
+pipeline abi modules 111 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

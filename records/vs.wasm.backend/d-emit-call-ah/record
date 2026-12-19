@@ -4,7 +4,6 @@ source src/vs/wasm/backend.vs
 span sha256:888f338663e31f9ec08d5feca7272bc32393cf0128614cabca60b8021ea4704f 831
 module fn fn.wasm sha256:b827c7d788fef7f01f1cf7ca65cd597e0cb797223075efb41ae8148584c6c98d 1664 kind=1
 module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:a30f172360f8e711d856a970a2ac72d01915653dc7c7ef0038a24c40a25de02e 483 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
-module meta meta.wasm sha256:045c56d513def4a2b164b7c241f94f53f0aa1f75023756c5b4f2ba30e5bedf72 1064 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-ah-locals"
 leaf fn 2 "identity"
@@ -31,28 +30,11 @@ leaf clo-b609b10e5d9bc972 2 "l"
 leaf clo-b609b10e5d9bc972 3 "str"
 leaf clo-b609b10e5d9bc972 4 "vs.reader-host/sym"
 leaf clo-b609b10e5d9bc972 5 "vs.compiler-utils/dsl-list3"
-leaf meta 0 "vs.wasm.backend/d-emit-call-ah"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-call-ah"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-call-ah: the call, its held arguments' scratch locals zeroed first (the zeros are statements ahead of the call), and the\x0a   holds given back once the answer is taken \xe2\x80\x94 an i32 answer passes through nested r.l calls, an f64 one is parked in the numbox\x0a   scratch (d-rel-all), the last argument first"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-call-plain
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,32 +2,16 @@ vs-record 1
 name eve.hamt-util/xxh3-128-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:03df83f7c6c742e3c822c21f98c0d11d25cbdec7c85b35f54b52f8df75d34b15 230
-module meta meta.wasm sha256:4a1fb6a06932f7cd4d5da3598247ccad57ba94c6ac9a08f6d2a86a8e61877301 927 kind=0
 module fn fn.wasm sha256:0562e1e6776a0eda60c0c37dcb6b591498b9df1f04fca8d417e3782c7ce13e7b 669 kind=1 arity=65
-leaf meta 0 "eve.hamt-util/xxh3-128-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-util"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01xxh3-128-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "eve's hash of a byte array: XXH3-128, seed 0, default secret.\x0a   Returns 16 big-endian digest bytes, identical on JVM and CLJS."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01buf"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-util/xxh3-128-native-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "eve.hamt-util/xxh3-128-portable"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.hamt-util/xxh3-128-bytes" ["buf"] [1 :let "if_let__0" [2 :any "dom deref"] [3 :if [4 :var "if_let__0"] [5 :let "f" [6 :var "if_let__0"] [7 :any "lcall"]] [8 :call "eve.hamt-util/xxh3-128-portable" [9 :var "buf"]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

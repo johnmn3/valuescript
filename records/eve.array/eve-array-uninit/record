@@ -2,28 +2,8 @@ vs-record 1
 name eve.array/eve-array-uninit
 source vendor/eve/src/eve/array.cljc
 span sha256:0c999535aa95cc60ca50cc65ab75973a14273987309e47cb1fb37810b80d6d72 526
-module meta meta.wasm sha256:dc14f18ba33d085b44950dddedc8638333867fec948a02a4abbad31dc269e055 1119 kind=0
 module fn fn.wasm sha256:707de915c978dd344637d5553216ac3290b6e67e47b4afee82c9f8233b294909 844 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:b5cf5a12a068f6b3adf0a2776687f8e18cf6eca91982bfea366f817f6ae22911 17546 kind=1 arity=67
-leaf meta 0 "eve.array/eve-array-uninit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.array"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eve-array-uninit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Allocate a typed array without zero-filling the data region.\x0a   Use when the caller will immediately overwrite all elements.\x0a   On CLJS, SAB memory is zero-initialized by spec, so this is safe even\x0a   if only partially written.\x0a   sio-first variant takes an explicit ISlabIO."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-kw"
-leaf meta 12 "\x01n"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01sio"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -87,12 +67,11 @@ leaf fn.1 50 "vs.core/rt-kvmap-own"
 leaf fn.1 51 "vs.core/rt-typed-t"
 leaf fn.1 52 "vs.core/num-add"
 leaf fn.1 53 "mmap/i32"
-inline eve.array/default-sio
-inline eve.array/make-eve-array-instance
-inline eve.array/type-kw->subtype
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add :long t3 t4] [:Arith :add :long t5 t6] [:Arith :add t1 :long t7] [:Arith :add t7 :long t8] [:Arith :mul t0 :long t3] [:Arith :mul t2 :long t5]] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-typed-t"]]] [[t1 :string t2] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/eve-array-uninit" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc raw-memory
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -6,6 +6,6 @@ module meta meta.wasm sha256:399dcaaf8274d60833b4cc8484012d287845e76e68134f692dd
 leaf meta 0 "eve.deftype-proto.serialize/bin-length"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 354 stream
+pipeline abi modules 245 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,13 +2,17 @@ vs-record 1
 name java.lang.Long/-reverse32
 source src/java/lang/Long.vs
 span sha256:ca0b70e970393f3b6a48cff18cc4fed0bb0b91bccb98db4e5afe3aa18974bffc 191
-module fn fn.wasm sha256:1adc318b37f8cbde53b943998acb754073e3650e3866c222b783734de839f159 839 kind=1 arity=65
-leaf fn 0 "values-equal"
-leaf fn 1 "quot"
+module fn fn.wasm sha256:e0b144d1193cc2b89b4f9e75b9e62c7e70fe2c29fd9b69dc6a9311301e22cc71 1140 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-quot"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 t3 t4] [:Arith :mul :long t5 t6] [:Arith :mul t1 :long t2] [:Arith :quot t7 :long t5] [:Arith :sub t7 t6 t3] [:Join :long t4 t1] [:Join t0 t5 t7]] [:fn [[t0] t1]]]
-pipeline abi modules 90 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Long/-reverse32" ["u"] [1 :loop [["k" [2 :const 0]] ["u'1" [3 :var "u"]] ["r" [4 :const 0]]] [5 :if [6 :any "no-axiom ="] [7 :var "r"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom quot"] [11 :any "no-axiom +"]]]]]
-cost none :any 6
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Long/-reverse32" ["u"] [1 :loop [["k" [2 :const 0]] ["u'1" [3 :var "u"]] ["r" [4 :const 0]]] [5 :if [6 :op "=" ["raw" "raw"] [7 :var "k"] [8 :const 32]] [9 :var "r"] [10 :recur [11 :op "+" ["raw" "raw"] [12 :var "k"] [13 :const 1]] [14 :op "quot" ["raw" "raw"] [15 :var "u'1"] [16 :const 2]] [17 :op "+" ["raw" "raw"] [18 :op "*" ["raw" "raw"] [19 :var "r"] [20 :const 2]] [21 :op "-" ["raw" "raw"] [22 :var "u'1"] [23 :op "*" ["raw" "raw"] [24 :const 2] [25 :op "quot" ["raw" "raw"] [26 :var "u'1"] [27 :const 2]]]]]]]]]
+cost none :loop 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog--aset--&
 source src/vs/core.vs
 span sha256:6dd1882e7e7a7be2d6952ebd9971eefa0c8c4fc1dca077d8c5fce6d511b5c55a 282
-module fn fn.wasm sha256:3a781e1f39bf8286a802d749df3d7e0b942c6c192174bfb594e7f47bfe43930a 1505 kind=1
-module meta meta.wasm sha256:060d2ef29aec6525bca8573ac2af9c815fd6ce696b730589ad3e0d99159e7fd1 656 kind=0
+module fn fn.wasm sha256:57a47e4edcafe8c1ac70f5376ce2acd62802e6297b15664280efcf6f37539670 1829 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -17,21 +16,9 @@ leaf fn 9 "vs.core/num-ge"
 leaf fn 10 "vs.core/rt-aget1"
 leaf fn 11 "vs.core/prog-h-aget-nil"
 leaf fn 12 "vs.core/prog--aset--3"
-leaf meta 0 "vs.core/prog--aset--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--aset--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--aget--2
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-acc-set"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

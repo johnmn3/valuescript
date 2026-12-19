@@ -3,7 +3,6 @@ name vs.analyzer/rv-read
 source src/vs/analyzer.vs
 span sha256:2e539dadc20730ff2d8a8b7cb7d2692886069f4c3bf09a7a409bf5bc49353675 859
 module fn fn.wasm sha256:d583562f5652f265a67d516e60fa04d287d62c5601831317e412156d3a78f154 3094 kind=1
-module meta meta.wasm sha256:b500968bcf6d1c293bd38da28392ffe4e5ac5974d39bb3be0d20186786729ba3 668 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -14,22 +13,9 @@ leaf fn 6 "vs.core/rt-text-subs2"
 leaf fn 7 "get"
 leaf fn 8 "vs.analyzer-scope/sc-lookup"
 leaf fn 9 "clojure.core"
-leaf meta 0 "vs.analyzer/rv-read"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rv-read"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01scope"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :nil [:tuple [:any [:no-summary "form-nth"]] [:any [:interop "name"]]] [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:or :nil [:tuple [:any [:no-summary "form-nth"]] [:any [:interop "name"]]] [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

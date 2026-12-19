@@ -3,7 +3,6 @@ name vs.reader/vs-check-arg-literals
 source src/vs/reader.vs
 span sha256:2548bfa1cc961fdaa2e52630475d807731bf8fa2d3168c9173c49939de7998f4 567
 module fn fn.wasm sha256:5d5fb8af7037e6c9e8df41534e2a5c680acb4e1449763a6f16b0d75821a2d63f 2236 kind=1
-module meta meta.wasm sha256:1a7b5b36d23ad8169dc5fdb033e0885377b76d67b61961e45ae31dcff5e74b04 679 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-text-subs3"
@@ -21,20 +20,8 @@ leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "vs.core/num-lt"
 leaf fn 15 "js-nth"
 leaf fn 16 "vs.reader/vs-check-arg-literals"
-leaf meta 0 "vs.reader/vs-check-arg-literals"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-check-arg-literals"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :nil]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

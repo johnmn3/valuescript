@@ -1,0 +1,9 @@
+vs-record 1
+name clo-5c21fa1d6a2d7306
+source src/vs/base/thread.vs
+span sha256:4580e5c576d32ace61749355437ffdae486939858a7595c18eeeb42fac1ec85c 233
+module clo-5c21fa1d6a2d7306 clo-5c21fa1d6a2d7306.wasm sha256:50b65677c0e96ba940092ba84c6e59f783f6aea35788688197017897e835cac1 486 kind=1 cid=clo-5c21fa1d6a2d7306 capc=0 argc=0 arity=64
+leaf clo-5c21fa1d6a2d7306 0 "vs.base.thread/mesh-pool-size"
+leaf clo-5c21fa1d6a2d7306 1 "lookup-value"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,32 +2,14 @@ vs-record 1
 name eve.flat.chunk/flat-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d5b4f159f0dd242dc97dc7e0dec18500070c0ef51303bb4f2222a4687082c75 529
-module meta meta.wasm sha256:f1b113eb453984f85bb40a19191f8f0830449abec248fab862731c91c6228ca8 1003 kind=0
-module fn fn.wasm sha256:7b62a30d9c8250b644e5e4190cb0a58da4f771272ec52f984cfcf9568c16b2d8 5734 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/flat-handle?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-handle?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "THE FAST HANDLE TEST: x implements IFlatHandle. On the JVM one instanceof for every eve handle type, a per-class\x0a   remembered answer for anything else; satisfies? where protocols generate no JVM interface."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:53d3eb1913fdcd8602c8f991dff5c3b73a5f4e55f79e27befb31ba41e150fb2e 5759 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IFlatHandle"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:name"
 leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "vs.interop/linearize"
@@ -44,9 +26,9 @@ leaf fn 19 "char?"
 leaf fn 20 "clojure.lang/IPersistentCollection"
 leaf fn 21 "vs.core/prog-h-vs-type"
 leaf fn 22 "/"
-leaf fn 23 "clojure.string/includes?"
+leaf fn 23 "vs.core/char-includes?"
 leaf fn 24 "vs.core/rt-typed-kind"
-leaf fn 25 "less-than"
+leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.core/prog-h-struct?"
 leaf fn 27 "vs.core/rt-kvmap-own"
 leaf fn 28 "getName"
@@ -71,13 +53,12 @@ leaf fn 46 "vs.core/rt-win-q1"
 leaf fn 47 "vs.core/rt-win-q2"
 leaf fn 48 "assoc"
 leaf fn 49 "vs.core/prog-h-state-swap-stmt4"
-inline eve.flat.chunk/class-satisfies?
-inline eve.flat.chunk/plain-non-handle?
-inline vs.interop/instance-of?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "boolean"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.flat.chunk/flat-handle?" ["x"] [1 :let "or__0" [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :call "eve.flat.chunk/class-satisfies?" [13 :const :kw] [14 :any "op var"] [15 :var "x"]] [16 :var "and__0"]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.flat.chunk/flat-handle?" ["x"] [1 :let "or__0" [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :call "eve.flat.chunk/class-satisfies?" [13 :const ":flat-handle"] [14 :const "#'eve.flat.chunk/IFlatHandle"] [15 :var "x"]] [16 :var "and__0"]]]]]]
 cost none :any 3
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

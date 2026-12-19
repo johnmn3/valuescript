@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 reader-symbol?
 str
 vs.analyzer/accumulator-2
@@ -11,9 +9,5 @@ vs.analyzer/mx-next-n
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

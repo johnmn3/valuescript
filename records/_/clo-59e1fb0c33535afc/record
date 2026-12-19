@@ -1,0 +1,25 @@
+vs-record 1
+name clo-59e1fb0c33535afc
+source src/clojure/lang/Murmur3.vs
+span sha256:47210c205d28cd6f8a8331f59d5d59a955296e582ad180ee7d695d0e24e5ce6a 315
+module clo-59e1fb0c33535afc clo-59e1fb0c33535afc.wasm sha256:44cca35ac976c2afe2df114974fe4fe416d0683188b39dfff048f182e686724a 3012 kind=1 cid=clo-59e1fb0c33535afc capc=0 argc=1 arity=65
+leaf clo-59e1fb0c33535afc 0 "transient"
+leaf clo-59e1fb0c33535afc 1 "vs.core/rt-indexed?"
+leaf clo-59e1fb0c33535afc 2 "vs.core/rt-count-raw"
+leaf clo-59e1fb0c33535afc 3 "vs.core/char-count"
+leaf clo-59e1fb0c33535afc 4 "vs.core/rt-lng-bits"
+leaf clo-59e1fb0c33535afc 5 "vs.core/rt-nth-door"
+leaf clo-59e1fb0c33535afc 6 "vs.core/prog--nth--2"
+leaf clo-59e1fb0c33535afc 7 "vs.core/num-int"
+leaf clo-59e1fb0c33535afc 8 "vs.core/rt-conj-door"
+leaf clo-59e1fb0c33535afc 9 "vs.core/prog--conj!--2"
+leaf clo-59e1fb0c33535afc 10 "reduced?"
+leaf clo-59e1fb0c33535afc 11 "unreduced"
+leaf clo-59e1fb0c33535afc 12 "vs.core/rt-range-parts"
+leaf clo-59e1fb0c33535afc 13 "vs.core/num-long"
+leaf clo-59e1fb0c33535afc 14 "seq"
+leaf clo-59e1fb0c33535afc 15 "first"
+leaf clo-59e1fb0c33535afc 16 "next"
+leaf clo-59e1fb0c33535afc 17 "persistent!"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

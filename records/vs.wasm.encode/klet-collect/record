@@ -2,44 +2,20 @@ vs-record 1
 name vs.wasm.encode/klet-collect
 source src/vs/wasm/encode.vs
 span sha256:3c96d118cbf8c517b0f94f983c4b2dc7b19750f112fd839592ec522f2baa2a3c 736
-module fn fn.wasm sha256:f43adccfa805563954fa19a9d29b02f84cb1dfccc3194b478e947734b35e81e0 5817 kind=1
-module meta meta.wasm sha256:02ef8a9938b146d25ad680c31cf209807015abf378a524ed94f5f7ecb7385e18 1002 kind=0
-leaf fn 0 "vs.form-runtime/isList"
-leaf fn 1 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:343f940cc54c26302bc000a80540b5787e0a13073656c01b7b5d114a5303bc03 5747 kind=1
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/num-gt"
-leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "\x01wasm\x00let"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.wasm.encode/klet-rows"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.compiler-utils/acc+"
 leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.wasm.encode/klet-collect"
-leaf fn 11 "vs.core/rt-drop-own"
-leaf meta 0 "vs.wasm.encode/klet-collect"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01klet-collect"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the (name type init) rows of every wasm/let in form, appended to the accumulator acc in transpile.vs collect-locals'\x0a   order: a let's own declarations, then its body's (U4.4-S2: a let anywhere in a kernel defn's body)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01acc"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/dsl-form?
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/head?
-type 1 [:fn [[[:any [:no-summary "vs.form-runtime/formNth"]] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]
+type 1 [:fn [[[:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/acc+"]]] [:any [:no-summary "vs.compiler-utils/acc+"]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

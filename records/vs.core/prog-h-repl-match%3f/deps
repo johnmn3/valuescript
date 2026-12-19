@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 not
 vs.core/prog--re-find--2
-vs.core/prog-h-def-meta!
 vs.core/prog-h-str1
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-regex?
 vs.core/rt-str-find
 vs.core/rt-truthy?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

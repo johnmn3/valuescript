@@ -6,7 +6,6 @@ module fn fn.wasm sha256:d3b8533004fa3a3ceb0fce9381df7fe8411cc08ff7e1ab249a76771
 module clo-3026508505976373 clo-3026508505976373.wasm sha256:6b6d66c5ad75d8fcbf0671e66a3fb42ee7a35f8876ce0dacec7db961d095ce36 1000 kind=1 cid=clo-3026508505976373 capc=0 argc=2
 module clo-c217812daa8d37c3 clo-c217812daa8d37c3.wasm sha256:cfa4f43cebfb9e18330b20ca03f8e5ea09401a754f711b5a7cbe9766b819233b 750 kind=1 cid=clo-c217812daa8d37c3 capc=0 argc=2
 module clo-2be92362fce8e42a clo-2be92362fce8e42a.wasm sha256:653232fe6f746ec69a612b69e363867eb7994f1d6f58a374423b2c636f74808b 2047 kind=1 cid=clo-2be92362fce8e42a capc=0 argc=2
-module meta meta.wasm sha256:67ec0198c71e218de61ff155a65e779ab7499c3a8da30c2d8bd5437abd218515 663 kind=0
 leaf fn 0 "clo-3026508505976373"
 leaf fn 1 "reduce"
 leaf fn 2 "clo-c217812daa8d37c3"
@@ -42,24 +41,12 @@ leaf clo-2be92362fce8e42a 3 "vs.core/rt-count-raw"
 leaf clo-2be92362fce8e42a 4 "vs.core/char-count"
 leaf clo-2be92362fce8e42a 5 "nth"
 leaf clo-2be92362fce8e42a 6 "conj"
-leaf meta 0 "vs.analyzer/ty-mk-or-all"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-mk-or-all"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ms"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-in?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t1 t2 t3] [:Counted t4] [:Join [:tuple] t3 t1] [:Join [:vec t5] [:vec t4] [:tuple]] [:Seqable t0 t4] [:Seqable t1 t5] [:Seqable t4 t2]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

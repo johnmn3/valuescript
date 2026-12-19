@@ -3,7 +3,6 @@ name vs.macros/-m08-missing-var?
 source src/vs/macros.vs
 span sha256:6f1536fefe1c5ea602b7c3252872c76169c583d661d3cc1255f167a4f18731ba 571
 module fn fn.wasm sha256:3bd641d9630275190e9a0390931d279e2fe3437d422096432cbe47a2aefb4f13 6753 kind=1
-module meta meta.wasm sha256:4b630684dc70336bc50a129ecea36e7fe7e9c9f943374fddce4915cb5db76579 728 kind=0
 leaf fn 0 "decimal?"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "denominator"
@@ -21,23 +20,8 @@ leaf fn 13 "sleep"
 leaf fn 14 "Thread/sleep"
 leaf fn 15 "file-seq"
 leaf fn 16 "resource"
-leaf meta 0 "vs.macros/-m08-missing-var?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-m08-missing-var?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

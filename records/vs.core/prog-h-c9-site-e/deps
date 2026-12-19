@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.core/file-range?
 vs.core/prog-h-c9-site-s
-vs.core/prog-h-def-meta!
 vs.core/rt-call2
 vs.core/rt-ident?
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

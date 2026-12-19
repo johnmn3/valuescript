@@ -2,12 +2,14 @@ vs-record 1
 name vs.base.thread/available-processors
 source src/vs/base/thread.vs
 span sha256:6db37adc591e333a4d1798ba32d68ca5a04d764ae4213c97906cf7e2de2dd1f1 47
-module fn fn.wasm sha256:fa39259611070aa3846bca89b3a0f6682fbf9420fc8fff7c29c879a42338b73d 436 kind=1 arity=64
+module fn fn.wasm sha256:50b65677c0e96ba940092ba84c6e59f783f6aea35788688197017897e835cac1 486 kind=1 arity=64
 leaf fn 0 "vs.base.thread/mesh-pool-size"
+leaf fn 1 "lookup-value"
 type 1 [:fn [[] :long]]
-pipeline abi modules 140 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 151 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.thread/available-processors" [] [1 :call "vs.base.thread/mesh-pool-size"]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

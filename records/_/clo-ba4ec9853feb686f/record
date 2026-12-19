@@ -2,16 +2,22 @@ vs-record 1
 name clo-ba4ec9853feb686f
 source src/java/lang/String.vs
 span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
-module clo-ba4ec9853feb686f clo-ba4ec9853feb686f.wasm sha256:0b466850c426448effb818a24b25f7f5c93f561414edaeaed532e74ac3ed59f6 1708 kind=1 cid=clo-ba4ec9853feb686f capc=0 argc=1 arity=65
+module clo-ba4ec9853feb686f clo-ba4ec9853feb686f.wasm sha256:cb453ef4bf4bda4be96884ca1d3b2d4246c48c56ac2578c20c730edea5e68dab 2008 kind=1 cid=clo-ba4ec9853feb686f capc=0 argc=1 arity=65
 leaf clo-ba4ec9853feb686f 0 "java.lang.String/units"
-leaf clo-ba4ec9853feb686f 1 "count"
-leaf clo-ba4ec9853feb686f 2 "transient"
-leaf clo-ba4ec9853feb686f 3 "persistent!"
-leaf clo-ba4ec9853feb686f 4 "nth"
-leaf clo-ba4ec9853feb686f 5 "greater-or-equal"
-leaf clo-ba4ec9853feb686f 6 "less-or-equal"
-leaf clo-ba4ec9853feb686f 7 "less-than"
-leaf clo-ba4ec9853feb686f 8 "conj!"
-leaf clo-ba4ec9853feb686f 9 "seq"
+leaf clo-ba4ec9853feb686f 1 "vs.core/rt-count-raw"
+leaf clo-ba4ec9853feb686f 2 "vs.core/char-count"
+leaf clo-ba4ec9853feb686f 3 "transient"
+leaf clo-ba4ec9853feb686f 4 "persistent!"
+leaf clo-ba4ec9853feb686f 5 "vs.core/rt-lng-bits"
+leaf clo-ba4ec9853feb686f 6 "vs.core/rt-nth-door"
+leaf clo-ba4ec9853feb686f 7 "vs.core/prog--nth--2"
+leaf clo-ba4ec9853feb686f 8 "vs.core/num-ge"
+leaf clo-ba4ec9853feb686f 9 "vs.core/num-le"
+leaf clo-ba4ec9853feb686f 10 "vs.core/num-sub"
+leaf clo-ba4ec9853feb686f 11 "vs.core/num-mul"
+leaf clo-ba4ec9853feb686f 12 "vs.core/num-add"
+leaf clo-ba4ec9853feb686f 13 "vs.core/rt-conj-door"
+leaf clo-ba4ec9853feb686f 14 "vs.core/prog--conj!--2"
+leaf clo-ba4ec9853feb686f 15 "seq"
 layout value
-minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-7ef5231f5ee460db
+source src/vs/base/region.vs
+span sha256:d8d1bafc1deb2c2bd05d54f52e605b7b899156842cb35482534ffb9017cdce32 270
+module clo-7ef5231f5ee460db clo-7ef5231f5ee460db.wasm sha256:33f52e79512dacd8e3bbff5dda3bb2523400f5a5507f470eb9cdd2a49854c19a 755 kind=1 cid=clo-7ef5231f5ee460db capc=2 argc=0 arity=66
+leaf clo-7ef5231f5ee460db 0 "vs.core/rt-lng-bits"
+leaf clo-7ef5231f5ee460db 1 "mmap/bytes!"
+leaf clo-7ef5231f5ee460db 2 "mmap/store-i32!"
+leaf clo-7ef5231f5ee460db 3 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

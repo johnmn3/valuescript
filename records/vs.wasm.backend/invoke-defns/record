@@ -3,7 +3,6 @@ name vs.wasm.backend/invoke-defns
 source src/vs/wasm/backend.vs
 span sha256:e62434becd46d51a277981e7d26fcf9735f37d7d964a3226a9db3f350be9558a 4105
 module fn fn.wasm sha256:9d529d2c23af18342e1b8ff13d5a1af5cf50318f6330d23176efd73f92709b82 5271 kind=1
-module meta meta.wasm sha256:46f22578628ebd87d977aed08290b007ac3d666c58ec686cce4f4f475abf41b6 3061 kind=0
 leaf fn 0 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 1 "true?"
 leaf fn 2 "vs.compiler-utils/acc"
@@ -49,29 +48,13 @@ leaf fn 41 "vs.core/num-gt"
 leaf fn 42 "vs.core/num-equals"
 leaf fn 43 "vs.core/num-lt"
 leaf fn 44 "vs.core/num-double"
-leaf meta 0 "vs.wasm.backend/invoke-defns"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01invoke-defns"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "THE ROW'S ENTRIES (model-migration U2.3 (2); dynamic-link-abi.md \xc2\xa74.1, \xc2\xa710a): under THE SESSION's exec\x0a   (`__vs-session-exec?`, program-runtime: ses_open's flag, the dev image's compile) a fn def's module of arity <= 8 also\x0a   exports the closure ABI's invoke.d0-d3 \xe2\x80\x94 `invoke.d<k>(cid, blk, a0 \xe2\x80\xa6 ak-1) -> i32` \xe2\x80\x94 so the loader can give the record\x0a   a row and its def's fn value (cid = the row) publishes through the Var: at arity <= 3 invoke.d<arity> calls $entry with\x0a   the args; at 4 \xe2\x80\xa6 8 invoke.d1 is the PACKED entry (packed-body, D0-32: the row the image's own 4-8-param fns use);\x0a   the other entries trap (`unreachable`: an arity the fn has not; the arity error is the program runtime's, not this\x0a   module's). Outside the session no module changes, so the records tree's bytes never move. Each entry's form is built\x0a   by two-argument pushes. m: the module's accumulator -> m\x0a   THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31; at every arity <= 8 since EVE-IN-LANDING-PLAN D6 \xe2\x80\x94 past 3 the\x0a   entries were `unreachable` and a closure of two captures and two params trapped the image; invoke.d1 at 4 \xe2\x80\xa6 8 serves\x0a   the closure of arity - 1 captures and the packed call, packed-body): invoke.d<k> for every k <= arity serves a CLO\x0a   block holding c = arity - k captures \xe2\x80\x94 a fn def's own value (the loader's clo0(R), no capture) at k = arity, and a\x0a   LIFTED closure (program-runtime clolift: its captures prepended to its params) at its argc, minted with its row by\x0a   d-emit-mkclo below. The block's capture count (+16) is checked against c (`unreachable` when it differs: an arity\x0a   error, never a capture read as an argument), then its captures (+24 + 4i, the 'clo ' block of closures.vs) are passed\x0a   first, then the k args. This is what THE LINK's chain arm does for a program closure (boot.vs THE LINK: PROGRAM\x0a   CLOSURES, `call member(caps\xe2\x80\xa6, args\xe2\x80\xa6)`): a row's entries are its chain. MEASURED before (probe a63ab7aa, m7 request\x0a   17): `(let [y 2 f (fn [x] (* x y))] (f 5))`'s lifted closure (params y x) exported invoke.d1 `unreachable` and\x0a   invoke.d2 `entry(a0 a1)`. The bytes are encode.vs invoke-bodies!'s and runtime_abi.vs invoke-bodies' (composed, Act 1\x0a   combined-cut list: Lane E's capture entries at arity <= 3 and Lane F's packed invoke.d1 at 4 \xe2\x80\xa6 8, disjoint arities)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01m"
-leaf meta 12 "\x01arity"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/invoke-export
 inline vs.wasm.backend/invoke-sym
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
+type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/acc+"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

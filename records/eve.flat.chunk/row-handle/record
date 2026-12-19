@@ -82,8 +82,10 @@ inline eve.flat.chunk/->RowSource
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/sister-factory
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/row-handle" ["ctx" "off" "i"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]] ["i'1" [5 :op "long" ["raw"] [6 :var "i"]]]] [7 :let "bp" [8 :call "eve.flat.chunk/batch-parts" [9 :var "ctx'1"] [10 :var "off'1"]] [11 :let "sh" [12 :any "dom nth"] [13 :let "if_let__0" [14 :any "dom get"] [15 :if [16 :var "if_let__0"] [17 :let "ti" [18 :var "if_let__0"] [19 :let "ty" [20 :any "dom nth"] [21 :let "if_let__0'1" [22 :call "eve.flat.chunk/sister-factory" [23 :any "dom get"] [24 :any "dom get"]] [25 :if [26 :var "if_let__0'1"] [27 :let "f" [28 :var "if_let__0'1"] [29 :any "lcall"]] [30 :call "eve.flat.chunk/->FlatRow" [31 :var "ctx'1"] [32 :var "off'1"] [33 :var "i'1"] [34 :const nil] [35 :const nil] [36 :const nil]]]]]] [37 :call "eve.flat.chunk/->FlatRow" [38 :var "ctx'1"] [39 :var "off'1"] [40 :var "i'1"] [41 :const nil] [42 :const nil] [43 :const nil]]]]]]]]
 cost none :callee 8
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

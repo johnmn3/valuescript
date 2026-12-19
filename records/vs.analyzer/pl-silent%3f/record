@@ -3,24 +3,10 @@ name vs.analyzer/pl-silent?
 source src/vs/analyzer.vs
 span sha256:5099b174dc38234b0b0011001e6d601d8c5dd6d8aee7622f01ea44fc7dee4020 46
 module fn fn.wasm sha256:c677be114b43b4d7fd9fd0a4479137950d95608f350c5f3b4a3bbe7b2199faba 721 kind=1
-module meta meta.wasm sha256:035a3e859e34159e7803414fac98f6a8acc5711dcf959063fde494becb2d389d 660 kind=0
 leaf fn 0 "vs.core/num-bnot"
-leaf meta 0 "vs.analyzer/pl-silent?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-silent?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01row"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pl-row-within?
 type 1 [:fn [[:long] :boolean]]
 typed 0 long>any fn$t0
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

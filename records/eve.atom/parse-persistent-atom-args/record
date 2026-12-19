@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/parse-persistent-atom-args
 source vendor/eve/src/eve/atom.cljc
 span sha256:d1dab0a94b22bc345b4660a53c9069f93e6221456c0cbb4f0fa5467870e0c235 506
-module meta meta.wasm sha256:5a28b3d6b670f74fa62d012a2ca425e6f6de49bf1fea69139844b242677214af 997 kind=0
 module fn fn.wasm sha256:9ad2d6d3307cf10aec3e93a688b93e579d6f8a323e2580650741c395c7d71137 1249 kind=1 arity=65
-leaf meta 0 "eve.atom/parse-persistent-atom-args"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parse-persistent-atom-args"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "(persistent-atom value) \xc2\xb7 (persistent-atom ::ns/kw value) \xc2\xb7\x0a   (persistent-atom {:id ::ns/kw} value) \xc2\xb7 (persistent-atom nil value)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01args"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "=="
 leaf fn 2 "\x02:value"
@@ -34,8 +15,9 @@ leaf fn 8 "namespace"
 leaf fn 9 "\x02:id"
 leaf fn 10 "map?"
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/parse-persistent-atom-args" ["args"] [1 :if [2 :any "no-axiom =="] [3 :any "map-items"] [4 :let "fst" [5 :any "no-axiom first"] [6 :let "snd" [7 :any "no-axiom second"] [8 :if [9 :let "and__0" [10 :any "no-axiom keyword?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom namespace"] [14 :var "and__0"]]] [15 :any "map-items"] [16 :if [17 :any "no-axiom map?"] [18 :op "map" ["any" "any" "any" "any"] [19 :const :kw] [20 :var "snd"] [21 :const :kw] [22 :var "fst"]] [23 :if [24 :any "no-axiom nil?"] [25 :any "map-items"] [26 :any "map-items"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/parse-persistent-atom-args" ["args"] [1 :if [2 :any "no-axiom =="] [3 :any "map-items"] [4 :let "fst" [5 :any "no-axiom first"] [6 :let "snd" [7 :any "no-axiom second"] [8 :if [9 :let "and__0" [10 :any "no-axiom keyword?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom namespace"] [14 :var "and__0"]]] [15 :any "map-items"] [16 :if [17 :any "no-axiom map?"] [18 :op "map" ["any" "any" "any" "any"] [19 :const ":value"] [20 :var "snd"] [21 :const ":opts"] [22 :var "fst"]] [23 :if [24 :any "no-axiom nil?"] [25 :any "map-items"] [26 :any "map-items"]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

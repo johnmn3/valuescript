@@ -2,43 +2,25 @@ vs-record 1
 name eve.encoding/byte-array?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:6eb90bf1f9a856b252ea36f173c8ccc776b7809be384018e688b01677b05a89e 183
-module meta meta.wasm sha256:5e50addd4422a11c89797b85733c90689313ecf368c56e94e226baf68e82833d 907 kind=0
-module fn fn.wasm sha256:95c21bd352e7841dac24b3800fc3553cf86eded63c8d4c9bbfb1ec1969397d92 1393 kind=1 arity=65
-leaf meta 0 "eve.encoding/byte-array?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.encoding"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01byte-array?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x is a host byte array: what the flat writer and reader take as chunk bytes wherever a value itself might be\x0a   them."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:bc704258abab04e75aa83d01b7675c7b2d3b25e8e8247c04353b37c7b6dc20ca 1415 kind=1 arity=65
 leaf fn 0 "[B"
 leaf fn 1 "vs.interop/for-name"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:name"
 leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "vs.interop/linearize"
 leaf fn 10 "empty?"
 leaf fn 11 "first"
 leaf fn 12 "rest"
-inline vs.interop/instance-of?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-pipeline abi modules 432 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 391 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/byte-array?" ["x"] [1 :call "vs.interop/instance-of?" [2 :call "vs.interop/for-name" [3 :const :other]] [4 :var "x"]]]
 cost none :callee 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

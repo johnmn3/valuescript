@@ -1,6 +1,5 @@
 clojure.core/conj!
 clojure.core/map?
-clojure.core/merge
 clojure.core/meta
 clojure.core/nil?
 clojure.core/nth
@@ -18,7 +17,6 @@ eve.vec/SHIFT_STEP
 eve.vec/node-get
 eve.vec/read-vec-header
 eve.vec/tail-offset-calc
-list
 range
 reduce
 vs.core/num-band
@@ -28,8 +26,4 @@ vs.core/num-min
 vs.core/num-sub
 vs.core/num-ushr
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

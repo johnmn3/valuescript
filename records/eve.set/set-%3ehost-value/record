@@ -2,27 +2,7 @@ vs-record 1
 name eve.set/set->host-value
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
-module meta meta.wasm sha256:9883d4f0aad0fa20dd9b2078e60c1e68b6cab3b52f096acd78e9acb55f1f007b 994 kind=0
 module fn fn.wasm sha256:ff4627f54070290d746592545107f76bf05799edd1a6495b8756205c4719bc26 4931 kind=1 arity=66
-leaf meta 0 "eve.set/set->host-value"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01set->host-value"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A set in eve memory as the host's own set: what a host whose types\x0a   cannot stand in for its collections reads (eve.types/reader-of)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01header-off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.set/SABSETROOT_CNT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "number?"
@@ -36,10 +16,11 @@ leaf fn 9 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
 leaf fn 10 "clo-0ce7ec467726fef7"
 leaf fn 11 "vs.core/rt-setof-own"
 leaf fn 12 "eve.set/hamt-val-reduce"
-inline eve.set/read-set-header
 type 1 [:fn [[:nil :long] [:any [:no-summary "vs.core/rt-setof-own"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/set->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.set/read-set-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "_cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "root-off" [8 :any "no-axiom clojure.core/nth"] [9 :call "eve.set/hamt-val-reduce" [10 :var "sio"] [11 :var "root-off"] [12 :fn []] [13 :any "no-axiom vs.core/rt-setof-own"]]]]]]
 cost none :callee 2
+caps
+cons alloc raw-memory
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

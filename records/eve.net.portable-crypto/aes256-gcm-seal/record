@@ -2,34 +2,14 @@ vs-record 1
 name eve.net.portable-crypto/aes256-gcm-seal
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:817fe3da7c5a796f7428b1a03b432fc1d21113aa84916b15381b257273a6235d 144
-module meta meta.wasm sha256:b3ae240cb58aaeaa9aeda059135e51ab8340f3696daf8e1f1cd9d408960f8c00 926 kind=0
 module fn fn.wasm sha256:91baca3b7c5af72a2f288a8ab03e7f122cbb118b78a546c7cf17ac0b63ab9ffd 640 kind=1 arity=68
-leaf meta 0 "eve.net.portable-crypto/aes256-gcm-seal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.portable-crypto"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01aes256-gcm-seal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "AES-256-GCM (SP 800-38D, 96-bit iv): ciphertext \xe2\x80\x96 16-byte tag"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01key"
-leaf meta 12 "\x01iv"
-leaf meta 13 "\x01aad"
-leaf meta 14 "\x01pt"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.aes/aes256-ctr"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "eve.net.gcm/seal"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t4 :long t5] [:Conj t5 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] t6] [:Conj t6 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] [:vec t7]] [:Join [:vec [:vec t9]] [:vec [:any [:arity "mapv" 3]]] [:vec t10]] [:Join [:vec t8] [:vec [:or :long t8]] t4] [:Seqable t0 t9] [:Seqable t1 t12] [:Seqable t10 t11] [:Seqable t2 t8] [:Seqable t3 :long]] [:fn [[t0 t1 t2 t3] [:vec :none]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.net.portable-crypto/aes256-gcm-seal" ["key" "iv" "aad" "pt"] [1 :call "eve.net.gcm/seal" [2 :any "op var"] [3 :var "key"] [4 :var "iv"] [5 :var "aad"] [6 :var "pt"]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.net.portable-crypto/aes256-gcm-seal" ["key" "iv" "aad" "pt"] [1 :call "eve.net.gcm/seal" [2 :const "#'eve.net.aes/aes256-ctr"] [3 :var "key"] [4 :var "iv"] [5 :var "aad"] [6 :var "pt"]]]
+cost none :callee 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

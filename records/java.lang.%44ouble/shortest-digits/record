@@ -2,26 +2,33 @@ vs-record 1
 name java.lang.Double/shortest-digits
 source src/java/lang/Double.vs
 span sha256:9320d8425a4ab703b3ca6aff60c90e2f097995b382a191bab924d98601ffa3d6 1100
-module fn fn.wasm sha256:3a9756e1c12d8edce8163be2124e7fa97fdf03c3d9508ecd0ed9703a66034130 2755 kind=1 arity=65
-leaf fn 0 "str"
-leaf fn 1 "e"
-leaf fn 2 "clojure.string/index-of"
-leaf fn 3 "E"
-leaf fn 4 "subs"
-leaf fn 5 "+"
-leaf fn 6 "clojure.string/starts-with?"
-leaf fn 7 "parse-long"
-leaf fn 8 "."
-leaf fn 9 "count"
-leaf fn 10 "less-than"
-leaf fn 11 "0"
-leaf fn 12 "values-equal"
-leaf fn 13 "greater-than"
-leaf fn 14 "clojure.string/ends-with?"
-type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] [:tuple :string [:any [:arity "-" 3]]]]]]
-pipeline abi modules 85 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Double/shortest-digits" ["d"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "epos" [4 :let "or__0" [5 :call "clojure.string/index-of" [6 :var "s"] [7 :const :other]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :call "clojure.string/index-of" [12 :var "s"] [13 :const :other]]]] [14 :let "mant" [15 :if [16 :any "no-axiom nil?"] [17 :var "s"] [18 :any "no-axiom subs"]] [19 :let "ex" [20 :if [21 :any "no-axiom nil?"] [22 :const 0] [23 :let "t" [24 :any "no-axiom subs"] [25 :any "no-axiom parse-long"]]] [26 :let "dot" [27 :call "clojure.string/index-of" [28 :var "mant"] [29 :const :other]] [30 :let "ip" [31 :if [32 :any "no-axiom nil?"] [33 :var "mant"] [34 :any "no-axiom subs"]] [35 :let "all" [36 :if [37 :any "no-axiom nil?"] [38 :var "mant"] [39 :any "str of other than a text and a raw number"]] [40 :let "z" [41 :loop [["k" [42 :const 0]]] [43 :if [44 :let "and__0" [45 :any "no-axiom <"] [46 :if [47 :var "and__0"] [48 :any "no-axiom ="] [49 :var "and__0"]]] [50 :recur [51 :any "no-axiom +"]] [52 :var "k"]]] [53 :let "digs" [54 :loop [["t'1" [55 :any "no-axiom subs"]]] [56 :if [57 :let "and__0'1" [58 :any "no-axiom >"] [59 :if [60 :var "and__0'1"] [61 :call "clojure.string/ends-with?" [62 :var "t'1"] [63 :const :other]] [64 :var "and__0'1"]]] [65 :recur [66 :any "no-axiom subs"]] [67 :var "t'1"]]] [68 :any "vector-items"]]]]]]]]]]]
+module fn fn.wasm sha256:89416a89aab7fbb86e2a446f5af5b0850e1386fda090483bd4e267d057679598 5093 kind=1 arity=65
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "str"
+leaf fn 2 "e"
+leaf fn 3 "vs.core/char-index-of"
+leaf fn 4 "E"
+leaf fn 5 "vs.core/rt-text-subs3"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/rt-text-subs2"
+leaf fn 8 "+"
+leaf fn 9 "vs.core/char-starts-with?"
+leaf fn 10 "parse-long"
+leaf fn 11 "."
+leaf fn 12 "vs.core/rt-str2-door"
+leaf fn 13 "vs.core/prog--str--2"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "0"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/char-ends-with?"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-sub"
+type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-text-subs2"]] [:any [:arity "vs.core/num-sub" 3]]]]]]
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Double/shortest-digits" ["d"] [1 :let "s" [2 :any "no-axiom str"] [3 :let "epos" [4 :let "or__0" [5 :any "no-axiom vs.core/char-index-of"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom vs.core/char-index-of"]]] [10 :let "mant" [11 :if [12 :any "no-axiom nil?"] [13 :var "s"] [14 :any "no-axiom vs.core/rt-text-subs3"]] [15 :let "ex" [16 :if [17 :any "no-axiom nil?"] [18 :const 0] [19 :let "t" [20 :any "no-axiom vs.core/rt-text-subs2"] [21 :any "no-axiom parse-long"]]] [22 :let "dot" [23 :any "no-axiom vs.core/char-index-of"] [24 :let "ip" [25 :if [26 :any "no-axiom nil?"] [27 :var "mant"] [28 :any "no-axiom vs.core/rt-text-subs3"]] [29 :let "all" [30 :if [31 :any "no-axiom nil?"] [32 :var "mant"] [33 :let "a__sdf870941508_0" [34 :var "ip"] [35 :let "b__sdf870941508_0" [36 :any "no-axiom vs.core/rt-text-subs2"] [37 :any "str of other than a text and a raw number"]]]] [38 :let "z" [39 :loop [["k" [40 :const 0]]] [41 :if [42 :let "and__0" [43 :op "<" ["raw" "raw"] [44 :var "k"] [45 :any "count-receiver"]] [46 :if [47 :var "and__0"] [48 :any "= of other than numbers and chars"] [49 :var "and__0"]]] [50 :recur [51 :op "+" ["raw" "raw"] [52 :var "k"] [53 :const 1]]] [54 :var "k"]]] [55 :let "digs" [56 :loop [["t'1" [57 :any "no-axiom vs.core/rt-text-subs2"]]] [58 :if [59 :let "and__0'1" [60 :op ">" ["raw" "raw"] [61 :any "count-receiver"] [62 :const 1]] [63 :if [64 :var "and__0'1"] [65 :any "no-axiom vs.core/char-ends-with?"] [66 :var "and__0'1"]]] [67 :recur [68 :any "no-axiom vs.core/rt-text-subs3"]] [69 :var "t'1"]]] [70 :any "vector-items"]]]]]]]]]]]
 cost none :any 2
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

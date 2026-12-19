@@ -3,7 +3,6 @@ name vs.analyzer/rd-reads-sq?
 source src/vs/analyzer.vs
 span sha256:9b37677a75fad45dacfd8bc6c55c8b6bc3dbfecac16093990fc04902791678c1 425
 module fn fn.wasm sha256:ed696018c8fe76843447bb812503fac4a8e0033bec3dda1d6225f3170322b8bd 2433 kind=1
-module meta meta.wasm sha256:ff8447008d0f48ee6cb438c3676e3a381b445bdb3da34201870e75c44c6b56f9 688 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer/f6-row-hn"
 leaf fn 2 "unquote"
@@ -15,23 +14,9 @@ leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "js-nth"
 leaf fn 9 "vs.analyzer/rd-reads?"
 leaf fn 10 "vs.analyzer/rd-reads-sq?"
-leaf meta 0 "vs.analyzer/rd-reads-sq?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rd-reads-sq?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01sh"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-reads-kids?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :boolean] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

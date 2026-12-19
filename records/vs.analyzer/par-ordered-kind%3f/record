@@ -3,26 +3,12 @@ name vs.analyzer/par-ordered-kind?
 source src/vs/analyzer.vs
 span sha256:40f2ece345671baa5584c6832f7e6ba7016e310a2c2111f7cacb0e7236e24d91 102
 module fn fn.wasm sha256:73a4ff7d5e878798067e9a0d290e09fb5766a478da0ace4e4307fc32e8f18500 736 kind=1
-module meta meta.wasm sha256:37cdc28ec3a87009fdbfc2519e4e580961d6dabecc06e879ba13ae4150ec1592 672 kind=0
 leaf fn 0 "take-while"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "take"
 leaf fn 3 "take-nth"
 leaf fn 4 "map-indexed"
-leaf meta 0 "vs.analyzer/par-ordered-kind?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-ordered-kind?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

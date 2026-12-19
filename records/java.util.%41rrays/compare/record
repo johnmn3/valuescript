@@ -2,34 +2,41 @@ vs-record 1
 name java.util.Arrays/compare
 source src/java/util/Arrays.vs
 span sha256:e190eb3e6e050be5494f9acd8436b1b7bc072c29228026b18bf6712a3f36a47c 185
-module fn fn.wasm sha256:1758f952b3056c5deea0ba8132cbe61ceb9bca2715e63c4c3a2e6b1471606146 2233 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:14e7ebd071d4b49f02fde942cecef081b3921257b38dc8ee7a9d8495f5c2f491 2257 kind=1 arity=67
+module fn fn.wasm sha256:f0cb4aaa42efa28a641924d079d3160c57b057645849baf3bb880123e791976a 2766 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:fc0f2e81859bf2e5597d1872aa004cfd1a52c42e7b02def72fac7ae2061642d5 2790 kind=1 arity=67
 leaf fn 0 "identical?"
 leaf fn 1 "java.util.Arrays/mismatch"
-leaf fn 2 "count"
-leaf fn 3 "less-than"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/char-count"
 leaf fn 4 "vec"
-leaf fn 5 "nth"
-leaf fn 6 "compare"
-leaf fn 7 "fn?"
-leaf fn 8 "true?"
-leaf fn 9 "false?"
-leaf fn 10 "vs.interop/invoke"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "compare"
+leaf fn 8 "fn?"
+leaf fn 9 "true?"
+leaf fn 10 "false?"
+leaf fn 11 "vs.interop/invoke"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn.1 0 "identical?"
 leaf fn.1 1 "java.util.Arrays/mismatch"
-leaf fn.1 2 "count"
-leaf fn.1 3 "less-than"
+leaf fn.1 2 "vs.core/num-lt"
+leaf fn.1 3 "vs.core/char-count"
 leaf fn.1 4 "vec"
-leaf fn.1 5 "nth"
-leaf fn.1 6 "compare"
-leaf fn.1 7 "fn?"
-leaf fn.1 8 "true?"
-leaf fn.1 9 "false?"
-leaf fn.1 10 "vs.interop/invoke"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t0] [:Counted t1] [:Counted t2] [:Counted t3] [:Join :long t5 t6] [:Join :long t6 t7] [:Seqable t0 [:or :nil t8]] [:Seqable t1 [:or :nil t8]] [:Seqable t2 [:or :nil t4]] [:Seqable t3 [:or :nil t4]]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :apply-unknown]] [[[:or :nil t2] [:or :nil t3] [:or :nil [:fn [[[:or :nil t4] [:or :nil t4]] t5]]]] [:any :apply-unknown]]]]
-pipeline abi modules 35 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn.1 5 "vs.core/rt-nth-door"
+leaf fn.1 6 "vs.core/prog--nth--2"
+leaf fn.1 7 "compare"
+leaf fn.1 8 "fn?"
+leaf fn.1 9 "true?"
+leaf fn.1 10 "false?"
+leaf fn.1 11 "vs.interop/invoke"
+leaf fn.1 12 "vs.core/rt-count-raw"
+leaf fn.1 13 "vs.core/rt-lng-bits"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t0] [:Counted t1] [:Counted t2] [:Counted t3] [:Join :long t4 t5] [:Join :long t5 t6] [:Seqable t0 t7] [:Seqable t1 t8] [:Seqable t2 t9] [:Seqable t3 t10]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :apply-unknown]] [[[:or :nil t2] [:or :nil t3] [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t4]]]] [:any :apply-unknown]]]]
+pipeline abi modules 32 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Arrays/compare" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

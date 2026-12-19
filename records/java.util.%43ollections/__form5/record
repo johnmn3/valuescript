@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/__form5
 source src/java/util/Collections.vs
 span sha256:98f66942c07fcc593092862f2a1b778c55bdbe49b782f330f41e7924717821df 627
-module meta meta.wasm sha256:63a03e44225326267bd5f2cdfac00a31e32ba70c0695c6f1bc5686d33f01fb2e 1401 kind=0
+module meta meta.wasm sha256:a4412eba7eccf6fb6fa6710535cdb63624e831d051c6f67c5b640f6f580f29eb 1401 kind=0
 leaf meta 0 "java.util.Collections$UnmodifiableSet"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -40,12 +40,12 @@ leaf meta 33 "pollFirst"
 leaf meta 34 "pollLast"
 leaf meta 35 "java.util.Collections/-refuse"
 leaf meta 36 "iterator"
-leaf meta 37 "clo-2513f37b569771ce"
+leaf meta 37 "clo-be885d9a3abd202b"
 leaf meta 38 "vs.core/rt-kvmap-own"
 leaf meta 39 "merge"
 leaf meta 40 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
-pipeline abi modules 114 stream
+pipeline abi modules 110 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

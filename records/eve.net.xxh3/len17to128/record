@@ -2,25 +2,7 @@ vs-record 1
 name eve.net.xxh3/len17to128
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:0c574b9932525dd8a7d4187159db7664912d0597f4843b1bcde7999739cff01e 500
-module meta meta.wasm sha256:5c4ac88502db1588769876ad62e3a884cdd32e15c50937ff8338245dae435beb 811 kind=0
-module fn fn.wasm sha256:25b6d355a98dcc2dffdf1f5c44b9970cb877a0e9ac8398836261c08cd8ee3d7f 4200 kind=1 arity=66
-leaf meta 0 "eve.net.xxh3/len17to128"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.xxh3"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01len17to128"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bs"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:89705003f41dd54ae426486ca0d5d843c72c6420b344f367b8394500f80a53d6 4710 kind=1 arity=66
 leaf fn 0 "eve.net.u64/TWO32"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-quot"
@@ -40,12 +22,11 @@ leaf fn 15 "eve.net.xxh3/avalanche"
 leaf fn 16 "vs.core/num-dec"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "vs.core/num-gt"
-inline eve.net.u64/from-int
-inline eve.net.u64/neg
-inline eve.net.xxh3/finish-mid
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Arith :add t4 :long t5] [:Arith :mod t1 :long t6] [:Arith :quot t1 :long t7] [:Arith :sub t1 :long t2] [:Num t2] [:Num t3] [:Num t4]] [:fn [[t0 t1] [:tuple [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] [:tuple :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.xxh3/len17to128" ["bs" "n"] [1 :let "acc" [2 :any "vector-items"] [3 :let "acc'1" [4 :if [5 :op ">" ["raw" "raw"] [6 :var "n"] [7 :const 32]] [8 :let "acc'2" [9 :if [10 :op ">" ["raw" "raw"] [11 :var "n"] [12 :const 64]] [13 :let "acc'3" [14 :if [15 :op ">" ["raw" "raw"] [16 :var "n"] [17 :const 96]] [18 :call "eve.net.xxh3/mix32" [19 :var "acc"] [20 :var "bs"] [21 :const 48] [22 :op "-" ["box" "box"] [23 :var "n"] [24 :const 64]] [25 :const 96]] [26 :var "acc"]] [27 :call "eve.net.xxh3/mix32" [28 :var "acc'3"] [29 :var "bs"] [30 :const 32] [31 :op "-" ["box" "box"] [32 :var "n"] [33 :const 48]] [34 :const 64]]] [35 :var "acc"]] [36 :call "eve.net.xxh3/mix32" [37 :var "acc'2"] [38 :var "bs"] [39 :const 16] [40 :op "-" ["box" "box"] [41 :var "n"] [42 :const 32]] [43 :const 32]]] [44 :var "acc"]] [45 :let "acc'4" [46 :call "eve.net.xxh3/mix32" [47 :var "acc'1"] [48 :var "bs"] [49 :const 0] [50 :op "-" ["box" "box"] [51 :var "n"] [52 :const 16]] [53 :const 0]] [54 :let "vec__0" [55 :call "eve.net.xxh3/finish-mid" [56 :var "acc'4"] [57 :var "n"]] [58 :let "hl" [59 :any "no-axiom clojure.core/nth"] [60 :let "hh" [61 :any "no-axiom clojure.core/nth"] [62 :any "vector-items"]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

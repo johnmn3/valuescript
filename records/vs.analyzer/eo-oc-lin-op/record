@@ -3,7 +3,6 @@ name vs.analyzer/eo-oc-lin-op
 source src/vs/analyzer.vs
 span sha256:fe7dbea2efed761dc644d32d653df72d58cdad752d6730de595dca21d28147dd 261
 module fn fn.wasm sha256:5ad9040607a7f59e0ac0fce92dd077afae23a71828c1cf1424c84f690332e435 1436 kind=1
-module meta meta.wasm sha256:0499654431238a118bfff31ec519d750ad749c959516f131cdffaad9bcc8a991 662 kind=0
 leaf fn 0 "clojure.core"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "conj"
@@ -16,21 +15,9 @@ leaf fn 8 "dissoc"
 leaf fn 9 "dissoc!"
 leaf fn 10 "disj"
 leaf fn 11 "disj!"
-leaf meta 0 "vs.analyzer/eo-oc-lin-op"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-oc-lin-op"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-core-hn
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

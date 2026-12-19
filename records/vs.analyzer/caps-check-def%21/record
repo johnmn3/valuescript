@@ -3,7 +3,6 @@ name vs.analyzer/caps-check-def!
 source src/vs/analyzer.vs
 span sha256:06cde34c84e44a420e09c554bf8f5f21a999d34f7bcdcedbea816e8d0289892a 1399
 module fn fn.wasm sha256:d429395093af62b1cbc0a2081b0ee5ed03e5e25468767ab6fca8fac1042cfaa8 3079 kind=1
-module meta meta.wasm sha256:57735a2753beee38a34fb7dea22a1ad36b36a34fddb0f76913ee68da38ac4291 699 kind=0
 leaf fn 0 "caps"
 leaf fn 1 "keyword"
 leaf fn 2 "get"
@@ -41,23 +40,9 @@ leaf fn 33 "\x02:constraint"
 leaf fn 34 "vs"
 leaf fn 35 "no-alloc"
 leaf fn 36 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.analyzer/caps-check-def!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-check-def!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01q"
-leaf meta 10 "\x01row"
-leaf meta 11 "\x01levels"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-path-text
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t1] [:Counted t2] [:Get t0 :keyword t7] [:Get t3 :keyword :string] [:Get t4 :keyword :string] [:Get t5 :keyword t6] [:Get t7 :string t2] [:Join :boolean t6 t8] [:Join [:or :nil t3] :nil [:or :nil t4]] [:Join [:or :nil t5] :nil [:or :nil t3]] [:Seqable t1 [:or :nil t5]] [:Seqable t2 :string] [:Seqable t7 :string]] [:fn [[:string t0 t1] :nil]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,11 +1,5 @@
-clojure.core/merge
-list
-vs.core/prog-h-def-meta!
 vs.core/prog-h-ea-new
 vs.core/rt-acc-cat
 vs.core/rt-acc-sized
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/rt-vcount
 vs.macros/defn-core

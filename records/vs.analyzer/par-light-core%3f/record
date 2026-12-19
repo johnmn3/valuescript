@@ -3,7 +3,6 @@ name vs.analyzer/par-light-core?
 source src/vs/analyzer.vs
 span sha256:31e6369321f43f1b4ea13d06d2617c716864a0d304ce951ed4265f5d43482378 724
 module fn fn.wasm sha256:6183c0127e5ae6281cf47fbec5ebb8f84dcac23c95cd9d1791390be57c26970e 5177 kind=1
-module meta meta.wasm sha256:8932349176ef927027f779e3121a26d7af7e901662f3f17cb8eae18264edc842 669 kind=0
 leaf fn 0 "+"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "-"
@@ -50,20 +49,7 @@ leaf fn 42 "get"
 leaf fn 43 "count"
 leaf fn 44 "first"
 leaf fn 45 "second"
-leaf meta 0 "vs.analyzer/par-light-core?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-light-core?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,7 +1,5 @@
-clojure.core/merge
 deref
 form-nth
-list
 reader-symbol-name
 str
 vs.analyzer/f6-direct-bound?
@@ -10,8 +8,4 @@ vs.analyzer/f6-direct-l2
 vs.analyzer/f6-direct-l3
 vs.analyzer/f6-direct-pushv
 vs.analyzer/f6-direct-sym
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

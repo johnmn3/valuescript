@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-loop!
 source src/vs/core.vs
 span sha256:cec93f490d4521aacf15e448f3d67b9885f1c2629bcbd8e6b063f4689a83b0ef 714
-module fn fn.wasm sha256:357cbffd5ccd2cf091d980bee3857472d0cfd554a7e402f44f424cdb04113a3a 2548 kind=1
+module fn fn.wasm sha256:0b58d8dafd269fd19c69f1265b6f84eaceeb4faef47890ed9de9601eed2942fe 2704 kind=1
 module meta meta.wasm sha256:07468f7c085b23494d5463a6333898dab8046b42172f4aaa1632b4086970f7c2 654 kind=0
 leaf fn 0 "vs.core/task-run-micro!"
 leaf fn 1 "vs.core/rt-nil?"
@@ -49,5 +49,13 @@ inline vs.core/task-now
 inline vs.core/task-sleep!
 inline vs.core/task-timers
 type 1 [:fn [[[:fn [[] :boolean]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
+caps-path wasi:cli/stderr vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+caps-path wasi:clocks/monotonic-clock vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:clocks/wall-clock vs.core/task-loop! vs.core/task-now System/currentTimeMillis
+caps-path wasi:io/poll vs.core/task-loop! vs.core/task-sleep! Thread/sleep
+caps-path wasi:io/streams vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

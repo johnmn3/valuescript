@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8ce36137df41d937
+source src/vs/base/region.vs
+span sha256:b1c473bda163d76bbcad34efb0d64489ab13f2f64ba5d956dd24004688f67ef1 1702
+module clo-8ce36137df41d937 clo-8ce36137df41d937.wasm sha256:2357e2c13ccdaa0bdd1cc35f7c0289ca52d82ef4885f14a8b7feb56830fd7a6c 973 kind=1 cid=clo-8ce36137df41d937 capc=1 argc=1 arity=66
+leaf clo-8ce36137df41d937 0 "vs.core/rt-lng-bits"
+leaf clo-8ce36137df41d937 1 "mmap/i64"
+leaf clo-8ce36137df41d937 2 "clo-6afdd09bc7faba50"
+leaf clo-8ce36137df41d937 3 "clo-e96019fcc9f449c7"
+leaf clo-8ce36137df41d937 4 "apply"
+leaf clo-8ce36137df41d937 5 "vs.core/num-add"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

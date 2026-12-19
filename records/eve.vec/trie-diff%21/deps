@@ -1,7 +1,6 @@
 ==
 clojure.core/conj!
 clojure.core/deref
-clojure.core/merge
 clojure.core/vreset!
 contains?
 eve.deftype-proto.alloc/NIL_OFFSET
@@ -10,7 +9,6 @@ eve.host/vswap!
 eve.vec/SHIFT_STEP
 eve.vec/live-slots
 eve.vec/node-get
-list
 not
 nth
 vs.core/num-add
@@ -21,10 +19,6 @@ vs.core/num-not-equals
 vs.core/num-shl
 vs.core/num-sub
 vs.core/num-zero?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/dotimes-core

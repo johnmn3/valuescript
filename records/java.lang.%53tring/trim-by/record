@@ -1,31 +1,39 @@
 vs-record 1
 name java.lang.String/trim-by
 source src/java/lang/String.vs
-span sha256:62562f3552774d8ad04384ea81d48b1378f7c802b170f735f0105030d541f904 482
-module fn fn.wasm sha256:5d17ddc27e4d0fba54996b569fd1173297ade523e5842e91a606b08f975f670d 3298 kind=1 arity=68
+span sha256:415460be0a8f7bf7901e8fa5940e6e8fa5fa6b54dfef7b6e3d3d2ab784c926e2 495
+module fn fn.wasm sha256:70aa1294d5eda03f91e3f873993898a9c506d7437e498e55b00b68d0496ea6cb 4545 kind=1 arity=68
 leaf fn 0 "java.lang.String/units"
-leaf fn 1 "count"
-leaf fn 2 "less-than"
-leaf fn 3 "nth"
-leaf fn 4 "identity"
-leaf fn 5 "greater-than"
-leaf fn 6 "values-equal"
-leaf fn 7 "subs"
-leaf fn 8 "subvec"
-leaf fn 9 "str"
-leaf fn 10 "lookup-value"
-leaf fn 11 "char"
-leaf fn 12 "transient"
-leaf fn 13 "persistent!"
-leaf fn 14 "greater-or-equal"
-leaf fn 15 "less-or-equal"
-leaf fn 16 "conj!"
-leaf fn 17 "map"
-leaf fn 18 "apply"
-type 1 [:all [t0 t1 t2 t3] [[:Join t0 :boolean t3]] [:fn [[:string [:fn [[[:any [:arity "+" 3]]] t0]] [:or :nil t1] [:or :nil t2]] [:any :apply-unknown]]]]
-pipeline abi modules 137 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.String/trim-by" ["s" "drop?" "at-start" "at-end"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :any "no-axiom count"] [6 :let "a" [7 :if [8 :var "at-start"] [9 :loop [["a'1" [10 :const 0]]] [11 :if [12 :let "and__0" [13 :any "no-axiom <"] [14 :if [15 :var "and__0"] [16 :any "lcall"] [17 :var "and__0"]]] [18 :recur [19 :any "no-axiom +"]] [20 :var "a'1"]]] [21 :const 0]] [22 :let "b" [23 :if [24 :var "at-end"] [25 :loop [["b'1" [26 :var "n"]]] [27 :if [28 :let "and__0'1" [29 :any "no-axiom >"] [30 :if [31 :var "and__0'1"] [32 :any "lcall"] [33 :var "and__0'1"]]] [34 :recur [35 :any "no-axiom -"]] [36 :var "b'1"]]] [37 :var "n"]] [38 :if [39 :let "and__0'2" [40 :any "no-axiom ="] [41 :if [42 :var "and__0'2"] [43 :any "no-axiom ="] [44 :var "and__0'2"]]] [45 :var "s"] [46 :if [47 :call "java.lang.String/ascii?" [48 :var "s"] [49 :var "us"]] [50 :any "no-axiom subs"] [51 :call "java.lang.String/from-units" [52 :any "no-axiom subvec"]]]]]]]]]
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-nth-door"
+leaf fn 5 "vs.core/prog--nth--2"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/byte-count"
+leaf fn 10 "vs.core/byte-subs"
+leaf fn 11 "subvec"
+leaf fn 12 "str"
+leaf fn 13 "lookup-value"
+leaf fn 14 "char"
+leaf fn 15 "transient"
+leaf fn 16 "persistent!"
+leaf fn 17 "vs.core/num-ge"
+leaf fn 18 "vs.core/num-le"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.core/num-mul"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "vs.core/rt-conj-door"
+leaf fn 23 "vs.core/prog--conj!--2"
+leaf fn 24 "map"
+leaf fn 25 "apply"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Join [:or :nil [:seq t4]] [:or :nil [:seq t5]] [:or :nil t6]] [:Join t1 :boolean t7] [:Seqable t0 t4] [:Seqable t6 t5]] [:fn [[t0 [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]]] t1]] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/byte-subs"]]]]]
+pipeline abi modules 134 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.String/trim-by" ["s" "drop?" "at-start" "at-end"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :op "count" ["any"] [6 :var "us"]] [7 :let "a" [8 :if [9 :var "at-start"] [10 :loop [["a'1" [11 :const 0]]] [12 :if [13 :let "and__0" [14 :op "<" ["raw" "raw"] [15 :var "a'1"] [16 :var "n"]] [17 :if [18 :var "and__0"] [19 :call "@drop?" [20 :any "dom nth"]] [21 :var "and__0"]]] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "a'1"] [25 :const 1]]] [26 :var "a'1"]]] [27 :const 0]] [28 :let "b" [29 :if [30 :var "at-end"] [31 :loop [["b'1" [32 :var "n"]]] [33 :if [34 :let "and__0'1" [35 :op ">" ["raw" "raw"] [36 :var "b'1"] [37 :var "a"]] [38 :if [39 :var "and__0'1"] [40 :call "@drop?" [41 :any "dom nth"]] [42 :var "and__0'1"]]] [43 :recur [44 :op "-" ["raw" "raw"] [45 :var "b'1"] [46 :const 1]]] [47 :var "b'1"]]] [48 :var "n"]] [49 :if [50 :let "and__0'2" [51 :op "=" ["raw" "raw"] [52 :var "a"] [53 :const 0]] [54 :if [55 :var "and__0'2"] [56 :op "=" ["raw" "raw"] [57 :var "b"] [58 :var "n"]] [59 :var "and__0'2"]]] [60 :var "s"] [61 :if [62 :call "java.lang.String/ascii?" [63 :var "s"] [64 :var "us"]] [65 :any "no-axiom vs.core/byte-subs"] [66 :call "java.lang.String/from-units" [67 :any "no-axiom subvec"]]]]]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

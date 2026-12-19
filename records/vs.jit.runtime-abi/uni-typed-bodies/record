@@ -2,48 +2,27 @@ vs-record 1
 name vs.jit.runtime-abi/uni-typed-bodies
 source src/vs/jit/runtime_abi.vs
 span sha256:8e7d37765234f8657ce06b0f5ac6fd48c919f8c171ca562891c28037f4455d3c 1378
-module fn fn.wasm sha256:626d8e4e541df9fe2850ba6bef48c639dfea0062cac323203b8ce3339b825e94 1655 kind=1
-module meta meta.wasm sha256:3ee97a962023b494a472ec217f22a51f992d40e2a09711b5334019277e590471 1522 kind=0
+module fn fn.wasm sha256:fa93b3cdd5a8a2411f1810c92a7840fccc4cf0735602774b291bebb362a6fe6b 1618 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "nth"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.jit-wasm/w5-typed-self-set!"
-leaf fn 6 "vs.core/rt-drop-own"
-leaf fn 7 "vs.jit-wasm/w5-emit-raw-instance"
-leaf fn 8 "vs.jit-wasm/w5-typed-def-qn"
-leaf fn 9 "fn$t"
-leaf fn 10 "str"
-leaf fn 11 "vs.jit-wasm/w5-typed-note!"
-leaf fn 12 "vs.jit-wasm/-vnth"
-leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf fn 15 "vs.core/num-sub"
-leaf fn 16 "vs.jit.wasm-builder/patch-uleb5"
-leaf fn 17 "\x02:ok"
-leaf meta 0 "vs.jit.runtime-abi/uni-typed-bodies"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.runtime-abi"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-typed-bodies"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "typed-bodies for the uni frame's byte route (wuni-module-for-bytes; vs.wasm.encode typed-bodies!'s twin): the instances'\x0a   code entries after $entry (funcidx efi), each through vs.jit-wasm/w5-emit-raw-instance \xe2\x80\x94 THE RAW INSTANCE where its sig\x0a   qualifies, else the boxing adapter. fr: the frame's facts (vs.jit-wasm/w5-fr: IRFn env0 env sc local-bytes); sn: [slots\x0a   noted] \xe2\x80\x94 slots the guarded longs' (nil for a frame that is not guarded), noted: $entry's rung walk read one as its boxed\x0a   argument; pe: [positions efi]. Each instance noted as the record's typed row, then the section closed. No signature:\x0a   nothing. Five operands: a seventh is packed through the rest ABI, whose cons is a HOST stub in the linked builder"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01mb"
-leaf meta 12 "\x01fr"
-leaf meta 13 "\x01sn"
-leaf meta 14 "\x01pe"
-leaf meta 15 "\x01sigs"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "zipmap"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 6 "vs.jit-wasm/w5-emit-raw-instance"
+leaf fn 7 "vs.jit-wasm/w5-typed-def-qn"
+leaf fn 8 "fn$t"
+leaf fn 9 "str"
+leaf fn 10 "vs.jit-wasm/w5-typed-note!"
+leaf fn 11 "vs.jit-wasm/-vnth"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 16 "\x02:ok"
 inline vs.jit.runtime-abi/typed-bodies-close
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Conj [:or :nil t5] :long t6] [:Conj [:or :nil t7] :long t8] [:Conj [:or :nil t9] :long t10] [:Counted [:or :nil t11]] [:Counted [:or :nil t12]] [:Counted [:or :nil t13]] [:Counted [:or :nil t14]] [:Counted [:or :nil t15]] [:Counted [:or :nil t5]] [:Counted [:or :nil t7]] [:Counted [:or :nil t9]] [:Counted t4] [:Join :nil [:tuple t16 :boolean] :nil] [:Join [:or :nil t17] :nil [:or :nil t16]] [:Join [:tuple t0 t30 :long] :nil :nil] [:Join t17 :boolean t18] [:Join t19 t20 t21] [:Join t19 t21 t22] [:Join t20 t22 t23] [:Join t20 t23 [:or :nil t11]] [:Join t20 t23 [:or :nil t12]] [:Join t20 t23 [:or :nil t13]] [:Join t20 t23 [:or :nil t14]] [:Join t20 t23 [:or :nil t15]] [:Join t20 t23 [:or :nil t24]] [:Join t20 t23 [:or :nil t25]] [:Join t20 t23 [:or :nil t26]] [:Join t20 t23 [:or :nil t27]] [:Join t20 t23 [:or :nil t28]] [:Join t20 t23 [:or :nil t29]] [:Join t20 t23 [:or :nil t5]] [:Join t20 t23 [:or :nil t7]] [:Join t20 t23 [:or :nil t9]] [:Seqable [:or :nil t11] t32] [:Seqable [:or :nil t12] t33] [:Seqable [:or :nil t13] t34] [:Seqable [:or :nil t14] t35] [:Seqable [:or :nil t15] t36] [:Seqable [:or :nil t5] t37] [:Seqable [:or :nil t7] t38] [:Seqable [:or :nil t9] t39] [:Seqable t1 t31] [:Seqable t2 [:or :nil t17]] [:Seqable t20 t19] [:Seqable t3 :long] [:Seqable t30 :string] [:Seqable t31 t20] [:Seqable t4 t30]] [:fn [[[:or :nil t0] t1 t2 t3 t4] :keyword]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t5 :long t6] [:Arith :add t6 :long t7] [:Counted t4] [:Seqable t2 t8] [:Seqable t3 t5] [:Seqable t4 t9]] [:fn [[t0 t1 t2 t3 t4] :keyword]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

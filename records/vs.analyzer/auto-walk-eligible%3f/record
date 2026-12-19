@@ -3,7 +3,6 @@ name vs.analyzer/auto-walk-eligible?
 source src/vs/analyzer.vs
 span sha256:69e38aeff4f75876c1a5786391b0115662429003b0dcfa06e113d1d45abd7f0f 1814
 module fn fn.wasm sha256:3f2cc097a0ac9bcc29439d29aafded36e420af1644afd978ffe9fe1f583d5f17 6680 kind=1
-module meta meta.wasm sha256:79d09ddae483eaf50cd10976392ccad9e2efb8db99ca699e2c415a5716b25df1 723 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -41,27 +40,13 @@ leaf fn 33 "vs.analyzer/ksr-has?"
 leaf fn 34 "vs.analyzer/java-lowering?"
 leaf fn 35 "vs.analyzer/esc-cap-wants?"
 leaf fn 36 "vs.analyzer/auto-walk-off?"
-leaf meta 0 "vs.analyzer/auto-walk-eligible?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01auto-walk-eligible?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/ksr-on?
 inline vs.analyzer/zh-on?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2]] :boolean]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/auto-walk-eligible? vs.analyzer/f1-note-def! vs.analyzer/f1-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

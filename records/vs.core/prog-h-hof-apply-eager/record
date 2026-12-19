@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-apply-eager
 source src/vs/core.vs
 span sha256:fdf822eb29a57b503601c7168842eaf8e635bfd2777fadf73c9b225a96f0b041 856
-module fn fn.wasm sha256:f621135b558f73b9cdad0a648b811003354cd4992a197da297f933317f5bb12e 4806 kind=1
-module meta meta.wasm sha256:a51f6423459b80d6fc22e96a00e1f46d4b8bc4b8452d7a5ddfc56e7afb6aac1a 715 kind=0
+module fn fn.wasm sha256:824342ce8cb531a43b24aed30ecd25216600943cd3f93690a9adf66f5a5e4ffe 5118 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
 leaf fn 2 "vs.core/rt-hof-len"
@@ -29,26 +28,14 @@ leaf fn 21 "vs.core/num-add"
 leaf fn 22 "vs.core/num-gt"
 leaf fn 23 "vs.core/prog-h-hof-spread"
 leaf fn 24 "vs.core/prog-h-hof-applyn"
-leaf meta 0 "vs.core/prog-h-hof-apply-eager"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-apply-eager"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01pre"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01pre?"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-bytes?
 inline vs.core/prog-h-hof-pushn
 inline vs.core/prog-h-hof-spread?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-vfn-call"]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

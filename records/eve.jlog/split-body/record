@@ -2,29 +2,7 @@ vs-record 1
 name eve.jlog/split-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:46ee224b94ef3d36cdb2399ba4bbe15622eeb7c8a2aa50bafc33ede1bd9af434 606
-module meta meta.wasm sha256:e0e6ee07dca3268d8ce7f3f50a43ad2a20caf6a8b16373088297fceb54b6ac56 984 kind=0
 module fn fn.wasm sha256:87652f87c3a9683d71e7bd7cfe2c4748d7d76000671c57d5f2e777cbb08507c3 1251 kind=1 arity=66
-leaf meta 0 "eve.jlog/split-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.jlog"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01split-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "BODY in CNT parts of at most REC_MAX_BODY bytes each, in order (the last ones empty when it is shorter)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01body"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01bytes"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01cnt"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "identity"
 leaf fn 2 "eve.jlog/REC_MAX_BODY"
@@ -41,8 +19,10 @@ leaf fn 12 "clo-15df1dfecf3c7de6"
 leaf fn 13 "range"
 leaf fn 14 "mapv"
 type 1 [:all [t0] [] [:fn [[t0 :long] [:vec [:array :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.jlog/split-body" ["body" "cnt"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "_" [4 :if [5 :op ">" ["raw" "raw"] [6 :var "n"] [7 :op "*" ["raw" "raw"] [8 :var "cnt"] [9 :any "op var"]]] [10 :any "op throw"] [11 :const nil]] [12 :any "no-axiom mapv"]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.jlog/split-body" ["body" "cnt"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "_" [4 :if [5 :op ">" ["raw" "raw"] [6 :var "n"] [7 :op "*" ["raw" "raw"] [8 :var "cnt"] [9 :const "#'eve.jlog/REC_MAX_BODY"]]] [10 :any "op throw"] [11 :const nil]] [12 :any "no-axiom mapv"]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

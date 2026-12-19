@@ -1,32 +1,38 @@
 vs-record 1
 name java.io.BufferedReader/arm-ts
 source src/java/io/BufferedReader.vs
-span sha256:e5cbb9c3bd9fae96911353d539f8bd5198bbad49816a32782ef7ce5467abb338 1127
-module fn fn.wasm sha256:5de2fdc85d3dc8affbc199418e9c4f1051cd34dc69371adad1d05c2eda36de9c 2727 kind=1 arity=65
+span sha256:75dea6ab701db663ebf408199aea5ed2cc55ae24ba193b4d1d0f379bcd474613 1153
+module fn fn.wasm sha256:391b8b42fabbd55fae50dd962d5baa9d232706dd26171fe923422276487589cd 3371 kind=1 arity=65
 leaf fn 0 "\x02:tb"
-leaf fn 1 "get"
-leaf fn 2 "\x02:tp"
-leaf fn 3 "count"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "\x02:slf"
-leaf fn 6 "vs.core/rt-str-byte-at"
-leaf fn 7 "values-equal"
-leaf fn 8 "\x02:lcr"
-leaf fn 9 "some?"
-leaf fn 10 "\x0a"
-leaf fn 11 "vs.core/rt-str-find-last"
-leaf fn 12 "\x0d"
-leaf fn 13 "vs.core/rt-str-find"
-leaf fn 14 "identity"
-leaf fn 15 "assoc"
-leaf fn 16 "vs.core/rt-stream-new"
-leaf fn 17 "vs.core/rt-ssub"
-leaf fn 18 "vs.core/rt-stream-set!"
-leaf fn 19 "\x02:ts"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Assoc t0 [:key :lcr] :long t1] [:Assoc t0 [:key :lcr] [:any [:no-summary "vs.core/rt-str-find"]] t2] [:Counted t3] [:Get t0 [:key :lcr] [:or :nil t4]] [:Get t0 [:key :slf] [:or :nil t5]] [:Get t0 [:key :tb] t3] [:Get t0 [:key :tp] t6] [:Join t0 t2 t7] [:Num t6]] [:fn [[t0] [:any [:arity "assoc" 5]]]]]
-pipeline abi modules 141 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.io.BufferedReader/arm-ts" ["s"] [1 :let "tb" [2 :any "dom get"] [3 :let "tp0" [4 :any "dom get"] [5 :if [6 :let "or__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom >="]]] [12 :var "s"] [13 :let "tp" [14 :if [15 :let "and__0" [16 :any "dom get"] [17 :if [18 :var "and__0"] [19 :any "no-axiom ="] [20 :var "and__0"]]] [21 :any "no-axiom inc"] [22 :var "tp0"]] [23 :let "lc" [24 :call "java.io.BufferedReader/lone-cr" [25 :var "s"]] [26 :let "e" [27 :if [28 :any "no-axiom >="] [29 :const nil] [30 :any "no-axiom vs.core/rt-str-find-last"]] [31 :if [32 :any "no-axiom >="] [33 :if [34 :any "no-axiom ="] [35 :var "s"] [36 :any "no-axiom assoc"]] [37 :if [38 :any "no-axiom <"] [39 :any "no-axiom assoc"] [40 :let "ts" [41 :any "no-axiom vs.core/rt-stream-new"] [42 :let "_" [43 :any "no-axiom vs.core/rt-stream-set!"] [44 :let "_'1" [45 :any "no-axiom vs.core/rt-stream-set!"] [46 :any "no-axiom assoc"]]]]]]]]]]]]]
+leaf fn 1 "vs.core/rt-get-door"
+leaf fn 2 "vs.core/prog--get--2"
+leaf fn 3 "\x02:tp"
+leaf fn 4 "vs.core/byte-count"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "\x02:slf"
+leaf fn 7 "vs.core/rt-str-byte-at"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "\x02:lcr"
+leaf fn 12 "some?"
+leaf fn 13 "\x0a"
+leaf fn 14 "vs.core/rt-str-find-last"
+leaf fn 15 "\x0d"
+leaf fn 16 "vs.core/rt-str-find"
+leaf fn 17 "identity"
+leaf fn 18 "assoc"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/rt-stream-new"
+leaf fn 21 "vs.core/rt-ssub"
+leaf fn 22 "vs.core/rt-stream-set!"
+leaf fn 23 "\x02:ts"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Assoc t0 [:key :lcr] [:any [:no-summary "vs.core/byte-count"]] t1] [:Get t0 [:key :lcr] [:or :nil t2]] [:Get t0 [:key :slf] [:or :nil t3]] [:Get t0 [:key :tb] t4] [:Get t0 [:key :tp] t5] [:Join t0 t1 t6] [:Num t5]] [:fn [[t0] [:any [:arity "assoc" 5]]]]]
+pipeline abi modules 135 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.io.BufferedReader/arm-ts" ["s"] [1 :let "tb" [2 :any "dom get"] [3 :let "tp0" [4 :any "dom get"] [5 :if [6 :let "or__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom vs.core/num-ge"]]] [12 :var "s"] [13 :let "tp" [14 :if [15 :let "and__0" [16 :any "dom get"] [17 :if [18 :var "and__0"] [19 :any "= of other than numbers and chars"] [20 :var "and__0"]]] [21 :op "inc" ["raw"] [22 :var "tp0"]] [23 :var "tp0"]] [24 :let "lc" [25 :call "java.io.BufferedReader/lone-cr" [26 :var "s"]] [27 :let "e" [28 :if [29 :any "no-axiom vs.core/num-ge"] [30 :const nil] [31 :any "no-axiom vs.core/rt-str-find-last"]] [32 :if [33 :any "no-axiom vs.core/num-ge"] [34 :if [35 :any "= of other than numbers and chars"] [36 :var "s"] [37 :any "no-axiom assoc"]] [38 :if [39 :op "<" ["raw" "raw"] [40 :var "e"] [41 :var "tp"]] [42 :any "no-axiom assoc"] [43 :let "ts" [44 :any "no-axiom vs.core/rt-stream-new"] [45 :let "_" [46 :any "no-axiom vs.core/rt-stream-set!"] [47 :let "_'1" [48 :any "no-axiom vs.core/rt-stream-set!"] [49 :any "no-axiom assoc"]]]]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

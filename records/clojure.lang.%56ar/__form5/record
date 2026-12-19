@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.Var/__form5
 source src/clojure/lang/Var.vs
 span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
-module meta meta.wasm sha256:b3b16f0398f01cd022103136d749e1bf0c6e4b105c7f017c09b104cf82f86f80 2281 kind=0
+module meta meta.wasm sha256:885d0a252069c1f245a7d7cdc6ec7aabfe1dc53180ed28b90091d31ab48e4148 2281 kind=0
 leaf meta 0 "clojure.lang.Var"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -14,7 +14,7 @@ leaf meta 7 "clojure.lang.Settable"
 leaf meta 8 "java.io.Serializable"
 leaf meta 9 "vs.core/rt-vec-lit"
 leaf meta 10 "isMacro"
-leaf meta 11 "clo-d2717cea44e6680d"
+leaf meta 11 "clo-fbd35925671d63b8"
 leaf meta 12 "setMacro"
 leaf meta 13 "clo-995cf089c07305f3"
 leaf meta 14 "isBound"
@@ -29,7 +29,7 @@ leaf meta 22 "clo-53654e693ab462ef"
 leaf meta 23 "cons"
 leaf meta 24 "make-arity-fn"
 leaf meta 25 "isPublic"
-leaf meta 26 "clo-204f72aaf67e3077"
+leaf meta 26 "clo-2cf11e5fe443d1a7"
 leaf meta 27 "deref"
 leaf meta 28 "clo-fd586f1bcdb9d636"
 leaf meta 29 "get"
@@ -50,7 +50,7 @@ leaf meta 43 "clo-cc8a7dec5cc8911c"
 leaf meta 44 "sym"
 leaf meta 45 "clo-f27cb3938ca869c5"
 leaf meta 46 "set"
-leaf meta 47 "clo-36d980a27a7c3ea4"
+leaf meta 47 "clo-0ca1b314ab5fcd2d"
 leaf meta 48 "fn"
 leaf meta 49 "clo-d0ae93ec91bd8364"
 leaf meta 50 "getThreadBinding"
@@ -62,6 +62,6 @@ leaf meta 55 "zipmap"
 leaf meta 56 "vs.interop/register-class!"
 inline clojure.lang.Var/-fn
 inline clojure.lang.Var/-tag
-pipeline abi modules 36 stream
+pipeline abi modules 31 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

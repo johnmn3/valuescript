@@ -2,40 +2,22 @@ vs-record 1
 name vs.wasm.encode/fn-rows
 source src/vs/wasm/encode.vs
 span sha256:f15468995d8aac948167a8383791bbae253501c45c5daab735d7c13b1dc58687 243
-module fn fn.wasm sha256:461c2f900944784b2b9aa71418b1a09e4397cab0d4c9b76baed95af648e81dff 1543 kind=1
-module meta meta.wasm sha256:5bd37437b0a7b4d2e40a6129619f0056e6f049ef1e92df3e2acef029ef8e239c 833 kind=0
+module fn fn.wasm sha256:4889c592f29b06bd55b2cf5fdddd25d5eddd84b864ea15e3396a33a506981188 1504 kind=1
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "nth"
-leaf fn 4 "vs.kernel-collections/reader_accum_new"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "vs.core/rt-flist3"
+leaf fn 4 "vs.compiler-utils/acc"
+leaf fn 5 "vs.compiler-utils/acc+"
+leaf fn 6 "vs.compiler-utils/acc-vec"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
 leaf fn 8 "conj"
 leaf fn 9 "vs.core/rt-supersede"
-leaf fn 10 "vs.form-runtime/makeList"
-leaf meta 0 "vs.wasm.encode/fn-rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fn-rows"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the encoder's fr: the list form of (index (params\xe2\x80\xa6) result) per function"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sigs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
+leaf fn 10 "vs.compiler-utils/acc-list"
 inline vs.wasm.encode/lst
 inline vs.wasm.encode/vform
-type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3] [:Seqable t2 t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3] [:Seqable t2 t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-by-name
 source src/vs/macros.vs
 span sha256:79e3d5a37f4444ea44ba3c12a20fd4e08ca3ece46cf22858d74fc2f9dc8d6f50 8741
-module fn fn.wasm sha256:de240fa2b8d74f5bb17e58e414cb1a1538b594c669dc82ce007336f9c788a0de 39372 kind=1
+module fn fn.wasm sha256:576649053c0ebf4d9a6221e0651c3c7b15b46229bcdcfe0847117819a59ba3be 39876 kind=1
 module meta meta.wasm sha256:c75b1533c61338b4eaf8fc91b7acede9488ce5a263ba1c06a633a70a6859de65 680 kind=0
 leaf fn 0 "vs.macros/-tail-of"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -257,5 +257,7 @@ inline vs.macros/expand-no-fuse
 inline vs.macros/form-tail
 inline vs.macros/or-core
 type 1 [:fn [[:string [:any [:interop "undefined"]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

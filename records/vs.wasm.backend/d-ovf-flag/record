@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-ovf-flag
 source src/vs/wasm/backend.vs
 span sha256:79c873572f4fc790ff6a8a4abec7d690ca6d2fb436f1c7792719e53ce2675e76 1045
-module fn fn.wasm sha256:51f9d3060e120948637b3d74b983ad96ad41d1c5a2f726723d2fbfc0589bec71 1983 kind=1
-module meta meta.wasm sha256:04f098f613993b0e8afddbec46fbf8023cedab5d44bd2b663d0fd2798b63d4ae 960 kind=0
+module fn fn.wasm sha256:efeec3b800bf5304bade2ced998c96d74d70983102c0152f7a1fd80b14808bc4 1844 kind=1
 leaf fn 0 "\x01wasm\x00<"
 leaf fn 1 "\x01wasm\x00bit-and"
 leaf fn 2 "\x01wasm\x00bit-xor"
@@ -20,31 +19,7 @@ leaf fn 12 "\x01wasm\x00div"
 leaf fn 13 "vs.compiler-utils/dsl-list6"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vs.core/num-equals"
-leaf fn 16 "vs.core/num-double"
-leaf meta 0 "vs.wasm.backend/d-ovf-flag"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-ovf-flag"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-ovf-flag: the exact overflow flag of a checked long op over s0 s1 and the wrapped result s2 \xe2\x80\x94 a multiply behind its window\x0a   test (d-mul-fits; ks kv its i32 literal)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01op"
-leaf meta 12 "\x01s0"
-leaf meta 13 "\x01s1"
-leaf meta 14 "\x01s2"
-leaf meta 15 "\x01ks"
-leaf meta 16 "\x01kv"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :sub :long t5 t6] [:Join t1 t2 t8] [:Join t6 t5 t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-flist3"]]]]]
-typed 0 any,any,any,any,any,long>any fn$t0
-typed 1 any,any,any,any,any,double>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t1 t2 t6]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -1,0 +1,26 @@
+vs-record 1
+name clo-f23a39536fadac64
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-f23a39536fadac64 clo-f23a39536fadac64.wasm sha256:98775c899e6ac70082f9614fc6ecba629cfc76954e59d1b0dfa7598a7d3ebf0f 2575 kind=1 cid=clo-f23a39536fadac64 capc=0 argc=2 arity=66
+leaf clo-f23a39536fadac64 0 "vs.core/rt-map?"
+leaf clo-f23a39536fadac64 1 "\x02:vs-type"
+leaf clo-f23a39536fadac64 2 "vs.core/rt-get-door"
+leaf clo-f23a39536fadac64 3 "vs.core/prog--get--2"
+leaf clo-f23a39536fadac64 4 "count"
+leaf clo-f23a39536fadac64 5 "vs.interop/invoke"
+leaf clo-f23a39536fadac64 6 "coll?"
+leaf clo-f23a39536fadac64 7 "vs.core/char-count"
+leaf clo-f23a39536fadac64 8 "alength"
+leaf clo-f23a39536fadac64 9 "vs.core/num-lt"
+leaf clo-f23a39536fadac64 10 "seq"
+leaf clo-f23a39536fadac64 11 "object-array"
+leaf clo-f23a39536fadac64 12 "vs.core/rt-lng-bits"
+leaf clo-f23a39536fadac64 13 "vs.core/rt-nth-door"
+leaf clo-f23a39536fadac64 14 "vs.core/prog--nth--2"
+leaf clo-f23a39536fadac64 15 "vs.core/rt-store!"
+leaf clo-f23a39536fadac64 16 "vs.core/rt-acc-set"
+leaf clo-f23a39536fadac64 17 "aset"
+leaf clo-f23a39536fadac64 18 "vs.core/num-gt"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

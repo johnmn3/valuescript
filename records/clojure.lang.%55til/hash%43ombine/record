@@ -2,11 +2,16 @@ vs-record 1
 name clojure.lang.Util/hashCombine
 source src/clojure/lang/Util.vs
 span sha256:24d122534423859c5af3b6a1c9a052529589a032c38011ab217df346b18d83ba 51
-module fn fn.wasm sha256:87ae0e00e566ddf5718fd33a7256cc696d83e1b6b1969cd97efafb79978b4e25 713 kind=1 arity=66
-type 1 [:all [t0 t1] [[:Arith :add t0 :long t1] [:Arith :add t1 :long :long]] [:fn [[:long t0] :long]]]
-pipeline abi modules 130 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+module fn fn.wasm sha256:94fbf5088e7fed21bddc0af3919f8a42478d027cf3a314605240879696b1213a 1607 kind=1 arity=66
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-uint"
+type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[:long t0] :long]]]
+pipeline abi modules 121 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.Util/hashCombine" ["seed" "h"] [1 :call "clojure.lang.Murmur3/hash-combine" [2 :var "seed"] [3 :var "h"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

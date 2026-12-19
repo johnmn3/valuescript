@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:9c96b99ee5589335a5f2048786ec4c02715e77121c1a9c573b55d41606b6dba9 316
 module fn fn.wasm sha256:ec075c879fe2d27f199a0ce5ee3816d0266ed678f76247ec10a528a3c48e0bf3 1378 kind=1
 module clo-7532ee7ffa9fbc04 clo-7532ee7ffa9fbc04.wasm sha256:d43e0a375d6e1ae3ef86982e35d5fb1c02cda8e580a0bf0cb0597f20209457d0 454 kind=1 cid=clo-7532ee7ffa9fbc04 capc=1 argc=1
-module meta meta.wasm sha256:eec82d7008f61413728d7fd74f72a730e5e9d8bb2accf634013a08266d90d4ef 687 kind=0
 leaf fn 0 "vs.analyzer/wit-interfaces"
 leaf fn 1 "vs.analyzer/accumulator-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -16,21 +15,8 @@ leaf fn 7 "js-nth"
 leaf clo-7532ee7ffa9fbc04 0 "vs.analyzer/wit-name"
 leaf clo-7532ee7ffa9fbc04 1 "vs.analyzer-scope/nsmod-interface"
 leaf clo-7532ee7ffa9fbc04 2 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/vs-pick-interface"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-pick-interface"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ast"
-leaf meta 10 "\x01wm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

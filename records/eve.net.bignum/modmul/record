@@ -2,27 +2,7 @@ vs-record 1
 name eve.net.bignum/modmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:d712eaf02020a76a1276fb84991b133a6f1e43483b6fdbc8d0950499ae96803d 257
-module meta meta.wasm sha256:6a85c48f34ef485cd3ce06d1d8e6215ccf6ec79adf54bab76d7b2809d89e0227 868 kind=0
 module fn fn.wasm sha256:f2101119f3cb3a8bc273596f140d0a477892541e3bb1bb1526e3b7c1951ce097 2463 kind=1 arity=67
-leaf meta 0 "eve.net.bignum/modmul"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.bignum"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01modmul"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a\xc2\xb7b mod n over big-endian bytes; the result is as long as n"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "\x01n"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.bignum/mont-ctx"
 leaf fn 1 "eve.net.bignum/from-bytes-be"
 leaf fn 2 "\x02:n"
@@ -39,11 +19,11 @@ leaf fn 12 "eve.net.bignum/divmod"
 leaf fn 13 "second"
 leaf fn 14 "eve.net.bignum/modmul-limbs"
 leaf fn 15 "eve.net.bignum/to-bytes-be"
-inline eve.net.bignum/bytes-len
-inline eve.net.bignum/mod-limbs
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :max :long t3 :long] [:Arith :max t4 [:or :nil t5] t6] [:Counted t2] [:Counted t7] [:Join :long t6 t4] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t5]] [:or :nil t8]] [:Join [:vec t3] [:vec [:any [:no-summary "lazy-seq*"]]] t7] [:Seqable t0 t10] [:Seqable t1 t11] [:Seqable t2 t3] [:Seqable t7 t9] [:Seqable t8 t5]] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "lazy-seq*"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 447 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bignum/modmul" ["a" "b" "n"] [1 :let "ctx" [2 :call "eve.net.bignum/mont-ctx" [3 :var "n"]] [4 :call "eve.net.bignum/to-bytes-be" [5 :call "eve.net.bignum/modmul-limbs" [6 :var "ctx"] [7 :call "eve.net.bignum/mod-limbs" [8 :call "eve.net.bignum/from-bytes-be" [9 :var "a"]] [10 :any "dom get"]] [11 :call "eve.net.bignum/mod-limbs" [12 :call "eve.net.bignum/from-bytes-be" [13 :var "b"]] [14 :any "dom get"]]] [15 :call "eve.net.bignum/bytes-len" [16 :var "n"]]]]]
 cost none :callee 2
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

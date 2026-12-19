@@ -1,3 +1,5 @@
 java.lang.StrictMath/-words
-nth
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.macros/defn-core

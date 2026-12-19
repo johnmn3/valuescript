@@ -2,27 +2,7 @@ vs-record 1
 name eve.atom/legacy-install!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3efa563111a2f9311082e0eeb0f004bfa10c79b6e686560fe3e57864c18842b0 1427
-module meta meta.wasm sha256:6bf48896e3ef0d149b0b172e412f53df37fdeeeaf217c2875864bf1db50b93bf 1409 kind=0
 module fn fn.wasm sha256:77709f4b9bff714b14a5e86d7deb98d892bccea2c19eeab68b0b7000c2714618 6387 kind=1 arity=66
-leaf meta 0 "eve.atom/legacy-install!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01legacy-install!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Migration's install (\xc2\xa74.7 steps 1-3): the legacy <base>.journal's records read once (eve.jlog/legacy-records:\x0a   a framing failure resyncs on the magic rather than ending the read), the one with the highest epoch picked \xe2\x80\x94\x0a   never the last in file order \xe2\x80\x94 and installed into the root when its epoch is at or after the root's and its\x0a   epoch or table differs; a legacy record OLDER than the root is never installed (that was the shootout's loss).\x0a   The file is read through a mapping of exactly its size: no host's open grows or truncates it."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01root-r"
-leaf meta 12 "\x01legacy"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.process: file-size is not on this host"
 leaf fn 1 "\x02:path"
 leaf fn 2 "vs.core/rt-kvmap-own"
@@ -100,16 +80,10 @@ leaf fn 73 "vs.core/rt-ptc-call1"
 leaf fn 74 "\x02:legacy-records"
 leaf fn 75 "vs.core/char-count"
 leaf fn 76 "\x02:installed?"
-inline eve.encoding/bytes=
-inline eve.mem/-load-i32
-inline eve.mem/-read-bytes
-inline eve.mem/-store-i32!
-inline eve.mem/-write-bytes!
-inline eve.mem/sync-region!
-inline eve.process/file-size
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :nil :string]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.atom/legacy-install!" ["root-r" "legacy"] [1 :let "size" [2 :let "or__0" [3 :call "eve.process/file-size" [4 :var "legacy"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :const 0]]] [9 :let "recs" [10 :if [11 :any "no-axiom vs.core/num-pos?"] [12 :call "eve.jlog/legacy-records" [13 :call "eve.mem/-read-bytes" [14 :call "eve.region/open-mmap-region" [15 :var "legacy"] [16 :var "size"]] [17 :const 0] [18 :var "size"]]] [19 :op "vector" []]] [20 :let "e-root" [21 :call "eve.mem/-load-i32" [22 :var "root-r"] [23 :any "op var"]] [24 :let "rel" [25 :fn []] [26 :let "best" [27 :if [28 :any "no-axiom seq"] [29 :any "no-axiom reduce"] [30 :const nil]] [31 :let "_" [32 :if [33 :let "and__0" [34 :var "best"] [35 :if [36 :var "and__0"] [37 :let "and__1" [38 :any "no-axiom vs.core/num-ge"] [39 :if [40 :var "and__1"] [41 :let "or__0'1" [42 :any "no-axiom not"] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :any "no-axiom not"]]] [47 :var "and__1"]]] [48 :var "and__0"]]] [49 :let "_'1" [50 :call "eve.mem/-write-bytes!" [51 :var "root-r"] [52 :any "op var"] [53 :any "dom get"]] [54 :let "_'2" [55 :call "eve.mem/-store-i32!" [56 :var "root-r"] [57 :any "op var"] [58 :any "dom get"]] [59 :call "eve.mem/sync-region!" [60 :var "root-r"]]]] [61 :const nil]] [62 :any "map-items"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.atom/legacy-install!" ["root-r" "legacy"] [1 :let "size" [2 :let "or__0" [3 :call "eve.process/file-size" [4 :var "legacy"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :const 0]]] [9 :let "recs" [10 :if [11 :any "no-axiom vs.core/num-pos?"] [12 :call "eve.jlog/legacy-records" [13 :call "eve.mem/-read-bytes" [14 :call "eve.region/open-mmap-region" [15 :var "legacy"] [16 :var "size"]] [17 :const 0] [18 :var "size"]]] [19 :op "vector" []]] [20 :let "e-root" [21 :call "eve.mem/-load-i32" [22 :var "root-r"] [23 :const "#'eve.deftype-proto.data/ROOT_EPOCH_OFFSET"]] [24 :let "rel" [25 :fn []] [26 :let "best" [27 :if [28 :any "no-axiom seq"] [29 :any "no-axiom reduce"] [30 :const nil]] [31 :let "_" [32 :if [33 :let "and__0" [34 :var "best"] [35 :if [36 :var "and__0"] [37 :let "and__1" [38 :any "no-axiom vs.core/num-ge"] [39 :if [40 :var "and__1"] [41 :let "or__0'1" [42 :any "no-axiom not"] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :any "no-axiom not"]]] [47 :var "and__1"]]] [48 :var "and__0"]]] [49 :let "_'1" [50 :call "eve.mem/-write-bytes!" [51 :var "root-r"] [52 :const "#'eve.deftype-proto.data/ATOM_TABLE_START"] [53 :any "dom get"]] [54 :let "_'2" [55 :call "eve.mem/-store-i32!" [56 :var "root-r"] [57 :const "#'eve.deftype-proto.data/ROOT_EPOCH_OFFSET"] [58 :any "dom get"]] [59 :call "eve.mem/sync-region!" [60 :var "root-r"]]]] [61 :const nil]] [62 :any "map-items"]]]]]]]]
 cost none :callee 3
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

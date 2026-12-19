@@ -2,48 +2,52 @@ vs-record 1
 name java.util.AbstractMap/-from
 source src/java/util/AbstractMap.vs
 span sha256:790621fc29671d45aaa1a93d9f27f1e2b2249baa10827811e19467be1bf9078c 343
-module fn fn.wasm sha256:bdab7d18f87b89ab0821d3e13c440208a5560b88466f62d437669b40c3489b6a 2664 kind=1 arity=68
+module fn fn.wasm sha256:d6c2a90c573986411f4da0612c844f0e4678bbe8e346c7b231cba12dade26b50 2765 kind=1 arity=68
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "string?"
-leaf fn 4 "vs.interop/class-name-of"
-leaf fn 5 "#"
-leaf fn 6 "entrySet"
-leaf fn 7 "str"
-leaf fn 8 "vs.interop/-methods"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "contains?"
-leaf fn 12 "vs.interop/find-method*"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "assoc"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 18 "vs.interop/invoke"
-leaf fn 19 "vec"
-leaf fn 20 "seq"
-leaf fn 21 "java.lang.NullPointerException"
-leaf fn 22 "\x02:message"
-leaf fn 23 "\x02:cause"
-leaf fn 24 "vs.core/rt-kvmap-own"
-leaf fn 25 "throw-error"
-leaf fn 26 "\x02:state"
-leaf fn 27 "clo-ea248df05749acf7"
-leaf fn 28 "\x02:sorted"
-leaf fn 29 "\x02:cmp"
-leaf fn 30 "\x02:es"
-leaf fn 31 "\x02:m"
-leaf fn 32 "\x02:ks"
-leaf fn 33 "zipmap"
-leaf fn 34 "identity"
-leaf fn 35 "reduce"
-leaf fn 36 "atom"
+leaf fn 2 "vs.core/rt-get-door"
+leaf fn 3 "vs.core/prog--get--2"
+leaf fn 4 "string?"
+leaf fn 5 "vs.interop/class-name-of"
+leaf fn 6 "#"
+leaf fn 7 "entrySet"
+leaf fn 8 "str"
+leaf fn 9 "vs.interop/-methods"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "contains?"
+leaf fn 13 "get"
+leaf fn 14 "vs.interop/find-method*"
+leaf fn 15 "vs.core/rt-win-open"
+leaf fn 16 "vs.core/rt-win-q1"
+leaf fn 17 "vs.core/rt-win-q2"
+leaf fn 18 "assoc"
+leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 20 "vs.interop/invoke"
+leaf fn 21 "vec"
+leaf fn 22 "seq"
+leaf fn 23 "java.lang.NullPointerException"
+leaf fn 24 "\x02:message"
+leaf fn 25 "\x02:cause"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "throw-error"
+leaf fn 28 "\x02:state"
+leaf fn 29 "clo-ea248df05749acf7"
+leaf fn 30 "\x02:sorted"
+leaf fn 31 "\x02:cmp"
+leaf fn 32 "\x02:es"
+leaf fn 33 "\x02:m"
+leaf fn 34 "\x02:ks"
+leaf fn 35 "zipmap"
+leaf fn 36 "identity"
+leaf fn 37 "reduce"
+leaf fn 38 "atom"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t4] [:Join :nil t5 [:or :nil t6]] [:Join [:vec [:any :apply-unknown]] t8 t5] [:Join [:vec t7] :nil t8] [:Seqable [:or :nil t3] t7] [:Seqable [:or :nil t6] t9] [:Seqable t9 t10]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 8 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 7 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-from" ["fqcn" "sorted?" "cmp" "m"] [1 :let "es" [2 :call "java.util.AbstractMap/-as-entries" [3 :var "m"]] [4 :let "_" [5 :if [6 :any "no-axiom nil?"] [7 :call "vs.interop/throw!" [8 :const :other] [9 :const nil]] [10 :const nil]] [11 :call "vs.interop/new-object" [12 :var "fqcn"] [13 :any "map-items"]]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

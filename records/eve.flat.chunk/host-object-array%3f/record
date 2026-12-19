@@ -2,43 +2,24 @@ vs-record 1
 name eve.flat.chunk/host-object-array?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eb3fec679f041955e8083ac8406e424e8459b35c9ba501f844fb36fe07324e0e 631
-module meta meta.wasm sha256:efcd83d5f17a716ded4178d3cbf2fe91d5accec478ff152ebcee3d61d06da364 1056 kind=0
-module fn fn.wasm sha256:e8bcdfd1c206ce35f74a49d0be011cc81fecc1dfc590fa4e7173b70dd008f54d 1417 kind=1 arity=65
-leaf meta 0 "eve.flat.chunk/host-object-array?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat.chunk"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01host-object-array?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x is a host object array: the JVM's Object[], a JS array. Jank and\x0a   glojure keep the per-call lookup they had before object-array-class\x0a   (they read :clj but have no top-level object-array-class)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+module fn fn.wasm sha256:6886e1618f514e39213a6d9eef9182296fc70931bfa7fe5051f9633ad851758f 1439 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/object-array-class"
 leaf fn 1 "lookup-value"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:name"
 leaf fn 8 "vs.interop/class-name-of"
 leaf fn 9 "vs.interop/linearize"
 leaf fn 10 "empty?"
 leaf fn 11 "first"
 leaf fn 12 "rest"
-inline vs.interop/instance-of?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.flat.chunk/host-object-array?" ["x"] [1 :call "vs.interop/instance-of?" [2 :any "op var"] [3 :var "x"]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.flat.chunk/host-object-array?" ["x"] [1 :call "vs.interop/instance-of?" [2 :const "#'eve.flat.chunk/object-array-class"] [3 :var "x"]]]
+cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

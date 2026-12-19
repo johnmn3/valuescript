@@ -1,0 +1,22 @@
+vs-record 1
+name clo-e547a19d41d401d9
+source src/java/lang/String.vs
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-e547a19d41d401d9 clo-e547a19d41d401d9.wasm sha256:73f92c1955442e8c56e7453f637e2fade882df1fff161e6da310db3091350eb1 1161 kind=1 cid=clo-e547a19d41d401d9 capc=0 argc=2 arity=66
+leaf clo-e547a19d41d401d9 0 "\x02:vs-type"
+leaf clo-e547a19d41d401d9 1 "java.lang.NullPointerException"
+leaf clo-e547a19d41d401d9 2 "\x02:message"
+leaf clo-e547a19d41d401d9 3 "Cannot invoke \"String.isEmpty()\" because \"str\" is null"
+leaf clo-e547a19d41d401d9 4 "\x02:cause"
+leaf clo-e547a19d41d401d9 5 "vs.core/rt-kvmap-own"
+leaf clo-e547a19d41d401d9 6 "throw-error"
+leaf clo-e547a19d41d401d9 7 "string?"
+leaf clo-e547a19d41d401d9 8 "vs.core/rt-str2-door"
+leaf clo-e547a19d41d401d9 9 "vs.core/prog--str--2"
+leaf clo-e547a19d41d401d9 10 "class "
+leaf clo-e547a19d41d401d9 11 "vs.interop/class-name-of"
+leaf clo-e547a19d41d401d9 12 " cannot be cast to class java.lang.String"
+leaf clo-e547a19d41d401d9 13 "str"
+leaf clo-e547a19d41d401d9 14 "java.lang.ClassCastException"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,26 +3,12 @@ name vs.core/prog-h-fmt-halves-xor
 source src/vs/core.vs
 span sha256:00216800f841ac743582a84b65b360136616f3100a640bdb65ea4e360f84e861 95
 module fn fn.wasm sha256:09cb5e495c017fc4deee309c4b2994f8c4efcc767fa82f5a84bf056ab0b278fb 430 kind=1
-module meta meta.wasm sha256:7f60b340baf1dcaf99708d60973e124196dd7613f22872ad6efc2357decdfbc7 686 kind=0
 leaf fn 0 "vs.core/prog--bit-or--2"
 leaf fn 1 "vs.core/prog--bit-xor--2"
-leaf meta 0 "vs.core/prog-h-fmt-halves-xor"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-halves-xor"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hi"
-leaf meta 10 "\x01lo"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-i32
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
+caps
+cons alloc
 layout none
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

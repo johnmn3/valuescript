@@ -5,7 +5,6 @@ span sha256:1d1d345bff907e1fead67fcbf2e6ff01cb17596373f49e2aed205164478c1576 600
 module fn fn.wasm sha256:3206a6497f3c6148e26e9836383b12462950291eb2d7e3e5f92d8b0c7ae8172f 5001 kind=1
 module clo-d98d86ad943fb049 clo-d98d86ad943fb049.wasm sha256:5e47fdd45d1f9b6e9a03bd883406a1ab606e472b164caec6f1a48a96265896b0 359 kind=1 cid=clo-d98d86ad943fb049 capc=1 argc=1
 module clo-c784210ecb06f87b clo-c784210ecb06f87b.wasm sha256:9f4fd21db6533195f28ea8ce61ab1356b8f6ace2249df11053c872669d62aa15 376 kind=1 cid=clo-c784210ecb06f87b capc=1 argc=1
-module meta meta.wasm sha256:44e81068ab4acd9f520097817c70a736bd1b237c52428c97f09b489b81f46dab 740 kind=0
 leaf fn 0 "clo-d98d86ad943fb049"
 leaf fn 1 "clo-c784210ecb06f87b"
 leaf fn 2 "first"
@@ -33,24 +32,9 @@ leaf fn 23 "\x02:fn"
 leaf clo-d98d86ad943fb049 0 "vs.cost.infer/sum-rest-ok?"
 leaf clo-c784210ecb06f87b 0 "nth"
 leaf clo-c784210ecb06f87b 1 "vs.cost.infer/sum-rest-ok?"
-leaf meta 0 "vs.cost.infer/sum-rest-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.cost.infer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sum-rest-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01var?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/m-has?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "second"]] [:or :nil t0]] [:or :boolean :nil]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

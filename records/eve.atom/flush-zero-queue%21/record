@@ -2,26 +2,7 @@ vs-record 1
 name eve.atom/flush-zero-queue!
 source vendor/eve/src/eve/atom.cljc
 span sha256:cb355eeba046473a8af07d0f9c27053c260dbd75574f7aa1185d9c76e45afd32 3918
-module meta meta.wasm sha256:0d812a9b88fd1ceb767c16fe9ebf908436d91b1c1a0e8c41bd38d10de8e33788 1986 kind=0
 module fn fn.wasm sha256:faf63db2176c2c94a2acd8191d459489ace6e92f4dfbfcb14ad63c1df5b3fe5e 1914 kind=1 arity=65
-leaf meta 0 "eve.atom/flush-zero-queue!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flush-zero-queue!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Free the zero queue's entries whose epoch no live reader pins\x0a  (eve.tally/flush!): the safe epoch is the minimum pinned reader epoch.\x0a  A journaled domain needs no further bound: a commit lets its old root go\x0a  only once its log record is durable (jlog-commit!), so nothing queued is\x0a  reachable from a state recovery can install.\x0a\x0a  The flush's own writes (bitmap + descriptor writes of the frees) are\x0a  NOT forced here. On a journaled domain they ride until the next\x0a  checkpoint's whole-domain force; on the force-ordering form (durable,\x0a  no journal) the classes of the blocks it may free are noted on the\x0a  domain (:unforced) and the next commit's pre-CAS force sweeps them\x0a  with its own. Either way a crash before that force can only find a\x0a  freed block still allocated, or a count above its holders (a cascade\x0a  drop never forced) \xe2\x80\x94 the leak direction, never a use-after-free. (Measured, fix-for-release-2 E2: the flush runs on\x0a  every single-swap commit \xe2\x80\x94 its queue never falls under\x0a  FLUSH_QUEUE_THRESHOLD \xe2\x80\x94 so a force here was a second whole-class\x0a  force per commit, ~3.9 ms of an add-5 commit's 17.9 on the bench\x0a  box.)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ds"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:root-r"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -44,8 +25,10 @@ leaf fn 18 "clo-34c357b174e7772d"
 leaf fn 19 "map"
 leaf fn 20 "swap!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t2 :long t3] [:Arith :add t3 :long t4] [:Get t0 [:key :base-path] [:or :nil t5]] [:Get t0 [:key :durable-commits?] [:or :nil t6]] [:Get t0 [:key :journal] t7] [:Get t0 [:key :retire-q] [:atom [:tuple]]] [:Get t0 [:key :root-r] t8] [:Get t0 [:key :sio] t2] [:Get t0 [:key :unforced] [:or :nil [:atom t9]]] [:Join t10 :nil t1] [:Join t9 :nil t10]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/flush-zero-queue!" ["ds"] [1 :let "root-r" [2 :any "dom get"] [3 :let "sio" [4 :any "dom get"] [5 :let "retire-q" [6 :any "dom get"] [7 :let "durable-commits?" [8 :any "dom get"] [9 :let "base-path" [10 :any "dom get"] [11 :let "unforced" [12 :any "dom get"] [13 :let "note?" [14 :let "and__0" [15 :var "durable-commits?"] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :var "base-path"] [20 :if [21 :var "and__1"] [22 :let "and__2" [23 :var "unforced"] [24 :if [25 :var "and__2"] [26 :any "no-axiom not"] [27 :var "and__2"]]] [28 :var "and__1"]]] [29 :var "and__0"]]] [30 :if [31 :any "no-axiom not"] [32 :let "queued" [33 :if [34 :var "note?"] [35 :any "no-axiom mapv"] [36 :const nil]] [37 :let "_" [38 :call "eve.tally/flush!" [39 :var "sio"] [40 :var "retire-q"] [41 :fn []] [42 :fn []]] [43 :if [44 :var "note?"] [45 :any "no-axiom swap!"] [46 :const nil]]]] [47 :const nil]]]]]]]]]]
 cost none :any 2
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

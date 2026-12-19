@@ -1,13 +1,8 @@
-clojure.core/merge
 ex-info
-list
 str
 vs.core/prog--str--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-str2-door
-vs.core/rt-var-of-fn
 vs.interop/type-of
 vs.macros/defn-core

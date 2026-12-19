@@ -3,7 +3,6 @@ name vs.analyzer/pl-row-emit
 source src/vs/analyzer.vs
 span sha256:d8020daf9df391cfb22653b938407fea30618be19ec21138b9678dde7e804075 807
 module fn fn.wasm sha256:d8e3e24b42a0e3bd95c1ecb1aa591b04e5c5f647e841935879a22f0c7e05f83b 3174 kind=1
-module meta meta.wasm sha256:71aba08bc2d10d614db6335ea9d24731355a5624eb55c52be37cd1763a1ec685 719 kind=0
 leaf fn 0 "vs.analyzer/pl-thread"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -39,27 +38,12 @@ leaf fn 31 " "
 leaf fn 32 "vs.analyzer/pl-edn"
 leaf fn 33 "str"
 leaf fn 34 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/pl-row-emit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-row-emit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "\x01top"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/par-or-emit
 inline vs.analyzer/pl-chain-threaded?
 inline vs.analyzer/pl-row-push!
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/pl-row-emit vs.analyzer/par-or-emit vs.analyzer/par-site? vs.analyzer/par-site?-judge vs.analyzer/par-on? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

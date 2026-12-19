@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.analyzer/eo-captures!
 vs.analyzer/eo-fn-lit?
 vs.analyzer/eo-fncall!
@@ -8,9 +6,5 @@ vs.analyzer/eo-inline-fn
 vs.analyzer/eo-label!
 vs.analyzer/eo-walk
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

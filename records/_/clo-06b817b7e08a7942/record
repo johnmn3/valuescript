@@ -1,0 +1,9 @@
+vs-record 1
+name clo-06b817b7e08a7942
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-06b817b7e08a7942 clo-06b817b7e08a7942.wasm sha256:f6ebc8da46784a50451e45c4ba2631d5628d1c6b8722364e6df96c9b0333ed9e 511 kind=1 cid=clo-06b817b7e08a7942 capc=0 argc=1 arity=65
+leaf clo-06b817b7e08a7942 0 "vs.core/rt-nth-door"
+leaf clo-06b817b7e08a7942 1 "vs.core/prog--nth--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

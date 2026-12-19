@@ -1,4 +1,6 @@
-int
-nth
+vs.core/num-int
+vs.core/prog--nth--2
+vs.core/rt-nth-door
+vs.core/rt-same?
 vs.interop/invoke
 vs.macros/defn-core

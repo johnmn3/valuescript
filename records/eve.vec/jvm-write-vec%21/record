@@ -2,13 +2,14 @@ vs-record 1
 name eve.vec/jvm-write-vec!
 source vendor/eve/src/eve/vec.cljc
 span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
-order 1
 module fn fn.wasm sha256:8dc55aeb84ab277703fddae34dfe07f082c8e02829ff0ada0fb38187dbf21e1c 533 kind=1 arity=67
 leaf fn 0 "\x02:vec"
 leaf fn 1 "eve.codec/write-collection!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.vec/jvm-write-vec!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const :kw] [3 :var "sio"] [4 :var "coll"]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.vec/jvm-write-vec!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const ":vec"] [3 :var "sio"] [4 :var "coll"]]]
 cost none :callee 1
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

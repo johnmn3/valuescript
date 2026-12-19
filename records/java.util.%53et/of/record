@@ -3,19 +3,21 @@ name java.util.Set/of
 source src/java/util/Set.vs
 span sha256:edb6c3ab560719d53876e3272ffd0fde6732a9a315182235f3d0caee3f91f782 282
 module fn fn.wasm sha256:910194c483f829dc4fbbdf67b04eaa27a50337d72b18ab071e7654afc8c89b43 445 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:32efb7f8d0d931af34f1b5cb4c632ea91e78f587d13fda5a872b142cb4d83943 1042 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0149d8337d1ff8cbff09444db25d84368b3583612a52df3394684c515cac418e 1063 kind=1 arity=65
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn.1 0 "map?"
 leaf fn.1 1 "vector?"
 leaf fn.1 2 "seq?"
 leaf fn.1 3 "vs.core/rt-arr-kind"
-leaf fn.1 4 "less-than"
+leaf fn.1 4 "vs.core/num-lt"
 leaf fn.1 5 "java.util.Set/-set-of"
 leaf fn.1 6 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 [:or :nil t3]]] [:fn [[] [:any [:no-summary "vs.core/rt-setof-own"]]] [[t0] [:any [:no-summary "vs.core/rt-setof-own"]]] [[t1 t2 & [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
-pipeline abi modules 115 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 112 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Set/of" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

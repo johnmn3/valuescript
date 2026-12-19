@@ -1,11 +1,11 @@
 vs-record 1
 name java.io.BufferedReader/__form8
 source src/java/io/BufferedReader.vs
-span sha256:39821bc6e911d9c525487f713bd95100dc222d7520202ee350c7fc9689dc6c0f 396
+span sha256:d56af60d2c411e80697e13dc36546cc661100a41a6f5ec0511b5bb9379155eda 422
 module meta meta.wasm sha256:2ba1b13d1dd2ba9692402efbfd30bcc555385e62fa661276dcdf51f6ef4475c7 487 kind=0
 leaf meta 0 "java.io.BufferedReader/spill"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 139 stream
+pipeline abi modules 135 stream
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

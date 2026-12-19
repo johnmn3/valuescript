@@ -1,10 +1,8 @@
-clojure.core/merge
 conj
 form-count
 form-list?
 form-nth
 keyword
-list
 reader-keyword?
 vs.analyzer/accumulator-2
 vs.analyzer/caps-form-items
@@ -18,9 +16,5 @@ vs.core/num-add
 vs.core/num-equals
 vs.core/num-gt
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-supersede
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,9 +1,9 @@
--
-<
-<=
-count
 java.io.Reader/-read-chars
-min
 nil?
+vs.core/char-count
+vs.core/num-le
+vs.core/num-lt
+vs.core/num-min
+vs.core/num-sub
 vs.interop/throw!
 vs.macros/defn-core

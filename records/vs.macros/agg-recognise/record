@@ -3,7 +3,6 @@ name vs.macros/agg-recognise
 source src/vs/macros.vs
 span sha256:214e0d78b947dbed448b5bc4ef65da0b169c162390b2ca6ecf7978b619dcedb6 4544
 module fn fn.wasm sha256:c3231504d0a41dac1d63ac6c19cb573015dc156ef37497b928866b674eb8724c 19422 kind=1
-module meta meta.wasm sha256:c6586b8ba6b171cbdddb6ed65273ea1d3ae006e62710ee55690056f51cefaa09 678 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "reduce"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -41,21 +40,6 @@ leaf fn 33 "nf-wide"
 leaf fn 34 "vs.macros/-agg-add-ok?"
 leaf fn 35 "ini-op"
 leaf fn 36 "vs.macros/-agg-pack"
-leaf meta 0 "vs.macros/agg-recognise"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01agg-recognise"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01site"
-leaf meta 10 "\x01defs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-agg-admit
@@ -65,5 +49,7 @@ inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 inline vs.macros/-vec3
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

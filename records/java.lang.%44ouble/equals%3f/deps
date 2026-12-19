@@ -1,6 +1,6 @@
-=
 java.lang.Double/double-limbs
 number?
+vs.core/num-equals
 vs.interop/class-name-of
 vs.macros/and-core
 vs.macros/defn-core

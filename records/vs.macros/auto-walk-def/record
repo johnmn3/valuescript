@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/auto-walk-def
 source src/vs/macros.vs
 span sha256:36b2b815ec0a58d446da736d5c09fd03b8fdf6ee30b45cc0f5ec5bafd823749d 651
-module fn fn.wasm sha256:d500f38f1684232347bf304c86a261fa87fb17a2d95076f0b515785253013af5 3232 kind=1
+module fn fn.wasm sha256:0cd6e16791308237ec805a743c720c01731fea10627857b46d34e729787c4e29 3388 kind=1
 module meta meta.wasm sha256:a04ba12b62447cafd1b4b3f7c007cf7273e73e60fd5070fa99cff2b3e787e01d 742 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
@@ -37,5 +37,7 @@ inline vs.macros/-acc1
 inline vs.macros/-make-list
 inline vs.macros/-val-eq
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:no-summary "vs.form-runtime/makeList"]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

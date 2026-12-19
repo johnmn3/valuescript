@@ -1,9 +1,10 @@
--
-<
-=
+==
 java.lang.StrictMath/-div0!
 java.lang.StrictMath/-longs!
-not=
-rem
+vs.core/num-equals
+vs.core/num-lt
+vs.core/num-not-equals
+vs.core/num-rem
+vs.core/num-sub
 vs.macros/and-core
 vs.macros/defn-core

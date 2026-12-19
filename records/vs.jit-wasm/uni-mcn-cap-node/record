@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/uni-mcn-cap-node
 source src/vs/jit_wasm.vs
 span sha256:286805a9317d4e94585087b4d0564f501a35132b0eab5d1ed325cfd8e819fa80 198
-module fn fn.wasm sha256:b2d8c79ccc02eafe508f004dc234b43cb633b455e6cb762f0b4f05f606560f50 7284 kind=1
+module fn fn.wasm sha256:4933388ef331214488ad0b2764b283cdc5f482d2fd23c453d12594c31836d96d 7596 kind=1
 module meta meta.wasm sha256:94ff99cdf08020cbddf2320c41799630b526028d2de7f3d4ecb32fb49d13b7fe 685 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-mcn"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -34,5 +34,7 @@ inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w7i-mc-caps
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

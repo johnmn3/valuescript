@@ -3,7 +3,6 @@ name vs.analyzer/f1-direct?
 source src/vs/analyzer.vs
 span sha256:6120becf0d3d5eb5e726e92f6b2f9c47711fe6e45a238ec732e67eaf3e87a535 462
 module fn fn.wasm sha256:f8ef5a3165dc9127cd2d26d8016185614d8b11e82ff0e1806aa577e7e2906d5b 2472 kind=1
-module meta meta.wasm sha256:fd8819ba7eb039bd877bb37170fe75cce197cf6b25ae8023d855077ad700ce28 688 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -18,24 +17,10 @@ leaf fn 10 "unknown"
 leaf fn 11 "vs.analyzer/f1-core-extra-pure?"
 leaf fn 12 "pure"
 leaf fn 13 "js"
-leaf meta 0 "vs.analyzer/f1-direct?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-direct?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01g"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/f1-local?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,6 @@ name vs.analyzer/zh-sp-site
 source src/vs/analyzer.vs
 span sha256:b40d64db3b671b68eda4062993ce9318815336eed338bb312ee78fea4d31d0bf 3857
 module fn fn.wasm sha256:24c6afce80e44b59d1962befaec99102db8dad7ad8a9df8ec7ca954616d1fc11 6912 kind=1
-module meta meta.wasm sha256:ab2ec4326dc74d348ce6d2522ce2a56ffc42dd99c3022babc92cb26bbfe98518 688 kind=0
 leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -45,22 +44,6 @@ leaf fn 37 "vs.analyzer/zh-sp-emit!"
 leaf fn 38 "vs.core/rt-drop-own"
 leaf fn 39 "vs.analyzer/zh-sp-fallback"
 leaf fn 40 "vs.analyzer/zh-guard"
-leaf meta 0 "vs.analyzer/zh-sp-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-sp-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/shape-off?
 inline vs.analyzer/zh-sp-h
 inline vs.analyzer/zh-sp-l2
@@ -69,6 +52,9 @@ inline vs.analyzer/zh-sp-l4
 inline vs.analyzer/zh-sp-pipe-or-src
 inline vs.analyzer/zh-sp-use!
 inline vs.analyzer/zh-sp-walked
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/zh-sp-site vs.analyzer/shape-off? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

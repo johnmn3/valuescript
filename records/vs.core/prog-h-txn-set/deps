@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/prog-h-txn-at
 vs.core/rt-acc-set
 vs.core/rt-accpush
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-seqat
-vs.core/rt-var-of-fn
 vs.macros/defn-core

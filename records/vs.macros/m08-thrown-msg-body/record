@@ -3,7 +3,6 @@ name vs.macros/m08-thrown-msg-body
 source src/vs/macros.vs
 span sha256:d68c333785d9d5e1b4c561a7371e451a8cfced44481ed3040ea3a2af2d47100c 989
 module fn fn.wasm sha256:651a79d69466a2fd7a35acf11d58f1bb62b04df8d386280706af64697fdf713d 18075 kind=1
-module meta meta.wasm sha256:c683abbdff446b1f54fe1d5dae9137a89f8182f069f0b8a51a7cb6d435ad3c4b 675 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "e__thrown"
 leaf fn 2 "vs.reader-host/sym"
@@ -38,20 +37,6 @@ leaf fn 30 "Expected "
 leaf fn 31 ""
 leaf fn 32 "/"
 leaf fn 33 " but another exception was thrown"
-leaf meta 0 "vs.macros/m08-thrown-msg-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01m08-thrown-msg-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
@@ -65,5 +50,7 @@ inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/m08-pr-str
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

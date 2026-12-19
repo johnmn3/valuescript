@@ -73,8 +73,9 @@ leaf fn 25 "range"
 leaf fn 26 "mapv"
 inline eve.flat.chunk/batch-parts
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:vec [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "float"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/row-entries" ["ctx" "boff" "row"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["boff'1" [3 :op "long" ["raw"] [4 :var "boff"]]] ["row'1" [5 :op "long" ["raw"] [6 :var "row"]]]] [7 :let "bp" [8 :call "eve.flat.chunk/batch-parts" [9 :var "ctx'1"] [10 :var "boff'1"]] [11 :let "sh" [12 :any "dom nth"] [13 :let "cols" [14 :any "dom deref"] [15 :any "no-axiom mapv"]]]]]]
 cost none :callee 8
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

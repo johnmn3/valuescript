@@ -8,7 +8,6 @@ module clo-5174cc2e32656b84 clo-5174cc2e32656b84.wasm sha256:f01283f1f058d26d66a
 module clo-21f8fd8fe175ab7a clo-21f8fd8fe175ab7a.wasm sha256:b26b5fab3e8e0cda313c49ea018c725a32cfe9bd86f16d6c7edd349112ae09b9 386 kind=1 cid=clo-21f8fd8fe175ab7a capc=2 argc=1
 module clo-b7574879b08e86b6 clo-b7574879b08e86b6.wasm sha256:51f3cc5e40020a23856871e944ad190d772a0a5312d502bac062527bccb5fed1 1548 kind=1 cid=clo-b7574879b08e86b6 capc=0 argc=1
 module clo-bd4c5d9a03480dcd clo-bd4c5d9a03480dcd.wasm sha256:9166acece766ff68c980551ebf2c0bdc9c4716240ed5370bcfa8031d56a06657 416 kind=1 cid=clo-bd4c5d9a03480dcd capc=1 argc=1
-module meta meta.wasm sha256:7171abb88c300b7775a8aaa70007aef3eadef0e06571a7c2794fc0a6c0a80b37 667 kind=0
 leaf fn 0 "identity"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -41,24 +40,12 @@ leaf clo-b7574879b08e86b6 2 "make-fn-value"
 leaf clo-b7574879b08e86b6 3 "vs.jit-wasm/ir-count"
 leaf clo-b7574879b08e86b6 4 "vs.core/rt-lng-bits"
 leaf clo-b7574879b08e86b6 5 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-soft-loop?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-soft-loop?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-any-n?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

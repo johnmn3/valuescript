@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:c3c31a3c5042740c50da59937f4b5a1917b63ec11e5b61e8d7455ea326e33f9a 2598
 module fn fn.wasm sha256:dc2a52e1d4ce3d19912b585e389923d20039ffca9dc30029cc494a0a09a72274 3533 kind=1
 module clo-e90a6a6a27477eca clo-e90a6a6a27477eca.wasm sha256:4fce8c458986866ff19f698b35a8d1300754e135e8c3b8fc17e9504dd61f699f 2221 kind=1 cid=clo-e90a6a6a27477eca capc=1 argc=1
-module meta meta.wasm sha256:aa80dbc63bb98fef1558382c49bf22e2d2e25f5101c9b0949f9e3fa8e5d2028b 675 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -37,21 +36,9 @@ leaf clo-e90a6a6a27477eca 11 "vs.analyzer/arity-shape-fixed-count"
 leaf clo-e90a6a6a27477eca 12 "vs.core/num-equals"
 leaf clo-e90a6a6a27477eca 13 "vs.core/num-sub"
 leaf clo-e90a6a6a27477eca 14 "vs.analyzer/expand-with-shape"
-leaf meta 0 "vs.analyzer/vs-build-macro-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-build-macro-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-from-args
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

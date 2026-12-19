@@ -3,7 +3,6 @@ name vs.analyzer/ksr-val-thread
 source src/vs/analyzer.vs
 span sha256:841cf9a73181b43282306b1b7c1651237bc4c33bd95fe5f20f75525e6d522e24 1207
 module fn fn.wasm sha256:6005bec3abd534d372a94232348d55a40c6594d7b9ed3012ba5fa3092e9dfae5 4305 kind=1
-module meta meta.wasm sha256:6aa3c454fad1adc82903991af0bf273020a860321e786445d5150ab950b6dea8 699 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
@@ -15,25 +14,11 @@ leaf fn 7 "vs.analyzer/reader-accum-new"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.analyzer/ksr-val-seq"
 leaf fn 10 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/ksr-val-thread"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-val-thread"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ctx"
-leaf meta 11 "\x01last?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-acc-cat
 inline vs.analyzer/ksr-vec-push
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:or :boolean :nil]] [:any :ambiguous]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

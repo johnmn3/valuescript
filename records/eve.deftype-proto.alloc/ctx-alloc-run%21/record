@@ -5,7 +5,7 @@ span sha256:e41b7e5265418fd59645004116b42935deb2c98b0fce1970b21330e51e8dfb6d 345
 module meta meta.wasm sha256:a6c9a8ce89eaea0d3b874f73e3d8730b01167f5c0e0599e9fb5e586458b1c51b 1870 kind=0
 module value value.wasm sha256:dd27be242cc6b99ba3dccb5789eeeb4c65cfe3929e6c5d0ef4829094d99f14be 533 kind=2
 module meta.1 meta.1.wasm sha256:c1bd308b4b1f6356640433f606943516a8e9c32bc9dfe9a2e0c9241504812110 728 kind=0
-module fn fn.wasm sha256:60300ccb2a518c1676f4a8142371d57e7cac8d9a91f21b903e4b2ff545b7a9fe 26938 kind=1 arity=67
+module fn fn.wasm sha256:5cdfb3837ef185d86d728d41cca37c1bc85cb6066d372416c9baacb878ec1285 29439 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,53 +69,56 @@ leaf fn 21 "aget"
 leaf fn 22 "vs.core/num-equals"
 leaf fn 23 "vs.core/rt-vec-lit"
 leaf fn 24 "vs.core/rt-addr"
-leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "eve.host/LOCKS"
-leaf fn 27 "eve.host/locking: no lock slot left"
-leaf fn 28 "\x02:slots"
-leaf fn 29 "eve.host/lock-table"
-leaf fn 30 "vs.core/num-add"
-leaf fn 31 "mmap/load-i32"
-leaf fn 32 "mmap/cas-i32!"
-leaf fn 33 "vs.core/num-dec"
-leaf fn 34 "vs.core/num-bnot"
-leaf fn 35 "vs.base.thread/worker-id*"
-leaf fn 36 "vs.core/num-inc"
-leaf fn 37 "mmap/i32"
-leaf fn 38 "mmap/i32!"
-leaf fn 39 "vs.core/num-zero?"
-leaf fn 40 "mmap/wait-i32"
-leaf fn 41 "clo-295e6bc706aada0a"
-leaf fn 42 "clo-6ba45f1c2b45b09c"
-leaf fn 43 "try-runtime"
-leaf fn 44 "nth"
-leaf fn 45 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
-leaf fn 46 "number?"
-leaf fn 47 "eve.mem/-load-i32"
-leaf fn 48 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
-leaf fn 49 "vs.core/num-mod"
-leaf fn 50 "eve.deftype-proto.alloc/find-run"
-leaf fn 51 "vs.core/num-neg?"
-leaf fn 52 "eve.deftype-proto.alloc/claim-run-at!"
-leaf fn 53 "mmap/add-i32!"
-leaf fn 54 "eve.mem/-sub-i32!"
-leaf fn 55 "vs.core/num-int"
-leaf fn 56 "vs.core/num-uint"
-leaf fn 57 "mmap/store-i32!"
-leaf fn 58 "eve.mem/-store-i32!"
-leaf fn 59 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 60 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 61 "clo-91f1437e04283a4e"
-leaf fn 62 "clo-1feb87435354dee3"
-leaf fn 63 "vs.core/num-sub"
+leaf fn 25 "vs.core/rt-dbl-bits"
+leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 27 "vs.core/num-mul"
+leaf fn 28 "vs.core/num-bnot"
+leaf fn 29 "eve.host/LOCKS"
+leaf fn 30 "eve.host/locking: no lock slot left"
+leaf fn 31 "\x02:slots"
+leaf fn 32 "eve.host/lock-table"
+leaf fn 33 "vs.core/num-add"
+leaf fn 34 "mmap/load-i32"
+leaf fn 35 "mmap/cas-i32!"
+leaf fn 36 "vs.core/num-zero?"
+leaf fn 37 "vs.core/num-dec"
+leaf fn 38 "vs.base.thread/worker-id*"
+leaf fn 39 "vs.core/num-inc"
+leaf fn 40 "mmap/i32"
+leaf fn 41 "mmap/i32!"
+leaf fn 42 "mmap/wait-i32"
+leaf fn 43 "clo-295e6bc706aada0a"
+leaf fn 44 "clo-6ba45f1c2b45b09c"
+leaf fn 45 "try-runtime"
+leaf fn 46 "nth"
+leaf fn 47 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
+leaf fn 48 "number?"
+leaf fn 49 "eve.mem/-load-i32"
+leaf fn 50 "eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"
+leaf fn 51 "vs.core/num-mod"
+leaf fn 52 "eve.deftype-proto.alloc/find-run"
+leaf fn 53 "vs.core/num-neg?"
+leaf fn 54 "eve.deftype-proto.alloc/claim-run-at!"
+leaf fn 55 "mmap/add-i32!"
+leaf fn 56 "eve.mem/-sub-i32!"
+leaf fn 57 "vs.core/num-int"
+leaf fn 58 "vs.core/num-uint"
+leaf fn 59 "mmap/store-i32!"
+leaf fn 60 "eve.mem/-store-i32!"
+leaf fn 61 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 62 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 63 "clo-91f1437e04283a4e"
+leaf fn 64 "clo-1feb87435354dee3"
+leaf fn 65 "vs.core/num-sub"
 inline eve.deftype-proto.alloc/encode-slab-offset
 inline eve.host/lock!
 inline eve.slab-io/region-load-i32
 inline eve.slab-io/region-store-i32!
 inline eve.slab-io/region-sub-i32!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add [:or :long :nil] t1 t2] [:Arith :mod t2 :nil t3] [:Get t0 [:key :block-sizes] t4] [:Get t0 [:key :data-offsets] t5] [:Get t0 [:key :regions] t6]] [:fn [[t0 :long t1] [:or :long :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "eve.deftype-proto.alloc/ctx-alloc-run!" ["ctx" "ci" "n"] [1 :let "_" [2 :if [3 :let "or__0" [4 :op "<" ["raw" "raw"] [5 :var "ci"] [6 :const 0]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom vs.core/num-ge"]]] [11 :any "op throw"] [12 :const nil]] [13 :let "_'1" [14 :if [15 :op "<" ["raw" "raw"] [16 :var "n"] [17 :const 1]] [18 :any "op throw"] [19 :const nil]] [20 :let "regions" [21 :any "no-axiom vs.core/rt-field"] [22 :let "bitmap-regions" [23 :any "no-axiom vs.core/rt-field"] [24 :let "bitmap-offsets" [25 :any "no-axiom vs.core/rt-field"] [26 :let "total-blocks" [27 :any "no-axiom vs.core/rt-field"] [28 :let "file-paths" [29 :any "no-axiom vs.core/rt-field"] [30 :loop [["grow-attempts" [31 :const 0]] ["claim-retries" [32 :const 0]]] [33 :let "total0" [34 :any "no-axiom clojure.core/aget"] [35 :let "bm-rgn0" [36 :any "no-axiom clojure.core/aget"] [37 :let "bm-off0" [38 :any "no-axiom clojure.core/aget"] [39 :let "vec__0" [40 :if [41 :any "= of other than numbers and chars"] [42 :op "vector" ["any" "any" "any"] [43 :var "bm-rgn0"] [44 :var "bm-off0"] [45 :var "total0"]] [46 :let "lockf1738769170_r1" [47 :call "eve.host/lock!" [48 :var "regions"]] [49 :any "op try"]]] [50 :let "bm-rgn" [51 :any "no-axiom clojure.core/nth"] [52 :let "bm-off" [53 :any "no-axiom clojure.core/nth"] [54 :let "total" [55 :any "no-axiom clojure.core/nth"] [56 :let "hdr-rgn" [57 :any "no-axiom clojure.core/aget"] [58 :let "free" [59 :call "eve.slab-io/region-load-i32" [60 :var "hdr-rgn"] [61 :any "op var"]] [62 :let "cursor" [63 :call "eve.slab-io/region-load-i32" [64 :var "hdr-rgn"] [65 :any "op var"]] [66 :let "start" [67 :call "eve.deftype-proto.alloc/find-run" [68 :var "bm-rgn"] [69 :var "bm-off"] [70 :var "total"] [71 :var "n"] [72 :any "no-axiom vs.core/num-mod"]] [73 :if [74 :any "no-axiom not"] [75 :if [76 :call "eve.deftype-proto.alloc/claim-run-at!" [77 :var "bm-rgn"] [78 :var "bm-off"] [79 :var "start"] [80 :var "n"]] [81 :let "_'2" [82 :call "eve.slab-io/region-sub-i32!" [83 :var "hdr-rgn"] [84 :any "op var"] [85 :any "no-axiom vs.core/num-int"]] [86 :let "_'3" [87 :call "eve.slab-io/region-store-i32!" [88 :var "hdr-rgn"] [89 :any "op var"] [90 :any "no-axiom vs.core/num-int"]] [91 :call "eve.deftype-proto.alloc/encode-slab-offset" [92 :var "ci"] [93 :var "start"]]]] [94 :if [95 :op "<" ["raw" "raw"] [96 :var "claim-retries"] [97 :const 10000]] [98 :recur [99 :var "grow-attempts"] [100 :op "inc" ["raw"] [101 :var "claim-retries"]]] [102 :const nil]]] [103 :if [104 :any "no-axiom vs.core/num-ge"] [105 :const nil] [106 :if [107 :op "<" ["raw" "raw"] [108 :var "grow-attempts"] [109 :const 20]] [110 :if [111 :let "and__0" [112 :any "no-axiom nil?"] [113 :if [114 :var "and__0"] [115 :let "lockf1738769170_r2" [116 :call "eve.host/lock!" [117 :var "regions"]] [118 :any "op try"]] [119 :var "and__0"]]] [120 :recur [121 :op "inc" ["raw"] [122 :var "grow-attempts"]] [123 :var "claim-retries"]] [124 :const nil]] [125 :const nil]]]]]]]]]]]]]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "eve.deftype-proto.alloc/ctx-alloc-run!" ["ctx" "ci" "n"] [1 :let "_" [2 :if [3 :let "or__0" [4 :op "<" ["raw" "raw"] [5 :var "ci"] [6 :const 0]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom vs.core/num-ge"]]] [11 :any "op throw"] [12 :const nil]] [13 :let "_'1" [14 :if [15 :op "<" ["raw" "raw"] [16 :var "n"] [17 :const 1]] [18 :any "op throw"] [19 :const nil]] [20 :let "regions" [21 :any "no-axiom vs.core/rt-field"] [22 :let "bitmap-regions" [23 :any "no-axiom vs.core/rt-field"] [24 :let "bitmap-offsets" [25 :any "no-axiom vs.core/rt-field"] [26 :let "total-blocks" [27 :any "no-axiom vs.core/rt-field"] [28 :let "file-paths" [29 :any "no-axiom vs.core/rt-field"] [30 :loop [["grow-attempts" [31 :const 0]] ["claim-retries" [32 :const 0]]] [33 :let "total0" [34 :any "no-axiom clojure.core/aget"] [35 :let "bm-rgn0" [36 :any "no-axiom clojure.core/aget"] [37 :let "bm-off0" [38 :any "no-axiom clojure.core/aget"] [39 :let "vec__0" [40 :if [41 :any "= of other than numbers and chars"] [42 :op "vector" ["any" "any" "any"] [43 :var "bm-rgn0"] [44 :var "bm-off0"] [45 :var "total0"]] [46 :let "lockf1738769170_r1" [47 :call "eve.host/lock!" [48 :var "regions"]] [49 :any "op try"]]] [50 :let "bm-rgn" [51 :any "no-axiom clojure.core/nth"] [52 :let "bm-off" [53 :any "no-axiom clojure.core/nth"] [54 :let "total" [55 :any "no-axiom clojure.core/nth"] [56 :let "hdr-rgn" [57 :any "no-axiom clojure.core/aget"] [58 :let "free" [59 :call "eve.slab-io/region-load-i32" [60 :var "hdr-rgn"] [61 :const "#'eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"]] [62 :let "cursor" [63 :call "eve.slab-io/region-load-i32" [64 :var "hdr-rgn"] [65 :const "#'eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"]] [66 :let "start" [67 :call "eve.deftype-proto.alloc/find-run" [68 :var "bm-rgn"] [69 :var "bm-off"] [70 :var "total"] [71 :var "n"] [72 :any "no-axiom vs.core/num-mod"]] [73 :if [74 :any "no-axiom not"] [75 :if [76 :call "eve.deftype-proto.alloc/claim-run-at!" [77 :var "bm-rgn"] [78 :var "bm-off"] [79 :var "start"] [80 :var "n"]] [81 :let "_'2" [82 :call "eve.slab-io/region-sub-i32!" [83 :var "hdr-rgn"] [84 :const "#'eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"] [85 :any "no-axiom vs.core/num-int"]] [86 :let "_'3" [87 :call "eve.slab-io/region-store-i32!" [88 :var "hdr-rgn"] [89 :const "#'eve.deftype-proto.data/SLAB_HDR_ALLOC_CURSOR"] [90 :any "no-axiom vs.core/num-int"]] [91 :call "eve.deftype-proto.alloc/encode-slab-offset" [92 :var "ci"] [93 :var "start"]]]] [94 :if [95 :op "<" ["raw" "raw"] [96 :var "claim-retries"] [97 :const 10000]] [98 :recur [99 :var "grow-attempts"] [100 :op "inc" ["raw"] [101 :var "claim-retries"]]] [102 :const nil]]] [103 :if [104 :any "no-axiom vs.core/num-ge"] [105 :const nil] [106 :if [107 :op "<" ["raw" "raw"] [108 :var "grow-attempts"] [109 :const 20]] [110 :if [111 :let "and__0" [112 :any "no-axiom nil?"] [113 :if [114 :var "and__0"] [115 :let "lockf1738769170_r2" [116 :call "eve.host/lock!" [117 :var "regions"]] [118 :any "op try"]] [119 :var "and__0"]]] [120 :recur [121 :op "inc" ["raw"] [122 :var "grow-attempts"]] [123 :var "claim-retries"]] [124 :const nil]] [125 :const nil]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 10
+caps
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,13 +2,15 @@ vs-record 1
 name java.lang.Long/neg-hi
 source src/java/lang/Long.vs
 span sha256:a201db10cd6d52b752fe748d5a16d0bc29dd32e9e7ea586662da203451e8322c 23
-module value value.wasm sha256:c68bdd0bfff6dc56e1eb19f601105043b2cf2f7c6c994259c985fafd81aef107 511 kind=2
+module value value.wasm sha256:965d3b953581df30bd595f87c985aa0ed231510c1042f3407e16726978666d9d 496 kind=2
 leaf value 0 "java.lang.Long/neg-hi"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-lng-bits"
+leaf value 2 "vs.core/rt-def-set!"
 type 1 :long
-pipeline abi modules 89 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+pipeline abi modules 84 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Long/neg-hi" [] [1 :any "no typed core"]]
 cost none :any 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

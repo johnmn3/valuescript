@@ -1,0 +1,26 @@
+vs-record 1
+name clo-1367214e9eb62753
+source src/java/lang/Class.vs
+span sha256:ce11e79aba1b72e427fe1bc2e955d51ccfc219432f75ebeb430688ef353afb65 1979
+module clo-1367214e9eb62753 clo-1367214e9eb62753.wasm sha256:e465da73d1762576513692999e87af8ee3f06d1a482ef23a163b0e2e0372a4f0 1618 kind=1 cid=clo-1367214e9eb62753 capc=0 argc=1 arity=65
+leaf clo-1367214e9eb62753 0 "\x02:name"
+leaf clo-1367214e9eb62753 1 "vs.core/rt-get-door"
+leaf clo-1367214e9eb62753 2 "vs.core/prog--get--2"
+leaf clo-1367214e9eb62753 3 "java.lang.Class/interface-names"
+leaf clo-1367214e9eb62753 4 "lookup-value"
+leaf clo-1367214e9eb62753 5 "contains?"
+leaf clo-1367214e9eb62753 6 "vs.interop/-builtin"
+leaf clo-1367214e9eb62753 7 "deref"
+leaf clo-1367214e9eb62753 8 "vs.interop/-read-builtin"
+leaf clo-1367214e9eb62753 9 "reset!"
+leaf clo-1367214e9eb62753 10 "get"
+leaf clo-1367214e9eb62753 11 "vs.interop/registry"
+leaf clo-1367214e9eb62753 12 "merge"
+leaf clo-1367214e9eb62753 13 "\x02:interface"
+leaf clo-1367214e9eb62753 14 "true?"
+leaf clo-1367214e9eb62753 15 "interface "
+leaf clo-1367214e9eb62753 16 "class "
+leaf clo-1367214e9eb62753 17 "vs.core/rt-str2-door"
+leaf clo-1367214e9eb62753 18 "vs.core/prog--str--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

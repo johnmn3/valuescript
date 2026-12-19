@@ -2,57 +2,35 @@ vs-record 1
 name vs.wasm.encode/if-type
 source src/vs/wasm/encode.vs
 span sha256:a2d4305ea8f0509ab34bdb493f307e5447dbc283cb7b46ff4c6a2c24826c7c7c 1071
-module fn fn.wasm sha256:bfa0a31bef57d39d100d89e00733598e42020caef6f48ddd087584932d38eee0 7284 kind=1
-module meta meta.wasm sha256:1e199ef35d3ba2267eec82c233d6063a810c20ca25bc5d094dfabd2df163af18 1016 kind=0
-leaf fn 0 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:47e6adb63d3e37147499dda3b935d8556564476cfeb81d9409e3923f1b87b95d 6540 kind=1
+leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "symbol?"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vector?"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "map?"
-leaf fn 9 "vs.wasm.encode/ftype"
-leaf fn 10 "vs.wasm.encode/no-fall-through?"
-leaf fn 11 "vs.wasm.backend/gap-mode"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "vs.wasm.backend/gap-why?"
-leaf fn 15 "UNI-GAP vs.wasm.encode:"
-leaf fn 16 "wasm/if: arm types disagree"
-leaf fn 17 "println"
-leaf fn 18 "vs.jit-wasm/emit-gap"
-leaf fn 19 "\x02:encode"
-leaf fn 20 "vs.wasm.encode: "
-leaf fn 21 "str"
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "throw-error"
-leaf meta 0 "vs.wasm.encode/if-type"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01if-type"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "an untyped (wasm/if c a b)'s type as transpile.vs parse-if-inferred gives it: a bare-literal arm takes the other\x0a   arm's type; an arm that never falls through does not type the if when the other does; else the arms' shared type"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01form"
-leaf meta 13 "\x01hint"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "\x02:private"
-leaf meta 16 "zipmap"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
+leaf fn 5 "vs.compiler-utils/dsl-form?"
+leaf fn 6 "vs.compiler-utils/vec-form?"
+leaf fn 7 "map?"
+leaf fn 8 "vs.wasm.encode/ftype"
+leaf fn 9 "vs.wasm.encode/no-fall-through?"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.wasm.backend/gap-why?"
+leaf fn 14 "UNI-GAP vs.wasm.encode:"
+leaf fn 15 "wasm/if: arm types disagree"
+leaf fn 16 "println"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "\x02:encode"
+leaf fn 19 "vs.wasm.encode: "
+leaf fn 20 "str"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.form-runtime/formNth"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

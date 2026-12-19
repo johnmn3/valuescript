@@ -2,18 +2,21 @@ vs-record 1
 name java.util.AbstractSet/-elems
 source src/java/util/AbstractSet.vs
 span sha256:271dcb62cf14df14f4de1452ff72c1b94fae3009c1af6b3ed39cecb72fbecfcf 58
-module fn fn.wasm sha256:54388e880bbf33683c44edde1d9b99c60033ee740b73f87080d6d5fa64c18071 551 kind=1 arity=65
+module fn fn.wasm sha256:c0728c8c92a4491ba5a62ad36e66f2ae45a5ddad18c394731299a420703e10fe 634 kind=1 arity=65
 leaf fn 0 "first"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:state"
-leaf fn 3 "get"
-leaf fn 4 "deref"
-leaf fn 5 "java.util.AbstractMap/-entries"
-leaf fn 6 "mapv"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :state] [:atom t4]] [:Get t1 t2 t3] [:Get t4 [:key :es] t5] [:Get t4 [:key :ks] t6] [:Get t4 [:key :m] t1] [:Get t4 [:key :sorted] t7] [:Seqable t5 t8] [:Seqable t6 t2] [:Seqable t8 t9]] [:fn [[t0] [:vec [:any [:no-summary "vs.core/rt-map-entry"]]]]]]
-pipeline abi modules 114 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "deref"
+leaf fn 6 "java.util.AbstractMap/-entries"
+leaf fn 7 "mapv"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :state] [:atom t4]] [:Get t1 t2 t3] [:Get t4 [:key :es] t5] [:Get t4 [:key :ks] t6] [:Get t4 [:key :m] t1] [:Get t4 [:key :sorted] t7] [:Seqable t5 t8] [:Seqable t6 t2]] [:fn [[t0] [:vec [:any [:no-summary "vs.core/rt-map-entry"]]]]]]
+pipeline abi modules 110 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractSet/-elems" ["this"] [1 :any "no-axiom mapv"]]
 cost none :any 1
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

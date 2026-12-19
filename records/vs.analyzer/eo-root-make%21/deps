@@ -1,7 +1,5 @@
-clojure.core/merge
 conj
 deref
-list
 reset!
 vs.analyzer/eo-rch
 vs.analyzer/eo-rf
@@ -12,8 +10,4 @@ vs.analyzer/eo-rn
 vs.analyzer/eo-rp
 vs.analyzer/eo-rph
 vs.core/char-count
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

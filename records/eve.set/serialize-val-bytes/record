@@ -2,32 +2,12 @@ vs-record 1
 name eve.set/serialize-val-bytes
 source vendor/eve/src/eve/set.cljc
 span sha256:ca30a2d0b1eb2bebc9918089177c3d4884de4f48eb51e85e803b42676d83264c 280
-module meta meta.wasm sha256:9363dc687287abe7c6a1d72b7b22049b98287cab181ca975a980f7a42bfe541d 1074 kind=0
 module fn fn.wasm sha256:93b17cbe5b1d23820bb1483e14433b5535fdc21e0ee1bbcff8c3cfe7afc3ddfb 482 kind=1 arity=66
-leaf meta 0 "eve.set/serialize-val-bytes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01serialize-val-bytes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A set's elements are keys: the set hashes and compares their bytes, so a\x0a   nested collection is encoded flat (FORMAT-DECISIONS.md \xc2\xa73), never as a\x0a   pointer. sio is unused on either host; kept for the call sites."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01_sio"
-leaf meta 12 "\x01v"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
-inline eve.codec/encode-key
 type 1 [:all [t0] [] [:fn [[t0 [:or :nil :ratio]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.set/serialize-val-bytes" ["_sio" "v"] [1 :call "eve.codec/encode-key" [2 :var "v"]]]
 cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

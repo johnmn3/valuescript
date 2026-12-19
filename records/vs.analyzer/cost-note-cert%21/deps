@@ -1,7 +1,5 @@
-clojure.core/merge
 conj
 deref
-list
 nth
 reset!
 some?
@@ -9,10 +7,6 @@ vs.analyzer/cost-cert-rows
 vs.core/char-count
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.infer/cert-rows
 vs.macros/defn-core
 vs.macros/when-core

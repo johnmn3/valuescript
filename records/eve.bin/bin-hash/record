@@ -5,7 +5,7 @@ span sha256:70ba76b9618b924c6364babb5a28bcaba0429fa5bf00becc93269bb2fd2aed4b 51
 module meta meta.wasm sha256:54d2e970d6516c9bff1f2d2013a59321ee441624e4e388eec718a3e0f1b86925 784 kind=0
 module value value.wasm sha256:85af99ee62521d93bb3221c7c09af0769f6e7c59cb27950af1acc0e867aedc85 511 kind=2
 module meta.1 meta.1.wasm sha256:6d5fdf987a11dd523fb2bae6c3189e74e6a57e193a5395be5cf5a0ee87ac8709 684 kind=0
-module fn fn.wasm sha256:2545b89942c55c0ded85a0931d6c62b989cb286ab8406e60630c8698342f3953 5680 kind=1 arity=65
+module fn fn.wasm sha256:7bd1a2de9ff3904ab20e1da80487a2f2afcd76b0370e1fb30ec5a33ab3e547bb 5998 kind=1 arity=65
 leaf meta 0 "eve.bin/bin-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,8 +72,10 @@ leaf fn 30 "eve.hamt-util/fold-hash-int"
 inline eve.bin/scalar-bytes
 inline eve.hamt-util/key-hash
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.bin/bin-hash" ["b"] [1 :call "eve.hamt-util/key-hash" [2 :call "eve.bin/scalar-bytes" [3 :var "b"]]]]
 cost none :callee 2
+caps
+cons alloc
 layout value collection
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

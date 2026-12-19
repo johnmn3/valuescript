@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-line-fn?
 source src/vs/analyzer.vs
 span sha256:c473d5d6f50ac704fa72f50d652fbe45094a108024e0fc2b33812e80e1662658 1710
-module fn fn.wasm sha256:80edbc0bb1798afec12d88ff4662764db1b97804cf00beff1a9123dcbba3ca76 6053 kind=1
-module meta meta.wasm sha256:2fc4d3d068bf2677abf76d929d107c3428c9d162031a5ee88ee9b648adb99760 677 kind=0
+module fn fn.wasm sha256:6339ff5b6be3ccac28eb2b8f3fcdb23dca8d4f453eafecb200a92c112bb10d8d 6365 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -19,20 +18,8 @@ leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.analyzer/accumulator-1"
 leaf fn 13 "vs.analyzer/make-vector"
 leaf fn 14 "vs.analyzer/f6-direct-seqpos?"
-leaf meta 0 "vs.analyzer/f6-direct-line-fn?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-direct-line-fn?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-arr-sized
 source src/vs/core.vs
 span sha256:9260e0917cb91b3382c465916c923e589e71e04ee6428257582b93a5e1b4c849 99
-module fn fn.wasm sha256:18c716548d8b756c6e6fdaf8af6d0f7c2a3c1dc2a408e925edfbc4717b54b74c 3023 kind=1
+module fn fn.wasm sha256:32e550d861d9dc0102e61505d03088d0321872e3aabcc9a414366b3f725effde 3647 kind=1
 module meta meta.wasm sha256:e8eb55f8c8ee0861ca6a435ae1627df802c3e691c394197a8737969164e665a1 674 kind=0
 leaf fn 0 "vs.core/num-double"
 leaf fn 1 "vs.core/rt-char-of-code"
@@ -37,5 +37,7 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-arr-default
 inline vs.core/prog-h-coll-mkarr
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]]
+caps
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

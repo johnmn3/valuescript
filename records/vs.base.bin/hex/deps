@@ -1,4 +1,4 @@
-count
 vs.base.bin/bin
 vs.base.bin/hex-at
+vs.core/char-count
 vs.macros/defn-core

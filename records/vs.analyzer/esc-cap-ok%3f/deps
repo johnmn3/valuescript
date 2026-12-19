@@ -1,7 +1,5 @@
-clojure.core/merge
 deref
 form-nth
-list
 nil?
 not
 str
@@ -12,9 +10,5 @@ vs.analyzer/f6-direct-def-ent
 vs.analyzer/f6-direct-flag?
 vs.analyzer/f6-row-defn-parts
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

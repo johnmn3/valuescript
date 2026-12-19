@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-atom-meta-swap!
 source src/vs/core.vs
 span sha256:ab90aa5c7bd671bbbb5c291f8b6b1cd3ac63ee4beb5e70d2d37149153da6c6b7 823
-module fn fn.wasm sha256:31ad8dfae1ec714de6910a4942be8ea4d202d933149969f0ae7c27268d542cdb 2082 kind=1
+module fn fn.wasm sha256:c21ce0c544c661cbd8e071269c17c3394bd108a13b99911109f0f6c8274997ea 2550 kind=1
 module meta meta.wasm sha256:19edfa8f7487b9700743f7792a4d5ad914379afee6edb22e8fca667728b2ca93 722 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
@@ -44,5 +44,10 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-passoc"]]]] :string [:any :call-any] :long] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
+caps-path wasi:cli/stderr vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:cli/stdout vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+caps-path wasi:io/streams vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

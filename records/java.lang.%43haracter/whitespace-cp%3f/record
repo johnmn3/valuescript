@@ -2,17 +2,21 @@ vs-record 1
 name java.lang.Character/whitespace-cp?
 source src/java/lang/Character.vs
 span sha256:2d204d01e1d2b594aa37949734cc84b32a0f9c6bf6353cecaaedadc6f3011f22 58
-module fn fn.wasm sha256:8aa00bc0912ca4aabf618ee22bd41b47269a008c7cf4afc45a0ed5070163fcd1 957 kind=1 arity=65
+module fn fn.wasm sha256:b820ef37da9ba6eb55a155cd2bff96c6441fa12c4f17432b544f57d0a78a799e 1236 kind=1 arity=65
 leaf fn 0 "java.lang.Character/whitespace-ranges"
 leaf fn 1 "lookup-value"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-nth-door"
+leaf fn 6 "vs.core/prog--nth--2"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-le"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 84 stream
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "java.lang.Character/whitespace-cp?" ["p"] [1 :call "java.lang.Character/in-ranges?" [2 :var "p"] [3 :any "op var"]]]
-cost none :any 3
+pipeline abi modules 80 stream
+cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
+cost cir [0 :defn "java.lang.Character/whitespace-cp?" ["p"] [1 :call "java.lang.Character/in-ranges?" [2 :var "p"] [3 :const "#'java.lang.Character/whitespace-ranges"]]]
+cost none :callee 1
+caps
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

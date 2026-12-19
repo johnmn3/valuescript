@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2ee2ee857e34ab5f
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-2ee2ee857e34ab5f clo-2ee2ee857e34ab5f.wasm sha256:d0a809cdecbfa86c0b4e69c62afe1ba0a498b1d7d8f9f21b98901f330dc06d5e 570 kind=1 cid=clo-2ee2ee857e34ab5f capc=0 argc=1 arity=65
+leaf clo-2ee2ee857e34ab5f 0 "java.util.Date/-local-fields"
+leaf clo-2ee2ee857e34ab5f 1 "\x02:day"
+leaf clo-2ee2ee857e34ab5f 2 "vs.core/rt-get-door"
+leaf clo-2ee2ee857e34ab5f 3 "vs.core/prog--get--2"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

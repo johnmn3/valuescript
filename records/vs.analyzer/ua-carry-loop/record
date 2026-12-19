@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ua-carry-loop
 source src/vs/analyzer.vs
 span sha256:cfe94538c8c0c4a97ebe5b0533b1af9ffffd393818de6ad9ac2632995acf4fb6 1523
-module fn fn.wasm sha256:3194ffb9f888f05f8b8578c56d5290c633652107e02baa8fa5b1564795a2ed79 8670 kind=1
+module fn fn.wasm sha256:0c006f5e92d0facae0ca3b4ad6c8dc12ed40bf0f10d934a8d81eabef09b2f5c8 8826 kind=1
 module meta meta.wasm sha256:f2fa28773fb44259bab77b7a19d4a698bc6937aaa8c37e39b797f63e82d25812 722 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
@@ -67,6 +67,9 @@ inline vs.analyzer/ua-loop-binds
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-mods
 inline vs.analyzer/ua-refuse!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] :nil t6] [:Join t3 :nil t5]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :nil [:or :nil t1] t4] [:Join :nil t4 t5] [:Join [:or :nil t1] :nil t7] [:Join t4 :nil t6]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.analyzer/ua-carry-loop vs.analyzer/ua-refuse! vs.analyzer/esc-trace! vs.analyzer/esc-trace? System/getenv
+cons alloc
 layout value
-minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

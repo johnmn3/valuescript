@@ -1,0 +1,14 @@
+vs-record 1
+name clo-0b1e1928062bc38f
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-0b1e1928062bc38f clo-0b1e1928062bc38f.wasm sha256:af44f3fef16c92c77b676e6bbb1eeac2b90b5622fb967c2cb99fd74447a9afcf 907 kind=1 cid=clo-0b1e1928062bc38f capc=0 argc=2 arity=66
+leaf clo-0b1e1928062bc38f 0 "map?"
+leaf clo-0b1e1928062bc38f 1 "\x02:vs-type"
+leaf clo-0b1e1928062bc38f 2 "vs.core/rt-get-door"
+leaf clo-0b1e1928062bc38f 3 "vs.core/prog--get--2"
+leaf clo-0b1e1928062bc38f 4 "java.util.Date"
+leaf clo-0b1e1928062bc38f 5 "vs.core/num-equals"
+leaf clo-0b1e1928062bc38f 6 "\x02:millis"
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

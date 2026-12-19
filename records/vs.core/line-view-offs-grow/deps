@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/line-range-eol
 vs.core/line-view-offs-done?
 vs.core/num-add
@@ -7,12 +5,8 @@ vs.core/num-equals
 vs.core/num-ge
 vs.core/num-lt
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-seqat
-vs.core/rt-var-of-fn
 vs.core/rt-vconj
 vs.core/rt-vcount
 vs.core/rt-vec0
