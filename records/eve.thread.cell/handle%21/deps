@@ -1,6 +1,5 @@
 assoc
 clojure.core/identical?
-clojure.core/merge
 conj
 contains?
 eve.thread.cell/-on-member-update!
@@ -11,18 +10,13 @@ eve.thread.cell/foreign!
 eve.thread.cell/member-pool
 eve.thread.cell/run-routed-task!
 eve.thread.cell/st
-list
 map?
 swap!
 update
 vs.core/num-equals
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/case-core
 vs.macros/cond-core

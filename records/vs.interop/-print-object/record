@@ -42,11 +42,11 @@ leaf fn 35 " "
 leaf fn 36 "vs.interop/-java-to-string"
 leaf fn 37 "]"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :mul t10 :long t11] [:Arith :mul t8 :long t9] [:Arith :quot t12 :long t8] [:Arith :quot t13 :long t10] [:Arith :sub :long [:or :nil t0] t14] [:Arith :sub t12 t9 t4] [:Arith :sub t13 t11 t6] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :data] t15] [:Get [:or :nil t0] [:key :message] [:or :nil :string]] [:Get [:or :nil t0] [:key :name] t16] [:Get [:or :nil t0] [:key :vs-type] t17] [:Join :long t18 t19] [:Join :long t19 t20] [:Join :long t20 t2] [:Join t14 [:or :nil t0] t21] [:Join t16 [:or :nil :string] t1] [:Join t21 :long t18] [:Join t22 t10 t13] [:Join t22 t8 t12] [:Join t3 t2 t22] [:Seqable [:or :nil t0] t23]] [:fn [[[:or :nil t0]] t1]]]
-pipeline abi modules 3 stream
+pipeline abi modules 13 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/-print-object" ["x"] [1 :let "t" [2 :any "dom get"] [3 :let "cn" [4 :call "vs.interop/class-name-of" [5 :var "x"]] [6 :if [7 :any "= of other than numbers and chars"] [8 :any "dom get"] [9 :if [10 :any "no-axiom not"] [11 :const nil] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :if [16 :let "or__0" [17 :call "vs.interop/subclass?" [18 :const :other] [19 :var "cn"]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :call "vs.interop/subclass?" [24 :const :other] [25 :var "cn"]]]] [26 :const nil] [27 :if [28 :any "= of other than numbers and chars"] [29 :any "str of other than a text and a raw number"] [30 :let "f" [31 :call "vs.interop/-own-method" [32 :var "cn"] [33 :const :other]] [34 :any "no-axiom str"]]]]]]]]]]
 cost none :any 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

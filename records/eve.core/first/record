@@ -2,10 +2,14 @@ vs-record 1
 name eve.core/first
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c5b75b86d89babdf75c7a13c5f992a3fb2b6864101bb925703db5533f7764727 51
-module meta meta.wasm sha256:15979b688df9ebe8b0178aa7319a081d6e846870d3ca0cd3b8cba97c76420f62 720 kind=0
+order 1000000
 module value value.wasm sha256:d692fa61aa89341865057a129c823511d1ddbfba5a8799d662e2d26882ae06be 506 kind=2
-module meta.1 meta.1.wasm sha256:5d0026980cfcdc39f5b88d62eec2869ddc235a38f55e41567e545e514df0ed6b 677 kind=0
+module meta meta.wasm sha256:5d0026980cfcdc39f5b88d62eec2869ddc235a38f55e41567e545e514df0ed6b 677 kind=0
 module fn fn.wasm sha256:98748e26e8b0a4efda5c60cabcc6bdb9858b03c3fac3baca373ceea8105be072 798 kind=1 arity=65
+leaf value 0 "eve.core/first"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.core/first"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,38 +18,19 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01first"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.core/first"
-leaf value 1 "vs.core/rt-var-of"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.core/first"
-leaf meta.1 1 "vs.core/rt-var-of"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.core"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01first"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ISeqable--vs-t--seq"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "seq?"
 leaf fn 3 "eve.core/host-seq"
 leaf fn 4 "first"
-inline eve.core/seq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/ISeqable"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.core/first" ["coll"] [1 :any "no-axiom clojure.core/first"]]
 cost none :any 1
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

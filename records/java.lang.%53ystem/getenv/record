@@ -13,7 +13,7 @@ leaf fn.1 4 "vs.core/rt-kvmap-own"
 leaf fn.1 5 "throw-error"
 leaf fn.1 6 "System/getenv"
 type 1 [:all [t0] [] [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil t0]] [:any [:no-summary "System/getenv"]]]]]
-pipeline abi modules 136 stream
+pipeline abi modules 135 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.System/getenv" [] [1 :any "no typed core"]]
 cost none :any 1
@@ -22,4 +22,4 @@ caps-direct wasi:cli/environment System/getenv
 caps-path wasi:cli/environment java.lang.System/getenv System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -27,11 +27,10 @@ leaf fn.1 19 "next"
 leaf fn.1 20 "vec"
 leaf fn.1 21 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Counted t0] [:Join [:or :nil [:seq t15]] t5 t9] [:Join [:or :nil [:seq t16]] t7 t11] [:Join [:tuple t0] :nil t14] [:Join [:vec t13] [:vec [:any [:no-instance :Seqable "[:tuple t0]"]]] t1] [:Join t0 :nil t12] [:Join t10 t11 [:or :nil t6]] [:Join t12 [:or :nil [:seq t13]] t8] [:Join t14 [:or :nil [:seq [:any [:no-instance :Seqable "[:tuple t0]"]]]] t10] [:Join t4 :nil t5] [:Join t6 :nil t7] [:Join t8 t9 [:or :nil t4]] [:Seqable t0 t13] [:Seqable t4 t15] [:Seqable t6 t16]] [:fn [[] [:tuple]] [[t0] t1] [[t2 t3 & [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]
-pipeline abi modules 103 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.List/of" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

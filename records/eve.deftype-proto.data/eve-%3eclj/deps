@@ -1,7 +1,6 @@
 apply
 boolean?
 char?
-clojure.core/merge
 clojure.core/nth
 deref
 eve.deftype-proto.data/atom-ref?
@@ -34,13 +33,10 @@ string?
 symbol?
 vector?
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-setof-own
-vs.core/rt-var-of-fn
 vs.interop/type-of
 vs.macros/and-core
 vs.macros/cond-core

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:c42e49ae548d3c01c0778bd4d33ec2e6b37fb64dfac85d7abf0d1474eacd1921 30
 module fn fn.wasm sha256:7a210eaa4fd701cf7f0a8c2b7efe6ef4e3ddc4a23047f78082544cab161f2b85 427 kind=1 arity=65
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-pipeline abi modules 286 stream
+pipeline abi modules 280 stream
 cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/never-shared" ["_"] [1 :const :false]]
 cost lp c.1 0
@@ -16,4 +16,4 @@ cost bound sigma 136
 cost kept blocks 0
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

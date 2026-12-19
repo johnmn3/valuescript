@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/cons-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:eefdfa2d66031b863d6beb0954c2b381134eb95d8f3ad4e896a71e0d2cb2b8ea 2897
-module meta meta.wasm sha256:d24d9b8083a908261117df524837d972e3aa9587e41d3d2156ba660f4ee995e3 753 kind=0
+order 1000000
 module value value.wasm sha256:eb5a0a3653e7646b374b27c14aebf6bd6296deeefd3b4c6e2ac480ba9a13b122 519 kind=2
-module meta.1 meta.1.wasm sha256:aedac1ae8f6cf58b2aff1a184bf67d9a6e27a5b90910245e0024db5bbab709b6 700 kind=0
+module meta meta.wasm sha256:aedac1ae8f6cf58b2aff1a184bf67d9a6e27a5b90910245e0024db5bbab709b6 700 kind=0
 module fn fn.wasm sha256:30a2066c8798c602f3995c749d7972e5437b88637d7d2fb5adbb60f4197bf2d3 7109 kind=1 arity=66
+leaf value 0 "eve.flat.chunk/cons-flat"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/cons-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,29 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01cons-flat"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/cons-flat"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/cons-flat"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01cons-flat"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -73,15 +58,10 @@ leaf fn 32 "some"
 leaf fn 33 "boolean"
 leaf fn 34 "clo-83118fa4498fb9f5"
 leaf fn 35 "clo-540e9b90c793d392"
-inline eve.flat.chunk/handle-ctx
-inline eve.flat.chunk/handle-off
-inline eve.flat.chunk/repack
-inline eve.flat.chunk/set-parts
-inline eve.flat.chunk/tag-at
 type 1 [:all [t0] [] [:fn [[t0 :nil] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/cons-flat" ["h" "v"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :let "vr" [12 :call "eve.flat.chunk/to-rep" [13 :var "v"]] [14 :if [15 :any "no-axiom =="] [16 :let "or__0" [17 :if [18 :call "eve.flat.chunk/appendable?" [19 :var "ctx"] [20 :var "vr"]] [21 :call "eve.flat.chunk/append-attempt" [22 :fn []]] [23 :const nil]] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :call "eve.flat.chunk/repack" [28 :var "h"] [29 :fn []]]]] [30 :if [31 :any "no-axiom =="] [32 :let "or__0'1" [33 :if [34 :call "eve.flat.chunk/appendable?" [35 :var "ctx"] [36 :var "vr"]] [37 :call "eve.flat.chunk/append-attempt" [38 :fn []]] [39 :const nil]] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :call "eve.flat.chunk/repack" [44 :var "h"] [45 :fn []]]]] [46 :if [47 :any "no-axiom =="] [48 :let "or__0'2" [49 :if [50 :let "and__0" [51 :call "eve.flat.chunk/appendable?" [52 :var "ctx"] [53 :var "vr"]] [54 :if [55 :var "and__0"] [56 :let "and__1" [57 :any "no-axiom =="] [58 :if [59 :var "and__1"] [60 :any "no-axiom not"] [61 :var "and__1"]]] [62 :var "and__0"]]] [63 :call "eve.flat.chunk/append-attempt" [64 :fn []]] [65 :const nil]] [66 :if [67 :var "or__0'2"] [68 :var "or__0'2"] [69 :call "eve.flat.chunk/repack" [70 :var "h"] [71 :fn []]]]] [72 :call "eve.flat.chunk/repack" [73 :var "h"] [74 :fn []]]]]]]]]]]
 cost none :callee 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

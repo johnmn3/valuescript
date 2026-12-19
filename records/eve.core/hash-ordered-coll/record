@@ -2,10 +2,14 @@ vs-record 1
 name eve.core/hash-ordered-coll
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:365afeb8a60bb03732103aecfe7a969a6c542c5761ed9ec2756bcc590cde9224 55
-module meta meta.wasm sha256:c399bd939119129e967275ef357ed2d39fd3f394c47a7e1fb1ca17912ca5f85b 744 kind=0
+order 1000000
 module value value.wasm sha256:ac00844781b3d273ac7282bf988a7f38da3c7fc3e742514d7f26cccab9626fb2 518 kind=2
-module meta.1 meta.1.wasm sha256:5f97b4cf2dcc40e952035006c7778a2606115e6669976cfec88aa43b3158a3e6 701 kind=0
+module meta meta.wasm sha256:5f97b4cf2dcc40e952035006c7778a2606115e6669976cfec88aa43b3158a3e6 701 kind=0
 module fn fn.wasm sha256:0716f3446ff37d01b95a1047b3daf2ce7fd2c6f0d3a634c68afbfddd2081ef39 504 kind=1 arity=65
+leaf value 0 "eve.core/hash-ordered-coll"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.core/hash-ordered-coll"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,28 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01hash-ordered-coll"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.core/hash-ordered-coll"
-leaf value 1 "vs.core/rt-var-of"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.core/hash-ordered-coll"
-leaf meta.1 1 "vs.core/rt-var-of"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.core"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01hash-ordered-coll"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/seq-hash-ordered"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
@@ -44,4 +30,4 @@ cost cir [0 :defn "eve.core/hash-ordered-coll" ["coll"] [1 :call "eve.core/seq-h
 cost none :callee 1
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

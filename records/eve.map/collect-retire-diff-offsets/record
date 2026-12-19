@@ -2,10 +2,14 @@ vs-record 1
 name eve.map/collect-retire-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 1819
-module meta meta.wasm sha256:c99bd3d416c77e9952da5717b1343005aa037b8b345f4704412432540194a046 1023 kind=0
+order 1000000
 module value value.wasm sha256:127963a4b29fb4ea4c43b8181564a3ea51b7d36b210d22d81d4dcce73c750675 530 kind=2
-module meta.1 meta.1.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
+module meta meta.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
 module fn fn.wasm sha256:977071073d1d3bcaee5094ddbb73050a2d27a8a2f6fcc5e891b5994e83b2250d 4323 kind=1 arity=66
+leaf value 0 "eve.map/collect-retire-diff-offsets"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,32 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01collect-retire-diff-offsets"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Collect all slab offsets that would be freed by -sab-retire-diff!.\x0a   Includes both HAMT tree nodes and the header block.\x0a   Returns a vector of offsets to free when the epoch is safe."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01old-map"
-leaf meta 12 "\x01new-value"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.map/collect-retire-diff-offsets"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.map/collect-retire-diff-offsets"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.map"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01collect-retire-diff-offsets"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -67,10 +49,6 @@ leaf fn 23 "volatile!"
 leaf fn 24 "clo-630166a54dfade4a"
 leaf fn 25 "deref"
 leaf fn 26 "persistent!"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
-inline eve.map/eve-hash-map?
-inline eve.slab-io/read-i32
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/collect-retire-diff-offsets" ["old-map" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-map"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :const "#'eve.map/SABMAPROOT_ROOT_OFF_OFFSET"]] [12 :if [13 :call "eve.map/eve-hash-map?" [14 :var "new-value"]] [15 :let "new-header" [16 :call "eve.deftype-proto.data/-root-header-off" [17 :var "new-value"]] [18 :let "other-root" [19 :call "eve.slab-io/read-i32" [20 :var "sio"] [21 :var "new-header"] [22 :const "#'eve.map/SABMAPROOT_ROOT_OFF_OFFSET"]] [23 :let "node-offsets" [24 :call "eve.map/collect-tree-diff-offsets" [25 :var "sio"] [26 :var "root-off"] [27 :var "other-root"]] [28 :if [29 :any "no-axiom vs.core/num-not-equals"] [30 :any "conj-receiver"] [31 :var "node-offsets"]]]]] [32 :let "tree-offsets" [33 :any "no-axiom clojure.core/volatile!"] [34 :let "_" [35 :if [36 :any "no-axiom vs.core/num-not-equals"] [37 :let "collect-all" [38 :fn []] [39 :any "lcall"]] [40 :const nil]] [41 :let "offs" [42 :any "no-axiom clojure.core/persistent!"] [43 :if [44 :any "no-axiom vs.core/num-not-equals"] [45 :any "conj-receiver"] [46 :var "offs"]]]]]]]]]]
@@ -78,4 +56,4 @@ cost none :callee 2
 caps
 cons alloc raw-memory
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

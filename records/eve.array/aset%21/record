@@ -2,10 +2,14 @@ vs-record 1
 name eve.array/aset!
 source vendor/eve/src/eve/array.cljc
 span sha256:d3af51ebfbdd9beb47c029e3aabe91c5b65ac40b193032b9531cc1dd0c895329 271
-module meta meta.wasm sha256:e878aa3cdf3e7ef3473febe41face3a2f3070c76a1b4dc720907c4878b6d50df 852 kind=0
+order 1000000
 module value value.wasm sha256:2ba65805a13687c4963f9fa78855e0968c4d1fe1469bc3dcab0f5f8c58560b23 510 kind=2
-module meta.1 meta.1.wasm sha256:0e8510074dc2b18af19b41acacea3fdc845eaa49bc19d614a84e85b8cd2a8a9e 682 kind=0
+module meta meta.wasm sha256:0e8510074dc2b18af19b41acacea3fdc845eaa49bc19d614a84e85b8cd2a8a9e 682 kind=0
 module fn fn.wasm sha256:55e7d31c35c00daba91fe6e5bfefe8ed97283033970898ece74497116041e41a 1099 kind=1 arity=67
+leaf value 0 "eve.array/aset!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.array/aset!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,33 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01aset!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Write element at index. Returns the value written."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01arr"
-leaf meta 12 "\x01idx"
-leaf meta 13 "\x01val"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.array/aset!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.array/aset!"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.array"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01aset!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "vs.core/num-lt"
@@ -55,13 +36,10 @@ leaf fn 10 "ex-info"
 leaf fn 11 "throw-error"
 leaf fn 12 "eve.array/IEveArray--vs-t--aset!"
 leaf fn 13 "vs.core/rt-ptc-call3"
-inline eve.array/-aset!
-inline eve.core/count
-inline eve.encoding/index-out-of-bounds
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil :string] t1] t1]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/aset!" ["arr" "idx" "val"] [1 :let "cnt" [2 :call "eve.core/count" [3 :var "arr"]] [4 :let "_" [5 :if [6 :let "or__0" [7 :any "op < on a non-number"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom vs.core/num-ge"]]] [12 :any "op throw"] [13 :const nil]] [14 :let "_'1" [15 :call "eve.array/-aset!" [16 :var "arr"] [17 :var "idx"] [18 :var "val"]] [19 :var "val"]]]]]
 cost none :callee 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

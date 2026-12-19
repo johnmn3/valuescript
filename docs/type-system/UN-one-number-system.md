@@ -3643,3 +3643,25 @@ two died in the build tool, not in the compiler, for one reason.
 - **Not fixed here:** `session-start`'s first-image path (run 1's death). The pairs it would meet next are the lean
   ones; the fix (one digest of a file per process, the image's digest handed from its make to its check) is written
   and not yet run.
+
+### The second generation's re-stamp, 2026-12-19 (7:22 – 10:23 AM ET)
+
+- **Its macro image:** the first link stopped at the step's price (1,048 s), most of it compiling the build's tools
+  with the new pair; the second, with the tools cached, ended rc 0 at 8:02 AM ET (`byform VALID: 48463530 B sha
+  7322d2d9c7daa368`, ARM-CHECK CLEAN).
+- **Universe, by `dde1b3739bf83862`:** 18 files, 9,143 units, every record changed, 0 diverged; check `stale 0 ·
+  doubled 0`; wall 1,168.8 s; ended 8:39 AM ET.
+- **The coordinator's error:** the universe records were committed before eve's mint. The macro image is looked up by
+  `<pair>-<HEAD:records>`, the commit moved the second half, and the mint exited at once (rc 2, 8:48 AM ET: `no macro
+  image at …dde1b3739bf83862-75230e6341b337c1`). The rerun named the landing's own image through
+  `VS_CLI_SESSION_IMAGE` (`src/vs/kernel/wasm/valuescript-dev.wasm`, key `dde1b3739bf83862-b8c240aa7728095f`). No
+  records are committed between a pair's macro image and its eve mint.
+- **Eve, on that image:** 149 sources, 4,409 requests; session rc 0, 5,126 s, V 7,609, E 0; `RECORDS-WRITE: units
+  10997 · records changed 10997 · diverged 0`; `RECORDS-CHECK: definitions 23985 · stale 0 · doubled 0 · … minter
+  dde1b3739bf83862 20046`; ended 10:23 AM ET.
+- **Measured on this pair, not fixed here:** `test/vs/pkt_declared_def_test.vs` fails one assertion of thirteen.
+  `(declare x) (def x 7)`, a def with no metadata of its own that takes the statement, keeps `:declared true` on its
+  var: the statement is `prog-h-def-var!`, which leaves the declare's map alone. A def with a docstring and a defn
+  clear it (their statements store their own map). The declared defn's assertions and the watch count pass.
+- **Next:** landing 32, link only over these records. The pair is an intermediate: its twelve files are not committed
+  here (`r8-artifacts/ts-gen2-dde1b373`).

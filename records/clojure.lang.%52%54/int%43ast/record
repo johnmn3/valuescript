@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.RT/intCast
 source src/clojure/lang/RT.vs
 span sha256:6a97979ea9a570f3666795851d6244f44ceed5b98d9a20e758fca1f4a7e6449a 656
-module fn fn.wasm sha256:ff41e56acfff0ff49764fc62714a3fa7c1b46b4bfa208cbef1270893b7de2aea 1509 kind=1 arity=65
+module fn fn.wasm sha256:c2c2d347191af7330a892d22020a408571bde7edfba15c856b9818e73716da85 1476 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "vs.core/num-int"
 leaf fn 2 "number?"
@@ -16,14 +16,13 @@ leaf fn 9 "\x02:message"
 leaf fn 10 "\x02:cause"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/rt-dbl-bits"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-gt"
-leaf fn 16 "Value out of range for int: "
-leaf fn 17 "vs.core/rt-str2-door"
-leaf fn 18 "vs.core/prog--str--2"
-leaf fn 19 "java.lang.IllegalArgumentException"
-leaf fn 20 "vs.core/num-long"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "Value out of range for int: "
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "java.lang.IllegalArgumentException"
+leaf fn 19 "vs.core/num-long"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.RT/intCast" ["x"] [1 :if [2 :any "no-axiom char?"] [3 :any "no-axiom vs.core/num-int"] [4 :if [5 :any "no-axiom not"] [6 :call "vs.interop/throw!" [7 :const :other] [8 :any "no-axiom str"]] [9 :if [10 :let "or__0" [11 :any "op < on a non-number"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "op > on a non-number"]]] [16 :call "vs.interop/throw!" [17 :const :other] [18 :let "a__sdf537056325_0" [19 :const :other] [20 :let "b__sdf537056325_0" [21 :var "x"] [22 :any "str of other than a text and a raw number"]]]] [23 :any "op long on a non-number"]]]]]
@@ -31,4 +30,4 @@ cost none :any 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

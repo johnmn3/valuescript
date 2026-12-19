@@ -2,10 +2,14 @@ vs-record 1
 name eve.map/eve-hash-map?
 source vendor/eve/src/eve/map.cljc
 span sha256:94ba74beb312490f1f79ceb93b3a31109019db1e9a66b1f72361ea8cf84e41b6 402
-module meta meta.wasm sha256:52b7d48367799a3a029d0b7747bf528d092e2ff1bb4b5822c0d96bbdc6bcaef6 929 kind=0
+order 1000000
 module value value.wasm sha256:b52c8e78facaff9bb0b4b40b61bb41c61dbfe41dc4acb12a24770ed6cbe1c97c 516 kind=2
-module meta.1 meta.1.wasm sha256:e918b245f64aa069cb9adc01e1ea7381894048124bc2444024d18ff2993c5cf5 694 kind=0
+module meta meta.wasm sha256:e918b245f64aa069cb9adc01e1ea7381894048124bc2444024d18ff2993c5cf5 694 kind=0
 module fn fn.wasm sha256:aef8aad7468472edf7c572cefea71b03804df91ece5aa7a2520dc66d1fae3255 785 kind=1 arity=65
+leaf value 0 "eve.map/eve-hash-map?"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/eve-hash-map?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01eve-hash-map?"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "True for a slab-backed Eve hash map of this host (SCI does not resolve a\x0a   deftype through a namespace alias, so callers test through this fn)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.map/eve-hash-map?"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.map/eve-hash-map?"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.map"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01eve-hash-map?"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ISabpType"
 leaf fn 1 "lookup-value"
 leaf fn 2 "satisfies?"
@@ -46,11 +29,10 @@ leaf fn 3 "eve.map/EveHashMap-type-key"
 leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "vs.core/num-equals"
-inline eve.deftype-proto.data/-sabp-type-key
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.map/eve-hash-map?" ["x"] [1 :let "and__0" [2 :any "no-axiom satisfies?"] [3 :if [4 :var "and__0"] [5 :any "= of other than numbers and chars"] [6 :var "and__0"]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

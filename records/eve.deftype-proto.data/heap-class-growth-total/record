@@ -24,10 +24,10 @@ leaf fn 17 "vs.core/num-long"
 leaf fn 18 "eve.deftype-proto.data/MAX_HEAP_CLASS_BYTES"
 leaf fn 19 "vs.core/num-le"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :long :nil]]]]
-pipeline abi modules 171 stream
+pipeline abi modules 170 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.data/heap-class-growth-total" ["block-size" "old-total" "max-blocks"] [1 :let "block-size'1" [2 :op "long" ["raw"] [3 :var "block-size"]] [4 :let "old-total'1" [5 :op "long" ["raw"] [6 :var "old-total"]] [7 :let "max-blocks'1" [8 :op "long" ["raw"] [9 :var "max-blocks"]] [10 :let "new-total" [11 :if [12 :any "no-axiom vs.core/num-pos?"] [13 :any "no-axiom vs.core/num-min"] [14 :op "*" ["raw" "raw"] [15 :const 2] [16 :var "old-total'1"]]] [17 :if [18 :let "and__0" [19 :op ">" ["raw" "raw"] [20 :var "new-total"] [21 :var "old-total'1"]] [22 :if [23 :var "and__0"] [24 :any "no-axiom vs.core/num-le"] [25 :var "and__0"]]] [26 :var "new-total"] [27 :const nil]]]]]]]
 cost none :any 12
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

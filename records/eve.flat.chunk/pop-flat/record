@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/pop-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9a71472da758ad24866bb89dcec4b7bafbaf62b8249b0f686c04d788be5ac993 972
-module meta meta.wasm sha256:c1518279373f7d80e8fb402dbaede4feb2dcee476c8d35f7a6f3a89547fd0fee 738 kind=0
+order 1000000
 module value value.wasm sha256:212a9fc22f1ccd37e1dcb1b0536d836947afa30ed6a60b04384ec6b2226c0124 518 kind=2
-module meta.1 meta.1.wasm sha256:2dd882f37d55d7e94e2de00a54913a74957a811cf881e09a4e51b99786edf2c5 698 kind=0
+module meta meta.wasm sha256:2dd882f37d55d7e94e2de00a54913a74957a811cf881e09a4e51b99786edf2c5 698 kind=0
 module fn fn.wasm sha256:33fb67dac0041f69d196bc8acb9801124397a3e9a862b179ad27314b5abb5a19 2672 kind=1 arity=65
+leaf value 0 "eve.flat.chunk/pop-flat"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/pop-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,28 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01pop-flat"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/pop-flat"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/pop-flat"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01pop-flat"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "identity"
@@ -66,15 +52,10 @@ leaf fn 26 "eve.flat.chunk/build-chunk"
 leaf fn 27 "Can't pop empty list"
 leaf fn 28 "clo-ed595d1ed32781c2"
 leaf fn 29 "clo-93f1a65a040e2e35"
-inline eve.encoding/illegal-state
-inline eve.flat.chunk/handle-ctx
-inline eve.flat.chunk/handle-off
-inline eve.flat.chunk/repack
-inline eve.flat.chunk/tag-at
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/pop-flat" ["h"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :if [12 :any "no-axiom =="] [13 :let "offs" [14 :call "eve.flat.chunk/child-offsets-of" [15 :var "ctx"] [16 :var "off"]] [17 :if [18 :any "no-axiom empty?"] [19 :any "op throw"] [20 :let "or__0" [21 :call "eve.flat.chunk/append-attempt" [22 :fn []]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :call "eve.flat.chunk/repack" [27 :var "h"] [28 :fn []]]]]]] [29 :if [30 :any "no-axiom =="] [31 :let "offs'1" [32 :call "eve.flat.chunk/child-offsets-of" [33 :var "ctx"] [34 :var "off"]] [35 :if [36 :any "no-axiom empty?"] [37 :any "op throw"] [38 :let "or__0'1" [39 :call "eve.flat.chunk/append-attempt" [40 :fn []]] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :call "eve.flat.chunk/repack" [45 :var "h"] [46 :fn []]]]]]] [47 :call "eve.flat.chunk/repack" [48 :var "h"] [49 :fn []]]]]]]]]
 cost none :callee 2
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

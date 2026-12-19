@@ -1,6 +1,5 @@
 clojure.core/alength
 clojure.core/byte-array
-clojure.core/merge
 clojure.core/nth
 clojure.core/seq
 clojure.core/vector?
@@ -8,7 +7,6 @@ eve.encoding/arraycopy
 eve.host/alength
 eve.host/byte-array
 first
-list
 map
 next
 reduce
@@ -16,15 +14,11 @@ vs.core/char-count
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-klist?
 vs.core/rt-kroot?
-vs.core/rt-kvmap-own
 vs.core/rt-lix
-vs.core/rt-ns-of
 vs.core/rt-seqat
 vs.core/rt-seqkind
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-by-name

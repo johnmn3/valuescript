@@ -1,6 +1,5 @@
 ==
 assoc
-clojure.core/merge
 eve.encoding/index-out-of-bounds
 eve.flat.chunk/append-attempt
 eve.flat.chunk/append-vec-node
@@ -17,13 +16,8 @@ eve.flat.chunk/tag-at
 eve.flat.chunk/to-rep
 eve.flat.chunk/write-node!
 eve.flat.chunk/writer-cx-of
-list
 vs.core/num-gt
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.interop/java-str
 vs.macros/cond-core
 vs.macros/defn-core

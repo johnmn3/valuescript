@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/emit-flat-any!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a71720b994a9243c2a0c09eab3930e762ad2eac86134eba4ae68f160df4630cf 1640
-module meta meta.wasm sha256:8f7e5451c7312d7531f9a82bd23f5b5d2a9fe02c9cd503634f485e6acf345c97 881 kind=0
+order 1000000
 module value value.wasm sha256:aa78189e2fc7da22818891db3d017d008409df2e014972077d41a35d295fd103 524 kind=2
-module meta.1 meta.1.wasm sha256:622c62d2fe2d46687a21c850c33733987baa7c29bf015b8fdbbd360d49062aab 710 kind=0
+module meta meta.wasm sha256:622c62d2fe2d46687a21c850c33733987baa7c29bf015b8fdbbd360d49062aab 710 kind=0
 module fn fn.wasm sha256:262e4b5245ebfbbc89dce583e9007c0d928c4b06363879f3aed78690be26476e 12043 kind=1 arity=66
+leaf value 0 "eve.flat.chunk/emit-flat-any!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/emit-flat-any!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,32 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01emit-flat-any!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The flat bytes of any read value x into out (see emit-flat-value!)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01out"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/emit-flat-any!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/emit-flat-any!"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01emit-flat-any!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/map-source?"
 leaf fn 1 "eve.flat.chunk/IMapSource--vs-t--entries"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -90,19 +72,10 @@ leaf fn 46 "eve.flat.chunk/IHandlePos--vs-t--hoff"
 leaf fn 47 "eve.flat.chunk/flat-emit!"
 leaf fn 48 "eve.codec/value->eve-bytes"
 leaf fn 49 "vs.core/num-ulong"
-inline eve.flat-io/buf-bytes
-inline eve.flat-io/buf-u8
-inline eve.flat.chunk/-entries
-inline eve.flat.chunk/byte-len
-inline eve.flat.chunk/emit-framed!
-inline eve.flat.chunk/emit-magic!
-inline eve.flat.chunk/flat-bytes-of-plain
-inline eve.flat.chunk/handle-ctx
-inline eve.flat.chunk/handle-off
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] [:or :nil :ratio]] [:any [:no-summary "vs.core/prog--reset!--2"]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/emit-flat-any!" ["out" "x"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "eve.flat.chunk/map-source?" [6 :var "x"]] [7 :let "es" [8 :call "eve.flat.chunk/-entries" [9 :var "x"]] [10 :let "_" [11 :call "eve.flat.chunk/emit-magic!" [12 :var "out"]] [13 :let "_'1" [14 :call "eve.flat-io/buf-u8" [15 :var "out"] [16 :const 237]] [17 :let "_'2" [18 :call "eve.flat.chunk/emit-i32le" [19 :var "out"] [20 :any "count-receiver"]] [21 :let "_'3" [22 :loop [["doseq__0" [23 :let "doseq-c__0" [24 :var "es"] [25 :if [26 :any "no-axiom vs.core/rt-kvec?"] [27 :if [28 :op "<" ["raw" "raw"] [29 :const 0] [30 :any "count-receiver"]] [31 :var "doseq-c__0"] [32 :const nil]] [33 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [34 :if [35 :any "no-axiom vs.core/rt-kvec?"] [36 :const 0] [37 :const -1]]] ["doseq-n__0" [38 :if [39 :op "<" ["raw" "raw"] [40 :var "doseq-i__0"] [41 :const 0]] [42 :const 0] [43 :any "count-receiver"]]]] [44 :if [45 :var "doseq__0"] [46 :let "vec__0" [47 :if [48 :op "<" ["raw" "raw"] [49 :var "doseq-i__0"] [50 :const 0]] [51 :any "no-axiom clojure.core/first"] [52 :any "dom nth"]] [53 :let "k" [54 :any "no-axiom clojure.core/nth"] [55 :let "v" [56 :any "no-axiom clojure.core/nth"] [57 :let "_'4" [58 :let "_'5" [59 :call "eve.flat.chunk/emit-framed!" [60 :var "out"] [61 :var "k"]] [62 :call "eve.flat.chunk/emit-framed!" [63 :var "out"] [64 :var "v"]]] [65 :recur [66 :if [67 :op "<" ["raw" "raw"] [68 :var "doseq-i__0"] [69 :const 0]] [70 :any "no-axiom clojure.core/next"] [71 :if [72 :op "<" ["raw" "raw"] [73 :op "+" ["raw" "raw"] [74 :var "doseq-i__0"] [75 :const 1]] [76 :var "doseq-n__0"]] [77 :var "doseq__0"] [78 :const nil]]] [79 :if [80 :op "<" ["raw" "raw"] [81 :var "doseq-i__0"] [82 :const 0]] [83 :const -1] [84 :op "+" ["raw" "raw"] [85 :var "doseq-i__0"] [86 :const 1]]] [87 :var "doseq-n__0"]]]]]] [88 :const nil]]] [89 :const nil]]]]]] [90 :if [91 :call "eve.flat.chunk/flat-handle?" [92 :var "x"]] [93 :call "eve.flat.chunk/flat-emit!" [94 :call "eve.flat.chunk/handle-ctx" [95 :var "x"]] [96 :call "eve.flat.chunk/handle-off" [97 :var "x"]] [98 :var "out"]] [99 :let "bs" [100 :call "eve.flat.chunk/flat-bytes-of-plain" [101 :var "x"]] [102 :call "eve.flat-io/buf-bytes" [103 :var "out"] [104 :var "bs"] [105 :const 0] [106 :call "eve.flat.chunk/byte-len" [107 :var "bs"]]]]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

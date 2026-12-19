@@ -34,11 +34,11 @@ leaf fn 27 "atom"
 leaf fn 28 "vs.core/rt-kvmap-own"
 leaf fn 29 "java.util.Enumeration"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join [:or :nil t0] [:vec t2] t3] [:Join [:tuple] t4 t5] [:Join [:vec [:any :apply-unknown]] t3 t6] [:Join [:vec [:any :apply-unknown]] t6 t4] [:Seqable [:or :nil t0] t2] [:Seqable t5 t7]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 111 stream
+pipeline abi modules 112 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.Collections/enumeration" ["c"] [1 :call "java.util.Enumeration/-over" [2 :call "java.util.AbstractCollection/-items" [3 :var "c"]]]]
 cost none :callee 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

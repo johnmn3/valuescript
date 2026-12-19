@@ -6,6 +6,6 @@ module meta meta.wasm sha256:93a9532a9d69366f0a7f7490d0c401cbd414178371a4bc0ca33
 leaf meta 0 "eve.codec/host-bytes?"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 417 stream
+pipeline abi modules 415 stream
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

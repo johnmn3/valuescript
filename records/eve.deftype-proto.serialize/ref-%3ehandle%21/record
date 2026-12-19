@@ -23,10 +23,10 @@ leaf fn 16 "clo-eb0c0ab22f6b9f11"
 leaf fn 17 "swap!"
 leaf fn 18 "eve.deftype-proto.serialize/issued"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
-pipeline abi modules 322 stream
+pipeline abi modules 287 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.serialize/ref->handle!" ["v"] [1 :let "_" [2 :if [3 :const "#'eve.deftype-proto.serialize/*shared-write*"] [4 :call "eve.deftype-proto.serialize/refuse-reference!" [5 :var "v"]] [6 :const nil]] [7 :let "_'1" [8 :call "eve.deftype-proto.serialize/ref-table"] [9 :let "ih" [10 :call "eve.process/identity-hash" [11 :var "v"]] [12 :call "eve.deftype-proto.serialize/issued" [13 :any "no-axiom swap!"] [14 :var "ih"] [15 :var "v"]]]]]]
 cost none :callee 4
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

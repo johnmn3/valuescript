@@ -14,9 +14,10 @@ leaf fn 7 "java.nio.charset.Charset/-from-code-points"
 leaf fn 8 "vs.core/rt-conj-door"
 leaf fn 9 "vs.core/prog--conj!--2"
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+pipeline abi modules 135 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.Reader/-read-all" ["r"] [1 :loop [["acc" [2 :op "vector" []]]] [3 :let "v" [4 :call "java.io.Reader/-read-chars" [5 :var "r"] [6 :const 8192]] [7 :if [8 :any "no-axiom nil?"] [9 :any "no-axiom apply"] [10 :recur [11 :let "t__tdf2024616485_0" [12 :var "acc"] [13 :let "x__tdf2024616485_0" [14 :call "java.nio.charset.Charset/-from-code-points" [15 :var "v"]] [16 :op "conj" ["any" "any"] [17 :var "t__tdf2024616485_0"] [18 :var "x__tdf2024616485_0"]]]]]]]]]
 cost none :callee 4
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

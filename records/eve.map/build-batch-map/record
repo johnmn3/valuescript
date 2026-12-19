@@ -2,10 +2,14 @@ vs-record 1
 name eve.map/build-batch-map
 source vendor/eve/src/eve/map.cljc
 span sha256:25584fca8f9ae76f42ad5e5d3c9474b9f5578fae5208acd5cfa51cdba1accaec 1437
-module meta meta.wasm sha256:4db8996028834632c7ce558f1cc266b63b45f47857ddf287fa7d9593e2fbcfb4 818 kind=0
+order 1000000
 module value value.wasm sha256:eadb404568d1306bee05d3f9139e55726786776ec41d3f06f051955177878da1 518 kind=2
-module meta.1 meta.1.wasm sha256:35ec7d413d04b902a88a37efc9150c29142088b22b49a7179a8b11be872c68de 698 kind=0
+module meta meta.wasm sha256:35ec7d413d04b902a88a37efc9150c29142088b22b49a7179a8b11be872c68de 698 kind=0
 module fn fn.wasm sha256:b318324cba907e635d2fc23b781a9fec0478adcbfc3126c42bf987e63fdfed62 943 kind=1 arity=66
+leaf value 0 "eve.map/build-batch-map"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/build-batch-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01build-batch-map"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sio"
-leaf meta 10 "\x01entries"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.map/build-batch-map"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.map/build-batch-map"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.map"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01build-batch-map"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-batch/unique-entries"
 leaf fn 1 "empty?"
 leaf fn 2 "eve.map/NIL_OFFSET"
@@ -55,4 +38,4 @@ cost cir [0 :defn "eve.map/build-batch-map" ["sio" "entries"] [1 :let "entries'1
 cost none :callee 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

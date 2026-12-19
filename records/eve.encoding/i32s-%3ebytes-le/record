@@ -15,10 +15,10 @@ leaf fn 8 "vs.core/num-ubyte"
 leaf fn 9 "aset"
 leaf fn 10 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-pipeline abi modules 397 stream
+pipeline abi modules 388 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/i32s->bytes-le" ["ia"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "b" [4 :any "no-axiom clojure.core/byte-array"] [5 :let "_" [6 :let "n__0" [7 :var "n"] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "n__0"]] [14 :let "_'1" [15 :let "v" [16 :any "no-axiom clojure.core/aget"] [17 :let "n__0'1" [18 :const 4] [19 :loop [["j" [20 :const 0]]] [21 :if [22 :op "<" ["raw" "raw"] [23 :var "j"] [24 :var "n__0'1"]] [25 :let "_'2" [26 :any "no-axiom clojure.core/aset"] [27 :recur [28 :op "inc" ["raw"] [29 :var "j"]]]] [30 :const nil]]]]] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]]]] [34 :const nil]]]] [35 :var "b"]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

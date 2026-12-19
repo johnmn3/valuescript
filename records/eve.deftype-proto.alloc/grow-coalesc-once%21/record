@@ -2,44 +2,42 @@ vs-record 1
 name eve.deftype-proto.alloc/grow-coalesc-once!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0350def25137fc82b61180bfca2f5f863468de017b517720341e3462c3c0d5b7 3000
-module fn fn.wasm sha256:cd8a2cb5a6db2ebab365694171923e9a71ad01300ac542d146b1b7a9f40fedc0 4111 kind=1 arity=65
+module fn fn.wasm sha256:f0a7e1bf29159ccf607738e6c4cdd448bfaedec9bf24084c566a5c2bc9987d04 3539 kind=1 arity=65
 leaf fn 0 "\x02:vs-lay--1267614709"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:regions"
 leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "vs.core/rt-addr"
-leaf fn 5 "vs.core/rt-dbl-bits"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "eve.host/LOCKS"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/num-ge"
-leaf fn 12 "eve.host/locking: no lock slot left"
-leaf fn 13 "\x02:slots"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "ex-info"
-leaf fn 16 "throw-error"
-leaf fn 17 "eve.host/lock-table"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "mmap/load-i32"
-leaf fn 20 "vs.core/num-equals"
-leaf fn 21 "mmap/cas-i32!"
-leaf fn 22 "vs.core/num-zero?"
-leaf fn 23 "vs.core/num-dec"
-leaf fn 24 "vs.base.thread/worker-id*"
-leaf fn 25 "vs.core/num-inc"
-leaf fn 26 "mmap/i32"
-leaf fn 27 "mmap/i32!"
-leaf fn 28 "mmap/wait-i32"
-leaf fn 29 "identity"
-leaf fn 30 "clo-c9f11e2cd49d98cd"
-leaf fn 31 "clo-d617b76ee9261d68"
-leaf fn 32 "try-runtime"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "eve.host/LOCKS"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "eve.host/locking: no lock slot left"
+leaf fn 10 "\x02:slots"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "eve.host/lock-table"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/load-i32"
+leaf fn 17 "mmap/cas-i32!"
+leaf fn 18 "vs.core/num-dec"
+leaf fn 19 "vs.core/num-bnot"
+leaf fn 20 "vs.base.thread/worker-id*"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "mmap/i32"
+leaf fn 24 "mmap/i32!"
+leaf fn 25 "vs.core/num-zero?"
+leaf fn 26 "mmap/wait-i32"
+leaf fn 27 "identity"
+leaf fn 28 "clo-c9f11e2cd49d98cd"
+leaf fn 29 "clo-d617b76ee9261d68"
+leaf fn 30 "try-runtime"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :block-sizes] t1] [:Get t0 [:key :data-offsets] t2] [:Get t0 [:key :regions] t3]] [:fn [[t0] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/grow-coalesc-once!" ["ctx"] [1 :let "lockf2018801389_r0" [2 :call "eve.host/lock!" [3 :any "no-axiom vs.core/rt-field"]] [4 :any "op try"]]]
 cost none :any 3
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

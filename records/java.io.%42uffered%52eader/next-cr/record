@@ -2,10 +2,14 @@ vs-record 1
 name java.io.BufferedReader/next-cr
 source src/java/io/BufferedReader.vs
 span sha256:d9d79618a5efe9f3211ba2e2d6bdd096247597a5e2d30532655fff5410219f27 282
-module meta meta.wasm sha256:4f7d2776016e9b7abb1f5256cb0125205df9ce7a275a2491548947d17e0160c4 962 kind=0
+order 1000000
 module value value.wasm sha256:5beb39fc08087e0f24204c86edf18ca834a794234fb2db1c5ee9ca6e6de88a80 525 kind=2
-module meta.1 meta.1.wasm sha256:aa5c879c5d7b02d9bae72609796fb52e5ed44c58e3b4580241df61c6d74a71f6 712 kind=0
+module meta meta.wasm sha256:aa5c879c5d7b02d9bae72609796fb52e5ed44c58e3b4580241df61c6d74a71f6 712 kind=0
 module fn fn.wasm sha256:f115fa840dac564641fafc4de3a1178bb52fa523a7016f534a9e612faab2d03e 1360 kind=1 arity=66
+leaf value 0 "java.io.BufferedReader/next-cr"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "java.io.BufferedReader/next-cr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,33 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01next-cr"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the next \\r at or past p in s's text buffer, (vs.core/byte-count tb) when none; the state carries it"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01s"
-leaf meta 12 "\x01p"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf value 0 "java.io.BufferedReader/next-cr"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "java.io.BufferedReader/next-cr"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "java.io.BufferedReader"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01next-cr"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cr"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -56,4 +37,4 @@ cost cir [0 :defn "java.io.BufferedReader/next-cr" ["s" "p"] [1 :let "c" [2 :any
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

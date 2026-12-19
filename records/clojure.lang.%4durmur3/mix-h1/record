@@ -6,10 +6,10 @@ module fn fn.wasm sha256:f0f7cbd6be5581df88a168a5ea93779510ec4eedaf0bee4e636f8f8
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-bnot"
 type 1 [:fn [[:long :long] [:any [:no-summary "vs.core/num-uint"]]]]
-pipeline abi modules 104 stream
+pipeline abi modules 103 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "clojure.lang.Murmur3/mix-h1" ["h1" "k1"] [1 :call "clojure.lang.Murmur3/int32" [2 :op "+" ["box" "box"] [3 :call "clojure.lang.Murmur3/imul" [4 :call "clojure.lang.Murmur3/rotl" [5 :op "bit-xor" ["box" "box"] [6 :var "h1"] [7 :var "k1"]] [8 :const 13]] [9 :const 5]] [10 :const -430675100]]]]
 cost none :callee 4
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

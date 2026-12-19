@@ -2,10 +2,14 @@ vs-record 1
 name eve.core/seq
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:3567bcdf4d92d2bcccbb6488ae18380017fac39f5666e1d5d9cc5f848905587d 225
-module meta meta.wasm sha256:cf829e0a05b686cbfd7f2439913ed9f4a221bba62344d4b4a3cfb1b99ab9f824 886 kind=0
+order 1000000
 module value value.wasm sha256:416e964fd6a1ade9fa1502ea941ed65389cd91aa0ae31c1f8f8f4526ab8a9605 504 kind=2
-module meta.1 meta.1.wasm sha256:07777d8813b609a7d6658255acd480e1c8689fe6f042c22bc78c00d2a4d4b47a 673 kind=0
+module meta meta.wasm sha256:07777d8813b609a7d6658255acd480e1c8689fe6f042c22bc78c00d2a4d4b47a 673 kind=0
 module fn fn.wasm sha256:5e12e2b835fb2c68d383fe4f27fcb3125b5ecc21e6b530292215076317637c9e 783 kind=1 arity=65
+leaf value 0 "eve.core/seq"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.core/seq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,36 +18,14 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01seq"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x's seq. For an EVE value it is a Clojure seq (its own seq walked\x0a   lazily), so clojure.core's sequence functions take it."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01o"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.core/seq"
-leaf value 1 "vs.core/rt-var-of"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.core/seq"
-leaf meta.1 1 "vs.core/rt-var-of"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.core"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01seq"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ISeqable--vs-t--seq"
 leaf fn 1 "vs.core/rt-ptc-call1"
 leaf fn 2 "seq?"
 leaf fn 3 "eve.core/host-seq"
-inline eve.core/-seq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/ISeqable"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.core/seq" ["o"] [1 :let "s" [2 :call "eve.core/-seq" [3 :var "o"]] [4 :if [5 :let "or__0" [6 :any "no-axiom nil?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom clojure.core/seq?"]]] [11 :var "s"] [12 :call "eve.core/host-seq" [13 :var "s"]]]]]
@@ -51,4 +33,4 @@ cost none :callee 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

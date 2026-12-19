@@ -27,11 +27,11 @@ leaf fn 20 "vs.core/prog--str--2"
 leaf fn 21 "vs.core/num-long"
 leaf fn 22 "vs.core/num-bnot"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 t7 t8] [:Arith :add t9 t10 t11] [:Arith :mul t12 :long t6] [:Arith :mul t13 :long t9] [:Arith :mul t14 t15 t16] [:Arith :mul t17 t15 t18] [:Arith :mul t19 t15 t20] [:Arith :mul t21 t15 t22] [:Arith :quot t11 t15 t19] [:Arith :quot t23 t15 t17] [:Arith :quot t24 t15 t21] [:Arith :quot t8 t15 t14] [:Arith :sub t11 t20 t4] [:Arith :sub t23 t18 t12] [:Arith :sub t24 t22 t13] [:Arith :sub t8 t16 t2] [:Join :long t0 :long] [:Join :long t1 t15] [:Join :nil t14 t7] [:Join :nil t17 t23] [:Join :nil t19 t10] [:Join :nil t21 t24]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--str--2"]]]]]
-pipeline abi modules 81 stream
+pipeline abi modules 80 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Number/integral->string" ["n" "radix"] [1 :let "radix'1" [2 :if [3 :let "or__0" [4 :op "<" ["raw" "raw"] [5 :var "radix"] [6 :const 2]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :op ">" ["raw" "raw"] [11 :var "radix"] [12 :const 36]]]] [13 :const 10] [14 :var "radix"]] [15 :let "vec__0" [16 :call "java.lang.Number/split64" [17 :var "n"]] [18 :let "hi" [19 :any "no-axiom clojure.core/nth"] [20 :let "lo" [21 :any "no-axiom clojure.core/nth"] [22 :if [23 :any "op < on a non-number"] [24 :let "vec__0'1" [25 :call "java.lang.Number/neg-limbs" [26 :var "hi"] [27 :var "lo"]] [28 :let "mh" [29 :any "no-axiom clojure.core/nth"] [30 :let "ml" [31 :any "no-axiom clojure.core/nth"] [32 :let "a__sdf1885678313_2" [33 :const :other] [34 :let "b__sdf1885678313_2" [35 :call "java.lang.Number/limbs->string" [36 :var "mh"] [37 :var "ml"] [38 :var "radix'1"]] [39 :any "str of other than a text and a raw number"]]]]]] [40 :call "java.lang.Number/limbs->string" [41 :var "hi"] [42 :var "lo"] [43 :var "radix'1"]]]]]]]]
 cost none :callee 16
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

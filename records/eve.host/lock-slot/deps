@@ -14,7 +14,6 @@ vs.core/num-mul
 vs.core/num-ushr
 vs.core/num-zero?
 vs.core/rt-addr
-vs.core/rt-dbl-bits
 vs.core/rt-kvmap-own
 vs.core/rt-lng-bits
 vs.macros/and-core

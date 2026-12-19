@@ -18,10 +18,10 @@ leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/rt-conj-door"
 leaf fn 13 "vs.core/prog--conj!--2"
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0] t1]]]
-pipeline abi modules 130 stream
+pipeline abi modules 128 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/code-points" ["us"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["k" [4 :const 0]] ["acc" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :var "acc"] [9 :let "u" [10 :any "dom nth"] [11 :if [12 :let "and__0" [13 :any "no-axiom vs.core/num-ge"] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :any "no-axiom vs.core/num-le"] [18 :if [19 :var "and__1"] [20 :let "and__2" [21 :op "<" ["raw" "raw"] [22 :op "+" ["raw" "raw"] [23 :var "k"] [24 :const 1]] [25 :var "n"]] [26 :if [27 :var "and__2"] [28 :let "and__3" [29 :any "no-axiom vs.core/num-ge"] [30 :if [31 :var "and__3"] [32 :any "no-axiom vs.core/num-le"] [33 :var "and__3"]]] [34 :var "and__2"]]] [35 :var "and__1"]]] [36 :var "and__0"]]] [37 :recur [38 :op "+" ["raw" "raw"] [39 :var "k"] [40 :const 2]] [41 :let "t__tdf81598944_3" [42 :var "acc"] [43 :let "x__tdf81598944_3" [44 :op "+" ["raw" "raw" "raw"] [45 :const 65536] [46 :op "*" ["raw" "raw"] [47 :op "-" ["raw" "raw"] [48 :var "u"] [49 :const 55296]] [50 :const 1024]] [51 :op "-" ["raw" "raw"] [52 :any "dom nth"] [53 :const 56320]]] [54 :op "conj" ["any" "raw"] [55 :var "t__tdf81598944_3"] [56 :var "x__tdf81598944_3"]]]]] [57 :recur [58 :op "+" ["raw" "raw"] [59 :var "k"] [60 :const 1]] [61 :op "conj" ["any" "any"] [62 :var "acc"] [63 :var "u"]]]]]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

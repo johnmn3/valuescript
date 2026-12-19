@@ -49,10 +49,10 @@ leaf fn 42 "vs.core/num-equals"
 leaf fn 43 "vs.core/num-inc"
 leaf fn 44 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add [:any [:arity "assoc" 5]] t3 t4] [:Arith :sub t1 t3 t6] [:Arith :sub t3 [:any [:arity "assoc" 5]] t5] [:Get t0 [:key :st] [:atom t7]] [:Get t7 [:key :cap] t8] [:Get t7 [:key :cb] [:vec t9]] [:Get t7 [:key :lim] t10] [:Get t7 [:key :mk] :long] [:Get t7 [:key :nc] t11] [:Get t7 [:key :nx] :long] [:Get t7 [:key :tb] t12] [:Get t7 [:key :ts] [:or :nil t13]] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t9]] t16] [:Join [:tuple t7 :long [:tuple]] t16 t17] [:Join t1 t15 t2] [:Join t1 t5 t3] [:Join t6 t1 t15] [:Join t8 t10 t14] [:Seqable t17 t18]] [:fn [[t0 t1] t2]]]
-pipeline abi modules 138 stream
+pipeline abi modules 136 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.io.BufferedReader/-skip" ["this" "n"] [1 :let "_" [2 :if [3 :op "<" ["raw" "raw"] [4 :var "n"] [5 :const 0]] [6 :call "vs.interop/throw!" [7 :const :other] [8 :const :other]] [9 :const nil]] [10 :let "st" [11 :call "java.io.Reader/-st" [12 :var "this"]] [13 :let "_'1" [14 :call "java.io.BufferedReader/ensure-open" [15 :call "java.io.BufferedReader/spill!" [16 :var "st"]]] [17 :loop [["left" [18 :var "n"]]] [19 :if [20 :any "no-axiom vs.core/num-le"] [21 :var "n"] [22 :let "s" [23 :any "dom deref"] [24 :let "s'1" [25 :if [26 :any "no-axiom vs.core/num-ge"] [27 :let "s2" [28 :call "java.io.BufferedReader/fill" [29 :var "s"]] [30 :let "_'2" [31 :any "dom reset!"] [32 :var "s2"]]] [33 :var "s"]] [34 :if [35 :any "no-axiom vs.core/num-ge"] [36 :op "-" ["raw" "raw"] [37 :var "n"] [38 :var "left"]] [39 :let "s'2" [40 :if [41 :any "dom get"] [42 :any "no-axiom assoc"] [43 :var "s'1"]] [44 :let "d" [45 :op "-" ["raw" "raw"] [46 :any "dom get"] [47 :any "dom get"]] [48 :if [49 :any "no-axiom vs.core/num-le"] [50 :let "_'3" [51 :any "dom reset!"] [52 :var "n"]] [53 :let "_'4" [54 :any "dom reset!"] [55 :recur [56 :op "-" ["raw" "raw"] [57 :var "left"] [58 :var "d"]]]]]]]]]]]]]]]]
 cost none :callee 6
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

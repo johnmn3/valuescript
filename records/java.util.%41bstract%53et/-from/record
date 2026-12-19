@@ -52,11 +52,11 @@ leaf fn 45 "vs.core/prog--nth--2"
 leaf fn 46 "java.util.AbstractSet/-add!"
 leaf fn 47 "next"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Counted t4] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t5] [:Join [:or :nil [:seq t12]] t8 t10] [:Join [:or :nil t3] [:vec t13] t14] [:Join [:tuple] t15 t4] [:Join [:vec [:any :apply-unknown]] t14 t16] [:Join [:vec [:any :apply-unknown]] t16 t15] [:Join t4 :nil t6] [:Join t6 [:or :nil [:seq t11]] t9] [:Join t7 :nil t8] [:Join t9 t10 [:or :nil t7]] [:Seqable [:or :nil t3] t13] [:Seqable t4 t11] [:Seqable t7 t12]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-pipeline abi modules 110 stream
+pipeline abi modules 109 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractSet/-from" ["fqcn" "sorted?" "cmp" "c"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "s" [9 :call "java.util.AbstractSet/-new" [10 :var "fqcn"] [11 :var "sorted?"] [12 :var "cmp"]] [13 :let "_'1" [14 :let "_'2" [15 :loop [["doseq__0" [16 :let "doseq-c__0" [17 :call "java.util.AbstractCollection/-items" [18 :var "c"]] [19 :if [20 :any "no-axiom vs.core/rt-kvec?"] [21 :if [22 :op "<" ["raw" "raw"] [23 :const 0] [24 :any "count-receiver"]] [25 :var "doseq-c__0"] [26 :const nil]] [27 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [28 :if [29 :any "no-axiom vs.core/rt-kvec?"] [30 :const 0] [31 :const -1]]] ["doseq-n__0" [32 :if [33 :op "<" ["raw" "raw"] [34 :var "doseq-i__0"] [35 :const 0]] [36 :const 0] [37 :any "count-receiver"]]]] [38 :if [39 :var "doseq__0"] [40 :let "x" [41 :if [42 :op "<" ["raw" "raw"] [43 :var "doseq-i__0"] [44 :const 0]] [45 :any "no-axiom clojure.core/first"] [46 :any "dom nth"]] [47 :let "_'3" [48 :call "java.util.AbstractSet/-add!" [49 :var "s"] [50 :var "x"]] [51 :recur [52 :if [53 :op "<" ["raw" "raw"] [54 :var "doseq-i__0"] [55 :const 0]] [56 :any "no-axiom clojure.core/next"] [57 :if [58 :op "<" ["raw" "raw"] [59 :op "+" ["raw" "raw"] [60 :var "doseq-i__0"] [61 :const 1]] [62 :var "doseq-n__0"]] [63 :var "doseq__0"] [64 :const nil]]] [65 :if [66 :op "<" ["raw" "raw"] [67 :var "doseq-i__0"] [68 :const 0]] [69 :const -1] [70 :op "+" ["raw" "raw"] [71 :var "doseq-i__0"] [72 :const 1]]] [73 :var "doseq-n__0"]]]] [74 :const nil]]] [75 :const nil]] [76 :var "s"]]]]]
 cost none :any 3
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

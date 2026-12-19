@@ -2,10 +2,14 @@ vs-record 1
 name vs.base.thread/mesh-rethrow*
 source src/vs/base/thread.vs
 span sha256:b2bc965cf05ab2bd42e64a713eaae04e5b62fc4373acdf6dac4d1b9e0f7a80db 26
-module meta meta.wasm sha256:1ae4d9dda90a4675cfd3e5afaceb6996907711aa8dae5d641211b6398bfea111 748 kind=0
+order 1000000
 module value value.wasm sha256:2da32923f360cd451e849cbe95a8264c7fd64a374d5f018c8fda7dd27e2a57f8 523 kind=2
-module meta.1 meta.1.wasm sha256:42a800e5ea20d08b8bf91cd042cc08ec24182bc040141ceb08372904b9662aaa 708 kind=0
+module meta meta.wasm sha256:42a800e5ea20d08b8bf91cd042cc08ec24182bc040141ceb08372904b9662aaa 708 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
+leaf value 0 "vs.base.thread/mesh-rethrow*"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "vs.base.thread/mesh-rethrow*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,28 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01mesh-rethrow*"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf value 0 "vs.base.thread/mesh-rethrow*"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "vs.base.thread/mesh-rethrow*"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "vs.base.thread"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01mesh-rethrow*"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
 pipeline abi modules 152 stream
 cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
@@ -49,4 +35,4 @@ cost bound sigma 136
 cost kept blocks 0
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

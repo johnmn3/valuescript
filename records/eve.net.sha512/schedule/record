@@ -34,10 +34,10 @@ leaf fn 27 "vs.core/rt-conj-door"
 leaf fn 28 "vs.core/prog--conj!--2"
 leaf fn 29 "conj"
 type 1 [:all [t0 t1 t2] [[:Conj t1 [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] t2] [:Counted t1] [:Join t0 t2 t1]] [:fn [[t0] [:any :ambiguous]]]]
-pipeline abi modules 456 stream
+pipeline abi modules 455 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.sha512/schedule" ["w16"] [1 :if [2 :if [3 :op "vector?" ["any"] [4 :var "w16"]] [5 :const :true] [6 :if [7 :any "no-axiom clojure.core/map?"] [8 :if [9 :any "no-axiom clojure.core/record?"] [10 :const :false] [11 :any "no-axiom clojure.core/nil?"]] [12 :const :false]]] [13 :loop [["w" [14 :var "w16"]]] [15 :if [16 :any "= of other than numbers and chars"] [17 :var "w"] [18 :let "i" [19 :any "count-receiver"] [20 :let "a" [21 :any "dom nth"] [22 :let "b" [23 :any "dom nth"] [24 :let "s0" [25 :call "eve.net.sha512/xor3" [26 :call "eve.net.sha512/rotr" [27 :var "a"] [28 :const 1]] [29 :call "eve.net.sha512/rotr" [30 :var "a"] [31 :const 8]] [32 :call "eve.net.u64/shr" [33 :var "a"] [34 :const 7]]] [35 :let "s1" [36 :call "eve.net.sha512/xor3" [37 :call "eve.net.sha512/rotr" [38 :var "b"] [39 :const 19]] [40 :call "eve.net.sha512/rotr" [41 :var "b"] [42 :const 61]] [43 :call "eve.net.u64/shr" [44 :var "b"] [45 :const 6]]] [46 :recur [47 :let "t__tdf133975407_3" [48 :var "w"] [49 :let "x__tdf133975407_3" [50 :call "eve.net.sha512/add" [51 :any "dom nth"] [52 :var "s0"] [53 :any "dom nth"] [54 :var "s1"]] [55 :any "conj-receiver"]]]]]]]]]]] [56 :loop [["w'1" [57 :var "w16"]]] [58 :if [59 :any "= of other than numbers and chars"] [60 :var "w'1"] [61 :let "i'1" [62 :any "count-receiver"] [63 :let "a'1" [64 :any "dom nth"] [65 :let "b'1" [66 :any "dom nth"] [67 :let "s0'1" [68 :call "eve.net.sha512/xor3" [69 :call "eve.net.sha512/rotr" [70 :var "a'1"] [71 :const 1]] [72 :call "eve.net.sha512/rotr" [73 :var "a'1"] [74 :const 8]] [75 :call "eve.net.u64/shr" [76 :var "a'1"] [77 :const 7]]] [78 :let "s1'1" [79 :call "eve.net.sha512/xor3" [80 :call "eve.net.sha512/rotr" [81 :var "b'1"] [82 :const 19]] [83 :call "eve.net.sha512/rotr" [84 :var "b'1"] [85 :const 61]] [86 :call "eve.net.u64/shr" [87 :var "b'1"] [88 :const 6]]] [89 :recur [90 :any "conj-receiver"]]]]]]]]]]]
 cost none :any 7
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

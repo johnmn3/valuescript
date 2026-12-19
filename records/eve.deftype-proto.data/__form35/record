@@ -6,6 +6,6 @@ module meta meta.wasm sha256:ea6c0329219ac0ec7ce97a4acb11a681589e2fe7d2a9e22f3e1
 leaf meta 0 "eve.deftype-proto.data/slab-layout"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 176 stream
+pipeline abi modules 237 stream
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

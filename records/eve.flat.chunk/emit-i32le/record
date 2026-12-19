@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/emit-i32le
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a8d40ee6fc901e4775e15fd3d898da15d586c54606a52a6c4065e0d57779c33d 228
-module meta meta.wasm sha256:b4887224dc2829ffc0553fc746dd7f3bb615258c983d66fa53a869785c6c5b37 816 kind=0
+order 1000000
 module value value.wasm sha256:aa8fb81c127a57cdf771d70e226cb14693909306cf642bc80a44c3e60df87fbf 520 kind=2
-module meta.1 meta.1.wasm sha256:3d3ba667a945edb6ae972f56e0382f1a73fff86c6ff73d11b1eea41c8abf05ac 702 kind=0
+module meta meta.wasm sha256:3d3ba667a945edb6ae972f56e0382f1a73fff86c6ff73d11b1eea41c8abf05ac 702 kind=0
 module fn fn.wasm sha256:8e2510453090c7bc6165077164c47ce327c0d673828fb261bb598b5b112d7544 15606 kind=1 arity=66
+leaf value 0 "eve.flat.chunk/emit-i32le"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/emit-i32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01emit-i32le"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01out"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/emit-i32le"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/emit-i32le"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01emit-i32le"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:p"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -61,11 +44,10 @@ leaf fn 18 "vs.core/rt-reset-door"
 leaf fn 19 "vs.core/prog--reset!--2"
 leaf fn 20 "vs.core/num-ubyte"
 leaf fn 21 "vs.core/num-bnot"
-inline eve.flat-io/buf-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :b] [:atom t1]] [:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :b] [:atom t6]] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :p] [:atom :long]]] [:fn [[t0 :long] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/emit-i32le" ["out" "v"] [1 :let "_" [2 :call "eve.flat-io/buf-u8" [3 :var "out"] [4 :op "bit-and" ["box" "box"] [5 :var "v"] [6 :const 255]]] [7 :let "_'1" [8 :call "eve.flat-io/buf-u8" [9 :var "out"] [10 :op "bit-and" ["box" "box"] [11 :any "no-axiom vs.core/num-shr"] [12 :const 255]]] [13 :let "_'2" [14 :call "eve.flat-io/buf-u8" [15 :var "out"] [16 :op "bit-and" ["box" "box"] [17 :any "no-axiom vs.core/num-shr"] [18 :const 255]]] [19 :call "eve.flat-io/buf-u8" [20 :var "out"] [21 :op "bit-and" ["box" "box"] [22 :any "no-axiom vs.core/num-shr"] [23 :const 255]]]]]]]
 cost none :callee 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

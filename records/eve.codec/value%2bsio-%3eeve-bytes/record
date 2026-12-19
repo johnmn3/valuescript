@@ -2,10 +2,14 @@ vs-record 1
 name eve.codec/value+sio->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:2bb69986670411e69c51b6c03832ae052e77ba378e2b2e488f091b991ab98de0 4926
-module meta meta.wasm sha256:2447aab3852fed9c04561925431dc97745cd9f35a072c80bc688fd70672614a9 1237 kind=0
+order 1000000
 module value value.wasm sha256:29fc976ec3f7af29d94dbdca131ad4b9173f403c9d3849373a07298e7bfac202 525 kind=2
-module meta.1 meta.1.wasm sha256:87dd86510581a9402e8afb527674fbd7936eaa4994e45d771548ae55dd2959d1 712 kind=0
+module meta meta.wasm sha256:87dd86510581a9402e8afb527674fbd7936eaa4994e45d771548ae55dd2959d1 712 kind=0
 module fn fn.wasm sha256:016fd8113804f9adceeb9eaca30b94b03560f9a092833bb47b085d4346a10b43 21375 kind=1 arity=66
+leaf value 0 "eve.codec/value+sio->eve-bytes"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.codec/value+sio->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,32 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01value+sio->eve-bytes"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Serialize v to EVE bytes, allocating collection structures into sio.\x0a   Maps \xe2\x86\x92 SAB_MAP pointer (0x10), sets \xe2\x86\x92 SAB_SET (0x11),\x0a   vectors \xe2\x86\x92 SAB_VEC (0x12), lists \xe2\x86\x92 SAB_LIST (0x13).\x0a   Primitives are encoded inline via value->eve-bytes.\x0a   Collection writers must be registered via register-collection-writer!\x0a   before calling this function with collection values.\x0a   Takes an explicit sio \xe2\x80\x94 no ambient context."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01v"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.codec/value+sio->eve-bytes"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.codec/value+sio->eve-bytes"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.codec"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01value+sio->eve-bytes"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.serialize/coll-writers"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -131,31 +113,12 @@ leaf fn 87 "eve.codec/MAGIC-0"
 leaf fn 88 "eve.codec/MAGIC-1"
 leaf fn 89 "eve.deftype-proto.serialize/ref-table"
 leaf fn 90 "\x02:realm"
-inline eve.codec/encode-sab-pointer
-inline eve.codec/host-bytes?
-inline eve.codec/ref->eve-bytes
-inline eve.deftype-proto.data/-backing-array
-inline eve.deftype-proto.data/-backing-subtype
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
-inline eve.deftype-proto.serialize/bin?
-inline eve.deftype-proto.serialize/presented-backing
-inline eve.deftype-proto.serialize/read-header-tag
-inline eve.deftype-proto.serialize/refuse-reference!
-inline eve.deftype-proto.serialize/same-domain?
-inline eve.deftype-proto.serialize/shared-domain?
-inline eve.deftype-proto.serialize/stored-piece!
-inline eve.encoding/bigdec?
-inline eve.encoding/date?
-inline eve.encoding/host-array?
-inline eve.encoding/host-char?
-inline eve.encoding/ratio?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :nil :ratio]] [:any :ambiguous]]]]
-pipeline abi modules 421 stream
+pipeline abi modules 417 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.codec/value+sio->eve-bytes" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

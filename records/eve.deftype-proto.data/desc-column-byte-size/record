@@ -5,7 +5,7 @@ span sha256:6b9575da8d84b82639519145a454b5473cba2428b41d768ad196835fb37daa86 337
 module fn fn.wasm sha256:49340c72f8b325f519333831e9b211ff140bc4dd8af8bced1b851e5804cd71f5 464 kind=1 arity=65
 leaf fn 0 "vs.core/num-mul"
 type 1 [:all [t0 t1] [[:Arith :mul t0 :long t1]] [:fn [[t0] t1]]]
-pipeline abi modules 169 stream
+pipeline abi modules 172 stream
 cost v1 resources=blocks,c15,sigma axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.data/desc-column-byte-size" ["total-blocks"] [1 :op "*" ["raw" "raw"] [2 :var "total-blocks"] [3 :const 4]]]
 cost lp c.1 0
@@ -23,4 +23,4 @@ cost bound sigma 152
 cost kept blocks 0
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

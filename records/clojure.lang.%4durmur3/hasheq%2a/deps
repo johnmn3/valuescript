@@ -1,5 +1,4 @@
 boolean?
-clojure.core/merge
 clojure.lang.Murmur3/float-box?
 clojure.lang.Murmur3/hashInt
 clojure.lang.Murmur3/hashLong
@@ -10,7 +9,6 @@ clojure.lang.Murmur3/symbol-hasheq
 java.lang.Double/hashCode
 java.lang.Object/string-hash
 keyword?
-list
 list?
 map
 map?
@@ -29,12 +27,8 @@ vector?
 vs.core/num-add
 vs.core/num-integer?
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.interop/invoke
 vs.macros/and-core
 vs.macros/cond-core

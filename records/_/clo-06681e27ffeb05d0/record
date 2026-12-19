@@ -6,4 +6,4 @@ module clo-06681e27ffeb05d0 clo-06681e27ffeb05d0.wasm sha256:2bee7ea227ba043bb94
 leaf clo-06681e27ffeb05d0 0 "vs.core/rt-dbl-bits"
 leaf clo-06681e27ffeb05d0 1 "vs.core/num-equals"
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

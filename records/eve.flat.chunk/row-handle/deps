@@ -1,6 +1,3 @@
-clojure.core/list
-clojure.core/merge
-clojure.core/with-meta
 eve.flat.chunk/->FlatRow
 eve.flat.chunk/->RowSource
 eve.flat.chunk/batch-field-cols
@@ -9,13 +6,9 @@ eve.flat.chunk/sister-factory
 vs.core/num-long
 vs.core/prog--get--2
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-field
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-by-name

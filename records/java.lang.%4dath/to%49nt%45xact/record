@@ -3,7 +3,7 @@ name java.lang.Math/toIntExact
 source src/java/lang/Math.vs
 span sha256:4131c0a80015fa89cc5529960c019a71516a550b0d884a8a5e9c029f2571eb4f 47
 order 1000000
-module fn fn.wasm sha256:2a117dd16ffb0f8ac61f3d1fe71125d14ab6fa56cb1370cf1c125037e0ec5d25 1911 kind=1 arity=65
+module fn fn.wasm sha256:613b1b7dd873eb1039d3cbb2e2b223f3f7673f6094112fd5b2d377a81f3f0b22 1902 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -34,4 +34,4 @@ cost none :callee 1
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

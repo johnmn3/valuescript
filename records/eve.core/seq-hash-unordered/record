@@ -2,10 +2,14 @@ vs-record 1
 name eve.core/seq-hash-unordered
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:fcdda0aa1d223490e4b45c194ac2cc1ff66d5d9d94b40ad8c2e814d663316f35 336
-module meta meta.wasm sha256:bf98da2046336f65399b4ceac9bb528326c00b3e26233f0a0ca613bb08e01de5 928 kind=0
+order 1000000
 module value value.wasm sha256:ba8ee532245d3f9e235902a173c53cb10e6b0da5e95223b55518b58a47230e11 522 kind=2
-module meta.1 meta.1.wasm sha256:c23458b6680aff9e1db6464846dc1f9039eec7b07d67a46bc01eb1b64c77c5dd 706 kind=0
+module meta meta.wasm sha256:c23458b6680aff9e1db6464846dc1f9039eec7b07d67a46bc01eb1b64c77c5dd 706 kind=0
 module fn fn.wasm sha256:75aaec9a4e1833f8154f80a646abb3541bb69fa888ff48f8206d91798fbb4b03 1786 kind=1 arity=65
+leaf value 0 "eve.core/seq-hash-unordered"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.core/seq-hash-unordered"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01seq-hash-unordered"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "hash-unordered-coll by walking coll's seq (Murmur3's unordered hash: the\x0a   elements' hashes summed, then mixed with the count)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01coll"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.core/seq-hash-unordered"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.core/seq-hash-unordered"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.core"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01seq-hash-unordered"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.core/ISeqable--vs-t--seq"
 leaf fn 2 "vs.core/rt-ptc-call1"
@@ -50,14 +33,10 @@ leaf fn 7 "vs.core/num-uint"
 leaf fn 8 "vs.core/num-uadd-int"
 leaf fn 9 "next"
 leaf fn 10 "eve.core/mix-collection-hash*"
-inline eve.core/-hash
-inline eve.core/first
-inline eve.core/next
-inline eve.core/seq
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.core/seq-hash-unordered" ["coll"] [1 :loop [["n" [2 :const 0]] ["h" [3 :any "no-axiom vs.core/num-int"]] ["s" [4 :call "eve.core/seq" [5 :var "coll"]]]] [6 :if [7 :var "s"] [8 :recur [9 :op "inc" ["raw"] [10 :var "n"]] [11 :any "no-axiom vs.core/num-uadd-int"] [12 :call "eve.core/next" [13 :var "s"]]] [14 :call "eve.core/mix-collection-hash*" [15 :var "h"] [16 :var "n"]]]]]
 cost none :any 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

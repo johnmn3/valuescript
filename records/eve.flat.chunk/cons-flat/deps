@@ -1,6 +1,5 @@
 ==
 boolean
-clojure.core/merge
 clojure.core/nth
 conj
 eve.deftype-proto.data/compare-bytes
@@ -32,7 +31,6 @@ eve.flat.chunk/writer-cx-of
 eve.host/try-any
 first
 into
-list
 mapv
 not
 pr-str
@@ -43,12 +41,8 @@ sort-by
 vs.core/num-inc
 vs.core/prog--nth--2
 vs.core/prog-h-catch?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

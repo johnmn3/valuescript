@@ -2,10 +2,14 @@ vs-record 1
 name clojure.lang.Murmur3/hasheq*
 source src/clojure/lang/Murmur3.vs
 span sha256:597ce12abfc4b5c0e05ac2d8320ab53d8b4abc06d31145238e8c2817eed3cf84 805
-module meta meta.wasm sha256:e9dd993d78e0694290608dfac1309f334e3f5a129ad4b769753ddc0272be08f3 1005 kind=0
+order 1000000
 module value value.wasm sha256:7356c533b87a6e291108e8569167ff81e5d1faf9adc936645f0293bf9ce20b7b 523 kind=2
-module meta.1 meta.1.wasm sha256:33566db327f35e28754b097194877f64b5a3defe8bfbb405173741ee339b72c8 708 kind=0
+module meta meta.wasm sha256:33566db327f35e28754b097194877f64b5a3defe8bfbb405173741ee339b72c8 708 kind=0
 module fn fn.wasm sha256:f5e70f15047ef8e2c62e5578441727bb68445c2286e75aa617d01b397e6df94f 7272 kind=1 arity=65
+leaf value 0 "clojure.lang.Murmur3/hasheq*"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "clojure.lang.Murmur3/hasheq*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01hasheq*"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Util.hasheq: Clojure's hash of x \xe2\x80\x94 Murmur3 of a long, of a string's hashCode, of a keyword's or symbol's\x0a   name; a collection's ordered (sequential) or unordered (map, set) mix; Java's hashCode otherwise"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "clojure.lang.Murmur3/hasheq*"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "clojure.lang.Murmur3/hasheq*"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "clojure.lang.Murmur3"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01hasheq*"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.Object/string-hash"
 leaf fn 2 "vs.core/num-uint"
@@ -87,11 +70,6 @@ leaf fn 44 "vector?"
 leaf fn 45 "seq?"
 leaf fn 46 "list?"
 leaf fn 47 "clojure.lang.Murmur3/hashOrdered"
-inline clojure.lang.Murmur3/float-box?
-inline clojure.lang.Murmur3/hashInt
-inline clojure.lang.Murmur3/int32
-inline clojure.lang.Murmur3/symbol-hasheq
-inline java.lang.Double/hashCode
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Arith :div :double [:or :nil [:seq [:vec t0]]] t1] [:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :mul t11 :long t12] [:Arith :mul t2 :double t10] [:Arith :mul t4 :double t8] [:Arith :mul t6 :double t9] [:Arith :sub :long [:or :nil [:seq [:vec t0]]] t13] [:Arith :sub t4 :long t11] [:Join :long [:or :nil [:seq [:vec t0]]] :long] [:Join [:or :nil [:seq [:vec t0]]] [:or :nil [:seq t24]] [:or :nil t25]] [:Join t13 [:or :nil [:seq [:vec t0]]] t14] [:Join t14 t3 t15] [:Join t14 t8 t16] [:Join t14 t9 t17] [:Join t15 t3 t18] [:Join t16 t5 t19] [:Join t17 t7 t20] [:Join t18 t10 t23] [:Join t19 t8 t21] [:Join t20 t9 t22] [:Join t21 t5 t4] [:Join t22 t7 t6] [:Join t23 t10 t2] [:Seqable t25 t24]] [:fn [[[:or :nil [:seq [:vec t0]]]] [:any [:no-summary "vs.core/num-uint"]]]]]
 pipeline abi modules 102 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
@@ -100,4 +78,4 @@ cost none :any 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

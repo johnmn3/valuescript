@@ -2,10 +2,14 @@ vs-record 1
 name eve.thread.pool/on-exit!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:a5a350ebd33d9e35f7054b7b1ba7d219680b6d34994b85fb1c56cb3a0ce36978 1501
-module meta meta.wasm sha256:076395b8bf8cd27379521e6cd66ae7f24bcc2c590df6484189b07b1dd2f58666 1199 kind=0
+order 1000000
 module value value.wasm sha256:bff94a416d591b1c908fc0ccc7a260c4f778a67c669d5a69a1935169e0a37486 519 kind=2
-module meta.1 meta.1.wasm sha256:c5c3f3dca8501ef3dcdf5f1a0f996e152634b56aa3160b6551f85aad00612c3e 700 kind=0
+module meta meta.wasm sha256:c5c3f3dca8501ef3dcdf5f1a0f996e152634b56aa3160b6551f85aad00612c3e 700 kind=0
 module fn fn.wasm sha256:5a8930fcb52900a21a3c4612df714a0438398ccd6e99521b7559adaf8aa1c441 7261 kind=1 arity=66
+leaf value 0 "eve.thread.pool/on-exit!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.pool/on-exit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,36 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01on-exit!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A thread of p ended \xe2\x80\x94 its exit notice, here at the thread that started it. Normal: it did its own leaving. Died\x0a   (any other reason): its leaving done here, a fixed pool's place refilled while the pool runs, and every descriptor\x0a   it held adopted."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01p"
-leaf meta 12 "\x01addr"
-leaf meta 13 "\x01reason"
-leaf meta 14 "\x02:eve.thread/exit"
-leaf meta 15 "\x02:reason"
-leaf meta 16 "zipmap"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.thread.pool/on-exit!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.thread.pool/on-exit!"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.thread.pool"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01on-exit!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:eve.thread/exit"
@@ -121,9 +99,6 @@ leaf fn 73 "eve.thread.pool/left!"
 leaf fn 74 "\x02:scheduled"
 leaf fn 75 "\x02:st"
 leaf fn 76 "nth"
-inline eve.thread.cell/running-entries
-inline eve.thread.cell/unregister-thread!
-inline eve.thread.pool/broadcast!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69] [[:Arith :mod t3 :long t4] [:Assoc t5 [:key :state] :keyword t6] [:Assoc t7 [:key :state] :keyword t8] [:Counted t10] [:Counted t9] [:Get t0 [:key :kind] t35] [:Get t0 [:key :mode] t36] [:Get t0 [:key :name] :string] [:Get t0 [:key :opts] t14] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t18]] [:Get t0 [:key :state] [:atom t20]] [:Get t0 [:key :state] [:atom t21]] [:Get t0 [:key :state] [:atom t24]] [:Get t0 [:key :state] [:atom t33]] [:Get t0 [:key :state] [:atom t37]] [:Get t0 [:key :state] [:atom t38]] [:Get t0 [:key :state] [:atom t39]] [:Get t0 [:key :state] [:atom t40]] [:Get t0 [:key :state] [:atom t41]] [:Get t0 [:key :state] [:atom t42]] [:Get t0 [:key :state] [:atom t43]] [:Get t0 [:key :state] [:atom t44]] [:Get t0 [:key :state] [:atom t45]] [:Get t0 [:key :state] [:atom t46]] [:Get t0 [:key :state] [:atom t47]] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t7]] [:Get t11 [:key :door] t12] [:Get t11 [:key :state] t23] [:Get t11 [:key :timer] t30] [:Get t13 [:key :eve.thread/exit] :keyword] [:Get t13 [:key :reason] t22] [:Get t14 [:key :kind] t15] [:Get t14 [:key :requires] [:seq :symbol]] [:Get t18 [:key :members] t19] [:Get t20 [:key :members] t9] [:Get t21 [:key :members] t10] [:Get t21 [:key :rr] t3] [:Get t24 [:key :state] t25] [:Get t33 [:key :told] t34] [:Get t5 [:key :live] t16] [:Get t5 [:key :state] t26] [:Get t5 [:key :timer-done] t28] [:Get t5 [:key :timer] t31] [:Get t7 [:key :live] t17] [:Get t7 [:key :state] t27] [:Get t7 [:key :timer-done] t29] [:Get t7 [:key :timer] t32] [:Join :boolean t28 t48] [:Join :boolean t29 t49] [:Join :nil t50 t51] [:Join [:map :keyword t68] t1 t13] [:Join [:or :nil [:seq t69]] t64 t66] [:Join t38 :nil t56] [:Join t41 :nil t58] [:Join t42 :nil t59] [:Join t46 :nil t60] [:Join t47 :nil t61] [:Join t48 :boolean t52] [:Join t49 :boolean t53] [:Join t5 :nil t57] [:Join t52 :boolean t54] [:Join t53 :boolean t55] [:Join t56 t51 t2] [:Join t57 :nil t50] [:Join t6 t5 t5] [:Join t62 [:or :nil [:seq t67]] t65] [:Join t63 :nil t64] [:Join t65 t66 [:or :nil t63]] [:Join t8 t7 t7] [:Join t9 :nil t62] [:Seqable t1 [:tuple :keyword t68]] [:Seqable t63 t69] [:Seqable t9 t67]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.pool/on-exit!" ["p" "p__1"] [1 :let "map__0" [2 :var "p__1"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "addr" [9 :any "dom get"] [10 :let "reason" [11 :any "dom get"] [12 :let "_" [13 :any "no-axiom swap!"] [14 :let "_'1" [15 :any "no-axiom vs.core/rt-drop-own"] [16 :let "died?" [17 :any "no-axiom clojure.core/not"] [18 :let "s" [19 :any "dom deref"] [20 :if [21 :op "identical?" ["any" "any"] [22 :const ":routed"] [23 :any "dom get"]] [24 :let "_'2" [25 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [26 :let "_'3" [27 :if [28 :var "died?"] [29 :let "_'4" [30 :if [31 :let "and__0" [32 :op "identical?" ["any" "any"] [33 :const ":running"] [34 :any "dom get"]] [35 :if [36 :var "and__0"] [37 :any "no-axiom contains?"] [38 :var "and__0"]]] [39 :call "eve.thread.pool/start-threads!" [40 :var "p"] [41 :const 1]] [42 :const nil]] [43 :let "_'5" [44 :call "eve.thread.pool/broadcast!" [45 :var "p"] [46 :any "map-items"]] [47 :let "_'6" [48 :loop [["doseq__0" [49 :let "doseq-c__0" [50 :call "eve.thread.cell/routed-owned-by" [51 :var "addr"]] [52 :if [53 :any "no-axiom vs.core/rt-kvec?"] [54 :if [55 :op "<" ["raw" "raw"] [56 :const 0] [57 :any "count-receiver"]] [58 :var "doseq-c__0"] [59 :const nil]] [60 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [61 :if [62 :any "no-axiom vs.core/rt-kvec?"] [63 :const 0] [64 :const -1]]] ["doseq-n__0" [65 :if [66 :any "op < on a non-number"] [67 :const 0] [68 :any "count-receiver"]]]] [69 :if [70 :var "doseq__0"] [71 :let "e" [72 :if [73 :any "op < on a non-number"] [74 :any "no-axiom clojure.core/first"] [75 :any "dom nth"]] [76 :let "_'7" [77 :call "eve.thread.cell/adopt!" [78 :var "e"] [79 :var "addr"] [80 :call "eve.thread.pool/reroute-fn" [81 :var "p"]]] [82 :recur [83 :if [84 :any "op < on a non-number"] [85 :any "no-axiom clojure.core/next"] [86 :if [87 :op "<" ["raw" "raw"] [88 :any "op + on a non-number"] [89 :var "doseq-n__0"]] [90 :var "doseq__0"] [91 :const nil]]] [92 :if [93 :any "op < on a non-number"] [94 :const -1] [95 :any "op + on a non-number"]] [96 :var "doseq-n__0"]]]] [97 :const nil]]] [98 :const nil]]]] [99 :const nil]] [100 :if [101 :let "and__0'1" [102 :any "no-axiom clojure.core/not"] [103 :if [104 :var "and__0'1"] [105 :any "no-axiom empty?"] [106 :var "and__0'1"]]] [107 :any "no-axiom swap!"] [108 :const nil]]]] [109 :if [110 :any "= of other than numbers and chars"] [111 :const nil] [112 :if [113 :any "= of other than numbers and chars"] [114 :if [115 :var "died?"] [116 :let "_'8" [117 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [118 :call "eve.thread.pool/terminate-if-done!" [119 :var "p"]]] [120 :const nil]] [121 :if [122 :var "died?"] [123 :let "ls" [124 :any "no-axiom get-in"] [125 :let "_'9" [126 :any "no-axiom vs.core/rt-drop-own"] [127 :let "_'10" [128 :if [129 :let "and__0'2" [130 :op "identical?" ["any" "any"] [131 :const ":running"] [132 :any "dom get"]] [133 :if [134 :var "and__0'2"] [135 :any "no-axiom contains?"] [136 :var "and__0'2"]]] [137 :call "eve.thread.pool/start-threads!" [138 :var "p"] [139 :const 1]] [140 :const nil]] [141 :let "_'11" [142 :loop [["doseq__0'1" [143 :let "doseq-c__0'1" [144 :if [145 :var "ls"] [146 :call "eve.thread.cell/running-entries" [147 :var "ls"]] [148 :const nil]] [149 :if [150 :any "no-axiom vs.core/rt-kvec?"] [151 :if [152 :op "<" ["raw" "raw"] [153 :const 0] [154 :any "count-receiver"]] [155 :var "doseq-c__0'1"] [156 :const nil]] [157 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0'1" [158 :if [159 :any "no-axiom vs.core/rt-kvec?"] [160 :const 0] [161 :const -1]]] ["doseq-n__0'1" [162 :if [163 :op "<" ["raw" "raw"] [164 :var "doseq-i__0'1"] [165 :const 0]] [166 :const 0] [167 :any "count-receiver"]]]] [168 :if [169 :var "doseq__0'1"] [170 :let "vec__0" [171 :if [172 :op "<" ["raw" "raw"] [173 :var "doseq-i__0'1"] [174 :const 0]] [175 :any "no-axiom clojure.core/first"] [176 :any "dom nth"]] [177 :let "e'1" [178 :any "no-axiom clojure.core/nth"] [179 :let "_'12" [180 :any "no-axiom clojure.core/nth"] [181 :let "_'13" [182 :call "eve.thread.cell/adopt!" [183 :var "e'1"] [184 :var "addr"] [185 :const nil]] [186 :recur [187 :if [188 :op "<" ["raw" "raw"] [189 :var "doseq-i__0'1"] [190 :const 0]] [191 :any "no-axiom clojure.core/next"] [192 :if [193 :op "<" ["raw" "raw"] [194 :op "+" ["raw" "raw"] [195 :var "doseq-i__0'1"] [196 :const 1]] [197 :var "doseq-n__0'1"]] [198 :var "doseq__0'1"] [199 :const nil]]] [200 :if [201 :op "<" ["raw" "raw"] [202 :var "doseq-i__0'1"] [203 :const 0]] [204 :const -1] [205 :op "+" ["raw" "raw"] [206 :var "doseq-i__0'1"] [207 :const 1]]] [208 :var "doseq-n__0'1"]]]]]] [209 :const nil]]] [210 :const nil]]]]] [211 :const nil]]]]]]]]]]]]]]
@@ -132,4 +107,4 @@ caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock eve.thread.pool/on-exit! eve.thread.pool/reroute-fn eve.thread.pool/route-next! eve.thread.cell/route! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
 cons alloc raw-memory
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,10 +3,7 @@ apply
 assoc
 clojure.core/aget
 clojure.core/aset
-clojure.core/list
-clojure.core/merge
 clojure.core/nth
-clojure.core/with-meta
 deref
 eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX
 eve.deftype-proto.alloc/budget-allows?
@@ -59,13 +56,10 @@ vs.core/num-not-equals
 vs.core/num-pos?
 vs.core/num-sub
 vs.core/prog--str--2
-vs.core/prog-h-def-meta!
 vs.core/rt-field
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-str2-door
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/cond-thread-chain

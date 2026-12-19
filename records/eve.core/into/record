@@ -2,13 +2,17 @@ vs-record 1
 name eve.core/into
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:16d6e7a2aeecd1a6b3d98e8a232a25a446644d8add8e20cf83f266726636fec1 757
-module meta meta.wasm sha256:52a69b10d326fdb4ee2e8177b20fe0593d1d11d2d08628b7efff7d1f22895099 990 kind=0
+order 1000000
 module value value.wasm sha256:b2072128dcdc5fbbd326358dc1dc8f93540c2193b5e7ec90d425505c03342a38 505 kind=2
-module meta.1 meta.1.wasm sha256:5236121a445223dc35fd83b32f0ab71ea8ad6ab933bd72ef154bbb770d9d4fc2 675 kind=0
+module meta meta.wasm sha256:5236121a445223dc35fd83b32f0ab71ea8ad6ab933bd72ef154bbb770d9d4fc2 675 kind=0
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:c3fbcc77762a6c9bf5d6f28fb5c0c4cd51197e3794b606960573b925eb05f3b2 1280 kind=1 arity=66
 module fn.3 fn.3.wasm sha256:4583986bb553a45d31965ac752b8c82770867ed8fdca4e860ffc79848debf939 1911 kind=1 arity=67
+leaf value 0 "eve.core/into"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.core/into"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -17,33 +21,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01into"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "clojure.core's into for a host collection; for an EVE type,\x0a   ClojureScript's: through a transient when it has one, keeping to's\x0a   meta, else -conj by -conj."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01to"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x01from"
-leaf meta 14 "\x01xform"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.core/into"
-leaf value 1 "vs.core/rt-var-of"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.core/into"
-leaf meta.1 1 "vs.core/rt-var-of"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.core"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01into"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn.2 0 "coll?"
 leaf fn.2 1 "into"
 leaf fn.2 2 "eve.core/transient-of"
@@ -74,17 +55,10 @@ leaf fn.3 13 "eve.core/IMeta--vs-t--meta"
 leaf fn.3 14 "eve.core/IWithMeta--vs-t--with-meta"
 leaf fn.3 15 "vs.core/rt-ptc-call2"
 leaf fn.3 16 "eve.core/-conj"
-inline eve.core/-persistent!
-inline eve.core/host-coll?
-inline eve.core/meta
-inline eve.core/seq
-inline eve.core/with-meta
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t1 t5 t6] [:Seqable t2 t5]] [:fn [[] [:tuple]] [[t0] t0] [[t1 t2] [:any :call-any]] [[[:any :call-any] t3 t4] [:any [:arity "clojure.core/into" 3]]]]]
-pipeline 1 {:vs/pipeline 1 :site 1 :refused :unknown-step :form (transduce xform (completing -conj!) t (seq from))}
-pipeline 2 {:vs/pipeline 1 :site 2 :refused :unknown-step :form (transduce xform (completing -conj) to (seq from))}
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.core/into" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

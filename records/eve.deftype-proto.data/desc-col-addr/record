@@ -6,10 +6,10 @@ module fn fn.wasm sha256:237c9fae491fad19e9300fd47878e681c83b7a094128b8453ecbc4f
 leaf fn 0 "vs.core/num-mul"
 leaf fn 1 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mul t3 :long t4]] [:fn [[t0 t1 t2 t3] [:any [:arity "vs.core/num-add" 3]]]]]
-pipeline abi modules 170 stream
+pipeline abi modules 169 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.data/desc-col-addr" ["desc-offset" "total-blocks" "col" "idx"] [1 :op "+" ["raw" "raw" "raw"] [2 :var "desc-offset"] [3 :op "*" ["raw" "raw" "raw"] [4 :var "total-blocks"] [5 :const 4] [6 :var "col"]] [7 :op "*" ["raw" "raw"] [8 :var "idx"] [9 :const 4]]]]
 cost none :no-axiom 3
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

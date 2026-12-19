@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/to-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:be86ca71c508cc59ad45d7ed7a55170d5e1eef96adda3b42fcda7fb244d4aa4b 1951
-module meta meta.wasm sha256:f274f82e37b788fd4972cea68fd98633188dab87a2760e4443b46e543f4a6e01 831 kind=0
+order 1000000
 module value value.wasm sha256:508993745bff82f927e0b3d8fa499b64b5bd16faddf994f4794e21610ee0c2fe 516 kind=2
-module meta.1 meta.1.wasm sha256:50e80394f9a714d2ebfa69708727c53665bead360187dceabc414a619b5a3bdf 694 kind=0
+module meta meta.wasm sha256:50e80394f9a714d2ebfa69708727c53665bead360187dceabc414a619b5a3bdf 694 kind=0
 module fn fn.wasm sha256:0ba55d873956e931fe95aa2dcba32dc903dd1832f263a29bc9389991ce94cd16 13283 kind=1 arity=65
+leaf value 0 "eve.flat.chunk/to-rep"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/to-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01to-rep"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A plain value (or a flat handle) as a rep tree."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/to-rep"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/to-rep"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01to-rep"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/atom-ref-pred"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -123,23 +106,10 @@ leaf fn 80 "vs.core/prog-h-type-object"
 leaf fn 81 "meta"
 leaf fn 82 "eve.flat.chunk/MetaVal--vs-shape"
 leaf fn 83 "\x02:vs-lay--249236041"
-inline eve.deftype-proto.data/atom-ref?
-inline eve.deftype-proto.serialize/bin-run
-inline eve.deftype-proto.serialize/bin?
-inline eve.flat.chunk/-rep
-inline eve.flat.chunk/BytesVal--vs-new
-inline eve.flat.chunk/MetaVal--vs-new
-inline eve.flat.chunk/byte-len
-inline eve.flat.chunk/bytes-range
-inline eve.flat.chunk/host-bytes?
-inline eve.flat.chunk/host-object-array?
-inline vs.interop/instance-of?
 type 1 [:fn [[:nil] [:any :apply-unknown]]]
-pipeline 1 {:vs/pipeline 1 :site 1 :ctx :into :source {:form v :cursor :dispatch :counted :run-time} :stages [{:kind :map :fn (fn [[k val]] [(to-rep k) (to-rep val)]) :keeps-count true :row [:alloc :any]}] :sink {:kind :map :rf clojure.core/conj! :init {} :owned true :prealloc :none :completion false} :exit :frame :legal {:context :element :rule :element-context :by :context} :laws [[:law/into-transient {}] [:law/owned-sink {:premise [:owned :sink]}] [:law/transduce {}] [:law/reduce-map {:stage 0}] [:law/beta {:stage 0}] [:law/cursor {:kind :dispatch}]]}
-pipeline 2 {:vs/pipeline 1 :site 2 :ctx :into :source {:form v :cursor :dispatch :counted :run-time} :stages [{:kind :map :fn :local :keeps-count true :row [:alloc :any]}] :sink {:kind :set :rf clojure.core/conj! :init #{} :owned true :prealloc :none :completion false} :exit :frame :legal {:context :element :rule :element-context :by :context} :laws [[:law/into-transient {}] [:law/owned-sink {:premise [:owned :sink]}] [:law/transduce {}] [:law/reduce-map {:stage 0}] [:law/cursor {:kind :dispatch}]]}
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/to-rep" ["v"] [1 :let "_" [2 :if [3 :call "eve.deftype-proto.data/atom-ref?" [4 :var "v"]] [5 :any "op throw"] [6 :const nil]] [7 :let "nom" [8 :call "eve.flat.chunk/convert-nominal-rep" [9 :var "v"]] [10 :let "rep" [11 :if [12 :call "eve.flat.chunk/flat-handle?" [13 :var "v"]] [14 :call "eve.flat.chunk/-rep" [15 :var "v"]] [16 :if [17 :any "no-axiom some?"] [18 :var "nom"] [19 :if [20 :call "eve.flat.chunk/host-bytes?" [21 :var "v"]] [22 :call "eve.flat.chunk/BytesVal--vs-new" [23 :var "v"]] [24 :if [25 :call "eve.deftype-proto.serialize/bin?" [26 :var "v"]] [27 :call "eve.flat.chunk/BytesVal--vs-new" [28 :let "r" [29 :call "eve.deftype-proto.serialize/bin-run" [30 :var "v"]] [31 :let "bs" [32 :any "dom nth"] [33 :let "o" [34 :any "dom nth"] [35 :let "n" [36 :any "count-receiver"] [37 :if [38 :let "and__0" [39 :any "no-axiom vs.core/num-zero?"] [40 :if [41 :var "and__0"] [42 :any "no-axiom =="] [43 :var "and__0"]]] [44 :var "bs"] [45 :call "eve.flat.chunk/bytes-range" [46 :var "bs"] [47 :var "o"] [48 :any "op + on a non-number"]]]]]]]] [49 :if [50 :call "eve.flat.chunk/host-object-array?" [51 :var "v"]] [52 :any "no-axiom mapv"] [53 :if [54 :any "no-axiom record?"] [55 :call "eve.flat.chunk/typed-rep" [56 :var "v"]] [57 :if [58 :any "no-axiom map?"] [59 :any "no-axiom clojure.core/persistent!"] [60 :if [61 :any "no-axiom set?"] [62 :any "no-axiom clojure.core/persistent!"] [63 :if [64 :any "no-axiom vector?"] [65 :any "no-axiom mapv"] [66 :if [67 :any "no-axiom sequential?"] [68 :any "no-axiom apply"] [69 :let "or__0" [70 :call "eve.flat.chunk/convert-rep" [71 :var "v"]] [72 :if [73 :var "or__0"] [74 :var "or__0"] [75 :var "v"]]]]]]]]]]]]] [76 :let "m" [77 :if [78 :call "vs.interop/instance-of?" [79 :any "no-axiom vs.core/prog-h-type-object"] [80 :var "v"]] [81 :any "no-axiom meta"] [82 :const nil]] [83 :if [84 :var "m"] [85 :call "eve.flat.chunk/MetaVal--vs-new" [86 :var "rep"] [87 :call "eve.flat.chunk/to-rep" [88 :var "m"]]] [89 :var "rep"]]]]]]]
 cost none :callee 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

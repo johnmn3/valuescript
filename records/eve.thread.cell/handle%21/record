@@ -2,10 +2,14 @@ vs-record 1
 name eve.thread.cell/handle!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:faf45bc121f0fa86df8c60986f07a6904810f96074acb98bc24e6844c84fd78d 633
-module meta meta.wasm sha256:43a3358c43b3583de91c8036cd6c7ffd909df9bd568f25c71cca1b675109b1cc 893 kind=0
+order 1000000
 module value value.wasm sha256:3cf73756a8db6dc053e36104144999d0b3e3a5065f2446c0cb73979162f5c16c 518 kind=2
-module meta.1 meta.1.wasm sha256:8d6967caa8566bce1fdee3744e276380b0ab774a7dcb253e3455e1468419cb2e 698 kind=0
+module meta meta.wasm sha256:8d6967caa8566bce1fdee3744e276380b0ab774a7dcb253e3455e1468419cb2e 698 kind=0
 module fn fn.wasm sha256:6cf8a355c1bd4a769f4313d747cad79f61ba56e2165a132c744304212a7ae45f 4524 kind=1 arity=65
+leaf value 0 "eve.thread.cell/handle!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.cell/handle!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01handle!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "One message received inside an eve.thread loop: eve.thread's own acted on, any other kept for the thread."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01m"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.thread.cell/handle!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.thread.cell/handle!"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.thread.cell"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01handle!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "map?"
 leaf fn 1 "\x02:eve.thread/op"
 leaf fn 2 "contains?"
@@ -77,12 +60,6 @@ leaf fn 34 "identical?"
 leaf fn 35 "\x02:member"
 leaf fn 36 "assoc"
 leaf fn 37 "\x02:stop"
-inline eve.thread.cell/-on-member-update!
-inline eve.thread.cell/exit-notice!
-inline eve.thread.cell/find-pool
-inline eve.thread.cell/foreign!
-inline eve.thread.cell/member-pool
-inline eve.thread.cell/st
 type 1 [:fn [[:keyword] [:any [:open-protocol "eve.thread.cell/IRemoteEntry"]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.thread.cell/handle!" ["m"] [1 :if [2 :let "and__0" [3 :any "no-axiom map?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom contains?"] [7 :var "and__0"]]] [8 :let "case__0" [9 :any "dom get"] [10 :if [11 :any "= of other than numbers and chars"] [12 :any "no-axiom swap!"] [13 :if [14 :let "or__0" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "= of other than numbers and chars"]]] [20 :const nil] [21 :if [22 :any "= of other than numbers and chars"] [23 :call "eve.thread.cell/run-routed-task!" [24 :var "m"]] [25 :if [26 :any "= of other than numbers and chars"] [27 :call "eve.thread.cell/accept-result!" [28 :var "m"]] [29 :if [30 :let "or__0'1" [31 :any "= of other than numbers and chars"] [32 :if [33 :var "or__0'1"] [34 :var "or__0'1"] [35 :any "= of other than numbers and chars"]]] [36 :let "when_let__0" [37 :call "eve.thread.cell/find-pool" [38 :any "dom get"]] [39 :if [40 :var "when_let__0"] [41 :let "p" [42 :var "when_let__0"] [43 :call "eve.thread.cell/-on-member-update!" [44 :var "p"] [45 :var "m"]]] [46 :const nil]]] [47 :call "eve.thread.cell/foreign!" [48 :var "m"]]]]]]]] [49 :if [50 :let "and__0'1" [51 :any "no-axiom map?"] [52 :if [53 :var "and__0'1"] [54 :any "no-axiom contains?"] [55 :var "and__0'1"]]] [56 :call "eve.thread.cell/exit-notice!" [57 :var "m"]] [58 :if [59 :let "and__0'2" [60 :op "identical?" ["any" "any"] [61 :var "m"] [62 :const ":eve.thread/stop"]] [63 :if [64 :var "and__0'2"] [65 :call "eve.thread.cell/member-pool"] [66 :var "and__0'2"]]] [67 :any "no-axiom swap!"] [68 :call "eve.thread.cell/foreign!" [69 :var "m"]]]]]]
@@ -91,4 +68,4 @@ caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock eve.thread.cell/handle! eve.thread.cell/accept-result! eve.thread.cell/cancel! eve.thread.cell/cancel-local! eve.thread.cell/now eve.process/now-ms System/currentTimeMillis
 cons alloc raw-memory
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

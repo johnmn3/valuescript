@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/col-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0c7e7ba89f8e72703d349f30a663fa0a78913a188d73cb4aa719a1d705cbf23c 2318
-module meta meta.wasm sha256:d545b06881117c93c37a0dd31e0dae3f3ac95c2423bdba0c0c9c6dfe964340a7 1307 kind=0
+order 1000000
 module value value.wasm sha256:0fe9f324f4fe1e8add442465b9f52c913cc87f7ddf80ac370cbf075e758b2194 516 kind=2
-module meta.1 meta.1.wasm sha256:f89194418aff7b690002d7892505a0acf31096d084eaca44dd792387677c918f 694 kind=0
+module meta meta.wasm sha256:f89194418aff7b690002d7892505a0acf31096d084eaca44dd792387677c918f 694 kind=0
 module fn fn.wasm sha256:48f11c8a4591c00db380bd2cbbada74bb4e56417513ef2aec49f8bf64d3f474d 58349 kind=1 arity=67
+leaf value 0 "eve.flat.chunk/col-at"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/col-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,38 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01col-at"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Row i of a parsed column: a scalar, or a handle for kinds 20/21.\x0a   The column's fields are bound once in the let: the repeated\x0a   (long (:data col)) shape in every case arm trips a jank codegen\x0a   defect (an undeclared temporary in the generated C++ for this\x0a   function, measured at the multichunk smoke row)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01col"
-leaf meta 17 "\x01i"
-leaf meta 18 "\x01long"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "\x02:private"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/col-at"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/col-at"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01col-at"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -112,19 +88,6 @@ leaf fn 62 "identity"
 leaf fn 63 "vs.core/rt-vec-lit"
 leaf fn 64 "vs.core/rt-kvmap-own"
 leaf fn 65 "ex-info"
-inline eve.flat-io/f32
-inline eve.flat-io/f64
-inline eve.flat-io/i32
-inline eve.flat-io/i64
-inline eve.flat-io/u16
-inline eve.flat-io/u32
-inline eve.flat-io/u8
-inline eve.flat-io/utf8
-inline eve.flat.chunk/col-at-run
-inline eve.flat.chunk/f32->host
-inline eve.flat.chunk/i64->host
-inline eve.flat.chunk/i64-add
-inline eve.flat.chunk/off-at
 type 1 [:all [t0] [] [:fn [[t0 :none :long] [:any [:no-summary "float"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/col-at" ["ctx" "col" "i"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["col'1" [3 :var "col"]] ["i'1" [4 :op "long" ["raw"] [5 :var "i"]]]] [6 :let "b" [7 :any "no-axiom vs.core/rt-field"] [8 :let "data" [9 :op "long" ["raw"] [10 :let "or__0" [11 :any "dom get"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :const 0]]]] [16 :let "valid" [17 :if [18 :any "dom get"] [19 :op "long" ["raw"] [20 :any "dom get"]] [21 :const nil]] [22 :let "n" [23 :op "long" ["raw"] [24 :any "dom get"]] [25 :if [26 :let "and__0" [27 :any "dom get"] [28 :if [29 :var "and__0"] [30 :any "no-axiom vs.core/num-zero?"] [31 :var "and__0"]]] [32 :const nil] [33 :let "case__0" [34 :any "no-axiom vs.core/num-int"] [35 :if [36 :op "=" ["raw" "raw"] [37 :var "case__0"] [38 :const 16]] [39 :any "no-axiom not"] [40 :if [41 :op "=" ["raw" "raw"] [42 :var "case__0"] [43 :const 6]] [44 :call "eve.flat-io/i32" [45 :var "b"] [46 :op "+" ["box" "box"] [47 :var "data"] [48 :op "*" ["box" "box"] [49 :const 4] [50 :var "i'1"]]]] [51 :if [52 :op "=" ["raw" "raw"] [53 :var "case__0"] [54 :const 10]] [55 :call "eve.flat.chunk/i64->host" [56 :call "eve.flat-io/i64" [57 :var "b"] [58 :op "+" ["box" "box"] [59 :var "data"] [60 :op "*" ["box" "box"] [61 :const 8] [62 :var "i'1"]]]]] [63 :if [64 :op "=" ["raw" "raw"] [65 :var "case__0"] [66 :const 8]] [67 :call "eve.flat.chunk/f32->host" [68 :call "eve.flat-io/f32" [69 :var "b"] [70 :op "+" ["box" "box"] [71 :var "data"] [72 :op "*" ["box" "box"] [73 :const 4] [74 :var "i'1"]]]]] [75 :if [76 :op "=" ["raw" "raw"] [77 :var "case__0"] [78 :const 9]] [79 :call "eve.flat-io/f64" [80 :var "b"] [81 :op "+" ["box" "box"] [82 :var "data"] [83 :op "*" ["box" "box"] [84 :const 8] [85 :var "i'1"]]]] [86 :if [87 :op "=" ["raw" "raw"] [88 :var "case__0"] [89 :const 17]] [90 :any "dom nth"] [91 :if [92 :op "=" ["raw" "raw"] [93 :var "case__0"] [94 :const 18]] [95 :any "dom nth"] [96 :if [97 :op "=" ["raw" "raw"] [98 :var "case__0"] [99 :const 19]] [100 :let "d" [101 :var "data"] [102 :let "o" [103 :call "eve.flat-io/u32" [104 :var "b"] [105 :op "+" ["box" "box"] [106 :var "d"] [107 :op "*" ["box" "box"] [108 :const 4] [109 :var "i'1"]]]] [110 :let "e" [111 :call "eve.flat-io/u32" [112 :var "b"] [113 :op "+" ["box" "box"] [114 :var "d"] [115 :op "*" ["box" "box"] [116 :const 4] [117 :op "inc" ["box"] [118 :var "i'1"]]]]] [119 :call "eve.flat-io/utf8" [120 :var "b"] [121 :op "+" ["box" "box" "box"] [122 :var "d"] [123 :op "*" ["box" "box"] [124 :const 4] [125 :op "inc" ["box"] [126 :var "n"]]] [127 :var "o"]] [128 :op "-" ["box" "box"] [129 :var "e"] [130 :var "o"]]]]]] [131 :if [132 :op "=" ["raw" "raw"] [133 :var "case__0"] [134 :const 20]] [135 :call "eve.flat.chunk/read-value" [136 :var "ctx'1"] [137 :call "eve.flat.chunk/off-at" [138 :var "b"] [139 :op "+" ["box" "box"] [140 :var "data"] [141 :op "*" ["box" "box"] [142 :if [143 :any "no-axiom vs.core/rt-field"] [144 :const 4] [145 :const 2]] [146 :var "i'1"]]] [147 :any "no-axiom vs.core/rt-field"]]] [148 :if [149 :op "=" ["raw" "raw"] [150 :var "case__0"] [151 :const 21]] [152 :call "eve.flat.chunk/row-handle" [153 :var "ctx'1"] [154 :op "long" ["box"] [155 :any "dom get"]] [156 :var "i'1"]] [157 :if [158 :op "=" ["raw" "raw"] [159 :var "case__0"] [160 :const 22]] [161 :let "d'1" [162 :op "long" ["raw"] [163 :any "dom get"]] [164 :let "width" [165 :op "long" ["raw"] [166 :any "dom get"]] [167 :call "eve.flat.chunk/i64-add" [168 :any "dom get"] [169 :let "case__0'1" [170 :any "no-axiom vs.core/num-int"] [171 :if [172 :op "=" ["raw" "raw"] [173 :var "case__0'1"] [174 :const 1]] [175 :call "eve.flat-io/u8" [176 :var "b"] [177 :op "+" ["box" "box"] [178 :var "d'1"] [179 :var "i'1"]]] [180 :if [181 :op "=" ["raw" "raw"] [182 :var "case__0'1"] [183 :const 2]] [184 :call "eve.flat-io/u16" [185 :var "b"] [186 :op "+" ["box" "box"] [187 :var "d'1"] [188 :op "*" ["box" "box"] [189 :const 2] [190 :var "i'1"]]]] [191 :if [192 :op "=" ["raw" "raw"] [193 :var "case__0'1"] [194 :const 4]] [195 :call "eve.flat-io/u32" [196 :var "b"] [197 :op "+" ["box" "box"] [198 :var "d'1"] [199 :op "*" ["box" "box"] [200 :const 4] [201 :var "i'1"]]]] [202 :any "op throw"]]]]]]]] [203 :if [204 :op "=" ["raw" "raw"] [205 :var "case__0"] [206 :const 23]] [207 :call "eve.flat.chunk/col-at-run" [208 :var "ctx'1"] [209 :var "col'1"] [210 :var "i'1"]] [211 :any "op throw"]]]]]]]]]]]]]]]]]]]]]
@@ -132,4 +95,4 @@ cost none :any 7
 caps
 cons alloc raw-memory
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/row-lookup
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9889de0b865e99241926c895598462149effc2c2c68d3b1aa00da48e8c6d9e15 206
-module meta meta.wasm sha256:99afae459b5e21c58f14b3b57a28c31c7769ad63791551c2a1fa05072c790be8 951 kind=0
+order 1000000
 module value value.wasm sha256:e09237dca76bbe55a2fa758c247d36301d7acf8768a2a97fe70d9c51af334094 520 kind=2
-module meta.1 meta.1.wasm sha256:0eb5c4ac730d6f9b6cb8252e32eb7021c5b1570da765fe307acac26abf0866b2 702 kind=0
+module meta meta.wasm sha256:0eb5c4ac730d6f9b6cb8252e32eb7021c5b1570da765fe307acac26abf0866b2 702 kind=0
 module fn fn.wasm sha256:3d731c64a9265c93ebf923fdff2bd5e64e1a972c3c0b0e566314c99bcdd1edab 8567 kind=1 arity=69
+leaf value 0 "eve.flat.chunk/row-lookup"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/row-lookup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,37 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01row-lookup"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x02:tag"
-leaf meta 11 "\x01Ctx"
-leaf meta 12 "zipmap"
-leaf meta 13 "with-meta"
-leaf meta 14 "\x01boff"
-leaf meta 15 "\x01row"
-leaf meta 16 "\x01k"
-leaf meta 17 "\x01nf"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/row-lookup"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/row-lookup"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01row-lookup"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -85,8 +62,6 @@ leaf fn 36 "vs.core/num-pos?"
 leaf fn 37 "\x02:cols"
 leaf fn 38 "eve.flat.chunk/col-at"
 leaf fn 39 "vs.core/num-long"
-inline eve.flat.chunk/batch-parts
-inline eve.flat.chunk/shape-index
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 :long [:or :nil :ratio] t2] [:any [:no-summary "float"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/row-lookup" ["ctx" "boff" "row" "k" "nf"] [1 :let "bp" [2 :call "eve.flat.chunk/batch-parts" [3 :var "ctx"] [4 :var "boff"]] [5 :let "sh" [6 :any "dom nth"] [7 :let "i" [8 :call "eve.flat.chunk/shape-index" [9 :var "ctx"] [10 :var "sh"] [11 :var "k"]] [12 :if [13 :any "no-axiom vs.core/num-neg?"] [14 :var "nf"] [15 :call "eve.flat.chunk/col-at" [16 :var "ctx"] [17 :any "dom nth"] [18 :var "row"]]]]]]]
@@ -94,4 +69,4 @@ cost none :callee 2
 caps
 cons alloc raw-memory
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

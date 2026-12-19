@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/row-handle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5721403ea888fd048e9cd19cce8dea70c8f8bd26888c1061cb954a8a7cb919a7 610
-module meta meta.wasm sha256:d512ef63c9480b92ef6a03148ec7cb38d9e24ca561818fb0dc3921b2b362cad4 1211 kind=0
+order 1000000
 module value value.wasm sha256:62bc5bef81fa4a0be3a516e300646bffec8701ed16faed8eb019fa59b081e9e1 520 kind=2
-module meta.1 meta.1.wasm sha256:edf6e1be3dda6cb2cbc000bd81859cf9502f2f7e814483bfdc9659bd4c18555e 702 kind=0
+module meta meta.wasm sha256:edf6e1be3dda6cb2cbc000bd81859cf9502f2f7e814483bfdc9659bd4c18555e 702 kind=0
 module fn fn.wasm sha256:46cbce94750b9d0a1f82f046bc801e69451447525e0d84d4fc14ce13e3e3a87c 5741 kind=1 arity=67
+leaf value 0 "eve.flat.chunk/row-handle"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/row-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,37 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01row-handle"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Row i of the BATCH node at off, as a map handle \xe2\x80\x94 or as the row\x0a   type's generated sister, when a factory is registered for the\x0a   batch's type (lane H5; on every host that realizes a sister, flat\x0a   lanes U4a)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01Ctx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01off"
-leaf meta 17 "\x01long"
-leaf meta 18 "\x01i"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/row-handle"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/row-handle"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01row-handle"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -78,9 +55,6 @@ leaf fn 29 "vs.core/rt-struct-set-mut"
 leaf fn 30 "eve.flat.chunk/->FlatRow"
 leaf fn 31 "apply"
 leaf fn 32 "vs.core/num-long"
-inline eve.flat.chunk/->RowSource
-inline eve.flat.chunk/batch-parts
-inline eve.flat.chunk/sister-factory
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/row-handle" ["ctx" "off" "i"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]] ["i'1" [5 :op "long" ["raw"] [6 :var "i"]]]] [7 :let "bp" [8 :call "eve.flat.chunk/batch-parts" [9 :var "ctx'1"] [10 :var "off'1"]] [11 :let "sh" [12 :any "dom nth"] [13 :let "if_let__0" [14 :any "dom get"] [15 :if [16 :var "if_let__0"] [17 :let "ti" [18 :var "if_let__0"] [19 :let "ty" [20 :any "dom nth"] [21 :let "if_let__0'1" [22 :call "eve.flat.chunk/sister-factory" [23 :any "dom get"] [24 :any "dom get"]] [25 :if [26 :var "if_let__0'1"] [27 :let "f" [28 :var "if_let__0'1"] [29 :any "lcall"]] [30 :call "eve.flat.chunk/->FlatRow" [31 :var "ctx'1"] [32 :var "off'1"] [33 :var "i'1"] [34 :const nil] [35 :const nil] [36 :const nil]]]]]] [37 :call "eve.flat.chunk/->FlatRow" [38 :var "ctx'1"] [39 :var "off'1"] [40 :var "i'1"] [41 :const nil] [42 :const nil] [43 :const nil]]]]]]]]
@@ -88,4 +62,4 @@ cost none :callee 8
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

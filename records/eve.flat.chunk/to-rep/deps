@@ -1,7 +1,6 @@
 ==
 apply
 clojure.core/first
-clojure.core/merge
 clojure.core/next
 clojure.core/nth
 clojure.core/persistent!
@@ -42,17 +41,14 @@ vs.core/num-mul
 vs.core/num-zero?
 vs.core/prog--conj!--2
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/prog-h-type-object
 vs.core/rt-conj-door
 vs.core/rt-indexed?
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-range-parts
 vs.core/rt-same?
 vs.core/rt-setof-own
-vs.core/rt-var-of-fn
 vs.interop/instance-of?
 vs.macros/and-core
 vs.macros/cond-core

@@ -2,7 +2,6 @@ vs-record 1
 name vaeve.core/conj
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:864715d67cff451af9cd184de2ebc9a2cc31a370212bb965d1f9059650d2c6ae 123
-order 1
 module fn fn.wasm sha256:456117128da99cf5f6bc74ab33ab41823527d4c520afe5c300b01292cab0c143 616 kind=1 arity=67
 leaf fn 0 "eve.core/-conj"
 leaf fn 1 "make-fn-value"
@@ -14,4 +13,4 @@ cost cir [0 :defn "eve.core/conj" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

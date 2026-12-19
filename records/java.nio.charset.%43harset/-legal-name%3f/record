@@ -17,10 +17,11 @@ leaf fn 10 "vs.core/prog--get--2"
 leaf fn 11 "vs.interop/invoke"
 leaf fn 12 "vs.core/rt-long-of"
 type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join t1 :boolean t2]] [:fn [[[:or :nil t0]] :boolean]]]
+pipeline abi modules 126 stream
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.nio.charset.Charset/-legal-name?" ["nm"] [1 :let "and__0" [2 :any "no-axiom string?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :op ">" ["raw" "raw"] [7 :any "no-axiom vs.core/byte-count"] [8 :const 0]] [9 :if [10 :var "and__1"] [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "= of other than numbers and chars"] [15 :const :true] [16 :if [17 :call "java.nio.charset.Charset/legal-name-char?" [18 :if [19 :if [20 :op "rt-map?" ["any"] [21 :var "nm"]] [22 :any "dom get"] [23 :const :false]] [24 :call "vs.interop/invoke" [25 :var "nm"] [26 :const :other] [27 :var "k"]] [28 :any "op interop"]] [29 :op "=" ["box" "box"] [30 :var "k"] [31 :const 0]]] [32 :recur [33 :op "inc" ["raw"] [34 :var "k"]]] [35 :const :false]]]] [36 :var "and__1"]]] [37 :var "and__0"]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

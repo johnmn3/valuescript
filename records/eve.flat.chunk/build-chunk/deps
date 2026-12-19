@@ -34,7 +34,6 @@ vs.core/num-pos?
 vs.core/prog--get--2
 vs.core/prog--nth--2
 vs.core/prog-h-catch?
-vs.core/rt-dbl-bits
 vs.core/rt-get-door
 vs.core/rt-kvec?
 vs.core/rt-nth-door

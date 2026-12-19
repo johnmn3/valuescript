@@ -43,10 +43,9 @@ leaf fn 36 "persistent!"
 leaf fn 37 "apply"
 leaf fn 38 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
-pipeline abi modules 452 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bytes/to-b64-portable" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :let "ub" [5 :call "eve.net.bytes/ub"] [6 :let "str__h8" [7 :const :other] [8 :loop [["i" [9 :const 0]] ["out" [10 :op "vector" []]]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "i"] [14 :var "n"]] [15 :let "b0" [16 :any "lcall"] [17 :let "b1" [18 :if [19 :op "<" ["raw" "raw"] [20 :op "+" ["raw" "raw"] [21 :var "i"] [22 :const 1]] [23 :var "n"]] [24 :any "lcall"] [25 :const 0]] [26 :let "b2" [27 :if [28 :op "<" ["raw" "raw"] [29 :op "+" ["raw" "raw"] [30 :var "i"] [31 :const 2]] [32 :var "n"]] [33 :any "lcall"] [34 :const 0]] [35 :let "x" [36 :op "+" ["raw" "raw" "raw"] [37 :op "*" ["raw" "raw"] [38 :var "b0"] [39 :const 65536]] [40 :op "*" ["raw" "raw"] [41 :var "b1"] [42 :const 256]] [43 :var "b2"]] [44 :recur [45 :op "+" ["raw" "raw"] [46 :var "i"] [47 :const 3]] [48 :any "no-axiom clojure.core/conj!"]]]]]] [49 :any "no-axiom apply"]]]]]]]
 cost none :callee 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

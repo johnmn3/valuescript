@@ -91,11 +91,11 @@ leaf fn.1 41 "vs.core/num-gt"
 leaf fn.1 42 "vs.core/num-lt"
 leaf fn.1 43 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add t6 :long t7] [:Counted t0] [:Counted t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t8] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t9] [:Join :long t10 t5] [:Join :long t4 t11] [:Join :long t6 t10] [:Join [:or :nil [:seq t12]] [:or :nil [:seq t13]] [:or :nil t14]] [:Join [:or :nil [:seq t15]] [:or :nil [:seq t16]] [:or :nil t17]] [:Join t11 t7 t6] [:Seqable t0 t12] [:Seqable t14 t13] [:Seqable t17 t16] [:Seqable t2 t15]] [:fn [[t0 [:or :nil t1]] :long] [[t2 [:or :nil t3] t4] t5]]]
-pipeline abi modules 141 stream
+pipeline abi modules 132 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/indexOf*" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

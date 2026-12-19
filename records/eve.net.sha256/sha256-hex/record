@@ -10,10 +10,11 @@ leaf fn 3 "eve.net.sha256/sha256"
 leaf fn 4 "map"
 leaf fn 5 "apply"
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
+pipeline abi modules 446 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.sha256/sha256-hex" ["bs"] [1 :any "no-axiom apply"]]
 cost none :any 1
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

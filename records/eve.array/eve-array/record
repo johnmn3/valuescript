@@ -2,12 +2,16 @@ vs-record 1
 name eve.array/eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:bff3b333c11886265df780b3161243dbc6e66e7e11eb6935b030d8a0811443d1 1868
-module meta meta.wasm sha256:fc09d893ac1f4908c0f39f5742518da425bb443efcb1f82c06e0f71267336a31 2030 kind=0
+order 1000000
 module value value.wasm sha256:f11e9f40922725328101d9b4ae6996c7b378282106db1a8f383bf4ef0c6bac21 514 kind=2
-module meta.1 meta.1.wasm sha256:5baee91f6e72f1a057ff111208a4944a3b9ca0af4d73063c87fba2dad0c4ffbc 690 kind=0
+module meta meta.wasm sha256:5baee91f6e72f1a057ff111208a4944a3b9ca0af4d73063c87fba2dad0c4ffbc 690 kind=0
 module fn fn.wasm sha256:0db8b9ae47d52be968641bcc177b8f1a2ac9c2a0709742562f412946413d331b 983 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:c18c5668134b6905ec6c56564b218df2db6a89c1f0b01eff7c75a3f8fad8665d 1366 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:8f21a227b12b05893579a3bdc8786fcc02ce69d9dc4ac5fe0c501e67df0bc475 636 kind=1 arity=68
+leaf value 0 "eve.array/eve-array"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.array/eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,38 +20,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01eve-array"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Create a typed array.\x0a\x0a     (eve-array :int32 10)          ;; 10 zero-filled int32 elements\x0a     (eve-array :float64 10 0.0)    ;; 10 float64 filled with 0.0\x0a     (eve-array :uint8 [1 2 3])     ;; from collection\x0a\x0a   sio-first variants take an explicit ISlabIO:\x0a     (eve-array sio :int32 10)\x0a     (eve-array sio :float64 10 0.0)\x0a\x0a   Without an explicit sio the array is allocated in the running domain\x0a   (default-sio: the bound swap!'s domain, else this process's own) on\x0a   EVERY host \xe2\x80\x94 a public constructor obeys the construction law the same\x0a   way everywhere. eve-array no longer substitutes the host-heap form (a\x0a   HeapEveArray: the JVM, bb, jolt \xe2\x80\x94 eve.encoding's typed-array) silently,\x0a   as it did on heap hosts, ignoring a bound domain entirely while cljs\x0a   allocated in-domain \xe2\x80\x94 the asymmetry the law lane's P1 finding names.\x0a   The heap form is deleted (2026-11-14): a fresh eve array is a slab\x0a   object in a domain or a flat object outside one; the from-*-array\x0a   adoption conversions below follow the same split.\x0a\x0a   Supported types: :int8 :uint8 :int16 :uint16 :int32 :uint32 :float32 :float64"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01type-kw"
-leaf meta 12 "\x01size-or-coll"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x01a"
-leaf meta 15 "\x01b"
-leaf meta 16 "\x01c"
-leaf meta 17 "\x01sio"
-leaf meta 18 "\x01n"
-leaf meta 19 "\x01init-val"
-leaf meta 20 "list"
-leaf meta 21 "zipmap"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.array/eve-array"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.array/eve-array"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.array"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01eve-array"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -75,7 +51,6 @@ leaf fn.1 13 "eve.array/make-eve-array"
 leaf fn.1 14 "eve.array/make-eve-array-from"
 leaf fn.2 0 "vs.core/num-int"
 leaf fn.2 1 "eve.array/make-eve-array"
-inline eve.array/default-sio
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t2 :long t5] [:Arith :add t5 :long t6] [:Join [:vec t7] [:vec :char] t8] [:Join [:vec t9] [:vec :char] t10] [:Join t0 :long t11] [:Join t0 [:or :double :long] t7] [:Join t1 :long t12] [:Join t1 [:or :double :long] t9] [:Join t4 :long t13] [:Seqable [:or :nil t0] t14]] [:fn [[:string [:or :nil t0]] [:any :call-any]] [[:string :string [:or :nil t1]] [:any [:no-summary "vs.core/rt-typed-t"]]] [[t2 :string t3 [:or :nil t4]] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.array/eve-array" [] [1 :any "no typed core"]]
@@ -83,4 +58,4 @@ cost none :any 1
 caps
 cons alloc raw-memory
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

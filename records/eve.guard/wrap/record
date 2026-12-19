@@ -2,10 +2,14 @@ vs-record 1
 name eve.guard/wrap
 source vendor/eve/src/eve/guard.clj
 span sha256:c8104966244caf5c8bad618133f7a65f7686364087aed2b3918de314f73c7fac 369
-module meta meta.wasm sha256:330bf855deaadc1276ee5ff7b3b7206110c46afbcbcd4caa9a900627329f5272 898 kind=0
+order 1000000
 module value value.wasm sha256:4260315e872b1d31ce74801ea9dfc8a0e748335de8658a6f2a4b06ac86229e4b 509 kind=2
-module meta.1 meta.1.wasm sha256:ae5ebb3cad1a274dafc93376130467d91c09d51da64964a9bef7a4240ef3d24a 680 kind=0
+module meta meta.wasm sha256:ae5ebb3cad1a274dafc93376130467d91c09d51da64964a9bef7a4240ef3d24a 680 kind=0
 module fn fn.wasm sha256:40ec636d334194f57894def10529646d9c6169103151c8f40c49488286b9adbf 3322 kind=1 arity=66
+leaf value 0 "eve.guard/wrap"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.guard/wrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,32 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01wrap"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "x as the extent's lazy value: an eve collection proxied under cell; a scalar (already decoded: heap-owned) as is."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01cell"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.guard/wrap"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.guard/wrap"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.guard"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01wrap"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "number?"
 leaf fn 1 "string?"
 leaf fn 2 "keyword?"
@@ -65,13 +47,10 @@ leaf fn 21 "vs.core/rt-struct-alloc-t"
 leaf fn 22 "vs.core/rt-struct-set-mut"
 leaf fn 23 "eve.guard/LazyColl--vs-shape"
 leaf fn 24 "\x02:vs-lay--1183633495"
-inline eve.guard/LazyColl--vs-new
-inline eve.guard/LazyMap--vs-new
-inline vs.interop/instance-of?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.guard/wrap" ["x" "cell"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom number?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom string?"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :let "or__3" [18 :any "no-axiom keyword?"] [19 :if [20 :var "or__3"] [21 :var "or__3"] [22 :any "no-axiom boolean?"]]]]]]]]] [23 :var "x"] [24 :if [25 :call "vs.interop/instance-of?" [26 :any "no-axiom vs.core/prog-h-type-object"] [27 :var "x"]] [28 :if [29 :call "vs.interop/instance-of?" [30 :any "no-axiom vs.core/prog-h-type-object"] [31 :var "x"]] [32 :call "eve.guard/LazyMap--vs-new" [33 :var "x"] [34 :var "cell"]] [35 :call "eve.guard/LazyColl--vs-new" [36 :var "x"] [37 :var "cell"]]] [38 :var "x"]]]]
 cost none :any 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

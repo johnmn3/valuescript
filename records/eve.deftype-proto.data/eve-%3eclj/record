@@ -2,10 +2,14 @@ vs-record 1
 name eve.deftype-proto.data/eve->clj
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:bb99eaf292c76866891a7ddc2dbfc4133fa190677f57eedd3657851db8ff273c 2742
-module meta meta.wasm sha256:520dfdee00ad2d6cb2b52aa692708972f17c51b17a27ac2b05e6144408d09bc8 1650 kind=0
+order 1000000
 module value value.wasm sha256:bd84ee1a7ec552c8320a3f0dd75493a55e7486ef9f1ea3bbfe91c2d024d4bdfc 526 kind=2
-module meta.1 meta.1.wasm sha256:c6e45409d01e7ab5013d0a27cda4e9d80764f42a5889844b5d0a463e2df786b9 714 kind=0
+module meta meta.wasm sha256:c6e45409d01e7ab5013d0a27cda4e9d80764f42a5889844b5d0a463e2df786b9 714 kind=0
 module fn fn.wasm sha256:75bebf49ba30db119084bed88d1208254411a7dbb106c407b338118e62824a65 4128 kind=1 arity=65
+leaf value 0 "eve.deftype-proto.data/eve->clj"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/eve->clj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01eve->clj"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Eve data as this host's Clojure data \xe2\x80\x94 eve->cljs's rule, on every host\x0a   (the value model, docs/ds-in-eve/EVE-FIX-PLAN.md \xc2\xa70, V5). One function,\x0a   no per-type protocol:\x0a     nil, scalars, host byte arrays      \xe2\x86\x92 themselves\x0a     an eve-deftype or record, a stored  \xe2\x86\x92 its flat form (the registered\x0a     flat value, an eve value array        flat-of: flat instance, content,\x0a                                           slots)\x0a     eve maps, sets, vectors, lists,     \xe2\x86\x92 host collections, recursively\x0a     sequences\x0a     any other persistent Eve value      \xe2\x86\x92 refused (:eve/no-materialization):\x0a                                           nothing slab-backed passes through\x0a     anything else                       \xe2\x86\x92 itself.\x0a   Inside an atom, storing the result back makes it eve data again; outside,\x0a   it runs on flat data. Idempotent."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.deftype-proto.data/eve->clj"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.deftype-proto.data/eve->clj"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.deftype-proto.data"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01eve->clj"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "boolean?"
@@ -87,17 +70,11 @@ leaf fn 44 "vs.interop/type-of"
 leaf fn 45 "str"
 leaf fn 46 "ex-info"
 leaf fn 47 "throw-error"
-inline eve.deftype-proto.data/atom-ref?
-inline eve.deftype-proto.data/seq->host
 type 1 [:fn [[[:any :recursive-type]] [:any :recursive-type]]]
-pipeline 1 {:vs/pipeline 1 :site 1 :refused :shadowed-head :form (reduce (fn [x uf] (let [y (uf x)] (if (identical? y x) x (reduced y)))) v (deref unwrap-hook))}
-pipeline 2 {:vs/pipeline 1 :site 2 :refused :shadowed-head :form (clojure.core/transduce (map eve->clj) clojure.core/conj! (clojure.core/transient #{}) v)}
-pipeline 3 {:vs/pipeline 1 :site 3 :refused :shadowed-head :form (clojure.core/transduce (map (fn [[k x]] [(eve->clj k) (eve->clj x)])) clojure.core/conj! (clojure.core/transient {}) v)}
-pipeline 4 {:vs/pipeline 1 :site 4 :refused :shadowed-head :form (clojure.core/transduce (map eve->clj) clojure.core/conj! (clojure.core/transient #{}) v)}
-pipeline abi modules 226 stream
+pipeline abi modules 228 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.data/eve->clj" ["v"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :let "or__0" [6 :any "no-axiom string?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom number?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :any "no-axiom boolean?"] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :let "or__3" [21 :any "no-axiom keyword?"] [22 :if [23 :var "or__3"] [24 :var "or__3"] [25 :let "or__4" [26 :any "no-axiom symbol?"] [27 :if [28 :var "or__4"] [29 :var "or__4"] [30 :any "no-axiom char?"]]]]]]]]]]] [31 :var "v"] [32 :if [33 :call "eve.deftype-proto.data/atom-ref?" [34 :var "v"]] [35 :var "v"] [36 :let "u" [37 :any "no-axiom reduce"] [38 :if [39 :any "no-axiom not"] [40 :call "eve.deftype-proto.data/eve->clj" [41 :var "u"]] [42 :let "preds" [43 :any "dom deref"] [44 :let "vp" [45 :any "dom get"] [46 :let "sp" [47 :any "dom get"] [48 :let "so" [49 :any "dom deref"] [50 :let "sv" [51 :if [52 :any "no-axiom fn?"] [53 :any "lcall"] [54 :const nil]] [55 :if [56 :any "no-axiom some?"] [57 :var "sv"] [58 :if [59 :let "and__0" [60 :var "vp"] [61 :if [62 :var "and__0"] [63 :any "lcall"] [64 :var "and__0"]]] [65 :any "no-axiom mapv"] [66 :if [67 :let "and__0'1" [68 :var "sp"] [69 :if [70 :var "and__0'1"] [71 :any "lcall"] [72 :var "and__0'1"]]] [73 :any "no-axiom into"] [74 :let "h" [75 :call "eve.deftype-proto.data/flat-of-fn"] [76 :let "f" [77 :if [78 :var "h"] [79 :any "lcall"] [80 :const nil]] [81 :if [82 :any "no-axiom some?"] [83 :var "f"] [84 :if [85 :any "no-axiom map?"] [86 :any "no-axiom into"] [87 :if [88 :any "no-axiom set?"] [89 :any "no-axiom into"] [90 :if [91 :any "no-axiom vector?"] [92 :any "no-axiom mapv"] [93 :if [94 :any "no-axiom list?"] [95 :any "no-axiom apply"] [96 :if [97 :any "no-axiom sequential?"] [98 :call "eve.deftype-proto.data/seq->host" [99 :var "v"]] [100 :if [101 :call "eve.deftype-proto.data/eve-slab-value?" [102 :var "v"]] [103 :any "op throw"] [104 :var "v"]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

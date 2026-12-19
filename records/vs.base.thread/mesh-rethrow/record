@@ -2,10 +2,14 @@ vs-record 1
 name vs.base.thread/mesh-rethrow
 source src/vs/base/thread.vs
 span sha256:9754f76b557044b4d4c3ff761b8f22798c7248cb72afed640e154413e2fb71be 41
-module meta meta.wasm sha256:17f1a36eee4ecb68e2e92159799315fd77f5c1512b47de50e2c28ad3dba0b9fc 746 kind=0
+order 1000000
 module value value.wasm sha256:ac24478dffa0dbdedeb3fd113a052560357b12759927537c6e9974652c5ba035 522 kind=2
-module meta.1 meta.1.wasm sha256:b53a3fa549629401322304af330181341f8ffd0a713d26106117c7214d56bf3d 706 kind=0
+module meta meta.wasm sha256:b53a3fa549629401322304af330181341f8ffd0a713d26106117c7214d56bf3d 706 kind=0
 module fn fn.wasm sha256:ae9b74d9623f4a3e0badbd1f1c7440db75cb67881f573c20bd9052f77b036cc8 507 kind=1 arity=65
+leaf value 0 "vs.base.thread/mesh-rethrow"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "vs.base.thread/mesh-rethrow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,35 +18,17 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01mesh-rethrow"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf value 0 "vs.base.thread/mesh-rethrow"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "vs.base.thread/mesh-rethrow"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "vs.base.thread"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01mesh-rethrow"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.base.thread/mesh-rethrow*"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-pipeline abi modules 152 stream
+pipeline abi modules 151 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.base.thread/mesh-rethrow" ["p"] [1 :call "vs.base.thread/mesh-rethrow*" [2 :var "p"]]]
 cost none :callee 1
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

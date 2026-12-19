@@ -2,7 +2,6 @@ vs-record 1
 name vaeve.core/assoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:b009917661f56a2399300c880262b973aa975ebbaa297e6c958346d4e91e5c64 642
-order 1
 module fn fn.wasm sha256:6972c8c6661c7bb40bb0381b40d0f68d6a6f403832878f59b999fd8d4d7f73be 1780 kind=1 arity=68
 leaf fn 0 "eve.core/IAssociative--vs-t--assoc"
 leaf fn 1 "vs.core/rt-ptc-call3"
@@ -25,4 +24,4 @@ cost cir [0 :defn "eve.core/assoc" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f cutoff=dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

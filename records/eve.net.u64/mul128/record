@@ -13,11 +13,11 @@ leaf fn 6 "vs.core/num-add"
 leaf fn 7 "eve.net.u64/TWO32"
 leaf fn 8 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]] [:tuple [:any [:arity "vs.core/num-add" 3]] :nil]]]]]
-pipeline abi modules 454 stream
+pipeline abi modules 460 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.u64/mul128" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "ah" [4 :any "no-axiom clojure.core/nth"] [5 :let "al" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "bh" [10 :any "no-axiom clojure.core/nth"] [11 :let "bl" [12 :any "no-axiom clojure.core/nth"] [13 :let "vec__0'2" [14 :call "eve.net.u64/mul32" [15 :var "al"] [16 :var "bl"]] [17 :let "ll-h" [18 :any "no-axiom clojure.core/nth"] [19 :let "ll-l" [20 :any "no-axiom clojure.core/nth"] [21 :let "vec__0'3" [22 :call "eve.net.u64/mul32" [23 :var "ah"] [24 :var "bl"]] [25 :let "hl-h" [26 :any "no-axiom clojure.core/nth"] [27 :let "hl-l" [28 :any "no-axiom clojure.core/nth"] [29 :let "vec__0'4" [30 :call "eve.net.u64/mul32" [31 :var "al"] [32 :var "bh"]] [33 :let "lh-h" [34 :any "no-axiom clojure.core/nth"] [35 :let "lh-l" [36 :any "no-axiom clojure.core/nth"] [37 :let "vec__0'5" [38 :call "eve.net.u64/mul32" [39 :var "ah"] [40 :var "bh"]] [41 :let "hh-h" [42 :any "no-axiom clojure.core/nth"] [43 :let "hh-l" [44 :any "no-axiom clojure.core/nth"] [45 :let "c1" [46 :any "op + on a non-number"] [47 :let "c2" [48 :any "op + on a non-number"] [49 :let "c3" [50 :any "op + on a non-number"] [51 :any "vector-items"]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 4
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

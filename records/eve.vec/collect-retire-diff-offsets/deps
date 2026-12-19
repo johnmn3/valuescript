@@ -2,7 +2,6 @@
 clojure.core/conj!
 clojure.core/deref
 clojure.core/first
-clojure.core/merge
 clojure.core/next
 clojure.core/nth
 clojure.core/persistent!
@@ -27,7 +26,6 @@ eve.vec/live-offsets
 eve.vec/node-get
 eve.vec/trie-diff!
 eve.vec/vec-shape
-list
 not
 rest
 set
@@ -38,14 +36,10 @@ vs.core/num-lt
 vs.core/num-not-equals
 vs.core/num-pos?
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvec?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
 vs.core/rt-setof-own
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/doseq-core

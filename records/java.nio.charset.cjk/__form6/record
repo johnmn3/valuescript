@@ -6,6 +6,6 @@ module meta meta.wasm sha256:3e587ddfc7c585bc29e6e4466f13a299d2c7b443446c621ba76
 leaf meta 0 "java.nio.charset.cjk/sjis-decode"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
-pipeline abi modules 124 stream
+pipeline abi modules 120 stream
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

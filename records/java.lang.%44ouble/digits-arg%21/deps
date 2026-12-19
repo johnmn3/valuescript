@@ -3,7 +3,6 @@ java.lang.Number/number-arg!
 str
 vs.core/num-gt
 vs.core/num-lt
-vs.core/rt-dbl-bits
 vs.interop/throw!
 vs.macros/defn-core
 vs.macros/or-core

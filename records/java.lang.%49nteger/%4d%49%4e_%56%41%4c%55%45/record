@@ -2,15 +2,14 @@ vs-record 1
 name java.lang.Integer/MIN_VALUE
 source src/java/lang/Integer.vs
 span sha256:7190d82d153ae392ee2a2657a3f58abd5779292fb5dc35791489d9ac25dec40d 27
-module value value.wasm sha256:3af47622215ecc0348a5b376e9064f9b34710f57de62ad980edb77986cc813d4 502 kind=2
+module value value.wasm sha256:a5a876039ab3a822d2af5ee41bace1ffa2c333b93d930b6ba4114918ec68694c 469 kind=2
 leaf value 0 "java.lang.Integer/MIN_VALUE"
-leaf value 1 "vs.core/rt-dbl-bits"
-leaf value 2 "vs.core/rt-def-set!"
-type 1 :double
-pipeline abi modules 90 stream
+leaf value 1 "vs.core/rt-def-set!"
+type 1 :long
+pipeline abi modules 91 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Integer/MIN_VALUE" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

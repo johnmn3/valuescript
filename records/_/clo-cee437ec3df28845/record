@@ -1,0 +1,16 @@
+vs-record 1
+name clo-cee437ec3df28845
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-cee437ec3df28845 clo-cee437ec3df28845.wasm sha256:917befa4731ee0d69da8067f6ef7892fca0a5cde21713da62aff6b52a8f63ef5 2402 kind=1 cid=clo-cee437ec3df28845 capc=0 argc=1 arity=65
+leaf clo-cee437ec3df28845 0 "number?"
+leaf clo-cee437ec3df28845 1 "NaN?"
+leaf clo-cee437ec3df28845 2 "vs.core/rt-lng-bits"
+leaf clo-cee437ec3df28845 3 "vs.core/num-float?"
+leaf clo-cee437ec3df28845 4 "vs.core/num-ushort"
+leaf clo-cee437ec3df28845 5 "vs.core/num-ubyte"
+leaf clo-cee437ec3df28845 6 "vs.core/num-le"
+leaf clo-cee437ec3df28845 7 "vs.core/num-ge"
+leaf clo-cee437ec3df28845 8 "vs.core/num-long"
+layout value
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

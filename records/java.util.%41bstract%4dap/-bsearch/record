@@ -25,10 +25,10 @@ leaf fn 18 "vs.interop/invoke"
 leaf fn 19 "vs.core/num-lt"
 leaf fn 20 "vs.core/num-gt"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join :long t1 t2] [:Join :long t2 t3]] [:fn [[t0 [:or :nil [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]] t1]]] [:any [:no-summary "vs.core/prog--nth--2"]]] [:tuple :boolean :long]]]]
-pipeline abi modules 9 stream
+pipeline abi modules 6 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.AbstractMap/-bsearch" ["es" "cmp" "k"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom nil?"] [8 :var "and__0"]]] [9 :call "vs.interop/throw!" [10 :const :other] [11 :const nil]] [12 :const nil]] [13 :loop [["lo" [14 :const 0]] ["hi" [15 :op "-" ["raw" "raw"] [16 :any "count-receiver"] [17 :const 1]]]] [18 :if [19 :op ">" ["raw" "raw"] [20 :var "lo"] [21 :var "hi"]] [22 :op "vector" ["any" "raw"] [23 :const :false] [24 :var "lo"]] [25 :let "mid" [26 :op "quot" ["raw" "raw"] [27 :op "+" ["raw" "raw"] [28 :var "lo"] [29 :var "hi"]] [30 :const 2]] [31 :let "r" [32 :call "java.util.AbstractCollection/-compare-with" [33 :var "cmp"] [34 :any "no-axiom first"] [35 :var "k"]] [36 :if [37 :op "<" ["raw" "raw"] [38 :var "r"] [39 :const 0]] [40 :recur [41 :op "+" ["raw" "raw"] [42 :var "mid"] [43 :const 1]] [44 :var "hi"]] [45 :if [46 :op ">" ["raw" "raw"] [47 :var "r"] [48 :const 0]] [49 :recur [50 :var "lo"] [51 :op "-" ["raw" "raw"] [52 :var "mid"] [53 :const 1]]] [54 :op "vector" ["any" "raw"] [55 :const :true] [56 :var "mid"]]]]]]]]]]
 cost none :any 4
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

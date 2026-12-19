@@ -2,10 +2,14 @@ vs-record 1
 name eve.atom/deref-deliver
 source vendor/eve/src/eve/atom.cljc
 span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
-module meta meta.wasm sha256:587ad5d71c7eba8ae51595de3d6fa2218496b1e6cb7b590434e126884974c28c 1098 kind=0
+order 1000000
 module value value.wasm sha256:66186d1e8c77a2113a667961f98b6b52e2a8e8c64ba3a575f365c5a132e3326a 517 kind=2
-module meta.1 meta.1.wasm sha256:b5834643c612f369d8839c7e36fe696c5226243003e3578b49e96ab6c8493670 696 kind=0
+module meta meta.wasm sha256:b5834643c612f369d8839c7e36fe696c5226243003e3578b49e96ab6c8493670 696 kind=0
 module fn fn.wasm sha256:b0c037257776f28087ed7bec2582e4f1629b04b4b7c256e3b6c11fdcdbf69225 1370 kind=1 arity=64
+leaf value 0 "eve.atom/deref-deliver"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/deref-deliver"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,31 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01deref-deliver"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The delivery fn for flat-deref, or nil when eve.flat.freeze is not\x0a   on the classpath (deref then falls back to plain-deref \xe2\x80\x94 Eve\x0a   without flat behaves exactly as before). Reached the way\x0a   transfer-fn reaches eve.flat.transfer: requiring-resolve, never a\x0a   static require."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.atom/deref-deliver"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.atom/deref-deliver"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.atom"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01deref-deliver"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/deref-deliver-hook"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -56,4 +39,4 @@ cost cir [0 :defn "eve.atom/deref-deliver" [] [1 :let "h" [2 :any "dom deref"] [
 cost none :any 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

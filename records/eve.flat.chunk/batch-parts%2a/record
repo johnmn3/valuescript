@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/batch-parts*
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d83f7cca2a90804cdd66dbc87d10662bd702170a4f40df93ffbc507d01b30857 404
-module meta meta.wasm sha256:52dad3af048d7b869ac7bbbd5b717172ad67d244aa497a2f588c721c9b3817fc 954 kind=0
+order 1000000
 module value value.wasm sha256:ce99f5af5bd063681d85b752c6361e2311ed24f424e33e093205b4f60847ecd6 522 kind=2
-module meta.1 meta.1.wasm sha256:4d1c23e1943edd6ea0773fb60bc1ced288b480cec6f925f3eae9e94e1f4d58c1 706 kind=0
+module meta meta.wasm sha256:4d1c23e1943edd6ea0773fb60bc1ced288b480cec6f925f3eae9e94e1f4d58c1 706 kind=0
 module fn fn.wasm sha256:c862a6e9487fa1bc7985878a1e4db5238d8e428bac3df3b659e3b7c2ebf20504 5139 kind=1 arity=66
+leaf value 0 "eve.flat.chunk/batch-parts*"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/batch-parts*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,35 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01batch-parts*"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x02:tag"
-leaf meta 11 "\x01Ctx"
-leaf meta 12 "zipmap"
-leaf meta 13 "with-meta"
-leaf meta 14 "\x01off"
-leaf meta 15 "\x01long"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "\x02:private"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/batch-parts*"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/batch-parts*"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01batch-parts*"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "vs.core/rt-slot-ref"
@@ -63,7 +42,6 @@ leaf fn 16 "clo-b497b13cf6ede66c"
 leaf fn 17 "delay*"
 leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "vs.core/num-long"
-inline eve.flat-io/varint
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/batch-parts*" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]]] [5 :let "b" [6 :any "no-axiom vs.core/rt-field"] [7 :let "vec__0" [8 :call "eve.flat-io/varint" [9 :var "b"] [10 :op "inc" ["box"] [11 :var "off'1"]]] [12 :let "s" [13 :any "no-axiom clojure.core/nth"] [14 :let "p" [15 :any "no-axiom clojure.core/nth"] [16 :let "vec__0'1" [17 :call "eve.flat-io/varint" [18 :var "b"] [19 :var "p"]] [20 :let "n" [21 :any "no-axiom clojure.core/nth"] [22 :let "p'1" [23 :any "no-axiom clojure.core/nth"] [24 :any "map-items"]]]]]]]]]]
@@ -71,4 +49,4 @@ cost none :any 6
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

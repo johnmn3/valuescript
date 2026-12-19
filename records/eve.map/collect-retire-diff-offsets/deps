@@ -2,7 +2,6 @@
 clojure.core/conj!
 clojure.core/deref
 clojure.core/first
-clojure.core/merge
 clojure.core/next
 clojure.core/persistent!
 clojure.core/seq
@@ -27,7 +26,6 @@ eve.map/collect-tree-diff-offsets
 eve.map/eve-hash-map?
 eve.slab-io/read-i32
 eve.slab-io/read-u8
-list
 mapv
 range
 vs.core/char-count
@@ -36,13 +34,9 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-not-equals
 vs.core/prog--nth--2
-vs.core/prog-h-def-meta!
 vs.core/rt-kvec?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-nth-door
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/doseq-core
 vs.macros/when-core

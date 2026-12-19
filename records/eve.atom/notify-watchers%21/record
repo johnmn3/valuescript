@@ -2,10 +2,14 @@ vs-record 1
 name eve.atom/notify-watchers!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
-module meta meta.wasm sha256:ba8cf18df0ad1d43cbfb9629113250c433dadebec5c87228706b79064ab7f9a0 1249 kind=0
+order 1000000
 module value value.wasm sha256:69ca62f5a4711373d2ecbc52bb08032d1a06f6a72406cec3aff9940d58394f5d 520 kind=2
-module meta.1 meta.1.wasm sha256:8251edc92b9021f59488cc56327a3eb79b64a226903050162ff40b04be7c6428 702 kind=0
+module meta meta.wasm sha256:8251edc92b9021f59488cc56327a3eb79b64a226903050162ff40b04be7c6428 702 kind=0
 module fn fn.wasm sha256:6cf4d23cbfc7d169739429cdcd1c66450094a9bb2854fb2860f72998eb8d3580 2953 kind=1 arity=68
+leaf value 0 "eve.atom/notify-watchers!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/notify-watchers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,35 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01notify-watchers!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Fire a slot's watchers with the delivered old/new (spec clauses 2\xe2\x80\x934:\x0a   (cb key atom old new)), then the registered notify listeners\x0a   (clause 5). The atom argument is the canonical handle for the slot \xe2\x80\x94\x0a   (MmapAtom. ds slot), the same object domain-lookup returns. Callback\x0a   exceptions propagate to the swapper, as in Clojure."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ds"
-leaf meta 12 "\x01atom-slot-idx"
-leaf meta 13 "\x01old-delivered"
-leaf meta 14 "\x01new-delivered"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "\x02:private"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.atom/notify-watchers!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.atom/notify-watchers!"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.atom"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01notify-watchers!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/MmapAtom--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1739884453"
@@ -65,13 +44,10 @@ leaf fn 18 "vs.core/rt-vec-lit"
 leaf fn 19 "apply"
 leaf fn 20 "next"
 leaf fn 21 "eve.atom/watch-notify-listeners"
-inline eve.atom/MmapAtom--vs-new
-inline eve.atom/fire-watches!
-inline eve.atom/watches-for
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t4] [:Get t0 [:key :watches] [:or :nil [:atom t5]]] [:Get t5 t1 t6] [:Join [:or :nil [:seq t13]] t9 t11] [:Join t10 t11 [:or :nil t8]] [:Join t4 :nil t7] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t12]] t10] [:Join t8 :nil t9] [:Seqable t4 t12] [:Seqable t8 t13]] [:fn [[t0 t1 t2 t3] :nil]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.atom/notify-watchers!" ["ds" "atom-slot-idx" "old-delivered" "new-delivered"] [1 :let "vw--a--domain-state" [2 :var "ds"] [3 :let "vw--a--atom-slot-idx" [4 :var "atom-slot-idx"] [5 :let "a" [6 :call "eve.atom/MmapAtom--vs-new" [7 :var "vw--a--domain-state"] [8 :var "vw--a--atom-slot-idx"]] [9 :let "_" [10 :call "eve.atom/fire-watches!" [11 :call "eve.atom/watches-for" [12 :var "ds"] [13 :var "atom-slot-idx"]] [14 :var "a"] [15 :var "old-delivered"] [16 :var "new-delivered"]] [17 :let "_'1" [18 :loop [["doseq__0" [19 :let "doseq-c__0" [20 :any "dom deref"] [21 :if [22 :any "no-axiom vs.core/rt-kvec?"] [23 :if [24 :op "<" ["raw" "raw"] [25 :const 0] [26 :any "count-receiver"]] [27 :var "doseq-c__0"] [28 :const nil]] [29 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [30 :if [31 :any "no-axiom vs.core/rt-kvec?"] [32 :const 0] [33 :const -1]]] ["doseq-n__0" [34 :if [35 :op "<" ["raw" "raw"] [36 :var "doseq-i__0"] [37 :const 0]] [38 :const 0] [39 :any "count-receiver"]]]] [40 :if [41 :var "doseq__0"] [42 :let "listener" [43 :if [44 :op "<" ["raw" "raw"] [45 :var "doseq-i__0"] [46 :const 0]] [47 :any "no-axiom clojure.core/first"] [48 :any "dom nth"]] [49 :let "_'2" [50 :any "lcall"] [51 :recur [52 :if [53 :op "<" ["raw" "raw"] [54 :var "doseq-i__0"] [55 :const 0]] [56 :any "no-axiom clojure.core/next"] [57 :if [58 :op "<" ["raw" "raw"] [59 :op "+" ["raw" "raw"] [60 :var "doseq-i__0"] [61 :const 1]] [62 :var "doseq-n__0"]] [63 :var "doseq__0"] [64 :const nil]]] [65 :if [66 :op "<" ["raw" "raw"] [67 :var "doseq-i__0"] [68 :const 0]] [69 :const -1] [70 :op "+" ["raw" "raw"] [71 :var "doseq-i__0"] [72 :const 1]]] [73 :var "doseq-n__0"]]]] [74 :const nil]]] [75 :const nil]]]]]]]
 cost none :callee 6
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

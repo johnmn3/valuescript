@@ -1,6 +1,5 @@
 ==
 clojure.core/conj!
-clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!
 clojure.core/transient
@@ -19,7 +18,6 @@ eve.jlog/fold
 eve.jlog/fold-rids
 eve.jlog/logical
 eve.jlog/read-record
-list
 merge-with
 nil?
 remove
@@ -27,13 +25,9 @@ vs.core/num-dec
 vs.core/num-inc
 vs.core/num-max
 vs.core/prog--get--2
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-get-door
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-same?
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/some-chain
 vs.macros/when-core

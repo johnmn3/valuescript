@@ -27,11 +27,11 @@ leaf fn 20 "vs.core/prog--conj!--2"
 leaf fn 21 "map"
 leaf fn 22 "apply"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0] [:any :apply-unknown]]]]
-pipeline abi modules 134 stream
+pipeline abi modules 135 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/upper-case*" ["s"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :if [5 :call "java.lang.String/ascii?" [6 :var "s"] [7 :var "us"]] [8 :any "no-axiom vs.core/char-upper-case"] [9 :any "no-axiom apply"]]]]
 cost none :callee 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

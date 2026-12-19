@@ -23,11 +23,11 @@ leaf fn 16 "vs.core/num-add"
 leaf fn 17 "java.lang.Number/two31"
 leaf fn 18 "=="
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Arith :div :double t0 t1] [:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :mul t11 :long t12] [:Arith :mul t2 :double t10] [:Arith :mul t4 :double t8] [:Arith :mul t6 :double t9] [:Arith :sub :long t0 t13] [:Arith :sub t4 :long t11] [:Join t13 t0 t14] [:Join t14 t3 t15] [:Join t14 t8 t16] [:Join t14 t9 t17] [:Join t15 t3 t18] [:Join t16 t5 t19] [:Join t17 t7 t21] [:Join t18 t10 t23] [:Join t19 t8 t20] [:Join t20 t5 t4] [:Join t21 t9 t22] [:Join t22 t7 t6] [:Join t23 t10 t2]] [:fn [[t0] [:tuple [:any [:no-instance :Num ":nil"]] [:any [:no-instance :Num ":nil"]]]]]]
-pipeline abi modules 81 stream
+pipeline abi modules 80 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.Double/double-limbs" ["d"] [1 :if [2 :any "no-axiom NaN?"] [3 :op "vector" ["any" "any"] [4 :const 2146959360] [5 :const 0]] [6 :let "neg" [7 :let "or__0" [8 :op "<" ["raw" "raw"] [9 :var "d"] [10 :const 0]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :call "java.lang.Double/neg-zero?" [15 :var "d"]]]] [16 :let "a" [17 :if [18 :op "<" ["raw" "raw"] [19 :var "d"] [20 :const 0]] [21 :op "-" ["raw" "raw"] [22 :const 0] [23 :var "d"]] [24 :var "d"]] [25 :let "vec__0" [26 :if [27 :any "no-axiom =="] [28 :op "vector" ["any" "any"] [29 :const 0] [30 :const 0]] [31 :if [32 :any "= of other than numbers and chars"] [33 :op "vector" ["any" "any"] [34 :const 2047] [35 :const 0]] [36 :let "e" [37 :call "java.lang.Double/binary-exponent" [38 :var "a"]] [39 :if [40 :any "no-axiom vs.core/num-ge"] [41 :any "vector-items"] [42 :any "vector-items"]]]]] [43 :let "be" [44 :any "no-axiom clojure.core/nth"] [45 :let "mant" [46 :any "no-axiom clojure.core/nth"] [47 :let "mh" [48 :any "op quot on a non-number"] [49 :let "ml" [50 :any "op - on a non-number"] [51 :let "hi" [52 :op "+" ["raw" "raw"] [53 :any "op * on a non-number"] [54 :var "mh"]] [55 :any "vector-items"]]]]]]]]]]]
 cost none :any 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

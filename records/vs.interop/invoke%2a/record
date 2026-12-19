@@ -49,11 +49,11 @@ leaf fn 42 "vs.interop/-call-method"
 leaf fn 43 "vs.interop/-calls"
 leaf fn 44 "assoc-in"
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2]] [:fn [[[:or :nil t0] :string t1] [:any :apply-unknown]]]]
-pipeline abi modules 2 stream
+pipeline abi modules 3 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/invoke*" ["obj" "mname" "args"] [1 :if [2 :any "no-axiom nil?"] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :let "cn" [7 :call "vs.interop/class-name-of" [8 :var "obj"]] [9 :let "k" [10 :any "no-axiom str"] [11 :let "f0" [12 :call "vs.interop/-find-method-k" [13 :var "k"] [14 :var "cn"] [15 :var "mname"]] [16 :let "f" [17 :let "or__0" [18 :var "f0"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.interop/object-method" [23 :var "obj"] [24 :var "mname"] [25 :var "args"]]]] [26 :if [27 :any "no-axiom nil?"] [28 :let "h" [29 :any "no-axiom vs.core/rt-var-find"] [30 :let "pf" [31 :if [32 :any "no-axiom nil?"] [33 :const nil] [34 :any "lcall"]] [35 :if [36 :any "no-axiom nil?"] [37 :let "fv" [38 :if [39 :any "= of other than numbers and chars"] [40 :call "vs.interop/-instance-field" [41 :var "obj"] [42 :var "mname"]] [43 :const ":vs-no-field"]] [44 :if [45 :op "identical?" ["any" "any"] [46 :var "fv"] [47 :const ":vs-no-field"]] [48 :call "vs.interop/-no-method!" [49 :var "mname"] [50 :var "cn"] [51 :var "args"]] [52 :var "fv"]]] [53 :call "vs.interop/-call-method" [54 :var "pf"] [55 :var "obj"] [56 :var "mname"] [57 :var "cn"] [58 :var "args"] [59 :var "k"]]]]] [60 :let "r" [61 :call "vs.interop/-call-method" [62 :var "f"] [63 :var "obj"] [64 :var "mname"] [65 :var "cn"] [66 :var "args"] [67 :var "k"]] [68 :let "_" [69 :if [70 :any "no-axiom nil?"] [71 :const nil] [72 :any "no-axiom vs.core/prog-h-state-swap-stmt4"]] [73 :var "r"]]]]]]]]]]
 cost none :any 2
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

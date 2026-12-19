@@ -39,11 +39,11 @@ leaf fn 32 "java.lang.Class"
 leaf fn 33 "\x02:name"
 leaf fn 34 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t3] [:Get t0 [:key :impls] t4] [:Get t0 [:key :on-interface] [:or :nil t2]]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "boolean"]]]]]
-pipeline abi modules 167 stream
+pipeline abi modules 165 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.fast-proto/fast-satisfies?-impl" ["p" "x"] [1 :let "i" [2 :any "dom get"] [3 :if [4 :let "and__0" [5 :var "i"] [6 :if [7 :var "and__0"] [8 :call "vs.interop/invoke" [9 :var "i"] [10 :const :other] [11 :var "x"]] [12 :var "and__0"]]] [13 :const :true] [14 :if [15 :let "or__0" [16 :any "no-axiom nil?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom nil?"]]] [21 :any "no-axiom boolean"] [22 :let "m" [23 :call "eve.fast-proto/remembered" [24 :var "p"] [25 :var "i"]] [26 :let "c" [27 :call "vs.interop/class-of" [28 :var "x"]] [29 :let "hit" [30 :if [31 :if [32 :op "rt-map?" ["any"] [33 :var "m"]] [34 :any "dom get"] [35 :any "no-axiom vs.core/rt-var?"]] [36 :call "vs.interop/invoke" [37 :var "m"] [38 :const :other] [39 :var "c"]] [40 :if [41 :any "no-axiom coll?"] [42 :any "dom get"] [43 :call "vs.interop/invoke" [44 :var "m"] [45 :const :other] [46 :var "c"]]]] [47 :if [48 :any "no-axiom nil?"] [49 :let "r" [50 :any "no-axiom boolean"] [51 :let "_" [52 :call "vs.interop/invoke" [53 :var "m"] [54 :const :other] [55 :var "c"] [56 :var "r"]] [57 :var "r"]]] [58 :any "no-axiom boolean"]]]]]]]]]
 cost none :any 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

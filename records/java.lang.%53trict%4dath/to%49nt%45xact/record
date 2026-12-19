@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/toIntExact
 source src/java/lang/StrictMath.vs
 span sha256:6857c9abfd852469a2c641ec76a8e28bc6d58935db52c094f4ce1374aa3642a4 258
-module fn fn.wasm sha256:a6359e88677d23fc7de2c2b4b48cf9379923731eef8939eb66065dae2bb0b87d 1909 kind=1 arity=65
+module fn fn.wasm sha256:b32c5dec0f832503112381ef3baf2c6747d1323907f1b7db3e1fea0764b6c105 1900 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -28,9 +28,9 @@ leaf fn 21 "integer overflow"
 leaf fn 22 "vs.core/rt-lng-bits"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
-cost cir [0 :defn "java.lang.StrictMath/toIntExact" ["a"] [1 :let "a'1" [2 :op "long" ["raw"] [3 :call "java.lang.StrictMath/-d" [4 :var "a"]]] [5 :if [6 :let "or__0" [7 :op ">" ["raw" "raw"] [8 :var "a'1"] [9 :const 2147483647]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :op "<" ["raw" "raw"] [14 :var "a'1"] [15 :const :other]]]] [16 :call "vs.interop/throw!" [17 :const :other] [18 :const :other]] [19 :var "a'1"]]]]
+cost cir [0 :defn "java.lang.StrictMath/toIntExact" ["a"] [1 :let "a'1" [2 :op "long" ["raw"] [3 :call "java.lang.StrictMath/-d" [4 :var "a"]]] [5 :if [6 :let "or__0" [7 :op ">" ["raw" "raw"] [8 :var "a'1"] [9 :const 2147483647]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :op "<" ["raw" "raw"] [14 :var "a'1"] [15 :const -2147483648]]]] [16 :call "vs.interop/throw!" [17 :const :other] [18 :const :other]] [19 :var "a'1"]]]]
 cost none :callee 3
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

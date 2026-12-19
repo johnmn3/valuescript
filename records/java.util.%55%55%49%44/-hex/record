@@ -20,10 +20,10 @@ leaf fn 13 "vs.core/num-equals"
 leaf fn 14 "vs.core/num-add"
 leaf fn 15 "vs.core/num-lt"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 :long t3] [:Arith :mod t4 :long t2] [:Arith :quot t4 :long t5] [:Join t0 t5 t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--str--2"]]]]]
-pipeline abi modules 18 stream
+pipeline abi modules 17 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.UUID/-hex" ["n" "w"] [1 :let "s" [2 :if [3 :any "= of other than numbers and chars"] [4 :const :other] [5 :loop [["u" [6 :var "n"]] ["out" [7 :const :other]]] [8 :if [9 :any "= of other than numbers and chars"] [10 :var "out"] [11 :recur [12 :op "quot" ["raw" "raw"] [13 :var "u"] [14 :const 16]] [15 :let "a__sdf975497727_0" [16 :any "no-axiom vs.core/rt-text-subs3"] [17 :let "b__sdf975497727_0" [18 :var "out"] [19 :any "str of other than a text and a raw number"]]]]]]] [20 :loop [["s'1" [21 :var "s"]]] [22 :if [23 :op "<" ["raw" "raw"] [24 :any "count-receiver"] [25 :var "w"]] [26 :recur [27 :let "a__sdf975497727_1" [28 :const :other] [29 :let "b__sdf975497727_1" [30 :var "s'1"] [31 :any "str of other than a text and a raw number"]]]] [32 :var "s'1"]]]]]
 cost none :any 3
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

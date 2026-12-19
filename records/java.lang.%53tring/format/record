@@ -13,11 +13,11 @@ leaf fn.2 0 "format"
 leaf fn.3 0 "format"
 leaf fn.4 0 "format"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [] [:fn [[t0] [:any [:no-summary "clojure.core/format"]]] [[t1 t2] [:any [:no-summary "clojure.core/format"]]] [[t3 t4 t5] [:any [:no-summary "clojure.core/format"]]] [[t6 t7 t8 t9] [:any [:no-summary "clojure.core/format"]]] [[t10 t11 t12 t13 t14] [:any [:no-summary "clojure.core/format"]]]]]
-pipeline abi modules 146 stream
+pipeline abi modules 134 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.lang.String/format" [] [1 :any "no typed core"]]
 cost none :any 1
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

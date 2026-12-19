@@ -38,11 +38,11 @@ leaf fn 31 "\x02:vs-type"
 leaf fn 32 "java.util.UUID"
 leaf fn 33 "assoc"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
-pipeline abi modules 22 stream
+pipeline abi modules 26 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "java.util.UUID/randomUUID" [] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :any "dom reset!"] [5 :const nil]] [6 :let "r" [7 :any "dom deref"] [8 :let "w" [9 :fn []] [10 :let "a" [11 :let "x" [12 :call "vs.interop/invoke" [13 :var "r"] [14 :const :other]] [15 :if [16 :any "no-axiom vs.core/num-neg?"] [17 :op "+" ["raw" "raw"] [18 :var "x"] [19 :const 4294967296]] [20 :var "x"]]] [21 :let "b" [22 :let "x'1" [23 :call "vs.interop/invoke" [24 :var "r"] [25 :const :other]] [26 :if [27 :any "no-axiom vs.core/num-neg?"] [28 :op "+" ["raw" "raw"] [29 :var "x'1"] [30 :const 4294967296]] [31 :var "x'1"]]] [32 :let "c" [33 :let "x'2" [34 :call "vs.interop/invoke" [35 :var "r"] [36 :const :other]] [37 :if [38 :any "no-axiom vs.core/num-neg?"] [39 :op "+" ["raw" "raw"] [40 :var "x'2"] [41 :const 4294967296]] [42 :var "x'2"]]] [43 :let "d" [44 :let "x'3" [45 :call "vs.interop/invoke" [46 :var "r"] [47 :const :other]] [48 :if [49 :any "no-axiom vs.core/num-neg?"] [50 :op "+" ["raw" "raw"] [51 :var "x'3"] [52 :const 4294967296]] [53 :var "x'3"]]] [54 :let "b'1" [55 :op "+" ["raw" "raw" "raw"] [56 :op "*" ["raw" "raw"] [57 :op "quot" ["raw" "raw"] [58 :var "b"] [59 :const 65536]] [60 :const 65536]] [61 :const 16384] [62 :any "no-axiom vs.core/num-mod"]] [63 :let "c'1" [64 :op "+" ["raw" "raw"] [65 :const 2147483648] [66 :any "no-axiom vs.core/num-mod"]] [67 :call "java.util.UUID/-of-text" [68 :any "no-axiom str"]]]]]]]]]]]]
 cost none :any 3
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -6,10 +6,11 @@ module fn fn.wasm sha256:dbe4f03af994bf7fc09f7dc73557194219ac08f9d567fe5676a098b
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "atom"
 type 1 [:fn [[] [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+pipeline abi modules 389 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/new-cache" [] [1 :any "no-axiom atom"]]
 cost none :any 1
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

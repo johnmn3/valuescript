@@ -12,10 +12,9 @@ leaf fn 5 "\x02:to-be"
 leaf fn 6 "\x02:modpow"
 leaf fn 7 "vs.core/char-count"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t1] [:Get t3 [:key :from-be] [:fn [[t1] t4]]] [:Get t3 [:key :modpow] [:fn [[t4 t4 t4] t5]]] [:Get t3 [:key :to-be] [:fn [[t5 :long] t2]]] [:Join [:map :keyword t6] t0 t3] [:Seqable t0 [:tuple :keyword t6]]] [:fn [[t0 t1 t1 t1] t2]]]
-pipeline abi modules 431 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bigops/modpow-bytes" ["ops" "base" "exp" "n"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "from-be" [9 :any "dom get"] [10 :let "to-be" [11 :any "dom get"] [12 :let "modpow" [13 :any "dom get"] [14 :let "n'" [15 :any "lcall"] [16 :any "lcall"]]]]]]]]
 cost none :any 5
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

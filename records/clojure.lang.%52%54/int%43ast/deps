@@ -7,7 +7,6 @@ vs.core/num-int
 vs.core/num-long
 vs.core/num-lt
 vs.core/prog--str--2
-vs.core/rt-dbl-bits
 vs.core/rt-same?
 vs.core/rt-str2-door
 vs.interop/class-name-of

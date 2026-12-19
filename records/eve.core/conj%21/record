@@ -2,10 +2,14 @@ vs-record 1
 name eve.core/conj!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8ce3dd8440274ee09649418b8cf8917393ed86275d34ac6c1d0114129d4b8b48 39
-module meta meta.wasm sha256:8bab336f36f713faad7e1c3222fe2d01640f6eac45bc0bf31ce84d81f8e7e457 734 kind=0
+order 1000000
 module value value.wasm sha256:37ff7b3500fcd6895c6e21364af18f5d31afa7d29d7668a6b89c31ccacd16ecb 506 kind=2
-module meta.1 meta.1.wasm sha256:bf2af8f8209671988b28fb983fe30dbcb20c2ba53f89aba9684bc2aee0da68d2 677 kind=0
+module meta meta.wasm sha256:bf2af8f8209671988b28fb983fe30dbcb20c2ba53f89aba9684bc2aee0da68d2 677 kind=0
 module fn fn.wasm sha256:2d790729dbfee3a506c9c5f692579b21fd0525acd12acde845b33c59a75040fb 528 kind=1 arity=66
+leaf value 0 "eve.core/conj!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.core/conj!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -14,36 +18,16 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01conj!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tcoll"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.core/conj!"
-leaf value 1 "vs.core/rt-var-of"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.core/conj!"
-leaf meta.1 1 "vs.core/rt-var-of"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.core"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01conj!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ITransientCollection--vs-t--conj!"
 leaf fn 1 "vs.core/rt-ptc-call2"
-inline eve.core/-conj!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.core/ITransientCollection"]]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.core/conj!" ["tcoll" "x"] [1 :call "eve.core/-conj!" [2 :var "tcoll"] [3 :var "x"]]]
 cost none :callee 1
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -31,10 +31,10 @@ leaf fn 24 "\x02:r2"
 leaf fn 25 "vs.core/rt-get-door"
 leaf fn 26 "vs.core/prog--get--2"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :mod t3 :long t4] [:Arith :mod t5 :long t6] [:Arith :mul [:any [:no-summary "vs.core/prog--nth--2"]] t10 t5] [:Arith :mul [:any [:no-summary "vs.core/prog--nth--2"]] t9 t3] [:Arith :mul t4 [:any [:no-summary "vs.core/prog--nth--2"]] t7] [:Arith :mul t6 [:any [:no-summary "vs.core/prog--nth--2"]] t8] [:Counted t11] [:Counted t12] [:Counted t13] [:Counted t1] [:Counted t2] [:Get t0 [:key :r2] t11] [:Get t14 [:key :k] :long] [:Get t14 [:key :n0] t9] [:Get t14 [:key :n] t12] [:Get t15 [:key :k] :long] [:Get t15 [:key :n0] t10] [:Get t15 [:key :n] t13] [:Join [:map :keyword t16] t0 t14] [:Join [:map :keyword t17] t0 t15] [:Seqable t0 [:tuple :keyword t16]] [:Seqable t0 [:tuple :keyword t17]]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
-pipeline abi modules 447 stream
+pipeline abi modules 446 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.net.bignum/modmul-limbs" ["ctx" "a" "b"] [1 :call "eve.net.bignum/mont-mul" [2 :var "ctx"] [3 :call "eve.net.bignum/mont-mul" [4 :var "ctx"] [5 :var "a"] [6 :var "b"]] [7 :any "dom get"]]]
 cost none :callee 3
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

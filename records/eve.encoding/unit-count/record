@@ -5,10 +5,10 @@ span sha256:7010f76f9ed04be7836ba5a96cd076327bfe34ae5ae60dccf8afd38a8475b4b4 66
 module fn fn.wasm sha256:9a34ff8504f772c71798877a5548447878aa5b1d736ecd15252e0aed7bbcf5d4 435 kind=1 arity=65
 leaf fn 0 "length"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "length"]]]]]
-pipeline abi modules 389 stream
+pipeline abi modules 388 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.encoding/unit-count" ["s"] [1 :any "op interop-prop"]]
 cost none :any 1
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

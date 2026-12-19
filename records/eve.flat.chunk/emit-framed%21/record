@@ -2,10 +2,14 @@ vs-record 1
 name eve.flat.chunk/emit-framed!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f0d4c74fde0d65dd9c857ee7138f7cf35ba9715ec0b1b258af215394a7011724 393
-module meta meta.wasm sha256:abbb3ef19a17d32d19cba4bd337763fe8fed615295b66831e828c27c9ee6a534 1067 kind=0
+order 1000000
 module value value.wasm sha256:6ac1a0728d44c9a872a77e94aa2656359a286523b4cd05ab263260e1abac1996 522 kind=2
-module meta.1 meta.1.wasm sha256:1ff452dc54ec02c62834bd1eb14380f45d01afa07882de2a09b33427e570c214 706 kind=0
+module meta meta.wasm sha256:1ff452dc54ec02c62834bd1eb14380f45d01afa07882de2a09b33427e570c214 706 kind=0
 module fn fn.wasm sha256:0ac57bfa7283d15f00a4f86a23d9113f49cbe71a2d67a3726132e0b58c06c4d3 1900 kind=1 arity=66
+leaf value 0 "eve.flat.chunk/emit-framed!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/emit-framed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,33 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01emit-framed!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Frame x as [i32le length][bytes] in out. Length is patched after the\x0a   payload is written into the same writer: a temp writer + copy per\x0a   entry was the digest walk's allocation cost (thread-host pack-rep)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01out"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat.chunk/emit-framed!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat.chunk/emit-framed!"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01emit-framed!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:p"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
@@ -57,13 +38,10 @@ leaf fn 12 "aset"
 leaf fn 13 "vs.core/num-add"
 leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "vs.core/rt-lng-bits"
-inline eve.flat-io/buf-patch-u32
-inline eve.flat-io/buf-pos
-inline eve.flat.chunk/emit-flat-value!
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] :nil] [:any [:no-summary "vs.core/num-ubyte"]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.flat.chunk/emit-framed!" ["out" "x"] [1 :let "start" [2 :call "eve.flat-io/buf-pos" [3 :var "out"]] [4 :let "_" [5 :call "eve.flat.chunk/emit-i32le" [6 :var "out"] [7 :const 0]] [8 :let "_'1" [9 :call "eve.flat.chunk/emit-flat-value!" [10 :var "out"] [11 :var "x"]] [12 :call "eve.flat-io/buf-patch-u32" [13 :var "out"] [14 :var "start"] [15 :op "-" ["box" "box" "box"] [16 :call "eve.flat-io/buf-pos" [17 :var "out"]] [18 :var "start"] [19 :const 4]]]]]]]
 cost none :callee 2
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

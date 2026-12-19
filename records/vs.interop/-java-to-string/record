@@ -40,11 +40,11 @@ leaf fn 33 "vs.core/num-sub"
 leaf fn 34 "0123456789abcdef"
 leaf fn 35 "vs.core/rt-text-subs3"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t1 :long t2] [:Arith :add t3 :long t4] [:Arith :mul t5 :long t6] [:Arith :quot t7 :long t5] [:Arith :sub :long [:or :nil t0] t8] [:Arith :sub t7 t6 t3] [:Get [:or :nil t0] [:key :data] t9] [:Get [:or :nil t0] [:key :message] [:or :nil :string]] [:Get [:or :nil t0] [:key :vs-type] t10] [:Join :long t11 t12] [:Join :long t12 t13] [:Join :long t13 t1] [:Join t14 :long t11] [:Join t15 t5 t7] [:Join t2 t1 t15] [:Join t8 [:or :nil t0] t14] [:Seqable [:or :nil t0] t16]] [:fn [[[:or :nil t0]] :string]]]
-pipeline abi modules 1 stream
+pipeline abi modules 2 stream
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "vs.interop/-java-to-string" ["x"] [1 :let "cn" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :if [5 :let "or__0" [6 :any "no-axiom string?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom number?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :any "no-axiom boolean?"] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :let "or__3" [21 :any "no-axiom keyword?"] [22 :if [23 :var "or__3"] [24 :var "or__3"] [25 :any "no-axiom symbol?"]]]]]]]]] [26 :any "no-axiom str"] [27 :if [28 :let "and__0" [29 :any "no-axiom map?"] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom not"] [34 :if [35 :var "and__1"] [36 :any "no-axiom not"] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :any "no-axiom str"] [40 :if [41 :let "or__0'1" [42 :any "no-axiom vector?"] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :let "or__1'1" [47 :any "no-axiom set?"] [48 :if [49 :var "or__1'1"] [50 :var "or__1'1"] [51 :any "no-axiom seq?"]]]]] [52 :any "no-axiom str"] [53 :if [54 :call "vs.interop/subclass?" [55 :const :other] [56 :var "cn"]] [57 :let "m" [58 :any "dom get"] [59 :any "no-axiom str"]] [60 :any "no-axiom str"]]]]]]]
 cost none :callee 2
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

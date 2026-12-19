@@ -2,10 +2,14 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-free!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5b768d6d85c5e9c08e9adbd86d9fbb4679738f500f681dd743bf7a23875c64e8 1596
-module meta meta.wasm sha256:08f1a541572c572270c689e92c621735166c9731aee1b96dce1d2345c1fafc1d 1031 kind=0
+order 1000000
 module value value.wasm sha256:8b6aecffeac6edc8ad1bf277737f36350cc0b184bb403a40e7cd28d9ba8bc94d 528 kind=2
-module meta.1 meta.1.wasm sha256:bbef6f64eadb81476329ebcaf9f04f3e45837f456015ce0f44fa82f8321dd4b4 718 kind=0
+module meta meta.wasm sha256:bbef6f64eadb81476329ebcaf9f04f3e45837f456015ce0f44fa82f8321dd4b4 718 kind=0
 module fn fn.wasm sha256:e2ae756e783817ae3b14c277f61614c563e9edfb9d7bf168635af8aeef1d75bf 14941 kind=1 arity=66
+leaf value 0 "eve.deftype-proto.alloc/ctx-free!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.alloc/ctx-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,35 +18,10 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01ctx-free!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The block at slab-offset in ctx's slabs freed: true, or false when it\x0a        was free already (a double free)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01ctx"
-leaf meta 12 "\x02:tag"
-leaf meta 13 "\x01JvmSlabCtx"
-leaf meta 14 "zipmap"
-leaf meta 15 "with-meta"
-leaf meta 16 "\x01slab-offset"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.deftype-proto.alloc/ctx-free!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.deftype-proto.alloc/ctx-free!"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.deftype-proto.alloc"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01ctx-free!"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay--1267614709"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:regions"
@@ -79,12 +58,6 @@ leaf fn 32 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
 leaf fn 33 "mmap/add-i32!"
 leaf fn 34 "eve.mem/-add-i32!"
 leaf fn 35 "vs.core/num-long"
-inline eve.deftype-proto.alloc/decode-block-idx
-inline eve.deftype-proto.alloc/decode-class-idx
-inline eve.deftype-proto.alloc/desc-handle
-inline eve.slab-io/bitmap-free!
-inline eve.slab-io/region-add-i32!
-inline eve.slab-io/region-store-i32!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:23c132928a7f3adf9ba30f59053c441dfa64ede31efe05ae21eff550b4ef6fed
 cost cir [0 :defn "eve.deftype-proto.alloc/ctx-free!" ["ctx" "slab-offset"] [1 :let "regions" [2 :any "no-axiom vs.core/rt-field"] [3 :let "class-idx" [4 :call "eve.deftype-proto.alloc/decode-class-idx" [5 :var "slab-offset"]] [6 :if [7 :any "no-axiom =="] [8 :let "byte-off" [9 :call "eve.deftype-proto.alloc/decode-block-idx" [10 :var "slab-offset"]] [11 :let "region" [12 :any "no-axiom clojure.core/aget"] [13 :if [14 :var "region"] [15 :call "eve.deftype-proto.coalesc/coalesc-free!" [16 :var "region"] [17 :var "byte-off"]] [18 :const :false]]]] [19 :let "block-idx" [20 :call "eve.deftype-proto.alloc/decode-block-idx" [21 :var "slab-offset"]] [22 :let "bm-rgn" [23 :any "no-axiom clojure.core/aget"] [24 :let "bm-off" [25 :any "no-axiom clojure.core/aget"] [26 :let "_" [27 :let "when_let__0" [28 :call "eve.deftype-proto.alloc/desc-handle" [29 :var "ctx"] [30 :var "class-idx"] [31 :var "block-idx"]] [32 :if [33 :var "when_let__0"] [34 :let "vec__0" [35 :var "when_let__0"] [36 :let "cr" [37 :any "no-axiom clojure.core/nth"] [38 :let "co" [39 :any "no-axiom clojure.core/nth"] [40 :let "fr" [41 :any "no-axiom clojure.core/nth"] [42 :let "fo" [43 :any "no-axiom clojure.core/nth"] [44 :let "pr" [45 :any "no-axiom clojure.core/nth"] [46 :let "po" [47 :any "no-axiom clojure.core/nth"] [48 :let "_'1" [49 :call "eve.slab-io/region-store-i32!" [50 :var "cr"] [51 :var "co"] [52 :const 0]] [53 :let "_'2" [54 :call "eve.slab-io/region-store-i32!" [55 :var "fr"] [56 :var "fo"] [57 :const 0]] [58 :call "eve.slab-io/region-store-i32!" [59 :var "pr"] [60 :var "po"] [61 :const 0]]]]]]]]]]] [62 :const nil]]] [63 :let "freed?" [64 :call "eve.slab-io/bitmap-free!" [65 :var "bm-rgn"] [66 :var "bm-off"] [67 :var "block-idx"]] [68 :let "_'3" [69 :if [70 :var "freed?"] [71 :call "eve.slab-io/region-add-i32!" [72 :any "no-axiom clojure.core/aget"] [73 :const "#'eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"] [74 :const 1]] [75 :const nil]] [76 :var "freed?"]]]]]]]]]]]
@@ -92,4 +65,4 @@ cost none :any 2
 caps
 cons alloc raw-memory
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
