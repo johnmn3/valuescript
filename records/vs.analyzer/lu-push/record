@@ -74,7 +74,7 @@ inline vs.analyzer/lu-sym
 inline vs.analyzer/lu-with-last
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-next-n
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2]] [:or :nil t3]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :nil t2]]]]
 caps
 cons alloc
 layout value

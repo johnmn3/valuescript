@@ -34,6 +34,6 @@ type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]
 typed 0 any,long,any,long>any fn$t0
 typed 1 any,double,any,double>any fn$t1
 caps
-cons alloc raw-memory
+cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

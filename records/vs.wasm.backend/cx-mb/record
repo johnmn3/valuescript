@@ -4,7 +4,7 @@ source src/vs/wasm/backend.vs
 span sha256:ee09bae91d0d93424d09a14644e1ea26f319ad3c05dcb844815c52ffce3b30e7 64
 module fn fn.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

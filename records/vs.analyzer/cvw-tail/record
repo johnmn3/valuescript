@@ -59,7 +59,7 @@ inline vs.analyzer/local-head?
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/sbv-if-head?
 inline vs.analyzer/sbv-own-recur-head?
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:or :nil t2] :long t3] [:Seqable t0 [:or :nil t2]]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :nil t1]]]]
+type 1 [:all [t0 t1] [[:Seqable t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :nil t1]]]]
 caps
 cons alloc
 layout value

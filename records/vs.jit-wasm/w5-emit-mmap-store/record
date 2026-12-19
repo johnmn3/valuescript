@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-store
 source src/vs/jit_wasm.vs
 span sha256:d2d2821e29c01ee91104ef22f47dc38ceb662b820db253b2db2a11f0e2dfd2b4 1410
-module fn fn.wasm sha256:b9b66c8ee67965a62635b3ba481ef19e840c3115f6bc97bff2aeeb707ed19872 4898 kind=1
+module fn fn.wasm sha256:1b7381122ca76c9959830d36e56a488a2fb3525744577e83b20866687f7cab12 4929 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -62,6 +62,7 @@ inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-rung-s
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-mmap-store vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

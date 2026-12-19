@@ -70,7 +70,7 @@ inline vs.analyzer/f6-direct-flag?
 inline vs.analyzer/zh-helper-has?
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-step vs.analyzer/f1-note-def! vs.analyzer/f1-on? System/getenv
 cons alloc

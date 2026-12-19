@@ -58,7 +58,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-eq-test-name-off
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/i32-const"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-test-node vs.jit-wasm/w5-rung-test? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

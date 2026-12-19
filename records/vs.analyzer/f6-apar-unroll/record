@@ -23,7 +23,7 @@ inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f6-apar-drop-last
 inline vs.analyzer/f6-apar-thread-steps
 inline vs.analyzer/f6-apar-v3
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
 caps
 cons alloc
 layout value

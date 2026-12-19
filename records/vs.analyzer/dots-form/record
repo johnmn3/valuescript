@@ -45,7 +45,7 @@ inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "form-nth"]]]]]
 caps
 cons alloc
 layout value

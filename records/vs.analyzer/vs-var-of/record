@@ -1,25 +1,29 @@
 vs-record 1
 name vs.analyzer/vs-var-of
 source src/vs/analyzer.vs
-span sha256:9649bd139d7f82fb7e4134134476d00aaa1fc1b307b2bc418493ae8744416381 965
-module fn fn.wasm sha256:6891b29fb4054fe1a8b8287003a7a1984b4b38bbee8130dfd06e43cedfad26ce 2034 kind=1
+span sha256:6d77b0cac9f702c223f13cde5627d2c52c4b8bd8b1fb7bdea70dc3cda1a0fcf9 1561
+module fn fn.wasm sha256:6664a079898fc7e2f00723eb989675762c66f87af8fa4df3848ba038bbafae5c 2496 kind=1
 module meta meta.wasm sha256:2215855489bec6e82fd5db2447fe3960d2a31b3c9ff186d39dd4e97ef204694b 703 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer/core-var?"
-leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 3 "--vs-value/"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/var-routed-name"
-leaf fn 6 "rt-var-of-as"
-leaf fn 7 "vs.core"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "vs.analyzer/var-read-name"
-leaf fn 10 "vs.analyzer/accumulator-3"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "rt-var-of-fn"
-leaf fn 13 "rt-var-of"
-leaf fn 14 "vs.analyzer/accumulator-2"
-leaf fn 15 "vs.analyzer/vs-analyze"
+leaf fn 1 "--vs-declared/"
+leaf fn 2 "vs.analyzer/cljs-spelled"
+leaf fn 3 "str"
+leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 5 "--vs-varref/"
+leaf fn 6 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 7 "vs.analyzer/core-var?"
+leaf fn 8 "--vs-value/"
+leaf fn 9 "vs.analyzer/var-routed-name"
+leaf fn 10 "rt-var-of-as"
+leaf fn 11 "vs.core"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/var-read-name"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "rt-var-of-fn"
+leaf fn 17 "rt-var-of"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "vs.analyzer/vs-analyze"
 leaf meta 0 "vs.analyzer/vs-var-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,7 +41,7 @@ leaf meta 13 "vs.core/rt-vec-lit"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 caps
 cons alloc
 layout value

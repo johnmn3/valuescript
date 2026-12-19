@@ -43,7 +43,7 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/try-op
 inline vs.analyzer/try-show
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :nil :string]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :nil :string]]]]
 caps
 cons alloc
 layout value

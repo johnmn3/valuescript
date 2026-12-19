@@ -2,16 +2,19 @@ vs-record 1
 name vs.jit-wasm/w5-door-args?
 source src/vs/jit_wasm.vs
 span sha256:953ed848032dfa4c5db572b3f7af1543be5fd293ae128b805940783faeba28f9 181
-module fn fn.wasm sha256:9291fd48efe4d481b765fcae75fc227be40ef3138e779a35e1fbb349eacfd2e8 1605 kind=1
+module fn fn.wasm sha256:cb8a2c439eaff23779dde3632bccea0191df17358101b19a8859d9bd3cee75fa 1732 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.jit-wasm/w5-door-tree?"
 leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t2]] [:Num t3] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] :boolean]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

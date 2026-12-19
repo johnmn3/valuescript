@@ -61,7 +61,7 @@ inline vs.analyzer/zh-sp-l5
 inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/rm-site vs.analyzer/shape-off? System/getenv
 cons alloc

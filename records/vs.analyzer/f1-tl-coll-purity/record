@@ -14,7 +14,7 @@ leaf fn 7 "unknown"
 leaf fn 8 "vs.analyzer/f1-tl-coll-purity"
 leaf fn 9 "vs.macros/purity-join"
 inline vs.analyzer/f1-join
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

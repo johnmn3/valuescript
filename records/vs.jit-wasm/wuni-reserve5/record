@@ -4,7 +4,7 @@ source src/vs/jit_wasm.vs
 span sha256:7b5ffae4a6ed504a6d418a27eb5e7f59e612f9ddf759f86999a41ebcece24bad 266
 module fn fn.wasm sha256:9e59c7f83580d2a44d00422f80531eefca6ed2456208a88509e14373ac783837 415 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

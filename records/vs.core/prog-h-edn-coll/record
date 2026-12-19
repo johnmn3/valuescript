@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-coll
 source src/vs/core.vs
 span sha256:b90ec356fb6f25003343af22ee7e8f43d2a13b8a82a402e219069e041c77b4cc 944
-module fn fn.wasm sha256:35de569933302003489b2429a793f31b6ecc4bd16967acc14b68369744bd5632 6259 kind=1
+module fn fn.wasm sha256:02f460d01415bf13ef717fcccb1f8897303d968cea27b76c7a24acc58ff9a4c1 6408 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-edn-read"
@@ -39,6 +39,7 @@ inline vs.core/prog--vector--3
 inline vs.core/prog-h-edn-delimited
 inline vs.core/prog-h-throwable
 type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :default] t2] [:Get t1 [:key :readers] t3]] [:fn [[t0 :nil t1 :long :long] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+typed 0 any,any,any,long,any>any fn$t0
 caps
 cons alloc
 layout value

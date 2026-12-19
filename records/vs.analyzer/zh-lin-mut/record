@@ -22,7 +22,7 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-sym
 inline vs.analyzer/zh-upd!
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :string [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :string [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

@@ -15,7 +15,7 @@ leaf fn 8 "vs.jit.wasm-builder/i32-shl"
 leaf fn 9 "\x02:bit-shr"
 leaf fn 10 "vs.jit.wasm-builder/i32-shr-s"
 leaf fn 11 "vs.jit.wasm-builder/i32-shr-u"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/i32-and"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

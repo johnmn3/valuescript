@@ -8,7 +8,7 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "some?"
 leaf fn 4 "vs.analyzer/ty-typed-sigs"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/ty-typed-sigs"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

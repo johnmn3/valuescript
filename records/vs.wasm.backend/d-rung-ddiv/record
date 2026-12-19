@@ -2,18 +2,22 @@ vs-record 1
 name vs.wasm.backend/d-rung-ddiv
 source src/vs/wasm/backend.vs
 span sha256:6de40fcd665d4fca8cf119bdc7a041cf703cac93b92fabca673d0a84fa9033aa 731
-module fn fn.wasm sha256:71b05773d153fddcc7d40e7ceb5fd43613bf1917108902ef09f9c11bf2770b05 2002 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "vs.wasm.backend/d-rung-dbl-door"
-leaf fn 3 "vs.wasm.backend/d-emit-rung"
-leaf fn 4 "\x01wasm\x00div"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "\x01wasm\x00f64-convert-i64"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
-leaf fn 9 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-caps
+module fn fn.wasm sha256:6db4d3b7115e741a363869f60df14bd328328a9baedfabc4bd48a45e02848ce6 2054 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.wasm.backend/d-rung-dbl-door"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "\x01wasm\x00div"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "\x01wasm\x00f64-convert-i64"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-rung-ddiv vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

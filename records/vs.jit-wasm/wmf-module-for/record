@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wmf-module-for
 source src/vs/jit_wasm.vs
 span sha256:65341a99cb133280fa7f01b7f65763492f858157daf14c7e0a35d825d706199b 1155
-module fn fn.wasm sha256:39f3f4a150821fd13fab185c9ba9dd133f0e831dc79225f1a6f61437c2d11110 4205 kind=1
+module fn fn.wasm sha256:16ac17bef4250042313cde37c5b6e59ec1ce2be39ee33e8ca820d19c3e37b424 7428 kind=1
 module meta meta.wasm sha256:b35ec94ad1b608da20a846f69960db354ae6508fb66c13d25841deecc19db398 701 kind=0
 leaf fn 0 "vs.jit-wasm/wmf-all-native?"
 leaf fn 1 "vs.jit-wasm/emit-gap"
@@ -48,7 +48,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/wmf-typeidxs
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc
 layout value

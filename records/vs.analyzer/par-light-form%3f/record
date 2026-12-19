@@ -42,7 +42,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/par-light-kids?
 inline vs.analyzer/par-light-q?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
 caps
 cons alloc
 layout value

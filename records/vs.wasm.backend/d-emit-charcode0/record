@@ -2,44 +2,48 @@ vs-record 1
 name vs.wasm.backend/d-emit-charcode0
 source src/vs/wasm/backend.vs
 span sha256:347574f49e744a4496bba38e41dbaf92d0b7785bed2af63aa19ac5d766a6cbb3 1206
-module fn fn.wasm sha256:b720a94e61f221b29d3b2b4c5a89142e68420b6f21e301a9df16cccee1e19137 1923 kind=1
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "vs.compiler-utils/dsl-list1"
-leaf fn 2 "vs.jit-wasm/-wcoff"
-leaf fn 3 "vs.jit-wasm/wu-fi-d1"
-leaf fn 4 "vs.compiler-utils/form-conj"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "\x01wasm\x00if"
-leaf fn 8 "\x02:-"
-leaf fn 9 "\x02:i32"
-leaf fn 10 "\x01wasm\x00bit-or"
-leaf fn 11 "\x01wasm\x00zero?"
-leaf fn 12 "vs.compiler-utils/dsl-list2"
-leaf fn 13 "\x01wasm\x00>=u"
-leaf fn 14 "\x01wasm\x00*"
-leaf fn 15 "\x01wasm\x00memory-size"
-leaf fn 16 "\x01wasm\x00bit-xor"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "vs.compiler-utils/dsl-list3"
-leaf fn 19 "\x01wasm\x00="
-leaf fn 20 "\x01wasm\x00i32-load"
-leaf fn 21 "\x01wasm\x00>"
-leaf fn 22 "\x02:offset"
-leaf fn 23 "vs.compiler-utils/dsl-list4"
-leaf fn 24 "\x01wasm\x00<u"
-leaf fn 25 "\x01wasm\x00i32-load8-u"
-leaf fn 26 "vs.compiler-utils/dsl-list6"
-leaf fn 27 "vs.wasm.backend/host-type"
-leaf fn 28 "lookup-value"
-leaf fn 29 "vs.compiler-utils/pair"
+module fn fn.wasm sha256:95765dc05203bb421cacb8264a8b3eb5a55d905c746ca21ce93286ae344c2671 1975 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/dsl-list1"
+leaf fn 4 "vs.jit-wasm/-wcoff"
+leaf fn 5 "vs.jit-wasm/wu-fi-d1"
+leaf fn 6 "vs.compiler-utils/form-conj"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:i32"
+leaf fn 12 "\x01wasm\x00bit-or"
+leaf fn 13 "\x01wasm\x00zero?"
+leaf fn 14 "vs.compiler-utils/dsl-list2"
+leaf fn 15 "\x01wasm\x00>=u"
+leaf fn 16 "\x01wasm\x00*"
+leaf fn 17 "\x01wasm\x00memory-size"
+leaf fn 18 "\x01wasm\x00bit-xor"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.compiler-utils/dsl-list3"
+leaf fn 21 "\x01wasm\x00="
+leaf fn 22 "\x01wasm\x00i32-load"
+leaf fn 23 "\x01wasm\x00>"
+leaf fn 24 "\x02:offset"
+leaf fn 25 "vs.compiler-utils/dsl-list4"
+leaf fn 26 "\x01wasm\x00<u"
+leaf fn 27 "\x01wasm\x00i32-load8-u"
+leaf fn 28 "vs.compiler-utils/dsl-list6"
+leaf fn 29 "vs.wasm.backend/host-type"
+leaf fn 30 "lookup-value"
+leaf fn 31 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-emit-jstype-host-leg
 inline vs.wasm.backend/d-eq-emit-bad?
 inline vs.wasm.backend/d-eq-emit-word-eq
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-charcode0 vs.wasm.backend/d-emit-jstype-host-leg vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

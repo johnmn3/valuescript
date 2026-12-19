@@ -8,6 +8,7 @@ vs.compiler-utils/pair
 vs.compiler-utils/pair-form
 vs.core/num-add
 vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

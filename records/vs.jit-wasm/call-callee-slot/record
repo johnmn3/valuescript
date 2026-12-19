@@ -9,7 +9,7 @@ leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "slot"
 leaf fn 4 "_slotRemap"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

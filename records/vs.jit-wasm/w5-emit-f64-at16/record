@@ -2,11 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64-at16
 source src/vs/jit_wasm.vs
 span sha256:21d1ba5f6f3af8fc888da8e3568392d1efed7fb67b67b252106742e4b98fd629 110
-module fn fn.wasm sha256:74dc9d154f29c96624f8c87e354d62bb7018a473d5e4e44a8d0acee695436ea4 437 kind=1
+module fn fn.wasm sha256:b667bd6d703a50d4879de721953abc9afd6dc2d8f86ce7b20b4e4fece6ca89c9 520 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

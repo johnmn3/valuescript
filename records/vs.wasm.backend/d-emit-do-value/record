@@ -2,26 +2,31 @@ vs-record 1
 name vs.wasm.backend/d-emit-do-value
 source src/vs/wasm/backend.vs
 span sha256:16fdde144c37960728d51ac969ed4df3677dbd89011371a4377ecec6a2253ec2 415
-module fn fn.wasm sha256:37f7c333464bb3544ea50bfa2ac058b818a182e099f56d25cbd5f60001818d4d 1585 kind=1
-module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
-leaf fn 0 "vs.jit-wasm/forms-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.compiler-utils/pair"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "clo-ebfd656133fd7001"
-leaf fn 6 "vs.compiler-utils/form-range"
-leaf fn 7 "vs.jit-wasm/forms-nth"
-leaf fn 8 "vs.wasm.backend/d-emit-typed"
-leaf fn 9 "\x01wasm\x00do"
-leaf fn 10 "vs.compiler-utils/pair-form"
-leaf fn 11 "vs.compiler-utils/form-conj"
-leaf fn 12 "vs.compiler-utils/dsl-list*"
-leaf fn 13 "vs.compiler-utils/pair-mt"
-leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
-leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+module fn fn.wasm sha256:481db7ea69a2174989a30ac57b311003fcf619a301c6758cb985c2506f5d9f9f 1850 kind=1
+module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
+leaf fn 0 "forms"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.compiler-utils/pair"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "clo-ebfd656133fd7001"
+leaf fn 8 "vs.compiler-utils/form-range"
+leaf fn 9 "vs.wasm.backend/d-emit-typed"
+leaf fn 10 "\x01wasm\x00do"
+leaf fn 11 "vs.compiler-utils/pair-form"
+leaf fn 12 "vs.compiler-utils/form-conj"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "vs.compiler-utils/pair-mt"
+leaf clo-ebfd656133fd7001 0 "forms"
+leaf clo-ebfd656133fd7001 1 "vs.jit-wasm/ir-get"
+leaf clo-ebfd656133fd7001 2 "vs.wasm.backend/d-emit-stmt"
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-do-value vs.wasm.backend/d-emit-stmt vs.jit-wasm/w5-arr-aset? vs.jit-wasm/w5-arr-aset-shape? vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

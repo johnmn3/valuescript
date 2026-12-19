@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-unintern-arm
 source src/vs/jit_wasm.vs
 span sha256:40136cf8cbeec7658fbb3e6452a78b0bf857491bb2d9ba195cf3c488610bc26d 1482
-module fn fn.wasm sha256:06cf8e46f3158f6e372047c2bfdd9e1d18686e4f3f92bb2e941a96c67edbedff 1403 kind=1
+module fn fn.wasm sha256:6f1fef8c21f4447de4fca02b3a31b133e4be8beb22adbd71b704cb75c429c44b 2186 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-lt"
@@ -18,13 +18,14 @@ leaf fn 11 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 12 "vs.jit.wasm-builder/local-get"
 leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 15 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-dcall
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-d1
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:interop "_uninternFi"]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]] :long]]]
-typed 0 any,any,any,any,any>long fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long :long] :long]]]
+typed 0 any,any,any,long,long>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-unintern-arm vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

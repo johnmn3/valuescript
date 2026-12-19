@@ -2,20 +2,22 @@ vs-record 1
 name vs.analyzer/cost-claim-key?
 source src/vs/analyzer.vs
 span sha256:31878e7d8755111b6aa06fff08a84e287b24769b04797b9829cfd34d7068cd67 325
-module fn fn.wasm sha256:5b96908336df78676b020f06b59fbae5385dc8ef3ed7e3c569f0e6c624bc2fcd 1539 kind=1
+module fn fn.wasm sha256:8be3d4593651a695391d745e5140403bc0e5fcf5707151dcebe1067ec964da6d 1694 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "name"
-leaf fn 2 "vs.reader/keyword-ns"
-leaf fn 3 "no-alloc"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "alloc"
-leaf fn 6 "sink-only"
-leaf fn 7 "unboxed"
-leaf fn 8 "balanced"
-leaf fn 9 "sigma"
-leaf fn 10 "vs.cost"
-leaf fn 11 "certs"
-leaf fn 12 "claims"
+leaf fn 2 "vs.core/rt-kw-text"
+leaf fn 3 "vs.core/prog--namespace--1"
+leaf fn 4 "no-alloc"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "alloc"
+leaf fn 7 "sink-only"
+leaf fn 8 "unboxed"
+leaf fn 9 "balanced"
+leaf fn 10 "sigma"
+leaf fn 11 "vs.cost"
+leaf fn 12 "certs"
+leaf fn 13 "claims"
+inline vs.reader/keyword-ns
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value

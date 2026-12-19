@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-test-generic
 source src/vs/wasm/backend.vs
 span sha256:84f37d894830885d41fb4a8e724cc341ea525025c03b99ca81ef03c8780f16fd 1670
-module fn fn.wasm sha256:e0b3aa8fd631e76f1699423f02592ab30cdf6f083905f40c1f3c16ba60c8c5cc 4439 kind=1
+module fn fn.wasm sha256:5e4078e3979769ed030a35d4d13c08c560855aa5edc75f1847367c5bd2c17d86 4479 kind=1
 module meta meta.wasm sha256:0e339008446d6ca7292b15e075b900d076a5951bc9494aa14c96f426fb71e33d 816 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-emit-typed-node"
@@ -23,43 +23,44 @@ leaf fn 15 "0"
 leaf fn 16 "vs.wasm.backend/host-type"
 leaf fn 17 "lookup-value"
 leaf fn 18 "vs.wasm.backend/host-type-f64"
-leaf fn 19 "vs.jit-wasm/w5-uni-env?"
-leaf fn 20 "vs.jit-wasm/numbox-scratch"
-leaf fn 21 "vs.core/num-ge"
-leaf fn 22 "vs.core/num-add"
-leaf fn 23 "l"
-leaf fn 24 "str"
-leaf fn 25 "vs.reader-host/sym"
-leaf fn 26 "\x01wasm\x00if"
-leaf fn 27 "\x02:-"
-leaf fn 28 "\x02:i32"
-leaf fn 29 "\x01wasm\x00zero?"
-leaf fn 30 "\x01wasm\x00local-tee"
-leaf fn 31 "\x01wasm\x00>=u"
-leaf fn 32 "\x01wasm\x00*"
-leaf fn 33 "\x01wasm\x00memory-size"
-leaf fn 34 "vs.compiler-utils/dsl-list1"
-leaf fn 35 "\x01wasm\x00bit-xor"
-leaf fn 36 "\x01wasm\x00bit-or"
-leaf fn 37 "\x01wasm\x00bit-and"
-leaf fn 38 "\x01wasm\x00="
-leaf fn 39 "\x01wasm\x00i32-load"
-leaf fn 40 "\x02:offset"
-leaf fn 41 "vs.compiler-utils/dsl-list4"
-leaf fn 42 "vs.compiler-utils/dsl-list6"
-leaf fn 43 "vs.jit-wasm/wu-fi-tr"
-leaf fn 44 "vs.wasm.backend/callee"
-leaf fn 45 "vs.compiler-utils/dsl-list*"
-leaf fn 46 "vs.wasm.backend/gap-mode"
-leaf fn 47 "deref"
-leaf fn 48 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 49 "UNI-GAP"
-leaf fn 50 "w5-emit-test-generic: a host-call frame"
-leaf fn 51 "println"
-leaf fn 52 "vs.jit-wasm/emit-gap"
-leaf fn 53 "\x02:dsl-gap"
-leaf fn 54 "vs.core/rt-kvmap-own"
-leaf fn 55 "throw-error"
+leaf fn 19 "vs.jit-wasm/w5-env-get"
+leaf fn 20 "vs.jit-wasm/w6-mt-host"
+leaf fn 21 "vs.jit-wasm/numbox-scratch"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "vs.core/num-add"
+leaf fn 24 "l"
+leaf fn 25 "str"
+leaf fn 26 "vs.reader-host/sym"
+leaf fn 27 "\x01wasm\x00if"
+leaf fn 28 "\x02:-"
+leaf fn 29 "\x02:i32"
+leaf fn 30 "\x01wasm\x00zero?"
+leaf fn 31 "\x01wasm\x00local-tee"
+leaf fn 32 "\x01wasm\x00>=u"
+leaf fn 33 "\x01wasm\x00*"
+leaf fn 34 "\x01wasm\x00memory-size"
+leaf fn 35 "vs.compiler-utils/dsl-list1"
+leaf fn 36 "\x01wasm\x00bit-xor"
+leaf fn 37 "\x01wasm\x00bit-or"
+leaf fn 38 "\x01wasm\x00bit-and"
+leaf fn 39 "\x01wasm\x00="
+leaf fn 40 "\x01wasm\x00i32-load"
+leaf fn 41 "\x02:offset"
+leaf fn 42 "vs.compiler-utils/dsl-list4"
+leaf fn 43 "vs.compiler-utils/dsl-list6"
+leaf fn 44 "vs.jit-wasm/wu-fi-tr"
+leaf fn 45 "vs.wasm.backend/callee"
+leaf fn 46 "vs.compiler-utils/dsl-list*"
+leaf fn 47 "vs.wasm.backend/gap-mode"
+leaf fn 48 "deref"
+leaf fn 49 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 50 "UNI-GAP"
+leaf fn 51 "w5-emit-test-generic: a host-call frame"
+leaf fn 52 "println"
+leaf fn 53 "vs.jit-wasm/emit-gap"
+leaf fn 54 "\x02:dsl-gap"
+leaf fn 55 "vs.core/rt-kvmap-own"
+leaf fn 56 "throw-error"
 leaf meta 0 "vs.wasm.backend/d-emit-test-generic"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -79,14 +80,16 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/w5-uni-env?
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-test-generic vs.wasm.backend/d-emit-typed vs.wasm.backend/d-emit-typed-node vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

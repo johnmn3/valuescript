@@ -1,0 +1,6 @@
+not
+str
+vs.analyzer-scope/nsc-add-def!
+vs.analyzer/user-def-meta?
+vs.macros/and-core
+vs.macros/defn-core

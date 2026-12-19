@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ksr-init-slots
 source src/vs/analyzer.vs
 span sha256:c078dce4e6a33f657f69a694b4185c5c2c0e370929437a1c321cc7155fcac5a6 1325
-module fn fn.wasm sha256:86c3df6c717f9207880c1318876da3d2dc060fa3021a2dd43de3b5fa70e7b20c 4493 kind=1
+module fn fn.wasm sha256:ca7b99a239d4f466177293009330b2bf7eabb77a33fa1415e5564fdcdc726a63 4648 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/accumulator-3"
@@ -15,10 +15,12 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.core/num-ge"
 leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.reader/keyword-ns"
-leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.core/rt-kw-text"
+leaf fn 13 "vs.core/prog--namespace--1"
+leaf fn 14 "vs.analyzer/accumulator-2"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-vec-push
+inline vs.reader/keyword-ns
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc

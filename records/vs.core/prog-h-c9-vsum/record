@@ -3,7 +3,7 @@ name vs.core/prog-h-c9-vsum
 source src/vs/core.vs
 span sha256:bec7f5c2cfaf86c9d0b841d8bf1a8befd1bbfc2481eae885b2a55e1c10e536f1 1075
 module fn fn.wasm sha256:ea342cb154262413adbfb1862d2e2511f8659b1fe50768ab32b0e31a0cb483f3 4640 kind=1
-module clo-d85722d13f351ff0 clo-d85722d13f351ff0.wasm sha256:402e478ae328de2c376c5f2db2b61651b554f7a7dc92d098f6dbe05fe56a772e 429 kind=1 cid=clo-d85722d13f351ff0 capc=0 argc=2
+module clo-d85722d13f351ff0 clo-d85722d13f351ff0.wasm sha256:9f9b1108d6f6efa85ebfe8c46e43473777e708742e92fea41669f6ebe9018c7e 429 kind=1 cid=clo-d85722d13f351ff0 capc=0 argc=2
 module clo-c4817e62c137141e clo-c4817e62c137141e.wasm sha256:a425876500f9c72e1eb6c907015e9fc264c4b6d13bc377738d1f270e85a7b27c 1948 kind=1 cid=clo-c4817e62c137141e capc=3 argc=1
 module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
 leaf fn 0 "vs.core/rt-vec?"
@@ -66,6 +66,6 @@ caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-c9-vsum vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:cli/stdout vs.core/prog-h-c9-vsum vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog-h-c9-vsum vs.core/prog-h-fold-site vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
-cons alloc raw-memory
+cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -33,7 +33,7 @@ leaf fn 26 "vs.core/rt-vec-lit"
 inline vs.analyzer/ty-prelude-scheme
 inline vs.analyzer/ty-starts?
 inline vs.analyzer/ty-term
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :ambiguous]]]]
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 cons alloc
 layout value

@@ -11,6 +11,7 @@ reader-symbol?
 reset!
 str
 string-ends-with?
+vs.analyzer-scope/nsc-add-def!
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer-scope/nsc-mark-private!
 vs.analyzer-scope/nsc-name
@@ -26,6 +27,7 @@ vs.analyzer/cost-meta-with-cert
 vs.analyzer/cost-record-note!
 vs.analyzer/cost-sigma-note!
 vs.analyzer/cost-wants-cert?
+vs.analyzer/def-declared-mark!
 vs.analyzer/def-init-fn
 vs.analyzer/def-meta-form
 vs.analyzer/def-meta-kind

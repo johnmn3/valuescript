@@ -7,7 +7,7 @@ leaf fn 0 "\x01wasm\x00f64-load"
 leaf fn 1 "\x01wasm\x00+"
 leaf fn 2 "vs.compiler-utils/dsl-list3"
 leaf fn 3 "vs.compiler-utils/dsl-list2"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

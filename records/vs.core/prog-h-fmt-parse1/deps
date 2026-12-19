@@ -2,6 +2,7 @@ vs.core/num-add
 vs.core/num-equals
 vs.core/num-gt
 vs.core/num-lt
+vs.core/num-sub
 vs.core/prog-h-fmt-at
 vs.core/prog-h-fmt-bad-index
 vs.core/prog-h-fmt-bad-precision
@@ -21,7 +22,6 @@ vs.core/prog-h-fmt-sp
 vs.core/prog-h-fmt-unknown
 vs.core/rt-accnew
 vs.core/rt-accpush
-vs.core/rt-dbl-bits
 vs.core/rt-passoc
 vs.core/rt-scat
 vs.macros/defn-core

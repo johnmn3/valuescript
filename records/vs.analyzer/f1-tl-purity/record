@@ -17,7 +17,7 @@ leaf fn 10 "vs.analyzer/f1-purity"
 leaf fn 11 "transduce"
 inline vs.analyzer/f1-join
 inline vs.analyzer/f1-tl-init?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

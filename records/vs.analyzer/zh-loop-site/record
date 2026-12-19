@@ -59,7 +59,7 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-push-seed!
 inline vs.analyzer/zh-seed-sym
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-loop-site vs.analyzer/shape-off? System/getenv
 cons alloc

@@ -11,7 +11,7 @@ leaf fn 4 "vs.analyzer-scope/nsc-excluded?"
 leaf fn 5 "--vs-redef/"
 leaf fn 6 "str"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 :string [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value

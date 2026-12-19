@@ -19,7 +19,7 @@ leaf meta 10 "vs.core/rt-vec-lit"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

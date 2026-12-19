@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-cat-ix
 source src/vs/core.vs
 span sha256:996bc381b5071f2478c3d12885e239656c092cb84cb865abe2577fbee8dae5d2 419
-module fn fn.wasm sha256:cc75265ec53aadff3df866de6732b8371a0260f54ceec29b8b268444dfd22dc7 7783 kind=1
+module fn fn.wasm sha256:9fc829d619de94775d9e0d51e87228666d77b2612760bc28d6086d505b6a3930 7935 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-hof-at"
@@ -20,6 +20,7 @@ inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+typed 0 any,long,any,any,any,any>any fn$t0
 caps
 cons alloc
 layout value

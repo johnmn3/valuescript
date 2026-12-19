@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-emit-guarded-node-i32-read
 source src/vs/jit_wasm.vs
 span sha256:4fa7a99691756436da8559e679245a279a68bb176c52975760f007ec319b0353 1562
-module fn fn.wasm sha256:cca4e2348a7fdd1f94370c9967a18c04b1b8ddece74d76fdef3d2b604b7ce96a 976 kind=1
+module fn fn.wasm sha256:cb2956a8e96e82c569db6c103492eaaf9b160c2574f9af721e24ca8d4da92805 1032 kind=1
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/memory-size"
 leaf fn 2 "vs.jit.wasm-builder/i32-const-int"
@@ -14,8 +14,9 @@ leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 8 "vs.jit.wasm-builder/i32-load"
 leaf fn 9 "vs.jit.wasm-builder/i32-eq"
 leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 11 "vs.core/rt-lng-bits"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] :long]]]
-typed 0 any,any,any,any>long fn$t0
+typed 0 any,any,any,long>long fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

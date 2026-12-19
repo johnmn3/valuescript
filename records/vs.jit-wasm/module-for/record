@@ -14,7 +14,7 @@ leaf fn 7 "vs.jit-wasm/-u41-declare-root?"
 leaf fn 8 "vs.jit.runtime-abi/decl-module-for"
 leaf fn 9 "vs.jit-wasm/w5-module-for"
 inline vs.jit-wasm/w3-root-host-call?
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit.runtime-abi/wext-root-module-for"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] :keyword]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

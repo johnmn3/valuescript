@@ -45,7 +45,7 @@ inline vs.analyzer/accumulator-2
 inline vs.analyzer/local-head?
 inline vs.analyzer/mx-core-ns?
 inline vs.analyzer/mx-sym-named?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

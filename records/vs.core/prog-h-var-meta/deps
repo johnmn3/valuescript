@@ -7,6 +7,7 @@ vs.core/prog-h-core-macro?
 vs.core/prog-h-doc-meta-of
 vs.core/prog-h-misc-bidx
 vs.core/prog-h-misc-read1
+vs.core/prog-h-var-meta-declared?
 vs.core/rt-kvmap-own
 vs.core/rt-meta-defkey
 vs.core/rt-mksym2

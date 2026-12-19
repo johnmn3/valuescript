@@ -40,7 +40,7 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 [:or :nil t4] [:or :nil t5]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t4]] :boolean]]]
 caps
 cons alloc
 layout value

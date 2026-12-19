@@ -13,7 +13,7 @@ leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "vs.analyzer/f1-purity"
 leaf fn 8 "pure"
 leaf fn 9 "vs.core/num-equals"
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]
 caps
 cons alloc
 layout value

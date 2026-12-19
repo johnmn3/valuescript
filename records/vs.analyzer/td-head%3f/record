@@ -9,7 +9,7 @@ leaf fn 2 "vs.analyzer/sbv-core-fn-head?"
 leaf fn 3 "vs.analyzer/java-lowering?"
 leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/gd-site?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 :string t1 t2 [:or :nil t3] [:or :nil t4]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 :string t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] :boolean]]]
 caps
 cons alloc
 layout value

@@ -14,7 +14,7 @@ leaf fn 7 "vs.jit.wasm-builder/i32-eq"
 leaf fn 8 "vs.jit.wasm-builder/i32-or"
 inline vs.jit-wasm/w6k-emit-lo
 inline vs.jit-wasm/w6k-scratch
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/i32-or"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

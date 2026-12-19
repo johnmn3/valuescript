@@ -39,7 +39,7 @@ inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/machine-type
 inline vs.jit.wasm-numtype/mt->result-byte
 inline vs.jit.wasm-numtype/numeric-type?
-type 1 [:all [t0] [] [:fn [[t0 :none] :keyword]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] [:or :nil t1]] [:Seqable [:or :nil t1] [:or :nil t2]] [:Seqable [:or :nil t1] [:or :nil t4]] [:Seqable [:or :nil t1] [:or :nil t5]] [:Seqable [:or :nil t1] [:or :nil t6]] [:Seqable [:or :nil t1] [:or :nil t7]] [:Seqable [:or :nil t2] [:or :nil t2]] [:Seqable [:or :nil t2] [:or :nil t3]] [:Seqable [:or :nil t3] [:or :nil t2]] [:Seqable [:or :nil t4] [:or :nil t1]] [:Seqable [:or :nil t5] [:or :nil t1]] [:Seqable [:or :nil t6] [:or :nil t1]] [:Seqable [:or :nil t7] [:or :nil t1]]] [:fn [[t0 [:or :nil t1]] :keyword]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

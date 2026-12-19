@@ -50,7 +50,7 @@ inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/shape-off?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 [:or :nil t4] [:or :nil t5]] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t4]] :long]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/rvm-hit vs.analyzer/shape-off? System/getenv
 cons alloc

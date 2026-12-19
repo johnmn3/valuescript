@@ -2,29 +2,33 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-uni-reduce
 source src/vs/wasm/backend.vs
 span sha256:c95437c9d5871e644dbf56df4d0ece6b19e43c5f2aa4fafa8052f8020dd824da 662
-module fn fn.wasm sha256:21c2236272e6cd98136e266bd2f9ce6f7f4e5142b3305b7bbe79bb0d0e52e645 1324 kind=1
-leaf fn 0 "vs.jit-wasm/ir-interop-target"
-leaf fn 1 "vs.wasm.backend/d-host-operand-c"
-leaf fn 2 "vs.jit-wasm/uni-reduce-pre-off"
-leaf fn 3 "vs.core/num-ge"
-leaf fn 4 "vs.jit-wasm/uni-reduce-pre-slot"
-leaf fn 5 "w6-emit-uni-reduce: an unresolvable self name (the current frame gaps)"
-leaf fn 6 "vs.wasm.backend/d-w6-emit-self-name"
-leaf fn 7 "vs.compiler-utils/form-nth"
-leaf fn 8 "vs.jit-wasm/uni-r1-fi"
-leaf fn 9 "vs.jit-wasm/uni-reduce-reducer-off"
-leaf fn 10 "vs.jit-wasm/uni-reduce-init"
-leaf fn 11 "vs.compiler-utils/dsl-list4"
-leaf fn 12 "vs.wasm.backend/callee"
-leaf fn 13 "vs.compiler-utils/dsl-list*"
-leaf fn 14 "vs.wasm.backend/host-type"
-leaf fn 15 "lookup-value"
-leaf fn 16 "vs.compiler-utils/pair"
+module fn fn.wasm sha256:e01ef60fa2f9219755d70a3dcddb6fb38c2df7a03221913aa61b7143f7e743cc 1355 kind=1
+leaf fn 0 "target"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.jit-wasm/uni-reduce-pre-off"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.jit-wasm/uni-reduce-pre-slot"
+leaf fn 6 "w6-emit-uni-reduce: an unresolvable self name (the current frame gaps)"
+leaf fn 7 "vs.wasm.backend/d-w6-emit-self-name"
+leaf fn 8 "vs.compiler-utils/form-nth"
+leaf fn 9 "vs.jit-wasm/uni-r1-fi"
+leaf fn 10 "vs.jit-wasm/uni-reduce-reducer-off"
+leaf fn 11 "vs.jit-wasm/-ir-args"
+leaf fn 12 "vs.compiler-utils/dsl-list4"
+leaf fn 13 "vs.wasm.backend/callee"
+leaf fn 14 "vs.compiler-utils/dsl-list*"
+leaf fn 15 "vs.wasm.backend/host-type"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.compiler-utils/pair"
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/uni-reduce-init
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-w6-emit-uni-reduce vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

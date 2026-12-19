@@ -29,7 +29,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-locals0
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
 caps
 cons alloc
 layout value

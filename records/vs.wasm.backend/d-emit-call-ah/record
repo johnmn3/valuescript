@@ -2,39 +2,54 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-ah
 source src/vs/wasm/backend.vs
 span sha256:888f338663e31f9ec08d5feca7272bc32393cf0128614cabca60b8021ea4704f 831
-module fn fn.wasm sha256:b827c7d788fef7f01f1cf7ca65cd597e0cb797223075efb41ae8148584c6c98d 1664 kind=1
-module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:a30f172360f8e711d856a970a2ac72d01915653dc7c7ef0038a24c40a25de02e 483 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
+module fn fn.wasm sha256:a3fba49376c62bd9100fda6910de123fca293bd77476366935d1b2582862c3a7 3299 kind=1
+module clo-b609b10e5d9bc972 clo-b609b10e5d9bc972.wasm sha256:e938ae63e98245528a3e365b6f10b5cbd43319f06b87747800e89881de6164a6 2806 kind=1 cid=clo-b609b10e5d9bc972 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-ah-locals"
 leaf fn 2 "identity"
-leaf fn 3 "vs.jit-wasm/-vcount"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "vs.jit-wasm/call-self-slot"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.wasm.backend/d-emit-self-call"
-leaf fn 9 "vs.wasm.backend/d-emit-call"
-leaf fn 10 "vs.jit-wasm/w5-ah-mark-env"
-leaf fn 11 "clo-b609b10e5d9bc972"
-leaf fn 12 "vs.compiler-utils/form-range"
-leaf fn 13 "vs.compiler-utils/pair-form"
-leaf fn 14 "vs.compiler-utils/pair-mt"
-leaf fn 15 "vs.wasm.backend/d-rel-all"
-leaf fn 16 "\x01wasm\x00do"
-leaf fn 17 "vs.compiler-utils/form-conj"
-leaf fn 18 "vs.compiler-utils/dsl-list*"
-leaf fn 19 "vs.compiler-utils/pair"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.jit-wasm/-ACCB-TK"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "fn"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "slot"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.wasm.backend/d-emit-self-call"
+leaf fn 13 "vs.wasm.backend/d-emit-call"
+leaf fn 14 "vs.jit-wasm/w5-ah-mark-env"
+leaf fn 15 "clo-b609b10e5d9bc972"
+leaf fn 16 "vs.compiler-utils/form-range"
+leaf fn 17 "vs.compiler-utils/pair-form"
+leaf fn 18 "vs.compiler-utils/pair-mt"
+leaf fn 19 "vs.wasm.backend/d-rel-all"
+leaf fn 20 "\x01wasm\x00do"
+leaf fn 21 "vs.compiler-utils/form-conj"
+leaf fn 22 "vs.compiler-utils/dsl-list*"
+leaf fn 23 "vs.compiler-utils/pair"
 leaf clo-b609b10e5d9bc972 0 "\x01wasm\x00set!"
-leaf clo-b609b10e5d9bc972 1 "vs.jit-wasm/-vnth"
-leaf clo-b609b10e5d9bc972 2 "l"
-leaf clo-b609b10e5d9bc972 3 "str"
-leaf clo-b609b10e5d9bc972 4 "vs.reader-host/sym"
-leaf clo-b609b10e5d9bc972 5 "vs.compiler-utils/dsl-list3"
+leaf clo-b609b10e5d9bc972 1 "vs.jit-wasm/-ACCB-TK"
+leaf clo-b609b10e5d9bc972 2 "lookup-value"
+leaf clo-b609b10e5d9bc972 3 "vs.core/num-equals"
+leaf clo-b609b10e5d9bc972 4 "vs.core/num-ge"
+leaf clo-b609b10e5d9bc972 5 "vs.jit-wasm/emit-gap"
+leaf clo-b609b10e5d9bc972 6 "vs.core/rt-lng-bits"
+leaf clo-b609b10e5d9bc972 7 "nth"
+leaf clo-b609b10e5d9bc972 8 "l"
+leaf clo-b609b10e5d9bc972 9 "str"
+leaf clo-b609b10e5d9bc972 10 "vs.reader-host/sym"
+leaf clo-b609b10e5d9bc972 11 "vs.compiler-utils/dsl-list3"
+leaf clo-b609b10e5d9bc972 12 "vs.core/num-lt"
+leaf clo-b609b10e5d9bc972 13 "vs.core/num-int"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/-vnth
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-call-plain
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-call-ah vs.jit-wasm/w5-ah-locals vs.jit-wasm/w5-ah-cand? vs.jit-wasm/w5-hold-scalar-node? vs.jit-wasm/w5-f3b? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

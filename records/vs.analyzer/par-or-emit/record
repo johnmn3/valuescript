@@ -9,7 +9,7 @@ leaf fn 2 "vs.analyzer/pass-fire!"
 leaf fn 3 "vs.analyzer/par-emit"
 leaf fn 4 "vs.analyzer/f1-emit"
 inline vs.analyzer/par-site?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] :string [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] :string [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/par-or-emit vs.analyzer/par-site? vs.analyzer/par-site?-judge vs.analyzer/par-on? System/getenv
 cons alloc

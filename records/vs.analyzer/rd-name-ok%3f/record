@@ -25,7 +25,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-sym
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string] :boolean]]]
 caps
 cons alloc
 layout value

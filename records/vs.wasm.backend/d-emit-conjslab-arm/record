@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-conjslab-arm
 source src/vs/wasm/backend.vs
 span sha256:edd2649d49b9de0f0c3da094f12399106ca59a2e6ed974ab5c039ecb3122e7ed 2548
-module fn fn.wasm sha256:713fdd9e6f9ab2c701fdab28b681dd01b870e3ff63cf7c8baef6fc72865adef1 6559 kind=1
+module fn fn.wasm sha256:e3e1bd03c524d5ab15947f92e7461c28b0c3ec12ecc8196773c3200289c6ebe9 6663 kind=1
 leaf fn 0 "l"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "str"
@@ -15,43 +15,47 @@ leaf fn 8 "vs.wasm.backend/callee"
 leaf fn 9 "vs.compiler-utils/dsl-list*"
 leaf fn 10 "\x01wasm\x00do"
 leaf fn 11 "\x01wasm\x00set!"
-leaf fn 12 "vs.wasm.backend/d-host-operand-c"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
-leaf fn 14 "vs.compiler-utils/form-nth"
-leaf fn 15 "vs.jit-wasm/w6k-scratch"
-leaf fn 16 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
-leaf fn 17 "\x01wasm\x00if"
-leaf fn 18 "\x02:-"
-leaf fn 19 "\x02:i32"
-leaf fn 20 "\x01wasm\x00bit-and"
-leaf fn 21 "\x01wasm\x00>="
-leaf fn 22 "\x01wasm\x00="
-leaf fn 23 "\x01wasm\x00i32-load8-u"
-leaf fn 24 "vs.compiler-utils/dsl-list1"
-leaf fn 25 "vs.wasm.backend/unbox-int-form"
-leaf fn 26 "\x01wasm\x00block"
-leaf fn 27 "\x01conj-exit"
-leaf fn 28 "\x01wasm\x00loop"
-leaf fn 29 "\x01conj-next"
-leaf fn 30 "\x01wasm\x00br-if"
-leaf fn 31 "vs.jit-wasm/wu-fi-vj"
-leaf fn 32 "\x01wasm\x00+"
-leaf fn 33 "\x01wasm\x00br"
-leaf fn 34 "vs.compiler-utils/dsl-list6"
-leaf fn 35 "vs.wasm.backend/host-type"
-leaf fn 36 "lookup-value"
-leaf fn 37 "vs.compiler-utils/pair"
-leaf fn 38 "vs.core/num-add"
-leaf fn 39 "vs.core/num-double"
+leaf fn 12 "args"
+leaf fn 13 "vs.jit-wasm/ir-get"
+leaf fn 14 "vs.wasm.backend/d-host-operand-c"
+leaf fn 15 "vs.compiler-utils/dsl-list3"
+leaf fn 16 "vs.compiler-utils/form-nth"
+leaf fn 17 "vs.jit-wasm/w6k-scratch"
+leaf fn 18 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
+leaf fn 19 "\x01wasm\x00if"
+leaf fn 20 "\x02:-"
+leaf fn 21 "\x02:i32"
+leaf fn 22 "\x01wasm\x00bit-and"
+leaf fn 23 "\x01wasm\x00>="
+leaf fn 24 "\x01wasm\x00="
+leaf fn 25 "\x01wasm\x00i32-load8-u"
+leaf fn 26 "vs.compiler-utils/dsl-list1"
+leaf fn 27 "vs.wasm.backend/unbox-int-form"
+leaf fn 28 "\x01wasm\x00block"
+leaf fn 29 "\x01conj-exit"
+leaf fn 30 "\x01wasm\x00loop"
+leaf fn 31 "\x01conj-next"
+leaf fn 32 "\x01wasm\x00br-if"
+leaf fn 33 "vs.jit-wasm/wu-fi-vj"
+leaf fn 34 "\x01wasm\x00+"
+leaf fn 35 "\x01wasm\x00br"
+leaf fn 36 "vs.compiler-utils/dsl-list6"
+leaf fn 37 "vs.wasm.backend/host-type"
+leaf fn 38 "lookup-value"
+leaf fn 39 "vs.compiler-utils/pair"
+leaf fn 40 "vs.core/num-add"
+leaf fn 41 "vs.core/num-double"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-emit-conjslab-hostleg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/d-w6k-emit-coll-abs-of-local
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string [:any [:no-summary "vs.jit-wasm/scan-base"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string [:any [:interop "_scanBase"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 any,any,any,long,long>any fn$t0
 typed 1 any,any,any,double,double>any fn$t1
-caps
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-conjslab-arm vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

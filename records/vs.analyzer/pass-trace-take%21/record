@@ -23,7 +23,7 @@ leaf meta 9 "vs.core/rt-vec-lit"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[] [:vec [:any [:no-summary "vs.jit-wasm/rung-trace-take!"]]]]]
+type 1 [:fn [[] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
 caps
 cons alloc
 layout none

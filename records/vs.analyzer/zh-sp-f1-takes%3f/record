@@ -25,7 +25,7 @@ leaf fn 18 "vs.analyzer/f1-core-head?"
 leaf fn 19 "vec"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-on?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :boolean :nil]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-sp-f1-takes? vs.analyzer/f1-on? System/getenv
 cons alloc

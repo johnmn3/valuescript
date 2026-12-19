@@ -1,12 +1,11 @@
 vs.core/char-count
 vs.core/num-equals
-vs.core/num-ge
 vs.core/num-long
 vs.core/num-mul
-vs.core/rt-lng-bits
 vs.core/rt-text-subs2
 vs.macros/defn-core
 vs.reader/cursor-advance-byte
+vs.reader/past-i32?
 vs.reader/vs-all-digits?
 vs.reader/vs-number-finish
 vs.reader/vs-parse-digits

@@ -33,7 +33,7 @@ leaf meta 15 "vs.core/rt-vec-lit"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] [:or :nil t3]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/vs-analyze-children vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 cons alloc

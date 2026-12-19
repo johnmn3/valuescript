@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-apar-uses-children
 source src/vs/analyzer.vs
 span sha256:4e4e75ce8e28d87e2afe8ff5c69230a83a69afc11ed09db42eb1ed5e5b8880cc 189
-module fn fn.wasm sha256:5ce0ce36bc4b186e0f732d3d34b7a6e1ef5bf5e63ad1683990f297ba98df8eb8 2216 kind=1
+module fn fn.wasm sha256:ac23c815c81045b4c1b5d58db3bec1f380ab101f3de8040aefa30c446b8711e8 2244 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -10,6 +10,7 @@ leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/f6-apar-uses"
 leaf fn 5 "vs.core/num-add"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :long]]]
+typed 0 any,any>long fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

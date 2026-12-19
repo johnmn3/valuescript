@@ -34,7 +34,7 @@ leaf fn 27 "impure"
 inline vs.analyzer/f1-hof-kids-purity
 inline vs.analyzer/f1-kids-purity
 inline vs.analyzer/f1-local?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any [:interop "get"]]]]]
 caps
 cons alloc
 layout value

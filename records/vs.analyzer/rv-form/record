@@ -29,7 +29,7 @@ leaf fn 22 "vs.analyzer/rv-direct-form"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/shape-off?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/rv-form vs.analyzer/shape-off? System/getenv
 cons alloc

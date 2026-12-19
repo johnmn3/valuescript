@@ -18,7 +18,7 @@ leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "vs.core/num-ge"
 inline vs.analyzer/leg-assoc-odd?
 inline vs.analyzer/leg-nest-cut
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] :boolean]]]
 caps
 cons alloc
 layout value

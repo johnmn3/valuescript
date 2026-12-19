@@ -48,7 +48,7 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t5] [:Join :nil [:or :nil t4] [:or :nil t6]] [:Join :nil [:or :nil t4] [:or :nil t7]]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t3]] [:or :nil t4]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t5] [:Join :nil [:or :nil t4] [:or :nil t6]] [:Join :nil [:or :nil t4] [:or :nil t7]]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] [:or :nil t4]]]]
 caps
 cons alloc
 layout value

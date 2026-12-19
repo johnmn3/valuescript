@@ -27,7 +27,7 @@ leaf fn 20 "vs.core/rt-lng-bits"
 leaf fn 21 "vs.core/num-equals"
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/d-raw-kind=
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long :long [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/w5-aset-stmt-vt"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list5"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long :long [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.core/rt-flist5"]]]]]
 caps
 cons alloc
 layout value

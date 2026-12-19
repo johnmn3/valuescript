@@ -22,7 +22,7 @@ leaf fn 15 "vs.compiler-utils/form-conj"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

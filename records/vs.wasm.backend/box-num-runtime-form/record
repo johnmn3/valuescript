@@ -34,7 +34,7 @@ leaf fn 27 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

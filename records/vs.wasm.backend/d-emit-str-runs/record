@@ -3,7 +3,7 @@ name vs.wasm.backend/d-emit-str-runs
 source src/vs/wasm/backend.vs
 span sha256:c07d3bfabab62f161f1596fff251ace69c66eeb740bd811063c447714fc89b45 834
 module fn fn.wasm sha256:56e7ab6d29be59f1110365da505c5bd40df3da94f60f5976c8221cafd0a0a219 4607 kind=1
-module clo-6cc235fdd858705f clo-6cc235fdd858705f.wasm sha256:1be5a4da61c8cd875a0a7e0e8f992a5e32d23307faf73d71fa2f9186dcc22c36 534 kind=1 cid=clo-6cc235fdd858705f capc=4 argc=1
+module clo-6cc235fdd858705f clo-6cc235fdd858705f.wasm sha256:9c46dbc8bde839167e9a1d0a491fba52fca80d8820ade8fae222125f83316d9a 940 kind=1 cid=clo-6cc235fdd858705f capc=4 argc=1
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
 leaf fn 2 "vs.core/num-lt"
@@ -33,15 +33,20 @@ leaf fn 25 "vs.compiler-utils/dsl-list2"
 leaf fn 26 "vs.wasm.backend/host-type"
 leaf fn 27 "vs.compiler-utils/pair"
 leaf fn 28 "vs.core/num-double"
-leaf clo-6cc235fdd858705f 0 "vs.core/num-add"
-leaf clo-6cc235fdd858705f 1 "vs.wasm.backend/d-host-operand-c"
+leaf clo-6cc235fdd858705f 0 "args"
+leaf clo-6cc235fdd858705f 1 "vs.jit-wasm/ir-get"
+leaf clo-6cc235fdd858705f 2 "vs.core/rt-lng-bits"
+leaf clo-6cc235fdd858705f 3 "vs.wasm.backend/d-host-operand-c"
+leaf clo-6cc235fdd858705f 4 "vs.core/num-add"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-wcoff"]] [:any [:no-summary "vs.jit-wasm/ir-call-argc"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:any [:no-summary "vs.jit-wasm/frame-count"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 any,any,any,any,long,any>any fn$t0
 typed 1 any,any,any,any,double,any>any fn$t1
-caps
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-str-runs vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

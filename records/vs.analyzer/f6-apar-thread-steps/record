@@ -13,7 +13,7 @@ leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-add"
 inline vs.analyzer/f6-apar-spell
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
 layout value

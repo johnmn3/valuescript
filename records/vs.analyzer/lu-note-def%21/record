@@ -45,7 +45,7 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-add-fresh!
 inline vs.analyzer/lu-fresh-name?
-type 1 [:all [t0 t1] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] :nil]]]
+type 1 [:all [t0] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :nil]]]
 caps
 cons alloc
 layout value

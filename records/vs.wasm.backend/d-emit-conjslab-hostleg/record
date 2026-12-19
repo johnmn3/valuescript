@@ -14,7 +14,7 @@ leaf fn 7 "vs.wasm.backend/callee"
 leaf fn 8 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string :string] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] :string :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout none

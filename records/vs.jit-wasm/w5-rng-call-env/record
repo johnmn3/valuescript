@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rng-call-env
 source src/vs/jit_wasm.vs
-span sha256:194505d6e82419ad897000292e9a25470d038dfa67d32448e272f041bf61c3bf 2334
-module fn fn.wasm sha256:af82def296cb1835fc6bd078aefaad51637b82f48938fd39d44bf8f2688b81a5 20234 kind=1
+span sha256:53dbb0d315ee3dceee9169ffb4b12f1d4975e6f603319c014cec3296eef3e4f6 2346
+module fn fn.wasm sha256:77854d34840ce4937105b5c0ff212dccddff704ddf116c995ae88e95097db13c 20294 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -21,13 +21,13 @@ leaf fn 14 "vs.core/num-add"
 leaf fn 15 "vs.core/num-le"
 leaf fn 16 "vs.core/num-ge"
 leaf fn 17 "vs.core/rt-vec-lit"
-leaf fn 18 "vs.core/rt-dbl-bits"
-leaf fn 19 "vs.jit-wasm/w5-rng-env"
-leaf fn 20 "vs.jit-wasm/w5-rng-add"
-leaf fn 21 "vs.jit-wasm/w5-rng-sub"
-leaf fn 22 "vs.jit-wasm/w5-rng-mul"
-leaf fn 23 "vs.jit-wasm/w5-rng-band"
-leaf fn 24 "kind"
+leaf fn 18 "vs.jit-wasm/w5-rng-env"
+leaf fn 19 "vs.jit-wasm/w5-rng-add"
+leaf fn 20 "vs.jit-wasm/w5-rng-sub"
+leaf fn 21 "vs.jit-wasm/w5-rng-mul"
+leaf fn 22 "vs.jit-wasm/w5-rng-band"
+leaf fn 23 "kind"
+leaf fn 24 "vs.core/rt-dbl-bits"
 leaf fn 25 "vs.jit-wasm/w5-rng-ushr"
 leaf fn 26 "vs.core/num-gt"
 leaf fn 27 "nth"

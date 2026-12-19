@@ -49,7 +49,7 @@ inline vs.analyzer/h8-local
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sym
 inline vs.analyzer/zh-walk-kids
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 caps
 cons alloc
 layout value

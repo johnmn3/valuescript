@@ -27,7 +27,7 @@ leaf fn 20 "\x01wasm\x00+"
 leaf fn 21 "vs.compiler-utils/dsl-list6"
 leaf fn 22 "vs.compiler-utils/dsl-list5"
 inline vs.wasm.backend/lsym
-type 1 [:fn [[:string :string :string :string] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]
+type 1 [:fn [[:string :string :string :string] [:any [:no-summary "vs.core/rt-flist3"]]]]
 caps
 cons alloc
 layout none

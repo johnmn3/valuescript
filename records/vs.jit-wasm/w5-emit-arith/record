@@ -30,7 +30,7 @@ leaf meta 12 "vs.core/rt-vec-lit"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/i32-add"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :keyword]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

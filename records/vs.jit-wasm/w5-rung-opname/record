@@ -102,7 +102,7 @@ leaf fn 95 "vs.core/num-max"
 inline vs.jit-wasm/w5-f3d?
 inline vs.jit-wasm/w5-f3h?
 inline vs.jit-wasm/w5-f5?
-type 1 [:all [t0] [] [:fn [[t0] :long]]]
+type 1 [:fn [[[:any :call-any]] :long]]
 typed 0 any>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv

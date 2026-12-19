@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-typed-raw
 source src/vs/wasm/backend.vs
 span sha256:f3631c3a904ab55cf223de63c6efc21b9ed3cd0d268ea6e700c8fac7511f3372 1879
-module fn fn.wasm sha256:345d3d98a543c5c3081dc135ef99008d2092cf6c850ee358317709358196259c 3318 kind=1
+module fn fn.wasm sha256:2f834e67c28fe5da8b0ac9e9426323330188a3b60b79502641d2cd0da1bd71d9 3527 kind=1
 module meta meta.wasm sha256:da35957950a388816c8d4a1044f3025b48da2c26f0c6a6693d5690398724bb8b 1275 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.jit-wasm/w5-typed-raw-slots"
@@ -24,21 +24,26 @@ leaf fn 16 "vs.compiler-utils/dsl-list3"
 leaf fn 17 "vs.compiler-utils/acc+"
 leaf fn 18 "vs.compiler-utils/acc-list"
 leaf fn 19 "long"
-leaf fn 20 "vs.jit-wasm/w5-rung-mt"
-leaf fn 21 "vs.jit-wasm/w5-guard-k"
-leaf fn 22 "vs.jit-wasm/w5-guard-remap-on"
-leaf fn 23 "vs.jit-wasm/w5-typed-raw-watch!"
-leaf fn 24 "vs.jit-wasm/w5-rung-type?"
-leaf fn 25 "vs.wasm.backend/d-emit-rung"
-leaf fn 26 "vs.compiler-utils/pair"
-leaf fn 27 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 28 "vs.compiler-utils/pair-form"
-leaf fn 29 "vs.jit-wasm/w5-typed-raw-noted?"
-leaf fn 30 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 31 "some?"
-leaf fn 32 "\x01wasm\x00do"
-leaf fn 33 "vs.compiler-utils/form-conj"
-leaf fn 34 "vs.compiler-utils/dsl-list*"
+leaf fn 20 "body"
+leaf fn 21 "vs.jit-wasm/ir-get"
+leaf fn 22 "vs.jit-wasm/w5-rung-mt"
+leaf fn 23 "params"
+leaf fn 24 "vs.jit-wasm/ir-count"
+leaf fn 25 "vs.jit-wasm/w5-guard-k"
+leaf fn 26 "vs.jit-wasm/w5-guard-remap-on"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "vs.jit-wasm/w5-typed-raw-watch!"
+leaf fn 29 "vs.jit-wasm/w5-rung-type?"
+leaf fn 30 "vs.wasm.backend/d-emit-rung"
+leaf fn 31 "vs.compiler-utils/pair"
+leaf fn 32 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 33 "vs.compiler-utils/pair-form"
+leaf fn 34 "vs.jit-wasm/w5-typed-raw-noted?"
+leaf fn 35 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 36 "some?"
+leaf fn 37 "\x01wasm\x00do"
+leaf fn 38 "vs.compiler-utils/form-conj"
+leaf fn 39 "vs.compiler-utils/dsl-list*"
 leaf meta 0 "vs.wasm.backend/d-typed-raw"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,11 +66,14 @@ leaf meta 18 "list"
 leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/param-count
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :boolean t6 t7] [:Join :boolean t7 t8] [:Join t9 :boolean t6] [:Seqable t3 [:or :nil t9]] [:Seqable t5 t10]] [:fn [[t0 t1 t2 t3 t4 t5] [:or :nil [:tuple [:any [:no-summary "vs.compiler-utils/dsl-list*"]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Conj [:or :nil t2] :long t6] [:Counted [:or :nil t2]] [:Counted t7] [:Join :boolean t8 t9] [:Join :boolean t9 t10] [:Join :nil [:tuple t4 :boolean] :nil] [:Join t11 :boolean t8] [:Seqable [:or :nil t2] t13] [:Seqable t3 [:or :nil t11]] [:Seqable t5 t7] [:Seqable t7 t12]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3 [:or :nil t4] t5] [:or :nil [:tuple [:any [:no-summary "vs.form-runtime/makeList"]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-typed-raw vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

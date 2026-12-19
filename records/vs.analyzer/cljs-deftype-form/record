@@ -37,7 +37,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/form-slice
-type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "vs.macros/expand-cljs-deftype-leg"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

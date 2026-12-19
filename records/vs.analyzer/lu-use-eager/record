@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-eager
 source src/vs/analyzer.vs
 span sha256:89acca26e2f607155319b4a84754fa06724766e48e8198d0f56fed4b29926e73 1168
-module fn fn.wasm sha256:53cd3140d0841d1d6c4e9856147f36c11dde81ae0b3bf22b7fdd4e4b62bf6c1e 13977 kind=1
+module fn fn.wasm sha256:fd750c668c59885a2a067c785737b95faee03014e50a0bdbcb20a6dd36c5109c 14020 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "do"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -21,7 +21,8 @@ leaf fn 14 "case"
 leaf fn 15 "vs.core/num-ge"
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-use-from
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
+typed 0 any,any,any,any,any,any,any>long fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-typekey-pred-sf
 source src/vs/jit_wasm.vs
 span sha256:3a44ce3442d6a5922da99f7a62a01c34097666d1a0cc90145799273e0f8a64a4 1113
-module fn fn.wasm sha256:1b2afa6435ec765bbd73ccfa17e20b62ee27ae44ecad8e5231cb72b5321e3b6b 4860 kind=1
+module fn fn.wasm sha256:9705b97d3083f12cde633553493ed1e6659849ce77bec710e8e088bf2ed169ec 5013 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand"
@@ -30,7 +30,8 @@ leaf fn 23 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/call-arg
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil [:tuple :long :long :long :long]] [:any [:interop "_slabFormFi"]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil [:tuple :long :long :long :long]] :long :long] :long]]]
+typed 0 any,any,any,any,long,any>long fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

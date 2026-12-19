@@ -4,7 +4,7 @@ source src/vs/analyzer.vs
 span sha256:198571f29d56a9090e4e037f28cc3fc89355e22b1565020efd084f2d80f860a3 144
 module fn fn.wasm sha256:090fe38f09eedd6ecbaa461d83e56df9c8be029ee5512299ef314b2511f0044c 868 kind=1
 leaf fn 0 "vs.analyzer/scope-local"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value

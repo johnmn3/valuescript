@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep-all
 source src/vs/jit_wasm.vs
 span sha256:0eb9f507aee5d08b41baade03bfdbed250efd44a7aaf5fe5c9673c1dadf6cfdc 301
-module fn fn.wasm sha256:c3d4a8d93406d7df07a49eefa86f9b033f904946f0ddabba962c34dcccc73a71 12693 kind=1
+module fn fn.wasm sha256:20948a679096f631ee087e37fb687f098de25dba310ca47cf4b21ba26bd2701c 12839 kind=1
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -26,7 +26,8 @@ inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-cx-index
 inline vs.jit-wasm/w5-emit-cx-keep
 inline vs.jit-wasm/w5-hold-mt?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t3] t5]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] :long [:or :nil t2]] :nil]]]
+typed 0 any,any,long,any>any fn$t0
 caps
 cons alloc
 layout value

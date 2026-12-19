@@ -2,14 +2,17 @@ vs-record 1
 name vs.analyzer/sc-kids-ok?
 source src/vs/analyzer.vs
 span sha256:6c80b76aba032726db9777f88c4aac21dbd53d2206ee58b8baf2d223675110cc 177
-module fn fn.wasm sha256:b20227aeb87919c6a2a2dce48952ecf3736ea2b5617f860f48181ea3a3027e2f 1546 kind=1
+module fn fn.wasm sha256:7fbf51ae26dfdf5545f7fc10257b642f433a567f7a44cecc5e20b5a66a2767f3 1728 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/sc-ok?"
 leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-double"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long t5] [:Arith :add t2 :long t6]] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 t3 [:or :nil t4]] :boolean]]]
+typed 0 any,any,any,long,long,any,any>any fn$t0
+typed 1 any,any,any,double,double,any,any>any fn$t1
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -21,7 +21,7 @@ leaf fn 14 "vs.analyzer/accumulator-concat"
 leaf fn 15 "vs.analyzer/make-list"
 inline vs.analyzer/scope-local
 inline vs.analyzer/vs-form-tail
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 :string [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

@@ -36,7 +36,7 @@ leaf fn 29 "cljs.test/"
 leaf fn 30 "vs.analyzer/clj-test-head?"
 inline vs.analyzer/local-head?
 inline vs.analyzer/ls-core-name?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :boolean]]]
 caps
 cons alloc
 layout value

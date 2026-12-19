@@ -8,7 +8,7 @@ leaf fn 1 "vs.analyzer/reader-symbol"
 leaf fn 2 "vs.analyzer/accumulator-2"
 leaf fn 3 "vs.analyzer/make-list"
 leaf fn 4 "vs.analyzer/ua-block"
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :nil [:or :nil t1] [:or :nil t2]] :nil]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :nil [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :nil]]]
 caps
 cons alloc
 layout none

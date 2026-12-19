@@ -30,7 +30,7 @@ inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/pl-arg-of?
 inline vs.analyzer/pl-subst-arg
 inline vs.analyzer/pl-top-site?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t3]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] :boolean]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-site-with? vs.analyzer/pl-top-site? vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

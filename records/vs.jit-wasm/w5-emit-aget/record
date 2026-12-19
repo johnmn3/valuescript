@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-aget
 source src/vs/jit_wasm.vs
 span sha256:ceeaa8a9666e5e522a0f5eaa195ef0f514f8fa7d8967b26160b727994281af4f 1861
-module fn fn.wasm sha256:ae3505aeb3901140c4f031fab1c90cbbcdf71ca52462273d64ea77d6bdc44e3d 2245 kind=1
+module fn fn.wasm sha256:86c4ae9020c49d158481c5af5d959931ad3cfe468b36b1b3b03635857534d133 2276 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
@@ -36,6 +36,7 @@ inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
+typed 0 any,any,any>long fn$t0
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-aget vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc

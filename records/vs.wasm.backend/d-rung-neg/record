@@ -2,19 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-rung-neg
 source src/vs/wasm/backend.vs
 span sha256:b675a3d80d61424623788ee42c31301fb93163759b9972c6636c3cc5d0b28f0e 721
-module fn fn.wasm sha256:774cf3655bfa6eb1975211d1aadf897051fd981f2a67ab252df0563e259eb535 1228 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.wasm.backend/d-emit-rung"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 5 "\x01wasm\x00-"
-leaf fn 6 "vs.compiler-utils/dsl-list3"
-leaf fn 7 "vs.wasm.backend/d-long-checked"
-leaf fn 8 "\x01wasm\x00f64-neg"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-caps
+module fn fn.wasm sha256:bcb95683da08305bc3aa51d3175161540d2a0dd5e2036f6b2edcff58558d4b31 1271 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 7 "\x01wasm\x00-"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.wasm.backend/d-long-checked"
+leaf fn 10 "\x01wasm\x00f64-neg"
+leaf fn 11 "vs.compiler-utils/dsl-list2"
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-rung-neg vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

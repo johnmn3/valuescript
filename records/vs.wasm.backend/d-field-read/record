@@ -36,7 +36,7 @@ inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,any,long>any fn$t0
 caps
 cons alloc

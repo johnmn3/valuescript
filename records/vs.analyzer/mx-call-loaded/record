@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/mx-call-loaded
 source src/vs/analyzer.vs
 span sha256:490b0dc6865e398eaec650746840f0f3ed8b5fe622a6fb2d0a9dbb91c0429096 736
-module fn fn.wasm sha256:173c1b59f7b7de9d91c519c21896142ad22c4cd3111305e21231450c47329a3f 1450 kind=1
+module fn fn.wasm sha256:5d80df9cc7c94d416e1815b895b0c414201c96d6b96e84e8b08c5113a595c162 1485 kind=1
 module meta meta.wasm sha256:c9bd1a4dedd9fa5894523ff0ef9d08ef928d6300eda66ddb9515577c431ece8a 695 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/prog-h-misc-form-val"
@@ -14,9 +14,10 @@ leaf fn 6 "vs.core/rt-supersede"
 leaf fn 7 "vs.core/prog--apply--2"
 leaf fn 8 "vs.core/prog-h-pm-user"
 leaf fn 9 "vs.core/prog-h-cpr"
-leaf fn 10 "vs.reader/read-string-all"
-leaf fn 11 "vs.core/num-equals"
-leaf fn 12 "vs.analyzer/rt-loc-unplace"
+leaf fn 10 "vs.reader/make-reader-all"
+leaf fn 11 "vs.reader/vs-read-all"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.analyzer/rt-loc-unplace"
 leaf meta 0 "vs.analyzer/mx-call-loaded"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,7 +34,8 @@ leaf meta 12 "vs.core/rt-vec-lit"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]]
+inline vs.reader/read-string-all
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-fnth"]] [:any [:no-summary "vs.core/rt-fnth"]]] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]
 caps
 cons alloc
 layout value

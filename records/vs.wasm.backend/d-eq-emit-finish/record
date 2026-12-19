@@ -12,7 +12,7 @@ leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 caps
 cons alloc
 layout value

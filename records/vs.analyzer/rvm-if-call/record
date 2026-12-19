@@ -44,7 +44,7 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rvm-arg
 inline vs.analyzer/rvm-if-arm
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

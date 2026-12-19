@@ -17,7 +17,7 @@ leaf fn 10 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 :string t2 t3] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:or :nil t1] :string t2 t3] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 caps
 cons alloc
 layout none

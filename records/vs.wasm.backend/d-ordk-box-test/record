@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-ordk-box-test
 source src/vs/wasm/backend.vs
 span sha256:e9cde69218091d9b94b4705fadf86de05d5d6eea60763e5393d5cf3f68a700fe 1674
-module fn fn.wasm sha256:b5608f03a4d328116ffa2b88c5872560c47253a90a93c019e892c1dd710437a4 4695 kind=1
+module fn fn.wasm sha256:fdc7c522d30da1009088bf983842502fe4ef567eca2c39091236f8e16ccf859f 4632 kind=1
 module meta meta.wasm sha256:df7b67d5cc2dd7a64fee3c3553cee1003a09e7054701d31172ece35891ebcacb 1033 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -18,35 +18,38 @@ leaf fn 10 "\x01wasm\x00<"
 leaf fn 11 "\x01wasm\x00>"
 leaf fn 12 "\x01wasm\x00<="
 leaf fn 13 "\x01wasm\x00>="
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 16 "vs.wasm.backend/d-ah-hook"
-leaf fn 17 "vs.compiler-utils/pair-form"
-leaf fn 18 "vs.wasm.backend/rt-pos-link"
-leaf fn 19 "\x01wasm\x00if"
-leaf fn 20 "\x02:-"
-leaf fn 21 "\x02:i32"
-leaf fn 22 "\x01wasm\x00<u"
-leaf fn 23 "\x01wasm\x00-"
-leaf fn 24 "\x01wasm\x00local-tee"
-leaf fn 25 "vs.compiler-utils/dsl-list3"
-leaf fn 26 "\x01wasm\x00bit-xor"
-leaf fn 27 "vs.core/num-ge"
-leaf fn 28 "vs.core/num-lt"
-leaf fn 29 "vs.core/num-bnot"
-leaf fn 30 "\x01wasm\x00bit-or"
-leaf fn 31 "\x01wasm\x00zero?"
-leaf fn 32 "vs.compiler-utils/dsl-list2"
-leaf fn 33 "\x01wasm\x00>=u"
-leaf fn 34 "\x01wasm\x00*"
-leaf fn 35 "\x01wasm\x00memory-size"
-leaf fn 36 "vs.compiler-utils/dsl-list1"
-leaf fn 37 "vs.wasm.backend/d-emit-test-generic"
-leaf fn 38 "\x01wasm\x00="
-leaf fn 39 "\x01wasm\x00i32-load"
-leaf fn 40 "\x02:offset"
-leaf fn 41 "vs.compiler-utils/dsl-list4"
-leaf fn 42 "vs.compiler-utils/dsl-list6"
+leaf fn 14 "args"
+leaf fn 15 "vs.jit-wasm/ir-get"
+leaf fn 16 "value"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 19 "vs.wasm.backend/d-ah-hook"
+leaf fn 20 "vs.compiler-utils/pair-form"
+leaf fn 21 "vs.wasm.backend/rt-pos-link"
+leaf fn 22 "\x01wasm\x00if"
+leaf fn 23 "\x02:-"
+leaf fn 24 "\x02:i32"
+leaf fn 25 "\x01wasm\x00<u"
+leaf fn 26 "\x01wasm\x00-"
+leaf fn 27 "\x01wasm\x00local-tee"
+leaf fn 28 "vs.compiler-utils/dsl-list3"
+leaf fn 29 "\x01wasm\x00bit-xor"
+leaf fn 30 "vs.core/num-ge"
+leaf fn 31 "vs.core/num-lt"
+leaf fn 32 "vs.core/num-bnot"
+leaf fn 33 "\x01wasm\x00bit-or"
+leaf fn 34 "\x01wasm\x00zero?"
+leaf fn 35 "vs.compiler-utils/dsl-list2"
+leaf fn 36 "\x01wasm\x00>=u"
+leaf fn 37 "\x01wasm\x00*"
+leaf fn 38 "\x01wasm\x00memory-size"
+leaf fn 39 "vs.compiler-utils/dsl-list1"
+leaf fn 40 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 41 "\x01wasm\x00="
+leaf fn 42 "\x01wasm\x00i32-load"
+leaf fn 43 "\x02:offset"
+leaf fn 44 "vs.compiler-utils/dsl-list4"
+leaf fn 45 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-ordk-box-test"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,13 +69,16 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-ordk-box-test vs.wasm.backend/d-emit-typed vs.wasm.backend/d-emit-typed-node vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

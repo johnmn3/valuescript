@@ -51,7 +51,7 @@ inline vs.analyzer/pl-on?
 inline vs.analyzer/pl-plain-fn?
 inline vs.analyzer/pl-silent?
 inline vs.analyzer/pl-vec-hof
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-sink-source vs.analyzer/pl-on? System/getenv
 cons alloc

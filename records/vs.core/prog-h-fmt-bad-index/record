@@ -1,20 +1,20 @@
 vs-record 1
 name vs.core/prog-h-fmt-bad-index
 source src/vs/core.vs
-span sha256:10bccdcbb14f7fc9afa11219f94d034225e8a892cc9993ca9cf9f31003837984 401
-module fn fn.wasm sha256:775b566f728488e2344052913194ee3f4bd5872dd8d18379ae37528cd6832c80 1058 kind=1
-leaf fn 0 "vs.core/rt-dbl-bits"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "Format argument index: (not representable as int)"
-leaf fn 3 "Illegal format argument index = "
-leaf fn 4 "vs.core/rt-str1"
-leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "java.util."
-leaf fn 7 "IllegalFormatArgumentIndexException"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "\x02:index"
-leaf fn 10 "vs.core/rt-passoc"
-leaf fn 11 "throw-error"
+span sha256:f3867e76c389a96e8c8ea917609876eaaba0bfa23274773fd06a2a20ebf53d2f 407
+module fn fn.wasm sha256:4c3f49ed3e4e127738202ac8457fd6d13a0e43cdd89201935f1a5756c921b822 1223 kind=1
+leaf fn 0 "Format argument index: (not representable as int)"
+leaf fn 1 "Illegal format argument index = "
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/rt-scat"
+leaf fn 4 "java.util."
+leaf fn 5 "IllegalFormatArgumentIndexException"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "\x02:index"
+leaf fn 8 "vs.core/rt-passoc"
+leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
 inline vs.core/prog-h-fmt-ex
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
 caps

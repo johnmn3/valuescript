@@ -13,7 +13,7 @@ leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-equals"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

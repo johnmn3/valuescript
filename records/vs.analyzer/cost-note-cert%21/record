@@ -14,7 +14,7 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "nth"
 leaf fn 9 "conj"
 leaf fn 10 "reset!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :nil]]]
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[:string [:or :nil t0]] :nil]]]
 caps
 cons alloc
 layout value

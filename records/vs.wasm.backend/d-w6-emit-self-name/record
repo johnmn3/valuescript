@@ -22,7 +22,7 @@ leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "throw-error"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/uni-self-name-off"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

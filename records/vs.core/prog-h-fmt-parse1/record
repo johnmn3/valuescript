@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-fmt-parse1
 source src/vs/core.vs
-span sha256:f4dd4e4fc2e541186e7cc0cd57b66eab0c3bcb8231c4b75872659aed628dbf4b 3412
-module fn fn.wasm sha256:cf7d3c695ed2a9022da0c16aaf01216357ba6a236da54ddc6540c703f60e875e 58849 kind=1
+span sha256:456da5de373d2c4045c22f248d145eac16e472500d7c43d7204803c8874aa101 3430
+module fn fn.wasm sha256:48155b63dc5b59d5801564cb63141c820a2b65835bc8e6061b96f7bef66dd1ee 60083 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-strlen-gt?"
 leaf fn 2 "vs.core/rt-ssub"
@@ -27,23 +27,22 @@ leaf fn 20 "vs.core/prog-h-fmt-num"
 leaf fn 21 "vs.core/rt-seqat"
 leaf fn 22 "vs.core/num-gt"
 leaf fn 23 "vs.core/prog--bit-and--2"
-leaf fn 24 "vs.core/rt-dbl-bits"
-leaf fn 25 "Format argument index: (not representable as int)"
-leaf fn 26 "Illegal format argument index = "
-leaf fn 27 "vs.core/rt-str1"
-leaf fn 28 "IllegalFormatArgumentIndexException"
-leaf fn 29 "\x02:index"
-leaf fn 30 "vs.core/prog-h-fmt-flags-str"
-leaf fn 31 "Flags = '"
-leaf fn 32 "DuplicateFormatFlagsException"
-leaf fn 33 "\x02:flags"
-leaf fn 34 "vs.core/num-double"
-leaf fn 35 "IllegalFormatWidthException"
-leaf fn 36 "\x02:width"
-leaf fn 37 "IllegalFormatPrecisionException"
-leaf fn 38 "\x02:precision"
-leaf fn 39 "vs.core/rt-char-of-code"
-leaf fn 40 "vs.core/prog-h-fmt-check"
+leaf fn 24 "Format argument index: (not representable as int)"
+leaf fn 25 "Illegal format argument index = "
+leaf fn 26 "vs.core/rt-str1"
+leaf fn 27 "IllegalFormatArgumentIndexException"
+leaf fn 28 "\x02:index"
+leaf fn 29 "vs.core/prog-h-fmt-flags-str"
+leaf fn 30 "Flags = '"
+leaf fn 31 "DuplicateFormatFlagsException"
+leaf fn 32 "\x02:flags"
+leaf fn 33 "IllegalFormatWidthException"
+leaf fn 34 "\x02:width"
+leaf fn 35 "IllegalFormatPrecisionException"
+leaf fn 36 "\x02:precision"
+leaf fn 37 "vs.core/rt-char-of-code"
+leaf fn 38 "vs.core/prog-h-fmt-check"
+leaf fn 39 "vs.core/num-double"
 inline vs.core/prog-h-fmt-at
 inline vs.core/prog-h-fmt-bad-index
 inline vs.core/prog-h-fmt-bad-precision

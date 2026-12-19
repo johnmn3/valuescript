@@ -27,7 +27,7 @@ leaf fn 20 "vs.analyzer/def-local-form"
 leaf fn 21 "vs.analyzer/vs-analyze"
 leaf fn 22 "vs.analyzer/vs-def-core"
 inline vs.analyzer/def-reads-local?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
 caps
 cons alloc
 layout value

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-door-f64
 source src/vs/wasm/backend.vs
 span sha256:317aaedb0135a92571711ec390c407f7f51d0bfb44a86ccc88d0b6e9951e6923 978
-module fn fn.wasm sha256:310d8b841826fbd9b5cc42bcd0c53b9f9e339bbf47e56decb50d3866e95558ef 3773 kind=1
+module fn fn.wasm sha256:950fbbe77d510602fdee8fdcc59206cb0ee086792dea9c8fefedf51fec1683e8 4568 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -18,21 +18,27 @@ leaf fn 11 "str"
 leaf fn 12 "vs.reader-host/sym"
 leaf fn 13 "\x02:offset"
 leaf fn 14 "vs.compiler-utils/dsl-list4"
-leaf fn 15 "\x01wasm\x00+"
-leaf fn 16 "\x01wasm\x00i32-load"
-leaf fn 17 "\x01wasm\x00shl"
-leaf fn 18 "vs.wasm.backend/d-raw-idx"
-leaf fn 19 "vs.compiler-utils/dsl-list3"
-leaf fn 20 "vs.jit-wasm/w5-door-op"
-leaf fn 21 "\x01wasm\x00-"
-leaf fn 22 "\x01wasm\x00*"
-leaf fn 23 "vs.wasm.backend/d-door-f64"
-leaf fn 24 "vs.core/num-lt"
+leaf fn 15 "args"
+leaf fn 16 "vs.jit-wasm/ir-get"
+leaf fn 17 "\x01wasm\x00+"
+leaf fn 18 "\x01wasm\x00i32-load"
+leaf fn 19 "\x01wasm\x00shl"
+leaf fn 20 "vs.wasm.backend/d-raw-idx"
+leaf fn 21 "vs.compiler-utils/dsl-list3"
+leaf fn 22 "vs.jit-wasm/ir-count"
+leaf fn 23 "vs.jit-wasm/w5-door-op"
+leaf fn 24 "\x01wasm\x00-"
+leaf fn 25 "\x01wasm\x00*"
+leaf fn 26 "vs.wasm.backend/d-door-f64"
+leaf fn 27 "vs.core/num-lt"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-door-f64 vs.jit-wasm/w5-door-leaf vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

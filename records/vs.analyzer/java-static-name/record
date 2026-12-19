@@ -32,7 +32,7 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "string-concat-3"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "string-concat-3"]]]]]
 caps
 cons alloc
 layout value

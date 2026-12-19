@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/-c2-nth3
 source src/vs/core.vs
 span sha256:c39f0f5a3a2861b368ca14fc228b46d6db2d444511afbccf1b75da96da4a658c 600
-module fn fn.wasm sha256:59762802d2aa41eab2fcaebdbaf5137f50425c7aa4aa04f0ad5bed23eb2f6b71 5999 kind=1
+module fn fn.wasm sha256:4484c76e9a737f9dcbef0711a2104c9b88f3e303cff4dbb0505b81801808ffb5 3527 kind=1
 module meta meta.wasm sha256:6d90eb21219d93059824c4df254f55fbb159c5b68bbc7025f123cdfe2e037819 683 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/rt-num?"
@@ -24,8 +24,7 @@ leaf fn 16 "vs.core/__vs-listSeqArm"
 leaf fn 17 "alength"
 leaf fn 18 "vs.core/coll-nth-oob"
 leaf fn 19 "vs.core/num-double"
-leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "aget"
+leaf fn 20 "aget"
 leaf meta 0 "vs.core/-c2-nth3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

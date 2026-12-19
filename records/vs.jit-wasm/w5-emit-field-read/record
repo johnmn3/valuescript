@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-read
 source src/vs/jit_wasm.vs
 span sha256:4822cdca7570fcaccacbbaf6f9e905d90726cd8bffd240250aac98fca545fdf9 563
-module fn fn.wasm sha256:74d7a7a4af76c9a3d0ae5e3d42027e57e57ae3b990feb4d3d2ee670f4c592945 2526 kind=1
+module fn fn.wasm sha256:64cd390327d43d2b4f486168302410abc95719aaecc49fdb2beeddf3a4d5cd05 2222 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit.wasm-builder/i32-load"
@@ -17,8 +17,8 @@ leaf fn 10 "vs.jit.wasm-builder/i32-add"
 leaf fn 11 "vs.jit-wasm/wu-fi-d1"
 leaf fn 12 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 13 "vs.core/num-bnot"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
-typed 0 any,any,long>any fn$t0
+type 1 [:all [t0] [] [:fn [[t0 :long :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,long,long>any fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,8 +2,8 @@ vs-record 1
 name vs.jit-wasm/w6-is-error
 source src/vs/jit_wasm.vs
 span sha256:368dbdb12631d5287c2e6f891933aff80c9a28b8d6361943bf62b0571805b141 180
-module fn fn.wasm sha256:905364bc2c7b49bcee9a27598fcac936c96bab98ff10073669e6e5f6aadbc617 454 kind=1
-leaf fn 0 "vs.core/rt-dbl-bits"
+module fn fn.wasm sha256:49c5dbfa0676a1acf11862a0e7748e30422881e73c7335bbbfef34d3d958c385 500 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit.wasm-builder/i32-const"
 leaf fn 2 "vs.jit.wasm-builder/i32-and"
 leaf fn 3 "\x02:ok"

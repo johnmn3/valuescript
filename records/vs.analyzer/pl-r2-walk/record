@@ -20,7 +20,7 @@ leaf fn 13 "vs.analyzer/pl-let-last"
 leaf fn 14 "vs.analyzer/pl-let-source"
 leaf fn 15 "vs.analyzer/f1-walk"
 inline vs.analyzer/pl-noting?
-type 1 [:all [t0 t1 t2] [[:Join :nil [:or :nil t1] t2]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] :string] [:or :nil t1]]]]
+type 1 [:all [t0 t1 t2] [[:Join :nil [:or :nil t1] t2]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] :string] [:or :nil t1]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-r2-walk vs.analyzer/pl-sink-source vs.analyzer/pl-on? System/getenv
 cons alloc

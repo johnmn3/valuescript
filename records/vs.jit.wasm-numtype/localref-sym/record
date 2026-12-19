@@ -4,7 +4,7 @@ source src/vs/jit/wasm_numtype.vs
 span sha256:b68a29badd33ee9e1fe78803ee318c5f7cb1379d5cbaeefbf8b5466c80b57d14 53
 module fn fn.wasm sha256:aaab808a7be993417163295640d685ec0230c3c598aa4932f7e4b5fa8abbdbff 352 kind=1
 leaf fn 0 "vs.jit-wasm/-vnth"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/-vnth"]]]]]
+type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

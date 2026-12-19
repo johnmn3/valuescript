@@ -19,9 +19,7 @@ leaf clo-6e151ffce816a2b3 9 "vs.core/prog-h-fileseq-step"
 inline vs.core/prog--list--1
 inline vs.core/prog--str--1
 type 1 [:fn [[:nil] [:any [:no-summary "vs.core/frame-create"]]]]
-caps wasi:filesystem/preopens wasi:filesystem/types
-caps-path wasi:filesystem/preopens vs.core/prog--file-seq--1 vs.core/prog-h-fileseq-step vs.core/prog-h-fileseq-children wasi/path-readdir
-caps-path wasi:filesystem/types vs.core/prog--file-seq--1 vs.core/prog-h-fileseq-step vs.core/prog-h-fileseq-children wasi/path-readdir
-cons alloc raw-memory
+caps
+cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

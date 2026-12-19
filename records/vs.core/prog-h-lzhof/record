@@ -3,7 +3,7 @@ name vs.core/prog-h-lzhof
 source src/vs/core.vs
 span sha256:8b0fadafcc27fbd6805ba30cb1d6e2a5503ada532188a8d987c0fab8851fc854 78
 module fn fn.wasm sha256:51a57920a738a05992c5c36d1e610589e499f1f094d6f9cab6df7ce2176dff35 419 kind=1
-module clo-46d3a438020986f1 clo-46d3a438020986f1.wasm sha256:71c145bcb42916c61d42288282615c79e98e03154497e19ca27e91090b2072d9 361 kind=1 cid=clo-46d3a438020986f1 capc=4 argc=0
+module clo-46d3a438020986f1 clo-46d3a438020986f1.wasm sha256:86fef794d376377a1674b82557f4c1a1e6f28aa6feb40acadb03892ec35b0eda 384 kind=1 cid=clo-46d3a438020986f1 capc=4 argc=0
 module meta meta.wasm sha256:8c8d8531e58c113655d2ef928017771c5f8afc2717b3a70c6c00472a8a72f1c4 691 kind=0
 leaf fn 0 "clo-46d3a438020986f1"
 leaf fn 1 "vs.core/lazy-seq*"

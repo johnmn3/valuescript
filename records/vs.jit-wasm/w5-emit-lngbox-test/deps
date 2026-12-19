@@ -1,4 +1,4 @@
-vs.core/rt-dbl-bits
+vs.core/num-sub
 vs.jit-wasm/w5-emit-pow2
 vs.jit-wasm/w5-i64-const
 vs.jit-wasm/w5-op

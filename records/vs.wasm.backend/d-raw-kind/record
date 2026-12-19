@@ -6,7 +6,7 @@ module fn fn.wasm sha256:6426578aaa8698140f58bc6b3e9ddc9dd15b1c2e09c47533df1b42f
 leaf fn 0 "\x01wasm\x00i32-load"
 leaf fn 1 "\x02:offset"
 leaf fn 2 "vs.compiler-utils/dsl-list4"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist4"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

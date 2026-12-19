@@ -21,6 +21,7 @@ vs.reader/cursor-advance
 vs.reader/cursor-advance-byte
 vs.reader/cursor-peek-byte
 vs.reader/decimal-to-double
+vs.reader/past-i32?
 vs.reader/reader-error!
 vs.reader/vs-number-finish
 vs.reader/vs-octal-digits?

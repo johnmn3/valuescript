@@ -22,7 +22,7 @@ leaf fn 15 "vs.reader/reader-error!"
 leaf fn 16 "vs.analyzer-scope/nsmod-from"
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-compile-error!
-type 1 [:all [t0] [] [:fn [[:string [:or :nil :string] t0] [:any [:no-summary "vs.analyzer-scope/nsmod-from"]]]]]
+type 1 [:all [t0] [] [:fn [[:string [:or :nil :string] t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
 caps
 cons alloc
 layout value

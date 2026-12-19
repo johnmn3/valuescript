@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-typed-call
 source src/vs/wasm/backend.vs
 span sha256:dd13f1756ab3747b5872bdb31f5d1f570b1fc6f51194f5ea994eaa1a5a40eb30 2141
-module fn fn.wasm sha256:30d2c04423aeda196b9f5ec764405dbdcb402472e21493d9940fd1b41b2855f8 2053 kind=1
-module clo-319676700a15cb29 clo-319676700a15cb29.wasm sha256:1b0e4b530b980056747e18f7e02139f44b5c3c3c0ae896a6b612b31a088acb2a 819 kind=1 cid=clo-319676700a15cb29 capc=4 argc=1
+module fn fn.wasm sha256:f47bdb427d5f9988168c4722d9d68076d6cba498e57a4426f435ace786ac9c5f 2086 kind=1
+module clo-319676700a15cb29 clo-319676700a15cb29.wasm sha256:c4e87a03f1c833eaaca607dee7ebd864e8fdd8d120306df4df2f9b7963d74a32 862 kind=1 cid=clo-319676700a15cb29 capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
 leaf fn 2 "identity"
@@ -28,31 +28,36 @@ leaf fn 20 "\x01wasm\x00i64-reinterpret-f64"
 leaf fn 21 "vs.compiler-utils/dsl-list2"
 leaf fn 22 "vs.core/rt-vec-lit"
 leaf fn 23 "vs.jit-wasm/w5-door-site!"
-leaf fn 24 "long"
-leaf fn 25 "\x01wasm\x00if"
-leaf fn 26 "\x02:-"
-leaf fn 27 "\x02:i32"
-leaf fn 28 "vs.wasm.backend/d-box-local"
-leaf fn 29 "vs.compiler-utils/dsl-list6"
-leaf fn 30 "\x01wasm\x00do"
-leaf fn 31 "\x01wasm\x00drop"
-leaf fn 32 "vs.jit-wasm/w5-typed-calls-of"
-leaf fn 33 "vs.jit-wasm/uni-callee-name"
-leaf fn 34 "vs.jit-wasm/w5-typed-call-note!"
-leaf fn 35 "vs.wasm.backend/host-type"
-leaf fn 36 "lookup-value"
-leaf fn 37 "vs.compiler-utils/pair"
+leaf fn 24 "vs.core/rt-drop-own"
+leaf fn 25 "long"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "vs.wasm.backend/d-box-local"
+leaf fn 30 "vs.compiler-utils/dsl-list6"
+leaf fn 31 "\x01wasm\x00do"
+leaf fn 32 "\x01wasm\x00drop"
+leaf fn 33 "vs.jit-wasm/w5-typed-calls-of"
+leaf fn 34 "vs.jit-wasm/uni-callee-name"
+leaf fn 35 "vs.jit-wasm/w5-typed-call-note!"
+leaf fn 36 "vs.wasm.backend/host-type"
+leaf fn 37 "lookup-value"
+leaf fn 38 "vs.compiler-utils/pair"
 leaf clo-319676700a15cb29 0 "nth"
-leaf clo-319676700a15cb29 1 "long"
-leaf clo-319676700a15cb29 2 "vs.core/num-equals"
-leaf clo-319676700a15cb29 3 "vs.wasm.backend/d-emit-rung"
-leaf clo-319676700a15cb29 4 "double"
-leaf clo-319676700a15cb29 5 "vs.wasm.backend/d-host-operand-c"
+leaf clo-319676700a15cb29 1 "args"
+leaf clo-319676700a15cb29 2 "vs.jit-wasm/ir-get"
+leaf clo-319676700a15cb29 3 "long"
+leaf clo-319676700a15cb29 4 "vs.core/num-equals"
+leaf clo-319676700a15cb29 5 "vs.wasm.backend/d-emit-rung"
+leaf clo-319676700a15cb29 6 "double"
+leaf clo-319676700a15cb29 7 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/-wcoff"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-typed-call vs.wasm.backend/d-emit-rung vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

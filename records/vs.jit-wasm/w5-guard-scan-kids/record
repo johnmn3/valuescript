@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-scan-kids
 source src/vs/jit_wasm.vs
 span sha256:00908e67cdc887e8a36948a395c64b73e6a3be77d9b5974e365a673744d827a8 493
-module fn fn.wasm sha256:fc32c4acbcb2cbd415ea50a5bfe1d3fd7a0214279adc0137ad8f0213310e8ddb 7064 kind=1
+module fn fn.wasm sha256:e1fa5eae7881acfa1d069bf9d5eeebcc741e050c41fa803a626981991126b57b 7098 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref"
@@ -14,6 +14,7 @@ leaf fn 7 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 8 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/w5-guard-scan-seq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t1 :long] :long]]]
+typed 0 any,any,any,any>long fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

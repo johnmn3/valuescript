@@ -12,7 +12,7 @@ leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2 :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout none

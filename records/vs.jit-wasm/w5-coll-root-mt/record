@@ -2,11 +2,12 @@ vs-record 1
 name vs.jit-wasm/w5-coll-root-mt
 source src/vs/jit_wasm.vs
 span sha256:e756cedb9a524719dc04639f8ceb4b13cc0c475c93d9d3de4cb446f25e2f34ec 71
-module fn fn.wasm sha256:c1178fe18196d0f806a3a0a2918129f43f21aa0511255a0e9d1fb00d98cfe8ac 533 kind=1
+module fn fn.wasm sha256:60bf9d623970ba9181ec749623df5350c1a9d13b66064293253fc0782867320b 558 kind=1
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.jit-wasm/w6-mt-host"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

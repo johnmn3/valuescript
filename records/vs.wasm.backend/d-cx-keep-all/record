@@ -24,7 +24,7 @@ leaf fn 17 "vs.compiler-utils/dsl-list2"
 leaf fn 18 "vs.compiler-utils/form-conj"
 leaf fn 19 "vs.core/num-lt"
 inline vs.wasm.backend/d-cx-keep
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 :string t2 t3] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] :string [:or :nil t2] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

@@ -26,7 +26,7 @@ leaf fn 19 "gen"
 leaf fn 20 "vs.analyzer/f1-mapcat-ok?"
 inline vs.analyzer/f1-new-kind?
 inline vs.analyzer/f1-plain-source?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any :ambiguous]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

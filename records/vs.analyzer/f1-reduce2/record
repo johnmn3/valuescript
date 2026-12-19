@@ -47,7 +47,7 @@ leaf clo-504779a08560ed64 3 "vs.analyzer/accumulator-3"
 leaf clo-504779a08560ed64 4 "vs.analyzer/make-list"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-emit-names-ok?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f1-reduce2 vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

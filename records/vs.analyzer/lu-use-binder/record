@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-binder
 source src/vs/analyzer.vs
 span sha256:532f10a32c6a12c590df21fdbcedd357716f2580d65113bd784c77198f20df9e 1220
-module fn fn.wasm sha256:e795f57cda1638bda86e225dcdeeca1979d859716c8d02e7bc7c22298aadfe5a 5378 kind=1
+module fn fn.wasm sha256:dee2c4e9ef782a84c3923a4f6f962d21d3b4d176c65d0eb1c0c26b14a5f14679 5421 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -19,7 +19,8 @@ leaf fn 12 "vs.core/num-sub"
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
+typed 0 any,any,any,any,any,any,any>long fn$t0
 caps
 cons alloc
 layout value

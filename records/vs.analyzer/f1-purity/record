@@ -34,7 +34,7 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-kids-purity
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :string [:or :nil t1] t2] [:Join [:or :nil t1] :string [:or :nil t5]] [:Join [:or :nil t1] [:or :nil :string] t6] [:Join [:or :nil t1] t6 t7] [:Join t2 [:or :nil t1] t3] [:Join t2 t3 t4]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 caps
 cons alloc
 layout value

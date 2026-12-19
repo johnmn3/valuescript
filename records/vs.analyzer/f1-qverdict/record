@@ -28,7 +28,7 @@ leaf fn 21 "identity"
 leaf fn 22 "vs.analyzer/eo-qverdict"
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/f1-verdict-find
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.macros/purity-sym"]]]]
+type 1 [:fn [[[:or :nil :string]] [:any [:interop "get"]]]]
 caps
 cons alloc
 layout value

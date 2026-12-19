@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-var-meta-declared?
+source src/vs/core.vs
+span sha256:260ac8ef289c0c2f8991ce01cce46380bca3e1782db9ec098fb8ed7339662e95 326
+module fn fn.wasm sha256:8173d7dcccf5fed617d495a7107643201bb20c8e33d6d7fc2b17b398ecc18b2b 947 kind=1
+leaf fn 0 "\x02:declared"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/-c2-get3"
+leaf fn 3 "vs.core/rt-truthy?"
+leaf fn 4 "vs.core/rt-var-text"
+leaf fn 5 "vs.core/prog-h-misc-bidx"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-ssub-r"
+leaf fn 8 "vs.core/rt-meta-defkey"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-nil?"
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] :boolean]]]
+caps
+cons alloc
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

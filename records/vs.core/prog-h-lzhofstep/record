@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzhofstep
 source src/vs/core.vs
 span sha256:b5c5674c40ff89a5811ffc65afe2a9b9d15facdbec0abd09b3d9d1e8d7ed5ed7 1154
-module fn fn.wasm sha256:5d89a5f2cea7eb060298118437fc24ab51f72c833825cf966d739351bfa0c912 10206 kind=1
+module fn fn.wasm sha256:a03100df4909cd1c5b7de60f142a272a32647f5bd42c3bcc01848120a159c305 10270 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -39,6 +39,7 @@ inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzst
 inline vs.core/prog-h-lzval
 type 1 [:all [t0] [[:Counted t0]] [:fn [[:long [:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any [:no-summary "vs.core/rt-cell-rest"]] :long] [:any [:no-summary "vs.core/rt-nil"]]]]]
+typed 0 long,any,any,any>any fn$t0
 caps
 cons alloc
 layout value

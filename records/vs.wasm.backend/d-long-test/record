@@ -33,7 +33,7 @@ leaf fn 26 "9223372036854775808"
 leaf fn 27 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

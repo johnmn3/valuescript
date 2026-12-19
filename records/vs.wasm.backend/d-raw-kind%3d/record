@@ -9,7 +9,7 @@ leaf fn 2 "\x02:offset"
 leaf fn 3 "vs.compiler-utils/dsl-list4"
 leaf fn 4 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-raw-kind
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-nsresolve-arm
 source src/vs/jit_wasm.vs
 span sha256:8e28a8eecfdcf45be2859a2bf3a8d98178f01bb311b93ce680be05c5a32e2add 4232
-module fn fn.wasm sha256:e11930c31470a8440a88d6233cff67cb9b8f36fa9878870e7ff5db660b1703db 3983 kind=1
+module fn fn.wasm sha256:6077cb5ce19c820b54c3b7bbbdecf838ebba91bcfa565c2a6ee69b1bf7087781 4065 kind=1
 module meta meta.wasm sha256:abd15f1390fb3c10d237a8483f3df39afbba545bb48ba8e62493c61f953d6828 747 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"

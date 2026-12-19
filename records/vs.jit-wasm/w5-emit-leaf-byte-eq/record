@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-leaf-byte-eq
 source src/vs/jit_wasm.vs
 span sha256:ba9464e5d21f8424cc89b478fe9567cc7add395001582abe55bae451dede6cee 2333
-module fn fn.wasm sha256:b344f3a191c92bc7ebb13a9cec631b48758bf9ef1abb5412497634ae7e26bb47 1249 kind=1
+module fn fn.wasm sha256:5d42d3f3a5d0ea4dfdbb6e91805d9976f12b3c583eb47f437975c4c73acaed3b 1435 kind=1
 leaf fn 0 "vs.jit.wasm-builder/i32-const"
 leaf fn 1 "vs.jit.wasm-builder/local-set"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-block"
@@ -18,7 +18,9 @@ leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 12 "vs.jit.wasm-builder/i32-add"
 leaf fn 13 "vs.jit.wasm-builder/i32-load8-u"
 leaf fn 14 "\x02:ok"
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] :keyword]]]
+leaf fn 15 "vs.core/rt-lng-bits"
+type 1 [:all [t0] [] [:fn [[t0 :long :long :long :long] :keyword]]]
+typed 0 any,long,long,long,long>any fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

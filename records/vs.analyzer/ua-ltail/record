@@ -85,7 +85,7 @@ inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-recur
 inline vs.analyzer/ua-refuse!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :nil [:or :nil t1] t4] [:Join :nil t4 t5] [:Join [:or :nil t1] :nil t7] [:Join t4 :nil t6]] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-new"]] [:or :nil t1] [:or :nil t2] [:or :nil t3]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] :nil t6] [:Join t3 :nil t5]] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-new"]] [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] :nil]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

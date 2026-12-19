@@ -49,7 +49,7 @@ leaf fn 42 "vs.analyzer/accumulator-3"
 inline vs.analyzer/ls-core-name?
 inline vs.analyzer/ls-source
 inline vs.analyzer/shape-off?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/line-src-form vs.analyzer/shape-off? System/getenv
 cons alloc

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ed-simple-keys
 source src/vs/analyzer.vs
 span sha256:8d439a844e4aba568e7b00a3a38c261884d9df659f8ddefab0cba6849446195b 2123
-module fn fn.wasm sha256:75e0de269b64ce87d14673f0384cfa985e3206eca961b9929f43d2bc6a5a9a95 5271 kind=1
+module fn fn.wasm sha256:84975f4f075450ff29c301c46f8f38a571a4311d886fb2de040dd4cdbbc19cfe 5551 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -10,20 +10,22 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 leaf fn 5 "name"
 leaf fn 6 "str"
-leaf fn 7 "vs.reader/keyword-ns"
-leaf fn 8 "keys"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "get"
-leaf fn 11 "clojure.core"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.analyzer/accumulator-3"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "strs"
-leaf fn 16 "quote"
-leaf fn 17 "vs.analyzer/reader-symbol"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/accumulator-1"
-leaf fn 20 "vs.analyzer/__vs-jsConcat"
+leaf fn 7 "vs.core/rt-kw-text"
+leaf fn 8 "vs.core/prog--namespace--1"
+leaf fn 9 "keys"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "get"
+leaf fn 12 "clojure.core"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "strs"
+leaf fn 17 "quote"
+leaf fn 18 "vs.analyzer/reader-symbol"
+leaf fn 19 "vs.analyzer/accumulator-2"
+leaf fn 20 "vs.analyzer/accumulator-1"
+leaf fn 21 "vs.analyzer/__vs-jsConcat"
+inline vs.reader/keyword-ns
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 caps
 cons alloc

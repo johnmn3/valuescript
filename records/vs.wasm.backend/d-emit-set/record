@@ -2,29 +2,37 @@ vs-record 1
 name vs.wasm.backend/d-emit-set
 source src/vs/wasm/backend.vs
 span sha256:c3ce3f70cbe04ece7f02c97fd5c8582d186034061489dc0c1f7fcc7fcc66a913 326
-module fn fn.wasm sha256:8ac3245b0bc37c3a89c9bc3f675007bf5774e2557eb1b0f295d6afe6390700b2 1709 kind=1
-module clo-cac1d3445723e04a clo-cac1d3445723e04a.wasm sha256:404c217876642a38aa445001b802a6ca1ecb3cf89863247e009d8a57f25c7ca1 353 kind=1 cid=clo-cac1d3445723e04a capc=1 argc=1
+module fn fn.wasm sha256:69c507274490e833172aa60947378ac4876b332cf24e468846330fd61c04d756 1761 kind=1
+module clo-cac1d3445723e04a clo-cac1d3445723e04a.wasm sha256:42db24604da0676b8b676a5ebe6aa211c956c9ac3d6acf44011c08823d0f06d4 463 kind=1 cid=clo-cac1d3445723e04a capc=1 argc=1
 leaf fn 0 "vs.jit-wasm/wu-fi-d1"
-leaf fn 1 "vs.jit-wasm/ir-set-count"
-leaf fn 2 "clo-cac1d3445723e04a"
-leaf fn 3 "vs.jit-wasm/wu-fi-vc"
-leaf fn 4 "vs.compiler-utils/dsl-list0"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.jit-wasm/wu-fi-vj"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.wasm.backend/d-host-operand-c"
-leaf fn 10 "vs.compiler-utils/dsl-list2"
-leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "vs.jit-wasm/uni-set-off"
-leaf fn 13 "vs.wasm.backend/host-type"
-leaf fn 14 "lookup-value"
-leaf fn 15 "vs.compiler-utils/pair"
-leaf clo-cac1d3445723e04a 0 "vs.jit-wasm/set-item"
+leaf fn 1 "items"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "clo-cac1d3445723e04a"
+leaf fn 5 "vs.jit-wasm/wu-fi-vc"
+leaf fn 6 "vs.compiler-utils/dsl-list0"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "vs.jit-wasm/wu-fi-vj"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.wasm.backend/d-host-operand-c"
+leaf fn 12 "vs.compiler-utils/dsl-list2"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "set"
+leaf fn 15 "vs.jit-wasm/wasm-intern-str"
+leaf fn 16 "vs.wasm.backend/host-type"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.compiler-utils/pair"
+leaf clo-cac1d3445723e04a 0 "items"
+leaf clo-cac1d3445723e04a 1 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/ir-set-count
+inline vs.jit-wasm/set-item
+inline vs.jit-wasm/uni-set-off
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-set vs.wasm.backend/conj-all vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-boxed-read
 source src/vs/jit_wasm.vs
 span sha256:7e28d9c0a6dff3b93f6218946339dca2b4019a12355cacbcca5ddd0b6f307577 1384
-module fn fn.wasm sha256:1980636723af14ede41ea228f638c4fbbb081c4b1a1a598d66f0781557150136 4066 kind=1
+module fn fn.wasm sha256:01810a56a777f8530f4ee133fb16c538519cac11cb16cdb27f2859059853db31 4230 kind=1
 module meta meta.wasm sha256:d634bfa29cbe0c20be62cd1663cf8f682e1f242925d3e9cea7e8e8abf2479010 751 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -71,7 +71,7 @@ inline vs.jit-wasm/w5-emit-raw-kind2
 inline vs.jit-wasm/w5-emit-raw-test
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-raw-mem
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]] :long :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long :long :long] :keyword]]]
 caps
 cons alloc
 layout value

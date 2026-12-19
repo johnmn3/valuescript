@@ -18,7 +18,7 @@ leaf fn 11 "\x01wasm\x00shr"
 leaf fn 12 "shift-left-i32"
 leaf fn 13 "\x01wasm\x00shr-u"
 leaf fn 14 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

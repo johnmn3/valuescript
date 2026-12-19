@@ -10,7 +10,7 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/cvw-sub"
 leaf fn 6 "vs.analyzer/reader-accum-push"
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 caps
 cons alloc
 layout value

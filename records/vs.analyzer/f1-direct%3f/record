@@ -19,7 +19,7 @@ leaf fn 12 "pure"
 leaf fn 13 "js"
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/f1-local?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
 caps
 cons alloc
 layout value

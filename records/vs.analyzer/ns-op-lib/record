@@ -40,7 +40,7 @@ leaf fn 33 "vs.analyzer-scope/nsc-refer-ns!"
 leaf fn 34 "vs.analyzer-scope/register-refers"
 inline vs.analyzer/ns-loaded?
 inline vs.analyzer/ns-op-throw
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 [:or :nil t4]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 :string [:or :nil t1] t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer/cvw-map-names
 source src/vs/analyzer.vs
 span sha256:998c36cbf597474f34209ea8939022259437931e9d81827a141bebf46a1bd76f 276
-module fn fn.wasm sha256:170db6eb2b97bcac30e285207c2fc93beabba6feaf100d430daa2ec657c5ae17 1344 kind=1
+module fn fn.wasm sha256:6103ce4522ea2c8bb9fbeaf7c427342751f286353ed37e285ebd715e7d860e5e 1499 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
-leaf fn 5 "vs.reader/keyword-ns"
-leaf fn 6 "vs.analyzer/vs-kw-text"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 5 "vs.core/rt-kw-text"
+leaf fn 6 "vs.core/prog--namespace--1"
+leaf fn 7 "vs.analyzer/vs-kw-text"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-vector"
 inline vs.analyzer/cvw-ukw?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps

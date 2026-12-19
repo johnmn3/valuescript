@@ -2,26 +2,26 @@ vs-record 1
 name vs.analyzer/ty-parse
 source src/vs/analyzer.vs
 span sha256:8940480365fd8d71e14b49388d37cf864b45087e52c1fdda341aafcfc5fc67f0 1306
-module fn fn.wasm sha256:8d30c14362aa92c59548dbe8487e01d1c5683d67202d4e2660f0088a0353834b 804 kind=1
-module clo-415cb3f21e50cd8e clo-415cb3f21e50cd8e.wasm sha256:d4510fe3aa243c631357e1cf2a19cf6e7bd64b71b120ff6193101e851da0ca9a 4249 kind=1 cid=clo-415cb3f21e50cd8e capc=2 argc=1
+module fn fn.wasm sha256:6736f5738e80f873f46e4afa77aea6aed767d79bd3cfbef9baabeee0e25ea67b 804 kind=1
+module clo-a477bfcc14f4e20e clo-a477bfcc14f4e20e.wasm sha256:fa9a0768d4f2c1fb71f4575828294c46acf12eb4b8abd48f9cbbe51e4332cae3 4249 kind=1 cid=clo-a477bfcc14f4e20e capc=2 argc=1
 leaf fn 0 "vs.core/char-count"
 leaf fn 1 "identity"
-leaf fn 2 "clo-415cb3f21e50cd8e"
+leaf fn 2 "clo-a477bfcc14f4e20e"
 leaf fn 3 "nth"
 leaf fn 4 "vs.core/num-equals"
-leaf clo-415cb3f21e50cd8e 0 "nth"
-leaf clo-415cb3f21e50cd8e 1 "["
-leaf clo-415cb3f21e50cd8e 2 "vs.core/num-equals"
-leaf clo-415cb3f21e50cd8e 3 "vs.core/rt-lng-bits"
-leaf clo-415cb3f21e50cd8e 4 "vs.core/num-lt"
-leaf clo-415cb3f21e50cd8e 5 "]"
-leaf clo-415cb3f21e50cd8e 6 "vs.core/num-add"
-leaf clo-415cb3f21e50cd8e 7 "clo-415cb3f21e50cd8e"
-leaf clo-415cb3f21e50cd8e 8 "conj"
-leaf clo-415cb3f21e50cd8e 9 "{"
-leaf clo-415cb3f21e50cd8e 10 "}"
-leaf clo-415cb3f21e50cd8e 11 "$map"
-leaf clo-415cb3f21e50cd8e 12 "vs.core/rt-vec-lit"
+leaf clo-a477bfcc14f4e20e 0 "nth"
+leaf clo-a477bfcc14f4e20e 1 "["
+leaf clo-a477bfcc14f4e20e 2 "vs.core/num-equals"
+leaf clo-a477bfcc14f4e20e 3 "vs.core/rt-lng-bits"
+leaf clo-a477bfcc14f4e20e 4 "vs.core/num-lt"
+leaf clo-a477bfcc14f4e20e 5 "]"
+leaf clo-a477bfcc14f4e20e 6 "vs.core/num-add"
+leaf clo-a477bfcc14f4e20e 7 "clo-a477bfcc14f4e20e"
+leaf clo-a477bfcc14f4e20e 8 "conj"
+leaf clo-a477bfcc14f4e20e 9 "{"
+leaf clo-a477bfcc14f4e20e 10 "}"
+leaf clo-a477bfcc14f4e20e 11 "$map"
+leaf clo-a477bfcc14f4e20e 12 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Join :nil [:tuple t2 :long] t3] [:Join [:or :nil [:tuple [:tuple :string [:vec [:tuple :long :long]]] :long]] t3 t7] [:Join [:or :nil [:tuple [:vec :long] :long]] t7 t4] [:Join t4 :nil [:or :nil t5]] [:Join t6 :nil t1] [:Seqable [:or :nil t5] t6] [:Seqable t0 t2] [:Seqable t5 :long]] [:fn [[t0] t1]]]
 caps
 cons alloc

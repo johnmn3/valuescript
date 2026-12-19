@@ -23,7 +23,7 @@ leaf fn 16 "\x01wasm\x00i64-trunc-sat-f64-s"
 leaf fn 17 "\x01wasm\x00f64-load"
 leaf fn 18 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -35,7 +35,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/mx-macro-for-head
 inline vs.analyzer/ns-refer-macro
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :boolean]]]
 caps
 cons alloc
 layout value

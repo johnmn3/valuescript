@@ -2,34 +2,36 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-operand
 source src/vs/wasm/backend.vs
 span sha256:7477802f63a0f7a3500738302f18242067fc5be9657d508f633cc1ce6f11f625 225
-module fn fn.wasm sha256:e88d80a9a8cf84e2c3e9a3bc59c8b022023dbb8e9c12f026072670aa49e91271 2295 kind=1
-leaf fn 0 "vs.jit-wasm/w2-str-lit?"
-leaf fn 1 "vs.jit-wasm/-w1istr"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.wasm.backend/gap-mode"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 9 "UNI-GAP"
-leaf fn 10 "w1-emit-interned: no slab leaf"
-leaf fn 11 "println"
-leaf fn 12 "vs.jit-wasm/emit-gap"
-leaf fn 13 "\x02:dsl-gap"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 17 "true?"
-leaf fn 18 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 19 "vs.jit-wasm/w5-rung-type?"
-leaf fn 20 "vs.wasm.backend/d-emit-rung"
-leaf fn 21 "vs.compiler-utils/pair"
-leaf fn 22 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 23 "vs.compiler-utils/pair-form"
+module fn fn.wasm sha256:fdb9da0bb026e30b9f7f0177df470ce5b56565a36381ac68323361d064474ba3 3519 kind=1
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/-w1istr"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.wasm.backend/gap-mode"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 10 "UNI-GAP"
+leaf fn 11 "w1-emit-interned: no slab leaf"
+leaf fn 12 "println"
+leaf fn 13 "vs.jit-wasm/emit-gap"
+leaf fn 14 "\x02:dsl-gap"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 18 "true?"
+leaf fn 19 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 20 "vs.jit-wasm/w5-rung-type?"
+leaf fn 21 "vs.wasm.backend/d-emit-rung"
+leaf fn 22 "vs.compiler-utils/pair"
+leaf fn 23 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 24 "vs.compiler-utils/pair-form"
+inline vs.jit-wasm/w2-str-lit?
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-interned
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc
 layout value

@@ -20,7 +20,7 @@ leaf fn 13 "catch"
 leaf fn 14 "as->"
 leaf fn 15 "areduce"
 leaf fn 16 "amap"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.macros/add-binding-locals"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
 caps
 cons alloc
 layout value

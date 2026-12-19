@@ -10,7 +10,7 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "js-nth"
 leaf fn 6 "vs.analyzer/form-reads-local?"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :boolean]]]
+type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :boolean]]
 caps
 cons alloc
 layout value

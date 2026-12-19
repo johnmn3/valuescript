@@ -90,7 +90,7 @@ inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-names-has?
 inline vs.analyzer/ua-refuse!
 inline vs.analyzer/ua-tracked
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ua-let-form1 vs.analyzer/esc-trace? System/getenv
 cons alloc

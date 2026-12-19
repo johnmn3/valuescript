@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-aget-tail
 source src/vs/jit_wasm.vs
 span sha256:42c89e9e9a7433b108a3d69ea4c7c22b92034b1500915bfafe5e6d1cd3ab7416 761
-module fn fn.wasm sha256:2ff223200c272f130ce7bc4d43c7b83a20b5c2788e492a54c10a5ceabad84fdf 1245 kind=1
+module fn fn.wasm sha256:c83259247c0fdbf22e399c3574a96a201a21b98e916a3372260e0fd0684f2f17 1365 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-acc-test"
 leaf fn 1 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 2 "vs.jit-wasm/w5-emit-guard-test-one"
@@ -18,9 +18,11 @@ leaf fn 11 "vs.jit.wasm-builder/i32-add"
 leaf fn 12 "vs.jit-wasm/-wcoff"
 leaf fn 13 "vs.jit-wasm/wu-fi-d2"
 leaf fn 14 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 15 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-emit-aidx
 inline vs.jit-wasm/w5-emit-aidx-ok
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 t3] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] :long :long] :keyword]]]
+typed 0 any,any,long,long>any fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

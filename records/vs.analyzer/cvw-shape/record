@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cvw-shape
 source src/vs/analyzer.vs
 span sha256:ee6ede372209f44a2b2d5ecfea0cca6a4b75da8537613126ecd963036b87d39d 708
-module fn fn.wasm sha256:85ba621e7e4c2758835ce9c95ef25ff0f0e2e20ac84aed416ec77edafa59b384 5761 kind=1
+module fn fn.wasm sha256:0a350cac8b6d42cc1bf241f99e781a23a6709cfa9844b968f799ab7cbb964192 5916 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-gt"
@@ -14,16 +14,17 @@ leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "js-nth"
-leaf fn 11 "vs.reader/keyword-ns"
-leaf fn 12 "vs.analyzer/vs-kw-text"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "vs.core/num-equals"
-leaf fn 16 "vs.analyzer/rv-ctor"
-leaf fn 17 "identity"
-leaf fn 18 " "
-leaf fn 19 "vs.analyzer/vs-form-to-string"
-leaf fn 20 "str"
+leaf fn 11 "vs.core/rt-kw-text"
+leaf fn 12 "vs.core/prog--namespace--1"
+leaf fn 13 "vs.analyzer/vs-kw-text"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "vs.analyzer/rv-ctor"
+leaf fn 18 "identity"
+leaf fn 19 " "
+leaf fn 20 "vs.analyzer/vs-form-to-string"
+leaf fn 21 "str"
 inline vs.analyzer/cvw-ctor-key
 inline vs.analyzer/cvw-distinct?
 inline vs.analyzer/cvw-map-names

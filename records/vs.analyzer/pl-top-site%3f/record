@@ -9,7 +9,7 @@ leaf fn 2 "vs.analyzer/f1-transduce3"
 leaf fn 3 "vs.analyzer/f1-into2"
 leaf fn 4 "vs.analyzer/f1-sink"
 leaf fn 5 "vs.analyzer/f1-into-form"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] :boolean]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-top-site? vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

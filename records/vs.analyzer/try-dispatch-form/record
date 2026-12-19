@@ -48,7 +48,7 @@ inline vs.analyzer/accumulator-4
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/form-slice
 inline vs.analyzer/try-op
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

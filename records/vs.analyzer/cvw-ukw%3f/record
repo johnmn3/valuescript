@@ -2,8 +2,10 @@ vs-record 1
 name vs.analyzer/cvw-ukw?
 source src/vs/analyzer.vs
 span sha256:93ade80e3537ccb14842e383a7c66a2ec54d3feec362a9df36299e97b4d799a1 82
-module fn fn.wasm sha256:9c145e83082b676289fcfff163f3e4583a4b2b023473eb44d6fd7f5fd1c0c1ba 543 kind=1
-leaf fn 0 "vs.reader/keyword-ns"
+module fn fn.wasm sha256:e4ca5adc8e100971351ab25392988ad5e167395cedee8a1b5a39572d8046f24e 698 kind=1
+leaf fn 0 "vs.core/rt-kw-text"
+leaf fn 1 "vs.core/prog--namespace--1"
+inline vs.reader/keyword-ns
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value

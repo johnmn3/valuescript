@@ -2,14 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-kind2
 source src/vs/jit_wasm.vs
 span sha256:90ba0cf7e35e849b4f56aa827e0dfab6f44f1c4ab4d94d3c8f1e8319556eeae2 206
-module fn fn.wasm sha256:315ab4c948184740de8a9deb1fdfec94efd525219136cb997c94524410126869 547 kind=1
+module fn fn.wasm sha256:fa0edc2534f8f7b059891a6f666a692dd615c8f9fc1074c3c1f6ac0c56c4a8b5 665 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
 leaf fn 2 "vs.jit.wasm-builder/i32-const"
 leaf fn 3 "vs.jit.wasm-builder/i32-sub"
 leaf fn 4 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 5 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-emit-raw-kind
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/i32-lt-u"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
+typed 0 any,long,long>any fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

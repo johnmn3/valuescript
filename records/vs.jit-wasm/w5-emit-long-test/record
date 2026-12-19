@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-long-test
 source src/vs/jit_wasm.vs
 span sha256:00f24e07f738dfd8412ecbd47f8be95c9ec93d4a847f2a7f2cf1da064615e7f2 2612
-module fn fn.wasm sha256:39ec3543ac0808935c12317e4bb3d7e64cc8e75cbc9552af04bbafdc16849e12 1773 kind=1
+module fn fn.wasm sha256:3d616a6ca8469c5d4e619f3c6b28ce639f186dc916278b3ecc42539ed9ee46ba 1856 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-eqz"
 leaf fn 2 "vs.jit.wasm-builder/if-result-i32"
@@ -21,9 +21,11 @@ leaf fn 14 "vs.core/rt-dbl-bits"
 leaf fn 15 "vs.jit.wasm-builder/f64-const"
 leaf fn 16 "vs.jit.wasm-builder/i32-and"
 leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 18 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-emit-f64-at16
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -21,7 +21,7 @@ leaf meta 10 "vs.core/rt-vec-lit"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[:string] [:any [:no-summary "vs.core/prog--var-get--1"]]]]
+type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-cs-split"]]]]
 caps
 cons alloc
 layout value

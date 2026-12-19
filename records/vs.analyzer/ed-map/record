@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ed-map
 source src/vs/analyzer.vs
 span sha256:95f6d2d6a2b186b44af393ca8901438b07be8dd464582c41d7873d36362931c1 2602
-module fn fn.wasm sha256:9fc8c10ea8e7c9830c86b014f0bdc93e5b6579c5a8786a1c9d4fa68028e57489 5871 kind=1
+module fn fn.wasm sha256:b1f09366fc5b828072493c7eb1f9c4583da53b91ae98934790a34af027d2fb00 6401 kind=1
 leaf fn 0 "map__"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -23,17 +23,19 @@ leaf fn 16 "js-nth"
 leaf fn 17 "name"
 leaf fn 18 "keys"
 leaf fn 19 "vs.core/num-equals"
-leaf fn 20 "vs.reader/keyword-ns"
-leaf fn 21 "vs.analyzer/ed-simple-keys"
-leaf fn 22 "strs"
-leaf fn 23 "syms"
-leaf fn 24 "as"
-leaf fn 25 "vs.analyzer/ed-go"
-leaf fn 26 "or"
-leaf fn 27 "vs.analyzer/ed-apply-or"
-leaf fn 28 "get"
-leaf fn 29 "vs.analyzer/accumulator-3"
-leaf fn 30 "vs.core/num-add"
+leaf fn 20 "vs.core/rt-kw-text"
+leaf fn 21 "vs.core/prog--namespace--1"
+leaf fn 22 "vs.analyzer/ed-simple-keys"
+leaf fn 23 "strs"
+leaf fn 24 "syms"
+leaf fn 25 "as"
+leaf fn 26 "vs.analyzer/ed-go"
+leaf fn 27 "or"
+leaf fn 28 "vs.analyzer/ed-apply-or"
+leaf fn 29 "get"
+leaf fn 30 "vs.analyzer/accumulator-3"
+leaf fn 31 "vs.core/num-add"
+inline vs.reader/keyword-ns
 type 1 [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]] :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
 caps
 cons alloc

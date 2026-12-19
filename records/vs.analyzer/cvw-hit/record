@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cvw-hit
 source src/vs/analyzer.vs
 span sha256:22e6aadb5af02d45b9d612552538adfed2492de1b811a1e83a50c1aa5e8d217b 1267
-module fn fn.wasm sha256:4de88df02c699ab04ff33c26584cc6a1cc4977cf68b543fc18b1246850e9b858 8035 kind=1
+module fn fn.wasm sha256:40e5aee4d00ddb92c721a9f6cdda4639f784073b6c3e0efc31746de754b49d00 8315 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -16,15 +16,16 @@ leaf fn 9 "first"
 leaf fn 10 "second"
 leaf fn 11 "peek"
 leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "vs.reader/keyword-ns"
-leaf fn 14 "vs.analyzer/vs-kw-text"
-leaf fn 15 "get"
-leaf fn 16 ".-"
-leaf fn 17 "vs.core/rt-text-subs2"
+leaf fn 13 "vs.core/rt-kw-text"
+leaf fn 14 "vs.core/prog--namespace--1"
+leaf fn 15 "vs.analyzer/vs-kw-text"
+leaf fn 16 "get"
+leaf fn 17 ".-"
+leaf fn 18 "vs.core/rt-text-subs2"
 inline vs.analyzer/cvw-ukw?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value

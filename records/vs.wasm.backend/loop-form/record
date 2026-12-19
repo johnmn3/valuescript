@@ -26,7 +26,7 @@ leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "throw-error"
 leaf fn 21 "vs.compiler-utils/dsl-list5"
 inline vs.wasm.backend/vt-kw
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list5"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join :long t1 t4] [:Join :long t3 :string] [:Join :long t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist5"]]]]]
 caps
 cons alloc
 layout value

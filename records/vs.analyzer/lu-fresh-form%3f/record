@@ -14,7 +14,7 @@ leaf fn 7 "vs.analyzer/lu-qname"
 leaf fn 8 "vs.analyzer/lu-fresh-callee?"
 inline vs.analyzer/lu-coll?
 inline vs.analyzer/lu-live-lit?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :boolean]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/lu-fresh-form? vs.analyzer/lu-fresh-callee? vs.analyzer/eo-fresh-result? vs.analyzer/eo-on? System/getenv
 cons alloc

@@ -1,0 +1,12 @@
+vs-record 1
+name vs.reader/past-i32?
+source src/vs/reader.vs
+span sha256:0f8522451217d43263f26073a3a13ef8fd8478f50d48da0b54c5b8cfa700b416 67
+module fn fn.wasm sha256:3ebec9fabeaed96582813b590182cae51e484d8bb0ab62e37330d3f7c6d17781 589 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-lt"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+caps
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -6,7 +6,7 @@ module fn fn.wasm sha256:8321e0f38b381d219aba744293ca4771f5a5bbbe9491fb3b15ead05
 leaf fn 0 "vs.analyzer/par-site?-judge"
 leaf fn 1 "par"
 leaf fn 2 "vs.analyzer/pass-fire!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :boolean :nil]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/par-site? vs.analyzer/par-site?-judge vs.analyzer/par-on? System/getenv
 cons alloc

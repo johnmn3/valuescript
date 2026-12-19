@@ -5,7 +5,7 @@ span sha256:4fe8d11c3ba9c03af884664a4fd0230c2dce1e9e775d75ff168a5d76da0a1974 109
 module fn fn.wasm sha256:80c25c1a98899f54d31aa3d8727ec105a048c6398e9c0c2c5093308b1f7ab8aa 394 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/sq-expand"
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t0 t1] [:any [:no-summary "form-nth"]]]]]
 caps
 cons alloc
 layout none

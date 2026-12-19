@@ -26,7 +26,7 @@ leaf fn 19 "vs.core/num-ge"
 inline vs.wasm.backend/cx-imp
 inline vs.wasm.backend/cx-self
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
 caps
 cons alloc
 layout value

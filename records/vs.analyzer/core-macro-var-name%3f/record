@@ -32,7 +32,7 @@ leaf fn 25 "pvalues"
 leaf fn 26 "while"
 leaf fn 27 "with-loading-context"
 leaf fn 28 ".."
-type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0] :boolean]]]
+type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

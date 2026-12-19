@@ -4,8 +4,9 @@ source src/vs/wasm/backend.vs
 span sha256:de960dfb15d0b79d10c7c0e027f45de7e1dfe848086b9986aff354f054cc933b 91
 module fn fn.wasm sha256:d0ee6fdd9486acc06935f959f73f7ddeebb0176f87a4558784ccff028cba3f3f 382 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-let-at"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-let-value vs.wasm.backend/d-emit-let-at vs.jit-wasm/w5-sc-open? vs.jit-wasm/w5-sc-elide? vs.jit-wasm/w5-sc-pure? vs.jit-wasm/w5-sc-int-true? vs.jit-wasm/w5-rung-test? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

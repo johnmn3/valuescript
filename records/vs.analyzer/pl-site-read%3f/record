@@ -14,7 +14,7 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.analyzer/pl-site-read?"
 inline vs.analyzer/pl-sym-named?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t2]] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t2]] :boolean]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pl-site-read? vs.analyzer/pl-site-with? vs.analyzer/pl-top-site? vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc

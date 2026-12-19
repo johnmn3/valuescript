@@ -44,7 +44,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-vec-append
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer-scope/nsc-add-def!"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] :nil]]]
 caps
 cons alloc
 layout value

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-pow2
 source src/vs/jit_wasm.vs
 span sha256:98a077b6bf4aee45d6d50816c6bd94774a45e1719445deaf90e16c6e93275477 146
-module fn fn.wasm sha256:9b3ebcf5b808c5777098e7d0ee354d234115699991e87456261ba91e8130f49a 1577 kind=1
+module fn fn.wasm sha256:5011b270963e76441ae22e99535b40b27e8e9c7622443552809855ea577b823e 1635 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-sleb"
@@ -10,7 +10,8 @@ leaf fn 3 "vs.core/num-lt"
 inline vs.jit-wasm/w5-guard-bit
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-sleb"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -3,7 +3,7 @@ name vs.wasm.backend/d-emit-typed-self-call
 source src/vs/wasm/backend.vs
 span sha256:bd6c1a7ea2e7382c3b9aeff8e7667d995e4d08264085dadb1c715076454af7db 1398
 module fn fn.wasm sha256:90ecde0f10aff52d5027b43820b8f61b00a7b139469a0217ea1ceabeb42a80fb 1639 kind=1
-module clo-741a47cbb788e89e clo-741a47cbb788e89e.wasm sha256:93b7469da3b0654cb95756626ddd695c579c6a5fcda1d37d7ad89c798c80a426 819 kind=1 cid=clo-741a47cbb788e89e capc=4 argc=1
+module clo-741a47cbb788e89e clo-741a47cbb788e89e.wasm sha256:4ec7c9c76114f5f2638b25edbc6768dcf837c697fbd105225fe213ead4888f7e 862 kind=1 cid=clo-741a47cbb788e89e capc=4 argc=1
 module meta meta.wasm sha256:1bb6f1b6be3200405bb1da6101fb34107c1aa993913703f47ee009d2d55417d7 1217 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
@@ -36,11 +36,13 @@ leaf fn 27 "vs.wasm.backend/host-type"
 leaf fn 28 "lookup-value"
 leaf fn 29 "vs.compiler-utils/pair"
 leaf clo-741a47cbb788e89e 0 "nth"
-leaf clo-741a47cbb788e89e 1 "long"
-leaf clo-741a47cbb788e89e 2 "vs.core/num-equals"
-leaf clo-741a47cbb788e89e 3 "vs.wasm.backend/d-emit-rung"
-leaf clo-741a47cbb788e89e 4 "double"
-leaf clo-741a47cbb788e89e 5 "vs.wasm.backend/d-host-operand-c"
+leaf clo-741a47cbb788e89e 1 "args"
+leaf clo-741a47cbb788e89e 2 "vs.jit-wasm/ir-get"
+leaf clo-741a47cbb788e89e 3 "long"
+leaf clo-741a47cbb788e89e 4 "vs.core/num-equals"
+leaf clo-741a47cbb788e89e 5 "vs.wasm.backend/d-emit-rung"
+leaf clo-741a47cbb788e89e 6 "double"
+leaf clo-741a47cbb788e89e 7 "vs.wasm.backend/d-host-operand-c"
 leaf meta 0 "vs.wasm.backend/d-emit-typed-self-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,11 +64,13 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-typed-self-of"]] [:any [:no-summary "vs.jit-wasm/w5-typed-self-of"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :none :none] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-typed-self-call vs.wasm.backend/d-emit-rung vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

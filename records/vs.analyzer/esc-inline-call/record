@@ -80,7 +80,7 @@ inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 inline vs.analyzer/local-head?
 inline vs.analyzer/ua-names-has?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 :string t1 [:any [:no-summary "form-nth"]] [:or :nil t2] t3] [:any [:no-summary "form-nth"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:any [:no-summary "form-nth"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/esc-inline-call vs.analyzer/esc-trace? System/getenv
 cons alloc

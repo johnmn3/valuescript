@@ -2,7 +2,7 @@ vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/dsl-list4
 vs.compiler-utils/dsl-list6
-vs.core/rt-dbl-bits
+vs.core/num-sub
 vs.macros/defn-core
 vs.wasm.backend/d-pow2
 vs.wasm.backend/int-form

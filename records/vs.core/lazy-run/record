@@ -31,7 +31,7 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-bare?
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/frame-set-slot-offset"]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:or :nil [:tuple :long [:any [:no-summary "vs.core/rt-thread-id"]] [:any [:no-summary "vs.core/rt-seqat"]]]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
 caps
 cons alloc
 layout value

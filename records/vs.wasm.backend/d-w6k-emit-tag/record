@@ -12,7 +12,7 @@ leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "\x02:offset"
 leaf fn 7 "vs.compiler-utils/dsl-list4"
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist4"]]]]]
 caps
 cons alloc
 layout none

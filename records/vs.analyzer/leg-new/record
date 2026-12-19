@@ -52,7 +52,7 @@ leaf meta 15 "vs.core/rt-vec-lit"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil :string] [:or :nil t0] :long [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] :long [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 caps
 cons alloc
 layout value

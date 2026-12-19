@@ -29,7 +29,7 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/slab-end
 inline vs.wasm.backend/unbox-f64-inline-form
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.compiler-utils/dsl-list2"]]] t2]] t3] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.core/rt-flist2"]]] t2]] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

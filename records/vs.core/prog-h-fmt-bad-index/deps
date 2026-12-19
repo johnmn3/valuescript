@@ -1,6 +1,6 @@
 vs.core/num-equals
+vs.core/num-sub
 vs.core/prog-h-fmt-ex
-vs.core/rt-dbl-bits
 vs.core/rt-passoc
 vs.core/rt-scat
 vs.core/rt-str1

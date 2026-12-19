@@ -33,7 +33,7 @@ leaf meta 15 "vs.core/rt-vec-lit"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5]] [:fn [[[:or :nil t0] t1 [:or :nil t2] t3 t4 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4]] [:fn [[[:or :nil t0] t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2 t3 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

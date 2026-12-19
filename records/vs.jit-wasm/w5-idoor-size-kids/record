@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-idoor-size-kids
 source src/vs/jit_wasm.vs
 span sha256:339cebdf8d4a370d6e807126f26ff01a2197ce10e0c03131dff84f3593a5dd0d 780
-module fn fn.wasm sha256:7fa272843c73105ebf83fe23fb7f60ce220feff80123cb7c5056c78ba877ed2f 2733 kind=1
+module fn fn.wasm sha256:3fd9879709f522f0a711613100ea1bceab8110972a815ea58a3b0fe347d330bd 2761 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -15,6 +15,7 @@ leaf fn 8 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 9 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 10 "vs.jit-wasm/ir-count"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] :long]]]
+typed 0 any,any>long fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

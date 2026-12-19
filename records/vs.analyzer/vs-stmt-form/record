@@ -55,7 +55,7 @@ inline vs.analyzer/stmt-binds-ok?
 inline vs.analyzer/stmt-macro-ok?
 inline vs.analyzer/stmt-rebuild
 inline vs.analyzer/stmt-swap-head?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value

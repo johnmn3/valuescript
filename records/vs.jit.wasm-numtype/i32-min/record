@@ -1,11 +1,11 @@
 vs-record 1
 name vs.jit.wasm-numtype/i32-min
 source src/vs/jit/wasm_numtype.vs
-span sha256:575c24c8132c53978c6030c7e68b2b02f315858e5510c7b8df071c7b16a3f225 29
-module fn fn.wasm sha256:042ecb2eb44337b077c05ab681b94005dcd651fc38f0962257bf89a0bf462bd8 383 kind=1
-leaf fn 0 "vs.core/rt-dbl-bits"
-type 1 [:fn [[] :double]]
-typed 0 >double fn$t0
+span sha256:dade22a7992dd2faef8ea92004753faedb43379d9e92bf8905d67e04ba90c506 35
+module fn fn.wasm sha256:86c600b05d0f579e064b4db8572eb301a643e1ba48e4e16c8a7bd2253fbc50fd 420 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -27,7 +27,7 @@ leaf meta 11 "vs.core/rt-vec-lit"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-defs-has?"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value

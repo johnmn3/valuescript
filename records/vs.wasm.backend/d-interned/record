@@ -22,7 +22,7 @@ leaf fn 15 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 16 "true?"
 leaf fn 17 "vs.wasm.backend/__vs-lit-intern"
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc
 layout value

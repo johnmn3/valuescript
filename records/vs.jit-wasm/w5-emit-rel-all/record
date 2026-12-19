@@ -29,7 +29,7 @@ inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-emit-rel-neutral
 inline vs.jit-wasm/w5-emit-rel-pass
 inline vs.jit-wasm/w5-rung-type?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:or :keyword :nil]]]]
 caps
 cons alloc
 layout value

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/def-declared-mark!
+source src/vs/analyzer.vs
+span sha256:8b7258cee6207b5024f11acfefc884b3ef5571c7b69bc4c702c140983fbb408c 195
+module fn fn.wasm sha256:7538427932e1db528ff010781c6199da1126e9230dfabbbf0069a8d215086565 808 kind=1
+leaf fn 0 "vs.analyzer/user-def-meta?"
+leaf fn 1 "--vs-declared/"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer-scope/nsc-add-def!"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] :string [:or :nil t2] t3] t0]]]
+caps
+cons alloc
+layout value
+minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-kw-text
 source src/vs/analyzer.vs
 span sha256:bcf3596100042b4ca9442743ab88d387e3158e746256a78d2e03007bb63c756b 292
-module fn fn.wasm sha256:ef892d4dbeb25d154bda5f04996578a577ac1c19d866f47ddfdf7502bbadf14f 919 kind=1
+module fn fn.wasm sha256:d32d804d2eec7d8fa4ecdb8dd02a24a4563afb41e259203bc9f5a46f10052dc0 1074 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "op"
 leaf fn 2 "literal"
@@ -10,12 +10,14 @@ leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "value"
 leaf fn 5 "vs.ir/__vs-litKind"
 leaf fn 6 "kw"
-leaf fn 7 "vs.reader/keyword-ns"
-leaf fn 8 ":"
-leaf fn 9 ""
-leaf fn 10 "/"
-leaf fn 11 "str"
-leaf fn 12 "name"
+leaf fn 7 "vs.core/rt-kw-text"
+leaf fn 8 "vs.core/prog--namespace--1"
+leaf fn 9 ":"
+leaf fn 10 ""
+leaf fn 11 "/"
+leaf fn 12 "str"
+leaf fn 13 "name"
+inline vs.reader/keyword-ns
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
 caps
 cons alloc

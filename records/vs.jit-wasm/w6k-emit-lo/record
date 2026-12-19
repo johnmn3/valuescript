@@ -8,7 +8,7 @@ leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.jit.wasm-builder/local-get"
 leaf fn 3 "vs.jit.wasm-builder/i32-load"
 inline vs.jit-wasm/w6k-scratch
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/i32-load"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

@@ -26,7 +26,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/scope-local
-type 1 [:all [t0] [] [:fn [[t0 :string] [:any :ambiguous]]]]
+type 1 [:fn [[[:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :string] [:any :ambiguous]]]
 caps
 cons alloc
 layout value

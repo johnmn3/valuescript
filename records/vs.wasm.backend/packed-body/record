@@ -28,7 +28,7 @@ leaf fn 21 "vs.core/num-sub"
 leaf fn 22 "vs.core/num-double"
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/packed-arg
-type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
 caps

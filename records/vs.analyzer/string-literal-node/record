@@ -7,7 +7,7 @@ leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.analyzer/long-string-node"
 inline vs.analyzer/long-str-chunk
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]
 caps
 cons alloc
 layout value

@@ -43,7 +43,7 @@ leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-cx-keep
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 :string t2 t3 t4] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6] [:Seqable [:or :nil t3] t7]] [:fn [[t0 [:or :nil t1] :string [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

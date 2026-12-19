@@ -2,26 +2,30 @@ vs-record 1
 name vs.wasm.backend/d-emit-corename-arm
 source src/vs/wasm/backend.vs
 span sha256:f33d80ddd989b753f486a4e52011f8d6706e466dd76ac5c9937267916106bf6b 351
-module fn fn.wasm sha256:b0056753030ef7be89bf44dc984a49e5bf3c1287df505879239d9f28527252ff 1794 kind=1
+module fn fn.wasm sha256:d0e9520bab19eaff841bbee095b8d4c90cf36e7236011d3f47e69002198a621a 1855 kind=1
 leaf fn 0 "core-id?"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "jit-core-id?"
-leaf fn 3 "vs.wasm.backend/d-host-operand-c"
-leaf fn 4 "vs.compiler-utils/dsl-list1"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.wasm.backend/callee"
-leaf fn 7 "vs.compiler-utils/dsl-list*"
-leaf fn 8 "vs.wasm.backend/host-type"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.compiler-utils/pair"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-double"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 6 "vs.compiler-utils/dsl-list1"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.wasm.backend/callee"
+leaf fn 9 "vs.compiler-utils/dsl-list*"
+leaf fn 10 "vs.wasm.backend/host-type"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.compiler-utils/pair"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-double"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-wcnm"]] [:any [:no-summary "vs.jit-wasm/corename-fi"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] [:any [:interop "_coreNameFi"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
-caps
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-emit-corename-arm vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

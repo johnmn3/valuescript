@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guarded-parts
 source src/vs/wasm/backend.vs
 span sha256:d7e90d9f15ad690cd310a5f6448611b93676731d9cbae8a064b9344e2e696a6e 1262
-module fn fn.wasm sha256:3c7e3881d0327c5e0151b0183f52d126a855e6d0521a8bada08ce08811971f07 1862 kind=1
+module fn fn.wasm sha256:86afd6da2f8b364e1370ed1525250475ecd861ab77873c0a4c7684e1104b5500 2071 kind=1
 module meta meta.wasm sha256:0b3dcad088de653144488ec477ee2272de00ae6ca8443a6e026ca666fb1f7a14 1148 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-guard-mask"
@@ -14,20 +14,25 @@ leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.jit-wasm/w5-guard-rank"
 leaf fn 8 "vs.wasm.backend/d-guard-unbox-one"
 leaf fn 9 "vs.compiler-utils/acc+"
-leaf fn 10 "vs.jit-wasm/w5-guard-k"
-leaf fn 11 "vs.jit-wasm/w5-guard-remap-on"
-leaf fn 12 "vs.jit-wasm/w5-typed-raw-watch!"
-leaf fn 13 "vs.jit-wasm/w5-guard-on"
-leaf fn 14 "vs.wasm.backend/host-type"
-leaf fn 15 "lookup-value"
-leaf fn 16 "vs.jit-wasm/w5-rung-type?"
-leaf fn 17 "vs.wasm.backend/d-emit-rung"
-leaf fn 18 "vs.compiler-utils/pair"
-leaf fn 19 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 20 "vs.compiler-utils/pair-form"
-leaf fn 21 "vs.jit-wasm/w5-typed-raw-noted?"
-leaf fn 22 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 10 "params"
+leaf fn 11 "vs.jit-wasm/ir-get"
+leaf fn 12 "vs.jit-wasm/ir-count"
+leaf fn 13 "vs.jit-wasm/w5-guard-k"
+leaf fn 14 "vs.jit-wasm/w5-guard-remap-on"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 16 "vs.jit-wasm/w5-typed-raw-watch!"
+leaf fn 17 "body"
+leaf fn 18 "vs.jit-wasm/w5-guard-on"
+leaf fn 19 "vs.wasm.backend/host-type"
+leaf fn 20 "lookup-value"
+leaf fn 21 "vs.jit-wasm/w5-rung-type?"
+leaf fn 22 "vs.wasm.backend/d-emit-rung"
+leaf fn 23 "vs.compiler-utils/pair"
+leaf fn 24 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 25 "vs.compiler-utils/pair-form"
+leaf fn 26 "vs.jit-wasm/w5-typed-raw-noted?"
+leaf fn 27 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 28 "vs.core/rt-vec-lit"
 leaf meta 0 "vs.wasm.backend/d-guarded-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,9 +53,11 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/param-count
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t2] [:tuple [:any [:no-summary "vs.compiler-utils/acc"]] [:any [:no-summary "vs.compiler-utils/pair-form"]] [:any [:no-summary "vs.compiler-utils/pair-form"]] [:any [:no-summary "vs.jit-wasm/w5-typed-raw-noted?"]]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Counted [:or :nil t2]] [:Join :nil [:tuple t3 :boolean] :nil] [:Seqable [:or :nil t2] t8]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:tuple [:any [:no-summary "vs.kernel-collections/reader_accum_new"]] [:any [:no-summary "vs.form-runtime/formNth"]] [:any [:no-summary "vs.form-runtime/formNth"]] [:any :ambiguous]]]]]
 caps
 cons alloc
 layout value

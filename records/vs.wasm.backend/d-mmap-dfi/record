@@ -2,13 +2,14 @@ vs-record 1
 name vs.wasm.backend/d-mmap-dfi
 source src/vs/wasm/backend.vs
 span sha256:7275f455ec5702f0da2773b8004110baa612eae2cb69b272e82981bee008f221 115
-module fn fn.wasm sha256:2fba5b8cdfc095ba2e8cf6f6e821142e28dcfd052c45c0c30ab325f42c1c9df6 1309 kind=1
+module fn fn.wasm sha256:c23248c0c17ebaeca7fa05e692cb026ede1242e14e558786dc877a114c4af1ba 1334 kind=1
 leaf fn 0 "vs.jit-wasm/wu-fi-d1"
 leaf fn 1 "vs.jit-wasm/wu-fi-d2"
 leaf fn 2 "vs.jit-wasm/wu-fi-d3"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-equals"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/wu-fi-d1"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

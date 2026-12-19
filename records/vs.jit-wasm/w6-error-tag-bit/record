@@ -1,11 +1,11 @@
 vs-record 1
 name vs.jit-wasm/w6-error-tag-bit
 source src/vs/jit_wasm.vs
-span sha256:2ea252b1eaeb1dd36a23055b85241ff9ace7f950be507e4030a1a21f28c82f2e 38
-module fn fn.wasm sha256:042ecb2eb44337b077c05ab681b94005dcd651fc38f0962257bf89a0bf462bd8 383 kind=1
-leaf fn 0 "vs.core/rt-dbl-bits"
-type 1 [:fn [[] :double]]
-typed 0 >double fn$t0
+span sha256:378c620522dde53b12c1ee4f51d52569274a14fdba0305e6392c7ba0ce6a156c 44
+module fn fn.wasm sha256:86c600b05d0f579e064b4db8572eb301a643e1ba48e4e16c8a7bd2253fbc50fd 420 kind=1
+leaf fn 0 "vs.core/rt-lng-bits"
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

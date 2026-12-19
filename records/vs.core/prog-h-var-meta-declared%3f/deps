@@ -1,0 +1,11 @@
+vs.core/-c2-get3
+vs.core/num-lt
+vs.core/prog-h-misc-bidx
+vs.core/rt-meta-defkey
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-ssub-r
+vs.core/rt-truthy?
+vs.core/rt-var-find
+vs.core/rt-var-text
+vs.macros/defn-core

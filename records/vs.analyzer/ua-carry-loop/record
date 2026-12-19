@@ -67,7 +67,7 @@ inline vs.analyzer/ua-loop-binds
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-mods
 inline vs.analyzer/ua-refuse!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :nil [:or :nil t1] t4] [:Join :nil t4 t5] [:Join [:or :nil t1] :nil t7] [:Join t4 :nil t6]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] :nil t6] [:Join t3 :nil t5]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ua-carry-loop vs.analyzer/ua-refuse! vs.analyzer/esc-trace! vs.analyzer/esc-trace? System/getenv
 cons alloc

@@ -2,22 +2,23 @@ vs-record 1
 name vs.core/prog-h-hof-xfcat
 source src/vs/core.vs
 span sha256:85c89234c24858bd02a4a76d20230766902f3ca06d0f7600b6fadb23d1433916 339
-module fn fn.wasm sha256:04487006797a256e29159a3b6280594b1957d549d35912bb5b6828c6c02f8693 1832 kind=1
+module fn fn.wasm sha256:8743dbc469ed9db8a3ed32c1327561ce73fb868b4ab152a096fcefee3282ca92 3112 kind=1
 module meta meta.wasm sha256:f0ab78a5377bf0f1c058d9c6bda163808c67ba96a213c4e093a8c1ed873282b3 700 kind=0
-leaf fn 0 "vs.core/num-sub"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "vs.core/num-gt"
-leaf fn 6 "vs.core/prog-h-xv-cat-range"
-leaf fn 7 "vs.core/rt-seqkind"
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "vs.core/prog--seq"
-leaf fn 10 "vs.core/prog-h-xv-cat-seq"
-leaf fn 11 "vs.core/rt-items"
-leaf fn 12 "vs.core/rt-lix"
-leaf fn 13 "vs.core/prog-h-xv-cat-ix"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/prog-h-xv-cat-range"
+leaf fn 5 "vs.core/rt-seqkind"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/prog--seq"
+leaf fn 8 "vs.core/prog-h-xv-cat-seq"
+leaf fn 9 "vs.core/rt-items"
+leaf fn 10 "vs.core/rt-lix"
+leaf fn 11 "vs.core/prog-h-xv-cat-ix"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/num-add"
 leaf meta 0 "vs.core/prog-h-hof-xfcat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

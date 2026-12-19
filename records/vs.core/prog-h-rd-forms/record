@@ -29,7 +29,7 @@ leaf meta 12 "vs.core/rt-vec-lit"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :nil :nil] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
 caps
 cons alloc
 layout none

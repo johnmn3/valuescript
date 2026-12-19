@@ -7,7 +7,7 @@ leaf fn 0 "vs.compiler-utils/form-conj"
 leaf fn 1 "vs.wasm.backend/callee"
 leaf fn 2 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/call-fi
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout none

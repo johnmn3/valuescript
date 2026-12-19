@@ -32,7 +32,7 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-term
-type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get t0 [:key :term] [:or :nil t2]] [:Get t0 [:key :text] t1]] [:fn [[t0] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [[:Get t0 [:key :term] [:or :nil t1]] [:Get t0 [:key :text] [:any [:no-summary "vs.core/rt-vslice"]]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 cons alloc
 layout value

@@ -6,7 +6,7 @@ vs.core/num-ge
 vs.core/num-le
 vs.core/num-lt
 vs.core/num-mul
-vs.core/rt-dbl-bits
+vs.core/num-sub
 vs.core/rt-lng-bits
 vs.jit-wasm/call-arg
 vs.jit-wasm/call-core-name

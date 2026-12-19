@@ -55,7 +55,7 @@ inline vs.analyzer/lu-coll?
 inline vs.analyzer/lu-hn
 inline vs.analyzer/lu-last-fresh?
 inline vs.analyzer/lu-live-lit?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3]] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/lu-tail-fresh? vs.analyzer/lu-fresh-callee? vs.analyzer/eo-fresh-result? vs.analyzer/eo-on? System/getenv
 cons alloc

@@ -51,7 +51,7 @@ leaf fn 44 "vs.core/num-double"
 inline vs.wasm.backend/invoke-export
 inline vs.wasm.backend/invoke-sym
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/acc+"]]]]]
+type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
 caps

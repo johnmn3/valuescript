@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-interop
 source src/vs/wasm/backend.vs
 span sha256:da7d4ade1704f7900c691ebb094873450e3c8828d3d4ae2b9d8039f674be7d9b 2265
-module fn fn.wasm sha256:6dfa22f92b537883269adf02eaab97c28659416c57fc2aa81400d0ae06c09d35 9334 kind=1
-module clo-cf9718647b2e6ff6 clo-cf9718647b2e6ff6.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-cf9718647b2e6ff6 capc=3 argc=1
+module fn fn.wasm sha256:9bf7ee0fb722c012ba7af903b587ff4c3cba60d76ebd1e3bdc872cb34a978249 9887 kind=1
+module clo-cf9718647b2e6ff6 clo-cf9718647b2e6ff6.wasm sha256:83307d90b428cf1153d03fb909f8af8c5ea8fd742a3f45d24e4c70ac20f82fbd 761 kind=1 cid=clo-cf9718647b2e6ff6 capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.jit-wasm/host-abi"
@@ -33,41 +33,52 @@ leaf fn 25 "vs.wasm.backend/d-w6-emit-fn-call-method"
 leaf fn 26 "vs.jit-wasm/-w6noff"
 leaf fn 27 "vs.core/num-lt"
 leaf fn 28 "w6-emit-interop: an un-internable name (the current frame gaps)"
-leaf fn 29 "vs.jit-wasm/ir-interop-kind"
-leaf fn 30 "vs.jit-wasm/interop-target-is-runtime"
-leaf fn 31 "vs.jit-wasm/interop-argc"
-leaf fn 32 "vs.core/num-gt"
-leaf fn 33 "w6-emit-interop: a runtime-target method past 4 args (the current frame gaps)"
-leaf fn 34 "clo-cf9718647b2e6ff6"
-leaf fn 35 "vs.compiler-utils/form-range"
-leaf fn 36 "vs.jit-wasm/wu-fi-d0"
-leaf fn 37 "vs.jit-wasm/wu-fi-d1"
-leaf fn 38 "vs.jit-wasm/wu-fi-d2"
-leaf fn 39 "vs.jit-wasm/wu-fi-d3"
-leaf fn 40 "vs.jit-wasm/wu-fi-d4"
-leaf fn 41 "vs.compiler-utils/form-conj"
-leaf fn 42 "vs.wasm.backend/callee"
-leaf fn 43 "vs.compiler-utils/dsl-list*"
-leaf fn 44 "vs.wasm.backend/host-type"
-leaf fn 45 "vs.compiler-utils/pair"
-leaf fn 46 "vs.jit-wasm/wh-fi-ig"
-leaf fn 47 "vs.jit-wasm/ir-interop-target"
-leaf fn 48 "vs.wasm.backend/d-host-operand-c"
-leaf fn 49 "vs.compiler-utils/dsl-list2"
-leaf fn 50 "vs.wasm.backend/d-w6-emit-wide-method-call"
-leaf fn 51 "vs.jit-wasm/wh-fi-ic0"
-leaf fn 52 "vs.jit-wasm/wh-fi-ic1"
-leaf fn 53 "vs.jit-wasm/wh-fi-ic2"
-leaf fn 54 "vs.compiler-utils/form-concat"
-leaf clo-cf9718647b2e6ff6 0 "vs.jit-wasm/interop-arg"
-leaf clo-cf9718647b2e6ff6 1 "vs.wasm.backend/d-host-operand-c"
+leaf fn 29 "kind"
+leaf fn 30 "vs.jit-wasm/ir-get"
+leaf fn 31 "vs.jit-wasm/interop-target-is-runtime"
+leaf fn 32 "vs.jit-wasm/-ir-node-block?"
+leaf fn 33 "args"
+leaf fn 34 "vs.jit-wasm/-ir-slab-get"
+leaf fn 35 "vs.jit-wasm/ir-count"
+leaf fn 36 "vs.core/num-gt"
+leaf fn 37 "w6-emit-interop: a runtime-target method past 4 args (the current frame gaps)"
+leaf fn 38 "clo-cf9718647b2e6ff6"
+leaf fn 39 "vs.compiler-utils/form-range"
+leaf fn 40 "vs.jit-wasm/wu-fi-d0"
+leaf fn 41 "vs.jit-wasm/wu-fi-d1"
+leaf fn 42 "vs.jit-wasm/wu-fi-d2"
+leaf fn 43 "vs.jit-wasm/wu-fi-d3"
+leaf fn 44 "vs.jit-wasm/wu-fi-d4"
+leaf fn 45 "vs.compiler-utils/form-conj"
+leaf fn 46 "vs.wasm.backend/callee"
+leaf fn 47 "vs.compiler-utils/dsl-list*"
+leaf fn 48 "vs.wasm.backend/host-type"
+leaf fn 49 "vs.compiler-utils/pair"
+leaf fn 50 "vs.jit-wasm/wh-fi-ig"
+leaf fn 51 "target"
+leaf fn 52 "vs.wasm.backend/d-host-operand-c"
+leaf fn 53 "vs.compiler-utils/dsl-list2"
+leaf fn 54 "vs.wasm.backend/d-w6-emit-wide-method-call"
+leaf fn 55 "vs.jit-wasm/wh-fi-ic0"
+leaf fn 56 "vs.jit-wasm/wh-fi-ic1"
+leaf fn 57 "vs.jit-wasm/wh-fi-ic2"
+leaf fn 58 "vs.compiler-utils/form-concat"
+leaf clo-cf9718647b2e6ff6 0 "vs.jit-wasm/-ir-node-block?"
+leaf clo-cf9718647b2e6ff6 1 "args"
+leaf clo-cf9718647b2e6ff6 2 "vs.jit-wasm/-ir-slab-get"
+leaf clo-cf9718647b2e6ff6 3 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/interop-argc
+inline vs.jit-wasm/ir-interop-kind
+inline vs.jit-wasm/ir-interop-target
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps wasi:cli/environment
+caps-path wasi:cli/environment vs.wasm.backend/d-w6-emit-interop vs.wasm.backend/d-w6-emit-uni-map vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

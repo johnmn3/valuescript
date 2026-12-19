@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-lngbox-test
 source src/vs/wasm/backend.vs
-span sha256:5528d1386c4e5bcdac103c05ecccebde65b2279f6e3110d459848649099a303f 1769
-module fn fn.wasm sha256:c074a2f7123923b749220b4a9e614aea92ee190ad487b8fac523bb123d968d5d 1791 kind=1
+span sha256:9996f845fffc88738cff44b500884fe8687ad68108e4ee2fed1aa39c6227609b 1775
+module fn fn.wasm sha256:3f8bf9f85c4c737e1015085f06dba77e8dfd3e5c764f2c6fd26b582b4a3907ec 1796 kind=1
 leaf fn 0 "\x01wasm\x00f64-load"
 leaf fn 1 "\x02:offset"
 leaf fn 2 "vs.compiler-utils/dsl-list4"
@@ -29,12 +29,11 @@ leaf fn 22 "vs.jit-wasm/w5-guard-bit"
 leaf fn 23 "\x01wasm\x00shl"
 leaf fn 24 "\x01wasm\x00f64-trunc"
 leaf fn 25 "\x01wasm\x00not="
-leaf fn 26 "vs.core/rt-dbl-bits"
-leaf fn 27 "vs.compiler-utils/dsl-list6"
+leaf fn 26 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-pow2
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 caps
 layout none
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

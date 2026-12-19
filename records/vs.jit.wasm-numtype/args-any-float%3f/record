@@ -24,7 +24,7 @@ leaf fn 17 "\x02:mixed"
 leaf fn 18 "\x02:float64"
 inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/machine-type
-type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :none]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/-vconj"]]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t2] [:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Counted t0] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t3] [:or :nil t3]] [:Seqable [:or :nil t3] [:or :nil t4]] [:Seqable [:or :nil t4] [:or :nil t3]] [:Seqable t0 [:or :nil t3]]] [:fn [[t0 [:or :nil t1]] :boolean]]]
 caps
 layout value
 minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f

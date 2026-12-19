@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-doc
 source src/vs/core.vs
 span sha256:8862181def4f57137fc5a42adf9fa2ae96a23d78159608ced7c97f75729af2d1 651
-module fn fn.wasm sha256:9cac8e877ad41c7761b8b51a4d8285d7101deae99c49854d16088a5a65c5b0ea 3778 kind=1
+module fn fn.wasm sha256:d1e3a7c6cd7b21de27f5554a689589a77b25155d4463c31fb216706c5fed1183 6701 kind=1
 module meta meta.wasm sha256:74ba8ff69f3e816e28a9d8142236fac54e2b9fa4f39a2e2fb7ba66c6b007dd60 681 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-nil?"

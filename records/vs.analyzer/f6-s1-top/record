@@ -28,7 +28,7 @@ leaf fn 21 "vs.analyzer/reader-symbol"
 leaf fn 22 "vs.macros/f6-cap-defn"
 leaf fn 23 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.macros/f6-identity-wrap"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value

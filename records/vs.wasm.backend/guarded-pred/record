@@ -24,7 +24,7 @@ leaf fn 17 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/pred-box-fi
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 caps
 cons alloc
 layout none
