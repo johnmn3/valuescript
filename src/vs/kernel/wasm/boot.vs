@@ -287,7 +287,7 @@
      ;; THE LINK's table-cap exits, one code per site (a shared code left a 2,890-record pair
      ;; link dying 78 with nothing to name the table): 110 $lk_alloc past the arena end (L+4) · 111 joined
      ;; types (L+52) ≥ 4096 · 112 appended functions (L+60) ≥ 32768 · 113 a rewritten body outgrows its room ·
-     ;; 114 the K-list (L+308) ≥ 32768 leaves · 115 program fn defs (L+352) ≥ 32768 · 116 the template's canonical
+     ;; 114 the K-list (L+308) ≥ 131072 leaves · 115 program fn defs (L+352) ≥ 32768 · 116 the template's canonical
      ;; leaves (L+360) ≥ 8192 · 117 a u.f trampoline body outgrows its buffer · 118 zero-param entries (L+72) ≥
      ;; 8192 · 119 the functype cache (L+92) ≥ 1024 · 120/121 $pair_dump's arena: under the 512-page floor / grow
      ;; refused · 122 the stage-4 closure-record block ≥ 4094 records, 123 its module-record block ≥ 8190 · 124/125 $link's arena: under the template +
@@ -3137,9 +3137,12 @@
              (wasm/when (wasm/= (wasm/i32-load (wasm/+ a (wasm/shl i 2))) v) (wasm/return i))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         ;; 32,768 leaf constants (was 4,096). MEASURED: the kernel driver's quoted module
+         ;; 131,072 leaf constants (was 32,768; 4,096 before). MEASURED: the kernel driver's quoted module
          ;; bodies ride as 256-B chunk leaves (f1 $qchunks) and filled the 4,096-entry K-list (exit 78 here).
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 308) 32768) (die 114))
+         ;; K6: MEASURED before (2026-12-20 12:20 AM ET, 90e0f792cdb, pair 5cbb6b1ce857d283): `vs -e`'s evaluator
+         ;; (toolchain/eval-any.vs over the core with cohost.core) filled the 32,768 entries, pairlink exit 114 after 49 s,
+         ;; so no commit since 67c7bc206f built the fast evaluator and every `vs -e` took 139 s
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 308) 131072) (die 114))
          (wasm/i32-store (wasm/+ a (wasm/shl i 2)) v)
          (wasm/i32-store (wasm/+ (wasm/i32-load L :offset 396) (wasm/shl i 2))
            (wasm/if   ;; a DELTA (L+624) relocates none: its records' leaves are the session's own ($lk_delta)
@@ -4716,8 +4719,8 @@
          ;; grows the table before a body's rewrite when the body could fill it (EVE-IN-LANDING-PLAN D14)
          (wasm/i32-store L (wasm/+ (lk_alloc L 8388616) 8) :offset 800)
          (wasm/i32-store (wasm/- (wasm/i32-load L :offset 800) 8) 262144)
-         (wasm/i32-store L (lk_alloc L 32768) :offset 808)   ;; a flag per K-list entry
-         (wasm/memory-fill (wasm/i32-load L :offset 808) 0 32768)
+         (wasm/i32-store L (lk_alloc L 131072) :offset 808)   ;; a flag per K-list entry
+         (wasm/memory-fill (wasm/i32-load L :offset 808) 0 131072)
          ;; 32,768 rows x 32 and 65,536 key slots (K6: MEASURED before, 2026-12-17 4:12 PM ET, usermanager-example's
          ;; program link on dev image 7ab0f428 — 23,329 records, 4,249 closure cids plus its fn values by name — filled the
          ;; 8,192 rows of 16,384 slots and stopped `die 83` in $lk_rowadd: the compile wrote no program)
@@ -8716,8 +8719,8 @@
          (wasm/i32-store L 1 :offset 960)   ;; THE STREAM'S LITERALS: a canonical keyword / char constant is a leaf too ($lk_note)
          (wasm/i32-store L 16777216 :offset 404)   ;; the non-leaf count starts above the baked data (16 MB; no template here)
          (wasm/i32-store L (lk_alloc L 65536) :offset 24)   ;; the output buffer
-         (wasm/i32-store L (lk_alloc L 131072) :offset 304)   ;; the K-list
-         (wasm/i32-store L (lk_alloc L 131072) :offset 396)   ;; its relocation slots ($lk_note writes them; unread here)
+         (wasm/i32-store L (lk_alloc L 524288) :offset 304)   ;; the K-list
+         (wasm/i32-store L (lk_alloc L 524288) :offset 396)   ;; its relocation slots ($lk_note writes them; unread here)
          (wasm/i32-store L (lk_alloc L 512) :offset 600)   ;; the typeid histogram
          (wasm/set! fmap (lk_alloc L 16384))   ;; identity maps: 4096 x 4
          (wasm/set! tmap (lk_alloc L 16384))
@@ -8990,8 +8993,8 @@
          (wasm/when (wasm/i32-load stg :offset 4092) (wasm/return))
          (wasm/set! L (kb_alloc stg 1024))
          (wasm/memory-fill L 0 1024)
-         (wasm/i32-store L (kb_alloc stg 131072) :offset 304)   ;; the K-list
-         (wasm/i32-store L (kb_alloc stg 131072) :offset 396)   ;; its relocation slots
+         (wasm/i32-store L (kb_alloc stg 524288) :offset 304)   ;; the K-list
+         (wasm/i32-store L (kb_alloc stg 524288) :offset 396)   ;; its relocation slots
          (wasm/i32-store L (kb_alloc stg 512) :offset 600)      ;; the typeid histogram
          (wasm/i32-store stg L :offset 4092)
          (wasm/i32-store stg (kb_alloc stg 262144) :offset 4096)
@@ -14288,8 +14291,8 @@
          (wasm/i32-store L (lk_alloc L 524288) :offset 68)   ;; entries: 32768 x [funcidx, form, store, -] (E4: eve's closure doubles the corpus's forms)
          (wasm/i32-store L (lk_alloc L 16384) :offset 96)   ;; stubs: 1024 x 16
          (wasm/i32-store L (lk_alloc L 1024) :offset 100)   ;; the leg-name buffer
-         (wasm/i32-store L (lk_alloc L 131072) :offset 304)   ;; leaf constants (the K-list): 32768 x 4
-         (wasm/i32-store L (lk_alloc L 131072) :offset 396)   ;; each one's relocation global, or -1
+         (wasm/i32-store L (lk_alloc L 524288) :offset 304)   ;; leaf constants (the K-list): 131072 x 4
+         (wasm/i32-store L (lk_alloc L 524288) :offset 396)   ;; each one's relocation global, or -1
          (wasm/i32-store L (lk_alloc L 393216) :offset 348)   ;; fn defs: 32768 x 12 (2026-12-04, MEASURED: a program link — atom.broker's clojurians.mirror.core-worker over vs.atom and eve's stream — passed 8,192 and exited 115; the corpus links ~4,100 since the compiler + WAT collation; past 4,096 since the A5+A2 collation + the UP1 bodies lane, and with UP1 C6 + D1)
          (wasm/i32-store L (lk_alloc L 32768) :offset 1016)   ;; D9-16 / D10-59: their per-var opt-out BYTES, 32768 x 1 B (each written as its def is added, $lk_defbit)
          (wasm/i32-store L 0 :offset 1020)   ;; D9-16: opted sites left `:direct` ($lk_optdirect's count)
