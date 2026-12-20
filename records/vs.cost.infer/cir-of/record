@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/cir-of" ["core"] [1 :let "vec__0" [2 :var "core"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "q" [6 :any "no-axiom clojure.core/nth"] [7 :let "params" [8 :any "no-axiom clojure.core/nth"] [9 :let "body" [10 :any "no-axiom clojure.core/nth"] [11 :let "st" [12 :any "no-axiom atom"] [13 :let "pnames" [14 :call "vs.cost.infer/v-map" [15 :fn []] [16 :var "params"]] [17 :let "env" [18 :call "vs.cost.infer/m-of" [19 :call "vs.cost.infer/v-map2" [20 :fn []] [21 :var "params"] [22 :var "pnames"]]] [23 :let "vec__0'1" [24 :call "vs.cost.infer/cir-walk" [25 :var "st"] [26 :var "env"] [27 :var "body"] [28 :const 1] [29 :const :other]] [30 :let "cb" [31 :any "no-axiom clojure.core/nth"] [32 :let "_'1" [33 :any "no-axiom clojure.core/nth"] [34 :any "vector-items"]]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -3,7 +3,7 @@ name vs.wasm.backend/d-emit-anode-ctor
 source src/vs/wasm/backend.vs
 span sha256:e4ddf51928c1efc608dad3068c605d29db28c91fb81aad6f667439a63e8a2dd6 4465
 module fn fn.wasm sha256:92d69b6c62fd27c1c22a170951343592f8ab4c311fc8cee68374b98d1798a3d7 10685 kind=1
-module clo-0fe0c13659810c1f clo-0fe0c13659810c1f.wasm sha256:629e93f0dce50a8dea0321bb486ec3b70d40873d9f732cf00491883913a6f9ad 500 kind=1 cid=clo-0fe0c13659810c1f capc=1 argc=1
+module clo-0fe0c13659810c1f clo-0fe0c13659810c1f.wasm sha256:a61c71560fda7de353a9ea07895965ec3ec71eeb43a54ec144f9fecbd3d34af3 419 kind=1 cid=clo-0fe0c13659810c1f capc=1 argc=1
 module clo-9a55c0f70c1d1628 clo-9a55c0f70c1d1628.wasm sha256:b6a8d8ca4fafb43d10a49229faba79adcb3369dbd6c6638ca0253bb19fd35bfc 423 kind=1 cid=clo-9a55c0f70c1d1628 capc=3 argc=1
 module clo-996ee3bf95fcc009 clo-996ee3bf95fcc009.wasm sha256:421e916a3fb754ffcafbf24bba9bf58a01a9bb0156ca0cfbf6bb66cce1d9aad8 398 kind=1 cid=clo-996ee3bf95fcc009 capc=3 argc=1
 module clo-cafd2caeceeffffc clo-cafd2caeceeffffc.wasm sha256:3d994a4216166421c4166129e0773e093827a0ca3cbe52560870ca8ebe0477c1 469 kind=1 cid=clo-cafd2caeceeffffc capc=3 argc=1
@@ -108,8 +108,6 @@ leaf fn 96 "w5-emit-anode-ctor: "
 leaf fn 97 " (the current frame gaps)"
 leaf fn 98 "str"
 leaf fn 99 "vs.wasm.backend/gap!"
-leaf clo-0fe0c13659810c1f 0 "args"
-leaf clo-0fe0c13659810c1f 1 "vs.jit-wasm/ir-get"
 leaf clo-9a55c0f70c1d1628 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-996ee3bf95fcc009 0 "vs.wasm.backend/d-anode-push-fv"
 leaf clo-cafd2caeceeffffc 0 "vs.wasm.backend/d-host-operand-c"
@@ -126,16 +124,15 @@ leaf clo-3d4492793b8c000b 8 "vs.compiler-utils/dsl-list*"
 leaf clo-3d4492793b8c000b 9 "vs.wasm.backend/host-type"
 leaf clo-3d4492793b8c000b 10 "lookup-value"
 leaf clo-3d4492793b8c000b 11 "vs.compiler-utils/pair"
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-anode-push-field
 inline vs.wasm.backend/d-anode-push-i32
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/int-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-anode-ctor" ["cx" "node" "env" "name" "acbase"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ac1" [5 :var "acbase"] [6 :let "ac2" [7 :any "no-axiom +"] [8 :let "ac3" [9 :any "no-axiom +"] [10 :let "ac4" [11 :any "no-axiom +"] [12 :let "ac5" [13 :any "no-axiom +"] [14 :let "amc" [15 :any "no-axiom +"] [16 :let "arg" [17 :fn []] [18 :let "fld" [19 :fn []] [20 :let "fvs" [21 :fn []] [22 :let "ii" [23 :fn []] [24 :let "ctor" [25 :fn []] [26 :if [27 :any "no-axiom ="] [28 :any "op call"] [29 :if [30 :any "no-axiom ="] [31 :any "op call"] [32 :if [33 :any "no-axiom ="] [34 :any "op call"] [35 :if [36 :any "no-axiom ="] [37 :any "op call"] [38 :if [39 :any "no-axiom ="] [40 :any "op call"] [41 :if [42 :any "no-axiom ="] [43 :any "op call"] [44 :if [45 :any "no-axiom ="] [46 :any "op call"] [47 :if [48 :any "no-axiom ="] [49 :any "op call"] [50 :if [51 :any "no-axiom ="] [52 :any "op call"] [53 :if [54 :any "no-axiom ="] [55 :any "op call"] [56 :if [57 :any "no-axiom ="] [58 :any "op call"] [59 :if [60 :any "no-axiom ="] [61 :any "op call"] [62 :if [63 :any "no-axiom ="] [64 :any "op call"] [65 :if [66 :any "no-axiom ="] [67 :any "op call"] [68 :if [69 :any "no-axiom ="] [70 :any "op call"] [71 :if [72 :any "no-axiom ="] [73 :any "op call"] [74 :if [75 :any "no-axiom ="] [76 :any "op call"] [77 :if [78 :any "no-axiom ="] [79 :any "op call"] [80 :if [81 :any "no-axiom ="] [82 :any "op call"] [83 :if [84 :any "no-axiom ="] [85 :any "op call"] [86 :if [87 :any "no-axiom ="] [88 :any "op call"] [89 :if [90 :any "no-axiom ="] [91 :any "op call"] [92 :if [93 :any "no-axiom ="] [94 :any "op call"] [95 :if [96 :any "no-axiom ="] [97 :any "op call"] [98 :if [99 :any "no-axiom ="] [100 :any "op call"] [101 :if [102 :any "no-axiom ="] [103 :any "op call"] [104 :if [105 :any "no-axiom ="] [106 :any "op call"] [107 :if [108 :any "no-axiom ="] [109 :any "op call"] [110 :if [111 :any "no-axiom ="] [112 :any "op call"] [113 :if [114 :any "no-axiom ="] [115 :call "vs.compiler-utils/pair" [116 :call "vs.wasm.backend/call-fi" [117 :var "cx"] [118 :call "vs.jit-wasm/fn-ctor-fi" [119 :var "mb"]] [120 :call "vs.compiler-utils/dsl-list2" [121 :any "op call"] [122 :any "op call"]]] [123 :any "op var"]] [124 :if [125 :any "no-axiom ="] [126 :call "vs.compiler-utils/pair" [127 :call "vs.wasm.backend/call-fi" [128 :var "cx"] [129 :any "no-axiom +"] [130 :call "vs.compiler-utils/dsl-list4" [131 :any "op call"] [132 :any "op call"] [133 :call "vs.wasm.backend/d-anode-push-bool" [134 :var "cx"] [135 :any "op call"] [136 :var "env"]] [137 :any "op call"]]] [138 :any "op var"]] [139 :if [140 :any "no-axiom ="] [141 :any "op call"] [142 :if [143 :any "no-axiom ="] [144 :any "op call"] [145 :if [146 :any "no-axiom ="] [147 :any "op call"] [148 :if [149 :any "no-axiom ="] [150 :call "vs.compiler-utils/pair" [151 :call "vs.wasm.backend/call-fi" [152 :var "cx"] [153 :any "no-axiom +"] [154 :call "vs.compiler-utils/dsl-list3" [155 :any "op call"] [156 :any "op call"] [157 :call "vs.wasm.backend/d-anode-push-i32n" [158 :var "cx"] [159 :any "op call"] [160 :var "env"]]]] [161 :any "op var"]] [162 :call "vs.wasm.backend/gap!" [163 :any "no-axiom str"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

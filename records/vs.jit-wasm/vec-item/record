@@ -2,16 +2,12 @@ vs-record 1
 name vs.jit-wasm/vec-item
 source src/vs/jit_wasm.vs
 span sha256:6617fe3edfe4bafe7471fdb434283632a74a8201c33a4a7825ce41f29ddfcb3a 57
-module fn fn.wasm sha256:6d85dcac2eb22b33d1570e908182edf16210386cc4e51381d96d464fe8a3680f 604 kind=1
+module fn fn.wasm sha256:42db24604da0676b8b676a5ebe6aa211c956c9ac3d6acf44011c08823d0f06d4 463 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-double"
 type 1 [:all [t0 t1] [[:Arith :add t1 :double :long]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/vec-item" ["node" "i"] [1 :call "vs.jit-wasm/ir-nth" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :var "i"]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -4,9 +4,9 @@ source src/vs/analyzer.vs
 span sha256:e09df8eedbe7bf65cf3fe391801f6fbb936bbb71fd23e61fc2e747ce8814ab74 65
 module fn fn.wasm sha256:b1575000f4ace71266113f3b9000b75d9d625ef6326d3f7109d87dc4dc4cec94 366 kind=1
 leaf fn 0 "vs.analyzer-scope/form-vec-from-acc"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/form-vec" ["acc"] [1 :call "vs.analyzer-scope/form-vec-from-acc" [2 :var "acc"]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

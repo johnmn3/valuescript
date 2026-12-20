@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-use-binder
 source src/vs/analyzer.vs
 span sha256:532f10a32c6a12c590df21fdbcedd357716f2580d65113bd784c77198f20df9e 1220
-module fn fn.wasm sha256:eba5adb265b1cef3039d0a828c407c6be6121756e7bfac0315fe0d3d39a35c4a 4015 kind=1
+module fn fn.wasm sha256:be8e9777bdc16dd790fa52b791e36350b9db2d3f5d8513d140512328499c39aa 3972 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/lu-mentions?"
@@ -16,10 +16,9 @@ leaf fn 9 "if-some"
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
-typed 0 any,any,any,any,any,any,any>long fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-use-binder" ["f" "x" "ns" "scope" "tail" "lp" "hn"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "bv" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :any "no-axiom not"] [10 :if [11 :call "vs.analyzer/lu-mentions?" [12 :var "f"] [13 :var "x"]] [14 :const 2] [15 :const 0]] [16 :let "bn" [17 :any "no-axiom form-count"] [18 :let "nested-loop?" [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :let "lp2" [26 :if [27 :var "nested-loop?"] [28 :const nil] [29 :var "lp"]] [30 :let "tail2" [31 :if [32 :var "nested-loop?"] [33 :const :other] [34 :var "tail"]] [35 :loop [["i" [36 :const 0]] ["u" [37 :const 0]]] [38 :if [39 :any "no-axiom <"] [40 :let "t" [41 :any "no-axiom form-nth"] [42 :let "u2" [43 :call "vs.analyzer/lu-max" [44 :var "u"] [45 :call "vs.analyzer/lu-use" [46 :any "no-axiom form-nth"] [47 :var "x"] [48 :var "ns"] [49 :var "scope"] [50 :const :other] [51 :var "lp"]]] [52 :if [53 :any "no-axiom not"] [54 :if [55 :call "vs.analyzer/lu-mentions?" [56 :var "f"] [57 :var "x"]] [58 :const 2] [59 :const 0]] [60 :if [61 :call "vs.analyzer/lu-x?" [62 :var "t"] [63 :var "x"]] [64 :if [65 :let "or__0'1" [66 :call "vs.analyzer/lu-mentions?" [67 :var "bv"] [68 :var "x"]] [69 :if [70 :var "or__0'1"] [71 :var "or__0'1"] [72 :any "no-axiom >"]]] [73 :const 2] [74 :var "u2"]] [75 :recur [76 :any "no-axiom +"] [77 :var "u2"]]]]]] [78 :if [79 :let "or__0'2" [80 :any "no-axiom ="] [81 :if [82 :var "or__0'2"] [83 :var "or__0'2"] [84 :any "no-axiom ="]]] [85 :call "vs.analyzer/lu-max" [86 :var "u"] [87 :call "vs.analyzer/lu-max" [88 :if [89 :any "no-axiom >"] [90 :call "vs.analyzer/lu-use" [91 :any "no-axiom form-nth"] [92 :var "x"] [93 :var "ns"] [94 :var "scope"] [95 :var "tail2"] [96 :var "lp2"]] [97 :const 0]] [98 :if [99 :any "no-axiom >"] [100 :call "vs.analyzer/lu-use" [101 :any "no-axiom form-nth"] [102 :var "x"] [103 :var "ns"] [104 :var "scope"] [105 :var "tail2"] [106 :var "lp2"]] [107 :const 0]]]] [108 :loop [["j" [109 :const 2]] ["v" [110 :var "u"]]] [111 :if [112 :any "no-axiom <"] [113 :recur [114 :any "no-axiom +"] [115 :call "vs.analyzer/lu-max" [116 :var "v"] [117 :call "vs.analyzer/lu-use" [118 :any "no-axiom form-nth"] [119 :var "x"] [120 :var "ns"] [121 :var "scope"] [122 :let "and__0" [123 :var "tail2"] [124 :if [125 :var "and__0"] [126 :any "no-axiom ="] [127 :var "and__0"]]] [128 :var "lp2"]]]] [129 :var "v"]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

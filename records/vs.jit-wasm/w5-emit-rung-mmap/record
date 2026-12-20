@@ -40,9 +40,9 @@ inline vs.jit-wasm/w5-emit-mmap-vals-raw
 inline vs.jit-wasm/w5-mmap-dfi
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-mmap" ["mb" "node" "env" "op"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :if [6 :any "no-axiom ="] [7 :any "op do"] [8 :let "t" [9 :call "vs.jit-wasm/w5-mmap-scratch" [10 :var "mb"]] [11 :let "noff" [12 :call "vs.jit-wasm/-wcoff" [13 :var "node"]] [14 :if [15 :any "no-axiom <"] [16 :call "vs.jit-wasm/emit-gap"] [17 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

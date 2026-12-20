@@ -7,9 +7,9 @@ leaf fn 0 "vs.analyzer/f1-form-locals"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/f6-direct-seqpos?"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-direct-seqpos-kids?" ["x" "nm" "locals"] [1 :let "l2" [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/f1-form-locals" [5 :var "x"] [6 :var "locals"]] [7 :var "locals"]] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :call "vs.analyzer/f6-direct-seqpos?" [14 :any "no-axiom form-nth"] [15 :var "nm"] [16 :var "l2"]] [17 :const :other] [18 :recur [19 :any "no-axiom +"]]] [20 :const :other]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

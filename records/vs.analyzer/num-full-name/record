@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/num-full-name" ["ns" "full"] [1 :if [2 :call "vs.analyzer/num-ns?" [3 :var "ns"]] [4 :if [5 :any "no-axiom string-starts-with?"] [6 :let "t" [7 :call "vs.analyzer/num-ovf-name" [8 :var "ns"] [9 :call "vs.analyzer/num-name" [10 :any "no-axiom substring-from"]]] [11 :if [12 :var "t"] [13 :var "t"] [14 :var "full"]]] [15 :if [16 :any "no-axiom string-starts-with?"] [17 :let "b" [18 :any "no-axiom substring-from"] [19 :if [20 :call "vs.analyzer/num-name" [21 :var "b"]] [22 :var "b"] [23 :if [24 :if [25 :any "no-axiom ="] [26 :call "vs.analyzer/ovf-throw?" [27 :var "ns"]] [28 :const :other]] [29 :const :other] [30 :var "full"]]]] [31 :var "full"]]] [32 :if [33 :any "no-axiom string-starts-with?"] [34 :let "p" [35 :call "vs.analyzer/num-predicate-name" [36 :any "no-axiom substring-from"]] [37 :if [38 :var "p"] [39 :var "p"] [40 :var "full"]]] [41 :var "full"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

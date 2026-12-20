@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-typed-call
 source src/vs/wasm/backend.vs
 span sha256:dd13f1756ab3747b5872bdb31f5d1f570b1fc6f51194f5ea994eaa1a5a40eb30 2141
-module fn fn.wasm sha256:19c6eef10b5172c1815e85d6ad413c12a4c166657405b2fb2e20bfce8df4af2a 2051 kind=1
-module clo-46e0c5d4869a0c21 clo-46e0c5d4869a0c21.wasm sha256:506fae4f5d18dea40924451db4de47696a0961cac637591e99c6c4cd486e8344 840 kind=1 cid=clo-46e0c5d4869a0c21 capc=4 argc=1
+module fn fn.wasm sha256:d35297b8a30972bc2609cadf24cf5562e870391332a725a4a6f97827b746f149 2018 kind=1
+module clo-46e0c5d4869a0c21 clo-46e0c5d4869a0c21.wasm sha256:b9766b9d94a786ce85652e5850a44927908ea0165f3f4f9e6ad4a8b0375a49c4 797 kind=1 cid=clo-46e0c5d4869a0c21 capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
 leaf fn 2 "identity"
@@ -28,36 +28,32 @@ leaf fn 20 "\x01wasm\x00i64-reinterpret-f64"
 leaf fn 21 "vs.compiler-utils/dsl-list2"
 leaf fn 22 "vs.core/rt-vec-lit"
 leaf fn 23 "vs.jit-wasm/w5-door-site!"
-leaf fn 24 "vs.core/rt-drop-own"
-leaf fn 25 "long"
-leaf fn 26 "\x01wasm\x00if"
-leaf fn 27 "\x02:-"
-leaf fn 28 "\x02:i32"
-leaf fn 29 "vs.wasm.backend/d-box-local"
-leaf fn 30 "vs.compiler-utils/dsl-list6"
-leaf fn 31 "\x01wasm\x00do"
-leaf fn 32 "\x01wasm\x00drop"
-leaf fn 33 "vs.jit-wasm/w5-typed-calls-of"
-leaf fn 34 "vs.jit-wasm/uni-callee-name"
-leaf fn 35 "vs.jit-wasm/w5-typed-call-note!"
-leaf fn 36 "vs.wasm.backend/host-type"
-leaf fn 37 "lookup-value"
-leaf fn 38 "vs.compiler-utils/pair"
+leaf fn 24 "long"
+leaf fn 25 "\x01wasm\x00if"
+leaf fn 26 "\x02:-"
+leaf fn 27 "\x02:i32"
+leaf fn 28 "vs.wasm.backend/d-box-local"
+leaf fn 29 "vs.compiler-utils/dsl-list6"
+leaf fn 30 "\x01wasm\x00do"
+leaf fn 31 "\x01wasm\x00drop"
+leaf fn 32 "vs.jit-wasm/w5-typed-calls-of"
+leaf fn 33 "vs.jit-wasm/uni-callee-name"
+leaf fn 34 "vs.jit-wasm/w5-typed-call-note!"
+leaf fn 35 "vs.wasm.backend/host-type"
+leaf fn 36 "lookup-value"
+leaf fn 37 "vs.compiler-utils/pair"
 leaf clo-46e0c5d4869a0c21 0 "nth"
-leaf clo-46e0c5d4869a0c21 1 "args"
-leaf clo-46e0c5d4869a0c21 2 "vs.jit-wasm/ir-get"
-leaf clo-46e0c5d4869a0c21 3 "long"
-leaf clo-46e0c5d4869a0c21 4 "values-equal"
-leaf clo-46e0c5d4869a0c21 5 "vs.wasm.backend/d-emit-rung"
-leaf clo-46e0c5d4869a0c21 6 "double"
-leaf clo-46e0c5d4869a0c21 7 "vs.wasm.backend/d-host-operand-c"
-inline vs.jit-wasm/call-arg
+leaf clo-46e0c5d4869a0c21 1 "long"
+leaf clo-46e0c5d4869a0c21 2 "values-equal"
+leaf clo-46e0c5d4869a0c21 3 "vs.wasm.backend/d-emit-rung"
+leaf clo-46e0c5d4869a0c21 4 "double"
+leaf clo-46e0c5d4869a0c21 5 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple :long [:any :ambiguous]]\"]] [:any :ambiguous]]"]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/w5-typed-site"]] [:any [:no-summary "vs.jit-wasm/-wcoff"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-typed-call" ["cx" "node" "env" "sig" "fi" "noff"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ps" [5 :any "no-axiom nth"] [6 :let "r" [7 :any "no-axiom nth"] [8 :let "pi" [9 :call "vs.jit-wasm/w5-typed-park" [10 :var "mb"] [11 :var "env"] [12 :var "sig"]] [13 :let "lp" [14 :call "vs.wasm.backend/lsym" [15 :var "pi"]] [16 :let "door?" [17 :call "vs.jit-wasm/w5-door-typed-fits?" [18 :var "node"] [19 :var "sig"]] [20 :let "dvt" [21 :call "vs.jit-wasm/w5-door-vt"] [22 :let "args" [23 :call "vs.compiler-utils/form-range" [24 :any "no-axiom count"] [25 :fn []]] [26 :let "tc" [27 :call "vs.compiler-utils/dsl-list*" [28 :any "op quote"] [29 :call "vs.compiler-utils/form-concat" [30 :call "vs.compiler-utils/dsl-list3" [31 :var "lp"] [32 :var "fi"] [33 :var "sig"]] [34 :call "vs.compiler-utils/form-conj" [35 :var "args"] [36 :var "noff"]]]] [37 :let "hd" [38 :call "vs.compiler-utils/dsl-list2" [39 :any "op quote"] [40 :if [41 :any "no-axiom ="] [42 :call "vs.compiler-utils/dsl-list2" [43 :any "op quote"] [44 :var "lp"]] [45 :var "lp"]]] [46 :let "form" [47 :if [48 :var "door?"] [49 :any "op do"] [50 :if [51 :let "or__0" [52 :any "no-axiom ="] [53 :if [54 :var "or__0"] [55 :var "or__0"] [56 :any "no-axiom ="]]] [57 :call "vs.compiler-utils/dsl-list6" [58 :any "op quote"] [59 :const :other] [60 :const :other] [61 :var "tc"] [62 :var "hd"] [63 :call "vs.wasm.backend/d-box-local" [64 :var "cx"] [65 :var "lp"] [66 :if [67 :any "no-axiom ="] [68 :const 242] [69 :const 243]]]] [70 :call "vs.compiler-utils/dsl-list3" [71 :any "op quote"] [72 :call "vs.compiler-utils/dsl-list2" [73 :any "op quote"] [74 :var "tc"]] [75 :var "lp"]]]] [76 :any "op do"]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

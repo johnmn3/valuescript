@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-ah-need-kids
 source src/vs/jit_wasm.vs
 span sha256:f94d8e742795610f723aeb4c196f737618f8fa630e67d8ed0f6296b3aa39500c 806
-module fn fn.wasm sha256:f4b739f465253401505c3329483f0b376cac9bda0f9e03525cd6ae8daaf28eca 2316 kind=1
+module fn fn.wasm sha256:750a6ee5d3d428efc1e6aa6f29ec5a6f594dc9772ce279fdc74cc4a696528ad5 2288 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.jit-wasm/w7i-node-ref"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -13,9 +13,8 @@ leaf fn 6 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 7 "values-equal"
 inline vs.jit-wasm/ir-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] :long]]]
-typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-ah-need-kids" ["node" "tk"] [1 :let "nn" [2 :call "vs.jit-wasm/w7i-node-ref-count" [3 :var "tk"]] [4 :let "m0" [5 :loop [["i" [6 :const 0]] ["m" [7 :const 0]]] [8 :if [9 :any "no-axiom >="] [10 :var "m"] [11 :let "c" [12 :call "vs.jit-wasm/ir-get" [13 :var "node"] [14 :call "vs.jit-wasm/w7i-node-ref" [15 :var "tk"] [16 :var "i"]]] [17 :if [18 :any "no-axiom nil?"] [19 :recur [20 :any "no-axiom inc"] [21 :var "m"]] [22 :let "q" [23 :call "vs.jit-wasm/w5-ah-need" [24 :var "c"]] [25 :recur [26 :any "no-axiom inc"] [27 :if [28 :any "no-axiom >"] [29 :var "q"] [30 :var "m"]]]]]]]] [31 :let "sn" [32 :call "vs.jit-wasm/w7i-seq-ref-count" [33 :var "tk"]] [34 :loop [["i'1" [35 :const 0]] ["m'1" [36 :var "m0"]]] [37 :if [38 :any "no-axiom >="] [39 :var "m'1"] [40 :let "c'1" [41 :call "vs.jit-wasm/ir-get" [42 :var "node"] [43 :call "vs.jit-wasm/w7i-seq-ref" [44 :var "tk"] [45 :var "i'1"]]] [46 :if [47 :any "no-axiom nil?"] [48 :recur [49 :any "no-axiom inc"] [50 :var "m'1"]] [51 :let "k" [52 :call "vs.jit-wasm/ir-count" [53 :var "c'1"]] [54 :let "m2" [55 :loop [["j" [56 :const 0]] ["mm" [57 :var "m'1"]]] [58 :if [59 :any "no-axiom >="] [60 :var "mm"] [61 :let "q'1" [62 :call "vs.jit-wasm/w5-ah-need" [63 :call "vs.jit-wasm/ir-nth" [64 :var "c'1"] [65 :var "j"]]] [66 :recur [67 :any "no-axiom inc"] [68 :if [69 :any "no-axiom >"] [70 :var "q'1"] [71 :var "mm"]]]]]] [72 :recur [73 :any "no-axiom inc"] [74 :var "m2"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

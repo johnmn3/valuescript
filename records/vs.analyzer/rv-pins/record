@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/rv-pins" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]] ["a" [5 :call "vs.analyzer/reader-accum-new"]] ["k" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "nm" [10 :call "vs.analyzer/rv-core-quoted" [11 :any "no-axiom form-nth"]] [12 :if [13 :any "no-axiom nil?"] [14 :recur [15 :any "no-axiom +"] [16 :var "a"] [17 :var "k"]] [18 :recur [19 :any "no-axiom +"] [20 :call "vs.analyzer/reader-accum-push" [21 :var "a"] [22 :call "vs.analyzer/make-list" [23 :call "vs.analyzer/accumulator-2" [24 :call "vs.analyzer/reader-symbol" [25 :const :other]] [26 :call "vs.reader-host/sym" [27 :var "nm"] [28 :const :other]]]]] [29 :any "no-axiom +"]]]] [30 :if [31 :any "no-axiom ="] [32 :const nil] [33 :var "a"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

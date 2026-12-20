@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-recur" ["mb" "node" "env" "depth" "slots"] [1 :let "argc" [2 :call "vs.jit-wasm/recur-argc" [3 :var "node"]] [4 :let "hf" [5 :call "vs.jit-wasm/w5-hold-fi" [6 :var "env"]] [7 :let "lid" [8 :call "vs.jit-wasm/w5-hold-loop-id" [9 :var "env"]] [10 :let "ho" [11 :call "vs.jit-wasm/w5-recur-held-slots" [12 :var "env"] [13 :var "hf"] [14 :var "lid"] [15 :var "slots"] [16 :var "argc"]] [17 :any "op do"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

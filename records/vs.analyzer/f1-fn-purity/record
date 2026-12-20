@@ -15,9 +15,9 @@ leaf fn 8 "values-equal"
 leaf fn 9 "unknown"
 inline vs.analyzer/f1-join
 inline vs.analyzer/f1-kids-purity
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Join :string [:or :nil t7] [:or :nil t7]] [:Join :string t2 t3] [:Join :string t4 t5] [:Join :string t5 t6] [:Join [:or :nil :string] t11 t1] [:Join [:or :nil t7] :string t11] [:Join [:or :nil t8] :string t9] [:Join t1 :string t2] [:Join t1 [:or :nil :string] t4] [:Join t3 :string [:or :nil t8]] [:Join t9 [:or :nil t8] [:or :nil t10]]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] t1]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f1-fn-purity" ["f" "from" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]] ["v" [5 :const :other]] ["seen" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom form-vector?"] [13 :call "vs.analyzer/f1-kids-purity" [14 :var "f"] [15 :any "no-axiom +"] [16 :call "vs.macros/add-binding-locals" [17 :var "x"] [18 :var "locals"]] [19 :var "ns"] [20 :const :other]] [21 :if [22 :if [23 :any "no-axiom form-list?"] [24 :if [25 :any "no-axiom >"] [26 :any "no-axiom form-vector?"] [27 :const :other]] [28 :const :other]] [29 :recur [30 :any "no-axiom +"] [31 :call "vs.analyzer/f1-join" [32 :var "v"] [33 :call "vs.analyzer/f1-kids-purity" [34 :var "x"] [35 :const 1] [36 :call "vs.macros/add-binding-locals" [37 :any "no-axiom form-nth"] [38 :var "locals"]] [39 :var "ns"] [40 :const :other]]] [41 :const :other]] [42 :recur [43 :any "no-axiom +"] [44 :var "v"] [45 :var "seen"]]]]] [46 :if [47 :var "seen"] [48 :var "v"] [49 :const :other]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zl-ok?" ["x" "a" "locals" "ns"] [1 :if [2 :any "no-axiom not"] [3 :const :other] [4 :if [5 :any "no-axiom reader-symbol?"] [6 :const :other] [7 :if [8 :any "no-axiom form-vector?"] [9 :call "vs.analyzer/zl-kids-ok?" [10 :var "x"] [11 :var "a"] [12 :var "locals"] [13 :var "ns"]] [14 :if [15 :any "no-axiom not"] [16 :const :other] [17 :if [18 :call "vs.analyzer/zl-count?" [19 :var "x"] [20 :var "a"] [21 :var "locals"] [22 :var "ns"]] [23 :const :other] [24 :if [25 :call "vs.analyzer/zh-capture-head?" [26 :var "x"] [27 :var "ns"]] [28 :const :other] [29 :call "vs.analyzer/zl-kids-ok?" [30 :var "x"] [31 :var "a"] [32 :var "locals"] [33 :var "ns"]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

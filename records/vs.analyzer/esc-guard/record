@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/esc-guard" ["heads" "fast" "slow"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "tst" [4 :loop [["i" [5 :any "no-axiom -"]] ["t" [6 :call "vs.analyzer/zh-var-check" [7 :call "vs.reader-host/sym" [8 :any "no-axiom nth"] [9 :const nil]]]]] [10 :if [11 :any "no-axiom >="] [12 :recur [13 :any "no-axiom -"] [14 :call "vs.analyzer/esc-l" [15 :call "vs.analyzer/accumulator-4" [16 :call "vs.analyzer/reader-symbol" [17 :const :other]] [18 :call "vs.analyzer/zh-var-check" [19 :call "vs.reader-host/sym" [20 :any "no-axiom nth"] [21 :const nil]]] [22 :var "t"] [23 :const :other]]]] [24 :var "t"]]] [25 :call "vs.analyzer/esc-l" [26 :call "vs.analyzer/accumulator-4" [27 :call "vs.analyzer/reader-symbol" [28 :const :other]] [29 :var "tst"] [30 :var "fast"] [31 :var "slow"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

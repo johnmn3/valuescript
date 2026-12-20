@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/auto-walk-off?" ["ns"] [1 :let "m" [2 :call "vs.analyzer-scope/nsc-meta" [3 :var "ns"]] [4 :if [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :any "no-axiom form-map?"]] [9 :let "n" [10 :any "no-axiom form-count"] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "k" [16 :any "no-axiom form-nth"] [17 :if [18 :if [19 :any "no-axiom reader-keyword?"] [20 :any "no-axiom ="] [21 :const :other]] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :recur [26 :any "no-axiom +"]]] [27 :recur [28 :any "no-axiom +"]]]] [29 :const :other]]]] [30 :const :other]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

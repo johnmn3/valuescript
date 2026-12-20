@@ -25,9 +25,9 @@ leaf fn 18 "\x01wasm\x00bit-xor"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" ["cx" "operand" "env" "field"] [1 :let "off" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :var "operand"] [5 :var "env"]] [6 :call "vs.wasm.backend/slab-guard-form" [7 :var "off"] [8 :const 0] [9 :call "vs.compiler-utils/dsl-list6" [10 :any "op quote"] [11 :const :other] [12 :const :other] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.wasm.backend/ld32" [16 :var "off"] [17 :const 0]] [18 :const -791621423]] [19 :call "vs.wasm.backend/ld32" [20 :call "vs.wasm.backend/ld32" [21 :var "off"] [22 :const 16]] [23 :var "field"]] [24 :call "vs.wasm.backend/ld32" [25 :var "off"] [26 :var "field"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

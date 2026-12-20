@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-vec6" ["a" "b" "c" "d" "e" "f"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc6" [3 :var "a"] [4 :var "b"] [5 :var "c"] [6 :var "d"] [7 :var "e"] [8 :var "f"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

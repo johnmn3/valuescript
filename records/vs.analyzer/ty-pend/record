@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-pend" [] [1 :let "st" [2 :any "no-axiom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :other] [7 :any "no-axiom <"]] [8 :let "ps" [9 :any "no-axiom deref"] [10 :let "dead" [11 :any "no-axiom nth"] [12 :let "quiet" [13 :call "vs.analyzer/ty-quiet?"] [14 :let "settled" [15 :call "vs.analyzer/ty-settled?"] [16 :let "out" [17 :loop [["i" [18 :const 0]] ["acc" [19 :op "vector" []]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom +"] [24 :if [25 :any "no-axiom nil?"] [26 :op "conj" ["any" "any"] [27 :var "acc"] [28 :any "no-axiom nth"]] [29 :var "acc"]]] [30 :var "acc"]]] [31 :any "op do"]]]]]] [32 :any "no-axiom deref"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

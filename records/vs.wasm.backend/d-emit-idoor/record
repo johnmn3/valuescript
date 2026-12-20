@@ -2,51 +2,48 @@ vs-record 1
 name vs.wasm.backend/d-emit-idoor
 source src/vs/wasm/backend.vs
 span sha256:98a001e5d702efc4d44264ea7d4ea4d4b57ca164066267660b83077231cf0fb2 1406
-module fn fn.wasm sha256:3334b628674e58040b78dcae928841c92189a77a5505a3c94c2155e40500af9e 2670 kind=1
+module fn fn.wasm sha256:442552d713c3a15d48f7d352b1d1daaefc5fce546083ff77001b72604c6cf8fe 2463 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-idoor-rmt"
-leaf fn 2 "bindings"
-leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.jit-wasm/ir-count"
-leaf fn 5 "vs.jit-wasm/w5-init-mt"
-leaf fn 6 "vs.wasm.backend/host-type"
-leaf fn 7 "lookup-value"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/w5-idoor-init?"
-leaf fn 10 "vs.wasm.backend/d-idoor-test"
-leaf fn 11 "\x01wasm\x00bit-and"
-leaf fn 12 "vs.compiler-utils/dsl-list3"
-leaf fn 13 "\x01wasm\x00if"
-leaf fn 14 "\x02:-"
-leaf fn 15 "vs.jit-wasm/w6-valtype"
-leaf fn 16 "\x02:i32"
-leaf fn 17 "\x02:f64"
-leaf fn 18 "\x02:i64"
-leaf fn 19 "\x02:f32"
-leaf fn 20 "valtype "
-leaf fn 21 "str"
-leaf fn 22 "vs.wasm.backend/gap-mode"
-leaf fn 23 "deref"
-leaf fn 24 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 25 "UNI-GAP"
-leaf fn 26 "println"
-leaf fn 27 "vs.jit-wasm/emit-gap"
-leaf fn 28 "\x02:dsl-gap"
-leaf fn 29 "vs.core/rt-kvmap-own"
-leaf fn 30 "throw-error"
-leaf fn 31 "vs.jit-wasm/w5-idoor-env"
-leaf fn 32 "vs.wasm.backend/d-emit-loop-at1"
-leaf fn 33 "vs.compiler-utils/pair-form"
-leaf fn 34 "vs.jit-wasm/-vempty"
-leaf fn 35 "vs.compiler-utils/dsl-list6"
-leaf fn 36 "vs.compiler-utils/pair"
-inline vs.jit-wasm/bind-init
-inline vs.jit-wasm/nbinds
+leaf fn 2 "vs.jit-wasm/nbinds"
+leaf fn 3 "vs.jit-wasm/bind-init"
+leaf fn 4 "vs.jit-wasm/w5-init-mt"
+leaf fn 5 "vs.wasm.backend/host-type"
+leaf fn 6 "lookup-value"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.jit-wasm/w5-idoor-init?"
+leaf fn 9 "vs.wasm.backend/d-idoor-test"
+leaf fn 10 "\x01wasm\x00bit-and"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "\x01wasm\x00if"
+leaf fn 13 "\x02:-"
+leaf fn 14 "vs.jit-wasm/w6-valtype"
+leaf fn 15 "\x02:i32"
+leaf fn 16 "\x02:f64"
+leaf fn 17 "\x02:i64"
+leaf fn 18 "\x02:f32"
+leaf fn 19 "valtype "
+leaf fn 20 "str"
+leaf fn 21 "vs.wasm.backend/gap-mode"
+leaf fn 22 "deref"
+leaf fn 23 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 24 "UNI-GAP"
+leaf fn 25 "println"
+leaf fn 26 "vs.jit-wasm/emit-gap"
+leaf fn 27 "\x02:dsl-gap"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "throw-error"
+leaf fn 30 "vs.jit-wasm/w5-idoor-env"
+leaf fn 31 "vs.wasm.backend/d-emit-loop-at1"
+leaf fn 32 "vs.compiler-utils/pair-form"
+leaf fn 33 "vs.jit-wasm/-vempty"
+leaf fn 34 "vs.compiler-utils/dsl-list6"
+leaf fn 35 "vs.compiler-utils/pair"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/vt-kw
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] :long t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t2] t7] [:Seqable [:or :nil t3] t8]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] [:any [:no-summary "vs.jit-wasm/w5-lb-rmt"]] [:any [:no-summary "vs.jit-wasm/w5-idoor-cands"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-idoor" ["cx" "node" "env" "rt" "cs"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "rmt" [5 :call "vs.jit-wasm/w5-idoor-rmt" [6 :var "node"] [7 :var "env"] [8 :var "rt"]] [9 :let "nb" [10 :call "vs.jit-wasm/nbinds" [11 :var "node"]] [12 :let "g" [13 :loop [["i" [14 :const 0]] ["g'1" [15 :const nil]]] [16 :if [17 :any "no-axiom <"] [18 :let "init" [19 :call "vs.jit-wasm/bind-init" [20 :var "node"] [21 :var "i"]] [22 :recur [23 :any "no-axiom inc"] [24 :if [25 :let "and__0" [26 :any "no-axiom ="] [27 :if [28 :var "and__0"] [29 :call "vs.jit-wasm/w5-idoor-init?" [30 :var "mb"] [31 :var "init"] [32 :var "env"]] [33 :var "and__0"]]] [34 :let "t" [35 :call "vs.wasm.backend/d-idoor-test" [36 :var "cx"] [37 :var "init"] [38 :var "env"]] [39 :if [40 :any "no-axiom nil?"] [41 :var "t"] [42 :call "vs.compiler-utils/dsl-list3" [43 :any "op quote"] [44 :var "g'1"] [45 :var "t"]]]] [46 :var "g'1"]]]] [47 :var "g'1"]]] [48 :call "vs.compiler-utils/pair" [49 :call "vs.compiler-utils/dsl-list6" [50 :any "op quote"] [51 :const :other] [52 :call "vs.wasm.backend/vt-kw" [53 :call "vs.jit-wasm/w6-valtype" [54 :var "rmt"]]] [55 :var "g"] [56 :call "vs.compiler-utils/pair-form" [57 :call "vs.wasm.backend/d-emit-loop-at1" [58 :var "cx"] [59 :var "node"] [60 :call "vs.jit-wasm/w5-idoor-env" [61 :var "node"] [62 :var "env"] [63 :var "cs"]] [64 :var "rmt"]]] [65 :call "vs.compiler-utils/pair-form" [66 :call "vs.wasm.backend/d-emit-loop-at1" [67 :var "cx"] [68 :var "node"] [69 :call "vs.jit-wasm/w5-idoor-env" [70 :var "node"] [71 :var "env"] [72 :call "vs.jit-wasm/-vempty"]] [73 :var "rmt"]]]] [74 :var "rmt"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

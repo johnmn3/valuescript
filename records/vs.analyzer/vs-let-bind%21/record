@@ -8,9 +8,9 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/vs-let-bind0!"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-create"]] [:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/sc-loop-child"]] [:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-let-bind!" ["bindings" "scope" "nsc" "opts" "acc" "btype"] [1 :let "t" [2 :any "no-axiom deref"] [3 :let "_" [4 :any "no-axiom reset!"] [5 :let "r" [6 :call "vs.analyzer/vs-let-bind0!" [7 :var "bindings"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"] [11 :var "acc"] [12 :var "btype"]] [13 :any "op do"]]]]]
 cost none :any 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-t1-loop
 source src/vs/jit_wasm.vs
 span sha256:f2f45b9d5f7a398560d919b765ccfee5fa42a0da50f07ba6a28ea329f43a5561 1622
-module fn fn.wasm sha256:7291de1a90d55cc045c6e0c40e4f23bf2ed7b5d5fcc7db2d5c338477a6619fab 10050 kind=1
+module fn fn.wasm sha256:6cfa31fa707d1ef70043353d0d3e58b6d60ef4fa498a894b7a146b17d1090020 10049 kind=1
 leaf fn 0 "vs.jit-wasm/w5-loop-slots"
 leaf fn 1 "vs.jit-wasm/w5-loop-mts"
 leaf fn 2 "bindings"
@@ -56,9 +56,9 @@ inline vs.jit-wasm/w5-t1-bx-j
 inline vs.jit-wasm/w5-t1-carry-j
 inline vs.jit-wasm/w5-t1-carry-mt-j
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] :long]]]
-typed 0 any,any,any,long>long fn$t0
+typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-t1-loop" ["mb" "node" "env" "a"] [1 :let "slots" [2 :call "vs.jit-wasm/w5-loop-slots" [3 :var "node"]] [4 :let "as" [5 :call "vs.jit-wasm/w5-t1-host-idxs" [6 :call "vs.jit-wasm/w5-loop-mts" [7 :var "node"] [8 :var "env"]] [9 :call "vs.jit-wasm/nbinds" [10 :var "node"]]] [11 :let "k" [12 :call "vs.jit-wasm/-vcount" [13 :var "as"]] [14 :let "e1" [15 :call "vs.jit-wasm/w5-t1-plan-env" [16 :var "node"] [17 :var "env"] [18 :var "as"]] [19 :let "s" [20 :call "vs.jit-wasm/-vnth" [21 :var "slots"] [22 :var "a"]] [23 :let "bx" [24 :call "vs.jit-wasm/w5-t1-bx-j" [25 :var "mb"] [26 :var "env"] [27 :const 0]] [28 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

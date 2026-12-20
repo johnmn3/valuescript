@@ -11,9 +11,9 @@ leaf fn 4 "cljs.core"
 leaf fn 5 "vs.analyzer/local-head?"
 leaf fn 6 "vs.analyzer-scope/nsc-resolve"
 leaf fn 7 "vs.analyzer/core-var?"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/core-var?"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/core-var?"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/stmt-swap-head?" ["head" "scope" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom ="] [5 :let "sNs" [6 :any "no-axiom reader-symbol-ns"] [7 :if [8 :var "sNs"] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :any "no-axiom ="]]] [16 :if [17 :call "vs.analyzer/local-head?" [18 :const :other] [19 :var "scope"]] [20 :const :other] [21 :if [22 :call "vs.analyzer-scope/nsc-resolve" [23 :var "ns"] [24 :const :other]] [25 :const :other] [26 :call "vs.analyzer/core-var?" [27 :const :other]]]]]] [28 :const :other]] [29 :const :other]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

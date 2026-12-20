@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/get-slab-census" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-classes"] [3 :let "a15" [4 :any "no-axiom vs.core/rt-kstat-c15"] [5 :let "b" [6 :any "no-axiom vs.core/rt-accnew"] [7 :let "rows" [8 :loop [["c" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "used" [13 :any "no-axiom vs.core/rt-kstat-at"] [14 :let "pages" [15 :any "no-axiom vs.core/rt-kstat-at"] [16 :let "total" [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom +"] [20 :any "no-axiom vs.core/rt-kstat-at"]] [21 :let "used*" [22 :if [23 :any "no-axiom ="] [24 :var "total"] [25 :var "used"]] [26 :any "op do"]]]]] [27 :any "no-axiom vs.core/rt-accvec"]]] [28 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

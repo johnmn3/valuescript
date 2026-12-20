@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-extract-loc" ["form"] [1 :if [2 :let "and__0" [3 :var "form"] [4 :if [5 :var "and__0"] [6 :any "no-axiom object-or-form?"] [7 :var "and__0"]]] [8 :let "m" [9 :any "op interop-prop"] [10 :if [11 :let "and__0'1" [12 :var "m"] [13 :if [14 :var "and__0'1"] [15 :any "no-axiom not"] [16 :var "and__0'1"]]] [17 :call "vs.analyzer/host-js-obj" [18 :const :other] [19 :any "no-axiom get"] [20 :const :other] [21 :any "no-axiom get"] [22 :const :other] [23 :any "no-axiom get"] [24 :const :other] [25 :any "no-axiom get"]] [26 :let "sm" [27 :any "op interop-prop"] [28 :if [29 :let "and__0'2" [30 :var "sm"] [31 :if [32 :var "and__0'2"] [33 :any "no-axiom not"] [34 :var "and__0'2"]]] [35 :call "vs.analyzer/host-js-obj" [36 :const :other] [37 :any "no-axiom get"] [38 :const :other] [39 :any "no-axiom get"]] [40 :const nil]]]]] [41 :const nil]]]
 cost none :any 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

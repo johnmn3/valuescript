@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-recur-arg
 source src/vs/jit_wasm.vs
 span sha256:57c7bfdc7e9e1ce09e437d6d1f396be4174e92cba327d07cce47652dedd76a51 311
-module fn fn.wasm sha256:50d9c61453c11293d2fc0765b055c63e8d33c17a99b25dce9e3f813dab4b5a68 1970 kind=1
+module fn fn.wasm sha256:2c695f47fbcab02224fad3ea5a3654a659fd1ca27e8674ad3817d9304a45c783 1830 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
@@ -13,16 +13,12 @@ leaf fn 6 "fn"
 leaf fn 7 "vs.jit-wasm/-wsrn"
 leaf fn 8 "identity"
 leaf fn 9 "vs.core/identity"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/recur-arg
 type 1 [:all [t0 t1] [[:Arith :add t1 :double :long]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-recur-arg" ["node" "i"] [1 :let "a" [2 :call "vs.jit-wasm/recur-arg" [3 :var "node"] [4 :var "i"]] [5 :if [6 :let "and__0" [7 :any "no-axiom ="] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom ="] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom ="] [16 :if [17 :var "and__2"] [18 :let "nm" [19 :call "vs.jit-wasm/-wsrn" [20 :call "vs.jit-wasm/ir-get" [21 :var "a"] [22 :const :other]]] [23 :let "or__0" [24 :any "no-axiom ="] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom ="]]]] [29 :var "and__2"]]] [30 :var "and__1"]]] [31 :var "and__0"]]] [32 :call "vs.jit-wasm/call-arg" [33 :var "a"] [34 :const 0]] [35 :var "a"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

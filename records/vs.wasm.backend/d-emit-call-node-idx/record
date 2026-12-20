@@ -2,58 +2,49 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-node-idx
 source src/vs/wasm/backend.vs
 span sha256:9d6f40b4529845d9db065340981d2b373f4f1480adc2adfaa11d86ddebd4ba80 1894
-module fn fn.wasm sha256:093b4d9886a1d1788caa40bbbe827a194a7f34ec38cc8030dd9f5e901acafc6e 8766 kind=1
+module fn fn.wasm sha256:91559965c855525253fc27e6b0f244fb1eb1ffd4823fe63bd5a8f4b89bdbc639 8465 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "values-equal"
-leaf fn 5 "call-arg"
-leaf fn 6 "vs.jit-wasm/host-abi"
-leaf fn 7 "vs.jit-wasm/host-call-abi"
-leaf fn 8 "vs.jit-wasm/uni-flag"
-leaf fn 9 "vs.wasm.backend/d-host-operand-c"
-leaf fn 10 "\x01wasm\x00i32-load"
-leaf fn 11 "vs.compiler-utils/dsl-list2"
-leaf fn 12 "\x02:offset"
-leaf fn 13 "vs.compiler-utils/dsl-list4"
-leaf fn 14 "vs.jit-wasm/w5-value-mt"
-leaf fn 15 "\x01wasm\x00i32-trunc-f64-s"
-leaf fn 16 "vs.jit-wasm/w5-rung-type?"
-leaf fn 17 "vs.wasm.backend/d-emit-rung"
-leaf fn 18 "vs.compiler-utils/pair"
-leaf fn 19 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 20 "vs.compiler-utils/pair-form"
-leaf fn 21 "\x01wasm\x00+"
-leaf fn 22 "vs.compiler-utils/dsl-list3"
-leaf fn 23 "\x01wasm\x00*"
-leaf fn 24 "\x01wasm\x00if"
-leaf fn 25 "\x02:-"
-leaf fn 26 "\x02:i32"
-leaf fn 27 "\x01wasm\x00>=u"
-leaf fn 28 "\x01wasm\x00memory-size"
-leaf fn 29 "vs.compiler-utils/dsl-list1"
-leaf fn 30 "greater-or-equal"
-leaf fn 31 "less-than"
-leaf fn 32 "\x01wasm\x00bit-xor"
-leaf fn 33 "vs.compiler-utils/dsl-list6"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "lookup-value"
-leaf fn 36 "node-word"
-leaf fn 37 "node-word-ref"
-leaf fn 38 "kind"
-leaf fn 39 "value"
-leaf fn 40 "param-slot"
-leaf fn 41 "ir-get"
-leaf fn 42 "vs.jit-wasm/-wirgf"
-leaf fn 43 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
-leaf fn 44 "ir-nth"
-leaf fn 45 "vs.wasm.backend/d-emit-irnth"
-leaf fn 46 "vs.wasm.backend/d-emit-call-meta"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
-inline vs.jit-wasm/ir-lit-int
-inline vs.jit-wasm/ir-lit-kind
+leaf fn 1 "values-equal"
+leaf fn 2 "call-arg"
+leaf fn 3 "vs.jit-wasm/host-abi"
+leaf fn 4 "vs.jit-wasm/host-call-abi"
+leaf fn 5 "vs.jit-wasm/uni-flag"
+leaf fn 6 "vs.wasm.backend/d-host-operand-c"
+leaf fn 7 "\x01wasm\x00i32-load"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "\x02:offset"
+leaf fn 10 "vs.compiler-utils/dsl-list4"
+leaf fn 11 "vs.jit-wasm/w5-value-mt"
+leaf fn 12 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 13 "vs.jit-wasm/w5-rung-type?"
+leaf fn 14 "vs.wasm.backend/d-emit-rung"
+leaf fn 15 "vs.compiler-utils/pair"
+leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 17 "vs.compiler-utils/pair-form"
+leaf fn 18 "\x01wasm\x00+"
+leaf fn 19 "vs.compiler-utils/dsl-list3"
+leaf fn 20 "\x01wasm\x00*"
+leaf fn 21 "\x01wasm\x00if"
+leaf fn 22 "\x02:-"
+leaf fn 23 "\x02:i32"
+leaf fn 24 "\x01wasm\x00>=u"
+leaf fn 25 "\x01wasm\x00memory-size"
+leaf fn 26 "vs.compiler-utils/dsl-list1"
+leaf fn 27 "greater-or-equal"
+leaf fn 28 "less-than"
+leaf fn 29 "\x01wasm\x00bit-xor"
+leaf fn 30 "vs.compiler-utils/dsl-list6"
+leaf fn 31 "vs.wasm.backend/host-type"
+leaf fn 32 "lookup-value"
+leaf fn 33 "node-word"
+leaf fn 34 "node-word-ref"
+leaf fn 35 "param-slot"
+leaf fn 36 "ir-get"
+leaf fn 37 "vs.jit-wasm/-wirgf"
+leaf fn 38 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
+leaf fn 39 "ir-nth"
+leaf fn 40 "vs.wasm.backend/d-emit-irnth"
+leaf fn 41 "vs.wasm.backend/d-emit-call-meta"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-idx
 inline vs.wasm.backend/d-emit-irget
@@ -61,9 +52,9 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/elem-addr-form
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any :ambiguous] :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/call-core-name"]] [:any [:no-summary "vs.jit-wasm/-wcnm"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-call-node-idx" ["cx" "node" "env" "name" "cn"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "argc" [5 :call "vs.jit-wasm/ir-call-argc" [6 :var "node"]] [7 :if [8 :let "and__0" [9 :any "no-axiom ="] [10 :if [11 :var "and__0"] [12 :let "and__1" [13 :any "no-axiom ="] [14 :if [15 :var "and__1"] [16 :let "or__0" [17 :call "vs.jit-wasm/host-abi" [18 :var "mb"]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :call "vs.jit-wasm/host-call-abi" [24 :var "mb"]] [25 :if [26 :var "or__1"] [27 :var "or__1"] [28 :call "vs.jit-wasm/uni-flag" [29 :var "mb"]]]]]] [30 :var "and__1"]]] [31 :var "and__0"]]] [32 :let "off" [33 :call "vs.wasm.backend/d-host-operand" [34 :var "cx"] [35 :call "vs.jit-wasm/call-arg" [36 :var "node"] [37 :const 0]] [38 :var "env"]] [39 :call "vs.compiler-utils/pair" [40 :call "vs.wasm.backend/slab-guard-form" [41 :var "off"] [42 :const 0] [43 :call "vs.wasm.backend/ld32" [44 :call "vs.wasm.backend/elem-addr-form" [45 :call "vs.wasm.backend/ld32" [46 :var "off"] [47 :const 28]] [48 :const 24] [49 :call "vs.wasm.backend/d-emit-idx" [50 :var "cx"] [51 :call "vs.jit-wasm/call-arg" [52 :var "node"] [53 :const 1]] [54 :var "env"]] [55 :const 4]] [56 :const 0]]] [57 :any "op var"]]] [58 :if [59 :let "and__0'1" [60 :any "no-axiom ="] [61 :if [62 :var "and__0'1"] [63 :let "and__1'1" [64 :let "or__0'1" [65 :any "no-axiom ="] [66 :if [67 :var "or__0'1"] [68 :var "or__0'1"] [69 :any "no-axiom ="]]] [70 :if [71 :var "and__1'1"] [72 :let "or__0'2" [73 :call "vs.jit-wasm/host-abi" [74 :var "mb"]] [75 :if [76 :var "or__0'2"] [77 :var "or__0'2"] [78 :let "or__1'1" [79 :call "vs.jit-wasm/host-call-abi" [80 :var "mb"]] [81 :if [82 :var "or__1'1"] [83 :var "or__1'1"] [84 :call "vs.jit-wasm/uni-flag" [85 :var "mb"]]]]]] [86 :var "and__1'1"]]] [87 :var "and__0'1"]]] [88 :let "x" [89 :call "vs.jit-wasm/call-arg" [90 :var "node"] [91 :const 0]] [92 :let "j" [93 :call "vs.jit-wasm/call-arg" [94 :var "node"] [95 :const 1]] [96 :let "lit-j" [97 :if [98 :let "and__0'2" [99 :any "no-axiom ="] [100 :if [101 :var "and__0'2"] [102 :any "no-axiom ="] [103 :var "and__0'2"]]] [104 :call "vs.jit-wasm/ir-lit-int" [105 :var "j"]] [106 :const -1]] [107 :let "xf" [108 :call "vs.wasm.backend/d-host-operand" [109 :var "cx"] [110 :var "x"] [111 :var "env"]] [112 :call "vs.compiler-utils/pair" [113 :call "vs.wasm.backend/slab-guard-form" [114 :var "xf"] [115 :const 0] [116 :if [117 :any "no-axiom >="] [118 :call "vs.wasm.backend/ld32" [119 :var "xf"] [120 :any "no-axiom *"]] [121 :call "vs.wasm.backend/ld32" [122 :call "vs.compiler-utils/dsl-list3" [123 :any "op quote"] [124 :var "xf"] [125 :call "vs.compiler-utils/dsl-list3" [126 :any "op quote"] [127 :call "vs.wasm.backend/d-emit-idx" [128 :var "cx"] [129 :var "j"] [130 :var "env"]] [131 :const 4]]] [132 :const 0]]]] [133 :if [134 :any "no-axiom ="] [135 :const 127] [136 :any "op var"]]]]]]] [137 :if [138 :let "and__0'3" [139 :any "no-axiom ="] [140 :if [141 :var "and__0'3"] [142 :let "and__1'2" [143 :any "no-axiom ="] [144 :if [145 :var "and__1'2"] [146 :let "or__0'3" [147 :call "vs.jit-wasm/host-abi" [148 :var "mb"]] [149 :if [150 :var "or__0'3"] [151 :var "or__0'3"] [152 :let "or__1'2" [153 :call "vs.jit-wasm/host-call-abi" [154 :var "mb"]] [155 :if [156 :var "or__1'2"] [157 :var "or__1'2"] [158 :call "vs.jit-wasm/uni-flag" [159 :var "mb"]]]]]] [160 :var "and__1'2"]]] [161 :var "and__0'3"]]] [162 :let "off'1" [163 :call "vs.wasm.backend/d-host-operand" [164 :var "cx"] [165 :call "vs.jit-wasm/call-arg" [166 :var "node"] [167 :const 0]] [168 :var "env"]] [169 :call "vs.compiler-utils/pair" [170 :call "vs.wasm.backend/slab-guard-form" [171 :var "off'1"] [172 :const 0] [173 :call "vs.wasm.backend/ld32" [174 :call "vs.wasm.backend/ld32" [175 :call "vs.wasm.backend/elem-addr-form" [176 :call "vs.wasm.backend/ld32" [177 :var "off'1"] [178 :const 24]] [179 :const 24] [180 :call "vs.wasm.backend/d-emit-idx" [181 :var "cx"] [182 :call "vs.jit-wasm/call-arg" [183 :var "node"] [184 :const 1]] [185 :var "env"]] [186 :const 4]] [187 :const 0]] [188 :const 24]]] [189 :const 127]]] [190 :if [191 :let "and__0'4" [192 :any "no-axiom ="] [193 :if [194 :var "and__0'4"] [195 :let "and__1'3" [196 :any "no-axiom ="] [197 :if [198 :var "and__1'3"] [199 :let "and__2" [200 :let "or__0'4" [201 :call "vs.jit-wasm/host-abi" [202 :var "mb"]] [203 :if [204 :var "or__0'4"] [205 :var "or__0'4"] [206 :let "or__1'3" [207 :call "vs.jit-wasm/host-call-abi" [208 :var "mb"]] [209 :if [210 :var "or__1'3"] [211 :var "or__1'3"] [212 :call "vs.jit-wasm/uni-flag" [213 :var "mb"]]]]]] [214 :if [215 :var "and__2"] [216 :any "no-axiom >="] [217 :var "and__2"]]] [218 :var "and__1'3"]]] [219 :var "and__0'4"]]] [220 :call "vs.wasm.backend/d-emit-irget" [221 :var "cx"] [222 :var "node"] [223 :var "env"] [224 :call "vs.jit-wasm/-wirgf" [225 :var "node"]]] [226 :if [227 :let "and__0'5" [228 :any "no-axiom ="] [229 :if [230 :var "and__0'5"] [231 :let "and__1'4" [232 :any "no-axiom ="] [233 :if [234 :var "and__1'4"] [235 :let "or__0'5" [236 :call "vs.jit-wasm/host-abi" [237 :var "mb"]] [238 :if [239 :var "or__0'5"] [240 :var "or__0'5"] [241 :let "or__1'4" [242 :call "vs.jit-wasm/host-call-abi" [243 :var "mb"]] [244 :if [245 :var "or__1'4"] [246 :var "or__1'4"] [247 :call "vs.jit-wasm/uni-flag" [248 :var "mb"]]]]]] [249 :var "and__1'4"]]] [250 :var "and__0'5"]]] [251 :call "vs.wasm.backend/d-emit-irnth" [252 :var "cx"] [253 :var "node"] [254 :var "env"]] [255 :call "vs.wasm.backend/d-emit-call-meta" [256 :var "cx"] [257 :var "node"] [258 :var "env"] [259 :var "name"] [260 :var "cn"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

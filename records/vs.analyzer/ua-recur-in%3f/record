@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ua-recur-in?" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :any "no-axiom ="] [6 :const :other]] [7 :if [8 :let "or__0" [9 :any "no-axiom form-list?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom form-vector?"] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :let "or__2" [19 :any "no-axiom form-map?"] [20 :if [21 :var "or__2"] [22 :var "or__2"] [23 :call "vs.analyzer/form-set?" [24 :var "x"]]]]]]]] [25 :let "n" [26 :any "no-axiom form-count"] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :call "vs.analyzer/ua-recur-in?" [33 :any "no-axiom form-nth"]] [34 :const :other] [35 :recur [36 :any "no-axiom +"]]] [37 :const :other]]]] [38 :const :other]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

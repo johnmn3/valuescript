@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zl-bail" ["x" "cx" "locals" "ns" "acc1"] [1 :let "a" [2 :any "no-axiom form-nth"] [3 :let "j" [4 :any "no-axiom form-nth"] [5 :let "ln" [6 :call "vs.analyzer/zl-cn" [7 :var "cx"]] [8 :let "n" [9 :any "no-axiom -"] [10 :loop [["i" [11 :const 0]] ["st" [12 :call "vs.analyzer/zh-sp-l1" [13 :call "vs.analyzer/zh-sp-vsq" [14 :const :other]]]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom +"] [19 :call "vs.analyzer/zh-sp-l3" [20 :call "vs.analyzer/zh-sp-vsq" [21 :const :other]] [22 :var "st"] [23 :if [24 :any "no-axiom ="] [25 :var "acc1"] [26 :if [27 :any "no-axiom <"] [28 :call "vs.analyzer/zl-sub" [29 :any "no-axiom form-nth"] [30 :var "a"] [31 :var "ln"] [32 :var "locals"] [33 :var "ns"]] [34 :any "no-axiom form-nth"]]]]] [35 :var "st"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

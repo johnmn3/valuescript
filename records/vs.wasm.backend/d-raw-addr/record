@@ -10,9 +10,9 @@ leaf fn 3 "vs.compiler-utils/dsl-list4"
 leaf fn 4 "\x01wasm\x00shl"
 leaf fn 5 "vs.wasm.backend/d-raw-idx"
 leaf fn 6 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long :long [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long :long [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-raw-addr" ["cx" "ix" "env" "ik" "li" "lw"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list4" [4 :any "op quote"] [5 :var "lw"] [6 :const :other] [7 :const 24]] [8 :call "vs.compiler-utils/dsl-list3" [9 :any "op quote"] [10 :call "vs.wasm.backend/d-raw-idx" [11 :var "cx"] [12 :var "ix"] [13 :var "env"] [14 :var "ik"] [15 :var "li"]] [16 :const 3]]]]
 cost none :any 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

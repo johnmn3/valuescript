@@ -24,9 +24,9 @@ leaf fn 17 "vs.analyzer/cvw-cand?"
 leaf fn 18 "vs.analyzer/cvw-loop-at"
 inline vs.analyzer/cvw-reader-name?
 inline vs.analyzer/sbv-on?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cvw-loop-form" ["form" "scope" "ns"] [1 :if [2 :if [3 :call "vs.analyzer/sbv-on?"] [4 :if [5 :any "no-axiom nil?"] [6 :const :other] [7 :call "vs.analyzer/java-lowering?" [8 :var "ns"]]] [9 :const :other]] [10 :let "bv" [11 :any "no-axiom form-nth"] [12 :let "nb2" [13 :any "no-axiom form-count"] [14 :if [15 :if [16 :any "no-axiom <"] [17 :const :other] [18 :loop [["i" [19 :const 0]]] [20 :if [21 :any "no-axiom <"] [22 :if [23 :call "vs.analyzer/cvw-reader-name?" [24 :any "no-axiom form-nth"]] [25 :const :other] [26 :recur [27 :any "no-axiom +"]]] [28 :const :other]]]] [29 :const nil] [30 :loop [["j" [31 :const 0]]] [32 :if [33 :any "no-axiom <"] [34 :let "t" [35 :if [36 :call "vs.analyzer/cvw-cand?" [37 :var "bv"] [38 :var "j"] [39 :var "ns"]] [40 :call "vs.analyzer/cvw-loop-at" [41 :var "form"] [42 :var "bv"] [43 :var "j"] [44 :var "scope"] [45 :var "ns"]] [46 :const nil]] [47 :if [48 :any "no-axiom nil?"] [49 :recur [50 :any "no-axiom +"]] [51 :var "t"]]] [52 :const nil]]]]]] [53 :const nil]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -12,9 +12,9 @@ leaf fn 5 "vs.analyzer-scope/nsc-lang?"
 leaf fn 6 "--vs-java"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/gd-site?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/sd-str-call?" ["head" "form" "scope" "ns"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :call "vs.analyzer/sbv-core-fn-head?" [5 :var "head"] [6 :const :other] [7 :var "scope"] [8 :var "ns"]] [9 :if [10 :call "vs.analyzer/gd-site?" [11 :var "ns"]] [12 :if [13 :call "vs.analyzer-scope/nsc-defs-has?" [14 :var "ns"] [15 :const :other]] [16 :const :other] [17 :if [18 :any "no-axiom nil?"] [19 :any "no-axiom not"] [20 :const :other]]] [21 :const :other]] [22 :const :other]] [23 :const :other]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

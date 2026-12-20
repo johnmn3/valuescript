@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit.wasm-numtype/emit-bitwise-op" ["mb" "fk"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit.wasm-builder/i32-and" [4 :var "mb"]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit.wasm-builder/i32-or" [8 :var "mb"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit.wasm-builder/i32-xor" [12 :var "mb"]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit.wasm-builder/i32-shl" [16 :var "mb"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.wasm-builder/i32-shr-s" [20 :var "mb"]] [21 :call "vs.jit.wasm-builder/i32-shr-u" [22 :var "mb"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

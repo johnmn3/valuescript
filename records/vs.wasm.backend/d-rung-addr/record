@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-addr
 source src/vs/wasm/backend.vs
 span sha256:cf9c1dda597c12b8a6c8ec6de959cac020cdbad1d21e47d27895ae0bff751e46 687
-module fn fn.wasm sha256:c7270ce43932b446434210ac3e5c6c50e055179a5038ecffeefd29e619869e06 1546 kind=1
+module fn fn.wasm sha256:3240cf72e09d32c44e12807af34b44d5ded6187548b832f058541337e50b9d02 1503 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 2 "l"
@@ -23,26 +23,23 @@ leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "\x01wasm\x00do"
 leaf fn 19 "\x01wasm\x00set!"
-leaf fn 20 "args"
-leaf fn 21 "vs.jit-wasm/ir-get"
-leaf fn 22 "vs.wasm.backend/host-type"
-leaf fn 23 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 24 "vs.compiler-utils/pair-form"
-leaf fn 25 "vs.compiler-utils/dsl-list1"
-leaf fn 26 "vs.jit-wasm/wu-fi-d1"
-leaf fn 27 "vs.compiler-utils/form-conj"
-leaf fn 28 "vs.wasm.backend/callee"
-leaf fn 29 "vs.compiler-utils/dsl-list*"
-leaf fn 30 "vs.compiler-utils/dsl-list3"
-leaf fn 31 "vs.wasm.backend/d-lng-of"
-inline vs.jit-wasm/call-arg
+leaf fn 20 "vs.wasm.backend/host-type"
+leaf fn 21 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 22 "vs.compiler-utils/pair-form"
+leaf fn 23 "vs.compiler-utils/dsl-list1"
+leaf fn 24 "vs.jit-wasm/wu-fi-d1"
+leaf fn 25 "vs.compiler-utils/form-conj"
+leaf fn 26 "vs.wasm.backend/callee"
+leaf fn 27 "vs.compiler-utils/dsl-list*"
+leaf fn 28 "vs.compiler-utils/dsl-list3"
+leaf fn 29 "vs.wasm.backend/d-lng-of"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-rung-addr" ["cx" "node" "env"] [1 :let "t" [2 :call "vs.wasm.backend/lsym" [3 :call "vs.jit-wasm/w5-mmap-scratch" [4 :call "vs.wasm.backend/cx-mb" [5 :var "cx"]]]] [6 :let "noff" [7 :call "vs.jit-wasm/-wcoff" [8 :var "node"]] [9 :if [10 :any "no-axiom <"] [11 :call "vs.wasm.backend/gap!" [12 :const :other]] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :var "t"] [18 :call "vs.wasm.backend/dcall-form" [19 :var "cx"] [20 :call "vs.compiler-utils/dsl-list1" [21 :call "vs.compiler-utils/pair-form" [22 :call "vs.wasm.backend/d-emit-as-boxed" [23 :var "cx"] [24 :call "vs.jit-wasm/call-arg" [25 :var "node"] [26 :const 0]] [27 :var "env"] [28 :any "op var"]]]] [29 :var "noff"] [30 :call "vs.jit-wasm/wu-fi-d1"]]] [31 :call "vs.wasm.backend/d-lng-of" [32 :var "t"]]]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
