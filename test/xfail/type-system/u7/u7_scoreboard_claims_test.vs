@@ -69,7 +69,7 @@
 (defn ^:balanced atom-swap [n] (let [a (atom 0) z (bit-and n (quot n (inc n)))] (loop [i 0] (if (< i n) (do (swap! a + (bit-xor i z)) (recur (inc i))) @a))))
 (defn ^:balanced alloc-vec2 [n] (loop [i 0 v [0 0]] (if (< i n) (recur (inc i) [i (nth v 0)]) (+ (nth v 0) (nth v 1)))))
 (defn ^:balanced alloc-map2 [n] (loop [i 0 m {:a 0 :b 0}] (if (< i n) (recur (inc i) {:a i :b (:a m)}) (+ (:a m) (:b m)))))
-(defn ^:balanced kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
+(defn ^:balanced kw-eq [n ka kb] (loop [i 0 k ka acc 0] (if (< i n) (if (= k :a) (recur (inc i) kb (inc acc)) (recur (inc i) ka acc)) acc)))
 (defn stored-record [n a] (loop [i 0] (if (< i n) (do (reset! a (R. i 2)) (recur (inc i))) (:a @a))))
 (defn stored-map2 [n a] (loop [i 0] (if (< i n) (do (reset! a {:a i :b i}) (recur (inc i))) (:a @a))))
 (defn stored-vec2 [n a] (loop [i 0] (if (< i n) (do (reset! a [i i]) (recur (inc i))) (nth @a 0))))
@@ -82,6 +82,7 @@
 (def a (long-array 1000))
 (def m3 (zipmap [:a :b :c] (map inc (range 3))))
 (def ka (keyword (str "a")))
+(def kb (keyword (str "b")))
 (def sa (atom nil))
 (defn rr [n] (R. (+ 5 (rem n 7)) 2))
 
@@ -101,7 +102,7 @@
    ["list-walk" #'list-walk (fn [n] [n l])] ["vec-seq-walk" #'vec-seq-walk (fn [n] [n v])]
    ["vec-reduce" #'vec-reduce (fn [n] [n v])] ["lazy-map-reduce" #'lazy-map-reduce (fn [n] [n])]
    ["atom-swap" #'atom-swap (fn [n] [n])] ["alloc-vec2" #'alloc-vec2 (fn [n] [n])]
-   ["alloc-map2" #'alloc-map2 (fn [n] [n])] ["kw-eq" #'kw-eq (fn [n] [n ka])]
+   ["alloc-map2" #'alloc-map2 (fn [n] [n])] ["kw-eq" #'kw-eq (fn [n] [n ka kb])]
    ["stored-record" #'stored-record (fn [n] [n sa])] ["stored-map2" #'stored-map2 (fn [n] [n sa])]
    ["stored-vec2" #'stored-vec2 (fn [n] [n sa])]])
 
