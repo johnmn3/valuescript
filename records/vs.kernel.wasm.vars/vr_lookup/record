@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.vars/vr_lookup
 source src/vs/kernel/wasm/vars.vs
 span sha256:05bf06601ed78dfa975fcf605aa30e21a8c24a1c7dcb292a1aa32bec6395ccc7 407
-module kbody k1.body sha256:cd6563a8b87cc4325920b7377ed103b7cba2e00b6a49efbd231cf31bd507a354 55 mode=k1
+module kbody k1.body sha256:80ab4e65a1181b453295bb651cd67376914f836c17e9e49c0d6bd2c2e37a087c 55 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
