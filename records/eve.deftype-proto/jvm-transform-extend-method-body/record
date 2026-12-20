@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto/jvm-transform-extend-method-body" ["body" "fields" "field-map" "this-sym" "type-name"] [1 :let "slab-off-sym" [2 :any "op quote"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto/jvm-field-bindings" [5 :var "fields"] [6 :var "slab-off-sym"]] [7 :let "rewritten" [8 :any "no-axiom map"] [9 :let "resolve-bindings" [10 :any "vector-items"] [11 :let "all-bindings" [12 :any "no-axiom vec"] [13 :any "no-axiom list"]]]]]]]
 cost none :any 2
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-set!" ["form" "scope" "ns" "opts"] [1 :if [2 :let "and__0" [3 :call "vs.analyzer/cljs-lowering?" [4 :var "ns"]] [5 :if [6 :var "and__0"] [7 :call "vs.analyzer/cljs-set-form" [8 :var "form"] [9 :var "scope"] [10 :var "ns"]] [11 :var "and__0"]]] [12 :call "vs.analyzer/vs-analyze" [13 :call "vs.analyzer/cljs-set-form" [14 :var "form"] [15 :var "scope"] [16 :var "ns"]] [17 :var "scope"] [18 :var "ns"] [19 :var "opts"]] [20 :if [21 :call "vs.analyzer/native-cell-set-form" [22 :var "form"] [23 :var "scope"] [24 :var "ns"]] [25 :call "vs.analyzer/vs-analyze" [26 :call "vs.analyzer/native-cell-set-form" [27 :var "form"] [28 :var "scope"] [29 :var "ns"]] [30 :var "scope"] [31 :var "ns"] [32 :var "opts"]] [33 :call "vs.analyzer/vs-set-host!" [34 :var "form"] [35 :var "scope"] [36 :var "ns"] [37 :var "opts"]]]]]
 cost none :callee 3
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

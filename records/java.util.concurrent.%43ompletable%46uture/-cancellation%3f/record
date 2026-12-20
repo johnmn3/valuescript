@@ -2,21 +2,12 @@ vs-record 1
 name java.util.concurrent.CompletableFuture/-cancellation?
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:77d8cbf431a185f7c9ad18a3c06b901c5bb6c36087f3eb7d39fb9cdc4426913c 104
-module fn fn.wasm sha256:90bd785c60060b52a52512f2ef815321e6abb800607b6f16d7ae478f1ce8fa9c 1496 kind=1 arity=65
+module fn fn.wasm sha256:718de39cd7b01f97a6e046319343fc5e126d09d6af666a8cddf435c4714fcd45 611 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "java.util.concurrent.CancellationException"
-leaf fn 2 "\x02:vs-type"
-leaf fn 3 "get"
-leaf fn 4 "java.lang.Class"
-leaf fn 5 "values-equal"
-leaf fn 6 "\x02:name"
-leaf fn 7 "vs.interop/class-name-of"
-leaf fn 8 "vs.interop/linearize"
-leaf fn 9 "empty?"
-leaf fn 10 "first"
-leaf fn 11 "rest"
+leaf fn 2 "vs.interop/instance-of?"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/-cancellation?" ["e"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :call "vs.interop/instance-of?" [6 :const :other] [7 :var "e"]] [8 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

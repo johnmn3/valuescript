@@ -3,7 +3,7 @@ name eve.guard/unwrap
 source vendor/eve/src/eve/guard.clj
 span sha256:ce051b3a4b2695c6e5bf7a5bbd539387ce131f45a97023947db53e11f51f8bde 145
 module meta meta.wasm sha256:e4883fefe131e131e6bfc4017b6311a7093097ad409a0b7b4972bda9e9d5de13 841 kind=0
-module fn fn.wasm sha256:ea615d11221fc95eb6465f8d3c13eb2196535a97014af77d2e0a42027c846fca 1574 kind=1 arity=65
+module fn fn.wasm sha256:96e219a63fb09443ab742d8011abd0f25390c14f7762be3ba64b4c5a7eea34b0 673 kind=1 arity=65
 leaf meta 0 "eve.guard/unwrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,23 +23,12 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.guard/IGuarded"
 leaf fn 1 "vs.core/prog-h-type-object"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "get"
-leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:name"
-leaf fn 8 "vs.interop/class-name-of"
-leaf fn 9 "vs.interop/linearize"
-leaf fn 10 "empty?"
-leaf fn 11 "first"
-leaf fn 12 "rest"
-leaf fn 13 "eve.guard/IGuarded--vs-t--unwrap"
-leaf fn 14 "vs.core/rt-ptc-call1"
+leaf fn 2 "vs.interop/instance-of?"
+leaf fn 3 "eve.guard/IGuarded--vs-t--unwrap"
+leaf fn 4 "vs.core/rt-ptc-call1"
 inline eve.guard/-unwrap
-inline vs.interop/instance-of?
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.guard/unwrap" ["x"] [1 :if [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :call "eve.guard/-unwrap" [6 :var "x"]] [7 :var "x"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

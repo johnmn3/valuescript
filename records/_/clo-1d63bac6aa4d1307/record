@@ -5,4 +5,4 @@ span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 563
 module clo-1d63bac6aa4d1307 clo-1d63bac6aa4d1307.wasm sha256:750fb9e66c7dacc6f87525bc586b1be549a7f8f39e680b6036b87f32a37e8cfc 510 kind=1 cid=clo-1d63bac6aa4d1307 capc=0 argc=2 arity=66
 leaf clo-1d63bac6aa4d1307 0 "java.util.concurrent.CompletableFuture/-then-compose"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

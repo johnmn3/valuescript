@@ -2,7 +2,7 @@ vs-record 1
 name java.util.concurrent.CompletableFuture/-cancel!
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:98ba049240fa4ef854b686cb5cf87e9c08987790cecf3fe27b601db6fe5f0a85 156
-module fn fn.wasm sha256:47a76a415fa61e80b93ee43827aa732b4ce724de509d6fbe63aba9a7ff947113 2827 kind=1 arity=65
+module fn fn.wasm sha256:5869c9692aabea249ec68018377c082cdd8171c8de87a11c0433acf23a7e8b9e 2010 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.util.concurrent.CancellationException"
 leaf fn 2 "\x02:message"
@@ -28,14 +28,9 @@ leaf fn 21 "first"
 leaf fn 22 "nth"
 leaf fn 23 "next"
 leaf fn 24 "map?"
-leaf fn 25 "java.lang.Class"
-leaf fn 26 "\x02:name"
-leaf fn 27 "vs.interop/class-name-of"
-leaf fn 28 "vs.interop/linearize"
-leaf fn 29 "empty?"
-leaf fn 30 "rest"
+leaf fn 25 "vs.interop/instance-of?"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/-cancel!" ["cf"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

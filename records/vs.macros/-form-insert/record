@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-form-insert" ["f" "pos" "x"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-onto-range" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc-onto-range" [5 :call "vs.kernel-collections/reader_accum_new"] [6 :var "f"] [7 :const 0] [8 :var "pos"]] [9 :var "x"]] [10 :var "f"] [11 :var "pos"] [12 :call "vs.form-runtime/formCount" [13 :var "f"]]]]]
 cost none :callee 5
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/native-cell-set-form" ["form" "scope" "ns"] [1 :let "t" [2 :any "no-axiom form-nth"] [3 :let "v" [4 :any "no-axiom form-nth"] [5 :if [6 :let "and__0" [7 :any "no-axiom reader-symbol?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom nil?"] [12 :if [13 :var "and__1"] [14 :call "vs.analyzer/native-cell-local" [15 :var "ns"] [16 :var "scope"] [17 :any "no-axiom reader-symbol-name"]] [18 :var "and__1"]]] [19 :var "and__0"]]] [20 :call "vs.analyzer/make-list" [21 :call "vs.analyzer/accumulator-3" [22 :call "vs.reader-host/sym" [23 :const :other] [24 :const :other]] [25 :call "vs.analyzer/reader-symbol" [26 :any "str of other than a text and a raw number"]] [27 :var "v"]]] [28 :const nil]]]]]
 cost none :any 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

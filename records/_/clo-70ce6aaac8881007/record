@@ -6,4 +6,4 @@ module clo-70ce6aaac8881007 clo-70ce6aaac8881007.wasm sha256:b27fa88cfc4c0b906f8
 leaf clo-70ce6aaac8881007 0 "\x02:q"
 leaf clo-70ce6aaac8881007 1 "assoc"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/rd-reads-sq?" ["x" "nm" "sh"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :const :other] [5 :if [6 :any "no-axiom form-vector?"] [7 :const :other] [8 :if [9 :any "no-axiom form-map?"] [10 :const :other] [11 :call "vs.analyzer/form-set?" [12 :var "x"]]]]] [13 :let "hn" [14 :if [15 :any "no-axiom form-list?"] [16 :call "vs.analyzer/f6-row-hn" [17 :var "x"]] [18 :const nil]] [19 :if [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :any "no-axiom ="]] [24 :call "vs.analyzer/rd-reads-kids?" [25 :var "x"] [26 :var "nm"] [27 :var "sh"] [28 :const 1]] [29 :let "n" [30 :any "no-axiom form-count"] [31 :loop [["i" [32 :const 0]]] [33 :if [34 :any "no-axiom <"] [35 :if [36 :call "vs.analyzer/rd-reads-sq?" [37 :any "no-axiom form-nth"] [38 :var "nm"] [39 :var "sh"]] [40 :const :other] [41 :recur [42 :any "no-axiom +"]]] [43 :const :other]]]]]] [44 :const :other]]]
 cost none :any 3
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -2,7 +2,7 @@ vs-record 1
 name clo-1bba36092745006c
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-1bba36092745006c clo-1bba36092745006c.wasm sha256:6c8b60ae9df34c67349b8303a80363d39ec05cdc2fc87e5175a0fab05d70fc19 2854 kind=1 cid=clo-1bba36092745006c capc=0 argc=2 arity=66
+module clo-1bba36092745006c clo-1bba36092745006c.wasm sha256:bffd64608956e4f838e1a4b9b91bcd704306e3b5430275e433b3a445d2678079 2037 kind=1 cid=clo-1bba36092745006c capc=0 argc=2 arity=66
 leaf clo-1bba36092745006c 0 "\x02:vs-type"
 leaf clo-1bba36092745006c 1 "java.util.concurrent.CancellationException"
 leaf clo-1bba36092745006c 2 "\x02:message"
@@ -28,11 +28,6 @@ leaf clo-1bba36092745006c 21 "first"
 leaf clo-1bba36092745006c 22 "nth"
 leaf clo-1bba36092745006c 23 "next"
 leaf clo-1bba36092745006c 24 "map?"
-leaf clo-1bba36092745006c 25 "java.lang.Class"
-leaf clo-1bba36092745006c 26 "\x02:name"
-leaf clo-1bba36092745006c 27 "vs.interop/class-name-of"
-leaf clo-1bba36092745006c 28 "vs.interop/linearize"
-leaf clo-1bba36092745006c 29 "empty?"
-leaf clo-1bba36092745006c 30 "rest"
+leaf clo-1bba36092745006c 25 "vs.interop/instance-of?"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/rd-aprime-site?" ["form" "ns" "lnm"] [1 :if [2 :call "vs.macros/f6-on?"] [3 :if [4 :if [5 :call "vs.analyzer/rd-def-head?" [6 :var "form"]] [7 :any "no-axiom ="] [8 :const :other]] [9 :if [10 :call "vs.analyzer/agg-emit-names-ok?" [11 :call "vs.analyzer/f1-locals0"] [12 :var "ns"]] [13 :let "cx" [14 :call "vs.analyzer/rd-cx" [15 :var "ns"]] [16 :let "old" [17 :any "no-axiom deref"] [18 :let "_" [19 :any "no-axiom reset!"] [20 :let "s2" [21 :call "vs.analyzer/f6-direct-a-site" [22 :any "no-axiom form-nth"] [23 :var "cx"]] [24 :let "r" [25 :if [26 :any "no-axiom form-list?"] [27 :if [28 :call "vs.analyzer/f6-direct-is-sym?" [29 :any "no-axiom form-nth"] [30 :var "lnm"]] [31 :any "no-axiom not"] [32 :const :other]] [33 :const :other]] [34 :any "op do"]]]]]] [35 :const :other]] [36 :const :other]] [37 :const :other]]]
 cost none :callee 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

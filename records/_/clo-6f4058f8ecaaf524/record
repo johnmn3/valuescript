@@ -2,7 +2,7 @@ vs-record 1
 name clo-6f4058f8ecaaf524
 source src/java/text/SimpleDateFormat.vs
 span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
-module clo-6f4058f8ecaaf524 clo-6f4058f8ecaaf524.wasm sha256:02e2c8478a43528289e3b983a9732325bba6e26cfa7abc3b3725000fc420067f 2222 kind=1 cid=clo-6f4058f8ecaaf524 capc=0 argc=2 arity=66
+module clo-6f4058f8ecaaf524 clo-6f4058f8ecaaf524.wasm sha256:69b9caf5b34e72092d8f9410223805009b187a607a0ecc061d7c0432ab4cd9c2 1394 kind=1 cid=clo-6f4058f8ecaaf524 capc=0 argc=2 arity=66
 leaf clo-6f4058f8ecaaf524 0 "\x02:state"
 leaf clo-6f4058f8ecaaf524 1 "get"
 leaf clo-6f4058f8ecaaf524 2 "deref"
@@ -13,20 +13,14 @@ leaf clo-6f4058f8ecaaf524 6 "values-equal"
 leaf clo-6f4058f8ecaaf524 7 "\x02:millis"
 leaf clo-6f4058f8ecaaf524 8 "java.text.SimpleDateFormat/-format-millis"
 leaf clo-6f4058f8ecaaf524 9 "number?"
-leaf clo-6f4058f8ecaaf524 10 "java.lang.Class"
-leaf clo-6f4058f8ecaaf524 11 "\x02:name"
-leaf clo-6f4058f8ecaaf524 12 "vs.interop/class-name-of"
-leaf clo-6f4058f8ecaaf524 13 "vs.interop/linearize"
-leaf clo-6f4058f8ecaaf524 14 "empty?"
-leaf clo-6f4058f8ecaaf524 15 "first"
-leaf clo-6f4058f8ecaaf524 16 "rest"
-leaf clo-6f4058f8ecaaf524 17 "getTime"
-leaf clo-6f4058f8ecaaf524 18 "vs.interop/invoke"
-leaf clo-6f4058f8ecaaf524 19 "java.lang.IllegalArgumentException"
-leaf clo-6f4058f8ecaaf524 20 "\x02:message"
-leaf clo-6f4058f8ecaaf524 21 "Cannot format given Object as a Date"
-leaf clo-6f4058f8ecaaf524 22 "\x02:cause"
-leaf clo-6f4058f8ecaaf524 23 "vs.core/rt-kvmap-own"
-leaf clo-6f4058f8ecaaf524 24 "throw-error"
+leaf clo-6f4058f8ecaaf524 10 "vs.interop/instance-of?"
+leaf clo-6f4058f8ecaaf524 11 "getTime"
+leaf clo-6f4058f8ecaaf524 12 "vs.interop/invoke"
+leaf clo-6f4058f8ecaaf524 13 "java.lang.IllegalArgumentException"
+leaf clo-6f4058f8ecaaf524 14 "\x02:message"
+leaf clo-6f4058f8ecaaf524 15 "Cannot format given Object as a Date"
+leaf clo-6f4058f8ecaaf524 16 "\x02:cause"
+leaf clo-6f4058f8ecaaf524 17 "vs.core/rt-kvmap-own"
+leaf clo-6f4058f8ecaaf524 18 "throw-error"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

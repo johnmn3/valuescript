@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zh-fallback-reduce" ["f" "c2"] [1 :let "s0" [2 :any "no-axiom form-nth"] [3 :let "s1" [4 :if [5 :if [6 :any "no-axiom reader-symbol?"] [7 :any "no-axiom nil?"] [8 :const :other]] [9 :call "vs.analyzer/zh-l" [10 :call "vs.analyzer/accumulator-2" [11 :call "vs.analyzer/zh-sym" [12 :const :other]] [13 :call "vs.analyzer/zh-l" [14 :call "vs.analyzer/accumulator-2" [15 :call "vs.reader-host/sym" [16 :const :other] [17 :const nil]] [18 :var "s0"]]]]] [19 :var "s0"]] [20 :call "vs.analyzer/zh-l" [21 :call "vs.analyzer/accumulator-4" [22 :any "no-axiom form-nth"] [23 :var "s1"] [24 :any "no-axiom form-nth"] [25 :var "c2"]]]]]]
 cost none :any 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

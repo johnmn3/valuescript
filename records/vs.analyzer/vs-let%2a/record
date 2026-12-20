@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-let*" ["form" "scope" "nsc" "opts"] [1 :let "bad" [2 :call "vs.analyzer/let*-bad-binding" [3 :any "no-axiom polymorphic-nth"]] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/vs-let" [7 :var "form"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"]] [11 :call "vs.analyzer/vs-analyze" [12 :call "vs.analyzer/ns-op-throw" [13 :const :other] [14 :any "str of other than a text and a raw number"]] [15 :var "scope"] [16 :var "nsc"] [17 :var "opts"]]]]]
 cost none :any 3
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

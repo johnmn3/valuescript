@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.String/ends-with?*
 source src/java/lang/String.vs
 span sha256:4b5df38b9ae4ccfef71059b32cda043c9a8ce475ac28616c06266ad20044e4c5 137
-module fn fn.wasm sha256:e695d93ab5b5816b02bc082e514473a41d8bc089b2337126d944f95d795a58fc 2642 kind=1 arity=66
+module fn fn.wasm sha256:64c16451ca66301df8cc22001c9e6475a1871acd95ce6f81e1498f6864f65719 1844 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
 leaf fn 2 "suffix"
@@ -18,24 +18,19 @@ leaf fn 11 "map?"
 leaf fn 12 "get"
 leaf fn 13 "some?"
 leaf fn 14 "java.lang.CharSequence"
-leaf fn 15 "java.lang.Class"
-leaf fn 16 "values-equal"
-leaf fn 17 "\x02:name"
-leaf fn 18 "vs.interop/class-name-of"
-leaf fn 19 "vs.interop/linearize"
-leaf fn 20 "empty?"
-leaf fn 21 "first"
-leaf fn 22 "rest"
-leaf fn 23 "toString"
-leaf fn 24 "vs.interop/invoke"
-leaf fn 25 "class "
-leaf fn 26 " cannot be cast to class java.lang.String"
-leaf fn 27 "java.lang.ClassCastException"
-leaf fn 28 "count"
-leaf fn 29 "less-or-equal"
-leaf fn 30 "subs"
+leaf fn 15 "vs.interop/instance-of?"
+leaf fn 16 "toString"
+leaf fn 17 "vs.interop/invoke"
+leaf fn 18 "class "
+leaf fn 19 "vs.interop/class-name-of"
+leaf fn 20 " cannot be cast to class java.lang.String"
+leaf fn 21 "java.lang.ClassCastException"
+leaf fn 22 "count"
+leaf fn 23 "less-or-equal"
+leaf fn 24 "subs"
+leaf fn 25 "values-equal"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/ends-with?*" ["s" "suffix"] [1 :let "p" [2 :call "java.lang.String/cs-arg!" [3 :var "suffix"] [4 :const :other]] [5 :let "m" [6 :any "no-axiom count"] [7 :let "n" [8 :any "no-axiom count"] [9 :let "and__0" [10 :any "no-axiom <="] [11 :if [12 :var "and__0"] [13 :any "no-axiom ="] [14 :var "and__0"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

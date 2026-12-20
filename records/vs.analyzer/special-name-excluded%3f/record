@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/special-name-excluded?" ["ns" "nm"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :call "vs.analyzer/special-form-name?" [7 :var "nm"]] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom not"] [12 :if [13 :var "and__2"] [14 :call "vs.analyzer-scope/nsc-excluded?" [15 :var "ns"] [16 :var "nm"]] [17 :var "and__2"]]] [18 :var "and__1"]]] [19 :var "and__0"]]]]
 cost none :any 2
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

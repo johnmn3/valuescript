@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-load" ["region" "dt-off" "max-desc" "idx" "field"] [1 :call "eve.slab-io/region-load-i32" [2 :var "region"] [3 :call "eve.deftype-proto.coalesc/desc-byte-off" [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "idx"] [7 :var "field"]]]]
 cost none :callee 3
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

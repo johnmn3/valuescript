@@ -1562,10 +1562,33 @@
     (if (not= rc1 0)
       (do (say "re-stamp FAILED: the universe mint (" w "/restamp-mint.log)") false)
       (let [t1 (System/currentTimeMillis)
-            rc2 (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/eve-closure.txt") recs (str w "/restamp-eve")]
-                          {:cwd tree} (str w "/restamp-eve.log"))
+            ;; eve's closure by parallel sessions (eve-mint-par), its sessions and its write each their own process, on
+            ;; the dev image the landing just linked. MEASURED before (2026-12-19 8:50-9:24 PM ET, the landing of
+            ;; d7b48382e02f9223): the serial eve-mint's one session had answered 2,475 of 5,470 requests in 2,027 s when
+            ;; the harness's 2-hour job limit stopped the landing (rc 137); eve-mint-par's three groups then answered all
+            ;; of them in 5,393 s (sessions) + 738 s (write)
+            ew (str w "/restamp-eve") el (str tree "/toolchain/eve-closure.txt")
+            menv (merge tool-core {"VS_CLI_SESSION_IMAGE" (str tree "/src/vs/kernel/wasm/valuescript-dev.wasm")})
+            _ (delete-tree! ew)
+            rc2a (run-log! [vs "build" "eve-mint-par" tree tree el recs ew "--sessions-only"] {:cwd tree :env menv}
+                           (str w "/restamp-eve.log"))
+            rc2 (if (not= rc2a 0) rc2a
+                    (run-log! [vs "build" "eve-mint-par" tree tree el recs ew "--write-only"] {:cwd tree :env menv}
+                              (str w "/restamp-eve-write.log")))
             _ (say "re-stamp: eve's closure minted by " (.slice pair 0 16) " (rc " rc2 ", "
                    (quot (- (System/currentTimeMillis) t1) 1000) " s)")
+            ;; THE COHOST FAMILY (toolchain/cohost-closure.txt, K6): its records are minted by eve-mint as eve's are, so
+            ;; the installed pair re-mints them too. MEASURED before (2026-12-19 11:24 PM ET, the same landing): the
+            ;; re-stamp minted the universe and eve's closure only, and the check read stale 5,218 — every one a record
+            ;; of the family's 14 sources still minted by 84d843e7bb4b9a9b, unverified against the new builder of record
+            t2 (System/currentTimeMillis)
+            rc3 (if (and (= rc2 0) (seq (cohost-closure tree)))
+                  (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/cohost-closure.txt") recs (str w "/restamp-cohost")]
+                            {:cwd tree :env menv} (str w "/restamp-cohost.log"))
+                  rc2)
+            _ (when (seq (cohost-closure tree))
+                (say "re-stamp: the cohost family minted by " (.slice pair 0 16) " (rc " rc3 ", "
+                     (quot (- (System/currentTimeMillis) t2) 1000) " s)"))
             chk (with-out-str (records/check tree recs nil))
             _ (file/write-file (str w "/restamp-check.log") chk)
             cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")

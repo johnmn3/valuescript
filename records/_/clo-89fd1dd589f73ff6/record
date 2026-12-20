@@ -2,7 +2,7 @@ vs-record 1
 name clo-89fd1dd589f73ff6
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:955a760989def07f8ecbf7a5cb3c1eae294af7af5bb34c2bb23ad4856a140434 553
-module clo-89fd1dd589f73ff6 clo-89fd1dd589f73ff6.wasm sha256:f610120ac6b051997bf3e2ced49039f37c555f939bec8e979476196bb8aa3b4d 4900 kind=1 cid=clo-89fd1dd589f73ff6 capc=2 argc=0 arity=66
+module clo-89fd1dd589f73ff6 clo-89fd1dd589f73ff6.wasm sha256:3a2b778b47c4dcbfb52d4ed28fe646d535c772e03938795fd8bb373cf8013bef 4113 kind=1 cid=clo-89fd1dd589f73ff6 capc=2 argc=0 arity=66
 leaf clo-89fd1dd589f73ff6 0 "java.util.concurrent.CompletableFuture/-done?"
 leaf clo-89fd1dd589f73ff6 1 "make-fn-value"
 leaf clo-89fd1dd589f73ff6 2 "every?"
@@ -29,21 +29,17 @@ leaf clo-89fd1dd589f73ff6 22 "nth"
 leaf clo-89fd1dd589f73ff6 23 "next"
 leaf clo-89fd1dd589f73ff6 24 "map?"
 leaf clo-89fd1dd589f73ff6 25 "java.util.concurrent.CompletionException"
-leaf clo-89fd1dd589f73ff6 26 "\x02:vs-type"
-leaf clo-89fd1dd589f73ff6 27 "java.lang.Class"
-leaf clo-89fd1dd589f73ff6 28 "\x02:name"
+leaf clo-89fd1dd589f73ff6 26 "vs.interop/instance-of?"
+leaf clo-89fd1dd589f73ff6 27 "\x02:message"
+leaf clo-89fd1dd589f73ff6 28 "string?"
 leaf clo-89fd1dd589f73ff6 29 "vs.interop/class-name-of"
-leaf clo-89fd1dd589f73ff6 30 "vs.interop/linearize"
-leaf clo-89fd1dd589f73ff6 31 "empty?"
-leaf clo-89fd1dd589f73ff6 32 "rest"
-leaf clo-89fd1dd589f73ff6 33 "\x02:message"
-leaf clo-89fd1dd589f73ff6 34 "string?"
-leaf clo-89fd1dd589f73ff6 35 "java.lang.NullPointerException"
-leaf clo-89fd1dd589f73ff6 36 ""
-leaf clo-89fd1dd589f73ff6 37 ": "
-leaf clo-89fd1dd589f73ff6 38 "str"
-leaf clo-89fd1dd589f73ff6 39 "\x02:cause"
-leaf clo-89fd1dd589f73ff6 40 "vs.core/rt-kvmap-own"
-leaf clo-89fd1dd589f73ff6 41 "\x02:failed"
+leaf clo-89fd1dd589f73ff6 30 "java.lang.NullPointerException"
+leaf clo-89fd1dd589f73ff6 31 ""
+leaf clo-89fd1dd589f73ff6 32 ": "
+leaf clo-89fd1dd589f73ff6 33 "str"
+leaf clo-89fd1dd589f73ff6 34 "\x02:vs-type"
+leaf clo-89fd1dd589f73ff6 35 "\x02:cause"
+leaf clo-89fd1dd589f73ff6 36 "vs.core/rt-kvmap-own"
+leaf clo-89fd1dd589f73ff6 37 "\x02:failed"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

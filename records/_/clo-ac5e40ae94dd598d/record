@@ -2,7 +2,7 @@ vs-record 1
 name clo-ac5e40ae94dd598d
 source src/java/lang/String.vs
 span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
-module clo-ac5e40ae94dd598d clo-ac5e40ae94dd598d.wasm sha256:71a4b964339b9a986331ef198b5f4b06466e86cc1ef408c368aef64b2ba7997e 3625 kind=1 cid=clo-ac5e40ae94dd598d capc=0 argc=2 arity=66
+module clo-ac5e40ae94dd598d clo-ac5e40ae94dd598d.wasm sha256:192539ca8b69aa7256b5981312f85dfb86c0e398443880e2a77a678b6c4422ea 2827 kind=1 cid=clo-ac5e40ae94dd598d capc=0 argc=2 arity=66
 leaf clo-ac5e40ae94dd598d 0 "java.lang.String/units"
 leaf clo-ac5e40ae94dd598d 1 "number?"
 leaf clo-ac5e40ae94dd598d 2 "char"
@@ -22,21 +22,16 @@ leaf clo-ac5e40ae94dd598d 15 "map?"
 leaf clo-ac5e40ae94dd598d 16 "get"
 leaf clo-ac5e40ae94dd598d 17 "some?"
 leaf clo-ac5e40ae94dd598d 18 "java.lang.CharSequence"
-leaf clo-ac5e40ae94dd598d 19 "java.lang.Class"
-leaf clo-ac5e40ae94dd598d 20 "values-equal"
-leaf clo-ac5e40ae94dd598d 21 "\x02:name"
-leaf clo-ac5e40ae94dd598d 22 "vs.interop/class-name-of"
-leaf clo-ac5e40ae94dd598d 23 "vs.interop/linearize"
-leaf clo-ac5e40ae94dd598d 24 "empty?"
-leaf clo-ac5e40ae94dd598d 25 "first"
-leaf clo-ac5e40ae94dd598d 26 "rest"
-leaf clo-ac5e40ae94dd598d 27 "toString"
-leaf clo-ac5e40ae94dd598d 28 "vs.interop/invoke"
-leaf clo-ac5e40ae94dd598d 29 "class "
-leaf clo-ac5e40ae94dd598d 30 " cannot be cast to class java.lang.String"
-leaf clo-ac5e40ae94dd598d 31 "java.lang.ClassCastException"
-leaf clo-ac5e40ae94dd598d 32 "count"
-leaf clo-ac5e40ae94dd598d 33 "nth"
-leaf clo-ac5e40ae94dd598d 34 "values-not-equal"
+leaf clo-ac5e40ae94dd598d 19 "vs.interop/instance-of?"
+leaf clo-ac5e40ae94dd598d 20 "toString"
+leaf clo-ac5e40ae94dd598d 21 "vs.interop/invoke"
+leaf clo-ac5e40ae94dd598d 22 "class "
+leaf clo-ac5e40ae94dd598d 23 "vs.interop/class-name-of"
+leaf clo-ac5e40ae94dd598d 24 " cannot be cast to class java.lang.String"
+leaf clo-ac5e40ae94dd598d 25 "java.lang.ClassCastException"
+leaf clo-ac5e40ae94dd598d 26 "count"
+leaf clo-ac5e40ae94dd598d 27 "values-equal"
+leaf clo-ac5e40ae94dd598d 28 "nth"
+leaf clo-ac5e40ae94dd598d 29 "values-not-equal"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -6,4 +6,4 @@ module clo-b3eae26afe67f2db clo-b3eae26afe67f2db.wasm sha256:f626122f33f7b9aca95
 leaf clo-b3eae26afe67f2db 0 "clo-98136bd801be8703"
 leaf clo-b3eae26afe67f2db 1 "lazy-seq*"
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

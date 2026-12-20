@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-auto-par-refusal" ["forms"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "forms"]] [4 :loop [["i" [5 :const 0]] ["grp" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "form" [10 :call "vs.macros/-fnth" [11 :var "forms"] [12 :var "i"]] [13 :if [14 :call "vs.macros/is-transducible?" [15 :var "form"]] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.macros/arr-push" [19 :var "grp"] [20 :var "form"]]] [21 :let "r" [22 :call "vs.macros/-group-refusal" [23 :var "grp"]] [24 :if [25 :any "no-axiom nil?"] [26 :recur [27 :any "no-axiom +"] [28 :call "vs.macros/-vec0"]] [29 :var "r"]]]]] [30 :call "vs.macros/-group-refusal" [31 :var "grp"]]]]]]
 cost none :callee 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

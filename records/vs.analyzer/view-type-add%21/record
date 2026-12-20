@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/view-type-add!" ["nsn" "tname" "names"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :let "a0" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/reader-accum-new"] [7 :call "vs.analyzer/mx-acc-from" [8 :var "cur"] [9 :const 0] [10 :any "no-axiom form-count"]]] [11 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

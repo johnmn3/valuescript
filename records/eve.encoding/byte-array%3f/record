@@ -3,7 +3,7 @@ name eve.encoding/byte-array?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:6eb90bf1f9a856b252ea36f173c8ccc776b7809be384018e688b01677b05a89e 183
 module meta meta.wasm sha256:5e50addd4422a11c89797b85733c90689313ecf368c56e94e226baf68e82833d 907 kind=0
-module fn fn.wasm sha256:95c21bd352e7841dac24b3800fc3553cf86eded63c8d4c9bbfb1ec1969397d92 1393 kind=1 arity=65
+module fn fn.wasm sha256:29c393c9a97523924b88d9f3c61cb3f9515ec11cae83959e5514984323308abd 491 kind=1 arity=65
 leaf meta 0 "eve.encoding/byte-array?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,20 +23,9 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "[B"
 leaf fn 1 "vs.interop/for-name"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "get"
-leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:name"
-leaf fn 8 "vs.interop/class-name-of"
-leaf fn 9 "vs.interop/linearize"
-leaf fn 10 "empty?"
-leaf fn 11 "first"
-leaf fn 12 "rest"
-inline vs.interop/instance-of?
+leaf fn 2 "vs.interop/instance-of?"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/byte-array?" ["x"] [1 :call "vs.interop/instance-of?" [2 :call "vs.interop/for-name" [3 :const :other]] [4 :var "x"]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/js-module-refusal" ["ctx"] [1 :let "l" [2 :call "vs.analyzer-scope/nsc-js-modules" [3 :var "ctx"]] [4 :if [5 :if [6 :any "no-axiom string-starts-with?"] [7 :const :other] [8 :any "no-axiom >"]] [9 :call "vs.analyzer/ns-op-throw" [10 :const :other] [11 :any "no-axiom str"]] [12 :const nil]]]]
 cost none :callee 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

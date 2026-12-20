@@ -4,4 +4,4 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:d3ea9aced4dfb01ea2ab9218efc7922490e99bbf0bcae4e51ec1e94bde2b9995 499
 module clo-6f0339cdfe1a3626 clo-6f0339cdfe1a3626.wasm sha256:d8068dddb312eeb97ec03f809614e778410b0fe693065ef8d5e2f35ea657d62e 682 kind=1 cid=clo-6f0339cdfe1a3626 capc=2 argc=2 arity=68
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b cutoff=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

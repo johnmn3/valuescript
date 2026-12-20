@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/carried-macro-qname" ["h" "ns" "scope"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :let "hn" [9 :any "no-axiom reader-symbol-name"] [10 :let "hns" [11 :any "no-axiom reader-symbol-ns"] [12 :let "q" [13 :if [14 :any "no-axiom nil?"] [15 :if [16 :call "vs.analyzer/local-head?" [17 :var "hn"] [18 :var "scope"]] [19 :const nil] [20 :call "vs.analyzer-scope/nsc-resolve-refer" [21 :var "ns"] [22 :var "hn"]]] [23 :let "a" [24 :call "vs.analyzer-scope/nsc-resolve-alias" [25 :var "ns"] [26 :var "hns"]] [27 :any "no-axiom str"]]] [28 :if [29 :let "and__0'1" [30 :any "no-axiom not"] [31 :if [32 :var "and__0'1"] [33 :call "vs.macros/carried-macro?" [34 :var "q"]] [35 :var "and__0'1"]]] [36 :var "q"] [37 :const nil]]]]] [38 :const nil]]]
 cost none :any 3
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

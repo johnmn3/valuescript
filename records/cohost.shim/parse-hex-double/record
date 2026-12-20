@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/parse-hex-double" ["sign" "ip" "fp" "ex"] [1 :let "mant" [2 :any "no-axiom reduce"] [3 :let "e" [4 :op "-" ["raw" "raw"] [5 :call "cohost.shim/parse-radix" [6 :var "ex"] [7 :const 10] [8 :any "op var"] [9 :any "op var"]] [10 :op "*" ["raw" "raw"] [11 :const 4] [12 :any "count-receiver"]]] [13 :let "v" [14 :op "*" ["raw" "raw"] [15 :let "callee__v" [16 :any "op var"] [17 :any "op call"]] [18 :call "cohost.shim/Math-pow" [19 :const :other] [20 :let "callee__v'1" [21 :any "op var"] [22 :any "op call"]]]] [23 :if [24 :any "no-axiom vs.core/num-equals"] [25 :op "-" ["raw"] [26 :var "v"]] [27 :var "v"]]]]]]
 cost none :any 2
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b cutoff=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

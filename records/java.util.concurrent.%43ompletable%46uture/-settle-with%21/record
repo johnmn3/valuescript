@@ -2,7 +2,7 @@ vs-record 1
 name java.util.concurrent.CompletableFuture/-settle-with!
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:eae60eb45acc0a6d9b0f7ec1e5a41086fc7555354fa1b2e93cd47fb31b768883 221
-module fn fn.wasm sha256:2f3873ec639c0f17f464da4f74e83fe13b61d720f0b0819eaffa52d3371ee596 4576 kind=1 arity=66
+module fn fn.wasm sha256:6293b5b00ed3dac67c9b2de078b6ebe33f0f075a9fed1306e9afe7e723dd5655 3789 kind=1 arity=66
 leaf fn 0 "first"
 leaf fn 1 "\x02:ok"
 leaf fn 2 "values-equal"
@@ -26,24 +26,20 @@ leaf fn 19 "nth"
 leaf fn 20 "next"
 leaf fn 21 "map?"
 leaf fn 22 "java.util.concurrent.CompletionException"
-leaf fn 23 "\x02:vs-type"
-leaf fn 24 "java.lang.Class"
-leaf fn 25 "\x02:name"
+leaf fn 23 "vs.interop/instance-of?"
+leaf fn 24 "\x02:message"
+leaf fn 25 "string?"
 leaf fn 26 "vs.interop/class-name-of"
-leaf fn 27 "vs.interop/linearize"
-leaf fn 28 "empty?"
-leaf fn 29 "rest"
-leaf fn 30 "\x02:message"
-leaf fn 31 "string?"
-leaf fn 32 "java.lang.NullPointerException"
-leaf fn 33 ""
-leaf fn 34 ": "
-leaf fn 35 "str"
-leaf fn 36 "\x02:cause"
-leaf fn 37 "vs.core/rt-kvmap-own"
-leaf fn 38 "\x02:failed"
+leaf fn 27 "java.lang.NullPointerException"
+leaf fn 28 ""
+leaf fn 29 ": "
+leaf fn 30 "str"
+leaf fn 31 "\x02:vs-type"
+leaf fn 32 "\x02:cause"
+leaf fn 33 "vs.core/rt-kvmap-own"
+leaf fn 34 "\x02:failed"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/-settle-with!" ["dst" "r"] [1 :if [2 :any "no-axiom ="] [3 :call "java.util.concurrent.CompletableFuture/-settle!" [4 :var "dst"] [5 :const :other] [6 :any "no-axiom second"] [7 :const nil]] [8 :call "java.util.concurrent.CompletableFuture/-settle!" [9 :var "dst"] [10 :const :other] [11 :const nil] [12 :call "java.util.concurrent.CompletableFuture/-wrap" [13 :any "no-axiom second"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

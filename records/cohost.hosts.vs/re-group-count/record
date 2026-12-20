@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.hosts.vs/re-group-count" ["re"] [1 :let "src" [2 :any "no-axiom str"] [3 :let "or__0" [4 :let "c__gdf515769949_0" [5 :any "no-axiom deref"] [6 :let "k__gdf515769949_0" [7 :var "src"] [8 :let "r__gdf515769949_0" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf515769949_0"]]]]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :let "m" [18 :any "no-axiom re-matches"] [19 :let "k" [20 :if [21 :any "no-axiom string?"] [22 :const 0] [23 :op "dec" ["raw"] [24 :any "count-receiver"]]] [25 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b,d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

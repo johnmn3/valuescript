@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/rd-reset-call?" ["head" "form" "scope" "ns"] [1 :call "vs.analyzer/td-head?" [2 :var "head"] [3 :const :other] [4 :var "form"] [5 :const 3] [6 :var "scope"] [7 :var "ns"]]]
 cost none :callee 1
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

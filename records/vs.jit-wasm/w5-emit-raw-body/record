@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-raw-body" ["mb" "fr" "slots" "sig" "rmt"] [1 :let "irfn" [2 :call "vs.jit-wasm/w5-fr-at" [3 :var "fr"] [4 :const 0]] [5 :let "env0" [6 :call "vs.jit-wasm/w5-fr-at" [7 :var "fr"] [8 :const 1]] [9 :let "env" [10 :call "vs.jit-wasm/w5-fr-at" [11 :var "fr"] [12 :const 2]] [13 :let "sc" [14 :call "vs.jit-wasm/w5-fr-at" [15 :var "fr"] [16 :const 3]] [17 :let "body" [18 :call "vs.jit-wasm/ir-body" [19 :var "irfn"]] [20 :let "mask" [21 :call "vs.jit-wasm/w5-guard-mask" [22 :var "env"]] [23 :let "nb" [24 :call "vs.jit-wasm/numbox-scratch" [25 :var "mb"]] [26 :let "tag" [27 :if [28 :any "no-axiom ="] [29 :const 0] [30 :const 1]] [31 :let "r" [32 :any "no-axiom nth"] [33 :let "sp" [34 :call "vs.jit.wasm-builder/wasm-buffer-length" [35 :var "mb"]] [36 :any "op do"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

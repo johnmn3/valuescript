@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xxh3-len-17to128" ["buf" "len"] [1 :let "vec__0" [2 :any "no-axiom reduce"] [3 :let "lo" [4 :any "no-axiom clojure.core/nth"] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "h-lo" [8 :call "eve.hamt-util/add64" [9 :var "lo"] [10 :var "hi"]] [11 :let "h-hi" [12 :call "eve.hamt-util/add64" [13 :call "eve.hamt-util/add64" [14 :call "eve.hamt-util/mul64" [15 :var "lo"] [16 :any "op var"]] [17 :call "eve.hamt-util/mul64" [18 :var "hi"] [19 :any "op var"]]] [20 :call "eve.hamt-util/mul64" [21 :any "vector-items"] [22 :any "op var"]]] [23 :any "vector-items"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

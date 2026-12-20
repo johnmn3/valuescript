@@ -2,34 +2,26 @@ vs-record 1
 name java.io.PrintWriter/target
 source src/java/io/PrintWriter.vs
 span sha256:8316d62def891a56ef531a409e4bb118a2be5cae0f8d53148b512d7ad600c223 545
-module fn fn.wasm sha256:5f9562a1735fc7cdeeae8e5d34c9b36b5a79af5ad8eaa3a9ee4e5ff65f5c0f70 2923 kind=1 arity=66
+module fn fn.wasm sha256:3932476d16027c8cd37dee6b6b593c23736bcbac89adc385f39679597afcbea5 1330 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "java.io.BufferedWriter"
 leaf fn 2 "java.io.OutputStreamWriter"
 leaf fn 3 "java.io.FileOutputStream"
 leaf fn 4 "vs.interop/construct"
 leaf fn 5 "java.io.File"
-leaf fn 6 "map?"
-leaf fn 7 "\x02:vs-type"
+leaf fn 6 "vs.interop/instance-of?"
+leaf fn 7 "\x02:path"
 leaf fn 8 "get"
-leaf fn 9 "java.lang.Class"
-leaf fn 10 "values-equal"
-leaf fn 11 "\x02:name"
-leaf fn 12 "vs.interop/class-name-of"
-leaf fn 13 "vs.interop/linearize"
-leaf fn 14 "empty?"
-leaf fn 15 "first"
-leaf fn 16 "rest"
-leaf fn 17 "\x02:path"
-leaf fn 18 "java.io.PrintWriter/target"
-leaf fn 19 "java.io.OutputStream"
-leaf fn 20 "java.lang.NullPointerException"
-leaf fn 21 "\x02:message"
-leaf fn 22 "\x02:cause"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "throw-error"
+leaf fn 9 "java.io.PrintWriter/target"
+leaf fn 10 "java.io.OutputStream"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "java.lang.NullPointerException"
+leaf fn 13 "\x02:message"
+leaf fn 14 "\x02:cause"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "throw-error"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.PrintWriter/target" ["x" "c"] [1 :if [2 :any "no-axiom string?"] [3 :call "vs.interop/construct" [4 :const :other] [5 :call "vs.interop/construct" [6 :const :other] [7 :call "vs.interop/construct" [8 :const :other] [9 :var "x"]] [10 :var "c"]]] [11 :if [12 :call "vs.interop/instance-of?" [13 :const :other] [14 :var "x"]] [15 :call "java.io.PrintWriter/target" [16 :any "no-axiom get"] [17 :var "c"]] [18 :if [19 :call "vs.interop/instance-of?" [20 :const :other] [21 :var "x"]] [22 :call "vs.interop/construct" [23 :const :other] [24 :call "vs.interop/construct" [25 :const :other] [26 :var "x"] [27 :var "c"]]] [28 :if [29 :any "no-axiom nil?"] [30 :call "vs.interop/throw!" [31 :const :other] [32 :const nil]] [33 :var "x"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

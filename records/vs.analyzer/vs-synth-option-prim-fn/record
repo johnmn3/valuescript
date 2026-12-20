@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-synth-option-prim-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "shape"] [1 :let "nparams" [2 :any "no-axiom form-count"] [3 :let "params" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "_" [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :any "op do"] [11 :const nil]]] [12 :let "inst" [13 :any "op call"] [14 :let "mem" [15 :any "op call"] [16 :let "out-ptr" [17 :any "op call"] [18 :let "u" [19 :any "op call"] [20 :let "disc" [21 :any "op call"] [22 :let "read-fn" [23 :call "vs.analyzer/vs-prim-read-fn" [24 :call "vs.analyzer/wit-inner-type" [25 :var "shape"]]] [26 :let "call-form" [27 :any "op call"] [28 :let "binds" [29 :any "op call"] [30 :let "if-form" [31 :any "op call"] [32 :let "body" [33 :any "op call"] [34 :any "op call"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

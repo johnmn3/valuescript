@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-prelude-term" ["name"] [1 :let "hit" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :let "s" [6 :call "vs.analyzer/ty-prelude-scheme" [7 :var "name"]] [8 :let "t" [9 :if [10 :any "no-axiom some?"] [11 :call "vs.analyzer/ty-term" [12 :var "s"]] [13 :if [14 :call "vs.analyzer/ty-starts?" [15 :var "name"] [16 :const :other]] [17 :let "s2" [18 :call "vs.analyzer/ty-prelude-scheme" [19 :any "no-axiom subs"]] [20 :if [21 :any "no-axiom some?"] [22 :call "vs.analyzer/ty-term" [23 :var "s2"]] [24 :const nil]]] [25 :const nil]]] [26 :any "op do"]]] [27 :any "no-axiom nth"]]]]
 cost none :any 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

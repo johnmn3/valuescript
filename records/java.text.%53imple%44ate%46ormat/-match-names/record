@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.text.SimpleDateFormat/-match-names" ["s" "k" "names"] [1 :let "low" [2 :call "clojure.string/lower-case" [3 :any "no-axiom subs"]] [4 :loop [["j" [5 :const 0]] ["best" [6 :const nil]] ["blen" [7 :const 0]]] [8 :if [9 :any "no-axiom >="] [10 :if [11 :any "no-axiom nil?"] [12 :const nil] [13 :any "vector-items"]] [14 :let "nm" [15 :call "clojure.string/lower-case" [16 :any "no-axiom nth"]] [17 :let "l" [18 :any "no-axiom count"] [19 :if [20 :let "and__0" [21 :any "no-axiom >"] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom <="] [26 :if [27 :var "and__1"] [28 :any "no-axiom ="] [29 :var "and__1"]]] [30 :var "and__0"]]] [31 :recur [32 :any "no-axiom +"] [33 :var "j"] [34 :var "l"]] [35 :recur [36 :any "no-axiom +"] [37 :var "best"] [38 :var "blen"]]]]]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

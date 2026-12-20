@@ -6,4 +6,4 @@ module clo-9c2b168228b9a528 clo-9c2b168228b9a528.wasm sha256:e4d0d870f53faf47872
 leaf clo-9c2b168228b9a528 0 "clo-f47c00179ac483cf"
 leaf clo-9c2b168228b9a528 1 "lazy-seq*"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

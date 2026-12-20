@@ -18,4 +18,4 @@ leaf clo-198fe5b4afbcaeaf 11 "\x04\x0d"
 leaf clo-198fe5b4afbcaeaf 12 "\x04\x0c"
 leaf clo-198fe5b4afbcaeaf 13 "\x04,"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b cutoff=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

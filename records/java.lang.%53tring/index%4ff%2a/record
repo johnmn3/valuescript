@@ -3,7 +3,7 @@ name java.lang.String/indexOf*
 source src/java/lang/String.vs
 span sha256:b40d98f2a1ade337f8d4b94e44c83883e0d78f0a471526bc0725d6e992162d28 434
 module fn fn.wasm sha256:50b5b4828b3e78532ec0c7b7bbf7e46c7369b5597fdf4b6a809ef39ef7140870 487 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:5b504fae2cc05e4abe400ec09a5d001e89232695291fa4916680aa6f852349a6 3040 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:ddc1c91bbc1b8e19f9c073a8cd9cab706ec11551b70d0bc3bb6af25e6feed9f7 2242 kind=1 arity=67
 leaf fn 0 "java.lang.String/indexOf*"
 leaf fn.1 0 "number?"
 leaf fn.1 1 "char"
@@ -22,23 +22,18 @@ leaf fn.1 13 "map?"
 leaf fn.1 14 "get"
 leaf fn.1 15 "some?"
 leaf fn.1 16 "java.lang.CharSequence"
-leaf fn.1 17 "java.lang.Class"
-leaf fn.1 18 "values-equal"
-leaf fn.1 19 "\x02:name"
-leaf fn.1 20 "vs.interop/class-name-of"
-leaf fn.1 21 "vs.interop/linearize"
-leaf fn.1 22 "empty?"
-leaf fn.1 23 "first"
-leaf fn.1 24 "rest"
-leaf fn.1 25 "toString"
-leaf fn.1 26 "vs.interop/invoke"
-leaf fn.1 27 "class "
-leaf fn.1 28 " cannot be cast to class java.lang.String"
-leaf fn.1 29 "java.lang.ClassCastException"
-leaf fn.1 30 "count"
-leaf fn.1 31 "clojure.string/index-of"
+leaf fn.1 17 "vs.interop/instance-of?"
+leaf fn.1 18 "toString"
+leaf fn.1 19 "vs.interop/invoke"
+leaf fn.1 20 "class "
+leaf fn.1 21 "vs.interop/class-name-of"
+leaf fn.1 22 " cannot be cast to class java.lang.String"
+leaf fn.1 23 "java.lang.ClassCastException"
+leaf fn.1 24 "count"
+leaf fn.1 25 "values-equal"
+leaf fn.1 26 "clojure.string/index-of"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/indexOf*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

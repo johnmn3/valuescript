@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-for-recovery" ["root-r" "base-path" "opts"] [1 :let "path" [2 :call "eve.atom/jlog-path" [3 :var "base-path"]] [4 :let "legacy" [5 :let "a__sdf25902498_0" [6 :var "base-path"] [7 :let "b__sdf25902498_0" [8 :const :other] [9 :any "str of other than a text and a raw number"]]] [10 :if [11 :let "and__0" [12 :call "eve.process/file-exists?" [13 :var "path"]] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :call "eve.jlog/open" [19 :var "path"] [20 :any "op var"] [21 :call "eve.atom/jlog-region-opts" [22 :var "opts"]]] [23 :any "op do"]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

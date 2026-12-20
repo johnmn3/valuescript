@@ -72,4 +72,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype.macros/eve-extend-type*" ["env" "type-name" "body"] [1 :let "type-str" [2 :any "no-axiom name"] [3 :let "type-reg" [4 :call "eve.deftype.registry/lookup-type" [5 :var "type-str"]] [6 :let "_" [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]] [11 :let "fields" [12 :let "r__gdf353616618_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf353616618_0"]]] [18 :let "field-map" [19 :any "no-axiom into"] [20 :let "has-volatile?" [21 :call "eve.deftype-proto/has-volatile-fields?" [22 :var "fields"]] [23 :let "parsed-protos" [24 :call "eve.deftype-proto/parse-protocol-impls" [25 :var "body"]] [26 :call "eve.types/extend-eve-type" [27 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

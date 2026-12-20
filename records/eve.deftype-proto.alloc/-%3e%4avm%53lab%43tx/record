@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/->JvmSlabCtx" ["regions" "bitmap-regions" "data-offsets" "bitmap-offsets" "total-blocks" "block-sizes" "file-paths" "bitmap-paths" "max-blocks" "desc-regions" "desc-flags-regions" "desc-pointer-regions" "desc-offsets" "mem-budget" "segment-bytes"] [1 :call "eve.deftype-proto.alloc/JvmSlabCtx--vs-new" [2 :var "regions"] [3 :var "bitmap-regions"] [4 :var "data-offsets"] [5 :var "bitmap-offsets"] [6 :var "total-blocks"] [7 :var "block-sizes"] [8 :var "file-paths"] [9 :var "bitmap-paths"] [10 :var "max-blocks"] [11 :var "desc-regions"] [12 :var "desc-flags-regions"] [13 :var "desc-pointer-regions"] [14 :var "desc-offsets"] [15 :var "mem-budget"] [16 :var "segment-bytes"]]]
 cost none :callee 1
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

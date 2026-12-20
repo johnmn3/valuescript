@@ -2,7 +2,7 @@ vs-record 1
 name clo-ea6899abbc09e28a
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:46145e918b54e34b761aaaccc46b7eacec6b3bf3ace7e2c6ee51ee3647cd4abe 771
-module clo-ea6899abbc09e28a clo-ea6899abbc09e28a.wasm sha256:6034b38f44913f2c9c654b7b394bab62084cc5d28e0eb402a409660d672566e9 4574 kind=1 cid=clo-ea6899abbc09e28a capc=2 argc=0 arity=66
+module clo-ea6899abbc09e28a clo-ea6899abbc09e28a.wasm sha256:5b9beeaf1071d458aecb3f1f92ba002e0b5a604def55ffe7ada18de4927041d1 3787 kind=1 cid=clo-ea6899abbc09e28a capc=2 argc=0 arity=66
 leaf clo-ea6899abbc09e28a 0 "\x02:state"
 leaf clo-ea6899abbc09e28a 1 "get"
 leaf clo-ea6899abbc09e28a 2 "deref"
@@ -24,21 +24,17 @@ leaf clo-ea6899abbc09e28a 17 "nth"
 leaf clo-ea6899abbc09e28a 18 "next"
 leaf clo-ea6899abbc09e28a 19 "map?"
 leaf clo-ea6899abbc09e28a 20 "java.util.concurrent.CompletionException"
-leaf clo-ea6899abbc09e28a 21 "\x02:vs-type"
-leaf clo-ea6899abbc09e28a 22 "java.lang.Class"
-leaf clo-ea6899abbc09e28a 23 "\x02:name"
+leaf clo-ea6899abbc09e28a 21 "vs.interop/instance-of?"
+leaf clo-ea6899abbc09e28a 22 "\x02:message"
+leaf clo-ea6899abbc09e28a 23 "string?"
 leaf clo-ea6899abbc09e28a 24 "vs.interop/class-name-of"
-leaf clo-ea6899abbc09e28a 25 "vs.interop/linearize"
-leaf clo-ea6899abbc09e28a 26 "empty?"
-leaf clo-ea6899abbc09e28a 27 "rest"
-leaf clo-ea6899abbc09e28a 28 "\x02:message"
-leaf clo-ea6899abbc09e28a 29 "string?"
-leaf clo-ea6899abbc09e28a 30 "java.lang.NullPointerException"
-leaf clo-ea6899abbc09e28a 31 ""
-leaf clo-ea6899abbc09e28a 32 ": "
-leaf clo-ea6899abbc09e28a 33 "str"
-leaf clo-ea6899abbc09e28a 34 "\x02:cause"
-leaf clo-ea6899abbc09e28a 35 "vs.core/rt-kvmap-own"
-leaf clo-ea6899abbc09e28a 36 "\x02:failed"
+leaf clo-ea6899abbc09e28a 25 "java.lang.NullPointerException"
+leaf clo-ea6899abbc09e28a 26 ""
+leaf clo-ea6899abbc09e28a 27 ": "
+leaf clo-ea6899abbc09e28a 28 "str"
+leaf clo-ea6899abbc09e28a 29 "\x02:vs-type"
+leaf clo-ea6899abbc09e28a 30 "\x02:cause"
+leaf clo-ea6899abbc09e28a 31 "vs.core/rt-kvmap-own"
+leaf clo-ea6899abbc09e28a 32 "\x02:failed"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

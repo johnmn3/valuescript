@@ -2,7 +2,7 @@ vs-record 1
 name clo-5071c7da401edf00
 source src/java/lang/StringBuilder.vs
 span sha256:23559157843b8a58b6930e2ba4e0f404c736a54fcabdbc639d2579f8164a382e 582
-module clo-5071c7da401edf00 clo-5071c7da401edf00.wasm sha256:f2859e1ebf96908c77ddbad6309a99e2c4445ffc018297220f4bacf4b5504ce1 3021 kind=1 cid=clo-5071c7da401edf00 capc=1 argc=1 arity=66
+module clo-5071c7da401edf00 clo-5071c7da401edf00.wasm sha256:530a8583a852081ee7d2488ca470bc519ca35999ff0e5d41151d97d9b4f568dd 2205 kind=1 cid=clo-5071c7da401edf00 capc=1 argc=1 arity=66
 leaf clo-5071c7da401edf00 0 "\x02:vs-type"
 leaf clo-5071c7da401edf00 1 "java.lang.NullPointerException"
 leaf clo-5071c7da401edf00 2 "\x02:message"
@@ -30,18 +30,12 @@ leaf clo-5071c7da401edf00 23 "map?"
 leaf clo-5071c7da401edf00 24 "get"
 leaf clo-5071c7da401edf00 25 "some?"
 leaf clo-5071c7da401edf00 26 "java.lang.CharSequence"
-leaf clo-5071c7da401edf00 27 "java.lang.Class"
-leaf clo-5071c7da401edf00 28 "values-equal"
-leaf clo-5071c7da401edf00 29 "\x02:name"
-leaf clo-5071c7da401edf00 30 "vs.interop/class-name-of"
-leaf clo-5071c7da401edf00 31 "vs.interop/linearize"
-leaf clo-5071c7da401edf00 32 "empty?"
-leaf clo-5071c7da401edf00 33 "first"
-leaf clo-5071c7da401edf00 34 "rest"
-leaf clo-5071c7da401edf00 35 "toString"
-leaf clo-5071c7da401edf00 36 "vs.interop/invoke"
-leaf clo-5071c7da401edf00 37 "class "
-leaf clo-5071c7da401edf00 38 " cannot be cast to class java.lang.String"
-leaf clo-5071c7da401edf00 39 "java.lang.ClassCastException"
+leaf clo-5071c7da401edf00 27 "vs.interop/instance-of?"
+leaf clo-5071c7da401edf00 28 "toString"
+leaf clo-5071c7da401edf00 29 "vs.interop/invoke"
+leaf clo-5071c7da401edf00 30 "class "
+leaf clo-5071c7da401edf00 31 "vs.interop/class-name-of"
+leaf clo-5071c7da401edf00 32 " cannot be cast to class java.lang.String"
+leaf clo-5071c7da401edf00 33 "java.lang.ClassCastException"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

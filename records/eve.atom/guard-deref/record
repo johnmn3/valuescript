@@ -3,7 +3,7 @@ name eve.atom/guard-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
 order 1
-module fn fn.wasm sha256:a359893e16a637997c9dc8c0f9beed774a6e879280a25de376c54792fae5962a 15631 kind=1 arity=66
+module fn fn.wasm sha256:4cb714c897efc7ac84e4bf219cb2e4481090f00675e82ac26078640dd05d24da 11802 kind=1 arity=66
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:root-r"
@@ -11,7 +11,7 @@ leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/prog--get--2"
 leaf fn 5 "identity"
 leaf fn 6 "\x02:sio"
-leaf fn 7 "clo-da8bd0f34a3b3689"
+leaf fn 7 "clo-d500447fa91f4aab"
 leaf fn 8 "clo-bc2ba9416d1f21f3"
 leaf fn 9 "eve.guard/*extent*"
 leaf fn 10 "lookup-value"
@@ -83,23 +83,16 @@ leaf fn 75 "identical?"
 leaf fn 76 "\x02:cell"
 leaf fn 77 "eve.deftype_proto.data/IEveRoot"
 leaf fn 78 "vs.core/prog-h-type-object"
-leaf fn 79 "\x02:vs-type"
-leaf fn 80 "get"
-leaf fn 81 "java.lang.Class"
-leaf fn 82 "values-equal"
-leaf fn 83 "\x02:name"
-leaf fn 84 "vs.interop/class-name-of"
-leaf fn 85 "vs.interop/linearize"
-leaf fn 86 "empty?"
-leaf fn 87 "clojure.lang/IPersistentMap"
-leaf fn 88 "eve.guard/LazyMap--vs-shape"
-leaf fn 89 "\x02:vs-lay-1198488566"
-leaf fn 90 "vs.core/rt-struct-alloc-t"
-leaf fn 91 "vs.core/rt-struct-set-mut"
-leaf fn 92 "eve.guard/LazyColl--vs-shape"
-leaf fn 93 "\x02:vs-lay--1183633495"
+leaf fn 79 "vs.interop/instance-of?"
+leaf fn 80 "clojure.lang/IPersistentMap"
+leaf fn 81 "eve.guard/LazyMap--vs-shape"
+leaf fn 82 "\x02:vs-lay-1198488566"
+leaf fn 83 "vs.core/rt-struct-alloc-t"
+leaf fn 84 "vs.core/rt-struct-set-mut"
+leaf fn 85 "eve.guard/LazyColl--vs-shape"
+leaf fn 86 "\x02:vs-lay--1183633495"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/guard-deref" ["p__0" "atom-slot-idx"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "root-r" [9 :let "r__gdf1412913274_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1412913274_0"]]] [15 :let "sio" [16 :let "r__gdf1412913274_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1412913274_1"]]] [22 :let "ds" [23 :var "map__0'1"] [24 :any "op do"]]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

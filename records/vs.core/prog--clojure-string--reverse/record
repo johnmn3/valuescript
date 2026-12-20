@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--clojure-string--reverse" ["s"] [1 :let "t" [2 :any "no-axiom vs.core/prog-h-cs-text"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :let "o" [6 :any "no-axiom vs.core/rt-accnew"] [7 :loop [["i" [8 :const 0]] ["cs" [9 :any "no-axiom vs.core/rt-list0"]]] [10 :if [11 :any "no-axiom <"] [12 :let "c" [13 :any "no-axiom vs.core/prog-h-cs-char-at"] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom vs.core/prog--cons"]]] [17 :loop [["q" [18 :any "no-axiom vs.core/prog--seq"]]] [19 :if [20 :any "no-axiom vs.core/rt-nil?"] [21 :any "no-axiom vs.core/prog-h-cs-acc-str"] [22 :any "op do"]]]]]]]]]
 cost none :any 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-map-put" ["mb" "si" "k" "v"] [1 :let "m0" [2 :call "vs.jit.wasm-builder/frame-slot-offset" [3 :var "mb"] [4 :any "no-axiom bit-or"]] [5 :let "m" [6 :if [7 :call "vs.jit.wasm-builder/-wasm-buffer-absent?" [8 :var "m0"]] [9 :let "m'1" [10 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [11 :const 4]] [12 :any "op do"]] [13 :var "m0"]] [14 :let "j" [15 :call "vs.jit.wasm-builder/wasm-buffer-map-find" [16 :var "m"] [17 :var "k"]] [18 :any "op do"]]]]]
 cost none :any 4
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

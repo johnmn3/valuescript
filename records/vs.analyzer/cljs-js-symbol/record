@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/cljs-js-symbol" ["nm" "scope" "ns" "opts"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.analyzer/make-literal-node" [4 :const nil]] [5 :let "segs" [6 :call "vs.analyzer/cljs-dots" [7 :var "nm"]] [8 :let "lu__retf1889932102_0" [9 :call "vs.analyzer/vs-analyze" [10 :call "vs.analyzer/cljs-path-form" [11 :var "segs"] [12 :any "no-axiom count"]] [13 :var "scope"] [14 :var "ns"] [15 :var "opts"]] [16 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

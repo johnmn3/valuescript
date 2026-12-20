@@ -6,4 +6,4 @@ module clo-ef4b9a936de1f512 clo-ef4b9a936de1f512.wasm sha256:76070a862ac4e4c99e5
 leaf clo-ef4b9a936de1f512 0 "cohost.shim/new-Reduced"
 leaf clo-ef4b9a936de1f512 1 "lookup-value"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b cutoff=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-let-bind!" ["bindings" "scope" "nsc" "opts" "acc" "btype"] [1 :let "t" [2 :any "no-axiom deref"] [3 :let "_" [4 :any "no-axiom reset!"] [5 :let "r" [6 :call "vs.analyzer/vs-let-bind0!" [7 :var "bindings"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"] [11 :var "acc"] [12 :var "btype"]] [13 :any "op do"]]]]]
 cost none :any 2
 layout none
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

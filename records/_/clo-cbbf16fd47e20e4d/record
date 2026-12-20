@@ -6,4 +6,4 @@ module clo-cbbf16fd47e20e4d clo-cbbf16fd47e20e4d.wasm sha256:63328c54809517807fe
 leaf clo-cbbf16fd47e20e4d 0 "write"
 leaf clo-cbbf16fd47e20e4d 1 "vs.interop/invoke"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

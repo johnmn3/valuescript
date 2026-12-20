@@ -6,4 +6,4 @@ module clo-ee1c10021c8ccf94 clo-ee1c10021c8ccf94.wasm sha256:fe237152bad705088c7
 leaf clo-ee1c10021c8ccf94 0 "clo-37f281791d75a930"
 leaf clo-ee1c10021c8ccf94 1 "lazy-seq*"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

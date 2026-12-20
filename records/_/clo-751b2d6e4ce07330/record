@@ -2,7 +2,7 @@ vs-record 1
 name clo-751b2d6e4ce07330
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-751b2d6e4ce07330 clo-751b2d6e4ce07330.wasm sha256:2630178191dfa828e65feb05e9e28ac664c7d1ece5adc16c93cc3e8692578a0e 2205 kind=1 cid=clo-751b2d6e4ce07330 capc=0 argc=1 arity=65
+module clo-751b2d6e4ce07330 clo-751b2d6e4ce07330.wasm sha256:b1584d68a9ad38d937640f9bbd907704f5bb8f8a8c07cd1099ead890b9b78cd1 1359 kind=1 cid=clo-751b2d6e4ce07330 capc=0 argc=1 arity=65
 leaf clo-751b2d6e4ce07330 0 "\x02:state"
 leaf clo-751b2d6e4ce07330 1 "get"
 leaf clo-751b2d6e4ce07330 2 "deref"
@@ -12,20 +12,13 @@ leaf clo-751b2d6e4ce07330 5 "values-equal"
 leaf clo-751b2d6e4ce07330 6 "\x02:error"
 leaf clo-751b2d6e4ce07330 7 "map?"
 leaf clo-751b2d6e4ce07330 8 "java.util.concurrent.CompletionException"
-leaf clo-751b2d6e4ce07330 9 "\x02:vs-type"
-leaf clo-751b2d6e4ce07330 10 "java.lang.Class"
-leaf clo-751b2d6e4ce07330 11 "\x02:name"
-leaf clo-751b2d6e4ce07330 12 "vs.interop/class-name-of"
-leaf clo-751b2d6e4ce07330 13 "vs.interop/linearize"
-leaf clo-751b2d6e4ce07330 14 "empty?"
-leaf clo-751b2d6e4ce07330 15 "first"
-leaf clo-751b2d6e4ce07330 16 "rest"
-leaf clo-751b2d6e4ce07330 17 "identity"
-leaf clo-751b2d6e4ce07330 18 "\x02:cause"
-leaf clo-751b2d6e4ce07330 19 "java.lang.IllegalStateException"
-leaf clo-751b2d6e4ce07330 20 "\x02:message"
-leaf clo-751b2d6e4ce07330 21 "Task has not completed exceptionally"
-leaf clo-751b2d6e4ce07330 22 "vs.core/rt-kvmap-own"
-leaf clo-751b2d6e4ce07330 23 "throw-error"
+leaf clo-751b2d6e4ce07330 9 "vs.interop/instance-of?"
+leaf clo-751b2d6e4ce07330 10 "\x02:cause"
+leaf clo-751b2d6e4ce07330 11 "\x02:vs-type"
+leaf clo-751b2d6e4ce07330 12 "java.lang.IllegalStateException"
+leaf clo-751b2d6e4ce07330 13 "\x02:message"
+leaf clo-751b2d6e4ce07330 14 "Task has not completed exceptionally"
+leaf clo-751b2d6e4ce07330 15 "vs.core/rt-kvmap-own"
+leaf clo-751b2d6e4ce07330 16 "throw-error"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

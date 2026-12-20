@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-hof-chain" ["f" "o" "n" "not?"] [1 :let "strict" [2 :if [3 :var "not?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :loop [["i" [7 :const 1]] ["a" [8 :any "no-axiom vs.core/rt-hof-at"]]] [9 :if [10 :any "no-axiom <"] [11 :let "b" [12 :any "no-axiom vs.core/prog-h-hof-nth"] [13 :if [14 :any "no-axiom vs.core/rt-truthy?"] [15 :recur [16 :any "no-axiom +"] [17 :var "b"]] [18 :if [19 :var "not?"] [20 :const :other] [21 :const :other]]]] [22 :if [23 :var "not?"] [24 :const :other] [25 :const :other]]]]]]
 cost none :any 4
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

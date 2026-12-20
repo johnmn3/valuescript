@@ -8,4 +8,4 @@ leaf clo-7f6847e85f2a8994 1 "eve.deftype-proto.alloc/ISlabIO--vs-fn"
 leaf clo-7f6847e85f2a8994 2 "vs.core/rt-vec-lit"
 leaf clo-7f6847e85f2a8994 3 "apply"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

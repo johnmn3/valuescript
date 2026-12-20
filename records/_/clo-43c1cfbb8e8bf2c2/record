@@ -6,4 +6,4 @@ module clo-43c1cfbb8e8bf2c2 clo-43c1cfbb8e8bf2c2.wasm sha256:4a46509b5c88100dccb
 leaf clo-43c1cfbb8e8bf2c2 0 "clo-827bd8058ed2304c"
 leaf clo-43c1cfbb8e8bf2c2 1 "first"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

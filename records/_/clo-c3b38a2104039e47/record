@@ -2,27 +2,19 @@ vs-record 1
 name clo-c3b38a2104039e47
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-c3b38a2104039e47 clo-c3b38a2104039e47.wasm sha256:d313713b602651af426753bbbe57578c7785831a3b973afe39fe84e2997ec038 2318 kind=1 cid=clo-c3b38a2104039e47 capc=0 argc=2 arity=66
+module clo-c3b38a2104039e47 clo-c3b38a2104039e47.wasm sha256:984481cc091e2326392f7a73d581ad8ccc751f77e23da19130c0dad93a3b2b90 1443 kind=1 cid=clo-c3b38a2104039e47 capc=0 argc=2 arity=66
 leaf clo-c3b38a2104039e47 0 "map?"
 leaf clo-c3b38a2104039e47 1 "\x02:state"
 leaf clo-c3b38a2104039e47 2 "contains?"
 leaf clo-c3b38a2104039e47 3 "java.util.Calendar"
-leaf clo-c3b38a2104039e47 4 "\x02:vs-type"
-leaf clo-c3b38a2104039e47 5 "get"
-leaf clo-c3b38a2104039e47 6 "java.lang.Class"
-leaf clo-c3b38a2104039e47 7 "values-equal"
-leaf clo-c3b38a2104039e47 8 "\x02:name"
-leaf clo-c3b38a2104039e47 9 "vs.interop/class-name-of"
-leaf clo-c3b38a2104039e47 10 "vs.interop/linearize"
-leaf clo-c3b38a2104039e47 11 "empty?"
-leaf clo-c3b38a2104039e47 12 "first"
-leaf clo-c3b38a2104039e47 13 "rest"
-leaf clo-c3b38a2104039e47 14 "identity"
-leaf clo-c3b38a2104039e47 15 "java.util.GregorianCalendar/-complete"
-leaf clo-c3b38a2104039e47 16 "\x02:millis"
-leaf clo-c3b38a2104039e47 17 "\x02:lenient"
-leaf clo-c3b38a2104039e47 18 "\x02:fdow"
-leaf clo-c3b38a2104039e47 19 "\x02:mdays"
-leaf clo-c3b38a2104039e47 20 "\x02:zone"
+leaf clo-c3b38a2104039e47 4 "vs.interop/instance-of?"
+leaf clo-c3b38a2104039e47 5 "java.util.GregorianCalendar/-complete"
+leaf clo-c3b38a2104039e47 6 "\x02:millis"
+leaf clo-c3b38a2104039e47 7 "get"
+leaf clo-c3b38a2104039e47 8 "values-equal"
+leaf clo-c3b38a2104039e47 9 "\x02:lenient"
+leaf clo-c3b38a2104039e47 10 "\x02:fdow"
+leaf clo-c3b38a2104039e47 11 "\x02:mdays"
+leaf clo-c3b38a2104039e47 12 "\x02:zone"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

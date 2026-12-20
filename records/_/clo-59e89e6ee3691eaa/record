@@ -2,7 +2,7 @@ vs-record 1
 name clo-59e89e6ee3691eaa
 source src/java/lang/StringBuilder.vs
 span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
-module clo-59e89e6ee3691eaa clo-59e89e6ee3691eaa.wasm sha256:98c24425dfb1c71bedaeda89bd409bb3f70049697d613d251d32a2c8abe4d035 4416 kind=1 cid=clo-59e89e6ee3691eaa capc=0 argc=3 arity=67
+module clo-59e89e6ee3691eaa clo-59e89e6ee3691eaa.wasm sha256:64ca28dede623bab4db8a073a8485676ca72fe12d9c0bece7d57c8460b61139b 2883 kind=1 cid=clo-59e89e6ee3691eaa capc=0 argc=3 arity=67
 leaf clo-59e89e6ee3691eaa 0 "\x02:buf"
 leaf clo-59e89e6ee3691eaa 1 "get"
 leaf clo-59e89e6ee3691eaa 2 "deref"
@@ -19,23 +19,18 @@ leaf clo-59e89e6ee3691eaa 12 "throw-error"
 leaf clo-59e89e6ee3691eaa 13 "map?"
 leaf clo-59e89e6ee3691eaa 14 "some?"
 leaf clo-59e89e6ee3691eaa 15 "java.lang.CharSequence"
-leaf clo-59e89e6ee3691eaa 16 "java.lang.Class"
-leaf clo-59e89e6ee3691eaa 17 "values-equal"
-leaf clo-59e89e6ee3691eaa 18 "\x02:name"
-leaf clo-59e89e6ee3691eaa 19 "vs.interop/class-name-of"
-leaf clo-59e89e6ee3691eaa 20 "vs.interop/linearize"
-leaf clo-59e89e6ee3691eaa 21 "empty?"
-leaf clo-59e89e6ee3691eaa 22 "first"
-leaf clo-59e89e6ee3691eaa 23 "rest"
-leaf clo-59e89e6ee3691eaa 24 "toString"
-leaf clo-59e89e6ee3691eaa 25 "vs.interop/invoke"
-leaf clo-59e89e6ee3691eaa 26 "class "
-leaf clo-59e89e6ee3691eaa 27 " cannot be cast to class java.lang.String"
-leaf clo-59e89e6ee3691eaa 28 "java.lang.ClassCastException"
-leaf clo-59e89e6ee3691eaa 29 "number?"
-leaf clo-59e89e6ee3691eaa 30 "char"
-leaf clo-59e89e6ee3691eaa 31 "char?"
-leaf clo-59e89e6ee3691eaa 32 "count"
-leaf clo-59e89e6ee3691eaa 33 "clojure.string/index-of"
+leaf clo-59e89e6ee3691eaa 16 "vs.interop/instance-of?"
+leaf clo-59e89e6ee3691eaa 17 "toString"
+leaf clo-59e89e6ee3691eaa 18 "vs.interop/invoke"
+leaf clo-59e89e6ee3691eaa 19 "class "
+leaf clo-59e89e6ee3691eaa 20 "vs.interop/class-name-of"
+leaf clo-59e89e6ee3691eaa 21 " cannot be cast to class java.lang.String"
+leaf clo-59e89e6ee3691eaa 22 "java.lang.ClassCastException"
+leaf clo-59e89e6ee3691eaa 23 "number?"
+leaf clo-59e89e6ee3691eaa 24 "char"
+leaf clo-59e89e6ee3691eaa 25 "char?"
+leaf clo-59e89e6ee3691eaa 26 "count"
+leaf clo-59e89e6ee3691eaa 27 "values-equal"
+leaf clo-59e89e6ee3691eaa 28 "clojure.string/index-of"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

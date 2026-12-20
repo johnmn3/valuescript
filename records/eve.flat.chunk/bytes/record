@@ -3,7 +3,7 @@ name eve.flat.chunk/bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:cde2dacd2ccda36f5e64c1a626a9c0ff370bfde83576f5d09db7b0843f7d67b5 115
 module meta meta.wasm sha256:28523348c70429abdc89ebbbba6747ee7add4a235dab93b86d29b6f20b9d7513 853 kind=0
-module fn fn.wasm sha256:ff15adc6a6cbf125a8bf00908923c58246987354d122a8ddc8f75cd26c66237a 1860 kind=1 arity=65
+module fn fn.wasm sha256:122c5706280c778b76877a6ef7eac5e5858b9f553ea0f504fa9ecefeb19dde7c 960 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/bytes"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -26,27 +26,17 @@ leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf fn 2 "vs.core/rt-ptc-call1"
 leaf fn 3 "[B"
 leaf fn 4 "vs.interop/for-name"
-leaf fn 5 "map?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "get"
-leaf fn 8 "java.lang.Class"
-leaf fn 9 "values-equal"
-leaf fn 10 "\x02:name"
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 "vs.interop/linearize"
-leaf fn 13 "empty?"
-leaf fn 14 "first"
-leaf fn 15 "rest"
-leaf fn 16 "flat chunk: not a flat handle"
-leaf fn 17 "\x02:type"
-leaf fn 18 "\x02:eve.flat.chunk/not-a-handle"
-leaf fn 19 "\x02:value"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "ex-info"
-leaf fn 22 "throw-error"
+leaf fn 5 "vs.interop/instance-of?"
+leaf fn 6 "flat chunk: not a flat handle"
+leaf fn 7 "\x02:type"
+leaf fn 8 "\x02:eve.flat.chunk/not-a-handle"
+leaf fn 9 "\x02:value"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
 inline eve.flat.chunk/chunk-bytes
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/bytes" ["h"] [1 :call "eve.flat.chunk/chunk-bytes" [2 :var "h"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

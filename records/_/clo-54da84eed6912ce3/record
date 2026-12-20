@@ -2,7 +2,7 @@ vs-record 1
 name clo-54da84eed6912ce3
 source src/java/lang/StringBuilder.vs
 span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
-module clo-54da84eed6912ce3 clo-54da84eed6912ce3.wasm sha256:3d5f042e0640728e2dc5289a31fa536036131ae01d7cc26d2f35be2d9f02934c 3181 kind=1 cid=clo-54da84eed6912ce3 capc=0 argc=4 arity=68
+module clo-54da84eed6912ce3 clo-54da84eed6912ce3.wasm sha256:5b695e261bc2fa22e08a23aaff865699b5a18e57f709f341afb2f57c706524d5 2365 kind=1 cid=clo-54da84eed6912ce3 capc=0 argc=4 arity=68
 leaf clo-54da84eed6912ce3 0 "\x02:buf"
 leaf clo-54da84eed6912ce3 1 "get"
 leaf clo-54da84eed6912ce3 2 "deref"
@@ -27,19 +27,13 @@ leaf clo-54da84eed6912ce3 20 "java.lang.NullPointerException"
 leaf clo-54da84eed6912ce3 21 "map?"
 leaf clo-54da84eed6912ce3 22 "some?"
 leaf clo-54da84eed6912ce3 23 "java.lang.CharSequence"
-leaf clo-54da84eed6912ce3 24 "java.lang.Class"
-leaf clo-54da84eed6912ce3 25 "values-equal"
-leaf clo-54da84eed6912ce3 26 "\x02:name"
-leaf clo-54da84eed6912ce3 27 "vs.interop/class-name-of"
-leaf clo-54da84eed6912ce3 28 "vs.interop/linearize"
-leaf clo-54da84eed6912ce3 29 "empty?"
-leaf clo-54da84eed6912ce3 30 "first"
-leaf clo-54da84eed6912ce3 31 "rest"
-leaf clo-54da84eed6912ce3 32 "toString"
-leaf clo-54da84eed6912ce3 33 "vs.interop/invoke"
-leaf clo-54da84eed6912ce3 34 "class "
-leaf clo-54da84eed6912ce3 35 " cannot be cast to class java.lang.String"
-leaf clo-54da84eed6912ce3 36 "java.lang.ClassCastException"
-leaf clo-54da84eed6912ce3 37 "reset!"
+leaf clo-54da84eed6912ce3 24 "vs.interop/instance-of?"
+leaf clo-54da84eed6912ce3 25 "toString"
+leaf clo-54da84eed6912ce3 26 "vs.interop/invoke"
+leaf clo-54da84eed6912ce3 27 "class "
+leaf clo-54da84eed6912ce3 28 "vs.interop/class-name-of"
+leaf clo-54da84eed6912ce3 29 " cannot be cast to class java.lang.String"
+leaf clo-54da84eed6912ce3 30 "java.lang.ClassCastException"
+leaf clo-54da84eed6912ce3 31 "reset!"
 layout value collection
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

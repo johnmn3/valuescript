@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/m08-is-truthy" ["form" "msg"] [1 :call "vs.macros/m08-report" [2 :var "form"] [3 :if [4 :call "vs.macros/-truthy?" [5 :var "msg"]] [6 :call "vs.macros/-list4" [7 :call "vs.macros/-sym" [8 :const :other]] [9 :var "msg"] [10 :const :other] [11 :call "vs.macros/m08-pr-str" [12 :call "vs.macros/m08-quote" [13 :var "form"]]]] [14 :call "vs.macros/-list3" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :const :other] [18 :call "vs.macros/m08-pr-str" [19 :call "vs.macros/m08-quote" [20 :var "form"]]]]]]]
 cost none :callee 4
 layout value
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/claim-seal!" ["log" "seq" "me"] [1 :let "o" [2 :call "eve.jlog/sowner-off" [3 :var "log"] [4 :const 0] [5 :op "bit-and" ["box" "box"] [6 :var "seq"] [7 :let "r__gdf902770651_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf902770651_0"]]]]] [13 :let "w" [14 :call "eve.jlog/owner-word" [15 :var "seq"] [16 :var "me"]] [17 :any "no-axiom =="]]]]
 cost none :any 8
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

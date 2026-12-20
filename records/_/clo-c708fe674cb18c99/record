@@ -6,4 +6,4 @@ module clo-c708fe674cb18c99 clo-c708fe674cb18c99.wasm sha256:67b90de64aa12e1e24e
 leaf clo-c708fe674cb18c99 0 "clo-3b8dc2592da0bf89"
 leaf clo-c708fe674cb18c99 1 "java.util.concurrent.CompletableFuture/-stage"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

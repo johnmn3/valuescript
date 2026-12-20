@@ -2,20 +2,10 @@ vs-record 1
 name clojure.java.io/is?
 source src/clojure/java/io.vs
 span sha256:72dcb0f7bfeedee9ea89bedc9ecc7c8bf9ea5509f112850d442883e089b87f82 40
-module fn fn.wasm sha256:f805887643724140e0fc2725c93d0fb8d30211de59fbb682fe1772a8440bfc51 1379 kind=1 arity=66
-leaf fn 0 "map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "java.lang.Class"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x02:name"
-leaf fn 6 "vs.interop/class-name-of"
-leaf fn 7 "vs.interop/linearize"
-leaf fn 8 "empty?"
-leaf fn 9 "first"
-leaf fn 10 "rest"
+module fn fn.wasm sha256:15be70d9d9359c9fc7226c2965f66a351511dfa90cd23df0b89287b5432b4ce7 481 kind=1 arity=66
+leaf fn 0 "vs.interop/instance-of?"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.java.io/is?" ["cn" "x"] [1 :call "vs.interop/instance-of?" [2 :var "cn"] [3 :var "x"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

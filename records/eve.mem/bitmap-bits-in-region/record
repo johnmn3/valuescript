@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/bitmap-bits-in-region" ["region" "bm-byte-offset"] [1 :let "avail" [2 :op "-" ["raw" "raw"] [3 :call "eve.mem/-byte-length" [4 :var "region"]] [5 :var "bm-byte-offset"]] [6 :if [7 :any "no-axiom vs.core/num-pos?"] [8 :op "*" ["raw" "raw"] [9 :const 32] [10 :op "quot" ["raw" "raw"] [11 :var "avail"] [12 :const 4]]] [13 :const 0]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
