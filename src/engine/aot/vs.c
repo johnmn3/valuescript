@@ -1363,8 +1363,13 @@ static int snap_wasmtime(char *out, size_t n) {
 }
 static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 /* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
- * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC,
- * VS_E_SNAP_SYNC, VS_E_TIER) left out: how a build or a run goes, not what the image reads */
+ * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_E_REST,
+ * VS_REPL_SNAP_SYNC, VS_E_SNAP_SYNC, VS_E_TIER) left out: how a build or a run goes, not what the image reads.
+ * VS_E_REST is the line's rest after its definitions (e_split), read only by the compiled definitions program's
+ * load-string, never by the evaluator. MEASURED before (2026-12-20 5:40-5:58 AM ET, 58f5b3c5bed, no engine pack):
+ * this commit's snapshot published and `vs -e '(+ 1 2 4)'` answered in 30 ms, but `(defn fib …) (fib 20)` keyed a
+ * snapshot of its own by its rest (VS_E_REST=(fib 20)), missed, ran the slow evaluator (414 s) and kicked a 10-minute
+ * snapshot build for that one line; `(fib 21)` missed again (246 s) and kicked another: keyed by expression */
 static char *snap_env(void) {
   size_t n = 0, len = 1;
   for (char **e = environ; *e; e++) n++;
@@ -1372,7 +1377,7 @@ static char *snap_env(void) {
   size_t k = 0;
   for (char **e = environ; v && *e; e++) {
     const char *s = *e;
-    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) ||
+    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) || !strncmp(s, "VS_E_REST=", 10) ||
         !strncmp(s, "VS_REPL_SNAP_SYNC=", 18) || !strncmp(s, "VS_E_SNAP_SYNC=", 15) || !strncmp(s, "VS_E_TIER=", 10))
       continue;   /* how a build runs, not what it reads */
     if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
