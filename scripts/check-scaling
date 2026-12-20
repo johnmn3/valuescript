@@ -24,6 +24,9 @@ while [ $# -gt 0 ]; do case "$1" in
   --rows) ROWS=$2; shift 2;; --workers) WORKERS=$2; shift 2;; --min-ratio) MIN_RATIO=$2; shift 2;;
   --runs) RUNS=$2; shift 2;; --max-load) MAX_LOAD=$2; shift 2;; *) echo "check-scaling: unknown option $1" >&2; exit 2;; esac; done
 for t in wasmtime python3; do command -v $t >/dev/null || { echo "check-scaling: $t not on PATH" >&2; exit 2; }; done
+# the mesh host embeds the `wasmtime` package; without it every mesh run exits 1 and read as "FAIL mesh trap ()" — a
+# missing tool reported as a product defect (2026-12-20, landing #21's re-derivation of gate 16)
+python3 -c "import wasmtime" 2>/dev/null || { echo "check-scaling: python3 cannot import wasmtime (the mesh host's package; vs-mesh names the pin)" >&2; exit 2; }
 # the tree's own vs, never one on PATH: a PATH vs is another checkout's compiler (2026-12-17, landing #20)
 [ -x "$VS/bin/vs" ] || { echo "check-scaling: $VS/bin/vs missing" >&2; exit 2; }
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
