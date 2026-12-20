@@ -291,7 +291,9 @@
      ;; leaves (L+360) ≥ 8192 · 117 a u.f trampoline body outgrows its buffer · 118 zero-param entries (L+72) ≥
      ;; 8192 · 119 the functype cache (L+92) ≥ 1024 · 120/121 $pair_dump's arena: under the 512-page floor / grow
      ;; refused · 122 the stage-4 closure-record block ≥ 4094 records, 123 its module-record block ≥ 8190 · 124/125 $link's arena: under the template +
-     ;; 32 MB floor / grow refused.
+     ;; 32 MB floor / grow refused · 103 the links (L+928) ≥ 262144 · 104/105 a body walk's operand stack ≥ 65000 / its
+     ;; block depth ≥ 4000 (K6: the three shared 114 with the K-list, and a 114 at 65,536 links read as the K-list's —
+     ;; 91f377e1a7a raised the K-list for a death that was $lk_linkadd's).
      (wasm/defn- die {:return :none} [code]
        (wasi_snapshot_preview1/proc_exit code)
        (wasm/unreachable))
@@ -3139,7 +3141,7 @@
              (wasm/br l)))
          ;; 131,072 leaf constants (was 32,768; 4,096 before). MEASURED: the kernel driver's quoted module
          ;; bodies ride as 256-B chunk leaves (f1 $qchunks) and filled the 4,096-entry K-list (exit 78 here).
-         ;; K6: MEASURED before (2026-12-20 12:20 AM ET, 90e0f792cdb, pair 5cbb6b1ce857d283): `vs -e`'s evaluator
+         ;; K6: MEASURED before (2026-12-19 about 7:20 PM ET, 90e0f792cdb, pair 5cbb6b1ce857d283): `vs -e`'s evaluator
          ;; (toolchain/eval-any.vs over the core with cohost.core) filled the 32,768 entries, pairlink exit 114 after 49 s,
          ;; so no commit since 67c7bc206f built the fast evaluator and every `vs -e` took 139 s
          (wasm/when (wasm/>=u (wasm/i32-load L :offset 308) 131072) (die 114))
@@ -11348,14 +11350,15 @@
              (wasm/set! i (lk_linknext L i))
              (wasm/br ll)))
          (wasm/i32-store x dp :offset 236)))
-     ;; (f, k) forwards to (g, j): a recorded link — the links (L+924, 65,536 x 16 B, count L+928) indexed by a hash of the
-     ;; four (X+204: 2^17 slots, each a link's index + 1, 0 empty; a linear scan was quadratic in the promoted candidates)
+     ;; (f, k) forwards to (g, j): a recorded link — the links (L+924, 262,144 x 16 B, count L+928) indexed by a hash of the
+     ;; four (X+204: 2^19 slots, each a link's index + 1, 0 empty, at most half full; a linear scan was quadratic in the
+     ;; promoted candidates)
      (wasm/defn- lk_linkslot {:raw-memory true} [L f k g j]
        (wasm/let [h 0 a 0 l 0]
          (wasm/set! h
            (wasm/shr-u
              (wasm/bit-xor (wasm/bit-xor (wasm/* f 2654435761) (wasm/* k 2246822507))
-               (wasm/bit-xor (wasm/* g 3266489909) (wasm/* j 668265263))) 15))
+               (wasm/bit-xor (wasm/* g 3266489909) (wasm/* j 668265263))) 13))
          (wasm/block f2
            (wasm/loop pl
              (wasm/set! a (wasm/+ (wasm/i32-load (wasm/i32-load L :offset 104) :offset 204) (wasm/shl h 2)))
@@ -11365,22 +11368,22 @@
                (wasm/bit-and
                  (wasm/bit-and (wasm/= (wasm/i32-load l) f) (wasm/= (wasm/i32-load l :offset 4) k))
                  (wasm/bit-and (wasm/= (wasm/i32-load l :offset 8) g) (wasm/= (wasm/i32-load l :offset 12) j))))
-             (wasm/set! h (wasm/bit-and (wasm/+ h 1) 131071))
+             (wasm/set! h (wasm/bit-and (wasm/+ h 1) 524287))
              (wasm/br pl)))
          a))
-     ;; the links out of (g, j), in insertion order: X+208 2^17 entries (key (g << 8 | j) + 1 · first · last, 16 B; at most
-     ;; 65,536 sources, so never full) and X+212 each link's next (its index + 1, 0 at the end) — $lk_vadd and $lk_vunk follow
+     ;; the links out of (g, j), in insertion order: X+208 2^19 entries (key (g << 8 | j) + 1 · first · last, 16 B; at most
+     ;; 262,144 sources, so never full) and X+212 each link's next (its index + 1, 0 at the end) — $lk_vadd and $lk_vunk follow
      ;; them instead of scanning every link. The source's entry, or the empty one where it would go.
      (wasm/defn- lk_srcslot {:raw-memory true} [L g j]
        (wasm/let [key 0 h 0 a 0]
          (wasm/set! key (wasm/+ (wasm/bit-or (wasm/shl g 8) (wasm/bit-and j 255)) 1))
-         (wasm/set! h (wasm/shr-u (wasm/* key 2654435761) 15))
+         (wasm/set! h (wasm/shr-u (wasm/* key 2654435761) 13))
          (wasm/block f2
            (wasm/loop pl
              (wasm/set! a (wasm/+ (wasm/i32-load (wasm/i32-load L :offset 104) :offset 208) (wasm/shl h 4)))
              (wasm/br-if f2 (wasm/zero? (wasm/i32-load a)))
              (wasm/br-if f2 (wasm/= (wasm/i32-load a) key))
-             (wasm/set! h (wasm/bit-and (wasm/+ h 1) 131071))
+             (wasm/set! h (wasm/bit-and (wasm/+ h 1) 524287))
              (wasm/br pl)))
          a))
      (wasm/defn- lk_linkfirst {:raw-memory true} [L g j]
@@ -11392,7 +11395,7 @@
        (wasm/not= (wasm/i32-load (lk_linkslot L f k g j)) 0))
      (wasm/defn- lk_linkadd {:return :none :raw-memory true} [L f k g j]
        (wasm/let [l 0]
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 928) 65536) (die 114))
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 928) 262144) (die 103))
          (wasm/set! l (wasm/+ (wasm/i32-load L :offset 924) (wasm/shl (wasm/i32-load L :offset 928) 4)))
          (wasm/i32-store l f)
          (wasm/i32-store l k :offset 4)
@@ -11534,8 +11537,8 @@
          (wasm/block done
            (wasm/loop walk
              (wasm/br-if done (wasm/>=u p e))
-             (wasm/when (wasm/>u sp 65000) (die 114))
-             (wasm/when (wasm/>u bp 4000) (die 114))
+             (wasm/when (wasm/>u sp 65000) (die 104))
+             (wasm/when (wasm/>u bp 4000) (die 105))
              (wasm/set! op (wasm/i32-load8-u p))
              (wasm/set! q (lk_inext L p))
              (wasm/block next
@@ -11956,13 +11959,18 @@
          (wasm/i32-store L (lk_alloc L n) :offset 912)
          (wasm/i32-store L (lk_alloc L 8388608) :offset 916)
          (wasm/i32-store L (lk_alloc L 1048576) :offset 920)
-         (wasm/i32-store L (lk_alloc L 1048576) :offset 924)
-         (wasm/i32-store (wasm/i32-load L :offset 104) (lk_alloc L 524288) :offset 204)
-         (wasm/memory-fill (wasm/i32-load (wasm/i32-load L :offset 104) :offset 204) 0 524288)
-         (wasm/i32-store (wasm/i32-load L :offset 104) (lk_alloc L 2097152) :offset 208)
-         (wasm/memory-fill (wasm/i32-load (wasm/i32-load L :offset 104) :offset 208) 0 2097152)
-         (wasm/i32-store (wasm/i32-load L :offset 104) (lk_alloc L 262144) :offset 212)
-         (wasm/memory-fill (wasm/i32-load (wasm/i32-load L :offset 104) :offset 212) 0 262144)
+         ;; THE LINKS (K6): 262,144 x 16 B at L+924, their hash X+204 (2^19 slots x 4 B), the sources' X+208 (2^19 x 16 B)
+         ;; and each link's next X+212 (262,144 x 4 B). MEASURED before (2026-12-20 12:30 AM ET, f80dd55ad42, pair
+         ;; d7b48382e02f9223): `vs compile toolchain/eval-any.vs` — `vs -e`'s evaluator, so every fresh `vs -e` — died
+         ;; 114 in $lk_linkadd (gdb on `pairlink … program eval-any.rec`, the frame under proc_exit; the disassembly's
+         ;; L+928 ≥ 65536 test) at 65,536 links; the same link with these sizes patched into the template links whole
+         (wasm/i32-store L (lk_alloc L 4194304) :offset 924)
+         (wasm/i32-store (wasm/i32-load L :offset 104) (lk_alloc L 2097152) :offset 204)
+         (wasm/memory-fill (wasm/i32-load (wasm/i32-load L :offset 104) :offset 204) 0 2097152)
+         (wasm/i32-store (wasm/i32-load L :offset 104) (lk_alloc L 8388608) :offset 208)
+         (wasm/memory-fill (wasm/i32-load (wasm/i32-load L :offset 104) :offset 208) 0 8388608)
+         (wasm/i32-store (wasm/i32-load L :offset 104) (lk_alloc L 1048576) :offset 212)
+         (wasm/memory-fill (wasm/i32-load (wasm/i32-load L :offset 104) :offset 212) 0 1048576)
          (wasm/i32-store L (lk_alloc L (wasm/shl n 2)) :offset 936)
          (wasm/memory-fill (wasm/i32-load L :offset 896) 0 (wasm/shl n 2))
          (wasm/memory-fill (wasm/i32-load L :offset 900) 0 (wasm/shl n 2))

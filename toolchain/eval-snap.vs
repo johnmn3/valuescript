@@ -83,19 +83,27 @@
 (defn- gblock [gs] (* 8 (count gs)))
 (defn- pages [n] (quot (+ n 65535) 65536))
 
+(def WRITE-CHUNK 67108864)
+
 (defn- write-region
-  "the instructions that write [buf, buf+len) to stdout whole: fd_write on one iovec (at B+gb) until len is 0, each
-   short write resumed (MEASURED 2026-12-01 3:28 AM ET: one fd_write of two iovecs wrote only the first, 59,834,368 B)"
+  "the instructions that write [buf, buf+len) to stdout whole: fd_write on one iovec (at B+gb) of at most WRITE-CHUNK
+   bytes, the rest at B+gb+12, until it is 0, each short write resumed (MEASURED 2026-12-01 3:28 AM ET: one fd_write of
+   two iovecs wrote only the first, 59,834,368 B). MEASURED before (2026-12-20 12:53 AM ET, K6 f80dd55ad42): the K6
+   evaluator's snap point stands at 2,081 pages, the region was its whole memory in one iovec, and wasmtime's fd_write
+   answered Err(Nomem) (WASMTIME_LOG=wasmtime_wasi=trace: fd=Fd(1) iovs=*guest 0x82437c8/1) — nothing written, the
+   loop's unreachable, `vs -e`'s snapshot never built"
   [B gb fdw buf len]
   (let [ld (fn [off] (by 0x20 (u B) 0x28 2 (u off)))
         st (fn [off & xs] (b/join-bytes (concat [(by 0x20 (u B))] xs [(by 0x36 2 (u off))])))]
-    [(st gb buf) (st (+ gb 4) len)
+    [(st gb buf) (st (+ gb 12) len)
      (by 0x03 0x40
+         ;; the iovec's length: min(rest, WRITE-CHUNK) — select(rest, chunk, rest <u chunk)
+         (st (+ gb 4) (ld (+ gb 12)) (by 0x41 (s* WRITE-CHUNK)) (ld (+ gb 12)) (by 0x41 (s* WRITE-CHUNK) 0x49 0x1b))
          0x41 (s* 1) 0x20 (u B) 0x41 (s* gb) 0x6a 0x41 (s* 1) 0x20 (u B) 0x41 (s* (+ gb 8)) 0x6a 0x10 (u fdw) 0x1a
          (ld (+ gb 8)) 0x45 0x04 0x40 0x00 0x0b
          (st gb (ld gb) (ld (+ gb 8)) (by 0x6a))
-         (st (+ gb 4) (ld (+ gb 4)) (ld (+ gb 8)) (by 0x6b))
-         (ld (+ gb 4)) 0x0d 0 0x0b)]))
+         (st (+ gb 12) (ld (+ gb 12)) (ld (+ gb 8)) (by 0x6b))
+         (ld (+ gb 12)) 0x0d 0 0x0b)]))
 
 ;; THE DUMP'S MEMORY IS ONE SIZE ON EVERY MACHINE (John 2026-12-07 ~6:30 PM ET: "stop forcing users to compile what can
 ;; already be pre-compiled, other than the expression or file itself, before they try on the first time"). The baked
@@ -107,7 +115,10 @@
 ;; snap.wasm and snap.dumplen fit every machine, and the image stays sparse (vs.c snap_write_image: the grown pages are
 ;; holes). A snap point already past SNAP-PAGES grows nothing and dumps its own length (that machine bakes locally, as
 ;; before); test/vs/eval_snap_pages_test.vs fails when the installed pack's evaluator dumped past it.
-(def SNAP-PAGES 1536)
+;; K6 (2026-12-20 12:53 AM ET, f80dd55ad42): the evaluator refers cohost.core's publics before the snap point
+;; (eval-any.vs core-surface), and its snap point stands at 2,081 pages — past 1,536, so every machine dumped its own
+;; length. 3,072 holds it with room for the machines' spread (993 vs 1,009 pages, above).
+(def SNAP-PAGES 3072)
 
 (defn- dump-body
   "the snap point's new body: memory grown to SNAP-PAGES, then memory and the globals to stdout, proc_exit 0"
