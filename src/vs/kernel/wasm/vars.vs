@@ -107,6 +107,7 @@
                 (wasm/import kernel/tally_scope_keep [:i32])
                 (wasm/import kernel/tally_quiet_begin [])
                 (wasm/import kernel/tally_quiet_end [])
+                (wasm/import kernel/tally_flush_gated [])
                 ;; THE PUBLISH REFUSAL (tally.vs, Act 5 Phase 1): a var's root is a published place — a TRANSIENT value traps
                 (wasm/import kernel/tally_refuse_transient [:i32])
                 ;; THE KEYSTREAM-DOMAIN ATOMICS (ks.vs): a Var's ATOM word and an atom's version word are atomic-accessed
@@ -246,8 +247,14 @@
                                   (wasm/when (wasm/< m 0) (wasm/unreachable))
                                   (wasm/set! n (kernel/vec_conj_off (kernel/vec_conj_off (kernel/vec_create) m) b))
                                   (wasm/when (wasm/< n 0) (wasm/unreachable))
-                                  ;; kcas answers its cached INT32 0 / 1 box (payload @+16)
-                                  (wasm/br-if won (wasm/i32-load (program/kcas a r n) :offset 16))
+                                  ;; kcas answers its cached INT32 0 / 1 box (payload @+16). A won swap dropped the registry's
+                                  ;; superseded root: THE WRITE PATH's gated flush frees what no reader pins and is two epochs
+                                  ;; behind (K6, 2026-12-20: the session's inst interns ~25k new names; without this flush
+                                  ;; every new Var kept its superseded HAMT path — MEASURED 10-12 KB a var, 232 MB for the
+                                  ;; entries' 9,740 two-var sets). The gated flush never moves the epoch (the key ring's contract).
+                                  (wasm/set! x (wasm/i32-load (program/kcas a r n) :offset 16))
+                                  (wasm/when x (wasm/drop (kernel/tally_flush_gated)))
+                                  (wasm/br-if won x)
                                   ;; lost: the key's hold this Var took is given back (the caller's still: a Var block is a leaf to
                                   ;; the tally, so nothing else returns it). v is NOT released here: the lost Var's atom is kept
                                   ;; only by the scope katom made it in, and the atom's free releases its slot's hold of v (tally.vs
