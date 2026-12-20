@@ -4187,7 +4187,13 @@
                                 (rm x m))))))
 (def -setMeta -resetMeta)
 ;; ClojureScript has no blocking deref: the timed form reads the value now
-(def -deref (fn ([x] (cond (proxy-value? x) (proxy-deref x)
+;; a host atom first: it is none of the layer's values below (each a map or a
+;; record, never the host's atom), and @a on one is the common deref. MEASURED
+;; before (2026-12-20, usermanager's launch, gdb samples of instaparse.abnf's
+;; load): each deref of a plain atom asked the four record predicates below,
+;; each a type-key computed from the type's name, before reaching (deref x)
+(def -deref (fn ([x] (cond (host-atom? x) (deref x)
+                           (proxy-value? x) (proxy-deref x)
                            (or (thread/future-value? x) (thread/promise-value? x))
                            (thread/deref-blocking x)
                            (thread/agent-value? x) (thread/agent-state x)

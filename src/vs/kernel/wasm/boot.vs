@@ -14239,7 +14239,7 @@
        (wasm/let [il 0 L 0 snap 0 tdir 0 tname 0 fd 0 tlen 0 pages 0 got 0 nr 0 r 0 i 0 mb 0 len 0 m 0 tbl 0
                   ci 0 n 0 d 0 drv 0 t 0 sz 0 x 0 out 0 pl 0 dot 0 a 0 bi 0 ds 0 e 0 img 0
                   sa 0 ss 0 st 0 sal 0 srel 0 p 0 shits 0 mid 0 ax 0 fe -1 ksy 0 rb -1
-                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbtl 0]
+                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
          ;; L24: `S 0 <the thread's open scope> 0 0` — nonzero: a scope a caught throw left open (a frame attempt's gap)
          (print_x4 stg 83 0 (kernel/tally_scope_current) 0 0)
          ;; the image
@@ -14523,12 +14523,24 @@
          (wasm/set! m (st_slot L 4))   ;; slot leaf.buf
          (wasm/set! tbl (st_slot L 5))   ;; slot leaf.intern
          (wasm/when (wasm/bit-or (wasm/< m 0) (wasm/< tbl 0)) (die 79))
+         ;; K6 THE RELOCATION CHUNKS ($lk_rchunk at the module's end): a PROGRAM link writes its relocations into functions
+         ;; of 2,048 each and `_start` calls them in order, inside the same catch; a pairlink's `pl:init` keeps them inline
+         (wasm/set! rch (wasm/zero? (wasm/i32-load stg :offset 4040)))
          (wasm/set! i 0)
          (wasm/block rd
            (wasm/loop rl
              (wasm/br-if rd (wasm/>=u i (wasm/i32-load L :offset 308)))
              (wasm/set! ci (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 396) (wasm/shl i 2))))
              (wasm/when (wasm/>= ci 0)
+               (wasm/when rch
+                 (wasm/when (wasm/zero? rcb)
+                   (wasm/set! rcb (lk_alloc L 131072))   ;; 2,048 relocations of at most 55 B, the locals and the end
+                   (wasm/i32-store8 rcb 1)   ;; one local group:
+                   (wasm/i32-store8 rcb 1 :offset 1)   ;; one
+                   (wasm/i32-store8 rcb 127 :offset 2)   ;; i32 (local 0, the relocation's buffer)
+                   (wasm/set! rcd (wasm/+ rcb 3)))
+                 (wasm/set! rsv d)
+                 (wasm/set! d rcd))
                (wasm/set! len
                  (wasm/i32-load (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 304) (wasm/shl i 2))) :offset
                    16))
@@ -14549,9 +14561,19 @@
                (wasm/i32-store8 d 16)
                (wasm/set! d (put_u (wasm/+ d 1) tbl))
                (wasm/i32-store8 d 36)   ;; global.set
-               (wasm/set! d (put_u (wasm/+ d 1) ci)))
+               (wasm/set! d (put_u (wasm/+ d 1) ci))
+               (wasm/when rch
+                 (wasm/set! rcd d)
+                 (wasm/set! d rsv)
+                 (wasm/set! rcn (wasm/+ rcn 1))
+                 (wasm/when (wasm/>=u rcn 2048)
+                   (wasm/set! d (lk_rchunk L rcb rcd d rck))
+                   (wasm/set! rck (wasm/+ rck 1))
+                   (wasm/set! rcb 0)
+                   (wasm/set! rcn 0))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br rl)))
+         (wasm/when rcb (wasm/set! d (lk_rchunk L rcb rcd d rck)))
          ;; a value def's store — `name · call $entry · call leg:def.set · drop` (the leg's contract:
          ;; vr-set, answers the value). the d.s leg row's program leg (def.set is no slot, §5.4)
          (wasm/i32-store (wasm/i32-load L :offset 100) 7548516)   ;; "d.s"
@@ -19659,7 +19681,9 @@
                  (wasm/when (wasm/bit-and (wasm/<u g ng) (wasm/zero? (wasm/i32-load8-u (wasm/+ bm g))))
                    (wasm/i32-store8 (wasm/+ bm g) 1)
                    (wasm/i32-store (wasm/+ arr (wasm/shl n 2)) g)
-                   (wasm/set! n (wasm/+ n 1)))))
+                   (wasm/set! n (wasm/+ n 1))))
+               ;; K6: a call of one of THE RELOCATION CHUNKS ($lk_rchunk): its body's relocations are the driver's
+               (wasm/set! n (lk_mesh_imgchunk L x tbl ng bm arr n)))
              (wasm/set! p (wasm/+ p 1))
              (wasm/br l)))
          (wasm/i32-store M arr :offset 56)
@@ -19870,4 +19894,58 @@
          (wasm/set! end (wasm/+ end (wasm/shl pg 16)))
          (wasm/i32-store L end :offset 4)
          (wasm/<=u need end)))
+     ;; K6: THE RELOCATION CHUNKS. Appended after every function the module had, so no function index moves. A program
+     ;; link's `_start` re-interned each relocated leaf inline (THE LEAF RELOCATION: `i32.const len · call leaf.buf ·
+     ;; local.tee 0 · … memory.init · … call leaf.intern · global.set`), and $lk_mesh_snap copies that prologue into
+     ;; `vs_boot`: two functions of one straight line each. MEASURED before (2026-12-20, usermanager's `vs run`, its
+     ;; 33,175 relocated leaves): the native build's `__start~2` 390,000 lines of C and `vs_boot` 433,000, each a file of
+     ;; its own built alone at -O0, over 11 minutes of the first launch. The relocations go into functions of 2,048 each,
+     ;; type () -> (), one i32 local (the relocation's buffer, local 0 as in the driver); the driver — and so `vs_boot` —
+     ;; calls them in order under its catch, so a throw unwinds as before. Labelled `_start.r<k>`; $lk_mesh_imgscan reads
+     ;; the globals they set as the driver's own. The chunk's body [b, q) gets its end here; d is the driver's write
+     ;; pointer, which gets the call -> the driver's next write pointer
+     (wasm/defn- lk_rchunk {:raw-memory true} [L b q d k]
+       (wasm/let [a 0 nd 1 f 0]
+         (wasm/i32-store8 q 11)   ;; end
+         (wasm/set! a (lk_alloc L 32))
+         (wasm/i32-store a 96)   ;; the type: func · no params · no results
+         (wasm/i32-store a 1635021663 :offset 8)   ;; "_sta"
+         (wasm/i32-store a 1915647090 :offset 12)   ;; "rt.r"
+         (wasm/when (wasm/>=u k 10) (wasm/set! nd 2))
+         (wasm/when (wasm/>=u k 100) (wasm/set! nd 3))
+         (wasm/when (wasm/>=u k 1000) (die 79))
+         (wasm/when (wasm/= nd 3) (wasm/i32-store8 a (wasm/+ 48 (wasm/div-u k 100)) :offset 16))
+         (wasm/when (wasm/>= nd 2) (wasm/i32-store8 (wasm/+ a (wasm/- nd 2)) (wasm/+ 48 (wasm/rem-u (wasm/div-u k 10) 10)) :offset 16))
+         (wasm/i32-store8 (wasm/+ a (wasm/- nd 1)) (wasm/+ 48 (wasm/rem-u k 10)) :offset 16)
+         (wasm/set! f (lk_addf L (lk_typeidx L a 3) b (wasm/- (wasm/+ q 1) b) (wasm/+ a 8) (wasm/+ 8 nd)))
+         (wasm/i32-store8 d 16)   ;; call the chunk
+         (put_u (wasm/+ d 1) f)))
+     ;; is function $x one of this link's RELOCATION CHUNKS? then each `call leaf.intern · global.set g` of its body into
+     ;; the globals image ($lk_mesh_imgscan's map bm, list arr, count n) -> the count
+     (wasm/defn- lk_mesh_imgchunk {:raw-memory true} [L x tbl ng bm arr n]
+       (wasm/let [j 0 a 0 p 0 e 0 q 0 y 0 g 0]
+         (wasm/set! j (wasm/- (wasm/- x (wasm/i32-load L :offset 36)) (wasm/i32-load L :offset 40)))
+         (wasm/when (wasm/bit-or (wasm/< j 0) (wasm/>= j (wasm/i32-load L :offset 60))) (wasm/return n))
+         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 64) (wasm/* j 20)))
+         (wasm/when (wasm/<u (wasm/i32-load a :offset 16) 9) (wasm/return n))
+         (wasm/set! p (wasm/i32-load a :offset 12))
+         (wasm/when (wasm/not= (wasm/i32-load p) 1635021663) (wasm/return n))   ;; "_sta"
+         (wasm/when (wasm/not= (wasm/i32-load p :offset 4) 1915647090) (wasm/return n))   ;; "rt.r"
+         (wasm/set! p (wasm/i32-load a :offset 4))
+         (wasm/set! e (wasm/+ p (wasm/i32-load a :offset 8)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u p e))
+             (wasm/when (wasm/= (wasm/i32-load8-u p) 16)   ;; call
+               (wasm/set! y (lk_rdu L (wasm/+ p 1)))
+               (wasm/set! q (wasm/i32-load L :offset 88))
+               (wasm/when (wasm/bit-and (wasm/= y tbl) (wasm/= (wasm/i32-load8-u q) 36))   ;; … · global.set
+                 (wasm/set! g (lk_rdu L (wasm/+ q 1)))
+                 (wasm/when (wasm/bit-and (wasm/<u g ng) (wasm/zero? (wasm/i32-load8-u (wasm/+ bm g))))
+                   (wasm/i32-store8 (wasm/+ bm g) 1)
+                   (wasm/i32-store (wasm/+ arr (wasm/shl n 2)) g)
+                   (wasm/set! n (wasm/+ n 1)))))
+             (wasm/set! p (wasm/+ p 1))
+             (wasm/br l)))
+         n))
      ))

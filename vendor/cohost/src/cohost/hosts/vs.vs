@@ -453,7 +453,10 @@
    :atom? (fn [x] (atom? x))
    :delay? (fn [x] (delay? x))
    :reduced? (fn [x] (reduced? x))
-   :deref? (fn [x] (instance? clojure.lang.IDeref x))
+   ;; a plain atom answers without the class walk: (instance? clojure.lang.IDeref a) is class-name-of's arms and a
+   ;; supers lookup. MEASURED before (2026-12-20, usermanager's launch, gdb samples of instaparse.abnf's load):
+   ;; cohost.core/deref's instance? test of every @a took that walk
+   :deref? (fn [x] (or (atom? x) (instance? clojure.lang.IDeref x)))
    :pending? (fn [x] (instance? clojure.lang.IPending x))
    :char? (fn [x] (char? x))
    :regex? (fn [x] (instance? java.util.regex.Pattern x))

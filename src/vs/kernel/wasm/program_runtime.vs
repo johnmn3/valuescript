@@ -10203,7 +10203,7 @@
      ;; (UP1 c3349). Such a root is copied as one holding a built string is, wherever the copy is keyed by content (own):
      ;; the key itself ($k7tokey, k.tkr), a vector's element, a map's value — never a list's element, which its new node
      ;; would hold inline again (the copy would buy nothing and re-key every lookup).
-     (wasm/defn- kcanon [x own]
+     (wasm/defn- kcanon_raw [x own]
        (wasm/let [k 0 n 0 i 0 ch 0 r 0 ks 0 vs 0]
          (wasm/set! k (seqkind x))
         ;; a view as a key promotes to the vector of its lines (census :9983: a map key is stored by its
@@ -10281,6 +10281,55 @@
              (wasm/i32-store8 r (wasm/bit-or (wasm/i32-load8-u r :offset 325) 16) :offset 325))
            (wasm/return r))
          x))
+     ;; K6 THE CANONICAL KEY CACHE: $kcanon_raw walks the whole collection on every call — every element of every
+     ;; nested collection, a keyword's canonical block looked up in the intern table, a built string interned — and
+     ;; copies the collection when any element was not canonical, so a lookup keyed by a collection costs the size of
+     ;; the key. MEASURED (box, 2026-12-20, 80480b7d96e, /home/user/kb/kb.vs, 2,000 `get`s each): `{[1 :a] 1}` 4 ms;
+     ;; `[1 p]` with p an instaparse-shaped parser map {:tag :cat :parsers [...]} of 1 / 10 / 50 children 172 / 790 /
+     ;; 3,891 ms — 86 µs to 1.9 ms a lookup, where Clojure reads the key's cached hash. instaparse's GLL keys every
+     ;; node by [index parser] (gll.cljc node-get, push-message's [listener i]); usermanager's second launch spent 31 of
+     ;; 100 gdb samples in k7hmget / rt-hm-get3 under instaparse.gll/push-result and push-listener.
+     ;; A collection is immutable, so its canonical form is a function of the block: this thread remembers, per root,
+     ;; what $kcanon_raw answered (4,096 direct-mapped entries of 32 B after THE PROTOCOL CACHE's 16,384 B in the same
+     ;; $tmemo 7 table — rule 12's per-thread memo, never shared, never published). An entry is [x][own][r][0]; it HOLDS
+     ;; x (so x's address cannot be reused while the entry names it) and r when r is not x (THE TALLY's counts, as
+     ;; THE PROTOCOL CACHE's entries hold theirs), and the fill that overwrites it gives both holds back. Only a root
+     ;; that is its own block (@+16 is itself) is remembered: an inline copy is no block to hold.
+     (wasm/defn- kcanon [x own]
+       (wasm/let [e 0 r 0]
+         (wasm/when (wasm/zero? (kcc_ok x)) (wasm/return (kcanon_raw x own)))
+         (wasm/set! e (kcc_entry x own))
+         (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) x) (wasm/= (wasm/i32-load e :offset 4) own))
+           (wasm/return (wasm/i32-load e :offset 8)))
+         (wasm/set! r (kcanon_raw x own))
+         (kcc_fill x own r)
+         r))
+     ;; a root the cache may remember: a kernel collection root that is its own block
+     (wasm/defn- kcc_ok [x]
+       (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return 0))
+       (wasm/= (wasm/i32-load x :offset 16) x))
+     (wasm/defn- kcc_entry [x own]
+       (wasm/+ (wasm/+ (tmemo 7 147456) 16384)
+               (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor x own) -1640531535) 20) 5)))
+     (wasm/defn- kcc_fill {:return :none} [x own r]
+       (wasm/let [e 0 ox 0 ro 0]
+         (wasm/when (wasm/<= r 65535) (wasm/return))
+         ;; THE REFUSED HOLD: an entry records only blocks whose holds took
+         (wasm/when (wasm/zero? (kernel/tally_hold x)) (wasm/return))
+         (wasm/when (wasm/not= r x)
+           (wasm/when (wasm/zero? (kernel/tally_hold r))
+             (wasm/drop (kernel/tally_drop x))
+             (wasm/return)))
+         (wasm/set! e (kcc_entry x own))
+         (wasm/set! ox (wasm/i32-load e))
+         (wasm/set! ro (wasm/i32-load e :offset 8))
+         (wasm/i32-store e x)
+         (wasm/i32-store e own :offset 4)
+         (wasm/i32-store e r :offset 8)
+         (wasm/i32-store e 0 :offset 12)
+         (wasm/when ox
+           (wasm/when (wasm/not= ro ox) (wasm/drop (kernel/tally_drop ro)))
+           (wasm/drop (kernel/tally_drop ox)))))
      ;; __vs-amContains / __vs-hmHasArm / __vs-setHasArm — ONE body over `kp`,
      ;; with the minted key freed exactly where kernel_collections.vs's `-key-present?` frees it
      ;; (`-free-knc-temp`). Result boxes as a BOOL: the JS legs answer a
@@ -26691,7 +26740,7 @@
            (wasm/set! k (wasm/bit-or b 1))
            ;; THE MULTIMETHOD'S ONE PASS ($ptc_at, $mm_rcv, $mm_kwget at the module's end): this thread's table base once,
            ;; the state word once while no program code runs, the door's receiver tests once
-           (wasm/set! tb (tmemo 7 16384))
+           (wasm/set! tb (tmemo 7 147456))
            (wasm/set! e (ptc_at tb k 0))
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
              (wasm/set! aw (kernel/tally_atom_now a))
@@ -29072,7 +29121,17 @@
      ;; QUALIFIED name (a session def, a redefined `vs.` form) keeps its Var first, so a redefinition still reaches every
      ;; loaded caller; a miss costs what it did.
      (wasm/defn redef_var {:export "leg:redef-var"} [name]
-       (wasm/let [v 0 i 0 l 0 b 0]
+       (wasm/let [v 0 i 0 l 0 b 0 e 0]
+         ;; K6 THE REDEF SITE CACHE ($rsc_hit at the module's end): a site whose name's Var this thread found before reads
+         ;; the Var's root as one word — no content lookup, no pin, no keep — and a bare name THE LINK's order resolves
+         ;; answers 0 as below, without the scan
+         (wasm/set! e (rsc_hit name))
+         (wasm/when e
+           (wasm/when (wasm/i32-load e :offset 28) (wasm/return 0))
+           (wasm/set! v (vars/vr-var-word (wasm/i32-load e :offset 8)))
+           (wasm/when (closures/clo-is v) (wasm/return v))
+           (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
+           (wasm/return 0))
          (wasm/set! v (vars/vr-find-str name))
          (wasm/when (wasm/zero? v) (wasm/set! v (redef_spread_var name)))   ;; K6: a spread site's "S &N"
          (wasm/when (wasm/zero? v) (wasm/return 0))   ;; no Var: 0
@@ -29091,9 +29150,10 @@
              (wasm/block ad
                (wasm/loop al
                  (wasm/br-if ad (wasm/>u i 8))
-                 (wasm/when (wasm/>= (fn_fi name i) 0) (wasm/return 0))
+                 (wasm/when (wasm/>= (fn_fi name i) 0) (rsc_fill name 1) (wasm/return 0))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br al)))))
+         (rsc_fill name 0)
          (wasm/when (closures/clo-is v) (wasm/return v))
          (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
          0))
@@ -95170,12 +95230,14 @@
      ;; THE MEMBER's Var read (leg row `redef-vax`, boot.vs $lk_dredef i < 0): $redef_var's answer, but for a vl: name whose
      ;; Var holds the session's published raw row, the 'vfn ' over it
      (wasm/defn redef_var_ld {:export "leg:redef-vax"} [name]
-       (wasm/let [v 0 w 0]
+       (wasm/let [v 0 w 0 e 0]
          (wasm/set! v (redef_var name))
          (wasm/when (wasm/zero? v) (wasm/return 0))
          (wasm/when (vfnp v) (wasm/return (vx_own name v)))   ;; K6: a link-flavor rest defn's 'vfn ', for its packed callers
          (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
-         (wasm/when (wasm/zero? (vl_on name)) (wasm/return v))
+         ;; K6: a cached site's vl: mark, read once per registry value ($rsc_vl at the module's end)
+         (wasm/set! e (rsc_hit name))
+         (wasm/when (wasm/zero? (wasm/if e (rsc_vl e name) (vl_on name))) (wasm/return v))
          (wasm/set! w (vars/vr-find-str (vlw_key name)))
          (wasm/when (wasm/zero? (vfnp w)) (wasm/return v))
          (wasm/when (wasm/not= (wasm/i32-load w :offset 24) v) (wasm/return v))   ;; the wrapper of THIS root only
@@ -95504,7 +95566,7 @@
      ;; slot 1 (P--vs-fn: the kind cond, prog-h-proto-find, the interface hook, "default", Clojure's miss message) — and
      ;; only a type's own entry fills. Leaks bounded by the entries: at most 512 tables and values a thread holds.
      (wasm/defn- ptc_entry [name w]
-       (wasm/+ (tmemo 7 16384)
+       (wasm/+ (tmemo 7 147456)
                (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor name (wasm/* w -2048144789)) -1640531535) 23) 5)))
      ;; the fill: only when the table's own entry for w answers (re-read here under one pin with the Var's root and the
      ;; table's value, so the three words the entry keeps are one consistent read), both holds taken before the pin ends;
@@ -96931,6 +96993,80 @@
      ;; the value of name $nm's Var, or 0 (unbound)
      (wasm/defn- vx_root [nm]
        (vars/vr-find-str nm))
+     ;; K6: THE REDEF SITE CACHE. Appended after every function the module had, so no function index moves. A `:redef`
+     ;; site's call ($redef_var, `leg:redef-var`; the member's `redef-vax`) looked the callee's Var up BY CONTENT on every
+     ;; call: vr-find-str's registry walk under a pin (two atomic RMWs) and a keep, because the site's name is the
+     ;; record's own literal, never the very leaf the Var is keyed by, so THE IDENTITY CACHE (vars.vs, identity hits
+     ;; only) never answers it; the member's read built "vl:"+name and looked that up too. MEASURED before (2026-12-20,
+     ;; dev image 8881f3d3ecef8c1a-0b45a0e7a42030f3, gdb samples): 10 of 30 samples of usermanager's harvest session
+     ;; under vr-find-str from leg:redef-var; the same route under instaparse's grammar load in its `vs run`.
+     ;; THIS THREAD's table is THE PROTOCOL CACHE's ($tmemo 7, $ptc_entry: rule 12's per-thread memo, made once, read and
+     ;; written by this thread only, never published), shared entry for entry:
+     ;;   [name|2 : 4][1 : 4][Var : 4][registry value : 4][0 : 4][0 : 4][vl : 4][bare : 4]
+     ;; name|2 is 2 mod 4: never a protocol entry's name (a leaf, 4-aligned) nor a method entry's b|1 (odd). The word at
+     ;; +12 is a counted hold or 0 and +16 is 0, so every kind's fill gives back what it overwrites with the same drops.
+     ;; WHY A HIT IS THE LOOKUP'S ANSWER. The entry names the Var a content lookup of the name found (vars vr-var-of): a
+     ;; Var is permanent and a name's Var never changes, so it is the lookup's answer for the run while the site's name
+     ;; has the Var key's bytes — checked at every hit ($leafeq: identity, else content), so a name leaf freed and its
+     ;; offset reused by other text misses. The root is read live (vars vr-var-word: one word, the read vr-cached gives
+     ;; lookup-value — the Var holds the root while it is the root, and a replaced root is permanent, so no pin or keep
+     ;; is owed). A thread with a binding in force never reads the cache (vr-find-str's binding pass first, as before).
+     ;; bare: a bare name THE LINK's order resolves (fn_fi at some arity 0 … 8), which $redef_var answers 0 for —
+     ;; fixed for the image. vl: the name's vl: mark ($vl_on) under the registry value at +12, which the entry HOLDS
+     ;; (THE TALLY: a counted hold, taken under the pin that read it, dropped when the entry is overwritten), so an equal
+     ;; word is the same registry value, never an ABA: a mark is a new intern, which swaps the registry, so an unchanged
+     ;; value says no mark was added since. Leaks bounded by the entries: at most 512 registry values a thread holds.
+     (wasm/defn- rsc_hit [s]
+       (wasm/let [k 0 e 0]
+         (wasm/when (kernel/bnd_n) (wasm/return 0))
+         (wasm/when (wasm/<=u s 65535) (wasm/return 0))
+         (wasm/set! k (wasm/bit-or s 2))
+         (wasm/set! e (ptc_entry k 1))
+         (wasm/when (wasm/not= (wasm/i32-load e) k) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load e :offset 4) 1) (wasm/return 0))
+         (wasm/when (wasm/zero? (leafeq (wasm/i32-load (wasm/i32-load e :offset 8) :offset 8) s)) (wasm/return 0))
+         e))
+     ;; the fill: the name's Var by content (no mint); none — a spread site's "S &N", an unregistered name — fills nothing
+     (wasm/defn- rsc_fill {:return :none} [s bare]
+       (wasm/let [x 0 e 0 o12 0 o16 0]
+         (wasm/when (kernel/bnd_n) (wasm/return))
+         (wasm/when (wasm/<=u s 65535) (wasm/return))
+         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return))
+         (wasm/set! x (vars/vr-var-of s))
+         (wasm/when (wasm/zero? x) (wasm/return))
+         (wasm/set! e (ptc_entry (wasm/bit-or s 2) 1))
+         (wasm/set! o12 (wasm/i32-load e :offset 12))
+         (wasm/set! o16 (wasm/i32-load e :offset 16))
+         (wasm/i32-store e (wasm/bit-or s 2))
+         (wasm/i32-store e 1 :offset 4)
+         (wasm/i32-store e x :offset 8)
+         (wasm/i32-store e 0 :offset 12)
+         (wasm/i32-store e 0 :offset 16)
+         (wasm/i32-store e 0 :offset 20)
+         (wasm/i32-store e 0 :offset 24)
+         (wasm/i32-store e bare :offset 28)
+         (wasm/when o12 (wasm/drop (kernel/tally_drop o12)))
+         (wasm/when o16 (wasm/drop (kernel/tally_drop o16)))))
+     ;; the vl: mark of cached site e's name: the entry's answer while the registry value is the one it held at the
+     ;; fill; else the registry value read and held under a pin FIRST, then the mark read — a mark interned after that
+     ;; read moves the registry off the held value, so the next call reads again
+     (wasm/defn- rsc_vl [e name]
+       (wasm/let [r 0 g -1 ok 0 v 0 o 0]
+         (wasm/set! r (vars/vr-gen))
+         (wasm/when (wasm/bit-and (wasm/>u r 1) (wasm/= r (wasm/i32-load e :offset 12)))
+           (wasm/return (wasm/i32-load e :offset 24)))
+         (wasm/set! g (kernel/retire_begin_read))
+         (wasm/set! r (vars/vr-gen))
+         (wasm/when (wasm/>u r 1)
+           (wasm/set! ok (wasm/not= (kernel/tally_hold r) 0)))
+         (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
+         (wasm/set! v (vl_on name))
+         (wasm/when ok
+           (wasm/set! o (wasm/i32-load e :offset 12))
+           (wasm/i32-store e r :offset 12)
+           (wasm/i32-store e v :offset 24)
+           (wasm/when o (wasm/drop (kernel/tally_drop o))))
+         v))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
