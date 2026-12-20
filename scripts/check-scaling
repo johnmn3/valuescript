@@ -17,9 +17,14 @@
 # is a FAIL too, and is a true alarm: 1 of 19 mesh runs on that pair trapped (NullPointerException in the merge) — the
 # mesh task-result hold misses part of some results when a worker's next task reuses the freed blocks
 # (perf-1brc-HANDOFF.md, "Open"; the mesh's l06-c1 `cat n=10000` is the same defect).
+# THE ROWS FOLLOW THE SERIAL WALL, not a count (2026-12-20, landing #21's pair 3c962a81719309be, load 0.8-1.3): the
+# fold got 5.5x faster since the invariant was set, and at 100k rows the serial run took 582-589 ms against the mesh's
+# fixed start (its own fold-ms 220 inside a 362 ms wall), so two runs read 1.63 and 1.46 — the start timed, not the
+# scaling. At 500k rows: serial 2422 ms, mesh 1145 ms, ratio 2.12; at 1M: 4758 / 1968, 2.42. 500k puts the serial run
+# back at the few seconds the row was asked for; MIN_RATIO stays 1.6.
 set -u
 VS="$(cd "$(dirname "$0")/.." && pwd)"
-ROWS=100000 WORKERS=4 MIN_RATIO=1.6 RUNS=3 MAX_LOAD=2.0
+ROWS=500000 WORKERS=4 MIN_RATIO=1.6 RUNS=3 MAX_LOAD=2.0
 while [ $# -gt 0 ]; do case "$1" in
   --rows) ROWS=$2; shift 2;; --workers) WORKERS=$2; shift 2;; --min-ratio) MIN_RATIO=$2; shift 2;;
   --runs) RUNS=$2; shift 2;; --max-load) MAX_LOAD=$2; shift 2;; *) echo "check-scaling: unknown option $1" >&2; exit 2;; esac; done
