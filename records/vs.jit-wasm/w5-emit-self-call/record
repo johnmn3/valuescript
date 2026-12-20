@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-self-call" ["mb" "node" "env"] [1 :let "ss" [2 :call "vs.jit-wasm/call-self-slot" [3 :var "node"]] [4 :let "rb" [5 :call "vs.jit-wasm/w5-env-get" [6 :var "env"] [7 :var "ss"]] [8 :let "argc" [9 :call "vs.jit-wasm/ir-call-argc" [10 :var "node"]] [11 :let "mm" [12 :call "vs.jit-wasm/multi-maxarity" [13 :var "mb"]] [14 :if [15 :any "no-axiom >="] [16 :any "op do"] [17 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

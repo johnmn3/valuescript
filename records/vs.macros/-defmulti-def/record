@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-defmulti-def" ["name" "d" "dflt" "hier" "kr"] [1 :call "vs.macros/-list3" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "name"] [5 :call "vs.macros/-make-list" [6 :let "a" [7 :call "vs.macros/-acc6" [8 :call "vs.reader-host/sym" [9 :if [10 :any "no-axiom nil?"] [11 :const :other] [12 :const :other]] [13 :const :other]] [14 :call "vs.macros/-list2" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :var "name"]] [18 :if [19 :any "no-axiom reader-symbol?"] [20 :any "no-axiom reader-symbol-name"] [21 :any "no-axiom str"]] [22 :var "d"] [23 :if [24 :any "no-axiom nil?"] [25 :call "vs.macros/-kw" [26 :const :other]] [27 :var "dflt"]] [28 :var "hier"]] [29 :if [30 :any "no-axiom nil?"] [31 :var "a"] [32 :call "vs.macros/-acc-push" [33 :var "a"] [34 :var "kr"]]]]]]]
 cost none :callee 2
 layout value
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

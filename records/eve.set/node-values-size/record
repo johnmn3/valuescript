@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/node-values-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :let "dc" [2 :call "eve.hamt-util/popcount32" [3 :var "data-bm"]] [4 :let "v-off" [5 :call "eve.set/values-start-off" [6 :var "node-bm"]] [7 :loop [["i" [8 :const 0]] ["pos" [9 :var "v-off"]]] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :op "-" ["raw" "raw"] [13 :var "pos"] [14 :var "v-off"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :call "eve.set/skip-value-at" [19 :var "sio"] [20 :var "node-off"] [21 :var "pos"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

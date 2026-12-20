@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ksr-vec-push" ["v" "x"] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/reader-accum-push" [3 :call "vs.analyzer/f1-acc-from" [4 :var "v"] [5 :const 0] [6 :any "no-axiom form-count"]] [7 :var "x"]]]]
 cost none :any 6
 layout value
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/flat-map-index-g" ["g" "k"] [1 :if [2 :any "no-axiom vs.core/prog--string?--1"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "ko" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "kb" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "kl" [10 :any "no-axiom vs.core/rt-strlen"] [11 :loop [["lo" [12 :const 0]] ["hi" [13 :var "n"]]] [14 :if [15 :any "no-axiom <"] [16 :let "mid" [17 :any "no-axiom unsigned-bit-shift-right"] [18 :let "a" [19 :call "mmap/i32" [20 :any "no-axiom +"]] [21 :let "c" [22 :any "no-axiom vs.core/flat-key-cmp"] [23 :if [24 :any "no-axiom ="] [25 :var "mid"] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :var "hi"]] [31 :recur [32 :var "lo"] [33 :var "mid"]]]]]]] [34 :const -1]]]]]]] [35 :const -1]]]
 cost none :any 2
 layout value
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
