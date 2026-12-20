@@ -239,7 +239,13 @@
             ;; image's key: another image is asked again. MEASURED before (2026-12-19 3:38 PM ET, usermanager, pair
             ;; 5cbb6b1ce857d283): its harvest ran out of the slab at load 231 of 289 (9 min), then the session compile ran
             ;; out at record 24,509 and the launch exited 1 — the whole compile serves it (4/4 probes, 29 min)
-            slab? (fn [t] (str/includes? (or t "") "no memory left in the slab"))
+            ;; or past the memory: $pair_dump's arena found under 512 pages below the 32,768-page maximum (die 120) or
+            ;; could not grow it (die 121). MEASURED before (2026-12-20 6:28-6:39 AM ET, usermanager, pair
+            ;; 8881f3d3ecef8c1a): its harvest compiled every form, then the dump exited 120; no note was written, so each
+            ;; launch harvested again (11 min) before compiling whole
+            slab? (fn [t] (let [t (or t "")]
+                            (or (str/includes? t "no memory left in the slab")
+                                (str/includes? t "\nsession exit 120\n") (str/includes? t "\nsession exit 121\n"))))
             hv (when (and need? files (not unfit?)) (inc-harvest! ctx img key lay rec files p0 eve))
             _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
                 (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))

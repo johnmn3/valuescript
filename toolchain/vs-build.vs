@@ -1742,6 +1742,14 @@
     (when (not (dev-image-child! tree w link)) (System/exit 1))
     ;; THE RE-STAMP: the installed pair becomes the tree's builder of record (restamp!); its records go in the landing commit
     (when (not (restamp! tree w jobs)) (System/exit 1))
+    ;; THE DEV IMAGE OF THE RE-STAMPED RECORDS: the re-stamp rewrote the records the first image's key (HEAD:records)
+    ;; names, so they are committed and the image linked again over them; the first stays only as the re-stamp's own
+    ;; session image. MEASURED before (2026-12-20 5:45-6:01 AM ET, the landing of 8881f3d3ecef8c1a): the dev image it
+    ;; shipped (key 8881f3d3ecef8c1a-ca515f45c111b9b3) named the records before the re-stamp (1bb4e5bf7bd, 58f5b3c5bed),
+    ;; so the session image was absent and usermanager's first launch linked one (16 min) before its compile
+    (when (not= "" (trimmed (or (:out (host/proc-run ["git" "-C" tree "status" "--porcelain" "--" "records"] {:out :capture :err :null})) "")))
+      (when (not (land-commit-records! tree w)) (System/exit 1))
+      (when (not (dev-image-child! tree w link)) (System/exit 1)))
     (when (nil? tests) (System/exit 0))
     (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
               {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
