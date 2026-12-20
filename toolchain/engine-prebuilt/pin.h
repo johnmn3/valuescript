@@ -59,20 +59,21 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of 41f42cafa21 (landing #20: units 3, 4 and 7 over main 775cfae3270, pair 84d843e7bb4b9a9b;
- * source key 7e6cd14eb228ed6f, engine key f4e752b2bd2e7b56), built by Agent C 2026-12-17, published to
- * r8-artifacts/engine-native be37d8b3067; gz and zst re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "be37d8b3067f46ba363acbe69eb8f851ad4f70ec"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/be37d8b3067f46ba363acbe69eb8f851ad4f70ec"
+/* linux-x86_64: the pack of 0a30d4ff7b (landing #21: the perf builds 11 and 12 over main f7957e9f39, pair
+ * 3c962a81719309be; source key 99986a4002a53418, engine key f4e752b2bd2e7b56), built 2026-12-20 (build-and-pack 5148 s;
+ * gate-fresh-clone pass=31 fail=1 skip=1, the fail detranspile's exit 69 as on the pack of 41f42cafa21), published to
+ * r8-artifacts/engine-native 842bf623a25; gz and zst re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "842bf623a2522b1dd4c06e7fb5dfdb0b2b59abec"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/842bf623a2522b1dd4c06e7fb5dfdb0b2b59abec"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "2f2a54e6284fdfb38f02a5c1be39a4b837b47bf300a86b5dd02f2af2c3e01af7"
-#define ENGINE_PREBUILT_ZST_PARTS "2"
+#define ENGINE_PREBUILT_ZST_SHA256 "751237528162f9268809b08afecd541a13bc7e34d38ee175f6d3369bec079120"
+#define ENGINE_PREBUILT_ZST_PARTS "3"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "6df903cb8c3b6c03b9835cb26ec8d1da62b7261793fcdb460841b648ee143747"
+#define ENGINE_PREBUILT_GZ_SHA256 "be64c05325b42bcbe6a925d5998da26974c80c3acd1d41cfd97bc44bf940e0f9"
 #define ENGINE_PREBUILT_GZ_PARTS "4"
-#define ENGINE_PREBUILT_SHA256 "2b24b74cd7f020dd21344d7b70c7829ddbc88327009c9cf933cf84034027526c" /* raw tar 1,252,075,520 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "7e6cd14eb228ed6f"
+#define ENGINE_PREBUILT_SHA256 "a05e28842e1193c58a5e08b79c40fcbf9be764c805efe7679d48a30b03c0c3cc" /* raw tar 1,275,136,000 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "99986a4002a53418"
 #define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
