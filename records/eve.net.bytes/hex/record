@@ -3,7 +3,7 @@ name eve.net.bytes/hex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:33279c30db8b21f7e9da34c6e6f5817cb8fa16a47d17d94d3b7911ce9f65fff5 176
 module meta meta.wasm sha256:dabd5019955b3ec58b6daad617b29621ab0d7d4247df96fa9f5647a37093c70c 868 kind=0
-module fn fn.wasm sha256:9f67bcae6a686832cb20d1403a4483b05d1e9423f87ae746cd4d2ca97bb8ea86 4832 kind=1 arity=65
+module fn fn.wasm sha256:d6742c756d4912759f19101c65d915cdf55a6092588311f9935bd4ce2cefa286 4832 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/hex" ["b"] [1 :if [2 :any "op var"] [3 :call "eve.encoding/bytes->hex" [4 :call "eve.net.bytes/host-bytes" [5 :var "b"]]] [6 :call "eve.net.bytes/hex-portable" [7 :var "b"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

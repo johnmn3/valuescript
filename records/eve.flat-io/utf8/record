@@ -3,7 +3,7 @@ name eve.flat-io/utf8
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:97ce1d9eef6a5c22d5782a896532529e3d6e9bc43f123bea3ecbd45a7a3b8abc 250
 module meta meta.wasm sha256:f61605593392d65390802e0aeae15ae375ea80d33086ee2b7f084cf1ad55f1bc 902 kind=0
-module fn fn.wasm sha256:ebf5d3c40a273850cde2138ed01457ff66673ffc067fcd5556be7eff205b491a 6531 kind=1 arity=67
+module fn fn.wasm sha256:8e0a701e8dd1daeac907e52b0a5704d3233018239e1b79731427c5717feef9ea 6531 kind=1 arity=67
 leaf meta 0 "eve.flat-io/utf8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/utf8" ["c" "off" "n"] [1 :let "b" [2 :any "no-axiom byte-array"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

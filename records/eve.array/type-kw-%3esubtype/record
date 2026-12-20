@@ -3,7 +3,7 @@ name eve.array/type-kw->subtype
 source vendor/eve/src/eve/array.cljc
 span sha256:97199b5f1ee913aca91999538154479b68f5bfb69096cc076cd687b6e40d8573 661
 module meta meta.wasm sha256:0e629e8d8b123800e9c2c20812edaf01af10c45a60086fa7d0b6a7be9fa1e0b7 836 kind=0
-module fn fn.wasm sha256:1e0a2aca4d70508a8caf97c72518ac4f11e1ab4c8b5474f169cdfc6a487230b4 4393 kind=1 arity=65
+module fn fn.wasm sha256:0d631b29c90ccc495a630549469fb3c4d5496ecf27fd589a919f98d97bb5fa9b 3115 kind=1 arity=65
 leaf meta 0 "eve.array/type-kw->subtype"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/type-kw->subtype" ["kw"] [1 :let "case__0" [2 :var "kw"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :any "op var"] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :any "op var"] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :any "op var"] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :any "op var"] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :any "op var"] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :any "op var"] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :any "op var"] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :any "op var"] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :any "op var"] [30 :any "op throw"]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

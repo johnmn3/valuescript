@@ -3,7 +3,7 @@ name eve.set/collect-hamt-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:6b176fcc5da4520b1b5e863a35b41221217d0c30492ec5301f22c4d38f54c0b4 565
 module meta meta.wasm sha256:9b55e75310a261259316bb56839fe081f49f42ecd624de97659d243122bd3188 893 kind=0
-module fn fn.wasm sha256:515e0bdb73c733c4da1bff0ac3b1a1ceaacd6158b0bc0de33904c79e77653c65 7604 kind=1 arity=67
+module fn fn.wasm sha256:f859181ea9b8284b0c6e9820e68e6d0c028ce7ea08645d42cb84409cad7661c8 7578 kind=1 arity=67
 leaf meta 0 "eve.set/collect-hamt-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/collect-hamt-offsets" ["sio" "slab-off" "result"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :any "op do"] [4 :const nil]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

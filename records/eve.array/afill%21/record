@@ -5,7 +5,7 @@ span sha256:d69df5bc3f6a9b2e355a494647d5f7b243df4bd496b9dd98c6faeb6aaec078d2 423
 module meta meta.wasm sha256:65b79bc86b594afca2e6dc293f7e2e49a30b4ec9eb2cbc2fbeeb5bdbabc3aeaf 1120 kind=0
 module fn fn.wasm sha256:abce669660b1914994797e9cd714713705903e2dcc4b2ce52c461e1d36ca9a7f 548 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:73fbe67f2edfd911406f94c4c3b84adb48e60ee5a108905b33d3081c091dd58c 581 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:f0681134f8c9c30e9d740961e5e18284736a4c779091516a783fdc25cec84dd6 2667 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:67619ba9240df2b3e2e2c68322928351710db37e1e93d4185844a8ac2f98ec4c 2667 kind=1 arity=68
 leaf meta 0 "eve.array/afill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/afill!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

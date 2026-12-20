@@ -3,7 +3,7 @@ name eve.set/read-value-at
 source vendor/eve/src/eve/set.cljc
 span sha256:eca70c856b4074f85920172eea0ad56f50c91612763462919383f6780b5366e1 253
 module meta meta.wasm sha256:6887356bc7b5e8c0bbdee9dd36cdb0b7e62a4d0dbee633e1eb2d214b57e988b2 942 kind=0
-module fn fn.wasm sha256:eedf807d4495f5dd6e89f68049e7537020ec421c315f0d7fa30ee98df2640036 5961 kind=1 arity=67
+module fn fn.wasm sha256:c3b481c515064330365318c5d12bdde01ef4b98e4b5b5f7dd8687aa13db40116 5961 kind=1 arity=67
 leaf meta 0 "eve.set/read-value-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/read-value-at" ["sio" "node-off" "pos"] [1 :let "vlen" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "node-off"] [5 :var "pos"]] [6 :let "vb" [7 :call "eve.slab-io/read-bytes" [8 :var "sio"] [9 :var "node-off"] [10 :op "+" ["box" "box"] [11 :var "pos"] [12 :const 4]] [13 :var "vlen"]] [14 :any "vector-items"]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

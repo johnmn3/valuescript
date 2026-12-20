@@ -3,7 +3,7 @@ name eve.atom/open-mmap-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:7806fb61350fb7b3c223b48f46e47061fb44797f3631f1b0c0d049436530c053 3085
 module meta meta.wasm sha256:cb9a95b19ed8f9d21fc382f118ab85e78520e4a6ccd5f3ea7387c67873ac078b 1548 kind=0
-module fn fn.wasm sha256:c305c93e5ba43de5f5631744fdb18e284736b2797ca6247e74cfb1c0bd0a97ad 18532 kind=1 arity=66
+module fn fn.wasm sha256:d8125b4b57660cb5bbf1a8f24296cf7e5b75387c0e38c8e2f0b51bac552b3dfe 18532 kind=1 arity=66
 leaf meta 0 "eve.atom/open-mmap-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -218,4 +218,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/open-mmap-domain!" ["base-path" "p__1"] [1 :let "map__0" [2 :var "p__1"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "capacities" [9 :let "r__gdf1375685198_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1375685198_0"]]] [15 :let "lustre?" [16 :let "r__gdf1375685198_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1375685198_1"]]] [22 :let "create?" [23 :let "r__gdf1375685198_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf1375685198_2"]]] [29 :let "opts" [30 :var "map__0'1"] [31 :any "op do"]]]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

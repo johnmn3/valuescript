@@ -3,7 +3,7 @@ name eve.flat-io/buf-align
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:6580f550905f79c23802d68452b19eb6cc9876404bac0456a1015b4431731942 134
 module meta meta.wasm sha256:759c52b5a14f96e2b3c5139abdb9190d262c849d907c58e1c14be12d96b4d6de 829 kind=0
-module fn fn.wasm sha256:b2f3473e5798d868cb111b9ec6fc5358d988c97561cab53fb568aad8dfb558c0 2749 kind=1 arity=66
+module fn fn.wasm sha256:e4fa0642cc7709890cab1e3bb46835b2f353d26738077df907db34415d0646e9 2749 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-align"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-align" ["w" "a"] [1 :loop [] [2 :if [3 :any "no-axiom not"] [4 :any "op do"] [5 :const nil]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

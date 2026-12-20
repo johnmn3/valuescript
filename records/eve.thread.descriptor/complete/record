@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.descriptor/complete" ["d" "token" "ok?" "v" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-equals"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :op "identical?" ["any" "any"] [8 :const :other] [9 :let "r__gdf705694356_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf705694356_1"]]]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :op "identical?" ["any" "any"] [19 :const :other] [20 :let "r__gdf705694356_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf705694356_2"]]]]]] [26 :var "and__0"]]] [27 :if [28 :var "ok?"] [29 :any "no-axiom assoc"] [30 :any "no-axiom assoc"]] [31 :var "d"]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

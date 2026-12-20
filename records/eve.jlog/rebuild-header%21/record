@@ -3,7 +3,7 @@ name eve.jlog/rebuild-header!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:df8c9de30503478d9b22f2552258ef12a1f0f981ef9fa2482a279e7fd7ab559f 694
 module meta meta.wasm sha256:9c2a7d3a3fba474c9025da5082d515ff0ea45da6878da2b324643a06b05ed7ef 1096 kind=0
-module fn fn.wasm sha256:95f8dbf0b97c00bfd0c3a0079a8a5f9e3281a355da4f8c4a8b7e7a00a1c41bc7 6288 kind=1 arity=66
+module fn fn.wasm sha256:4c883c71cabefc4f957ac1da2e1810150db7668991e7e0b0533bc08267271b40 6288 kind=1 arity=66
 leaf meta 0 "eve.jlog/rebuild-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/rebuild-header!" ["log" "next"] [1 :let "r" [2 :let "r__gdf1014594874_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1014594874_0"]]] [8 :let "mask" [9 :let "r__gdf1014594874_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1014594874_1"]]] [15 :any "op do"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

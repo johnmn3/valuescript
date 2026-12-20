@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:60ec74c439f75463ed00ff1626317a3d2c53769a9b8e37e6139976d84b48cfd4 1775
 module meta meta.wasm sha256:69547c6ea2c82e114c24487cdc22d8e4f5412c4963bd37260dc7e826d3bffb59 1577 kind=0
 module fn fn.wasm sha256:225de4d89e74044643313b3bacaffbd4081934a45d41779c00a3db3615d94753 497 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:aa4a199f0d4077022d52ff812a3090c14f5278a6c1b1a566999dba31c459cd86 19527 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:e62da06e769b8bf4bdfd4fccacdcbf1b442fcf898e7b351b5dabbaef303119ce 18586 kind=1 arity=67
 leaf meta 0 "eve.atom/resolve-new-ptr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -102,4 +102,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/resolve-new-ptr" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

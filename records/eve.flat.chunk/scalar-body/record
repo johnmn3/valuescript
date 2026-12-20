@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-body
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a211a8f33e416604e7b52c6fb513dcb707401a5c3ed3ce95ba90d5e10df5c74b 1160
 module meta meta.wasm sha256:222433f0a63dfde9fc7ca13bc6eac2b3a42d444707380c63a18d1390801251ca 1267 kind=0
-module fn fn.wasm sha256:a8fcf6d545b59d74b671812f402d134d5f994d2dd1cb3c09a3dedb4c99a1d0ed 17849 kind=1 arity=65
+module fn fn.wasm sha256:a5ae8a8686eedbdc1435333ed8f3c1181da42062011deb4dda9fb6fd11566958 17849 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/scalar-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -97,4 +97,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/scalar-body" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :call "eve.encoding/make-bytes" [4 :const 1]] [5 :if [6 :call "eve.flat.chunk/host-bytes?" [7 :var "x"]] [8 :let "n" [9 :call "eve.flat.chunk/byte-len" [10 :var "x"]] [11 :let "w" [12 :call "eve.flat-io/buf" [13 :const 4]] [14 :any "op do"]]] [15 :let "bs" [16 :call "eve.flat.chunk/flat-bytes-of-plain" [17 :var "x"]] [18 :let "c" [19 :call "eve.flat-io/chunk" [20 :var "bs"]] [21 :let "n'1" [22 :call "eve.flat-io/chunk-len" [23 :var "c"]] [24 :let "strip" [25 :if [26 :let "and__0" [27 :op ">" ["raw" "raw"] [28 :var "n'1"] [29 :const 2]] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom =="] [34 :if [35 :var "and__1"] [36 :any "no-axiom =="] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :const 2] [40 :const 0]] [41 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/with-root-write*" ["root-r" "lock-only?" "hold-value" "f"] [1 :if [2 :var "lock-only?"] [3 :call "eve.atom/with-exclusive-hold*" [4 :var "root-r"] [5 :var "hold-value"] [6 :var "f"]] [7 :any "op do"]]]
 cost none :callee 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

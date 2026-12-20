@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/holder-dead?" ["log" "k" "i" "st" "stale?" "stale-ms" "first-seen"] [1 :let "w" [2 :call "eve.mem/-load-i32" [3 :let "r__gdf1916238368_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1916238368_0"]]] [9 :call "eve.jlog/sowner-off" [10 :var "log"] [11 :var "k"] [12 :var "i"]]] [13 :if [14 :any "no-axiom =="] [15 :let "owner" [16 :op "dec" ["raw"] [17 :op "bit-and" ["raw" "raw"] [18 :var "w"] [19 :const 16383]]] [20 :let "and__0" [21 :any "no-axiom vs.core/num-ge"] [22 :if [23 :var "and__0"] [24 :any "op call"] [25 :var "and__0"]]]] [26 :op ">" ["raw" "raw"] [27 :op "-" ["raw" "raw"] [28 :call "eve.process/now-ms"] [29 :var "first-seen"]] [30 :var "stale-ms"]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

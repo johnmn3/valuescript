@@ -3,7 +3,7 @@ name eve.set/values-start-off
 source vendor/eve/src/eve/set.cljc
 span sha256:02a32d8854f8b9cf55183327c43fc993569d9941f2f9c0aee5b8f8585d221023 129
 module meta meta.wasm sha256:40e9cca90a0a6bfbf7b60bb9beaef201d2cd85d368a58fd34f3d0f022d94ede6 882 kind=0
-module fn fn.wasm sha256:94d65d0744eb64baa4a7015eacaaf84fafb8b0b30a346765bdffd747a7cd4c49 1160 kind=1 arity=65
+module fn fn.wasm sha256:2bff6aa558f100798b72575ebcd36ec8431fd066a61a483d36e64dfe9e89cc7f 1147 kind=1 arity=65
 leaf meta 0 "eve.set/values-start-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/values-start-off" ["node-bm"] [1 :op "+" ["raw" "raw"] [2 :any "op var"] [3 :op "*" ["raw" "raw"] [4 :const 4] [5 :call "eve.hamt-util/popcount32" [6 :var "node-bm"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

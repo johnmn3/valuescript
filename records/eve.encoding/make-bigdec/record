@@ -3,7 +3,7 @@ name eve.encoding/make-bigdec
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:ee57723d0ccfae682b7c8e183e721cf3c4f7a4181254f6c7c71fe3d70519006c 122
 module meta meta.wasm sha256:a73266ae9a14edb6390dcd80ee2cac5ce1162023c3811a2ce7ebd15a019cb59a 846 kind=0
-module fn fn.wasm sha256:0a3705f53c6a9c78f94a7af1937bbcbba45dd9b3f85fe43bf1dce065794c5f18 1455 kind=1 arity=66
+module fn fn.wasm sha256:1c888f7ece74cab9e0bf329a3ae5d4b813243cf18f73f09157b26fc6ed4468a7 1455 kind=1 arity=66
 leaf meta 0 "eve.encoding/make-bigdec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/make-bigdec" ["unscaled" "scale"] [1 :any "no-axiom vs.core/num-div"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

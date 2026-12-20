@@ -3,7 +3,7 @@ name eve.atom/jlog-open!
 source vendor/eve/src/eve/atom.cljc
 span sha256:e41354b252d020a4aa0ceec5c71ad642b434bbe59f319c76b352f43cf613a75b 1766
 module meta meta.wasm sha256:fb0784b0bee55cb99bf3a74055860340c7e7290fb23cf396e04f5c7ee23e2bfa 1426 kind=0
-module fn fn.wasm sha256:f278f0a3855f3d525577426557a7cb879dbef9ed3ba5b4401be5a51b1f655471 3042 kind=1 arity=69
+module fn fn.wasm sha256:54f4c9c23b2621512dc784156536d2153f299ae5cc5970ef7629799cb15ce0f1 2900 kind=1 arity=69
 leaf meta 0 "eve.atom/jlog-open!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-open!" ["root-r" "sio" "base-path" "create?" "opts"] [1 :if [2 :var "create?"] [3 :let "log" [4 :call "eve.jlog/create!" [5 :call "eve.atom/jlog-path" [6 :var "base-path"]] [7 :call "eve.atom/jlog-create-opts" [8 :var "opts"]]] [9 :let "_" [10 :call "eve.atom/jlog-anchor-fresh!" [11 :var "root-r"] [12 :var "log"]] [13 :let "slot-idx" [14 :call "eve.atom/claim-live-slot!" [15 :var "root-r"] [16 :const :other]] [17 :any "op do"]]]] [18 :let "res" [19 :call "eve.atom/with-recovery-hold*" [20 :var "root-r"] [21 :fn []]] [22 :if [23 :op "identical?" ["any" "any"] [24 :const :other] [25 :var "res"]] [26 :let "path" [27 :call "eve.atom/jlog-path" [28 :var "base-path"]] [29 :let "_'1" [30 :if [31 :any "no-axiom not"] [32 :any "op throw"] [33 :const nil]] [34 :let "log'1" [35 :call "eve.jlog/open" [36 :var "path"] [37 :any "op var"] [38 :call "eve.atom/jlog-region-opts" [39 :var "opts"]]] [40 :any "no-axiom vs.core/rt-kvmap-own"]]]] [41 :var "res"]]]]]
 cost none :callee 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

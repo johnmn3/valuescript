@@ -3,7 +3,7 @@ name eve.deftype-proto.data/compare-bytes
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6fe380f234783310cb593c74764e4a56b2803794141ff4fce4c1d27a37e107fe 526
 module meta meta.wasm sha256:d476878ebafbf99348e30d206632b5a123db81de1b8d734246330183ce9c5214 1161 kind=0
-module fn fn.wasm sha256:d243670bd45b6cfd1204ebd99c0b796e5eeae56ff707a6e87710879789c77ab8 4816 kind=1 arity=66
+module fn fn.wasm sha256:196035b168c9bd463881819b853eb6633a481886a4e17b782d9cabacfb53cb46 4816 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/compare-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/compare-bytes" ["a" "b"] [1 :let "la" [2 :any "no-axiom clojure.core/alength"] [3 :let "lb" [4 :any "no-axiom clojure.core/alength"] [5 :let "n" [6 :if [7 :op "<" ["raw" "raw"] [8 :var "la"] [9 :var "lb"]] [10 :var "la"] [11 :var "lb"]] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "n"]] [18 :let "x" [19 :op "bit-and" ["raw" "raw"] [20 :any "no-axiom clojure.core/aget"] [21 :const 255]] [22 :let "y" [23 :op "bit-and" ["raw" "raw"] [24 :any "no-axiom clojure.core/aget"] [25 :const 255]] [26 :if [27 :any "no-axiom =="] [28 :recur [29 :op "inc" ["raw"] [30 :var "i"]]] [31 :op "-" ["raw" "raw"] [32 :var "x"] [33 :var "y"]]]]] [34 :op "-" ["raw" "raw"] [35 :var "la"] [36 :var "lb"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

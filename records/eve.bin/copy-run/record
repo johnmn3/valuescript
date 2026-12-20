@@ -3,7 +3,7 @@ name eve.bin/copy-run
 source vendor/eve/src/eve/bin.cljc
 span sha256:524b4366aa05a81f886d3810024f19aa8309369e2bedb7cfad08c2eab7c54341 249
 module meta meta.wasm sha256:8e9211ab6de765ec50dcfb5a3776e4ab09184f39c97ea9ac66bf64c76dbf487a 997 kind=0
-module fn fn.wasm sha256:f3aee3120121922b56b28971d7259c0b19f318b24533319ee7715a9e60637d5f 3018 kind=1 arity=67
+module fn fn.wasm sha256:11b730ceba10deaea8ec13149dfa1f135feaa70a64e91eed56fe3b1bff2de88d 3018 kind=1 arity=67
 leaf meta 0 "eve.bin/copy-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/copy-run" ["bs" "off" "n"] [1 :let "out" [2 :call "eve.encoding/make-bytes" [3 :var "n"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

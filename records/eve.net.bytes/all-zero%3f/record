@@ -3,7 +3,7 @@ name eve.net.bytes/all-zero?
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:bea3f11a8e46b1a00d124f545a226d6cf6bee44fd6fce93068c2116794800b07 163
 module meta meta.wasm sha256:f8f42999f50397c41a322510d8db31b6532c8fcc242c3201b01cac6a9289b5a7 818 kind=0
-module fn fn.wasm sha256:418cbad857af7afb93da7365669dd92641959b354e5fa18f944bcb6ecb87496d 2475 kind=1 arity=65
+module fn fn.wasm sha256:e4212eefd47e7cb10a6c2e19dbef198b65657ed7355eb57d4ad3de778c35ff2e 2475 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/all-zero?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/all-zero?" ["b"] [1 :let "n" [2 :call "eve.net.bytes/bcount" [3 :var "b"]] [4 :let "ub" [5 :call "eve.net.bytes/ub"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom vs.core/num-ge"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :recur [14 :op "inc" ["raw"] [15 :var "i"]]] [16 :const :other]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

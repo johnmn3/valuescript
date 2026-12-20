@@ -3,7 +3,7 @@ name eve.flat-io/buf-u8
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:bcc97cdeea56e1c2f6e870a195f802d5118eb2db7bf23459809832062dace7d5 129
 module meta meta.wasm sha256:d95b0accc9e36099eb763b8fc35d1c980069c8b4985fe4ff7b0182bea3da8a1d 741 kind=0
-module fn fn.wasm sha256:7be432250fbc0c110594ab8e3d4eb7cdff7866a52c59e7a369eca02b036f3473 2465 kind=1 arity=66
+module fn fn.wasm sha256:70ac9e8b2ee65a991caa533b2c4d5fe7132898dcd58c73004de3458a882e4744 2465 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-u8" ["w" "v"] [1 :let "p" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

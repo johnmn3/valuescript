@@ -3,7 +3,7 @@ name eve.slab-io/low-bit
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:72520c19f59247ef7909b0e34f8284554ace45848462053985fbbd59a19a474d 494
 module meta meta.wasm sha256:087cca46993971c12c5e143427350ecafca00eb75bfc4b08cdb578f1c4256a0d 890 kind=0
-module fn fn.wasm sha256:df4805c931d1048cb06768f6716536519f1ed0c3ccb22c2dc150cb4a4819b51a 2793 kind=1 arity=65
+module fn fn.wasm sha256:88c701bedc95700b90ecad2a314ad48d37ab5a9462b05b9b2d9bb3ca55fb7e41 2731 kind=1 arity=65
 leaf meta 0 "eve.slab-io/low-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/low-bit" ["m"] [1 :loop [["m'1" [2 :var "m"]] ["n" [3 :const 0]]] [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :recur [7 :any "no-axiom vs.core/num-ushr"] [8 :op "+" ["raw" "raw"] [9 :var "n"] [10 :const 16]]] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :recur [14 :any "no-axiom vs.core/num-ushr"] [15 :op "+" ["raw" "raw"] [16 :var "n"] [17 :const 8]]] [18 :if [19 :any "no-axiom vs.core/num-zero?"] [20 :recur [21 :any "no-axiom vs.core/num-ushr"] [22 :op "+" ["raw" "raw"] [23 :var "n"] [24 :const 4]]] [25 :if [26 :any "no-axiom vs.core/num-zero?"] [27 :recur [28 :any "no-axiom vs.core/num-ushr"] [29 :op "+" ["raw" "raw"] [30 :var "n"] [31 :const 2]]] [32 :if [33 :any "no-axiom vs.core/num-zero?"] [34 :op "inc" ["raw"] [35 :var "n"]] [36 :var "n"]]]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

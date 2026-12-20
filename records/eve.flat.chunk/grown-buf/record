@@ -3,7 +3,7 @@ name eve.flat.chunk/grown-buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3ab644d8e080abbc98bcf171d4370cd368e0703c34c34c7c4ec2c82047b0fc59 258
 module meta meta.wasm sha256:06b093c4c0589fcc8090bd7b2ab20875cba4397fba248b671ad76337de466080 1030 kind=0
-module fn fn.wasm sha256:7c2ca14cbc478fe8c1009ee4eff980204d11c29b723cdca4b3e83582d1d10461 4246 kind=1 arity=65
+module fn fn.wasm sha256:228c79c21707ae24c414e99e835a7841f064fb006c8819719754582df8a15de2 4246 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/grown-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/grown-buf" ["ctx"] [1 :let "old" [2 :any "no-axiom vs.core/rt-field2"] [3 :let "w" [4 :call "eve.flat-io/buf" [5 :if [6 :any "no-axiom vs.core/rt-field"] [7 :const 4] [8 :const 2]]] [9 :any "op do"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

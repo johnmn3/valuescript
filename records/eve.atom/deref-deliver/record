@@ -5,7 +5,7 @@ span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
 module meta meta.wasm sha256:587ad5d71c7eba8ae51595de3d6fa2218496b1e6cb7b590434e126884974c28c 1098 kind=0
 module value value.wasm sha256:66186d1e8c77a2113a667961f98b6b52e2a8e8c64ba3a575f365c5a132e3326a 517 kind=2
 module meta.1 meta.1.wasm sha256:b5834643c612f369d8839c7e36fe696c5226243003e3578b49e96ab6c8493670 696 kind=0
-module fn fn.wasm sha256:b0c037257776f28087ed7bec2582e4f1629b04b4b7c256e3b6c11fdcdbf69225 1370 kind=1 arity=64
+module fn fn.wasm sha256:8bfe781367302e7fc424b3cba138ffcdcdf46f59668610d3651484f119ccd314 1228 kind=1 arity=64
 leaf meta 0 "eve.atom/deref-deliver"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/deref-deliver" [] [1 :let "h" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom fn?"] [5 :var "h"] [6 :if [7 :op "identical?" ["any" "any"] [8 :const :other] [9 :var "h"]] [10 :const nil] [11 :let "v" [12 :any "op try"] [13 :if [14 :var "v"] [15 :any "op do"] [16 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

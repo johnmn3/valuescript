@@ -3,7 +3,7 @@ name eve.deftype-proto.sio/jvm-emit-field-read
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:17c5a9c0180877bb31198b2767d906ce9f12b6ea4a4315ed52bfee0f4b7c4f1c 863
 module meta meta.wasm sha256:77a38d0976ee2576460e66708577101f9c487233b69f0fb1f0c548ef72c0e5ec 938 kind=0
-module fn fn.wasm sha256:5da7200a31096db085aeccaa19e1f0f2d6b4a1ee0539079d87dcdac4d67654da 2344 kind=1 arity=66
+module fn fn.wasm sha256:bc84030f21f6a50a0b05408131a313ba2379c6d2c6d55d5a45be264ce654b234 1918 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.sio/jvm-emit-field-read"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.sio/jvm-emit-field-read" ["field-spec" "slab-off-expr"] [1 :let "case__0" [2 :let "r__gdf643970586_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf643970586_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :call "eve.deftype-proto/jvm-read-fn-for-type" [11 :var "field-spec"] [12 :var "slab-off-expr"] [13 :let "r__gdf643970586_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf643970586_1"]]]] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :any "no-axiom list"] [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :any "no-axiom list"] [25 :any "op throw"]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

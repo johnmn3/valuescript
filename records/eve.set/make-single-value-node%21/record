@@ -3,7 +3,7 @@ name eve.set/make-single-value-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:dc2cff520a32fe944849678fffbd9b07e756075035e9bdd8a2aefe6197b170d0 449
 module meta meta.wasm sha256:13c7aeb48c589184d516df9ff93603d9ab367aee18b3ea30eead2a04d6b863a3 847 kind=0
-module fn fn.wasm sha256:d1c8302baa324f4b55f7c8fe589fe58c503e8a1edfe216ae21389a8ec762003f 20924 kind=1 arity=67
+module fn fn.wasm sha256:bbe0f53daac7a1544b980a5d13bd3849fb50d1fb90edbeef5eb5662e7453ff2f 20924 kind=1 arity=67
 leaf meta 0 "eve.set/make-single-value-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/make-single-value-node!" ["sio" "data-bm" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :let "nsize" [5 :op "+" ["raw" "raw"] [6 :any "op var"] [7 :op "+" ["raw" "raw"] [8 :const 4] [9 :var "vlen"]]] [10 :let "node-off" [11 :call "eve.slab-io/alloc!" [12 :var "sio"] [13 :var "nsize"]] [14 :any "op do"]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -3,7 +3,7 @@ name eve.array/make-eve-array-from
 source vendor/eve/src/eve/array.cljc
 span sha256:798d1b60d470b8e949102afc0d16d27f89e077ce39f64913f4cdd5f9ef0c1645 681
 module meta meta.wasm sha256:318de22206daea80f0f8231748ef2893875e227e64b819830a62b44ac3b8fcd1 845 kind=0
-module fn fn.wasm sha256:3f78d4c4a5adeeeec730f8ed09d71fc3f28f125e958927f63ec946ce3d787cff 48225 kind=1 arity=67
+module fn fn.wasm sha256:ee595c7073a8451ee00ebfbeaf189c232fcdca8cc160fb157f4683e9fd8ab058 45399 kind=1 arity=67
 leaf meta 0 "eve.array/make-eve-array-from"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -122,4 +122,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/make-eve-array-from" ["sio" "type-kw" "coll"] [1 :let "v" [2 :any "no-axiom vec"] [3 :let "n" [4 :op "count" ["any"] [5 :var "v"]] [6 :if [7 :any "no-axiom vs.core/num-zero?"] [8 :call "eve.array/make-eve-array" [9 :var "sio"] [10 :var "type-kw"] [11 :const 0] [12 :const nil]] [13 :let "subtype" [14 :call "eve.array/type-kw->subtype" [15 :var "type-kw"]] [16 :let "slab-off" [17 :call "eve.array/alloc-eve-region" [18 :var "sio"] [19 :var "subtype"] [20 :var "n"]] [21 :any "op do"]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

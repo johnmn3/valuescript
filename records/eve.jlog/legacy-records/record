@@ -3,7 +3,7 @@ name eve.jlog/legacy-records
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d2135bdca7fffbe2b14f4c2b9adc0d2ec1b66784544613ff51a86e14ce417ed8 1208
 module meta meta.wasm sha256:95a87edb4cfff576a73a41b82681943560c288ed77a9a1734227febd172ffb79 1296 kind=0
-module fn fn.wasm sha256:f0e957e4f644116a0093d0160ab33c720fb06d2d3d2eb815f64ccf9890aa6221 19285 kind=1 arity=65
+module fn fn.wasm sha256:bcf22bcf9c47f79c463afcbcd36df0414bbeedc7bfa91c00b1c91608abda2d6b 19285 kind=1 arity=65
 leaf meta 0 "eve.jlog/legacy-records"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/legacy-records" ["b"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "magic" [4 :call "eve.int32/i32" [5 :any "op var"]] [6 :loop [["pos" [7 :const 0]] ["acc" [8 :op "vector" []]]] [9 :if [10 :op ">" ["raw" "raw"] [11 :op "+" ["raw" "raw"] [12 :var "pos"] [13 :const 16]] [14 :var "n"]] [15 :var "acc"] [16 :let "len" [17 :call "eve.jlog/get-i32-be" [18 :var "b"] [19 :op "+" ["box" "box"] [20 :var "pos"] [21 :const 4]]] [22 :let "tlen" [23 :call "eve.jlog/get-i32-be" [24 :var "b"] [25 :op "+" ["box" "box"] [26 :var "pos"] [27 :const 12]]] [28 :if [29 :let "and__0" [30 :any "no-axiom =="] [31 :if [32 :var "and__0"] [33 :let "and__1" [34 :any "no-axiom =="] [35 :if [36 :var "and__1"] [37 :let "and__2" [38 :any "no-axiom =="] [39 :if [40 :var "and__2"] [41 :let "and__3" [42 :any "no-axiom vs.core/num-le"] [43 :if [44 :var "and__3"] [45 :any "no-axiom =="] [46 :var "and__3"]]] [47 :var "and__2"]]] [48 :var "and__1"]]] [49 :var "and__0"]]] [50 :let "table" [51 :any "no-axiom clojure.core/byte-array"] [52 :any "op do"]] [53 :recur [54 :op "inc" ["raw"] [55 :var "pos"]] [56 :var "acc"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

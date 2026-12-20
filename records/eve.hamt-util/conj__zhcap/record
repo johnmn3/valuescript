@@ -1,0 +1,60 @@
+vs-record 1
+name eve.hamt-util/conj__zhcap
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:2f02b9a8c54bf5f66c038be016c8189525e9de556f31d4634221000579e3c936 129
+module value value.wasm sha256:9125ee42f488388d68086a492a51ce63f07ade8480f0ca6732d8312dec61692c 513 kind=2
+module meta meta.wasm sha256:3e62ad4bc19830f3527dfb42ac668e3e3862af3e1253ffa53018d127e546785a 490 kind=0
+module value.1 value.1.wasm sha256:b261e7aa3e45774c27e6cac01e01d62c6c0d34c325f8e53314d7c1bd04b0bbb0 3787 kind=2 fname=eve.hamt-util%2fpow2-table
+module meta.1 meta.1.wasm sha256:bac9b8b9d12deb33ad401766b6ae9c6320cc0a58f3fdc13d8bc32dd69af6d779 696 kind=0
+leaf value 0 "eve.hamt-util/conj__zhcap"
+leaf value 1 "conj"
+leaf value 2 "vs.core/rt-var-of"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.hamt-util/conj__zhcap"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf value.1 0 "eve.hamt-util/pow2-table"
+leaf value.1 1 "conj"
+leaf value.1 2 "vs.core/rt-var-of"
+leaf value.1 3 "deref"
+leaf value.1 4 "eve.hamt-util/conj__zhcap"
+leaf value.1 5 "lookup-value"
+leaf value.1 6 "identical?"
+leaf value.1 7 "vs.core/rt-arr-zeros"
+leaf value.1 8 "vs.core/rt-addr"
+leaf value.1 9 "vs.core/rt-lng-bits"
+leaf value.1 10 "vs.core/prog-h-lbuf-vec"
+leaf value.1 11 "vs.core/prog-h-lbuf-grow"
+leaf value.1 12 "vs.core/num-long"
+leaf value.1 13 "vs.core/prog-h-lbuf-st0"
+leaf value.1 14 "vs.core/prog-h-lbuf-st"
+leaf value.1 15 "vs.core/prog-h-lbuf-st?"
+leaf value.1 16 "vs.core/rt-nth-door"
+leaf value.1 17 "vs.core/prog--nth--2"
+leaf value.1 18 "vs.core/prog-h-lbuf-dir"
+leaf value.1 19 "vs.core/prog-h-lbuf-next"
+leaf value.1 20 "vs.core/prog-h-lbuf-vecs"
+leaf value.1 21 "transient"
+leaf value.1 22 "persistent!"
+leaf value.1 23 "vs.core/rt-conj-door"
+leaf value.1 24 "vs.core/prog--conj!--2"
+leaf value.1 25 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.hamt-util/pow2-table"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.hamt-util"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01pow2-table"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:private"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] t0]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.hamt-util/conj__zhcap" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

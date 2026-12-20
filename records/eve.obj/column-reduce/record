@@ -3,7 +3,7 @@ name eve.obj/column-reduce
 source vendor/eve/src/eve/obj.cljc
 span sha256:832089e3059999222b1449982f875930b8b3640ca6dc679c032eb063db213773 74
 module meta meta.wasm sha256:00adba1a99a43025aa06d564932e1e6730c21990c913236b0162525574b9f838 776 kind=0
-module fn fn.wasm sha256:ef51643365a93d014fcf65ca7f45158b83c19504b6c344f4802785ce918f5c87 4810 kind=1 arity=68
+module fn fn.wasm sha256:34ebbf967a9495f48b7cfccff104ce8e635b6cb39daab6aab265508ba5951699 4810 kind=1 arity=68
 leaf meta 0 "eve.obj/column-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/column-reduce" ["arr" "k" "init" "f"] [1 :call "eve.array/areduce" [2 :call "eve.obj/column!" [3 :var "arr"] [4 :var "k"]] [5 :var "init"] [6 :var "f"]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

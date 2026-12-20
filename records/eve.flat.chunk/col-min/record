@@ -3,7 +3,7 @@ name eve.flat.chunk/col-min
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
 order 1000000
-module fn fn.wasm sha256:9fabf27bc6f8ef906b4af01eccbc6201f728ed45b84d7b8951e845ff8df28a5a 3163 kind=1 arity=65
+module fn fn.wasm sha256:1c12ca495e3e37e03c13e205f3d306bd45947006bfae3738d48f068d4aea29f9 3021 kind=1 arity=65
 leaf fn 0 "reduce"
 leaf fn 1 "vs.core/rt-var-of"
 leaf fn 2 "deref"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/col-min" ["present"] [1 :if [2 :if [3 :op "identical?" ["any" "any"] [4 :any "no-axiom clojure.core/deref"] [5 :any "op var"]] [6 :op "identical?" ["any" "any"] [7 :any "no-axiom clojure.core/deref"] [8 :any "op var"]] [9 :const :other]] [10 :let "b--vs-c9" [11 :var "present"] [12 :let "r--vs-c9" [13 :any "no-axiom vs.core/prog-h-c9-site-e"] [14 :if [15 :op "identical?" ["any" "any"] [16 :var "r--vs-c9"] [17 :const :other]] [18 :let "par__i3" [19 :any "no-axiom vs.core/rt-accnew"] [20 :let "par__s3" [21 :var "b--vs-c9"] [22 :let "par__q3" [23 :fn []] [24 :let "par__w3" [25 :fn []] [26 :if [27 :if [28 :any "no-axiom vs.core/prog-h-worker?"] [29 :const nil] [30 :if [31 :op "<" ["raw" "raw"] [32 :any "no-axiom vs.core/prog--available-processors--0"] [33 :const 2]] [34 :const nil] [35 :if [36 :any "no-axiom vs.core/prog-h-fold-counted?"] [37 :op "<" ["raw" "raw"] [38 :const 4095] [39 :any "count-receiver"]] [40 :const nil]]]] [41 :let "par__z3" [42 :any "no-axiom vs.core/prog-h-fold-site"] [43 :if [44 :op "identical?" ["any" "any"] [45 :var "par__z3"] [46 :var "par__i3"]] [47 :any "no-axiom vs.core/num-min"] [48 :var "par__z3"]]] [49 :any "op call"]]]]]] [50 :var "r--vs-c9"]]]] [51 :any "op call"]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

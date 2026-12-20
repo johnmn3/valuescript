@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/do-assoc" ["sio" "shift" "node-off" "n" "val-off"] [1 :let "new-node-off" [2 :call "eve.vec/clone-node!" [3 :var "sio"] [4 :var "node-off"]] [5 :let "idx" [6 :op "bit-and" ["raw" "raw"] [7 :any "no-axiom vs.core/num-ushr"] [8 :any "op var"]] [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :any "op do"] [12 :let "child-off" [13 :call "eve.vec/node-get" [14 :var "sio"] [15 :var "node-off"] [16 :var "idx"]] [17 :let "new-child-off" [18 :call "eve.vec/do-assoc" [19 :var "sio"] [20 :op "-" ["box" "box"] [21 :var "shift"] [22 :any "op var"]] [23 :var "child-off"] [24 :var "n"] [25 :var "val-off"]] [26 :any "op do"]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

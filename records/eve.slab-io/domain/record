@@ -3,7 +3,7 @@ name eve.slab-io/domain
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:4736d1c6ed8a6019ede20d70a62fd4a4bbe172c6ac2bf8af06dfa09cf77d2d24 269
 module meta meta.wasm sha256:dc70ad1ee6e32173868c4b3383465d72a990c68cc864acab294fb769e2c1226b 835 kind=0
-module fn fn.wasm sha256:493ad1fba8e47453486e700e9fd6ecea4717be607e89b0dba45213f1850358c5 5501 kind=1 arity=65
+module fn fn.wasm sha256:60a6ae088839b2d8417209ffe4b2d15d6e59172a25b0bd854d7a6ba26d760da6 5501 kind=1 arity=65
 leaf meta 0 "eve.slab-io/domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/domain" ["ctx"] [1 :let "h" [2 :call "eve.slab-io/claim-record!"] [3 :let "i" [4 :loop [] [5 :let "v" [6 :any "no-axiom deref"] [7 :if [8 :any "no-axiom compare-and-set!"] [9 :any "count-receiver"] [10 :recur]]]] [11 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
