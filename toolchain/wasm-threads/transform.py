@@ -384,18 +384,35 @@ def orig_nparams(wat, fidx):
 
 
 _NAMES_INDEX = {}   # names_path -> {name: [indices, sorted]}: the names file read once a run (it does not change during one)
+_TYPED = set()      # the module's typed instances (note_typed_instances): never a name's live definition
+
+
+def note_typed_instances(wat):
+    """THE TYPED INSTANCES are no definition: a def whose summary names typed signatures carries, beside its entry, one
+    function per signature, `(the params at their valtypes) -> (i32 the tag, the result's valtype)`
+    (src/vs/jit/runtime_abi.vs, THE INSTANCES), and the link names it with the def's own name. Every def entry and leg
+    answers one value, so a function of two results is an instance. MEASURED before (2026-12-20, landing #21's pair
+    3c962a81719309be, test/perf/scaling_fold.vs): the names file listed vs.core/prog-h-vfuture-slot-poll at 10612,
+    `(result i32)`, and 10613, its `typed 0 any>long` instance `(result i32 i64)`; find_func took the highest, the
+    instance, and inlined_hooks() read four hooks as inlined (FATAL, exit 3; gate 16 `SCALING: FAIL transform`). The
+    module held 763 two-result functions, every one under a name listed more than once."""
+    _NAMES_INDEX.clear()
+    _TYPED.clear()
+    _TYPED.update(int(m.group(1)) for m in
+                  re.finditer(r'^  \(func \(;(\d+);\) \(type \d+\)(?: \(param[^)]*\))? \(result \S+ \S+\)', wat, re.M))
 
 
 def find_all_funcs(names_path, target):
-    """every index the names file gives `target`, ascending. MEASURED before (cProfile, a hello's module): the file
-    re-read and re-split for each of 123 lookups, 1.0 s of the transform"""
+    """every index the names file gives `target`, ascending, its typed instances left out (note_typed_instances).
+    MEASURED before (cProfile, a hello's module): the file re-read and re-split for each of 123 lookups, 1.0 s of the
+    transform"""
     ix = _NAMES_INDEX.get(names_path)
     if ix is None:
         ix = {}
         with open(names_path) as f:
             for line in f:
                 parts = line.strip().split('\t')
-                if len(parts) >= 2:
+                if len(parts) >= 2 and int(parts[0]) not in _TYPED:
                     ix.setdefault(parts[1], []).append(int(parts[0]))
         for v in ix.values():
             v.sort()
@@ -1260,6 +1277,7 @@ def main():
                     '--no-debug-names', wasm_path, '-o', wat_path], check=True)
     with open(wat_path) as f:
         wat = f.read()
+    note_typed_instances(wat)
     spans = func_spans(wat)
 
     img, start_idx, mixed, excluded = image_globals(wat, spans, global_names_from_wasm(wasm_path))
