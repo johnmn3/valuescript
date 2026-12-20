@@ -1,41 +1,42 @@
 vs-record 1
 name cohost.shim/-deref
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:cf431171a2c26b9ed785fb0725ad98bb02ef99b7bfb909b7b38dafbd25fd6e40 776
+span sha256:11f95df608eac9e91fb60caaa4865efe2d70f04b8c67947b60a2674ae888afae 828
 module meta meta.wasm sha256:59e6f97972cd850c88d4258109f7c1d88a3710b60788b5d7feedcb77a3d63209 486 kind=0
-module fn fn.wasm sha256:ea0b6195ec46874eec9dd1251e504ed5c7f3a40a31d33468ad341805625b7bb6 3117 kind=1 arity=65
+module fn fn.wasm sha256:064c6555d445213de2be1569aabf8b519b6e3449b3ead89bb2c96e776117b669 3249 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:1aaa056a1190203bd5a97836649bdeaf996020c4a3743b57ff3b799396130ec7 2351 kind=1 arity=67
 leaf meta 0 "cohost.shim/-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "vs.core/prog-h-vs-type"
-leaf fn 1 "cohost.shim/ProxyValue"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/prog-h-type-key"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "\x02:methods"
-leaf fn 6 "vs.core/rt-get-door"
-leaf fn 7 "vs.core/prog--get--2"
-leaf fn 8 "\x01deref"
-leaf fn 9 "\x01java.lang.IllegalStateException"
-leaf fn 10 "proxy has no deref method"
-leaf fn 11 "cohost.adapter/ex*"
-leaf fn 12 "throw-error"
-leaf fn 13 "map?"
-leaf fn 14 "\x02:cohost.thread/future"
-leaf fn 15 "\x02:cohost/kind"
-leaf fn 16 "identical?"
-leaf fn 17 "\x02:cohost.thread/promise"
-leaf fn 18 "cohost.thread/deref-future"
-leaf fn 19 "\x02:cohost.thread/agent"
-leaf fn 20 "\x02:state"
-leaf fn 21 "deref"
-leaf fn 22 "\x02:cohost.atom/atom"
-leaf fn 23 "\x02:gate"
-leaf fn 24 "\x02:host"
-leaf fn 25 "\x02:root"
-leaf fn 26 "\x02:open"
-leaf fn 27 "\x02:eve"
+leaf fn 0 "cohost.shim/host-atom?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/prog-h-vs-type"
+leaf fn 4 "cohost.shim/ProxyValue"
+leaf fn 5 "vs.core/prog-h-type-key"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x02:methods"
+leaf fn 8 "vs.core/rt-get-door"
+leaf fn 9 "vs.core/prog--get--2"
+leaf fn 10 "\x01deref"
+leaf fn 11 "\x01java.lang.IllegalStateException"
+leaf fn 12 "proxy has no deref method"
+leaf fn 13 "cohost.adapter/ex*"
+leaf fn 14 "throw-error"
+leaf fn 15 "map?"
+leaf fn 16 "\x02:cohost.thread/future"
+leaf fn 17 "\x02:cohost/kind"
+leaf fn 18 "identical?"
+leaf fn 19 "\x02:cohost.thread/promise"
+leaf fn 20 "cohost.thread/deref-future"
+leaf fn 21 "\x02:cohost.thread/agent"
+leaf fn 22 "\x02:state"
+leaf fn 23 "\x02:cohost.atom/atom"
+leaf fn 24 "\x02:gate"
+leaf fn 25 "\x02:host"
+leaf fn 26 "\x02:root"
+leaf fn 27 "\x02:open"
+leaf fn 28 "\x02:eve"
 leaf fn.1 0 "map?"
 leaf fn.1 1 "\x02:cohost.thread/future"
 leaf fn.1 2 "\x02:cohost/kind"
@@ -66,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-deref" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b,d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257,8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -100,5 +100,6 @@ vs.interop/instance-of?
 vs.interop/invoke*
 vs.macros/and-core
 vs.macros/case-core
+vs.macros/or-core
 vs.macros/when-core
 vs.macros/when-not-core

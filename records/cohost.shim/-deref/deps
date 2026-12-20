@@ -1,5 +1,6 @@
 cohost.atom/atom-value?
 cohost.atom/deref-atom
+cohost.shim/host-atom?
 cohost.shim/proxy-deref
 cohost.shim/proxy-value?
 cohost.thread/agent-state
