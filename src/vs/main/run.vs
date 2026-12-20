@@ -130,6 +130,60 @@
         false)
       (finally (fs/rm-rf w)))))
 
+;; THE LAUNCH: a program whose kept link stands runs it, deciding nothing. Composing the libraries, choosing the stream
+;; and keying the link over every form are the compile's decisions; a launch whose inputs are the ones the kept link
+;; was decided from (each file's stat signature: the program, every source its compose read and their directories, the
+;; session image, the front, the served stream's bundle, the threads module itself) runs it at once, and any other
+;; launch decides as before. MEASURED before (2026-12-20 7:57 AM ET, usermanager at a0ba3842b82, its link kept): the
+;; second launch answered on 8080 after 44 s, of it ~22 s the front deciding again (two composes 6.4 s, the stream
+;; choice ~4 s, the link's key over every form ~7 s) before the kept threads module ran.
+(defn- launch-file
+  "THE LAUNCH's record for `abs`: <cache>/vs/run-launch/<sha16 of the file, the workers, the tree and the environment
+   the run reads (every VS_* / XDG_* variable, HOME, TMPDIR)>"
+  [ctx abs workers]
+  (let [e (sort (keep (fn [[k v]]
+                        (when (and v (not= v "")
+                                   (or (str/starts-with? k "VS_") (str/starts-with? k "XDG_") (= k "HOME") (= k "TMPDIR")))
+                          (str k "=" v)))
+                      (:env ctx)))]
+    (str (b/cache-home ctx) "/vs/run-launch/"
+         (.slice (ses/sha (str "vs-run-launch 1\n" abs "\n" workers "\n" (:vsroot ctx) "\n" (str/join "\n" e))) 0 16))))
+
+(defn- launch-put!
+  "THE LAUNCH's record written: the kept link `ldir` (its `stem`, the records `rec` and sources `lay` its trap map
+   reads) and the stat signature of every input, each input's directory and the threads module"
+  [lf ldir stem rec lay inputs]
+  (let [tw (str ldir "/" stem ".threads.wasm")
+        files (distinct (concat inputs (map fs/dirname inputs) [tw]))
+        t (str "vs-run-launch 1\ndir " ldir "\nstem " stem "\nrec " rec "\nlay " lay "\n"
+               (str/join "\n" (map (fn [p] (str "f " (or (fs/stat-sig p) "-") " " p)) files)) "\n")]
+    (fs/mkdirs (fs/dirname lf))
+    (when (fs/write-file (str lf ".tmp") t) (fs/rename (str lf ".tmp") lf))))
+
+(defn- launch-hit
+  "THE LAUNCH's record at `lf` when every file it names has the stat signature it recorded -> {:dir :stem :rec :lay}"
+  [lf]
+  (when-let [t (fs/read-text lf)]
+    (let [ls (str/split-lines t)
+          kv (fn [k] (some (fn [l] (when (str/starts-with? l (str k " ")) (subs l (inc (count k))))) ls))
+          fl (filter (fn [l] (str/starts-with? l "f ")) ls)]
+      (when (and (= (first ls) "vs-run-launch 1") (seq fl) (kv "dir") (kv "stem")
+                 (every? (fn [l] (let [r (subs l 2) i (.indexOf r " ")]
+                                   (and (pos? i) (= (subs r 0 i) (or (fs/stat-sig (subs r (inc i))) "-")))))
+                         fl))
+        {:dir (kv "dir") :stem (kv "stem") :rec (kv "rec") :lay (kv "lay")}))))
+
+(defn- launch-run
+  "THE LAUNCH of `file` (above) -> {:exit :out}, or nil when no kept link stands for its inputs (VS_RUN_LAUNCH=0 asks
+   nothing)"
+  [ctx file workers args capture]
+  (let [abs (fs/abs-file (:pwd ctx) file)]
+    (when (and (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION")) (not= "0" (env ctx "VS_RUN_LAUNCH")))
+      (when-let [h (launch-hit (launch-file ctx abs workers))]
+        (mesh-exec ctx (str (:dir h) "/" (:stem h) ".threads.wasm") (str (:dir h) "/" (:stem h) ".threads.names")
+                   workers args capture
+                   (fn [] (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h))))))))
+
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
    file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
@@ -227,10 +281,16 @@
                                      0 16))
             linked (fn [k] (let [d (str rd "/linked-" k) tw (str d "/" stem ".threads.wasm")]
                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
+            ;; THE LAUNCH's record of a link run or kept (launch-put!): what the next launch checks before deciding
+            launch! (fn [ldir]
+                      (launch-put! (launch-file ctx0 abs workers) ldir stem rec lay
+                                   (concat [abs img] (when eve [eve]) (when-let [f (env ctx0 "VS_FRONT")] [(b/path ctx0 f)])
+                                           (map (fn [p] (fs/absolute (:pwd ctx0) p)) (:sources cm)))))
             hit (linked (if unfit? (whole-key) (lkey-of p0)))]
         (if hit
+          (do (launch! hit)
           (mesh-exec ctx (str hit "/" stem ".threads.wasm") (str hit "/" stem ".threads.names") workers args capture
-                     (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) hit stem)))
+                     (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) hit stem))))
         (let [;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
             files (when (every? :nsf libs) (conj (mapv (fn [l] [(:logical l) (:nsf l)]) libs) [logical nsf]))
             ;; A PROGRAM NO SESSION HOLDS: one whose session ran out of the slab (its harvest, or its compile) is noted in
@@ -257,7 +317,8 @@
                              (fs/mkdirs tmp)
                              (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
                                (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
-                             (fs/rename tmp ldir))))
+                             (fs/rename tmp ldir)
+                             (launch! ldir))))
             whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))]
         (if (fs/file? unfit)
           (whole!)
@@ -314,7 +375,7 @@
         sdir (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file)))
         cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)
         workers (run-workers ctx)
-        ir (when (= mode :run) (run-incremental cctx file workers args capture))]
+        ir (when (= mode :run) (or (launch-run cctx file workers args capture) (run-incremental cctx file workers args capture)))]
     (cond
       ir ir
       (= mode :eval)
