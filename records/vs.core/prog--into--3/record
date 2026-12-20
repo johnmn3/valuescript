@@ -21,4 +21,4 @@ inline vs.core/prog-h-pred-vec?
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/frame-slot-offset"]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-call1"]]]]
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

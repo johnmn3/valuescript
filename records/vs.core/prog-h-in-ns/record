@@ -13,4 +13,4 @@ leaf fn 6 "vs.core/rt-ns-of"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-of"]]]]]
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

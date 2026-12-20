@@ -22,4 +22,4 @@ inline vs.analyzer/f1-kids-purity
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

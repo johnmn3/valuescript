@@ -15,4 +15,4 @@ inline vs.analyzer/par-light-kids?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long :long] [:Join t0 :long t4] [:Join t4 :long t3]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2]] :boolean]]]
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

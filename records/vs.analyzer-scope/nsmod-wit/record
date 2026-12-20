@@ -6,4 +6,4 @@ module fn fn.wasm sha256:a5fcc1587fa986d294affff776f6200de40687c6679c13bdcf8d321
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

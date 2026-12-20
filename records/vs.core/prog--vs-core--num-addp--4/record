@@ -7,4 +7,4 @@ leaf fn 0 "vs.core/num-addp"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 t1 t5] [:Arith :add t5 t2 t6] [:Arith :add t6 t3 t4]] [:fn [[t0 t1 t2 t3] t4]]]
 caps
 layout none
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

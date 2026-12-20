@@ -31,4 +31,4 @@ caps-path wasi:filesystem/preopens vs.core/prog-h-fold-apply-chunks vs.core/fr-m
 caps-path wasi:filesystem/types vs.core/prog-h-fold-apply-chunks vs.core/fr-materialise-lines vs.core/fr-materialise-text vs.core/fr-open-stamped wasi/open
 cons alloc
 layout value collection
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

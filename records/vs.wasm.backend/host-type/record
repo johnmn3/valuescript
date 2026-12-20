@@ -6,4 +6,4 @@ module value value.wasm sha256:d7b1f6895c2dd14af2b89064dc248c625ea2ddfafee45140c
 type 1 :long
 caps
 layout none
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

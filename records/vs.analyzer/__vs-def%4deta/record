@@ -10,4 +10,4 @@ leaf fn 3 "vs.analyzer/object-assign"
 type 1 [:all [t0 t1 t2] [[:Join :nil t0 t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/js-obj"]]]]]
 caps
 layout value
-minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
+minter 060057e1d8f42afd0229fdfed41d87cb0bc2aa841a4b09d1eda0c2b000590a3f

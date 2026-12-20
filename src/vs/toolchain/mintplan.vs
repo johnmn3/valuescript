@@ -156,8 +156,12 @@
    the installed pair's first 16 hex -> true only when the check reads stale 0 · doubled 0 AND its RECORDS-CHECK line
    names `pair16` as the builder of record (the first minter: ` · minter <pair16> `)."
   [check pair16]
+  ;; i and e are BYTE offsets (index-of is the byte search); the slice is byte-subs: under unit N a user namespace's
+  ;; subs/count are the char rows (vs.core/char-subs, char-count) and the check text carries the 2-byte `·` separators —
+  ;; MEASURED (pair 060057e1d8f42afd, the landing 32 re-stamp): `(subs check i e)` threw StringIndexOutOfBoundsException
+  ;; "begin 116, end 281, length 274" (274 chars, 281+ bytes) right after the dev image step
   (let [i (index-of check "RECORDS-CHECK: " 0)
-        line (if (< i 0) "" (let [e (index-of check "\n" i)] (subs check i (if (< e 0) (count check) e))))]
+        line (if (< i 0) "" (let [e (index-of check "\n" i)] (vs.core/byte-subs check i (if (< e 0) (vs.core/byte-count check) e))))]
     (and (> (count pair16) 0)
          (>= (index-of line "stale 0 · doubled 0" 0) 0)
          (>= (index-of line (str " · minter " pair16 " ") 0) 0))))
@@ -172,7 +176,7 @@
    speed gate and install passed, then `dev image: refused — the records tree has uncommitted changes` and --land
    exited 1 — a landing whose kernel port re-encodes could never pass its own dev image."
   [tree porcelain]
-  (let [n (count porcelain)
+  (let [n (vs.core/byte-count porcelain)   ;; index-of is the byte search: count in bytes, as the other readers here
         rows (loop [p 0 k 0]
                (if (>= p n)
                  k
