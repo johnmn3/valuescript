@@ -6,4 +6,4 @@ module clo-ef97fe2fc758632a clo-ef97fe2fc758632a.wasm sha256:c8246af925caf4e59f7
 leaf clo-ef97fe2fc758632a 0 "true"
 leaf clo-ef97fe2fc758632a 1 "false"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

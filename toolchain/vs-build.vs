@@ -1581,8 +1581,12 @@
             ;; the installed pair re-mints them too. MEASURED before (2026-12-19 11:24 PM ET, the same landing): the
             ;; re-stamp minted the universe and eve's closure only, and the check read stale 5,218 — every one a record
             ;; of the family's 14 sources still minted by 84d843e7bb4b9a9b, unverified against the new builder of record
+            ;; gated on the sessions (rc2a), not the write (rc2): the write's exit is its own records check, which reads
+            ;; the family stale until this mint runs. MEASURED before (2026-12-20 4:35 AM ET, the landing of
+            ;; 8881f3d3ecef8c1a): the write took all 13,643 records and exited 1 on stale 5,218 — every one the family's —
+            ;; so gating on rc2 skipped the one step that clears them; the check below decides
             t2 (System/currentTimeMillis)
-            rc3 (if (and (= rc2 0) (seq (cohost-closure tree)))
+            rc3 (if (and (= rc2a 0) (seq (cohost-closure tree)))
                   (run-log! [vs "build" "eve-mint" tree (str tree "/toolchain/cohost-closure.txt") recs (str w "/restamp-cohost")]
                             {:cwd tree :env menv} (str w "/restamp-cohost.log"))
                   rc2)

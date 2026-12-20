@@ -6,4 +6,4 @@ module clo-c4f56c5ce61d185f clo-c4f56c5ce61d185f.wasm sha256:05a04247d3ec5d5f95b
 leaf clo-c4f56c5ce61d185f 0 "java.lang.Double/double-limbs"
 leaf clo-c4f56c5ce61d185f 1 "nth"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -7,4 +7,4 @@ leaf clo-aa3d1419135f4ab0 0 "clo-2118d49c46b8b95d"
 leaf clo-aa3d1419135f4ab0 1 "swap!"
 leaf clo-aa3d1419135f4ab0 2 "eve.atom/slot-pin!"
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

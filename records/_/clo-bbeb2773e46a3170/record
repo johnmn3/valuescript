@@ -6,4 +6,4 @@ module clo-bbeb2773e46a3170 clo-bbeb2773e46a3170.wasm sha256:0ec130b57e3e74e178b
 leaf clo-bbeb2773e46a3170 0 "\x02:shutdown"
 leaf clo-bbeb2773e46a3170 1 "assoc"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

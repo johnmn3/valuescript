@@ -92,4 +92,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.digest/cache-block" ["sio" "hdr"] [1 :let "when_let__0" [2 :call "eve.deftype-proto.alloc/desc-of" [3 :var "sio"] [4 :var "hdr"]] [5 :if [6 :var "when_let__0"] [7 :let "row" [8 :var "when_let__0"] [9 :let "p" [10 :call "eve.digest/ptr-word" [11 :var "row"]] [12 :if [13 :call "eve.digest/valid-block?" [14 :var "sio"] [15 :var "hdr"] [16 :var "p"]] [17 :var "p"] [18 :const nil]]]] [19 :const nil]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

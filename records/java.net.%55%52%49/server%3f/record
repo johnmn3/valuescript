@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.net.URI/server?" ["b"] [1 :let "or__0" [2 :call "java.net.URI/userinfo?" [3 :var "b"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :call "java.net.URI/alphanum?" [9 :var "b"]] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :let "or__2" [14 :any "no-axiom ="] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :call "java.net.URI/one-of?" [19 :var "b"] [20 :const :other]]]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

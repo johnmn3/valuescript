@@ -6,4 +6,4 @@ module clo-d6df2a167619f7b9 clo-d6df2a167619f7b9.wasm sha256:5af5a6b58f4c154a6a9
 leaf clo-d6df2a167619f7b9 0 "eve.flat.chunk/pop-flat"
 leaf clo-d6df2a167619f7b9 1 "lookup-value"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

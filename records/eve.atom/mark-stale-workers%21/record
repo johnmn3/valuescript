@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/mark-stale-workers!" ["env"] [1 :let "root-r" [2 :let "r__gdf631660549_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf631660549_0"]]] [8 :loop [["i" [9 :const 0]] ["count" [10 :const 0]]] [11 :if [12 :any "no-axiom vs.core/num-ge"] [13 :var "count"] [14 :let "status" [15 :call "eve.mem/-load-i32" [16 :var "root-r"] [17 :call "eve.atom/worker-slot-offset" [18 :var "i"] [19 :any "op var"]]] [20 :if [21 :let "and__0" [22 :any "no-axiom =="] [23 :if [24 :var "and__0"] [25 :call "eve.atom/heartbeat-stale?" [26 :var "root-r"] [27 :var "i"]] [28 :var "and__0"]]] [29 :recur [30 :op "inc" ["raw"] [31 :var "i"]] [32 :op "inc" ["raw"] [33 :var "count"]]] [34 :recur [35 :op "inc" ["raw"] [36 :var "i"]] [37 :var "count"]]]]]]]]
 cost none :any 3
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

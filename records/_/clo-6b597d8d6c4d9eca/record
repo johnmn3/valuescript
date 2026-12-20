@@ -6,4 +6,4 @@ module clo-6b597d8d6c4d9eca clo-6b597d8d6c4d9eca.wasm sha256:bfa0054f96edd23eb14
 leaf clo-6b597d8d6c4d9eca 0 "clo-0780ac7d0739564c"
 leaf clo-6b597d8d6c4d9eca 1 "make-variadic-fn"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

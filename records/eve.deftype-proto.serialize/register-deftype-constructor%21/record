@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.serialize/register-deftype-constructor!" ["type-id" "name-hash" "ctor-fn"] [1 :let "by-hash" [2 :let "c__gdf949850024_0" [3 :any "no-axiom swap!"] [4 :let "k__gdf949850024_0" [5 :any "no-axiom vs.core/num-int"] [6 :let "r__gdf949850024_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf949850024_0"]]]]] [12 :call "eve.deftype-proto.serialize/register-type-constructor!" [13 :var "type-id"] [14 :var "type-id"] [15 :if [16 :any "no-axiom =="] [17 :var "ctor-fn"] [18 :fn []]]]]]
 cost none :any 3
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

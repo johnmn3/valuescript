@@ -5,4 +5,4 @@ span sha256:7f7a26b7a1419e83f496e7b579491d7464929201def9a347991dcf65fcc18c3c 173
 module clo-1eae6ae7afad63db clo-1eae6ae7afad63db.wasm sha256:6ff3d65c125b7e9c82f422b1f9a296857ac15be02f89b58ba9dd6df384ac3932 453 kind=1 cid=clo-1eae6ae7afad63db capc=0 argc=0 arity=64
 leaf clo-1eae6ae7afad63db 0 "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

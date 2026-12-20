@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.FileInputStream/open-regular" ["p"] [1 :if [2 :call "java.io.File/-arms?"] [3 :let "fd" [4 :call "wasi/open" [5 :var "p"]] [6 :if [7 :any "no-axiom nil?"] [8 :const nil] [9 :if [10 :any "no-axiom ="] [11 :var "fd"] [12 :any "op do"]]]] [13 :const nil]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

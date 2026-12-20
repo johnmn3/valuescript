@@ -4,4 +4,4 @@ source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
 module clo-e3cf709db2c7fe3b clo-e3cf709db2c7fe3b.wasm sha256:0e3eb1dc59a65859cfb2a244eb27abc35644e53e61b3a90364f99ee09adbc6bf 715 kind=1 cid=clo-e3cf709db2c7fe3b capc=4 argc=1 arity=69
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

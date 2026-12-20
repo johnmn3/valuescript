@@ -6,4 +6,4 @@ module clo-c41d92fead0e7b42 clo-c41d92fead0e7b42.wasm sha256:c5415a9c30d965158bc
 leaf clo-c41d92fead0e7b42 0 "deref"
 leaf clo-c41d92fead0e7b42 1 "str"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

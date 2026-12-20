@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/avalanche" ["h"] [1 :let "h'1" [2 :call "eve.net.u64/xor" [3 :var "h"] [4 :call "eve.net.u64/shr" [5 :var "h"] [6 :const 37]]] [7 :let "h'2" [8 :call "eve.net.u64/mul" [9 :var "h'1"] [10 :any "op var"]] [11 :call "eve.net.u64/xor" [12 :var "h'2"] [13 :call "eve.net.u64/shr" [14 :var "h'2"] [15 :const 32]]]]]]
 cost none :callee 4
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

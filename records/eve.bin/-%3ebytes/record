@@ -84,4 +84,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/->bytes" ["b"] [1 :let "n" [2 :any "no-axiom vs.core/rt-field"] [3 :let "off" [4 :any "no-axiom vs.core/rt-field"] [5 :let "c" [6 :any "no-axiom vs.core/rt-field"] [7 :if [8 :any "no-axiom some?"] [9 :let "hb" [10 :call "eve.flat-io/chunk-bytes" [11 :var "c"]] [12 :if [13 :call "eve.bin/host-bytes?" [14 :var "hb"]] [15 :call "eve.bin/copy-run" [16 :var "hb"] [17 :var "off"] [18 :var "n"]] [19 :let "out" [20 :call "eve.encoding/make-bytes" [21 :var "n"]] [22 :any "op do"]]]] [23 :call "eve.deftype-proto.alloc/node-bytes" [24 :any "no-axiom vs.core/rt-field"] [25 :any "no-axiom vs.core/rt-field"] [26 :var "off"] [27 :var "n"]]]]]]]
 cost none :any 2
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

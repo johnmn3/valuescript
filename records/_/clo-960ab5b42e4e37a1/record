@@ -6,4 +6,4 @@ module clo-960ab5b42e4e37a1 clo-960ab5b42e4e37a1.wasm sha256:46e1fd16e864bc78e5d
 leaf clo-960ab5b42e4e37a1 0 "clo-827bd8058ed2304c"
 leaf clo-960ab5b42e4e37a1 1 "second"
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
