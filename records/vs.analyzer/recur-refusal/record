@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/recur-refusal" ["scope"] [1 :loop [["s" [2 :var "scope"]]] [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.analyzer/vs-compile-error!" [6 :const :other]] [7 :if [8 :call "vs.analyzer-scope/sc-try?" [9 :var "s"]] [10 :call "vs.analyzer/vs-compile-error!" [11 :const :other]] [12 :if [13 :call "vs.analyzer-scope/sc-try-tail?" [14 :var "s"]] [15 :recur [16 :call "vs.analyzer-scope/sc-parent" [17 :var "s"]]] [18 :if [19 :let "or__0" [20 :call "vs.analyzer-scope/sc-loop?" [21 :var "s"]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :call "vs.analyzer-scope/sc-fn?" [26 :var "s"]]]] [27 :const nil] [28 :recur [29 :call "vs.analyzer-scope/sc-parent" [30 :var "s"]]]]]]]]]
 cost none :any 4
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

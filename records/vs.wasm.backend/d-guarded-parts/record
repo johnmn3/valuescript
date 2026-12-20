@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.backend/d-guarded-parts" ["cx" "irfn" "env" "slots"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "mask" [5 :call "vs.jit-wasm/w5-guard-mask" [6 :var "env"]] [7 :let "nb" [8 :call "vs.jit-wasm/numbox-scratch" [9 :var "mb"]] [10 :let "sets" [11 :loop [["p" [12 :const 0]] ["a" [13 :call "vs.compiler-utils/acc"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom inc"] [18 :if [19 :call "vs.jit-wasm/w5-guard-has?" [20 :var "mask"] [21 :var "p"]] [22 :call "vs.compiler-utils/acc+" [23 :var "a"] [24 :call "vs.wasm.backend/d-guard-unbox-one" [25 :var "p"] [26 :any "no-axiom +"]]] [27 :var "a"]]] [28 :var "a"]]] [29 :let "rung" [30 :any "op do"] [31 :let "noted" [32 :call "vs.jit-wasm/w5-typed-raw-noted?"] [33 :let "boxed" [34 :any "op do"] [35 :any "vector-items"]]]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

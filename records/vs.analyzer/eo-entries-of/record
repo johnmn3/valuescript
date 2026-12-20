@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-entries-of" ["q"] [1 :let "t" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :op "vector" []] [6 :let "b" [7 :any "no-axiom nth"] [8 :let "from" [9 :loop [["i" [10 :any "no-axiom -"]]] [11 :if [12 :any "no-axiom <"] [13 :const 0] [14 :let "e" [15 :any "no-axiom nth"] [16 :if [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom ="] [20 :const :other]] [21 :var "i"] [22 :recur [23 :any "no-axiom -"]]]]]] [24 :loop [["i'1" [25 :var "from"]] ["out" [26 :op "vector" []]]] [27 :if [28 :any "no-axiom <"] [29 :let "e'1" [30 :any "no-axiom nth"] [31 :recur [32 :any "no-axiom +"] [33 :if [34 :if [35 :any "no-axiom ="] [36 :any "no-axiom not"] [37 :const :other]] [38 :any "conj-receiver"] [39 :var "out"]]]] [40 :var "out"]]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

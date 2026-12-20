@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/stmt-rebuild" ["form" "lo" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :loop [["j" [6 :const 0]] ["changed" [7 :const :other]]] [8 :if [9 :any "no-axiom <"] [10 :let "f" [11 :any "no-axiom form-nth"] [12 :let "g" [13 :if [14 :any "no-axiom <"] [15 :const nil] [16 :call "vs.analyzer/vs-stmt-form" [17 :var "f"] [18 :var "scope"] [19 :var "ns"]]] [20 :any "op do"]]] [21 :if [22 :var "changed"] [23 :call "vs.analyzer/make-list" [24 :var "acc"]] [25 :const nil]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

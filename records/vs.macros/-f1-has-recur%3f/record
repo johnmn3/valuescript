@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-f1-has-recur?" ["f"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.macros/-val-eq" [6 :any "no-axiom reader-symbol-name"] [7 :const :other]] [8 :const :other]] [9 :if [10 :call "vs.macros/-coll-form?" [11 :var "f"]] [12 :let "n" [13 :call "vs.form-runtime/formCount" [14 :var "f"]] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :call "vs.macros/-f1-has-recur?" [21 :call "vs.macros/-fnth" [22 :var "f"] [23 :var "i"]]] [24 :const :other] [25 :recur [26 :any "no-axiom +"]]] [27 :const :other]]]] [28 :const :other]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/inferPurity" ["form" "ctx"] [1 :let "locals" [2 :if [3 :let "and__0" [4 :call "vs.macros/-truthy?" [5 :var "ctx"]] [6 :if [7 :var "and__0"] [8 :call "vs.macros/-truthy?" [9 :call "vs.macros/-js-get" [10 :var "ctx"] [11 :const :other]]] [12 :var "and__0"]]] [13 :call "vs.macros/-js-get" [14 :var "ctx"] [15 :const :other]] [16 :call "vs.macros/-empty-locals"]] [17 :let "cache" [18 :if [19 :call "vs.macros/-truthy?" [20 :var "ctx"]] [21 :call "vs.macros/-js-get" [22 :var "ctx"] [23 :const :other]] [24 :const nil]] [25 :call "vs.macros/purity-infer" [26 :var "form"] [27 :var "locals"] [28 :var "cache"]]]]]
 cost none :callee 4
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

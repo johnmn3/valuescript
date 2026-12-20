@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-analyze-children" ["coll" "scope" "ns" "opts" "startidx" "usechildopts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :loop [["i" [6 :var "startidx"]]] [7 :if [8 :any "no-axiom <"] [9 :let "co" [10 :if [11 :var "usechildopts"] [12 :call "vs.analyzer/vs-child-opts" [13 :var "opts"] [14 :var "i"]] [15 :var "opts"]] [16 :let "child" [17 :call "vs.analyzer/vs-analyze" [18 :any "no-axiom polymorphic-nth"] [19 :var "scope"] [20 :var "ns"] [21 :var "co"]] [22 :any "op do"]]] [23 :call "vs.analyzer/form-vec" [24 :var "acc"]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

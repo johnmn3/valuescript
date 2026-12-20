@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--clojure-pprint--print-table--2" ["ks" "rows"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :let "ks'1" [5 :any "no-axiom vs.core/prog--vec--1"] [6 :let "n" [7 :any "no-axiom vs.core/rt-vcount"] [8 :let "rs" [9 :any "no-axiom vs.core/prog--vec--1"] [10 :let "widths" [11 :any "no-axiom vs.core/prog--mapv"] [12 :let "line" [13 :fn []] [14 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

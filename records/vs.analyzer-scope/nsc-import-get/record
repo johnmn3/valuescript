@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer-scope/nsc-import-get" ["ns" "nm"] [1 :call "vs.analyzer-scope/-map-get-str" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-nx" [4 :var "ns"]] [5 :const 4]] [6 :var "nm"]]]
 cost none :callee 3
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

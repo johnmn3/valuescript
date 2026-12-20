@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.ir/vs-emit-single-fn" ["analyzed" "outer-self-slot"] [1 :call "vs.ir/__vs-irFnCreate" [2 :call "vs.ir/__vs-irFnParams" [3 :var "analyzed"]] [4 :call "vs.ir/vs-emit-ir-inner" [5 :any "op interop-prop"]] [6 :call "vs.ir/ir-fn-meta" [7 :var "analyzed"] [8 :var "outer-self-slot"]]]]
 cost none :callee 2
 layout none
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

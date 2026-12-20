@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/shape-walk" ["form" "opts"] [1 :let "out" [2 :call "vs.macros/shape-walk-inner" [3 :var "form"] [4 :var "opts"]] [5 :if [6 :let "and__0" [7 :call "vs.macros/-truthy?" [8 :var "out"]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.macros/-js-obj?" [17 :var "out"]] [18 :if [19 :var "and__2"] [20 :let "and__3" [21 :call "vs.macros/-truthy?" [22 :var "form"]] [23 :if [24 :var "and__3"] [25 :let "and__4" [26 :call "vs.macros/-truthy?" [27 :call "vs.macros/-js-get" [28 :var "form"] [29 :const :other]]] [30 :if [31 :var "and__4"] [32 :any "no-axiom not"] [33 :var "and__4"]]] [34 :var "and__3"]]] [35 :var "and__2"]]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :any "op do"] [39 :var "out"]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

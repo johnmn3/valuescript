@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.backend/d-emit-reader-ctor" ["cx" "node" "env" "name" "rdcbase"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "h" [5 :fn []] [6 :if [7 :any "no-axiom ="] [8 :call "vs.compiler-utils/pair" [9 :call "vs.wasm.backend/call-fi" [10 :var "cx"] [11 :var "rdcbase"] [12 :call "vs.compiler-utils/dsl-list2" [13 :any "op call"] [14 :if [15 :any "no-axiom ="] [16 :any "op call"] [17 :const 0]]]] [18 :any "op var"]] [19 :if [20 :any "no-axiom ="] [21 :call "vs.compiler-utils/pair" [22 :call "vs.wasm.backend/call-fi" [23 :var "cx"] [24 :any "no-axiom +"] [25 :call "vs.compiler-utils/dsl-list2" [26 :any "op call"] [27 :any "op call"]]] [28 :any "op var"]] [29 :call "vs.compiler-utils/pair" [30 :call "vs.wasm.backend/call-fi" [31 :var "cx"] [32 :any "no-axiom +"] [33 :call "vs.compiler-utils/dsl-list1" [34 :any "op call"]]] [35 :any "op var"]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

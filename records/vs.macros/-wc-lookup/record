@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-wc-lookup" ["env" "nm"] [1 :loop [["i" [2 :any "no-axiom -"]]] [3 :if [4 :any "no-axiom <"] [5 :const nil] [6 :let "e" [7 :call "vs.macros/-fnth" [8 :var "env"] [9 :var "i"]] [10 :if [11 :call "vs.macros/-val-eq" [12 :call "vs.macros/-fnth" [13 :var "e"] [14 :const 0]] [15 :var "nm"]] [16 :call "vs.macros/-fnth" [17 :var "e"] [18 :const 1]] [19 :recur [20 :any "no-axiom -"]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/tc-len?" ["x" "s" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :call "vs.analyzer/zh-is?" [7 :any "no-axiom form-nth"] [8 :var "s"]] [9 :if [10 :call "vs.analyzer/zh-is?" [11 :any "no-axiom form-nth"] [12 :const :other]] [13 :const :other] [14 :call "vs.analyzer/zh-core?" [15 :var "x"] [16 :const :other] [17 :var "locals"] [18 :var "ns"]]] [19 :const :other]] [20 :const :other]] [21 :const :other]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

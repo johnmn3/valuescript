@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-swap" ["f" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :call "vs.analyzer/eo-unknown-call" [6 :var "f"] [7 :var "env"]] [8 :let "cv" [9 :call "vs.analyzer/eo-walk" [10 :any "no-axiom form-nth"] [11 :var "env"]] [12 :let "p" [13 :call "vs.analyzer/eo-site-root!" [14 :const 1]] [15 :let "s" [16 :call "vs.reader-host/sym" [17 :const :other] [18 :const nil]] [19 :let "call" [20 :call "vs.analyzer/make-list" [21 :loop [["i" [22 :const 3]] ["a" [23 :call "vs.analyzer/accumulator-2" [24 :any "no-axiom form-nth"] [25 :var "s"]]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.analyzer/reader-accum-push" [31 :var "a"] [32 :any "no-axiom form-nth"]]] [33 :var "a"]]]] [34 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

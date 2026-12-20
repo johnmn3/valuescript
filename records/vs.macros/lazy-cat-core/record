@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/lazy-cat-core" ["colls"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "colls"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.macros/arr-push" [12 :var "acc"] [13 :call "vs.macros/-list2" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :call "vs.macros/-fnth" [17 :var "colls"] [18 :var "i"]]]]] [19 :call "vs.macros/-make-list" [20 :call "vs.macros/-form-into" [21 :call "vs.macros/-vec1" [22 :call "vs.macros/-sym" [23 :const :other]]] [24 :var "acc"]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-variant-payload-max" ["spec"] [1 :let "cases" [2 :call "vs.analyzer/wit-cases" [3 :var "spec"]] [4 :let "ncases" [5 :any "no-axiom form-count"] [6 :loop [["i" [7 :const 0]] ["m" [8 :const 8]]] [9 :if [10 :any "no-axiom >="] [11 :var "m"] [12 :let "c" [13 :any "no-axiom form-nth"] [14 :let "pk" [15 :call "vs.analyzer/wit-kind" [16 :call "vs.analyzer/wit-payload" [17 :var "c"]]] [18 :let "sz" [19 :if [20 :any "no-axiom ="] [21 :call "vs.analyzer/vs-prim-size" [22 :call "vs.analyzer/wit-name" [23 :call "vs.analyzer/wit-payload" [24 :var "c"]]]] [25 :if [26 :any "no-axiom ="] [27 :const 4088] [28 :const 0]]] [29 :recur [30 :any "no-axiom +"] [31 :if [32 :any "no-axiom >"] [33 :var "sz"] [34 :var "m"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

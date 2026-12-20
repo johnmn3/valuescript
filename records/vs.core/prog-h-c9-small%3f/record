@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-c9-small?" ["x" "b"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "x"] [8 :if [9 :any "no-axiom ="] [10 :const 67108864] [11 :any "op var"]]] [12 :op "<" ["raw" "raw"] [13 :if [14 :any "no-axiom ="] [15 :const -67108864] [16 :any "op var"]] [17 :var "x"]] [18 :const :other]] [19 :const :other]] [20 :const :other]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

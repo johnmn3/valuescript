@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-sq" ["x" "env"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-sq0"] [3 :let "m" [4 :if [5 :if [6 :any "no-axiom vs.core/rt-sym?"] [7 :const :other] [8 :if [9 :any "no-axiom vs.core/rt-map?"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/prog--vector?--1"] [13 :const :other] [14 :any "no-axiom vs.core/rt-klist?"]]]] [15 :any "no-axiom vs.core/prog--meta--1"] [16 :any "no-axiom vs.core/rt-nil"]] [17 :let "m2" [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :var "m"] [21 :any "no-axiom vs.core/prog--dissoc--2"]] [22 :if [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :const :other] [26 :any "no-axiom ="]] [27 :var "r"] [28 :any "no-axiom vs.core/prog-h-l3"]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-synth-list-in-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "item-type"] [1 :let "a0" [2 :any "op call"] [3 :let "inst" [4 :any "op call"] [5 :let "mem" [6 :any "op call"] [7 :let "in-ptr" [8 :any "op call"] [9 :let "in-cnt" [10 :any "op call"] [11 :let "write-fn" [12 :call "vs.analyzer/vs-list-write-fn" [13 :var "item-type"]] [14 :let "binds" [15 :any "op call"] [16 :let "body" [17 :any "op call"] [18 :any "op call"]]]]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/flush-auto-par-group" ["result" "grp"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "grp"]] [4 :if [5 :call "vs.macros/-val-eq" [6 :var "n"] [7 :const 0]] [8 :var "result"] [9 :let "p" [10 :call "vs.macros/-group-par-prefix" [11 :var "grp"]] [12 :if [13 :call "vs.macros/-val-eq" [14 :var "p"] [15 :var "n"]] [16 :call "vs.macros/flush-par-xfs" [17 :var "result"] [18 :var "grp"]] [19 :if [20 :call "vs.macros/-split-merge-head?" [21 :call "vs.macros/-step-head-name" [22 :call "vs.macros/-fnth" [23 :var "grp"] [24 :var "p"]]]] [25 :call "vs.macros/flush-split-merge" [26 :var "result"] [27 :call "vs.macros/-prefix-of" [28 :var "grp"] [29 :var "p"]] [30 :call "vs.macros/-fnth" [31 :var "grp"] [32 :var "p"]] [33 :call "vs.macros/-tail-of" [34 :var "grp"] [35 :any "no-axiom +"]]] [36 :call "vs.macros/flush-xfs" [37 :var "result"] [38 :var "grp"]]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

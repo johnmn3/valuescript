@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.backend/d-idoor-test" ["cx" "init0" "env"] [1 :let "init" [2 :call "vs.jit-wasm/-ir-slab-unbox-node" [3 :var "init0"]] [4 :let "lw" [5 :call "vs.wasm.backend/lsym" [6 :call "vs.jit-wasm/local-windex" [7 :call "vs.wasm.backend/cx-mb" [8 :var "cx"]] [9 :call "vs.jit-wasm/call-arg" [10 :var "init"] [11 :const 0]]]] [12 :let "ix" [13 :call "vs.jit-wasm/call-arg" [14 :var "init"] [15 :const 1]] [16 :call "vs.compiler-utils/dsl-list6" [17 :any "op quote"] [18 :const :other] [19 :const :other] [20 :call "vs.wasm.backend/d-raw-test" [21 :var "lw"]] [22 :call "vs.compiler-utils/dsl-list6" [23 :any "op quote"] [24 :const :other] [25 :const :other] [26 :call "vs.wasm.backend/d-raw-ix-ok" [27 :var "cx"] [28 :var "ix"] [29 :var "env"] [30 :const 1] [31 :const -1] [32 :var "lw"]] [33 :call "vs.wasm.backend/d-raw-kind2" [34 :var "lw"] [35 :const 2]] [36 :const 0]] [37 :const 0]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

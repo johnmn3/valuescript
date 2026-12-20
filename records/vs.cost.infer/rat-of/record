@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/rat-of" ["s"] [1 :let "i" [2 :call "vs.cost.infer/s-index" [3 :var "s"] [4 :const :other] [5 :const 0]] [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.cost.infer/rat" [9 :call "vs.cost.infer/s-long" [10 :var "s"]] [11 :const 1]] [12 :call "vs.cost.infer/rat" [13 :call "vs.cost.infer/s-long" [14 :any "no-axiom subs"]] [15 :call "vs.cost.infer/s-long" [16 :any "no-axiom subs"]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
