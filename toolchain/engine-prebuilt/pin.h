@@ -8,22 +8,22 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of 41f42cafa21 (landing #20: units 3, 4 and 7 over main 775cfae3270, pair 84d843e7bb4b9a9b;
- * source key 7e6cd14eb228ed6f, engine key f4e752b2bd2e7b56), cross-built on Linux by Agent C 2026-12-17 (clang.wasm
- * AArch64; the cross vs-aot built from 41f42cafa21; VS_AOT_STALL_S=2400, as two module.c files took 900 and 937 s),
- * published to r8-artifacts/engine-native 43f0777d882; gz and zst re-read from GitHub after the push. Its gate is the
- * first `vs upgrade` on a Mac. */
-#define ENGINE_PREBUILT_PIN_COMMIT "43f0777d882fb2c16256346d82c679bb1f1239da"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/43f0777d882fb2c16256346d82c679bb1f1239da"
+/* darwin-aarch64: the pack of 0a30d4ff7b (landing #21: the perf builds 11 and 12 over main f7957e9f39, pair
+ * 3c962a81719309be; source key 99986a4002a53418, engine key f4e752b2bd2e7b56), cross-built on Linux 2026-12-20
+ * (clang.wasm AArch64; the cross vs-aot built from 0a30d4ff7b; VS_AOT_STALL_S=3600; the modules' cross-pack 5811 s,
+ * 38 of 38 modules, 2823 of 2823 packed objects), published to r8-artifacts/engine-native 166b036845f; gz and zst
+ * re-read from GitHub after the push. Its gate is the first `vs upgrade` on a Mac. */
+#define ENGINE_PREBUILT_PIN_COMMIT "166b036845fa3e48ff67503d8c5bcb258d896c7f"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/166b036845fa3e48ff67503d8c5bcb258d896c7f"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "57c6625a749dd9cd6d935bb3a50df577a8d5e007cc0fcd1fb5b827363844f3a5"
+#define ENGINE_PREBUILT_ZST_SHA256 "4cd9b44e92042782537b7172b795c171a76d64c9d570b57967d88e75df5e713c"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "7b55a2b67c876becfe454b7e8b807f7ffba73f038050e651f8d1ccd82bf3d02b"
+#define ENGINE_PREBUILT_GZ_SHA256 "daaea79f81ef2e3aadccb6051345cc26da8645f34dbe63bb1d57cc8fc5ef0d57"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "add7d0bc8b86f1d24c0d1d25b86f23a015ff1c3d6f527ee239560329a81c9524" /* raw tar 1,188,147,200 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "7e6cd14eb228ed6f"
+#define ENGINE_PREBUILT_SHA256 "06f78edb09b73214cf266400359719dc98fa2a689854cce02b5dae14f782c111" /* raw tar 1,212,917,760 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "99986a4002a53418"
 #define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
