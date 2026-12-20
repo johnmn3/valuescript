@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mm_notify
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:484d888ae79f132da7544c5a01346dbce3e9babe5e0ba5588f796600225b7ce4 137
-module kbody k1.body sha256:f40cec426d16dd96dda62c9ffe207730ded5bd30e3348f894616c394d4c239c6 20 mode=k1
+module kbody k1.body sha256:ab46532e7dd8f5f5e2607529f57cd65c125f50e2aa425315940dc0598f64af81 20 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:mmap/notify!/2"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_reduce_list
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3169600eb85fafc54b01e699e81ec9e691b7232cf6bd53e06de0729f8de7b323 1059
-module kbody k1.body sha256:444ea1b55fb31ba67a8edbeebe55c01fadddb63f993bc2cdfef0da8e5b813e33 177 mode=k1
+module kbody k1.body sha256:b38b28f84c4d1e9b54c9bdba2135ee31d8d5a117fb7881e3cf53db7f38acf987 177 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-reduce-list"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

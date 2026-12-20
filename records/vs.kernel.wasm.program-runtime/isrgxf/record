@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/isrgxf
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4fab8b8c6cc2f778e36bf47ca9549712918aafbdb968fe0903395ca0005c6fa0 69
-module kbody k1.body sha256:5079f1cdaac588bf76274f54c2b6b87fb2bc6c47cb5798e482aefe02f8721d3f 17 mode=k1
+module kbody k1.body sha256:816d7e87ce35951fd699503b8f8940a53d1bd1a0215bf5877ddaf39f1eae78c8 17 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

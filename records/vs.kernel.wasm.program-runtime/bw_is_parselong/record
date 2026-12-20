@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw_is_parselong
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3b45c566dad2f91036e655e47f3cd8c4bca35f9e641453c384586460bca52da3 427
-module kbody k1.body sha256:c700348a66ea27e0e03b8008732d34174283b037248c61c03717333389440fb8 99 mode=k1
+module kbody k1.body sha256:f2a1a9964c79da7bede2dd44ca2c9ffe567754312930ece93d2bd4992d9fcbec 99 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

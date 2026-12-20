@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mm_reserve
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ba74bee60f017b6bd07689c066a9741853e23b257d1821e620b629de5dcc9d8f 557
-module kbody k1.body sha256:af33b1477280f3702897c2ef07df9e5ef6bae666eb6b68b629850ee6abd62f37 96 mode=k1
+module kbody k1.body sha256:a694cd2e9f58b99eb5bcef10e39d527b61d5192a54a751fd7e4732233a2dd9ed 96 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:mmap/reserve!/1"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

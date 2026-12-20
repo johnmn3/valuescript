@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2litbitslo
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:69bd5fdc5a5fc3f422b5904d342e0785d6f8ef3037a09e553cd43d4bfc3b2d42 117
-module kbody k1.body sha256:51b448273fb3039e712e97d304d59f2346c00cbb7ae5dc6cca4c6f083f233853 11 mode=k1
+module kbody k1.body sha256:c78d1b5897ffe6594369a18e234c5664511ddf48bb86076ecbff8f7eac9ef569 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-litbits-lo"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f940
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9b0a41db53fd54cb1dec3a3b19f54f427fad91f760630056f0d9131ff64752c1 485
-module kbody k1.body sha256:d2304684d33de883999f435e9895a4b91b9d8061780b820c5c0aa71a0b646b7b 91 mode=k1
+module kbody k1.body sha256:3e06ea90860517d93c0b8724ea0a47ef9ad6479dea1cd9170d8763ab2c25ec0a 91 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:make-arity-fn/1"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

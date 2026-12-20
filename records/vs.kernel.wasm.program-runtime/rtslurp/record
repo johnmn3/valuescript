@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtslurp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0a38b06eeef36df6ed7b225f3d651f74e113fd25acc38d4266c26492f9eb667b 78
-module kbody k1.body sha256:b820a0169034cc18347f926d42caf2fce44b124a58d621629a492737f55c2ea6 7 mode=k1
+module kbody k1.body sha256:fda27d10983a09de1c16cdbb6eb6c262dc5ddbccedc83c76b6f10f11a40cf900 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.analyzer/rt-slurp"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

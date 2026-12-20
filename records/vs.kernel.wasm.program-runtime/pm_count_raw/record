@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_count_raw
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e0c543d2cb3ca6e44c2a16ce246dd03e30300a0ac982a173ce32065d253cc950 406
-module kbody k1.body sha256:2b1d4d6cad63a2354eca66a7f55a7506a69a25bc94a41c77940eec0e87c516cc 68 mode=k1
+module kbody k1.body sha256:d72fa9330717af2ab5c4165fd505c3c2e6658721c434e5cc1a4db5e0e8d37287 68 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-count-raw"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

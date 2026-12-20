@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_nextesc
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9e1a1a238617c1c43b43cb4da1bcac90ac35479929678aecffeb53ae2135daff 97
-module kbody k1.body sha256:3845038ef8b971c2b477485d90e9d5172e7dfbb862b978e741ba3a1ef96390a8 25 mode=k1
+module kbody k1.body sha256:6beef7c3855a7b0cba833d4cc5fa30a33ca21a63201732267aa27f59c062d5f0 25 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

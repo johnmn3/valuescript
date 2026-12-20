@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_policy_at_rest
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:113c161a0b0833e47f1aa15e126b9af21717a882f72ed5ff9fb77855bd797730 623
-module kbody k1.body sha256:729ab067e20c3e5b7e430524903c26fd3daf95282e784e454a11bff85825da0e 78 mode=k1
+module kbody k1.body sha256:e79a18d341eb4705e4da4291f1653305d741858eea6ac45f88e11dc2742d1f4e 78 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5

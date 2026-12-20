@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_kfmt_legacy
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:29710a83658a7ad04a8e4bbd748f8e28327a5d1868ea5a216fb4d3f1009b40a2 159
-module kbody k1.body sha256:8c9f4ae4b8d8d718c09e3bd9f4a106a18b1e486e182e5754f6c0085235665210 18 mode=k1
+module kbody k1.body sha256:8a8b1376c71f1d02df3dd806179d027e09bc448201be90e70c97f8058a647ea0 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-page-format-legacy"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
