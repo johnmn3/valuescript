@@ -3883,7 +3883,7 @@ test_kernel_modules() {
   inputs="$(find "$kw" "$VSROOT/src/vs/wasm" -maxdepth 1 -name '*.vs' 2>/dev/null) $VSROOT/scripts/kernel-module-build $VSROOT/scripts/kernel-rebuild $VSROOT/scripts/vs-wasm-leg $kw/valuescript.wasm"
   for m in $( for f in "$@"; do
     { printf '%s\n' "$f"; VS_SOURCE_DIR="${VS_SOURCE_DIR:-$dir}" lib_chain "$f"; } | while IFS= read -r f; do
-      case "$f" in "$VSROOT"|"$VSROOT"/*) continue ;; esac
+      case "$f" in ("$VSROOT"|"$VSROOT"/*) continue ;; esac
       grep -aq ':require-wasm' "$f" 2>/dev/null || continue
       grep -oE ':from "[a-z0-9_]+\.wasm"' "$f" | sed -E 's/.*:from "([a-z0-9_]+)\.wasm".*/\1/'
     done
