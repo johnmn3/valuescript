@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.net.URI/check-class" ["s" "k" "n" "ok?" "esc?" "what"] [1 :let "p" [2 :call "java.net.URI/scan-class" [3 :var "s"] [4 :var "k"] [5 :var "n"] [6 :var "ok?"] [7 :var "esc?"]] [8 :if [9 :any "no-axiom <"] [10 :call "java.net.URI/fail" [11 :var "s"] [12 :any "str of other than a text and a raw number"] [13 :var "p"]] [14 :const nil]]]]
 cost none :callee 2
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

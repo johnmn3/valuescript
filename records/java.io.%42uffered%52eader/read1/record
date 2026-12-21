@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.BufferedReader/read1" ["st" "len"] [1 :let "s" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom >="] [5 :if [6 :let "and__0" [7 :any "no-axiom >="] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom <"] [12 :if [13 :var "and__1"] [14 :any "no-axiom not"] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :call "java.io.Reader/-read-chars" [18 :any "no-axiom get"] [19 :var "len"]] [20 :any "op do"]] [21 :call "java.io.BufferedReader/read1-buffered" [22 :var "st"] [23 :var "len"]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
