@@ -139,3 +139,21 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   the naming fix (9:46 AM ET): `(str #'map)` = `#'cohost.core/map`, the two resolves different vars. A program's
   first `vs run` (p1.vs, the K6 front just built): 6 m 53 s; the same file again: 1 m 53 s (no run cache hit) —
   owed: the 1-second bar. Not yet measured: the walk with the new records, the 14 tests, usermanager.
+- 2026-12-20 (K6 lane, branch `claude/dreamy-meitner-3h03ct`, pair e08b72a305d97469) — measured on this pair:
+  usermanager-example serves 4/4 (GET /, /user/list, /user/form, POST /user/save on :8080); its first `vs run` ~35 min
+  end to end (the harvest refused at the slab and fell back, the compile ~12 min, the link ~6 min, the family's gcc the
+  rest), its second launch 11.2 s (instaparse's grammars built at load, 29 of 43 busy samples). `vs -e '(+ 1 2 3)'` 6 in
+  27-31 ms once the evaluator snapshot exists. The named tests (K6-SCOPE §4): under `vs test`, 9 of 14 files pass, 723
+  passed / 9 failed; `vs test` and `vs run` answer differently for one file (pkt_d1_ns 45/1 against 35/11), so the
+  surface is measured with `vs run`. After the host adapter's fixes (namespace fns, runtime var roots, classed
+  exceptions, tagged classes; family re-minted), `vs run` of the five that failed: pkt_a5_vars 42/0, pkt_a5_dynamic 74/0,
+  collate_a5a2smap 67/0, pkt_d1_var_surface 29/2, pkt_d1_ns 40/6 (was 18 failures, now 8). The eight are VS core's:
+  a cohost.core var served from records is in neither cohost.core's interns nor the registry's rows (its fn value is
+  the var block's +36), so prog-h-ns-own "clojure.core" answers the language's var and a surface `resolve` answers nil
+  (5); prog-h-has-root? reads only the row and the flags (1); ns-unmap leaves a refer and a row answering (2).
+  usermanager on b0ab8bdf857 (the adapter's fixes): 4/4 on each of four launches; the clean launch 11.5 s. Two launches
+  repeated whole work (measured, um201/um202): launch 2 (27.4 min) — the family re-mint moved the records tree's id, the
+  committed dev image's key no longer named it, launch 1 linked a new box image at 9:11 PM ET and filed its compile
+  under the old image's run-records key, so launch 2 found none (a landing re-keys the dev image with its records);
+  launch 3 (30.1 min) — the installed front rebuilt itself over the changed family sources, and the program's compiled
+  link missed under the new front. A launch after a launch that compiled is 11.5 s.
