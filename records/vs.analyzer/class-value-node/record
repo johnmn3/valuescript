@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/class-value-node" ["fqcn" "scope" "ns" "opts"] [1 :let "i" [2 :call "vs.analyzer-scope/-last-dot" [3 :var "fqcn"]] [4 :let "q" [5 :if [6 :any "no-axiom >"] [7 :any "no-axiom string-concat-3"] [8 :var "fqcn"]] [9 :call "vs.analyzer/make-call-node" [10 :call "vs.analyzer/make-var-node" [11 :call "vs.analyzer/__vs-internId" [12 :const :other]] [13 :const :other]] [14 :call "vs.analyzer/form-vec" [15 :call "vs.analyzer/reader-accum-push" [16 :call "vs.analyzer/reader-accum-new"] [17 :call "vs.analyzer/vs-analyze" [18 :var "q"] [19 :var "scope"] [20 :var "ns"] [21 :var "opts"]]]]]]]]
 cost none :callee 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

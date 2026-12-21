@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-apply-fold" ["mb" "node" "env"] [1 :let "seqslot" [2 :call "vs.jit-wasm/ir-local-slot" [3 :call "vs.jit-wasm/call-arg" [4 :var "node"] [5 :const 1]]] [6 :let "base" [7 :call "vs.jit-wasm/apply-base" [8 :var "mb"]] [9 :let "sacc" [10 :var "base"] [11 :let "si" [12 :any "no-axiom +"] [13 :let "sn" [14 :any "no-axiom +"] [15 :any "op do"]]]]]]]
 cost none :callee 3
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

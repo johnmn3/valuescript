@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-analyze-defmacro" ["form" "scope" "ns" "opts"] [1 :let "_m" [2 :any "no-axiom reset!"] [3 :let "pk" [4 :any "no-axiom deref"] [5 :let "pf" [6 :any "no-axiom deref"] [7 :let "k" [8 :if [9 :call "vs.analyzer/user-def-meta?" [10 :var "ns"]] [11 :const :other] [12 :const nil]] [13 :let "_" [14 :any "no-axiom reset!"] [15 :let "_'1" [16 :any "no-axiom reset!"] [17 :let "r" [18 :call "vs.analyzer/vs-analyze" [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-4" [21 :call "vs.analyzer/reader-symbol" [22 :const :other]] [23 :call "vs.analyzer/mx-defmacro!" [24 :var "form"] [25 :var "ns"]] [26 :any "no-axiom form-nth"] [27 :call "vs.analyzer/make-list" [28 :call "vs.analyzer/accumulator-2" [29 :call "vs.analyzer/reader-symbol" [30 :const :other]] [31 :any "no-axiom form-nth"]]]]] [32 :var "scope"] [33 :var "ns"] [34 :var "opts"]] [35 :any "op do"]]]]]]]]]
 cost none :any 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

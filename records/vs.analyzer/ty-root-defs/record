@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-root-defs" ["n0" "acc"] [1 :let "n" [2 :call "vs.analyzer/ty-node" [3 :var "n0"]] [4 :if [5 :any "no-axiom nil?"] [6 :var "acc"] [7 :if [8 :any "no-axiom ="] [9 :any "conj-receiver"] [10 :if [11 :any "no-axiom ="] [12 :let "arr" [13 :any "op interop-prop"] [14 :if [15 :any "no-axiom nil?"] [16 :var "acc"] [17 :loop [["i" [18 :const 0]] ["a" [19 :var "acc"]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom +"] [24 :call "vs.analyzer/ty-root-defs" [25 :any "no-axiom form-nth"] [26 :var "a"]]] [27 :var "a"]]]]] [28 :var "acc"]]]]]]
 cost none :callee 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

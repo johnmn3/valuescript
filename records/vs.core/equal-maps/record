@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/equal-maps" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/map-count"] [3 :if [4 :any "no-axiom not="] [5 :const :other] [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :let "ks" [10 :any "no-axiom vs.core/map-keys"] [11 :loop [["i" [12 :const 0]] ["ok" [13 :const :other]]] [14 :if [15 :any "no-axiom >="] [16 :var "ok"] [17 :let "k" [18 :any "no-axiom aget"] [19 :if [20 :any "no-axiom vs.core/map-has"] [21 :if [22 :any "no-axiom vs.core/vs-equal"] [23 :recur [24 :any "no-axiom +"] [25 :var "ok"]] [26 :recur [27 :any "no-axiom alength"] [28 :const :other]]] [29 :recur [30 :any "no-axiom alength"] [31 :const :other]]]]]]]]]]]
 cost none :any 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

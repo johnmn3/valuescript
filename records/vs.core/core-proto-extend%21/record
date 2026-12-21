@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/core-proto-extend!" ["p" "tk" "mname" "f"] [1 :if [2 :any "no-axiom vs.core/prog-h-inst-proto?"] [3 :let "q" [4 :any "no-axiom vs.core/inst-protocol"] [5 :let "is" [6 :any "no-axiom vs.core/-c2-get3"] [7 :let "m" [8 :any "no-axiom vs.core/-c2-get3"] [9 :any "op do"]]]] [10 :any "op throw"]]]
 cost none :any 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

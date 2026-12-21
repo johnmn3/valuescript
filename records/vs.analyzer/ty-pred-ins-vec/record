@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-pred-ins-vec" ["p"] [1 :let "h" [2 :any "no-axiom nth"] [3 :let "v" [4 :if [5 :any "no-axiom ="] [6 :if [7 :any "no-axiom nil?"] [8 :op "vector" []] [9 :call "vs.analyzer/ty-vvec-from" [10 :any "no-axiom nth"] [11 :const 0] [12 :op "vector" []]]] [13 :let "ix" [14 :call "vs.analyzer/ty-out-ix" [15 :var "h"]] [16 :loop [["i" [17 :if [18 :any "no-axiom ="] [19 :const 2] [20 :const 1]]] ["a" [21 :op "vector" []]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom +"] [26 :if [27 :if [28 :any "no-axiom nil?"] [29 :const :other] [30 :any "no-axiom not"]] [31 :call "vs.analyzer/ty-vvec-into" [32 :any "no-axiom nth"] [33 :var "a"]] [34 :var "a"]]] [35 :var "a"]]]]] [36 :if [37 :any "no-axiom <"] [38 :call "vs.analyzer/ty-cyc-vec" [39 :call "vs.analyzer/ty-pred-ins-into" [40 :var "p"] [41 :op "map" []]]] [42 :var "v"]]]]]
 cost none :any 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

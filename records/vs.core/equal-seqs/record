@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/equal-seqs" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/seq-count"] [3 :if [4 :any "no-axiom not="] [5 :const :other] [6 :let "la" [7 :if [8 :any "no-axiom ="] [9 :const nil] [10 :any "no-axiom vs.core/__vs-listSeqArm"]] [11 :let "lb" [12 :if [13 :any "no-axiom ="] [14 :const nil] [15 :any "no-axiom vs.core/__vs-listSeqArm"]] [16 :loop [["i" [17 :const 0]] ["ok" [18 :const :other]]] [19 :if [20 :any "no-axiom >="] [21 :var "ok"] [22 :if [23 :any "no-axiom vs.core/vs-equal"] [24 :recur [25 :any "no-axiom +"] [26 :var "ok"]] [27 :recur [28 :var "ca"] [29 :const :other]]]]]]]]]]
 cost none :any 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

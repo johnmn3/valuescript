@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-synth-unsupported-stub" ["mk-list" "mk-vec" "sym-fn" "f" "shape" "wm"] [1 :let "nparams" [2 :any "no-axiom form-count"] [3 :let "params" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "_" [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :any "op do"] [11 :const nil]]] [12 :let "msg" [13 :any "no-axiom str"] [14 :any "op call"]]]]]]
 cost none :any 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

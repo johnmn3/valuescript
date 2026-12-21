@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.reader/vs-cond-result" ["reader" "pairs0" "splicing"] [1 :let "mode" [2 :any "no-axiom deref"] [3 :let "pairs" [4 :call "vs.reader/make-list" [5 :var "pairs0"]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.reader/reader-error!" [9 :var "reader"] [10 :const :other]] [11 :if [12 :any "no-axiom ="] [13 :any "op throw"] [14 :if [15 :any "no-axiom ="] [16 :call "vs.reader/make-list" [17 :call "vs.reader/reader-accum-push" [18 :call "vs.reader/reader-accum-push" [19 :call "vs.reader/reader-accum-push" [20 :call "vs.reader/reader-accum-new"] [21 :call "vs.reader/reader-symbol" [22 :const :other] [23 :const :other]]] [24 :var "pairs"]] [25 :var "splicing"]]] [26 :call "vs.reader/vs-cond-select" [27 :var "reader"] [28 :var "pairs"] [29 :var "splicing"] [30 :const 0]]]]]]]]
 cost none :any 2
 layout value
-minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
