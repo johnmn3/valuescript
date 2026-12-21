@@ -141,3 +141,31 @@ If you push main first, C's push is refused (fast-forward only) and C stops; pos
 - darwin-aarch64: C cross-builds it now (programs + cross vs-aot from 1c710f71a25, cross-pack started 5:21 AM ET).
   teavm-driver: don't build either pack.
 - Then: pin both, check-pin, main through the hook, and John re-runs `bin/vs upgrade`.
+
+## 7:10 PM ET · C · landing 32 landed and pushed: pair 060057e1d8f42afd, re-stamped by itself; the RUN-TRIP root-caused
+- Branch `claude/brave-babbage-fnyrq0` @ **2585e9eee07bc** (pushed; TIER1 GREEN through the commit hook; ls-remote read back).
+  New box (the old container was gone): worktree of the branch at 184921a7b8b with records, engine pack fetched, landing 32 re-run.
+- **The RUN-TRIP, root-caused.** `vs build --land` installed the pair and the dev image, then threw `RUN-TRIP form 1484`
+  `StringIndexOutOfBoundsException "begin 116, end 281, length 274"` inside `restamp!` -> `mp/restamp-skip?`
+  (`src/vs/toolchain/mintplan.vs`): `mp/index-of` is a BYTE search, `subs`/`count` are the CHAR rows under unit N's
+  routing; the records-check text carries the 2-byte `·` separators — at this tree it is 274 chars and 282 bytes, the
+  RECORDS-CHECK line starts at byte 116 and ends at byte 281 (the exception's exact numbers). `land-records-commit`
+  had the same mix (`count porcelain` with byte index-of). Fixed in the same commit: `vs.core/byte-subs`/`byte-count`.
+- **The landing** (re-run from 1:13 PM ET, log /root/land-32.log): stale set 0; RECORDS-CHECK definitions 23985 · stale 0 ·
+  doubled 0; linked 060057e1d8f42afd (46,175,129 B, 20 min); SPEED-GATE new 23.89 s · previous 69b9c0351eaaff28 26.06 s ·
+  ratio 0.92 -> PASS; INSTALLED builder 060057e1d8f42afd core 4824cc914a2a58de kernel 7087696801130898 runtime
+  cba89232d69736b6; UNRESOLVED-CALLEES CLEAN; dev image 060057e1d8f42afd-0a85089dfc65a445 (46,903,809 B).
+- **THE RE-STAMP by C:** the universe mint rc 0 in 1,224 s (03:08 PM ET); eve's closure (149 sources, 4,409 requests) on
+  the landing's own macro image: session rc 0, 9,307 s, V 7,609, E 0, last P row 22,753 pages, provenance carried over
+  10,903 records; RECORDS-CHECK definitions 23985 · stale 0 · doubled 0 · minter 060057e1d8f42afd 20046 (06:16 PM ET).
+  No records committed between the dev image and the eve mint. Committed with the pair + dev image + records (20,059
+  files) at 2585e9eee07bc.
+- **Core size, measured (not fixed):** C's core 16,270,997 B / 8,998 names against landing 21's 4,162,302 B / 6,467. The
+  extra kept names are the compiler's own namespaces: vs.jit-wasm 1,485 (all 1,461 defs), vs.wasm.backend 389 (all 315),
+  vs.analyzer 318 (of 2,529), vs.jit.wasm-builder 103, vs.macros 52, vs.compiler-utils 30; vs.core is smaller (3,191 vs
+  3,462). The corpus records carry 71 eager (module meta) defs now (vs.core 19, vs.jit-wasm 38, vs.analyzer 11,
+  vs.wasm.backend 2, vs.macros 1) against 2,604 before the declared-def fix. Why those 71 stay eager is not yet pinned.
+- Note: the committed dev image's key names the pre-re-stamp records tree (0a85089dfc65a445); HEAD:records is now
+  8d8ad78fd917c275, so `landed-image` answers nil until a dev image is linked over the new tree (VS_CLI_SESSION_IMAGE
+  names the committed one meanwhile).
+- Running: `post32.sh --no-dev` (57 test files + the xfail dirs) on C, log /root/post32.log — first file still compiling.
