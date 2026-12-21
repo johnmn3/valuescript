@@ -125,6 +125,7 @@
    :loop-rebind-shadow? [[] "true when the host's compiler fails on a loop* binding a name an enclosing loop* binds (jank 0.1: C++ codegen, use of undeclared identifier 'sNN'): the codemod binds such a name under a fresh one and rebinds it with let* at the top of the body (recur is positional, so the loop is the same); default false"]
    :empty-queue     [[] "the host's empty persistent queue (clojure.lang.PersistentQueue/EMPTY), or nil"]
    :host-class      [['token] "the host's own class or interface a JVM class token names, or nil: instance? also asks it"]
+   :tagged-class    [['x] "the JVM class token (a symbol) of a map the host tags with a class of its own (VS's {:vs-type \"clojure.lang.Var$Unbound\" :var v}), or nil (the default): class-of asks it before naming a map a map"]
    :host-instance?  [['token 'x] "is x, an object that is not the host's own data, an instance of the JVM class token on this host? (default: instance? of :host-class)"]
    :class-instance? [['c 'x] "(instance? c x) for a class value c that is no JVM class token: a type user code defined, a host class (default: the host's instance?)"]
    :protocol-impl-style [[] ":clj when extend-protocol / extend-type take (m ([x] ...) ([x y] ...)); :per-arity when they take one clause per arity (basilisp)"]
@@ -477,6 +478,7 @@ namespace cohost_err {
     :java-statics {}
     :host-class (fn [_] nil)
     :host-instance? nil
+    :tagged-class (fn [_] nil)
     :shim-members! nil
     :math {}
     :upper-case (unsupported :upper-case)
@@ -692,6 +694,7 @@ namespace cohost_err {
 (defn meta* [x] ((cap :meta) x))
 (defn java-statics [] (get @installed :java-statics {}))
 (defn host-class [token] ((cap :host-class) token))
+(defn tagged-class [x] ((cap :tagged-class) x))
 (def ^:private host-classes (atom {}))
 (defn class-instance? [c x] ((cap :class-instance?) c x))
 (defn shim-members!

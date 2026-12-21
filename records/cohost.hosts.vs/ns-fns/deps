@@ -1,0 +1,16 @@
+alias
+all-ns
+clojure.core/merge
+create-ns
+find-ns
+intern
+ns-map
+ns-name
+ns-resolve
+ns-unmap
+remove-ns
+var-set
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

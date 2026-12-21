@@ -5,7 +5,7 @@
 ;; Widening is a reviewed edit plus release caps-change (a :cap-changes row); narrowing is always allowed.
 {:library "cohost/hosts.vs"
  :by "K6 lane (claude/dreamy-meitner-3h03ct) for John Newman"
- :why "K6 (THE DEFAULT CORE): cohost's cohost.hosts.vs, served from records with the family (vendor/cohost, minted by eve-mint); 69 records; :caps from release census of this tree, one :review path per capability; widened by wasi:cli/stderr, wasi:cli/stdout, wasi:io/poll (K6 merge of main 775cfae3270, 2026-12-17: release census of the merged records; main's vs.core reaches them, e.g. task-loop!/Thread/sleep, rt-write)"
+ :why "K6 (THE DEFAULT CORE): cohost's cohost.hosts.vs, served from records with the family (vendor/cohost, minted by eve-mint); 69 records; :caps from release census of this tree, one :review path per capability; widened by wasi:cli/stderr, wasi:cli/stdout, wasi:io/poll (K6 merge of main 775cfae3270, 2026-12-17: release census of the merged records; main's vs.core reaches them, e.g. task-loop!/Thread/sleep, rt-write); ns-fns joins :dynamic-records (2026-12-20: the namespace fns the shim takes from the host; it names intern)"
  :namespaces #{"cohost.hosts.vs"}
  :caps #{"wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"}
  :review {"wasi:cli/stdin" "cohost.hosts.vs/adapter -> vs.interop/-spit -> … -> vs.core/prog-h-stdin-more -> wasi/fd-read (19 hops)"
@@ -29,6 +29,7 @@
                    "cohost.hosts.vs/ensure-bare-ns!" "names eval"
                    "cohost.hosts.vs/host-eval" "names eval"
                    "cohost.hosts.vs/mark-macro!" "names alter-var-root"
+                   "cohost.hosts.vs/ns-fns" "names intern (the namespace fns the shim's Namespace-find, -intern, -unmap and Compiler-maybeResolveIn take from the host, 2026-12-20)"
                    "cohost.hosts.vs/refer!" "names eval"
                    "cohost.hosts.vs/refer-all!" "names eval"
                    "cohost.hosts.vs/refer-from-core!" "names eval"

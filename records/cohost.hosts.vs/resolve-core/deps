@@ -1,6 +1,7 @@
 clojure.core/merge
 cohost.hosts.vs-core-fns/fns
 cohost.hosts.vs/core-macro?
+cohost.hosts.vs/ns-fns
 contains?
 list
 name

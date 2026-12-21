@@ -1,0 +1,11 @@
+vs-record 1
+name clo-03c5df3de4c7d0c9
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ca0912f7b34b440fc0d22991e6e9f46a5148438304f87d59c10ea9aa57d23bed 259
+module clo-03c5df3de4c7d0c9 clo-03c5df3de4c7d0c9.wasm sha256:c916364f8b7e7648bd6ab9e8784526772cf4a3649f400a619336e07f60a6a34f 495 kind=1 cid=clo-03c5df3de4c7d0c9 capc=0 argc=1 arity=65
+leaf clo-03c5df3de4c7d0c9 0 "\x01Double\x00isNaN"
+leaf clo-03c5df3de4c7d0c9 1 "list"
+leaf clo-03c5df3de4c7d0c9 2 "concat"
+leaf clo-03c5df3de4c7d0c9 3 "seq"
+layout value
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

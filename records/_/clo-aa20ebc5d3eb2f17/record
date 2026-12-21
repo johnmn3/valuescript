@@ -1,0 +1,19 @@
+vs-record 1
+name clo-aa20ebc5d3eb2f17
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-aa20ebc5d3eb2f17 clo-aa20ebc5d3eb2f17.wasm sha256:f1968faa096fc3297350dd9e6c953bfe3b178436f629a1a51142e6c66579e780 2224 kind=1 cid=clo-aa20ebc5d3eb2f17 capc=2 argc=1 arity=67
+leaf clo-aa20ebc5d3eb2f17 0 "number?"
+leaf clo-aa20ebc5d3eb2f17 1 "cohost.shim/h-sb-append!"
+leaf clo-aa20ebc5d3eb2f17 2 "lookup-value"
+leaf clo-aa20ebc5d3eb2f17 3 "\x04 "
+leaf clo-aa20ebc5d3eb2f17 4 "vs.core/num-equals"
+leaf clo-aa20ebc5d3eb2f17 5 "\x04\x09"
+leaf clo-aa20ebc5d3eb2f17 6 "\x04\x0a"
+leaf clo-aa20ebc5d3eb2f17 7 "\x04\x0d"
+leaf clo-aa20ebc5d3eb2f17 8 "\x04\x0c"
+leaf clo-aa20ebc5d3eb2f17 9 "\x04,"
+leaf clo-aa20ebc5d3eb2f17 10 "\x04;"
+leaf clo-aa20ebc5d3eb2f17 11 "vs.core/num-not-equals"
+layout value collection
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/<=
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d5bb8f1780d51b904b69470f7f7daa5b1edb44f0ff426a7c6814d39ef2c7791c 475
-module meta meta.wasm sha256:ae3fcd85adf135ba0cc5839c9cbaebcb736596a6fa9f30f81caa98d60d6b9ed1 995 kind=0
+module meta meta.wasm sha256:c0559bfd76b0c4320c93c37e16cb60cb2e6a120ce3457cd92c7b053b6dcff9a0 995 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:41ca4f931d4b7f98c445cef69dea7bb3cec2b27fcdc47d33cac14f8b613207a9 531 kind=1 arity=66
 leaf meta 0 "cohost.core/<="
@@ -23,7 +23,7 @@ leaf meta 14 "list"
 leaf meta 15 "\x02:doc"
 leaf meta 16 "Returns non-nil if nums are in monotonically non-decreasing order,\x0a  otherwise false."
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-0306c9fcacef06bc"
+leaf meta 18 "clo-767b66f57693cbb5"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "merge"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/<=" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b,d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257,8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-cabedb2e45f598eb
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:19717e7a183f64b76f32fd09394c2e1f5a3c5aed3e4d028f9061e11f1c8ce4cf 306
+module clo-cabedb2e45f598eb clo-cabedb2e45f598eb.wasm sha256:c9e78fd8ac445f4339674b9ff9928459e7d10ce30e3bd5b0e577b479a81722b8 563 kind=1 cid=clo-cabedb2e45f598eb capc=0 argc=1 arity=65
+leaf clo-cabedb2e45f598eb 0 "\x01."
+leaf clo-cabedb2e45f598eb 1 "list"
+leaf clo-cabedb2e45f598eb 2 "\x01clojure.lang.RT"
+leaf clo-cabedb2e45f598eb 3 "\x01cohost.core\x00aclone"
+leaf clo-cabedb2e45f598eb 4 "concat"
+leaf clo-cabedb2e45f598eb 5 "seq"
+layout value
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

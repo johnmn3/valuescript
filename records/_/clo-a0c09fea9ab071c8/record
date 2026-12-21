@@ -1,0 +1,24 @@
+vs-record 1
+name clo-a0c09fea9ab071c8
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cb5a73311a498ec98905b7ee6b8180f0c114c4650c1a2c832df169c472c48735 3737
+module clo-a0c09fea9ab071c8 clo-a0c09fea9ab071c8.wasm sha256:44d5efd4d1de32f1c50656f3f2b2ef6cb75ab26db78eb2c2ac44f1277c4abffe 3644 kind=1 cid=clo-a0c09fea9ab071c8 capc=2 argc=0 arity=66
+leaf clo-a0c09fea9ab071c8 0 "vs.core/rt-indexed?"
+leaf clo-a0c09fea9ab071c8 1 "vs.core/rt-count-raw"
+leaf clo-a0c09fea9ab071c8 2 "vs.core/char-count"
+leaf clo-a0c09fea9ab071c8 3 "vs.core/rt-lng-bits"
+leaf clo-a0c09fea9ab071c8 4 "vs.core/rt-nth-door"
+leaf clo-a0c09fea9ab071c8 5 "vs.core/prog--nth--2"
+leaf clo-a0c09fea9ab071c8 6 "cohost.shim/token-ancestors"
+leaf clo-a0c09fea9ab071c8 7 "lookup-value"
+leaf clo-a0c09fea9ab071c8 8 "contains?"
+leaf clo-a0c09fea9ab071c8 9 "reduced"
+leaf clo-a0c09fea9ab071c8 10 "reduced?"
+leaf clo-a0c09fea9ab071c8 11 "unreduced"
+leaf clo-a0c09fea9ab071c8 12 "vs.core/rt-range-parts"
+leaf clo-a0c09fea9ab071c8 13 "vs.core/num-long"
+leaf clo-a0c09fea9ab071c8 14 "seq"
+leaf clo-a0c09fea9ab071c8 15 "first"
+leaf clo-a0c09fea9ab071c8 16 "next"
+layout value
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

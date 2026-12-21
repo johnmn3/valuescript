@@ -7,8 +7,11 @@ clojure.core/nth
 clojure.core/seq
 cohost.adapter/try-all
 cohost.hosts.vs-core-fns/fns
+cohost.hosts.vs/ns-fns
+cohost.hosts.vs/runtime-roots
 constantly
 list
+merge
 nil?
 ns-resolve
 push-thread-bindings

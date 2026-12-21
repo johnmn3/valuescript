@@ -68,8 +68,26 @@
 ;; namespace, *1 *2 *3 *e to a REPL. MEASURED before (rec3, clojure.core.reducers alone, 2026-12-15): RUN-TRIP form 14
 ;; "Can't change/establish root binding of: *warn-on-reflection* with set". Pushed here, by the load's one record that
 ;; resolves core Vars by name (release/caps/cohost/hosts.vs.caps.edn's :dynamic-records), not by a record of its own
+;; THE NAMESPACE FNS: the namespace and var fns VS defines that the vocabulary's list leaves out (its generator reads the
+;; REPL vocabulary, which names none of them). Rooted and answered like the list's, so the shim's Namespace and Var
+;; stand-ins (Namespace-find, -getMappings, -unmap, Compiler-maybeResolveIn, …: `(host-fn 'find-ns …)`) take VS's own,
+;; and a namespace's map, resolve and find-var read VS's namespaces. MEASURED before (2026-12-20 7:00 PM ET, `vs run
+;; test/vs/pkt_d1_ns_test.vs` on the default core, pair e08b72a305d97469): 35 passed, 11 failed — find-var threw
+;; "cohost.shim: find-ns is not available on this host", (get (ns-map *ns*) 'inc) and (resolve 'inc) were nil
+(def ^:private ns-fns
+  {"alias" alias "all-ns" all-ns "create-ns" create-ns "find-ns" find-ns "intern" intern "ns-map" ns-map
+   "ns-name" ns-name "ns-resolve" ns-resolve "ns-unmap" ns-unmap "remove-ns" remove-ns "var-set" var-set})
+
+;; THE RUNTIME VARS' ROOTS: the dynamic vars the JVM's runtime creates (cohost.policy runtime-vars) that cohost.core
+;; refers from VS read as VS compiles them, but VS's resolve answers a var with no root for three of them, so the
+;; referred var read nil. Rooted here with VS's own values, as the fns are. MEASURED before (2026-12-20 7:05 PM ET, `vs run
+;; test/vs/pkt_a5_dynamic_test.vs` on the default core): 71 passed, 3 failed — *print-meta*, *data-readers* and *assert*
+;; read nil; `vs -e` on VS's core: (var-get (ns-resolve 'clojure.core '*assert*)) nil
+(def ^:private runtime-roots
+  {"*print-meta*" *print-meta* "*data-readers*" *data-readers* "*assert*" *assert*})
+
 (defn- root-core-vars! []
-  (doseq [[n f] core-fns/fns]
+  (doseq [[n f] (merge core-fns/fns ns-fns runtime-roots)]
     (when-let [v (ns-resolve 'clojure.core (symbol n))]
       (when (nil? (var-get v)) (alter-var-root v (constantly f)))))
   (let [m (reduce (fn [m s]
@@ -83,7 +101,7 @@
 (defn- core-macro? [sym] (boolean (vs.macros/builtin-macro-name? (name sym))))
 
 (defn- resolve-core [sym]
-  (when (or (contains? core-fns/fns (name sym)) (core-macro? sym))
+  (when (or (contains? core-fns/fns (name sym)) (contains? ns-fns (name sym)) (core-macro? sym))
     (ns-resolve 'clojure.core sym)))
 
 (defn- macro-var? [v]
@@ -448,6 +466,23 @@
    :lazy-seq (fn [f] (lazy-seq* f))
    :delay (fn [f] (delay* f))
    :exception? (fn [x] (instance? Throwable x))
+   ;; the shim's raises are VS's own throwables ({:vs-type "<fqcn>" :message m}, vs.core prog-h-throwable), so a
+   ;; `catch` selects them by class, as the JVM does. MEASURED before (pkt_d1_ns under `vs run`, pair e08b72a305d97469):
+   ;; (try (find-var 'inc) (catch IllegalArgumentException e (ex-message e))) threw "Symbol must be namespace-qualified"
+   ;; past the catch — the shim raised an ex-info carrying {:cohost/class …}, which no class catch matches
+   :new-exception (fn [klass msg cause]
+                    (let [t (vs.core/prog-h-throwable (str klass) msg)]
+                      (if (some? cause) (assoc t :cause cause) t)))
+   :exception-class (fn [e] (let [t (get e :vs-type)] (if (string? t) (symbol t) 'RuntimeException)))
+   ;; a value VS tags with its clojure.lang class ({:vs-type "clojure.lang.Var$Unbound" :var v}, vs.core
+   ;; prog-h-unbound): class-of answers that class, not the map's. MEASURED before (pkt_d1_var_surface under `vs run`):
+   ;; (.getName (class (var-get #'*vub*))) "clojure.lang.PersistentArrayMap". A throwable's class is class-of's own arm
+   :tagged-class (fn [x]
+                  (let [t (get x :vs-type)]
+                    (when (and (string? t) (string/starts-with? t "clojure.lang.")
+                               (not (string/ends-with? t "Exception")) (not (string/ends-with? t "ExceptionInfo"))
+                               (not (string/ends-with? t "Error")))
+                      (symbol t))))
    :transient? (fn [x] (transient? x))
    :lazy-seq? (fn [x] (instance? clojure.lang.LazySeq x))
    :atom? (fn [x] (atom? x))

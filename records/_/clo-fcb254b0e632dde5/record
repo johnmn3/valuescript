@@ -1,0 +1,13 @@
+vs-record 1
+name clo-fcb254b0e632dde5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3fbb3ff82dbff18752eed9fbc71e83b0af4351981b3e2fba5a0370b168d3e5c3 340
+module clo-fcb254b0e632dde5 clo-fcb254b0e632dde5.wasm sha256:bfa3706e91fcb24cf192686b081d0c12844aa459b455d1a25712038602d57e50 605 kind=1 cid=clo-fcb254b0e632dde5 capc=0 argc=2 arity=66
+leaf clo-fcb254b0e632dde5 0 "\x01."
+leaf clo-fcb254b0e632dde5 1 "list"
+leaf clo-fcb254b0e632dde5 2 "\x01clojure.lang.Numbers"
+leaf clo-fcb254b0e632dde5 3 "\x01cohost.core\x00remainder"
+leaf clo-fcb254b0e632dde5 4 "concat"
+leaf clo-fcb254b0e632dde5 5 "seq"
+layout value
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

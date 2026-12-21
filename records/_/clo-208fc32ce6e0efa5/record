@@ -1,0 +1,13 @@
+vs-record 1
+name clo-208fc32ce6e0efa5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cf08ea4ee6f6bbce5eaaa2de2d45e7457eec1c82bb3477117b5fd4eb7ab8931d 264
+module clo-208fc32ce6e0efa5 clo-208fc32ce6e0efa5.wasm sha256:718dec694eba37a81e9c498dfc7b604d06f1e8efffe75a1ba5c004a125999dae 567 kind=1 cid=clo-208fc32ce6e0efa5 capc=0 argc=1 arity=65
+leaf clo-208fc32ce6e0efa5 0 "\x01."
+leaf clo-208fc32ce6e0efa5 1 "list"
+leaf clo-208fc32ce6e0efa5 2 "\x01clojure.lang.RT"
+leaf clo-208fc32ce6e0efa5 3 "\x01cohost.core\x00doubleCast"
+leaf clo-208fc32ce6e0efa5 4 "concat"
+leaf clo-208fc32ce6e0efa5 5 "seq"
+layout value
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

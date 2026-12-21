@@ -1,0 +1,15 @@
+vs-record 1
+name clo-0f9b91b9b9e377cd
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
+module clo-0f9b91b9b9e377cd clo-0f9b91b9b9e377cd.wasm sha256:aad50e6fc664458060aaa5035c8f82c7ae4f11dbe20abb16625a2efb3ffd9140 722 kind=1 cid=clo-0f9b91b9b9e377cd capc=2 argc=0 arity=66
+leaf clo-0f9b91b9b9e377cd 0 "seq"
+leaf clo-0f9b91b9b9e377cd 1 "first"
+leaf clo-0f9b91b9b9e377cd 2 "cohost.thread/deref-future"
+leaf clo-0f9b91b9b9e377cd 3 "rest"
+leaf clo-0f9b91b9b9e377cd 4 "clo-03514102a0963ae2"
+leaf clo-0f9b91b9b9e377cd 5 "cons"
+leaf clo-0f9b91b9b9e377cd 6 "make-fn-value"
+leaf clo-0f9b91b9b9e377cd 7 "map"
+layout value
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

@@ -1,0 +1,28 @@
+vs-record 1
+name clo-ccfde27ea1ed5bae
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a1dc8a70034415fe54f2c361f9a665c1ed348f024a73e7285038b7400ac85c73 1237
+module clo-ccfde27ea1ed5bae clo-ccfde27ea1ed5bae.wasm sha256:cc684576dc1755ff674852b9cfdee6e3776316b5eaff930421941d1a7206eef8 1915 kind=1 cid=clo-ccfde27ea1ed5bae capc=3 argc=0 arity=67
+leaf clo-ccfde27ea1ed5bae 0 "cohost.core/seq"
+leaf clo-ccfde27ea1ed5bae 1 "lookup-value"
+leaf clo-ccfde27ea1ed5bae 2 "cohost.core/chunked-seq?"
+leaf clo-ccfde27ea1ed5bae 3 "cohost.core/chunk-first"
+leaf clo-ccfde27ea1ed5bae 4 "cohost.core/count"
+leaf clo-ccfde27ea1ed5bae 5 "cohost.core/chunk-buffer"
+leaf clo-ccfde27ea1ed5bae 6 "cohost.shim/RT-longCast"
+leaf clo-ccfde27ea1ed5bae 7 "cohost.core/<"
+leaf clo-ccfde27ea1ed5bae 8 "cohost.core/+"
+leaf clo-ccfde27ea1ed5bae 9 "cohost.core/dot$nth"
+leaf clo-ccfde27ea1ed5bae 10 "cohost.shim/Util-identical"
+leaf clo-ccfde27ea1ed5bae 11 "cohost.core/chunk-append"
+leaf clo-ccfde27ea1ed5bae 12 "cohost.shim/Numbers-unchecked_inc"
+leaf clo-ccfde27ea1ed5bae 13 "cohost.core/chunk-cons"
+leaf clo-ccfde27ea1ed5bae 14 "cohost.core/chunk"
+leaf clo-ccfde27ea1ed5bae 15 "cohost.core/chunk-rest"
+leaf clo-ccfde27ea1ed5bae 16 "clo-1034dc4b12e136c0"
+leaf clo-ccfde27ea1ed5bae 17 "cohost.core/first"
+leaf clo-ccfde27ea1ed5bae 18 "cohost.shim/Numbers-inc"
+leaf clo-ccfde27ea1ed5bae 19 "cohost.core/rest"
+leaf clo-ccfde27ea1ed5bae 20 "cohost.core/cons"
+layout value collection
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

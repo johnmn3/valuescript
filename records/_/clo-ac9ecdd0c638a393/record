@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ac9ecdd0c638a393
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
+module clo-ac9ecdd0c638a393 clo-ac9ecdd0c638a393.wasm sha256:82601c2247063bef30bb43c66cc2c44bb6d1884a4771f9be7e3639af4b7d941f 541 kind=1 cid=clo-ac9ecdd0c638a393 capc=1 argc=0 arity=65
+leaf clo-ac9ecdd0c638a393 0 "clo-34c8f6ec6c15d145"
+leaf clo-ac9ecdd0c638a393 1 "lazy-seq*"
+layout value
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc

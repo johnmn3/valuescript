@@ -558,12 +558,15 @@
     ;; a layer atom (unit 5) IS a clojure.lang.Atom through the
     ;; facade; before the map branch, which would name it a map
     (atom-layer/atom-value? x) 'clojure.lang.Atom
-    (map? x) (cond ;; an Eve-backed map is a hash map at the seam
+    ;; a map the host tags with a class of its own (adapter :tagged-class): VS's unbound root is
+    ;; {:vs-type "clojure.lang.Var$Unbound" :var v}, its class Var$Unbound, not a map's
+    (map? x) (or (host/tagged-class x)
+               (cond ;; an Eve-backed map is a hash map at the seam
                    ;; (unit 4): Eve has the one map type
                    (memory/eve-backed? x) 'clojure.lang.PersistentHashMap
                    (h-sorted? x) 'clojure.lang.PersistentTreeMap
                    (hash-map-kind? x) 'clojure.lang.PersistentHashMap
-                   :else 'clojure.lang.PersistentArrayMap)
+                   :else 'clojure.lang.PersistentArrayMap))
     (host-queue? x) 'clojure.lang.PersistentQueue
     (set? x) (if (h-sorted? x) 'clojure.lang.PersistentTreeSet 'clojure.lang.PersistentHashSet)
     (host-seq-token x) (host-seq-token x)

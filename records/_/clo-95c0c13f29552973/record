@@ -1,0 +1,13 @@
+vs-record 1
+name clo-95c0c13f29552973
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cb5a73311a498ec98905b7ee6b8180f0c114c4650c1a2c832df169c472c48735 3737
+module clo-95c0c13f29552973 clo-95c0c13f29552973.wasm sha256:100e913c66e1a71785341efbcb8bc902b1627773c3d0c0e77774db70a0274fcd 1701 kind=1 cid=clo-95c0c13f29552973 capc=1 argc=2 arity=67
+leaf clo-95c0c13f29552973 0 "vs.core/rt-count-raw"
+leaf clo-95c0c13f29552973 1 "vs.core/char-count"
+leaf clo-95c0c13f29552973 2 "vs.core/rt-lng-bits"
+leaf clo-95c0c13f29552973 3 "vs.core/rt-nth-door"
+leaf clo-95c0c13f29552973 4 "vs.core/prog--nth--2"
+leaf clo-95c0c13f29552973 5 "reduced?"
+layout value collection
+minter e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc
