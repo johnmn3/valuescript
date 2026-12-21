@@ -157,3 +157,17 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   under the old image's run-records key, so launch 2 found none (a landing re-keys the dev image with its records);
   launch 3 (30.1 min) — the installed front rebuilt itself over the changed family sources, and the program's compiled
   link missed under the new front. A launch after a launch that compiled is 11.5 s.
+- 2026-12-21 (K6 lane, branch `claude/dreamy-meitner-3h03ct`, pair d3831ba2b7643aee, dc3b66146bf) — the core landing
+  (8511f4b3cf5, 01fac36db56, 8cfe5eef79c: refers of a served namespace resolve, a served def has a stored root, ns-unmap
+  unmaps; speed gate 13.24 s against 13.22 s, ratio 1.00; records check stale 0 over 31,645 definitions) and the REPL
+  evaluator's doors (dc3b66146bf). Measured on this pair: the five named files that failed, under `vs run`:
+  pkt_d1_var_surface 30/1, pkt_d1_ns 45/1, pkt_a5_dynamic 74/0, collate_a5a2smap 67/0, pkt_a5_vars 42/0 — 258 passed,
+  2 failed (was 8). The two are `(= #'clojure.core/inc #'clojure.core/inc)`'s identity of a referred var with the
+  language's (Var/find, ns-resolve of clojure.core answering cohost's var), which needs a "cohost.core has loaded" guard
+  first: the shim's own host lookups go through the same path. usermanager-example 4/4 on both launches: the first
+  `vs run` 26.3 min to 8080 (the harvest session trapped at load 275 of 289 — `unreachable`, exit 134, 20,406 records
+  loaded, 10 min — then the run's session compiled the program, ~12 min, the native build the rest), the second 11.5 s.
+  `vs -e '(+ 1 2 3)'` 6 in 40 ms on this commit's evaluator, and `(get m k)`, `(nth v i)`, `(str a b)`, conj!, assoc!,
+  reset! 39-44 ms: before dc3b66146bf each raised in the evaluator ("Unable to resolve symbol: vs.core/rt-str2-door",
+  the analyzer's doors had no row there) and took the compiled route, `(str "a" 1)` 435 s. The first `-e` at a new
+  commit builds that commit's evaluator (178 s here; on a fresh clone the engine pack carries it).

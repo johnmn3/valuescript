@@ -31,6 +31,13 @@
 (def copies ["test/vs/u7_scoreboard_claims_test.vs" "test/xfail/type-system/u7/u7_scoreboard_claims_test.vs"])
 (def checker "src/vs/cost/check.vs")
 
+;; a record's qualified name is its `name` line, not its directory: the tree escapes a name's capitals and a few other
+;; bytes (`%43` for C), and a `cost callee` line names the callee as written. MEASURED before (2026-12-21, records at
+;; 01fac36db56): java.util.Comparator/nullsFirst's `cost callee java.util.Comparator/-nulls …` read CALLEE, the callee
+;; listed under records/java.util.%43omparator/-nulls (15 rows over the Comparator's five callers)
+(defn- record-name [raw fallback]
+  (or (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) (str/split-lines raw)) fallback))
+
 (defn- records-of [root]   ;; [[qualified raw] …], namespaces then names in the directory's order
   (reduce (fn [out ns]
             (let [nd (str root "/" ns)]
@@ -38,7 +45,7 @@
                 out
                 (reduce (fn [out n]
                           (let [p (str nd "/" n "/record")]
-                            (if (rec/exists? p) (conj out [(str ns "/" n) (slurp p)]) out)))
+                            (if (rec/exists? p) (let [raw (slurp p)] (conj out [(record-name raw (str ns "/" n)) raw])) out)))
                         out (or (rec/list-dir nd) [])))))
           [] (or (rec/list-dir root) [])))
 
