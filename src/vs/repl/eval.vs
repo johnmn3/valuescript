@@ -270,13 +270,41 @@
         (let [pa (program-var-any qn)] (and (some? pa) (some? (vs.core/prog-h-var-get-forced pa)))) [:p qn]
         :else nil))
 
+;; THE DOORS AT THE CALL, evaluated (analyzer.vs gd-get-form, gd-nth-form, sd-str-form, td-form, rd-reset-form): a
+;; program namespace's (get c k), (nth v i), (str a b), (conj! t x), (assoc! t k x) and (reset! a v) reach the
+;; evaluator as a kernel row's first step, then the core arm on a miss. The kernel rows are the compiled path's; here
+;; each door answers its miss — the operand the site tells "no door" by (rt-same?), or for conj! / assoc!, whose hit is
+;; t itself, a word that is never t — and the site calls the core arm, which this table also holds.
+;; MEASURED before (pair d3831ba2b7643aee, this commit's -e snapshot, 2026-12-21): `vs -e '(get {:a 1} :a)'`,
+;; `(nth [1 2] 1)` and `(str "a" 1)` raised "Unable to resolve symbol: vs.core/rt-str2-door" (exit 75), and every one
+;; fell to the compiled route: (str "a" 1) printed a1 after 435 s.
+(def door-miss (atom :vs.repl/door-miss))   ;; a fresh block: identical? to no transient
+(def door-rows
+  {"rt-get-door" (fn [c k d] c)
+   "rt-nth-door" (fn [v i] v)
+   "rt-str2-door" (fn [a b] a)
+   "rt-reset-door" (fn [a v] a)
+   "rt-conj-door" (fn [t x] door-miss)
+   "rt-assoc-door" (fn [t k x] door-miss)
+   "rt-same?" (fn [a b] (identical? a b))
+   ;; the core arms the site calls on a miss: core's own functions, held as values
+   "prog--get--2" get "prog--get--3" get "prog--nth--2" nth "prog--str--2" str
+   "prog--conj!--2" conj! "prog--assoc!--3" assoc! "prog--reset!--2" reset!})
+
 (defn resolve-key
   "where a symbol's name as the analyzer left it lives (lookup-key's answer), the session vars aside"
   [nm]
   (let [[nsp base] (split-name nm)]
     (if nsp
       (or (lookup-key (str nsp "/" base))
-          (if (or (= nsp "clojure.core") (= nsp "vs.core") (contains? -own-fns base)) (lookup-key base) nil)
+          ;; cohost.core/x too (THE DEFAULT CORE, PLAN K6): a program on the surface refers cohost.core's publics, so the
+          ;; session reads its bare names as cohost.core/x — and a program carries only the rows it calls. A row it does
+          ;; not carry is the core name's. MEASURED before (2026-12-21, pkt_c2_eval_repl_test under `vs run`):
+          ;; `(eval '(+ 1 2))` threw "Unable to resolve symbol: cohost.core/+", 10 of the file's assertions with it
+          (if (or (= nsp "clojure.core") (= nsp "vs.core") (= nsp "cohost.core") (contains? -own-fns base)) (lookup-key base) nil)
+          (if (= nsp "vs.core")
+            (if (contains? door-rows base) [:v (get door-rows base) nm] nil)
+            nil)
           ;; a host-installed name (host-names) is the user namespace's var, from every namespace
           (if (some (fn [h] (= h base)) @host-names) (lookup-key (str "user/" base)) nil))
       (or (lookup-key (str (current-ns) "/" nm))

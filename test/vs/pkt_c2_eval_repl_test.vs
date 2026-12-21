@@ -60,3 +60,17 @@
   (is (= 9 (do (in-ns 'pkt-c2-elsewhere) (eval '(def z 9)) (eval 'z))))
   (in-ns 'pkt-c2-eval-repl-test)
   (is (= 9 (eval 'pkt-c2-elsewhere/z))))
+
+;; THE DOORS AT THE CALL, evaluated (vs.repl.eval door-rows): the analyzer gives a program namespace's get, nth, str,
+;; conj!, assoc! and reset! a kernel row's first step; the evaluator answers each door's miss and runs the core arm.
+;; MEASURED before (2026-12-21, pair d3831ba2b7643aee): each raised "Unable to resolve symbol: vs.core/rt-…-door".
+(deftest eval-runs-the-doors
+  (is (= 1 (eval '(get {:a 1} :a))))
+  (is (= 9 (eval '(get {:a 1} :b 9))))
+  (is (= 1 (eval '(:a {:a 1}))))
+  (is (= 2 (eval '(nth [1 2] 1))))
+  (is (= "a1" (eval '(str "a" 1))))
+  (is (= "x1" (eval '(let [a "x" b 1] (str a b)))))
+  (is (= [1 2] (eval '(persistent! (conj! (transient [1]) 2)))))
+  (is (= {:a 1} (eval '(persistent! (assoc! (transient {}) :a 1)))))
+  (is (= 5 (eval '(let [at (atom 0)] (reset! at 5) @at)))))
