@@ -1811,6 +1811,20 @@
                                          (atom {:name nm :r0 i :nr 1 :idxs [i] :s nil :e nil :deps nil :source src :req rid :seq 0 :inline []})))))
             result (sort-strs (vec (keys pool))))))
 
+(defn va-late-definer
+  "the request a rest arm `\\x01va<ns>/<name>` (nm) is a LATE body of, by the V row its var printed as `#'va<ns>/<name>`
+   (vdef: a V row's text past `#'` -> its request), or nil: only a request other than rid, the one whose records hold
+   the arm. In its own request the arm is no late body: it stays in its form's group, with the metadata records its def
+   wrote before it (a defmacro's `:macro`), as main's walk keeps it. MEASURED before (2026-12-21, pair
+   d3831ba2b7643aee): eve.host's `(defcore)` writes ~55 defmacros in one form; their V rows print `#'vaeve.host/double`
+   …, so each rest arm was cut from its form here and written as a record of its fn alone, and the forms' metadata
+   records fell to `eve.host/__form2`, where each overwrote the last (vswap!'s stood). A program on eve's served stream
+   then read `eve.host/double`'s var without `:macro`, compiled `(double x)` as a call, and stopped `RUN-TRIP form …
+   eve.host/double` (host smoke's fetch_on_miss on wasmtime and Node, through eve.net.codec)"
+  [vdef nm rid]
+  (let [d (get vdef (subs nm 1))]
+    (when (and (some? d) (not= d rid)) d)))
+
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
    source -> [unit atom …]"
@@ -1894,7 +1908,7 @@
                 (and (named-kind? r) (not (clo? nm)))
                 (let [dr (get vdef nm)
                       dr (if (and (nil? dr) (va? nm)) (get vdef (subs nm 3)) dr)
-                      dr (if (and (nil? dr) (va? nm)) (get vdef (subs nm 1)) dr)
+                      dr (if (and (nil? dr) (va? nm)) (va-late-definer vdef nm rid) dr)
                       dr (if (and (nil? dr) (not (in-req? rid))) (get firstleaf nm) dr)
                       cur (when (and (some? dr) (in-req? dr)) nm)]
                   (when cur

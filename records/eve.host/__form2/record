@@ -2,40 +2,29 @@ vs-record 1
 name eve.host/__form2
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
-module meta meta.wasm sha256:23f92ebc9e580c7539cd21a3c71ab1a75513739645fdad917f4c6ec25b610f20 539 kind=0
-module meta.1 meta.1.wasm sha256:aacb314763a4141f7539c379feb4dc11f73592c27b35f5e23cd31b11ad302f2a 798 kind=0
-module meta.2 meta.2.wasm sha256:23f92ebc9e580c7539cd21a3c71ab1a75513739645fdad917f4c6ec25b610f20 539 kind=0
-module meta.3 meta.3.wasm sha256:84e8b30621b1239547bb4199d65c44b27e7ad5298f2c802eb24529f865137e5d 447 kind=0
-leaf meta 0 "\x01vaeve.host/vswap!"
+module meta meta.wasm sha256:ce8df50477ff4a10ce623d6fdde417f0e529d58b4e650bcb3f1ca30cb64be4da 442 kind=0
+module meta.1 meta.1.wasm sha256:e013521075a7ee758089f21e65d7c3298e74640d2973f79836db8da6825eb9b7 729 kind=0
+module meta.2 meta.2.wasm sha256:ce8df50477ff4a10ce623d6fdde417f0e529d58b4e650bcb3f1ca30cb64be4da 442 kind=0
+module meta.3 meta.3.wasm sha256:406295873f8cc91b87cf40e794beaab0a1dd824099f621635615dfd151d47144 449 kind=0
+leaf meta 0 "eve.host/token"
 leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "cons"
-leaf meta 4 "make-arity-fn"
-leaf meta.1 0 "eve.host/vswap!"
-leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 0 "eve.host/token"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
 leaf meta.1 3 "eve.host"
 leaf meta.1 4 "vs.core/rt-ns-of"
 leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01vswap!"
+leaf meta.1 6 "\x01token"
 leaf meta.1 7 "vs.core/rt-kvmap-own"
 leaf meta.1 8 "\x02:arglists"
-leaf meta.1 9 "\x01v"
-leaf meta.1 10 "\x01f"
-leaf meta.1 11 "\x01&"
-leaf meta.1 12 "\x01more"
-leaf meta.1 13 "vs.core/rt-vec-lit"
-leaf meta.1 14 "list"
-leaf meta.1 15 "merge"
-leaf meta.1 16 "\x02:macro"
-leaf meta.1 17 "zipmap"
-leaf meta.1 18 "vs.core/prog-h-def-meta!"
-leaf meta.2 0 "\x01vaeve.host/vswap!"
+leaf meta.1 9 "list"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "\x02:macro"
+leaf meta.1 12 "zipmap"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.host/token"
 leaf meta.2 1 "make-fn-value"
-leaf meta.2 2 "make-variadic-fn"
-leaf meta.2 3 "cons"
-leaf meta.2 4 "make-arity-fn"
-leaf meta.3 0 "eve.host/vswap!"
-leaf meta.3 1 "vs.core/rt-var-of"
+leaf meta.3 0 "eve.host/token"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
