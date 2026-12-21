@@ -12890,7 +12890,10 @@
       false
       (if (rt-nil? (rt-str-find (rt-var-name v) "/" 0))
         true
-        (not (= 0 (prog--bit-and--2 (rt-var-flags v) 5)))))))
+        ;; a def served from records runs no root store: its fn value is the var block's own (rt-var-bound?). MEASURED
+        ;; before (pkt_d1_var_surface under `vs run`, pair e08b72a305d97469): (.isBound #'inc) and (.hasRoot #'inc) false,
+        ;; #'inc cohost.core's var (its registry row empty, its fn value at +36)
+        (if (= 0 (prog--bit-and--2 (rt-var-flags v) 5)) (rt-truthy? (rt-var-bound? v)) true)))))
 ;; a def with no init: the root the var's row holds (an Unbound too), else an Unbound
 (defn prog-h-def-unbound [v] (if (rt-var-row? v) (rt-var-root v) (prog-h-unbound v)))
 ;; a field read on a var of a name that is neither ns nor sym (UP1 host-surface, c0308): Clojure's reflector
@@ -13263,10 +13266,27 @@
           ;; interned it. MEASURED before (2026-12-12 1:03 AM ET, usermanager um1, the default core): camel-snake-kebab's
           ;; defconversion resolves camel-snake-kebab.internals.misc/capitalize-http-header at expansion time, got nil and
           ;; threw a NullPointerException (E 5 4017); `vs -e` repro: (resolve 'zz.a/ff) nil in a macro, (var zz.a/ff) bound
-          (if (if (rt-nil? (prog-h-doc-find qn)) (rt-nil? (rt-var-find qn)) false)
+          ;; A name nm unmapped (ns-unmap) is none here, whatever its row holds. MEASURED before (pkt_d1_ns under `vs run`,
+          ;; pair e08b72a305d97469): (intern 'n 'nuv 1) (ns-unmap 'n 'nuv) then (ns-resolve 'n 'nuv) answered #'n/nuv
+          (if (if (if (rt-nil? (prog-h-doc-find qn)) (rt-nil? (rt-var-find qn)) false)
+                true
+                (prog--contains?--2 (prog-h-ns-get nm "unmapped") (rt-mksym2 (rt-nil) n)))
             (rt-nil)
             (prog-h-name-var qn (rt-var-named qn))))
         (prog-h-var-minted v)))))
+;; a refer's var ("<ns>/<name>", register #43): the var its namespace interns by the name; else, the namespace known, the
+;; var of that name — a namespace served from records (THE DEFAULT CORE's cohost.core) runs no def at load, so nothing
+;; interned its vars, and the refer is the evidence the name is defined (the front wrote it from the namespace's
+;; publics, vs.main.compose). A refer of a namespace not loaded yet answers nil, as an unloaded refer does in Clojure.
+;; MEASURED before (pkt_d1_ns under `vs run`, pair e08b72a305d97469): (resolve 'inc) nil, (resolve {} 'inc) nil and
+;; (get (ns-map *ns*) 'inc) nil in a surface namespace, whose refers name cohost.core/inc
+(defn prog-h-refer-var [rq]
+  (let [v (rt-cs-split rq "/" 0)
+        q (rt-seqat v 1 0)
+        own (prog-h-ns-own q (rt-seqat v 1 1))]
+    (if (rt-nil? own)
+      (if (prog-h-ns-known? q) (prog-h-name-var rq (rt-var-named rq)) own)
+      own)))
 ;; Clojure's Compiler.maybeResolveIn: sym in namespace nm — a qualified symbol the var its namespace (an alias of nm's
 ;; first) interns by the name; an unqualified one nm's mapping: an intern, a refer of clojure.core's (one nm unmapped
 ;; is none), an import (a Class)
@@ -13280,8 +13300,7 @@
           ;; the name is unmapped from clojure.core, the standard exclude-then-refer pattern
           (let [rq (-c2-get3 (prog-h-ns-get nm "refers") sym (rt-nil))]
             (if (rt-str? rq)
-              (let [v (rt-cs-split rq "/" 0)]
-                (prog-h-ns-own (rt-seqat v 1 0) (rt-seqat v 1 1)))
+              (prog-h-refer-var rq)
               (if (= nm "clojure.core")
                 (-c2-get3 (prog-h-default-imports) sym (rt-nil))
                 (if (prog--contains?--2 (prog-h-ns-get nm "unmapped") sym)
@@ -13491,8 +13510,7 @@
         (loop [j 0 r base]
           (if (< j n2)
             (let [e (rt-seqat it2 1 j)
-                  v (rt-cs-split (rt-seqat e 1 1) "/" 0)
-                  tvar (prog-h-ns-own (rt-seqat v 1 0) (rt-seqat v 1 1))]
+                  tvar (prog-h-refer-var (rt-seqat e 1 1))]
               (recur (+ j 1) (if (rt-nil? tvar) r (rt-passoc r (rt-seqat e 1 0) tvar))))
             r))))))
 (defn prog--ns-map--1 [x]
@@ -13529,10 +13547,15 @@
         s (if (rt-sym? sym) sym (prog-h-cast-error sym))]
     (prog-h-ns-update! nm
       (fn [st]
+        ;; the name's refer goes too: Clojure's unmap removes the mapping, whatever made it. MEASURED before (pkt_d1_ns
+        ;; under `vs run`, pair e08b72a305d97469): (ns-unmap *ns* 'map) left the surface's refer of cohost.core/map, and
+        ;; (ns-resolve *ns* 'map) still answered it
         (let [i (-c2-get3 st "interns" (rt-nil))
-              u (-c2-get3 st "unmapped" (rt-nil))]
-          (rt-passoc (rt-passoc st "interns" (rt-map-dissoc (if (rt-map? i) i (rt-map0)) s))
-                     "unmapped" (rt-passoc (if (rt-map? u) u (rt-map0)) s true)))))
+              u (-c2-get3 st "unmapped" (rt-nil))
+              r (-c2-get3 st "refers" (rt-nil))
+              st1 (rt-passoc (rt-passoc st "interns" (rt-map-dissoc (if (rt-map? i) i (rt-map0)) s))
+                             "unmapped" (rt-passoc (if (rt-map? u) u (rt-map0)) s true))]
+          (if (rt-map? r) (rt-passoc st1 "refers" (rt-map-dissoc r s)) st1))))
     (rt-nil)))
 ;; Var.intern: ns's var of sym's name (the namespace made first when ns is a symbol, find-or-create — the 2-arity of a
 ;; symbol only), its root replaced when root? (bindRoot: validated, the watches called), else an Unbound when it has
