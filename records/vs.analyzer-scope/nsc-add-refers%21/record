@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer-scope/nsc-add-refers!
+source src/vs/analyzer_scope.vs
+span sha256:a05af026040f0df63c203bc75ca60935e877d308ce0536c12c044babd6a6651a 166
+module fn fn.wasm sha256:e89a35b120bdc72db8c1273187625ae5aa54761188eba67f0fb6d4b0c640c439 733 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.analyzer-scope/-map-put-refers"
+inline vs.analyzer-scope/-nx
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/nsc-add-refers!" ["ns" "nsname" "names" "upto"] [1 :let "x" [2 :call "vs.analyzer-scope/-nx" [3 :var "ns"]] [4 :any "op do"]]]
+cost none :callee 2
+layout value
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

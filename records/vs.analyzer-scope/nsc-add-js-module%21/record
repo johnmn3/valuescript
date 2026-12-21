@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/nsc-add-js-module!
 source src/vs/analyzer_scope.vs
 span sha256:5a1d382b5eb80def411dd36eb3718c44e341615cdb0d476a37c994458d657e94 438
-module fn fn.wasm sha256:fa607a37e91b43ea8e91026a1d213edbc1228cc3fda5e21095df4e62731fd78a 4107 kind=1
+module fn fn.wasm sha256:b6076648881ef69884d8fc64f37f079063465be2e7c61131ad505125fc07a86b 4078 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
 leaf fn 2 "ex-info"
@@ -15,7 +15,6 @@ leaf fn 8 "vs.analyzer-scope/frame-create"
 leaf fn 9 "vs.analyzer-scope/-FORM-LIST-TK"
 leaf fn 10 "vs.analyzer-scope/-map-put"
 leaf fn 11 "vs.analyzer-scope/register-refers"
-leaf fn 12 "vs.core/rt-drop-own"
 inline vs.analyzer-scope/-list-append-off
 inline vs.analyzer-scope/-nsmod-head!
 inline vs.analyzer-scope/-nsmod-mid!

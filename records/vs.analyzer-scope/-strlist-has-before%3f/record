@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer-scope/-strlist-has-before?
+source src/vs/analyzer_scope.vs
+span sha256:e6db09f1c3547a4ffd4e4f7326be33621e7a3505aff27d44f089deb905482b2d 125
+module fn fn.wasm sha256:396213ec620f2c85d8ab133f9dd3b37449499a54fd5785e6c1673e283144a788 714 kind=1
+leaf fn 0 "values-equal"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer-scope/-strlist-has-before?" ["l" "k" "s"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :recur [9 :any "no-axiom +"]]] [10 :const :other]]]]
+cost none :any 4
+layout value
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

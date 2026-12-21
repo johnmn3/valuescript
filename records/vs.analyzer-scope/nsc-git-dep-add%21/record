@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/nsc-git-dep-add!
 source src/vs/analyzer_scope.vs
 span sha256:75f05918c9ac373a9096cd8c5afe0a0df71397b7dca5c0902c19fc706d8d5d41 399
-module fn fn.wasm sha256:e7147628a3832dd16312f561d6ab6169b918629aeba4472b255c6adf276b909b 3706 kind=1
+module fn fn.wasm sha256:54af9fa414ae313cb6c6ea2cea6bdcb466e23ec9c8454e282501f910f7356cc1 3677 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
 leaf fn 2 "ex-info"
@@ -14,7 +14,6 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.analyzer-scope/frame-create"
 leaf fn 9 "vs.analyzer-scope/-map-put"
 leaf fn 10 "vs.analyzer-scope/register-refers"
-leaf fn 11 "vs.core/rt-drop-own"
 inline vs.analyzer-scope/-list-append-off
 inline vs.analyzer-scope/-nsmod-head!
 inline vs.analyzer-scope/-nsmod-tail
