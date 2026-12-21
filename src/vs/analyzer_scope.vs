@@ -35,7 +35,7 @@
 ;; var not yet defined and not declared is an error at the form). These names are used
 ;; before their defs below; the migration census reads zero uncovered forward references.
 (declare in-ns-ctx nsc-set-meta! parse-import parse-refer-clojure parse-require parse-require-wasm
-  parse-require-wit parse-use sc-to-str -strlist-append nsc-add-refer! -git-pin -nsmod-mid! -nsmod-new
+  parse-require-wit parse-use sc-to-str -strlist-append nsc-add-refer! nsc-add-refers! -git-pin -nsmod-mid! -nsmod-new
   git-prefix-ns? nsc-add-alias! nsc-add-js-module! nsc-git-dep-add! nsc-refer-ns! nsc-name -list-append-off
   nsc-add-def! nsc-defs-has? nsc-add-wasm-module! sc-or-null sc-throw! nsc-wit-module-add! import-specs!
   nsc-refers-text nsc-onlys-text nsc-core-referred? nsc-private? nsc-mark-private!
@@ -138,20 +138,22 @@
         (recur (+ k 1) (-strlist-append acc (sym-or-str (form-nth rv k))))
         acc))))
 
-;; register-refers — addRefer(r, `${ns}/${r}`) for each r of the refers LIST-form.
+;; register-refers — addRefer(r, `${ns}/${r}`) for each r of the refers LIST-form, in one map build (nsc-add-refers!).
+;; A private var is no public: Clojure's refer raises for it as for a missing one (register #36) — only when the unit's
+;; own context of ns marks it, so a name a later-loaded namespace provides is never refused here. The names before it
+;; are referred first, as the one-at-a-time loop did. MEASURED before (2026-12-21, dev image d3831ba2b7643aee-3ebfb527,
+;; `session exec`): each refer rebuilt the whole map (-map-put), so 600 refers copied it 600 times; ten 600-refer
+;; contexts grew the memory 1,345 -> 1,601 pages, against 1,345 -> 1,361 for the one build, the maps equal.
 (defn register-refers [ctx ns refers]
   (let [n (if (= 0 refers) 0 (frame-count refers))
-        tgt (nsc-registered ns)]
-    (loop [k 0]
-      (when (< k n)
-        (let [r (frame-slot-string refers k)]
-          ;; a private var is no public: Clojure's refer raises for it as for a missing one
-          ;; (register #36) — only when the unit's own context of ns marks it, so a name a
-          ;; later-loaded namespace provides is never refused here
-          (when (and (not (nil? tgt)) (nsc-private? tgt r))
-            (sc-throw! (str r " does not exist")))
-          (nsc-add-refer! ctx r (str ns "/" r)))
-        (recur (+ k 1))))))
+        tgt (nsc-registered ns)
+        bad (if (nil? tgt)
+              n
+              (loop [k 0]
+                (if (< k n) (if (nsc-private? tgt (frame-slot-string refers k)) k (recur (+ k 1))) n)))]
+    (when (> bad 0) (nsc-add-refers! ctx ns refers bad))
+    (when (< bad n) (sc-throw! (str (frame-slot-string refers bad) " does not exist")))
+    nil))
 
 ;; parse-require — per spec in the clause: bare-sym specs are skipped (a
 ;; non-vector is skipped too); a vector spec parses :as / :refer / :sha /
@@ -964,6 +966,39 @@
       (if (= kind 1) (frame-set-slot-string nm (+ hit 1) v) (frame-set-slot-offset nm (+ hit 1) v)))
     nm))
 
+;; the key slot of k among m's first n slots, or -1 (-map-index over a map still being written)
+(defn -map-index-upto [m k n]
+  (loop [i 0] (if (>= i n) -1 (if (= (frame-slot-string m i) k) i (recur (+ i 2))))))
+;; is s among the first k strings of the LIST-form l
+(defn -strlist-has-before? [l k s]
+  (loop [i 0] (if (< i k) (if (= (frame-slot-string l i) s) true (recur (+ i 1))) false)))
+;; m with every name r of names[0, upto) put to "<nsname>/<r>" — what -map-put of each in turn answers (a key m holds
+;; keeps its position, a new key appends, once), built as ONE map: the new keys are counted first and the frame sized
+;; for them, so every slot it holds is written (m's copied, the new keys and their values)
+(defn -map-put-refers [m names nsname upto]
+  (let [n (if (= 0 m) 0 (frame-count m))
+        fresh (loop [k 0 c 0]
+                (if (< k upto)
+                  (let [r (frame-slot-string names k)]
+                    (recur (+ k 1) (if (or (>= (-map-index m r) 0) (-strlist-has-before? names k r)) c (+ c 1))))
+                  c))
+        nm (frame-create -FORM-MAP-TK (+ n (* 2 fresh)))]
+    (loop [i 0]
+      (when (< i n)
+        (frame-set-slot-offset nm i (frame-slot-offset m i))
+        (recur (+ i 1))))
+    (loop [k 0 at n]
+      (when (< k upto)
+        (let [r (frame-slot-string names k)
+              hit (-map-index-upto nm r at)]
+          (if (< hit 0)
+            (do (frame-set-slot-string nm at r)
+                (frame-set-slot-string nm (+ at 1) (str nsname "/" r))
+                (recur (+ k 1) (+ at 2)))
+            (do (frame-set-slot-string nm (+ hit 1) (str nsname "/" r))
+                (recur (+ k 1) at))))))
+    nm))
+
 ;; ── SET-form scans ──────────────────────────────────────────────────────
 ;; a SET-form of STRING_LEAF names (the NSCTX defs set)
 (defn -nameset-new
@@ -1218,6 +1253,11 @@
 (defn nsc-add-refer! [ns sym qn]
   (let [x (-nx ns)]
     (frame-set-slot-offset x 3 (-map-put (frame-slot-offset x 3) sym qn 1))
+    nil))
+;; addRefer for each name of names[0, upto) (a LIST-form), to "<nsname>/<name>", in one map build (-map-put-refers)
+(defn nsc-add-refers! [ns nsname names upto]
+  (let [x (-nx ns)]
+    (frame-set-slot-offset x 3 (-map-put-refers (frame-slot-offset x 3) names nsname upto))
     nil))
 (defn nsc-add-import! [ns nm qn]
   (let [x (-nx ns)]
