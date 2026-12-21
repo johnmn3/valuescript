@@ -1,0 +1,8 @@
+vs.core/prog-h-name-var
+vs.core/prog-h-ns-known?
+vs.core/prog-h-ns-own
+vs.core/rt-cs-split
+vs.core/rt-nil?
+vs.core/rt-seqat
+vs.core/rt-var-named
+vs.macros/defn-core

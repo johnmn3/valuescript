@@ -5,7 +5,6 @@ span sha256:fd85efd58569d87bd0b145a7908dc8a3520a0179c20bd228b52f1d714e584857 102
 module fn fn.wasm sha256:3a2349e2e86dc405d7ff2d4794252f2675364e678786eba8e38167ce4eb428b7 389 kind=1
 leaf fn 0 "vs.core/prog-h-read2"
 leaf fn 1 "vs.core/rt-seqat"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:tuple [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:tuple t2 [:any [:no-summary "vs.core/rt-seqat"]]] t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-seqat"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--read--4" ["s" "eof-error?" "eof-value" "rec"] [1 :any "no-axiom vs.core/rt-seqat"]]
 cost none :any 1

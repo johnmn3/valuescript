@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-intern
 source src/vs/core.vs
 span sha256:e838c5033e41a187291372601ab9294275291c7ca05a0fb6266534f94f3ea842 374
-module fn fn.wasm sha256:b55c74df0f922c26d237139f968ce1198d4d3d9d59dc3cc9b22614f150f02f28 2805 kind=1
+module fn fn.wasm sha256:d14acfed0b6e9b3a07693022d4ea2d0c69fb3c063d98d6754a568d5ac91f172c 2849 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/rt-ns-name"
@@ -38,13 +38,13 @@ leaf fn 31 "\x02:vs-type"
 leaf fn 32 "clojure.lang.Var$Unbound"
 leaf fn 33 "vs.core/prog-h-var-local?"
 leaf fn 34 "vs.core/rt-str-find"
-leaf fn 35 "\x02:var"
-leaf fn 36 "vs.core/rt-kvmap-own"
-leaf fn 37 "vs.core/prog-h-ns-intern!"
+leaf fn 35 "vs.core/rt-var-bound?"
+leaf fn 36 "\x02:var"
+leaf fn 37 "vs.core/rt-kvmap-own"
+leaf fn 38 "vs.core/prog-h-ns-intern!"
 inline vs.core/prog-h-has-root?
 inline vs.core/prog-h-unbound
 inline vs.core/prog-h-var-root!
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2] [:any [:no-summary "vs.core/rt-cs-split"]]] [:any [:no-summary "vs.core/rt-var-named"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-var-intern" ["n" "sym" "root?" "root"] [1 :let "s" [2 :if [3 :any "no-axiom vs.core/rt-sym?"] [4 :var "sym"] [5 :any "no-axiom vs.core/prog-h-cast-error"]] [6 :let "nm" [7 :any "no-axiom vs.core/rt-ns-name"] [8 :let "v" [9 :any "no-axiom vs.core/rt-var-named"] [10 :any "op do"]]]]]
 cost none :any 3

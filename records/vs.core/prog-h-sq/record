@@ -28,7 +28,6 @@ leaf fn 21 "vs.core/rt-acclist"
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-l3
 inline vs.core/prog-h-sq-c
-type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-sq" ["x" "env"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-sq0"] [3 :let "m" [4 :if [5 :if [6 :any "no-axiom vs.core/rt-sym?"] [7 :const :other] [8 :if [9 :any "no-axiom vs.core/rt-map?"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/prog--vector?--1"] [13 :const :other] [14 :any "no-axiom vs.core/rt-klist?"]]]] [15 :any "no-axiom vs.core/prog--meta--1"] [16 :any "no-axiom vs.core/rt-nil"]] [17 :let "m2" [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :var "m"] [21 :any "no-axiom vs.core/prog--dissoc--2"]] [22 :if [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :const :other] [26 :any "no-axiom ="]] [27 :var "r"] [28 :any "no-axiom vs.core/prog-h-l3"]]]]]]
 cost none :any 2

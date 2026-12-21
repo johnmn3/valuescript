@@ -1,5 +1,6 @@
 =
 vs.core/-c2-get3
+vs.core/prog--contains?--2
 vs.core/prog-h-core-macro?
 vs.core/prog-h-core-name?
 vs.core/prog-h-doc-find
