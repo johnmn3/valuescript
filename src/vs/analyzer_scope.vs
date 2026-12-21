@@ -1173,13 +1173,24 @@
 (defn nsc-refers-text [ns]
   ;; the refers as "name qualified name qualified …" text — what the analyzer hands vs.core at
   ;; run time beside the aliases (analyzer.vs ns-load-form), so a run-time ns-refers / resolve
-  ;; reads the same mappings the analyzer resolved with (register #43)
+  ;; reads the same mappings the analyzer resolved with (register #43). Linear: the slots are pushed on one accumulator
+  ;; and joined once (rt-accnew / rt-accpush / rt-str-all, vs.core/vs-json-escape-str's builder). MEASURED before
+  ;; (2026-12-21, dev image d3831ba2b7643aee, `session exec`): the text grew by one `str` per slot, so 600 refers (1,200
+  ;; slots, a 14,179-byte text) copied the growing text 1,200 times and the session's memory grew 1,281 -> 1,601 pages
+  ;; (20 MB) for one call; the accumulator built the same text with no page added. Every source on THE DEFAULT CORE
+  ;; refers cohost.core's ~600 publics, and THE SESSION kept what each ns form's compile allocated: usermanager's
+  ;; harvest ran the 2 GiB slab out at its 131st of 144 files
   (let [m (frame-slot-offset (-nx ns) 3)]
     (if (= 0 m)
       ""
-      (let [n (frame-count m)]
-        (loop [i 0 out ""]
-          (if (>= i n) out (recur (+ i 1) (str out (if (= i 0) "" " ") (frame-slot-string m i)))))))))
+      (let [n (frame-count m)
+            o (vs.core/rt-accnew)]
+        (loop [i 0]
+          (when (< i n)
+            (when (> i 0) (vs.core/rt-accpush o " "))
+            (vs.core/rt-accpush o (frame-slot-string m i))
+            (recur (+ i 1))))
+        (let [k (vs.core/rt-seqkind o)] (if (= k 0) "" (vs.core/rt-str-all o k (vs.core/rt-seqn o k))))))))
 ;; the (:refer-clojure :only …) names as "n n …" text, for the run-time ns (ns-load-form)
 (defn nsc-onlys-text [ns]
   (let [d (frame-slot-offset (-nx ns) 2)
