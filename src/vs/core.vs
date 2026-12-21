@@ -235,7 +235,7 @@
 (declare prog-h-fmt-group prog-h-fmt-hex13 prog-h-fmt-hexdbl prog-h-fmt-hexfloat prog-h-fmt-hexw prog-h-fmt-i32 prog-h-fmt-int-of)
 (declare prog-h-fmt-lead prog-h-fmt-lower prog-h-fmt-magnitude prog-h-fmt-pow2 prog-h-fmt-rep prog-h-fmt-scale prog-h-fmt-short-digits prog-h-fmt-tiny-digits prog-h-fmt-trail)
 (declare prog-h-fmt-zero-dig prog-h-future-check prog-h-future-deref prog-h-future-failed? prog-h-fxpull prog-h-fxseq)
-(declare prog-h-has-root? prog-h-hexdigit? prog-h-hexval prog-h-hier-class? prog-h-hier-set prog-h-hier-union)
+(declare prog-h-has-root? prog-h-root-stored? prog-h-hexdigit? prog-h-hexval prog-h-hier-class? prog-h-hier-set prog-h-hier-union)
 (declare prog-h-mm-atom prog-h-mm-st prog-h-mm-methods prog-h-mm-state0 prog-h-mm-add prog-h-mm-rm)
 (declare prog-h-hof-apply prog-h-hof-applyv prog-h-hof-bitfn? prog-h-hof-cat prog-h-hof-lzapply-afn prog-h-hof-lzmapn prog-h-hof-lzsrcs)
 (declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfdone prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
@@ -12868,7 +12868,7 @@
         (if (prog-h-unbound? r)
           false
           (if (rt-fn? r) (= 0 (prog--bit-and--2 (rt-var-flags v) 1)) true))))
-    (prog-h-has-root? v)))
+    (prog-h-root-stored? v)))
 (defn prog-h-defonce [v f] (if (prog-h-defonce-rooted? v) (rt-var-get v) (rt-call0 f)))
 
 ;; VAR$UNBOUND (UP1 D1) — the root of a var no def gave a value: a `(def x)` with no init (analyzer.vs vs-def: in a user
@@ -12882,18 +12882,26 @@
 ;; is no Unbound — a binding in force is no root (rt-var-root reads past it to the value the oldest binding put
 ;; aside). A var with no row has the root its definition links: a core var's fn (a bare name), a defn's fn (MAYBE-FN,
 ;; bit 1) or a core dynamic var's root (MAIN-BOUND, bit 4); a with-local-vars var, or a var a def of the program has
-;; not reached yet, has none. Its fn slot is no witness: a read of the name, (var x), mints one.
-(defn prog-h-has-root? [v]
+;; not reached yet, has none. Its fn slot is no witness here: a read of the name, (var x), mints one — defonce and
+;; intern ask this (prog-h-defonce-rooted?, prog-h-var-intern). MEASURED before (2026-12-20 11:48 PM ET, the dev image
+;; link of pair 2794ca87d325e141): with the fn slot taken as a root here, symtab.vs's defonce of an atom found its var
+;; rooted by an earlier read, kept the minted fn, and its reset! threw `reset: not an atom` (seal round 1)
+(defn prog-h-root-stored? [v]
   (if (rt-var-row? v)
     (not (prog-h-unbound? (rt-var-root v)))
     (if (prog-h-var-local? v)
       false
       (if (rt-nil? (rt-str-find (rt-var-name v) "/" 0))
         true
-        ;; a def served from records runs no root store: its fn value is the var block's own (rt-var-bound?). MEASURED
-        ;; before (pkt_d1_var_surface under `vs run`, pair e08b72a305d97469): (.isBound #'inc) and (.hasRoot #'inc) false,
-        ;; #'inc cohost.core's var (its registry row empty, its fn value at +36)
-        (if (= 0 (prog--bit-and--2 (rt-var-flags v) 5)) (rt-truthy? (rt-var-bound? v)) true)))))
+        (not (= 0 (prog--bit-and--2 (rt-var-flags v) 5)))))))
+;; bound? / .hasRoot / .isBound: a stored root, else — no row, no local — the var block's own fn value: a def served from
+;; records runs no root store, so its fn value is the var's only root (rt-var-bound?). MEASURED before
+;; (pkt_d1_var_surface under `vs run`, pair e08b72a305d97469): (.isBound #'inc) and (.hasRoot #'inc) false, #'inc
+;; cohost.core's var (its registry row empty, its fn value at +36)
+(defn prog-h-has-root? [v]
+  (if (prog-h-root-stored? v)
+    true
+    (if (rt-var-row? v) false (if (prog-h-var-local? v) false (rt-truthy? (rt-var-bound? v))))))
 ;; a def with no init: the root the var's row holds (an Unbound too), else an Unbound
 (defn prog-h-def-unbound [v] (if (rt-var-row? v) (rt-var-root v) (prog-h-unbound v)))
 ;; a field read on a var of a name that is neither ns nor sym (UP1 host-surface, c0308): Clojure's reflector
@@ -13469,7 +13477,7 @@
                   v (rt-seqat e 1 1)]
               (recur (+ i 1)
                      (if (and (rt-var? v)
-                              (prog-h-has-root? v)
+                              (prog-h-root-stored? v)
                               (let [root (rt-var-root v)]
                                 (and (rt-str? root)
                                      (= root (rt-scat (rt-scat nm "/") (prog--name--1 s))))))
@@ -13564,7 +13572,7 @@
   (let [s (if (rt-sym? sym) sym (prog-h-cast-error sym))
         nm (rt-ns-name n)
         v (rt-var-named (if (= nm "clojure.core") (prog--name--1 s) (rt-scat (rt-scat nm "/") (prog--name--1 s))))]
-    (if root? (prog-h-var-root! v root) (if (prog-h-has-root? v) v (rt-var-root! v (prog-h-unbound v))))
+    (if root? (prog-h-var-root! v root) (if (prog-h-root-stored? v) v (rt-var-root! v (prog-h-unbound v))))
     (prog-h-ns-intern! v)))
 (defn prog-h-var-intern2 [x sym]
   (prog-h-var-intern (if (rt-ns? x) x (prog-h-ns-create! (prog-h-ns-sym x))) sym false (rt-nil)))
