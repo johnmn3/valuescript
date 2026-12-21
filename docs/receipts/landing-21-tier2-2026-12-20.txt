@@ -1,0 +1,74 @@
+landing #21 tier 2 — pair 3c962a81719309be, branch claude/serene-brahmagupta-l9uphf, packs of 0a30d4ff7b (source key 99986a4002a53418)
+times US Eastern; box: this session's linux-x86_64 container, engine = the pinned linux-x86_64 pack
+
+== gate-battery (bash scripts/gate-battery, 2026-12-20 ~6:00 PM ET)
+EXIT 1 wall 993s
+PASS  2 check-intern-table
+PASS  3 check-imports
+PASS  5 check-abi
+PASS  6 check-symbol-fence
+PASS  8 dsl-port-gate
+PASS  7 check-import-dag
+PASS  9 check-dsl-one-definition
+FAIL  10 check-core-minimal (exit=1)
+PASS  12 check-unresolved-callees
+PASS  13 check-kernel-modules
+PASS  14 check-mesh-hooks
+PASS  15 check-js-roster
+PASS  16 check-scaling
+FAIL  17 check-crypto-smoke (exit=1)
+PASS  18 check-alloc-surface
+PASS  19 scan-reserved-names
+PASS  20 check-header-map --strict
+PASS  21 release-pin check --strict
+FAIL  22 check-cost-certs (exit=1)
+PASS  23 cost pins
+--- 10 check-core-minimal output ---
+CORE-MINIMAL NAMES OK: 0 of the core's 6491 named functions are members of the compiler's namespaces
+CORE-MINIMAL LINK FAIL: (ns hello) (println "hi") linked over the core — 2,195,194 B (bound 797,000 B); 2,195,194 B is over the bound 797,000 B
+CORE-MINIMAL: /home/user/valuescript/src/vs/kernel/wasm core 4,165,343 B · 9,172 functions · hello 2,195,194 B -> FAILED (LINK)
+--- 17 check-crypto-smoke output ---
+check-crypto-smoke FAILED: bb (babashka) is not on PATH
+--- 22 check-cost-certs output ---
+BOARD "kw-eq"
+CHECK-COST-CERTS: records 23744 · definitions 13542 · skipped kernel 3932 closure 2867 statement 3403 · certified 13542 · absent 0 · refused 0 · callee 0 · board rows 36/37 in test/xfail/type-system/u7/u7_scoreboard_claims_test.vs · check.vs 400 lines
+
+== gate 22 rerun after 738a963fe2
+EXIT 0 wall 109s
+CHECK-COST-CERTS: records 23744 · definitions 13542 · skipped kernel 3932 closure 2867 statement 3403 · certified 13542 · absent 0 · refused 0 · callee 0 · board rows 37/37 in test/xfail/type-system/u7/u7_scoreboard_claims_test.vs · check.vs 400 lines
+
+== gate 17 with bb 1.13.226 on PATH (eve 068d85e)
+EXIT 124 wall 900s
+Testing eve.aegis.clsag-test
+clsag verify ring 8: 532 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 16: 1014 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 32: 1938 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 64: 3877 ms (through eve.crypto's ed25519-mul-add rows)
+Testing eve.aegis.rsabssa-test
+check-crypto-smoke FAILED: WALLED — the set did not finish within 900 s (CRYPTO_SMOKE_BOUND)
+
+== gate 16 (row 316)
+100k rows: ratios 1.63 then 1.46; serial at the invariant's setting 582 ms; 500k: serial 2422 ms mesh 1145 ms ratio 2.12; 1M: 4758 / 1968 ms, 2.42
+SCALING: serial 2504 ms mesh4w 1303 ms ratio 1.92 (min 1.6; rows 500000, best of 3, load 0.37) -> PASS
+
+== host smoke, drivers one at a time (out/jar.path and out/modc built by hand, the tier table)
+wasmtime/timers_core_test.py rc=0 5s HOST-TEST: wasmtime checks=28 pass=28 fail=0
+wasmtime/blob_io_test.py rc=1 265s 
+wasmtime/fetch_test.py rc=0 3s HOST-TEST: wasmtime checks=6 pass=6 fail=0
+wasmtime/fetch_on_miss_test.py rc=0 941s HOST-TEST: wasmtime checks=6 pass=6 fail=0
+node/timers_core_test.py rc=0 2s HOST-TEST: node checks=14 pass=14 fail=0
+node/blob_io_test.py rc=1 249s 
+node/fetch_test.py rc=0 1s HOST-TEST: node checks=6 pass=6 fail=0
+node/fetch_on_miss_test.py rc=0 8s HOST-TEST: node checks=5 pass=5 fail=0
+node/serve_test.py rc=0 254s HOST-TEST: node checks=9 pass=9 fail=0
+workerd/timers_core_test.py rc=0 148s HOST-TEST: workerd checks=15 pass=15 fail=0
+workerd/worker_test.py rc=0 151s HOST-TEST: workerd checks=16 pass=16 fail=0
+browser/timers_core_test.py rc=0 114s HOST-TEST: browser checks=16 pass=16 fail=0
+total 2141s
+free MB 3611
+-- blob_io: bin/vs compile test/hosts/progs/blob_io.vs
+vm.max_map_count 65530: EXIT 1 wall 270s; E 5 17713 5 0 0 0 {"t":"ans","r":5,"error":"dlopen"}; interp 0, native cache hits 17047; emitter ready
+vm.max_map_count 262144: EXIT 0 wall 819s; blob_io.wasm 34,695,838 B
+wasmtime/blob_io_test.py rc=0 681s HOST-TEST: wasmtime checks=11 pass=11 fail=0
+node/blob_io_test.py rc=0 3s HOST-TEST: node checks=11 pass=11 fail=0
+host smoke: 12 of 12 drivers pass
