@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-defmulti
 source src/vs/core.vs
 span sha256:f29b1133ac1221a0b67531f02c3d4e9ea8f329468fbb1294bd830e9de64a3439 536
-module fn fn.wasm sha256:966bd819c3b54b24b6de8b472404a9d1fae72440f002c4ee5759e9ef20dc2dcc 2060 kind=1
+module fn fn.wasm sha256:5d74c905ee27b409f0e01a4d9bdd458a5152f40d0e6706c2fb275702ec02c265 2063 kind=1
 module clo-615a0f3b09ed57f2 clo-615a0f3b09ed57f2.wasm sha256:f3fe2807459ee48b24af4db542b870baae4923038d164632bf5ef7ef112a14d5 811 kind=1 cid=clo-615a0f3b09ed57f2 capc=0 argc=2
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
@@ -12,7 +12,7 @@ leaf fn 4 "vs.core/rt-fn?"
 leaf fn 5 "vs.core/rt-var-flags"
 leaf fn 6 "vs.core/prog--bit-and--2"
 leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-has-root?"
+leaf fn 8 "vs.core/prog-h-root-stored?"
 leaf fn 9 "vs.core/rt-var-get"
 leaf fn 10 "vs.core/rt-mfn?"
 leaf fn 11 "vs.core/rt-var?"

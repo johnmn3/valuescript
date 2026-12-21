@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-var-intern
 source src/vs/core.vs
-span sha256:e838c5033e41a187291372601ab9294275291c7ca05a0fb6266534f94f3ea842 374
-module fn fn.wasm sha256:d14acfed0b6e9b3a07693022d4ea2d0c69fb3c063d98d6754a568d5ac91f172c 2849 kind=1
+span sha256:a4156de14eec53cad5e9a981de5fa066801e457e5732c53635220711bcb82b82 377
+module fn fn.wasm sha256:b55c74df0f922c26d237139f968ce1198d4d3d9d59dc3cc9b22614f150f02f28 2805 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/rt-ns-name"
@@ -38,11 +38,10 @@ leaf fn 31 "\x02:vs-type"
 leaf fn 32 "clojure.lang.Var$Unbound"
 leaf fn 33 "vs.core/prog-h-var-local?"
 leaf fn 34 "vs.core/rt-str-find"
-leaf fn 35 "vs.core/rt-var-bound?"
-leaf fn 36 "\x02:var"
-leaf fn 37 "vs.core/rt-kvmap-own"
-leaf fn 38 "vs.core/prog-h-ns-intern!"
-inline vs.core/prog-h-has-root?
+leaf fn 35 "\x02:var"
+leaf fn 36 "vs.core/rt-kvmap-own"
+leaf fn 37 "vs.core/prog-h-ns-intern!"
+inline vs.core/prog-h-root-stored?
 inline vs.core/prog-h-unbound
 inline vs.core/prog-h-var-root!
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
