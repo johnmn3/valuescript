@@ -112,6 +112,10 @@ single runs, so read the allocation counts as exact and the times as rough:
 | `(reset! a {:a (+ i o) :b (+ i o)})` | 6 · 3,320 | 8 · 3,770 |
 | `(reset! a (R. (+ i o) 2))` | 2 · 1,244 | 3 · 1,399 |
 
+**Commits.** E1 is `90e0ceb230`. A and C are both in `e41e5a8972`, whose message names only A: C is the data-stack
+kernel (`thread_word.vs`, `kernel.vs`, `eve.vs`), the key's leaf (`dskey` in `program_runtime.vs`) and the two scratch
+uses in `hamt.vs`; A is the rest.
+
 ### E1. The window gate
 
 Before: every store does one atomic add on the clock. In a `perf` profile of the four rows the clock's functions are at
