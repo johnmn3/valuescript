@@ -705,6 +705,7 @@
      ;; needs to be correct for nil-valued keys WITHOUT a host-side
      ;; full-key-enumeration workaround (which would leak a whole keys-vec per
      ;; miss — a category-B leak in the get-miss path).
+     ;; (no caller since 2026-12-22, when hm_contains_key_off's staging became the thread's; kept so no function index moves)
      ;; _hm_get_release(root, hash, key, len, buf) — hm_get, releasing hm_contains_key_off's two staging blocks (buf, hash)
      ;; when a page fault (eve.vs, L14 C6) unwinds through it, then re-throwing it as it came: the caller's retry after the
      ;; page is adopted costs no block.
@@ -720,20 +721,12 @@
        (wasm/let [span     :- :i64 (key_canonical_span key_off)
                key_data :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
                key_len  :- :i32 (wasm/i32-wrap-i64 span)
-               buf      :- :i32 (alloc_block 3)
-               hash_off :- :i32 0
-               found    :- :i32 0
-               discard  :- :i32 0]
+               ;; the 8-B cookie @0, the 16-B key hash @32: THIS THREAD's 64-B scratch, as hm_get_or_off takes it (its
+               ;; note holds rule 12's clauses; 2026-12-22 — before, two blocks claimed and freed a probe)
+               buf      :- :i32 (thw_hm_scratch)]
          (wasm/when (wasm/< buf 0) (wasm/return 0))
-         (wasm/set! hash_off (alloc_block 3))
-         (wasm/when (wasm/< hash_off 0)
-           (wasm/set! discard (free_block_off buf))
-           (wasm/return 0))
-         (xxh3_128 key_data key_len hash_off)
-         (wasm/set! found (_hm_get_release root hash_off key_data key_len buf))
-         (wasm/set! discard (free_block_off buf))
-         (wasm/set! discard (free_block_off hash_off))
-         (wasm/return found)
+         (xxh3_128 key_data key_len (wasm/+ buf 32))
+         (wasm/return (hm_get root (wasm/+ buf 32) key_data key_len buf))
          (wasm/unreachable)))
 
      ;; ============================================================
@@ -842,24 +835,19 @@
                key_data :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
                key_len  :- :i32 (wasm/i32-wrap-i64 span)
                hash_off :- :i32 0
-               rmvd     :- :i32 0
-               result   :- :i32 0
-               discard  :- :i32 0]
+               rmvd     :- :i32 0]
          ;; F12: as hm_assoc_off — a negative root is refused with
          ;; the sentinel, never descended into.
          (wasm/when (wasm/< root 0) (wasm/return root))
-         (wasm/set! hash_off (alloc_block 3))
+         ;; the key hash @EXTCID_CORE and the removed flag @EXTCID_CORE+16 of THE ASSOC STAGING (hm_assoc_off's note holds
+         ;; rule 12's clauses; no call under hm_dissoc runs an *_off assoc on this thread; 2026-12-22 — before, two blocks
+         ;; claimed and freed a dissoc)
+         (wasm/set! hash_off (thw_hma_scratch))
          (wasm/when (wasm/< hash_off 0) (wasm/return hash_off))
-         (wasm/set! rmvd (alloc_block 3))
-         (wasm/when (wasm/< rmvd 0)
-           (wasm/set! discard (free_block_off hash_off))
-           (wasm/return rmvd))
+         (wasm/set! hash_off (wasm/+ hash_off (wasm/global-get EXTCID_CORE)))
+         (wasm/set! rmvd (wasm/+ hash_off 16))
          (xxh3_128 key_data key_len hash_off)
-         (wasm/set! result (hm_dissoc root hash_off key_data key_len rmvd))
-         ;; hash_off + rmvd are scratch — dead after hm_dissoc. Free them.
-         (wasm/set! discard (free_block_off hash_off))
-         (wasm/set! discard (free_block_off rmvd))
-         (wasm/return result)
+         (wasm/return (hm_dissoc root hash_off key_data key_len rmvd))
          (wasm/unreachable)))
 
      ;; ============================================================

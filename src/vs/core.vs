@@ -280,6 +280,8 @@
 (declare rt-clo? rt-coll-map-dissoc rt-coll-map-has? rt-compare rt-cons-mark! rt-cons?)
 (declare rt-core-var? rt-count rt-cs-split rt-dbl-bits rt-defer-seal! rt-dyn)
 (declare rt-eek-count rt-eek-key-hash rt-epoch-begin rt-epoch-current rt-epoch-end rt-epoch-inc rt-extcid-core rt-extcid-f-active rt-extcid-flags-off rt-extcid-inner-off rt-extcid-sha-off rt-extcid-version rt-extcid-version-off)
+(declare rt-ds-box-i32 rt-ds-escape rt-ds-hits rt-ds-in rt-ds-lit rt-ds-mark rt-ds-misses rt-ds-put rt-ds-release rt-ds-stats)   ;; P4 THE DATA STACK (program_runtime.vs, last rows)
+(declare rt-kvmap-ds rt-setof-ds rt-vec-ds)   ;; THE LITERAL ON THE DATA STACK (the emitter calls these by name)
 (declare rt-epoch-min-safe rt-epoch-pin rt-epoch-readers rt-epoch-swept! rt-epoch-unpin rt-f32)
 (declare rt-fc rt-finite? rt-first-char rt-float? rt-floor-div rt-fn-copy)
 (declare rt-fn? rt-fnth rt-fobj-cst rt-fobj-jxt rt-form-in? rt-form-tag?)

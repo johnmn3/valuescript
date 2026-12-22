@@ -225,7 +225,10 @@
       tl/memo-body-2
       ;; thread_word.vs THE METER'S CHARGE, ONE CALL (2026-12-19): thw_meter_take, one function and no global. LAST,
       ;; after tally.vs's memo-body-2, so every existing function and global keeps its index.
-      thw/meter-take-body ]))
+      thw/meter-take-body
+      ;; thread_word.vs THE DATA STACK'S RUNS (2026-12-22): two ThreadUnsafe_ globals and four functions. LAST, after
+      ;; meter-take-body, so every existing function and global keeps its index.
+      thw/ds-run-body ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))
