@@ -12146,9 +12146,47 @@
      ;; and only the relocations whose global a reached body reads, and the passive segments of the others are written empty.
      ;; The list at L+876 (count, then 16 B per relocation: driver offset · length · global · segment), the segment bitmap at
      ;; L+880. Receipt `I <relocations kept> <relocations> <statements> <passive bytes emptied>`.
+     ;; THE CORE'S DEFS (§5.10): in the core link (X+32), an entry that stores a def of one of the compiler's namespaces but
+     ;; vs.reader ($lk_compiler_key; the core keeps none of their functions, only vs.core's and vs.reader's) is left out of
+     ;; the driver — named by `global.get G` of its relocated name leaf; G is marked in the bitmap at X+1000 (count X+1004)
+     ;; and $lk_init_trim dies 128 if a kept body reads one. MEASURED before (2026-12-21, the landed pair at 9cea0b932b6, gate 10):
+     ;; the core's driver stored 296 defs, 237 of them the compiler's (vs.analyzer 183, vs.meter.schedule 23, vs.jit-wasm
+     ;; 21, vs.cost.axioms 18, …); their forms' by-name calls (zipmap, nth, count) armed the dispatchers in every program,
+     ;; and `(println "hi")` linked to 2,183,092 B against the bound of 797,000 B.
+     (wasm/defn- lk_core_cdef {:raw-memory true} [L lst n g]
+       (wasm/let [i 0 a 0 seg 0 sg 0 pay 0 len 0]
+         (wasm/set! i n)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? i))
+             (wasm/set! i (wasm/- i 1))
+             (wasm/set! a (wasm/+ lst (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/when (wasm/= (wasm/i32-load a :offset 8) g)
+               (wasm/set! seg (wasm/i32-load a :offset 12))
+               (wasm/when (wasm/>=u seg (wasm/i32-load (wasm/i32-load L :offset 104) :offset 160)) (wasm/return 0))
+               (wasm/set! sg (wasm/+ (wasm/i32-load (wasm/i32-load L :offset 104) :offset 156) (wasm/shl seg 4)))
+               (wasm/set! pay (wasm/i32-load sg))
+               (wasm/set! len (wasm/i32-load sg :offset 4))
+               (wasm/when (wasm/zero? (lk_compiler_key pay len)) (wasm/return 0))
+               ;; "vs.reader/": a kept reader body reads its own vars (rc-features, rc-dialect, …)
+               (wasm/when (wasm/>=u len 10)
+                 (wasm/when (wasm/bit-and (wasm/= (wasm/i64-load pay :align 1) (wasm/i64-const "7306071583837025142"))
+                              (wasm/= (wasm/i32-load16-u pay :offset 8 :align 1) 12146))
+                   (wasm/return 0)))
+               (wasm/return 1))
+             (wasm/br l)))
+         0))
      (wasm/defn- lk_init_inline {:raw-memory true} [L x d]
-       (wasm/let [pi 0 p 0 e 0 s 0 q 0 d0 0 lst 0 n 0 a 0 g 0 seg 0 ns 0]
+       (wasm/let [pi 0 p 0 e 0 s 0 q 0 d0 0 lst 0 n 0 a 0 g 0 seg 0 ns 0 core 0 nm 0 cut 0 cb 0]
          (wasm/set! d0 d)
+         ;; the core link: the template's segments (for a name's text) and the left-out names' bitmap (X+1000)
+         (wasm/set! core (wasm/i32-load (wasm/i32-load L :offset 104) :offset 32))
+         (wasm/when core
+           (lk_core_segs L)
+           (wasm/set! cb (lk_alloc L (wasm/+ (wasm/shr-u (wasm/+ (wasm/i32-load L :offset 412) (wasm/i32-load L :offset 420)) 3) 8)))
+           (wasm/memory-fill cb 0 (wasm/+ (wasm/shr-u (wasm/+ (wasm/i32-load L :offset 412) (wasm/i32-load L :offset 420)) 3) 8))
+           (wasm/i32-store (wasm/i32-load L :offset 104) cb :offset 1000)
+           (wasm/i32-store (wasm/i32-load L :offset 104) 0 :offset 1004))
          (wasm/set! pi (wasm/- (wasm/i32-load L :offset 660) (wasm/i32-load L :offset 36)))
          (wasm/set! p (lk_bptr L pi))
          (wasm/set! e (wasm/+ p (lk_blen L pi)))
@@ -12202,30 +12240,45 @@
                    (wasm/br st))
                  (wasm/br-if fb (wasm/not= (wasm/i32-load16-u q :align 1) 289))   ;; an entry
                  (wasm/set! q (wasm/+ q 2))
+                 (wasm/set! nm -1)
+                 (wasm/when (wasm/= (wasm/i32-load8-u q) 35) (wasm/set! nm (lk_rdu L (wasm/+ q 1))))   ;; its name: global.get G
                  (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load8-u q) 65) (wasm/= (wasm/i32-load8-u q) 35))
                    (wasm/set! q (lk_skip (wasm/+ q 1))))
                  (wasm/br-if fb (wasm/not= (wasm/i32-load8-u q) 16))
                  (wasm/set! q (lk_skip (wasm/+ q 1)))
-                 (wasm/when (wasm/= (wasm/i32-load8-u q) 16) (wasm/set! q (lk_skip (wasm/+ q 1))))
+                 (wasm/when (wasm/= (wasm/i32-load8-u q) 16)
+                   ;; a def's store (call d.s): in the core link, a compiler namespace's def is left out (THE CORE'S DEFS)
+                   (wasm/when (wasm/bit-and core (wasm/>= nm 0))
+                     (wasm/when (lk_core_cdef L lst n nm)
+                       (wasm/set! cut 1)
+                       (wasm/when (wasm/<u nm (wasm/+ (wasm/i32-load L :offset 412) (wasm/i32-load L :offset 420)))
+                         (lk_bset cb nm))
+                       (wasm/i32-store (wasm/i32-load L :offset 104)
+                         (wasm/+ (wasm/i32-load (wasm/i32-load L :offset 104) :offset 1004) 1) :offset 1004)))
+                   (wasm/set! q (lk_skip (wasm/+ q 1))))
                  (wasm/br-if fb (wasm/not= (wasm/i32-load8-u q) 26))
                  (wasm/set! q (wasm/+ q 1)))
-               (wasm/memory-copy d s (wasm/- q s))
-               (wasm/set! d (wasm/+ d (wasm/- q s)))
-               (wasm/set! ns (wasm/+ ns 1))
+               (wasm/if cut
+                 (wasm/set! cut 0)
+                 (wasm/do
+                   (wasm/memory-copy d s (wasm/- q s))
+                   (wasm/set! d (wasm/+ d (wasm/- q s)))
+                   (wasm/set! ns (wasm/+ ns 1))))
                (wasm/set! p q)
                (wasm/br sl)))
            (wasm/i32-store lst n)
            (wasm/i32-store lst ns :offset 4)
            (wasm/i32-store L lst :offset 876)
            (wasm/return d))
-         ;; not THE LINK's shape: the call, as before
+         ;; not THE LINK's shape: the call, as before (every entry with it: none left out)
          (wasm/i32-store L 0 :offset 876)
+         (wasm/when core (wasm/i32-store (wasm/i32-load L :offset 104) 0 :offset 1004))
          (wasm/i32-store8 d0 16)
          (put_u (wasm/+ d0 1) (wasm/i32-load L :offset 660))))
      ;; after the walk: the driver keeps the relocations whose global a reached body reads; the others' segments go empty
      (wasm/defn- lk_init_trim {:return :none :raw-memory true} [L stg drv]
        (wasm/let [lst 0 n 0 gb 0 ng 0 i 0 p 0 e 0 g 0 a 0 old 0 olen 0 nb 0 cur 0 o 0 k 0 sb 0 nd 0 kept 0
-                  bytes 0 x 0 seg 0 ub 0]
+                  bytes 0 x 0 seg 0 ub 0 cb 0]
          (wasm/set! lst (wasm/i32-load L :offset 876))
          (wasm/when (wasm/zero? lst) (wasm/return))
          (wasm/set! n (wasm/i32-load lst))
@@ -12270,6 +12323,17 @@
                    (wasm/br wl))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br fl)))
+         ;; THE CORE'S DEFS: no kept body reads a def the core's driver left out ($lk_init_inline) — else the core would
+         ;; answer nil for it; die 128 rather than write that core
+         (wasm/when (wasm/i32-load (wasm/i32-load L :offset 104) :offset 1004)
+           (wasm/set! cb (wasm/i32-load (wasm/i32-load L :offset 104) :offset 1000))
+           (wasm/set! g 0)
+           (wasm/block cd
+             (wasm/loop cl
+               (wasm/br-if cd (wasm/>=u g ng))
+               (wasm/when (wasm/bit-and (lk_bget cb g) (lk_bget gb g)) (die 128))
+               (wasm/set! g (wasm/+ g 1))
+               (wasm/br cl))))
          ;; the driver's body without the unread relocations
          (wasm/set! a
            (wasm/+ (wasm/i32-load L :offset 64)
