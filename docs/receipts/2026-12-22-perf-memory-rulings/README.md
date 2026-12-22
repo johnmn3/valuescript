@@ -30,21 +30,21 @@ of a fresh `[i i]` costs 1,646 ns, of `{:a i :b i}` 2,137 ns, and of `(R. i 2)` 
 
 | approval | words and source | state on main (2026-12-22) |
 |---|---|---|
-| **The per-thread arena for non-escaping temporaries** | John 2026-11-24 3:16 PM ET, the zero-heap project: "We can allow it under this project — the arena must be built according to these semantics. Fully thread local unless made thread safe explicitly." (`specs/fold-fix/zeroheap/PROGRESS-zh.md:127`). **Widened 2026-12-06 7:13 PM ET**: a per-thread data stack for temporaries ESC proves local, freed at scope close; anything that escapes keeps the counted path (`wave8-perf/PLAN.md:35`; `perf-research/GEOMEAN-LEVERS.md:186`) | **never built** (no arena or data stack in the kernel or the emitter, grep). Its design is written (`PROGRESS-zh.md:361-426`). The ruling never reached `memory-model.md`. The 12-11 type-system plan (§7 :415, §9.1 :446) and U3 (:1125) still call it forbidden |
+| **The per-thread arena for non-escaping temporaries** | John 2026-11-24 3:16 PM ET, the zero-heap project: "We can allow it under this project — the arena must be built according to these semantics. Fully thread local unless made thread safe explicitly." (`specs/fold-fix/zeroheap/PROGRESS-zh.md:127`). **Widened 2026-12-06 7:13 PM ET**: a per-thread data stack for temporaries ESC proves local, freed at scope close; anything that escapes keeps the counted path (`wave8-perf/PLAN.md:35`; `perf-research/GEOMEAN-LEVERS.md:186`) | **not on main** (no arena or data stack in main's kernel or emitter, grep). CORRECTED the same day: this row said "never built". The kernel half and its rows were WRITTEN on 2026-12-06 on branch `disp-1207/a-p4-local` (24a9824c41 the region, e6ab4753ad the rows and their test, c7d552a658 `P4-scopes.md`), and were never built into a pair or landed; main cites `P4-scopes.md` without holding it. §6 A carries them. The design is also at `PROGRESS-zh.md:361-426`. The ruling never reached `memory-model.md`. The 12-11 type-system plan (§7 :415, §9.1 :446) and U3 (:1125) still call it forbidden |
 | **Persistent scratch** (eve-shaped throwaway memory, copied in on escape) | John 2026-11-05 Q1 (`bench/runs-2026-11-05/fastpath/RULINGS-2026-11-05.md`) | built only as the F5 stats table (`vs.ThreadUnsafePscr`) |
 | **Per-thread memos** | 2026-10-29 Q3: "cool with memoing stuff in threads to push perf up" | per-thread EH1 memos; EH1 also holds the owned-page directories (`alloc.vs:453`) |
 | **"We want C level speed"**, **"every trick in the book"** | 2026-11-05 Q3, Q4 | the standing priority |
 | **Full unboxing for all types; zero boxing for numbers** | 2026-11-30 10:40 and 11:32 AM ET | type-system units U1, U2 and N in progress |
 | **A whole-program type system that allocates only at the sink** | 2026-12-11 (`type-system/PLAN.md` §0) | units U1–U8 in progress; ownership as Perceus is recommended and **not decided** (§9.1) |
 | **In-place assoc for a sole holder** | APPROVED 2026-12-02 | built as a compile-time transient rewrite for loop accumulators (P9, `analyzer.vs:15390`). A runtime reuse of a block with one holder (audit rank 4: an exact count plus Lean's thread-mode bit) is **not built** |
-| raw long past a run-time guard (P2); a def's value read without a hold (T8) | APPROVED 2026-12-02 | per OPTIMIZATION-IMPL-PLAN's order |
+| raw long past a run-time guard (P2); a def's value read without a hold (T8) | APPROVED 2026-12-02 (`OPTIMIZATION-IMPL-PLAN.md:23-24`) | CORRECTED the same day. **T8 is built**: a replaced root is permanent (`vars.vs:307`), a var's value is read as one word with no pin and no keep (`vars.vs:536`), a core fn's value answers from the fn-value memo (`program_runtime.vs:28965`, `:91370`), and the loop hoist is the analyzer's h8. **P2 is half built**: its protocol call-site cache is in (`rt-ptc-*`, `vars.vs:560`); the raw long argument and result past a run-time guard is not |
 
 ## 3. Proposed, unruled and unbuilt, aimed at the write itself
 
 - the write-clock gate (`scaling-solutions-design.md` §4.4);
 - the audit's rank 4: counts without atomics while a block has one thread (Lean), and in-place reuse at count 1 (`model-migration-audit-2026-10-29.md` §3.2);
 - the audit's rank 11: reclaim at the write, without the two-epoch wait, where no reader can exist;
-- T3 (descriptor derived once, the scope log) and T6 (one straight-line allocate and free): GEOMEAN-LEVERS §4.1, with no owner.
+- ~~T3 and T6: GEOMEAN-LEVERS §4.1, with no owner.~~ CORRECTED the same day: **T3 is built** (2026-12-03; `tally.vs` carries it at each entry point: `tl_hold_dn`, `tally_store`'s DERIVE ONCE, `tl_keep_run_d`, the close's `vd`/`vn`, the drain's NOTHING PENDED), on the stability rule stated at `tally.vs:563`. **T6 is built in part** (2026-12-09, the notes dated so in `alloc.vs`: the queue test, the free dispatch's page, the EH1 lists and the page accessors written inline). A block's log note and its descriptor reset (`tl_log_note`, `tl_forget`) are still a call each.
 
 ## 4. Built in the same arc (so it is not proposed again)
 
@@ -69,3 +69,31 @@ ESC, ZH, P9 and the views remove values that do not escape. For a value that esc
 - for its intermediates, the arena John approved twice (§2), which has never been built.
 
 The persistent layout is ruled to stay, so a stored `[i i]` remains a headed root, a leaf and two boxes.
+
+## 6. The direction of 2026-12-22
+
+John, 2026-12-22, relayed in the perf lane's order: every item below is to be finished, and where an item had no ruling
+this direction is the ruling. One condition came with it: **an item that needs a guarantee of `memory-model.md` or
+`semantics.md` changed stops, and goes to John first.**
+
+| item | ruling | state |
+|---|---|---|
+| A. The per-thread arena for non-escaping temporaries | stands (11-24, 12-06) | in this lane |
+| B. In-place reuse of a sole-holder block at run time | stands (12-02) | **held for John**, below |
+| C. Persistent scratch beyond the stats table | stands (11-05) | in this lane |
+| D. P2, T8 | stand (12-02) | T8 built; P2's raw half open |
+| E1. The write-clock gate | **ruled by this direction** | in this lane |
+| E2. Counts without atomics while a block has one thread | **ruled by this direction**, under the condition | **held for John**, below |
+| E3. Reclaim at the write where no reader can exist | **ruled by this direction**, under the condition | **held for John**, below |
+| E4. T3, T6 | **ruled by this direction** | T3 built, T6 in part (§3) |
+
+**Why three are held.** Each needs a sentence of `memory-model.md` to change:
+
+- **B.** "The count is exactly 1" does not say one reference exists. A form's intermediates live by their scope's log,
+  not by a count (`memory-model.md` §THE TALLY: "A let opens none … its temporaries are logged by the enclosing" scope),
+  so a `let` name or a call's argument can name a block and add nothing to its count. Nor does a value inside a container
+  no holder has taken yet, or a pinned reader. A block at count 1 can be written in place under any of the three.
+- **E2.** "Counts and counted bits … update atomically." A plain count is safe only while no second thread can reach the
+  block. Marking everything reachable at the moment a value is published is a walk of the value, which "no scan" rules out.
+- **E3.** "Entries stamped below the minimum pinned epoch − 2 are freed." Freeing at the write drops that wait. A default
+  `vs run` starts worker threads, so "no reader can exist" is not something the process can assume.
