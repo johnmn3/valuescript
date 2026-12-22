@@ -338,7 +338,7 @@
 (declare rt-var-set! rt-var-set-binding! rt-var-text rt-var? rt-vconj rt-vconj-lin)
 (declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)
 (declare rt-vfn-call rt-vfn? rt-volatile-new rt-vpop rt-vslice rt-win-fresh?)
-(declare rt-win-open rt-win-q1 rt-win-q2 rt-write rt-xf-arg rt-xf-argn)
+(declare rt-win-close rt-win-open rt-win-q1 rt-win-q2 rt-write rt-xf-arg rt-xf-argn)
 (declare rt-xf-callable rt-xf-kind rt-xf-new rt-xf-new-n rt-xf? rt-xlit rt-xnum-pr)
 (declare rt-xnum? rt-zipmap satisfies seq-chain seq-from seq-from-iterable)
 (declare set-count set-disj-arm set-has-arm shape-registry-from-data shape-registry-to-map slab-struct-alloc)
@@ -11834,18 +11834,39 @@
 (defn prog--swap!--7 [a f x y z p q] (prog-h-state-swapn a f [x y z p q]))
 (defn prog--swap!--8 [a f x y z p q r] (prog-h-state-swapn a f [x y z p q r]))
 ;; THE STATEMENT ENTRIES — a `swap!` whose value nothing takes (vs.analyzer/vs-stmt-form rewrites it to these): q0 q1 q2
-;; are its WRITE WINDOW (`rt-win-open` `rt-win-q1` `rt-win-q2`, evaluated before the swap's own operands)
+;; are its WRITE WINDOW (`rt-win-open` `rt-win-q1` `rt-win-q2`, evaluated before the swap's own operands). Each closes
+;; the window it was handed (rt-win-close, program_runtime.vs THE WINDOW GATE): the known arm once the write is done, the
+;; others at once, since nothing there reads it. A throw closes nothing, and every later store then advances the clock,
+;; as every store did before the gate.
 (defn prog-h-state-swap-stmt2 [q0 q1 q2 a f]
+  (rt-win-close)
   (if (prog-h-state-known? f)
     (prog-h-state-commit-loop! a f (rt-nil) (rt-nil) 0 true)
     (prog-h-state-swap-loop! a f (rt-nil) (rt-nil) 0 false)))
 (defn prog-h-state-swap-stmt3 [q0 q1 q2 a f x]
   (if (prog-h-state-known? f)
-    (prog-h-state-commit-loop-w! a f x (rt-nil) 1 q0 q1 q2)
-    (prog-h-state-swap-loop! a f x (rt-nil) 1 false)))
+    (let [r (prog-h-state-commit-loop-w! a f x (rt-nil) 1 q0 q1 q2)] (rt-win-close) r)
+    (do (rt-win-close) (prog-h-state-swap-loop! a f x (rt-nil) 1 false))))
 (defn prog-h-state-swap-stmt4 [q0 q1 q2 a f x y]
   (if (prog-h-state-known4? f y)
-    (prog-h-state-commit-loop-w! a f x y 2 q0 q1 q2)
+    (let [r (prog-h-state-commit-loop-w! a f x y 2 q0 q1 q2)] (rt-win-close) r)
+    (do (rt-win-close) (prog-h-state-swap-loop! a f x y 2 false))))
+;; THE STATEMENT ENTRIES WITHOUT A WINDOW (2026-12-22) — a statement `swap!` whose fn the site does not name `conj`,
+;; `assoc` or `assoc-in` (vs.analyzer/stmt-swap-window?): no other known fn writes a value the program handed it
+;; (prog-h-state-own?), so nothing would read a window and none is opened. The test is made again here on the fn's own
+;; name, once: an fn that turns out to be one of the three (a local bound to `conj`) writes its version marked, as a
+;; value-position swap! does.
+(defn prog-h-state-swap-plain2 [a f]
+  (if (prog-h-state-known? f)
+    (prog-h-state-commit-loop! a f (rt-nil) (rt-nil) 0 true)
+    (prog-h-state-swap-loop! a f (rt-nil) (rt-nil) 0 false)))
+(defn prog-h-state-swap-plain3 [a f x]
+  (if (prog-h-state-known? f)
+    (prog-h-state-commit-loop! a f x (rt-nil) 1 (num-equals (num-long (rt-swap-own-kind f)) 0))
+    (prog-h-state-swap-loop! a f x (rt-nil) 1 false)))
+(defn prog-h-state-swap-plain4 [a f x y]
+  (if (prog-h-state-known4? f y)
+    (prog-h-state-commit-loop! a f x y 2 (num-equals (num-long (rt-swap-own-kind f)) 0))
     (prog-h-state-swap-loop! a f x y 2 false)))
 ;; THE DIRECT WRITE (wave 8 paths, reset-direct-write): an ATOM or VOLATILE block whose aux word is empty (rt-atom-meta
 ;; nil: no meta atom yet, or one holding no map) has no validator and no watches, so prog-h-state-aset-body's write
@@ -22806,7 +22827,9 @@
 (defn prog-h-ea-held [h v]
   (if (rt-str? v)
     (let [q0 (rt-win-open) q1 (rt-win-q1) q2 (rt-win-q2)]
-      (if (rt-win-fresh? v q0 q1 q2) v (do (rt-atom-mark! h (js/kr.runtime_deref h)) v)))
+      (let [own (rt-win-fresh? v q0 q1 q2)]
+        (rt-win-close)
+        (if own v (do (rt-atom-mark! h (js/kr.runtime_deref h)) v))))
     v))
 (defn prog-h-ea-aget [h k]
   (let [i (prog-h-int-cast k)   ;; the index cast before the pin: its raise (nil, a non-number, past the int range) holds no pin
@@ -22869,6 +22892,7 @@
   (let [i (rt-idx k)
         q0 (rt-win-open) q1 (rt-win-q1) q2 (rt-win-q2)
         own (rt-win-fresh? v q0 q1 q2)]
+    (rt-win-close)
     (rt-store!)
     (loop []
       (let [e (rt-epoch-pin)

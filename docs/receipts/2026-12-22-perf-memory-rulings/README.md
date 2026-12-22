@@ -97,3 +97,37 @@ this direction is the ruling. One condition came with it: **an item that needs a
   block. Marking everything reachable at the moment a value is published is a walk of the value, which "no scan" rules out.
 - **E3.** "Entries stamped below the minimum pinned epoch − 2 are freed." Freeing at the write drops that wait. A default
   `vs run` starts worker threads, so "no reader can exist" is not something the process can assume.
+
+## 7. The levers' measurements
+
+**State, 2026-12-22 6:05 PM ET:** the code of A, C and E1 is written; no pair has been built from it, no test has run
+over it, and there is no "after" number. Before, on the shipped pair (sha256 `3c962a81719309be…`, native mesh engine,
+4-core Linux box, n = 10,000; allocations are `rt-kstat-at` row 11). The box is shared with nothing else, but these are
+single runs, so read the allocation counts as exact and the times as rough:
+
+| row | allocations, ns an op: numbers below 10,000 | numbers from 1,000,000 |
+| --- | --- | --- |
+| `(reset! a (+ i o))` | 0 · 247 | 1 · 645 |
+| `(reset! a [(+ i o) (+ i o)])` | 2 · 1,691 | 4 · 2,087 |
+| `(reset! a {:a (+ i o) :b (+ i o)})` | 6 · 3,320 | 8 · 3,770 |
+| `(reset! a (R. (+ i o) 2))` | 2 · 1,244 | 3 · 1,399 |
+
+### E1. The window gate
+
+Before: every store does one atomic add on the clock. In a `perf` profile of the four rows the clock's functions are at
+most 5.5 % of the long row and 0.5–1.1 % of the others, so that is the most the gate can take off one thread.
+After: not measured.
+
+### A. The data stack
+
+Before: `{:a i :b i}`, whose items are locals, takes 2 allocations; the same literal with computed items takes 6, because
+the compiler then builds it from a vector of its items. Two things are built: a narrow literal's computed items go
+straight to the one-call row in a frame with scopes, which needs no arena, and a wider literal's items go to the data
+stack. After: not measured.
+
+### C. The key's leaf
+
+Before, read from the code: the rows that need a key's canonical leaf claim it from the allocator and free it in the
+same call.
+After: not measured.
+

@@ -21635,8 +21635,19 @@
      ;; alloc.vs stamps every class-15 block with the clock when it hands one out. A window the clock has left by less
      ;; than 65536 saw no store; a big string stamped at or after the window opened was made inside it, and nothing the
      ;; window did not make holds it.
+     ;; THE WINDOW GATE (scaling-solutions-design.md §4.4; ruled 2026-12-22): a store advances the clock only while a
+     ;; window is open anywhere (cell 65472, alloc.vs THE OPEN WINDOWS). The clock answers one question — did a store
+     ;; happen inside this window — so a store with no window open answers nobody.
+     ;; Why no store that matters is missed: a window's reader asks whether something kept what the window MADE. What it
+     ;; made is its own thread's until that thread stores it or hands it to another thread, and both come after the
+     ;; window's own open, which raises the count before it reads the clock. A store that read 0 had not been handed
+     ;; anything the window made. The order of the two is $win_open's: the count first, then the clock.
+     ;; An open whose close never runs (an operand, a validator or a watch threw) leaves the count high: from there every
+     ;; store advances the clock, which is what every store did before the gate — never a wrong answer.
+     ;; MEASURED before: see docs/receipts/2026-12-22-perf-memory-rulings/README.md §7 E1.
      (wasm/defn- store_bump {:return :none} []
-       (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536)))
+       (wasm/when (wasm/atomic-load :i32 65472)
+         (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536))))
      (wasm/defn- win_now {:return :i64} []
        (wasm/atomic-load :i64 53320))
      ;; the clock value a window opened at: its low 48 bits from the three 16-bit quarters the statement entry carries
@@ -31418,7 +31429,7 @@
      (wasm/defn rk_atrread {:export "prog:vs.core/rt-alloc-trace-read"} []
        (wasm/let [s 0]
          (wasm/set! s (alloc_sized 12164))   ;; count + 760 records x 16 B
-         (wasm/i32-store s (kernel/alloc_trace_read (wasm/+ s 4) 760))
+         (wasm/i32-store s (kernel/alloc_trace_read (wasm/+ s 4) 759))
          s))
      (wasm/defn rk_aclsz {:export "prog:vs.core/rt-class-block-size"} [c]
        (cbox_i32 (kernel/class_to_block_size (uzp c))))
@@ -31673,6 +31684,7 @@
      ;; touched since (a store may have kept what the window made; retire.vs retire_blob_fresh; a BOOL) · a store the
      ;; rows make themselves (a program's array or transient-vector write), counted (answers nil)
      (wasm/defn win_open {:export "prog:vs.core/rt-win-open"} []
+       (wasm/drop (wasm/atomic-rmw-add :i32 65472 1))   ;; THE WINDOW GATE: counted before the clock is read ($store_bump)
        (wasm/i32-wrap-i64 (wasm/bit-and (wasm/+ (wasm/atomic-rmw-add :i64 53320 1) 1) 65535)))
      (wasm/defn win_q1 {:export "prog:vs.core/rt-win-q1"} []
        (wasm/i32-wrap-i64 (wasm/bit-and (wasm/shr-u (win_now) 16) 65535)))
@@ -97047,6 +97059,21 @@
          ;; the block under a builder's handle, as $rt_arr_vec's is: this call's temporary
          (wasm/set! h (acc_handle (arr_chunks_boxed q kk m f0) f0))
          (accvecs (acc_data h) f0 q kk m)))
+     ;; ── THE WINDOW GATE's close (2026-12-22) ── appended, so no function index moves.
+     ;; (vs.core/rt-win-close) — one window this thread opened (rt-win-open) is judged and done: the count goes down by
+     ;; one. Every opener closes exactly once on its normal way out (core.vs prog-h-state-swap-stmt2/3/4, prog-h-ea-held,
+     ;; prog-h-ea-aset); a way out by an exception closes nothing ($store_bump says what that costs). Answers nil.
+     ;; Never below 0 (the design's step 2): a close with no window open, taken as -1, would bring the next open to 0 and
+     ;; silence its stores. So a compare-and-swap that stops at 0, not a subtract.
+     (wasm/defn win_close {:export "prog:vs.core/rt-win-close"} []
+       (wasm/let [n 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/set! n (wasm/atomic-load :i32 65472))
+             (wasm/br-if d (wasm/zero? n))
+             (wasm/br-if l (wasm/not= (wasm/atomic-rmw-cas :i32 65472 n (wasm/- n 1)) n))))
+         0))
+     ;; ── THE WINDOW GATE's close ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

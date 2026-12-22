@@ -15211,6 +15211,9 @@
      ;;                                    bit, and a set bit runs that Unit 1 item's pre-Unit-1 behaviour (22f1b1c132^);
      ;;                                    an unknown or empty token, any spacing or case difference, sets nothing; unset: 0,
      ;;                                    every item ON (the default, Unit 1 as written). Reset to 0 on every boot.
+     ;;                                    Two later items share the mask (2026-12-22): wingate (32) starts the count of
+     ;;                                    open write windows (65472) at 1, so every store advances the clock; dstack (64)
+     ;;                                    gives no data-stack run (thread_word.vs tally_ds_run), so each asks the allocator
      ;; and the seven counters (896..920) start at 0. Every cell is written on every boot, so no run reads a mode or a count
      ;; an image or an earlier run left. Nothing is printed: a program's stdout and stderr stay byte-identical.
      ;; T's default, 1024: the batched mode exists to amortise the flush's fixed per-call work (PLANS.md Area 2: the
@@ -15254,14 +15257,16 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          1))
-     ;; the U1_OFF bit of the n-byte token at v: the item whose staged name (stg+2176..2221, enc-policy!) it equals
+     ;; the U1_OFF bit of the n-byte token at v: the item whose staged name (stg+2176..2237, enc-policy!) it equals
      ;; exactly, 0 for any other token
      (wasm/defn- u1_bit [v n stg]
        (wasm/if (env_tok_eq v n (wasm/+ stg 2176) 4) 1                     ;; lazy
          (wasm/if (env_tok_eq v n (wasm/+ stg 2184) 9) 2                   ;; flushgate
            (wasm/if (env_tok_eq v n (wasm/+ stg 2200) 8) 4                 ;; handover
              (wasm/if (env_tok_eq v n (wasm/+ stg 2208) 8) 8               ;; logstage
-               (wasm/if (env_tok_eq v n (wasm/+ stg 2216) 6) 16 0))))))    ;; derive
+               (wasm/if (env_tok_eq v n (wasm/+ stg 2216) 6) 16                ;; derive
+                 (wasm/if (env_tok_eq v n (wasm/+ stg 2224) 7) 32              ;; wingate (2026-12-22)
+                   (wasm/if (env_tok_eq v n (wasm/+ stg 2232) 6) 64 0))))))))  ;; dstack (2026-12-22)
      ;; the U1_OFF mask of the NUL-terminated value at v: the bits of its comma-separated tokens, or'd
      (wasm/defn- u1_mask [v stg]
        (wasm/let [s 0 i 0 c 0 m 0]
@@ -15296,14 +15301,16 @@
              (wasm/i32-store 800 1)))
          ;; VS_U1_OFF=<items> -> U1_OFF (972), the mask u1_mask reads (a later entry of the same name replaces it)
          (wasm/when (enc_env_eq e (wasm/+ stg 2160) 9)                        ;; VS_U1_OFF=
-           (wasm/i32-store 972 (u1_mask (wasm/+ e 10) stg)))))
+           (wasm/i32-store 972 (u1_mask (wasm/+ e 10) stg))
+           ;; wingate (32): the count of open write windows starts at 1 (alloc.vs THE OPEN WINDOWS), else 0
+           (wasm/i32-store 65472 (wasm/bit-and (wasm/shr-u (wasm/i32-load 972) 5) 1)))))
      (wasm/defn- enc-policy! {:return :none} []
        (wasm/let [stg 0 cnt 0 sz 0 i 0 e 0 sw 0 door 0 cachep 0 root 0 st 0 r 0 ptrs 0 strs 0 big 0 need 0 pg 0]
          (wasm/set! sw -1)
          (wasm/set! stg (alloc_or_die 8192))
          ;; staging layout: +0 environ count · +4 environ byte size · +16 pointer array (≤ 2032 B) ·
-         ;; +2048/+2064/+2080 the three names · +2096..+2223 THE SWITCHES' names and values (switch-env!; +2160..+2223
-         ;; VS_U1_OFF and its five item names, u1_bit) ·
+         ;; +2048/+2064/+2080 the three names · +2096..+2239 THE SWITCHES' names and values (switch-env!; +2160..+2239
+         ;; VS_U1_OFF and its seven item names, u1_bit) ·
          ;; +3072 the fresh GAK · +3104 the read-back GAK ·
          ;; +4112 the environ strings (≤ 4080 B)
          (wasm/i64-store (wasm/+ stg 2048) (wasm/i64-const "0x5f42414c535f5356"))   ;; "VS_SLAB_"
@@ -15329,12 +15336,15 @@
          (wasm/i64-store (wasm/+ stg 2200) (wasm/i64-const "0x7265766f646e6168"))   ;; "handover"  (bit 4)
          (wasm/i64-store (wasm/+ stg 2208) (wasm/i64-const "0x6567617473676f6c"))   ;; "logstage"  (bit 8)
          (wasm/i64-store (wasm/+ stg 2216) (wasm/i64-const "0x0000657669726564"))   ;; "derive"    (bit 16)
+         (wasm/i64-store (wasm/+ stg 2224) (wasm/i64-const "0x00657461676e6977"))   ;; "wingate"   (bit 32)
+         (wasm/i64-store (wasm/+ stg 2232) (wasm/i64-const "0x00006b6361747364"))   ;; "dstack"    (bit 64)
          ;; U1_OFF (972): 0, every Unit 1 item ON, on every boot — an image's or an adopted slab's mask is never read.
          ;; Nothing before this point of boot-init reaches a gated item: salt! allocates nothing, and the one allocation
          ;; above (the staging block) runs with no scope materialized and no log open (tally.vs tl_log_note returns at
          ;; ThreadUnsafe_TALLY_LOG = 0), no carrier, no hold; the mask is final before enc-policy! returns, before the
          ;; first top-level form and before any worker exists (header-map.vs row 972)
          (wasm/i32-store 972 0)
+         (wasm/i32-store 65472 0)     ;; no write window is open (alloc.vs THE OPEN WINDOWS): never an image's count
          (wasm/i32-store 960 1)       ;; TALLY_FLUSH_MODE_OFF: batched (W2b default, 2026-11-13 — measured −4…−6% alone,
                                       ;; −38% with EEK-off, on the W2b table; VS_TALLY_FLUSH=<anything but "batched"> opts back to strict)
          (wasm/i32-store 964 1024)    ;; TALLY_FLUSH_T_OFF

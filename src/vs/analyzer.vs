@@ -681,7 +681,9 @@
 ;; and, in such a position, the tail of a `do` / `let` / `let*` / `loop` / `loop*`, both branches of an `if` and the
 ;; expansion of a `when` / `when-not` — is analyzed as
 ;;   (vs.core/prog-h-state-swap-stmt<N> (vs.core/rt-win-open) (vs.core/rt-win-q1) (vs.core/rt-win-q2) a f …)
-;; core.vs family STATE's statement entry. Its first three operands open the swap's WRITE WINDOW before the swap's
+;; core.vs family STATE's statement entry, when its fn is written `conj`, `assoc` or `assoc-in` — the only swap fns whose
+;; write is judged by a window (stmt-swap-window?). Any other is `(vs.core/prog-h-state-swap-plain<N> a f …)`: the same
+;; swap with no window opened (2026-12-22; before, `(swap! a + i)` opened one that nothing read). The first entry's first three operands open the swap's WRITE WINDOW before the swap's
 ;; own operands are evaluated (program-runtime.wat), so the entry tells a big string the swap made from one the
 ;; program holds; and as nothing takes the swap's value, the version it writes need not be the atom's escape mark
 ;; (retire.vs, THE SWAP PROTOCOL'S OWN TRAFFIC). 2-4 operands, the statement entries' arities (a `swap!` of more is
@@ -703,14 +705,24 @@
 
 ;; the qualified symbols through vs.reader-host/sym, the reader's two-operand ctor (macros.vs -sym): in this namespace
 ;; `reader-symbol` is grounded at one operand only (ground.json, u.f1 sym1)
+(defn stmt-swap-window? [f]
+  (if (reader-symbol? f)
+    (let [m (reader-symbol-name f)]
+      (if (= m "conj") true (if (= m "assoc") true (= m "assoc-in"))))
+    false))
+
 (defn stmt-swap-form [form]
   (let [n (form-count form)
-        acc (accumulator-4 (vs.reader-host/sym (if (= n 3) "prog-h-state-swap-stmt2"
+        acc (if (not (stmt-swap-window? (form-nth form 2)))
+              (accumulator-1 (vs.reader-host/sym (if (= n 3) "prog-h-state-swap-plain2"
+                                                   (if (= n 4) "prog-h-state-swap-plain3" "prog-h-state-swap-plain4"))
+                                                 "vs.core"))
+              (accumulator-4 (vs.reader-host/sym (if (= n 3) "prog-h-state-swap-stmt2"
                                                  (if (= n 4) "prog-h-state-swap-stmt3" "prog-h-state-swap-stmt4"))
                                                "vs.core")
                            (make-list (accumulator-1 (vs.reader-host/sym "rt-win-open" "vs.core")))
                            (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q1" "vs.core")))
-                           (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q2" "vs.core"))))]
+                           (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q2" "vs.core")))))]
     (loop [i 1]
       (if (< i n)
         (do (reader-accum-push acc (form-nth form i))
