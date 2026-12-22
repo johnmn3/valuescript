@@ -182,6 +182,15 @@ explicitly."_ Recorded beside rule 12, whose block stands above unchanged: this 
 the zero-heap project only, built to those semantics — fully thread-local by default, and thread-safe only
 where a site makes it so explicitly.
 
+**Widened — the per-thread arena for non-escaping temporaries (John, 2026-12-06 7:13 PM ET, relayed to the ESC
+lane; recorded at `wave8-perf/PLAN.md` §0 and `perf-research/GEOMEAN-LEVERS.md` T1, carried here 2026-12-22).** A
+per-thread data stack (`wave8-perf/P4-scopes.md` §3, half (b)) is allowed for temporaries the analyzer's ESC proves
+do not escape, freed at scope close. Anything that escapes — a counted store, an atom write, a frame-slot store, a
+keeper, a capture, a post to another thread — is promoted first or never placed there; an arena temporary that
+escapes is never freed under it. The tagged-immediate refusal stands. Not built as of 2026-12-22; its design is
+`valuescript@ebbdac9e7:specs/fold-fix/zeroheap/PROGRESS-zh.md` §"Arena design". See
+`receipts/2026-12-22-perf-memory-rulings/README.md`.
+
 ## Operator ruling, 2026-11-21 (ET) — allocate nothing, reclaim nothing, on every pathway
 
 Verbatim:

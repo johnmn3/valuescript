@@ -412,7 +412,9 @@ As each lever moves onto types, its shape pass is retired in a commit that says 
 - **ansatz and Lean are pinned by commit**, fetched by the VS re-check verb itself; ansatz is Apache-2.0. Nothing is
   vendored through `scripts/vendor.py`.
 - **The memory model is not touched.** Ownership types describe the tally's holds and drops. They add no reclamation
-  beside it: no scan, no collector, no arena (rule 12; `docs/memory-model.md`).
+  beside it: no scan, no collector, no arena (rule 12; `docs/memory-model.md`). CORRECTION 2026-12-22: the arena for
+  temporaries ESC proves local was ALLOWED by John on 2026-12-06 7:13 PM ET (memory-model.md, beside the zero-heap
+  ruling); this plan, written on 12-11, missed it. It is not built.
 
 ## 8. The units, in dependency order
 
@@ -443,7 +445,8 @@ needs unit 1's representation and units 3 and 5; U7 §4).
 
 1. **Ownership by reference counting with reuse (Perceus) or by regions (Tofte–Talpin)?** Recommend Perceus. It is the
    tally's own model, counts written by the holder. Regions would bring scoped lifetimes that the memory model forbids
-   as arenas.
+   as arenas. (CORRECTION 2026-12-22: the arena for temporaries ESC proves local was allowed on 2026-12-06 7:13 PM
+   ET — memory-model.md; regions for non-escaping temporaries are therefore not forbidden.)
 2. **Kernel on the JVM now, or ported to `.vs` first?** DECIDED (John, 2026-12-11, quoted in §7): the checker is
    `.vs`, in the analyzer; Lean 4 (and ansatz's kernel) only re-check the exported proofs.
 3. **`^:static` namespaces, where `Any` is an error:** recommend yes, opt-in, for the corpus first. The compiler is the
