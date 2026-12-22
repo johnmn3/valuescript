@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/pl_clo_seen
 source src/vs/kernel/wasm/boot.vs
 span sha256:b9bb61907d4a719cbada3ee60a5583e20b6194765e6230a2faffb49e0a73ffed 664
-module kbody k1.body sha256:7337883bd49b63497b6260ff85168810206e3aa5560cb1313bd38179cc6ef974 203 mode=k1
+module kbody k1.body sha256:374e1ddfd61d39e5d971036e66623c42e643e69521f95465bd495647c417ed95 203 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968

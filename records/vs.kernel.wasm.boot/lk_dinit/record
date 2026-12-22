@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_dinit
 source src/vs/kernel/wasm/boot.vs
 span sha256:1ca72c3f506e6314c4040b4b0bb7e1414ae0b84543a9a9dc560a54b822539c71 4736
-module kbody k1.body sha256:3673dd97c5918fbd62a8dcd4f599637f92191bc2a49ca0ceae7fd041c024c57b 866 mode=k1
+module kbody k1.body sha256:1ca8d71ba9c0334e7318c0bc6b437e353c9303a56197bd417fe551602ba65e11 866 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
