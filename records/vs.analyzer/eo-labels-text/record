@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-labels-text" ["bits"] [1 :loop [["i" [2 :const 0]] ["s" [3 :const :other]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :call "vs.analyzer/eo-has?" [10 :var "bits"] [11 :call "vs.analyzer/eo-label-bit" [12 :var "i"]]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.analyzer/eo-label-name" [16 :var "i"]] [17 :any "no-axiom str"]] [18 :var "s"]]] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :var "s"]]]]]
 cost none :any 5
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

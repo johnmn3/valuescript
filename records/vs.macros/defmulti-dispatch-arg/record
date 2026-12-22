@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/defmulti-dispatch-arg" ["a"] [1 :let "i1" [2 :if [3 :call "vs.macros/-docstring-form?" [4 :call "vs.macros/-fnth" [5 :var "a"] [6 :const 1]]] [7 :const 2] [8 :const 1]] [9 :let "i2" [10 :if [11 :any "no-axiom form-map?"] [12 :any "no-axiom +"] [13 :var "i1"]] [14 :call "vs.macros/-fnth" [15 :var "a"] [16 :var "i2"]]]]]
 cost none :callee 4
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

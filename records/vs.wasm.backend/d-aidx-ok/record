@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.backend/d-aidx-ok" ["p" "lw"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const :other] [4 :const :other] [5 :call "vs.wasm.backend/d-guard-test-one" [6 :var "p"]] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :call "vs.wasm.backend/d-aidx" [10 :call "vs.wasm.backend/lsym" [11 :var "p"]]] [12 :call "vs.compiler-utils/dsl-list4" [13 :any "op quote"] [14 :var "lw"] [15 :const :other] [16 :const 28]]] [17 :const 0]]]
 cost none :any 2
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

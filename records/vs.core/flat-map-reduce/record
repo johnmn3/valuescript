@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/flat-map-reduce" ["f" "fm" "seeded" "init"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :if [6 :any "no-axiom <"] [7 :if [8 :var "seeded"] [9 :var "init"] [10 :any "no-axiom vs.core/rt-call0"]] [11 :loop [["j" [12 :if [13 :var "seeded"] [14 :const 0] [15 :const 1]]] ["acc" [16 :if [17 :var "seeded"] [18 :var "init"] [19 :any "no-axiom vs.core/flat-map-entry-g"]]]] [20 :if [21 :any "no-axiom <"] [22 :let "r" [23 :any "no-axiom vs.core/rt-call2"] [24 :if [25 :any "no-axiom vs.core/prog-h-reduced?"] [26 :any "no-axiom vs.core/frame-slot-offset"] [27 :recur [28 :any "no-axiom +"] [29 :var "r"]]]] [30 :var "acc"]]]]]]]
 cost none :any 2
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ksr-maybe-temp" ["bindings" "form"] [1 :if [2 :let "or__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom form-vector?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom form-map?"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :call "vs.analyzer/form-set?" [18 :var "form"]]]]]]]] [19 :let "t" [20 :call "vs.analyzer/ksr-temp!"] [21 :call "vs.analyzer/make-vector" [22 :call "vs.analyzer/accumulator-2" [23 :call "vs.analyzer/reader-accum-push" [24 :call "vs.analyzer/reader-accum-push" [25 :var "bindings"] [26 :var "t"]] [27 :var "form"]] [28 :var "t"]]]] [29 :call "vs.analyzer/make-vector" [30 :call "vs.analyzer/accumulator-2" [31 :var "bindings"] [32 :var "form"]]]]]
 cost none :any 3
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

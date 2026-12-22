@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer-scope/-strlist-has?" ["l" "s"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "l"]]] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :if [12 :any "no-axiom ="] [13 :const :other] [14 :recur [15 :any "no-axiom +"]]] [16 :const :other]]]]]
 cost none :any 3
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

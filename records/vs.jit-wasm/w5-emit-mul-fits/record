@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-mul-fits" ["mb" "s0" "s1" "ks" "kv"] [1 :if [2 :any "no-axiom <"] [3 :any "op do"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit.wasm-builder/i32-const" [7 :var "mb"] [8 :const 1]] [9 :call "vs.jit-wasm/w5-emit-fits" [10 :var "mb"] [11 :if [12 :any "no-axiom ="] [13 :var "s0"] [14 :var "s1"]] [15 :call "vs.jit-wasm/w5-mul-window" [16 :var "kv"]]]]]]
 cost none :any 2
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

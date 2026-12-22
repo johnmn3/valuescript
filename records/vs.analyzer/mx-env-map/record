@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/mx-env-map" ["scope"] [1 :let "names" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer-scope/sc-local-names" [6 :var "scope"]]] [7 :let "n" [8 :if [9 :any "no-axiom nil?"] [10 :const 0] [11 :call "vs.analyzer-scope/sc-names-count" [12 :var "names"]]] [13 :if [14 :any "no-axiom ="] [15 :const nil] [16 :call "vs.analyzer/reader-map" [17 :loop [["i" [18 :const 0]] ["a" [19 :call "vs.analyzer/reader-accum-new"]]] [20 :if [21 :any "no-axiom <"] [22 :let "s" [23 :call "vs.reader-host/sym" [24 :call "vs.analyzer-scope/sc-names-at" [25 :var "names"] [26 :var "i"]] [27 :const nil]] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.analyzer/reader-accum-push" [31 :call "vs.analyzer/reader-accum-push" [32 :var "a"] [33 :var "s"]] [34 :call "vs.analyzer/kw-map-form" [35 :const :other] [36 :var "s"]]]]] [37 :var "a"]]]]]]]]
 cost none :any 3
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

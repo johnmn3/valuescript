@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.reader/vs-has-rest-arg?" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom ="] [4 :if [5 :call "vs.reader/vs-anon-fn-form?" [6 :var "form"]] [7 :const :other] [8 :if [9 :any "no-axiom reader-array?"] [10 :let "n" [11 :any "no-axiom form-count"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :call "vs.reader/vs-has-rest-arg?" [18 :any "no-axiom form-nth"]] [19 :const :other] [20 :recur [21 :any "no-axiom inc"]]] [22 :const :other]]]] [23 :const :other]]]]]
 cost none :any 2
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

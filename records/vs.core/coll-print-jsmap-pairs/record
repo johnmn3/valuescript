@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/coll-print-jsmap-pairs" ["arr"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :const :other]] ["n" [4 :const 0]]] [5 :if [6 :any "no-axiom >="] [7 :var "acc"] [8 :let "pair" [9 :any "no-axiom vs.core/__vs-strConcat"] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :any "no-axiom ="] [14 :var "pair"] [15 :any "no-axiom vs.core/__vs-strConcat"]] [16 :any "no-axiom +"]]]]]]
 cost none :any 6
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

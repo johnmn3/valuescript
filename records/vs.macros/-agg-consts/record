@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-agg-consts" ["detail"] [1 :let "ops" [2 :call "vs.macros/-fnth" [3 :var "detail"] [4 :const 8]] [5 :let "inis" [6 :call "vs.macros/-fnth" [7 :var "detail"] [8 :const 9]] [9 :let "n" [10 :call "vs.form-runtime/formCount" [11 :var "ops"]] [12 :call "vs.macros/-make-vector" [13 :loop [["i" [14 :const 0]] ["a" [15 :call "vs.macros/-acc0"]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "no-axiom +"] [20 :call "vs.macros/-acc-push" [21 :call "vs.macros/-acc-push" [22 :var "a"] [23 :let "o" [24 :call "vs.macros/-fnth" [25 :call "vs.macros/-fnth" [26 :var "ops"] [27 :var "i"]] [28 :const 1]] [29 :if [30 :call "vs.macros/-finite-num?" [31 :var "o"]] [32 :var "o"] [33 :const 0]]]] [34 :let "v" [35 :call "vs.macros/-fnth" [36 :var "inis"] [37 :var "i"]] [38 :if [39 :call "vs.macros/-finite-num?" [40 :var "v"]] [41 :var "v"] [42 :const 0]]]]] [43 :var "a"]]]]]]]]
 cost none :callee 2
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-agg-decompose" ["coll" "macroheads" "locals" "defs" "qprefix"] [1 :loop [["c" [2 :var "coll"]] ["ks" [3 :call "vs.macros/-acc0"]] ["gs" [4 :call "vs.macros/-acc0"]] ["m" [5 :const 0]]] [6 :let "kd" [7 :call "vs.macros/-agg-stage-kind" [8 :var "c"] [9 :var "macroheads"] [10 :var "locals"] [11 :var "defs"] [12 :var "qprefix"]] [13 :if [14 :any "no-axiom nil?"] [15 :if [16 :any "no-axiom ="] [17 :const nil] [18 :call "vs.macros/-vec3" [19 :call "vs.macros/-agg-rev" [20 :call "vs.macros/-make-vector" [21 :var "ks"]]] [22 :call "vs.macros/-agg-rev" [23 :call "vs.macros/-make-vector" [24 :var "gs"]]] [25 :var "c"]]] [26 :recur [27 :call "vs.macros/-fnth" [28 :var "c"] [29 :const 2]] [30 :call "vs.macros/-acc-push" [31 :var "ks"] [32 :var "kd"]] [33 :call "vs.macros/-acc-push" [34 :var "gs"] [35 :call "vs.macros/-fnth" [36 :var "c"] [37 :const 1]]] [38 :any "no-axiom +"]]]]]]
 cost none :callee 3
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

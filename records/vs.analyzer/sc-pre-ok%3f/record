@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/sc-pre-ok?" ["bv" "p" "x"] [1 :loop [["q" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "b" [6 :any "no-axiom form-nth"] [7 :let "v" [8 :any "no-axiom form-nth"] [9 :if [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :any "no-axiom nil?"] [14 :const :other]] [15 :if [16 :let "or__0" [17 :any "no-axiom form-list?"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :any "no-axiom form-vector?"] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :let "or__2" [27 :any "no-axiom form-map?"] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :call "vs.analyzer/form-set?" [32 :var "v"]]]]]]]] [33 :const :other] [34 :any "no-axiom not"]] [35 :const :other]] [36 :recur [37 :any "no-axiom +"]] [38 :const :other]]]] [39 :const :other]]]]
 cost none :any 4
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
