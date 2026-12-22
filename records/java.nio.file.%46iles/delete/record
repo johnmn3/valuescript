@@ -29,8 +29,9 @@ leaf fn 22 "\x02:type"
 leaf fn 23 "java.io.File/-arms?"
 leaf fn 24 "wasi/path-remove-directory"
 leaf fn 25 "wasi/path-unlink-file"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t0]] [:Counted t1] [:Get [:or :nil t0] [:key :path] t1] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join [:or :nil t0] :string t4] [:Join t1 :string t3]] [:fn [[[:or :nil t0]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.nio.file.Files/delete" ["x"] [1 :let "q" [2 :call "java.nio.file.Files/path-str" [3 :var "x"]] [4 :let "st" [5 :call "java.io.File/-hstat" [6 :var "q"]] [7 :if [8 :any "no-axiom number?"] [9 :call "java.nio.file.Files/fail" [10 :var "q"] [11 :var "st"]] [12 :let "r" [13 :if [14 :any "no-axiom ="] [15 :call "java.io.File/-hrmdir" [16 :var "q"]] [17 :call "java.io.File/-hunlink" [18 :var "q"]]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :call "java.nio.file.Files/fail" [23 :var "q"] [24 :var "r"]]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

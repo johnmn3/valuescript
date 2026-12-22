@@ -24,8 +24,9 @@ leaf fn.1 15 "vs.core/rt-kvmap-own"
 leaf fn.1 16 "throw-error"
 leaf fn.1 17 "getPath"
 leaf fn.1 18 "vs.interop/construct"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t8] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t9] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t10] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t11] [:Get [:or :nil t4] :keyword :keyword] [:Get [:or :nil t4] [:key :vs-type] t12] [:Get [:or :nil t5] :keyword :keyword] [:Get [:or :nil t5] [:key :vs-type] t13] [:Get [:or :nil t6] :keyword :keyword] [:Get [:or :nil t6] [:key :vs-type] t14] [:Get [:or :nil t7] :keyword :keyword] [:Get [:or :nil t7] [:key :vs-type] t15] [:Join :string t16 :string] [:Join :string t17 :string] [:Join :string t18 :string] [:Join :string t19 :string] [:Join :string t20 :string] [:Join :string t21 :string] [:Join :string t22 :string] [:Join :string t23 :string] [:Join [:or :nil t0] :string t16] [:Join [:or :nil t1] :string t17] [:Join [:or :nil t2] :string t18] [:Join [:or :nil t3] :string t21] [:Join [:or :nil t4] :string t22] [:Join [:or :nil t5] :string t23] [:Join [:or :nil t6] :string t20] [:Join [:or :nil t7] :string t19]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[[:or :nil t1] [:or :nil t2]] [:any :apply-unknown]] [[[:or :nil t3] [:or :nil t4] [:or :nil t5] & [:or :nil t6]] [:or :nil t7]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.java.io/file" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

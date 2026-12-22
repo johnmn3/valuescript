@@ -50,8 +50,9 @@ leaf fn 23 "conj"
 leaf fn 24 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
+type 1 [:all [t0 t1] [] [:fn [[t0 t0 t1] [:vec [:any [:open-protocol "eve.deftype-proto.data/IEveRoot"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.map/collect-key-path-diff-offsets" ["old-map" "new-map" "kb"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "kh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :var "kb"]] [7 :let "root-of" [8 :fn []] [9 :let "down" [10 :fn []] [11 :loop [["o" [12 :any "op call"]] ["n" [13 :any "op call"]] ["shift" [14 :const 0]] ["out" [15 :any "vector-items"]]] [16 :if [17 :let "or__0" [18 :any "no-axiom =="] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom =="]]] [23 :var "out"] [24 :recur [25 :any "op call"] [26 :any "op call"] [27 :op "+" ["raw" "raw"] [28 :var "shift"] [29 :any "op var"]] [30 :any "conj-receiver"]]]]]]]]]
+cost cir [0 :defn "eve.map/collect-key-path-diff-offsets" ["old-map" "new-map" "kb"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "kh" [5 :call "eve.hamt-util/portable-hash-bytes" [6 :var "kb"]] [7 :let "root-of" [8 :fn []] [9 :let "down" [10 :fn []] [11 :loop [["o" [12 :any "op call"]] ["n" [13 :any "op call"]] ["shift" [14 :const 0]] ["out" [15 :any "vector-items"]]] [16 :if [17 :let "or__0" [18 :any "no-axiom =="] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom =="]]] [23 :var "out"] [24 :recur [25 :any "op call"] [26 :any "op call"] [27 :op "+" ["raw" "raw"] [28 :var "shift"] [29 :any "op var"]] [30 :op "conj" ["any" "box"] [31 :var "out"] [32 :var "o"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

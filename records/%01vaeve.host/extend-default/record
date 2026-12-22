@@ -1,8 +1,8 @@
 vs-record 1
 name vaeve.host/extend-default
 source vendor/eve/adapters/core/vs/src/eve/host.vs
-span sha256:c8b8a8d46964ee3814ffd093291edf3e05887bcbc2748d414c9b04ec9c516a8a 1597
-order 1000000
+span sha256:01328e57bd3c197fec2910f71844ff7da42d0591f633f1961dd90bc0c9ef8899 272
+order 1
 module fn fn.wasm sha256:a74139187bf81cc202b11d8624d366997ae2d6bfce84e2cf4c49191c4eff0c32 748 kind=1 arity=68
 leaf fn 0 "\x01extend-protocol"
 leaf fn 1 "\x01Object"
@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/extend-default" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

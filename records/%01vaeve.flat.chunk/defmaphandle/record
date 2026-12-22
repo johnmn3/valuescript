@@ -2,8 +2,54 @@ vs-record 1
 name vaeve.flat.chunk/defmaphandle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-order 1
+module meta meta.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
+module meta.1 meta.1.wasm sha256:b426030a60838731d4832daa302631e4300b1d175d50710779a108298b6f9b55 2502 kind=0
+module meta.2 meta.2.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
+module meta.3 meta.3.wasm sha256:8668e6cbfc918915fc3720047846a712e5f0550f92eaafe86fe19de1e78bcc73 462 kind=0
 module fn fn.wasm sha256:897a9f01151f37d6e08b49635005a0ab3d0705fcbfdeb3c88d822e8b67debe1a 15353 kind=1 arity=71
+leaf meta 0 "\x01vaeve.flat.chunk/defmaphandle"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.flat.chunk/defmaphandle"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.flat.chunk"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01defmaphandle"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01tname"
+leaf meta.1 10 "\x01fields"
+leaf meta.1 11 "\x01entries"
+leaf meta.1 12 "\x01lookup"
+leaf meta.1 13 "\x01countf"
+leaf meta.1 14 "\x01repf"
+leaf meta.1 15 "\x01digestf"
+leaf meta.1 16 "\x01assocf"
+leaf meta.1 17 "\x01dissocf"
+leaf meta.1 18 "\x01&"
+leaf meta.1 19 "\x02:keys"
+leaf meta.1 20 "\x01record?"
+leaf meta.1 21 "\x01row?"
+leaf meta.1 22 "\x01generic?"
+leaf meta.1 23 "vs.core/rt-vec-lit"
+leaf meta.1 24 "zipmap"
+leaf meta.1 25 "list"
+leaf meta.1 26 "\x02:doc"
+leaf meta.1 27 "A map handle as a deftype over the node \xe2\x80\x94 one construction for\x0a   every host of this family, replacing the proxy over\x0a   APersistentMap. The proxy's generated subclass is a real\x0a   APersistentMap on the JVM, but on jolt proxy materializes as a\x0a   reify that extends nothing, and jolt's native collection\x0a   dispatch has no arm for the reify class (measured 2026-11-16,\x0a   w1b probes: (count proxy) throws \"count not supported on this\x0a   type\", (map? proxy) is false, (instance? Counted proxy) true\x0a   yet uncountable). A deftype is a real class on both hosts, and\x0a   the handle implements the full map surface \xe2\x80\x94 IPersistentMap\x0a   plus java.util.Map, the interfaces APersistentMap itself\x0a   carries \xe2\x80\x94 so host dispatch reaches it by the same interfaces\x0a   it reaches a plain map with (on the JVM, APersistentMap.equals\x0a   accepts any java.util.Map; a minimal deftype IPersistentMap\x0a   without java.util.Map fails (.equiv plain flat), measured).\x0a   The macro defines the deftype; its positional constructor is\x0a   the ->Flat* factory. _h/_d are the hash/digest caches,\x0a   unsynchronized-mutable fields seeded from the factory's args.\x0a   entries/lookup/count are forms over the field names (lookup's\x0a   form may use k and nf); repf/digestf are fns of the handle,\x0a   assocf/dissocf fns of (handle k v)/(handle k). toString is\x0a   hand-rolled from the entries, as the proxy's was: hosts that\x0a   print a handle through its toString must terminate."
+leaf meta.1 28 "merge"
+leaf meta.1 29 "\x02:macro"
+leaf meta.1 30 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.flat.chunk/defmaphandle"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.flat.chunk/defmaphandle"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf fn 0 "nth"
 leaf fn 1 "nthrest"
 leaf fn 2 "seq"
@@ -192,4 +238,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/defmaphandle" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

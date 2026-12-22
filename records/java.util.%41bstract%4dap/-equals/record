@@ -31,8 +31,9 @@ leaf fn 24 "count"
 leaf fn 25 "values-equal"
 leaf fn 26 "clo-6088aee94ae35d91"
 leaf fn 27 "every?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Counted t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:any [:no-summary "vs.core/rt-map-entry"]] t10] [:Get [:or :nil t1] [:key :vs-type] t11] [:Get t0 [:key :state] [:atom t6]] [:Get t3 t4 t5] [:Get t6 [:key :es] t7] [:Get t6 [:key :ks] t8] [:Get t6 [:key :m] t3] [:Get t6 [:key :sorted] t9] [:Join :nil t12 t2] [:Join [:or :nil [:tuple [:any [:no-summary "vs.core/rt-map-entry"]] [:any :apply-unknown]]] t13 t14] [:Join [:tuple [:any [:no-summary "vs.core/rt-map-entry"]] t10] :nil t13] [:Join [:vec [:any :apply-unknown]] t16 t12] [:Join [:vec t15] :nil t16] [:Seqable [:or :nil t1] t15] [:Seqable t17 t18] [:Seqable t7 t17] [:Seqable t8 t4]] [:fn [[t0 [:or :nil t1]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-equals" ["this" "o"] [1 :let "or__0" [2 :any "no-axiom identical?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "oes" [7 :call "java.util.AbstractMap/-as-entries" [8 :var "o"]] [9 :let "es" [10 :call "java.util.AbstractMap/-entries" [11 :call "java.util.AbstractMap/-st" [12 :var "this"]]] [13 :let "and__0" [14 :any "no-axiom not"] [15 :if [16 :var "and__0"] [17 :let "and__1" [18 :any "no-axiom ="] [19 :if [20 :var "and__1"] [21 :any "no-axiom every?"] [22 :var "and__1"]]] [23 :var "and__0"]]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

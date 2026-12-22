@@ -6,8 +6,9 @@ order 1000000
 module fn fn.wasm sha256:95d6abd4a27ab444ece7b8427e157191f9ef8541d30dda46dd156435c60452c2 565 kind=1 arity=67
 leaf fn 0 "eve.mem/IHostAtomics--vs-t--with-file-lock"
 leaf fn 1 "vs.core/rt-ptc-call3"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IHostAtomics"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.mem/-with-file-lock" ["this" "a1__" "a2__"] [1 :any "no-axiom vs.core/rt-ptc-call3"]]
 cost none :any 1
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

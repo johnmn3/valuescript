@@ -24,8 +24,9 @@ leaf fn 1 "nth"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
 inline eve.int32/i32
+type 1 [:fn [[] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/random-u32" [] [1 :let "vec__0" [2 :call "eve.process/random-bytes" [3 :const 4]] [4 :let "a" [5 :any "no-axiom clojure.core/nth"] [6 :let "b" [7 :any "no-axiom clojure.core/nth"] [8 :let "c" [9 :any "no-axiom clojure.core/nth"] [10 :let "e" [11 :any "no-axiom clojure.core/nth"] [12 :call "eve.int32/i32" [13 :op "bit-or" ["box" "box" "box" "box"] [14 :var "a"] [15 :any "no-axiom vs.core/num-shl"] [16 :any "no-axiom vs.core/num-shl"] [17 :any "no-axiom vs.core/num-shl"]]]]]]]]]
+cost cir [0 :defn "eve.jlog/random-u32" [] [1 :let "vec__0" [2 :call "eve.process/random-bytes" [3 :const 4]] [4 :let "a" [5 :any "no-axiom clojure.core/nth"] [6 :let "b" [7 :any "no-axiom clojure.core/nth"] [8 :let "c" [9 :any "no-axiom clojure.core/nth"] [10 :let "e" [11 :any "no-axiom clojure.core/nth"] [12 :call "eve.int32/i32" [13 :any "op bit-or on a non-number"]]]]]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

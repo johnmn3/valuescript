@@ -27,4 +27,4 @@ leaf meta.2 1 "make-fn-value"
 leaf meta.3 0 "eve.host/token"
 leaf meta.3 1 "vs.core/rt-var-of-fn"
 layout value
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968 cutoff=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

@@ -71,8 +71,9 @@ leaf fn.1 30 ""
 leaf fn.1 31 "."
 leaf fn.1 32 "e"
 leaf fn.1 33 "+"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46] [[:Arith :add t3 :long :long] [:Arith :add t4 t5 t6] [:Arith :div t12 :long t13] [:Arith :div t6 :long t14] [:Arith :div t7 :double t8] [:Arith :div t7 :long t11] [:Arith :div t9 :double t10] [:Arith :mul [:or :long t22] :double t4] [:Arith :mul t18 :long t19] [:Arith :mul t20 :long t21] [:Arith :mul t7 :double t16] [:Arith :mul t7 :long t17] [:Arith :mul t9 :double t15] [:Arith :quot [:or :nil t2] :long t25] [:Arith :quot t13 :long t23] [:Arith :quot t14 :long t24] [:Arith :sub :long [:or :nil t0] t28] [:Arith :sub :long [:or :nil t1] t29] [:Arith :sub :long t26 t27] [:Arith :sub t12 t19 t32] [:Arith :sub t23 :long t30] [:Arith :sub t24 :long t31] [:Arith :sub t6 t21 t33] [:Conj t34 t32 t35] [:Join :long t20 t5] [:Join :long t25 t36] [:Join :long t36 t37] [:Join :long t37 t3] [:Join [:tuple :long] t34 t46] [:Join [:tuple] t35 t34] [:Join t27 t26 t38] [:Join t28 [:or :nil t0] t26] [:Join t29 [:or :nil t1] t39] [:Join t30 t23 t18] [:Join t31 t24 t20] [:Join t39 t11 t41] [:Join t39 t15 t40] [:Join t40 t10 t43] [:Join t41 t8 t42] [:Join t42 t17 t45] [:Join t43 t15 t44] [:Join t44 t10 t9] [:Join t45 t16 t7] [:Join t9 t18 t12] [:Seqable t46 t22]] [:fn [[[:or :nil t0]] :string] [[[:or :nil t1] [:or :nil t2]] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Double/toExponential" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

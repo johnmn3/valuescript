@@ -19,8 +19,9 @@ leaf fn 12 "NaN?"
 leaf fn 13 "values-equal"
 leaf fn 14 "java.lang.StrictMath/-bexp"
 leaf fn 15 "nth"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39] [[:Arith :mul t10 :double t11] [:Arith :mul t12 :double t13] [:Arith :mul t14 :double t15] [:Arith :mul t16 :double t17] [:Arith :mul t18 :double t19] [:Arith :mul t2 :double t3] [:Arith :mul t20 :double t21] [:Arith :mul t22 :double t23] [:Arith :mul t24 :double t25] [:Arith :mul t24 :long t32] [:Arith :mul t26 :double t27] [:Arith :mul t28 :double t29] [:Arith :mul t30 :double t31] [:Arith :mul t4 :double t5] [:Arith :mul t6 :double t7] [:Arith :mul t8 :double t9] [:Arith :sub :long t0 t33] [:Join :long t34 t35] [:Join :long t35 t1] [:Join [:tuple :long t2] [:tuple :long t36] t38] [:Join [:tuple :long t37] t38 t39] [:Join t11 t10 t18] [:Join t13 t12 t8] [:Join t15 t14 t37] [:Join t17 t16 t14] [:Join t19 t18 t24] [:Join t21 t20 t12] [:Join t23 t22 t16] [:Join t25 t24 t28] [:Join t27 t26 t20] [:Join t29 t28 t22] [:Join t3 t2 t4] [:Join t31 t30 t26] [:Join t32 t24 t30] [:Join t33 t0 t2] [:Join t5 t4 t6] [:Join t7 t6 t10] [:Join t9 t8 t36] [:Seqable t39 t34]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/getExponent" ["d"] [1 :call "java.lang.StrictMath/-getExponent" [2 :call "java.lang.StrictMath/-num!" [3 :const :other] [4 :const 1] [5 :var "d"]]]]
 cost none :callee 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

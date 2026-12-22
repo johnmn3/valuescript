@@ -8,8 +8,9 @@ leaf fn 1 "get"
 leaf fn 2 "deref"
 leaf fn 3 "java.util.AbstractMap/-entries"
 leaf fn 4 "last"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :state] [:atom t4]] [:Get t1 t2 t3] [:Get t4 [:key :es] t5] [:Get t4 [:key :ks] t6] [:Get t4 [:key :m] t1] [:Get t4 [:key :sorted] t7] [:Seqable t5 t8] [:Seqable t6 t2] [:Seqable t8 t9]] [:fn [[t0] [:any [:no-summary "last"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.LinkedHashMap/-last-or-nil" ["this"] [1 :any "no-axiom last"]]
 cost none :any 1
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

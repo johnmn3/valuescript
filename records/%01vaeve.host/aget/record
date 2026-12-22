@@ -1,8 +1,7 @@
 vs-record 1
 name vaeve.host/aget
 source vendor/eve/adapters/core/vs/src/eve/host.vs
-span sha256:c8b8a8d46964ee3814ffd093291edf3e05887bcbc2748d414c9b04ec9c516a8a 1597
-order 1000000
+span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
 module meta meta.wasm sha256:5002b7fe510ef379f9cb586f81a365ca5300f803f97058177dbca1a34c540b94 537 kind=0
 module meta.1 meta.1.wasm sha256:c5e80ad21045b2ae6043b452b5163d0ae0fcb98ae02aaab9e6459963bd00cd64 774 kind=0
 module meta.2 meta.2.wasm sha256:5002b7fe510ef379f9cb586f81a365ca5300f803f97058177dbca1a34c540b94 537 kind=0
@@ -43,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/aget" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

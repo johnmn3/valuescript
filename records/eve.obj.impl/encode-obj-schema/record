@@ -38,8 +38,9 @@ leaf fn 30 "aget"
 leaf fn 31 "vs.core/num-lt"
 leaf fn 32 "vs.core/rt-drop-own"
 leaf fn 33 "next"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:array :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/encode-obj-schema" ["field-map"] [1 :let "entries" [2 :any "no-axiom mapv"] [3 :let "len" [4 :op "+" ["raw" "raw"] [5 :const 1] [6 :let "rf__rm" [7 :any "op var"] [8 :let "ri__rm" [9 :const 0] [10 :let "rm__rm" [11 :fn []] [12 :let "rv__rm" [13 :var "entries"] [14 :if [15 :if [16 :op "identical?" ["any" "any"] [17 :any "no-axiom clojure.core/deref"] [18 :any "op var"]] [19 :op "identical?" ["any" "any"] [20 :any "no-axiom clojure.core/deref"] [21 :any "op var"]] [22 :const :other]] [23 :any "no-axiom vs.core/prog-h-reduce-vmap"] [24 :any "op call"]]]]]]] [25 :let "buf" [26 :call "eve.encoding/make-bytes" [27 :op "-" ["box" "box"] [28 :call "eve.obj.impl/align-offset" [29 :op "+" ["box" "box"] [30 :const 4] [31 :var "len"]] [32 :const 8]] [33 :const 4]]] [34 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

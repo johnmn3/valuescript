@@ -55,8 +55,9 @@ leaf fn 33 "\x02:type-hint"
 leaf fn 34 "\x02:type-class"
 leaf fn 35 "vs.core/rt-kvmap-own"
 inline eve.deftype-proto.macros.registry/primitive-type?
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.macros.registry/parse-field" ["field-sym"] [1 :let "m" [2 :any "no-axiom meta"] [3 :let "cached?" [4 :let "r__gdf996056303_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf996056303_0"]]] [10 :let "mutability" [11 :if [12 :let "r__gdf996056303_1" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf996056303_1"]]] [18 :const :other] [19 :if [20 :let "r__gdf996056303_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf996056303_2"]]] [26 :const :other] [27 :const :other]]] [28 :let "hint-keys" [29 :any "no-axiom disj"] [30 :let "type-hint" [31 :any "no-axiom first"] [32 :let "type-class" [33 :if [34 :var "cached?"] [35 :const :other] [36 :if [37 :any "no-axiom nil?"] [38 :const :other] [39 :if [40 :call "eve.deftype-proto.macros.registry/primitive-type?" [41 :var "type-hint"]] [42 :const :other] [43 :const :other]]]] [44 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]
 cost none :any 2
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

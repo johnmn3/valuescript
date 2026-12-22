@@ -6,8 +6,9 @@ module fn fn.wasm sha256:4f34b2e29a19aa35499d1388caad56a5433432978c17a8a6521dbf0
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"
 leaf fn 2 "number-negative?"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add t1 :long t8] [:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :mul :long t9 t3] [:Arith :mul t10 :long t11] [:Arith :mul t12 :long t13] [:Arith :mul t14 :long t15] [:Arith :quot t12 :long t17] [:Arith :quot t16 :long t14] [:Arith :quot t4 :long t5] [:Arith :sub t0 :long t19] [:Arith :sub t1 :long t20] [:Arith :sub t14 :long t18] [:Arith :sub t16 t11 t12] [:Arith :sub t2 :long t6] [:Join t18 t14 t10] [:Join t19 t0 t16] [:Join t20 t8 t9]] [:fn [[t0 t1 t2] [:any [:arity "+" 3]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.TimeZone/-days-from-civil" ["y" "m" "d"] [1 :let "y'1" [2 :if [3 :any "no-axiom <="] [4 :any "no-axiom -"] [5 :var "y"]] [6 :let "era" [7 :call "java.util.TimeZone/-floor-div" [8 :var "y'1"] [9 :const 400]] [10 :let "yoe" [11 :any "no-axiom -"] [12 :let "mp" [13 :if [14 :any "no-axiom >"] [15 :any "no-axiom -"] [16 :any "no-axiom +"]] [17 :let "doy" [18 :any "no-axiom +"] [19 :let "doe" [20 :any "no-axiom +"] [21 :any "no-axiom +"]]]]]]]]
 cost none :any 3
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
