@@ -883,6 +883,7 @@
      ;; · +1024..+1044 THE TYPED LINK (U2 step 4: the typed-entry and signature tables and their counts). Above +1006 on purpose:
      ;; a row print ($print_x4 with stg L+700) writes its text at L+956 … L+1006; at +964…+984 it overwrote the counts and
      ;; $st_succ asked for a 2.8 GB table (exit 110). The block is 1088 bytes, the arena starts at L+1088
+     ;; · +1048 THE DEFS' NAMES ($lk_dmaybe: 262,144 bits) · +1052 1: the call resolved last met THE SELF TEST ($lk_shadow)
      (wasm/defn- lk_alloc {:raw-memory true} [L n]
        (wasm/let [p 0]
          (wasm/set! p (wasm/bit-and (wasm/+ (wasm/i32-load L) 7) -8))
@@ -1597,9 +1598,10 @@
              (wasm/set! d (wasm/i32-load a))
              (wasm/set! w (wasm/i32-load a :offset 8))
              (wasm/set! r (wasm/if (wasm/bit-or (wasm/= w p) (wasm/= w q)) (lk_defmember L i d) 0))
-             (wasm/when (wasm/bit-and (wasm/not= r 0) (wasm/zero? (lk_self_def L a)))   ;; THE SELF TEST, above
-               (wasm/when r
-                 (wasm/when (wasm/= (wasm/i32-load r :offset 8) e)
+             (wasm/when r
+               (wasm/when (wasm/= (wasm/i32-load r :offset 8) e)
+                 (wasm/i32-store L 1 :offset 1052)   ;; the answer is this body's own: $lk_dpatch keeps it for no other
+                 (wasm/when (wasm/zero? (lk_self_def L a))   ;; THE SELF TEST, above
                    (wasm/when (wasm/not= w p)
                      (wasm/i32-store L 0 :offset 372)
                      (wasm/i32-store L n :offset 376))
@@ -3240,6 +3242,40 @@
            (wasm/return (put_u (wasm/+ d 1) g)))
          (wasm/i32-store8 d 65)
          (put_s (wasm/+ d 1) (wasm/if (wasm/i32-load L :offset 624) (lk_orig L k) k))))
+     ;; THE DEFS' NAMES (L+1048, 262,144 bits): may a def be named leaf $k, or be a private arm of it (0x01"va"+N, 0x01"wa"+N+<n>)?
+     ;; 0 is certain — the scans of every def by the closures' and rows' passes have nothing to find; 1 is a scan. A link
+     ;; whose L made no map (a dedupe scratch) answers 1. MEASURED before (2026-12-23, pair cfceda763b7e7369, `(println
+     ;; "hi")` under vs run, its mesh link sampled at 10 ms): 33 s, 20 % of it these scans, one per value leaf per count,
+     ;; most leaves naming no def at all
+     (wasm/defn- lk_nhash {:raw-memory true} [p n]
+       (wasm/let [h -2128831035 e 0]
+         (wasm/set! e (wasm/+ p n))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u p e))
+             (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i32-load8-u p)) 16777619))
+             (wasm/set! p (wasm/+ p 1))
+             (wasm/br l)))
+         (wasm/bit-and (wasm/bit-xor h (wasm/shr-u h 15)) 262143)))
+     (wasm/defn- lk_dbit {:return :none :raw-memory true} [L p n]
+       (wasm/let [h 0 a 0]
+         (wasm/set! h (lk_nhash p n))
+         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 1048) (wasm/shr-u h 3)))
+         (wasm/i32-store8 a (wasm/bit-or (wasm/i32-load8-u a) (wasm/shl 1 (wasm/bit-and h 7))))))
+     (wasm/defn- lk_dname {:return :none :raw-memory true} [L name]
+       (wasm/let [n 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 1048)) (wasm/return))
+         (wasm/set! n (wasm/i32-load name :offset 16))
+         (lk_dbit L (wasm/+ name 24) n)
+         ;; a private arm answers for the name it is an arm of: past its three bytes, less a wide arm's digit
+         (wasm/when (wasm/bit-and (wasm/>u n 4) (wasm/= (wasm/i32-load8-u name :offset 24) 1))
+           (lk_dbit L (wasm/+ name 27) (wasm/- n 3))
+           (lk_dbit L (wasm/+ name 27) (wasm/- n 4)))))
+     (wasm/defn- lk_dmaybe {:raw-memory true} [L k]
+       (wasm/let [h 0]
+         (wasm/when (wasm/zero? (wasm/i32-load L :offset 1048)) (wasm/return 1))
+         (wasm/set! h (lk_nhash (wasm/+ k 24) (wasm/i32-load k :offset 16)))
+         (wasm/bit-and (wasm/shr-u (wasm/i32-load8-u (wasm/+ (wasm/i32-load L :offset 1048) (wasm/shr-u h 3))) (wasm/bit-and h 7)) 1)))
      ;; a program fn def: [name leaf, funcidx, arity] — and its per-var opt-out bit $r (D9-16, $lk_defbit)
      (wasm/defn- lk_defadd {:return :none :raw-memory true} [L name fi n r]
        (wasm/let [a 0 m 0]
@@ -3252,6 +3288,7 @@
          ;; THE DEF'S MEMBER, ONCE ($lk_defmember): def i's slot written unresolved as the def is added (rule 12)
          (wasm/set! m (wasm/i32-load L :offset 1000))
          (wasm/when m (wasm/i32-store (wasm/+ m (wasm/shl (wasm/i32-load L :offset 352) 2)) 0))
+         (lk_dname L name)
          (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 352) 1) :offset 352)
          ;; the test prelude's summary — a 0-arity def whose name ends `-vs-test-summary` — the driver's last call
          (wasm/when (wasm/bit-and (wasm/zero? n) (wasm/>=u (wasm/i32-load name :offset 16) 16))
@@ -3911,6 +3948,7 @@
      (wasm/defn- lk_restdef {:raw-memory true} [L k n]
        (wasm/let [i 0 e 0 d 0 f 0 p 0]
          (wasm/set! f -1)
+         (wasm/when (wasm/zero? (lk_dmaybe L k)) (wasm/return -1))
          (wasm/block fd
            (wasm/loop fl
              (wasm/br-if fd (wasm/>=u i (wasm/i32-load L :offset 352)))
@@ -3935,6 +3973,7 @@
      ;; that captures ($lk_progfn's guard: a lifted closure's def takes its captures first, so its count is not the caller's)
      (wasm/defn- lk_pnamed {:raw-memory true} [L k n]
        (wasm/let [i 0 a 0 e 0 d 0 any 0]
+         (wasm/when (wasm/zero? (lk_dmaybe L k)) (wasm/return 0))
          (wasm/set! a (lk_rowfind L k))
          (wasm/when a
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a) 1) (wasm/not= (wasm/i32-load a :offset 8) 0))
@@ -5137,6 +5176,7 @@
      (wasm/defn- lk_wadef {:raw-memory true} [L k n]
        (wasm/let [i 0 e 0 d 0 f 0 p 0]
          (wasm/set! f -1)
+         (wasm/when (wasm/zero? (lk_dmaybe L k)) (wasm/return -1))
          (wasm/block fd
            (wasm/loop fl
              (wasm/br-if fd (wasm/>=u i (wasm/i32-load L :offset 352)))
@@ -5206,7 +5246,7 @@
                (wasm/br-if sd (wasm/>u m 8))
                (wasm/set! fi -1)
                ;; (1) a program def of the name at the count, framed
-               (wasm/set! j 0)
+               (wasm/set! j (wasm/if (lk_dmaybe L k) 0 (wasm/i32-load L :offset 352)))
                (wasm/block dd
                  (wasm/loop dl
                    (wasm/br-if dd (wasm/>=u j (wasm/i32-load L :offset 352)))
@@ -5347,6 +5387,7 @@
      ;; first, so that site's count is not the caller's
      (wasm/defn- lk_progfn {:raw-memory true} [L k exact]
        (wasm/let [i 0 a 0 d 0]
+         (wasm/when exact (wasm/when (wasm/zero? (lk_dmaybe L k)) (wasm/return 0)))
          (wasm/set! a (lk_rowfind L k))
          (wasm/when a
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a) 1) (wasm/not= (wasm/i32-load a :offset 8) 0))
@@ -7540,9 +7581,22 @@
      ;; THE PATCH PASS, after every record is read (the defs known): each direct-call site resolved ($lk_dres), then each
      ;; patched body compacted in place, its sites in address order — a direct site loses its name const, and every
      ;; placeholder becomes a minimal LEB; the body's appended length (L+64 entry +8) follows
+     ;; A NAME'S CALL, RESOLVED ONCE: $lk_dres's answer rests on the leaf, the count and the program-run bit, and on the body
+     ;; the site is in only when THE SELF TEST was met (L+1052) — so it is kept in a direct-mapped table of 16-byte entries
+     ;; [leaf · count | bit << 16 · callee · L+852], every entry written empty by its maker (leaf 0 is no leaf), and asked
+     ;; again only for a self-tested one and one whose opt-out is reported by the site ($lk_optdirect, L+1020). MEASURED
+     ;; before (2026-12-23, pair cfceda763b7e7369, `(println "hi")` under vs run, its mesh link sampled at 10 ms): 33 s,
+     ;; 58 % of it $lk_dres, each site a scan of every def in each of its steps
      (wasm/defn- lk_dpatch {:return :none :raw-memory true} [L]
-       (wasm/let [i 0 n 0 a 0 b 0 f 0 s 0 e 0 w 0 r 0]
+       (wasm/let [i 0 n 0 a 0 b 0 f 0 s 0 e 0 w 0 r 0 mt 0 mm 16 m 0 od 0]
          (wasm/set! n (wasm/i32-load L :offset 804))
+         (wasm/block sd
+           (wasm/loop sl
+             (wasm/br-if sd (wasm/bit-or (wasm/>=u mm (wasm/shl n 1)) (wasm/>=u mm 262144)))
+             (wasm/set! mm (wasm/shl mm 1))
+             (wasm/br sl)))
+         (wasm/set! mt (lk_alloc L (wasm/shl mm 4)))
+         (wasm/memory-fill mt 0 (wasm/shl mm 4))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i n))
@@ -7560,7 +7614,27 @@
              (wasm/i32-store a
                (wasm/if (wasm/>=u (wasm/i32-load a :offset 16) 256)
                  (lk_tres L (wasm/i32-load a :offset 12) (wasm/- (wasm/i32-load a :offset 16) 256) (wasm/i32-load a))
-                 (lk_dres L (wasm/i32-load a :offset 12) (wasm/i32-load a :offset 16)))
+                 (wasm/do
+                   (wasm/set! s (wasm/i32-load a :offset 12))
+                   (wasm/set! e (wasm/bit-or (wasm/i32-load a :offset 16) (wasm/shl (wasm/i32-load L :offset 292) 16)))
+                   (wasm/set! m (wasm/* (wasm/bit-xor s (wasm/* e 668265263)) -1640531535))
+                   (wasm/set! m (wasm/+ mt (wasm/shl (wasm/bit-and (wasm/bit-xor m (wasm/shr-u m 15)) (wasm/- mm 1)) 4)))
+                   (wasm/if (wasm/bit-and (wasm/not= s 0)
+                              (wasm/bit-and (wasm/= (wasm/i32-load m) s) (wasm/= (wasm/i32-load m :offset 4) e)))
+                     (wasm/do
+                       (wasm/i32-store L (wasm/i32-load m :offset 12) :offset 852)
+                       (wasm/i32-load m :offset 8))
+                     (wasm/do
+                       (wasm/i32-store L 0 :offset 1052)
+                       (wasm/set! od (wasm/i32-load L :offset 1020))
+                       (wasm/set! f (lk_dres L s (wasm/i32-load a :offset 16)))
+                       (wasm/when (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 1052))
+                                    (wasm/= od (wasm/i32-load L :offset 1020)))
+                         (wasm/i32-store m s)
+                         (wasm/i32-store m e :offset 4)
+                         (wasm/i32-store m f :offset 8)
+                         (wasm/i32-store m (wasm/i32-load L :offset 852) :offset 12))
+                       f))))
                :offset 20)
              (wasm/i32-store L 0 :offset 292)
              (wasm/i32-store a (wasm/i32-load L :offset 852) :offset 24)
@@ -14371,6 +14445,8 @@
          (wasm/i32-store L (lk_alloc L 32768) :offset 1016)   ;; D9-16 / D10-59: their per-var opt-out BYTES, 32768 x 1 B (each written as its def is added, $lk_defbit)
          (wasm/i32-store L 0 :offset 1020)   ;; D9-16: opted sites left `:direct` ($lk_optdirect's count)
          (wasm/i32-store L (lk_alloc L 131072) :offset 1000)   ;; their members, resolved once: 32768 x 4 ($lk_defmember; each slot written as its def is added)
+         (wasm/i32-store L (lk_alloc L 32768) :offset 1048)   ;; their names' bits ($lk_dmaybe), every one clear
+         (wasm/memory-fill (wasm/i32-load L :offset 1048) 0 32768)
          (wasm/i32-store L (lk_alloc L 131072) :offset 356)   ;; canonical leaves: 32768 x 4 (die 116 at the count; sized with the defs)
          (wasm/i32-store L (lk_alloc L 512) :offset 600)   ;; measurement: 64 x (typeid, count) of the non-leaf heap constants
          (wasm/i32-store L (lk_alloc L 1024) :offset 104)   ;; §5.9 the walk's block X
@@ -16481,7 +16557,7 @@
          (wasm/set! nsp (ses_scan src 0))
          (wasm/if (wasm/bit-and (wasm/= nsp pnf) (wasm/> nsp 0))
            (wasm/do
-             ;; room for one inserted span per reader form (THE DEFN'S VAR: ses_span_ins inserts in place, so the table is
+             ;; room for one inserted span per reader form (THE DEFN'S VAR: ses_span_put inserts in place, so the table is
              ;; allocated once a request — a copy a defn claimed a 1 MB coalescing region each, ses_leaf, and the
              ;; harvest of analyzer.vs ran the 2 GiB slab out at form ~1,400)
              (wasm/set! scap (wasm/shl nsp 1))
@@ -16516,7 +16592,7 @@
              ;; are): before a form's stage 2 the analyzer is asked for the forms that take its place — a top-level `do`'s
              ;; own forms, a macro call's one expansion — and they are spliced into the request's forms, so each is compiled
              ;; and (THE MACRO LOAD, below) loaded before the next is looked at, and is itself asked in its turn. The cache's
-             ;; spans (one per READER form) no longer index the forms: the rest of the request compiles without the cache.
+             ;; spans, one per READER form, are kept indexing the forms: each form put in has an empty one.
              ;; A trip of the expansion is left to stage 2, which meets the same call and writes its E row. `nu` bounds
              ;; the splices of one request: a macro that expands to its own call would otherwise never reach stage 2.
              (wasm/set! un acc)   ;; the analyzer answers `acc` itself for a form that stands: identity, never a nil to test
@@ -16544,13 +16620,20 @@
                  (wasm/set! pnf (program/uzp1 (program/fc acc)))
                  ;; … except THE DEFN'S VAR (ses_bare_defn_p): the analyzer's own rewrite of a bare defn into its qualified
                  ;; defn and the Var store keeps the cache — the defn keeps the reader form's span, the store gets an empty
-                 ;; one after it (ses_span_ins), so the spans index the forms again
-                 (wasm/if (wasm/bit-and (wasm/bit-and (wasm/> nsp 0) (wasm/< nsp scap))
-                            (wasm/bit-and (wasm/= sk 1) (ses_bare_defn_p pf)))
-                   (wasm/do
-                     (ses_span_ins sb nsp pfi)
-                     (wasm/set! nsp (wasm/+ nsp 1)))
-                   (wasm/set! nsp -1))
+                 ;; one after it (ses_span_put), so the spans index the forms again
+                 ;; … and any other unroll's forms get an empty span each, the forms after it theirs still (ses_span_put): an
+                 ;; expansion's def has no text of its own to be found by, so it is compiled every time, and it alone. MEASURED
+                 ;; before (pair cfceda763b7e7369, usermanager's harvest, 2026-12-23): one unroll ended the request's cache,
+                 ;; so of a library's defs those after its first macro call wrote no K row — 1,834 of 3,777 records had a span,
+                 ;; 18 of instaparse.gll's 185 forms — and the compile session of the same run compiled the rest again
+                 (wasm/when (wasm/> nsp 0)
+                   (wasm/when (wasm/> (wasm/+ nsp sk) scap)
+                     (wasm/set! scap (wasm/shl (wasm/+ nsp sk) 1))
+                     (wasm/set! k (ses_leaf stg ss (wasm/shl scap 3)))
+                     (wasm/memory-copy (wasm/+ k 24) (wasm/+ sb 24) (wasm/shl nsp 3))
+                     (wasm/set! sb k))
+                   (ses_span_put sb nsp pfi sk (wasm/bit-and (wasm/= sk 1) (ses_bare_defn_p pf)))
+                   (wasm/set! nsp (wasm/+ nsp sk)))
                  ;; … and THE DEFN'S VAR is no new text either: its qualified defn is the reader form's own def, which the
                  ;; request's defindex counted already, so re-indexing it counts the name a second time — rp:, DEFINED TWICE —
                  ;; and lifts the def through $hb_lift. In ns user the re-index's default ns ("user") spells the same key, so
@@ -16582,7 +16665,10 @@
              (wasm/set! nerr0 nerr)
              (wasm/when (wasm/zero? dcl) (wasm/set! hd (ses_defhead ss pf)))
              (wasm/when (wasm/= nsp pnf)
-               (wasm/when hd
+               ;; an expansion's form has an empty span: no entry, no lookup
+               (wasm/when (wasm/bit-and (wasm/not= hd 0)
+                            (wasm/< (wasm/i32-load (wasm/+ sb (wasm/+ 24 (wasm/shl pfi 3))))
+                              (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl pfi 3))))))
                  (wasm/set! ck   ;; " sd ns/name"
                    (ses_key stg ss 543453984 (compiler/vs.analyzer-scope/nsc-name (wasm/i32-load ss :offset 1404))
                      (runtime/runtime_sym_name (wasm/i32-load ss :offset 1440))))
@@ -17444,22 +17530,27 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br tl)))
          (lk_rdu lv (wasm/+ q 1))))
-     ;; does the stream (the include bits $incb) carry closure $c's lifted def — a record whose def name is its cid? Only the
-     ;; records [lo, hi) are read: the include bits' first and last, which ses_wrec finds in its one pass over them. MEASURED
-     ;; before (2026-12-18, K6, THE SESSION compiling usermanager-example, 40 gdb samples): it read every record for every
-     ;; closure the session had lifted, twice a request — ses_cidc and its bit test in 15 of the 40
-     (wasm/defn- ses_cidc [stg incb c lo hi]
-       (wasm/let [r 0 i 0 d 0]
+     ;; does the stream (the include bits $incb) carry closure $c's lifted def — a record whose def name is its cid? Asked of
+     ;; THE NAME INDEX: $c's whole-name candidates. MEASURED before (2026-12-23, pair cfceda763b7e7369, usermanager's compile
+     ;; session, 250 s sampled at 10 ms): 5.5 % of it here, every record of the stream read for every closure the session had
+     ;; lifted, twice a request
+     (wasm/defn- ses_cidc [stg ss incb c]
+       (wasm/let [r 0 X 0 h 0 e 0 i 0 d 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
-         (wasm/set! i lo)
+         (wasm/set! X (six_sync stg ss))
+         (wasm/when (wasm/zero? X) (wasm/return 0))
+         (wasm/set! h (six_hash (wasm/+ c 24) (wasm/i32-load c :offset 16)))
+         (wasm/set! e (six_first X h))
          (wasm/block dd
            (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u i hi))
+             (wasm/set! e (six_seek X e h 0))
+             (wasm/br-if dd (wasm/zero? e))
+             (wasm/set! i (six_rec X e))
              (wasm/when (lk_bget incb i)
                (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
                (wasm/when (wasm/>u d 65535)
                  (wasm/when (lk_leq d c) (wasm/return 1))))
-             (wasm/set! i (wasm/+ i 1))
+             (wasm/set! e (six_succ X e))
              (wasm/br dl)))
          0))
      ;; the record stream of the records the include bits name (incb) to fd — THE PAIR's format ($pair_dump) with THE DELTA's
@@ -17470,7 +17561,7 @@
      ;; of the stream is given (its order; 0: fresh — else the installed one of its name and arity it redefines, ses_qof); tag 7 ·
      ;; n · (slot · arity)* the installed slots whose name the stream redefines at no arity of theirs (ses_lost); tag 0
      (wasm/defn- ses_wrec {:return :none} [stg ss fd incb]
-       (wasm/let [r 0 n 0 i 0 e 0 mb 0 m 0 len 0 name 0 def 0 store 0 cr 0 nc 0 c0 0 k 0 x 0 lo 0 hi 0]
+       (wasm/let [r 0 n 0 i 0 e 0 mb 0 m 0 len 0 name 0 def 0 store 0 cr 0 nc 0 c0 0 k 0 x 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/set! n (wasm/if r (wasm/i32-load r) 0))
          (wasm/set! i 0)
@@ -17480,8 +17571,6 @@
              (wasm/when (wasm/zero? (lk_bget incb i))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br pl))
-             (wasm/when (wasm/zero? hi) (wasm/set! lo i))   ;; [lo, hi): the include bits' span, for ses_cidc
-             (wasm/set! hi (wasm/+ i 1))
              (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
              (ses_wu ss fd 5)
              (ses_wu ss fd i)
@@ -17511,7 +17600,7 @@
          (wasm/block yd
            (wasm/loop yl
              (wasm/br-if yd (wasm/>=u i nc))
-             (wasm/when (ses_cidc stg incb (wasm/i32-load (clo_row cr i)) lo hi) (wasm/set! k (wasm/+ k 1)))
+             (wasm/when (ses_cidc stg ss incb (wasm/i32-load (clo_row cr i))) (wasm/set! k (wasm/+ k 1)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br yl)))
          (ses_wu ss fd 2)
@@ -17522,7 +17611,7 @@
            (wasm/loop zl
              (wasm/br-if zd (wasm/>=u i nc))
              (wasm/set! e (clo_row cr i))
-             (wasm/when (wasm/zero? (ses_cidc stg incb (wasm/i32-load e) lo hi))
+             (wasm/when (wasm/zero? (ses_cidc stg ss incb (wasm/i32-load e)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br zl))
              (ses_wu ss fd (wasm/i32-load (wasm/i32-load e) :offset 16))
@@ -19032,18 +19121,26 @@
            (wasm/return 0))   ;; "defn"
          (wasm/bit-or (wasm/= n 5) (wasm/= (sbyte h 5) 45))))   ;; "defn", or "defn-"
      ;; IN PLACE, in the span table sb of nsp entries ([start, end) at +24 + 8i; the request allocated it with room for
-     ;; twice its reader forms, scap): entries i+1.. move up one, and entry i+1 is an empty span at entry i's end. Every
-     ;; entry read is written first (never zeroed). MEASURED before (pair f4717ea8c7e38ecb, unit 3's harvest of
+     ;; twice its reader forms, scap, and grows it twofold when an unroll needs more): form i became sk + 1 forms, so entries
+     ;; i+1.. move by sk and those forms get empty spans at entry i's end — but form i keeps its own when keep (THE DEFN'S
+     ;; VAR). Every entry read is written first (never zeroed). MEASURED before (pair f4717ea8c7e38ecb, unit 3's harvest of
      ;; analyzer.vs, 2026-12-11 8:20 PM ET): this copied the table into a new ses_leaf a defn — over 10 KB, so a fresh
      ;; 1 MB coalescing region each — and the session died `out of memory: no memory left in the slab` at line ~21,909 of
      ;; 25,831, 22,784 pages kept between forms: 1,424 regions, one a defn
-     (wasm/defn- ses_span_ins {:return :none} [sb nsp i]
-       (wasm/let [e 0]
+     (wasm/defn- ses_span_put {:return :none} [sb nsp i sk keep]
+       (wasm/let [e 0 j 0]
          (wasm/set! e (wasm/i32-load (wasm/+ sb (wasm/+ 28 (wasm/shl i 3)))))
-         (wasm/memory-copy (wasm/+ sb (wasm/+ 24 (wasm/shl (wasm/+ i 2) 3))) (wasm/+ sb (wasm/+ 24 (wasm/shl (wasm/+ i 1) 3)))
+         (wasm/memory-copy (wasm/+ sb (wasm/+ 24 (wasm/shl (wasm/+ (wasm/+ i 1) sk) 3)))
+           (wasm/+ sb (wasm/+ 24 (wasm/shl (wasm/+ i 1) 3)))
            (wasm/shl (wasm/- (wasm/- nsp i) 1) 3))
-         (wasm/i32-store (wasm/+ sb (wasm/+ 24 (wasm/shl (wasm/+ i 1) 3))) e)
-         (wasm/i32-store (wasm/+ sb (wasm/+ 28 (wasm/shl (wasm/+ i 1) 3))) e)))
+         (wasm/set! j (wasm/+ i keep))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> j (wasm/+ i sk)))
+             (wasm/i32-store (wasm/+ sb (wasm/+ 24 (wasm/shl j 3))) e)
+             (wasm/i32-store (wasm/+ sb (wasm/+ 28 (wasm/shl j 3))) e)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))))
      ;; ── THE NAME INDEX (EVE-IN-LANDING-PLAN, the eve-macro route, 2026-11-19) ─────────────────────────────────────────
      ;; THE SESSION's name tests — ses_inc's (a request's leaf against every record), ses_sup's, ses_instp's, ses_qof's and
      ;; ses_lost's — each walked the whole records table (stg+4024) per question, so a request over a session holding eve's
