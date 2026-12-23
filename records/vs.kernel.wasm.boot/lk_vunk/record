@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_vunk
 source src/vs/kernel/wasm/boot.vs
 span sha256:8fd9a99fe151139539d217d9dc6bae85d2c2c3220fe5628ba449a724bdba9e93 2141
-module kbody k1.body sha256:746b9e0eb7f188ff8836d56d795c064faf8a1fbaf3f656f994258d91e0450241 340 mode=k1
+module kbody k1.body sha256:6f36cc9097bcb9b2eeeee23a3e86751a5b0cdf5fe88bd5e19192d3e39a2d9147 340 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
