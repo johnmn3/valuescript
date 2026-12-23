@@ -78,11 +78,11 @@ this direction is the ruling. One condition came with it: **an item that needs a
 
 | item | ruling | state |
 |---|---|---|
-| A. The per-thread arena for non-escaping temporaries | stands (11-24, 12-06) | in this lane |
+| A. The per-thread arena for non-escaping temporaries | stands (11-24, 12-06) | built, measured (§7), not landed |
 | B. In-place reuse of a sole-holder block at run time | stands (12-02) | **held for John**, below |
-| C. Persistent scratch beyond the stats table | stands (11-05) | in this lane |
-| D. P2, T8 | stand (12-02) | T8 built; P2's raw half open |
-| E1. The write-clock gate | **ruled by this direction** | in this lane |
+| C. Persistent scratch beyond the stats table | stands (11-05) | built, measured (§7), not landed |
+| D. P2, T8 | stand (12-02) | T8 built; P2's raw half is the type lane's Unit 2 (§7) |
+| E1. The write-clock gate | **ruled by this direction** | built, measured (§7), not landed |
 | E2. Counts without atomics while a block has one thread | **ruled by this direction**, under the condition | **held for John**, below |
 | E3. Reclaim at the write where no reader can exist | **ruled by this direction**, under the condition | **held for John**, below |
 | E4. T3, T6 | **ruled by this direction** | T3 built, T6 in part (§3) |
@@ -100,8 +100,9 @@ this direction is the ruling. One condition came with it: **an item that needs a
 
 ## 7. The levers' measurements
 
-**State, 2026-12-22 9:20 PM ET:** a first pair was built with A, C and E1 (sha256 `c96fffa6ac170d1f…`, a probe, not
-landed). It fails A's bar, for a cause found and fixed in the source; the fix is not yet built.
+**State, 2026-12-23, ET:** a second pair carries A, C and E1 with the first pair's fault fixed (sha256
+`4a3573d712377996…`, a probe, **not landed**). It meets A's bar. The first pair (`c96fffa6ac170d1f…`) did not, and why is
+below.
 
 Before, on the shipped pair (sha256 `3c962a81719309be…`, native mesh engine,
 4-core Linux box, n = 10,000; allocations are `rt-kstat-at` row 11). The box is shared with nothing else, but these are
@@ -122,20 +123,77 @@ uses in `hamt.vs`; A is the rest.
 
 Before: every store does one atomic add on the clock. In a `perf` profile of the four rows the clock's functions are at
 most 5.5 % of the long row and 0.5–1.1 % of the others, so that is the most the gate can take off one thread.
-After: not measured.
+After: on one thread no row moves by more than the runs' spread, with the gate on or off (`VS_U1_OFF=wingate`). On more
+than one thread it is small. Each thread storing into an atom of its own, 1,000,000 stores a thread, medians of 10:
+
+| threads | shipped | shipped again | second pair | its gate off |
+| --- | --- | --- | --- | --- |
+| 1 | 395 ns | 407 ns | 393 ns | 442 ns |
+| 2 | 700 ns | 637 ns | 656 ns | 713 ns |
+| 3 | 1,100 ns | 1,095 ns | 1,051 ns | 1,139 ns |
+
+**What still makes stores to separate atoms slow each other.** The hottest function of the three-thread run (13 % of its
+samples) is `eek_issue`, the per-epoch key. Its draw is skipped by default (W2b), but every store still adds one to two
+counters every thread shares (cells 904 and 920, read by `tally_knobs` alone). Counting per thread, or not at all when the
+draw is skipped, changes no guarantee. It is **not built**: it needs a pair of its own.
 
 ### A. The data stack
 
 Before: `{:a i :b i}`, whose items are locals, takes 2 allocations; the same literal with computed items takes 6, because
 the compiler then builds it from a vector of its items. Two things are built: a narrow literal's computed items go
 straight to the one-call row in a frame with scopes, which needs no arena, and a wider literal's items go to the data
-stack. After: not measured.
+stack.
+
+After, 100,000 a row, medians of 4, the two pairs in turn:
+
+| row | numbers below 10,000 | numbers from 1,000,000 |
+| --- | --- | --- |
+| `(reset! a {:a (+ i o) :b (+ i o)})` | 5,011 → **3,086 ns**, 6 → 2 allocations | 5,610 → **3,490 ns**, 8 → 4 |
+| `(reset! a [(+ i o) (+ i o)])` | 2,715 → 2,505 ns, 2 → 2 | 3,108 → 2,857 ns, 4 → 4 |
+| `(reset! a (R. (+ i o) 2))` | ×1.01, 2 → 2 | ×0.98, 3 → 3 |
+
+The map's gain is the one-call row, not the stack: `VS_U1_OFF=dstack` leaves it. What a stored row still allocates is the
+value itself, which escapes, so no arena may hold it. Hits and misses are counted (a literal-heavy probe: 941 hits, 0
+misses).
+
+**The museum, 49 probes: no regression.** Outputs are equal on all 49; allocations fall 37.82 M → 35.69 M. One build of each
+pair read ×1.011, with 5–10 % lost on several sequence-heavy probes, where the shipped pair against itself read
+×0.995. Counted by callgrind, four of the slower probes run within 1.2 % either way of the same instructions an iteration,
+so the extra time was not extra work. Each pair was then linked three times from the same objects with its hot functions in
+three shuffled orders, and the museum run twice over all six modules: geomean **×0.972** (minima ×0.970; the 42 probes over 5 ms
+×0.979), worst probe over 5 ms ×1.031. A single link's museum time therefore carries a few percent that is only code placement.
 
 ### C. The key's leaf
 
 Before, read from the code: the rows that need a key's canonical leaf claim it from the allocator and free it in the
-same call.
-After: not measured.
+same call. After, `(:a m)` and `(nth v i)` read 60.2 → 64.5 ns and 32.6 → 33.4 ns (the first pair: 144 and 101), and no row shows a
+gain that is C's alone.
+
+### D. P2 and T8
+
+T8 is on main. P2's call-site cache is on main; its raw half (a raw long past a run-time guard) is the type lane's Unit 2
+(`docs/type-system/U2-unboxing.md` §2.2 (d)), which found that an inline protocol method is an anonymous fn with no
+typed entry to call. It is not built here, so as not to build it twice.
+
+### The tests on the second pair
+
+The 188 test files that touch atoms, maps, vectors, keys, transients, records, scopes, memory or pages were run: 177 pass
+and 11 do not. **All 11 give the same verdict, with the same counts, on the shipped pair**, so the pair adds no failure. The
+assertion texts were not compared, and the whole suite was not run.
+
+| file | both pairs |
+| --- | --- |
+| `retire_stride`, `scope_per_form`, `pins_cb91_scratch`, `pkt_a6b_charset_url`, `record_proof_slab` | 1 check fails in each |
+| `retire_parity` | runs past its 60 s |
+| `fin_u5_records` | traps |
+| `tl_01b_blob_roundtrip` | traps in `flen` |
+| `shape_map`, `shape_vector` | throw `count not supported on this type: Bin` |
+| `eve_net_atom_iatom` | 14 of 26 checks fail |
+
+Eleven of the 188 ran past the runner's 600 s compile bound with four files at a time on this box, and were run again with
+a longer one. The compile is as slow on the shipped pair: `tl_01d` compiled and ran in
+1,904 s on the shipped pair and 2,262 s on the second. A full disk also leaves a module marked as one that cannot be built
+(`<key>.failed`), and later launches refuse it until `VS_AOT_RETRY=1`; seen here once, not fixed.
 
 ### The first pair, and why it is not the one to land
 
