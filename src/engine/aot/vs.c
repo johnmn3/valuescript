@@ -2428,6 +2428,152 @@ static char LAUNCHER[PATH_MAX];
 
 /* the stub again, with these words: it fetches the pinned pack when this engine is gone. Run as `sh <bin/vs> …` (its
  * shebang is no help on Windows), waited for, its exit code this process's. */
+#ifndef _WIN32
+/* THE RUN'S LAUNCH: `vs run <file.vs> [args…]` (and `vs <file.vs> …`) whose kept link stands runs it from here, as THE
+ * -e ENTRY does its form's. The record is the front's (vs.main.run launch-put!: <cache home>/vs/run-launch/<key>, the
+ * stat signature of every input the link was decided from), its key the front's own (launch-file: the file, the thread
+ * count, the tree and the environment a run reads); any other line, and any record that does not hold, is the front's.
+ * MEASURED before (2026-12-23, hello, its link kept): the front loading itself was 1.1 s of a 1.9 s launch, to read this
+ * one record. */
+static pid_t run_child;
+static void run_forward(int sig) { if (run_child > 0) kill(run_child, sig); }
+static int run_key_env(const char *front, const char *abs, char **out) {   /* the environment a run reads, launch-file's */
+  size_t n = 0, k = 0, len = 1;
+  char *vf, *vd;
+  const char *sd = getenv("VS_SOURCE_DIR");
+  for (char **e = environ; *e; e++) n++;
+  char **v = calloc(n + 3, sizeof *v), *t;
+  if (!v || asprintf(&vf, "VS_FRONT=%s", front) < 0) return 0;
+  if (sd && *sd ? asprintf(&vd, "VS_SOURCE_DIR=%s", sd) < 0
+                : asprintf(&vd, "VS_SOURCE_DIR=%.*s", (int) (strrchr(abs, '/') - abs), abs) < 0) return 0;
+  for (char **e = environ; *e; e++) {
+    const char *s = *e, *eq = strchr(s, '=');
+    if (!eq || !eq[1] || !strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_SOURCE_DIR=", 14)) continue;
+    if (!strncmp(s, "VS_", 3) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) || !strncmp(s, "TMPDIR=", 7)) v[k++] = *e;
+  }
+  v[k++] = vf;
+  v[k++] = vd;
+  for (size_t i = 0; i < k; i++) len += strlen(v[i]) + 1;
+  if (!(t = malloc(len))) return 0;
+  qsort(v, k, sizeof *v, snap_cmp);
+  size_t o = 0;
+  for (size_t i = 0; i < k; i++) o += (size_t) sprintf(t + o, "%s%s", i ? "\n" : "", v[i]);
+  free(v);
+  *out = t;
+  return 1;
+}
+/* the record's text when it holds: its first line, then `dir`, `stem`, `rec`, `lay`, then `f <signature> <path>` lines */
+static int run_record(const char *path, char *tw, size_t n) {
+  char *t = slurp(path, 0), dir[PATH_MAX] = "", stem[512] = "";
+  int files = 0, ok = t && !strncmp(t, "vs-run-launch 1\n", 16);
+  for (char *l = t, *e; ok && *l; l = e + 1) {
+    if (!(e = strchr(l, '\n'))) { ok = 0; break; }
+    *e = 0;
+    if (!strncmp(l, "dir ", 4)) snprintf(dir, sizeof dir, "%s", l + 4);
+    else if (!strncmp(l, "stem ", 5)) snprintf(stem, sizeof stem, "%s", l + 5);
+    else if (!strncmp(l, "f ", 2)) {
+      char *p = strchr(l + 2, ' '), sig[128];
+      if (!p) { ok = 0; break; }
+      *p++ = 0;
+      run_stat_sig(p, sig, sizeof sig);
+      ok = !strcmp(sig, l + 2);
+      files++;
+    }
+  }
+  free(t);
+  return ok && files && *dir && *stem && (size_t) snprintf(tw, n, "%s/%s.threads.wasm", dir, stem) < n;
+}
+static int run_fast(const char *front, int argc, char **argv) {   /* the run's exit code, or -1: the front's line */
+  const char *skip[] = {"VS_WORKERS", "VS_MAX_THREADS", "VS_RUN_KEEP", "VSRUN_TRAPPED"}, *x;
+  int i = 1;
+  for (size_t k = 0; k < sizeof skip / sizeof *skip; k++) if ((x = getenv(skip[k])) && *x) return -1;
+  if (((x = getenv("VS_RUN_SESSION")) && !strcmp(x, "0")) || ((x = getenv("VS_RUN_LAUNCH")) && !strcmp(x, "0"))) return -1;
+  if (argc > 2 && !strcmp(argv[1], "run")) i = 2;
+  if (i >= argc) return -1;
+  const char *f = argv[i];
+  size_t fl = strlen(f);
+  if (*f == '-' || fl < 4 || strcmp(f + fl - 3, ".vs") || strstr(f, "//") || strstr(f, "./")) return -1;
+  char abs[PATH_MAX * 2 + 2], home[PATH_MAX], hex[65], rec[PATH_MAX + 128], tw[PATH_MAX + 1024], emb[PATH_MAX + 32], wn[32], *env;
+  snprintf(abs, sizeof abs, "%s%s%s", *f == '/' ? "" : CWD, *f == '/' ? "" : "/", f);
+  long cpus = sysconf(_SC_NPROCESSORS_ONLN);
+  snprintf(wn, sizeof wn, "%ld", cpus > 0 ? cpus : 1);
+  if (!run_key_env(front, abs, &env)) return -1;
+  const char *part[] = {"vs-run-launch 1\n", abs, "\n", wn, "\n", ROOT, "\n", env};
+  sha256 s;
+  sha_init(&s);
+  for (size_t k = 0; k < sizeof part / sizeof *part; k++) sha_update(&s, part[k], strlen(part[k]));
+  sha_hex(&s, hex);
+  free(env);
+  if ((x = getenv("XDG_CACHE_HOME")) && *x) snprintf(home, sizeof home, "%s", x);
+  else snprintf(home, sizeof home, "%s/.cache", (x = getenv("HOME")) ? x : "");
+  snprintf(rec, sizeof rec, "%s/vs/run-launch/%.16s", home, hex);
+  if (!run_record(rec, tw, sizeof tw)) return -1;
+  snprintf(emb, sizeof emb, "%.*svs-embed-native", (int) (strlen(AOT) - 6), AOT);
+  if (!exists(emb)) return -1;
+  char **av = calloc((size_t) argc + 8, sizeof *av);
+  int n = 0, args = 0, pfd[2];
+  if (!av || pipe(pfd)) return -1;
+  av[n++] = emb; av[n++] = "mesh"; av[n++] = tw; av[n++] = "--workers"; av[n++] = wn;
+  for (int a = i + 1; a < argc; a++) {   /* vs.main split-file-args: every token but -q, --quiet and -- is the program's */
+    if (!strcmp(argv[a], "-q") || !strcmp(argv[a], "--quiet") || !strcmp(argv[a], "--")) continue;
+    if (!args++) av[n++] = "--";
+    av[n++] = argv[a];
+  }
+  setenv("VSROOT", ROOT, 1);   /* what the front's children inherit (front_argv) */
+  setenv("PWD", CWD, 1);
+  setenv("VS_FRONT", front, 1);
+  setenv("VS_MESH_PREOPEN", CWD, 1);
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, pfd[1], 2);
+  posix_spawn_file_actions_addclose(&fa, pfd[0]);
+  posix_spawn_file_actions_addclose(&fa, pfd[1]);
+  int r = posix_spawn(&run_child, emb, &fa, 0, av, environ), st;
+  posix_spawn_file_actions_destroy(&fa);
+  close(pfd[1]);
+  if (r != 0) die(74, emb, strerror(r));
+  struct sigaction sa = {0};
+  sa.sa_handler = run_forward;
+  sigaction(SIGINT, &sa, 0);
+  sigaction(SIGTERM, &sa, 0);
+  sigaction(SIGHUP, &sa, 0);
+  /* its stderr goes to ours as it comes; the last 1 MiB is kept, for a trap's frames */
+  enum { KEEP = 1 << 20 };
+  char *tail = malloc(2 * KEEP + 1);
+  size_t len = 0;
+  for (;;) {
+    if (len == 2 * KEEP) { memmove(tail, tail + KEEP, KEEP); len = KEEP; }
+    ssize_t k = read(pfd[0], tail + len, 2 * KEEP - len);
+    if (k < 0 && errno == EINTR) continue;
+    if (k <= 0) break;
+    for (ssize_t o = 0, w; o < k; o += w) if ((w = write(2, tail + len + o, (size_t) (k - o))) < 0) { if (errno != EINTR) break; w = 0; }
+    len += (size_t) k;
+  }
+  close(pfd[0]);
+  while (waitpid(run_child, &st, 0) < 0 && errno == EINTR) {}
+  run_child = 0;
+  int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+  tail[len] = 0;
+  if (rc && memmem(tail, len, "wasm backtrace", 14)) {   /* the front reads the trap's frames (vs.main.run launch-run) */
+    char ef[PATH_MAX + 64], tv[PATH_MAX + 96];
+    snprintf(ef, sizeof ef, "%s/vs-run-err.%ld", (x = getenv("TMPDIR")) && *x ? x : "/tmp", (long) getpid());
+    if (put_file(ef, tail)) {
+      char *fv[34];
+      int fn = front_argv(fv, front);
+      snprintf(tv, sizeof tv, "%d %s", rc, ef);
+      setenv("VSRUN_TRAPPED", tv, 1);
+      unsetenv("VS_MESH_PREOPEN");
+      fv[fn++] = "run";
+      fv[fn++] = abs;
+      fv[fn] = 0;
+      pid_t pid;
+      if (posix_spawn(&pid, AOT, 0, 0, fv, environ) == 0) while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+      unlink(ef);
+    }
+  }
+  return rc;
+}
+#endif
 static int relaunch(int argc, char **argv) {
   char **av = calloc((size_t) argc + 2, sizeof *av);
   if (!av) die(71, "relaunch", strerror(errno));
@@ -2934,6 +3080,9 @@ int main(int argc, char **argv) {
     if (rc >= 0 && clean) snap_kick(argc, iav, head, self_aot);
 #endif
     if (rc >= 0) return rc; }
+#ifndef _WIN32
+  { int rc = run_fast(front, argc, argv); if (rc >= 0) return rc; }   /* THE RUN'S LAUNCH: a kept link runs here */
+#endif
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);

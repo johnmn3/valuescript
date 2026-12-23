@@ -173,6 +173,19 @@
                          fl))
         {:dir (kv "dir") :stem (kv "stem") :rec (kv "rec") :lay (kv "lay")}))))
 
+(declare trap-frames)
+
+(defn- launch-trapped
+  "THE LAUNCH's trap: the kept link `h` ran from the launcher (aot/vs.c run_fast) and left a wasm backtrace. `tr` is its
+   exit code and the file its stderr is kept in: the link's map attached and the frames printed, as mesh-exec does"
+  [ctx h tr]
+  (let [i (.indexOf tr " ")
+        ef (subs tr (inc i))
+        p (str (:dir h) "/" (:stem h) ".threads")]
+    (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h))
+    (trap-frames ctx (str p ".wasm") ef (str p ".names"))
+    {:exit (parse-long (subs tr 0 i)) :out ""}))
+
 (defn- launch-run
   "THE LAUNCH of `file` (above) -> {:exit :out}, or nil when no kept link stands for its inputs (VS_RUN_LAUNCH=0 asks
    nothing)"
@@ -180,9 +193,11 @@
   (let [abs (fs/abs-file (:pwd ctx) file)]
     (when (and (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION")) (not= "0" (env ctx "VS_RUN_LAUNCH")))
       (when-let [h (launch-hit (launch-file ctx abs workers))]
+        (if-let [tr (env ctx "VSRUN_TRAPPED")]
+          (launch-trapped ctx h tr)
         (mesh-exec ctx (str (:dir h) "/" (:stem h) ".threads.wasm") (str (:dir h) "/" (:stem h) ".threads.names")
                    workers args capture
-                   (fn [] (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h))))))))
+                   (fn [] (b/mesh-link-map (assoc ctx :map-records (:rec h) :map-vsroot (:lay h)) (:dir h) (:stem h)))))))))
 
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
