@@ -1,0 +1,8 @@
+=
+>=
+bit-and
+form-count
+form-list?
+form-nth
+vs.analyzer/td-head?
+vs.macros/defn-core

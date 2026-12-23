@@ -16,7 +16,7 @@ leaf fn 9 "vs.core/prog-h-print-text?"
 leaf fn 10 "vs.core/prog--next"
 leaf fn 11 "vs.core/rt-map-vals"
 inline vs.core/prog-h-print-text-seq?
-type 1 [:fn [[[:any :recursive-type]] :boolean]]
+type 1 [:fn [[[:any :call-any]] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-print-text?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/rt-char?"] [6 :const :other] [7 :if [8 :any "no-axiom vs.core/prog-h-cpr-coll?"] [9 :if [10 :if [11 :any "no-axiom vs.core/rt-map?"] [12 :any "no-axiom not"] [13 :const :other]] [14 :if [15 :any "no-axiom vs.core/prog-h-print-text-seq?"] [16 :const :other] [17 :any "no-axiom vs.core/prog-h-print-text-seq?"]] [18 :any "no-axiom vs.core/prog-h-print-text-seq?"]] [19 :const :other]]]]]
 cost none :any 2

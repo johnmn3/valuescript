@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guard-test
 source src/vs/wasm/backend.vs
 span sha256:54150f2b9e39f6934d425a03342e3b3920d57825f759a3cb56b46c3d4a99c984 832
-module fn fn.wasm sha256:8c30ae7d0ba79bdc0f0949324a1e2303d9bcbc170faf17daee5aaead067ed195 2298 kind=1
+module fn fn.wasm sha256:9c5ec7dab97bdbdaf7c4cd021e4ccad8156586e2f94cb421d0d36c00e5d28a30 2481 kind=1
 leaf fn 0 "vs.jit-wasm/w5-guard-has?"
 leaf fn 1 "vs.wasm.backend/d-guard-test-one"
 leaf fn 2 "vs.wasm.backend/d-guard-test-str"
@@ -20,8 +20,10 @@ leaf fn 13 "vs.compiler-utils/dsl-list4"
 leaf fn 14 "vs.compiler-utils/dsl-list3"
 leaf fn 15 "vs.compiler-utils/dsl-list6"
 leaf fn 16 "\x01wasm\x00bit-and"
+leaf fn 17 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/d-guard-test-arr
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3] [:or :nil t4]]]]
+type 1 [:all [t0] [] [:fn [[:long :long :long :long] [:or :nil t0]]]]
+typed 0 long,long,long,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-guard-test" ["mask" "smask" "amask" "dmask"] [1 :loop [["p" [2 :const 0]] ["t" [3 :const nil]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :if [9 :let "or__0" [10 :call "vs.jit-wasm/w5-guard-has?" [11 :var "mask"] [12 :var "p"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :call "vs.jit-wasm/w5-guard-has?" [18 :var "smask"] [19 :var "p"]] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :let "or__2" [24 :call "vs.jit-wasm/w5-guard-has?" [25 :var "amask"] [26 :var "p"]] [27 :if [28 :var "or__2"] [29 :var "or__2"] [30 :call "vs.jit-wasm/w5-guard-has?" [31 :var "dmask"] [32 :var "p"]]]]]]]] [33 :let "g" [34 :if [35 :call "vs.jit-wasm/w5-guard-has?" [36 :var "mask"] [37 :var "p"]] [38 :call "vs.wasm.backend/d-guard-test-one" [39 :var "p"]] [40 :if [41 :call "vs.jit-wasm/w5-guard-has?" [42 :var "smask"] [43 :var "p"]] [44 :call "vs.wasm.backend/d-guard-test-str" [45 :var "p"]] [46 :if [47 :call "vs.jit-wasm/w5-guard-has?" [48 :var "amask"] [49 :var "p"]] [50 :call "vs.wasm.backend/d-guard-test-arr" [51 :var "p"] [52 :const 1]] [53 :call "vs.wasm.backend/d-guard-test-arr" [54 :var "p"] [55 :const 2]]]]] [56 :if [57 :any "no-axiom nil?"] [58 :var "g"] [59 :call "vs.compiler-utils/dsl-list3" [60 :any "op quote"] [61 :var "t"] [62 :var "g"]]]] [63 :var "t"]]] [64 :var "t"]]]]
 cost none :any 5

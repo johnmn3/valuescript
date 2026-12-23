@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ctruthy
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:22022f9d0188de214a82c781781ff51f7f197efd4e997f4416b6df96f316ecf5 170
-module kbody k1.body sha256:83240a6058a0a2caadb0b06fe236a1bd7a782c59bd1007036694cc6a51f0ad13 61 mode=k1
+module kbody k1.body sha256:7a6f42a41c4e7f113cf0b63d0c8459ba4551a5a40d824b5d8e18d5bd30da11de 61 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

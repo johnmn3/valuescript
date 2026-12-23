@@ -1,24 +1,28 @@
 vs-record 1
 name vs.jit-wasm/wuni-emit-vector
 source src/vs/jit_wasm.vs
-span sha256:c38908c71a097aedfe5aed491a6b5d78ead1f011145e99fd11818f045c34673a 632
-module fn fn.wasm sha256:5b9cd1c3f519faff67c5a136b4018c6b3ff03021e607fe1db51de97fbaa3cdc9 2160 kind=1
-leaf fn 0 "items"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
-leaf fn 5 "vs.jit-wasm/w5-ah-cand-kind?"
-leaf fn 6 "vs.core/rt-vec-lit"
-leaf fn 7 "vs.jit-wasm/wasm-intern-str"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 10 "vs.jit.wasm-builder/i32-const"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-call"
+span sha256:c2cb20e03216d524117a30a12e254dac301211fe69b2f55f1b088b1517131cf6 722
+module fn fn.wasm sha256:58b0488ec5f6d60364be396049161197c5df32da6771f7455907ce663b8bbb40 2150 kind=1
+leaf fn 0 "vs.jit-wasm/w5-vlit-n"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.jit-wasm/wasm-intern-str"
+leaf fn 3 "values-equal"
+leaf fn 4 "items"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 7 "vs.jit.wasm-builder/i32-const"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 9 "vs.jit-wasm/w5-dslit-name"
+leaf fn 10 ""
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "vs.core/rt-ds-lit"
+leaf fn 13 "vs.core/rt-ds-put"
+leaf fn 14 "vs.jit-wasm/w5-emit-dslit"
+leaf fn 15 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
+inline vs.jit-wasm/w5-dslit?
 inline vs.jit-wasm/w5-emit-vlit
-inline vs.jit-wasm/w5-vlit-n
 inline vs.jit-wasm/w5-vlit-off
 inline vs.jit-wasm/w5-vlit-ufi
 inline vs.jit-wasm/w6-emit-host-operand
@@ -28,7 +32,7 @@ inline vs.jit-wasm/wu-fi-vj
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
 typed 0 any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/wuni-emit-vector" ["mb" "node" "env"] [1 :let "vn" [2 :call "vs.jit-wasm/w5-vlit-n" [3 :var "node"]] [4 :let "noff" [5 :if [6 :any "no-axiom >"] [7 :call "vs.jit-wasm/w5-vlit-off"] [8 :const -1]] [9 :if [10 :any "no-axiom >="] [11 :call "vs.jit-wasm/w5-emit-vlit" [12 :var "mb"] [13 :var "node"] [14 :var "env"] [15 :var "vn"] [16 :var "noff"] [17 :call "vs.jit-wasm/w5-vlit-ufi" [18 :var "vn"]]] [19 :any "op do"]]]]]
+cost cir [0 :defn "vs.jit-wasm/wuni-emit-vector" ["mb" "node" "env"] [1 :let "vn" [2 :call "vs.jit-wasm/w5-vlit-n" [3 :var "node"] [4 :var "env"]] [5 :let "noff" [6 :if [7 :any "no-axiom >"] [8 :call "vs.jit-wasm/w5-vlit-off"] [9 :const -1]] [10 :if [11 :any "no-axiom >="] [12 :call "vs.jit-wasm/w5-emit-vlit" [13 :var "mb"] [14 :var "node"] [15 :var "env"] [16 :var "vn"] [17 :var "noff"] [18 :call "vs.jit-wasm/w5-vlit-ufi" [19 :var "vn"]]] [20 :if [21 :call "vs.jit-wasm/w5-dslit?" [22 :var "node"] [23 :var "env"]] [24 :call "vs.jit-wasm/w5-emit-dslit" [25 :var "mb"] [26 :var "node"] [27 :var "env"]] [28 :any "op do"]]]]]]
 cost none :callee 2
 layout value
 minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

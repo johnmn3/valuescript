@@ -17,6 +17,7 @@ vs.compiler-utils/form-conj
 vs.compiler-utils/form-range
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
+vs.core/rt-drop-own
 vs.jit-wasm/-wcnm
 vs.jit-wasm/-wcoff
 vs.jit-wasm/anode-ctor-fi
@@ -38,6 +39,7 @@ vs.jit-wasm/unintern-fi
 vs.jit-wasm/vec-item
 vs.jit-wasm/w5-anode-ctor-callee?
 vs.jit-wasm/w5-corename-callee?
+vs.jit-wasm/w5-dslit?
 vs.jit-wasm/w5-ir-ctor-callee?
 vs.jit-wasm/w5-kvlit-k
 vs.jit-wasm/w5-kvlit-ufi
@@ -74,6 +76,7 @@ vs.wasm.backend/d-emit-anode-ctor
 vs.wasm.backend/d-emit-arrmap
 vs.wasm.backend/d-emit-as
 vs.wasm.backend/d-emit-corename-arm
+vs.wasm.backend/d-emit-dslit
 vs.wasm.backend/d-emit-ir-ctor
 vs.wasm.backend/d-emit-jsobj-fold
 vs.wasm.backend/d-emit-objmodel-arm
