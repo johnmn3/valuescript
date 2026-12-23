@@ -21375,8 +21375,13 @@
      (wasm/defn- eek_issue {:return :none} [epoch]
        (wasm/let [root 0 b 0 base 0 nh 0 st 0 ms 0]
          ;; THE SWITCHES' EEK counters (1BRC Unit 1, header-map.vs 904..920; read by kernel tally_knobs): one atomic add per
-         ;; call — one per won CAS — on the counters' own 64-B line; the ring-wrap branch's two below are rare
-         (wasm/drop (wasm/atomic-rmw-add :i32 904 1))                                          ;; EEK_CNT_ISSUE_OFF
+         ;; call — one per won CAS — while the run has ONE thread; from the second thread on (TALLY_MT_OFF, cell 928: raised
+         ;; before a task is posted, never lowered) this add and the skip's below are not made: every won CAS of every thread
+         ;; wrote this one line, and at three threads storing to three atoms the two adds were 11 % of a store (MEASURED
+         ;; 2026-12-23, docs/receipts/2026-12-22-perf-memory-rulings §7). Observation only: no path reads either count.
+         ;; The ring-wrap branch's two below are rare and always counted
+         (wasm/when (wasm/zero? (wasm/i32-load 928))                                           ;; TALLY_MT_OFF
+           (wasm/drop (wasm/atomic-rmw-add :i32 904 1)))                                       ;; EEK_CNT_ISSUE_OFF
          (wasm/set! root (kernel/enc_root))
          (wasm/when (wasm/<= root 0) (wasm/return))
          (wasm/set! base (wasm/+ root 64))                                                   ;; enc.vs ENC_BASE_OFF
@@ -21406,10 +21411,11 @@
          ;; the sweep floor) has already run. The test is the shared flag, not this instance's mirror, so a worker whose
          ;; mirror has not yet been synced (ks_sync) over a keyed slab still draws. Nothing in the slab consumes the key
          ;; (above); a pool batch left unserved stays bound by eek_pool_issue's serve-time 64-epoch check (enc.vs) once
-         ;; draws resume. One atomic add per skip (EEK_CNT_SKIPPED_OFF), on the line the 904 add above already wrote.
+         ;; draws resume. One atomic add per skip (EEK_CNT_SKIPPED_OFF), one thread only, as the 904 add above.
          (wasm/when (wasm/i32-load 968)                                                      ;; EEK_MODE_OFF: 1 skip while the keystream is off
            (wasm/when (wasm/zero? (kernel/ks_enabled))
-             (wasm/drop (wasm/atomic-rmw-add :i32 920 1))                                    ;; EEK_CNT_SKIPPED_OFF
+             (wasm/when (wasm/zero? (wasm/i32-load 928))                                     ;; TALLY_MT_OFF
+               (wasm/drop (wasm/atomic-rmw-add :i32 920 1)))                                 ;; EEK_CNT_SKIPPED_OFF
              (wasm/return)))
          (wasm/when (kernel/eek_pool_issue root epoch) (wasm/return))                        ;; a slice of the batch: no host call
          (wasm/set! b (kernel/eek_pool_block))                                                ;; the next batch: an area of the key ring's region

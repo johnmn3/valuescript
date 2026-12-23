@@ -82,7 +82,7 @@ this direction is the ruling. One condition came with it: **an item that needs a
 | B. In-place reuse of a sole-holder block at run time | stands (12-02) | **held for John**, below |
 | C. Persistent scratch beyond the stats table | stands (11-05) | built, measured (§7), not landed |
 | D. P2, T8 | stand (12-02) | T8 built; P2's raw half is the type lane's Unit 2 (§7) |
-| E1. The write-clock gate | **ruled by this direction** | built, measured (§7), not landed |
+| E1. The write-clock gate | **ruled by this direction** | built, measured (§7), not landed; the per-epoch key's shared counters with it (12-23) |
 | E2. Counts without atomics while a block has one thread | **ruled by this direction**, under the condition | **held for John**, below |
 | E3. Reclaim at the write where no reader can exist | **ruled by this direction**, under the condition | **held for John**, below |
 | E4. T3, T6 | **ruled by this direction** | T3 built, T6 in part (§3) |
@@ -135,7 +135,25 @@ than one thread it is small. Each thread storing into an atom of its own, 1,000,
 **What still makes stores to separate atoms slow each other.** The hottest function of the three-thread run (13 % of its
 samples) is `eek_issue`, the per-epoch key. Its draw is skipped by default (W2b), but every store still adds one to two
 counters every thread shares (cells 904 and 920, read by `tally_knobs` alone). Counting per thread, or not at all when the
-draw is skipped, changes no guarantee. It is **not built**: it needs a pair of its own.
+draw is skipped, changes no guarantee.
+
+**Built 2026-12-23** (John, the same day: "Include the eek_issue stats-counter fix in the landing build — it changes no
+guarantee"). The two adds are made while the run has one thread and not after a second one starts (cell 928,
+`TALLY_MT_OFF`). The epoch, the ring's checks and its drain are untouched, and nothing but `tally_knobs` read either count.
+Measured before building, by editing the translated C of the second pair's benchmark, 1,000,000 stores a thread, medians of
+14, the variants in turn (the box read slower that day than in the table above):
+
+| threads | as it was | the two adds gone | the epoch's cell moved to a line of its own | both |
+| --- | --- | --- | --- | --- |
+| 1 | 285 ns | 292 ns | 298 ns | 319 ns |
+| 2 | 983 ns | 1,031 ns | 954 ns | 903 ns |
+| 3 | 1,400 ns | 1,248 ns | 1,201 ns | 1,244 ns |
+
+**It does not remove the slowdown.** At three threads the fix is worth 11 %; at one and two it is inside the spread. What is
+left is the store's own shared state: every won store advances the one epoch and pins a slot of the one ring. The epoch
+also shares its cache line with the keystream switch, which every load of a boxed number reads; moving it gained nothing
+over the counters alone, so it was left where it is. Counting only while the tally's statistics are armed (cell 800) was tried and gained
+nothing: that cell shares a line with the zero queue's length.
 
 ### A. The data stack
 
