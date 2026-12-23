@@ -3,6 +3,7 @@ name vs.analyzer/vs-mem-opts-to-map
 source src/vs/analyzer.vs
 span sha256:44f2c53f811764ea5e01714ccaac6f3e1ef0f69ad4baf6e8e70655b2bbf7e53f 62
 module fn fn.wasm sha256:428a4d6c3fdbb9c9c348fe5ad0d25d5324ce40b89c48a167a12ea68b2d6b39f2 313 kind=1
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t2]]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-mem-opts-to-map" ["mk-list" "mk-vec" "mem-form"] [1 :var "mem-form"]]
 cost lp c.1 0
@@ -13,4 +14,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

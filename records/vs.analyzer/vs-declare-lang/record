@@ -13,8 +13,9 @@ leaf fn 6 "str"
 leaf fn 7 "vs.analyzer/__vs-internId"
 leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/form-vec"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-do-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-declare-lang" ["form" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "nsn" [4 :call "vs.analyzer-scope/nsc-name" [5 :var "ns"]] [6 :loop [["i" [7 :const 1]]] [8 :if [9 :any "no-axiom <"] [10 :let "s" [11 :any "no-axiom form-nth"] [12 :any "op do"]] [13 :call "vs.analyzer/make-do-node" [14 :call "vs.analyzer/form-vec" [15 :call "vs.analyzer/reader-accum-new"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

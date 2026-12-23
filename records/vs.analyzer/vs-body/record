@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-body
 source src/vs/analyzer.vs
 span sha256:98dede13fa538192d715f4029270912df9bef38e2c5aef0e67e1179a0e0abbad 515
-module fn fn.wasm sha256:77183c9e5ec664ceb3a2715e377fd3b4cee9f029eeeb1fb9bd68586af9791150 1182 kind=1
+module fn fn.wasm sha256:74dc2f9dd0fc199c0f04c20df132f044eb5cfad6ab70cf298622616d10a58efe 1251 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -10,9 +10,12 @@ leaf fn 3 "vs.analyzer/vs-child-opts"
 leaf fn 4 "vs.analyzer/vs-analyze"
 leaf fn 5 "vs.analyzer/vs-analyze-stmts"
 leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
 typed 0 any,any,any,any,long,any>any fn$t0
+typed 1 any,any,any,any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-body" ["coll" "scope" "nsc" "opts" "startidx" "usechildopts"] [1 :let "n" [2 :any "no-axiom -"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.analyzer/vs-analyze" [6 :any "no-axiom polymorphic-nth"] [7 :var "scope"] [8 :var "nsc"] [9 :if [10 :var "usechildopts"] [11 :call "vs.analyzer/vs-child-opts" [12 :var "opts"] [13 :var "startidx"]] [14 :var "opts"]]] [15 :if [16 :any "no-axiom <"] [17 :call "vs.analyzer/make-literal-node" [18 :const nil]] [19 :call "vs.analyzer/make-do-node" [20 :call "vs.analyzer/vs-analyze-stmts" [21 :var "coll"] [22 :var "scope"] [23 :var "nsc"] [24 :var "opts"] [25 :var "startidx"] [26 :var "usechildopts"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

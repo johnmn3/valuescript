@@ -24,8 +24,9 @@ leaf fn 17 "\x02:cause"
 leaf fn 18 "vs.core/rt-typed"
 leaf fn 19 "throw-error"
 inline vs.core/prog--ex-info--2
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]]] :none]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/fr-throw!" ["path" "expected" "found" "pos" "got"] [1 :let "m" [2 :any "no-axiom vs.core/rt-passoc"] [3 :let "m'1" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "m"] [7 :any "no-axiom vs.core/rt-passoc"]] [8 :let "m'2" [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :var "m'1"] [12 :any "no-axiom vs.core/rt-passoc"]] [13 :any "op throw"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

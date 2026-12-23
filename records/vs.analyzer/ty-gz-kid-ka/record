@@ -6,8 +6,9 @@ module fn fn.wasm sha256:97bc9e3886937918a20e634c085d902b6c993f5b28f2d38ca0e0aed
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "values-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Join t4 :nil t3] [:Seqable t0 t4] [:Seqable t4 t5]] [:fn [[t0 t1 t2] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-gz-kid-ka" ["kids" "ks" "as"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "k" [6 :any "no-axiom nth"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom ="] [13 :const :other]] [14 :const :other]] [15 :var "k"] [16 :recur [17 :any "no-axiom +"]]]] [18 :const nil]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

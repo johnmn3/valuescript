@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:51577f2fcc22002d11f6111c07aec1bca2e8b799157fcc05e2d09d49c578d270 64
 module fn fn.wasm sha256:7210e9244737b50ca4b22a30977feb64f5a57e1559d24301c28e32c562e55810 372 kind=1
 leaf fn 0 "vs.reader/reader-error!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-compile-error!" ["msg"] [1 :call "vs.reader/reader-error!" [2 :const nil] [3 :var "msg"]]]
 cost none :callee 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

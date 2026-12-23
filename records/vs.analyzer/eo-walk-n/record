@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:42ac1fdb9113bb20dbd2fd983ab984ca93099a70687850eb33cdb64c8781e0f0 24
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
 leaf value 0 "atom"
+type 1 [:atom :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-walk-n" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

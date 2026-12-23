@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-transducer-arity?" ["nm" "argc"] [1 :if [2 :let "or__0" [3 :call "vs.macros/-val-eq" [4 :var "nm"] [5 :const :other]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :call "vs.macros/-val-eq" [11 :var "nm"] [12 :const :other]] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :call "vs.macros/-val-eq" [17 :var "nm"] [18 :const :other]]]]]] [19 :call "vs.macros/-val-eq" [20 :var "argc"] [21 :const 0]] [22 :if [23 :let "or__0'1" [24 :call "vs.macros/-val-eq" [25 :var "nm"] [26 :const :other]] [27 :if [28 :var "or__0'1"] [29 :var "or__0'1"] [30 :call "vs.macros/-val-eq" [31 :var "nm"] [32 :const :other]]]] [33 :let "or__0'2" [34 :call "vs.macros/-val-eq" [35 :var "argc"] [36 :const 1]] [37 :if [38 :var "or__0'2"] [39 :var "or__0'2"] [40 :call "vs.macros/-val-eq" [41 :var "argc"] [42 :const 2]]]] [43 :call "vs.macros/-val-eq" [44 :var "argc"] [45 :const 1]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

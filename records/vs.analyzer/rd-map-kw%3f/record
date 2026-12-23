@@ -5,8 +5,9 @@ span sha256:ebcd6f6c3179527fbd97815ce4e78b330b92039580a1d5f03e62cda1b5b7be3f 69
 module fn fn.wasm sha256:a5a6df09752159831e89342224c285e560ace5adebee6c98b84fd20844c3838a 496 kind=1
 leaf fn 0 "name"
 leaf fn 1 "values-equal"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rd-map-kw?" ["k" "s"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :any "no-axiom ="] [4 :const :other]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

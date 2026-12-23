@@ -5,8 +5,9 @@ span sha256:905d8ab19eae712422cdd3ad5a65eaea0dd91bd901c8842f0fd9b7af98d6278d 65
 module fn fn.wasm sha256:0cf63e5d99420687b97198acf15ce3aa24fcb667297e57930c0c4a512c1d9608 384 kind=1
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--map-indexed--1" ["f"] [1 :any "no-axiom vs.core/prog-h-xf-face"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

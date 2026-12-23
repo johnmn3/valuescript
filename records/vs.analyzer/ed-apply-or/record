@@ -12,8 +12,9 @@ leaf fn 5 "vs.analyzer/reader-symbol"
 leaf fn 6 "vs.analyzer/ed-replace"
 leaf fn 7 "vs.analyzer/accumulator-2"
 inline vs.analyzer/ed-has?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ed-apply-or" ["pairs" "v" "ctr"] [1 :if [2 :any "no-axiom form-map?"] [3 :let "n" [4 :any "no-axiom polymorphic-count"] [5 :loop [["j" [6 :const 0]] ["ps" [7 :var "pairs"]] ["c" [8 :var "ctr"]]] [9 :if [10 :any "no-axiom <"] [11 :let "dsym" [12 :any "no-axiom polymorphic-nth"] [13 :let "defName" [14 :if [15 :any "no-axiom reader-symbol?"] [16 :any "no-axiom reader-symbol-name"] [17 :any "no-axiom str"]] [18 :let "defVal" [19 :any "no-axiom polymorphic-nth"] [20 :if [21 :call "vs.analyzer/ed-has?" [22 :var "ps"] [23 :var "defName"]] [24 :recur [25 :any "no-axiom +"] [26 :call "vs.analyzer/ed-replace" [27 :var "ps"] [28 :var "defName"] [29 :var "defVal"] [30 :call "vs.analyzer/reader-symbol" [31 :any "str of other than a text and a raw number"]]] [32 :any "no-axiom +"]] [33 :recur [34 :any "no-axiom +"] [35 :var "ps"] [36 :var "c"]]]]]] [37 :call "vs.analyzer/accumulator-2" [38 :var "ps"] [39 :var "c"]]]]] [40 :call "vs.analyzer/accumulator-2" [41 :var "pairs"] [42 :var "ctr"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

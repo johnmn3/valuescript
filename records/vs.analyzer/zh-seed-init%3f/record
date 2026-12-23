@@ -9,8 +9,9 @@ leaf fn 2 "deref"
 leaf fn 3 "form-count"
 leaf fn 4 "js-nth"
 leaf fn 5 "identical?"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-seed-init?" ["x"] [1 :let "hs" [2 :any "no-axiom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :other] [7 :any "no-axiom not"]] [8 :const :other] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :if [14 :any "no-axiom identical?"] [15 :const :other] [16 :recur [17 :any "no-axiom +"]]] [18 :const :other]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

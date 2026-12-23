@@ -2,11 +2,12 @@ vs-record 1
 name vs.core/vs-v-double-array
 source src/vs/core.vs
 span sha256:c6fd3f9f45ef338711e7a8f0ffc9667bf370d0d2c61399b9a7afb63328277f94 54
-module fn fn.wasm sha256:905672e3d154e34ab88ce365246d0f4c171442f75ac2d2d8618faccd35182e69 374 kind=1
+module fn fn.wasm sha256:8819a00c112442c05a42034fcd20d5184723703afb7fdcf4d20d0d392999230f 393 kind=1
 leaf fn 0 "vs.core/prog-h-arr-1"
 inline vs.core/prog--double-array--1
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/vs-v-double-array" ["n"] [1 :any "no-axiom vs.core/prog--double-array--1"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

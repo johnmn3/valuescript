@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lznth
 source src/vs/core.vs
 span sha256:1a23424e61fad8d604c1ae8c1c10f9356a12fe0cde43c2ff6f25284cdb777d15 135
-module fn fn.wasm sha256:ee87cae94a79e9c863bb8688f9faf41854d4f0cc48007b383088292f935e0073 1103 kind=1
+module fn fn.wasm sha256:dcb5d7a25f6735670fd088dd314a698f66ae2ecf653580f476fa693e9f37e2bc 1249 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -11,9 +11,14 @@ leaf fn 4 "vs.core/rt-cell-rest"
 leaf fn 5 "vs.core/prog-h-takedrop"
 leaf fn 6 "vs.core/prog--seq"
 leaf fn 7 "vs.core/prog--first"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
 inline vs.core/prog-h-lzdrop
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-lznth" ["x" "j" "d"] [1 :if [2 :any "no-axiom <"] [3 :var "d"] [4 :let "s" [5 :any "no-axiom vs.core/prog--seq"] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :var "d"] [9 :any "no-axiom vs.core/prog--first"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

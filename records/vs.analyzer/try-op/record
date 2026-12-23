@@ -9,8 +9,9 @@ leaf fn 2 "js-nth"
 leaf fn 3 "catch"
 leaf fn 4 "values-equal"
 leaf fn 5 "finally"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/try-op" ["f"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >"] [8 :if [9 :var "and__1"] [10 :any "no-axiom reader-symbol?"] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :let "h" [14 :any "no-axiom reader-symbol-name"] [15 :if [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom ="]]] [22 :var "h"] [23 :const nil]]] [24 :const nil]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

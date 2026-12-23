@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/thread-first-core" ["x" "forms"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "forms"]] [4 :loop [["i" [5 :const 0]] ["result" [6 :var "x"]]] [7 :if [8 :any "no-axiom <"] [9 :let "form" [10 :call "vs.macros/-fnth" [11 :var "forms"] [12 :var "i"]] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :call "vs.form-runtime/isList" [17 :var "form"]] [18 :call "vs.macros/-make-list" [19 :call "vs.macros/-form-into" [20 :call "vs.macros/-vec2" [21 :call "vs.macros/-fnth" [22 :var "form"] [23 :const 0]] [24 :var "result"]] [25 :call "vs.macros/form-tail" [26 :var "form"]]]] [27 :call "vs.macros/-list2" [28 :var "form"] [29 :var "result"]]]]] [30 :var "result"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -20,8 +20,9 @@ leaf fn 13 "vs.analyzer/vs-analyze-children"
 leaf fn 14 "java.lang.UnsupportedOperationException"
 leaf fn 15 "vs.analyzer/ns-op-throw"
 leaf fn 16 "vs.analyzer/vs-analyze"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-recur-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-recur" ["form" "scope" "nsc" "opts"] [1 :let "m" [2 :call "vs.analyzer/recur-refusal" [3 :var "scope"]] [4 :let "m2" [5 :if [6 :any "no-axiom nil?"] [7 :if [8 :any "no-axiom deref"] [9 :const nil] [10 :const :other]] [11 :var "m"]] [12 :let "_ac" [13 :if [14 :let "and__0" [15 :any "no-axiom nil?"] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :any "no-axiom not"] [20 :if [21 :var "and__1"] [22 :any "no-axiom not"] [23 :var "and__1"]]] [24 :var "and__0"]]] [25 :call "vs.analyzer/vs-compile-error!" [26 :any "no-axiom str"]] [27 :const nil]] [28 :if [29 :any "no-axiom nil?"] [30 :let "t" [31 :any "no-axiom deref"] [32 :let "_" [33 :any "no-axiom reset!"] [34 :let "node" [35 :call "vs.analyzer/make-recur-node" [36 :call "vs.analyzer/vs-analyze-children" [37 :var "form"] [38 :var "scope"] [39 :var "nsc"] [40 :var "opts"] [41 :const 1] [42 :const :other]]] [43 :any "op do"]]]] [44 :call "vs.analyzer/vs-analyze" [45 :call "vs.analyzer/ns-op-throw" [46 :const :other] [47 :var "m2"]] [48 :var "scope"] [49 :var "nsc"] [50 :var "opts"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

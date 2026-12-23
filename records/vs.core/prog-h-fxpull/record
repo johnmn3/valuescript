@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fxpull
 source src/vs/core.vs
 span sha256:8fe3a029ab50bf71b96b8bf8a9b38d82413c3d3ba2b65abb4e8f4fc48bac79a6 493
-module fn fn.wasm sha256:1e05c7b05a9bc2bfb674fc2101ebce2cd7cfa78cbdeb68f235a19b11732afb97 3137 kind=1
+module fn fn.wasm sha256:d2f79a3d141e5d782e98eebe47795164b0d7946551a3353b54bbbf3bda466118 3045 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-lzv"
 leaf fn 2 "vs.core/rt-nil?"
@@ -21,12 +21,11 @@ leaf fn 14 "vs.core/rt-call2"
 leaf fn 15 "vs.core/rt-num?"
 leaf fn 16 "vs.core/rt-kroot?"
 leaf fn 17 "vs.core/rt-cell-rest"
-leaf fn 18 "vs.core/rt-lng-bits"
 inline vs.core/prog-h-lzstep
 inline vs.core/prog-h-reduced?
-typed 0 any,any,any,any,long>any fn$t0
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] :long] [:any :recursive-type]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fxpull" ["rf" "m" "x0" "out" "want"] [1 :loop [["x" [2 :var "x0"]]] [3 :if [4 :any "no-axiom >="] [5 :var "x"] [6 :let "s" [7 :any "no-axiom vs.core/prog-h-lzstep"] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :any "op do"] [11 :if [12 :any "no-axiom vs.core/prog-h-reduced?"] [13 :any "op do"] [14 :recur [15 :any "no-axiom vs.core/rt-cell-rest"]]]]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -22,8 +22,9 @@ leaf fn 15 "vs.analyzer/ty-seen"
 inline vs.analyzer/ty-quiet?
 inline vs.analyzer/ty-settled?
 inline vs.analyzer/ty-state-sig
+type 1 [:fn [[] [:tuple]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-pend" [] [1 :let "st" [2 :any "no-axiom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :other] [7 :any "no-axiom <"]] [8 :let "ps" [9 :any "no-axiom deref"] [10 :let "dead" [11 :any "no-axiom nth"] [12 :let "quiet" [13 :call "vs.analyzer/ty-quiet?"] [14 :let "settled" [15 :call "vs.analyzer/ty-settled?"] [16 :let "out" [17 :loop [["i" [18 :const 0]] ["acc" [19 :op "vector" []]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom +"] [24 :if [25 :any "no-axiom nil?"] [26 :any "conj-receiver"] [27 :var "acc"]]] [28 :var "acc"]]] [29 :any "op do"]]]]]] [30 :any "no-axiom deref"]]]]
+cost cir [0 :defn "vs.analyzer/ty-pend" [] [1 :let "st" [2 :any "no-axiom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :other] [7 :any "no-axiom <"]] [8 :let "ps" [9 :any "no-axiom deref"] [10 :let "dead" [11 :any "no-axiom nth"] [12 :let "quiet" [13 :call "vs.analyzer/ty-quiet?"] [14 :let "settled" [15 :call "vs.analyzer/ty-settled?"] [16 :let "out" [17 :loop [["i" [18 :const 0]] ["acc" [19 :op "vector" []]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom +"] [24 :if [25 :any "no-axiom nil?"] [26 :op "conj" ["any" "any"] [27 :var "acc"] [28 :any "no-axiom nth"]] [29 :var "acc"]]] [30 :var "acc"]]] [31 :any "op do"]]]]]] [32 :any "no-axiom deref"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

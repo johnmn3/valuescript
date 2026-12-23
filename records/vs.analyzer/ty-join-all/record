@@ -6,8 +6,9 @@ module fn fn.wasm sha256:a82bd46508b52565fc01d3726055217bc23b0c2102dd1adee7d8ea3
 leaf fn 0 "nth"
 leaf fn 1 "count"
 leaf fn 2 "vs.analyzer/ty-join-t"
+type 1 [:fn [[[:vec [:any [:no-instance :Seqable "[:tuple :none]"]]]] [:any [:no-instance :Seqable "[:tuple]"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-join-all" ["ts"] [1 :loop [["i" [2 :const 1]] ["acc" [3 :any "no-axiom nth"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/ty-join-t" [9 :var "acc"] [10 :any "no-axiom nth"]]] [11 :var "acc"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

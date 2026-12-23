@@ -2,15 +2,14 @@ vs-record 1
 name vs.analyzer/eo-oc-rw-from
 source src/vs/analyzer.vs
 span sha256:aeef2bc95e013ebaa7a892005ef9d4b6f3fca992086ba3714afe91febfc62810 159
-module fn fn.wasm sha256:82f419c34643fb417cb364c9ddcf2a0803fbc3e06ce1a443479c7c6cfeeb5ef4 852 kind=1
+module fn fn.wasm sha256:79d068b8b1d745460be40adfd32d174353a58cb313870eee2f4ce9cb11c93034 757 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-oc-rw"
 leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.core/rt-lng-bits"
-typed 0 any,long,any,any,any,any>any fn$t0
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 :string]] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-oc-rw-from" ["x" "from" "a" "P" "O" "ns"] [1 :loop [["i" [2 :var "from"]] ["a'1" [3 :var "a"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/reader-accum-push" [9 :var "a'1"] [10 :call "vs.analyzer/eo-oc-rw" [11 :any "no-axiom form-nth"] [12 :var "P"] [13 :var "O"] [14 :var "ns"]]]] [15 :var "a'1"]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

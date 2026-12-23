@@ -61,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-t1-loop" ["mb" "node" "env" "a"] [1 :let "slots" [2 :call "vs.jit-wasm/w5-loop-slots" [3 :var "node"]] [4 :let "as" [5 :call "vs.jit-wasm/w5-t1-host-idxs" [6 :call "vs.jit-wasm/w5-loop-mts" [7 :var "node"] [8 :var "env"]] [9 :call "vs.jit-wasm/nbinds" [10 :var "node"]]] [11 :let "k" [12 :call "vs.jit-wasm/-vcount" [13 :var "as"]] [14 :let "e1" [15 :call "vs.jit-wasm/w5-t1-plan-env" [16 :var "node"] [17 :var "env"] [18 :var "as"]] [19 :let "s" [20 :call "vs.jit-wasm/-vnth" [21 :var "slots"] [22 :var "a"]] [23 :let "bx" [24 :call "vs.jit-wasm/w5-t1-bx-j" [25 :var "mb"] [26 :var "env"] [27 :const 0]] [28 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

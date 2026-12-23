@@ -2,15 +2,20 @@ vs-record 1
 name vs.core/prog-h-lzdrop
 source src/vs/core.vs
 span sha256:d06a0795dc5d561d4698d87ed41fc93d4bf8761ffca398e5c521774161c86023 265
-module fn fn.wasm sha256:efde21888736a2fb62099b4737dc6d09f12a5fb37f4fd143d3da5fa7b0a6d223 911 kind=1
+module fn fn.wasm sha256:96b7b75de82261985b948f4ebe63bc581d8293e27717b05f32c0c46c2d77e4a1 1051 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/rt-cell?"
 leaf fn 4 "vs.core/rt-cell-rest"
 leaf fn 5 "vs.core/prog-h-takedrop"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-double"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]]] [:any :call-any]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-lzdrop" ["x0" "n0"] [1 :loop [["x" [2 :var "x0"]] ["i" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :var "x"] [7 :let "s" [8 :any "no-axiom vs.core/rt-lzv"] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :any "no-axiom vs.core/rt-nil"] [12 :if [13 :any "no-axiom vs.core/rt-cell?"] [14 :recur [15 :any "no-axiom vs.core/rt-cell-rest"] [16 :any "no-axiom +"]] [17 :any "no-axiom vs.core/prog-h-takedrop"]]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

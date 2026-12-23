@@ -8,8 +8,9 @@ leaf fn 1 "count"
 leaf fn 2 "nth"
 leaf fn 3 "\x02:arity"
 leaf fn 4 "values-equal"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t4] [:Get t0 t1 [:or :nil t4]] [:Get t5 [:key :arity] t6] [:Join :nil t7 t3] [:Join t5 :nil t7] [:Seqable t4 t5]] [:fn [[t0 t1 t2] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-summary-arity" ["sums" "qname" "n"] [1 :let "v" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom nth"] [13 :recur [14 :any "no-axiom +"]]] [15 :const nil]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

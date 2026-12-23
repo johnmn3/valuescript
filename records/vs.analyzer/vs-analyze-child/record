@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-child
 source src/vs/analyzer.vs
 span sha256:e52b818bf73d3b178e965072fbc8f98ca2f5badcedf1a9fd3b48982707ce7b58 98
-module fn fn.wasm sha256:fdb867742f8e77c49d1f52992c5ce3e71ba0d3cf41386be4462a16ae1cb2b9a9 1329 kind=1
+module fn fn.wasm sha256:d64a9565c3cf45bb55ba4af4b7377aafc43f4019914785f9bf81fcf1303dbc05 1237 kind=1
 leaf fn 0 "vs.analyzer/vs-child-opts"
 leaf fn 1 "vs.analyzer/f1-walk-q"
 leaf fn 2 "lookup-value"
@@ -14,11 +14,10 @@ leaf fn 7 "vs.analyzer-scope/nsc-name"
 leaf fn 8 "/"
 leaf fn 9 "str"
 leaf fn 10 "reset!"
-leaf fn 11 "vs.core/rt-lng-bits"
 inline vs.analyzer/vs-analyze
-typed 0 any,any,any,any,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-analyze-child" ["form" "scope" "ns" "opts" "i"] [1 :call "vs.analyzer/vs-analyze" [2 :var "form"] [3 :var "scope"] [4 :var "ns"] [5 :call "vs.analyzer/vs-child-opts" [6 :var "opts"] [7 :var "i"]]]]
 cost none :callee 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

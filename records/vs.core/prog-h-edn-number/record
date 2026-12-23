@@ -43,8 +43,9 @@ inline vs.core/prog-h-edn-at
 inline vs.core/prog-h-edn-run
 inline vs.core/prog-h-edn-tb
 inline vs.core/prog-h-throwable
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3] [:Join t1 t3 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-edn-number" ["v" "i"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "j" [4 :loop [["j'1" [5 :var "i"]]] [6 :let "p" [7 :any "no-axiom vs.core/prog-h-edn-at"] [8 :if [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom vs.core/prog-h-edn-is?"] [14 :const :other] [15 :any "no-axiom vs.core/prog-h-edn-is?"]]] [16 :var "j'1"] [17 :any "op do"]]]] [18 :let "t" [19 :any "no-axiom vs.core/prog-h-cs-acc-str"] [20 :let "nk" [21 :any "no-axiom vs.core/prog-h-edn-numkind"] [22 :if [23 :any "no-axiom ="] [24 :any "op throw"] [25 :if [26 :if [27 :any "no-axiom ="] [28 :let "den" [29 :any "no-axiom vs.core/rt-ssub-r"] [30 :any "no-axiom ="]] [31 :const :other]] [32 :any "op throw"] [33 :any "no-axiom vs.core/prog--vector--3"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.reader/vs-read-unicode-code" ["reader"] [1 :let "start" [2 :call "vs.reader/cursor-pos" [3 :var "reader"]] [4 :let "s" [5 :if [6 :any "no-axiom >="] [7 :call "vs.reader/cursor-slice" [8 :var "reader"] [9 :var "start"] [10 :any "no-axiom +"]] [11 :const :other]] [12 :if [13 :call "vs.reader/vs-hex4?" [14 :var "s"]] [15 :any "op do"] [16 :call "vs.reader/reader-error!" [17 :var "reader"] [18 :any "no-axiom str"]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

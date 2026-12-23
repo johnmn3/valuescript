@@ -9,8 +9,9 @@ leaf fn 2 "vs.core/rt-var-find"
 leaf fn 3 " vs-deferred-text-lay"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/deferred-text" ["path" "stamp" "cell"] [1 :let "sh" [2 :any "no-axiom vs.core/deferred-text-shape"] [3 :let "s" [4 :any "no-axiom vs.core/rt-struct-alloc-t"] [5 :any "op do"]]]]
 cost none :any 2
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -16,8 +16,9 @@ leaf fn 9 "dissoc!"
 leaf fn 10 "disj"
 leaf fn 11 "disj!"
 inline vs.analyzer/zh-core?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :nil :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-mut-of" ["x" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :if [5 :any "no-axiom ="] [6 :call "vs.analyzer/zh-core?" [7 :var "x"] [8 :const :other] [9 :var "locals"] [10 :var "ns"]] [11 :const :other]] [12 :const :other] [13 :if [14 :if [15 :any "no-axiom ="] [16 :call "vs.analyzer/zh-core?" [17 :var "x"] [18 :const :other] [19 :var "locals"] [20 :var "ns"]] [21 :const :other]] [22 :const :other] [23 :if [24 :if [25 :any "no-axiom ="] [26 :call "vs.analyzer/zh-core?" [27 :var "x"] [28 :const :other] [29 :var "locals"] [30 :var "ns"]] [31 :const :other]] [32 :const :other] [33 :if [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/zh-core?" [37 :var "x"] [38 :const :other] [39 :var "locals"] [40 :var "ns"]] [41 :const :other]] [42 :const :other] [43 :const nil]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

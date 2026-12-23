@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-aset" ["mb" "node" "env"] [1 :let "ix" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 1]] [5 :let "t" [6 :call "vs.jit-wasm/w5-mmap-scratch" [7 :var "mb"]] [8 :let "lw" [9 :call "vs.jit-wasm/local-windex" [10 :var "mb"] [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :const 0]]] [14 :let "rung-ix" [15 :call "vs.jit-wasm/w5-aset-ix-pure?" [16 :var "ix"] [17 :var "env"]] [18 :let "li" [19 :if [20 :var "rung-ix"] [21 :const -1] [22 :call "vs.jit-wasm/local-windex" [23 :var "mb"] [24 :var "ix"]]] [25 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

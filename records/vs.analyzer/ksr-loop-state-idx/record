@@ -4,9 +4,10 @@ source src/vs/analyzer.vs
 span sha256:56a4af57816228729482d034daedb7b9e0a38029a9a398b9f78b55534dbbc8d8 220
 module fn fn.wasm sha256:4546b29b530775990913e14a246c68c17724c732b3928990dc3ec0d1873f2867 1307 kind=1
 leaf fn 0 "js-nth"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ksr-loop-state-idx" ["bv" "nb"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :let "and__0" [7 :any "no-axiom reader-symbol?"] [8 :if [9 :var "and__0"] [10 :any "no-axiom form-map?"] [11 :var "and__0"]]] [12 :var "i"] [13 :recur [14 :any "no-axiom +"]]] [15 :const -1]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -9,8 +9,9 @@ leaf fn 2 "ns-resolve"
 leaf fn 3 "find-var"
 leaf fn 4 "vs.analyzer/scope-local"
 leaf fn 5 "vs.analyzer/rd-name-ok?"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rv-head?" ["head" "scope" "ns"] [1 :if [2 :if [3 :any "no-axiom reader-symbol?"] [4 :any "no-axiom nil?"] [5 :const :other]] [6 :let "hn" [7 :any "no-axiom reader-symbol-name"] [8 :if [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom ="] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :any "no-axiom ="]]]]] [20 :if [21 :any "no-axiom nil?"] [22 :if [23 :any "no-axiom nil?"] [24 :const :other] [25 :call "vs.analyzer/rd-name-ok?" [26 :var "ns"] [27 :var "hn"]]] [28 :const :other]] [29 :const :other]]] [30 :const :other]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

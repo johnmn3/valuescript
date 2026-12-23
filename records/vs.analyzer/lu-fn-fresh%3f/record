@@ -8,8 +8,9 @@ leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/lu-tail-fresh?"
 inline vs.analyzer/lu-last-fresh?
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-fn-fresh?" ["f" "self" "ns" "scope"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i0" [4 :if [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :any "no-axiom reader-symbol?"] [10 :var "and__0"]]] [11 :const 2] [12 :const 1]] [13 :if [14 :any "no-axiom >="] [15 :const :other] [16 :if [17 :any "no-axiom form-vector?"] [18 :call "vs.analyzer/lu-last-fresh?" [19 :var "f"] [20 :any "no-axiom +"] [21 :var "self"] [22 :var "ns"] [23 :var "scope"]] [24 :loop [["i" [25 :var "i0"]]] [26 :if [27 :any "no-axiom <"] [28 :let "a" [29 :any "no-axiom form-nth"] [30 :if [31 :let "and__0'1" [32 :any "no-axiom form-list?"] [33 :if [34 :var "and__0'1"] [35 :let "and__1" [36 :any "no-axiom >"] [37 :if [38 :var "and__1"] [39 :let "and__2" [40 :any "no-axiom form-vector?"] [41 :if [42 :var "and__2"] [43 :call "vs.analyzer/lu-last-fresh?" [44 :var "a"] [45 :const 1] [46 :var "self"] [47 :var "ns"] [48 :var "scope"]] [49 :var "and__2"]]] [50 :var "and__1"]]] [51 :var "and__0'1"]]] [52 :recur [53 :any "no-axiom +"]] [54 :const :other]]] [55 :const :other]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

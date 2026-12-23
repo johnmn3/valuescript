@@ -11,6 +11,7 @@ leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 leaf fn 6 "vs.analyzer/wit-ident-char?"
 inline vs.analyzer/wit-digit?
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
 typed 0 any,any,any>long fn$t0
 typed 1 any,any,any>double fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
@@ -18,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/wit-run-end" ["src" "i" "digits?"] [1 :let "n" [2 :any "op interop-prop"] [3 :loop [["j" [4 :var "i"]]] [5 :if [6 :let "and__0" [7 :any "no-axiom <"] [8 :if [9 :var "and__0"] [10 :if [11 :var "digits?"] [12 :call "vs.analyzer/wit-digit?" [13 :any "op interop"]] [14 :call "vs.analyzer/wit-ident-char?" [15 :any "op interop"]]] [16 :var "and__0"]]] [17 :recur [18 :any "no-axiom +"]] [19 :var "j"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -26,8 +26,9 @@ leaf fn 19 "vs.core/prog--next"
 inline vs.core/prog-h-l2
 inline vs.core/prog-h-rd-head?
 inline vs.core/prog-h-sq-c
+type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-sq-items" ["s" "env"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

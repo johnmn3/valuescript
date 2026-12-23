@@ -18,8 +18,9 @@ leaf fn 11 "vs.analyzer/eo-int"
 leaf fn 12 "count"
 leaf fn 13 "keyword"
 inline vs.analyzer/eo-split
+type 1 [:fn [[:string] [:vec :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-target-data" ["t"] [1 :if [2 :any "no-axiom string-starts-with?"] [3 :any "no-axiom vector"] [4 :if [5 :any "no-axiom string-starts-with?"] [6 :any "no-axiom vector"] [7 :let "s" [8 :call "vs.analyzer/eo-split" [9 :any "no-axiom substring-from"] [10 :const :other]] [11 :loop [["i" [12 :const 1]] ["out" [13 :any "no-axiom vector"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :any "conj-receiver"]] [19 :var "out"]]]]]]]
+cost cir [0 :defn "vs.analyzer/eo-target-data" ["t"] [1 :if [2 :any "no-axiom string-starts-with?"] [3 :any "no-axiom vector"] [4 :if [5 :any "no-axiom string-starts-with?"] [6 :any "no-axiom vector"] [7 :let "s" [8 :call "vs.analyzer/eo-split" [9 :any "no-axiom substring-from"] [10 :const :other]] [11 :loop [["i" [12 :const 1]] ["out" [13 :any "no-axiom vector"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :op "conj" ["any" "any"] [19 :var "out"] [20 :any "no-axiom keyword"]]] [21 :var "out"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

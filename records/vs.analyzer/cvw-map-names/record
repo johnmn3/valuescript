@@ -11,8 +11,9 @@ leaf fn 4 "vs.analyzer/vs-kw-text"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/make-vector"
 inline vs.analyzer/cvw-ukw?
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cvw-map-names" ["f"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :let "k" [9 :any "no-axiom form-nth"] [10 :if [11 :call "vs.analyzer/cvw-ukw?" [12 :var "k"]] [13 :recur [14 :any "no-axiom +"] [15 :call "vs.analyzer/reader-accum-push" [16 :var "a"] [17 :call "vs.analyzer/vs-kw-text" [18 :var "k"]]]] [19 :const nil]]] [20 :call "vs.analyzer/make-vector" [21 :var "a"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

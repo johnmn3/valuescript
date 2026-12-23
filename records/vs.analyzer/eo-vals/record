@@ -2,16 +2,15 @@ vs-record 1
 name vs.analyzer/eo-vals
 source src/vs/analyzer.vs
 span sha256:669bb89e83cd92b2f4be33eaf14fe2e6e2a0c2ebc5e13b85e4b9647d52fa9f45 150
-module fn fn.wasm sha256:2c3d9c758976df50b707d798598eacb0e1f83b68b770822d6f8f2f7d619d5ae5 849 kind=1
+module fn fn.wasm sha256:56b6978b858d109b8a1122f903efea5edb5268981c4a5c3878a8f86eecdc2250 763 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-walk"
 leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
-leaf fn 5 "vs.core/rt-lng-bits"
-typed 0 any,long,any>any fn$t0
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any :ambiguous]] [:or :nil [:list [:any :ambiguous]] [:tuple] [:vec [:any :ambiguous]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/eo-vals" ["f" "from" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "conj-receiver"]] [11 :var "out"]]]]]
+cost cir [0 :defn "vs.analyzer/eo-vals" ["f" "from" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :op "conj" ["any" "any"] [11 :var "out"] [12 :call "vs.analyzer/eo-walk" [13 :any "no-axiom form-nth"] [14 :var "env"]]]] [15 :var "out"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/purity-infer" ["form" "locals" "cache"] [1 :let "flags" [2 :call "vs.macros/readFusionFlags" [3 :var "form"]] [4 :if [5 :call "vs.macros/-truthy?" [6 :call "vs.macros/-js-get" [7 :var "flags"] [8 :const :other]]] [9 :const :other] [10 :if [11 :call "vs.macros/-truthy?" [12 :call "vs.macros/-js-get" [13 :var "flags"] [14 :const :other]]] [15 :const :other] [16 :let "sm" [17 :call "vs.macros/purity-sym-meta" [18 :var "form"]] [19 :if [20 :call "vs.macros/-truthy?" [21 :var "sm"]] [22 :var "sm"] [23 :call "vs.macros/purity-infer2" [24 :var "form"] [25 :var "locals"] [26 :var "cache"]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

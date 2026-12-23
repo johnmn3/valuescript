@@ -20,8 +20,9 @@ leaf fn 13 "string?"
 leaf fn 14 "get"
 leaf fn 15 "some?"
 inline vs.analyzer/ty-out-ix
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t0] [:Get t1 t2 t3] [:Join :nil t4 t2] [:Seqable t0 t5] [:Seqable t5 t4]] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cyc-plain?" ["ms" "cvs"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "z" [6 :any "no-axiom nth"] [7 :let "ix" [8 :call "vs.analyzer/ty-out-ix" [9 :any "no-axiom nth"]] [10 :let "o" [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :any "no-axiom nth"]] [15 :if [16 :if [17 :any "no-axiom string?"] [18 :any "no-axiom some?"] [19 :const :other]] [20 :recur [21 :any "no-axiom +"]] [22 :const :other]]]]] [23 :const :other]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

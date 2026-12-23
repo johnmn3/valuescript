@@ -6,8 +6,9 @@ module fn fn.wasm sha256:3f980e8a9e6093b5fc61e3fab460c1f76d1489a23aaecfa835198fd
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/analyze-tail"
 leaf fn 2 "vs.analyzer/form-vec"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-js-star-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-js*" ["form" "scope" "ns" "opts"] [1 :any "no-axiom make-js-star-node"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

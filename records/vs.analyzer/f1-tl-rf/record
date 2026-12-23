@@ -13,8 +13,9 @@ leaf fn 6 "vs.analyzer/f1-arg-purity"
 leaf fn 7 "vs.macros/purity-join"
 leaf fn 8 "unknown"
 inline vs.analyzer/f1-join
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f1-tl-rf" ["rf" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom >"] [6 :call "vs.analyzer/f1-core-head?" [7 :any "no-axiom form-nth"] [8 :const :other] [9 :var "locals"] [10 :var "ns"]] [11 :const :other]] [12 :const :other]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.analyzer/f1-tl-rf-purity" [16 :any "no-axiom form-nth"] [17 :var "locals"] [18 :var "ns"]] [19 :if [20 :any "no-axiom ="] [21 :call "vs.analyzer/f1-join" [22 :call "vs.analyzer/f1-tl-rf-purity" [23 :any "no-axiom form-nth"] [24 :var "locals"] [25 :var "ns"]] [26 :call "vs.analyzer/f1-arg-purity" [27 :any "no-axiom form-nth"] [28 :var "locals"] [29 :var "ns"]]] [30 :const :other]]] [31 :call "vs.analyzer/f1-tl-rf-purity" [32 :var "rf"] [33 :var "locals"] [34 :var "ns"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

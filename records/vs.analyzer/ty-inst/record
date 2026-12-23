@@ -26,8 +26,9 @@ leaf fn 19 "identity"
 leaf fn 20 "get"
 leaf fn 21 "vs.core/rt-vec-lit"
 inline vs.analyzer/ty-stat-add!
+type 1 [:all [t0 t1] [[:Join [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]] [:tuple t0 [:tuple] [:tuple]] t1] [:Seqable t0 :none]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-inst" ["t"] [1 :if [2 :if [3 :any "no-axiom vector?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :let "qv" [7 :any "no-axiom nth"] [8 :let "src" [9 :any "no-axiom nth"] [10 :let "c0" [11 :any "no-axiom deref"] [12 :let "nq" [13 :any "no-axiom count"] [14 :let "_" [15 :if [16 :any "no-axiom <"] [17 :any "no-axiom reset!"] [18 :const nil]] [19 :let "m" [20 :loop [["i" [21 :const 0]] ["m'1" [22 :op "map" []]]] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom +"] [27 :any "no-axiom assoc"]] [28 :var "m'1"]]] [29 :let "ps" [30 :loop [["i'1" [31 :const 0]] ["acc" [32 :op "vector" []]]] [33 :if [34 :any "no-axiom <"] [35 :recur [36 :any "no-axiom +"] [37 :any "conj-receiver"]] [38 :var "acc"]]] [39 :any "op do"]]]]]]]] [40 :any "vector-items"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

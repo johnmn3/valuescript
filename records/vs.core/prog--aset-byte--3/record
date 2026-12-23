@@ -5,8 +5,9 @@ span sha256:04578407f2b6f42bd082e8c0ea425fad71cd5bae73dd6f7a8bce1dab7bdbf051 68
 module fn fn.wasm sha256:47279fe653bccced7ba3f0738b8b29463d514293c974ba4e9ab8239ce618a0b5 385 kind=1
 leaf fn 0 "vs.core/num-byte"
 leaf fn 1 "vs.core/prog--aset--3"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--aset-byte--3" ["a" "i" "v"] [1 :any "op do"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

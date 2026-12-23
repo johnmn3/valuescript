@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer-scope/spec-opt" ["spec" "k"] [1 :let "slen" [2 :any "no-axiom scope-form-count"] [3 :loop [["j" [4 :const 1]]] [5 :if [6 :any "no-axiom >="] [7 :const nil] [8 :let "opt" [9 :any "no-axiom form-nth"] [10 :if [11 :let "and__0" [12 :any "no-axiom reader-keyword?"] [13 :if [14 :var "and__0"] [15 :any "no-axiom ="] [16 :var "and__0"]]] [17 :any "no-axiom form-nth"] [18 :recur [19 :any "no-axiom +"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

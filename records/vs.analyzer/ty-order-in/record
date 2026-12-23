@@ -5,8 +5,9 @@ span sha256:c73b6f4ec851cb440cf57037d7aba4c4c4c857c645032d3935b84e0626af3449 35
 module value value.wasm sha256:22cd2244608cd66f14edfb3fc3832d9317c484f1619906cfd01b247f33b96a0f 397 kind=2
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
+type 1 [:atom [:tuple :long :nil [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-order-in" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

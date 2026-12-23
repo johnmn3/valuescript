@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-call-node
 source src/vs/analyzer.vs
 span sha256:7495581fbe0a9ad63d0d748037ff08a1d20299f7531aa4fbb88447af4a13b928 362
-module fn fn.wasm sha256:700df22263d538e6a5dc8edec0606102e7fdc46301145ac5ed033f37e2f46d4a 1177 kind=1
+module fn fn.wasm sha256:13b72bc74aaf173f3cd9ff9637dccec24d48e24b0614362c3c2949b262301de0 1079 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
@@ -10,11 +10,10 @@ leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/vs-analyze-child"
 leaf fn 5 "vs.analyzer/__vs-internId"
 leaf fn 6 "vs.analyzer-scope/form-vec-from-acc"
-leaf fn 7 "vs.core/rt-lng-bits"
 inline vs.analyzer/form-vec
-typed 0 any,any,any,long,any,any,any>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:string [:any [:no-summary "vs.analyzer/host-throw-error"]] [:or :nil :string] :long [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-call-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/java-call-node" ["fname" "lead" "form" "start" "scope" "ns" "opts"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "start"]] ["acc" [5 :call "vs.analyzer/reader-accum-push" [6 :call "vs.analyzer/reader-accum-new"] [7 :var "lead"]]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.analyzer/reader-accum-push" [13 :var "acc"] [14 :call "vs.analyzer/vs-analyze-child" [15 :any "no-axiom form-nth"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"] [19 :var "i"]]]] [20 :call "vs.analyzer/make-call-node" [21 :call "vs.analyzer/make-var-node" [22 :call "vs.analyzer/__vs-internId" [23 :var "fname"]] [24 :var "fname"]] [25 :call "vs.analyzer/form-vec" [26 :var "acc"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

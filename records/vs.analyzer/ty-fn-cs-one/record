@@ -54,8 +54,9 @@ inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-take
+type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] [:named {:lz [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] [:any :ambiguous] [:tuple :string [:tuple [:vec :string] [:or :nil :string] :string]]]}]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-fn-cs-one" ["name" "n" "proto" "ars"] [1 :let "a" [2 :any "no-axiom nth"] [3 :let "ps" [4 :call "vs.analyzer/ty-kids" [5 :any "op interop-prop"]] [6 :let "va" [7 :if [8 :any "op interop-prop"] [9 :const :other] [10 :const :other]] [11 :let "nfix" [12 :if [13 :var "va"] [14 :any "no-axiom -"] [15 :any "no-axiom count"]] [16 :let "mono" [17 :any "vector-items"] [18 :let "fty" [19 :any "vector-items"] [20 :let "cx" [21 :any "no-axiom vs.core/rt-kvmap-own"] [22 :let "ak" [23 :if [24 :var "va"] [25 :const -1] [26 :var "nfix"]] [27 :any "op do"]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

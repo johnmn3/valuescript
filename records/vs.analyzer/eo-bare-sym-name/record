@@ -3,8 +3,9 @@ name vs.analyzer/eo-bare-sym-name
 source src/vs/analyzer.vs
 span sha256:7de4644c3605d625250a22d7d1a966a3ed860b7177d168a64e4e4a9decf298fe 115
 module fn fn.wasm sha256:35e2c9ef8a5ac1403284dea534d463fb53f3394da56a0bccfeb0e31b3a833e5b 691 kind=1
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-bare-sym-name" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :any "no-axiom reader-symbol-name"] [6 :const nil]] [7 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

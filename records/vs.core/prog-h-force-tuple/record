@@ -13,8 +13,9 @@ leaf fn 6 "vs.core/prog-h-tuple-shape"
 leaf fn 7 "vs.core/rt-struct-alloc-t"
 leaf fn 8 "vs.core/rt-struct-set-mut"
 inline vs.core/prog-h-tuple-build
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-force-tuple" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :if [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom <"]]] [10 :var "v"] [11 :let "c" [12 :loop [["i" [13 :const 0]] ["all-long" [14 :const :other]] ["all-dbl" [15 :const :other]]] [16 :if [17 :any "no-axiom <"] [18 :let "e" [19 :any "no-axiom vs.core/rt-seqat"] [20 :recur [21 :any "no-axiom +"] [22 :let "and__0" [23 :var "all-long"] [24 :if [25 :var "and__0"] [26 :any "no-axiom vs.core/rt-long?"] [27 :var "and__0"]]] [28 :let "and__0'1" [29 :var "all-dbl"] [30 :if [31 :var "and__0'1"] [32 :any "no-axiom ="] [33 :var "and__0'1"]]]]] [34 :if [35 :var "all-long"] [36 :const 5] [37 :if [38 :var "all-dbl"] [39 :const 2] [40 :const 0]]]]] [41 :if [42 :any "no-axiom ="] [43 :var "v"] [44 :any "no-axiom vs.core/prog-h-tuple-build"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

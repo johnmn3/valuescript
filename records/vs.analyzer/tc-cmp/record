@@ -12,8 +12,9 @@ leaf fn 5 ".charAt"
 leaf fn 6 "vs.core/rt-char?"
 inline vs.analyzer/tc-chat?
 inline vs.analyzer/zh-core?
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :nil [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/tc-cmp" ["x" "s" "locals" "ns"] [1 :if [2 :if [3 :call "vs.analyzer/zh-core?" [4 :var "x"] [5 :const :other] [6 :var "locals"] [7 :var "ns"]] [8 :any "no-axiom ="] [9 :const :other]] [10 :let "a" [11 :any "no-axiom form-nth"] [12 :let "b" [13 :any "no-axiom form-nth"] [14 :if [15 :if [16 :call "vs.analyzer/tc-chat?" [17 :var "a"] [18 :var "s"]] [19 :any "no-axiom vs.core/rt-char?"] [20 :const :other]] [21 :any "vector-items"] [22 :if [23 :if [24 :call "vs.analyzer/tc-chat?" [25 :var "b"] [26 :var "s"]] [27 :any "no-axiom vs.core/rt-char?"] [28 :const :other]] [29 :any "vector-items"] [30 :const nil]]]]] [31 :const nil]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

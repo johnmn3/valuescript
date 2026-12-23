@@ -10,8 +10,9 @@ leaf fn 3 "vs.analyzer/ns-op-name"
 leaf fn 4 "require"
 leaf fn 5 "values-equal"
 leaf fn 6 "use"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/top-try-ns-op?" ["f" "scope" "ns"] [1 :let "and__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom >"] [7 :if [8 :var "and__1"] [9 :let "op" [10 :call "vs.analyzer/ns-op-name" [11 :any "no-axiom form-nth"] [12 :var "scope"] [13 :var "ns"]] [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]]] [20 :var "and__1"]]] [21 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

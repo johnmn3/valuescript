@@ -11,8 +11,9 @@ leaf fn 4 "vs.analyzer/f6-direct-syms"
 leaf fn 5 "greater-than"
 leaf fn 6 "vs.analyzer/make-vector"
 inline vs.analyzer/f1-acc-from
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-direct-extend-fn" ["x" "bound"] [1 :call "vs.analyzer/make-vector" [2 :loop [["i" [3 :const 0]] ["a" [4 :call "vs.analyzer/f1-acc-from" [5 :var "bound"] [6 :const 0] [7 :any "no-axiom form-count"]]]] [8 :if [9 :any "no-axiom <"] [10 :let "e" [11 :any "no-axiom form-nth"] [12 :recur [13 :any "no-axiom +"] [14 :if [15 :any "no-axiom form-vector?"] [16 :call "vs.analyzer/f6-direct-syms" [17 :var "e"] [18 :var "a"]] [19 :if [20 :let "and__0" [21 :any "no-axiom form-list?"] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom >"] [26 :if [27 :var "and__1"] [28 :any "no-axiom form-vector?"] [29 :var "and__1"]]] [30 :var "and__0"]]] [31 :call "vs.analyzer/f6-direct-syms" [32 :any "no-axiom form-nth"] [33 :var "a"]] [34 :var "a"]]]]] [35 :var "a"]]]]]
 cost none :any 7
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

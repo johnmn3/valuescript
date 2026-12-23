@@ -14,8 +14,9 @@ leaf fn 7 "vs.core/rt-drop-own"
 leaf fn 8 "vs.analyzer/ty-cyc-sweep"
 leaf fn 9 "get"
 leaf fn 10 "values-equal"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Counted t2] [:Seqable t0 :none] [:Seqable t1 t3] [:Seqable t2 t4]] [:fn [[t0 t1 t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cyc-sweeps!" ["ms" "ks" "cv"] [1 :loop [["round" [2 :const 0]] ["g" [3 :loop [["i" [4 :const 0]] ["m" [5 :op "map" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom assoc"]] [11 :var "m"]]]] ["memo" [12 :op "map" []]]] [13 :if [14 :any "no-axiom <"] [15 :any "op do"] [16 :let "r" [17 :call "vs.analyzer/ty-cyc-sweep" [18 :var "ms"] [19 :var "ks"] [20 :var "g"] [21 :var "memo"]] [22 :if [23 :any "no-axiom nil?"] [24 :const :other] [25 :let "env" [26 :any "no-axiom nth"] [27 :let "comp" [28 :loop [["i'1" [29 :const 0]] ["m'1" [30 :op "map" []]]] [31 :if [32 :any "no-axiom <"] [33 :recur [34 :any "no-axiom +"] [35 :any "no-axiom assoc"]] [36 :var "m'1"]]] [37 :if [38 :any "no-axiom ="] [39 :any "op do"] [40 :recur [41 :any "no-axiom +"] [42 :var "comp"] [43 :any "no-axiom nth"]]]]]]]]]]
 cost none :any 7
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

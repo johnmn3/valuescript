@@ -47,8 +47,9 @@ leaf clo-e4aaf319cb5e9ec5 17 "conj"
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-members
 inline vs.analyzer/ty-num-ground?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Counted t1] [:Counted t2] [:Join [:tuple] t5 t3] [:Join [:tuple] t8 t6] [:Join t3 [:tuple t2] t10] [:Join t6 [:tuple t1] t9] [:Seqable t1 t7] [:Seqable t10 [:any [:no-instance :Seqable "[:tuple]"]]] [:Seqable t2 t4] [:Seqable t9 [:any [:no-instance :Seqable "[:tuple]"]]]] [:fn [[t0 t1 t2] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-arith-out" ["op" "a" "b"] [1 :let "outs" [2 :any "no-axiom reduce"] [3 :call "vs.analyzer/ty-join-terms" [4 :var "outs"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

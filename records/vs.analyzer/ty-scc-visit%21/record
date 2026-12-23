@@ -13,8 +13,9 @@ leaf fn 6 "vs.analyzer/ty-scc-visit!"
 leaf fn 7 "identity"
 leaf fn 8 "values-equal"
 leaf fn 9 "conj"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add t4 :long t4] [:Assoc t5 [:any :recursive-type] :long t5] [:Assoc t5 t2 t4 t5] [:Conj t6 [:vec [:any :recursive-type]] t7] [:Counted t8] [:Get t1 t2 [:or :nil t8]] [:Get t5 t2 [:or :nil t9]] [:Join t11 t12 t13] [:Join t14 t13 t15] [:Join t3 t11 t14] [:Join t4 t11 t3] [:Join t4 t15 t11] [:Join t7 :nil t10] [:Join t9 t11 t12] [:Seqable t0 [:atom [:any :recursive-type]]] [:Seqable t0 [:atom t4]] [:Seqable t0 [:atom t5]] [:Seqable t0 [:atom t6]] [:Seqable t0 [:atom t7]] [:Seqable t8 t2]] [:fn [[t0 t1 t2] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-scc-visit!" ["st" "edges" "v"] [1 :let "ia" [2 :any "no-axiom nth"] [3 :let "sa" [4 :any "no-axiom nth"] [5 :let "ca" [6 :any "no-axiom nth"] [7 :let "c" [8 :any "no-axiom deref"] [9 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -10,8 +10,9 @@ leaf fn 3 "values-equal"
 leaf fn 4 "value"
 leaf fn 5 "vs.ir/__vs-litKind"
 leaf fn 6 "string"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "value"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-str-lit" ["n"] [1 :if [2 :any "no-axiom ="] [3 :let "v" [4 :any "op interop-prop"] [5 :if [6 :any "no-axiom ="] [7 :var "v"] [8 :const nil]]] [9 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

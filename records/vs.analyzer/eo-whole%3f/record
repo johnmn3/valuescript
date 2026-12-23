@@ -6,8 +6,9 @@ module fn fn.wasm sha256:9815f9734a360e2c336ccd6e38e1197c22504dd6b12b06a8079a6a7
 leaf fn 0 "nth"
 leaf fn 1 "values-equal"
 leaf fn 2 ""
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-whole?" ["a"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom ="] [7 :const :other]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

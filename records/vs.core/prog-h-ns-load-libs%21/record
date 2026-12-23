@@ -11,8 +11,9 @@ leaf fn 4 ""
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.core/prog-h-ns-create!"
 leaf fn 7 "vs.core/rt-nil"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-ns-load-libs!" ["names"] [1 :let "v" [2 :any "no-axiom vs.core/rt-cs-split"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom vs.core/rt-seqat"] [11 :if [12 :any "no-axiom ="] [13 :recur [14 :any "no-axiom +"]] [15 :any "op do"]]] [16 :any "no-axiom vs.core/rt-nil"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

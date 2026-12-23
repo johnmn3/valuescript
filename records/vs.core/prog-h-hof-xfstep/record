@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfstep
 source src/vs/core.vs
 span sha256:1ac759b8f4a2836e339f40e197cb37f4b8783f6dc90fae37fa8687d30d0589f9 3777
-module fn fn.wasm sha256:eb297745e1c0340528270909ebfd996ef6e47ddbb97211593b74bead6f4e09ca 8357 kind=1
+module fn fn.wasm sha256:5b36186f4d1e9a5191dee752fd2f339398f3877c131ff4d5ad42988895cef748 8268 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-call1"
@@ -24,13 +24,12 @@ leaf fn 17 "vs.core/rt-accpush"
 leaf fn 18 "less-than"
 leaf fn 19 "vs.core/rt-nil"
 leaf fn 20 "vs.core/rt-accvec"
-leaf fn 21 "vs.core/rt-lng-bits"
 inline vs.core/prog--ensure-reduced--1
 inline vs.core/prog--reduced--1
 inline vs.core/prog-h-hof-bump
-typed 0 any,long,any,any>any fn$t0
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-hof-xfstep" ["r" "i" "acc" "x"] [1 :let "m" [2 :any "no-axiom -"] [3 :if [4 :any "no-axiom <"] [5 :let "b" [6 :any "no-axiom *"] [7 :let "kd" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "a" [10 :any "no-axiom vs.core/rt-seqat"] [11 :if [12 :any "no-axiom <"] [13 :if [14 :any "no-axiom <"] [15 :call "vs.core/prog-h-hof-xfstep" [16 :var "r"] [17 :any "no-axiom +"] [18 :var "acc"] [19 :any "no-axiom vs.core/rt-call1"]] [20 :if [21 :any "no-axiom vs.core/rt-truthy?"] [22 :if [23 :any "no-axiom <"] [24 :call "vs.core/prog-h-hof-xfstep" [25 :var "r"] [26 :any "no-axiom +"] [27 :var "acc"] [28 :var "x"]] [29 :var "acc"]] [30 :if [31 :any "no-axiom <"] [32 :var "acc"] [33 :call "vs.core/prog-h-hof-xfstep" [34 :var "r"] [35 :any "no-axiom +"] [36 :var "acc"] [37 :var "x"]]]]] [38 :if [39 :any "no-axiom <"] [40 :let "lo" [41 :any "no-axiom vs.core/rt-seqat"] [42 :let "hi" [43 :any "no-axiom vs.core/rt-seqat"] [44 :if [45 :any "no-axiom <"] [46 :if [47 :any "no-axiom >="] [48 :any "no-axiom vs.core/prog--ensure-reduced--1"] [49 :any "op do"]] [50 :if [51 :any "no-axiom <"] [52 :any "op do"] [53 :call "vs.core/prog-h-hof-xfstep" [54 :var "r"] [55 :any "no-axiom +"] [56 :var "acc"] [57 :var "x"]]]]]] [58 :if [59 :any "no-axiom <"] [60 :if [61 :any "no-axiom <"] [62 :let "y" [63 :any "no-axiom vs.core/rt-call1"] [64 :if [65 :any "no-axiom vs.core/rt-nil?"] [66 :var "acc"] [67 :call "vs.core/prog-h-hof-xfstep" [68 :var "r"] [69 :any "no-axiom +"] [70 :var "acc"] [71 :var "y"]]]] [72 :any "no-axiom vs.core/prog-h-hof-xfcat"]] [73 :if [74 :any "no-axiom <"] [75 :if [76 :any "no-axiom vs.core/rt-truthy?"] [77 :call "vs.core/prog-h-hof-xfstep" [78 :var "r"] [79 :any "no-axiom +"] [80 :var "acc"] [81 :var "x"]] [82 :any "no-axiom vs.core/prog--reduced--1"]] [83 :if [84 :any "no-axiom <"] [85 :if [86 :any "no-axiom vs.core/rt-nil?"] [87 :if [88 :any "no-axiom vs.core/rt-truthy?"] [89 :var "acc"] [90 :any "op do"]] [91 :call "vs.core/prog-h-hof-xfstep" [92 :var "r"] [93 :any "no-axiom +"] [94 :var "acc"] [95 :var "x"]]] [96 :if [97 :any "no-axiom <"] [98 :call "vs.core/prog-h-hof-xfstep" [99 :var "r"] [100 :any "no-axiom +"] [101 :var "acc"] [102 :var "x"]] [103 :if [104 :any "no-axiom <"] [105 :if [106 :any "no-axiom <"] [107 :if [108 :any "no-axiom <"] [109 :any "no-axiom vs.core/prog-h-hof-xfb3"] [110 :any "no-axiom vs.core/prog-h-hof-xfb4"]] [111 :let "lo'1" [112 :any "no-axiom vs.core/rt-seqat"] [113 :let "hi'1" [114 :any "no-axiom vs.core/rt-seqat"] [115 :any "op do"]]]] [116 :let "ch0" [117 :any "no-axiom vs.core/rt-seqat"] [118 :let "ch" [119 :if [120 :any "no-axiom vs.core/rt-nil?"] [121 :any "no-axiom vs.core/rt-acc-set"] [122 :var "ch0"]] [123 :let "lo'2" [124 :any "no-axiom vs.core/rt-seqat"] [125 :let "hi'2" [126 :any "no-axiom vs.core/rt-seqat"] [127 :any "op do"]]]]]]]]]]]]]]] [128 :any "no-axiom vs.core/rt-call2"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

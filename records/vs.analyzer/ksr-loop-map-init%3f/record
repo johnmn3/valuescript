@@ -5,8 +5,9 @@ span sha256:16e63de2661c96c13ebd1c8625dec431d1fbe153321bf32dedc1850b8381443f 191
 module fn fn.wasm sha256:d224c576a9544b107233e4f598ab6fdc91edc9476f379775dbadc6566f69accf 902 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ksr-loop-map-init?" ["bv"] [1 :if [2 :any "no-axiom form-vector?"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom form-map?"] [9 :const :other] [10 :recur [11 :any "no-axiom +"]]] [12 :const :other]]] [13 :const :other]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit.wasm-numtype/infer-if" ["node" "env"] [1 :call "vs.jit.wasm-numtype/join2" [2 :call "vs.jit.wasm-numtype/infer-type" [3 :call "vs.jit.wasm-numtype/if-then" [4 :var "node"]] [5 :var "env"]] [6 :call "vs.jit.wasm-numtype/infer-type" [7 :call "vs.jit.wasm-numtype/if-else" [8 :var "node"]] [9 :var "env"]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

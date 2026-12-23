@@ -3,8 +3,9 @@ name vs.analyzer/lu-max
 source src/vs/analyzer.vs
 span sha256:9707c9dea2192b7832370471a28121a00172ce80189d4e02cb9ba9b6456b2ce6 36
 module fn fn.wasm sha256:384c584612804ca9c0761b639af2259878b9d27683a6c95c246280577634838e 402 kind=1
+type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-max" ["a" "b"] [1 :if [2 :any "no-axiom >"] [3 :var "a"] [4 :var "b"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

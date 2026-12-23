@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:af3609c6f8af252ef738c910d9fe0943e77d4e0caffb0626cabb809b158011c2 67
 module fn fn.wasm sha256:2bed90308194baade74d7bbce342b85ed0ba406ee3075d29b20e4edfbb0a523b 453 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-lang?"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/text-chars-ns?" ["ns"] [1 :any "no-axiom not"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

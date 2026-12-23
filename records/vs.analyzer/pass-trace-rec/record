@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:42537c546a8f748f172c09ebda893d9180a7f0d521cb0fc834e435bb02fadf81 30
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
 leaf value 0 "atom"
+type 1 [:atom [:tuple]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/pass-trace-rec" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

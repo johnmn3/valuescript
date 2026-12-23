@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:bfef7ab52c979ebaac309eacb7806940a8285d157b01a811b7f0171b590956ca 36
 module fn fn.wasm sha256:2b83a10b62e0dabede43781302818a1fdbd973be22ae40e3b4c3b0872b8f1432 355 kind=1
 leaf fn 0 "vs.analyzer/eo-fate!"
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-escape!" ["v"] [1 :call "vs.analyzer/eo-fate!" [2 :var "v"] [3 :const 2]]]
 cost none :callee 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

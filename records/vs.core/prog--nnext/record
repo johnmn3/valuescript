@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:6b81895e51f0f2792fc2333967ebee92ca4dac07a4f9968ebabb7b38d704b3a0 50
 module fn fn.wasm sha256:5eb9fe8a96b80c673433d7ede55d633219fe3a8c18c22617b17f8820a2c61c61 353 kind=1
 leaf fn 0 "vs.core/prog--next"
+type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--nnext" ["x"] [1 :any "no-axiom vs.core/prog--next"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

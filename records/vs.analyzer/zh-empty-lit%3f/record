@@ -6,8 +6,9 @@ module fn fn.wasm sha256:d8c59b7864662cf729f93d7c10b4f062cd745cab4a4c29add6a0ab7
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-empty-lit?" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom form-map?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom form-vector?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :call "vs.analyzer/form-set?" [13 :var "x"]]]]]] [14 :any "no-axiom ="] [15 :const :other]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -1,0 +1,7 @@
+# Gate 10, `scripts/check-core-minimal`, 2026-12-22 ET. Before: pair f5e58ef8e00f64db (HEAD 17e7f012861).
+CORE-MINIMAL LINK FAIL: (ns hello) (println "hi") linked over the core — 2,031,799 B (bound 797,000 B); 2,031,799 B is over the bound 797,000 B
+# After: pair cfceda763b7e7369 (core 0eaff44c7134d174), landed from 0a4f7eff38c.
+$ bash scripts/check-core-minimal src/vs/kernel/wasm
+CORE-MINIMAL NAMES OK: 0 of the core's 6197 named functions are members of the compiler's namespaces
+CORE-MINIMAL LINK OK: (ns hello) (println "hi") linked over the core — 646,422 B (bound 797,000 B), prints hi
+CORE-MINIMAL: src/vs/kernel/wasm core 4,029,506 B · 8,889 functions · hello 646,422 B -> OK

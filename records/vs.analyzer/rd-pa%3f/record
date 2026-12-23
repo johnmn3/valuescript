@@ -10,8 +10,9 @@ leaf fn 3 "js-nth"
 leaf fn 4 "partition-all"
 leaf fn 5 "vs.analyzer/f1-core-head?"
 inline vs.analyzer/f6-direct-head?
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rd-pa?" ["x" "cx"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :call "vs.analyzer/f6-direct-head?" [7 :var "x"] [8 :const :other] [9 :var "cx"]] [10 :const :other]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

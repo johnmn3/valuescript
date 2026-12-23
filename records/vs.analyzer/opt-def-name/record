@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:1227a23854e5a695a1e9a805390292fceb7cbb3231560e740902c9c4fc55d8d0 65
 module fn fn.wasm sha256:7e0de7c383482e8c6d54e437ad1e311016e757709c32ffeea1f797fd7bf31382 500 kind=1
 leaf fn 0 "_defName"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "_defName"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/opt-def-name" ["opts"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :any "op interop-prop"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -7,8 +7,9 @@ module clo-9d8eabb04f6ab55a clo-9d8eabb04f6ab55a.wasm sha256:eea1c8ed5596a89a9f6
 leaf fn 0 "clo-9d8eabb04f6ab55a"
 leaf fn 1 "vs.core/prog--drop--2"
 leaf fn 2 "vs.core/prog--map--3"
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--drop-last--2" ["n" "c"] [1 :any "no-axiom vs.core/prog--map--3"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

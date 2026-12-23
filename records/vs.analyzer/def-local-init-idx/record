@@ -6,8 +6,9 @@ module fn fn.wasm sha256:4d940f0084fea4d866191036d1c0f3de8655e7989aca26727428f2d
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
+type 1 [:all [t0] [] [:fn [[t0] [:or :long :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/def-local-init-idx" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom ="] [5 :const 2] [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :any "no-axiom js-string?"] [12 :var "and__0"]]] [13 :const 3] [14 :const nil]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

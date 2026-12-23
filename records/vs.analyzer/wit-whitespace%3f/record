@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:efb95b954cc5a3b684a4809ed6839a3ce48dbd9ccd2e188ee39d111e8c0d1d5f 66
 module fn fn.wasm sha256:3b4cb8ff3e47eeb35837573d49f88d160a140c64b72dddb912b1e90d6d15c3e3 651 kind=1
 leaf fn 0 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/wit-whitespace?" ["c"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom ="]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

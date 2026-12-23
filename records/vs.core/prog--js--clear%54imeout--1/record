@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:641fd19958b4a5add2b7d3e366d1bb8e43b9a5dde0e604dd9a9288c59e5fe899 54
 module fn fn.wasm sha256:a94280d99dea6d40dce5d0c99ffaef92920f98b7fcd839cc47e2c47e6375bbf9 350 kind=1
 leaf fn 0 "vs.core/task-clear!"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--js--clearTimeout--1" ["id"] [1 :any "no-axiom vs.core/task-clear!"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

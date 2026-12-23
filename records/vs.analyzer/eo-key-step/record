@@ -18,8 +18,9 @@ leaf fn 11 "less-than"
 leaf fn 12 "/"
 leaf fn 13 " "
 inline vs.analyzer/eo-split
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-key-step" ["k"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :let "nm" [4 :any "op interop-prop"] [5 :if [6 :let "or__0" [7 :any "no-axiom ="] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :any "no-axiom ="] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "or__2" [17 :any "no-axiom ="] [18 :if [19 :var "or__2"] [20 :var "or__2"] [21 :let "or__3" [22 :any "no-axiom ="] [23 :if [24 :var "or__3"] [25 :var "or__3"] [26 :let "or__4" [27 :any "no-axiom <"] [28 :if [29 :var "or__4"] [30 :var "or__4"] [31 :let "or__5" [32 :any "no-axiom <"] [33 :if [34 :var "or__5"] [35 :var "or__5"] [36 :any "no-axiom <"]]]]]]]]]]]]] [37 :const :other] [38 :var "nm"]]] [39 :const :other]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

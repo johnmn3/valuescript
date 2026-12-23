@@ -24,8 +24,9 @@ leaf fn 17 "vs.core/prog-h-quot-finite"
 leaf fn 18 "vs.core/rt-nan?"
 leaf fn 19 "vs.core/prog--vector--1"
 inline vs.core/prog-h-fold-k
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add :long t1 :long] [:Arith :add :long t2 t3] [:Arith :add :long t4 t5] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t8 t9] [:Arith :add t6 t2 t7] [:Arith :mul t10 :long t4] [:Arith :mul t6 :long t1] [:Arith :sub :long t6 t11] [:Join :long t0 t2] [:Join :long t12 :nil] [:Join :long t14 t8] [:Join :long t2 t13] [:Join :long t3 :long] [:Join :long t7 t6] [:Join t11 t15 t16] [:Join t2 t11 t15] [:Join t2 t13 t14] [:Join t2 t16 t10] [:Join t3 :long t12] [:Num t8]] [:fn [[t0 [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fold-slices-of" ["n" "coll"] [1 :if [2 :any "no-axiom vs.core/file-range?"] [3 :any "no-axiom vs.core/split"] [4 :if [5 :if [6 :any "no-axiom vs.core/line-view?"] [7 :const :other] [8 :if [9 :any "no-axiom vs.core/rt-vec?"] [10 :const :other] [11 :any "no-axiom ="]]] [12 :let "cnt" [13 :if [14 :any "no-axiom vs.core/line-view?"] [15 :any "no-axiom vs.core/line-view-count"] [16 :if [17 :any "no-axiom vs.core/rt-vec?"] [18 :any "no-axiom vs.core/rt-vcount"] [19 :any "no-axiom vs.core/num-long"]]] [20 :let "k" [21 :if [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :const :other] [25 :any "no-axiom <"]] [26 :any "no-axiom vs.core/prog-h-fold-k"] [27 :var "n"]] [28 :any "no-axiom vs.core/split"]]] [29 :any "no-axiom vs.core/prog--vector--1"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:dfeecfad3faf5c4e91d4e4db6d5e88de4327a2e4023b898d451b451344e018be 54
 module fn fn.wasm sha256:ddfcc5f88929ddf66a293448c17bceef24b52624cef3ab9ad32d0eccc00beefd 357 kind=1
 leaf fn 0 "vs.core/prog-h-arr-2"
+type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--float-array--2" ["n" "i"] [1 :any "no-axiom vs.core/prog-h-arr-2"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

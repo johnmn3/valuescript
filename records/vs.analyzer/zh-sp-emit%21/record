@@ -21,8 +21,9 @@ leaf fn 14 "vs.analyzer/agg-note-def!"
 leaf fn 15 "vs.analyzer/f1-note-def!"
 inline vs.analyzer/zh-helper-has?
 inline vs.analyzer/zh-push-helper!
+type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-sp-emit!" ["kind" "ns"] [1 :let "nm" [2 :any "no-axiom str"] [3 :if [4 :call "vs.analyzer/zh-helper-has?" [5 :var "nm"]] [6 :const nil] [7 :let "d" [8 :call "vs.analyzer/zh-sp-helper-def" [9 :var "kind"]] [10 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

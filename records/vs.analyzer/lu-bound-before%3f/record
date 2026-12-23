@@ -5,8 +5,9 @@ span sha256:ab7af449f6427700e77fdf559961c63de61ffe4534efa4e853af33e9d0a2e2f5 127
 module fn fn.wasm sha256:6dd1547e73c366b6b0745cab4e5199d9b9a2ff9605e4841dd9c82144089a1313 634 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/lu-mentions?"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-bound-before?" ["bv" "i" "hn"] [1 :loop [["j" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/lu-mentions?" [7 :any "no-axiom form-nth"] [8 :var "hn"]] [9 :const :other] [10 :recur [11 :any "no-axiom +"]]] [12 :const :other]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -9,8 +9,9 @@ leaf fn 2 "vs.analyzer/reader-accum-new"
 leaf fn 3 "vs.analyzer/reader-accum-push"
 leaf fn 4 "vs.analyzer/make-vector"
 inline vs.analyzer/f6-apar-v3
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-apar-merge-all" ["bv" "body" "bound"] [1 :loop [["b" [2 :var "bv"]] ["d" [3 :var "body"]] ["changed" [4 :const :other]]] [5 :let "r" [6 :call "vs.analyzer/f6-apar-merge-once" [7 :var "b"] [8 :var "d"] [9 :var "bound"]] [10 :if [11 :any "no-axiom form-nth"] [12 :recur [13 :any "no-axiom form-nth"] [14 :any "no-axiom form-nth"] [15 :const :other]] [16 :call "vs.analyzer/f6-apar-v3" [17 :var "b"] [18 :var "d"] [19 :var "changed"]]]]]]
 cost none :callee 6
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

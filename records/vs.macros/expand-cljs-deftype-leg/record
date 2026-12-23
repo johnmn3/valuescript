@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/expand-cljs-deftype-leg" ["qname" "tname" "cls" "pform" "hspecs" "mut"] [1 :let "dt" [2 :call "vs.macros/expand-deftype-leg*" [3 :var "qname"] [4 :var "tname"] [5 :var "pform"] [6 :var "mut"]] [7 :if [8 :any "no-axiom >"] [9 :call "vs.macros/-list3" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :var "dt"] [13 :call "vs.macros/expand-cljs-type-leg" [14 :var "cls"] [15 :call "vs.macros/-fnth" [16 :var "pform"] [17 :const 2]] [18 :var "mut"] [19 :var "hspecs"]]] [20 :var "dt"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

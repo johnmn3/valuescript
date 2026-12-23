@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:7358eec63ae854a4643dc9cd98e6b9bead994c1c80a86adb1343e523f77873b9 54
 module fn fn.wasm sha256:023b3643beb43ad459413769854dba5e6ae98e588fd364f5f2f6f064b8a84111 355 kind=1
 leaf fn 0 "vs.core/prog-h-pcalls-of"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-vec0"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--thread-pcalls--&" ["v"] [1 :any "no-axiom vs.core/prog-h-pcalls-of"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

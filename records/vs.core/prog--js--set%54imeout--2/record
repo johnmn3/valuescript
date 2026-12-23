@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:626a9140924ef2865e831a59523efeed6c3f5d1106bdfa8825b3167e655dedce 63
 module fn fn.wasm sha256:22154ae729e57997373c98c0f9d0d5eae7bf5ef3c015550ad6273a461de0eb81 370 kind=1
 leaf fn 0 "vs.core/task-set!"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t2 t3] [:Join t1 :long t4] [:Join t2 :long t5] [:Join t4 :long t2]] [:fn [[t0 t1] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--js--setTimeout--2" ["f" "ms"] [1 :any "no-axiom vs.core/task-set!"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

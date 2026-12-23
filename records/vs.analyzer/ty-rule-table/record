@@ -100,8 +100,9 @@ leaf value 93 "every free variable is quantified; a predicate none of whose vari
 leaf value 94 "gen-ambiguous"
 leaf value 95 "a predicate with an output, one of whose input variables the body lacks and no remaining predicate outputs (the predicates left reading only such outputs follow)"
 leaf value 96 "its output is [:any :ambiguous] (an obligation, unit 6)"
+type 1 [:tuple [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string] [:tuple :string :string :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-rule-table" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

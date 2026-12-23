@@ -52,8 +52,9 @@ leaf clo-21f9d56ff874dd26 0 "nth"
 leaf clo-21f9d56ff874dd26 1 "vs.analyzer/ty-subst"
 leaf clo-21f9d56ff874dd26 2 "assoc"
 inline vs.analyzer/ty-cs-ren
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t1] [:Get t0 [:key :preds] t1] [:Get t0 [:key :slots] t2] [:Get t0 [:key :ty] [:any [:no-instance :Seqable "[:tuple]"]]] [:Seqable t1 [:any [:no-instance :Seqable "[:tuple]"]]] [:Seqable t2 t4] [:Seqable t3 :none] [:Seqable t3 [:any [:no-instance :Seqable "[:tuple]"]]] [:Seqable t4 t5] [:Seqable t5 t3]] [:fn [[t0] [:tuple [:any [:no-instance :Seqable "[:tuple]"]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cs-inst" ["cs"] [1 :let "ps" [2 :any "no-axiom get"] [3 :let "m0" [4 :call "vs.analyzer/ty-cs-ren" [5 :op "map" []] [6 :call "vs.analyzer/ty-vars-walk" [7 :any "no-axiom get"] [8 :op "vector" []]]] [9 :let "m1" [10 :loop [["i" [11 :const 0]] ["m" [12 :var "m0"]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :call "vs.analyzer/ty-cs-ren" [18 :var "m"] [19 :call "vs.analyzer/ty-vars-walk" [20 :any "no-axiom nth"] [21 :op "vector" []]]]] [22 :var "m"]]] [23 :let "m'1" [24 :any "no-axiom reduce"] [25 :any "vector-items"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

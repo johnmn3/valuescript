@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:299719c3c84624cd13b5fdea4412b9a21a015abe565736f1a609eb71fa353146 75
 module fn fn.wasm sha256:84488f81556c9c31917eff1ce26374ad30a8b643030cbefaadd8bbb3cead81c4 531 kind=1
 leaf fn 0 "fn"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f1-fn-name" ["g"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom reader-symbol-name"] [4 :const :other]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

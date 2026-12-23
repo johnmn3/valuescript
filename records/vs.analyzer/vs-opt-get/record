@@ -8,8 +8,9 @@ leaf fn 1 "less-than"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/vs-kw-text"
 leaf fn 4 "values-equal"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-opt-get" ["form" "start" "k"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "m" [4 :if [5 :let "and__0" [6 :any "no-axiom <"] [7 :if [8 :var "and__0"] [9 :any "no-axiom form-map?"] [10 :var "and__0"]]] [11 :any "no-axiom form-nth"] [12 :const nil]] [13 :if [14 :var "m"] [15 :let "mn" [16 :any "no-axiom form-count"] [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :any "no-axiom ="] [23 :any "no-axiom form-nth"] [24 :recur [25 :any "no-axiom +"]]] [26 :const nil]]]] [27 :loop [["i'1" [28 :var "start"]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :any "no-axiom ="] [33 :any "no-axiom form-nth"] [34 :recur [35 :any "no-axiom +"]]] [36 :const nil]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

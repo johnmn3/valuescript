@@ -35,8 +35,9 @@ inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-lat?
+type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :long]] [:fn [[t0 [:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-apply-sum" ["e" "f" "env"] [1 :let "nfix" [2 :any "no-axiom nth"] [3 :let "lat" [4 :any "no-axiom nth"] [5 :let "modes" [6 :any "no-axiom nth"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :let "args" [10 :loop [["i" [11 :const 1]] ["out" [12 :op "vector" []]]] [13 :if [14 :any "no-axiom <"] [15 :let "x" [16 :any "no-axiom form-nth"] [17 :recur [18 :any "no-axiom +"] [19 :any "conj-receiver"]]] [20 :var "out"]]] [21 :let "all" [22 :call "vs.analyzer/eo-all-of" [23 :var "args"]] [24 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

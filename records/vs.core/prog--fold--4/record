@@ -18,8 +18,9 @@ leaf clo-d7eb74d44fbf3129 3 "vs.core/prog-h-fold-reduce"
 leaf clo-1b912d9b89a23ab5 0 "vs.core/rt-call0"
 leaf clo-1b912d9b89a23ab5 1 "vs.core/prog--reduce--3"
 leaf clo-1b912d9b89a23ab5 2 "vs.core/rt-call2"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Arith :add :long t2 :long] [:Arith :add :long t3 t4] [:Arith :add :long t5 t6] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t9 t10] [:Arith :add t7 t3 t8] [:Arith :mul t11 :long t5] [:Arith :mul t7 :long t2] [:Arith :sub :long t7 t12] [:Join :long t0 t3] [:Join :long t13 :nil] [:Join :long t15 t9] [:Join :long t3 t14] [:Join :long t4 :long] [:Join :long t8 t7] [:Join t12 t16 t17] [:Join t3 t12 t16] [:Join t3 t14 t15] [:Join t3 t17 t11] [:Join t4 :long t13] [:Num t9]] [:fn [[t0 t1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--fold--4" ["n" "combinef" "reducef" "coll"] [1 :let "seed" [2 :any "no-axiom vs.core/rt-call0"] [3 :any "no-axiom vs.core/prog-h-fold-slices"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

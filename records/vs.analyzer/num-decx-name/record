@@ -5,8 +5,9 @@ span sha256:e1548aad1ab18f9d43e9d4d1296c7cfc90a7e62f0e01ea26a24115e33bf5e3c6 51
 module value value.wasm sha256:a41b5f2bc977a7ce1f4203400b87d5dee9d1873a4601b7a8e6fc5f77d5b1252b 366 kind=2
 leaf value 0 "vs.core/num-decx "
 leaf value 1 "subs"
+type 1 :string
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/num-decx-name" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

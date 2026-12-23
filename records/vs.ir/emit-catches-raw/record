@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.ir/emit-catches-raw" ["catches" "emittedBodies"] [1 :if [2 :var "catches"] [3 :if [4 :any "no-axiom >"] [5 :loop [["i" [6 :const 0]] ["acc" [7 :call "vs.ir/reader-accum-new"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.ir/reader-accum-push" [13 :var "acc"] [14 :call "vs.ir/ir-catch-create" [15 :any "op interop-prop"] [16 :any "no-axiom form-nth"]]]] [17 :call "vs.ir/ir-refs-vec" [18 :var "acc"]]]] [19 :const nil]] [20 :const nil]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
