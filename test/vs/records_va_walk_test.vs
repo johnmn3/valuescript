@@ -44,3 +44,14 @@
   (is (= "a.b" (records/ns-of ";; c\n(ns ^:no-doc a.b\n  \"doc\")")))
   (is (= "a.b" (records/ns-of "(ns ^{:author \"x } y\" :k {:z 1}} ^:no-doc a.b (:require c))")))
   (is (nil? (records/ns-of "(def x 1)"))))
+
+;; A LATE DEFINITION'S OWN RECORDS (vs.toolchain.records follows-late?): (declare x) before x's defn leaves x's value
+;; record, a late body of the defn's request, then the record of its metadata, which names x first
+(deftest a-late-declare-keeps-its-metadata
+  (is (true? (boolean (records/follows-late? "m/x" true {:name "" :leaves [[8 "m/x"] [16 "vs.core/rt-var-of-fn"]]}))))
+  (is (true? (boolean (records/follows-late? "m/x" true {:name "clo-0123456789abcdef" :leaves []}))))
+  (is (true? (boolean (records/follows-late? "m/x" false {:name "" :leaves [[8 "m/y"]]})))))
+
+(deftest the-next-form-does-not-follow-a-late-body
+  (is (false? (boolean (records/follows-late? "q.p/uw" true {:name "" :leaves [[8 "q.p/Preparable"] [16 "q.p/uw"]]}))))
+  (is (false? (boolean (records/follows-late? "q.p/uw" true {:name "" :leaves []})))))

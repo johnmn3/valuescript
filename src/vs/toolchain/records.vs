@@ -1867,6 +1867,15 @@
         f (get firstleaf nm)]
     (when (and (some? home) (some? f) (not (contains? home (src-of rid))) (contains? home (src-of f))) f)))
 
+(defn follows-late?
+  "does record r, of the same form number as the definition cur written just before it, go with cur? In its own request
+   (late? false) yes. cur a body of another request: only a closure, or a record that names cur first — its var's
+   metadata, `(declare x)`'s `:declared` — since the next form of this request may have cur's number.
+   MEASURED before (2026-12-23, eve's mint by pair cfceda763b7e7369; closures alone, c3c84c56a2d): 72 of the 182
+   records that held a declare's `:declared` lost it to records of their own, and 11 of eve's records diverged"
+  [cur late? r]
+  (or (not late?) (clo? (:name r)) (= cur (second (first (:leaves r))))))
+
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
    source -> [unit atom …]"
@@ -1963,9 +1972,7 @@
                     (late-add! dr [cur [i] nil]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r))
                     (reset! cur-late (and (in-req? rid) (not= dr rid))))
                   (recur (inc i) cur))
-                ;; a body of another request, in this one, is followed by its closures alone: the next form of this
-                ;; request may have its number
-                (and (some? cur) (= (:form r) @cur-form) (or (not @cur-late) (clo? nm)))
+                (and (some? cur) (= (:form r) @cur-form) (follows-late? cur @cur-late r))
                 (do (swap! (peek (get @late @cur-dr)) (fn [x] (assoc x 1 (conj (nth x 1) i))))
                     (swap! kcov conj i) (swap! walked conj i) (recur (inc i) cur))
                 :else
