@@ -24,6 +24,8 @@ vs.analyzer-scope/nsc-refers-text
 vs.analyzer-scope/sc-parent
 vs.analyzer/__vs-internId
 vs.analyzer/__vs-jsConcat
+vs.analyzer/ac-chain?
+vs.analyzer/ac-form
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-3
 vs.analyzer/agg-shift-refers!
