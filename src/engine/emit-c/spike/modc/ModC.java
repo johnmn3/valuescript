@@ -36,6 +36,7 @@ import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -142,7 +143,7 @@ public final class ModC {
         if (named && cur != null && f >= fimports.size()) { // a body: the index through its main-file constant
             String k = "IX" + fsym[f - fimports.size()];
             cur.consts.add(k);
-            ixUsed.add(f);
+            ixUsed.add(fimports.size() + canon[f - fimports.size()]);
             return "(&I->frefs[" + k + "])";
         }
         return "(&I->" + (f < fimports.size() ? "fimp[" + f + "]" : "frefs[" + (f - fimports.size()) + "]") + ")";
@@ -299,19 +300,16 @@ public final class ModC {
         return total;
     }
 
-    // named: <base>.c (every prototype, the index constants, the data, the tail), <base>.n.<namespace>.<bucket>.c
-    // (a namespace's functions; one bucket below 2*BUCKET of them, else the power of two that keeps each near BUCKET,
-    // chosen by the label's hash so a function stays in its bucket while its namespace's size stays in its octave) and
-    // <base>.big<k>.c (a giant each). A file's declarations are exactly what its bodies use, sorted: no index, no
-    // order of the module's, reaches a bundle's text.
-    static final int BUCKET = 16;
-
-    String nsOf(Body b) {
-        String l = label[b.idx - fimports.size()];
-        if (l == null) return "(unnamed)";
-        int sl = l.indexOf('/');
-        return sl > 0 ? l.substring(0, sl) : "(no-ns)";
-    }
+    // named: <base>.c (every prototype, the index constants, the data, the tail), <base>.n.<k>.c (a run of the module's
+    // functions in link order, near BUCKET of them, cut after each one whose symbol's hash says so) and <base>.big<k>.c (a
+    // giant each). The link lays the system's definitions down first and in one order whatever the program adds, so a run
+    // holds the same functions in every program that has them, and a definition more or less changes its own run only: a
+    // hash bucket per namespace, their number a power of two of its functions, gave a larger program other files for the
+    // same functions. A file's declarations are exactly what its bodies use, sorted: no index, no order of the module's,
+    // reaches a bundle's text.
+    // A function the link left out (its body one trap) is in a run of such functions, near TRAPS of them: it costs no compile
+    // to speak of, and which are left out is the program's. One of ALONE characters or more is a file by itself.
+    static final int BUCKET = 8, TRAPS = 512, ALONE = 24 << 10;
 
     long writeNamed(Path outC) throws IOException {
         String base = outC.getFileName().toString().replaceFirst("\\.c$", "");
@@ -331,25 +329,27 @@ public final class ModC {
         Files.write(outC, main.toString().getBytes(StandardCharsets.UTF_8));
         files++;
         long total = main.length();
-        Map<String, List<Body>> byNs = new TreeMap<>();
-        List<Body> giants = new ArrayList<>();
+        List<Body> giants = new ArrayList<>(), live = new ArrayList<>(), trap = new ArrayList<>();
         for (Body b : nbodies) {
             if (big(b.text)) giants.add(b);
-            else byNs.computeIfAbsent(nsOf(b), k -> new ArrayList<>()).add(b);
+            else if (m.codeSection().getFunctionBody(b.idx - nfi).instructions().get(0).opcode() == OpCode.UNREACHABLE) trap.add(b);
+            else live.add(b);
         }
-        for (var e : byNs.entrySet()) {
-            List<Body> l = e.getValue();
-            int nb = 1;
-            while (nb * 2 * BUCKET <= l.size()) nb *= 2;
-            List<List<Body>> bk = new ArrayList<>();
-            for (int k = 0; k < nb; k++) bk.add(new ArrayList<>());
+        int runs = 0;
+        for (List<Body> l : List.of(live, trap)) {
+            int near = l == live ? BUCKET : TRAPS;
+            List<Body> run = new ArrayList<>();
             for (Body b : l) {
-                String lb = label[b.idx - nfi];
-                bk.get((int) Long.remainderUnsigned(fnv(lb != null ? lb : "#" + b.idx), nb)).add(b);
+                if (b.text.length() >= ALONE) {
+                    total += writeBundle(dir.resolve(base + ".n." + runs++ + ".c"), head, List.of(b), false);
+                    continue;
+                }
+                run.add(b);
+                if (Long.remainderUnsigned(mix(fnv(fsym[b.idx - nfi]), 1), near) != 0) continue;
+                total += writeBundle(dir.resolve(base + ".n." + runs++ + ".c"), head, run, false);
+                run.clear();
             }
-            for (int k = 0; k < nb; k++) {
-                if (!bk.get(k).isEmpty()) total += writeBundle(dir.resolve(base + ".n." + mangle(e.getKey()) + "." + k + ".c"), head, bk.get(k), false);
-            }
+            if (!run.isEmpty()) total += writeBundle(dir.resolve(base + ".n." + runs++ + ".c"), head, run, false);
         }
         giants.sort((x, y) -> fsym[x.idx - nfi].compareTo(fsym[y.idx - nfi]));
         for (int k = 0; k < giants.size(); k++) total += writeBundle(dir.resolve(base + ".big" + k + ".c"), head, List.of(giants.get(k)), true);
@@ -457,7 +457,7 @@ public final class ModC {
     // ---- named mode (--names) ----
 
     boolean named;
-    String[] label;  // defined function -> its label, with "~<ordinal>" on a repeat; null: unnamed
+    String[] label;  // defined function -> its label; null: unnamed
     String[] fsym;   // defined function -> its C symbol
     String[] gsym;   // defined global -> its offset's constant (G_…), null: by index (the template's own)
     String[] dsym;   // data segment -> its bytes' symbol (D_…); N<dsym> is its index
@@ -514,12 +514,7 @@ public final class ModC {
         }
         label = new String[nf];
         fsym = new String[nf];
-        Map<String, Integer> seen = new HashMap<>();
-        for (var e : raw.entrySet()) {
-            int o = seen.merge(e.getValue(), 1, Integer::sum) - 1;
-            label[e.getKey() - nfi] = o == 0 ? e.getValue() : e.getValue() + "~" + o;
-        }
-        for (int i = 0; i < nf; i++) fsym[i] = label[i] != null ? "F_" + mangle(label[i]) : "U_" + (nfi + i);
+        for (var e : raw.entrySet()) label[e.getKey() - nfi] = e.getValue();
         // data segments by content
         DataSegment[] segs = m.dataSection().dataSegments();
         dsym = new String[segs.length];
@@ -568,7 +563,127 @@ public final class ModC {
             int o = gseen.merge(key[g], 1, Integer::sum) - 1;
             gsym[g] = o == 0 ? key[g] : key[g] + "_" + o;
         }
+        nameFunctions();
         named = true;
+    }
+
+    // A FUNCTION'S SYMBOL IS ITS DEFINITION'S, NOT ITS PLACE'S. A definition's functions are named by its label, a later one of
+    // the same label (an arity, a closure's twin) with its ordinal. Three labels name a pool every definition of the program
+    // adds to: the linker's "form<k>", k the form's number in its session, and the ROW/ and TYPED/ rows. Those are named by
+    // what they are: a hash of the signature, the locals and the instructions, a callee by its label. They were numbered in
+    // link order, so a program with one more form renamed every later one, in its own text and its callers', and the object
+    // cache served almost none of the system's files to it (docs/receipts/2026-12-23-first-run.md).
+    // Of a pool's functions, equal ones — the same instructions, equal callees all the way down (the classes refined until
+    // none splits) — are one C function: every form's module carries the same trap stubs, every definition the same rows.
+    int[] canon; // defined function -> the one its C is emitted for (itself, or the first of its equals)
+
+    static long mix(long h, long x) {
+        h = (h ^ x) * 0x9e3779b97f4a7c15L;
+        return h ^ (h >>> 29);
+    }
+
+    void nameFunctions() {
+        int nfi = fimports.size(), nf = label.length;
+        Map<String, Integer> seen = new HashMap<>();
+        String[] base = new String[nf];
+        boolean[] own = new boolean[nf]; // named by its label (or, with none, by its index)
+        for (int i = 0; i < nf; i++) {
+            String l = label[i];
+            own[i] = l == null || !(l.matches("form[0-9]+") || l.startsWith("ROW/") || l.startsWith("TYPED/"));
+            if (l == null) continue;
+            int o = own[i] ? seen.merge(l, 1, Integer::sum) - 1 : 0;
+            base[i] = !own[i] && l.startsWith("form") ? "form" : o == 0 ? l : l + "~" + o;
+        }
+        // what: everything but the callees; said: with each callee's label. callees: the defined ones, in order
+        long[] what = new long[nf], what2 = new long[nf], said = new long[nf];
+        int[][] callees = new int[nf][];
+        int[] cs = new int[16];
+        for (int i = 0; i < nf; i++) {
+            FunctionBody fb = m.codeSection().getFunctionBody(i);
+            long h = fnv(sig(ftype(nfi + i))), s = 7;
+            for (ValType t : fb.localTypes()) h = mix(h, letter(t));
+            int nc = 0;
+            for (AnnotatedInstruction in : fb.instructions()) {
+                OpCode op = in.opcode();
+                h = mix(h, op.ordinal());
+                long[] xs = in.operands();
+                switch (op) {
+                    case CALL: case REF_FUNC: {
+                        int f = (int) xs[0];
+                        if (f < nfi) { h = mix(h, ~f); break; }
+                        f -= nfi;
+                        if (nc == cs.length) cs = java.util.Arrays.copyOf(cs, nc * 2);
+                        cs[nc++] = f;
+                        s = mix(s, base[f] == null ? f : fnv(base[f]));
+                        break;
+                    }
+                    case CALL_INDIRECT:
+                        h = mix(mix(h, fnv(sig(m.typeSection().getType((int) xs[0])))), xs[1]);
+                        break;
+                    case GLOBAL_GET: case GLOBAL_SET: {
+                        int g = (int) xs[0];
+                        h = mix(h, g >= ngi() && gsym[g - ngi()] != null ? fnv(gsym[g - ngi()]) : g);
+                        break;
+                    }
+                    case DATA_DROP: h = mix(h, fnv(dsym[(int) xs[0]])); break;
+                    case MEMORY_INIT:
+                        h = mix(h, fnv(dsym[(int) xs[0]]));
+                        for (int k = 1; k < xs.length; k++) h = mix(h, xs[k]);
+                        break;
+                    case BLOCK: case LOOP: case IF: case TRY_TABLE:
+                        if (!BlockType.isEmpty(xs[0]) && !BlockType.isValueType(xs[0])) h = mix(h, fnv(sig(m.typeSection().getType((int) BlockType.typeIndex(xs[0])))));
+                        else h = mix(h, xs[0]);
+                        if (op == OpCode.TRY_TABLE)
+                            for (var c : in.catches()) h = mix(mix(mix(h, c.opcode().ordinal()), c.tag()), c.label());
+                        break;
+                    default:
+                        for (long x : xs) h = mix(h, x);
+                }
+            }
+            what[i] = h;
+            said[i] = mix(h, s);
+            callees[i] = java.util.Arrays.copyOf(cs, nc);
+        }
+        // the classes: a function whose label is its own is only itself; the others start as what they are and split until
+        // no round splits one. Two hashes a class: these decide what is one function
+        for (int i = 0; i < nf; i++) {
+            if (own[i]) what[i] = mix(11, i);
+            else what[i] = mix(what[i], fnv(base[i]));
+            what2[i] = mix(what[i] ^ 0x5bd1e995973a1f27L, 5);
+        }
+        long[] a = what, b = what2;
+        for (int classes = 0;;) {
+            Set<Long> now = new HashSet<>();
+            long[] a2 = new long[nf], b2 = new long[nf];
+            for (int i = 0; i < nf; i++) {
+                a2[i] = what[i];
+                b2[i] = what2[i];
+                if (!own[i]) for (int f : callees[i]) { a2[i] = mix(a2[i], a[f]); b2[i] = mix(b2[i], b[f] ^ 0x2545f4914f6cdd1dL); }
+                now.add(a2[i]);
+            }
+            a = a2;
+            b = b2;
+            if (now.size() == classes) break;
+            classes = now.size();
+        }
+        canon = new int[nf];
+        Map<String, Integer> first = new HashMap<>(), again = new HashMap<>();
+        for (int i = 0; i < nf; i++) {
+            canon[i] = i;
+            if (own[i]) {
+                fsym[i] = base[i] != null ? "F_" + mangle(base[i]) : "U_" + (nfi + i);
+                continue;
+            }
+            Integer c = first.putIfAbsent(a[i] + "," + b[i], i);
+            if (c != null) {
+                canon[i] = c;
+                fsym[i] = fsym[c];
+                continue;
+            }
+            String s = base[i] + "~" + String.format("%016x", said[i]);
+            int o = again.merge(s, 1, Integer::sum) - 1;
+            fsym[i] = "F_" + mangle(o == 0 ? s : s + "." + o);
+        }
     }
 
     // ---- the module ----
@@ -616,6 +731,7 @@ public final class ModC {
         // bodies
         for (int i = 0; i < nf; i++) {
             int idx = fimports.size() + i;
+            if (named && canon[i] != i) continue;
             if (named) cur = new Body(idx);
             new Fn(idx, ftype(idx), m.codeSection().getFunctionBody(i)).emit();
             if (named) {

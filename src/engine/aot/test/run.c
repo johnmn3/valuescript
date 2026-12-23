@@ -134,7 +134,8 @@ static void prep_wat(const char *m, const char *given) {
   snprintf(vsi, sizeof vsi, "%s.vsi", m);
   { char *a[] = {(char *) WASM_TOOLS, "parse", wat, "-o", wasm, 0}; if (run(a, 0, 0, 0) != 0) die(wat, " does not assemble"); }
   /* VS_TEST_NAMED=1: a names file beside the module, so vs-aot builds it named (ModC --names, the object cache): three
-   * namespaces, each label twice (an ordinal), every fifth index unnamed */
+   * namespaces, each label twice (an ordinal), every fifth index unnamed, and the labels the compiler names by
+   * content (nameFunctions): a form's number at every seventh, one ROW/ label for all at another seventh */
   {
     char names[PATH_MAX + 8];
     snprintf(names, sizeof names, "%s.names", m);
@@ -142,7 +143,12 @@ static void prep_wat(const char *m, const char *given) {
     if (NAMED) {
       FILE *f = fopen(names, "w");
       if (!f) die("cannot write ", names);
-      for (int i = 0; i < 1024; i++) if (i % 5 != 4) fprintf(f, "%d\tns%d/g%d\n", i, (i / 2) % 3, i / 2);
+      for (int i = 0; i < 1024; i++) {
+        if (i % 5 == 4) continue;
+        if (i % 7 == 3) fprintf(f, "%d\tform%d\n", i, i);
+        else if (i % 7 == 5) fprintf(f, "%d\tROW/clo-1\n", i);
+        else fprintf(f, "%d\tns%d/g%d\n", i, (i / 2) % 3, i / 2);
+      }
       fclose(f);
     }
   }
