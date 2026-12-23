@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/store_bump
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:232eefa88ba8a39715f2c9a7bc63bab46981b3c9e921dc8a126cfc088468608e 100
-module kbody k1.body sha256:2a7d5d1f6ac219d5637b2620ad5031c4969a4b76a0067e4b16dbaaae28c3e33a 15 mode=k1
+span sha256:eb8f6bdc61ab95e27518b3d49602b1eab9cf00944c9c42b0076310a270b98f6d 151
+module kbody k1.body sha256:a460877391cf1af9dbf56800be7a74b912c7fd361d865a2c6638b78d073847d3 26 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

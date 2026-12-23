@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lit-selfslot
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ed5ec57fdb647e63eccfe374b0f8881f992a9b51fb069fd5262a17aeca86ca86 79
-module kbody k1.body sha256:953e622b43a1ffa56e645f41383730bb2565b7821758e5180fa718ef16828a5d 20 mode=k1
+module kbody k1.body sha256:b449cd1897caa8a60640fe4cd6b20fdb77d6fec24aded8b8008e1edc231dcd89 20 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

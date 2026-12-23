@@ -34,11 +34,13 @@ vs.jit-wasm/uni-predcall-kind
 vs.jit-wasm/unintern-fi
 vs.jit-wasm/w5-anode-ctor-callee?
 vs.jit-wasm/w5-corename-callee?
+vs.jit-wasm/w5-dslit?
 vs.jit-wasm/w5-emit-anode-ctor
 vs.jit-wasm/w5-emit-arrmap
 vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-corename-arm
 vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-emit-dslit
 vs.jit-wasm/w5-emit-ir-ctor
 vs.jit-wasm/w5-emit-jsobj-fold
 vs.jit-wasm/w5-emit-kvlit

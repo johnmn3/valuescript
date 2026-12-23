@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/ds_misses_row
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:102c29031eae827c6a689c7802c819cfe2e8cbf9268bc7490addcaafbcc229ac 102
+module kbody k1.body sha256:3adc931a3bbf07cf92ae3ad0a140840f6225c0a8265fb0fae7d275ae34681805 8 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-ds-misses"
+layout kernel
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

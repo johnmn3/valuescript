@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/ds_in_row
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:8f98cffbcc236b02bc80648ca27bd36c6e3b6bcea0069a5ff94868645230c4a5 93
+module kbody k1.body sha256:9f72c5e342ccd7399e922e15875527ea4a4ae9bbdcea98188bc91747f10ddaff 10 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-ds-in"
+layout kernel
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

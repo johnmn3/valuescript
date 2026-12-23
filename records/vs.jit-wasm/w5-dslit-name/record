@@ -1,0 +1,32 @@
+vs-record 1
+name vs.jit-wasm/w5-dslit-name
+source src/vs/jit_wasm.vs
+span sha256:1c27e12924ba1b8668a003fceaed1be322c5cbb7f52e3e181f40ff372e8ebc9b 782
+module fn fn.wasm sha256:b910290764fe1241c46f83738195b813c62168d7ed08cde3151a1b2e284f4342 3251 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "items"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 7 "vs.jit-wasm/w5-env-get"
+leaf fn 8 "vs.core/rt-vec-ds"
+leaf fn 9 ""
+leaf fn 10 "args"
+leaf fn 11 "vs.jit-wasm/uni-callee-name"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "vs.core/rt-kvmap-ds"
+leaf fn 14 "vs.core/rt-setof-own"
+leaf fn 15 "vs.core/rt-setof-ds"
+leaf fn 16 "greater-or-equal"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-vec-count
+inline vs.jit-wasm/w5-lit-items-ok?
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-dslit-name" ["node" "env"] [1 :if [2 :any "no-axiom ="] [3 :let "n" [4 :call "vs.jit-wasm/ir-vec-count" [5 :var "node"]] [6 :if [7 :let "and__0" [8 :any "no-axiom >"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom <="] [13 :if [14 :var "and__1"] [15 :call "vs.jit-wasm/w5-lit-items-ok?" [16 :var "node"] [17 :var "env"]] [18 :var "and__1"]]] [19 :var "and__0"]]] [20 :const :other] [21 :const :other]]] [22 :if [23 :any "no-axiom ="] [24 :let "a" [25 :call "vs.jit-wasm/call-arg" [26 :var "node"] [27 :const 0]] [28 :let "nm" [29 :call "vs.jit-wasm/uni-callee-name" [30 :var "node"]] [31 :let "r" [32 :if [33 :any "no-axiom ="] [34 :const :other] [35 :if [36 :any "no-axiom ="] [37 :const :other] [38 :const :other]]] [39 :if [40 :any "no-axiom ="] [41 :const :other] [42 :if [43 :any "no-axiom ="] [44 :let "n'1" [45 :call "vs.jit-wasm/ir-vec-count" [46 :var "a"]] [47 :if [48 :let "and__0'1" [49 :any "no-axiom >="] [50 :if [51 :var "and__0'1"] [52 :let "and__1'1" [53 :any "no-axiom <="] [54 :if [55 :var "and__1'1"] [56 :call "vs.jit-wasm/w5-lit-items-ok?" [57 :var "a"] [58 :var "env"]] [59 :var "and__1'1"]]] [60 :var "and__0'1"]]] [61 :var "r"] [62 :const :other]]] [63 :const :other]]]]]] [64 :const :other]]]]
+cost none :any 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

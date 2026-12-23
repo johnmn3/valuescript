@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/str_uwalk
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:551f01011e452341401c311fc63e78c8986172c0e9ed6fdb8d61620e358ae21d 1101
-module kbody k1.body sha256:cb77eeebc90702901970746a169c1209924c2bbf9ec2f9a365daf3b6aaed6af8 208 mode=k1
+module kbody k1.body sha256:67f385815ddc51d304ba65b4525ce8379a9e424adae434f5c79289c7e811a803 208 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
