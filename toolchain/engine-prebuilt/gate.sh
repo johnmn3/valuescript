@@ -238,7 +238,10 @@ fi
 
 # ── dist: compiling the tool must be a cache hit; usage without a full dist is ok
 # dist with no shape should fail the verb, not compile. Accept 0 or 1 or 2 as "tool ran".
-run_path dist-tool 2 45 "$vs" dist
+# 60 s (45 until 2026-12-23, John): on an empty cache `vs dist` first runs the benchmark board once (run.vs dist-run), about
+# 45 s of fixed work. MEASURED 2026-12-23, one 4-core box, this row with the limit raised: 46.8 s on the pack of e8153743cd,
+# 45.8 s on the pack of 0a30d4ff7b, neither compiling anything.
+run_path dist-tool 2 60 "$vs" dist
 # If it failed for a reason other than usage, the log + compile check still apply.
 # ── test (listing compiles nothing beyond a packed runner) ────────────────────
 run_path test-help 0 30 "$vs" test --help
