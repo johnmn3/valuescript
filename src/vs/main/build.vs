@@ -1787,6 +1787,38 @@
             (when e? (h/proc-kill (:id ph) nil))
             (recur (conj parts chunk) (+ n (.-length chunk)) (.slice s (max 0 (- m 2)) m) (or killed e?))))))))
 
+(defn session-bad-row?
+  "a row of THE SESSION that fails a program's compile: an E row, or an X row of stages 0-3"
+  [l]
+  (or (str/starts-with? l "E ") (str/starts-with? l "X 0 ") (str/starts-with? l "X 1 ")
+      (str/starts-with? l "X 2 ") (str/starts-with? l "X 3 ")))
+
+(defn- session-mesh!
+  "the dump in <lk>/r0 (p.rec and its modules) linked as the worker mesh's module of <stem>, renumbered first; its
+   windows (r0) go beside the program in <dir>, so a trap's map can be attached then (mesh-link-map). The rc"
+  [ctx lk stem dir]
+  (let [ses (str lk "/r0")]
+    (cond
+      (not (fs/copy-file (str ses "/p.rec") (str lk "/" stem ".rec"))) 1
+      (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
+      :else (do (mesh-link! ctx lk stem)
+                (if (fs/file? (str lk "/" stem ".threads.wasm"))
+                  (do (fs/rename ses (str dir "/r0")) 0)
+                  1)))))
+
+(defn session-link!
+  "A session that has dumped, linked as the program `src` (its threads module beside it): `ses` its directory, taken.
+   THE INCREMENTAL RUN's harvest is such a session: it loads the served stream, every library and the program in the
+   order the compile does, and dumps. MEASURED before (2026-12-23, usermanager's first run): the harvest 9.5 min, then a
+   second session over the same forms, ~12 min, for the dump the first had written"
+  [ctx ses src]
+  (let [stem (fs/stem (fs/basename src))
+        lk (or (fs/temp-dir (tmpdir ctx) "vs-session-compile") (die "run: no scratch directory" 1))
+        rc (if (fs/rename ses (str lk "/r0")) (session-mesh! ctx lk stem (fs/dirname src)) 1)]
+    (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str (fs/dirname src) "/" stem ".wasm")))
+    (if (= "1" (env ctx "VS_SESSION_KEEP")) (errln! ctx (str "vs: run: session: kept " lk)) (fs/rm-rf lk))
+    rc))
+
 (defn compile-session
   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
    composed prelude (compose's pre.vs, staged WHOLE as vs-session-pre.vs: EVE-IN-LANDING-PLAN D13), the session run as
@@ -1844,10 +1876,8 @@
         ;; RUN of a two-line program over the served stream, gdb samples of the front): the rows of eve's installed
         ;; bundle each matched by re-find, the front's time after the session ~30 s in the regex's matcher
         has? (fn [ls pre?] (some pre? ls))
-        bad? (fn [l] (or (str/starts-with? l "E ") (str/starts-with? l "X 0 ") (str/starts-with? l "X 1 ")
-                         (str/starts-with? l "X 2 ") (str/starts-with? l "X 3 ")))
         ok (and (has? rows (fn [l] (str/starts-with? l "D 1 "))) (has? rows (fn [l] (str/starts-with? l "D 3 ")))
-                (fs/file? rec) (not (has? (concat rows erows) bad?)))]
+                (fs/file? rec) (not (has? (concat rows erows) session-bad-row?)))]
     (fs/write-file (str lk "/rows") (:rows r))
     (if-not ok
       (do (when-not (fs/file? rec)
@@ -1864,14 +1894,10 @@
                 (fs/copy-file (str (.slice pre 0 (- (.-length pre) 3)) ".map") m)))
             (let [moved (fs/rename ses to)] (done) (if moved 0 1)))
         (let [rc (cond
+                   ;; THE INCREMENTAL RUN (:mesh-only): the threads module is the only link — no plain link, no plain map
+                   (:mesh-only ctx) (session-mesh! ctx lk stem dir)
                    (not (fs/copy-file rec (str lk "/" stem ".rec"))) 1
                    (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
-                   ;; THE INCREMENTAL RUN (:mesh-only): the threads module is the only link — no plain link, no plain map
-                   ;; its windows (r0) go beside the program, so a trap's map can be attached then (mesh-link-map)
-                   (:mesh-only ctx) (do (mesh-link! ctx lk stem)
-                                        (if (fs/file? (str lk "/" stem ".threads.wasm"))
-                                          (do (fs/rename ses (str dir "/r0")) 0)
-                                          1))
                    ;; a served eve stream's records (r0's first modules, no marks) are mapped from the records tree
                    ;; (attach-sourcemap's --records); before 2026-12-05 this link ran under VS_SOURCEMAP=0 and every
                    ;; program compiled over the served stream (aegis's client.wasm) carried no map

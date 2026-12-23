@@ -77,7 +77,9 @@
               {:in :text :in-text stream :out :capture :err :capture}))
 
 (defn- inc-harvest!
-  "the program's changed and new definitions compiled and their records written into rec -> true; false when the
+  "the program's changed and new definitions compiled and their records written into rec -> the session's directory,
+   its dump the whole program (the caller links it, build.vs session-link!, and removes it), or true when the dump is no
+   program's (an X row of stages 0-3: the run session compiles it); false when the
    harvest session refused a form (the run session then compiles the file whole and reports it), the refusal written
    to <rec>/../harvest.refused (its E rows, unanswered requests, the session's exit and the tail of its stderr, or
    what threw). `files` [[logical
@@ -87,8 +89,9 @@
    throw` (the context's :long-overflow) the harvest session is launched in the mode — the word `ovfthrow` among its
    launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
   [ctx img key lay rec files p eve]
-  (let [w (str (fs/dirname rec) "/work")]
+  (let [w (str (fs/dirname rec) "/work") dumped (str (fs/dirname rec) "/dumped")]
     (fs/rm-rf w)
+    (fs/rm-rf dumped)
     (fs/mkdirs w)
     (try
       (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
@@ -124,7 +127,11 @@
                                            nil))
               (with-out-str (records/stamps lay rec))
               (fs/unlink (str (fs/dirname rec) "/harvest.refused"))
-              true)))
+              (if (and (pos? (or (fs/size (str w "/p.rec")) 0))
+                       (not-any? b/session-bad-row? (concat (apply concat rows) (str/split-lines (or (:err r) ""))))
+                       (fs/rename w dumped))
+                dumped
+                true))))
       (catch :default e
         (fs/write-file (str (fs/dirname rec) "/harvest.refused") (str "threw: " (ex-message e) "\n"))
         false)
@@ -341,7 +348,8 @@
             defs (inc-defs p)
             bkey (bkey-of p)
             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
-            _ (when (and (seq defs) (not (fs/file? bundle)))
+            dumped (when (string? hv) hv)   ;; the harvest's own dump is this program: no bundle and no second session
+            _ (when (and (seq defs) (not dumped) (not (fs/file? bundle)))
                 (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
                   (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
@@ -356,7 +364,7 @@
                            (assoc-in [:env "VS_CLI_HOST"] "embed") (assoc-in [:env "VS_CLI_COMPILE"] "session")
                            (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] abs)
                            (assoc-in [:env "VS_LINK_MESH"] "1") (assoc-in [:env "VS_SOURCEMAP_SOURCE"] logical))
-                  rc (try (b/compile-here cctx src)
+                  rc (try (if dumped (b/session-link! cctx dumped src) (b/compile-here cctx src))
                           (catch :default e
                             (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))
                   c {:exit rc :log @cerr}

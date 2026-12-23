@@ -2654,7 +2654,8 @@
                         [units []] (om-get units src))]
                    (om-put units src stay)))
                units (:k units))
-        acc (atom {:written [] :changed [] :skipped []})]
+        acc (atom {:written [] :changed [] :skipped []})
+        made (atom {})]   ;; source -> the names this write produced from it
     (trace "write: rehomed")
     (doseq [src (:k units)]
       (let [us (om-get units src) produced (atom #{})]
@@ -2675,16 +2676,20 @@
                 (swap! acc update :written conj nm)
                 (when ch (swap! acc update :changed conj nm))))))
         (trace (str "write: units of " src))
-        (when-not forms
-          (doseq [[rel d] (def-dirs root)]
+        (swap! made assoc src @produced)))
+    ;; the definitions a written source no longer makes: one pass over the tree, after every source is written (a
+    ;; definition another source took is that one's by then). MEASURED before (2026-12-23): the pass ran once a source,
+    ;; the whole tree each time — a first run writes 143 libraries
+    (when-not forms
+      (doseq [[rel d] (def-dirs root)]
+        (let [known (contains? @src-of rel)
+              raw (when-not known (read-bytes (join-path d "record")))
+              rs (if known (get @src-of rel) (when raw (:source (read-record raw))))]
+          (when (contains? @made rs)
             (let [sl (index-of-byte rel 47 0) ns (unesc (subs rel 0 sl)) n (unesc (subs rel (inc sl)))
-                  nm (if (not= ns "_") (cat* ns "/" n) n)
-                  known (contains? @src-of rel)
-                  raw (when-not known (read-bytes (join-path d "record")))
-                  rs (if known (get @src-of rel) (when raw (:source (read-record raw))))]
-              (when (and (some? raw) (not known)) (swap! src-of assoc rel rs))
-              (when (and (or known (some? raw)) (not (contains? @produced nm)) (= rs src))
-                (snapshot-dir! snap touched d) (rm-tree! d) (swap! src-of dissoc rel) (println (py-text (cat* "RECORDS-DELETED " nm)))))))))
+                  nm (if (not= ns "_") (cat* ns "/" n) n)]
+              (when-not (contains? (get @made rs) nm)
+                (snapshot-dir! snap touched d) (rm-tree! d) (println (py-text (cat* "RECORDS-DELETED " nm)))))))))
     (trace "write: units written")
     (pm-report)
     (let [{:keys [written changed skipped]} @acc
