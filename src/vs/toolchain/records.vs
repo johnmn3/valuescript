@@ -108,6 +108,7 @@
 (defn fields [l] (split-at-byte l 32))
 
 (defn starts? [s p] (let [n (count p)] (and (>= (count s) n) (= (subs s 0 n) p))))
+(defn ends? [s x] (let [n (count s) k (count x)] (and (>= n k) (= (subs s (- n k)) x))))
 
 (defn index-of-byte [s c from] (find-bytes s (b/byte-str c) from))
 (defn- last-index-of-byte [s c] (loop [i (dec (count s))] (cond (< i 0) -1 (= (.charCodeAt s i) c) i :else (recur (dec i)))))
@@ -1876,6 +1877,14 @@
   [cur late? r]
   (or (not late?) (clo? (:name r)) (= cur (second (first (:leaves r))))))
 
+(defn lifted-cap?
+  "nm is a helper a top-level statement lifted out (`<head>__zhcap`), not a definition of its own: the session sent no
+   certificate for it (costs: name -> its `cost ` lines), so it names no record, and the statement is `__form<n>`.
+   MEASURED before (2026-12-23, pair 149fe813939a249f): java.io.PipedInputStream's `(i/register-class! …)` was recorded
+   as `reduce__zhcap`, a definition to gate 22, which found no `cost v1` line: absent 1 of 17,334"
+  [nm costs]
+  (and (some? nm) (ends? nm "__zhcap") (not (contains? costs nm))))
+
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
    source -> [unit atom …]"
@@ -2026,7 +2035,7 @@
                                     {} (range lo hi))
                      units (reduce (fn [units form]
                                      (let [idxs (get groups form)
-                                           named (filterv (fn [i] (and (named-kind? (rec i)) (not (clo? (:name (rec i)))))) idxs)]
+                                           named (filterv (fn [i] (let [nm (:name (rec i))] (and (named-kind? (rec i)) (not (clo? nm)) (not (lifted-cap? nm (:costs facts)))))) idxs)]
                                        (conj units (atom {:name (when (seq named) (:name (rec (first named)))) :r0 (first idxs) :nr (count idxs) :idxs idxs
                                                           :s nil :e nil :deps nil :source src :req rid}))))
                                    units (b/sort-ints (vec (keys groups))))
@@ -2289,7 +2298,6 @@
     (do (doseq [f (or (list-dir p) [])] (rm-tree! (join-path p f))) (wasi/path-remove-directory p))
     (wasi/path-unlink-file p)))
 
-(defn ends? [s x] (let [n (count s) k (count x)] (and (>= n k) (= (subs s (- n k)) x))))
 
 (defn- newlines-before
   "srcbytes[:s].count(b'\\n'), by the request's newline offsets (computed once a request)"

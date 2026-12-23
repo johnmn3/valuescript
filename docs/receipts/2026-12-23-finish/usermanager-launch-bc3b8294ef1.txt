@@ -1,0 +1,36 @@
+1
+/dev/vda        252G   62G  7.3G  90% /
+HEAD bc3b8294ef1 2:49:56 PM ET
+first-head: first answer code=200 after 850070 ms
+/ 200 782 B
+/user/list 200 1349 B
+/user/form 200 1721 B
+/default 404 9 B
+first-head exit 143
+Starting up on port 8080
+Created database and addressbook table!
+Populated database with initial data!
+cohost.ring: listening on 127.0.0.1:8080
+second-head: first answer code=200 after 12886 ms
+/ 200 782 B
+/user/list 200 1349 B
+/user/form 200 1721 B
+/default 404 9 B
+second-head exit 143
+Starting up on port 8080
+Created database and addressbook table!
+Populated database with initial data!
+cohost.ring: listening on 127.0.0.1:8080
+third-head: first answer code=200 after 12656 ms
+/ 200 782 B
+/user/list 200 1349 B
+/user/form 200 1721 B
+/default 404 9 B
+third-head exit 143
+Starting up on port 8080
+Created database and addressbook table!
+Populated database with initial data!
+cohost.ring: listening on 127.0.0.1:8080
+end 3:04:36 PM ET
+
+[exited with code 0]

@@ -1,0 +1,27 @@
+check-crypto-smoke FAILED: bb (babashka) is not on PATH
+ABSENT "java.io.PipedInputStream/reduce__zhcap"
+CHECK-COST-CERTS: records 31964 · definitions 17334 · skipped kernel 3953 closure 4936 statement 5741 · certified 17333 · absent 1 · refused 0 · callee 0 · board rows 37/37 in test/xfail/type-system/u7/u7_scoreboard_claims_test.vs · check.vs 400 lines
+RESULT: RED
+PASS  2 check-intern-table
+PASS  3 check-imports
+PASS  5 check-abi
+PASS  6 check-symbol-fence
+PASS  8 dsl-port-gate
+PASS  7 check-import-dag
+PASS  9 check-dsl-one-definition
+PASS  10 check-core-minimal
+PASS  12 check-unresolved-callees
+PASS  13 check-kernel-modules
+PASS  14 check-mesh-hooks
+PASS  15 check-js-roster
+PASS  16 check-scaling
+FAIL  17 check-crypto-smoke (exit=1)
+PASS  18 check-alloc-surface
+PASS  19 scan-reserved-names
+PASS  20 check-header-map --strict
+PASS  21 release-pin check --strict
+FAIL  22 check-cost-certs (exit=1)
+PASS  23 cost pins
+ARTIFACT-FRESHNESS-RED: none
+ARTIFACT-FRESHNESS: gen=149fe8139 source=c35db558b 2026-12-23 12:11 PM ET corpus-drift files=0 defs=0 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH
+RESULT: RED
