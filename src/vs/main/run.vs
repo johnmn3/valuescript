@@ -66,9 +66,9 @@
       (when (pos? e) (.slice s 0 e)))))
 
 (defn- inc-defs
-  "the names the records tree may install: the fresh definitions, not a file's top-level forms (`__form<n>`)"
+  "the names the records tree may install ahead of the program's source (ses/run-installs)"
   [p]
-  (vec (remove (fn [n] (str/includes? n "/__form")) (:fresh p))))
+  (ses/run-installs p))
 
 (defn- inc-session!
   "THE SESSION over a whole request stream, `work` its first preopen -> proc-run's map, rows in :out"
@@ -250,9 +250,9 @@
                       (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) (concat (mapcat :forms libs) forms)))
             stem (fs/stem logical)
             ;; THE LINKED PROGRAM, reused: the link is a function of the fresh records it installs (bkey), each definition
-            ;; no fresh record holds (its own content: one the harvest refused is compiled by the run's session), the
-            ;; forms that are no definition (the ns forms, the program's top-level calls), the session image (key), the
-            ;; served stream and the front — so a launch whose inputs all match a launch that linked runs the threads
+            ;; no installed record holds (its own content: a value definition, or one the harvest refused, is compiled by
+            ;; the run's session), the forms that are no definition (the ns forms, the program's top-level calls), the
+            ;; session image (key), the served stream and the front — so a launch whose inputs all match a launch that linked runs the threads
             ;; module it linked: no harvest, no session, no mesh link. Asked first, of the records as they stand
             ;; (a refused harvest leaves them as they were, so its program is reused without the harvest run again).
             ;; Keyed by definitions, never by the program's text: whitespace or a comment between forms changes no key.
@@ -264,7 +264,7 @@
                                             (when (ses/builder-types? img) (ses/type-limit img))))
             lkey-of (fn [p]
                       (let [spans1 (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p) n)))] (.slice s (inc (.indexOf s ":")))))
-                                              (:fresh p)))
+                                              (inc-defs p)))
                             unrecorded (keep (fn [f] (when (ses/def-head f) (let [h (ses/sha f)] (when-not (contains? spans1 h) h)))) all-forms)]
                         (.slice (ses/sha (str "vs-run-linked 2\n" key "\n" (bkey-of p) "\n" stem "\n" (str/join " " unrecorded) "\n"
                                               (or (when-let [f (env ctx "VS_FRONT")] (fs/stat-sig (b/path ctx f))) "-") "\n"

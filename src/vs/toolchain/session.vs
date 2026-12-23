@@ -530,8 +530,8 @@
             {:name nil :source nil :span nil :link nil :overflow nil} header-lines)))
 
 (defn collect
-  "[names-in-order {name {:dir :record :record-sha :stamps}}] for every record under the namespaces (:stamps the
-   names in its built/ directory, nil when it has none)"
+  "[names-in-order {name {:dir :record :record-sha :stamps :value?}}] for every record under the namespaces (:stamps the
+   names in its built/ directory, nil when it has none; :value? — it has a value module, `kind=2`, code its load runs)"
   [root namespaces]
   (reduce (fn [acc ns]
             (let [nd (join root (esc ns))]
@@ -544,7 +544,8 @@
                               (let [raw (slurp rp) r (read-record-header raw) nm (:name r) bd (join d "built")]
                                 [(if (contains? infos nm) order (conj order nm))
                                  (assoc infos nm {:dir d :record r :record-sha (record-digest raw)
-                                                  :stamps (when (dir? bd) (list-dir bd))})]))))
+                                                  :stamps (when (dir? bd) (list-dir bd))
+                                                  :value? (>= (find-str raw " kind=2" 0) 0)})]))))
                         acc (sort-bytes (list-dir nd))))))
           [[] {}] namespaces))
 
@@ -636,6 +637,18 @@
                             [] (order-defs root stale))]
     {:infos infos :order order :fresh fresh :stale stale :builtin (sort-bytes (vec builtin))
      :stale-files stale-files :why why})))
+
+(defn run-installs
+  "the names `vs run` may install ahead of a program\x27s source, of a partition p: the fresh fn definitions — not a
+   file\x27s top-level forms (`__form<n>`), and not a value definition (a record with a value module). An installed record
+   runs before the whole source, in the bundle\x27s order (dependencies as recorded, then names), so a value installed
+   there ran before what it needs: a defrecord before the protocol it implements, a `(def x (multi :k))` before the
+   defmethod. Each compiles from its source at its own place instead, as Clojure loads it; a fn definition\x27s load only
+   publishes it, whatever the order. MEASURED before (2026-12-22 ET, pair f5e58ef8e00f64db): usermanager stopped at
+   `RUN-TRIP form 9816 throw … swap: not an atom`, form 9816 clout.core/CompiledRoute, its protocol clout.core/Route
+   installed after it"
+  [p]
+  (vec (remove (fn [n] (or (>= (find-str n "/__form" 0) 0) (:value? (get (:infos p) n)))) (:fresh p))))
 
 ;; ── the caches ───────────────────────────────────────────────────────────────────────────────────────────────────
 
