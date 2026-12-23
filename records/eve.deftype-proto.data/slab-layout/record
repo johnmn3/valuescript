@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/slab-layout" ["block-size" "capacity-bytes"] [1 :let "total-blocks" [2 :op "quot" ["raw" "raw"] [3 :var "capacity-bytes"] [4 :var "block-size"]] [5 :let "bitmap-offset" [6 :any "op var"] [7 :let "bm-size" [8 :call "eve.deftype-proto.data/bitmap-byte-size" [9 :var "total-blocks"]] [10 :let "desc-offset" [11 :op "+" ["raw" "raw"] [12 :var "bitmap-offset"] [13 :var "bm-size"]] [14 :let "data-offset" [15 :op "+" ["raw" "raw"] [16 :var "desc-offset"] [17 :call "eve.deftype-proto.data/desc-table-byte-size" [18 :var "total-blocks"]]] [19 :let "total-bytes" [20 :op "+" ["raw" "raw"] [21 :var "data-offset"] [22 :op "*" ["raw" "raw"] [23 :var "total-blocks"] [24 :var "block-size"]]] [25 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]
 cost none :any 6
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

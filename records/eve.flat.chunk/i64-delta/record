@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/i64-delta
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c999931ea46e15291c981de89969129911e7b0851f5b56ea80bec657fec333fa 267
-order 1
+order 2
 module fn fn.wasm sha256:a3f20c0417d8b94837ab446cb2c05ff733eec0989c48c9a675c78f2c70b08da3 887 kind=1 arity=66
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/i64-delta" ["v" "base"] [1 :op "-" ["raw" "raw"] [2 :any "no-axiom vs.core/num-long"] [3 :any "no-axiom vs.core/num-long"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

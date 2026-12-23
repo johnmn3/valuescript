@@ -1,0 +1,14 @@
+vs-record 1
+name eve.vec/__form1000048
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+order 2
+module meta meta.wasm sha256:f22edb2d3e313c95976f7a7774da779e515a1c6c26255dd3763c7a3c6cba876b 569 kind=0
+leaf meta 0 "eve.vec/TransientEveVector"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

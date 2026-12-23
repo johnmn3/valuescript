@@ -2,6 +2,7 @@ vs-record 1
 name java.io.InputStreamReader/-methods
 source src/java/io/InputStreamReader.vs
 span sha256:7fc5fec7d573a3017bae78edcd7dfc01556cb56279bdb1829fdae078d30d50b1 540
+order 1
 module fn fn.wasm sha256:fdb4c4836db1920252faca643d2602e18e0a3ff6def57836daa53072d290a1e8 865 kind=1 arity=64
 leaf fn 0 "-readChars"
 leaf fn 1 "java.io.InputStreamReader/-read-chars"
@@ -21,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.InputStreamReader/-methods" [] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.array/__form4000022
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+order 7
+module meta meta.wasm sha256:2bb96d3290b503026c6747454ba2643c3465ab6e2d6e62bf23e0b9d39260c4a0 864 kind=0
+leaf meta 0 "eve.array/EveArray"
+leaf meta 1 "\x02:name"
+leaf meta 2 "\x02:keyword"
+leaf meta 3 "\x02:type-class"
+leaf meta 4 "\x02:type-hint"
+leaf meta 5 "\x02:mutability"
+leaf meta 6 "\x02:offset"
+leaf meta 7 "cnt"
+leaf meta 8 "\x02:cnt"
+leaf meta 9 "\x02:primitive"
+leaf meta 10 "int32"
+leaf meta 11 "\x02:immutable"
+leaf meta 12 "zipmap"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:generated-by"
+leaf meta 15 "\x02:cached-derivations"
+leaf meta 16 "\x02:proto-deftype"
+leaf meta 17 "vs.core/rt-kvmap-own"
+leaf meta 18 "eve.flat.sister/register-sister!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

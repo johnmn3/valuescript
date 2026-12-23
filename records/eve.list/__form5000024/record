@@ -1,0 +1,11 @@
+vs-record 1
+name eve.list/__form5000024
+source vendor/eve/src/eve/list.cljc
+span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 7
+module meta meta.wasm sha256:eaf8fc8f94c79f218132379b41d56467941c32d21f3c56bde4368535b4df6d5b 490 kind=0
+leaf meta 0 "eve.list/retire-replaced-chain!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

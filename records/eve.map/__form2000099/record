@@ -1,0 +1,28 @@
+vs-record 1
+name eve.map/__form2000099
+source vendor/eve/src/eve/map.cljc
+span sha256:a67cbafc8e38b1269a7000a5ed898b94bc8eb84b52293e82b9f3a9cc8eb81079 681
+order 3
+module meta meta.wasm sha256:b8018cfe1de3845f9f6a30db4f6587917f5cfd87d71450df6d7c4ae37467a190 1028 kind=0
+leaf meta 0 "eve.map/jvm-eve-hash-map-from-offset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jvm-eve-hash-map-from-offset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reconstruct an EveHashMap from a header offset.\x0a        Backward-compat alias. coll-factory arg is ignored (registry-based).\x0a        sio is explicit."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01header-off"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x01_coll-factory"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline eve.map/hash-map-from-header
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

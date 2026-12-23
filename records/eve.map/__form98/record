@@ -2,10 +2,21 @@ vs-record 1
 name eve.map/__form98
 source vendor/eve/src/eve/map.cljc
 span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
-module meta meta.wasm sha256:311537ac8805a59ead292e6a98c85c4866159c71ac812460a1d634c450ac502e 524 kind=0
-leaf meta 0 "\x02:map"
-leaf meta 1 "eve.map/-write-map-coll!"
-leaf meta 2 "make-fn-value"
-leaf meta 3 "eve.deftype-proto.serialize/register-coll-writer!"
+module meta meta.wasm sha256:002f75e3add100cbdf0c3baa2ec57cf4c708e0f15edbe15e13d834a006ed03ad 838 kind=0
+leaf meta 0 "eve.map/EveHashMap-type-id--from-header"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01EveHashMap-type-id--from-header"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio__f338752446_0__auto__"
+leaf meta 10 "\x01header-off__f338752446_1__auto__"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

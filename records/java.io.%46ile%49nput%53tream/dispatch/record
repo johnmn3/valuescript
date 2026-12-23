@@ -2,6 +2,7 @@ vs-record 1
 name java.io.FileInputStream/dispatch
 source src/java/io/FileInputStream.vs
 span sha256:213d2cfb43c042f4adfa4609e6dc5c033a4ecd7085971caa92e11e7768841466 246
+order 1
 module fn fn.wasm sha256:8a30d3ac047f6145bff39039bfcca91177c36b425c27e2c64911a414d6c74c9f 709 kind=1 arity=65
 leaf fn 0 "java.io.FileInputStream/-stream-methods"
 leaf fn 1 "lookup-value"
@@ -15,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.FileInputStream/dispatch" ["mname"] [1 :let "a" [2 :any "no-axiom get"] [3 :let "b" [4 :any "no-axiom get"] [5 :fn []]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

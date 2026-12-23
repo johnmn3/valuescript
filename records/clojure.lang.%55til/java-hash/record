@@ -2,6 +2,7 @@ vs-record 1
 name clojure.lang.Util/java-hash
 source src/clojure/lang/Util.vs
 span sha256:547bafb5001d82517e632384034f650c8b3663afc9636fa0949c885152f1b80a 988
+order 1
 module fn fn.wasm sha256:1c20a39d2c71947369208c669f3d42209dffbf769277b605b6fe5c516b27b988 4931 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.Object/string-hash"
@@ -54,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.lang.Util/java-hash" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :if [5 :any "no-axiom string?"] [6 :call "java.lang.Object/string-hash" [7 :var "x"]] [8 :if [9 :any "no-axiom boolean?"] [10 :if [11 :var "x"] [12 :const 1231] [13 :const 1237]] [14 :if [15 :any "no-axiom number?"] [16 :if [17 :let "and__0" [18 :any "no-axiom vs.core/num-integer?"] [19 :if [20 :var "and__0"] [21 :any "no-axiom not"] [22 :var "and__0"]]] [23 :let "vec__0" [24 :call "java.lang.Number/split64" [25 :var "x"]] [26 :let "hi" [27 :any "no-axiom clojure.core/nth"] [28 :let "lo" [29 :any "no-axiom clojure.core/nth"] [30 :any "no-axiom bit-xor"]]]] [31 :call "java.lang.Double/hashCode" [32 :var "x"]]] [33 :if [34 :any "no-axiom keyword?"] [35 :call "clojure.lang.Murmur3/hasheq*" [36 :var "x"]] [37 :if [38 :any "no-axiom symbol?"] [39 :call "clojure.lang.Murmur3/hash-combine" [40 :call "java.lang.Object/string-hash" [41 :any "no-axiom name"]] [42 :if [43 :any "no-axiom nil?"] [44 :const 0] [45 :call "java.lang.Object/string-hash" [46 :any "no-axiom namespace"]]]] [47 :if [48 :any "no-axiom map?"] [49 :if [50 :any "no-axiom some?"] [51 :call "vs.interop/invoke" [52 :var "x"] [53 :const :other]] [54 :any "no-axiom reduce"]] [55 :if [56 :any "no-axiom set?"] [57 :any "no-axiom reduce"] [58 :if [59 :let "or__0" [60 :any "no-axiom vector?"] [61 :if [62 :var "or__0"] [63 :var "or__0"] [64 :let "or__1" [65 :any "no-axiom seq?"] [66 :if [67 :var "or__1"] [68 :var "or__1"] [69 :any "no-axiom list?"]]]]] [70 :any "no-axiom reduce"] [71 :call "vs.interop/invoke" [72 :var "x"] [73 :const :other]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

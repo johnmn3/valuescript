@@ -1,0 +1,13 @@
+vs-record 1
+name eve.set/__form8000066
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 11
+module meta meta.wasm sha256:d890259942d2bc0a660856f758d13c72c16711737834db71475f9f5c30953af4 550 kind=0
+leaf meta 0 "set?"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.set/EveHashSet-type-id--build"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-builder!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

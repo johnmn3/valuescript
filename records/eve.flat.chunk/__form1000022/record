@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.chunk/__form1000022
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:053a342a4aef083e37d099b03efd9866ed5fd5a6369c7c1b77ce299da1c80ea1 183
+order 1
+module meta meta.wasm sha256:5f42028a62cc396b0430c2058661b1bf8dd3deb928bb194833a6241eba3642eb 481 kind=0
+leaf meta 0 "eve.flat.chunk/fp-cell"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

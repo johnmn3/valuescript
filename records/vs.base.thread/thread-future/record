@@ -2,6 +2,7 @@ vs-record 1
 name vs.base.thread/thread-future
 source src/vs/base/thread.vs
 span sha256:de892b9c0998d5a574a928d3338505126f628e90813c93c6de92217ba4c58ce7 955
+order 1
 module fn fn.wasm sha256:19b6d5c924cdc0d5d542b22787209ca4a5331b36889a32b32f24a80065e57731 1810 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:ac22d1781447e012e91cf9561f17c0b8e8c63ad645d161af928bbfc211e72431 603 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:906f670fadc19a6b3f63899a5b60a03c35e2344d7b2e787458cdf7e4f2a07535 640 kind=1 arity=67
@@ -37,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.thread/thread-future" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

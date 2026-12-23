@@ -1,0 +1,11 @@
+vs-record 1
+name eve.set/__form3000067
+source vendor/eve/src/eve/set.cljc
+span sha256:16980c63c0d6e2be19acdfa177f7c9dc2e4708b9ae1c31da9a34085aff7ff35c 555
+order 4
+module meta meta.wasm sha256:77e5ad1d2ee1bd7e1f7149d6bc11fb01dfadb3038c27373f347c300809aacd5d 495 kind=0
+leaf meta 0 "eve.set/jvm-eve-hash-set-from-offset"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

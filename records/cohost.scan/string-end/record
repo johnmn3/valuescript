@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/string-end" ["cs" "i"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i'1" [4 :op "inc" ["raw"] [5 :var "i"]]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :var "n"] [9 :let "c" [10 :let "r__gdf57426879_0" [11 :any "no-axiom vs.core/rt-nth-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--nth--2"] [15 :var "r__gdf57426879_0"]]] [16 :if [17 :any "no-axiom vs.core/num-equals"] [18 :recur [19 :op "+" ["raw" "raw"] [20 :var "i'1"] [21 :const 2]]] [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :op "inc" ["raw"] [25 :var "i'1"]] [26 :recur [27 :op "inc" ["raw"] [28 :var "i'1"]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

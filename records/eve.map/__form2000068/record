@@ -1,0 +1,30 @@
+vs-record 1
+name eve.map/__form2000068
+source vendor/eve/src/eve/map.cljc
+span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+order 2
+module meta meta.wasm sha256:c68d03fbb78d1c6a365709227090c35c66d33f677748d75474b7d1e6ede55884 960 kind=0
+leaf meta 0 "eve.map/hash-map-from-header"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hash-map-from-header"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Reconstruct an EveHashMap from an existing header offset."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01header-off"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline eve.map/EveHashMap--vs-new
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

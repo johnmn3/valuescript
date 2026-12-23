@@ -2,6 +2,7 @@ vs-record 1
 name java.util.TreeMap/-reverse-cmp
 source src/java/util/TreeMap.vs
 span sha256:ed14e192c836bfee234a65b952f7f31dde5fe1a46c64870a42097346df166e3c 63
+order 1
 module fn fn.wasm sha256:8704fdb2c92920c43ec1a9abe08c95b28f8d1a972ce212c65231b0194e24914d 508 kind=1 arity=65
 leaf fn 0 "clo-c173b120faa3c149"
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t1 t2] [:Join :long t2 t3]] [:fn [[[:or :nil [:fn [[t0 t0] t1]]]] [:fn [[t0 t0] [:any :apply-unknown]]]]]]
@@ -13,4 +14,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

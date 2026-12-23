@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.Double/limbs-shl" ["limbs" "bits"] [1 :let "wl" [2 :any "no-axiom quot"] [3 :let "b" [4 :any "no-axiom rem"] [5 :let "pad" [6 :any "no-axiom into"] [7 :if [8 :any "no-axiom ="] [9 :var "pad"] [10 :let "mul" [11 :call "java.lang.Double/scale2" [12 :const :other] [13 :var "b"]] [14 :loop [["i" [15 :const 0]] ["carry" [16 :const 0]] ["acc" [17 :op "vector" []]]] [18 :if [19 :any "no-axiom <"] [20 :let "t" [21 :any "no-axiom +"] [22 :let "q" [23 :call "java.lang.Number/floor-num" [24 :call "/" [25 :var "t"] [26 :const 65536]]] [27 :recur [28 :any "no-axiom +"] [29 :var "q"] [30 :op "conj" ["any" "any"] [31 :var "acc"] [32 :any "no-axiom -"]]]]] [33 :if [34 :any "no-axiom >"] [35 :op "conj" ["any" "raw"] [36 :var "acc"] [37 :var "carry"]] [38 :var "acc"]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -1,0 +1,13 @@
+vs-record 1
+name eve.map/__form8000098
+source vendor/eve/src/eve/map.cljc
+span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
+order 11
+module meta meta.wasm sha256:88ad18c023f70c4678701504861d46e0ebdb77697e02710b92c914274e143f8b 550 kind=0
+leaf meta 0 "map?"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.map/EveHashMap-type-id--build"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-builder!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

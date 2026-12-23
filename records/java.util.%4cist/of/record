@@ -2,6 +2,7 @@ vs-record 1
 name java.util.List/of
 source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
+order 1
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:9a33c41f04d011c5ebd980bf2ed7b10e4d318e005a2b716c53bbc35966f219a8 2814 kind=1 arity=65
 leaf fn.1 0 "map?"
@@ -28,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.List/of" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.concurrent.CompletableFuture/-async!
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:82f816ed6649c100a80f03cb76fb4aae307ec1ee18af484ab94cd7619ef7f520 228
+order 1
 module fn fn.wasm sha256:3c75a5f46ddc5537f2de5c94a81090684a47f26de128ea4f785ef52bfbad670a 816 kind=1 arity=66
 leaf fn 0 "clo-c13912a58bea9191"
 leaf fn 1 "thread-future"
@@ -12,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/-async!" ["executor" "thunk"] [1 :if [2 :any "no-axiom nil?"] [3 :any "op do"] [4 :call "vs.interop/invoke" [5 :var "executor"] [6 :const :other] [7 :fn []]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

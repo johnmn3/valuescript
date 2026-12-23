@@ -1,0 +1,19 @@
+vs-record 1
+name cohost.core/__form641
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2f4564783833d01f54b937b766baeaeb0b7f539ed64f19a4eabf183aad5db6b3 49
+module meta meta.wasm sha256:f7a0d4016d440f30a0394e20937458c2fb5b6cd9c30105c222e700fb49641499 675 kind=0
+leaf meta 0 "flatten"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flatten"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:declared"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

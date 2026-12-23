@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.core/__form2000315
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:085fdbc9c392fc0ff60eef7fe5af3de5ee09e5d344c5b4bb0d309dc8f04d19da 471
+order 2
+module meta meta.wasm sha256:fcd697b00df4aae330fa770a6627d80831b7a1a0460043d43e0d4111b2681699 449 kind=0
+leaf meta 0 "cohost.core/delay"
+leaf meta 1 "vs.core/rt-var-of"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

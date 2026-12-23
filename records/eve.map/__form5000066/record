@@ -1,0 +1,43 @@
+vs-record 1
+name eve.map/__form5000066
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+order 9
+module meta meta.wasm sha256:0e3114b081f3855ca8b024aba1afe4eb57a211e1439cc96ffaff0777d1a99283 571 kind=0
+module meta.1 meta.1.wasm sha256:de0da20e0feb86194e6ce96d471dcdfb7ac04f5a20d5cdbcbc39b3f4740868d9 885 kind=0
+module meta.2 meta.2.wasm sha256:4aaa709c865cb2edabed903f6099b32a053b36ab12e71a5e7ce9df8ee15264ba 883 kind=0
+leaf meta 0 "eve.flat.sister/IFreezeThaw"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.map/EveHashMap"
+leaf meta 3 "vs.core/prog-h-type-key"
+leaf meta 4 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "eve.map/EveHashMap"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "vs.core/prog-h-type-key"
+leaf meta.1 3 "identity"
+leaf meta.1 4 "clo-c4765917210c4511"
+leaf meta.1 5 "vs.core/rt-win-open"
+leaf meta.1 6 "vs.core/rt-win-q1"
+leaf meta.1 7 "vs.core/rt-win-q2"
+leaf meta.1 8 "eve.flat.sister/IFreezeThaw"
+leaf meta.1 9 "clo-1d53027c874b7030"
+leaf meta.1 10 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 11 "-freeze"
+leaf meta.1 12 "vs.core/prog-h-ptab-put!"
+leaf meta.2 0 "eve.map/EveHashMap"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "vs.core/prog-h-type-key"
+leaf meta.2 3 "identity"
+leaf meta.2 4 "clo-8645fe7e3d48c4da"
+leaf meta.2 5 "vs.core/rt-win-open"
+leaf meta.2 6 "vs.core/rt-win-q1"
+leaf meta.2 7 "vs.core/rt-win-q2"
+leaf meta.2 8 "eve.flat.sister/IFreezeThaw"
+leaf meta.2 9 "clo-3a7ea89cb4cd1e10"
+leaf meta.2 10 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.2 11 "-thaw"
+leaf meta.2 12 "vs.core/prog-h-ptab-put!"
+inline eve.flat.sister/freeze-instance
+inline eve.flat.sister/thaw-instance
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.vec/__form3000043
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+order 6
+module meta meta.wasm sha256:b80d517b260ce04f95654850cdda5da7eba776a0a4754234bd672631eafd4289 477 kind=0
+leaf meta 0 "eve.vec/EveVector?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.chunk/__form1000074
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
+order 1
+module meta meta.wasm sha256:a97d4aeffcf32a51a716b3934da7a9830be6ee35c488921342847103ee9f1128 481 kind=0
+leaf meta 0 "eve.flat.chunk/col-max"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

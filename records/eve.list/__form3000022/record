@@ -1,0 +1,11 @@
+vs-record 1
+name eve.list/__form3000022
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+order 6
+module meta meta.wasm sha256:9766440974b708a570c20626c7ad95d8edd90a840d28e9f03d33e84bc229219d 476 kind=0
+leaf meta 0 "eve.list/EveList?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

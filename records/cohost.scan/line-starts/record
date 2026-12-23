@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/line-starts" ["text"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i" [4 :const 0]] ["out" [5 :any "vector-items"]]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :var "out"] [9 :recur [10 :op "inc" ["raw"] [11 :var "i"]] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :op "conj" ["any" "box"] [15 :var "out"] [16 :op "inc" ["box"] [17 :var "i"]]] [18 :var "out"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

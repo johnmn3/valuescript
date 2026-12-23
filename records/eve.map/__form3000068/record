@@ -1,0 +1,11 @@
+vs-record 1
+name eve.map/__form3000068
+source vendor/eve/src/eve/map.cljc
+span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+order 3
+module meta meta.wasm sha256:79b214c5f0c52f137a0de30e763f9d351f05de4ff360c9f7bd80d674810d4dba 487 kind=0
+leaf meta 0 "eve.map/hash-map-from-header"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

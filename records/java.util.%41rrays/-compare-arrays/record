@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Arrays/-compare-arrays" ["a" "b" "c"] [1 :if [2 :any "no-axiom identical?"] [3 :const 0] [4 :if [5 :any "no-axiom nil?"] [6 :const -1] [7 :if [8 :any "no-axiom nil?"] [9 :const 1] [10 :let "m" [11 :call "java.util.Arrays/mismatch" [12 :var "a"] [13 :var "b"]] [14 :if [15 :any "no-axiom <"] [16 :const 0] [17 :if [18 :let "and__0" [19 :any "no-axiom <"] [20 :if [21 :var "and__0"] [22 :any "no-axiom <"] [23 :var "and__0"]]] [24 :call "java.util.AbstractCollection/-compare-with" [25 :var "c"] [26 :any "no-axiom nth"] [27 :any "no-axiom nth"]] [28 :any "no-axiom -"]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

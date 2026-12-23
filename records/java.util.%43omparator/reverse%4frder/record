@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Comparator/reverseOrder
 source src/java/util/Comparator.vs
 span sha256:21be6bd0aae0b15615d183e963f8e504a580c9f789acdbf1ee27f50b0643c6a7 47
+order 1
 module fn fn.wasm sha256:4791326f70a6d1b9851c5b955562e940e3e7df54fad4c23cf0bac2bf98f92649 486 kind=1 arity=64
 leaf fn 0 "clo-11a62f42a2fe9a57"
 type 1 [:all [t0 t1] [] [:fn [[] [:fn [[t0 t1] :long]]]]]
@@ -13,4 +14,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

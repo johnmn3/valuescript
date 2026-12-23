@@ -2,9 +2,28 @@ vs-record 1
 name eve.fast-proto/__form2
 source vendor/eve/src/eve/fast_proto.cljc
 span sha256:acda56c02703fdb462805c0188fa1f840706a7b1e3185d06b8b0c61d2a6047f7 560
-module meta meta.wasm sha256:7e787d425dc7f659d96fcaf2a151a34212f28171624ceba6b5253e8d40fb99cd 484 kind=0
+module meta meta.wasm sha256:674b6f0ee36a38b063e4d19ea58160da8a452dd1dfc2541ae9ecc5cc8513e6f0 1121 kind=0
 leaf meta 0 "eve.fast-proto/remembered"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "vs.core/rt-var-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.fast-proto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01remembered"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The answers kept for protocol p (interface i), started over when p's :impls is not the one they were\x0a           computed from."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01i"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01Class"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "\x01java.util.concurrent.ConcurrentHashMap"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

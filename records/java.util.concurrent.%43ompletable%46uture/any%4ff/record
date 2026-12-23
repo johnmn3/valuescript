@@ -2,6 +2,7 @@ vs-record 1
 name java.util.concurrent.CompletableFuture/anyOf
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:e52acebb5df0aae02b3fa22fcb6b2121eedcbe22bd6fd661055f5d1caeb4afb6 573
+order 1
 module fn fn.wasm sha256:b599f851958fdeaec2db51363512d7696d48d83b22cc4ba349535e8c92ea722a 2768 kind=1 arity=65 rest=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
@@ -36,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/anyOf" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

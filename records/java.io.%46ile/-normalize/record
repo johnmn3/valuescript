@@ -2,6 +2,7 @@ vs-record 1
 name java.io.File/-normalize
 source src/java/io/File.vs
 span sha256:7f7b9895deff6d2a22905c08313f37f0d04c2985a6881d2636c2c7ab65318785 345
+order 1
 module fn fn.wasm sha256:1bbecca48df13e057f26949c80bdaef7261da10418061d006a2827e2107d16ae 1177 kind=1 arity=65
 leaf fn 0 "//"
 leaf fn 1 "clojure.string/index-of"
@@ -19,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.File/-normalize" ["p"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :var "p"] [9 :let "parts" [10 :any "no-axiom remove"] [11 :let "j" [12 :call "clojure.string/join" [13 :const :other] [14 :var "parts"]] [15 :if [16 :call "clojure.string/starts-with?" [17 :var "p"] [18 :const :other]] [19 :any "str of other than a text and a raw number"] [20 :var "j"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

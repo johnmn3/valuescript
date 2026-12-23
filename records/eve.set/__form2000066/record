@@ -1,0 +1,14 @@
+vs-record 1
+name eve.set/__form2000066
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 3
+module meta meta.wasm sha256:01512956bad9784ba5b610398af7d01f81ed09dcf9fb0c5f91a5ed0946aac69e 643 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/FAST_TAG_SAB_SET"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.set/EveHashSet-type-id"
+leaf meta 3 "eve.set/EveHashSet-type-id--from-header"
+leaf meta 4 "make-fn-value"
+leaf meta 5 "eve.deftype-proto.serialize/register-type-constructor!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

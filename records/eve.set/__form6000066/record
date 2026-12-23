@@ -1,0 +1,24 @@
+vs-record 1
+name eve.set/__form6000066
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 8
+module meta meta.wasm sha256:7a19734e1bef754fb940791c71ae6ce2fa47e28f56fd3ffec5a1379d1d21fe37 819 kind=0
+leaf meta 0 "eve.set/EveHashSet-type-id--build"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.set"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01EveHashSet-type-id--build"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio__f338752446_15__auto__"
+leaf meta 10 "\x01v__f338752446_16__auto__"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline eve.set/into-hash-set
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

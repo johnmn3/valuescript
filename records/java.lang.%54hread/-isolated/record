@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Thread/-isolated
 source src/java/lang/Thread.vs
 span sha256:6db3a234628611183b7cf1e79cbab9b912018ebf548eaeaa70eeef160ca92807 259
+order 1
 module fn fn.wasm sha256:d8eaea2bde174f773bb5204760f164385e651b4ad2e7a50b363b24101f3515a4 1688 kind=1 arity=65
 leaf fn 0 "vs.core/rt-bind-stack"
 leaf fn 1 "vs.core/rt-kvmap-own"
@@ -22,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.Thread/-isolated" ["thunk"] [1 :let "roots" [2 :call "java.lang.Thread/-binding-roots"] [3 :if [4 :any "no-axiom empty?"] [5 :any "op call"] [6 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

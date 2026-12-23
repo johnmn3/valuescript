@@ -2,6 +2,7 @@ vs-record 1
 name java.util.concurrent.CompletableFuture/-timer!
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:7212c2f05db188d543aa2fd69513a8867db196a27d9ce89033438f67f53861f8 170
+order 1
 module fn fn.wasm sha256:a96b50592fb584bd9840f89220c60cbc39443425e1782f1ffbe9c6c3df2d867e 642 kind=1 arity=67
 leaf fn 0 "clo-586b769d1c320c11"
 leaf fn 1 "thread-future"
@@ -10,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/-timer!" ["cf" "ms" "settle"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-remove!
 source src/java/util/AbstractMap.vs
 span sha256:06e89210ba112a1be6c0d85a88f9e886e6eaf330338341cf26801b2886a6cf01 118
+order 1
 module fn fn.wasm sha256:10dda20324f6e0144124ba4aab3d24fffe7d6aee6ef52bfb9e43631c0d4d173d 2745 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
@@ -39,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.AbstractMap/-remove!" ["this" "k"] [1 :let "old" [2 :call "java.util.AbstractMap/-find" [3 :call "java.util.AbstractMap/-st" [4 :var "this"]] [5 :var "k"]] [6 :any "op do"]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

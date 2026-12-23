@@ -2,6 +2,7 @@ vs-record 1
 name vs.base.thread/thread-configure-pool
 source src/vs/base/thread.vs
 span sha256:9a59d60e094e0f3f677ae84fc67e93446fedfaec75895a8cc5b100b88fc0098e 73
+order 1
 module fn fn.wasm sha256:5b096abe2b852cc18fbd516ef23abe7c7f0957905a09a98774d7a0fc7494b410 707 kind=1 arity=65
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
@@ -15,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.thread/thread-configure-pool" ["opts"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

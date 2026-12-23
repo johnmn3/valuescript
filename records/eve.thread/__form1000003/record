@@ -1,0 +1,11 @@
+vs-record 1
+name eve.thread/__form1000003
+source vendor/eve/src/eve/thread.cljc
+span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+order 39
+module meta meta.wasm sha256:39ce7d0cfc236cdcbf64dbc7e093a9228bc9b194f7ff564d7797e931968d4de6 475 kind=0
+leaf meta 0 "eve.thread/deref"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

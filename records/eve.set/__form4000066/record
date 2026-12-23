@@ -1,0 +1,11 @@
+vs-record 1
+name eve.set/__form4000066
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 5
+module meta meta.wasm sha256:88b5f4169f25dca4201d27ae80df94f57836b52fac32432b822aab8e85c4c499 494 kind=0
+leaf meta 0 "eve.set/EveHashSet-type-id--dispose"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

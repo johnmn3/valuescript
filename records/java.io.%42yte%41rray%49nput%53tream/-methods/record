@@ -2,6 +2,7 @@ vs-record 1
 name java.io.ByteArrayInputStream/-methods
 source src/java/io/ByteArrayInputStream.vs
 span sha256:109d18b468df6b85dfbd11d1096a5a6cfc6572c54383ab25c835da2122f95fa8 868
+order 1
 module fn fn.wasm sha256:1763b548549e69ca34779e9d80df53dfeb4fc1d0f4cba976ed790c7841cac74a 729 kind=1 arity=65
 leaf fn 0 "-readBytes"
 leaf fn 1 "clo-da902f4d6169e3be"
@@ -15,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.ByteArrayInputStream/-methods" ["closed-check"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

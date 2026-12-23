@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.core/__form2000295
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:995258cdd3fe7050af7319e1b27fb8228cd60b5581d06be6c63c6f87540f1868 258
+order 2
+module meta meta.wasm sha256:28a823146c872753e94b239224d37a464bd4bf31bc75af9cc1ae73c417a8fb35 455 kind=0
+leaf meta 0 "cohost.core/when-not"
+leaf meta 1 "vs.core/rt-var-of-fn"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

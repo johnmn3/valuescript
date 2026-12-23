@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.sister/__form1000005
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:1e4380e99ff56780996d537629aac49095311e666a02ac2fa9263843e1d4c96b 2270
+order 2
+module meta meta.wasm sha256:20fb60bf8fd1f7997d2b351269b6eef1e9abbea070fcf3377afd7f93c0f1eab1 484 kind=0
+leaf meta 0 "eve.flat.sister/chunk-var"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

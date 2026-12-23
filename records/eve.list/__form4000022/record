@@ -1,0 +1,29 @@
+vs-record 1
+name eve.list/__form4000022
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+order 8
+module meta meta.wasm sha256:7bf3d492d8ccd8000eef075a57438b6e1f76f97acb6dd883a757a67c0fbd65b7 951 kind=0
+leaf meta 0 "eve.list/EveList"
+leaf meta 1 "\x02:name"
+leaf meta 2 "\x02:keyword"
+leaf meta 3 "\x02:type-class"
+leaf meta 4 "\x02:type-hint"
+leaf meta 5 "\x02:mutability"
+leaf meta 6 "\x02:offset"
+leaf meta 7 "cnt"
+leaf meta 8 "\x02:cnt"
+leaf meta 9 "\x02:primitive"
+leaf meta 10 "int32"
+leaf meta 11 "\x02:immutable"
+leaf meta 12 "zipmap"
+leaf meta 13 "head-off"
+leaf meta 14 "\x02:head-off"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:generated-by"
+leaf meta 17 "\x02:cached-derivations"
+leaf meta 18 "\x02:proto-deftype"
+leaf meta 19 "vs.core/rt-kvmap-own"
+leaf meta 20 "eve.flat.sister/register-sister!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

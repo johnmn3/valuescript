@@ -1,0 +1,11 @@
+vs-record 1
+name eve.atom/__form1000106
+source vendor/eve/src/eve/atom.cljc
+span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
+order 1
+module meta meta.wasm sha256:5da372372826a916dc2a822d70bab7081261f5731783eefdbb8ceb2f457d3999 479 kind=0
+leaf meta 0 "eve.atom/guard-deref"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

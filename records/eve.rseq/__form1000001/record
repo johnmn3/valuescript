@@ -1,0 +1,14 @@
+vs-record 1
+name eve.rseq/__form1000001
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+order 3
+module meta meta.wasm sha256:3e8883f802e36f8d38c0283f23a2e3c9b47e4a564cefbdbd41e15336ec323dce 556 kind=0
+leaf meta 0 "eve.rseq/RSeq"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/fill-zero!" ["r" "n"] [1 :loop [["off" [2 :const 0]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "off"] [6 :var "n"]] [7 :let "k" [8 :any "no-axiom vs.core/num-min"] [9 :any "op do"]] [10 :const nil]]]]
 cost none :any 8
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/indexOfSubList
 source src/java/util/Collections.vs
 span sha256:981a819f2eae999c92bba01d838b771c30612c495f0dfc70a4844a14602a8573 200
+order 1
 module fn fn.wasm sha256:ef486afd159d72f04b1752c48e28a676f3287ee538520e0cd4829f58cf658cbe 4220 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
@@ -37,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Collections/indexOfSubList" ["source" "target"] [1 :let "xs" [2 :any "no-axiom vec"] [3 :let "ys" [4 :any "no-axiom vec"] [5 :let "or__0" [6 :any "no-axiom first"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :const -1]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

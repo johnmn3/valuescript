@@ -2,6 +2,7 @@ vs-record 1
 name java.util.concurrent.CompletableFuture/-new-cf
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:8a5034f5e8cc5a8f0df1e20c6167c2533f1c926e0c3b67b29c4a5e6701ce302f 214
+order 1
 module fn fn.wasm sha256:c036d73a738aa308de6dfd46c49d6a012ae2e7436d0b4a1bc58c568783c9e1a3 834 kind=1 arity=64
 leaf fn 0 "\x02:status"
 leaf fn 1 "\x02:value"
@@ -24,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/-new-cf" [] [1 :let "a" [2 :any "no-axiom atom"] [3 :let "cf" [4 :any "no-axiom vs.core/rt-kvmap-own"] [5 :any "no-axiom assoc"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

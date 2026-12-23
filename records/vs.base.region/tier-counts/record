@@ -2,6 +2,7 @@ vs-record 1
 name vs.base.region/tier-counts
 source src/vs/base/region.vs
 span sha256:2f44eb2b74683074cb93eda27c8591c79b45a986c10003c131e8d419db717956 420
+order 1
 module fn fn.wasm sha256:f0ea1c055dcf8b91443dc531cbb2bb247d6cccae5440ebfbe0c2d89778fce2cb 1229 kind=1 arity=64
 leaf fn 0 "vs.base.region/OP_TIER"
 leaf fn 1 "lookup-value"
@@ -24,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.region/tier-counts" [] [1 :call "vs.base.region/check!" [2 :const :other] [3 :const :other] [4 :call "vs.base.region/request!" [5 :any "op var"] [6 :const 0] [7 :const 0] [8 :const 0] [9 :const 0] [10 :const nil] [11 :fn []]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

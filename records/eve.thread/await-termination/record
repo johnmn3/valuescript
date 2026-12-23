@@ -2,6 +2,7 @@ vs-record 1
 name eve.thread/await-termination
 source vendor/eve/src/eve/thread.cljc
 span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+order 31
 module value value.wasm sha256:2cc0a1e0c88a2f42e511998cb6a80aca8ec77a45fc2cb35291ab4acb235bff9c 526 kind=2
 module meta meta.wasm sha256:09bbce3c2e90b207db5c8b7b358d6930411b787e8a81863fa88e7aa288898099 493 kind=0
 leaf value 0 "eve.thread/await-termination"
@@ -16,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/await-termination" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

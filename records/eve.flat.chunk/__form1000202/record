@@ -1,0 +1,13 @@
+vs-record 1
+name eve.flat.chunk/__form1000202
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 7
+module meta meta.wasm sha256:815816fc14e125b5c88b6cd049b5e00006c1721fa76371e68d507437fe8cdc43 595 kind=0
+leaf meta 0 "vs.core/print-method-mfn"
+leaf meta 1 "eve.flat.chunk/MetaVal"
+leaf meta 2 "lookup-value"
+leaf meta 3 "clo-571d7d1fac7496e0"
+leaf meta 4 "defmethod-add"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

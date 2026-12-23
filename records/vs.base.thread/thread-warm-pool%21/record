@@ -2,6 +2,7 @@ vs-record 1
 name vs.base.thread/thread-warm-pool!
 source src/vs/base/thread.vs
 span sha256:4580e5c576d32ace61749355437ffdae486939858a7595c18eeeb42fac1ec85c 233
+order 1
 module fn fn.wasm sha256:d4e5c535b6662e2fca657ab050044ce86d92a2169d76fc9f753f2ee27037e928 526 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:292a2e9815a4fc2bbb729adc46c6fdb92cecc49b73b52c1f7181fdb376283cb9 459 kind=1 arity=65
 leaf fn 0 "clo-002a8b73b7a5491d"
@@ -13,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.thread/thread-warm-pool!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

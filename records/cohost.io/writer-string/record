@@ -84,4 +84,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/writer-string" ["w"] [1 :let "if_let__0" [2 :call "cohost.io/string-builder-under" [3 :var "w"]] [4 :if [5 :var "if_let__0"] [6 :let "sb" [7 :var "if_let__0"] [8 :call "cohost.io/text-buf-str" [9 :var "sb"]]] [10 :if [11 :call "cohost.io/is?" [12 :const :other] [13 :var "w"]] [14 :call "cohost.io/written-text" [15 :var "w"]] [16 :call "vs.interop/java-str" [17 :call "cohost.io/class-token" [18 :var "w"]] [19 :const :other] [20 :call "vs.interop/java-hash" [21 :var "w"]]]]]]]
 cost none :callee 8
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

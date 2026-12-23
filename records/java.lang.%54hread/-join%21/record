@@ -2,6 +2,7 @@ vs-record 1
 name java.lang.Thread/-join!
 source src/java/lang/Thread.vs
 span sha256:ef8374e6fa28d2dad5ecb162a7b0bf1d98bb95ebc8a96e043afa8d0195217b93 369
+order 1
 module fn fn.wasm sha256:6ef943b867cb701568e60db8290d64962093fd403a4f1c46bbb7740a0f98cc57 2432 kind=1 arity=66
 leaf fn 0 "\x02:run"
 leaf fn 1 "get"
@@ -19,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.Thread/-join!" ["t" "ms"] [1 :let "a" [2 :any "no-axiom get"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

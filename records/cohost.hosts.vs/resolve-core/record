@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.hosts.vs/resolve-core" ["sym"] [1 :if [2 :let "or__0" [3 :any "no-axiom contains?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom contains?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :call "cohost.hosts.vs/core-macro?" [13 :var "sym"]]]]]] [14 :any "no-axiom ns-resolve"] [15 :const nil]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

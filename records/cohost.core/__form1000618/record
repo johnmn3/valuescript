@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.core/__form1000618
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9be473b9a83c8c5760900f5b2e26f21a578dabdc178e269f7d72be59e017391d 347
+order 1
+module meta meta.wasm sha256:542f36ee4116011a9d510adb318a7399c3b8f5fda6550f46cc4e14f170901bde 809 kind=0
+leaf meta 0 "cohost.core/booleans"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "cohost.core/assoc"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "\x01vacohost.core/assoc"
+leaf meta 5 "make-variadic-fn"
+leaf meta 6 "cons"
+leaf meta 7 "make-arity-fn"
+leaf meta 8 "\x02:inline"
+leaf meta 9 "clo-89219bcf78e05249"
+leaf meta 10 "seq-rest"
+leaf meta 11 "\x01vacohost.core/alter-meta!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

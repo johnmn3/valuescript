@@ -1,0 +1,11 @@
+vs-record 1
+name eve.vec/__form1000036
+source vendor/eve/src/eve/vec.cljc
+span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
+order 1
+module meta meta.wasm sha256:7ee5e6e98446f042003aabbf99cdd90e80351b33c5ad0389b4452b516213013d 480 kind=0
+leaf meta 0 "eve.vec/vec-conj-impl"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

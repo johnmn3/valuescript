@@ -1,0 +1,10 @@
+vs-record 1
+name cohost.core/__form2000646
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6bdf4045cba670935f5ad36d5093c4cae068c4694a10f5826621d552b201eb11 404
+order 2
+module meta meta.wasm sha256:d9638716fc912b9a28d2a591ed4ac27dd1822d50febf9456a986dbadb2e5eccd 451 kind=0
+leaf meta 0 "cohost.core/defonce"
+leaf meta 1 "vs.core/rt-var-of"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

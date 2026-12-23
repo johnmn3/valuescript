@@ -1,0 +1,13 @@
+vs-record 1
+name eve.vec/__form8000068
+source vendor/eve/src/eve/vec.cljc
+span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
+order 11
+module meta meta.wasm sha256:32b6799da4ae350a5861accf7788459bbc184f1ebb61f9d4a6358d6b4eae74d7 552 kind=0
+leaf meta 0 "vector?"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.vec/EveVector-type-id--build"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-builder!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

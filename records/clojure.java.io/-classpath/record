@@ -2,6 +2,7 @@ vs-record 1
 name clojure.java.io/-classpath
 source src/clojure/java/io.vs
 span sha256:96d7e462182b9627a5024e973b3f0e690140ab4f538a60688dc7aa41a44b3b78 919
+order 1
 module fn fn.wasm sha256:1418ec21057f9d7c68e39c693a157faffcf421dc9d38a6d5663e901945393962 1719 kind=1 arity=64
 leaf fn 0 "PWD"
 leaf fn 1 "java.lang.System/getenv"
@@ -38,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.java.io/-classpath" [] [1 :let "pwd" [2 :call "java.lang.System/getenv" [3 :const :other]] [4 :let "deps" [5 :any "no-axiom some"] [6 :let "own" [7 :any "no-axiom mapcat"] [8 :let "roots" [9 :any "no-axiom remove"] [10 :any "no-axiom into"]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

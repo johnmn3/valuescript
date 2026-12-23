@@ -1,0 +1,11 @@
+vs-record 1
+name eve.fast-proto/__form1000002
+source vendor/eve/src/eve/fast_proto.cljc
+span sha256:acda56c02703fdb462805c0188fa1f840706a7b1e3185d06b8b0c61d2a6047f7 560
+order 1
+module meta meta.wasm sha256:7e787d425dc7f659d96fcaf2a151a34212f28171624ceba6b5253e8d40fb99cd 484 kind=0
+leaf meta 0 "eve.fast-proto/remembered"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

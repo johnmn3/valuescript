@@ -2,6 +2,7 @@ vs-record 1
 name vs.base.thread/thread-pcalls
 source src/vs/base/thread.vs
 span sha256:dc4e4b46314d21b42ce04916d3b7c8e83ba0a57f1114a936d5f917a3574109c2 135
+order 1
 module fn fn.wasm sha256:75888296a8f9670db19dff2451fb31f9dc3967c22584479c42893d3a4d58d518 589 kind=1 arity=65 rest=1
 leaf fn 0 "clo-e87a922d28893c72"
 leaf fn 1 "mapv"
@@ -12,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.thread/thread-pcalls" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

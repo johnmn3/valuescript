@@ -1,0 +1,14 @@
+vs-record 1
+name eve.vec/__form2000068
+source vendor/eve/src/eve/vec.cljc
+span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
+order 3
+module meta meta.wasm sha256:d41cd7d9f88c68da9f2ab3d71c493c7df260c7b14de5b953d5404795548e84be 641 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/FAST_TAG_SAB_VEC"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.vec/EveVector-type-id"
+leaf meta 3 "eve.vec/EveVector-type-id--from-header"
+leaf meta 4 "make-fn-value"
+leaf meta 5 "eve.deftype-proto.serialize/register-type-constructor!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

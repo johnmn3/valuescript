@@ -1,0 +1,30 @@
+vs-record 1
+name eve.list/__form4000024
+source vendor/eve/src/eve/list.cljc
+span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 6
+module meta meta.wasm sha256:665debc0e12cd8758c7b649b3e59dc0376cf9e426883f9c8a4b2cbdf386f0bd3 968 kind=0
+leaf meta 0 "eve.list/retire-replaced-chain!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.list"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01retire-replaced-chain!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "After an atom swap that replaced a list, retire old nodes not shared\x0a   by the new list."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01old-head"
+leaf meta 13 "\x01new-head"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x01mode"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline eve.list/read-node-next
+inline eve.slab-io/free!
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

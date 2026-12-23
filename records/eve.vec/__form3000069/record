@@ -1,0 +1,11 @@
+vs-record 1
+name eve.vec/__form3000069
+source vendor/eve/src/eve/vec.cljc
+span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
+order 4
+module meta meta.wasm sha256:38442eed221758f1d7ff292124fcc1755c0eac10250f03d19b836c39b3ffc3ce 489 kind=0
+leaf meta 0 "eve.vec/jvm-sabvec-from-offset"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

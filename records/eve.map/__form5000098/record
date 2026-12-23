@@ -1,0 +1,13 @@
+vs-record 1
+name eve.map/__form5000098
+source vendor/eve/src/eve/map.cljc
+span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
+order 7
+module meta meta.wasm sha256:9643f888bcc8c79519587a0de2d675d92f2d7e515ee4d80db328c6165881f5b3 582 kind=0
+leaf meta 0 "eve.map/EveHashMap-type-id"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.map/EveHashMap-type-id--dispose"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-header-disposer!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

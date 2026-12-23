@@ -1,0 +1,13 @@
+vs-record 1
+name eve.list/__form8000030
+source vendor/eve/src/eve/list.cljc
+span sha256:3f4c7cd7fd50a713902e5db96b88b9bb17a7d41fe2330fc858a248a6d5e6bab2 376
+order 11
+module meta meta.wasm sha256:cd7c79c2457a4ca04ed579faffdef74bf1c0ffe569e18332ac2e3ab6cc07679e 548 kind=0
+leaf meta 0 "seq?"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.list/EveList-type-id--build"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-builder!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

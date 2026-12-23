@@ -1,0 +1,40 @@
+vs-record 1
+name eve.list/__form1000022
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+order 4
+module meta meta.wasm sha256:b44a93380c1773c006163272bf87a64f67e4137d2dae28a3c33de9c930522772 1255 kind=0
+leaf meta 0 "eve.list/EveList"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:type-id"
+leaf meta 3 "\x02:name-hash"
+leaf meta 4 "\x02:type-tag"
+leaf meta 5 "eve/EveList"
+leaf meta 6 "\x02:total-size"
+leaf meta 7 "\x02:type-key"
+leaf meta 8 "\x02:storage"
+leaf meta 9 "\x02:slab"
+leaf meta 10 "\x02:fields"
+leaf meta 11 "\x02:size"
+leaf meta 12 "\x02:offset"
+leaf meta 13 "\x02:cached?"
+leaf meta 14 "\x02:sym"
+leaf meta 15 "\x01cnt"
+leaf meta 16 "\x02:int32"
+leaf meta 17 "zipmap"
+leaf meta 18 "with-meta"
+leaf meta 19 "\x02:derive"
+leaf meta 20 "\x02:type-class"
+leaf meta 21 "\x02:primitive"
+leaf meta 22 "\x02:type-hint"
+leaf meta 23 "\x02:name"
+leaf meta 24 "cnt"
+leaf meta 25 "\x02:mutability"
+leaf meta 26 "\x02:immutable"
+leaf meta 27 "vs.core/rt-kvmap-own"
+leaf meta 28 "\x01head-off"
+leaf meta 29 "head-off"
+leaf meta 30 "\x02:record/portable?"
+leaf meta 31 "eve.deftype.registry/register-host-type!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,6 +2,7 @@ vs-record 1
 name eve.thread/future-done?
 source vendor/eve/src/eve/thread.cljc
 span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
+order 4
 module value value.wasm sha256:2fe1eaba5ac3a2bcbaf572e9f46287cf3416dcfed11eb241d1b3602a8b9201fd 518 kind=2
 module meta meta.wasm sha256:23de70dbe7b49df4099208b8c89b9ddc9cadc800789adcbbfed269c1e682911b 488 kind=0
 leaf value 0 "eve.thread/future-done?"
@@ -16,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/future-done?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,6 +2,7 @@ vs-record 1
 name clojure.java.io/resource
 source src/clojure/java/io.vs
 span sha256:74603f9ceee3e348694a958ce44fefd75a77854d2cfeb48b4419c894496bb351 1076
+order 1
 module fn fn.wasm sha256:93f37bcdc659ea7d3b4d74065478a65269475cee7916d74d4b57f38259c51c87 471 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:f33894617eb85b8a5c4cd704dc05f0f207cb4dd17b02cfd70ea59a60d57dcd7e 3645 kind=1 arity=66
 leaf fn 0 "clojure.java.io/resource"
@@ -52,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.java.io/resource" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

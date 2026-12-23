@@ -1,0 +1,29 @@
+vs-record 1
+name eve.map/__form4000066
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+order 8
+module meta meta.wasm sha256:f603e2fc314c66e96f60ff709b0077de9f746de35d4bf7a25f7f512bfc9955eb 953 kind=0
+leaf meta 0 "eve.map/EveHashMap"
+leaf meta 1 "\x02:name"
+leaf meta 2 "\x02:keyword"
+leaf meta 3 "\x02:type-class"
+leaf meta 4 "\x02:type-hint"
+leaf meta 5 "\x02:mutability"
+leaf meta 6 "\x02:offset"
+leaf meta 7 "cnt"
+leaf meta 8 "\x02:cnt"
+leaf meta 9 "\x02:primitive"
+leaf meta 10 "int32"
+leaf meta 11 "\x02:immutable"
+leaf meta 12 "zipmap"
+leaf meta 13 "root-off"
+leaf meta 14 "\x02:root-off"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:generated-by"
+leaf meta 17 "\x02:cached-derivations"
+leaf meta 18 "\x02:proto-deftype"
+leaf meta 19 "vs.core/rt-kvmap-own"
+leaf meta 20 "eve.flat.sister/register-sister!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

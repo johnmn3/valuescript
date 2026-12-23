@@ -1,0 +1,8 @@
+vs-record 1
+name cohost.core/__form1000586
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:1865318dc025ade1319f2563dc314d2142a1050b9ba27f70c94219144e7abe65 272
+order 1
+module meta meta.wasm sha256:719928242f6fa25c3ecfec4369274158be5e41bdd5846bca42a20b234b979308 407 kind=0
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

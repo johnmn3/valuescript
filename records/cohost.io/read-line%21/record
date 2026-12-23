@@ -81,4 +81,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/read-line!" ["r"] [1 :if [2 :call "cohost.io/is?" [3 :const :other] [4 :var "r"]] [5 :call "cohost.io/socket-read-line!" [6 :var "r"]] [7 :if [8 :call "cohost.io/is?" [9 :const :other] [10 :var "r"]] [11 :call "cohost.io/host-read-line!" [12 :var "r"]] [13 :if [14 :call "cohost.io/is?" [15 :const :other] [16 :var "r"]] [17 :call "cohost.io/read-line!" [18 :call "cohost.io/under-of" [19 :var "r"]]] [20 :if [21 :call "cohost.io/socket-backed?" [22 :var "r"]] [23 :call "cohost.io/read-line-chars!" [24 :var "r"]] [25 :call "cohost.io/read-line-whole!" [26 :var "r"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

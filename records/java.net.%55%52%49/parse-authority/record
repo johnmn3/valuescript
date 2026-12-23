@@ -2,6 +2,7 @@ vs-record 1
 name java.net.URI/parse-authority
 source src/java/net/URI.vs
 span sha256:1becbbcf3b6d89f5639d6239d0579073ca27b398241e4b389ff4003d808ba62f 754
+order 1
 module fn fn.wasm sha256:1ce7eed75e0bb9e4f48f28f546594ccbbce46bca6be65f08fe2bfbc28f42e7d9 4655 kind=1 arity=67
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-map?"
@@ -37,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.net.URI/parse-authority" ["s" "k" "n"] [1 :let "server-chars" [2 :any "no-axiom ="] [3 :let "reg-chars" [4 :any "no-axiom ="] [5 :if [6 :let "and__0" [7 :var "reg-chars"] [8 :if [9 :var "and__0"] [10 :any "no-axiom not"] [11 :var "and__0"]]] [12 :any "no-axiom vs.core/rt-kvmap-own"] [13 :let "r" [14 :if [15 :var "server-chars"] [16 :any "op try"] [17 :const nil]] [18 :if [19 :any "no-axiom not"] [20 :var "r"] [21 :if [22 :var "reg-chars"] [23 :any "no-axiom vs.core/rt-kvmap-own"] [24 :call "java.net.URI/fail" [25 :var "s"] [26 :const :other] [27 :var "k"]]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

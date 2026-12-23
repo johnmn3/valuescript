@@ -2,6 +2,7 @@ vs-record 1
 name vs.interop/-nth-method
 source src/vs/interop.vs
 span sha256:25473756e67e1966d7ab15cb4232c5e38bc4482991b4e11d49bd5858ba1a72af 747
+order 1
 module fn fn.wasm sha256:8aa72be7f4ef8974e1d71413b2796163b3aba61b83bacf9857daee65a27502e2 2247 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.Indexed"
@@ -33,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.interop/-nth-method" ["x"] [1 :let "cn" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :if [5 :call "vs.interop/subclass?" [6 :const :other] [7 :var "cn"]] [8 :call "vs.interop/-own-method" [9 :var "cn"] [10 :const :other]] [11 :if [12 :call "vs.interop/subclass?" [13 :const :other] [14 :var "cn"]] [15 :let "ca" [16 :call "vs.interop/-own-method" [17 :var "cn"] [18 :const :other]] [19 :let "ln" [20 :call "vs.interop/-own-method" [21 :var "cn"] [22 :const :other]] [23 :if [24 :let "or__0" [25 :any "no-axiom nil?"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom nil?"]]] [30 :const nil] [31 :fn []]]]] [32 :const nil]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

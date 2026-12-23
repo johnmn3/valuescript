@@ -2,9 +2,35 @@ vs-record 1
 name eve.atom/__form106
 source vendor/eve/src/eve/atom.cljc
 span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
-module meta meta.wasm sha256:5da372372826a916dc2a822d70bab7081261f5731783eefdbb8ceb2f457d3999 479 kind=0
+module meta meta.wasm sha256:dbe6aedc405bf3267691d6b4a2c007f84222dbecbd357bff8672d55742e3dee3 1496 kind=0
 leaf meta 0 "eve.atom/guard-deref"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "vs.core/rt-var-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01guard-deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "PROTOTYPE (step 2). Inside a guard extent (eve.guard): the atom's root as a lazy value \xe2\x80\x94 the slab-backed value\x0a      read-root-value builds, nothing materialized. The domain is pinned the first time the extent chain reads it and\x0a      unpinned when the extent that pinned it closes. The value comes back behind eve.guard's validity proxy; with\x0a      eve.guard/*proxy-same-domain?* false, a read of the extent's own receiving domain comes back raw (the slab\x0a      value itself, pointer-equal to the atom's, with no use-after-close check)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x02:as"
+leaf meta 13 "\x01root-r"
+leaf meta 14 "\x01sio"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x01ds"
+leaf meta 17 "zipmap"
+leaf meta 18 "\x01atom-slot-idx"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+inline eve.atom/refresh-slabs!
+inline eve.deftype-proto.data/atom-slot-offset
+inline eve.guard/current-cell
+inline eve.guard/hold!
+inline eve.guard/wrap
+inline eve.mem/-load-i32
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

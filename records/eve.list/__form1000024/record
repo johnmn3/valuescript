@@ -1,0 +1,11 @@
+vs-record 1
+name eve.list/__form1000024
+source vendor/eve/src/eve/list.cljc
+span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
+order 1
+module meta meta.wasm sha256:cc037148b28f08be870e6c4d7cf03f42c173f19a79a572ccd7ba41a742c41d55 484 kind=0
+leaf meta 0 "eve.list/free-list-chain!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

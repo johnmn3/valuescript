@@ -1,0 +1,14 @@
+vs-record 1
+name eve.set/__form1000060
+source vendor/eve/src/eve/set.cljc
+span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+order 2
+module meta meta.wasm sha256:46f2462a49bb921cad7708802769b994c1e37acac30219ca604e69844a4cdcd8 570 kind=0
+leaf meta 0 "eve.set/TransientEveHashSet"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

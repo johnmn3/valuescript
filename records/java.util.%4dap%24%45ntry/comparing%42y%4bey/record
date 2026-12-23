@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Map$Entry/comparingByKey
 source src/java/util/Map$Entry.vs
 span sha256:8c80202ce0a29a434fc97cc941f89448fab60fa8488e71cc4e8165d220052f95 219
+order 1
 module fn fn.wasm sha256:4565d57213d478f143decd7c306d1741aab5833f1b4b3496d6569561fcd3bd8f 486 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:62fa1af346e06a1cf6a91c97dba3a00a34cad9be56040a8ee06605f41d0253f0 508 kind=1 arity=65
 leaf fn 0 "clo-42f6c3172ebbf0c7"
@@ -11,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Map$Entry/comparingByKey" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

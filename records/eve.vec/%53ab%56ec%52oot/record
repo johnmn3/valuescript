@@ -2,6 +2,7 @@ vs-record 1
 name eve.vec/SabVecRoot
 source vendor/eve/src/eve/vec.cljc
 span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
+order 6
 module value value.wasm sha256:ffc42ce2ccaaa939fb0c5ed24e1fedbeb026310e8c618beb9fba88b109198663 499 kind=2
 module meta meta.wasm sha256:a3d5bfe1bb52f8826e7abb3fb7cd84a47ecc794092325e20504aa5be34532733 483 kind=0
 leaf value 0 "eve.vec/SabVecRoot"
@@ -16,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/SabVecRoot" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

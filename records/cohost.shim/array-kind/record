@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/array-kind" ["a"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :let "e" [4 :let "v__gdf1094063540_0" [5 :var "a"] [6 :let "i__gdf1094063540_0" [7 :const 0] [8 :let "r__gdf1094063540_0" [9 :any "no-axiom vs.core/rt-nth-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--nth--2"] [13 :var "r__gdf1094063540_0"]]]]] [14 :if [15 :let "callee__v" [16 :any "op var"] [17 :any "op call"]] [18 :const :other] [19 :if [20 :any "no-axiom number?"] [21 :const :other] [22 :const nil]]]] [23 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

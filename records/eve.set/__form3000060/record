@@ -1,0 +1,11 @@
+vs-record 1
+name eve.set/__form3000060
+source vendor/eve/src/eve/set.cljc
+span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+order 4
+module meta meta.wasm sha256:6d3bc6148359addc1d2c67a097b0863b07ca2cb4edf3dac0cca6b32f9627b3af 482 kind=0
+leaf meta 0 "eve.set/->transient-set"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

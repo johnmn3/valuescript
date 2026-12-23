@@ -1,0 +1,35 @@
+vs-record 1
+name eve.vec/__form4000043
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+order 8
+module meta meta.wasm sha256:570ede0dfd1b0a16fd32c55bd71441480ec677f6ea00cd6c1539d5482561c0be 1194 kind=0
+leaf meta 0 "eve.vec/EveVector"
+leaf meta 1 "\x02:name"
+leaf meta 2 "\x02:keyword"
+leaf meta 3 "\x02:type-class"
+leaf meta 4 "\x02:type-hint"
+leaf meta 5 "\x02:mutability"
+leaf meta 6 "\x02:offset"
+leaf meta 7 "cnt"
+leaf meta 8 "\x02:cnt"
+leaf meta 9 "\x02:primitive"
+leaf meta 10 "int32"
+leaf meta 11 "\x02:immutable"
+leaf meta 12 "zipmap"
+leaf meta 13 "shift"
+leaf meta 14 "\x02:shift"
+leaf meta 15 "root"
+leaf meta 16 "\x02:root"
+leaf meta 17 "tail"
+leaf meta 18 "\x02:tail"
+leaf meta 19 "tail-len"
+leaf meta 20 "\x02:tail-len"
+leaf meta 21 "vs.core/rt-vec-lit"
+leaf meta 22 "\x02:generated-by"
+leaf meta 23 "\x02:cached-derivations"
+leaf meta 24 "\x02:proto-deftype"
+leaf meta 25 "vs.core/rt-kvmap-own"
+leaf meta 26 "eve.flat.sister/register-sister!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

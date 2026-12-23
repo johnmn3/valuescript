@@ -1,0 +1,11 @@
+vs-record 1
+name eve.flat.sister/__form1000002
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:8d88bc6233a8c864fc008a49a13344f51579d52625da62a67b7ab3127bf39b88 4316
+order 1
+module meta meta.wasm sha256:c65e0ba8c084c816bd058c619308011a9096cb7c645cfefb875a02172a1e66d1 493 kind=0
+leaf meta 0 "eve.flat.sister/layout-fingerprint"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

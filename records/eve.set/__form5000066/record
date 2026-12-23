@@ -1,0 +1,13 @@
+vs-record 1
+name eve.set/__form5000066
+source vendor/eve/src/eve/set.cljc
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+order 7
+module meta meta.wasm sha256:12297864e8ad094bd49583b6b434c0a7221561c81019b8a4df6d6a4c726d50e9 582 kind=0
+leaf meta 0 "eve.set/EveHashSet-type-id"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.set/EveHashSet-type-id--dispose"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-header-disposer!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-replace" ["s" "target" "repl"] [1 :let "s'1" [2 :any "no-axiom str"] [3 :let "t" [4 :any "no-axiom str"] [5 :let "r" [6 :any "no-axiom str"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :any "no-axiom apply"] [10 :let "str__h8" [11 :any "op var"] [12 :loop [["from" [13 :const 0]] ["out" [14 :op "vector" []]]] [15 :let "i" [16 :let "callee__v" [17 :any "op var"] [18 :any "op call"]] [19 :if [20 :any "no-axiom vs.core/num-neg?"] [21 :any "no-axiom apply"] [22 :recur [23 :op "+" ["raw" "raw"] [24 :var "i"] [25 :op "count-text" ["any"] [26 :var "t"]]] [27 :any "no-axiom conj"]]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

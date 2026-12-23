@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/car" ["o"] [1 :loop [["i" [2 :const 0]] ["c" [3 :const 1]] ["out" [4 :op "vector" []]]] [5 :if [6 :op "<" ["raw" "raw"] [7 :var "i"] [8 :const 16]] [9 :let "v" [10 :op "+" ["raw" "raw" "raw"] [11 :let "r__gdf554609389_0" [12 :any "no-axiom vs.core/rt-nth-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--nth--2"] [16 :var "r__gdf554609389_0"]]] [17 :var "c"] [18 :const 65535]] [19 :recur [20 :op "inc" ["raw"] [21 :var "i"]] [22 :call "eve.net.ed25519/fdiv" [23 :var "v"] [24 :const 65536]] [25 :let "t__tdf554609389_1" [26 :var "out"] [27 :let "x__tdf554609389_1" [28 :any "no-axiom vs.core/num-mod"] [29 :op "conj" ["any" "box"] [30 :var "t__tdf554609389_1"] [31 :var "x__tdf554609389_1"]]]]]] [32 :any "no-axiom assoc"]]]]
 cost none :any 12
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

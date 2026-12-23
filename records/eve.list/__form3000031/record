@@ -1,0 +1,11 @@
+vs-record 1
+name eve.list/__form3000031
+source vendor/eve/src/eve/list.cljc
+span sha256:de730dc5088c873ca46c7d2b5c0739f011ccd8f2bb515ebb068c51dc7249e48d 576
+order 4
+module meta meta.wasm sha256:e272574e75c996e6afe648c636c025f734f1d66d9be91a092748510e748eeaad 492 kind=0
+leaf meta 0 "eve.list/jvm-sab-list-from-offset"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

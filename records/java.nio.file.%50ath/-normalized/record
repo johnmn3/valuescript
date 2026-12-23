@@ -2,6 +2,7 @@ vs-record 1
 name java.nio.file.Path/-normalized
 source src/java/nio/file/Path.vs
 span sha256:40b128bc4c0fb91167c8d1fe62b51be509c0ff504d830dd5f051eeb7ad5abbc6 580
+order 1
 module fn fn.wasm sha256:7b3aef9d42c3a6e6d901162e654a6d8e2120fd9f71c78b5ab5f750fbcc3c112f 891 kind=1 arity=65
 leaf fn 0 "/"
 leaf fn 1 "clojure.string/starts-with?"
@@ -18,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.nio.file.Path/-normalized" ["p"] [1 :let "a" [2 :call "java.nio.file.Path/abs?" [3 :var "p"]] [4 :let "out" [5 :any "no-axiom reduce"] [6 :any "str of other than a text and a raw number"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
