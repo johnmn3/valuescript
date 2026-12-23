@@ -10,7 +10,6 @@ leaf fn 3 "vs.analyzer/ty-preds"
 leaf fn 4 "vs.analyzer/ty-ss"
 leaf fn 5 "vs.analyzer/ty-lo2"
 leaf fn 6 "vs.analyzer/ty-seen"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] :nil] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cyc-back!" ["s0" "p0" "ss0"] [1 :any "op do"]]
 cost none :any 1

@@ -15,7 +15,6 @@ leaf fn 8 "reset!"
 inline vs.analyzer/eo-rooted?
 inline vs.analyzer/eo-vhas?
 inline vs.analyzer/eo-vset
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2] [:Seqable t2 :long]] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-hold-parts!" ["v" "b"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "a" [8 :any "no-axiom nth"] [9 :let "r" [10 :any "no-axiom nth"] [11 :any "op do"]]] [12 :const nil]]]]]
 cost none :any 2

@@ -7,7 +7,6 @@ leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "vs.analyzer/eo-fate!"
 inline vs.analyzer/eo-escape!
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-escape-vals!" ["vs"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :const nil]]]]
 cost none :any 4

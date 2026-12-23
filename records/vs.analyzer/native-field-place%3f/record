@@ -11,7 +11,6 @@ leaf fn 4 "--vs-field/"
 leaf fn 5 "substring-from"
 leaf fn 6 "str"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-defs-has?"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/native-field-place?" ["target" "ns"] [1 :let "and__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom reader-symbol?"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom nil?"] [15 :if [16 :var "and__3"] [17 :let "and__4" [18 :any "no-axiom string-starts-with?"] [19 :if [20 :var "and__4"] [21 :call "vs.analyzer-scope/nsc-defs-has?" [22 :var "ns"] [23 :any "str of other than a text and a raw number"]] [24 :var "and__4"]]] [25 :var "and__3"]]] [26 :var "and__2"]]] [27 :var "and__1"]]] [28 :var "and__0"]]]]
 cost none :any 2

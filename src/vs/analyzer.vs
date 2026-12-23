@@ -26404,6 +26404,45 @@
               (if (nil? ns) false (cljs-let-defs? form ns)))
           :else false))
       false)))
+;; THE HELD VALUE DEF (boot.vs ses_hold; John's ruling 2026-12-22): a form ses-load-now? loads whose value may wait for its
+;; first read — `(def name init)`, init a call that computes. Clojure runs it at load; the library mint runs it when
+;; something at compile time first reads the name, and never when nothing does: instaparse.abnf's abnf-parser parses a whole
+;; grammar, and no macro reads it. Run at once, as before: a literal, a cell or a collection built by its constructor
+;; (ses-def-cell-head?), a def whose init calls a fn named with a final `!` (its effect is what a macro may read, not the
+;; value) or derefs a cell (its value is the cell's at this point of the load), a def of a language namespace, a name led by `_` (a def for its effect), and a ^:dynamic or ^:macro name (its Var's metadata is read, not its value).
+(defn ses-bang? [x]
+  (if (reader-symbol? x)
+    (let [n (reader-symbol-name x) k (count n)] (or (= n "deref") (and (> k 1) (= (subs n (- k 1) k) "!"))))
+    (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)]
+        (loop [i 0] (if (< i n) (if (ses-bang? (form-nth x i)) true (recur (+ i 1))) false)))
+      false)))
+(defn ses-meta-key? [mf k]
+  (if (or (form-map? mf) (form-list? mf))
+    (let [n (form-count mf)]
+      (loop [i 0]
+        (if (< i n)
+          (let [e (form-nth mf i)]
+            (if (if (reader-keyword? e) (= (.-name e) k) (ses-meta-key? e k)) true (recur (+ i 1))))
+          false)))
+    (if (reader-keyword? mf) (= (.-name mf) k) false)))
+(defn ses-hold? [form ns]
+  (if (and (not @ses-saw-defmacro) (form-list? form) (> (form-count form) 2) (reader-symbol? (form-nth form 0))
+           (= (reader-symbol-name (form-nth form 0)) "def") (reader-symbol? (form-nth form 1)))
+    (let [nm (form-nth form 1)
+          mf (reader-symbol-meta-form nm)
+          init (form-nth form (- (form-count form) 1))]
+      (cond
+        (not (user-def-meta? ns)) false
+        (not (and (form-list? init) (> (form-count init) 0) (reader-symbol? (form-nth init 0)))) false
+        (ses-def-cell-head? (reader-symbol-name (form-nth init 0))) false
+        (string-starts-with? (reader-symbol-name nm) "_") false
+        (ses-bang? init) false
+        (or (ses-meta-key? mf "dynamic") (ses-meta-key? mf "macro")) false
+        :else true))
+    false))
+;; the held def's Var, interned in its namespace with no root: resolve finds it, and its first deref runs the init
+(defn ses-hold! [nm] (do (vs.core/prog-h-def-var! (vs.core/rt-var-named nm)) nil))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
 ;; Clojure macroexpands a top-level form — its head, to the fixpoint — and a `(do …)` is then not one form but its forms:
 ;; each is expanded, compiled and RUN before the next is looked at. That, and nothing about macros, is why a macro may

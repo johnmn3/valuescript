@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-reset-vals-once
 source src/vs/core.vs
 span sha256:8a2a5712421c60505863fc2f28fe213ac8a23e60824589a01e36db91fe2f752a 369
-module fn fn.wasm sha256:8de41ed0861588ce0a9b612805ec18ba8094af6c495c0b38e612ccdccbebe934 1836 kind=1
+module fn fn.wasm sha256:ca3c2941699a1f75152c1b79b7efacd98ec45da8d9ecc219e11e32ce0e04705d 2151 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -25,13 +25,19 @@ leaf fn 18 "vs.core/rt-atom-retire!"
 leaf fn 19 "watches"
 leaf fn 20 "vs.core/rt-map?"
 leaf fn 21 "watch-order"
-leaf fn 22 "vs.core/prog-h-state-notify-w"
-leaf fn 23 "vs.core/rt-vec-lit"
-leaf fn 24 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 22 "vs.core/rt-vcount"
+leaf fn 23 "vs.core/rt-seqat"
+leaf fn 24 " vs-watch-call"
+leaf fn 25 "vs.core/rt-var-find"
+leaf fn 26 "vs.core/rt-nil"
+leaf fn 27 "vs.core/-c2-get3"
+leaf fn 28 "vs.core/rt-vec-lit"
+leaf fn 29 "vs.core/rt-call2"
+leaf fn 30 "greater-than"
+leaf fn 31 "swap!: CAS retry cap (1000) exhausted"
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple [:any :call-any] t1]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-reset-vals-once" ["a" "v"] [1 :any "op do"]]
 cost none :any 1

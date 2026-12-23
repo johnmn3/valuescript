@@ -16,7 +16,6 @@ leaf clo-2514a373be49cbe6 6 "vs.core/prog-h-partitionv-all"
 leaf clo-2514a373be49cbe6 7 "vs.core/frame-create"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-vtake
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-partitionv-all" ["n" "step" "c"] [1 :any "no-axiom vs.core/lazy-seq*"]]
 cost none :any 1

@@ -16,7 +16,6 @@ leaf fn 9 "vs.analyzer/ty-order"
 leaf fn 10 "conj"
 leaf fn 11 "vs.analyzer/ty-order-in"
 leaf fn 12 "count"
-type 1 [:all [t0 t1] [[:Assoc t0 [:key :v] :long t1]] [:fn [[:nil t0] [:or :nil [:tuple :long :nil [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-put!" ["name" "e"] [1 :let "v" [2 :any "no-axiom +"] [3 :any "op do"]]]
 cost none :any 2

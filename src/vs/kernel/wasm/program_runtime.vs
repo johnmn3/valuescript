@@ -28978,6 +28978,41 @@
      ;; special names and its last resort: a VAR derefs through it (UP1 A5). A name a var block holds is no name the
      ;; core's walk can see, so it must never reach $fnval's mint (boot.wat §5.9: a closure's cid is a constant, a
      ;; relocated leaf or a forwarded param — a loaded one turned the mint rule off, and the land refused the coarse core)
+     ;; THE HELD VALUE DEF (John's ruling 2026-12-22): THE SESSION's library mint installs a library's (def x <computed>) as
+     ;; a fn of no args and does not run it (boot.vs ses_hold); the loader publishes that fn under "\x01dv:" + the name
+     ;; (vr-row-record). The name has no root, so its first read misses, comes here, and runs the init: once, as the def at
+     ;; load would have, with *ns* the def's own namespace. Its record stores the root, which is the answer. A name nothing
+     ;; reads never runs. The mark is taken before the call (a CAS), so an init that reads its own name reads it as unbound.
+     ;; A session compiles on one thread; a program holds nothing: cell 564 is 0, and a miss costs the one load.
+     ;; MEASURED before: docs/receipts/k6-harvest-held-defs.md
+     (wasm/defn- held_def [name]
+       (wasm/let [k 0 h 0 i 0 j -1 n 0 ln 0 o 0 x 0]
+         (wasm/when (wasm/zero? (wasm/i32-load 564)) (wasm/return 0))
+         (wasm/set! k (intern_leaf (scat (mklit 980837377 0 4) name)))   ;; "\x01dv:"
+         (wasm/set! h (vars/vr-find-root k))
+         (wasm/when (wasm/zero? h) (wasm/return 0))
+         (wasm/when (nilp h) (wasm/return 0))
+         (wasm/when (wasm/zero? (vars/vr-cas k h (box_nil 0))) (wasm/return 0))
+         (wasm/set! n (kernel/string_length name))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (wasm/= (pg_string_byte_at name i) 47)
+               (wasm/set! j i)
+               (wasm/br d))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/set! ln (intern_leaf (mklit (wasm/i64-const "0x64616f6c2d737620") 7564845 11)))   ;; " vs-load-ns"
+         (wasm/set! o (vars/vr-find-root ln))
+         (wasm/when (wasm/> j 0) (wasm/drop (vars/vr-set ln (ssub name 0 j))))
+         (wasm/set! x
+           (wasm/block caught :- :i32
+             (wasm/try-table :- :i32 [[:catch f1gap caught]]
+               (wasm/drop (closures/clo-invoke0 h))
+               -1)))
+         (wasm/when o (wasm/drop (vars/vr-set ln o)))
+         (wasm/when (wasm/not= x -1) (wasm/throw f1gap x))
+         (vars/vr-find-root name)))
      (wasm/defn- var_lookup [name]
        (wasm/let [v 0 i 0 n 0]
          ;; the registry's own read (vars/vr-find-str): this thread's binding first, else the table's row, its
@@ -28986,6 +29021,8 @@
          ;; until 2026-10-15 (see the note at $bcache): the cache strode 8-byte rows over the 12-byte registry
          ;; and its hits took no mark.
          (wasm/set! v (vars/vr-find-str name))
+         (wasm/when v (wasm/return v))
+         (wasm/set! v (held_def name))   ;; THE HELD VALUE DEF
          (wasm/when v (wasm/return v))
          ;; an UNQUALIFIED miss reads the prelude's namespace — clojure.test's runtime
          ;; (vs1_clojure_test.vs, no ns form) registers its defs as `user/<name>`, and the JS runtime served
@@ -92284,6 +92321,7 @@
      (wasm/defn f1307 {:export "prog:vs.core/rt-var-root"} [v]
        (wasm/let [x 0]
          (wasm/set! x (vars/vr-find-root (wasm/i32-load v :offset 24)))
+         (wasm/when (wasm/zero? x) (wasm/set! x (held_def (wasm/i32-load v :offset 24))))   ;; THE HELD VALUE DEF
          (wasm/when (wasm/zero? x) (wasm/return (wasm/i32-load v :offset 36)))
          (wasm/when (nilp x)
            (wasm/when (wasm/bit-and (var_flags v) 1)

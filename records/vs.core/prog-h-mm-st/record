@@ -6,7 +6,6 @@ module fn fn.wasm sha256:31ee3c3440c5ca8248a557edd933346d066774ab3459b32b3e91e78
 leaf fn 0 "vs.core/rt-mfn-methods"
 leaf fn 1 "vs.core/deref"
 inline vs.core/prog-h-mm-atom
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-find"]]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-mm-st" ["mf"] [1 :any "no-axiom vs.core/deref"]]
 cost none :any 1

@@ -20,7 +20,6 @@ leaf fn 13 "w"
 leaf fn 14 "vs.analyzer/eo-rch"
 inline vs.analyzer/eo-cell-unt!
 inline vs.analyzer/eo-flag?
-type 1 [:fn [[] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-settle!" [] [1 :let "n" [2 :any "no-axiom count"] [3 :any "op do"]]]
 cost none :any 2

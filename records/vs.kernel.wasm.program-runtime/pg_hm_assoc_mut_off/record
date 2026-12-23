@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_hm_assoc_mut_off
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4c76f83217b9aab639f427bc3039b8d5c51cc4c55c6e31928126c312dc5c7a24 665
-module kbody k1.body sha256:3bc5e182a454a6b614701f1b54407a457f4e83803548b5ed35e957120a30d14d 84 mode=k1
+module kbody k1.body sha256:bac2e5188ace4f3c95721f6155633a33a94fba73906197cdeca65700393394a3 84 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

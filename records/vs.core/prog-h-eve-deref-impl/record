@@ -16,7 +16,6 @@ leaf fn 9 "vs.core/-atom?"
 leaf fn 10 "vs.core/deref"
 leaf fn 11 "-deref"
 inline vs.core/prog-h-eve-proto-impl
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-atom-new"]]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-eve-deref-impl" ["x"] [1 :any "no-axiom vs.core/prog-h-eve-proto-impl"]]
 cost none :any 1

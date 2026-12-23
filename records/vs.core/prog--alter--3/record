@@ -5,7 +5,6 @@ span sha256:48c228178d14864f71ffec367d21fe432ed7142b40d3a3c3d40a7a2f2b14921d 52
 module fn fn.wasm sha256:b42acb5b7f52708b6f2b0b08cc73ef369d0556300ec7ce7a9c8cf3644b667268 383 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-alter"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--alter--3" ["r" "f" "a"] [1 :any "no-axiom vs.core/prog-h-alter"]]
 cost none :any 1

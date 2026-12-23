@@ -53,7 +53,6 @@ inline vs.analyzer/f6-fwd-count
 inline vs.analyzer/f6-fwd-forms-get
 inline vs.analyzer/f6-fwd-head-name?
 inline vs.analyzer/f6-fwd-read
-type 1 [:fn [[] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-fwd-discharge!" [] [1 :let "uns" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :let "cur" [7 :any "no-axiom deref"] [8 :let "n" [9 :if [10 :any "no-axiom nil?"] [11 :const 0] [12 :any "no-axiom form-count"]] [13 :any "op do"]]]]]]
 cost none :any 2

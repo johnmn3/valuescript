@@ -34,7 +34,6 @@ inline vs.core/prog--take-while--2
 inline vs.core/prog-h-sc-from
 inline vs.core/prog-h-sc-head
 inline vs.core/prog-h-sc-in?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any :call-any] t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-nil"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--subseq--5" ["sc" "st" "sk" "et" "ek"] [1 :let "s" [2 :any "no-axiom vs.core/prog-h-sc-head"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :any "no-axiom vs.core/prog--take-while--2"]]]]
 cost none :any 2

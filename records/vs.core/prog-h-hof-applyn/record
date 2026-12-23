@@ -27,7 +27,6 @@ leaf fn 20 "vs.core/rt-calln"
 leaf fn 21 "vs.core/rt-call0"
 inline vs.core/prog-h-hof-applyall
 inline vs.core/prog-h-hof-pushn
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:or :boolean :nil] [:any [:no-summary "vs.core/rt-lix"]] [:any [:no-summary "vs.core/rt-hof-len"]]] [:any [:no-summary "vs.core/rt-call1"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-hof-applyn" ["f" "pre" "pre?" "it" "n"] [1 :if [2 :var "pre?"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom vs.core/rt-call1"] [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom vs.core/rt-call2"] [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom vs.core/rt-call3"] [12 :any "no-axiom vs.core/prog-h-hof-applyall"]]]] [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom vs.core/rt-call0"] [16 :let "a" [17 :any "no-axiom vs.core/rt-hof-at"] [18 :if [19 :any "no-axiom <"] [20 :any "no-axiom vs.core/rt-call1"] [21 :let "b" [22 :any "no-axiom vs.core/rt-hof-at"] [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom vs.core/rt-call2"] [26 :let "d" [27 :any "no-axiom vs.core/rt-hof-at"] [28 :if [29 :any "no-axiom <"] [30 :any "no-axiom vs.core/rt-call3"] [31 :any "no-axiom vs.core/prog-h-hof-applyall"]]]]]]]]]]
 cost none :any 4

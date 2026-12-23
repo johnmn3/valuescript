@@ -15,7 +15,6 @@ leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-double"
 inline vs.analyzer/accumulator-3
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t4] [:Arith :add t3 :long t5]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long,any,long>any fn$t0
 typed 1 any,double,any,double>any fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member

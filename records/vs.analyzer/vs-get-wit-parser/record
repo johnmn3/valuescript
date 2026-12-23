@@ -6,7 +6,6 @@ module fn fn.wasm sha256:ea0c13fbd3e453164af0b9b1045d76300c2b7e8146d13f10b16e792
 module clo-2821994940550333 clo-2821994940550333.wasm sha256:b5a0f725ec1b4fda58acf3ecab2fa71d99f89833c93696a72c97af46bfbd24c6 357 kind=1 cid=clo-2821994940550333 capc=0 argc=2
 leaf fn 0 "clo-2821994940550333"
 leaf clo-2821994940550333 0 "vs.analyzer/vs-wit-parse"
-type 1 [:all [t0] [[:Join :string t0 :string]] [:fn [[] [:fn [[:string [:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]]]
 cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-get-wit-parser" [] [1 :fn []]]
 cost lp c.1 1

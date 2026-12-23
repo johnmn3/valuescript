@@ -7,7 +7,6 @@ leaf fn 0 "vs.analyzer/eo-form-entry"
 leaf fn 1 "vs.analyzer/eo-ent-summary"
 leaf fn 2 "\x02:effect"
 leaf fn 3 "get"
-type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-effect-of-form" ["form"] [1 :any "no-axiom get"]]
 cost none :any 1

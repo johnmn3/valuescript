@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--update-in--&
 source src/vs/core.vs
 span sha256:caaa9d8d74ca03b0c5fffb09657b05bf4464d31c0ed64247798481ce335f01a0 69
-module fn fn.wasm sha256:dde2cb4429aec4c86392af81d0bc104b8be021ee61b276eb1c4b5d07e7ed43e1 390 kind=1
+module fn fn.wasm sha256:6a4161c7afeefaf1086bba5e68ca7b94b390ba9aa0d55feb5210638a43443998 409 kind=1
 leaf fn 0 "vs.core/prog-h-sr-args"
 leaf fn 1 "vs.core/prog-h-hof-updn"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--update-in--&" ["v"] [1 :any "no-axiom vs.core/prog-h-hof-updn"]]
 cost none :any 1

@@ -245,6 +245,8 @@
      (wasm/import compiler/vs.analyzer/ses-load-now? [:i32])   ;; THE MACROS POSTURE: is this reader form loaded before the next? (Lane D's rule, U2.5)
      ;; THE TYPED ROWS (type-system unit 2, step 4): a form's typed / typed-call rows, armed before its stage 2 and taken back
      ;; after its emit (ses_unit, the X rows) — driver → corpus edges, as ses-load-now? is
+     (wasm/import compiler/vs.analyzer/ses-hold? [:i32 :i32])   ;; THE HELD VALUE DEF: does this value def wait for its first read? (ses_hold)
+     (wasm/import compiler/vs.analyzer/ses-hold! [:i32])   ;; … and its Var, interned with no root
      (wasm/import compiler/vs.analyzer/ty-typed-rows-arm! [])
      (wasm/import compiler/vs.analyzer/ty-typed-rows-take [])
      (wasm/import compiler/vs.analyzer/ses-top-unroll [:i32 :i32 :i32 :i32])   ;; THE TOP-LEVEL FORM: the request's forms with form i replaced by its `do`'s forms / its macro call's expansion, else the forms themselves (Clojure's Compiler.eval)
@@ -16421,6 +16423,35 @@
      ;; the session's count. A `(declare …)` analyzes and IRs as any form (its roots keep their indices) and emits no
      ;; record (ses_declare_p). Under an analyzer that still notes unresolved names to the F15 ledger (a frozen pair's),
      ;; the ledger is checked after each form's analysis, so the refusal lands at the form there too, and re-armed
+     ;; THE HELD VALUE DEF (John's ruling 2026-12-22, "skips library value definitions that no macro reads"): under THE
+     ;; LIBRARY MINT a value def whose init is computed (vs.analyzer/ses-hold?) is installed and not run — its record goes to
+     ;; the loader as a fn definition (ses_wrec's kind 1), named "\x01dv:" + its name before the load, so vr-row-record
+     ;; publishes the init as a fn of no args there. The first read of the name runs it (program_runtime.vs held_def); a name
+     ;; nothing reads never does. The record itself is the one the mint writes, held or run. A form of other than one value
+     ;; record, or of a name with a root already (a second def of it), runs now, as before
+     (wasm/defn- ses_hold {:return :none} [stg ss pf rec0]
+       (wasm/let [r 0 i 0 n 0 e 0 c 0 h 0 s 0]
+         (wasm/when (wasm/zero? (wasm/i32-load ss :offset 1512)) (wasm/return))
+         (wasm/when (wasm/zero? (ses_truthy (compiler/vs.analyzer/ses-hold? pf (wasm/i32-load ss :offset 1404)))) (wasm/return))
+         (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/set! n (ses_nrec stg))
+         (wasm/set! i rec0)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/when (wasm/zero? (wasm/i32-load e :offset 8))
+               (wasm/set! c (wasm/+ c 1))
+               (wasm/set! h i)
+               (wasm/set! s (wasm/i32-load e :offset 12)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/when (wasm/bit-or (wasm/not= c 1) (wasm/<=u s 65535)) (wasm/return))
+         (wasm/when (vars/vr-find-root s) (wasm/return))
+         (wasm/drop (program/rowname h (ses_key stg ss 980837377 s 0)))   ;; "\x01dv:"
+         (lk_bset (wasm/i32-load ss :offset 1524) h)
+         (wasm/i32-store 564 1)
+         (wasm/drop (compiler/vs.analyzer/ses-hold! s))))
      (wasm/defn- ses_unit {:return :none} [stg ss id src name load]
        (wasm/let [acc 0 why 0 pnf 0 pfi 0 pf 0 pct 0 pnode 0 pir 0 prn 0 prj 0 nd 0 len 0 prc 0 m0 0 nerr 0 dcl 0 r0 0
                   t0 :- :i64 0 t1 :- :i64 0 t2 :- :i64 0 tr :- :i64 0 pg0 0 pg1 0 pg2 0
@@ -16768,6 +16799,7 @@
                  (wasm/if (wasm/i32-load ss :offset 1504)
                    (wasm/do
                      (ses_exm stg ss 1)
+                     (ses_hold stg ss pf rec0)
                      (ses_exec stg ss id rec0)
                      (ses_exm stg ss 0))
                    (ses_exec stg ss id (wasm/i32-load ss :offset 1496)))
@@ -17460,7 +17492,7 @@
              (wasm/set! name (wasm/if def def store))
              (ses_wu ss fd 1)
              (ses_wu ss fd (wasm/i32-load e))
-             (ses_wu ss fd (wasm/if def 1 (wasm/if store 2 0)))
+             (ses_wu ss fd (wasm/if (wasm/bit-or (wasm/not= def 0) (lk_bget (wasm/i32-load ss :offset 1524) i)) 1 (wasm/if store 2 0)))   ;; a held value def (ses_hold): installed, not run
              (wasm/if name
                (wasm/do
                  (ses_wu ss fd (wasm/i32-load name :offset 16))
@@ -18103,6 +18135,8 @@
            (wasm/i32-store ss (alloc_or_die 4096) :offset 1516)   ;; the records table's 32,766 (rec_add): 2,048 B held 16,384 marks
            (wasm/memory-fill (wasm/i32-load ss :offset 1516) 0 4096)
            (wasm/i32-store ss 0 :offset 1520)
+           (wasm/i32-store ss (alloc_or_die 4096) :offset 1524)   ;; THE HELD VALUE DEFS (ses_hold), a bit a record
+           (wasm/memory-fill (wasm/i32-load ss :offset 1524) 0 4096)
            ;; … and THE INLINER off (01 "ils", program-runtime $il_root): a later form's call to an earlier defn stays a call,
            ;; through the name's stable slot, so a redefinition reaches it (THE REDEFINITION)
            (wasm/when (wasm/zero? macros)   ;; under `macros` THE INLINER stays on: no redefinition, a compile

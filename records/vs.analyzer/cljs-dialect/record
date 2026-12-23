@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:d36f032c87c5fb9575854132dc69fb30aecc2b18157af83c76558567454142b9 31
 module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
 leaf value 0 "atom"
-type 1 [:atom :boolean]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cljs-dialect" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_rowfill
 source src/vs/kernel/wasm/boot.vs
 span sha256:e0cc564a6a65a35fdc0e821bbb78f9c1ef6799cb632af5c43f1b84fcfafad9f5 27052
-module kbody k1.body sha256:11a19e31bc9d937bdc21140fc243f73a091d1fecdd0d68a969c1f167b20edc94 3585 mode=k1
+module kbody k1.body sha256:914bdd1163727918e269c590aa51133d53c702e8185fc84f9aeee28b0da1d0f5 3585 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--add-watch--3
 source src/vs/core.vs
-span sha256:332cbdb748033c2593ad8c9d57a89f0a4f10aaa45fd7c1640ad5558de4c1a156 797
-module fn fn.wasm sha256:f7077f62c5f22086cb2e7547e9f52a749156d9899ee57b3260c40c4c04d713f8 933 kind=1
+span sha256:96f1238fbe0bcc589780519bacb714c24e37c365123bfcdae8f6c3bf9a57bd7c 1172
+module fn fn.wasm sha256:b9bcef41e67b3049e3e91aacccd951871c291354aa292cec0884e7bc20533ad7 1176 kind=1
+module clo-b173e7a69852bbae clo-b173e7a69852bbae.wasm sha256:15fc5716a2bdcf1062b7c6299db8881b7603e5920400899d9380de8bbd0bf0b5 830 kind=1 cid=clo-b173e7a69852bbae capc=0 argc=2
 module clo-86852395c369cdf7 clo-86852395c369cdf7.wasm sha256:5aab91e338893cb034778793d9d8209710513e29b022d4d6940a805329e225e3 1869 kind=1 cid=clo-86852395c369cdf7 capc=0 argc=3
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-add-watch"
@@ -14,8 +15,20 @@ leaf fn 6 "vs.core/rt-scat"
 leaf fn 7 " cannot be cast to class clojure.lang.IRef"
 leaf fn 8 "vs.core/prog-h-throwable"
 leaf fn 9 "throw-error"
-leaf fn 10 "clo-86852395c369cdf7"
-leaf fn 11 "vs.core/prog-h-atom-meta-swap!"
+leaf fn 10 " vs-watch-call"
+leaf fn 11 "vs.core/rt-var-find"
+leaf fn 12 "vs.core/rt-nil?"
+leaf fn 13 "clo-b173e7a69852bbae"
+leaf fn 14 "vs.core/rt-var-put-absent!"
+leaf fn 15 "clo-86852395c369cdf7"
+leaf fn 16 "vs.core/prog-h-atom-meta-swap!"
+leaf clo-b173e7a69852bbae 0 "vs.core/rt-nil"
+leaf clo-b173e7a69852bbae 1 "vs.core/rt-var?"
+leaf clo-b173e7a69852bbae 2 "vs.core/rt-var-get"
+leaf clo-b173e7a69852bbae 3 "vs.core/rt-lazy?"
+leaf clo-b173e7a69852bbae 4 "vs.core/prog--cons"
+leaf clo-b173e7a69852bbae 5 "vs.core/prog-h-hof-lzapply"
+leaf clo-b173e7a69852bbae 6 "vs.core/prog-h-hof-apply-eager"
 leaf clo-86852395c369cdf7 0 "watches"
 leaf clo-86852395c369cdf7 1 "vs.core/rt-nil"
 leaf clo-86852395c369cdf7 2 "vs.core/rt-hm-get3"
@@ -34,10 +47,10 @@ leaf clo-86852395c369cdf7 14 "vs.core/rt-vcount"
 leaf clo-86852395c369cdf7 15 "vs.core/rt-seqat"
 leaf clo-86852395c369cdf7 16 "values-equal"
 leaf clo-86852395c369cdf7 17 "vs.core/rt-vconj"
+inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-iref-check
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-state-order-has?
-type 1 [:fn [[[:any :call-any] :string [:any :call-any]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--add-watch--3" ["a" "key" "f"] [1 :if [2 :any "no-axiom vs.core/rt-var?"] [3 :any "no-axiom vs.core/prog-h-var-add-watch"] [4 :any "op do"]]]
 cost none :any 2

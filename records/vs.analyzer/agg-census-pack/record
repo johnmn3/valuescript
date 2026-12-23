@@ -13,7 +13,6 @@ leaf fn 6 "vs.analyzer/agg-mark-epochs"
 leaf fn 7 "vs.analyzer/agg-mark-epoch"
 leaf fn 8 "vs.analyzer/agg-root-count"
 leaf fn 9 "vs.analyzer/accumulator-5"
-type 1 [:fn [[] [:any [:no-summary "vs.analyzer/make-vector"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/agg-census-pack" [] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/accumulator-5" [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.analyzer/make-vector" [6 :call "vs.analyzer/reader-accum-new"]] [7 :any "no-axiom deref"]] [8 :if [9 :any "no-axiom nil?"] [10 :call "vs.analyzer/make-vector" [11 :call "vs.analyzer/reader-accum-new"]] [12 :any "no-axiom deref"]] [13 :if [14 :any "no-axiom nil?"] [15 :call "vs.analyzer/make-vector" [16 :call "vs.analyzer/reader-accum-new"]] [17 :any "no-axiom deref"]] [18 :any "no-axiom deref"] [19 :any "no-axiom -"]]]]
 cost none :any 4

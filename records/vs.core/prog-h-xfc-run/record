@@ -2,9 +2,9 @@ vs-record 1
 name vs.core/prog-h-xfc-run
 source src/vs/core.vs
 span sha256:feafdf6f673542a547a2f9a3fabaf32db853c84011114816e1acbe905ae81104 661
-module fn fn.wasm sha256:dc73dd64d345a623ed53ac0ad37efa292383cf97860392e3067907ef695db1d1 2550 kind=1
-module clo-a731fe70dd7855c8 clo-a731fe70dd7855c8.wasm sha256:402e478ae328de2c376c5f2db2b61651b554f7a7dc92d098f6dbe05fe56a772e 429 kind=1 cid=clo-a731fe70dd7855c8 capc=0 argc=2
-module clo-d89063c63f23a8c5 clo-d89063c63f23a8c5.wasm sha256:e09709c14a90962d84356870b976509874c77291718d2c17b7962af59b0cc853 407 kind=1 cid=clo-d89063c63f23a8c5 capc=3 argc=1
+module fn fn.wasm sha256:5bafec70ababb0790a1c6debb7597cabc1c648c7136df83ebe322b90cfb2a021 2447 kind=1
+module clo-a731fe70dd7855c8 clo-a731fe70dd7855c8.wasm sha256:d7d9a031ecf56413834703cfbffd1f673a77bf5bec14351cbc55d79d325b8bc1 406 kind=1 cid=clo-a731fe70dd7855c8 capc=0 argc=2
+module clo-d89063c63f23a8c5 clo-d89063c63f23a8c5.wasm sha256:89f2dc239f8e622bfe683b50454e7f9bc3bc07c9af68c957c61d1b79357acccb 407 kind=1 cid=clo-d89063c63f23a8c5 capc=3 argc=1
 module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/prog-h-vsum-floor"
@@ -29,16 +29,13 @@ leaf fn 19 "\x02:vs.fold/c9-deopt"
 leaf fn 20 "vs.core/rt-ident?"
 leaf fn 21 "\x02:vs.fold/rerun"
 leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.core/num-double"
 leaf clo-a731fe70dd7855c8 0 "vs.core/rt-nil"
 leaf clo-a731fe70dd7855c8 1 "vs.core/prog-h-c9-comb"
 leaf clo-d89063c63f23a8c5 0 "vs.core/prog-h-xfc-slice"
 leaf clo-c48f74a222a0a6a9 0 "\x02:vs.fold/rerun"
 inline vs.core/prog-h-c9-small?
 inline vs.core/prog-h-vd-los
-type 1 [:fn [[[:any :call-any] [:any :recursive-type] :long [:any [:no-summary "vs.core/rt-trunc-div"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
-typed 0 any,any,long,long,any>any fn$t0
-typed 1 any,any,double,double,any>any fn$t1
+typed 0 any,any,long,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-xfc-run" ["v" "init" "ops" "ns" "tk"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "w" [4 :if [5 :if [6 :any "no-axiom <"] [7 :const :other] [8 :any "no-axiom not"]] [9 :const 1] [10 :any "no-axiom vs.core/prog--available-processors--0"]] [11 :if [12 :any "no-axiom <"] [13 :any "no-axiom vs.core/prog-h-xfc-sum"] [14 :if [15 :any "no-axiom vs.core/prog-h-c9-small?"] [16 :let "k" [17 :any "no-axiom vs.core/prog-h-vd-k"] [18 :let "on" [19 :any "no-axiom +"] [20 :let "r" [21 :any "no-axiom vs.core/prog-h-fold-site"] [22 :if [23 :any "no-axiom vs.core/rt-ident?"] [24 :const :other] [25 :var "r"]]]]] [26 :const :other]]]]]]
 cost none :any 2

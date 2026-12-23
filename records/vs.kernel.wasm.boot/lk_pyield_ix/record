@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_pyield_ix
 source src/vs/kernel/wasm/boot.vs
 span sha256:163569815b2560aea1cdf01d02ad48be8e59951599b1dcc6cc0515782e99ad65 442
-module kbody k1.body sha256:6257707436f6fcedeb566f3fa4aae0601a947f831c53f9b9498a2ecc1dba051a 84 mode=k1
+module kbody k1.body sha256:93795ac0922be01dd38e15f3a762eb1fd7869243289767d7cb0686e02ba5e7f8 84 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

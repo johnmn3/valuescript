@@ -16,7 +16,6 @@ leaf fn 9 "7"
 leaf fn 10 "8"
 leaf fn 11 "9"
 inline vs.analyzer/eo-digit
-type 1 [:fn [[:string] :long]]
 typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-int" ["s"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :if [4 :any "no-axiom ="] [5 :const -1] [6 :loop [["i" [7 :const 0]] ["v" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :call "vs.analyzer/eo-digit" [13 :any "no-axiom subs"]] [14 :if [15 :any "no-axiom <"] [16 :const -1] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom +"]]]] [20 :var "v"]]]]]]

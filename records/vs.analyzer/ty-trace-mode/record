@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:4ff24beb5bf627c9590caa467bbbddc3b000bc4111dcd6fcb0318a36a98c5ce8 28
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
 leaf value 0 "atom"
-type 1 [:atom :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-trace-mode" [] [1 :any "no typed core"]]
 cost none :any 1

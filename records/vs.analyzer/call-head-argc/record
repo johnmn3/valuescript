@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:2cd493f8dfac31490b780f37ed1ea1a14edc726df48fd13fb817b9f7f2de511f 30
 module value value.wasm sha256:e5db33cf09d8ab08e70b783a571fa8b0f424fcdef425bef6749673cf2382fb70 337 kind=2
 leaf value 0 "atom"
-type 1 [:atom :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/call-head-argc" [] [1 :any "no typed core"]]
 cost none :any 1

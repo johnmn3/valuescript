@@ -7,7 +7,6 @@ leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/f32!"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-double"
-type 1 [:all [t0 t1 t2] [[:Arith :add [:any :call-any] t0 t2]] [:fn [[[:any :recursive-type] t0 t1] :long]]]
 typed 0 any,long,any>long fn$t0
 typed 1 any,double,any>long fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103

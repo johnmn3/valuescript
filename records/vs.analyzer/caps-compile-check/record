@@ -15,7 +15,6 @@ leaf fn 8 "vs.analyzer/eo-entries-of"
 leaf fn 9 "vs.analyzer/caps-row-of"
 leaf fn 10 "vs.core/rt-passoc"
 leaf fn 11 "\x02:rows"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/caps-compile-check" ["src" "opts"] [1 :let "saved" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2

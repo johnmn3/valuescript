@@ -7,7 +7,6 @@ leaf fn 0 "count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "charCodeAt"
 leaf fn 3 "less-than"
-type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-str-lt" ["a" "b"] [1 :let "na" [2 :any "no-axiom count"] [3 :let "nb" [4 :any "no-axiom count"] [5 :let "n" [6 :if [7 :any "no-axiom <"] [8 :var "na"] [9 :var "nb"]] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "ca" [15 :any "op interop"] [16 :let "cb" [17 :any "op interop"] [18 :if [19 :any "no-axiom <"] [20 :const :other] [21 :if [22 :any "no-axiom >"] [23 :const :other] [24 :recur [25 :any "no-axiom +"]]]]]] [26 :any "no-axiom <"]]]]]]]

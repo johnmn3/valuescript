@@ -8,7 +8,6 @@ leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-count
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3] [:Join t1 t3 t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/form-slice" ["f" "i"] [1 :let "n" [2 :call "vs.analyzer/accumulator-count" [3 :var "f"]] [4 :loop [["k" [5 :var "i"]] ["acc" [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.analyzer/reader-accum-push" [12 :var "acc"] [13 :any "no-axiom form-nth"]]] [14 :var "acc"]]]]]
 cost none :callee 2

@@ -17,7 +17,6 @@ leaf fn 10 "str"
 leaf fn 11 "ex-info"
 leaf fn 12 "throw-error"
 inline vs.analyzer/ed-seq
-type 1 [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]] [:any [:no-instance :Num ":string"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ed-go" ["binding" "expr" "ctr"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.analyzer/accumulator-2" [4 :call "vs.analyzer/accumulator-1" [5 :call "vs.analyzer/accumulator-2" [6 :var "binding"] [7 :var "expr"]]] [8 :var "ctr"]] [9 :if [10 :any "no-axiom form-vector?"] [11 :call "vs.analyzer/ed-seq" [12 :var "binding"] [13 :var "expr"] [14 :var "ctr"]] [15 :if [16 :any "no-axiom form-map?"] [17 :call "vs.analyzer/ed-map" [18 :var "binding"] [19 :var "expr"] [20 :var "ctr"]] [21 :any "op throw"]]]]]
 cost none :any 2

@@ -8,7 +8,6 @@ leaf fn 1 "nth"
 leaf fn 2 "vs.analyzer/ty-pred-ins-vec"
 leaf fn 3 "get"
 inline vs.analyzer/ty-cyc-inside?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted t0] [:Counted t3] [:Counted t4] [:Get t1 t5 t6] [:Get t2 [:any [:no-instance :Seqable "[:tuple]"]] [:or :nil t4]] [:Seqable t0 t3] [:Seqable t3 :none] [:Seqable t4 t5]] [:fn [[t0 t1 t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cyc-closed?" ["ms" "in-grp" "prod"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/ty-cyc-inside?" [7 :call "vs.analyzer/ty-pred-ins-vec" [8 :any "no-axiom nth"]] [9 :var "in-grp"] [10 :var "prod"]] [11 :recur [12 :any "no-axiom +"]] [13 :const :other]] [14 :const :other]]]]
 cost none :any 4

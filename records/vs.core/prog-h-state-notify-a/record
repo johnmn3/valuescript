@@ -2,14 +2,22 @@ vs-record 1
 name vs.core/prog-h-state-notify-a
 source src/vs/core.vs
 span sha256:dc54ef0fc651e32a78b02076bc6abc26e34eae7ac694669593408c7821ae13af 140
-module fn fn.wasm sha256:7e4180be32c69d25fc19727da6978dd845671563ac190b4a04171fa3bf2747b7 440 kind=1
+module fn fn.wasm sha256:9d885bcbcea09c5980ea4946542db186e888297e2129ae4aaf0c0777e95663f2 801 kind=1
 leaf fn 0 "watches"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "watch-order"
-leaf fn 3 "vs.core/prog-h-state-notify-w"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-atom-peek"]] t1] :boolean]]]
+leaf fn 3 "vs.core/rt-vcount"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 " vs-watch-call"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/rt-call2"
+leaf fn 11 "greater-than"
+inline vs.core/prog-h-state-notify-w
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-notify-a" ["a" "old" "nv"] [1 :any "no-axiom vs.core/prog-h-state-notify-w"]]
 cost none :any 1
-layout none
+layout value
 minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

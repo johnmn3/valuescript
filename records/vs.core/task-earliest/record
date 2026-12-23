@@ -15,7 +15,6 @@ leaf fn 8 "vs.core/rt-seqat"
 leaf fn 9 "values-equal"
 leaf fn 10 "less-than"
 inline vs.core/task-timers
-type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/task-earliest" [] [1 :let "ts" [2 :any "no-axiom vs.core/deref"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]] ["best" [7 :const -1]] ["bd" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :any "no-axiom vs.core/rt-seqat"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :any "no-axiom <"]] [18 :recur [19 :any "no-axiom +"] [20 :var "i"] [21 :var "d"]] [22 :recur [23 :any "no-axiom +"] [24 :var "best"] [25 :var "bd"]]]] [26 :var "best"]]]]]]

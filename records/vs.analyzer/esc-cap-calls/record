@@ -16,7 +16,6 @@ leaf fn 9 "vs.analyzer/esc-cap-calls"
 leaf fn 10 "vs.analyzer/form-set?"
 inline vs.analyzer/esc-bare-name
 inline vs.analyzer/esc-name-in?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous] t0 [:any [:no-instance :Num ":string"]]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/esc-cap-calls" ["x" "cs" "ns" "depth"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "hs" [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "no-axiom nil?"] [15 :any "no-axiom reader-symbol-name"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom reader-symbol-name"] [19 :const nil]]] [20 :const nil]] [21 :if [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :any "no-axiom ="]] [26 :const nil] [27 :any "op do"]]]]] [28 :if [29 :let "or__0" [30 :any "no-axiom form-vector?"] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :let "or__1" [35 :any "no-axiom form-map?"] [36 :if [37 :var "or__1"] [38 :var "or__1"] [39 :call "vs.analyzer/form-set?" [40 :var "x"]]]]]] [41 :let "n'1" [42 :any "no-axiom form-count"] [43 :loop [["j" [44 :const 0]]] [45 :if [46 :any "no-axiom <"] [47 :any "op do"] [48 :const nil]]]] [49 :const nil]]]]
 cost none :any 2

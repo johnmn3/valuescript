@@ -1,0 +1,7 @@
+vs.core/prog-h-hof-apply
+vs.core/rt-nil
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.core/rt-var-put-absent!
+vs.macros/defn-core
+vs.macros/when-core

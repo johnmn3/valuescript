@@ -13,7 +13,6 @@ leaf fn 6 "vs.core/rt-vec-lit"
 leaf fn 7 "assoc"
 leaf fn 8 "reset!"
 leaf fn 9 "nth"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Conj t10 t4 t11] [:Conj t12 t13 t14] [:Conj t15 t16 t17] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t13] [:Counted t18] [:Counted t4] [:Counted t8] [:Join :nil t19 t20] [:Join [:tuple :string] t14 t12] [:Join [:tuple] t11 t10] [:Join [:tuple] t17 t15] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join [:vec t24] [:vec t13] [:tuple]] [:Join t20 :nil t22] [:Join t21 :nil t19] [:Join t22 :nil t23] [:Join t4 :nil t21] [:Seqable t1 t18] [:Seqable t13 t16] [:Seqable t15 t24] [:Seqable t18 t25] [:Seqable t25 t4] [:Seqable t4 t4] [:Seqable t8 t13]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-prelude-const-ret" ["nm" "t" "n"] [1 :let "by" [2 :any "no-axiom get"] [3 :let "hit" [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :any "no-axiom get"]] [8 :if [9 :any "no-axiom nil?"] [10 :let "r" [11 :call "vs.analyzer/ty-const-ret" [12 :var "t"] [13 :var "n"]] [14 :any "op do"]] [15 :any "no-axiom nth"]]]]]
 cost none :any 2

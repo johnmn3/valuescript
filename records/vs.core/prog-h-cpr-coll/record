@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr-coll
 source src/vs/core.vs
 span sha256:064be34bff28d5d6b77e653bc2a433ef6d4adb2628177223f656ce6ca30c1529 1447
-module fn fn.wasm sha256:1cdfb7a928399a3e88106cefeea5299ca253866735794fb0593452e41a474fb5 4529 kind=1
+module fn fn.wasm sha256:7dac7a689e322c102ab3f7a14229e1c323fccddc134b38ee583e8f68638b5191 4469 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-sorted?"
@@ -44,12 +44,9 @@ leaf fn 37 "]"
 leaf fn 38 "("
 leaf fn 39 ")"
 leaf fn 40 "vs.core/rt-lng-bits"
-leaf fn 41 "vs.core/num-double"
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-rec-fields
-type 1 [:fn [[[:any :call-any] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean] :long] [:any [:no-summary "vs.core/rt-scat"]]]]
 typed 0 any,any,long>any fn$t0
-typed 1 any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-cpr-coll" ["x" "st" "d"] [1 :let "lv" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "fs0" [4 :if [5 :any "no-axiom vs.core/rt-map?"] [6 :any "no-axiom vs.core/prog-h-rec-fields"] [7 :any "no-axiom vs.core/rt-nil"]] [8 :let "rh" [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :any "no-axiom vs.core/rt-nil"] [12 :any "no-axiom vs.core/rt-var-find"]] [13 :let "fs" [14 :if [15 :any "no-axiom vs.core/rt-nil?"] [16 :any "no-axiom vs.core/rt-nil"] [17 :var "fs0"]] [18 :let "deep" [19 :if [20 :any "no-axiom vs.core/rt-nil?"] [21 :const :other] [22 :any "no-axiom >="]] [23 :if [24 :any "no-axiom not"] [25 :let "rp" [26 :any "no-axiom vs.core/rt-call2"] [27 :any "no-axiom vs.core/rt-scat"]] [28 :if [29 :var "deep"] [30 :const :other] [31 :if [32 :any "no-axiom vs.core/rt-map?"] [33 :if [34 :any "no-axiom vs.core/rt-set?"] [35 :any "no-axiom vs.core/rt-scat"] [36 :let "lift" [37 :if [38 :any "no-axiom vs.core/rt-seqat"] [39 :let "h" [40 :any "no-axiom vs.core/rt-var-find"] [41 :if [42 :any "no-axiom vs.core/rt-nil?"] [43 :any "no-axiom vs.core/rt-nil"] [44 :any "no-axiom vs.core/rt-call1"]]] [45 :any "no-axiom vs.core/rt-nil"]] [46 :if [47 :any "no-axiom vs.core/rt-nil?"] [48 :any "no-axiom vs.core/rt-scat"] [49 :any "no-axiom vs.core/rt-scat"]]]] [50 :if [51 :any "no-axiom vs.core/prog-h-pred-vec?"] [52 :any "no-axiom vs.core/rt-scat"] [53 :any "no-axiom vs.core/rt-scat"]]]]]]]]]]]
 cost none :any 2

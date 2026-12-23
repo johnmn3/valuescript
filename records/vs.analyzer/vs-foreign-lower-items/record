@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer/vs-foreign-lower-items
 source src/vs/analyzer.vs
 span sha256:424d130fff4f05838517aa78d310dad59637d870b775c99bd92fe639a316437a 233
-module fn fn.wasm sha256:78db6a0b32cb85209f03bc75178be298f6f7aa678d74a08a57dc577edfe33f78 801 kind=1
+module fn fn.wasm sha256:89d07204c5cbc529433227f018f91c4f31d816c55a9185c7a80ee293b4d1d812 887 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/vs-foreign-lower"
 leaf fn 4 "vs.analyzer/reader-accum-push"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long :string] [:or :nil t0]]]]
+leaf fn 5 "vs.core/rt-lng-bits"
+typed 0 any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-foreign-lower-items" ["x" "start" "path"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "start"]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc"] [12 :call "vs.analyzer/vs-foreign-lower" [13 :any "no-axiom form-nth"] [14 :var "path"]]]] [15 :var "acc"]]]]]
 cost none :any 2

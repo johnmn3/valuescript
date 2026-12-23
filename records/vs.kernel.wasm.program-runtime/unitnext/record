@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/unitnext
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bc5943125a11cb86c05ec52df27186d8ed127b58ce0d7e4c2b7c677de28b8b86 122
-module kbody k1.body sha256:87300b5ebc749fc3441fa30ccd5287f9f2f5f7b9559b1d9b5b39b678bff8591d 30 mode=k1
+module kbody k1.body sha256:b9f5669a3570841fb17df023be3821c9374ba5f34941fd8f486b96f48913d0be 30 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

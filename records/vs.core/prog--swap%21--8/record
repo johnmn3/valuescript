@@ -2,14 +2,13 @@ vs-record 1
 name vs.core/prog--swap!--8
 source src/vs/core.vs
 span sha256:65697d38f841d9782fa3d49db29bf94d38930750cd85fc8d528a9be5d4986233 78
-module fn fn.wasm sha256:3e3a981d5586b153473c08d906c353f2fafca6313219425ed38f3effb37b3fd4 665 kind=1
+module fn fn.wasm sha256:352e09a2ba8e5f2485cbe0026133d4c32eac856bf66c47ef5af739f8df014d5e 679 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/rt-known-swap-fn?"
-leaf fn 2 "vs.core/rt-nil"
+leaf fn 2 "vs.core/prog-h-state-spread!"
 leaf fn 3 "vs.core/prog-h-state-commit-loop!"
 leaf fn 4 "vs.core/prog-h-state-swap-loop!"
 inline vs.core/prog-h-state-swapn
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--swap!--8" ["a" "f" "x" "y" "z" "p" "q" "r"] [1 :any "no-axiom vs.core/prog-h-state-swapn"]]
 cost none :any 1

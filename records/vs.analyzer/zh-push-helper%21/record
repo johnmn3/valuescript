@@ -13,7 +13,6 @@ leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-vector"
 leaf fn 8 "reset!"
 inline vs.analyzer/f1-acc-from
-type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-push-helper!" ["h"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :any "no-axiom reset!"]]]
 cost none :any 2

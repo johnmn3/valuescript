@@ -10,7 +10,6 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/eo-join"
 leaf fn 5 "?"
 leaf fn 6 "vs.analyzer/eo-ext"
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[t0] [:any :loop-widen]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-all-of" ["vs"] [1 :loop [["i" [2 :const 0]] ["out" [3 :any "op var"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/eo-join" [9 :call "vs.analyzer/eo-join" [10 :var "out"] [11 :any "no-axiom nth"]] [12 :call "vs.analyzer/eo-ext" [13 :any "no-axiom nth"] [14 :const :other]]]] [15 :var "out"]]]]
 cost none :any 3

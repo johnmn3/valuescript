@@ -1,0 +1,24 @@
+vs-record 1
+name vs.core/prog-h-state-spread!
+source src/vs/core.vs
+span sha256:4b0177b1cff808c45ecd5376d9ce573cdb47897b7debd4533622362500e293ca 193
+module fn fn.wasm sha256:9bb2b0511bbd82d1668f3c3186249fd66878f58eebcf4577950c7c73cb9a3186 621 kind=1
+module clo-694dbe70912eb315 clo-694dbe70912eb315.wasm sha256:4e0352dfb2881c83f020bc13ab3ec9bc5263978b2c6e891015c916f4e93c6076 804 kind=1 cid=clo-694dbe70912eb315 capc=0 argc=3
+leaf fn 0 " vs-try-spread"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "clo-694dbe70912eb315"
+leaf fn 4 "vs.core/rt-var-put-absent!"
+leaf fn 5 "vs.core/rt-nil"
+leaf clo-694dbe70912eb315 0 "vs.core/rt-var?"
+leaf clo-694dbe70912eb315 1 "vs.core/rt-var-get"
+leaf clo-694dbe70912eb315 2 "vs.core/rt-lazy?"
+leaf clo-694dbe70912eb315 3 "vs.core/prog--cons"
+leaf clo-694dbe70912eb315 4 "vs.core/prog-h-hof-lzapply"
+leaf clo-694dbe70912eb315 5 "vs.core/prog-h-hof-apply-eager"
+inline vs.core/prog-h-hof-apply
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-state-spread!" [] [1 :any "op do"]]
+cost none :any 1
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

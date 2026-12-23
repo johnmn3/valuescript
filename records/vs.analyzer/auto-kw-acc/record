@@ -8,7 +8,6 @@ leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/auto-kw-normalize"
 leaf fn 4 "vs.analyzer/reader-accum-push"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/auto-kw-acc" ["x" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "a"] [12 :call "vs.analyzer/auto-kw-normalize" [13 :any "no-axiom form-nth"] [14 :var "ns"]]]] [15 :var "a"]]]]]
 cost none :any 2

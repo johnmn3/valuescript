@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/coll-nth-total
 source src/vs/core.vs
-span sha256:f824ba04f484b32996b03bda3821babac5e5900fa55a0a7fe9e72c47977d89a1 1652
-module fn fn.wasm sha256:24441e55dd25ea3ab76fb469dfaba97e3d1cffc19b41630e01ec9c08e5638609 4846 kind=1
+span sha256:8b72194755e3e5230bdd98f49fe2714e79a4d45ede543ce519f23fc4d7ae58a0 1676
+module fn fn.wasm sha256:5973de2f5caec619251d840289228c759d9b7851a53381607567e4cf1350dbb4 4725 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/js-typeof"
 leaf fn 2 "number"
@@ -10,39 +10,37 @@ leaf fn 3 "string"
 leaf fn 4 "boolean"
 leaf fn 5 "object"
 leaf fn 6 "values-equal"
-leaf fn 7 "nth: index must be a number, got "
-leaf fn 8 "vs.core/__vs-strConcat"
-leaf fn 9 "hash-map"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/coll-node?"
-leaf fn 13 "vs.core/coll-lazy?"
-leaf fn 14 "vs.core/nth-carrier"
-leaf fn 15 "js/Array.isArray"
-leaf fn 16 "alength"
-leaf fn 17 "length"
-leaf fn 18 "greater-or-equal"
-leaf fn 19 "java.lang.IndexOutOfBoundsException"
-leaf fn 20 "nth: index out of bounds: "
-leaf fn 21 "vs.core/prog-h-throwable"
-leaf fn 22 "vs.core/num-double"
-leaf fn 23 "aget"
-leaf fn 24 "charAt"
-leaf fn 25 "vs.core/-c2-nth3"
-leaf fn 26 "vs.core/line-view?"
-leaf fn 27 "vs.core/rt-nan?"
-leaf fn 28 "vs.core/line-view-nth"
-leaf fn 29 "vs.core/rt-trunc"
-leaf fn 30 "vs.core/line-view-nth-d"
-leaf fn 31 "nth: unsupported collection type 0x"
-leaf fn 32 "vs.core/coll-hex-byte"
-leaf fn 33 "nth: can't apply to "
+leaf fn 7 "vs.core/coll-nth-index-error"
+leaf fn 8 "vs.core/coll-node?"
+leaf fn 9 "vs.core/coll-lazy?"
+leaf fn 10 "vs.core/nth-carrier"
+leaf fn 11 "js/Array.isArray"
+leaf fn 12 "alength"
+leaf fn 13 "length"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "java.lang.IndexOutOfBoundsException"
+leaf fn 16 "nth: index out of bounds: "
+leaf fn 17 "vs.core/__vs-strConcat"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/num-double"
+leaf fn 21 "aget"
+leaf fn 22 "charAt"
+leaf fn 23 "vs.core/-c2-nth3"
+leaf fn 24 "vs.core/line-view?"
+leaf fn 25 "vs.core/rt-nan?"
+leaf fn 26 "vs.core/line-view-nth"
+leaf fn 27 "vs.core/rt-trunc"
+leaf fn 28 "vs.core/line-view-nth-d"
+leaf fn 29 "java.lang.UnsupportedOperationException"
+leaf fn 30 "nth: unsupported collection type 0x"
+leaf fn 31 "vs.core/coll-hex-byte"
+leaf fn 32 "nth: can't apply to "
 inline vs.core/coll-nth-oob
 inline vs.core/consish?
-type 1 [:fn [[[:any :recursive-type] [:or :long :nil] [:any :recursive-type]] [:any [:interop "charAt"]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/coll-nth-total" ["coll" "idx" "not-found"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :const :other] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :const :other]]] [9 :any "op throw"] [10 :if [11 :any "no-axiom nil?"] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :var "not-found"]] [16 :if [17 :any "no-axiom vs.core/consish?"] [18 :any "no-axiom vs.core/nth-carrier"] [19 :let "t" [20 :any "no-axiom vs.core/js-typeof"] [21 :let "arr?" [22 :any "op call"] [23 :if [24 :if [25 :var "arr?"] [26 :const :other] [27 :any "no-axiom ="]] [28 :let "c" [29 :if [30 :var "arr?"] [31 :any "no-axiom alength"] [32 :any "op interop-prop"]] [33 :if [34 :if [35 :any "no-axiom <"] [36 :const :other] [37 :any "no-axiom >="]] [38 :if [39 :any "no-axiom nil?"] [40 :any "no-axiom vs.core/coll-nth-oob"] [41 :var "not-found"]] [42 :if [43 :var "arr?"] [44 :any "no-axiom aget"] [45 :any "op interop"]]]] [46 :if [47 :any "no-axiom ref-instance?"] [48 :let "tb" [49 :any "no-axiom type-byte"] [50 :if [51 :if [52 :any "no-axiom ="] [53 :const :other] [54 :any "no-axiom ="]] [55 :any "no-axiom vs.core/-c2-nth3"] [56 :if [57 :any "no-axiom vs.core/line-view?"] [58 :if [59 :any "no-axiom vs.core/rt-nan?"] [60 :if [61 :any "no-axiom nil?"] [62 :any "no-axiom vs.core/coll-nth-oob"] [63 :var "not-found"]] [64 :if [65 :any "no-axiom nil?"] [66 :any "no-axiom vs.core/line-view-nth"] [67 :any "no-axiom vs.core/line-view-nth-d"]]] [68 :if [69 :any "no-axiom nil?"] [70 :any "op throw"] [71 :var "not-found"]]]]] [72 :if [73 :any "no-axiom nil?"] [74 :any "op throw"] [75 :var "not-found"]]]]]]]]]]
+cost cir [0 :defn "vs.core/coll-nth-total" ["coll" "idx" "not-found"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :const :other] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :const :other]]] [9 :any "no-axiom vs.core/coll-nth-index-error"] [10 :if [11 :any "no-axiom nil?"] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :var "not-found"]] [16 :if [17 :any "no-axiom vs.core/consish?"] [18 :any "no-axiom vs.core/nth-carrier"] [19 :let "t" [20 :any "no-axiom vs.core/js-typeof"] [21 :let "arr?" [22 :any "op call"] [23 :if [24 :if [25 :var "arr?"] [26 :const :other] [27 :any "no-axiom ="]] [28 :let "c" [29 :if [30 :var "arr?"] [31 :any "no-axiom alength"] [32 :any "op interop-prop"]] [33 :if [34 :if [35 :any "no-axiom <"] [36 :const :other] [37 :any "no-axiom >="]] [38 :if [39 :any "no-axiom nil?"] [40 :any "no-axiom vs.core/coll-nth-oob"] [41 :var "not-found"]] [42 :if [43 :var "arr?"] [44 :any "no-axiom aget"] [45 :any "op interop"]]]] [46 :if [47 :any "no-axiom ref-instance?"] [48 :let "tb" [49 :any "no-axiom type-byte"] [50 :if [51 :if [52 :any "no-axiom ="] [53 :const :other] [54 :any "no-axiom ="]] [55 :any "no-axiom vs.core/-c2-nth3"] [56 :if [57 :any "no-axiom vs.core/line-view?"] [58 :if [59 :any "no-axiom vs.core/rt-nan?"] [60 :if [61 :any "no-axiom nil?"] [62 :any "no-axiom vs.core/coll-nth-oob"] [63 :var "not-found"]] [64 :if [65 :any "no-axiom nil?"] [66 :any "no-axiom vs.core/line-view-nth"] [67 :any "no-axiom vs.core/line-view-nth-d"]]] [68 :if [69 :any "no-axiom nil?"] [70 :any "op throw"] [71 :var "not-found"]]]]] [72 :if [73 :any "no-axiom nil?"] [74 :any "op throw"] [75 :var "not-found"]]]]]]]]]]
 cost none :any 3
 layout value collection
 minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

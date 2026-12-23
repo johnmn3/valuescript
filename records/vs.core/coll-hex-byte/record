@@ -7,7 +7,6 @@ leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "0123456789abcdef"
 leaf fn 2 "charAt"
 leaf fn 3 "vs.core/__vs-strConcat"
-type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2] [:Join t0 t2 t1]] [:fn [[t0] [:any [:interop "charAt"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/coll-hex-byte" ["b"] [1 :if [2 :any "no-axiom <"] [3 :any "op interop"] [4 :let "hi" [5 :loop [["h" [6 :const 0]] ["r" [7 :var "b"]]] [8 :if [9 :any "no-axiom >="] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom -"]] [13 :var "h"]]] [14 :any "no-axiom vs.core/__vs-strConcat"]]]]

@@ -12,7 +12,6 @@ leaf fn 5 "vs.analyzer/eo-rch"
 leaf fn 6 "count"
 leaf fn 7 "vs.core/rt-lng-bits"
 inline vs.analyzer/eo-flag?
-type 1 [:all [t0] [] [:fn [[:long t0] :long]]]
 typed 0 long,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-child" ["r" "k"] [1 :if [2 :call "vs.analyzer/eo-flag?" [3 :var "r"] [4 :const 4]] [5 :const -1] [6 :let "ch" [7 :any "no-axiom nth"] [8 :let "n" [9 :any "no-axiom count"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom nth"] [17 :recur [18 :any "no-axiom +"]]] [19 :const -1]]]]]]]

@@ -9,7 +9,6 @@ leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-zk"
 leaf fn 4 "vs.analyzer/ty-vars-walk"
 inline vs.analyzer/ty-zonk
-type 1 [:fn [[:none] [:tuple]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-vars" ["t"] [1 :call "vs.analyzer/ty-vars-walk" [2 :call "vs.analyzer/ty-zonk" [3 :var "t"]] [4 :op "vector" []]]]
 cost none :callee 2

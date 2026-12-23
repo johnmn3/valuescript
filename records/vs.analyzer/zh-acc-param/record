@@ -12,7 +12,6 @@ leaf fn 5 "vs.analyzer/make-vector"
 leaf fn 6 "vs.macros/add-binding-locals"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-is?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "reader-symbol-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-acc-param" ["ps" "n"] [1 :if [2 :if [3 :any "no-axiom form-vector?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :let "p" [7 :any "no-axiom form-nth"] [8 :if [9 :if [10 :any "no-axiom reader-symbol?"] [11 :any "no-axiom nil?"] [12 :const :other]] [13 :let "nm" [14 :any "no-axiom reader-symbol-name"] [15 :if [16 :any "no-axiom ="] [17 :const nil] [18 :if [19 :loop [["i" [20 :const 1]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :let "or__0" [25 :call "vs.analyzer/zh-is?" [26 :any "no-axiom form-nth"] [27 :const :other]] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :call "vs.analyzer/zh-binds?" [32 :any "no-axiom form-nth"] [33 :var "nm"]]]] [34 :const :other] [35 :recur [36 :any "no-axiom +"]]] [37 :const :other]]] [38 :var "nm"] [39 :const nil]]]] [40 :const nil]]] [41 :const nil]]]
 cost none :any 3

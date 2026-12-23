@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/wit-parse-type
 source src/vs/analyzer.vs
 span sha256:f6714c11e9994eed47661fd76749e47901fc02cc3673c0aa8eed517a19545c36 1269
-module fn fn.wasm sha256:845cf13673d2b2288297fa32904dcc181218a0f584442801acb8daf5bbd8c3b8 3334 kind=1
+module fn fn.wasm sha256:a0db26a2694140b60004a45c61465f61c30cc594c0e03cc373c7198ec272bcb1 3188 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
 leaf fn 2 "values-equal"
@@ -30,8 +30,6 @@ leaf fn 23 "generic"
 leaf fn 24 "vs.analyzer/wit-prim-name?"
 leaf fn 25 "prim"
 leaf fn 26 "ref"
-leaf fn 27 "vs.core/rt-lng-bits"
-leaf fn 28 "vs.core/num-double"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-count
@@ -43,9 +41,6 @@ inline vs.analyzer/wit-parse-result
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-kind
 inline vs.analyzer/wit-token-text
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]] :string] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-typed 0 any,long,any>any fn$t0
-typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/wit-parse-type" ["toks" "pos" "fnm"] [1 :let "t" [2 :call "vs.analyzer/wit-token" [3 :var "toks"] [4 :var "pos"]] [5 :if [6 :any "no-axiom not"] [7 :call "vs.analyzer/wit-error" [8 :var "fnm"] [9 :var "t"] [10 :any "no-axiom str"]] [11 :let "nm" [12 :call "vs.analyzer/wit-token-text" [13 :var "t"]] [14 :let "pos1" [15 :any "no-axiom +"] [16 :if [17 :call "vs.analyzer/wit-at?" [18 :var "toks"] [19 :var "pos1"] [20 :const :other] [21 :const :other]] [22 :let "argsp" [23 :call "vs.analyzer/wit-parse-type-args" [24 :var "toks"] [25 :any "no-axiom +"] [26 :var "fnm"]] [27 :let "args" [28 :call "vs.analyzer/wit-parse-node" [29 :var "argsp"]] [30 :let "pos2" [31 :call "vs.analyzer/wit-expect" [32 :var "toks"] [33 :call "vs.analyzer/wit-parse-pos" [34 :var "argsp"]] [35 :const :other] [36 :const :other] [37 :var "fnm"]] [38 :let "nargs" [39 :call "vs.analyzer/accumulator-count" [40 :var "args"]] [41 :let "a0" [42 :if [43 :any "no-axiom >"] [44 :any "no-axiom form-nth"] [45 :const nil]] [46 :let "a1" [47 :if [48 :any "no-axiom >"] [49 :any "no-axiom form-nth"] [50 :const nil]] [51 :if [52 :any "no-axiom ="] [53 :call "vs.analyzer/wit-parse-result" [54 :call "vs.analyzer/accumulator-2" [55 :const :other] [56 :var "a0"]] [57 :var "pos2"]] [58 :if [59 :any "no-axiom ="] [60 :call "vs.analyzer/wit-parse-result" [61 :call "vs.analyzer/accumulator-2" [62 :const :other] [63 :var "a0"]] [64 :var "pos2"]] [65 :if [66 :any "no-axiom ="] [67 :call "vs.analyzer/wit-parse-result" [68 :call "vs.analyzer/accumulator-3" [69 :const :other] [70 :var "a0"] [71 :var "a1"]] [72 :var "pos2"]] [73 :if [74 :any "no-axiom ="] [75 :call "vs.analyzer/wit-parse-result" [76 :call "vs.analyzer/accumulator-2" [77 :const :other] [78 :var "args"]] [79 :var "pos2"]] [80 :call "vs.analyzer/wit-parse-result" [81 :call "vs.analyzer/accumulator-3" [82 :const :other] [83 :var "nm"] [84 :var "args"]] [85 :var "pos2"]]]]]]]]]]]] [86 :if [87 :call "vs.analyzer/wit-prim-name?" [88 :var "nm"]] [89 :call "vs.analyzer/wit-parse-result" [90 :call "vs.analyzer/accumulator-2" [91 :const :other] [92 :var "nm"]] [93 :var "pos1"]] [94 :call "vs.analyzer/wit-parse-result" [95 :call "vs.analyzer/accumulator-2" [96 :const :other] [97 :var "nm"]] [98 :var "pos1"]]]]]]]]]
 cost none :callee 2

@@ -9,7 +9,6 @@ leaf fn 2 " (a compiler intrinsic: it can only be called, not used as a value \x
 leaf fn 3 " %))"
 leaf fn 4 "str"
 leaf fn 5 " in this context"
-type 1 [:all [t0] [] [:fn [[:string t0] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/unresolved-message" ["nm" "head?"] [1 :any "no-axiom str"]]
 cost none :any 1

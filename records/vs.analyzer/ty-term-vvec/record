@@ -13,7 +13,6 @@ leaf fn 6 "count"
 leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "vs.analyzer/ty-vset-into"
 leaf fn 9 "vs.analyzer/ty-cyc-vec"
-type 1 [:fn [[:none] [:vec :none]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-term-vvec" ["t"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom ="] [5 :any "vector-items"] [6 :op "vector" []]] [7 :let "v" [8 :call "vs.analyzer/ty-vvec-into" [9 :var "t"] [10 :op "vector" []]] [11 :if [12 :any "no-axiom <"] [13 :call "vs.analyzer/ty-cyc-vec" [14 :call "vs.analyzer/ty-vset-into" [15 :var "t"] [16 :op "map" []]]] [17 :var "v"]]]]]

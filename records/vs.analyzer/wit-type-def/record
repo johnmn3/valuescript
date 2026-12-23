@@ -9,7 +9,6 @@ leaf fn 2 "values-equal"
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/wit-name
 inline vs.analyzer/wit-types
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/wit-type-def" ["iface" "name"] [1 :let "types" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/wit-types" [6 :var "iface"]]] [7 :let "n" [8 :call "vs.analyzer/accumulator-count" [9 :var "types"]] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "t" [15 :any "no-axiom form-nth"] [16 :if [17 :any "no-axiom ="] [18 :var "t"] [19 :recur [20 :any "no-axiom +"]]]] [21 :const nil]]]]]]
 cost none :any 3

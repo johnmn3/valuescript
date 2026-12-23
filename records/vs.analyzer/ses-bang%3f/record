@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ses-bang?
+source src/vs/analyzer.vs
+span sha256:3506c24cf644f40e1732943415ff79e15fb7f7a754e3278a430b8c52e2a8dfc1 365
+module fn fn.wasm sha256:9ffd0d4a9da4f4474aa2e87b0d4dbdd96a3bebaa3717e291463157bd3da919f3 1803 kind=1
+leaf fn 0 "count"
+leaf fn 1 "deref"
+leaf fn 2 "values-equal"
+leaf fn 3 "greater-than"
+leaf fn 4 "subs"
+leaf fn 5 "!"
+leaf fn 6 "vs.analyzer/form-set?"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/ses-bang?"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/ses-bang?" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "n" [4 :any "no-axiom reader-symbol-name"] [5 :let "k" [6 :any "no-axiom count"] [7 :let "or__0" [8 :any "no-axiom ="] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "and__0" [13 :any "no-axiom >"] [14 :if [15 :var "and__0"] [16 :any "no-axiom ="] [17 :var "and__0"]]]]]]] [18 :if [19 :let "or__0'1" [20 :any "no-axiom form-list?"] [21 :if [22 :var "or__0'1"] [23 :var "or__0'1"] [24 :let "or__1" [25 :any "no-axiom form-vector?"] [26 :if [27 :var "or__1"] [28 :var "or__1"] [29 :let "or__2" [30 :any "no-axiom form-map?"] [31 :if [32 :var "or__2"] [33 :var "or__2"] [34 :call "vs.analyzer/form-set?" [35 :var "x"]]]]]]]] [36 :let "n'1" [37 :any "no-axiom form-count"] [38 :loop [["i" [39 :const 0]]] [40 :if [41 :any "no-axiom <"] [42 :if [43 :call "vs.analyzer/ses-bang?" [44 :any "no-axiom form-nth"]] [45 :const :other] [46 :recur [47 :any "no-axiom +"]]] [48 :const :other]]]] [49 :const :other]]]]
+cost none :any 2
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

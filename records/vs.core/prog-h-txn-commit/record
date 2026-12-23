@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-txn-commit
 source src/vs/core.vs
 span sha256:3dec79d9bf22011448c9b4af88f25243b9bedf9e79a1bb50ce314df18d82d043 729
-module fn fn.wasm sha256:84fc882ac77a818a0e421c7268191028c35c86e4a9962d4a9cbedcceb6a41cc4 1997 kind=1
+module fn fn.wasm sha256:98242a4de763a6b6c3d64d87d71f48abfd5fbbf00b59f0cea25da02fd230e045 2294 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-seqn"
 leaf fn 2 "vs.core/rt-accnew"
@@ -24,11 +24,16 @@ leaf fn 17 "vs.core/rt-txn!"
 leaf fn 18 "watches"
 leaf fn 19 "vs.core/rt-map?"
 leaf fn 20 "watch-order"
-leaf fn 21 "vs.core/prog-h-state-notify-w"
-leaf fn 22 "vs.core/prog-h-agent-dispatch"
+leaf fn 21 "vs.core/rt-vcount"
+leaf fn 22 " vs-watch-call"
+leaf fn 23 "vs.core/rt-var-find"
+leaf fn 24 "vs.core/-c2-get3"
+leaf fn 25 "vs.core/rt-vec-lit"
+leaf fn 26 "vs.core/rt-call2"
+leaf fn 27 "greater-than"
+leaf fn 28 "vs.core/prog-h-agent-dispatch"
 inline vs.core/prog-h-ref-validate
 inline vs.core/prog-h-state-notify
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqn"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-txn-commit" ["t"] [1 :let "w" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqn"] [5 :let "olds" [6 :any "no-axiom vs.core/rt-accnew"] [7 :any "op do"]]]]]
 cost none :any 2

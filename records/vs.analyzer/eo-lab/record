@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:8372b4c332edf128be7b2112584a568a7f9a1005fc7cf33db56b190abbefa114 21
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
 leaf value 0 "atom"
-type 1 [:atom :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-lab" [] [1 :any "no typed core"]]
 cost none :any 1

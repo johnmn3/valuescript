@@ -13,7 +13,6 @@ leaf fn 6 " overlap"
 leaf fn 7 "str"
 leaf fn 8 "vs.reader/reader-error!"
 inline vs.analyzer/vs-compile-error!
-type 1 [:all [t0] [] [:fn [[:string t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-lay-overlap" ["lname" "fields"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :any "op do"] [8 :const nil]]]]]
 cost none :any 2

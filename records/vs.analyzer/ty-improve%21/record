@@ -5,7 +5,6 @@ span sha256:4f9134beaf40037dbfa35f81986bae4d231bf17eb0cddbfdc7f8f1cbc167681d 139
 module fn fn.wasm sha256:06112d701c28caa3987965fc1f2cfb37f8197af65af5bb507e2fa746ba802c1d 496 kind=1
 leaf fn 0 "vs.analyzer/ty-improve-once!"
 leaf fn 1 "vs.analyzer/ty-solve!"
-type 1 [:fn [[] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-improve!" [] [1 :loop [["round" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :const nil]]]]
 cost none :any 4

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-coll-subvec
 source src/vs/core.vs
 span sha256:aae29e9cea737b914f473fc0e90e73f70794e2e410f058c3cec2a3a76f2a6339 379
-module fn fn.wasm sha256:8cf8d3bb2ce1f0e5d1861231f05ed094153f3dedc216ec5c37ba01a51945dae9 1138 kind=1
+module fn fn.wasm sha256:5ec47d12c6b8a29cbc5b2795cf16e875be899b6a2ffaaafe86e77f0034973aeb 1224 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-subvec"
 leaf fn 2 "vs.core/prog-h-tuple?"
@@ -18,7 +18,8 @@ leaf fn 11 "vs.core/rt-jstype"
 leaf fn 12 "vs.core/prog--str--2"
 leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
-type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]] :long :nil] [:any [:no-summary "vs.core/rt-vec0"]]]]
+leaf fn 15 "vs.core/rt-lng-bits"
+typed 0 any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-coll-subvec" ["v" "a" "b"] [1 :if [2 :any "no-axiom vs.core/line-view?"] [3 :any "no-axiom vs.core/line-view-subvec"] [4 :if [5 :any "no-axiom vs.core/prog-h-tuple?"] [6 :any "no-axiom vs.core/rt-vslice"] [7 :if [8 :any "no-axiom vs.core/rt-vec?"] [9 :let "r" [10 :any "no-axiom vs.core/rt-vslice"] [11 :if [12 :any "no-axiom vs.core/rt-ident?"] [13 :any "no-axiom vs.core/rt-root-with-meta"] [14 :var "r"]]] [15 :any "op throw"]]]]]
 cost none :any 2

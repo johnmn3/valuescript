@@ -9,7 +9,6 @@ leaf fn 1 "identity"
 leaf fn 2 "vs.core/prog--empty?--1"
 leaf fn 3 "clo-074039d7943c7787"
 leaf clo-074039d7943c7787 0 "vs.core/prog--with-bindings*--2"
-type 1 [:all [t0] [] [:fn [[[:fn [[] [:any [:no-summary "vs.core/rt-vec0"]]]]] [:fn [[] t0]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-convey" ["f"] [1 :let "m" [2 :any "no-axiom vs.core/prog-h-state-bsnap"] [3 :if [4 :any "no-axiom vs.core/prog--empty?--1"] [5 :var "f"] [6 :fn []]]]]
 cost none :any 2

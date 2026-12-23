@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-fnarg!
 source src/vs/analyzer.vs
 span sha256:0ec45ed21bfcb56acc708c9db3e07e7585efe7ddf5962e250c179baddd4e01f3 273
-module fn fn.wasm sha256:2de0b6566b7e9b993eac2beed19dde7271086ea10714ac532b5116b0c1c698fd 1685 kind=1
+module fn fn.wasm sha256:001caeae598ce5f438e3abecb81201f36ffe0ed549a9a8b7387a478d6f5f6c03 1774 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "fn"
@@ -21,10 +21,11 @@ leaf fn 14 "vs.analyzer/eo-inline-fn"
 leaf fn 15 "vs.analyzer/eo-walk"
 leaf fn 16 "vs.analyzer/eo-hold!"
 leaf fn 17 "vs.analyzer/eo-fncall!"
+leaf fn 18 "vs.core/rt-lng-bits"
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-label!
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:or :nil [:list [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]] [:vec [:or [:tuple :long :long :string] [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]]] [:vec [:tuple :long :long :string]]] [:any :ambiguous] :long] [:any :ambiguous]]]
+typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-fnarg!" ["x" "all" "env" "hold"] [1 :if [2 :call "vs.analyzer/eo-fn-lit?" [3 :var "x"] [4 :var "env"]] [5 :any "op do"] [6 :let "v" [7 :call "vs.analyzer/eo-walk" [8 :var "x"] [9 :var "env"]] [10 :any "op do"]]]]
 cost none :callee 2

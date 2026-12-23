@@ -5,7 +5,6 @@ span sha256:457fa963fee66c6514816b0b34c68e667964c249cd214024d5577be23a5edf8a 51
 module fn fn.wasm sha256:0dd34228e10087a06537b1b57bc474e2e66292323466751d4bbb3c4f1958a93f 364 kind=1
 leaf fn 0 "vs.core"
 leaf fn 1 "vs.reader-host/sym"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/par-v" ["nm"] [1 :call "vs.reader-host/sym" [2 :var "nm"] [3 :const :other]]]
 cost none :callee 1

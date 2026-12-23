@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:e633f6c3c9e8cc0e7e45e69af9aabe2ac2af4b49285050187bcae0efa35e6961 34
 module fn fn.wasm sha256:9bd5e0acb19fa27c4edffe4a8961366217c66335c40b4fc7c75093ff2eb69d56 348 kind=1
 leaf fn 0 "values-equal"
-type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-double?" ["id"] [1 :any "no-axiom ="]]
 cost none :any 1

@@ -6,7 +6,6 @@ module fn fn.wasm sha256:0b975f18ee63afac2a6ddee1b08c0bce23ead9324ed2bbcda6ca8c8
 leaf fn 0 "vs.core/num-float"
 leaf fn 1 "vs.core/prog--aset--3"
 inline vs.core/prog--float--1
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--aset-float--3" ["a" "i" "v"] [1 :any "op do"]]
 cost none :any 1

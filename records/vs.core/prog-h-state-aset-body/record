@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-aset-body
 source src/vs/core.vs
 span sha256:dfc0063d1077747cf7c8288d065a34b050f34bc0cb4083e12b948a5040635335 444
-module fn fn.wasm sha256:2a352af8a2288762bd975fb1ecfa8bb78b9b89eea5f9292fda2fb97c5954f783 1584 kind=1
+module fn fn.wasm sha256:891f1d35f532686163071b9725cf866f2d9f50e099af4dfb6744d95d65823a85 1923 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -24,10 +24,17 @@ leaf fn 17 "vs.core/rt-atom-retire!"
 leaf fn 18 "watches"
 leaf fn 19 "vs.core/rt-map?"
 leaf fn 20 "watch-order"
-leaf fn 21 "vs.core/prog-h-state-notify-w"
+leaf fn 21 "vs.core/rt-vcount"
+leaf fn 22 "vs.core/rt-seqat"
+leaf fn 23 " vs-watch-call"
+leaf fn 24 "vs.core/rt-var-find"
+leaf fn 25 "vs.core/rt-nil"
+leaf fn 26 "vs.core/-c2-get3"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.core/rt-call2"
+leaf fn 29 "greater-than"
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-aset-body" ["a" "v"] [1 :any "op do"]]
 cost none :any 1

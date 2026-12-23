@@ -7,7 +7,6 @@ leaf fn 0 "par__"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
 inline vs.analyzer/par-s
-type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader-host/sym"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/par-t" ["nm" "k"] [1 :call "vs.analyzer/par-s" [2 :any "no-axiom str"]]]
 cost none :any 2

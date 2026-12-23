@@ -14,9 +14,8 @@ leaf fn 7 "conj"
 leaf fn 8 "vs.core/rt-supersede"
 inline vs.analyzer/ty-bad
 inline vs.analyzer/ty-bad?
-type 1 [:fn [[:string] [:any :loop-widen]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-terms-of" ["raws"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :let "t" [7 :call "vs.analyzer/ty-term-of" [8 :any "no-axiom nth"]] [9 :if [10 :call "vs.analyzer/ty-bad?" [11 :var "t"]] [12 :call "vs.analyzer/ty-bad"] [13 :recur [14 :any "no-axiom +"] [15 :op "conj" ["any" "any"] [16 :var "acc"] [17 :var "t"]]]]] [18 :var "acc"]]]]
+cost cir [0 :defn "vs.analyzer/ty-terms-of" ["raws"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :let "t" [7 :call "vs.analyzer/ty-term-of" [8 :any "no-axiom nth"]] [9 :if [10 :call "vs.analyzer/ty-bad?" [11 :var "t"]] [12 :call "vs.analyzer/ty-bad"] [13 :recur [14 :any "no-axiom +"] [15 :any "conj-receiver"]]]] [16 :var "acc"]]]]
 cost none :any 5
 layout value
 minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

@@ -1,22 +1,17 @@
 vs-record 1
 name vs.core/prog-h-state-notify-w
 source src/vs/core.vs
-span sha256:3b162d1661b4dd3ca1fd72157cbf85b81569a668a5a3d7bbe740fcb250c38e76 269
-module fn fn.wasm sha256:b5d8edb5c9188c630d04266ea4e2fd6d3bf2eb8262eddd2c925dd06f6a7e5cd2 1122 kind=1
+span sha256:b34aeb17aba89f1d74893bc20b844a549345e975df3656ff74b8868e4db877ff 300
+module fn fn.wasm sha256:e0f1a9d78c996ceff70198d757c97d47c1a56af56315f5cec167f77d15a15844 721 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-vec-lit"
-leaf fn 5 "vs.core/rt-var?"
-leaf fn 6 "vs.core/rt-var-get"
-leaf fn 7 "vs.core/rt-lazy?"
-leaf fn 8 "vs.core/prog--cons"
-leaf fn 9 "vs.core/prog-h-hof-lzapply"
-leaf fn 10 "vs.core/prog-h-hof-apply-eager"
-leaf fn 11 "greater-than"
-inline vs.core/prog-h-hof-apply
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/rt-atom-meta-get"]] [:any [:no-summary "vs.core/rt-atom-meta-get"]] t0 [:any [:no-summary "vs.core/rt-atom-peek"]] t1] :boolean]]]
+leaf fn 2 " vs-watch-call"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/-c2-get3"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.core/rt-call2"
+leaf fn 8 "greater-than"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-notify-w" ["w" "ord" "a" "old" "nv"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "k" [8 :any "no-axiom vs.core/rt-seqat"] [9 :any "op do"]] [10 :any "no-axiom >"]]]]]
 cost none :any 2

@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:50cb14471e4fcd261d05b32afb92ac89266f1716cc1174ba64befd8814b771f4 116
 module fn fn.wasm sha256:9c0d1fadf97d92cec4ddacc2bbdfbd2491ce57d482bf2b0a07fe5a34ecf9ef07 838 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/core-dyn-applies?" ["sNs" "nm" "ns"] [1 :let "or__0" [2 :any "no-axiom not"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :any "no-axiom not"]]]]]]
 cost none :any 2

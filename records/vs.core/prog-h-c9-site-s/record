@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog-h-c9-site-s
 source src/vs/core.vs
 span sha256:cfe4f1ec5fe406f7dc5c33e8919e52fc85c7110b7282ff7e40f680a79fe97ce6 1030
-module fn fn.wasm sha256:53587f0d1d81258f36172121ddc37fff4a67f0807ca501e17b270f7c4e2fb3fe 3078 kind=1
-module clo-0bd2d94a901c0933 clo-0bd2d94a901c0933.wasm sha256:4e72e29ed9375fbd981bdbf1da226e2265d7a90cfa8c77848ec227252c35c1c9 405 kind=1 cid=clo-0bd2d94a901c0933 capc=2 argc=2
+module fn fn.wasm sha256:f2618239ed4733d7ee8934ec1ff04850171965ed45433412ac39f278bcc0c83a 3006 kind=1
+module clo-0bd2d94a901c0933 clo-0bd2d94a901c0933.wasm sha256:894d565144e80b1252ff09c1a361487f149579e50f2562d5c3ba890e0e997fdf 382 kind=1 cid=clo-0bd2d94a901c0933 capc=2 argc=2
 module clo-f40913a41dc06f81 clo-f40913a41dc06f81.wasm sha256:29a5180e2a277f484d0d62437be87f5576bf303cc36d185d09a137221a5d23f2 406 kind=1 cid=clo-f40913a41dc06f81 capc=3 argc=1
 module clo-b2567b734658c0d3 clo-b2567b734658c0d3.wasm sha256:69227e2ed5cca64761ab013ceaa1ce7162b25a6a4dfec225ce9b699d8639162b 1799 kind=1 cid=clo-b2567b734658c0d3 capc=4 argc=1
 leaf fn 0 "vs.core/prog-h-c9-one-slice?"
@@ -28,7 +28,6 @@ leaf fn 18 "clo-b2567b734658c0d3"
 leaf fn 19 "vs.core/prog-h-fold-site"
 leaf fn 20 "\x02:vs.fold/c9-deopt"
 leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "vs.core/num-double"
 leaf clo-0bd2d94a901c0933 0 "vs.core/prog-h-c9-comb"
 leaf clo-f40913a41dc06f81 0 "vs.core/prog-h-c9-slice"
 leaf clo-b2567b734658c0d3 0 "vs.core/rt-vec?"
@@ -51,9 +50,7 @@ inline vs.core/file-slice-desc?
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-seed
 inline vs.core/prog-h-c9-small?
-type 1 [:all [t0 t1 t2] [] [:fn [[:long [:any [:no-summary "vs.core/rt-nil"]] t0 t1 [:any [:no-summary "vs.core/rt-var-get"]] [:fn [[] :keyword]] t2] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 typed 0 long,any,any,any,any,any,any>any fn$t0
-typed 1 double,any,any,any,any,any,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-c9-site-s" ["code" "rf" "xf" "init" "coll" "rerun" "sl"] [1 :if [2 :any "no-axiom vs.core/prog-h-c9-one-slice?"] [3 :any "op call"] [4 :let "slices" [5 :any "no-axiom vs.core/prog-h-fold-slices-of"] [6 :let "acc0" [7 :if [8 :any "no-axiom <"] [9 :var "init"] [10 :any "no-axiom vs.core/prog-h-c9-seed"]] [11 :if [12 :any "no-axiom <"] [13 :any "op call"] [14 :if [15 :if [16 :any "no-axiom <"] [17 :if [18 :any "no-axiom ="] [19 :const :other] [20 :if [21 :any "no-axiom vs.core/rt-ident?"] [22 :const :other] [23 :any "no-axiom not"]]] [24 :const :other]] [25 :any "op call"] [26 :let "r" [27 :any "no-axiom vs.core/prog-h-fold-site"] [28 :if [29 :any "no-axiom vs.core/rt-ident?"] [30 :any "op call"] [31 :var "r"]]]]]]]]]
 cost none :any 2

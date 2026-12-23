@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-cas-once
 source src/vs/core.vs
 span sha256:e61edaf44fa749de9aee27e7af8c8964f203b0f8d3975e414f46dd2eb83911f1 286
-module fn fn.wasm sha256:ff4da279f560fd26d6eb5a0fcb6822a716c09a65457726cb499ca9270a31fcbc 1707 kind=1
+module fn fn.wasm sha256:a5a867788a622bd05ef2b6ae6ac88a6b78354b64599ba7993719d30c5ec6a800 2046 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -24,11 +24,18 @@ leaf fn 17 "vs.core/rt-atom-retire!"
 leaf fn 18 "watches"
 leaf fn 19 "vs.core/rt-map?"
 leaf fn 20 "watch-order"
-leaf fn 21 "vs.core/prog-h-state-notify-w"
-leaf fn 22 "vs.core/rt-atom-peek"
+leaf fn 21 "vs.core/rt-vcount"
+leaf fn 22 "vs.core/rt-seqat"
+leaf fn 23 " vs-watch-call"
+leaf fn 24 "vs.core/rt-var-find"
+leaf fn 25 "vs.core/rt-nil"
+leaf fn 26 "vs.core/-c2-get3"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.core/rt-call2"
+leaf fn 29 "greater-than"
+leaf fn 30 "vs.core/rt-atom-peek"
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-atom-peek"]] t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-cas-once" ["a" "old" "new"] [1 :any "op do"]]
 cost none :any 1

@@ -3,7 +3,6 @@ name vs.analyzer/long-str-chunk
 source src/vs/analyzer.vs
 span sha256:21b45bfb0465e8ac57b04947e096026c03e1a719d697c689562bc2f784937116 29
 module fn fn.wasm sha256:bff2c7306380b10a90dc86ecc326723ea5104c9d05e194f34457703cdb35d2b6 338 kind=1
-type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/long-str-chunk" [] [1 :const 4000]]

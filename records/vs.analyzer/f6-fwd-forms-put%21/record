@@ -15,7 +15,6 @@ leaf fn 8 "vs.analyzer/make-vector"
 leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "reset!"
 inline vs.analyzer/f1-acc-from
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-fwd-forms-put!" ["q" "init"] [1 :any "op do"]]
 cost none :any 1

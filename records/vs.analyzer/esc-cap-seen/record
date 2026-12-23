@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:4e7a287d802edaf3c7f071eb2e87b1fedb81c3bdc001fa22e90b76af123e40b4 28
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
 leaf value 0 "atom"
-type 1 [:atom [:tuple]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/esc-cap-seen" [] [1 :any "no typed core"]]
 cost none :any 1

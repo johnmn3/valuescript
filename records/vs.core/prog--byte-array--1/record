@@ -14,7 +14,6 @@ leaf fn 7 "vs.core/prog-h-arr-store"
 leaf fn 8 "vs.core/rt-accpush"
 leaf fn 9 "vs.core/prog--next"
 inline vs.core/prog-h-arr-1
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--byte-array--1" ["x"] [1 :any "no-axiom vs.core/prog-h-arr-1"]]
 cost none :any 1

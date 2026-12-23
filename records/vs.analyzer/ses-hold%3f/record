@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/ses-hold?
+source src/vs/analyzer.vs
+span sha256:1b2910550afaa0dc733a16f1009ad977e8899255e2d4f1136170a33f445f1b5a 794
+module fn fn.wasm sha256:1c8230fdaea322758a0a44582c4672f91d6aced707f40ca98892c220d8cbd075 3941 kind=1
+leaf fn 0 "vs.analyzer/ses-saw-defmacro"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "js-nth"
+leaf fn 6 "def"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "vs.analyzer-scope/nsc-lang?"
+leaf fn 11 "vs.analyzer/ses-def-cell-head?"
+leaf fn 12 "_"
+leaf fn 13 "vs.analyzer/ses-bang?"
+leaf fn 14 "dynamic"
+leaf fn 15 "vs.analyzer/ses-meta-key?"
+leaf fn 16 "macro"
+inline vs.analyzer/user-def-meta?
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/ses-hold?" ["form" "ns"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom form-list?"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom >"] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom reader-symbol?"] [16 :if [17 :var "and__3"] [18 :let "and__4" [19 :any "no-axiom ="] [20 :if [21 :var "and__4"] [22 :any "no-axiom reader-symbol?"] [23 :var "and__4"]]] [24 :var "and__3"]]] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :let "nm" [29 :any "no-axiom form-nth"] [30 :let "mf" [31 :call "vs.analyzer/reader-symbol-meta-form" [32 :var "nm"]] [33 :let "init" [34 :any "no-axiom form-nth"] [35 :if [36 :any "no-axiom not"] [37 :const :other] [38 :if [39 :any "no-axiom not"] [40 :const :other] [41 :if [42 :call "vs.analyzer/ses-def-cell-head?" [43 :any "no-axiom reader-symbol-name"]] [44 :const :other] [45 :if [46 :any "no-axiom string-starts-with?"] [47 :const :other] [48 :if [49 :call "vs.analyzer/ses-bang?" [50 :var "init"]] [51 :const :other] [52 :if [53 :let "or__0" [54 :call "vs.analyzer/ses-meta-key?" [55 :var "mf"] [56 :const :other]] [57 :if [58 :var "or__0"] [59 :var "or__0"] [60 :call "vs.analyzer/ses-meta-key?" [61 :var "mf"] [62 :const :other]]]] [63 :const :other] [64 :const :other]]]]]]]]]] [65 :const :other]]]
+cost none :any 3
+layout value
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd
