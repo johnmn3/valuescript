@@ -36,7 +36,7 @@ of a fresh `[i i]` costs 1,646 ns, of `{:a i :b i}` 2,137 ns, and of `(R. i 2)` 
 | **"We want C level speed"**, **"every trick in the book"** | 2026-11-05 Q3, Q4 | the standing priority |
 | **Full unboxing for all types; zero boxing for numbers** | 2026-11-30 10:40 and 11:32 AM ET | type-system units U1, U2 and N in progress |
 | **A whole-program type system that allocates only at the sink** | 2026-12-11 (`type-system/PLAN.md` §0) | units U1–U8 in progress; ownership as Perceus is recommended and **not decided** (§9.1) |
-| **In-place assoc for a sole holder** | APPROVED 2026-12-02 | built as a compile-time transient rewrite for loop accumulators (P9, `analyzer.vs:15390`). A runtime reuse of a block with one holder (audit rank 4: an exact count plus Lean's thread-mode bit) is **not built** |
+| **In-place assoc for a sole holder** | APPROVED 2026-12-02 | built as a compile-time transient rewrite for loop accumulators (P9, `analyzer.vs:15390`). A straight-line chain of assocs is built the same way (12-23, §7 B). A runtime reuse of a block with one holder (audit rank 4: an exact count plus Lean's thread-mode bit) is **ruled out** (12-23, §6) |
 | raw long past a run-time guard (P2); a def's value read without a hold (T8) | APPROVED 2026-12-02 (`OPTIMIZATION-IMPL-PLAN.md:23-24`) | CORRECTED the same day. **T8 is built**: a replaced root is permanent (`vars.vs:307`), a var's value is read as one word with no pin and no keep (`vars.vs:536`), a core fn's value answers from the fn-value memo (`program_runtime.vs:28965`, `:91370`), and the loop hoist is the analyzer's h8. **P2 is half built**: its protocol call-site cache is in (`rt-ptc-*`, `vars.vs:560`); the raw long argument and result past a run-time guard is not |
 
 ## 3. Proposed, unruled and unbuilt, aimed at the write itself
@@ -79,15 +79,20 @@ this direction is the ruling. One condition came with it: **an item that needs a
 | item | ruling | state |
 |---|---|---|
 | A. The per-thread arena for non-escaping temporaries | stands (11-24, 12-06) | built, measured (§7), not landed |
-| B. In-place reuse of a sole-holder block at run time | stands (12-02) | **held for John**, below |
+| B. In-place reuse of a sole-holder block at run time | **narrowed 12-23**: only where the compiler proves a single-owner assoc chain | built (§7), measured |
 | C. Persistent scratch beyond the stats table | stands (11-05) | built, measured (§7), not landed |
 | D. P2, T8 | stand (12-02) | T8 built; P2's raw half is the type lane's Unit 2 (§7) |
 | E1. The write-clock gate | **ruled by this direction** | built, measured (§7), not landed; the per-epoch key's shared counters with it (12-23) |
-| E2. Counts without atomics while a block has one thread | **ruled by this direction**, under the condition | **held for John**, below |
-| E3. Reclaim at the write where no reader can exist | **ruled by this direction**, under the condition | **held for John**, below |
+| E2. Counts without atomics while a block has one thread | **dropped 12-23** | not built |
+| E3. Reclaim at the write where no reader can exist | **dropped 12-23** | not built |
 | E4. T3, T6 | **ruled by this direction** | T3 built, T6 in part (§3) |
 
-**Why three are held.** Each needs a sentence of `memory-model.md` to change:
+**The ruling of 2026-12-23.** B, E2 and E3 stopped at that condition, and John answered, relayed in the perf lane's order:
+"Agreed: keep all three guarantees. E2 and E3 are dropped. B proceeds only where the compiler can prove a single-owner
+assoc chain." So a count of 1 is never read as proof of one reference, counts stay atomic, and the two-epoch wait
+stays. Do not propose E2 or E3 again without a new ruling.
+
+**Why the three stopped.** Each, as first framed, needs a sentence of `memory-model.md` to change:
 
 - **B.** "The count is exactly 1" does not say one reference exists. A form's intermediates live by their scope's log,
   not by a count (`memory-model.md` §THE TALLY: "A let opens none … its temporaries are logged by the enclosing" scope),
@@ -180,6 +185,24 @@ pair read ×1.011, with 5–10 % lost on several sequence-heavy probes, where th
 so the extra time was not extra work. Each pair was then linked three times from the same objects with its hot functions in
 three shuffled orders, and the museum run twice over all six modules: geomean **×0.972** (minima ×0.970; the 42 probes over 5 ms
 ×0.979), worst probe over 5 ms ×1.031. A single link's museum time therefore carries a few percent that is only code placement.
+
+### B. The assoc chain
+
+`(assoc (assoc m k1 v1) k2 v2)`, `(-> m (assoc k1 v1) (assoc k2 v2))` and `(assoc m k1 v1 k2 v2)` built one map a write. The
+answers between the writes have no name, so nothing else can hold them; that is the whole proof, and it is the form's
+(`analyzer.vs` ac-\*). The chain now writes one transient and seals it once (`core.vs` prog-h-ac-\*; `memory-model.md` §THE
+ASSOC CHAIN). `m` is never written, an inner answer that is bound to a name is left as it was, and no count is read.
+
+Measured on the shipped pair with the expansion written by hand, 20,000 a row, one run (`l` is the chain, `p` the calls as
+they were); every answer, its print order, its metadata and its identity when nothing changes are the same:
+
+| entries in `m` | 2 writes, p → l | 3 writes | 6 writes |
+| --- | --- | --- | --- |
+| 0 | 7,122 → 5,312 ns, 13.8 → 8.0 allocations | 8,183 → 7,084 ns, 19 → 11 | 17,783 → 14,412 ns, 38 → 21 |
+| 2 | 5,986 → 4,337 ns, 15 → 6 | 9,383 → 6,022 ns, 21 → 9 | 18,950 → 13,120 ns, 40 → 19 |
+| 8 | 6,931 → 5,016 ns, 15 → 6 | 10,665 → 7,431 ns, 21 → 9 | 22,906 → 16,412 ns, 42 → 20 |
+| 32 | 10,937 → 8,716 ns, 17 → 8 | 15,434 → 12,013 ns, 23 → 11 | 32,544 → 21,676 ns, 44 → 21 |
+| 400 | 16,315 → 16,296 ns, 18 → 9 | 19,534 → 16,605 ns, 25 → 12 | 38,774 → 25,076 ns, 47 → 22 |
 
 ### C. The key's leaf
 

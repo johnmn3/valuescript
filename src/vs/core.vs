@@ -10001,6 +10001,27 @@
           m (prog--meta--1 init)]
       (if (rt-nil? m) p (prog--with-meta--2 p m)))
     r))
+;; THE ASSOC CHAIN (John, 2026-12-23: in-place writes "only where the compiler can prove a single-owner assoc chain";
+;; analyzer.vs ac-* is the compile half, docs/memory-model.md THE ASSOC CHAIN). (assoc (assoc m k1 v1) k2 v2): the inner
+;; answer is an operand of the outer call and has no name, so nothing else can hold it. The site calls prog-h-ac-open for
+;; the first write, prog-h-ac-step for each between and prog-h-ac-last for the last. The first write that changes a
+;; PLAIN map with no metadata takes its transient (prog-h-lin-map?), the rest write that transient in place, and the last
+;; seals it: one map made where each assoc made its own. m itself is never written. As the written calls answer:
+;;   - a write of the value the key already holds answers its map (passoc's rule), so a chain that changes nothing
+;;     answers m, the very object;
+;;   - every other target — nil, a vector, a record, a sorted or flat map, a map with metadata, a set, a deftype, a
+;;     transient the program made — goes through prog--assoc--3, which answers or throws as it always has. A nil's or a
+;;     flat map's first answer is a plain map, and the next write opens it.
+;; Rule 11: the transient is made, written and sealed on one thread and no other frame can name it.
+(defn prog-h-ac-open [m k v]
+  (if (if (prog-h-lin-map? m) (if (rt-kroot? m) (rt-nil? (rt-root-meta m)) false) false)
+    (if (rt-ident? (-c2-get3 m k prog-h-lin-none) v)
+      m
+      (prog-h-assoc! (rt-transient m) k v))
+    (prog--assoc--3 m k v)))
+(defn prog-h-ac-step [t k v] (if (rt-transient? t) (prog-h-assoc! t k v) (prog-h-ac-open t k v)))
+(defn prog-h-ac-last [t k v]
+  (if (rt-transient? t) (prog--persistent!--1 (prog-h-assoc! t k v)) (prog--assoc--3 t k v)))
 (defn prog-h-coll-merge-with [f a0 b0]
   (let [a (if (rt-map? a0) a0 (flat-promote a0)) b (if (rt-map? b0) b0 (flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (rt-nil? b)

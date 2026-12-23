@@ -222,6 +222,20 @@ Number boxes are not in it: `tally_ds_box`, `tally_ds_promote` and `tally_hold_w
 `test/vs/dstack_test.vs`, but no frame emits them, because a box may only go there once every store it can reach promotes
 it.
 
+### THE ASSOC CHAIN — a write in place without reading a count (2026-12-23)
+
+John, 2026-12-23: "keep all three guarantees … B proceeds only where the compiler can prove a single-owner assoc chain."
+The three are: a count of 1 is not proof of one reference; counts and counted bits update atomically; a zero waits out
+the two-epoch margin. In-place reuse is therefore decided by the compiler or not at all — never by a block's count at run
+time.
+
+The proof is the form. In `(assoc (assoc m k1 v1) k2 v2)`, and between the writes of `(assoc m k1 v1 k2 v2)`, an
+answer is only an operand of the next write: it has no name, so no local, closure, collection, atom or thread can hold
+it. `analyzer.vs` (ac-\*) turns two or more such writes into one transient, written in place and sealed once
+(`core.vs` prog-h-ac-open / -step / -last), as THE LINEAR ACCUMULATOR does for a loop. The transient is an ordinary block of the open
+scope's log; its edits, its seal and what a throw leaves behind are the transients' own rules, and the tally sees nothing
+new. `m` itself is never written. An answer the program binds to a name ends the chain.
+
 ## Operator ruling, 2026-11-21 (ET) — allocate nothing, reclaim nothing, on every pathway
 
 Verbatim:

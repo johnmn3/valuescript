@@ -5217,6 +5217,62 @@
     (if direct?
       body
       (gd-let (let [b (gd-bind (reader-accum-new) t tn)] (gd-bind (if assoc? (gd-bind b k kn) b) x xn)) body))))
+;; ── THE ASSOC CHAIN AT THE CALL (John, 2026-12-23) ────────────────────────────────────────────────────────────────────
+;; "B proceeds only where the compiler can prove a single-owner assoc chain." The proof is the form: in
+;; (assoc (assoc m k1 v1) k2 v2) — and (-> m (assoc k1 v1) (assoc k2 v2)), which macroexpands to it — the inner answer is
+;; an operand of the outer call and has no name, so no later read, closure, collection or thread can hold it; in
+;; (assoc m k1 v1 k2 v2) the answers between the writes have none either. Two writes or more become
+;; (prog-h-ac-last (prog-h-ac-step … (prog-h-ac-open m k1 v1) …) kn vn) over core.vs's THE ASSOC CHAIN, which writes one
+;; transient in place and seals it once. A single assoc, and any inner answer that is bound to a name, is as it was.
+;; The sites are THE TRANSIENT WRITE DOOR's (td-head?): outside the language's own namespaces, so no corpus form compiles
+;; differently, and never where the namespace defines, excludes or redefines assoc. A nested form's operands keep their
+;; places, so they evaluate where they did. A flat form evaluates every operand before its first write: when one is
+;; neither a name nor a literal, all but the literals are bound first, in order. An even operand count (a dangling key) is
+;; leg-assoc-odd?'s, as before.
+(defn ac-call? [x scope ns]
+  (if (form-list? x)
+    (if (>= (form-count x) 4)
+      (if (= 0 (bit-and (form-count x) 1)) (td-head? (form-nth x 0) "assoc" x (form-count x) scope ns) false)
+      false)
+    false))
+(defn ac-chain? [head form scope ns]
+  (if (ac-call? form scope ns)
+    (if (> (form-count form) 4) true (ac-call? (form-nth form 1) scope ns))
+    false))
+(defn ac-lit? [x] (if (gd-lit? x) true (if (string? x) true (__vs-isNumberForm x))))
+(defn ac-write [fnm t k v] (make-list (accumulator-4 (vs.reader-host/sym fnm "vs.core") t k v)))
+;; x's i-th operand at its write: bound to a local of gensym number g when g > 0 and it is no literal
+(defn ac-opd [x i g] (let [a (form-nth x i)] (if (if (< 0 g) (not (ac-lit? a)) false) (reader-symbol (str "a" i "__ac" g)) a)))
+(defn ac-plain? [x]   ;; every key and value of the flat form x a name or a literal
+  (loop [i 2]
+    (if (< i (form-count x))
+      (let [a (form-nth x i)] (if (if (reader-symbol? a) true (ac-lit? a)) (recur (+ i 1)) false))
+      true)))
+;; x's writes, in order, over its target; last? — x is the chain's outermost call, whose last write seals. A target that
+;; is itself such a call is left open and written on (never bound: an open transient gets no name); where the operands
+;; are bound, the target is bound too, and is then a chain of its own, sealed
+(defn ac-form [x last? scope ns]
+  (let [n (form-count x)
+        g (if (if (= n 4) true (ac-plain? x)) 0 (mx-next-n))
+        in? (if (= g 0) (ac-call? (form-nth x 1) scope ns) false)
+        body (loop [i 2 t (if in? (ac-form (form-nth x 1) false scope ns) (ac-opd x 1 g))]
+               (if (< i n)
+                 (recur (+ i 2)
+                        (ac-write (if (if last? (= (+ i 2) n) false) "prog-h-ac-last"
+                                      (if (if in? true (< 2 i)) "prog-h-ac-step" "prog-h-ac-open"))
+                                  t (ac-opd x i g) (ac-opd x (+ i 1) g)))
+                 t))]
+    (if (= g 0)
+      body
+      (gd-let (loop [i 1 b (reader-accum-new)]
+                (if (< i n)
+                  (recur (+ i 1) (if (ac-lit? (form-nth x i)) b (reader-accum-push (reader-accum-push b (ac-opd x i g)) (form-nth x i))))
+                  b))
+              body))))
+;; the type checker reads a chain's write as the assoc it was written as: its type, and the name in a message
+(defn ac-type-name [nm]
+  (if (= nm "vs.core/prog-h-ac-last") "assoc"
+      (if (= nm "vs.core/prog-h-ac-step") "assoc" (if (= nm "vs.core/prog-h-ac-open") "assoc" nm))))
 ;; ── THE RESET DOOR AT THE CALL (P, 2026-12-09) ───────────────────────────────────────────────────────────────────────
 ;; A program namespace's (reset! a v) asks one kernel row at the site: rt-reset-door (program_runtime $pm_reset_door) runs
 ;; core.vs prog--reset!--2's direct arm itself — an atom or volatile with no meta atom: pin, write, gated flush, the mark
@@ -5305,6 +5361,8 @@
       (vs-analyze (td-form (form-nth form 1) nil (form-nth form 2) false) scope ns opts)
     (td-assoc-call? head form scope ns)                          ;; (assoc! t k v): the same door
       (vs-analyze (td-form (form-nth form 1) (form-nth form 2) (form-nth form 3) true) scope ns opts)
+    (ac-chain? head form scope ns)                               ;; (assoc (assoc m k v) k2 v2): THE ASSOC CHAIN AT THE CALL
+      (vs-analyze (ac-form form true scope ns) scope ns opts)
     (rd-reset-call? head form scope ns)                          ;; (reset! a v): THE RESET DOOR AT THE CALL
       (vs-analyze (rd-reset-form (form-nth form 1) (form-nth form 2)) scope ns opts)
     (reader-keyword? head)
@@ -8913,7 +8971,8 @@
         (= nm "vs.core/rt-clo-name") (= nm "vs.core/rt-aget1")) 2
     (or (= nm (subs "vs.core/rt-xf-new " 0 17)) (= nm (subs "vs.core/rt-vfn " 0 14)) (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
     (or (= nm "vs.core/rt-map-assoc") (= nm "vs.core/rt-map-dissoc") (= nm "vs.core/rt-set-assoc")
-        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")) 4
+        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")
+        (= nm "vs.core/prog-h-ac-open") (= nm "vs.core/prog-h-ac-step") (= nm "vs.core/prog-h-ac-last")) 4
     (or (= nm (subs "vs.core/rt-xf-new-n " 0 19)) (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
         (= nm "vs.core/rt-acc-sized")) 6
     (= nm "vs.core/rt-atom-write!") 13
@@ -32384,7 +32443,7 @@
   (let [op (.-op head)]
     (cond
       (= op "var")
-      (let [nm (.-name head)
+      (let [nm (ac-type-name (.-name head))
             k (if (nil? args) 0 (ty-call-kind nm))
             ats (if (nil? args) nil (ty-gen-kids cx args))]
         (cond
