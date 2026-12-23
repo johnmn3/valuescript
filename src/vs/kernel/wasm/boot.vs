@@ -17621,7 +17621,7 @@
                (wasm/when (lk_bget e i) (lk_bset incb i))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br cxl)))
-           (wasm/memory-fill e 0 2048)
+           (wasm/memory-fill e 0 4096)
            (wasm/i32-store ss 0 :offset 1520))
          (ses_redef stg ss incb)   ;; THE REDEFINITION: a pending definition of an installed name joins at once
          (wasm/set! ch 1)
@@ -18100,8 +18100,8 @@
            (wasm/i32-store ss (alloc_or_die 4096) :offset 1472)
            (wasm/i32-store ss stg :offset 1468)
            ;; THE CACHE UNDER EXEC's marks (ses_cexec): a bit a record, none marked
-           (wasm/i32-store ss (alloc_or_die 2048) :offset 1516)
-           (wasm/memory-fill (wasm/i32-load ss :offset 1516) 0 2048)
+           (wasm/i32-store ss (alloc_or_die 4096) :offset 1516)   ;; the records table's 32,766 (rec_add): 2,048 B held 16,384 marks
+           (wasm/memory-fill (wasm/i32-load ss :offset 1516) 0 4096)
            (wasm/i32-store ss 0 :offset 1520)
            ;; … and THE INLINER off (01 "ils", program-runtime $il_root): a later form's call to an earlier defn stays a call,
            ;; through the name's stable slot, so a redefinition reaches it (THE REDEFINITION)
