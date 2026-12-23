@@ -10309,7 +10309,7 @@
        (wasm/when (wasm/zero? (k7_collrootp x)) (wasm/return 0))
        (wasm/= (wasm/i32-load x :offset 16) x))
      (wasm/defn- kcc_entry [x own]
-       (wasm/+ (wasm/+ (tmemo 7 147456) 16384)
+       (wasm/+ (wasm/+ (tmemo 7 213008) 16384)
                (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor x own) -1640531535) 20) 5)))
      (wasm/defn- kcc_fill {:return :none} [x own r]
        (wasm/let [e 0 ox 0 ro 0]
@@ -26740,7 +26740,7 @@
            (wasm/set! k (wasm/bit-or b 1))
            ;; THE MULTIMETHOD'S ONE PASS ($ptc_at, $mm_rcv, $mm_kwget at the module's end): this thread's table base once,
            ;; the state word once while no program code runs, the door's receiver tests once
-           (wasm/set! tb (tmemo 7 147456))
+           (wasm/set! tb (tmemo 7 213008))
            (wasm/set! e (ptc_at tb k 0))
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) k) (wasm/zero? (wasm/i32-load e :offset 4)))
              (wasm/set! aw (kernel/tally_atom_now a))
@@ -29169,9 +29169,10 @@
            (wasm/when (closures/clo-is v) (wasm/return v))
            (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
            (wasm/return 0))
+         (wasm/when (rsc_none name) (wasm/return 0))   ;; no Var, and no name registered since that was found
          (wasm/set! v (vars/vr-find-str name))
          (wasm/when (wasm/zero? v) (wasm/set! v (redef_spread_var name)))   ;; K6: a spread site's "S &N"
-         (wasm/when (wasm/zero? v) (wasm/return 0))   ;; no Var: 0
+         (wasm/when (wasm/zero? v) (rsc_miss name) (wasm/return 0))   ;; no Var: 0
          (wasm/when (kernel/string_is_string name)
            (wasm/set! b (kernel/string_bytes_off name))
            (wasm/set! l (kernel/string_length name))
@@ -95604,7 +95605,7 @@
      ;; slot 1 (P--vs-fn: the kind cond, prog-h-proto-find, the interface hook, "default", Clojure's miss message) — and
      ;; only a type's own entry fills. Leaks bounded by the entries: at most 512 tables and values a thread holds.
      (wasm/defn- ptc_entry [name w]
-       (wasm/+ (tmemo 7 147456)
+       (wasm/+ (tmemo 7 213008)
                (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor name (wasm/* w -2048144789)) -1640531535) 23) 5)))
      ;; the fill: only when the table's own entry for w answers (re-read here under one pin with the Var's root and the
      ;; table's value, so the three words the entry keeps are one consistent read), both holds taken before the pin ends;
@@ -97105,6 +97106,67 @@
            (wasm/i32-store e v :offset 24)
            (wasm/when o (wasm/drop (kernel/tally_drop o))))
          v))
+     ;; THE SITE OF NO VAR. Most `:redef` sites of a loaded record name a definition of the image, which has no Var: the call
+     ;; asked the registry by content every time and was told so. MEASURED before (2026-12-23, pair cfceda763b7e7369,
+     ;; usermanager's compile session, 250 s sampled at 10 ms): 22 % of the session under redef-var's misses. The answers are
+     ;; kept in this thread's $tmemo 7 after its two tables (+147456), all of them for one registry value, which the table
+     ;; HOLDS (THE TALLY: one counted hold), so an equal word is the same value and no name was registered since:
+     ;;   [registry value : 4][stamp : 4][0 : 8], then 4096 entries [FNV-1a of the name's bytes : 8][length : 4][stamp : 4]
+     ;; An entry is told by its name's bytes, never by a leaf's offset; one of an older stamp is empty. (rule 12: per thread,
+     ;; no value of the program's in it, every word written before it is read, thrown away with the instance.)
+     (wasm/defn- rsc_hash {:return :i64} [s]
+       (wasm/let [h :- :i64 (wasm/i64-const "0xcbf29ce484222325") b 0 e 0]
+         (wasm/set! b (kernel/string_bytes_off s))
+         (wasm/set! e (wasm/+ b (kernel/string_length s)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u b e))
+             (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/i64-extend-i32-u (wasm/i32-load8-u b))) (wasm/i64-const "0x100000001b3")))
+             (wasm/set! b (wasm/+ b 1))
+             (wasm/br l)))
+         h))
+     (wasm/defn- rsc_ntab [] (wasm/+ (tmemo 7 213008) 147456))
+     (wasm/defn- rsc_nentry [tb :- :i32 h :- :i64]
+       (wasm/+ (wasm/+ tb 16)
+         (wasm/shl (wasm/bit-and (wasm/i32-wrap-i64 (wasm/bit-xor h (wasm/shr-u h (wasm/i64-const "32")))) 4095) 4)))
+     (wasm/defn- rsc_none [s]
+       (wasm/let [tb 0 e 0 h :- :i64 0]
+         (wasm/when (kernel/bnd_n) (wasm/return 0))
+         (wasm/when (wasm/<=u s 65535) (wasm/return 0))
+         (wasm/set! tb (rsc_ntab))
+         (wasm/when (wasm/zero? (wasm/i32-load tb)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load tb) (vars/vr-gen)) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
+         (wasm/set! h (rsc_hash s))
+         (wasm/set! e (rsc_nentry tb h))
+         (wasm/bit-and
+           (wasm/bit-and (wasm/= (wasm/i64-load e) h) (wasm/= (wasm/i32-load e :offset 8) (kernel/string_length s)))
+           (wasm/= (wasm/i32-load e :offset 12) (wasm/i32-load tb :offset 4)))))
+     ;; the fill, after a lookup that found none: the table's registry value made the current one, then the lookup again —
+     ;; the first may have read an older registry than the one the table now names
+     (wasm/defn- rsc_miss {:return :none} [s]
+       (wasm/let [tb 0 e 0 r 0 o 0 g -1 ok 0 h :- :i64 0]
+         (wasm/when (kernel/bnd_n) (wasm/return))
+         (wasm/when (wasm/<=u s 65535) (wasm/return))
+         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return))
+         (wasm/set! tb (rsc_ntab))
+         (wasm/when (wasm/not= (wasm/i32-load tb) (vars/vr-gen))
+           (wasm/set! g (kernel/retire_begin_read))
+           (wasm/set! r (vars/vr-gen))
+           (wasm/when (wasm/>u r 1)
+             (wasm/set! ok (wasm/not= (kernel/tally_hold r) 0)))
+           (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
+           (wasm/when (wasm/zero? ok) (wasm/return))
+           (wasm/set! o (wasm/i32-load tb))
+           (wasm/i32-store tb r)
+           (wasm/i32-store tb (wasm/+ (wasm/i32-load tb :offset 4) 1) :offset 4)
+           (wasm/when o (wasm/drop (kernel/tally_drop o))))
+         (wasm/when (wasm/bit-or (wasm/not= (vars/vr-find-str s) 0) (wasm/not= (redef_spread_var s) 0)) (wasm/return))
+         (wasm/set! h (rsc_hash s))
+         (wasm/set! e (rsc_nentry tb h))
+         (wasm/i64-store e h)
+         (wasm/i32-store e (kernel/string_length s) :offset 8)
+         (wasm/i32-store e (wasm/i32-load tb :offset 4) :offset 12)))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
