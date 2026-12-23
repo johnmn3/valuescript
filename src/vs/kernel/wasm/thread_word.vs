@@ -249,13 +249,20 @@
      (wasm/global ThreadUnsafe_THW_DS_LIM {:mut :i32} 0)    ;; the first byte past the region
      (wasm/global ThreadUnsafe_THW_DS_PROMOTED {:mut :i32} 0)   ;; stats: temporaries promoted on this thread (the escape count)
 
-     ;; _ds_claim() → 1 when this thread's region is claimed now, 0 when none could be (claim_regions at the ceiling, or no
-     ;; foreign record) — the marking order is pscr_claim_run's: the -1 tombstone first, the tag and count, 'FRGN' last
+     ;; _ds_claim() → 1 when this thread's region is claimed now, 0 when none could be (claim_regions at the ceiling) — the
+     ;; marking order is pscr_claim_run's: the -1 tombstone first, the tag and count, 'FRGN' last.
+     ;; NOT IN THE FOREIGN-REGION RECORD (2026-12-22; alloc.vs region_foreign_mark): the record is for a region whose first
+     ;; word may be a mapped file's byte, or past the file's end a SIGBUS. This region's first word is 'FRGN' for the
+     ;; instance's life — its 64-B header is written here and by nobody else — so each reader that asks the record first
+     ;; answers the same without it, from the word: tl_desc, eve_slot_check / _resolve / _resolve_held, _bp_gen,
+     ;; _pt_in_adopted and pm_cid_at want PAGE_MAGIC (or EVCT); region_foreign_p and free_block_off want FRGN with a count.
+     ;; What recording it cost: the record's first mark makes the slab's list region (1 MiB), and rt-nth-door and rt-get's
+     ;; door read slots in place only while there is none. MEASURED (native, stored-row loops, 100,000 a row, 4 runs,
+     ;; pair c96fffa6ac170d1f against 3c962a81719309be): vec-nth 27.9 → 78.8 ns, kw-lookup 47.1 → 115 ns.
      (wasm/defn- _ds_claim []
        (wasm/let [first :- :i32 0]
          (wasm/set! first (claim_regions 1))
          (wasm/when (wasm/< first 0) (wasm/return 0))
-         (wasm/when (wasm/zero? (region_foreign_mark first 1)) (wasm/return 0))
          (wasm/atomic-store :i32 first -1)
          (wasm/i32-store first 1263817540 :offset 8)   ;; 'DSTK'
          (wasm/i32-store first 0 :offset 12)

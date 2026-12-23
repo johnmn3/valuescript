@@ -96113,8 +96113,10 @@
      ;; eve_slot_resolve per level and once for the element: nine calls, four of them across the module edge.
      ;; THE PAGE'S OWN CID (P, 2026-12-10): a slot that carries a page CID is read here too — eve_slot_resolve's second
      ;; arm written out: the region at INNER_OFFSET (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
-     ;; PAGE_MAGIC and, at PHV2_PAGE_CID 4, the slot's 16 CID bytes, and the slab has no list region (REGION_FL_OFF 176's
-     ;; word <=u 1: region_in_foreign_run answers 0 unread). alloc.vs page_init stamps EVERY page region with its magic
+     ;; PAGE_MAGIC and, at PHV2_PAGE_CID 4, the slot's 16 CID bytes, and the region is no foreign run's (the record is
+     ;; asked, kernel region_in_foreign_run, only once a list region exists: REGION_FL_OFF 176's word >u 1. Until
+     ;; 2026-12-22 any list region answered 0 here and in $slot_fast, so one region freed or marked anywhere closed both
+     ;; reads for the process: vec-nth 27.9 → 78.8 ns, kw-lookup 47.1 → 115 ns). alloc.vs page_init stamps EVERY page region with its magic
      ;; and a fresh page CID (next_page_cid, alloc.vs:1397), and eve.vs _eve_page_cid_to copies it into every slot that
      ;; names a block of such a region — so the first arm alone held for no slot of a vector built in pages, and the
      ;; fused read missed every time. MEASURED before on pair 95dacd8c7b9c0544 (vec-nth, native, 69.5 ns; perf call
@@ -96131,7 +96133,6 @@
          (wasm/when (wasm/atomic-load :i32 148) (wasm/return 0))   ;; PAGE_TABLE_ROOT_OFF
          (wasm/when (wasm/atomic-load :i32 180) (wasm/return 0))   ;; SHA_TABLE_ROOT_OFF
          (wasm/when (wasm/>u (wasm/atomic-load :i32 164) 65535) (wasm/return 0))   ;; PR_TIER_POLICY_OFF
-         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/return 0))   ;; REGION_FL_OFF: a list region
          (wasm/when (wasm/atomic-load :i32 480) (wasm/return 0))   ;; KS_ENABLED_OFF: a keyed slab's words are the kernel's to read
          (wasm/set! n (wasm/i32-load c :offset 257))
          (wasm/when (wasm/< ix 0) (wasm/return 0))
@@ -96158,6 +96159,8 @@
              (wasm/do
                (wasm/when (wasm/<u nd 65536) (wasm/return 0))
                (wasm/when (wasm/>u nd m) (wasm/return 0))
+               (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1)   ;; REGION_FL_OFF: a list region, so a foreign record
+                 (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
                (wasm/set! r (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
                (wasm/when (wasm/not= (wasm/i32-load r) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
                (wasm/when (wasm/not= (wasm/i64-load r :offset 4) lo) (wasm/return 0))
@@ -96384,8 +96387,8 @@
      ;;     table (PAGE_TABLE_ROOT_OFF 148) nor a SHA table (SHA_TABLE_ROOT_OFF 180) — no region of it is adopted, so
      ;;     _pt_in_adopted answers 0 (vnth_fast's entry tests). 0 (an empty slot, a by-SHA one) is the kernel's.
      ;;   a page CID: INNER_OFFSET when the region at it (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
-     ;;     PAGE_MAGIC and the same 16 bytes at PHV2_PAGE_CID 4, inner inside memory by 32, and the slab has no list region
-     ;;     (REGION_FL_OFF 176's word <=u 1: region_in_foreign_run answers 0 unread) — the arm reads no table.
+     ;;     PAGE_MAGIC and the same 16 bytes at PHV2_PAGE_CID 4, inner inside memory by 32, and the region is no foreign
+     ;;     run's (asked only when the slab has a list region: $vnth_fast) — the arm reads no table.
      ;; Anything else (a CID of a page gone or elsewhere, a block page, a fault) is 0 and the kernel decides it as before,
      ;; and so is every slot of a keyed slab (KS_ENABLED_OFF 480 set: its words are read through the kernel's keystream).
      ;; alloc.vs page_init stamps every page region with PAGE_MAGIC and a page CID, so the second arm is the common one.
@@ -96404,7 +96407,8 @@
            (wasm/return nd))
          (wasm/when (wasm/<u nd 65536) (wasm/return 0))
          (wasm/when (wasm/>u nd (wasm/- (wasm/shl (wasm/memory-size) 16) 32)) (wasm/return 0))
-         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/return 0))   ;; REGION_FL_OFF: a list region
+         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1)   ;; REGION_FL_OFF: a list region, so a foreign record
+           (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
          (wasm/set! r (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
          (wasm/when (wasm/not= (wasm/i32-load r) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
          (wasm/when (wasm/not= (wasm/i64-load r :offset 4) lo) (wasm/return 0))

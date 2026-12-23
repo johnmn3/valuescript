@@ -201,8 +201,11 @@ One 1 MiB region a thread claims on first use (`src/vs/kernel/wasm/thread_word.v
   epoch and the free lists never learn of it.
 - **A run that cannot be had is a block.** No region, no room, or `VS_U1_OFF=dstack` answers 0; the row then allocates as
   it did before. `(vs.core/rt-ds-hits)` and `(vs.core/rt-ds-misses)` count the two on the calling thread.
-- **An address that escapes traps.** The region is marked foreign, as a scratch run is, so a counted store, hold or
-  region bind that meets one of its addresses reaches the scratch backstop (`eve.vs`). It is never freed under a holder.
+- **An address that escapes traps.** The region's first word says `FRGN`, as a scratch run's does, so a counted store,
+  hold or region bind that meets one of its addresses reaches the scratch backstop (`eve.vs`). It is never freed under a
+  holder. The region is not in the allocator's foreign-region record: that record is for regions whose first word may be a
+  mapped file's byte, and this one's never is. Recording it was the first build's mistake. It put the record's test on
+  every hold and release, and closed the in-place reads of `nth` and `get` for the whole process (the receipt, §7).
 
 Who takes runs:
 
