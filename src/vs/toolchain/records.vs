@@ -1825,6 +1825,23 @@
   (let [d (get vdef (subs nm 1))]
     (when (and (some? d) (not= d rid)) d)))
 
+(defn other-file-definer
+  "the request a fn record nm is a LATE body of, when request rid only called for it: rid's source defines nothing in nm's
+   namespace, and the first request to name nm (firstleaf) is of a source that does. nssrc: a namespace -> the sources
+   whose V rows define in it; src-of: a request -> its source. nil: no such request, and nm stays in rid.
+   A body carries the number of its form in the file that defined it, and a protocol's method fn has no V row to say
+   which file that is (its form prints the protocol). Left in rid, it joined rid's form of the same number. MEASURED
+   before (2026-12-22 ET, usermanager, pair f5e58ef8e00f64db): next.jdbc.protocols/unwrap, form 8 of protocols.clj, was
+   written as a record of default_options.clj with the modules of that file's form 8, `(extend-protocol p/Preparable …)`,
+   so installing unwrap extended a protocol not made yet: `RUN-TRIP form 10294 throw … swap: not an atom`. 13 of the
+   tree's 3,751 definitions were filed under the wrong source, 9 with another form's modules"
+  [nssrc firstleaf src-of nm rid]
+  (let [n (if (va? nm) (subs nm 3) nm)
+        i (index-of-byte n 47 1)
+        home (when (> i 0) (get nssrc (subs n 0 i)))
+        f (get firstleaf nm)]
+    (when (and (some? home) (some? f) (not (contains? home (src-of rid))) (contains? home (src-of f))) f)))
+
 (defn- units-of
   "records.py units_of: the definitions a session's dump holds, by its rows -> [units recs clos], units an ordered map
    source -> [unit atom …]"
@@ -1875,6 +1892,11 @@
                         (om-put o r0 (assoc k :req (some (fn [[rid lo hi]] (when (and (<= lo r0) (< r0 hi)) rid)) starts))))
                       (om) (om-entries (:kinfo p1)))
         vdef (reduce (fn [m f] (if (and (= (first f) "V") (starts? (nth f 7) "#'")) (assoc m (subs (nth f 7) 2) (to-int (nth f 1))) m)) {} rows)
+        src-of (fn [rid] (first (om-get reqsrc rid)))
+        nssrc (reduce (fn [m [nm rid]]
+                        (let [i (index-of-byte nm 47 1)]
+                          (if (and (> i 0) (in-req? rid)) (let [k (subs nm 0 i)] (assoc m k (conj (get m k #{}) (src-of rid)))) m)))
+                      {} vdef)
         firstleaf (reduce (fn [m [rid lo hi]]
                             (if (not (in-req? rid)) m
                                 (reduce (fn [m i]
@@ -1895,7 +1917,7 @@
                          (or (reduce (fn [m [rid lo hi]] (if (and (in-req? rid) (or (nil? m) (< lo m))) lo m)) nil starts) 0))
         kcov (atom (into (reduce (fn [s [r0 k]] (into s (range r0 (+ r0 (:nr k))))) #{} (om-entries kinfo))
                          (range first-mapped)))
-        walked (atom #{}) late (atom {}) orphan (atom []) cur-dr (atom nil) cur-form (atom nil)
+        walked (atom #{}) late (atom {}) orphan (atom []) cur-dr (atom nil) cur-form (atom nil) cur-late (atom false)
         late-add! (fn [dr x] (swap! late (fn [m] (assoc m dr (conj (get m dr []) (atom x))))))]
     ;; the walk: the records no K row covers go by their names
     (doseq [[rid lo hi] starts]
@@ -1910,11 +1932,15 @@
                       dr (if (and (nil? dr) (va? nm)) (get vdef (subs nm 3)) dr)
                       dr (if (and (nil? dr) (va? nm)) (va-late-definer vdef nm rid) dr)
                       dr (if (and (nil? dr) (not (in-req? rid))) (get firstleaf nm) dr)
+                      dr (if (and (nil? dr) (in-req? rid)) (other-file-definer nssrc firstleaf src-of nm rid) dr)
                       cur (when (and (some? dr) (in-req? dr)) nm)]
                   (when cur
-                    (late-add! dr [cur [i] nil]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r)))
+                    (late-add! dr [cur [i] nil]) (swap! kcov conj i) (swap! walked conj i) (reset! cur-dr dr) (reset! cur-form (:form r))
+                    (reset! cur-late (and (in-req? rid) (not= dr rid))))
                   (recur (inc i) cur))
-                (and (some? cur) (= (:form r) @cur-form))
+                ;; a body of another request, in this one, is followed by its closures alone: the next form of this
+                ;; request may have its number
+                (and (some? cur) (= (:form r) @cur-form) (or (not @cur-late) (clo? nm)))
                 (do (swap! (peek (get @late @cur-dr)) (fn [x] (assoc x 1 (conj (nth x 1) i))))
                     (swap! kcov conj i) (swap! walked conj i) (recur (inc i) cur))
                 :else

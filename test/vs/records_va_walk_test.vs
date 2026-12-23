@@ -20,3 +20,21 @@
 (deftest a-rest-arm-no-v-row-names
   (testing "no V row of the arm: no definer"
     (is (nil? (records/va-late-definer {"vaeve.host/long" 3} va-double 5)))))
+
+;; A LATE BODY OF ANOTHER FILE (vs.toolchain.records other-file-definer): p.clj, request 1, defines (defprotocol W (uw
+;; [t])); u.clj, request 2, calls p/uw. The session writes uw's body while u.clj compiles, and no V row names it.
+(def nssrc {"q.p" #{"p.clj"} "q.u" #{"u.clj"}})
+(def src-of {1 "p.clj" 2 "u.clj" 3 "p2.clj"})
+
+(deftest a-method-body-emitted-in-another-file-is-its-protocol's
+  (is (= 1 (records/other-file-definer nssrc {"q.p/uw" 1} src-of "q.p/uw" 2))))
+
+(deftest a-body-of-the-file's-own-namespace-stays
+  (testing "in its own file, and in a file that also defines in the namespace"
+    (is (nil? (records/other-file-definer nssrc {"q.p/uw" 1} src-of "q.p/uw" 1)))
+    (is (nil? (records/other-file-definer {"q.p" #{"p.clj" "p2.clj"}} {"q.p/uw" 1} src-of "q.p/uw" 3)))))
+
+(deftest a-body-no-defining-file-names-stays
+  (is (nil? (records/other-file-definer nssrc {"q.p/uw" 2} src-of "q.p/uw" 2)))
+  (is (nil? (records/other-file-definer nssrc {} src-of "q.p/uw" 2)))
+  (is (nil? (records/other-file-definer {} {"q.p/uw" 1} src-of "q.p/uw" 2))))
