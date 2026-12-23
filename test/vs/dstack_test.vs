@@ -12,9 +12,10 @@
   (let [m (vs.core/rt-ds-mark)]
     (is (pos? m))
     (let [b (vs.core/rt-ds-box-i32 1000000)
-          r (+ b 1)]
-      (is (= 1 (vs.core/rt-ds-in b)))
+          r (+ b 1)
+          in (vs.core/rt-ds-in b)]     ;; read here: `is` closes over what its form names, and a capture is an escape
       (vs.core/rt-ds-release m)
+      (is (= 1 in))
       (is (= 1000001 r)))
     (is (= m (vs.core/rt-ds-mark)) "the release put the pointer back")))
 
@@ -37,9 +38,10 @@
     (reset! a k)
     (vs.core/rt-ds-release m)
     (let [m2 (vs.core/rt-ds-mark)
-          over (vs.core/rt-ds-box-i32 1234567)]   ;; the same 32 bytes b had
-      (is (= 1234567 over))
-      (vs.core/rt-ds-release m2))
+          over (vs.core/rt-ds-box-i32 1234567)   ;; the same 32 bytes b had
+          same (= 1234567 over)]                 ;; compared here: `is` puts its operands in a list, and a temporary put
+      (vs.core/rt-ds-release m2)                 ;; in a collection unpromoted traps (eve.vs _pscr_backstop)
+      (is same))
     (is (= 7777777 @a))
     (is (= (+ p0 1) (second (stats))) "one promotion")))
 

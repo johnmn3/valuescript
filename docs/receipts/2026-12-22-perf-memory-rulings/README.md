@@ -100,8 +100,10 @@ this direction is the ruling. One condition came with it: **an item that needs a
 
 ## 7. The levers' measurements
 
-**State, 2026-12-22 6:05 PM ET:** the code of A, C and E1 is written; no pair has been built from it, no test has run
-over it, and there is no "after" number. Before, on the shipped pair (sha256 `3c962a81719309be…`, native mesh engine,
+**State, 2026-12-22 9:20 PM ET:** a first pair was built with A, C and E1 (sha256 `c96fffa6ac170d1f…`, a probe, not
+landed). It fails A's bar, for a cause found and fixed in the source; the fix is not yet built.
+
+Before, on the shipped pair (sha256 `3c962a81719309be…`, native mesh engine,
 4-core Linux box, n = 10,000; allocations are `rt-kstat-at` row 11). The box is shared with nothing else, but these are
 single runs, so read the allocation counts as exact and the times as rough:
 
@@ -135,3 +137,21 @@ Before, read from the code: the rows that need a key's canonical leaf claim it f
 same call.
 After: not measured.
 
+### The first pair, and why it is not the one to land
+
+Native mesh engine, the same box, both pairs' kept modules run in turn. `test/vs/dstack_test.vs` and
+`test/vs/win_gate_test.vs` pass on it.
+
+- **Stored rows** (100,000 a row, medians of 4): `{:a (+ i o) :b (+ i o)}` 4,380 → 2,723 ns and 4,836 → 3,072 ns from
+  1,000,000, its allocations 6 → 2 and 8 → 4. The other stored rows keep their allocations and move within the runs'
+  spread. But `(:b m)` 47.1 → 115 ns, and `(nth v i)` 27.9 → 78.8 ns.
+- **Museum** (49 probes, medians of 3): output equal on all 49, allocations 37.82 M → 35.69 M, time geomean **1.053**: a
+  regression.
+- **Cause.** The data stack's region was put in the allocator's foreign-region record. The record's first mark makes its
+  list region, and from then on every hold and release asks the record, and `$vnth_fast` and `$slot_fast` (the reads of
+  `nth` and `get` in place) answer nothing. `VS_U1_OFF=dstack` does not show it: the region is claimed before the
+  switch is read.
+- **Fix.** The region is no longer recorded (`thread_word.vs`, which names each reader and why it answers the same). The two
+  reads now ask about the one region they are about to read, so a region freed anywhere no longer closes them.
+- **The gate, checked with its switch.** Through `rt-win-fresh?`, a store outside a window leaves the clock alone and one
+  inside it does not; with `VS_U1_OFF=wingate` every store advances it.
