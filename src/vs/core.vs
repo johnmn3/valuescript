@@ -254,7 +254,7 @@
 (declare prog-h-rec-plain prog-h-record-lit prog-h-reduced? prog-h-pr-reduced prog-h-kv-map? prog-h-reduce-map prog-h-fmt-hex32
          prog-h-print1)
 (declare prog-h-rgx-text prog-h-sioobe prog-h-sq prog-h-sr-args prog-h-sr-nokv prog-h-state-aset-body)
-(declare prog-h-state-bsnap prog-h-state-cas-once prog-h-state-meta prog-h-state-notify-a prog-h-state-reset-vals-once prog-h-state-swapn)
+(declare coll-nth-index-error prog-h-state-spread! prog-h-state-bsnap prog-h-state-cas-once prog-h-state-meta prog-h-state-notify-a prog-h-state-reset-vals-once prog-h-state-swapn)
 (declare prog-h-str-object prog-h-str1 prog-h-struct-call prog-h-struct? prog-h-takedrop prog-h-takedrop-finite)
 (declare prog-h-tuple? prog-h-tuple-pr prog-h-tuple-shape prog-h-tuple-build prog-h-force-tuple prog-h-tup-class prog-h-tup-join prog-h-tup-key prog-h-tup-new prog-h-tuple-lit1 prog-h-tuple-lit2 prog-h-tuple-lit3 prog-h-tuple-lit4 prog-h-tuple-lit5 prog-h-tuple-lit6)
 (declare prog-h-throwable prog-h-throwable? prog-h-tr-check prog-h-trampoline prog-h-txn-deref prog-h-type-kind)
@@ -4420,11 +4420,11 @@
 ;; `host.construct-1`, lowered to `(ex-info m {})` they trip `TRIP!ex-info` —
 ;; vs.core's code links no ex-info row (MEASURED by UP1: `(try (nth [10] 5)
 ;; (catch :default e …))` died uncaught both ways) — and thrown as their bare
-;; message string no catch could tell one from another. The kept members
-;; coll-nth-total and coll-first-rest are not among them: THE LINK keeps the
-;; frozen pair's bodies for those (valuescript.manifest.json `generation.kept`),
-;; so their source stays the pair's, byte for byte, and their throws are as
-;; they were.
+;; message string no catch could tell one from another. coll-nth-total and
+;; coll-first-rest raise the same way (2026-12-22): spelled `(js/TypeError. m)`
+;; they lowered to `ex-info`, which a pair link binds to prog--ex-info--2, and
+;; its prog-h-pr-install! linked every record, Throwable and Java-object
+;; printer into any program that reaches `nth` (gate 10: `(println "hi")`).
 ;;
 (defn coll-nth-oob [idx]
   (throw (prog-h-throwable "java.lang.IndexOutOfBoundsException" (__vs-strConcat "nth: index out of bounds: " idx))))
@@ -4437,7 +4437,7 @@
 ;;
 (defn coll-nth-total [coll idx not-found]
   (if (if (nil? idx) true (if (= (js-typeof idx) "number") false true))
-    (throw (js/TypeError. (__vs-strConcat "nth: index must be a number, got " (js-typeof idx))))
+    (coll-nth-index-error idx)
     ;; a nil coll answers nil when no not-found was supplied, the
     ;; not-found otherwise (`(nth nil 0)` -> nil, measured).
     (if (nil? coll)
@@ -4460,11 +4460,11 @@
                       (if (nil? not-found) (coll-nth-oob idx) not-found)
                       (if (nil? not-found) (line-view-nth coll idx) (line-view-nth-d coll (rt-trunc idx) not-found)))
                     (if (nil? not-found)
-                      (throw (js/TypeError.
+                      (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
                                (__vs-strConcat "nth: unsupported collection type 0x" (coll-hex-byte tb))))
                       not-found))))
               (if (nil? not-found)
-                (throw (js/TypeError. (__vs-strConcat "nth: can't apply to " t)))
+                (throw (prog-h-throwable "java.lang.UnsupportedOperationException" (__vs-strConcat "nth: can't apply to " t)))
                 not-found))))))))
 
 ;; the total path's throws, as program throws, for a linked program's `nth` (prog--nth--2 / prog--nth--3). The KEPT
@@ -4589,10 +4589,10 @@
     js/undefined
     (let [t (js-typeof coll)]
       (if (if (= t "number") true (if (= t "boolean") true (= t "bigint")))
-        (throw (js/TypeError. (__vs-strConcat "first: not seqable: " t)))
+        (throw (prog-h-throwable "java.lang.IllegalArgumentException" (__vs-strConcat "first: not seqable: " t)))
         (if (= t "string")
           (if (if (> (.-length coll) 0) (= (char-code-at-0 coll) 58) false)
-            (throw (js/TypeError. "first: not seqable: keyword"))
+            (throw (prog-h-throwable "java.lang.IllegalArgumentException" "first: not seqable: keyword"))
             (if (= (.-length coll) 0) js/undefined (.charAt coll 0)))
           (if (js/Array.isArray coll)
             (if (coll-jsmap-tagged? coll)
@@ -10730,17 +10730,17 @@
   (if (rt-var? r) (prog-h-var-meta-swap! r f a b 2)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b]) (prog--reset-meta!--2 r (rt-call3 f (prog-h-ref-meta r) a b)))))
 (defn prog--alter-meta!--5 [r f a b c]
-  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c] (rt-nil) 3)
+  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c] (prog-h-state-spread!) 3)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b c]) (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) [a b c] true)))))
 (defn prog--alter-meta!--6 [r f a b c d]
-  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c d] (rt-nil) 3)
+  (if (rt-var? r) (prog-h-var-meta-swap! r f [a b c d] (prog-h-state-spread!) 3)
     (if (-atom? r) (prog-h-atom-alter-meta! r f [a b c d])
       (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) [a b c d] true)))))
 ;; the any-count row `apply` reaches past the fixed ones (as prog--alter--&, prog--swap!--&): MEASURED before (vs-cohost
 ;; build13), `(apply alter-meta! v assoc [:k 1])` in a compiled program threw Clojure's arity error at four args
 (defn prog--alter-meta!--& [v]
   (let [r (rt-seqat v 1 0) f (rt-seqat v 1 1) as (rt-vslice v 2 (rt-vcount v))]
-    (if (rt-var? r) (prog-h-var-meta-swap! r f as (rt-nil) 3)
+    (if (rt-var? r) (prog-h-var-meta-swap! r f as (prog-h-state-spread!) 3)
       (if (-atom? r) (prog-h-atom-alter-meta! r f as)
         (prog--reset-meta!--2 r (prog-h-hof-apply f (prog-h-ref-meta r) as true))))))
 ;; a def's var metadata (UP1 A5, analyzer.vs def-var-meta-form: {:ns :name}, the name's, the docstring's, a defn's
@@ -10778,9 +10778,9 @@
 (defn prog--alter-var-root--2 [v f] (prog-h-var-swap! (prog-h-var-check v) f (rt-nil) (rt-nil) 0))
 (defn prog--alter-var-root--3 [v f a] (prog-h-var-swap! (prog-h-var-check v) f a (rt-nil) 1))
 (defn prog--alter-var-root--4 [v f a b] (prog-h-var-swap! (prog-h-var-check v) f a b 2))
-(defn prog--alter-var-root--5 [v f a b c] (prog-h-var-swap! (prog-h-var-check v) f [a b c] (rt-nil) 3))
+(defn prog--alter-var-root--5 [v f a b c] (prog-h-var-swap! (prog-h-var-check v) f [a b c] (prog-h-state-spread!) 3))
 (defn prog--alter-var-root--& [v]                 ;; the any-count row, as prog--alter-meta!--&
-  (prog-h-var-swap! (prog-h-var-check (rt-seqat v 1 0)) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (rt-nil) 3))
+  (prog-h-var-swap! (prog-h-var-check (rt-seqat v 1 0)) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (prog-h-state-spread!) 3))
 (defn prog-h-redef-set [ks xs n]
   (loop [i 0]
     (if (< i n)
@@ -11438,7 +11438,7 @@
     (loop [i 0]
       (if (< i n)
         (let [k (rt-seqat ord 1 i)]
-          (prog-h-hof-apply (-c2-get3 w k (rt-nil)) (rt-nil) [k a old nv] false)
+          (rt-call2 (rt-var-find " vs-watch-call") (-c2-get3 w k (rt-nil)) [k a old nv])   ;; made by add-watch
           (recur (+ i 1)))
         (> n 0)))))
 (defn prog-h-state-notify [a old nv]
@@ -11567,6 +11567,14 @@
 ;; captures, and no vector.
 ;; n's compares are T5 (1)'s (above -atom?): every caller passes n as an integer literal 0-3 (the swap!, alter-var-root and
 ;; meta-swap entries), so the boolean is the one `=` answered (atom-swap: 3.7 % in values-equal)
+;; n = 3's region is ONE lambda, once made and held by a var-table row (THE GUARDED REGIONS' FN VALUES, above), and the
+;; ENTRIES THAT PASS n = 3 make it, in the y operand n = 3 does not read (n stays a literal: its compares, above). MEASURED before (2026-12-22, gate 10): the
+;; arm's own `(fn [] (prog-h-hof-apply f old x true))` was reached by every swap — n is a value here, so the link keeps
+;; the arm — and prog-h-hof-spread names every rest fn of vs.core, so any program that wrote an atom linked them all.
+(defn prog-h-state-spread! []
+  (do (when (rt-nil? (rt-var-find " vs-try-spread"))
+        (rt-var-put-absent! " vs-try-spread" (fn [f old x] (prog-h-hof-apply f old x true))))
+      (rt-nil)))
 (defn prog-h-state-guarded-apply [f old x y n]
   (let [k (num-long n)]
     (if (num-equals k 0)
@@ -11576,7 +11584,7 @@
         (let [s (rt-swap-add2 f old x)] (if (rt-nil? s) (rt-try2 f old x) s))
         (if (num-equals k 2)
           (rt-try3 f old x y)
-          (rt-try0 (fn [] (prog-h-hof-apply f old x true))))))))
+          (rt-try3 (rt-var-find " vs-try-spread") f old x))))))
 (defn prog-h-state-pinned-apply [e a f old x y n]
   (let [r (prog-h-state-guarded-apply f old x y n)
         v (if (rt-thrown? r)
@@ -11751,8 +11759,8 @@
 ;; walled at the variadic fn's js/Array.of) and swap! through `apply` or a value (prog-h-hof-updn, kind 14)
 (defn prog-h-state-swapn [a f more]
   (if (prog-h-state-known? f)
-    (prog-h-state-commit-loop! a f more (rt-nil) 3 false)
-    (prog-h-state-swap-loop! a f more (rt-nil) 3 false)))
+    (prog-h-state-commit-loop! a f more (prog-h-state-spread!) 3 false)
+    (prog-h-state-swap-loop! a f more (prog-h-state-spread!) 3 false)))
 (defn prog--swap!--5 [a f x y z] (prog-h-state-swapn a f [x y z]))
 (defn prog--swap!--6 [a f x y z p] (prog-h-state-swapn a f [x y z p]))
 (defn prog--swap!--7 [a f x y z p q] (prog-h-state-swapn a f [x y z p q]))
@@ -11939,6 +11947,10 @@
     (prog-h-var-add-watch a key f)
     (do
       (prog-h-iref-check a)
+      ;; the watches' call is made here, where an atom gets one: written in prog-h-state-notify-w it linked
+      ;; prog-h-hof-apply, and every rest fn it names, into every program that writes an atom (gate 10, 2026-12-22)
+      (when (rt-nil? (rt-var-find " vs-watch-call"))
+        (rt-var-put-absent! " vs-watch-call" (fn [f1 v] (prog-h-hof-apply f1 (rt-nil) v false))))
       (prog-h-atom-meta-swap! a (fn [m key1 f1]
                                   (let [w0 (rt-hm-get3 m "watches" (rt-nil))
                                         w (if (rt-map? w0) w0 (rt-map0))
@@ -12692,7 +12704,7 @@
 (defn prog--swap-vals!--3 [a f x] (prog-h-state-swap-loop! a f x (rt-nil) 1 true))
 (defn prog--swap-vals!--4 [a f x y] (prog-h-state-swap-loop! a f x y 2 true))
 (defn prog--swap-vals!--& [v]
-  (prog-h-state-swap-loop! (rt-seqat v 1 0) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (rt-nil) 3 true))
+  (prog-h-state-swap-loop! (rt-seqat v 1 0) (rt-seqat v 1 1) (rt-vslice v 2 (rt-vcount v)) (prog-h-state-spread!) 3 true))
 (defn prog-h-state-reset-vals-once [a v]
   (prog-h-state-validate a v)
   (loop [i 0]
@@ -12984,7 +12996,7 @@
 (defn prog-h-var-unbind-root! [v] (rt-var-root! v (prog-h-unbound v)) (rt-nil))
 ;; Var.alterRoot: the var's swap (Y1's prog-h-var-swap!, f inside it; G1 Y7 — MEASURED before on c3b47e11: f ran outside and a
 ;; write while it ran was lost, vs/test/vs/var_block_atom_test.vs f-alterRoot-re-runs-f-on-a-lost-swap)
-(defn prog-h-var-alter-root! [v f args] (prog-h-var-swap! v f args (rt-nil) 3))
+(defn prog-h-var-alter-root! [v f args] (prog-h-var-swap! v f args (prog-h-state-spread!) 3))
 (defn prog-h-var-symbol [v]
   (let [p (prog-h-var-split v)] (rt-mksym2 (rt-seqat p 1 0) (rt-seqat p 1 1))))
 
