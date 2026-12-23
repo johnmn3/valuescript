@@ -78,11 +78,11 @@ this direction is the ruling. One condition came with it: **an item that needs a
 
 | item | ruling | state |
 |---|---|---|
-| A. The per-thread arena for non-escaping temporaries | stands (11-24, 12-06) | built, measured (§7), not landed |
-| B. In-place reuse of a sole-holder block at run time | **narrowed 12-23**: only where the compiler proves a single-owner assoc chain | built (§7), measured |
-| C. Persistent scratch beyond the stats table | stands (11-05) | built, measured (§7), not landed |
+| A. The per-thread arena for non-escaping temporaries | stands (11-24, 12-06) | built, measured (§7), landed 12-23 (landing #22, pair `779e4339841e6054`) |
+| B. In-place reuse of a sole-holder block at run time | **narrowed 12-23**: only where the compiler proves a single-owner assoc chain | built (§7), measured, landed 12-23 (landing #22, pair `779e4339841e6054`) |
+| C. Persistent scratch beyond the stats table | stands (11-05) | built, measured (§7), landed 12-23 (landing #22, pair `779e4339841e6054`) |
 | D. P2, T8 | stand (12-02) | T8 built; P2's raw half is the type lane's Unit 2 (§7) |
-| E1. The write-clock gate | **ruled by this direction** | built, measured (§7), not landed; the per-epoch key's shared counters with it (12-23) |
+| E1. The write-clock gate | **ruled by this direction** | built, measured (§7), landed 12-23 (landing #22, pair `779e4339841e6054`); the per-epoch key's shared counters with it (12-23) |
 | E2. Counts without atomics while a block has one thread | **dropped 12-23** | not built |
 | E3. Reclaim at the write where no reader can exist | **dropped 12-23** | not built |
 | E4. T3, T6 | **ruled by this direction** | T3 built, T6 in part (§3) |
