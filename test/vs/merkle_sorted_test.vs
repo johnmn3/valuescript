@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 120
 (ns clojure.merkle-sorted-lang {:vs/lang true}
   ;; the launcher composes the libraries the FIRST ns form requires (vs-wasm-leg lib_chain), so they are named here
-  (:require [vs.base.bin] [vs.base.net.graft] [vs.base.net.walk] [vs.net.blobs]))
+  (:require [vs.base.bin] [vs.base.net.walk] [vs.net.blobs]))
 
 ;; MD-6 (docs/merkle/sorted-identity.md; D-MD-4: sorted `=` is never seal-decided). This first namespace is a LANGUAGE
 ;; namespace: its `=` is strict 0 (MD-1 C2), which takes the seal's positive path only — a row below calls it to show
@@ -11,15 +11,14 @@
 
 (ns merkle-sorted-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.bin :as bytes]   ; the binary (U1b: graft's Bloom is a binary)
-            [vs.base.net.graft :as graft]
+            [vs.base.bin :as bytes]   ; the binary (U1b: the read Bloom is a binary)
             [vs.net.blobs :as walk]))
 
 ;; A user namespace: strict 1, Clojure's `=`. Every sorted pair below is `=` by the WALK and never by the seal: MD-1's
 ;; eve_seal_eq answers -1 for a map root carrying the SORTED bit (+325 bit 1) or a metadata word (+332: a sorted
 ;; collection's ordered index and comparator box), and a parent holding one carries IDENT (eve.vs _seq_tier1_bits).
 ;;
-;; THE COUNTER. The read Bloom (vs.base.net.graft/tracking over rt-read-tracking!): while it is installed, every kernel map
+;; THE COUNTER. The read Bloom (`tracking` below, over rt-read-tracking!): while it is installed, every kernel map
 ;; lookup marks the node it ended in (hamt.vs node_get → eve.vs _rb_note). The seal path does no lookup; the walk does
 ;; one per entry of a in b (program_runtime.vs eqv_m: pg_kp, pg_rt_get). So the bits set across one `=` count the
 ;; walk's lookups: 0 when the seal decided — the hash-map and hash-set controls built the same three ways read 0 — and
@@ -56,11 +55,19 @@
                          (contains? b e)))
                a)))
 
+(defn- tracking
+  "calls (thunk) with this thread's read Bloom installed: [its value, the Bloom's 512 bytes as a binary]; uninstalled
+   when it returns or throws (was vs.base.net.graft/tracking, deleted with that namespace in U4)"
+  [thunk]
+  (vs.core/rt-read-tracking! true)
+  (let [v (try (thunk) (catch Exception e (vs.core/rt-read-tracking! false) (throw e)))]
+    [v (bytes/bin (vs.core/rt-read-tracking! false))]))
+
 (defn- marks [bs] (reduce + (map (fn [i] (Integer/bitCount (bytes/at bs i))) (range (bytes/len bs)))))
 ;; [(f a b), the Bloom bits that one call set] — f the `=` to run: this namespace's, or the language namespace's
 (defn- counted
   ([a b] (counted = a b))
-  ([f a b] (let [[r bs] (graft/tracking (fn [] (f a b)))] [r (marks bs)])))
+  ([f a b] (let [[r bs] (tracking (fn [] (f a b)))] [r (marks bs)])))
 
 ;; a collection root's bytes, by its slab address (vs.core/rt-addr): its 32-B seal @32 (ExtCID v3, FORMAT.md §2.1), its
 ;; flag byte @325 and its metadata word @332 (hamt.vs ROOT_FLAGS_OFF / ROOT_META_OFF: past the 64-B root slot)

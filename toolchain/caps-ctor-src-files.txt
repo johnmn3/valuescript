@@ -258,7 +258,6 @@ src/vs/base/http_server.vs
 src/vs/base/net/blobs.vs
 src/vs/base/net/bytes.vs
 src/vs/base/net/crypto.vs
-src/vs/base/net/graft.vs
 src/vs/base/net/pages.vs
 src/vs/base/net/snapshot.vs
 src/vs/base/net/walk.vs
@@ -434,12 +433,8 @@ src/vs/net.vs
 src/vs/net/blobs.vs
 src/vs/net/broker.vs
 src/vs/net/bytes.vs
-src/vs/net/crypto.vs
-src/vs/net/pages.vs
-src/vs/net/presign.vs
 src/vs/net/run.vs
 src/vs/net/s3_sign.vs
-src/vs/net/store.vs
 src/vs/net/wire.vs
 src/vs/nexus.vs
 src/vs/nrepl/bencode.vs

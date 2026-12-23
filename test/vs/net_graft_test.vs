@@ -2,12 +2,24 @@
   "P7 (eve's doc/network-atoms/IMPL-PLAN.md §4.5): SwapGraft V3 and the read Bloom — the G3 vectors of VSv1's
    1b37d45e:test/eve/graft_v3_test.js transcribed (SHAs of the labels it names, epoch 7, timestamp 1700000000000), the
    byte layout asserted by offset (0621c9989:src/vs/eve/graft.js), the Bloom's four-hash rule (bloom.js), and the kernel's
-   read Bloom (rt-read-tracking!) marking a lookup's node by the same rule."
+   read Bloom (rt-read-tracking!) marking a lookup's node by the same rule. The codec and the Bloom are eve.net.graft's
+   (U4: vs.base.net.graft, VS's copy of them, is deleted); its bytes are read here as a binary (vs.base.bin/bin takes
+   eve's byte vector or a binary alike)."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.base.bin :as bytes]
-            [vs.base.net.graft :as graft]))
+            [eve.net.graft :as graft]))
 
 (defn- sha [label] (bytes/hex (vs.core/rt-crypto-sha256 (str label))))
+
+(defn- tracking
+  "calls (thunk) with this thread's read Bloom installed (rt-read-tracking!): [its value, the Bloom's 512 bytes as a
+   binary]; uninstalled when it returns or throws (was vs.base.net.graft/tracking)"
+  [thunk]
+  (vs.core/rt-read-tracking! true)
+  (let [v (try (thunk) (catch Exception e (vs.core/rt-read-tracking! false) (throw e)))]
+    [v (bytes/bin (vs.core/rt-read-tracking! false))]))
+
+(defn- enc "the GRFT V3 bytes of m, as a binary" [m] (bytes/bin (graft/encode m)))
 
 (deftest encode-decode-round-trips
   (testing "an empty graft"
@@ -34,8 +46,8 @@
     (is (= (apply str (repeat 64 "0")) (:old-root (graft/decode (graft/encode {:new-root (sha "n")})))))))
 
 (deftest the-layout-by-offset
-  (let [b (graft/encode {:old-root (sha "old") :new-root (sha "new") :epoch 7 :timestamp-ms 1700000000000
-                         :branch [(sha "b0") (sha "b1")] :blobs [(sha "x")] :retired [(sha "r0")]})]
+  (let [b (enc {:old-root (sha "old") :new-root (sha "new") :epoch 7 :timestamp-ms 1700000000000
+                :branch [(sha "b0") (sha "b1")] :blobs [(sha "x")] :retired [(sha "r0")]})]
     (is (= (+ 100 (* 32 4)) (bytes/len b)) "fixed prefix 100 B, then 32 B per SHA")
     (is (= "54465247" (bytes/hex (bytes/slice b 0 4))) "magic 0x47524654 as a little-endian u32 (graft.js:117 setUint32(…, true))")
     (is (= [3 0] [(bytes/at b 4) (bytes/at b 5)]) "version 3, flags 0")
@@ -49,11 +61,12 @@
     (is (= (sha "r0") (bytes/hex (bytes/slice b 196 228))) "then blobs, then retired")))
 
 (deftest decode-refuses
-  (let [b (graft/encode {:old-root (sha "o") :new-root (sha "n") :branch [(sha "a") (sha "b")]})]
-    (is (thrown? Exception (graft/decode (bytes/join [(bytes/u8 0) (bytes/slice b 1 (bytes/len b))]))) "bad magic")
-    (is (thrown? Exception (graft/decode (bytes/join [(bytes/slice b 0 4) (bytes/u8 99) (bytes/slice b 5 (bytes/len b))]))) "wrong version")
-    (is (thrown? Exception (graft/decode (bytes/slice b 0 (dec (bytes/len b))))) "short SHA lists")
-    (is (thrown? Exception (graft/decode (bytes/slice b 0 50))) "truncated")))
+  (let [b (enc {:old-root (sha "o") :new-root (sha "n") :branch [(sha "a") (sha "b")]})
+        dec* (fn [x] (graft/decode (bytes/ints x)))]   ; eve's decoder reads a byte sequence
+    (is (thrown? Exception (dec* (bytes/join [(bytes/u8 0) (bytes/slice b 1 (bytes/len b))]))) "bad magic")
+    (is (thrown? Exception (dec* (bytes/join [(bytes/slice b 0 4) (bytes/u8 99) (bytes/slice b 5 (bytes/len b))]))) "wrong version")
+    (is (thrown? Exception (dec* (bytes/slice b 0 (dec (bytes/len b))))) "short SHA lists")
+    (is (thrown? Exception (dec* (bytes/slice b 0 50))) "truncated")))
 
 (deftest graft-possible
   (let [winner (fn [m] (graft/decode (graft/encode (merge {:old-root (sha "o") :new-root (sha "n")} m))))]
@@ -71,20 +84,20 @@
 
 (deftest the-bloom-rule
   (let [s (sha "a-node")
-        b (graft/bloom [s])
+        b (bytes/bin (graft/bloom [s]))
         on (count (filter (fn [i] (not (zero? (bit-and (bytes/at b (quot i 8)) (bit-shift-left 1 (mod i 8)))))) (range 4096)))]
     (is (= 512 (bytes/len b)))
     (is (<= 1 on 4) "four positions (some may coincide)")
-    (is (graft/might-contain? b s))
+    (is (graft/might-contain? (graft/bloom [s]) s))
     (is (not (graft/might-contain? (graft/bloom [(sha "other")]) s)))))
 
 (deftest the-kernel-marks-a-lookups-node
   (testing "rt-read-tracking!: a map lookup marks the node it ended in, by the same rule (eve.vs _rb_note)"
     (let [m (zipmap (range 100) (range 100))
-          [v reads] (graft/tracking (fn [] (get m 42)))]
+          [v reads] (tracking (fn [] (get m 42)))]
       (is (= 42 v))
       (is (= 512 (bytes/len reads)))
       (is (some (fn [i] (not (zero? (bytes/at reads i)))) (range 512)) "the lookup marked its node")
       (is (nil? (vs.core/rt-read-tracking! false)) "uninstalled after")
-      (let [[_ none] (graft/tracking (fn [] (+ 1 2)))]
+      (let [[_ none] (tracking (fn [] (+ 1 2)))]
         (is (every? zero? (map (fn [i] (bytes/at none i)) (range 512))) "no lookup, no marks")))))

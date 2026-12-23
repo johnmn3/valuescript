@@ -1503,7 +1503,7 @@
 (defn verify-opening
   "the broker's check of a write's region (FORMAT.md §2.9): r0-key the old root's SHA (64 hex), r1-image the new root
    block's image (a binary), paths the claimed paths, opening {sha → image}, graft (optional) {:branch [sha …] :retired
-   [sha …]} — the GRFT V3 lists (vs.base.net.graft/decode). Reads ONLY the opening's images (no slab block, no fetch).
+   [sha …]} — the GRFT V3 lists (eve.net.graft/decode). Reads ONLY the opening's images (no slab block, no fetch).
    {:ok true :old-key :new-key :values {path [side-0 side-1]} :reads n :blocks {:branch :retired :shared} :unused [sha …]
    :bytes n}, or {:ok false :reason r :detail d}: claim/opening-hash · claim/opening-incomplete {:path :sha} ·
    claim/extra-change {:path} · claim/graft-mismatch · claim/opening-malformed · claim/opening-path"

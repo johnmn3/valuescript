@@ -7,7 +7,6 @@
    blob is stored as ciphertext and decrypts on fetch, and bytes that do not hash to the address are refused.
    One line per case; the driver checks the lines and the store's request log."
   (:require [vs.net.blobs :as b]
-            [vs.net.crypto :as bc]
             [vs.base.bin :as bytes]   ; binaries: string-blob and read-block-bytes answer one (U1b, 99f3ed55453)
             [vs.net.blobs :as walk]
             [vs.net.wire :as coord]))
