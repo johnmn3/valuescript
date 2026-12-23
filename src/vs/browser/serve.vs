@@ -37,6 +37,7 @@
    and Date headers are not sent. A JSON answer is written as serve.py's json.dumps wrote it (py-json), byte for
    byte."
   (:require [System :as System] [vs.http.net :as net]
+            [vs.base.bin :as bin]
             [vs.host :as host]
             [vs.cljs.json :as json]
             [java.io.File :as f]
@@ -94,27 +95,32 @@
   (let [n (.-length s)
         safe? (fn [c] (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122)) (and (>= c 48) (<= c 57))
                           (contains? #{95 46 45 126 47} c)))]
-    ;; a path with nothing to escape is answered as itself (U1b: each byte was an rt-byte piece, the pieces a join);
-    ;; the escaped form is ASCII, so the one str join below is safe
+    ;; a path with nothing to escape is answered as itself; else its bytes (each safe byte, or % and two hex digits)
+    ;; are gathered as ints and joined once, its one string view (U4: each safe byte was an rt-byte piece)
     (if (loop [i 0] (cond (>= i n) true (safe? (.charCodeAt s i)) (recur (inc i)) :else false))
       s
-      (apply str (map (fn [i]
-                        (let [c (.charCodeAt s i)]
-                          (if (safe? c) (vs.core/rt-byte c) (str "%" (.charAt HEX (quot c 16)) (.charAt HEX (mod c 16))))))
-                      (range n))))))
+      (loop [i 0 out (transient [])]
+        (if (>= i n)
+          (vs.core/rt-bin-str (bin/of-ints (persistent! out)))
+          (let [c (.charCodeAt s i)]
+            (recur (inc i)
+                   (if (safe? c)
+                     (conj! out c)
+                     (-> out (conj! 37) (conj! (.charCodeAt HEX (quot c 16))) (conj! (.charCodeAt HEX (mod c 16))))))))))))
 
 (defn- hexval [c] (cond (and (>= c 48) (<= c 57)) (- c 48) (and (>= c 65) (<= c 70)) (- c 55)
                         (and (>= c 97) (<= c 102)) (- c 87) :else -1))
 (defn unquote-path
   "%XX sequences as their bytes; anything else as it is. A path with no % is answered as itself; otherwise its bytes
-   are gathered as ints and joined once (of-ints) — U1b: each byte was an rt-byte piece and the pieces a join"
+   are gathered as ints and joined once (vs.base.bin/of-ints), its one string view — U1b: each byte was an rt-byte
+   piece and the pieces a join"
   [s]
   (let [n (.-length s)]
     (if (nil? (str/index-of s "%"))
       s
       (loop [i 0 out (transient [])]
         (if (>= i n)
-          (vs.base.net.bytes/of-ints (persistent! out))
+          (vs.core/rt-bin-str (bin/of-ints (persistent! out)))
           (let [c (.charCodeAt s i)
                 h (when (and (= c 37) (< (+ i 2) n)) (hexval (.charCodeAt s (inc i))))
                 l (when (and h (>= h 0)) (hexval (.charCodeAt s (+ i 2))))]

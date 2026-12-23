@@ -10,12 +10,12 @@
    widths and offsets are the program runtime's (vs.core/rt-extcid-*), the kernel's one definition.
    The root key is the SHA-256 hex of the whole blob.
 
-   Written in-language over vs.net.bytes (byte strings; IMPL-PLAN.md §9 A2): the kernel's serializer is not a program
+   Written in-language over the binary (vs.base.bin; U4: was vs.net.bytes's byte strings, IMPL-PLAN.md §9 A2): the
+   kernel's serializer is not a program
    row, and the forms are a dozen lines. A value the kernel refuses to serialize (a char, a long outside int32, a
    number outside the int32 / float64 kinds) throws here as there (its -2). The lead-byte rule means a string that
    starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)." {:vs/lang true}
-  (:require [vs.base.bin :as bytes]   ; the binary (U1b): serial forms are binaries
-            [vs.base.net.bytes :as nb]   ; the readers' one string view (no binary sub-range row yet: vs.base.bin/slice)
+  (:require [vs.base.bin :as bytes]   ; the binary (U1b): serial forms are binaries, read in place (U4)
             [vs.net.s3-sign :as s3]))
 
 (def MAGIC 0x56534E50)   ;; the bytes 50 4E 53 56, little-endian
@@ -86,36 +86,39 @@
                    (throw (ex-info (str "snapshot: a long outside int32 is not serializable: " v) {:value v})))
     :else (throw (ex-info (str "snapshot: not serializable: " (pr-str v)) {:value v}))))
 
+(defn- text "the bytes [a, z) of the binary b as a string: one cut (rt-bin-sub), one string view" [b a z]
+  (vs.core/rt-bin-str (bytes/slice b a z)))
+
 (defn- string-value
-  "the value of a string-shaped payload: a keyword for a ':' lead byte, a symbol for 0x01, else the string"
-  [payload]
-  (let [n (nb/len payload)]
-    (cond (zero? n) ""
-          (= 58 (nb/at payload 0)) (keyword (vs.core/rt-ssub payload 1 n))
-          (= 1 (nb/at payload 0)) (symbol (vs.core/rt-ssub payload 1 n))
-          :else payload)))
+  "the value of a string-shaped payload (the binary b's bytes [a, z)): a keyword for a ':' lead byte, a symbol for
+   0x01, else the string"
+  [b a z]
+  (cond (<= z a) ""
+        (= 58 (bytes/at b a)) (keyword (text b (inc a) z))
+        (= 1 (bytes/at b a)) (symbol (text b (inc a) z))
+        :else (text b a z)))
 
 (defn deserialize-value
   "the value of a serial form (a binary, or a byte string); a 64-byte slot resolves through vs.core/rt-slot-value — this
    slab's page, an adopted one, or a fault served by the installed tier"
   [s]
-  (let [s (if (binary? s) (vs.core/rt-bin-str s) s)   ; one string view, read in place
-        n (nb/len s)]
+  (let [s (bytes/bin s)   ; read in place (a byte string handed in: one copy at the edge)
+        n (bytes/len s)]
     (cond
       (zero? n) nil
-      (and (= n SLOT-SIZE) (not (and (= 0xEE (nb/at s 0)) (= 0xDB (nb/at s 1)))))
-      (vs.core/rt-slot-value (binary s))   ; CP30: the slot's 64 bytes as a binary, no base64 hop (U1b)
-      (or (< n 3) (not= 0xEE (nb/at s 0)) (not= 0xDB (nb/at s 1)))
+      (and (= n SLOT-SIZE) (not (and (= 0xEE (bytes/at s 0)) (= 0xDB (bytes/at s 1)))))
+      (vs.core/rt-slot-value s)   ; CP30: the slot's 64 bytes as a binary, no base64 hop (U1b)
+      (or (< n 3) (not= 0xEE (bytes/at s 0)) (not= 0xDB (bytes/at s 1)))
       (throw (ex-info (str "snapshot: not a serial form (" n " bytes)") {:len n}))
       :else
-      (let [tag (nb/at s 2)]
+      (let [tag (bytes/at s 2)]
         (cond
           (= tag TAG-FALSE) false
           (= tag TAG-TRUE) true
-          (= tag TAG-INT32) (nb/read-i32le s 3)
-          (= tag TAG-FLOAT64) (vs.core/rt-dbl-bits (nb/read-i32le s 7) (nb/read-i32le s 3))
-          (= tag TAG-STR-SHORT) (string-value (vs.core/rt-ssub s 4 (+ 4 (nb/at s 3))))
-          (= tag TAG-STR-LONG) (string-value (vs.core/rt-ssub s 7 (+ 7 (nb/read-u32le s 3))))
+          (= tag TAG-INT32) (bytes/read-i32le s 3)
+          (= tag TAG-FLOAT64) (vs.core/rt-dbl-bits (bytes/read-i32le s 7) (bytes/read-i32le s 3))
+          (= tag TAG-STR-SHORT) (string-value s 4 (+ 4 (bytes/at s 3)))
+          (= tag TAG-STR-LONG) (string-value s 7 (+ 7 (bytes/read-u32le s 3)))
           :else (throw (ex-info (str "snapshot: unknown tag " tag) {:tag tag})))))))
 
 (defn snapshot-serialize
@@ -132,17 +135,17 @@
 (defn snapshot-deserialize
   "the map a VSNP blob names; {} for an empty, short or foreign blob (VSv1's reading)"
   [b]
-  (let [b (if (binary? b) (vs.core/rt-bin-str b) b)]   ; one string view of the blob, its entries cut in place
-  (if (or (nil? b) (< (nb/len b) 8) (not= MAGIC (nb/read-u32le b 0)))
+  (let [b (when (some? b) (bytes/bin b))]   ; the blob as a binary, its entries cut by the kernel's sub-range row
+  (if (or (nil? b) (< (bytes/len b) 8) (not= MAGIC (bytes/read-u32le b 0)))
     {}
-    (let [n (nb/read-u32le b 4)]
+    (let [n (bytes/read-u32le b 4)]
       (loop [i 0 off 8 m {}]
         (if (>= i n)
           m
-          (let [klen (nb/read-u32le b off)
-                kb (vs.core/rt-ssub b (+ off 4) (+ off 4 klen))
-                vlen (nb/read-u32le b (+ off 4 klen))
-                vb (vs.core/rt-ssub b (+ off 8 klen) (+ off 8 klen vlen))]
+          (let [klen (bytes/read-u32le b off)
+                kb (bytes/slice b (+ off 4) (+ off 4 klen))
+                vlen (bytes/read-u32le b (+ off 4 klen))
+                vb (bytes/slice b (+ off 8 klen) (+ off 8 klen vlen))]
             (recur (inc i) (+ off 8 klen vlen) (assoc m (deserialize-value kb) (deserialize-value vb))))))))))
 
 (defn root-key

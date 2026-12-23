@@ -18,11 +18,11 @@
    ENVIRONMENT. BLOB_PORT (default 9980) · TIGRIS_ACCESS_KEY_ID and TIGRIS_SECRET_ACCESS_KEY, the credential it
    accepts (the broker's, as the simulator hands the same bindings to both) · TIGRIS_REGION (default auto)."
   (:require [vs.http.net :as hn]
-            [vs.base.net.bytes :as b]
+            [vs.base.bin :as bin]
             [vs.net.s3-sign :as s3]
             [clojure.string :as str]))
 
-(def -blobs (atom {}))   ; [bucket key] -> the bytes (a byte string)
+(def -blobs (atom {}))   ; [bucket key] -> the bytes (a binary)
 (def -counts (atom {"puts" 0 "gets" 0 "heads" 0 "deletes" 0 "refused" 0}))   ; what /health answers
 
 (def CORS [["Access-Control-Allow-Origin" "*"]
@@ -46,14 +46,14 @@
         :else nil))
 
 (defn pct-decode
-  "the bytes %XX escapes name (as a string; a string's bytes are its UTF-8); a + stays a +"
+  "the bytes %XX escapes name, as a string (a string's bytes are its UTF-8: the binary's one string view); a + stays a +"
   [s]
   (if (nil? (str/index-of s "%"))
     s
     (let [n (.-length s)]                          ; bytes: the loop reads bytes (.charCodeAt); `count` is UTF-16 units here
       (loop [i 0 out (transient [])]
         (if (>= i n)
-          (b/of-ints (persistent! out))
+          (vs.core/rt-bin-str (bin/of-ints (persistent! out)))
           (let [c (.charCodeAt s i)
                 h (when (and (= c 37) (< (+ i 2) n)) (hexv (.charCodeAt s (inc i))))
                 l (when h (hexv (.charCodeAt s (+ i 2))))]
@@ -143,14 +143,14 @@
           (if bad
             (do (swap! -counts update "refused" inc) (apply s3-error bad))
             (case method
-              "PUT" (let [body (or (:body req) "")]
+              "PUT" (let [body (bin/bin (or (:body req) ""))]
                       (swap! -blobs assoc id body)
                       (answer 200 [["ETag" (str "\"" (s3/sha256Hex body) "\"")]] ""))
               "GET" (if-let [v (get (deref -blobs) id)]
                       (answer 200 [["Content-Type" "application/octet-stream"]] v)
                       (s3-error 404 "NoSuchKey" "The specified key does not exist."))
               "HEAD" (if-let [v (get (deref -blobs) id)]
-                       (assoc (answer 200 [["Content-Length" (str (b/len v))]] "") :head? true)
+                       (assoc (answer 200 [["Content-Length" (str (bin/len v))]] "") :head? true)
                        (assoc (answer 404) :head? true))
               "DELETE" (do (swap! -blobs dissoc id) (answer 204))
               (s3-error 405 "MethodNotAllowed" (str method " is not a store method")))))))))

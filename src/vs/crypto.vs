@@ -16,14 +16,14 @@
    (the `random` family: the Cloudflare Worker and Durable Object, the browser page; a host that does not serve it refuses
    by name). eve's random-bytes refuses on VS (no entropy source in a compiled program), so vs.crypto's is the host's.
 
-   KDFs AND MACs ON BYTE STRINGS (atom.broker G4: the broker's password hashing, Tigris request signing and token
+   KDFs AND MACs ON BINARIES (atom.broker G4: the broker's password hashing, Tigris request signing and token
    comparison called these names and nothing defined them): hmac-sha256-bytes / hmac-sha256-hex (RFC 2104 over the
    kernel's SHA-256), pbkdf2-hmac-sha256 (RFC 8018 §5.2), scrypt (RFC 7914) and constant-time-equal?. Arguments are
-   bytes as vs.base.crypto reads them (a string is its bytes; a vector of 0..255); results are byte strings, joined
-   with vs.core/rt-bytes and cut with vs.core/rt-ssub (str re-encodes binary pieces as text: vs.base.net.bytes)."
+   bytes as vs.base.crypto reads them (a string is its bytes; a vector of 0..255; a binary); results are binaries
+   (U4: were byte strings), joined and cut by vs.base.bin. bytes->hex and byte-vector take a binary as well."
   (:refer-clojure :exclude [])
   (:require [vs.base.crypto :as b]
-            [vs.base.bin :as vb]
+            [vs.base.bin :as bin]
             [vs.host :as host]
             [eve.bin :as eb]
             [eve.crypto :as e]))
@@ -53,9 +53,9 @@
 
 ;; what vs.crypto offered, through the base
 (defn byte-string [x] (b/byte-string x))
-(defn bytes->hex [x] (b/bytes->hex x))
+(defn bytes->hex [x] (if (binary? x) (bin/hex x) (b/bytes->hex x)))
 (defn hex->bytes [h] (b/hex->bytes h))
-(defn sha256-hex [x] (b/sha256-hex x))
+(defn sha256-hex [x] (bin/hex (b/sha256 x)))   ; bin/hex reads a binary digest as well (U4)
 (defn aes-ctr [key iv x] (b/aes-ctr key iv x))
 (defn aead-seal [key iv aad x] (b/aead-seal key iv aad x))
 (defn aead-open [key iv aad sealed] (b/aead-open key iv aad sealed))
@@ -67,73 +67,73 @@
   [n]
   (host/random-hex n))
 
+(defn- -bin "bytes x (a string's bytes, a binary, a vector of 0..255, a byte array) as a binary" [x]
+  (if (binary? x) x (bin/bin (b/byte-string x))))
+
 (defn byte-vector
   "the bytes of x — a string (its bytes), a binary or a vector — as a vector of 0..255 (eve's rows took these before
    eve's U2, 2026-12-09; they take binaries now: random-bytes, vs.bin/eve)"
   [x]
-  (let [s (b/byte-string x)
-        n (.-length s)]
-    (loop [i 0 acc (transient [])]
-      (if (< i n) (recur (inc i) (conj! acc (.charCodeAt s i))) (persistent! acc)))))
+  (bin/ints (-bin x)))
 
 (defn random-bytes
   "n bytes of the host's CSPRNG as eve's binary (eve.bin's Bin over a B1: what eve.crypto's rows and eve.aegis take —
    a seed, a nonce, a key; vs.host/random-hex, family `random`)"
   [n]
-  (let [bs (vb/unhex (random-hex n))] (eb/view-bytes bs 0 (count bs))))
+  (let [bs (bin/unhex (random-hex n))] (eb/view-bytes bs 0 (count bs))))
 
-;; ── HMAC-SHA256 and PBKDF2 over byte strings ────────────────────────
+;; ── HMAC-SHA256 and PBKDF2 over binaries ───────────────────────────
+
+(defn- -sha256 "the kernel's SHA-256 of the binary x, a binary" [x] (bin/bin (vs.core/rt-crypto-sha256 x)))
 
 (defn- -xor-pad
-  "the 64-byte block of key k (a byte string of at most 64 bytes, zero-extended) XOR pad, a byte string"
+  "the 64-byte block of key k (a binary of at most 64 bytes, zero-extended) XOR pad, a binary"
   [k pad]
-  (let [n (.-length k)]
-    (b/byte-string (loop [i 0 acc (transient [])]
-                     (if (< i 64)
-                       (recur (inc i) (conj! acc (bit-xor pad (if (< i n) (.charCodeAt k i) 0))))
-                       (persistent! acc))))))
+  (let [n (count k)]
+    (bin/of-ints (loop [i 0 acc (transient [])]
+                   (if (< i 64)
+                     (recur (inc i) (conj! acc (bit-xor pad (if (< i n) (binary-ubyte k i) 0))))
+                     (persistent! acc))))))
 
 (defn hmac-sha256-bytes
-  "HMAC-SHA256 (RFC 2104) of msg under key, both bytes: the 32-byte MAC as a byte string — H((K ⊕ opad) ‖ H((K ⊕ ipad)
+  "HMAC-SHA256 (RFC 2104) of msg under key, both bytes: the 32-byte MAC as a binary — H((K ⊕ opad) ‖ H((K ⊕ ipad)
    ‖ msg)) over the kernel's SHA-256, a key past the 64-byte block hashed first"
   [key msg]
-  (let [k (b/byte-string key)
-        k (if (> (.-length k) 64) (b/sha256 k) k)]
-    (b/sha256 (vs.core/rt-bytes (-xor-pad k 0x5c) (b/sha256 (vs.core/rt-bytes (-xor-pad k 0x36) (b/byte-string msg)))))))
+  (let [k (-bin key)
+        k (if (> (count k) 64) (-sha256 k) k)]
+    (-sha256 (bin/join [(-xor-pad k 0x5c) (-sha256 (bin/join [(-xor-pad k 0x36) (-bin msg)]))]))))
 
 (defn hmac-sha256-hex
   "HMAC-SHA256 of msg under key as 64 lower-case hex digits"
   [key msg]
-  (b/bytes->hex (hmac-sha256-bytes key msg)))
+  (bin/hex (hmac-sha256-bytes key msg)))
 
 (defn- -xor-into
-  "the byte-wise XOR of two equal-length byte strings, a byte string"
+  "the byte-wise XOR of two equal-length binaries, a binary"
   [x y]
-  (let [n (.-length x)]
-    (b/byte-string (loop [i 0 acc (transient [])]
-                     (if (< i n)
-                       (recur (inc i) (conj! acc (bit-xor (.charCodeAt x i) (.charCodeAt y i))))
-                       (persistent! acc))))))
+  (let [n (count x)]
+    (bin/of-ints (loop [i 0 acc (transient [])]
+                   (if (< i n)
+                     (recur (inc i) (conj! acc (bit-xor (binary-ubyte x i) (binary-ubyte y i))))
+                     (persistent! acc))))))
 
-(defn- -be32 [i] (b/byte-string [(bit-and (bit-shift-right i 24) 255) (bit-and (bit-shift-right i 16) 255)
-                                 (bit-and (bit-shift-right i 8) 255) (bit-and i 255)]))
+(defn- -be32 [i] (bin/of-ints [(bit-and (bit-shift-right i 24) 255) (bit-and (bit-shift-right i 16) 255)
+                               (bit-and (bit-shift-right i 8) 255) (bit-and i 255)]))
 
 (defn pbkdf2-hmac-sha256
-  "PBKDF2 (RFC 8018 §5.2) with HMAC-SHA256: dk-len bytes derived from password and salt over c iterations, a byte string"
+  "PBKDF2 (RFC 8018 §5.2) with HMAC-SHA256: dk-len bytes derived from password and salt over c iterations, a binary"
   [password salt c dk-len]
-  (let [p (b/byte-string password)
-        s (b/byte-string salt)
+  (let [p (-bin password)
+        s (-bin salt)
         blocks (quot (+ dk-len 31) 32)
-        t (loop [i 1 acc ""]
-            (if (> i blocks)
-              acc
-              (let [u1 (hmac-sha256-bytes p (vs.core/rt-bytes s (-be32 i)))
-                    ti (loop [j 1 u u1 tt u1]
-                         (if (< j c)
-                           (let [u2 (hmac-sha256-bytes p u)] (recur (inc j) u2 (-xor-into tt u2)))
-                           tt))]
-                (recur (inc i) (vs.core/rt-bytes acc ti)))))]
-    (if (= (.-length t) dk-len) t (vs.core/rt-ssub t 0 dk-len))))
+        t (bin/join (mapv (fn [i]
+                            (let [u1 (hmac-sha256-bytes p (bin/join [s (-be32 i)]))]
+                              (loop [j 1 u u1 tt u1]
+                                (if (< j c)
+                                  (let [u2 (hmac-sha256-bytes p u)] (recur (inc j) u2 (-xor-into tt u2)))
+                                  tt))))
+                          (range 1 (inc blocks))))]
+    (if (= (count t) dk-len) t (bin/slice t 0 dk-len))))
 
 ;; ── scrypt (RFC 7914) ───────────────────────────────────────────────
 ;; Words are unsigned 32-bit values held as integers in [0, 2^32): every sum is masked, every rotation re-masked.
@@ -223,33 +223,30 @@
 
 (defn scrypt
   "scrypt (RFC 7914 §6): dk-len bytes derived from password and salt (bytes), cost n (a power of two above 1), block
-   size r, parallelization p — a byte string. Memory: 128·r·n bytes of words for the call"
+   size r, parallelization p — a binary. Memory: 128·r·n bytes of words for the call"
   [password salt n r p dk-len]
   (when (or (< n 2) (not (zero? (bit-and n (dec n)))))
     (throw (ex-info "vs.crypto/scrypt: n must be a power of two above 1" {:n n})))
   (let [w (* 32 r)
         bb (pbkdf2-hmac-sha256 password salt 1 (* p 128 r))
         x (make-array w)
-        out (loop [i 0 acc ""]
+        out (loop [i 0 acc (transient [])]   ; every block's bytes, little-endian words, as one binary at the end
               (if (< i p)
                 (let [off (* i 128 r)]
                   (loop [k 0]
                     (when (< k w)
-                      (let [o (+ off (* 4 k))]
-                        (aset x k (+ (.charCodeAt bb o) (* 256 (.charCodeAt bb (+ o 1)))
-                                     (* 65536 (.charCodeAt bb (+ o 2))) (* 16777216 (.charCodeAt bb (+ o 3))))))
+                      (aset x k (bin/read-u32le bb (+ off (* 4 k))))
                       (recur (inc k))))
                   (-ro-mix! x r n)
                   (recur (inc i)
-                         (vs.core/rt-bytes acc (b/byte-string
-                                   (loop [k 0 acc2 (transient [])]
-                                     (if (< k w)
-                                       (let [v (aget x k)]
-                                         (recur (inc k) (-> acc2 (conj! (bit-and v 255)) (conj! (bit-and (bit-shift-right v 8) 255))
-                                                            (conj! (bit-and (bit-shift-right v 16) 255))
-                                                            (conj! (bit-and (bit-shift-right v 24) 255)))))
-                                       (persistent! acc2)))))))
-                acc))]
+                         (loop [k 0 acc acc]
+                           (if (< k w)
+                             (let [v (aget x k)]
+                               (recur (inc k) (-> acc (conj! (bit-and v 255)) (conj! (bit-and (bit-shift-right v 8) 255))
+                                                  (conj! (bit-and (bit-shift-right v 16) 255))
+                                                  (conj! (bit-and (bit-shift-right v 24) 255)))))
+                             acc))))
+                (bin/of-ints (persistent! acc))))]
     (pbkdf2-hmac-sha256 password out 1 dk-len)))
 
 ;; ── comparison ──────────────────────────────────────────────────────
@@ -258,10 +255,10 @@
   "are bytes a and b equal — every byte of the longer read, the difference OR-accumulated, no early exit (the time
    depends on the lengths only)"
   [a b]
-  (let [x (b/byte-string a)
-        y (b/byte-string b)
-        nx (.-length x)
-        ny (.-length y)
+  (let [x (-bin a)
+        y (-bin b)
+        nx (count x)
+        ny (count y)
         n (max nx ny)]
     ;; WORKAROUND, kept only while the compiler defect stands: a predicate as a loop's tail answers 1 / 0, not a
     ;; boolean (MEASURED 2026-12-08, vs_crypto_kdf_test: (true? 1)). Producer: jit_wasm.vs w5-nilbool-kind sees no
@@ -269,5 +266,5 @@
     ;; test/vs/loop_tail_pred_test.vs. When that fix lands, put (zero? acc) back as the loop's tail.
     (zero? (loop [i 0 acc (if (= nx ny) 0 1)]
              (if (< i n)
-               (recur (inc i) (bit-or acc (bit-xor (if (< i nx) (.charCodeAt x i) 0) (if (< i ny) (.charCodeAt y i) 0))))
+               (recur (inc i) (bit-or acc (bit-xor (if (< i nx) (binary-ubyte x i) 0) (if (< i ny) (binary-ubyte y i) 0))))
                acc)))))
