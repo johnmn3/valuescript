@@ -11,7 +11,7 @@
  * compiled, holds an import slot bound to the promoted function.
  *
  *   cc -o <aot>/out/test-run <aot>/test/run.c && <aot>/out/test-run [case...]
- *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy multi link pwrite killed (default: all)
+ *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy multi link pwrite giant killed (default: all)
  *   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), JAVA (default java), LIMIT (seconds per run,
  *        default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own), VS_TEST_NAMED (1: every
  *        module built named — a names file beside it: ModC --names and vs-aot's object cache)
@@ -125,9 +125,10 @@ static char *tool(const char *name) {
 
 /* the module's three forms: <m>.wasm (wasm-tools parse), <m>.so (vs-aot --build; none, REFUSED set, when the C
  * emitter refuses it), <m>.vsi (ModI, the interpreter's IR) */
-static void prep(const char *m) {
+static void prep_wat(const char *m, const char *given) {
   char wat[PATH_MAX + 32], wasm[PATH_MAX], so[PATH_MAX], vsi[PATH_MAX], cp[2 * PATH_MAX + 8];
-  snprintf(wat, sizeof wat, "%s/%s.wat", CASES, m);
+  if (given) snprintf(wat, sizeof wat, "%s", given);
+  else snprintf(wat, sizeof wat, "%s/%s.wat", CASES, m);
   snprintf(wasm, sizeof wasm, "%s.wasm", m);
   snprintf(so, sizeof so, "%s.so", m);
   snprintf(vsi, sizeof vsi, "%s.vsi", m);
@@ -240,6 +241,62 @@ static void tiers(const char *m, const char *l, char *const args[], int nargs) {
 #undef ARGS
 }
 
+static void prep(const char *m) { prep_wat(m, 0); }
+
+/* giant: the module compiler's two rules for a linked program's long straight code (emit-c ModC.java), a module written
+ * here because it is long. A GIANT IN PARTS: $g is over 40,000 lines of C, its text in a try_table under a value already
+ * on the stack, so it is cut into functions over its locals — which the catch reads (a throw from the middle of a part,
+ * and one from the last), and which the stretches that leave it (a br_if past the try, a return, a nested try) keep.
+ * THE INIT IS DATA: runs of i32 and i64 globals past 16, one read from another between them, and an element segment with
+ * an import among this module's functions, all summed. */
+static void giant_wat(const char *path) {
+  FILE *f = fopen(path, "w");
+  if (!f) die("cannot write ", path);
+  fputs("(module\n(import \"wasi_snapshot_preview1\" \"args_sizes_get\" (func $asg (param i32 i32) (result i32)))\n"
+        "(import \"wasi_snapshot_preview1\" \"args_get\" (func $ag (param i32 i32) (result i32)))\n"
+        "(import \"wasi_snapshot_preview1\" \"fd_write\" (func $fd_write (param i32 i32 i32 i32) (result i32)))\n"
+        "(memory (export \"memory\") 1)\n(data (i32.const 0) \"0123456789abcdef\")\n(tag $e (param i32))\n"
+        "(type $v (func (result i32)))\n(global $n (mut i32) (i32.const 0))\n", f);
+  for (int i = 0; i < 40; i++) fprintf(f, "(global $a%d (mut i32) (i32.const %d))\n", i, i * 2654435 - 50000000);
+  for (int i = 0; i < 20; i++) fprintf(f, "(global $b%d (mut i64) (i64.const %lld))\n", i, (long long) i * -9007199254740993LL);
+  for (int i = 40; i < 60; i++) fprintf(f, "(global $a%d i32 (i32.const %d))\n", i, i * i * i);
+  for (int i = 0; i < 50; i++) fprintf(f, "(func $f%d (type $v) (i32.const %d))\n", i, i * 7919 + 3);
+  fputs("(table 64 funcref)\n(elem (i32.const 5)", f);
+  for (int i = 0; i < 20; i++) fprintf(f, " $f%d", (i * 7) % 50);
+  fputs(" $asg", f);
+  for (int i = 0; i < 30; i++) fprintf(f, " $f%d", (i * 11) % 50);
+  fputs(")\n(func $boom (param $x i32) (throw $e (local.get $x)))\n"
+        "(func $g (param $m i32) (result i32) (local $a i32) (local $b i64)\n (local.set $a (i32.const 1))\n (i32.const 1000000)\n"
+        " (block $out\n (block $h (result i32)\n (try_table (catch $e $h)\n", f);
+  for (int i = 0; i < 16000; i++) {
+    fprintf(f, "  (local.set $a (i32.add (i32.mul (local.get $a) (i32.const 31)) (i32.const %d)))\n", i);
+    fprintf(f, "  (local.set $b (i64.xor (local.get $b) (i64.extend_i32_s (local.get $a))))\n");
+    if (i % 1000 == 500) fprintf(f, "  (global.set $a%d (i32.add (global.get $a%d) (local.get $a)))\n", i / 1000, i / 1000);
+    if (i == 7300) fputs("  (if (i32.eq (local.get $m) (i32.const 1)) (then (call $boom (i32.const 11))))\n", f);
+    if (i == 9100) fputs("  (br_if $out (i32.eq (local.get $m) (i32.const 2)))\n", f);
+    if (i == 11200) fputs("  (if (i32.eq (local.get $m) (i32.const 3)) (then (return (i32.xor (local.get $a) (i32.wrap_i64 (local.get $b))))))\n", f);
+    if (i == 13300) fputs("  (block $in (result i32) (try_table (catch $e $in) (call $boom (local.get $a))) (i32.const 5)) (local.set $a)\n", f);
+    if (i == 15999) fputs("  (if (i32.eq (local.get $m) (i32.const 4)) (then (call $boom (local.get $a))))\n", f);
+  }
+  fputs(" ) (br $out))\n (local.set $a (i32.add (local.get $a))))\n (i32.add (local.get $a)) (i32.add (i32.wrap_i64 (i64.shr_u (local.get $b) (i64.const 7)))))\n"
+        "(func $hex (param $x i32) (local $k i32)\n (loop $l\n  (i32.store8 (i32.add (i32.const 64) (local.get $k))\n"
+        "   (i32.load8_u (i32.and (i32.shr_u (local.get $x) (i32.sub (i32.const 28) (i32.shl (local.get $k) (i32.const 2)))) (i32.const 15))))\n"
+        "  (br_if $l (i32.lt_s (local.tee $k (i32.add (local.get $k) (i32.const 1))) (i32.const 8))))\n"
+        " (i32.store8 (i32.const 72) (i32.const 10)) (i32.store (i32.const 32) (i32.const 64)) (i32.store (i32.const 36) (i32.const 9))\n"
+        " (drop (call $fd_write (i32.const 1) (i32.const 32) (i32.const 1) (i32.const 40))))\n"
+        "(func (export \"_start\") (local $i i32) (local $s i32)\n", f);
+  for (int i = 0; i < 60; i++) fprintf(f, " (local.set $s (i32.add (i32.mul (local.get $s) (i32.const 33)) (global.get $a%d)))\n", i);
+  for (int i = 0; i < 20; i++) fprintf(f, " (local.set $s (i32.add (i32.mul (local.get $s) (i32.const 33)) (i32.wrap_i64 (i64.shr_s (global.get $b%d) (i64.const 3)))))\n", i);
+  fputs(" (call $hex (local.get $s))\n (local.set $i (i32.const 5))\n (loop $l\n"
+        "  (if (i32.ne (local.get $i) (i32.const 25)) (then (local.set $s (i32.add (i32.mul (local.get $s) (i32.const 33)) (call_indirect (type $v) (local.get $i))))))\n"
+        "  (br_if $l (i32.lt_s (local.tee $i (i32.add (local.get $i) (i32.const 1))) (i32.const 56))))\n (call $hex (local.get $s))\n"
+        " (local.set $i (i32.const 0))\n (loop $m (call $hex (call $g (local.get $i)))\n"
+        "  (br_if $m (i32.lt_s (local.tee $i (i32.add (local.get $i) (i32.const 1))) (i32.const 5))))\n", f);
+  for (int i = 0; i < 16; i++) fprintf(f, " (local.set $s (i32.add (local.get $s) (global.get $a%d)))\n", i);
+  fputs(" (call $hex (local.get $s))))\n", f);
+  if (fclose(f) != 0) die("cannot write ", path);
+}
+
 static void verdict(const char *label, int ok, const char *why) {
   if (ok) { PASS++; printf("  pass  %s\n", label); return; }
   FAIL++;
@@ -334,7 +391,7 @@ int main(int argc, char **argv) {
   }
   mkdir(WORK, 0755);
   if (chdir(WORK) != 0) die("cannot enter ", WORK);
-  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite", "killed"};
+  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite", "giant", "killed"};
   int nc = argc > 1 ? argc - 1 : (int) (sizeof all / sizeof *all);
   for (int c = 0; c < nc; c++) {
     const char *cs = argc > 1 ? argv[c + 1] : all[c];
@@ -365,6 +422,10 @@ int main(int argc, char **argv) {
       { char *a[] = {tool("vs-interp"), "--dir", "pw-interp::/", "pwrite.vsi", "pwrite.wasm", 0}; check("pwrite interp", "pwrite", a); }
       if (REFUSED[0]) printf("  skip  %-28s no compiled tier: %s\n", "pwrite native", REFUSED);
       else { char *a[] = {tool("vs-load"), "--dir", "pw-native::/", "./pwrite.so", "pwrite.wasm", 0}; check("pwrite native", "pwrite", a); }
+    } else if (!strcmp(cs, "giant")) {
+      giant_wat("giant.wat");
+      prep_wat("giant", "giant.wat");
+      tiers("giant", "giant", 0, 0);
     } else if (!strcmp(cs, "killed")) {
       killed_case();
     } else if (!strcmp(cs, "args-exit")) {
