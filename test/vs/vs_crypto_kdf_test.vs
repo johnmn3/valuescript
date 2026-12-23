@@ -1,5 +1,5 @@
 (ns vs-crypto-kdf-test
-  "vs.crypto's MACs, KDFs and comparison on byte strings (atom.broker G4, 2026-12-08: the broker's Tigris signing,
+  "vs.crypto's MACs, KDFs and comparison, their results binaries (U4; atom.broker G4, 2026-12-08: the broker's Tigris signing,
    password hashing and hash comparison called these names and nothing defined them). Published vectors: RFC 4231
    (HMAC-SHA256 test cases 1, 2, 3, 6, 7), RFC 7914 §11 (PBKDF2-HMAC-SHA256, c = 1) and §12 (scrypt test vector 1);
    one small-cost scrypt (N = 64, r = 8, the broker's block size) against Python's hashlib.scrypt. The broker's own
@@ -26,7 +26,9 @@
                             (str "This is a test using a larger than block-size key and a larger than block-size data. "
                                  "The key needs to be hashed before being used by the HMAC algorithm.")))
       "test case 7")
-  (is (= 64 (count (c/hmac-sha256-hex "k" "m"))) "the MAC is 32 bytes, 64 hex digits"))
+  (is (= 64 (count (c/hmac-sha256-hex "k" "m"))) "the MAC is 32 bytes, 64 hex digits")
+  (is (binary? (c/hmac-sha256-bytes "k" "m")) "the MAC is a binary (U4)")
+  (is (= (c/hmac-sha256-hex "k" "m") (c/hmac-sha256-hex (binary "k") (binary "m"))) "binaries in, the same MAC"))
 
 (deftest rfc7914-pbkdf2-hmac-sha256
   (is (= (str "55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc"

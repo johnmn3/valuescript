@@ -21,7 +21,9 @@
 
 (deftest hex-encode
   (is (= "00ff10ab" (codec/hex-encode [0 255 16 171])))
-  (is (= "666f6f" (codec/hex-encode "foo"))))
+  (is (= "666f6f" (codec/hex-encode "foo")))
+  (is (= "00ff10ab" (codec/hex-encode (binary 0 255 16 171))) "a binary (U4)")
+  (is (= "_w" (codec/base64url-encode (binary 0xff))) "a binary (U4)"))
 
 (deftest url-encode
   (is (= "a%20b%26c%2F%C3%A9-._~%21%27%28%29%2A" (codec/url-encode "a b&c/é-._~!'()*")))

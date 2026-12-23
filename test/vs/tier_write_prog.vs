@@ -12,7 +12,7 @@
 (ns tier-write-prog
   (:require [vs.base.net.pages :as tier]
             [vs.merkle :as vm]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]
             [vs.crypto :as crypto]
             [vs.term.io :as io]))
 
@@ -29,8 +29,8 @@
       (assoc-in [:aegis :spent "nullifier-new-cdcdcdcdcdcdcdcd"] true)))
 
 (defn- stdin-lines []
-  (let [t (loop [acc []] (let [c (io/read-chunk 65536)] (if (nil? c) (bytes/join acc) (recur (conj acc c)))))
-        n (bytes/len t)]
+  (let [t (loop [acc []] (let [c (io/read-chunk 65536)] (if (nil? c) (apply bytes acc) (recur (conj acc c)))))   ; text: the core's byte join
+        n (.-length t)]
     (loop [from 0 out []]
       (if (>= from n)
         out
@@ -47,12 +47,12 @@
           {:pages {}} (stdin-lines)))
 
 (defn- digest "the hex of the 32-byte image v's reference carries: its root's digest" [v]
-  (bytes/hex (vs.core/rt-ssub (bytes/from-b64 (tier/root-text v)) 32 64)))
+  (bytes/hex (bytes/slice (bytes/from-b64 (tier/root-text v)) 32 64)))
 
 (defn- print-written [w]
   (doseq [[cid text] (:pages w)] (println "page" cid text))
   (println "root" (:root w))
-  (println "size" (:blocks w) (:bytes w) (reduce + 0 (map bytes/len (vals (:pages w))))))
+  (println "size" (:blocks w) (:bytes w) (reduce + 0 (map (fn [t] (.-length t)) (vals (:pages w))))))
 
 (let [step (first *command-line-args*)]
   (cond
@@ -71,7 +71,7 @@
           w (tier/write-pages new held (crypto/sha256 "tier_write_prog w1"))
           whole (vm/block-pages new (fn [c] (contains? held c)))]
       (print-written w)
-      (println "whole" (count whole) (reduce + 0 (map (fn [c] (bytes/len (or (tier/page-text c) ""))) whole))))
+      (println "whole" (count whole) (reduce + 0 (map (fn [c] (.-length (or (tier/page-text c) ""))) whole))))
 
     (or (= step "eq0") (= step "eq1"))
     (let [{:keys [pages root]} (read-input)

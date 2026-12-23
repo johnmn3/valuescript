@@ -6,7 +6,7 @@
    @ 1b37d45e (its injected slab platform is gone: the kernel's rows are the one form, IMPL-PLAN.md §4.4)."
   (:require [clojure.test :refer [deftest testing is]]
             [vs.net.blobs :as b]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]
             [vs.net.blobs :as walk]
             [tl-fixtures :as fx]))
 
@@ -20,5 +20,5 @@
             offset (b/loadBlobIntoSlab nil sha blob)]
         (is (= (bytes/hex blob) (bytes/hex (b/readBlockBytes nil offset (bytes/len blob))))
             (str label " payload round-trips byte-identical"))
-        (is (= (bytes/hex payload) (bytes/hex (b/readBlockBytes nil (+ offset 24) (bytes/len payload))))
+        (is (= (bytes/hex payload) (bytes/hex (b/readBlockBytes nil (+ offset 24) (bytes/len (bytes/bin payload)))))
             (str label " payload's bytes sit where a string's do (@24)"))))))

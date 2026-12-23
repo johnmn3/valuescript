@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 120
 (ns extcid-v3-layout-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]))
+            [vs.base.bin :as bytes]))
 
 ;; ExtCID v3 — docs/extcid-v3-format.md §2.1 (the core: the first 64 bytes of every own header and the whole of
 ;; every slot) and §2.4 D (a child pointer is 64 bytes: a slot occupies bytes 0..63 of its position and the next slot
@@ -49,11 +49,11 @@
 (def VEC-TRIE (+ VEC-TAIL EXTCID_CORE))
 (def VEC-NODE-CHILDREN (+ EXTCID_OWN 9))       ;; a vector node: tag, flags, then the children's slots
 
-(defn- le "the n-byte little-endian unsigned integer at o of the byte string s" [s o n]
+(defn- le "the n-byte little-endian unsigned integer at o of the binary s" [s o n]
   (loop [i (dec n) x 0] (if (neg? i) x (recur (dec i) (+ (* x 256) (bytes/at s (+ o i)))))))
 (defn- popcount [x] (loop [x x c 0] (if (zero? x) c (recur (bit-and x (dec x)) (inc c)))))
-(defn- at "the n bytes at slab offset off, or nil outside the slab" [off n]
-  (when (and (number? off) (>= off SLAB-BASE) (< (+ off n) SLAB-END)) (vs.core/rt-block-text off n)))
+(defn- at "the n bytes at slab offset off (a binary: the kernel's -bin row), or nil outside the slab" [off n]
+  (when (and (number? off) (>= off SLAB-BASE) (< (+ off n) SLAB-END)) (vs.core/rt-block-text-bin off n)))
 (defn- tag-of [off] (let [t (at (+ off EXTCID_OWN) 1)] (if (some? t) (bytes/at t 0) -1)))
 
 (defn- core-of "the 64-byte core at slab offset off, decoded by §2.1's names (nil outside the slab)" [off]
