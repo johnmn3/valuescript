@@ -38,3 +38,51 @@ vectors as map values +0.8 MB, as map keys +98.4 MB.
 
 A library's `(def name <computed>)` is installed and not run; the first read of the name runs it (`boot.vs` `ses_hold`,
 `program_runtime.vs` `held_def`, `analyzer.vs` `ses-hold?`). The acceptance test is `test/hosts/session/held_defs.vs`.
+
+## After
+
+**The first landing of it held nothing** (pair `e458747c70ba43d1`, never committed; its dev image, the test's library):
+`RAN :unread` and `RAN :bad` printed at load, as before. A user namespace's def writes two records, the value's and its
+metadata's. `ses_hold` counted both as value records, and a form of more than one runs at once. It now counts the records
+that store. `ses-hold?` itself answered right.
+
+The numbers below are from that landing's dev image with this one condition changed in its code (2 bytes of `ses_hold`,
+the same test the source now makes), so the full harvest could be measured before the next landing.
+
+The test's library: `:unread` and `:bad` never run, `:effect` and the cell read run at their place, and every other def
+runs once, at its first read:
+
+```
+RAN :effect held.lib
+RAN 0 held.lib
+RAN :by-name held.lib
+GOT [:by-name]
+GOT [:by-name]
+RAN :by-fn held.lib
+GOT :by-fn
+RAN :by-var held.lib
+GOT [:by-var]
+RAN :chain held.lib
+RAN :dep held.lib
+GOT [:chain :dep]
+```
+
+**The usermanager harvest**, 0 E rows in both:
+
+| at the end                              | before      | after       | the 28 blanked (the control) |
+| --------------------------------------- | ----------- | ----------- | ---------------------------- |
+| live                                    | 1,219.11 MB | 1,032.59 MB | 1,031.48 MB                  |
+| pages                                   | 1,513 MB    | 1,318 MB    | 1,319 MB                     |
+| live added after `gll.clj`, to `abnf.clj` | 188.86 MB | 13.65 MB    |                              |
+| cycles                                  | 799         | 795         | 796                          |
+| in the cycles themselves                | 54.11 MB    | 9.30 MB     | 9.30 MB                      |
+| rows of the permanent map-key registry  | 36,567      | 6,240       | 6,240                        |
+| held by run-kept alone                  | 5.51 MB     | 5.51 MB     | 5.51 MB                      |
+
+Every record is as it was: the two harvests' 5,329 record and dependency rows agree in form, size, name and dependencies.
+
+**The atom and fn pair** is unchanged, as it should be: that cycle is the program's own, and nothing here collects one.
+`ZM 1 245787556 · ZM 2 323106804 (+73.74 MB) · ZM 3 323956420 (+0.81 MB)`.
+
+**What is left** is the 794 cycles that are there by design (0.12 MB outside the key registry, 9.18 MB in it) and one no
+holder reaches, 7 blocks. They grow with the definitions loaded and stop when the loading does.

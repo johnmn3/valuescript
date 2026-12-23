@@ -64,6 +64,11 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
    changed payloads), and the records whose only change is a `minter … cutoff=` line (the evidence that the new pair
    reproduces the tree's output). The records check must then read `stale 0 · doubled 0`. When the session writes the
    records, they are committed as written.
+   A library mint (`session … library`) installs a computed value def — `(def name (f …))` — without running it; the
+   first read of the name while the session compiles runs it, once, and one nothing reads never runs. What still runs at
+   its place: a literal, a cell (`atom`, `delay`, …), an init that derefs or calls a name ending in `!`, a `^:dynamic` or
+   `^:macro` def, and the language's own namespaces (`src/vs/analyzer.vs` `ses-hold?`; its receipt is
+   [k6-harvest-held-defs](receipts/k6-harvest-held-defs.md)).
    **The harvested records ship as a delta (§1a):** `bin/vs release cut <library>` cuts them over the pinned release,
    [price:release-cut], and `release/RELEASE.edn` is committed with them. A change the dev image serves needs no pair,
    and it needs no landing either.

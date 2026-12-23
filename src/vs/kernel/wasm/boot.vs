@@ -16440,7 +16440,8 @@
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i n))
              (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
-             (wasm/when (wasm/zero? (wasm/i32-load e :offset 8))
+             (wasm/when (wasm/i32-load e :offset 12)   ;; a record that stores: the value's; a user def also writes its metadata record,
+                                                      ;; which defines and stores nothing (counted, it kept every user def eager)
                (wasm/set! c (wasm/+ c 1))
                (wasm/set! h i)
                (wasm/set! s (wasm/i32-load e :offset 12)))
