@@ -68,7 +68,7 @@
   "the VSNP blob of entries [[key-bytes value-bytes] …]"
   [entries]
   (b/join (concat [(b/u32le MAGIC) (b/u32le (count entries))]
-                  (mapcat (fn [[k v]] [(b/u32le (count k)) k (b/u32le (count v)) v]) entries))))
+                  (mapcat (fn [[k v]] [(b/u32le (b/bcount k)) k (b/u32le (b/bcount v)) v]) entries))))
 
 (defn unframe
   "the [[key-bytes value-bytes] …] of a VSNP blob, each a view of the blob; throws on a bad magic or a short blob"
