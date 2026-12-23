@@ -45,6 +45,20 @@
   (is (= "a.b" (records/ns-of "(ns ^{:author \"x } y\" :k {:z 1}} ^:no-doc a.b (:require c))")))
   (is (nil? (records/ns-of "(def x 1)"))))
 
+;; THE UNITS OF ONE REQUEST (vs.toolchain.records request-units): [first-record form name seq]. Request 68 of eve's
+;; map.cljc is a `(do …)`: a defn (its metadata without a name, its fn), the statement that stores its var, a declare
+(deftest a-request-s-statements-each-have-their-own-number
+  (is (= {10 [68 0] 11 [1000068 1] 13 [nil 2] 14 [2000068 3]}
+         (records/request-units 68 [[10 4 nil 0] [13 4 "m/f" 1] [11 5 nil 0] [14 6 nil 0]]))))
+
+(deftest a-late-body-and-a-closure-keep-their-order
+  (is (= {10 [68 0] 11 [nil 1000000] 12 [nil 0] 13 [nil 1]}
+         (records/request-units 68 [[10 4 nil 0] [11 5 "m/late" 1000000] [12 5 "clo-1" 0] [13 6 "m/f" 0]]))))
+
+(deftest a-request-of-one-form-is-as-it-was
+  (is (= {10 [7 0] 11 [nil 1]} (records/request-units 7 [[10 4 nil 0] [11 4 "m/f" 1]])))
+  (is (= {10 [nil 0]} (records/request-units nil [[10 4 nil 0]]))))
+
 ;; A LATE DEFINITION'S OWN RECORDS (vs.toolchain.records follows-late?): (declare x) before x's defn leaves x's value
 ;; record, a late body of the defn's request, then the record of its metadata, which names x first
 (deftest a-late-declare-keeps-its-metadata

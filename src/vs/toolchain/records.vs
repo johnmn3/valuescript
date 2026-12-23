@@ -2405,12 +2405,39 @@
             (let [e (loop [e (+ i 2)] (if (and (< e n) (<= 48 (.charCodeAt sf e) 57)) (recur (inc e)) e))]
               (if (and (> e (+ i 2)) (< e n) (= (.charCodeAt sf e) 95)) (parse-int (subs sf (+ i 2) e)) (recur (inc i)))))))))
 
-(defn- stmt-form-spans! [ctx src us reqsrc reqbytes]
+(defn request-units
+  "the units one request framed, [[first-record form name seq] …] -> {first-record [statement-number seq]}: every unit's
+   rank by its first record, across the request's forms, and a number for each unit without a name — j, the request's own,
+   for the first, then j + 1,000,000 a unit. A late body (seq 1000000) and a closure's own unit keep their seq; a request
+   of one form keeps every seq it has.
+   A request holds several forms when a reader conditional's `(do …)` does (THE TOP-LEVEL FORM splices them), and they
+   share its span, so their records run in `order`, then by name. MEASURED before (2026-12-23, eve's mint by pair
+   cfceda763b7e7369): each unit without a name was `__form<j>`, the last one's record over the others' — in 34 requests
+   of the first group 90 forms' records were overwritten, print-method registrations and EveVector's type registrations
+   among them — and seq counted within one form, so a statement (0) sorted before the block's own defs (1)"
+  [j us]
+  (let [us (b/sort-by-index (fn [x y] (< (first x) (first y))) (vec us))
+        many (> (count (set (map second us))) 1)]
+    (loop [us us k 0 m 0 out {}]
+      (if (empty? us)
+        out
+        (let [[r0 _ nm sq] (first us)
+              fixed (or (= sq 1000000) (clo? nm))
+              unnamed (nil? nm)]
+          (recur (rest us) (if fixed k (inc k)) (if unnamed (inc m) m)
+                 (assoc out r0 [(when (and unnamed (some? j)) (+ j (* m 1000000)))
+                                (if (or fixed (not many)) sq k)])))))))
+
+(defn- stmt-form-spans! [ctx src us recs reqsrc reqbytes]
   (when-not (contains? compiler-corpus src)
-    (let [mine (vec (keep (fn [[rid [s2 _]]] (when (and (= s2 src) (contains? reqbytes rid)) rid)) (om-entries reqsrc)))
+    (let [by-req (reduce (fn [o u] (let [m @u] (if (:held m) o (update o (:req m) (fn [v] (conj (or v []) [(:r0 m) (:form (nth recs (:r0 m))) (:name m) (:seq m)]))))))
+                         {} us)
+          facts (into {} (map (fn [[rid v]] [rid (request-units (form-number (second (or (om-get reqsrc rid) [nil ""]))) v)]) by-req))
+          mine (vec (keep (fn [[rid [s2 _]]] (when (and (= s2 src) (contains? reqbytes rid)) rid)) (om-entries reqsrc)))
           whole (set (map (fn [rid] (sha (get reqbytes rid))) mine))]
       (doseq [u us]
-        (let [m @u]
+        (let [m @u [stmt sq] (get (get facts (:req m)) (:r0 m))]
+          (when (some? sq) (swap! u assoc :seq sq))
           (cond
             (and (some? (:s m)) (not (:held m)))
             (let [rb (get reqbytes (:req m))]
@@ -2432,7 +2459,7 @@
                       j (form-number sf)]
                   (when-not (and (nil? (:name m)) (nil? j))
                     (when (nil? (:name m))
-                      (swap! u assoc :name (cat* (get @(:stmt-ns ctx) src (basename-noext src)) "/__form" (str j))))
+                      (swap! u assoc :name (cat* (get @(:stmt-ns ctx) src (basename-noext src)) "/__form" (str stmt))))
                     (swap! u assoc :s 0 :e (count rb))))))))))))
 
 (defn- stmt-named! [src us recs reqbytes]
@@ -2631,7 +2658,7 @@
     (trace "write: rehomed")
     (doseq [src (:k units)]
       (let [us (om-get units src) produced (atom #{})]
-        (if forms (stmt-form-spans! ctx src us reqsrc reqbytes) (stmt-named! src us recs reqbytes))
+        (if forms (stmt-form-spans! ctx src us recs reqsrc reqbytes) (stmt-named! src us recs reqbytes))
         (doseq [u us]
           (let [m @u srcbytes (get reqbytes (:req m))]
             (cond
