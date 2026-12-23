@@ -1632,8 +1632,27 @@
 (defn- om-entries [o] (map (fn [k] [k (get (:m o) k)]) (:k o)))
 (defn- om-add "append x to the vector at k (setdefault(k, []).append(x))" [o k x] (om-put o k (conj (om-get o k []) x)))
 
-(defn- ns-of
-  "records.py's re.search(rb'\\(ns\\s+([^\\s()\\[\\]{}]+)', text): the first `(ns` form's name, or nil"
+(defn- skip-meta
+  "the byte after the metadata at k, where t has a `^`: a map to its closing brace (a string's braces not counted), or
+   a keyword or symbol to the first space"
+  [t k]
+  (let [n (count t)]
+    (if (and (< (inc k) n) (= (.charCodeAt t (inc k)) 123))
+      (loop [i (inc k) depth 0 in-str false]
+        (if (>= i n) n
+            (let [c (.charCodeAt t i)]
+              (cond
+                in-str (if (= c 92) (recur (+ i 2) depth true) (recur (inc i) depth (not= c 34)))
+                (= c 34) (recur (inc i) depth true)
+                (= c 123) (recur (inc i) (inc depth) false)
+                (= c 125) (if (= depth 1) (inc i) (recur (inc i) (dec depth) false))
+                :else (recur (inc i) depth false)))))
+      (loop [i (inc k)] (if (and (< i n) (> (.charCodeAt t i) 32)) (recur (inc i)) i)))))
+
+(defn ns-of
+  "the first `(ns` form's name, or nil. Metadata before the name is not the name: `(ns ^:no-doc a.b …)`,
+   `(ns ^{:author \"x\"} a.b …)`. MEASURED before (2026-12-22 ET): the statements of usermanager's two `^:no-doc` files,
+   next/jdbc/default_options.clj and sql_logging.clj, were all named `^:no-doc/__form<n>`, one file's over the other's"
   [t]
   (let [n (count t)
         ws? (fn [c] (or (= c 32) (<= 9 c 13)))
@@ -1643,7 +1662,13 @@
         (if (< i 0) nil
             (let [j (+ i 3)]
               (if (and (< j n) (ws? (.charCodeAt t j)))
-                (let [k (loop [k j] (if (and (< k n) (ws? (.charCodeAt t k))) (recur (inc k)) k))
+                (let [k (loop [k j]
+                          (if (>= k n) k
+                              (let [c (.charCodeAt t k)]
+                                (cond
+                                  (ws? c) (recur (inc k))
+                                  (= c 94) (recur (skip-meta t k))
+                                  :else k))))
                       e (loop [e k] (if (and (< e n) (not (stop? (.charCodeAt t e)))) (recur (inc e)) e))]
                   (if (> e k) (subs t k e) (recur (inc i))))
                 (recur (inc i)))))))))

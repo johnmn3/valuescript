@@ -38,3 +38,9 @@
   (is (nil? (records/other-file-definer nssrc {"q.p/uw" 2} src-of "q.p/uw" 2)))
   (is (nil? (records/other-file-definer nssrc {} src-of "q.p/uw" 2)))
   (is (nil? (records/other-file-definer {} {"q.p/uw" 1} src-of "q.p/uw" 2))))
+
+(deftest a-namespace-s-name-is-not-its-metadata
+  (is (= "a.b" (records/ns-of "(ns a.b)")))
+  (is (= "a.b" (records/ns-of ";; c\n(ns ^:no-doc a.b\n  \"doc\")")))
+  (is (= "a.b" (records/ns-of "(ns ^{:author \"x } y\" :k {:z 1}} ^:no-doc a.b (:require c))")))
+  (is (nil? (records/ns-of "(def x 1)"))))
