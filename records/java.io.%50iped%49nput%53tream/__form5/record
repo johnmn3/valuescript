@@ -1,8 +1,8 @@
 vs-record 1
-name java.io.PipedInputStream/reduce__zhcap
+name java.io.PipedInputStream/__form5
 source src/java/io/PipedInputStream.vs
 span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
-module value value.wasm sha256:8bbf2f9cd84e51b4c64b7de183302b341c7c6c1c78f5e4fb222394b9a6bfc217 528 kind=2
+module value value.wasm sha256:8bbf2f9cd84e51b4c64b7de183302b341c7c6c1c78f5e4fb222394b9a6bfc217 528 kind=2 fname=java.io.%50iped%49nput%53tream%2freduce__zhcap
 module value.1 value.1.wasm sha256:190b8bf492e57dd6499d50784d38a69a01391f7a3f174492ec8389e1fa25be04 522 kind=2 fname=java.io.%50iped%49nput%53tream%2fmap__zhcap
 module meta meta.wasm sha256:63574e0b7e4d3d2beee00032adc48cb63b13d1fffb0fd03f4a8367f8bd789c05 1259 kind=0
 leaf value 0 "java.io.PipedInputStream/reduce__zhcap"
@@ -43,4 +43,4 @@ inline java.io.PipedInputStream/live-pipe
 inline vs.interop/new-object
 inline vs.interop/throw!
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
