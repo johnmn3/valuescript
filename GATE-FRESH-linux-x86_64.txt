@@ -1,4 +1,4 @@
-engine-prebuilt gate  pass=31 fail=1 skip=1
+engine-prebuilt gate  pass=30 fail=2 skip=1
   PASS  version  exit 0
   PASS  help  exit 0
   PASS  help-h  exit 0
@@ -19,7 +19,7 @@ engine-prebuilt gate  pass=31 fail=1 skip=1
   PASS  src  exit 0
   FAIL  detranspile  exit 69 (expected 0)
   PASS  dwarf  exit 0
-  PASS  dist-tool  exit 2
+  FAIL  dist-tool  timed out after 45s
   PASS  test-help  exit 0
   PASS  test-list  exit 0
   PASS  build-help  exit 0
