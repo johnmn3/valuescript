@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
@@ -122,14 +123,47 @@ static const char *said(void) {   /* why it was slow, in the launcher's own word
   snprintf(b, sizeof b, "; it said: %.*s", (int) strcspn(p, "\n") < 600 ? (int) strcspn(p, "\n") : 600, p);
   return b;
 }
+/* a red row's evidence, printed under it (the gate's scratch tree is deleted with its logs): the last lines of the build
+ * log the launcher named, of the engine's own log that one names, and the disk left where the caches are */
+static void tail_of(const char *path, char *text, size_t n) {
+  slurp(path, text, n);
+  const char *p = text + strlen(text);
+  for (int k = 0; p > text && k < 14; p--) if (p[-1] == '\n' && ++k == 14) break;
+  printf("    ---- %s\n", path);
+  for (const char *l = p; *l;) { int w = (int) strcspn(l, "\n"); printf("    %.*s\n", w < 300 ? w : 300, l); l += w; if (*l) l++; }
+}
+static int log_named(const char *text, const char *mark, char *out, size_t n) {   /* the last `<mark><path>` in text */
+  const char *at = 0;
+  for (const char *p = text; (p = strstr(p, mark)); p += strlen(mark)) at = p + strlen(mark);
+  if (!at || *at != '/') return 0;
+  snprintf(out, n, "%.*s", (int) strcspn(at, " \n;)"), at);
+  size_t L = strlen(out);
+  if (L && out[L - 1] == '.') out[L - 1] = 0;
+  return 1;
+}
+static void evidence(void) {
+  static char text[1 << 20];
+  char p[PATH_MAX], q[PATH_MAX];
+  const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  struct statvfs v;
+  if (statvfs(x && *x ? x : h && *h ? h : "/", &v) == 0)
+    printf("    disk free where the caches are: %llu MB\n", (unsigned long long) v.f_bavail * v.f_frsize / 1048576);
+  if (log_named(ERR, "log: ", p, sizeof p)) {
+    tail_of(p, text, sizeof text);
+    if (log_named(text, " ms; log ", q, sizeof q)) tail_of(q, text, sizeof text);
+  }
+  fflush(stdout);
+}
 static int native_now(void) { return !strcmp(OUT, "196418\n") && MS <= NATIVE_MS && !strstr(ERR, "interpreted"); }
 /* the function's first line, then another call of it, native */
 static void native(const char *what, const char *name, int java) {
   int rc = fib(name, 20, java);
   double first = MS;
-  if (rc != 0 || strcmp(OUT, "6765\n")) { row(0, "%s: (%s 20) exit %d, printed %.40s", what, name, rc, OUT); return; }
+  if (rc != 0 || strcmp(OUT, "6765\n")) { row(0, "%s: (%s 20) exit %d, printed %.40s", what, name, rc, OUT); evidence(); return; }
   fib(name, 27, java);
-  row(native_now(), "%s: (%s 27) in %.0f ms (at most %.0f), its compile's run %.1f s%s", what, name, MS, NATIVE_MS, first / 1e3, said());
+  int ok = native_now();
+  row(ok, "%s: (%s 27) in %.0f ms (at most %.0f), its compile's run %.1f s%s", what, name, MS, NATIVE_MS, first / 1e3, said());
+  if (!ok) evidence();
 }
 /* every program on PATH but Java's, as links in one directory */
 static int nojava_path(void) {
