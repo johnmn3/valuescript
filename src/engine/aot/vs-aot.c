@@ -47,7 +47,11 @@
  *                                          compiler; its classes compiled once per source into the toolchain dir, the
  *                                          jar fetched once and checked against its pin), into <key>.tmp.<pid>, under
  *                                          the lock <key>.lock, published by one rename; a failure is kept at
- *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1 — but a
+ *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1 when the
+ *                                          MODULE was at fault (module_refused: the emitter refused it, or fell over
+ *                                          on it); a failure of the tools (no Java, no jar, a full disk, an input
+ *                                          deleted under it) is kept at <key>.tools and the next launch builds again.
+ *                                          VS_AOT_RETRY=1 builds a <key>.failed again — but a
  *                                          step the kernel KILLED is run again once (R4, 677ca941e1 / fdc0270c51); killed
  *                                          twice, the signal is named, its log kept at <key>.killed (not .failed;
  *                                          dbec3aeba7), and the next launch builds again. Batch C merge, 2026-11-30:
@@ -411,6 +415,19 @@ static int log_has(const char *log, const char *pat) { /* the file at log holds 
   return hit;
 }
 
+/* A FAILED EMIT IS THE MODULE'S FAULT only when the emitter ran on it: ModC said it does not compile it, or threw on
+ * it. Everything else — no java or javac to start, no jar, a JVM too old for the classes, a disk that filled, the
+ * module's own temporary file deleted under it — ends when the machine changes, so it is never a permanent <key>.failed.
+ * MEASURED before (2026-12-23, a fresh clone, no Java on PATH): the first `vs -e` with a new definition left <key>.failed,
+ * and the same line stayed interpreted after Java was back; the 10 .failed directories in the box's cache were all
+ * NoSuchFileException on a run's deleted temporary directory. Read at the write and at the lookup, so a mark an older engine
+ * left for its tools' sake is no mark. */
+static int module_refused(const char *log) {
+  if (log_has(log, "emit-c: not compiled: ")) return 1;
+  return log_has(log, "\tat ") && !log_has(log, "NoSuchFileException") && !log_has(log, "No space left on device") &&
+         !log_has(log, "UnsupportedClassVersionError");
+}
+
 /* ---- the toolchain id: every input of a module's C except the module ---- */
 static void pin_of(char out[65]) { /* the jar's pin, from the spike's pins.sha256 */
   char path[4300], line[512];
@@ -564,8 +581,8 @@ static int darwin_stub_without_jdk(const char *c) {
   return 0;
 #endif
 }
-static int jvm_reachable(void) {
-  const char *j = getenv("JAVA");
+static int on_path(const char *var, const char *name) { /* $var set, or an executable `name` on PATH */
+  const char *j = getenv(var);
   if (j && *j) return 1;
   const char *path = getenv("PATH");
   if (!path) return 0;
@@ -574,7 +591,7 @@ static int jvm_reachable(void) {
     size_t L = q ? (size_t) (q - p) : strlen(p);
     char c[4200];
     if (L && L < 4096) {
-      snprintf(c, sizeof c, "%.*s/java", (int) L, p);
+      snprintf(c, sizeof c, "%.*s/%s", (int) L, p, name);
       if (access(c, X_OK) == 0 && !darwin_stub_without_jdk(c)) return 1;
     }
     if (!q) break;
@@ -596,6 +613,7 @@ static const char *native_path(const char *p, char *buf, size_t n) {
   return p;
 #endif
 }
+static int jvm_reachable(void) { return on_path("JAVA", "java"); }
 static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
   const char *given = getenv("VS_AOT_MODC");
   if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
@@ -612,9 +630,41 @@ static int native_translator(const char *cache, const char *tid, char *out, size
   return 0;
 }
 
+static void emitter_classes(const char *cache, const char *modc, const char *enc, char *cls, size_t n) {
+  char a[65], e[65], both[200], srchex[65];
+  cls[0] = 0;
+  if (!sha_file(modc, a) || !sha_file(enc, e)) return;
+  snprintf(both, sizeof both, "%s\n%s\n", a, e);
+  sha_str(both, srchex);
+  snprintf(cls, n, "%s/.toolchain/emit-c-%.16s", cache, srchex);
+}
+/* `vs-aot --emitter`: what this machine can emit a new module's C with, one line — `native <path>`, `java`, or
+ * `none <why, in plain words>` (exit 1). The launcher asks it before it compiles a line's definitions, to say why it
+ * cannot, and to try again when the answer changes (vs.c tier_build). Starts nothing. */
+static int emitter_say(void) {
+  char cache[4096], tid[65], nat[4400], modc[4500], enc[4400], cls[4400], cc[4500];
+  toolchain_id(tid);
+  cache_dir(cache, sizeof cache);
+  if (native_translator(cache, tid, nat, sizeof nat)) { printf("native %s\n", nat); return 0; }
+  if (!jvm_reachable()) {
+    printf("none there is no Java on PATH, and this engine pack has no native module compiler for it\n");
+    return 1;
+  }
+  snprintf(modc, sizeof modc, "%s/../emit-c/spike/modc/ModC.java", aot_dir());
+  encoding_patch(enc, sizeof enc);
+  emitter_classes(cache, modc, enc, cls, sizeof cls);
+  snprintf(cc, sizeof cc, "%s/spike/modc/ModC.class", cls);
+  if (!(cls[0] && exists(cc)) && !on_path("JAVAC", "javac")) {
+    printf("none the Java on PATH is a runtime without its compiler (no javac): a JDK is needed\n");
+    return 1;
+  }
+  printf("java\n");
+  return 0;
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
-  char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
+  char tc[4200], lib[4300], jar[4400], src[4300], cls[4400], clsclass[4500],
        clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
   double t0 = now_ms(), t;
@@ -643,12 +693,10 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   char enc[4400];
   encoding_patch(enc, sizeof enc);
   if (ok) { /* the classes' directory is named by both sources: the emitter and its Endive patch */
-    char a[65], e[65], both[200];
-    if (!sha_file(modc, a) || !sha_file(enc, e)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
-    else { snprintf(both, sizeof both, "%s\n%s\n", a, e); sha_str(both, srchex); }
+    emitter_classes(cache, modc, enc, cls, sizeof cls);
+    if (!cls[0]) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
   }
   if (ok && !native) {
-    snprintf(cls, sizeof cls, "%s/emit-c-%.16s", tc, srchex);
     snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
     if (!exists(clsclass)) {
       const char *javac = getenv("JAVAC");
@@ -740,13 +788,16 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
             strsignal(killed), now_ms() - t0, failedlog);
     exit(72);
   }
+  int refused = module_refused(log);
+  if (!refused) snprintf(failed, sizeof failed, "%s.tools", keydir);
   rm_rf(failed);
   mkdirs(failed);
   snprintf(failedlog, sizeof failedlog, "%s/build.log", failed);
   copy_file(log, failedlog);
   rm_rf(tmp);
   unlock(lock);
-  fprintf(stderr, "vs-aot: build failed after %.0f ms; log %s\n", now_ms() - t0, failedlog);
+  fprintf(stderr, "vs-aot: build failed after %.0f ms; log %s%s\n", now_ms() - t0, failedlog,
+          refused ? "" : " (the tools failed, not the module: the next launch builds it again)");
   exit(72);
 }
 
@@ -1644,8 +1695,8 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
     char failed[4400];
     const char *retry = getenv("VS_AOT_RETRY");
     snprintf(failed, sizeof failed, "%s.failed/build.log", keydir);
-    if (exists(failed) && !(retry && !strcmp(retry, "1"))) {
-      /* a build of this module with this toolchain failed: deterministic, so not re-run on every launch */
+    if (exists(failed) && module_refused(failed) && !(retry && !strcmp(retry, "1"))) {
+      /* the emitter refused this module with this toolchain: deterministic, so not re-run on every launch */
       fprintf(stderr, "vs-aot: this module's build failed earlier (log %s); VS_AOT_RETRY=1 builds it again\n", failed);
       exit(72);
     }
@@ -1722,6 +1773,7 @@ int main(int argc, char **argv) {
     printf("%s\n", tid);
     return 0;
   }
+  if (!strcmp(argv[1], "--emitter")) return emitter_say();
   if (!strcmp(argv[1], "--law")) { /* the cache law, for a host that builds into the same cache (vs-embed-native):
                                      the toolchain id, the cache directory, the host-recipe directory's name */
     char cache[4096], rhex[65];

@@ -114,7 +114,9 @@ before it downloads. A change under \`src/engine/aot\` therefore needs a new pac
 
 Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
-`-e` forms).
+`-e` forms, and last `src/engine/aot/test/define-e.c` with compiles allowed: a function the machine has never seen runs
+at native speed on a clean tree, with a doc edited, and with no Java on PATH. Until 2026-12-23 no row defined a
+function, so a line that ran interpreted at every run passed the gate).
 
 ## Known gate failures
 
