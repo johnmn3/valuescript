@@ -106,10 +106,16 @@ repl_ec=$?
 echo "gate-fresh-clone: running zero-compile gate"
 bash "$scratch/src/toolchain/engine-prebuilt/gate.sh" "$scratch/src"
 gate_ec=$?
+# Last, with the compilers allowed: a function the machine has never seen has to be compiled, and has to run native
+# (aot/test/define-e.c). Every row above forbids compiling, so none of them could catch a line left interpreted.
+echo "gate-fresh-clone: define-e (a new function at native speed: a doc edited, no Java, a library edited)"
+"${CC:-cc}" -Wno-format-truncation -o "$scratch/define-e" "$scratch/src/src/engine/aot/test/define-e.c" \
+  && "$scratch/define-e" "$scratch/src" "$GATE_SUMMARY"
+def_ec=$?
 set -e
 
-if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ]; then
-  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec)" >&2
+if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ] || [ "$def_ec" -ne 0 ]; then
+  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec define=$def_ec)" >&2
   exit 1
 fi
 echo "gate-fresh-clone: passed on a fresh $host tree"

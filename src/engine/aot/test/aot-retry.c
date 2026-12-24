@@ -6,6 +6,9 @@
  * a second kill. The emitter's steps (javac, ModC's java) go through run_kill_retry: a step killed once runs again;
  * killed twice, it fails with killed set, and the build is not kept as <key>.failed.
  *
+ * The native module compiler out of its heap (NATIVE_OOM) is not run again, whatever signal ended it; its module is kept
+ * at <key>.toolarge and the next launch without a JVM says so and starts nothing.
+ *
  *   cc -Wno-format-truncation -o <aot>/out/aot-retry-test <aot>/test/aot-retry.c && <aot>/out/aot-retry-test
  *
  * Its cc is itself under the name fake-cc. On the first compile of each file named sig*.c it kills itself, and of each
@@ -85,6 +88,12 @@ int main(int argc, char **argv) {
   if (!strcmp(b, "fake-cc")) return fake_cc(argc, argv);
   if (!strcmp(b, "fake-step")) { /* argv[1]: a mark file; argv[2]: kill-once | kill-always | exit3 */
     if (!strcmp(argv[2], "exit3")) return 3;
+    if (!strcmp(argv[2], "oom")) {   /* TeaVM's end when its heap is out; one line of the mark a run */
+      FILE *f = fopen(argv[1], "a");
+      if (f) { fputs("1\n", f); fclose(f); }
+      fprintf(stderr, NATIVE_OOM "\n");
+      abort();
+    }
     if (!strcmp(argv[2], "kill-always") || access(argv[1], F_OK) != 0) { put(argv[1], "1\n"); raise(SIGKILL); }
     return 0;
   }
@@ -118,6 +127,13 @@ int main(int argc, char **argv) {
       check(run_kill_retry(a, log, &killed) == 0 && killed, "an emitter step killed twice: fails, killed (no .failed)"); }
     { char *a[] = {step, mark, "exit3", 0}; killed = 0;
       check(run_kill_retry(a, log, &killed) == 0 && !killed, "an emitter step that exits 3: fails, not killed (kept as .failed)"); }
+    snprintf(mark, sizeof mark, "%s/oom.mark", T);
+    { char *a[] = {step, mark, "oom", 0}, n[16] = ""; killed = 0;
+      int r = run_kill_retry(a, log, &killed);
+      FILE *f = fopen(mark, "r");
+      size_t got = f ? fread(n, 1, sizeof n - 1, f) : 0;
+      if (f) fclose(f);
+      check(r == 0 && !killed && got == 2, "the native module compiler out of its heap: run once, not again, not killed"); }
   }
   printf("%s: %d failed\n", FAILS ? "FAIL" : "PASS", FAILS);
   return FAILS ? 1 : 0;
