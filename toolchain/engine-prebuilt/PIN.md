@@ -111,9 +111,10 @@ THE NATIVE MODULE COMPILER (since 2026-12-24; John, 2026-12-23: a new function m
 ModC and ModI as native programs, so `vs-aot` compiles a program it has never seen with no Java on PATH.
 `toolchain/build-modc-native.vs` makes them on a machine with a JDK, for this host and, with `MODC_NATIVE_CROSS_HOST`,
 for the Mac from the same C; it publishes nothing unless every byte this host's pair writes is the JVM's. Its store is
-the pack's `prebuilt`: `src/engine/aot/prebuilt/modc-native/<toolchain id>/<host>/modc` and `modi-native/<translator
-id>/<host>/modi`. The ids are the module compiler's sources', so build it again after a change to ModC, `vsmod.h`, the
-Endive patch or the jar, or the pack needs Java again and `define-e` row 3 turns red. Its heap is 2 GB, the most
+`~/.cache/vs/modc-native/store`; `build-and-pack.sh` copies this host's pair from it into the pack's `prebuilt`
+(`modc-native/<toolchain id>/<host>/modc`, `modi-native/<translator id>/<host>/modi`) and makes no pack without them; the
+Mac's pair is copied into the cross build's `prebuilt` the same way. The ids are the module compiler's sources', so build it again after a change to ModC, `vsmod.h`, the
+Endive patch or the jar. Its heap is 2 GB, the most
 TeaVM's collector takes. MEASURED 2026-12-24, linux-x86_64: a `vs -e` program (20.6 MB) and a 25.5 MB module compile; a
 32.5 MB one does not: `vs-aot` says it needs a JDK, and the next launch says so at once (`<key>.toolarge`).
 
