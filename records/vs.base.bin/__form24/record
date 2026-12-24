@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.bin/__form24
+source src/vs/base/bin.vs
+span sha256:a15f58b3515edbbf6a54644981e5211fd8618354a423fa5cc9b06cedc8c80fa1 352
+module meta meta.wasm sha256:79f7392dbb2f3a2281d16bdca7d66353e4b02f98e62d030ff5b9fe6d362d8306 478 kind=0
+leaf meta 0 "vs.base.bin/compare"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 7e9b17a4afec7c5814637822314648de28702de7a0bbc48ca4212e537305ca8f
