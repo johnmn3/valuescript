@@ -166,6 +166,13 @@ core="$tree/src/vs/kernel/wasm/valuescript-core.wasm"
 [ -f "$front" ] && install_obj "$front" front
 # the pack's own front (vs.c THE PACK'S OWN FRONT): a fresh clone's installed front, so a front delta's hydrate runs on it
 mkdir -p "$aot/prebuilt/front" && cp -a "$front" "${front%.wasm}.names" "${front%.wasm}.sources" "$aot/prebuilt/front/"
+
+# The native module compiler (PIN.md): without it a new function needs Java, so a pack is not made without it.
+nstore="${XDG_CACHE_HOME:-$HOME/.cache}/vs/modc-native/store"
+for t in "modc-native/$("$aot/out/vs-aot" --law | head -1)/$host/modc" "modi-native/$("$aot/out/vs-aot" --translator-id)/$host/modi"; do
+  [ -x "$nstore/$t" ] || { echo "build-and-pack: $nstore/$t is missing: run toolchain/build-modc-native.vs into $nstore first" >&2; exit 1; }
+  mkdir -p "$aot/prebuilt/$(dirname "$t")" && cp -a "$nstore/$t" "$aot/prebuilt/$t"
+done
 for k in "$kernel" "${kernel%.wasm}-dev.wasm"; do if [ -f "$k" ]; then install_obj "$k" "$(basename "$k" .wasm)"; fi; done   # the dev image: `vs run` (THE INCREMENTAL RUN) loads it
 [ -f "$core" ] && install_obj "$core" core
 # THE PINNED RELEASE TOOL (toolchain/release.pin; docs/release/RELEASE-MODEL.md): bin/vs runs it from the release store

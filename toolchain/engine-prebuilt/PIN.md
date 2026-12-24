@@ -107,6 +107,17 @@ build's `src/engine/aot/out` and `prebuilt`, and it recompiled the modules the f
 don't clean between a failed run and its rerun. Not measured: whether keeping those directories alone avoids the
 recompile.
 
+THE NATIVE MODULE COMPILER (since 2026-12-24; John, 2026-12-23: a new function must not need Java). The pack ships
+ModC and ModI as native programs, so `vs-aot` compiles a program it has never seen with no Java on PATH.
+`toolchain/build-modc-native.vs` makes them on a machine with a JDK, for this host and, with `MODC_NATIVE_CROSS_HOST`,
+for the Mac from the same C; it publishes nothing unless every byte this host's pair writes is the JVM's. Its store is
+`~/.cache/vs/modc-native/store`; `build-and-pack.sh` copies this host's pair from it into the pack's `prebuilt`
+(`modc-native/<toolchain id>/<host>/modc`, `modi-native/<translator id>/<host>/modi`) and makes no pack without them; the
+Mac's pair is copied into the cross build's `prebuilt` the same way. The ids are the module compiler's sources', so build it again after a change to ModC, `vsmod.h`, the
+Endive patch or the jar. Its heap is 2 GB, the most
+TeaVM's collector takes. MEASURED 2026-12-24, linux-x86_64: a `vs -e` program (20.6 MB) and a 25.5 MB module compile; a
+32.5 MB one does not: `vs-aot` says it needs a JDK, and the next launch says so at once (`<key>.toolarge`).
+
 The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
 source key in \`PIN-<host>.txt\` as \`ENGINE_KEY=\`; copy it into the host's \`ENGINE_PREBUILT_ENGINE_KEY\` in \`pin.h\`.
 \`check-pin.sh\` refuses a pin whose engine key is not the tree's, and \`fetch.sh\` in a dev tree says "STALE for this tree"
@@ -114,7 +125,9 @@ before it downloads. A change under \`src/engine/aot\` therefore needs a new pac
 
 Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
-`-e` forms).
+`-e` forms, and last `src/engine/aot/test/define-e.c` with compiles allowed: a function the machine has never seen runs
+at native speed on a clean tree, with a doc edited, and with no Java on PATH. Until 2026-12-23 no row defined a
+function, so a line that ran interpreted at every run passed the gate).
 
 ## Known gate failures
 
@@ -122,8 +135,9 @@ A row listed here is red on a pinned pack for the reason given. Any other red ro
 
 | row | packs | why it is not the pack | evidence |
 |---|---|---|---|
-| `detranspile` (exit 69) | linux-x86_64 of `41f42cafa21`, `0a30d4ff7b`, `e8153743cd` | the wasm reading is not ported to the native front, and the verb says so | the gate's log |
+| `detranspile` (exit 69) | linux-x86_64 of `41f42cafa21`, `0a30d4ff7b`, `e8153743cd`, `b3c93f15bb`, `971455795a` | the wasm reading is not ported to the native front, and the verb says so | the gate's log |
 | `dist-tool` (timed out after 45 s) | linux-x86_64 of `e8153743cd` | on an empty cache `vs dist` first runs the benchmark board once, about 45 s of fixed work, so the 45 s limit measured the machine; nothing is compiled. Accepted by John, 2026-12-23. The limit is 60 s since that day | same box, 2026-12-23: `vs dist` alone 44.9 s (new) and 48.6 s (the shipped pack of `0a30d4ff7b`); inside the gate with the limit raised 46.8 s and 45.8 s, both packs then 31 pass, 1 fail, 1 skip. At 45 s: the new pack failed the row 3 runs of 3, the shipped pack passed its 1 run |
+| `dist-tool` (timed out after 60 s) | linux-x86_64 of `b3c93f15bb`, `971455795a` | the same fixed work on a slower machine: main's pack of `e8153743cd` took as long, minutes apart | same box, 2026-12-24, fresh installs, the board run `vs dist` makes: 69 s (new), 71 s and 69 s (the pack of `e8153743cd`); `vs dist` itself 73 s (new) |
 
 A cross-built `darwin-aarch64` pack has no gate result until the first `vs upgrade` on a Mac.
 

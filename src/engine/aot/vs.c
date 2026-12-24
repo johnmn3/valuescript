@@ -36,6 +36,7 @@
 #include <limits.h>
 #include <signal.h>
 #include <spawn.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -46,6 +47,7 @@
 #include <sys/wait.h>
 #ifndef _WIN32
 #include <sys/file.h>
+#include <sys/statvfs.h>
 #endif
 #include <time.h>
 #include <unistd.h>
@@ -572,11 +574,23 @@ static int git_head(const char *root, char out[41]) {
   fclose(f);
   return found;
 }
-/* ONLY A CLEAN TREE CACHES (the rule bin/vs's fallback keeps): no tracked file differs from HEAD. A process (git), so it
+/* WHAT COMPILED CODE READS, as paths of the tree: the library sources, the vendored libraries, the closure's list, the
+ * -e wrapper and the tree's own deps.edn (the project file, when the line runs in the tree). The clean check below asks about these and nothing else (John 2026-12-23: "ignore unrelated edits").
+ * MEASURED before: with docs/build.md edited, a line with a new definition was never compiled and ran interpreted at
+ * every run, and nothing said why. The list is from a trace, not a guess: `strace -f -e openat` of a definitions
+ * compile (2026-12-23) opened 50 of the tree's files outside the engine's out/ and prebuilt/, all under these five but
+ * the C emitter's four (pins.sha256, vsmod.h, ModC.java, Encoding.java), which the object's key hashes by content. The front's own sources (src/vs/main/front.sources) are under src/vs too.
+ * SNAP_READS adds what the two start images are built from. test/vs/interpreted_reason_test.vs holds the lists. */
+static const char *const COMPILE_READS[] = {"src/vs", "vendor", "toolchain/eve-closure.txt", "scripts/eval-render.vs",
+                                            "deps.edn", 0};
+static const char *const SNAP_READS[] = {"src/vs", "vendor", "toolchain/eve-closure.txt", "scripts/eval-render.vs",
+                                         "deps.edn", "src/repl", "toolchain/eval-any.vs", "toolchain/eval-snap.vs", 0};
+/* ONLY A CLEAN TREE CACHES (the rule bin/vs's fallback keeps): no file of `reads` differs from HEAD. A process (git), so it
  * runs once per commit — when the stamp below is written — and on a miss or an adoption (tree_clean_now), never on a hit. MEASURED (2026-11-30 10:00 PM ET, a depth-1
  * clone, 119,118 files, load ~25): `git status` 126-170 ms a call, so no launch pays it. */
-static int tree_clean(void) {
-  char *av[] = {"git", "-C", ROOT, "diff", "--quiet", "HEAD", "--", 0};
+static int tree_clean(const char *const *reads) {
+  char *av[20] = {"git", "-C", ROOT, "diff", "--quiet", "HEAD", "--"};
+  for (int i = 0; reads[i] && i < 12; i++) av[7 + i] = (char *) reads[i];
   posix_spawn_file_actions_t fa;
   posix_spawn_file_actions_init(&fa);
   posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
@@ -594,7 +608,7 @@ static int tree_clean(void) {
  * (MEASURED 2026-12-01 2:50 AM ET, real front: answer.vs edited after a clean stamp, the front's rebuilt entry was
  * certified for HEAD). */
 static int CLEAN_NOW = -1;
-static int tree_clean_now(void) { if (CLEAN_NOW < 0) CLEAN_NOW = tree_clean(); return CLEAN_NOW; }
+static int tree_clean_now(void) { if (CLEAN_NOW < 0) CLEAN_NOW = tree_clean(COMPILE_READS); return CLEAN_NOW; }
 /* an entry kept on a dirty tree, marked `<sha> dirty` for this commit: served while its files stat as kept, never
  * certified, never adopted, and the tree not asked again */
 static int put_file(const char *path, const char *text);
@@ -1458,7 +1472,7 @@ static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t
   if (err) { posix_spawn_file_actions_adddup2(&fa, pe[1], 2); posix_spawn_file_actions_addclose(&fa, pe[0]); posix_spawn_file_actions_addclose(&fa, pe[1]); }
   else if (logfd >= 0) posix_spawn_file_actions_adddup2(&fa, logfd, 2);
   pid_t pid;
-  int r = posix_spawn(&pid, av[0], &fa, 0, av, environ);
+  int r = posix_spawnp(&pid, av[0], &fa, 0, av, environ);
   posix_spawn_file_actions_destroy(&fa);
   if (out) close(po[1]);
   if (err) close(pe[1]);
@@ -1884,7 +1898,7 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   ok = native_ok || wasmtime_ok;
   /* 4. published only for the commit it began at, on a tree still clean */
   char now[41] = "";
-  ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
+  ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean(SNAP_READS);
   unlink(eaw); unlink(ean); unlink(ew); unlink(ins); unlink(dump); unlink(bak); unlink(sop);
   { char m[PATH_MAX + 220]; snprintf(m, sizeof m, "%s/eval-snap.names", dir); unlink(m); }
   if (ok) {
@@ -1937,9 +1951,21 @@ static double tier_now_ms(void) {
  *     run (released by the kernel when it dies, so a killed builder leaves no lock); a kick that finds it held starts
  *     nothing and writes nothing, so a later run kicks again;
  *   - at most VS_AOT_JOBS compiles at once (default a quarter of the CPUs, 1 to 4), nice 10;
- *   - `commit`: `<sha>` built; `<sha> refused` (the cap: not retried at this commit); `<sha> failed <n>`, retried until
- *     n is 3 — a build stopped by a signal (exit 128+, 143 SIGTERM, 137 SIGKILL) is not counted at all. */
+ *   - `commit`: `<sha>` built; `<sha> refused <sig>` (the cap); `<sha> failed <n> <sig>`, retried until n is 3 (1 when
+ *     nothing here can translate the module) — a build stopped by a signal (exit 128+, 143 SIGTERM, 137 SIGKILL) is not
+ *     counted at all. <sig> names what the build depended on besides the commit (tier_sig: the translator this machine
+ *     has, the cap, a disk with room): when it is another one now, the cause may be gone, so the count starts over and
+ *     the line is compiled again (John 2026-12-23: "retry once the cause is fixed"). VS_AOT_RETRY=1 asks for it. */
 #define TIER_TRIES 3
+/* WHY THIS LINE IS NOT COMPILED, said on stderr before it runs interpreted (John 2026-12-23: "say why a line runs
+ * interpreted"): tier_build sets it at every return of 0 but the user's own VS_E_TIER=0, main prints it. */
+static char TIER_WHY[1400];
+static void tier_why(const char *fmt, ...) {
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(TIER_WHY, sizeof TIER_WHY, fmt, ap);
+  va_end(ap);
+}
 static int tier_host_dir(const char *self_aot, char *out, size_t n) {
 #if defined(__APPLE__)
   const char *os = "darwin";
@@ -1959,14 +1985,83 @@ static int tier_host_dir(const char *self_aot, char *out, size_t n) {
   struct stat st;
   return stat(out, &st) == 0 && S_ISDIR(st.st_mode);
 }
-/* the build's state at this commit: 0 none or retry, 1 built / refused / out of tries (nothing to do) */
-static int tier_done(const char *f, const char *head) {
-  char c[160];
+static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t *olen, char **err, size_t *elen);
+/* what this machine translates a new module with, in vs-aot's words (`vs-aot --emitter`: `native <path>`, `java`,
+ * `none <why>`), and in `sig` the state a failed build is remembered under */
+#define TIER_DISK_MB 512
+static unsigned long long TIER_FREE_MB = ~0ULL;   /* free where the caches are (tier_sig): a failed compile says it when short */
+static void tier_sig(const char *self_aot, char *emitter, size_t en, char sig[17]) {
+  char bin[PATH_MAX + 16], text[1200], hex[65], *out = 0, *err = 0;
+  size_t len = 0, elen = 0;
+  const char *cap = getenv("VS_AOT_MAX_COMPILE"), *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  snprintf(bin, sizeof bin, "%s/out/vs-aot", self_aot);
+  char *av[] = {bin, "--emitter", 0};
+  emitter[0] = 0;
+  snap_spawn(av, 0, -1, &out, &len, &err, &elen);
+  if (out && len) { snprintf(emitter, en, "%.*s", (int) (len < 900 ? len : 900), out); emitter[strcspn(emitter, "\n")] = 0; }
+  free(out);
+  free(err);
+  struct statvfs v;
+  if (statvfs(xdg && *xdg ? xdg : h && *h ? h : "/", &v) == 0)
+    TIER_FREE_MB = (unsigned long long) v.f_bavail * v.f_frsize / 1048576;
+  int full = TIER_FREE_MB < TIER_DISK_MB;
+  snprintf(text, sizeof text, "%s\n%s\n%d\n", emitter, cap ? cap : "", full);
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, text, strlen(text));
+  sha_hex(&s, hex);
+  snprintf(sig, 17, "%.16s", hex);
+}
+/* vs-aot's words when the pack's own module compiler ran out of its heap on the program (vs-aot.c die_too_large) */
+#define TOO_LARGE_SAID "too large for the engine pack's own module compiler"
+static int tier_too_large(const char *dir) {
+  char p[PATH_MAX + 224];
+  snprintf(p, sizeof p, "%s/log", dir);
+  char *t = slurp(p, 0);
+  int y = t && strstr(t, TOO_LARGE_SAID);
+  free(t);
+  return y;
+}
+/* the build's state at this commit and `sig`: 0 none or retry, 1 built / refused / out of tries (nothing to do); why, in
+ * TIER_WHY, when it stands failed or refused (dir: the build's, for its log) */
+static int tier_done(const char *f, const char *head, const char *sig, const char *emitter, const char *dir) {
+  char c[160], was[24] = "";
+  int k = 0, none = !strncmp(emitter, "none", 4);
   if (!read_line(f, c, sizeof c) || strncmp(c, head, 40)) return 0;
   const char *r = c + 40;
-  if (!*r || !strncmp(r, " refused", 8)) return 1;
-  if (!strncmp(r, " failed", 7)) { int k = atoi(r + 7); return (k < 1 ? 1 : k) >= TIER_TRIES; }
-  return 1;
+  if (!*r) return 1;
+  int refused = sscanf(r, " refused %20s", was) == 1;
+  if (!refused && sscanf(r, " failed %d %20s", &k, was) != 2) return 0;   /* an older engine's record: no cause in it */
+  if (strcmp(was, sig)) return 0;   /* another translator, cap or disk than the one it failed with */
+  if (refused) {
+    const char *cap = getenv("VS_AOT_MAX_COMPILE");
+    tier_why("compiling them takes more than %s C files, the most a line may cost (VS_AOT_MAX_COMPILE); log: %s/log",
+             cap ? cap : "64", dir);
+    return 1;
+  }
+  if (none) tier_why("they need compiling and %s. They are compiled at the first run after that changes", emitter + 5);
+  else if (tier_too_large(dir)) {
+    tier_why("the program they make is " TOO_LARGE_SAID " (its heap is 2 GB), and there is no Java on PATH. They are "
+             "compiled at the first run with a JDK on PATH");
+    return 1;
+  }
+  else if (TIER_FREE_MB < TIER_DISK_MB)
+    tier_why("compiling them failed, and the disk the caches are on has %llu MB free, too little for a compile. They are "
+             "compiled at the first run after it has %d MB; log: %s/log", TIER_FREE_MB, TIER_DISK_MB, dir);
+  else if (k >= TIER_TRIES) tier_why("compiling them failed %d times; log: %s/log. VS_AOT_RETRY=1 tries again", k, dir);
+  else tier_why("compiling them failed (try %d of %d; the next run tries again); log: %s/log", k, TIER_TRIES, dir);
+  return k >= (none ? 1 : TIER_TRIES);
+}
+/* the first file of COMPILE_READS that differs from HEAD, for the message */
+static void tier_dirty_file(char *out, size_t n) {
+  char *av[20] = {"git", "-C", ROOT, "diff", "--name-only", "HEAD", "--"}, *o = 0, *e = 0;
+  size_t ol = 0, el = 0;
+  for (int i = 0; COMPILE_READS[i]; i++) av[7 + i] = (char *) COMPILE_READS[i];
+  int rc = snap_spawn(av, 0, -1, &o, &ol, &e, &el);
+  if (rc == 0 && o && ol) { snprintf(out, n, "%.*s", (int) (ol < 400 ? ol : 400), o); out[strcspn(out, "\n")] = 0; }
+  else out[0] = 0;
+  free(o);
+  free(e);
 }
 static int tier_lock(const char *path, int wait) {
   int fd = open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
@@ -2071,27 +2166,45 @@ static int tier_built(const char *f, const char *head) {
  * VS_MESH_PRECOMPILE_ONLY (the module's native object built, the form not run), its threads module kept as THE -e
  * ENTRY (tier_entry_put); the caller then runs the entry, so the line's effects happen once, natively. The tier-up's
  * conditions hold (above): the pack's objects, the cap, one build on the machine at a time — a second launch waits on
- * the first's lock and then finds its entry — and a clean tree. Where no entry can be built (no objects, a dirty tree,
- * the cap refused, three failures) the line runs interpreted, as before. 1 when this commit's entry was built. */
+ * the first's lock and then finds its entry — and no edit to a file the compile reads (COMPILE_READS). Where no entry
+ * can be built (no objects, such an edit, the cap refused, three failures) the line runs interpreted and TIER_WHY says
+ * why. 1 when this commit's entry was built. */
 static int tier_build(int argc, char **argv, const char *head, const char *self_aot) {
   char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[160], glock[PATH_MAX + 224], self[PATH_MAX + 32],
        objs[PATH_MAX + 64];
   int dd;
   long workers;
-  const char *x = getenv("VS_E_TIER");
-  if ((x && !strcmp(x, "0")) || !*head || !self_aot || !*self_aot) return 0;
-  if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) return 0;   /* no pack objects: no system compile */
-  if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return 0;
+  const char *x = getenv("VS_E_TIER"), *re = getenv("VS_AOT_RETRY");
+  int retry = re && !strcmp(re, "1");
+  char emitter[1000], sig[17];
+  if ((x && !strcmp(x, "0")) || !self_aot || !*self_aot) return 0;   /* the caller's own switch: nothing to say */
+  if (!*head) { tier_why("%s is not a git checkout with a commit, and compiled code is kept by commit", ROOT); return 0; }
+  if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) {   /* no pack objects: no system compile */
+    tier_why("this engine has no pack objects (%s), so compiling them would compile the whole core. `vs upgrade` installs the pack", objs);
+    return 0;
+  }
+  if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) {
+    tier_why("a line is compiled only without `--` arguments, on more than one thread and with the caches on "
+             "(VS_WORKERS, VS_MAX_THREADS, VS_RUN_CACHE, VS_COMPILE_CACHE, VS_MESH_RUN_CACHE)");
+    return 0;
+  }
   const char *k = strrchr(slot, '/');
   if (!k) return 0;
   snprintf(dir, sizeof dir, "%.*s/run-e-tier%s", (int) (k - slot - 6), slot, k);   /* <home>/vs/run-e/<k> -> <home>/vs/run-e-tier/<k> */
   snprintf(glock, sizeof glock, "%.*s/run-e-tier/.lock", (int) (k - slot - 6), slot);
   snprintf(f, sizeof f, "%s/commit", dir);
   int was = tier_built(f, head);   /* built, yet the caller found no entry: built again */
-  if (!was && tier_done(f, head)) return 0;   /* refused, or out of tries at this commit */
-  if (!tree_clean_now()) return 0;   /* the compiled route keeps a certified entry only for a clean tree */
+  if (!tree_clean_now()) {   /* the compiled route keeps a certified entry only when what it read is HEAD's */
+    char df[512];
+    tier_dirty_file(df, sizeof df);
+    tier_why("%s is edited, and compiled code is built from it. Commit the edit or undo it, and they are compiled at the next run",
+             df[0] ? df : "a file of this tree");
+    return 0;
+  }
+  tier_sig(self_aot, emitter, sizeof emitter, sig);
+  if (!was && !retry && tier_done(f, head, sig, emitter, dir)) return 0;   /* refused, or out of tries, with what it still has */
   snprintf(self, sizeof self, "%s/out/vs", self_aot);
-  if (!exists(self)) return 0;
+  if (!exists(self)) { tier_why("the engine's launcher is not at %s", self); return 0; }
   mkdirs(dir);
   int tty = isatty(2);
   double t0 = tier_now_ms();
@@ -2099,14 +2212,18 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
   fflush(stdout);
   fflush(stderr);
   pid_t pid = fork();
-  if (pid < 0) { if (tty) fprintf(stderr, "\n"); return 0; }
+  if (pid < 0) { if (tty) fprintf(stderr, "\n"); tier_why("the compile did not start (%s)", strerror(errno)); return 0; }
   if (pid > 0) {
     int st = -1;
     while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     int ok = st >= 0 && WIFEXITED(st) && WEXITSTATUS(st) == 0;
     if (tty) {
       if (ok) fprintf(stderr, " done (%.1f s)\n", (tier_now_ms() - t0) / 1e3);
-      else fprintf(stderr, " not built (%.1f s; log: %s/log): running it interpreted\n", (tier_now_ms() - t0) / 1e3, dir);
+      else fprintf(stderr, " not built (%.1f s)\n", (tier_now_ms() - t0) / 1e3);
+    }
+    if (!ok) {   /* the reason is what the build recorded; a build stopped by a signal records nothing */
+      tier_why("compiling them was stopped before it finished; the next run tries again; log: %s/log", dir);
+      tier_done(f, head, sig, emitter, dir);
     }
     return ok;
   }
@@ -2114,7 +2231,7 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
   if (lk < 0) _exit(1);
   fcntl(lk, F_SETFD, 0);   /* held across the build's children too: a builder killed alone leaves them holding it until they end */
   if (!was && tier_built(f, head)) _exit(0);   /* the build waited on was this one */
-  if (!was && tier_done(f, head)) _exit(1);
+  if (!was && !retry && tier_done(f, head, sig, emitter, dir)) _exit(1);
   snprintf(f, sizeof f, "%s/log", dir);
   int log = open(f, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
   if (log < 0 || nul < 0) _exit(1);
@@ -2123,6 +2240,7 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
   dup2(log, 2);
   for (int i = 3; i < 1024; i++) if (i != log && i != lk) close(i);
   dprintf(log, "vs -e compile for %s, tree %s, cwd %s, pid %ld\n", head, ROOT, CWD, (long) getpid());
+  dprintf(log, "translator: %s\n", emitter);
   setenv("VS_E_SNAP", "0", 1);
   setenv("VS_E_ANY", "0", 1);
   setenv("VS_E_TIER", "0", 1);
@@ -2163,13 +2281,15 @@ static int tier_build(int argc, char **argv, const char *head, const char *self_
   }
   snprintf(f, sizeof f, "%s/commit", dir);
   if (rc == 0) snprintf(c, sizeof c, "%s\n", head);
-  else if (refused) snprintf(c, sizeof c, "%s refused\n", head);
+  else if (refused) snprintf(c, sizeof c, "%s refused %s\n", head, sig);
   else if (killed) { dprintf(log, "stopped by a signal: not counted; the next run builds it again\n"); c[0] = 0; }
   else {
-    char old[160];
+    char old[160], os[24] = "";
     int n = 0;
-    if (read_line(f, old, sizeof old) && !strncmp(old, head, 40) && !strncmp(old + 40, " failed", 7)) n = atoi(old + 47);
-    snprintf(c, sizeof c, "%s failed %d\n", head, (n < 1 ? 0 : n) + 1);
+    if (!read_line(f, old, sizeof old) || strncmp(old, head, 40) || sscanf(old + 40, " failed %d %20s", &n, os) != 2 ||
+        strcmp(os, sig) || n < 0)
+      n = 0;   /* a failure with another translator, cap or disk is not this one's count */
+    snprintf(c, sizeof c, "%s failed %d %s\n", head, n + 1, sig);
   }
   if (c[0]) put_file(f, c);
   else unlink(f);
@@ -2393,7 +2513,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   unlink(ew);
   unlink(ewn);
   char now[41] = "";
-  ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
+  ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean(SNAP_READS);
   /* `from` is written for a failure too: the kick above skips (commit, from) already tried, and without it a failed build
    * started again at every REPL start, a clang compile beside each one (read from this code 2026-12-02 after John's Mac
    * REPL start went 160 -> 330 ms) */
@@ -2790,6 +2910,8 @@ int main(int argc, char **argv) {
     }
     /* no entry for a line with definitions: compiled now, while the user waits, then run native (tier_build) */
     if (pass == 0 && edefs && tier_build(argc, argv, head, self_aot)) continue;
+    if (pass == 1) tier_why("they were compiled, and the compiled code did not run here");
+    if (edefs && TIER_WHY[0]) fprintf(stderr, "vs: this line's definitions run interpreted, which is slow: %s.\n", TIER_WHY);
     if ((erc = snap_run(argc, iav, head, self_aot)) >= 0) return erc;
     if ((erc = eval_any_run(argc, iav, self_aot)) >= 0) {
       if (*head) snap_kick(argc, iav, head, self_aot);
@@ -2911,7 +3033,7 @@ int main(int argc, char **argv) {
     }
     if (stamped) clean = !strcmp(sv, head);   /* this commit's stamp stands (a front rebuilt under it is current again) */
     else if (*head && !front_fallback) {   /* the stamp for this commit, once: the front is current now */
-      clean = tree_clean();
+      clean = tree_clean(COMPILE_READS);
       char t[96];
       snprintf(t, sizeof t, "%s%s\n", head, clean ? "" : " dirty");
       put_file(stamp, t);

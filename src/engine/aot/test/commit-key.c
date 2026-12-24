@@ -97,6 +97,7 @@ int main(int argc, char **argv) {
   { char l[128]; snprintf(l, sizeof l, "%s src/vs/main/front.vs\n", hex);
     snprintf(p, sizeof p, "%s/src/vs/main/front.sources", R); put(p, l); }
   snprintf(p, sizeof p, "%s/README", R); put(p, "one\n");
+  snprintf(p, sizeof p, "%s/src/vs/lib.vs", R); put(p, "(ns vs.lib) ;; one\n");
   git("init -q");
   git("add -A");
   git("commit -q -m N");
@@ -133,18 +134,29 @@ int main(int argc, char **argv) {
   st[strcspn(st, "\n")] = 0;
   expect(rc == 0 && strstr(OUT, "--host") && !strcmp(st, h1) && !strstr(ERR, "rebuild"), "new commit, front sources unchanged: the stamp moves, no rebuild");
 
-  /* 4. a dirty tree: the stamp says so */
+  /* 4. an edit no compile reads (vs.c COMPILE_READS): the stamp is clean (John 2026-12-23: "ignore unrelated edits") */
+  git("commit -q --allow-empty -m N+2");
+  char h2[64];
+  head(h2);
+  snprintf(p, sizeof p, "%s/README", R); put(p, "unrelated\n");
+  rc = vs_e();
+  slurp(stamp, st, sizeof st);
+  st[strcspn(st, "\n")] = 0;
+  expect(rc == 0 && strstr(OUT, "--host") && !strcmp(st, h2), "README edited: the stamp is this commit (clean)");
+  git("checkout -q -- README");
+
+  /* 4b. an edited library source, which compiled code is built from: the stamp says so */
   git("commit -q --allow-empty -m N+3");
   char h3[64];
   head(h3);
-  snprintf(p, sizeof p, "%s/README", R); put(p, "dirty\n");
+  snprintf(p, sizeof p, "%s/src/vs/lib.vs", R); put(p, "(ns vs.lib) ;; dirty\n");
   rc = vs_e();
   slurp(stamp, st, sizeof st);
   st[strcspn(st, "\n")] = 0;
   char want[96];
   snprintf(want, sizeof want, "%s dirty", h3);
-  expect(rc == 0 && strstr(OUT, "--host") && !strcmp(st, want), "dirty tree: stamp `<sha> dirty`");
-  git("checkout -q -- README");
+  expect(rc == 0 && strstr(OUT, "--host") && !strcmp(st, want), "a library source edited: stamp `<sha> dirty`");
+  git("checkout -q -- src/vs/lib.vs");
 
   /* 5. a commit that changes the front's sources, on a clean tree: UPGRADES ARE EXPLICIT (vs.c; John 2026-12-04) —
    * the installed front runs, nothing compiles, and it says `bin/vs upgrade` rebuilds it */
