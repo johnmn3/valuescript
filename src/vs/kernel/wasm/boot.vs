@@ -14379,7 +14379,7 @@
        (wasm/let [il 0 L 0 snap 0 tdir 0 tname 0 fd 0 tlen 0 pages 0 got 0 nr 0 r 0 i 0 mb 0 len 0 m 0 tbl 0
                   ci 0 n 0 d 0 drv 0 t 0 sz 0 x 0 out 0 pl 0 dot 0 a 0 bi 0 ds 0 e 0 img 0
                   sa 0 ss 0 st 0 sal 0 srel 0 p 0 shits 0 mid 0 ax 0 fe -1 ksy 0 rb -1
-                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
+                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbn 0 sbp 0 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
          ;; L24: `S 0 <the thread's open scope> 0 0` — nonzero: a scope a caught throw left open (a frame attempt's gap)
          (print_x4 stg 83 0 (kernel/tally_scope_current) 0 0)
          ;; the image
@@ -14731,11 +14731,24 @@
              (wasm/i32-store8 d 26)
              (wasm/set! d (wasm/+ d 1))
              (wasm/set! sbrb d)))   ;; THE BOOT SNAPSHOT's cut: past run-begin's call · drop
+         ;; … and past the served stream's forms, when the launcher names their count (`boot <n>`, stg+4176 >> 1): the first
+         ;; entries, up to a form numbered n or more (a joined stream numbers the program's forms after its own) or below
+         ;; its predecessor (a session's dump numbers each unit from 0). They define the core's vars and read nothing of the
+         ;; run. MEASURED before (2026-12-24, (println (first [7 8])) on the default core, its snapshot kept): 1.3 s of each
+         ;; launch was these 9,512 forms run again; of the host's 22 calls the whole launch made one, the program's own write
+         (wasm/set! sbn (wasm/shr-u (wasm/i32-load stg :offset 4176) 1))
+         (wasm/when (wasm/< sbrb 0) (wasm/set! sbn 0))
+         (wasm/set! sbp 0)
          (wasm/set! i 0)
          (wasm/block ed
            (wasm/loop el
              (wasm/br-if ed (wasm/>=u i (wasm/i32-load L :offset 72)))
              (wasm/set! e (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl i 4)))
+             (wasm/when sbn
+               (wasm/when (wasm/bit-or (wasm/>=u (wasm/i32-load e :offset 4) sbn) (wasm/<u (wasm/i32-load e :offset 4) sbp))
+                 (wasm/set! sbrb d)
+                 (wasm/set! sbn 0))
+               (wasm/set! sbp (wasm/i32-load e :offset 4)))
              (wasm/i32-store8 d 65)   ;; i32.const <form> · local.set 1
              (wasm/set! d (put_s (wasm/+ d 1) (wasm/i32-load e :offset 4)))
              (wasm/i32-store16 d 289)
@@ -18700,7 +18713,17 @@
              ;; links the program as the worker mesh's module ($lk_mesh_begin, in `link`'s program flavor only)
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1752393069)
                           (wasm/zero? (wasm/i32-load8-u a1 :offset 4)))
-               (wasm/i32-store stg 1 :offset 4176))
+               (wasm/i32-store stg (wasm/bit-or (wasm/i32-load stg :offset 4176) 1) :offset 4176))
+             ;; `boot <n>` ("boot\0", then a decimal), after `mesh`: the first <n> forms are the served stream's, run once into THE
+             ;; BOOT SNAPSHOT. Kept above `mesh`'s bit, as `mesh` alone reads the word
+             (wasm/when (wasm/bit-and
+                          (wasm/bit-and (wasm/= (wasm/i32-load a1) 1953460066)
+                            (wasm/zero? (wasm/i32-load8-u a1 :offset 4)))
+                          (wasm/<u (wasm/+ i 1) (wasm/- argc 1)))
+               (wasm/i32-store stg
+                 (wasm/bit-or (wasm/bit-and (wasm/i32-load stg :offset 4176) 1)
+                   (wasm/shl (dec_at (wasm/i32-load (wasm/+ (wasm/+ stg 16) (wasm/* (wasm/+ i 1) 4)))) 1))
+                 :offset 4176))
              ;; §8.2: `drop <list>` ("drop\0", then the list's file name in the stream's preopen) — the deleted-defn
              ;; drop as a link input: `pairlink <template> [program] [drop <list>] <stream>`
              (wasm/when (wasm/bit-and
