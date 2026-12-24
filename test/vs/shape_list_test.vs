@@ -13,6 +13,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.cljs.json :as json]
+            [vs.net.bytes :as eb]
             [vs.atom :as va]))
 
 ;; eve.net.atom/reset! of the shape (re-minted on babashka 2026-12-08 ET for the v2 wire — eve WIRE.md §9: the root
@@ -25,7 +26,10 @@
   {:atom "r2" :value "{:v [(1 2)]}" :root-key "c5f1e0cbdec5d2d6855576a8e11cda3340087000b0687a557ba415a52dc0742ba6ad942f26e0572e10cd95dbef2d1c55" :root-blob "UE5TVgEAAAAFAAAA7tsHAXZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAQAAAAAAAAAqtN38bCehxsPM+g1fWubCOhnxLCN57Huq9WHUZnhpz3XovadjUL3x+fkqs8xjV8cBAAAAAg==" :blocks {"2ba7e499edbac7af342deae940ab511c" "VEZSRwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABACHAAsGh6VXukFaUtwHQrpq2ULybgVy4QzZXb7y0cVQUAAAAFAAAAAAAAACq03fxsJ6HGw8z6DV9a5sI6GfEsI3nse6r1YdRmeGnPbw2yDPioMWC0b/meGXPJGbn/pIilW/dXL7ydoKJ8LI92fs4o531IeuRvT7O8gnxCsip2Rb0KZeorCAR+lXkhIoBDugUPmRuTXew9XiD6DTGiL2/UCWtKipd3v+V59G009fu9uouW9OywpyivDg8F406DqGvEwjOTtJyRWahNQIgqtN38bCehxsPM+g1fWubCOhnxLCN57Huq9WHUZnhpz28Nsgz4qDFgtG/5nhlzyRm5/6SIpVv3Vy+8naCifCyPdn7OKOd9SHrkb0+zvIJ8QrIqdkW9CmXqKwgEfpV5ISKAQ7oFD5kbk13sPV4g+g0xoi9v1AlrSoqXd7/lefRtNPX7vbqLlvTssKcorw4PBeNOg6hrxMIzk7SckVmoTUCIAAAAAAI=", "4183cfc257acfa325cba3647169990cb" "E0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANHQ0NDQ0NDQE3kRbrTU1NQCAAAAAAAAAAAAAAAAAAAAAAAAAAI=", "4a538d2194623e8145846f1ea88d5635" "EwIAAABvDbIM+KgxYLRv+Z4Zc8kZuf+kiKVb91cvvJ2gonwsj5B3D+KTCF3NilrAivseBWkBAAAAAg==", "66ac61994313320435fe830dbc3f5910" "EgAAAAAAAAAAdn7OKOd9SHrkb0+zvIJ8QrIqdkW9CmXqKwgEfpV5ISJKU40hlGI+gUWEbx6ojVY1AQAAAAI=", "75e8bda76350bdf1f9f92ab3cc6357c7" "EgEAAAAAAAAAAQAAAAAAAACAQ7oFD5kbk13sPV4g+g0xoi9v1AlrSoqXd7/lefRtNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZqxhmUMTMgQ1/oMNvD9ZEAEAAAAC", "90770fe293085dcd8a5ac08afb1e0569" "E0AAAAD1+726i5b07LCnKK8ODwXjToOoa8TCM5O0nJFZqE1AiNHQ0NDQ0NDQE3kRbrTU1NQBAAAAAAAAAAAAAAAAAAAAQYPPwles+jJcujZHFpmQywEAAAAC", "c5f1e0cbdec5d2d6855576a8e11cda33" "UE5TVgEAAAAFAAAA7tsHAXZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAQAAAAAAAAAqtN38bCehxsPM+g1fWubCOhnxLCN57Huq9WHUZnhpz3XovadjUL3x+fkqs8xjV8cBAAAAAg=="}}
  ])
 
-(def ^:private objects (atom (into {} (mapcat :blocks SHAPES))))
+;; the store answers a GET with the object's bytes (eve.net.blobs asks for :as :bytes), so the recorded base64 is read
+;; here, once. MEASURED before (2026-12-24): a base64 answer gave "blob address mismatch" at the first block fetched
+(def ^:private objects
+  (atom (into {} (mapcat (fn [s] (map (fn [[k b]] [k (eb/from-b64 b)]) (:blocks s))) SHAPES))))
 (def ^:private rows (atom (into {} (map (fn [s] [(:atom s) {:root-key (:root-key s) :root-blob (:root-blob s) :epoch 1}])
                                         SHAPES))))
 
