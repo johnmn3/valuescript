@@ -8,23 +8,23 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of b3c93f15bb (the launcher: unrelated edits ignored, the reason a line runs interpreted, a retry once its
- * cause is fixed; source key 6cfd1700626250c4, engine key 2473959cbdf96987; the compiler pair and front unchanged), cross-built
- * on Linux 2026-12-24 with warm stores (clang.wasm AArch64; VS_AOT_STALL_S=3600; the modules' cross-pack 406 s; 38 of 38
- * modules, 2827 of 2827 packed objects, all Mach-O arm64), published to r8-artifacts/engine-native cd2be10c99a; gz and zst
- * re-read from GitHub after the push. Its gate is the first `vs upgrade` on a Mac: not run yet. */
-#define ENGINE_PREBUILT_PIN_COMMIT "cd2be10c99ad5247900303aaf47118bef71c32f4"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cd2be10c99ad5247900303aaf47118bef71c32f4"
+/* darwin-aarch64: the pack of 971455795a (the native module compiler: a new function compiles with no Java; source key c4eb951e331c748e,
+ * engine key 0d69fcf76ba1f467; the compiler pair and front unchanged), cross-built on Linux
+ * 2026-12-24 with warm stores (clang.wasm AArch64; the modules' cross-pack 43 s; 38 of 38 modules, 2827 of 2827 packed
+ * objects, modc and modi, all Mach-O arm64), published to r8-artifacts/engine-native aadb393c07d; gz and zst re-read from
+ * GitHub after the push. Its gate is the first `vs upgrade` on a Mac: not run yet. */
+#define ENGINE_PREBUILT_PIN_COMMIT "aadb393c07d121fa002d866da86f15d67d588518"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/aadb393c07d121fa002d866da86f15d67d588518"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "a5da63fd8446d8f336be98a96c69178d4e552ddbaab49a1c5d5f26dbe242887a"
+#define ENGINE_PREBUILT_ZST_SHA256 "e23e11cac34b8db5230de55b9187497ef80228c91810d54b25d95c277e92f857"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "cdb4cc017727a42af21030c3202149cd46ad7e82e3de1cb78a7c81debe8833b9"
+#define ENGINE_PREBUILT_GZ_SHA256 "956b203524260b99a88563aa8ce9e93fd594ec4d775cdacebfc1311f7578a4f3"
 #define ENGINE_PREBUILT_GZ_PARTS "4"
-#define ENGINE_PREBUILT_SHA256 "71fa2c23b747312d1c0eb3706cbc0e4b830cea06232b480c8da77729ccb6cbbc" /* raw tar 1,244,672,000 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "6cfd1700626250c4"
-#define ENGINE_PREBUILT_ENGINE_KEY "2473959cbdf96987"
+#define ENGINE_PREBUILT_SHA256 "73097d79f78693f4e089cea2568f547e0f9a5497a09ec7204dd197f9c8f9b7ab" /* raw tar 1,253,191,680 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "c4eb951e331c748e"
+#define ENGINE_PREBUILT_ENGINE_KEY "0d69fcf76ba1f467"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -59,23 +59,23 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of b3c93f15bb (the launcher: unrelated edits ignored, the reason a line runs interpreted, a retry once its
- * cause is fixed; source key 6cfd1700626250c4, engine key 2473959cbdf96987; the compiler pair and front unchanged), built
- * 2026-12-24 with warm stores (build-and-pack 724 s). KNOWN FAILURES (PIN.md, "Known gate failures"): gate-fresh-clone
- * pass=30 fail=2 skip=1, detranspile's exit 69 and dist-tool over 60 s, and define-e 7 of 8, its row 3 (no Java on PATH).
- * Published to r8-artifacts/engine-native ade4aab41bc; gz and zst re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "ade4aab41bc9e38c4d1800b619232a42f133280b"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/ade4aab41bc9e38c4d1800b619232a42f133280b"
+/* linux-x86_64: the pack of 971455795a (the native module compiler: a new function compiles with no Java; source key c4eb951e331c748e,
+ * engine key 0d69fcf76ba1f467; the compiler pair and front unchanged), built 2026-12-24 with warm
+ * stores (build-and-pack 1459 s: three tools compiled again, their key is the source key). KNOWN FAILURES (PIN.md, "Known
+ * gate failures"): gate-fresh-clone pass=30 fail=2 skip=1, detranspile's exit 69 and dist-tool over 60 s; define-e 5 of 5.
+ * Published to r8-artifacts/engine-native bbe2f816a95; gz and zst re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "bbe2f816a95d06badbef9224ef1b3bf1187cd6c1"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/bbe2f816a95d06badbef9224ef1b3bf1187cd6c1"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "e7d8a2ef541a07c756c92ffe0d163501ca45dde58ea41b826bc4aa8f07a94d11"
+#define ENGINE_PREBUILT_ZST_SHA256 "eff2c9ca62e92dc346619801ba351803d0401e7da023f13a70758cf9156b899d"
 #define ENGINE_PREBUILT_ZST_PARTS "3"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "e63ffa008ac4019dbd8d13e3c8c2e7791ce19f4037cb16c40401656fce053a48"
+#define ENGINE_PREBUILT_GZ_SHA256 "9b576f55ec33c656d3f327ee389c03f48bcab3abd693c9fdb583666e9d043e5e"
 #define ENGINE_PREBUILT_GZ_PARTS "4"
-#define ENGINE_PREBUILT_SHA256 "3c6a1527ac0fddbe38fe95f0f4d0c82a3a96a9456dc8484237f547efc23bd5f3" /* raw tar 1,304,637,440 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "6cfd1700626250c4"
-#define ENGINE_PREBUILT_ENGINE_KEY "2473959cbdf96987"
+#define ENGINE_PREBUILT_SHA256 "3228684a211eb7ced51afd2a5b49777df2388e6c5e87ea4ff49761b2a668ad34" /* raw tar 1,316,710,400 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "c4eb951e331c748e"
+#define ENGINE_PREBUILT_ENGINE_KEY "0d69fcf76ba1f467"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
