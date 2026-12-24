@@ -12,6 +12,13 @@
             [vs.http-server :as hs]
             [vs.net.bytes :as nb]
             [vs.net.wire :as wire]
+            [vs.net.crypto :as nc]
+            [vs.net.graft :as graft]
+            [vs.net.pages :as pages]
+            [vs.net.presign :as presign]
+            [vs.net.route :as route]
+            [vs.net.snapshot :as snapshot]
+            [vs.net.store :as store]
             [vs.codec :as codec]
             [vs.bin :as bin]))
 
@@ -34,6 +41,24 @@
   (is (fn? hs/serve) "vs.http.server's names over vs.base.http-server")
   (is (fn? hs/serve!) "eve.http-server's")
   (is (fn? wire/create) "eve.net.wire's"))
+
+;; A program outside VS's trees and eve's cannot require eve.net.* (vs.main.compose eve-internal-requirer?), so each of
+;; these is the only name such a program has for what it answers: a face no source here requires is not dead.
+(deftest u1-net-faces
+  (testing "each face of eve.net answers"
+    (is (every? fn? [nc/encrypt-blob nc/decrypt-blob nc/aes256-ctr pages/write-pages pages/install! snapshot/frame
+                     presign/hmac-presigner store/store])))
+  (testing "vs.net.route: a stored blob's reference checks against its bytes"
+    (let [blob (route/blob (nb/utf8 "an image") [])]
+      (is (route/ref-ok? (route/ref-of blob) blob))))
+  (testing "vs.net.graft: the codec and the Bloom"
+    (let [sha (apply str (repeat 32 "ab"))]
+      (is (= sha (:new-root (graft/decode (graft/encode {:new-root sha :branch [sha]})))))
+      (is (graft/might-contain? (graft/bloom [sha]) sha))))
+  (testing "vs.net.graft/tracking: the thunk's value and the read Bloom's 512 bytes"
+    (let [[v bloom] (graft/tracking (fn [] (get {:a 1} :a)))]
+      (is (= 1 v))
+      (is (= 512 (count bloom))))))
 
 (deftest u1-crypto-bytes
   ;; eve.net's bytes are eve.bin binaries (eve's U2, 2026-12-09): the literal made one where it is made (of-ints)

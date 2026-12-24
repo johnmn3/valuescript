@@ -53,6 +53,54 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.net.crypto",
+    ns = "vs.net.crypto",
+    srcs = ["//:src/vs/net/crypto.vs"],
+    deps = ["//bazel/gen/src/vs/base/net:vs.base.net.crypto"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.net.graft",
+    ns = "vs.net.graft",
+    srcs = ["//:src/vs/net/graft.vs"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.net.pages",
+    ns = "vs.net.pages",
+    srcs = ["//:src/vs/net/pages.vs"],
+    deps = ["//bazel/gen/src/vs/base/net:vs.base.net.pages"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.net.presign",
     ns = "vs.net.presign",
     srcs = ["//:src/vs/net/presign.vs"],
@@ -89,6 +137,22 @@ vs_library(
     ns = "vs.net.s3-sign",
     srcs = ["//:src/vs/net/s3_sign.vs"],
     deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.net.snapshot",
+    ns = "vs.net.snapshot",
+    srcs = ["//:src/vs/net/snapshot.vs"],
+    deps = ["//bazel/gen/src/vs/base/net:vs.base.net.snapshot"],
     sisters = [
         "cloudflare",
         "eve-mmap",
