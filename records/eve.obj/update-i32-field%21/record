@@ -3,7 +3,7 @@ name eve.obj/update-i32-field!
 source vendor/eve/src/eve/obj.cljc
 span sha256:398e8e9eb0c3ef2774782516359da872dcfc596793cfdac2ca45c832f28c3aa0 701
 module meta meta.wasm sha256:426160fe838cfd360b3d22507acc4330e53034e8d994db7f124d32ffc1b187e4 1023 kind=0
-module fn fn.wasm sha256:423da2e475792c2f3d1a797b8a57d23176e894e075f2754e8f327e985ee7e001 4572 kind=1 arity=69
+module fn fn.wasm sha256:d9373e54809829f5b4595883205b11de74343fb9f37c8766326cebf9dcceff27 4665 kind=1 arity=69
 leaf meta 0 "eve.obj/update-i32-field!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,4 +72,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/update-i32-field!" ["o" "k" "types" "op" "f"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :let "data-off" [11 :any "no-axiom clojure.core/nth"] [12 :let "info" [13 :call "eve.obj/field-info" [14 :var "o"] [15 :var "k"]] [16 :let "type" [17 :let "r__gdf821956322_0" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf821956322_0"]]] [23 :let "fld" [24 :any "op + on a non-number"] [25 :any "op do"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

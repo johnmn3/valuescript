@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/f6-apar-v3" ["a" "b" "c"] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/reader-accum-push" [3 :call "vs.analyzer/reader-accum-push" [4 :call "vs.analyzer/reader-accum-push" [5 :call "vs.analyzer/reader-accum-new"] [6 :var "a"]] [7 :var "b"]] [8 :var "c"]]]]
 cost none :callee 5
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

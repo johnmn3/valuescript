@@ -4,13 +4,11 @@ vs.compiler-utils/form-range
 vs.compiler-utils/pair
 vs.jit-wasm/ir-vec-count
 vs.jit-wasm/vec-item
-vs.jit-wasm/w5-dslit?
 vs.jit-wasm/w5-vlit-n
 vs.jit-wasm/w5-vlit-off
 vs.jit-wasm/w5-vlit-ufi
 vs.macros/defn-core
 vs.wasm.backend/conj-all
-vs.wasm.backend/d-emit-dslit
 vs.wasm.backend/d-host-operand
 vs.wasm.backend/dcall-form
 vs.wasm.backend/host-type

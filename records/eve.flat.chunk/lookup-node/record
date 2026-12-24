@@ -3,7 +3,7 @@ name eve.flat.chunk/lookup-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:13bbd7f602f0743ea3816b5553875fdc0140bd7005645902d7b85ef442b54633 691
 module meta meta.wasm sha256:8d66bbb625eae8a3b79539cc4e70226aa3dfc2c266c000bf8d9cc7972e389991 1239 kind=0
-module fn fn.wasm sha256:e3402a29ea0c50833a873c73a1b7862de7d4cef25fd2510991151329c0f0c0c3 23069 kind=1 arity=68
+module fn fn.wasm sha256:8f949f615a256d7287a698e2f71b598a819e59093c5560712c87723ba4eb054a 23148 kind=1 arity=68
 module value value.wasm sha256:148f95b4fa629e015efa10cbc1611eb45cc3e5c03108d145728f956295f7e248 521 kind=2
 module meta.1 meta.1.wasm sha256:c0120fb6e4ee43837eb1d46b3388b530067cea05cdbe5d3978ea4fc6d3d67bd6 704 kind=0
 leaf meta 0 "eve.flat.chunk/lookup-node"
@@ -100,4 +100,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/lookup-node" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -5,7 +5,7 @@ span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 180
 module meta meta.wasm sha256:e231354cd4bbc35fe8356102e177aaa09ace97f8357871d4fe5155b83c0dc016 1170 kind=0
 module value value.wasm sha256:6a80ce037936f44b202ecb3f7f048a84efb5c1d7b30c217b47365e28f469f2d0 521 kind=2
 module meta.1 meta.1.wasm sha256:48c3a19d9ba0980a3a5fd31b87a37d17061910e5815cab5e9e52ed7a90840811 704 kind=0
-module fn fn.wasm sha256:d541f70a1fb3eb87ee9e9a47940680e2a3c3c1f3e77cc515bf71c9236031e693 18532 kind=1 arity=66
+module fn fn.wasm sha256:9ac8cc54ab8e656ef16739a6a35dc0fcb4a897533ef31c55a97bbba00bf97db9 17569 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/materialize"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,7 +69,7 @@ leaf fn 20 "eve.flat.chunk/parse-column"
 leaf fn 21 "\x02:n"
 leaf fn 22 "vs.core/rt-get-door"
 leaf fn 23 "vs.core/prog--get--2"
-leaf fn 24 "clo-7423504394c4c9af"
+leaf fn 24 "clo-2fb31f1cfeabb988"
 leaf fn 25 "\x02:plans"
 leaf fn 26 "deref"
 leaf fn 27 "eve.flat.chunk/batch-parts*"
@@ -91,22 +91,12 @@ leaf fn 42 "vs.core/num-add"
 leaf fn 43 "eve.flat.chunk/materialize"
 leaf fn 44 "clojure.lang/IObj"
 leaf fn 45 "vs.core/prog-h-type-object"
-leaf fn 46 "map?"
-leaf fn 47 "\x02:vs-type"
-leaf fn 48 "get"
-leaf fn 49 "java.lang.Class"
-leaf fn 50 "values-equal"
-leaf fn 51 "\x02:name"
-leaf fn 52 "vs.interop/class-name-of"
-leaf fn 53 "vs.interop/linearize"
-leaf fn 54 "empty?"
-leaf fn 55 "first"
-leaf fn 56 "rest"
-leaf fn 57 "with-meta"
-leaf fn 58 "vs.core/num-inc"
-leaf fn 59 "eve.flat.chunk/read-value"
-leaf fn 60 "eve.flat.chunk/flat-handle?"
-leaf fn 61 "eve.flat.chunk/unpack"
+leaf fn 46 "vs.interop/instance-of?"
+leaf fn 47 "with-meta"
+leaf fn 48 "vs.core/num-inc"
+leaf fn 49 "eve.flat.chunk/read-value"
+leaf fn 50 "eve.flat.chunk/flat-handle?"
+leaf fn 51 "eve.flat.chunk/unpack"
 inline eve.flat-io/varint
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/col-parts
@@ -114,10 +104,9 @@ inline eve.flat.chunk/off-at
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
-inline vs.interop/instance-of?
 type 1 [:all [t0] [] [:fn [[[:any [:open-protocol "eve.flat.chunk/IHandlePos"]] [:any [:open-protocol "eve.flat.chunk/IHandlePos"]]] [:map :keyword t0]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/materialize" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "t" [5 :call "eve.flat.chunk/tag-at" [6 :var "ctx'1"] [7 :var "off'1"]] [8 :if [9 :let "or__0" [10 :any "no-axiom =="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom =="]]] [15 :let "xs" [16 :any "no-axiom mapv"] [17 :if [18 :any "no-axiom =="] [19 :any "no-axiom apply"] [20 :var "xs"]]] [21 :if [22 :any "no-axiom =="] [23 :let "col" [24 :call "eve.flat.chunk/col-parts" [25 :var "ctx'1"] [26 :var "off'1"]] [27 :let "n" [28 :any "no-axiom vs.core/num-long"] [29 :any "no-axiom mapv"]]] [30 :if [31 :any "no-axiom =="] [32 :let "bp" [33 :call "eve.flat.chunk/batch-parts" [34 :var "ctx'1"] [35 :var "off'1"]] [36 :any "no-axiom mapv"]] [37 :if [38 :let "or__0'1" [39 :any "no-axiom =="] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :any "no-axiom =="]]] [44 :any "no-axiom into"] [45 :if [46 :any "no-axiom =="] [47 :let "vec__0" [48 :call "eve.flat.chunk/set-parts" [49 :var "ctx'1"] [50 :var "off'1"]] [51 :let "n'1" [52 :any "no-axiom clojure.core/nth"] [53 :let "ko" [54 :any "no-axiom clojure.core/nth"] [55 :any "no-axiom into"]]]] [56 :if [57 :any "no-axiom =="] [58 :let "w" [59 :call "eve.flat.chunk/width-of" [60 :var "ctx'1"]] [61 :let "vo" [62 :call "eve.flat.chunk/off-at" [63 :any "no-axiom vs.core/rt-field"] [64 :op "+" ["box" "box"] [65 :var "off'1"] [66 :const 1]] [67 :any "no-axiom vs.core/rt-field"]] [68 :let "mo" [69 :call "eve.flat.chunk/off-at" [70 :any "no-axiom vs.core/rt-field"] [71 :any "op + on a non-number"] [72 :any "no-axiom vs.core/rt-field"]] [73 :let "inner" [74 :call "eve.flat.chunk/materialize" [75 :var "ctx'1"] [76 :var "vo"]] [77 :if [78 :call "vs.interop/instance-of?" [79 :any "no-axiom vs.core/prog-h-type-object"] [80 :var "inner"]] [81 :any "no-axiom with-meta"] [82 :var "inner"]]]]]] [83 :if [84 :any "no-axiom =="] [85 :let "vec__0'1" [86 :call "eve.flat-io/varint" [87 :any "no-axiom vs.core/rt-field"] [88 :op "+" ["box" "box"] [89 :var "off'1"] [90 :const 2]]] [91 :let "_" [92 :any "no-axiom clojure.core/nth"] [93 :let "p" [94 :any "no-axiom clojure.core/nth"] [95 :call "eve.flat.chunk/materialize" [96 :var "ctx'1"] [97 :call "eve.flat.chunk/off-at" [98 :any "no-axiom vs.core/rt-field"] [99 :var "p"] [100 :any "no-axiom vs.core/rt-field"]]]]]] [101 :let "x" [102 :call "eve.flat.chunk/read-value" [103 :var "ctx'1"] [104 :var "off'1"]] [105 :if [106 :call "eve.flat.chunk/flat-handle?" [107 :var "x"]] [108 :call "eve.flat.chunk/unpack" [109 :var "x"]] [110 :var "x"]]]]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

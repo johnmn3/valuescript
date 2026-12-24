@@ -3,7 +3,7 @@ name eve.bin/lines-seq
 source vendor/eve/src/eve/bin.cljc
 span sha256:67ffb4945a6fe8084773e2c1584a9e40c452f608e73fe3008d95ec6070b2f6dc 575
 module meta meta.wasm sha256:9a16abc0a3f71d9cf39ddc4014220de51e21d2331c9ab9afe54fb59856e3e41c 1078 kind=0
-module fn fn.wasm sha256:9402f3a02e87a29c2ec7663ad216f1bee4630cce10be8716c2ca9701d98475b5 750 kind=1 arity=69
+module fn fn.wasm sha256:4bcd902259c60999da59a0953e909f56cc601ded6e59bb9cd6946f0414ce96b3 843 kind=1 arity=69
 leaf meta 0 "eve.bin/lines-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/lines-seq" ["b" "hb" "d" "s" "lim"] [1 :any "no-axiom lazy-seq*"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

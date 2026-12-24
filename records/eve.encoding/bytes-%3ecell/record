@@ -3,7 +3,7 @@ name eve.encoding/bytes->cell
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:e2eb700448cd031fe6885d607402bb8e73d49d6a6c4bdf6bb3986603c555a852 155
 module meta meta.wasm sha256:412aa4cb2ad081c20129bf19b999605bec15901239ed33bb881b98f3b5432646 826 kind=0
-module fn fn.wasm sha256:11198792f40a53717b704ed5ba327627b69ab290f52e398afc9e9d4d7b793281 6481 kind=1 arity=67
+module fn fn.wasm sha256:775a90f8194981484d370681ee45f967759c6f08f96e57ec8dc09ddefc1f0646 6481 kind=1 arity=67
 leaf meta 0 "eve.encoding/bytes->cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/bytes->cell" ["b" "off" "n"] [1 :let "c" [2 :call "eve.encoding/cell"] [3 :any "op do"]]]
 cost none :callee 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

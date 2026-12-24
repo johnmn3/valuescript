@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-fncall!" ["x" "v" "all" "env"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :if [4 :any "no-axiom nil?"] [5 :any "op var"] [6 :call "vs.analyzer/eo-ext" [7 :var "all"] [8 :const :other]]] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :let "lv" [12 :if [13 :any "no-axiom nil?"] [14 :call "vs.analyzer/eo-env-get" [15 :var "env"] [16 :any "no-axiom reader-symbol-name"]] [17 :const nil]] [18 :if [19 :any "no-axiom nil?"] [20 :call "vs.analyzer/eo-call-unk" [21 :var "x"] [22 :var "all"] [23 :var "env"]] [24 :any "op do"]]] [25 :if [26 :let "or__0" [27 :any "no-axiom form-vector?"] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :let "or__1" [32 :any "no-axiom form-map?"] [33 :if [34 :var "or__1"] [35 :var "or__1"] [36 :call "vs.analyzer/form-set?" [37 :var "x"]]]]]] [38 :call "vs.analyzer/eo-ext" [39 :var "v"] [40 :const :other]] [41 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

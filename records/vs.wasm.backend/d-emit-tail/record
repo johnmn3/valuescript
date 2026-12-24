@@ -5,9 +5,9 @@ span sha256:851b67cc52033d66da672d02a33e272d6e7f2da41aabc41221a2ed7914bb3bc2 237
 module fn fn.wasm sha256:f169f6aa31fe0ff9caa86e51bbc551912ebbb013fb400ffb5b56d3f6aeb482e9 412 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-tail-node"
 leaf fn 1 "vs.wasm.backend/rt-pos-link"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t7] [:Seqable [:or :nil t2] t8]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.reader-host/sym"]] [:or :nil t2]] [:any [:no-summary "vs.wasm.backend/rt-pos-link"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-if-then"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-binding-mt"]] [:any [:no-summary "vs.compiler-utils/fresh-label"]] [:any [:no-summary "vs.jit-wasm/w5-loop-slots"]]] [:any [:no-summary "vs.wasm.backend/rt-pos-link"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-tail" ["cx" "node" "env" "rmt" "lbl" "slots"] [1 :call "vs.wasm.backend/rt-pos-link" [2 :call "vs.wasm.backend/d-emit-tail-node" [3 :var "cx"] [4 :var "node"] [5 :var "env"] [6 :var "rmt"] [7 :var "lbl"] [8 :var "slots"]] [9 :var "node"]]]
 cost none :callee 2
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

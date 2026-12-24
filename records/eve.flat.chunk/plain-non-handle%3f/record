@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/plain-non-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f3ce97456aad8579bb8f18aa3ed4d31c0cdc4c6d378102fd79182f99ed840411 373
-order 1
-module fn fn.wasm sha256:53e097a524aae4813c8d1b051bed81fa79439ed618267c80478c6b149e6ee00b 3302 kind=1 arity=65
+order 2
+module fn fn.wasm sha256:e3ecb8a3f9b307df4cafb3b42c795064b24dde6ce3d0211c7c84383f34fc0496 2478 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "number?"
 leaf fn 2 "keyword?"
@@ -12,36 +12,29 @@ leaf fn 4 "boolean?"
 leaf fn 5 "char?"
 leaf fn 6 "clojure.lang/IPersistentCollection"
 leaf fn 7 "vs.core/prog-h-type-object"
-leaf fn 8 "map?"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "get"
-leaf fn 11 "java.lang.Class"
-leaf fn 12 "values-equal"
-leaf fn 13 "\x02:name"
-leaf fn 14 "vs.interop/class-name-of"
-leaf fn 15 "vs.interop/linearize"
-leaf fn 16 "empty?"
-leaf fn 17 "first"
-leaf fn 18 "rest"
-leaf fn 19 "identity"
-leaf fn 20 "vs.core/prog-h-vs-type"
-leaf fn 21 "/"
-leaf fn 22 "clojure.string/includes?"
-leaf fn 23 "vs.core/rt-typed-kind"
-leaf fn 24 "less-than"
-leaf fn 25 "vs.core/prog-h-struct?"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "getName"
-leaf fn 28 "vs.interop/invoke"
-leaf fn 29 "vs.core/rt-map?"
-leaf fn 30 "vs.core/rt-get-door"
-leaf fn 31 "vs.core/prog--get--2"
-leaf fn 32 "startsWith"
-leaf fn 33 "clojure.lang."
+leaf fn 8 "vs.interop/instance-of?"
+leaf fn 9 "vs.core/prog-h-vs-type"
+leaf fn 10 "/"
+leaf fn 11 "clojure.string/includes?"
+leaf fn 12 "vs.core/rt-typed-kind"
+leaf fn 13 "less-than"
+leaf fn 14 "vs.core/prog-h-struct?"
+leaf fn 15 "vs.interop/class-name-of"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.lang.Class"
+leaf fn 18 "\x02:name"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "getName"
+leaf fn 21 "vs.interop/invoke"
+leaf fn 22 "vs.core/rt-map?"
+leaf fn 23 "vs.core/rt-get-door"
+leaf fn 24 "vs.core/prog--get--2"
+leaf fn 25 "startsWith"
+leaf fn 26 "clojure.lang."
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "startsWith"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/plain-non-handle?" ["x"] [1 :let "or__0" [2 :any "no-axiom string?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom number?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom keyword?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom symbol?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom boolean?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom char?"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "and__0" [32 :call "vs.interop/instance-of?" [33 :any "no-axiom vs.core/prog-h-type-object"] [34 :var "x"]] [35 :if [36 :var "and__0"] [37 :let "java-o__" [38 :call "vs.interop/invoke" [39 :call "vs.interop/class-of" [40 :var "x"]] [41 :const :other]] [42 :if [43 :if [44 :any "no-axiom vs.core/rt-map?"] [45 :let "r__gdf1863487348_0" [46 :any "no-axiom vs.core/rt-get-door"] [47 :if [48 :any "no-axiom vs.core/rt-same?"] [49 :any "no-axiom vs.core/prog--get--2"] [50 :var "r__gdf1863487348_0"]]] [51 :const :other]] [52 :call "vs.interop/invoke" [53 :var "java-o__"] [54 :const :other] [55 :const :other]] [56 :any "op interop"]]] [57 :var "and__0"]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

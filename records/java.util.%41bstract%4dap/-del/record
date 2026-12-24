@@ -2,6 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-del
 source src/java/util/AbstractMap.vs
 span sha256:4656dbc275d4f23ccbf95d3769729496ccadf37d6298f46c87d0e27c0bfd93ef 361
+order 1
 module fn fn.wasm sha256:db175d484495699b856f048153844a6cd9c0c6eddaa855b437412d9aaf27d5fa 2733 kind=1 arity=66
 leaf fn 0 "\x02:sorted"
 leaf fn 1 "get"
@@ -39,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.AbstractMap/-del" ["st" "k"] [1 :if [2 :any "no-axiom true?"] [3 :let "es" [4 :any "no-axiom get"] [5 :let "r" [6 :call "java.util.AbstractMap/-bsearch" [7 :var "es"] [8 :any "no-axiom get"] [9 :var "k"]] [10 :let "n" [11 :any "no-axiom second"] [12 :if [13 :any "no-axiom first"] [14 :any "no-axiom assoc"] [15 :var "st"]]]]] [16 :let "m" [17 :any "no-axiom get"] [18 :if [19 :any "no-axiom contains?"] [20 :any "no-axiom assoc"] [21 :var "st"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -3,7 +3,7 @@ name eve.set/edit
 source vendor/eve/src/eve/set.cljc
 span sha256:4ab0e2f04f687a55065734fea6a1e6038ae7633277cfd7872712a246f063d458 536
 module meta meta.wasm sha256:ab1a8a8a1e53c1548e74a9e1b7656b13978b7db8bb8ccf4fbba0c211fc7736d3 1135 kind=0
-module fn fn.wasm sha256:433719e67ff680e8ce472cbebd314bd1faf1e2ab59aac8bfb9fa798adb42a25c 5979 kind=1 arity=68
+module fn fn.wasm sha256:1d9ee37b5e97e2c6223b8f254d1971c228f322649a224b7b7e979d94ecb1d759 6058 kind=1 arity=68
 leaf meta 0 "eve.set/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/edit" ["sio" "s" "f" "v"] [1 :let "s'" [2 :any "op call"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

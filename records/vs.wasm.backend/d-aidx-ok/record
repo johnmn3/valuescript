@@ -22,9 +22,9 @@ leaf fn 15 "vs.compiler-utils/dsl-list4"
 leaf fn 16 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-aidx-ok" ["p" "lw"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const :other] [4 :const :other] [5 :call "vs.wasm.backend/d-guard-test-one" [6 :var "p"]] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :call "vs.wasm.backend/d-aidx" [10 :call "vs.wasm.backend/lsym" [11 :var "p"]]] [12 :call "vs.compiler-utils/dsl-list4" [13 :any "op quote"] [14 :var "lw"] [15 :const :other] [16 :const 28]]] [17 :const 0]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

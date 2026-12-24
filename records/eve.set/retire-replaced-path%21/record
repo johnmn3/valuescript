@@ -3,7 +3,7 @@ name eve.set/retire-replaced-path!
 source vendor/eve/src/eve/set.cljc
 span sha256:beaadda73d5d81c6a8f6f8a44482d2ef132816fc751377bf7a8498b481f4d727 1621
 module meta meta.wasm sha256:96339e11c4792100227bd2e6f1e45659c9716a774ef542961d9342562f2b11d0 1032 kind=0
-module fn fn.wasm sha256:9452aa8c7e0201b981f550abd7238fbe261006fcfe54655f1876db9e84c2a4b4 21588 kind=1 arity=68
+module fn fn.wasm sha256:077709e5b0fad275142dec89c26a9fa7bbc7bdd1e0f7bef72ccaec0fcd102dac 21667 kind=1 arity=68
 leaf meta 0 "eve.set/retire-replaced-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/retire-replaced-path!" ["sio" "old-root" "new-root" "vh"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :loop [["old-off" [9 :var "old-root"]] ["new-off" [10 :var "new-root"]] ["sh" [11 :const 0]]] [12 :if [13 :let "and__0'1" [14 :any "no-axiom vs.core/num-not-equals"] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom vs.core/num-not-equals"] [18 :var "and__0'1"]]] [19 :any "op do"] [20 :const nil]]] [21 :const nil]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

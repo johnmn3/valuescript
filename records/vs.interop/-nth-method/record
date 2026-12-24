@@ -1,20 +1,37 @@
 vs-record 1
 name vs.interop/-nth-method
 source src/vs/interop.vs
-span sha256:1a7468d354c1cc1a8498a220b55f88ccb70daae952f53b426124288798eee184 127
-module fn fn.wasm sha256:32944e2a3d79c22da7a7dcf804e560c1a84a15cffb8ad042cd054840742eba7e 1093 kind=1 arity=65
+span sha256:25473756e67e1966d7ab15cb4232c5e38bc4482991b4e11d49bd5858ba1a72af 747
+order 1
+module fn fn.wasm sha256:8aa72be7f4ef8974e1d71413b2796163b3aba61b83bacf9857daee65a27502e2 2247 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.Indexed"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.interop/linearize"
-leaf fn 4 "empty?"
-leaf fn 5 "first"
-leaf fn 6 "rest"
-leaf fn 7 "nth"
-leaf fn 8 "vs.interop/-own-method"
+leaf fn 3 "vs.interop/-isa"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "get"
+leaf fn 7 "vs.interop/linearize"
+leaf fn 8 "set"
+leaf fn 9 "vs.core/rt-win-open"
+leaf fn 10 "vs.core/rt-win-q1"
+leaf fn 11 "vs.core/rt-win-q2"
+leaf fn 12 "assoc"
+leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 14 "contains?"
+leaf fn 15 "nth"
+leaf fn 16 "vs.interop/-own-method"
+leaf fn 17 "java.lang.CharSequence"
+leaf fn 18 "charAt"
+leaf fn 19 "identity"
+leaf fn 20 "length"
+leaf fn 21 "clo-3fed70bad42e31a6"
+leaf fn 22 "clo-f7ac066008352cdc"
+leaf fn 23 "cons"
+leaf fn 24 "make-arity-fn"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.interop/-nth-method" ["x"] [1 :let "cn" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :if [5 :call "vs.interop/subclass?" [6 :const :other] [7 :var "cn"]] [8 :call "vs.interop/-own-method" [9 :var "cn"] [10 :const :other]] [11 :const nil]]]]
+cost cir [0 :defn "vs.interop/-nth-method" ["x"] [1 :let "cn" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :if [5 :call "vs.interop/subclass?" [6 :const :other] [7 :var "cn"]] [8 :call "vs.interop/-own-method" [9 :var "cn"] [10 :const :other]] [11 :if [12 :call "vs.interop/subclass?" [13 :const :other] [14 :var "cn"]] [15 :let "ca" [16 :call "vs.interop/-own-method" [17 :var "cn"] [18 :const :other]] [19 :let "ln" [20 :call "vs.interop/-own-method" [21 :var "cn"] [22 :const :other]] [23 :if [24 :let "or__0" [25 :any "no-axiom nil?"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom nil?"]]] [30 :const nil] [31 :fn []]]]] [32 :const nil]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

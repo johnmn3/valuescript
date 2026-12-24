@@ -2,6 +2,7 @@ vs-record 1
 name java.util.Collections/reverseOrder
 source src/java/util/Collections.vs
 span sha256:a9bf1bb0bb40c5ce56c53547aab411095c7b9a07da4e9630cee4f0708a63688b 224
+order 1
 module fn fn.wasm sha256:4791326f70a6d1b9851c5b955562e940e3e7df54fad4c23cf0bac2bf98f92649 486 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:e7896e8660e23e578da79f41f48c3e7aa25deb606e55511c69f3e2babfadec16 709 kind=1 arity=65
 leaf fn 0 "clo-11a62f42a2fe9a57"
@@ -12,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Collections/reverseOrder" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

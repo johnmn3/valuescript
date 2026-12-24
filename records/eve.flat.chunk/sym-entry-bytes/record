@@ -5,7 +5,7 @@ span sha256:0ab54e6ada96b46e18df55b75907522d049137ebde16e7591d40f08fb94c7f89 403
 module meta meta.wasm sha256:5f9a14b05d60922aaa979d600603281d4eabd3e7d7121a08fcf871eab9b65724 996 kind=0
 module value value.wasm sha256:e844661d5fc759083a8e6c0cbfcfa63b250262f3e281b1b790b27ae84c628956 525 kind=2
 module meta.1 meta.1.wasm sha256:e1b6dc945ec29adeaa4b02bc92f28c2a929fdd0835e3648fb1b5b7d4d2df104d 712 kind=0
-module fn fn.wasm sha256:a4d1a5ed9e67a061ee5de8b6bde747a8c65b969509483c4fb95767c8f7e05efa 17623 kind=1 arity=66
+module fn fn.wasm sha256:aefdc24676209a16f9ba07109c52b0ac2a890453219a8c6ae02416909d511ce1 17623 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/sym-entry-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/sym-entry-bytes" ["ctx" "c"] [1 :let "b" [2 :any "no-axiom vs.core/rt-field"] [3 :let "symtab" [4 :call "eve.flat-io/u32" [5 :var "b"] [6 :const 20]] [7 :let "nsym" [8 :call "eve.flat-io/u16" [9 :var "b"] [10 :const 16]] [11 :let "w" [12 :call "eve.flat.chunk/width-of" [13 :var "ctx"]] [14 :let "entries" [15 :op "+" ["raw" "raw"] [16 :var "symtab"] [17 :op "*" ["raw" "raw"] [18 :var "w"] [19 :op "inc" ["raw"] [20 :var "nsym"]]]] [21 :let "start" [22 :op "+" ["raw" "raw"] [23 :var "entries"] [24 :call "eve.flat.chunk/off-at" [25 :var "b"] [26 :op "+" ["box" "box"] [27 :var "symtab"] [28 :op "*" ["box" "box"] [29 :var "w"] [30 :var "c"]]] [31 :any "no-axiom vs.core/rt-field"]]] [32 :let "end" [33 :op "+" ["raw" "raw"] [34 :var "entries"] [35 :call "eve.flat.chunk/off-at" [36 :var "b"] [37 :op "+" ["box" "box"] [38 :var "symtab"] [39 :op "*" ["box" "box"] [40 :var "w"] [41 :op "inc" ["box"] [42 :var "c"]]]] [43 :any "no-axiom vs.core/rt-field"]]] [44 :call "eve.flat.chunk/bytes-range" [45 :any "no-axiom vs.core/rt-field2"] [46 :var "start"] [47 :var "end"]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

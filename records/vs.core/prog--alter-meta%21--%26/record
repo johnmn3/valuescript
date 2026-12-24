@@ -1,13 +1,13 @@
 vs-record 1
 name vs.core/prog--alter-meta!--&
 source src/vs/core.vs
-span sha256:22c4091ec6027fb5f7335a5f244286b4edd711817436f342fbd80a913f974650 312
-module fn fn.wasm sha256:2687595ba4aba61fe3f50f8c319add9e76ccf6fe6cf980cb70d09d031b3a5921 2140 kind=1
+span sha256:828bcfcee05c5e6d876330322938e3fe0b3a10552911315e1d9569acc3556e36 326
+module fn fn.wasm sha256:2ad24bfa4cf4d8c4cdb46680914ae91a27276d31d70b1156dfb41f81e5f5feff 2174 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-vslice"
 leaf fn 3 "vs.core/rt-var?"
-leaf fn 4 "vs.core/rt-nil"
+leaf fn 4 "vs.core/prog-h-state-spread!"
 leaf fn 5 "vs.core/prog-h-var-meta-swap!"
 leaf fn 6 "vs.core/-atom?"
 leaf fn 7 "vs.core/prog-h-atom-alter-meta!"
@@ -17,22 +17,23 @@ leaf fn 10 "vs.core/rt-atom-meta-get"
 leaf fn 11 "vs.core/rt-ns?"
 leaf fn 12 "vs.core/rt-ns-name"
 leaf fn 13 "vs.core/prog-h-ns-state"
-leaf fn 14 "vs.core/-c2-get3"
-leaf fn 15 "vs.core/rt-nil?"
-leaf fn 16 "java.lang.NullPointerException"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
-leaf fn 19 "java.lang.ClassCastException"
-leaf fn 20 "class "
-leaf fn 21 "vs.core/prog-h-class-name"
-leaf fn 22 "vs.core/rt-scat"
-leaf fn 23 " cannot be cast to class clojure.lang.IReference"
-leaf fn 24 "vs.core/rt-var-get"
-leaf fn 25 "vs.core/rt-lazy?"
-leaf fn 26 "vs.core/prog--cons"
-leaf fn 27 "vs.core/prog-h-hof-lzapply"
-leaf fn 28 "vs.core/prog-h-hof-apply-eager"
-leaf fn 29 "vs.core/prog--reset-meta!--2"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/-c2-get3"
+leaf fn 16 "vs.core/rt-nil?"
+leaf fn 17 "java.lang.NullPointerException"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "java.lang.ClassCastException"
+leaf fn 21 "class "
+leaf fn 22 "vs.core/prog-h-class-name"
+leaf fn 23 "vs.core/rt-scat"
+leaf fn 24 " cannot be cast to class clojure.lang.IReference"
+leaf fn 25 "vs.core/rt-var-get"
+leaf fn 26 "vs.core/rt-lazy?"
+leaf fn 27 "vs.core/prog--cons"
+leaf fn 28 "vs.core/prog-h-hof-lzapply"
+leaf fn 29 "vs.core/prog-h-hof-apply-eager"
+leaf fn 30 "vs.core/prog--reset-meta!--2"
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-meta
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
@@ -40,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--alter-meta!--&" ["v"] [1 :let "r" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "f" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "as" [6 :any "no-axiom vs.core/rt-vslice"] [7 :if [8 :any "no-axiom vs.core/rt-var?"] [9 :any "no-axiom vs.core/prog-h-var-meta-swap!"] [10 :if [11 :any "no-axiom vs.core/-atom?"] [12 :any "no-axiom vs.core/prog-h-atom-alter-meta!"] [13 :any "no-axiom vs.core/prog--reset-meta!--2"]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

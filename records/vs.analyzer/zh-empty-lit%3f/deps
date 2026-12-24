@@ -2,8 +2,6 @@
 form-count
 form-map?
 form-vector?
-nil?
 vs.analyzer/form-set?
-vs.analyzer/reader-form-meta-form
 vs.macros/defn-core
 vs.macros/or-core

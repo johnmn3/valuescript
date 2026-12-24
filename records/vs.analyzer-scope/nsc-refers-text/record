@@ -1,20 +1,24 @@
 vs-record 1
 name vs.analyzer-scope/nsc-refers-text
 source src/vs/analyzer_scope.vs
-span sha256:51b029707c96b3ac64851e93f8338d74710d09642c45870a2b4b356aa8fb1d75 519
-module fn fn.wasm sha256:318770ff502f599d755f9abb066bdc611c36b9baf47f951837e66345983b71fd 1229 kind=1
+span sha256:b62ac9fc5df1074a0dc8462da6ee766516aaa72ea8d25202511c18f4688cdabb 1413
+module fn fn.wasm sha256:9139f7a260ab9cbaf4e66cf52636f0a9af3dc6f9a0683b018112e0111a475b12 1284 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
 leaf fn 2 "ex-info"
 leaf fn 3 "throw-error"
 leaf fn 4 "values-equal"
 leaf fn 5 ""
-leaf fn 6 " "
-leaf fn 7 "str"
+leaf fn 6 "vs.core/rt-accnew"
+leaf fn 7 " "
+leaf fn 8 "vs.core/rt-accpush"
+leaf fn 9 "vs.core/rt-seqkind"
+leaf fn 10 "vs.core/rt-seqn"
+leaf fn 11 "vs.core/rt-str-all"
 inline vs.analyzer-scope/-nx
-type 1 [:all [t0] [] [:fn [[t0] :string]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-str-all"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer-scope/nsc-refers-text" ["ns"] [1 :let "m" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-nx" [4 :var "ns"]] [5 :const 3]] [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :let "n" [10 :call "vs.analyzer-scope/frame-count" [11 :var "m"]] [12 :loop [["i" [13 :const 0]] ["out" [14 :const :other]]] [15 :if [16 :any "no-axiom >="] [17 :var "out"] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom str"]]]]]]]]
+cost cir [0 :defn "vs.analyzer-scope/nsc-refers-text" ["ns"] [1 :let "m" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-nx" [4 :var "ns"]] [5 :const 3]] [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :let "n" [10 :call "vs.analyzer-scope/frame-count" [11 :var "m"]] [12 :let "o" [13 :any "no-axiom vs.core/rt-accnew"] [14 :any "op do"]]]]]]
 cost none :callee 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

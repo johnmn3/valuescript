@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-swap-loop!
 source src/vs/core.vs
 span sha256:6d47e63725c7830a8f7fba350af75b92704867bd0555180a034e40a8fcbdf41c 2130
-module fn fn.wasm sha256:b41bb22de1012014fa0378432d2e337aafc26a59c33fb48fdba647a622db213f 2068 kind=1
+module fn fn.wasm sha256:25e47f046f8af56594d0ca9d58818e94860eaddbdd97139162e443a86f10c316 1549 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-nil"
@@ -10,30 +10,22 @@ leaf fn 3 "vs.core/prog-h-iatom-swap"
 leaf fn 4 "vs.core/rt-epoch-pin"
 leaf fn 5 "vs.core/rt-atom-peek"
 leaf fn 6 "vs.core/rt-atom-mark!"
-leaf fn 7 "vs.core/prog-h-state-guarded-apply"
-leaf fn 8 "vs.core/rt-thrown?"
-leaf fn 9 "validator"
-leaf fn 10 "vs.core/rt-atom-meta-get"
-leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 "vs.core/prog-h-state-validate-fn"
-leaf fn 13 "vs.core/rt-try2"
-leaf fn 14 "vs.core/rt-epoch-unpin"
-leaf fn 15 "vs.core/rt-rethrow"
-leaf fn 16 "vs.core/rt-atom-cas-id!"
-leaf fn 17 "values-equal"
-leaf fn 18 "vs.core/rt-atom-retire!"
-leaf fn 19 "vs.core/prog-h-state-tail"
-leaf fn 20 "vs.core/rt-vec-lit"
-leaf fn 21 "java.lang.IllegalStateException"
-leaf fn 22 "swap!: CAS retry cap (1000) exhausted"
-leaf fn 23 "vs.core/prog-h-throwable"
-leaf fn 24 "throw-error"
+leaf fn 7 "vs.core/prog-h-state-pinned-apply"
+leaf fn 8 "vs.core/rt-atom-cas-id!"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/rt-atom-retire!"
+leaf fn 11 "vs.core/prog-h-state-tail"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-epoch-unpin"
+leaf fn 14 "java.lang.IllegalStateException"
+leaf fn 15 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
-inline vs.core/prog-h-state-pinned-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-swap-loop!" ["a" "f" "x" "y" "n" "vals?"] [1 :if [2 :any "no-axiom not"] [3 :any "no-axiom vs.core/prog-h-iatom-swap"] [4 :loop [["i" [5 :const 0]]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :let "old" [9 :any "no-axiom vs.core/rt-atom-peek"] [10 :let "nv" [11 :any "op do"] [12 :if [13 :any "no-axiom ="] [14 :any "op do"] [15 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

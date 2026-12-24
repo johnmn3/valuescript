@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ksr-defn-parts" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "nm" [4 :any "no-axiom form-nth"] [5 :loop [["i" [6 :const 2]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom form-vector?"] [13 :call "vs.analyzer/make-vector" [14 :call "vs.analyzer/accumulator-3" [15 :var "nm"] [16 :var "x"] [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/f1-acc-from" [19 :var "form"] [20 :any "no-axiom +"] [21 :var "n"]]]]] [22 :if [23 :let "or__0" [24 :any "no-axiom js-string?"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom form-map?"]]] [29 :recur [30 :any "no-axiom +"]] [31 :const nil]]]] [32 :const nil]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

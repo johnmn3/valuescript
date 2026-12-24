@@ -2,20 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-same-test
 source src/vs/wasm/backend.vs
 span sha256:0eb2da87eccff78e90d7f5186e84aa52a2c7962988a583bcec9826d9212e3211 449
-module fn fn.wasm sha256:f1871a4234418eb009d39900caefe6ee236722ed5d41ec07118ddb1508c8d1f9 721 kind=1
+module fn fn.wasm sha256:b13e7672b6c7e60ee9be3d6190dcac22fd7899e3ca52a254ffc8533eb8653032 669 kind=1
 leaf fn 0 "\x01wasm\x00="
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 4 "vs.wasm.backend/d-ah-hook"
-leaf fn 5 "vs.compiler-utils/pair-form"
-leaf fn 6 "vs.wasm.backend/rt-pos-link"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-inline vs.jit-wasm/call-arg
+leaf fn 1 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 2 "vs.wasm.backend/d-ah-hook"
+leaf fn 3 "vs.compiler-utils/pair-form"
+leaf fn 4 "vs.wasm.backend/rt-pos-link"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-emit-typed
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-same-test" ["cx" "test" "env"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/pair-form" [4 :call "vs.wasm.backend/d-emit-typed" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 0]] [9 :var "env"]]] [10 :call "vs.compiler-utils/pair-form" [11 :call "vs.wasm.backend/d-emit-typed" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "test"] [15 :const 1]] [16 :var "env"]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

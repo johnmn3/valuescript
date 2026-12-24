@@ -3,8 +3,8 @@ name eve.jlog/encode-record
 source vendor/eve/src/eve/jlog.cljc
 span sha256:a9be2ec1f6f3c2765c51b48e7b7a7eb1351d9aca69f539055cf5737837174928 882
 module meta meta.wasm sha256:39794482e015851e2a7f6b511e751fd4199c067b38a22b144f5dd02d72bf4589 1165 kind=0
-module fn fn.wasm sha256:9cc6a7faf05546745ed6285d1426863a7fdab707aaaca90d9e6479e94fefadea 690 kind=1 arity=70
-module fn.1 fn.1.wasm sha256:8e4bd62c64e190c3901e70bc397baf571361bf8f498c5d2893c28e72dadf12c0 13663 kind=1 arity=71
+module fn fn.wasm sha256:d296876ea7ad19afa6bc862d02b1a121b84baba2c8fff6cbc192805c16ecc562 797 kind=1 arity=70
+module fn.1 fn.1.wasm sha256:75dabfc2d53cf259843bd438aebe20b9a9f322f68aee729238818a71376c3752 13784 kind=1 arity=71
 leaf meta 0 "eve.jlog/encode-record"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/encode-record" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

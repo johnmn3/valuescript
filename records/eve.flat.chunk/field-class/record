@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/field-class
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-order 1
-module fn fn.wasm sha256:e043c37ff9146a32941659d28e23437de70c3b91374e89071381dad52aa0e293 7254 kind=1 arity=66
+order 7
+module fn fn.wasm sha256:025af09e3cf9745ce89184f8a5eb3d6c2927b19989c3e1a5acb806577b0f3a9d 3438 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.flat.chunk/TypedVal"
 leaf fn 2 "lookup-value"
@@ -33,22 +33,14 @@ leaf fn 25 "eve.flat.chunk/field-class"
 leaf fn 26 "\x02:ser"
 leaf fn 27 "java.lang/Double"
 leaf fn 28 "vs.core/prog-h-type-object"
-leaf fn 29 "map?"
-leaf fn 30 "java.lang.Class"
-leaf fn 31 "values-equal"
-leaf fn 32 "\x02:name"
-leaf fn 33 "vs.interop/class-name-of"
-leaf fn 34 "vs.interop/linearize"
-leaf fn 35 "empty?"
-leaf fn 36 "first"
-leaf fn 37 "rest"
-leaf fn 38 "java.lang/Float"
-leaf fn 39 "java.lang/Long"
-leaf fn 40 "java.lang/Integer"
-leaf fn 41 "java.lang/Boolean"
+leaf fn 29 "vs.interop/instance-of?"
+leaf fn 30 "java.lang/Float"
+leaf fn 31 "java.lang/Long"
+leaf fn 32 "java.lang/Integer"
+leaf fn 33 "java.lang/Boolean"
 type 1 [:all [t0 t1 t2] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Get [:or :nil t0] [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] t2]] [:fn [[[:any [:no-summary "vs.core/rt-field"]] [:or :nil t0]] [:tuple :keyword [:any :apply-unknown]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/field-class" ["rep" "types"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :any "vector-items"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :call "eve.flat.chunk/field-class" [10 :any "no-axiom vs.core/rt-field"] [11 :var "types"]] [12 :if [13 :any "no-axiom coll?"] [14 :any "vector-items"] [15 :any "vector-items"]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

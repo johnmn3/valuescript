@@ -16,7 +16,6 @@ vs.jit-wasm/nbinds
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-hold-fi
 vs.jit-wasm/w5-hold-loop-slot?
-vs.jit-wasm/w5-lb-t1-room?
 vs.jit-wasm/w5-loop-hold-flags
 vs.jit-wasm/w5-loop-mts
 vs.jit-wasm/w5-loop-slots

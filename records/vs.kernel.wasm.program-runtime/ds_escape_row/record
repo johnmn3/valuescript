@@ -1,9 +1,0 @@
-vs-record 1
-name vs.kernel.wasm.program-runtime/ds_escape_row
-source src/vs/kernel/wasm/program_runtime.vs
-span sha256:aa3c354b6507c905ea3293b3e4fc81ba48d2af1908402aab2ddf25c0eedf4b14 137
-module kbody k1.body sha256:eb688a377a3d61437f61d56f7e06002522c81e2e7b85d5c7efe676a86b23dd37 18 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-ds-escape"
-layout kernel
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

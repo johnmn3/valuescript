@@ -2,20 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-rung-exact
 source src/vs/wasm/backend.vs
 span sha256:5f0d0fea679b8422163800b0a636dbda01133b45861a5ab84dc99f844f04a49f 571
-module fn fn.wasm sha256:1320549279eb62d69b53ecd422b8d15580c0f8a5460f7ddfb9dd759dde25c9ad 1162 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-emit-rung"
-leaf fn 3 "vs.wasm.backend/d-long-checked"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-double"
-inline vs.jit-wasm/call-arg
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist4"]]]]]
+module fn fn.wasm sha256:ad3baea72472e19ba8c72be448ebe39de1e0dde1184f42df045172d4d5939636 1110 kind=1
+leaf fn 0 "vs.wasm.backend/d-emit-rung"
+leaf fn 1 "vs.wasm.backend/d-long-checked"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-rung-exact" ["cx" "node" "env" "op"] [1 :let "x" [2 :call "vs.wasm.backend/d-emit-rung" [3 :var "cx"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]] [7 :var "env"] [8 :const 242]] [9 :if [10 :any "no-axiom <="] [11 :call "vs.wasm.backend/d-long-checked" [12 :var "cx"] [13 :var "node"] [14 :any "no-axiom -"] [15 :var "x"] [16 :call "vs.wasm.backend/d-emit-rung" [17 :var "cx"] [18 :call "vs.jit-wasm/call-arg" [19 :var "node"] [20 :const 1]] [21 :var "env"] [22 :const 242]] [23 :const 2] [24 :const -1] [25 :const 0]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.wasm.backend/d-long-checked" [29 :var "cx"] [30 :var "node"] [31 :const 2] [32 :const 0] [33 :var "x"] [34 :const 3] [35 :const -1] [36 :const 0]] [37 :call "vs.wasm.backend/d-long-checked" [38 :var "cx"] [39 :var "node"] [40 :if [41 :any "no-axiom ="] [42 :const 1] [43 :const 2]] [44 :var "x"] [45 :const 1] [46 :const 1] [47 :const -1] [48 :const 0]]]]]]
 cost none :callee 4
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

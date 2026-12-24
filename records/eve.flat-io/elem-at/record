@@ -3,7 +3,7 @@ name eve.flat-io/elem-at
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:ec2f6d3c3dbb227249b2b8e92925182a9538bbe5b8183d5e5ebe4226a5008e7b 356
 module meta meta.wasm sha256:b46505ddb3c61872d6b0fbf26684156ecd0e3d6b3690c37a6fbe5ef546f591a4 833 kind=0
-module fn fn.wasm sha256:d626309be88f0d7cc1ebd7848f646c5682b604925d90cca8383bd1969a229224 31033 kind=1 arity=68
+module fn fn.wasm sha256:4c75d4a17e68528103af3f2a53cbc25dbee86c943e6bf731144cc1c922012086 31112 kind=1 arity=68
 leaf meta 0 "eve.flat-io/elem-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/elem-at" ["c" "data-off" "k" "i"] [1 :let "at" [2 :op "+" ["raw" "raw"] [3 :var "data-off"] [4 :op "*" ["raw" "raw"] [5 :call "eve.flat-io/elem-size" [6 :var "k"]] [7 :var "i"]]] [8 :let "case__0" [9 :any "no-axiom vs.core/num-int"] [10 :if [11 :let "or__0" [12 :any "no-axiom vs.core/num-equals"] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :any "no-axiom vs.core/num-equals"]]] [17 :call "eve.flat-io/u8" [18 :var "c"] [19 :var "at"]] [20 :if [21 :any "no-axiom vs.core/num-equals"] [22 :let "v" [23 :call "eve.flat-io/u8" [24 :var "c"] [25 :var "at"]] [26 :if [27 :any "no-axiom vs.core/num-ge"] [28 :any "op - on a non-number"] [29 :var "v"]]] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :let "v'1" [33 :call "eve.flat-io/u16" [34 :var "c"] [35 :var "at"]] [36 :if [37 :any "no-axiom vs.core/num-ge"] [38 :any "op - on a non-number"] [39 :var "v'1"]]] [40 :if [41 :any "no-axiom vs.core/num-equals"] [42 :call "eve.flat-io/u16" [43 :var "c"] [44 :var "at"]] [45 :if [46 :any "no-axiom vs.core/num-equals"] [47 :call "eve.flat-io/i32" [48 :var "c"] [49 :var "at"]] [50 :if [51 :any "no-axiom vs.core/num-equals"] [52 :call "eve.flat-io/u32" [53 :var "c"] [54 :var "at"]] [55 :if [56 :any "no-axiom vs.core/num-equals"] [57 :call "eve.flat-io/f32" [58 :var "c"] [59 :var "at"]] [60 :if [61 :any "no-axiom vs.core/num-equals"] [62 :call "eve.flat-io/f64" [63 :var "c"] [64 :var "at"]] [65 :if [66 :let "or__0'1" [67 :any "no-axiom vs.core/num-equals"] [68 :if [69 :var "or__0'1"] [70 :var "or__0'1"] [71 :any "no-axiom vs.core/num-equals"]]] [72 :call "eve.flat-io/i64" [73 :var "c"] [74 :var "at"]] [75 :any "op throw"]]]]]]]]]]]]]
 cost none :callee 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

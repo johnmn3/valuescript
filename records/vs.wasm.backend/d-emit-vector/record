@@ -1,10 +1,10 @@
 vs-record 1
 name vs.wasm.backend/d-emit-vector
 source src/vs/wasm/backend.vs
-span sha256:0383bba8bbd9c0f1957acd5bd842aa797db3b729ab0da25888088cad00dcb7db 732
-module fn fn.wasm sha256:7799ce0c298979cf9275984fe69d2df8ba2567925b14ec241bf06e41a66e7f1d 1569 kind=1
-module clo-4a8af7b456c9ac3d clo-4a8af7b456c9ac3d.wasm sha256:d26ab1dd7badad9267d1989e5806db659a6c2ea1dd93401b9431408b34ac24c0 535 kind=1 cid=clo-4a8af7b456c9ac3d capc=3 argc=1
-module clo-f51cac0cd98e23d8 clo-f51cac0cd98e23d8.wasm sha256:80573bf79ed44025a39fcdcbfaf379f1b2edd1dbaab2e4436caec73db5c3a36d 501 kind=1 cid=clo-f51cac0cd98e23d8 capc=1 argc=1
+span sha256:0f12ec0c9e2e542d763bad403605506ed691c6953ddf387961daa5f9fe7ecbfd 656
+module fn fn.wasm sha256:fb47f7c90a7170a0291e181e1df6e12c22cc36a1b537b0e4f17b4fe782ffb28c 1367 kind=1
+module clo-4a8af7b456c9ac3d clo-4a8af7b456c9ac3d.wasm sha256:a18506441bb20ba6d4c62bac173fdc350b5a3fc302e3cb34db949d33f4115208 423 kind=1 cid=clo-4a8af7b456c9ac3d capc=3 argc=1
+module clo-f51cac0cd98e23d8 clo-f51cac0cd98e23d8.wasm sha256:047da1ee6ea8f35b6add93c2184836c670da39df9c353374a6811fbe13fbd2b5 353 kind=1 cid=clo-f51cac0cd98e23d8 capc=1 argc=1
 leaf fn 0 "vs.jit-wasm/w5-vlit-n"
 leaf fn 1 "vs.jit-wasm/w5-vlit-off"
 leaf fn 2 "clo-4a8af7b456c9ac3d"
@@ -16,30 +16,22 @@ leaf fn 7 "vs.compiler-utils/dsl-list*"
 leaf fn 8 "vs.wasm.backend/host-type"
 leaf fn 9 "lookup-value"
 leaf fn 10 "vs.compiler-utils/pair"
-leaf fn 11 "vs.jit-wasm/w5-dslit?"
-leaf fn 12 "vs.wasm.backend/d-emit-dslit"
-leaf fn 13 "items"
-leaf fn 14 "vs.jit-wasm/ir-get"
-leaf fn 15 "vs.jit-wasm/ir-count"
-leaf fn 16 "clo-f51cac0cd98e23d8"
-leaf fn 17 "vs.jit-wasm/wu-fi-vc"
-leaf fn 18 "vs.compiler-utils/dsl-list0"
-leaf fn 19 "vs.jit-wasm/wu-fi-vj"
-leaf fn 20 "vs.wasm.backend/d-host-operand-c"
-leaf fn 21 "vs.compiler-utils/dsl-list2"
-leaf clo-4a8af7b456c9ac3d 0 "items"
-leaf clo-4a8af7b456c9ac3d 1 "vs.jit-wasm/ir-get"
-leaf clo-4a8af7b456c9ac3d 2 "vs.wasm.backend/d-host-operand-c"
-leaf clo-f51cac0cd98e23d8 0 "items"
-leaf clo-f51cac0cd98e23d8 1 "vs.jit-wasm/ir-get"
-inline vs.jit-wasm/ir-vec-count
-inline vs.jit-wasm/vec-item
+leaf fn 11 "vs.jit-wasm/ir-vec-count"
+leaf fn 12 "clo-f51cac0cd98e23d8"
+leaf fn 13 "vs.jit-wasm/wu-fi-vc"
+leaf fn 14 "vs.compiler-utils/dsl-list0"
+leaf fn 15 "vs.jit-wasm/wu-fi-vj"
+leaf fn 16 "vs.wasm.backend/d-host-operand-c"
+leaf fn 17 "vs.compiler-utils/dsl-list2"
+leaf clo-4a8af7b456c9ac3d 0 "vs.jit-wasm/vec-item"
+leaf clo-4a8af7b456c9ac3d 1 "vs.wasm.backend/d-host-operand-c"
+leaf clo-f51cac0cd98e23d8 0 "vs.jit-wasm/vec-item"
 inline vs.wasm.backend/conj-all
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.backend/d-emit-vector" ["cx" "node" "env"] [1 :let "vn" [2 :call "vs.jit-wasm/w5-vlit-n" [3 :var "node"] [4 :var "env"]] [5 :let "noff" [6 :if [7 :any "no-axiom >"] [8 :call "vs.jit-wasm/w5-vlit-off"] [9 :const -1]] [10 :if [11 :any "no-axiom >="] [12 :call "vs.compiler-utils/pair" [13 :call "vs.wasm.backend/dcall-form" [14 :var "cx"] [15 :call "vs.compiler-utils/form-range" [16 :var "vn"] [17 :fn []]] [18 :var "noff"] [19 :call "vs.jit-wasm/w5-vlit-ufi" [20 :var "vn"]]] [21 :any "op var"]] [22 :if [23 :call "vs.jit-wasm/w5-dslit?" [24 :var "node"] [25 :var "env"]] [26 :call "vs.wasm.backend/d-emit-dslit" [27 :var "cx"] [28 :var "node"] [29 :var "env"]] [30 :call "vs.compiler-utils/pair" [31 :call "vs.wasm.backend/conj-all" [32 :var "cx"] [33 :var "env"] [34 :call "vs.jit-wasm/ir-vec-count" [35 :var "node"]] [36 :fn []]] [37 :any "op var"]]]]]]]
+cost cir [0 :defn "vs.wasm.backend/d-emit-vector" ["cx" "node" "env"] [1 :let "vn" [2 :call "vs.jit-wasm/w5-vlit-n" [3 :var "node"]] [4 :let "noff" [5 :if [6 :any "no-axiom >"] [7 :call "vs.jit-wasm/w5-vlit-off"] [8 :const -1]] [9 :if [10 :any "no-axiom >="] [11 :call "vs.compiler-utils/pair" [12 :call "vs.wasm.backend/dcall-form" [13 :var "cx"] [14 :call "vs.compiler-utils/form-range" [15 :var "vn"] [16 :fn []]] [17 :var "noff"] [18 :call "vs.jit-wasm/w5-vlit-ufi" [19 :var "vn"]]] [20 :any "op var"]] [21 :call "vs.compiler-utils/pair" [22 :call "vs.wasm.backend/conj-all" [23 :var "cx"] [24 :var "env"] [25 :call "vs.jit-wasm/ir-vec-count" [26 :var "node"]] [27 :fn []]] [28 :any "op var"]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

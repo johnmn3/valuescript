@@ -3,7 +3,7 @@ name eve.vec/alloc-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a66f851e138bcd51e9e41fe619f55dd4d5960cbeadcddd06ddca8653bc77c939 175
 module meta meta.wasm sha256:e464a310182be49dc5af16d24024a790caf6a247409ff09d1fcbd4da365a0dfa 792 kind=0
-module fn fn.wasm sha256:a79e06ebd4410252997f6c70c6de24f52f5f8eb907b1236e5ca771bbd426b68d 6542 kind=1 arity=65
+module fn fn.wasm sha256:b823bef9d4e3f7bedb6e5a4ee8470f7f854553ef0165bd8e5478f308d59861cf 6542 kind=1 arity=65
 leaf meta 0 "eve.vec/alloc-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/alloc-node!" ["sio"] [1 :let "node-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :op "*" ["box" "box"] [5 :any "op var"] [6 :const 4]]] [7 :any "op do"]]]
 cost none :any 5
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

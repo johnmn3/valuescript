@@ -3,7 +3,7 @@ name eve.atom/with-root-write*
 source vendor/eve/src/eve/atom.cljc
 span sha256:35991b79488d35dd3dc9929a1cd44044b7df057b84988807848e5a1b7685fcd4 346
 module meta meta.wasm sha256:c9fb1871f30a0be9e12da1240163033446f83b6aca138489a6a39f896eb7f5c7 1016 kind=0
-module fn fn.wasm sha256:0a824e80eac8afa625db2a85f05db54dea1574ad0c41494128bad01bdf7f8c23 3332 kind=1 arity=68
+module fn fn.wasm sha256:895db67f6fed88aefc22b0c0ceb4c0d69c5f52b1cacb9d639526c01c58819991 3411 kind=1 arity=68
 leaf meta 0 "eve.atom/with-root-write*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/with-root-write*" ["root-r" "lock-only?" "hold-value" "f"] [1 :if [2 :var "lock-only?"] [3 :call "eve.atom/with-exclusive-hold*" [4 :var "root-r"] [5 :var "hold-value"] [6 :var "f"]] [7 :any "op do"]]]
 cost none :callee 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

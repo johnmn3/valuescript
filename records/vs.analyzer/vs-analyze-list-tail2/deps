@@ -24,8 +24,6 @@ vs.analyzer-scope/nsc-refers-text
 vs.analyzer-scope/sc-parent
 vs.analyzer/__vs-internId
 vs.analyzer/__vs-jsConcat
-vs.analyzer/ac-chain?
-vs.analyzer/ac-form
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-3
 vs.analyzer/agg-shift-refers!
@@ -60,6 +58,8 @@ vs.analyzer/java-sync-form?
 vs.analyzer/kw-eq-call?
 vs.analyzer/kw-eq-form
 vs.analyzer/leg-ctor-name
+vs.analyzer/leg-foreign-ctor
+vs.analyzer/leg-foreign-new
 vs.analyzer/leg-nest-form
 vs.analyzer/leg-nest?
 vs.analyzer/leg-new

@@ -1,6 +1,0 @@
-== fn
-vs-pos 1 relative
-b0+11 2 1 46 1 64 vs.analyzer/zm-call2
-b0+39 2 1 38 1 67 vs.analyzer/zm-shl
-b0+71 2 1 22 1 68 vs.analyzer/zm-call2
-b0+101 0 0 0 0 0

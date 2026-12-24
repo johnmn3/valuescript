@@ -3,7 +3,7 @@ name eve.net.bigops/modpow-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:38ed30f55159e6ba751f446460d2288cca8b0748779f0fb551f0db65b0a34253 159
 module meta meta.wasm sha256:aedc053121d9a7c65137182badd7af59fb0a7434e7f708520a9fddaf67603fc1 790 kind=0
-module fn fn.wasm sha256:d3103a8dcf4d4466b7270f93bebe5b1e2d99feed02b723c9ff222e9830cbfa50 1004 kind=1 arity=68
+module fn fn.wasm sha256:13b20676a47a2d710ce7654097e76d45421b1b8fce211f0087c45c5d60bbeaae 1083 kind=1 arity=68
 leaf meta 0 "eve.net.bigops/modpow-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bigops/modpow-bytes" ["ops" "base" "exp" "n"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "from-be" [9 :let "r__gdf983367943_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf983367943_0"]]] [15 :let "to-be" [16 :let "r__gdf983367943_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf983367943_1"]]] [22 :let "modpow" [23 :let "r__gdf983367943_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf983367943_2"]]] [29 :let "n'" [30 :any "op call"] [31 :any "op call"]]]]]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

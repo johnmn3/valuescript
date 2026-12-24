@@ -2,9 +2,9 @@ vs-record 1
 name java.util.zip.CRC32/-table
 source src/java/util/zip/CRC32.vs
 span sha256:34992463ee7a2f5988b81ecada03a8b1a95306ec78e713c3b6fa7dcfb55fd9a8 259
-module value value.wasm sha256:1bfbc011fe0cf9b811964c0cbbbfc2775eae0b0cccfc69770eb2b3cc614d6f19 626 kind=2
+module value value.wasm sha256:d7bb31a0e96d7f21f49a58a9d4a60555180a99806285d7903eeff4f23a601245 626 kind=2
 leaf value 0 "java.util.zip.CRC32/-table"
-leaf value 1 "clo-b2c97779d4f2922d"
+leaf value 1 "clo-b13b0b00dc317a21"
 leaf value 2 "range"
 leaf value 3 "vec"
 leaf value 4 "vs.core/rt-def-set!"
@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.zip.CRC32/-table" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -3,7 +3,7 @@ name eve.array/amap
 source vendor/eve/src/eve/array.cljc
 span sha256:ebca56a5250bd232825c39b6d1201635b152499f7f072cca35be66629bece316 371
 module meta meta.wasm sha256:e776e325b3703b4a86653c8b8959712aaa5c6a629b2689aea5fb80a84c0ff791 1014 kind=0
-module fn fn.wasm sha256:060a6a75cde546fc83e8834083ff9c97f36e0d7940303943a566f3fc6ef2b7d2 6239 kind=1 arity=66
+module fn fn.wasm sha256:cb0c256d2474e4ad1a68bfd0057474faf8e6653cb1cd6488b8f6756d24d2c6a1 6239 kind=1 arity=66
 leaf meta 0 "eve.array/amap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/amap" ["arr" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :let "type-kw" [5 :call "eve.array/subtype->type-kw" [6 :call "eve.array/-subtype" [7 :var "arr"]]] [8 :let "result" [9 :call "eve.array/eve-array" [10 :var "type-kw"] [11 :var "len"]] [12 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

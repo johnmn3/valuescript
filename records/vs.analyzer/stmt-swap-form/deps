@@ -3,11 +3,9 @@
 =
 form-count
 form-nth
-not
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-4
 vs.analyzer/make-list
 vs.analyzer/reader-accum-push
-vs.analyzer/stmt-swap-window?
 vs.macros/defn-core
 vs.reader-host/sym

@@ -5,7 +5,7 @@ span sha256:9d3103a2b327a9792f96ec13004bf201ef466a9f0c151866ef9319a3497d9782 163
 module fn fn.wasm sha256:4dfe2239fe1c22b807a6cfbb30b4e43d5d53856777e199ae71dcb83901d41fa3 2063 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:fe506eed84971595c46f50fee53c62b82d8bc8d5028adcfde89dbaeb66316f5d 2088 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:494b1b02bd9561e1efeb172fa1f9650ffa12edb4a20464e22a794b74a85541f4 541 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:a31b2e521699d3100942058d89946e8bb01803552ac93d6578858ef6c85dbbc8 599 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:e3d244749cc4b0f635911a262389f836f1baeebfa465e3d0de0607e80f0e2344 678 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -61,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Arrays/parallelSort" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

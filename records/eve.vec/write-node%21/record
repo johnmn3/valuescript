@@ -3,7 +3,7 @@ name eve.vec/write-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a676756c619dc8fe932f23d1e22849ebd13a6f57d1edf25619d1d8acdf10c77e 628
 module meta meta.wasm sha256:0e63fa5dffb7a97570ca61edf85368eb5f2bf7ae49cfc697adf9b595002430e5 1161 kind=0
-module fn fn.wasm sha256:8f448bbee403ed010179ec5bce1aac5890c5a1ca2f6cd898ed53d08585906a67 11907 kind=1 arity=66
+module fn fn.wasm sha256:f3988eca6a43cdd47461fab78a62d1dbe45c62de7706d1aa367ff719e572b0f6 11907 kind=1 arity=66
 leaf meta 0 "eve.vec/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/write-node!" ["sio" "offs"] [1 :let "node-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :op "*" ["box" "box"] [5 :any "op var"] [6 :const 4]]] [7 :let "n" [8 :any "count-receiver"] [9 :let "words" [10 :if [11 :op "<" ["raw" "raw"] [12 :var "n"] [13 :any "op var"]] [14 :any "no-axiom into"] [15 :any "no-axiom vec"]] [16 :any "op do"]]]]]
 cost none :any 5
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

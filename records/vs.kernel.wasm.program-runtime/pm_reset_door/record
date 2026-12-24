@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_reset_door
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e6c6cadff4dc0bfdfbdaacf4d2606880aef69cf44f143291346fa37a087fc4f8 717
-module kbody k1.body sha256:836bdfee3863a84d6c638578473962df46779097416a7d3d2a9e4563084c5d3e 167 mode=k1
+module kbody k1.body sha256:cb6eeb829b6f8ac696aa439d28c5c846227f1747c58dde4d207d4373e03be5b6 167 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-reset-door"
 layout kernel
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

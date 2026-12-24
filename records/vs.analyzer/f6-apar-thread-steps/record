@@ -10,9 +10,9 @@ leaf fn 3 "vs.analyzer/make-list"
 leaf fn 4 "vs.analyzer/f6-apar-stage?"
 leaf fn 5 "vs.analyzer/make-vector"
 inline vs.analyzer/f6-apar-spell
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-apar-thread-steps" ["x" "from" "to" "bound"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :let "s" [7 :call "vs.analyzer/f6-apar-spell" [8 :any "no-axiom form-nth"]] [9 :if [10 :call "vs.analyzer/f6-apar-stage?" [11 :var "s"] [12 :var "bound"]] [13 :recur [14 :any "no-axiom +"] [15 :call "vs.analyzer/reader-accum-push" [16 :var "a"] [17 :var "s"]]] [18 :const nil]]] [19 :call "vs.analyzer/make-vector" [20 :var "a"]]]]]
 cost none :callee 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

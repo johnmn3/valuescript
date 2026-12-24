@@ -3,7 +3,7 @@ name eve.slab-io/bitmap-find-free
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:85cb9f2b906417bed8b624ff39f7ca1bb9992b7dbfc80c76868de810ff9351e3 797
 module meta meta.wasm sha256:a6ce3620bb9c718d910747a9c49d03558ff681bb258d99a84e68e1fa9542c1be 971 kind=0
-module fn fn.wasm sha256:c13b0ba637cc038b1786b1fcf0d1924bf03dfc95cfc02ee9993145ce8616eb84 2853 kind=1 arity=68
+module fn fn.wasm sha256:8e296214e741b1c67323b3964f95e7ffcfbb5274796d9ffab897d2c99ac6cac7 2932 kind=1 arity=68
 leaf meta 0 "eve.slab-io/bitmap-find-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/bitmap-find-free" ["r" "bm-off" "total-bits" "start-bit"] [1 :if [2 :any "no-axiom number?"] [3 :let "base" [4 :op "+" ["raw" "raw"] [5 :var "r"] [6 :var "bm-off"]] [7 :let "words" [8 :any "no-axiom vs.core/num-ushr"] [9 :loop [["w" [10 :any "no-axiom vs.core/num-ushr"]] ["b" [11 :op "bit-and" ["raw" "raw"] [12 :var "start-bit"] [13 :const 31]]]] [14 :if [15 :any "no-axiom vs.core/num-ge"] [16 :const -1] [17 :let "free" [18 :op "bit-and" ["raw" "raw"] [19 :any "no-axiom vs.core/num-bnot"] [20 :const 4294967295]] [21 :let "m" [22 :if [23 :any "no-axiom vs.core/num-pos?"] [24 :op "bit-and" ["raw" "raw"] [25 :var "free"] [26 :op "bit-and" ["raw" "raw"] [27 :any "no-axiom vs.core/num-shl"] [28 :const 4294967295]]] [29 :var "free"]] [30 :if [31 :any "no-axiom vs.core/num-zero?"] [32 :recur [33 :op "inc" ["raw"] [34 :var "w"]] [35 :const 0]] [36 :let "bit" [37 :op "+" ["raw" "raw"] [38 :op "*" ["raw" "raw"] [39 :const 32] [40 :var "w"]] [41 :call "eve.slab-io/low-bit" [42 :var "m"]]] [43 :if [44 :op "<" ["raw" "raw"] [45 :var "bit"] [46 :var "total-bits"]] [47 :var "bit"] [48 :const -1]]]]]]]]]] [49 :call "eve.mem/imr-bitmap-find-free" [50 :var "r"] [51 :var "bm-off"] [52 :var "total-bits"] [53 :var "start-bit"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

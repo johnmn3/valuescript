@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-extend-methods
 source src/vs/core.vs
 span sha256:4a04d87f37876ab417bc9239587f7b9ebf069deb134bd5eb3d18541477587ab8 454
-module fn fn.wasm sha256:8d2b53f9ab132bd574695c10cdad29b68bed4c3c93eafe19e2f7dc95486b6767 1112 kind=1
+module fn fn.wasm sha256:381677d9bb1e79ffc678da436cdf99ea52207ce3365d21ae8c6c279cfd52b6ab 1146 kind=1
 module clo-9db188231d129325 clo-9db188231d129325.wasm sha256:6c750c04adf9c38edc83c1473e6a1e7c041741afb3cc708975e34cfd3e833a6f 556 kind=1 cid=clo-9db188231d129325 capc=0 argc=4
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
@@ -13,10 +13,11 @@ leaf fn 5 "vs.core/prog--name--1"
 leaf fn 6 "clo-9db188231d129325"
 leaf fn 7 "vs.core/rt-vec-lit"
 leaf fn 8 "vs.core/rt-known-swap-fn?"
-leaf fn 9 "vs.core/prog-h-state-commit-loop!"
-leaf fn 10 "vs.core/prog-h-state-swap-loop!"
-leaf fn 11 "vs.core/prog-h-ptab-put!"
-leaf fn 12 "vs.core/prog--next"
+leaf fn 9 "vs.core/prog-h-state-spread!"
+leaf fn 10 "vs.core/prog-h-state-commit-loop!"
+leaf fn 11 "vs.core/prog-h-state-swap-loop!"
+leaf fn 12 "vs.core/prog-h-ptab-put!"
+leaf fn 13 "vs.core/prog--next"
 leaf clo-9db188231d129325 0 "vs.core/rt-nil"
 leaf clo-9db188231d129325 1 "vs.core/-c2-get3"
 leaf clo-9db188231d129325 2 "vs.core/rt-map?"
@@ -29,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-extend-methods" ["p" "tk" "mm"] [1 :loop [["s" [2 :any "no-axiom vs.core/prog--seq"]]] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :let "e" [7 :any "no-axiom vs.core/prog--first"] [8 :let "mn" [9 :any "no-axiom vs.core/prog--name--1"] [10 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

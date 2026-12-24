@@ -2,9 +2,7 @@
 count
 first
 nth
-some?
 vs.cost.infer/vec-type?
-vs.cost.infer/zl-site-else
 vs.macros/and-core
 vs.macros/case-core
 vs.macros/cond-core

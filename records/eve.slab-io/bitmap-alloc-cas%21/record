@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/bitmap-alloc-cas!" ["r" "bm-off" "bit"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw" "raw"] [5 :var "r"] [6 :var "bm-off"] [7 :op "*" ["raw" "raw"] [8 :const 4] [9 :any "no-axiom vs.core/num-ushr"]]] [10 :let "mask" [11 :any "no-axiom vs.core/num-shl"] [12 :loop [] [13 :let "old" [14 :call "mmap/load-i32" [15 :var "a"]] [16 :if [17 :any "no-axiom not"] [18 :const :other] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :const :other] [22 :recur]]]]]]] [23 :call "eve.mem/imr-bitmap-alloc-cas!" [24 :var "r"] [25 :var "bm-off"] [26 :var "bit"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

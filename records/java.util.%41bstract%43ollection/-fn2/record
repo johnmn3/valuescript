@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/-fn2
 source src/java/util/AbstractCollection.vs
 span sha256:1ae10da3d601fed5356775b87fc53e82f38021ab6d80d415018551132f09d347 65
-module fn fn.wasm sha256:12c989295c34788e31a4917ef4f8e124224478267252d60d54073ee603ba4db1 723 kind=1 arity=68
+module fn fn.wasm sha256:e031050c962608b9a4342d33a7b82e2380e51cc4a312ebd6b8fb5c7516032399 802 kind=1 arity=68
 leaf fn 0 "fn?"
 leaf fn 1 "vs.interop/invoke"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[t0 t1] t2]] t0 t1 :string] [:any :apply-unknown]]]]
@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.AbstractCollection/-fn2" ["f" "x" "y" "sam"] [1 :if [2 :any "no-axiom fn?"] [3 :any "op call"] [4 :call "vs.interop/invoke" [5 :var "f"] [6 :var "sam"] [7 :var "x"] [8 :var "y"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

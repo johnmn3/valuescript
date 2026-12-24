@@ -12,9 +12,9 @@ leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 6 "vs.jit.wasm-builder/i32-load"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-unbox-q" ["mb" "q"] [1 :any "op do"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

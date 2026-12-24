@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/meter_charge
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:4ff9608c722b7ff8d066c83a59edf37df97a68d8074b68b0c509628995a1d3e6 351
-module kbody k1.body sha256:658fdaeace33fa988c2e036ed49a9e59e2efd85c44c5c42664f1febf7c804acd 19 mode=k1
+span sha256:9c8e6656995b872ecb8382959b958164e832d61847721e330a8a53f315f1338c 648
+module kbody k1.body sha256:c8c7567bc1f03ad4eb07c8e5457fa7ff9ec2663862941a5f655e09fdbab768db 65 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:k.mc"
 layout kernel
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -3,7 +3,7 @@ name eve.flat.chunk/write-column!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
 module meta meta.wasm sha256:c07218706dc6e7984660dbe6db324e61a425b10488e6802bad24c0ba88fde593 1048 kind=0
-module fn fn.wasm sha256:39915d3ae26d7b474bd7a87c50e0552f79d73481f1ed7b523c610aaead9b0c10 50200 kind=1 arity=69
+module fn fn.wasm sha256:fd638fba0e67b12cc389fb510346e32f08cef7732a91381977b7b1e9099f1af8 50293 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/write-column!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -129,4 +129,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/write-column!" ["w" "cx" "plan" "vals" "node-offsets"] [1 :let "n" [2 :op "count" ["any"] [3 :var "vals"]] [4 :let "kind" [5 :let "r__gdf802888098_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf802888098_0"]]] [11 :let "nils?" [12 :any "no-axiom boolean"] [13 :any "op do"]]]]]
 cost none :any 6
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

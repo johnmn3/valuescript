@@ -1,4 +1,9 @@
 int
+not
 nth
+str
+string?
+vs.interop/instance-of?
 vs.interop/invoke
+vs.macros/and-core
 vs.macros/defn-core

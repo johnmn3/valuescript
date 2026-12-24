@@ -3,7 +3,7 @@ name eve.flat.chunk/write-symtab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce3234e9d12db84591c08ab67a3e24058c77a1609743b287819e4ed6ac6f4f8d 700
 module meta meta.wasm sha256:e49debeff875c7bbb552df23683346a70bbccabeae135ff6710bf720082ccf2a 837 kind=0
-module fn fn.wasm sha256:ca1b7e9004ddb9f7c77bfc4232a0cac0d35216ffa70855227c7df9ff4b6201ab 10910 kind=1 arity=67
+module fn fn.wasm sha256:20870b86d37b1a5f9b5323cdfefbeb6935358406b6b5b76004f539bfbf246572 10910 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-symtab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/write-symtab!" ["w" "cx" "width"] [1 :let "syms" [2 :let "r__gdf951178477_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf951178477_0"]]] [8 :let "n" [9 :any "count-receiver"] [10 :let "start" [11 :call "eve.flat-io/buf-pos" [12 :var "w"]] [13 :any "op do"]]]]]
 cost none :any 3
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

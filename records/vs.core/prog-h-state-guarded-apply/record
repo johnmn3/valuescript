@@ -1,27 +1,19 @@
 vs-record 1
 name vs.core/prog-h-state-guarded-apply
 source src/vs/core.vs
-span sha256:d1ac937e847e45811b05a66770e6f6b5b38ec59db45584f5162aea4655578fea 471
-module fn fn.wasm sha256:e5f18c3ca1a9fce11d2ebeb9adc1c1243b818a771b15a3145d9cffd5a07dbe52 1195 kind=1
-module clo-b0e5ef6cb8690b3a clo-b0e5ef6cb8690b3a.wasm sha256:4e0352dfb2881c83f020bc13ab3ec9bc5263978b2c6e891015c916f4e93c6076 804 kind=1 cid=clo-b0e5ef6cb8690b3a capc=3 argc=0
+span sha256:2057e2ae5ef3bc70eadb6368f3cfb16fd15d0cb206691aaf1fd51a10e1303f79 470
+module fn fn.wasm sha256:b3843329021453cc888e1c4bc2129350cf351046748d03ff42436a920cacbc98 1162 kind=1
 leaf fn 0 "vs.core/rt-try1"
 leaf fn 1 "vs.core/rt-swap-add2"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-try2"
 leaf fn 4 "vs.core/rt-try3"
-leaf fn 5 "clo-b0e5ef6cb8690b3a"
-leaf fn 6 "vs.core/rt-try0"
+leaf fn 5 " vs-try-spread"
+leaf fn 6 "vs.core/rt-var-find"
 leaf fn 7 "vs.core/num-long"
-leaf clo-b0e5ef6cb8690b3a 0 "vs.core/rt-var?"
-leaf clo-b0e5ef6cb8690b3a 1 "vs.core/rt-var-get"
-leaf clo-b0e5ef6cb8690b3a 2 "vs.core/rt-lazy?"
-leaf clo-b0e5ef6cb8690b3a 3 "vs.core/prog--cons"
-leaf clo-b0e5ef6cb8690b3a 4 "vs.core/prog-h-hof-lzapply"
-leaf clo-b0e5ef6cb8690b3a 5 "vs.core/prog-h-hof-apply-eager"
-inline vs.core/prog-h-hof-apply
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-var-root"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long] [:any [:no-summary "vs.core/rt-try1"]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-try1"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-state-guarded-apply" ["f" "old" "x" "y" "n"] [1 :let "k" [2 :any "no-axiom vs.core/num-long"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :any "no-axiom vs.core/rt-try1"] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :let "s" [9 :any "no-axiom vs.core/rt-swap-add2"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-try2"] [13 :var "s"]]] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :any "no-axiom vs.core/rt-try3"] [17 :any "no-axiom vs.core/rt-try0"]]]]]]
+cost cir [0 :defn "vs.core/prog-h-state-guarded-apply" ["f" "old" "x" "y" "n"] [1 :let "k" [2 :any "no-axiom vs.core/num-long"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :any "no-axiom vs.core/rt-try1"] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :let "s" [9 :any "no-axiom vs.core/rt-swap-add2"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-try2"] [13 :var "s"]]] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :any "no-axiom vs.core/rt-try3"] [17 :any "no-axiom vs.core/rt-try3"]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -3,7 +3,7 @@ name eve.slab-io/write-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:9909725e11d72c247c28bccdb763c8f6fafea52103b014ce5f6875d64cac2ede 246
 module meta meta.wasm sha256:a091eceb61783199cbf327efba8f2f344b838e8e4f1618df43450fc0e83af183 775 kind=0
-module fn fn.wasm sha256:2b88b8dc2b57c1c2046db649c3d82a53c7e9c919eb8039e7c1f695a1ea19bd5a 2386 kind=1 arity=68
+module fn fn.wasm sha256:949ea3a49c455f238eb41b82e6839c92d9196c9be4e2f92cfdebe82a0f0e97ee 2465 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/write-i32!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :any "op do"]] [9 :call "eve.deftype-proto.alloc/-sio-write-i32!" [10 :var "s"] [11 :var "off"] [12 :var "f"] [13 :var "v"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

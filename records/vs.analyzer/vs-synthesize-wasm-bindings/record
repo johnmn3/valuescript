@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-synthesize-wasm-bindings" ["mk-list" "mk-vec" "sym-fn" "ns"] [1 :let "out" [2 :call "vs.analyzer/reader-accum-new"] [3 :let "mods" [4 :call "vs.analyzer-scope/nsc-wasm-modules" [5 :var "ns"]] [6 :let "nmods" [7 :call "vs.analyzer-scope/nsmod-count" [8 :var "mods"]] [9 :loop [["mi" [10 :const 0]]] [11 :if [12 :any "no-axiom >="] [13 :var "out"] [14 :let "wm" [15 :call "vs.analyzer-scope/nsmod-at" [16 :var "mods"] [17 :var "mi"]] [18 :if [19 :any "no-axiom not"] [20 :recur [21 :any "no-axiom +"]] [22 :let "entries" [23 :call "vs.analyzer/vs-bind-map-entries" [24 :call "vs.analyzer-scope/nsmod-bind" [25 :var "wm"]]] [26 :let "nents" [27 :any "no-axiom js-length"] [28 :any "op do"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

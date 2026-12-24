@@ -2,11 +2,12 @@ vs-record 1
 name eve.flat.chunk/FlatMap
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+order 14
 module value value.wasm sha256:bbc17d13fdd561d2cbbeb3a8594f4f46e7f6a2602d17eb3b1bd4a4d315428193 492 kind=2
 module meta meta.wasm sha256:1bf2661445dd36beb9b4aaab2b74739a18445eb15e8b7db2f826cfff6c378b0b 487 kind=0
 module meta.1 meta.1.wasm sha256:43cc01e8e7789f1d4d72a0ae65e74c8c8d252c61d01e265aefe98ca7cb6b0c4d 808 kind=0
 module meta.2 meta.2.wasm sha256:bcb22922bd651c7263bfa3fe8891f02d655475c47dd05ce1941be04e5cb9ca2d 796 kind=0
-module meta.3 meta.3.wasm sha256:b641b6bd501c5ff5f62552d4c0e78174a6e99ae1500ac0a70d1df05e41a65808 4191 kind=0
+module meta.3 meta.3.wasm sha256:06317994d0a0b4593b49ec885ca90814460bd1b748b7ad2d8c512a3a4379afc8 4191 kind=0
 leaf value 0 "eve.flat.chunk/FlatMap"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -82,7 +83,7 @@ leaf meta.3 29 "clo-e083104e1317d733"
 leaf meta.3 30 "meta"
 leaf meta.3 31 "clo-b4942011a7cab3a9"
 leaf meta.3 32 "withMeta"
-leaf meta.3 33 "clo-f59c7b376a8926ba"
+leaf meta.3 33 "clo-7cc39e5b3eda2bcc"
 leaf meta.3 34 "-attach-meta"
 leaf meta.3 35 "-hmeta"
 leaf meta.3 36 "-rep"
@@ -156,6 +157,7 @@ leaf meta.3 103 "clo-b10ba1ffdfc6d349"
 leaf meta.3 104 "vs.core/rt-kvmap-own"
 leaf meta.3 105 "zipmap"
 leaf meta.3 106 "vs.interop/register-class!"
+inline eve.flat.chunk/->FlatMap
 inline eve.flat.chunk/-assoc-entry
 inline eve.flat.chunk/-dissoc-entry
 inline eve.flat.chunk/-lookup
@@ -171,4 +173,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/FlatMap" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

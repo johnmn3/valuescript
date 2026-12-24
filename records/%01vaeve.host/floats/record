@@ -2,6 +2,7 @@ vs-record 1
 name vaeve.host/floats
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
+order 41
 module meta meta.wasm sha256:261c26380105abcb2da5970bd2f481af416b3a438309d06113bdc15390c7ea74 539 kind=0
 module meta.1 meta.1.wasm sha256:876b898495c24a7b41ba09b736e9853805178eb13a3f1ca5ea880439ce77e9e4 781 kind=0
 module meta.2 meta.2.wasm sha256:261c26380105abcb2da5970bd2f481af416b3a438309d06113bdc15390c7ea74 539 kind=0
@@ -42,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/floats" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968 cutoff=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

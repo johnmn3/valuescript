@@ -1,19 +1,21 @@
 vs-record 1
 name vs.analyzer/vs-new
 source src/vs/analyzer.vs
-span sha256:9f9f563cc4c18bda805d3d5f67eb906c54cbf3c97556bfeb7a791cb414f40c75 655
-module fn fn.wasm sha256:5f61b7cd2c99f8e93aa80e85d7d82b3e823f1a195f0adedb68ecae11d82856c3 1566 kind=1
+span sha256:5b5db7d070782f264ea1615167472fa35a6d6e2b4e0669f88e44cf3bcc24a26d 972
+module fn fn.wasm sha256:1680aa18d0638141f55506d229e7091aaacf06c8ebcd8f7968471bad0ef6ea60 2370 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/leg-class"
-leaf fn 2 "vs.analyzer/java-class-symbol"
-leaf fn 3 "vs.analyzer/leg-new"
-leaf fn 4 "vs.interop/construct"
-leaf fn 5 "vs.analyzer/vs-analyze"
-leaf fn 6 "vs.analyzer/java-call-node"
-leaf fn 7 "vs.analyzer/host-new"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:or :nil :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
+leaf fn 2 "vs.analyzer/leg-foreign-class"
+leaf fn 3 "vs.analyzer/java-class-symbol"
+leaf fn 4 "vs.analyzer/leg-new"
+leaf fn 5 "vs.analyzer/leg-foreign-new"
+leaf fn 6 "vs.interop/construct"
+leaf fn 7 "vs.analyzer/vs-analyze"
+leaf fn 8 "vs.analyzer/java-call-node"
+leaf fn 9 "vs.analyzer/host-new"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/vs-new" ["form" "scope" "ns" "opts"] [1 :let "classSym" [2 :any "no-axiom form-nth"] [3 :let "leg" [4 :if [5 :any "no-axiom reader-symbol?"] [6 :call "vs.analyzer/leg-class" [7 :any "no-axiom reader-symbol-ns"] [8 :any "no-axiom reader-symbol-name"] [9 :var "ns"]] [10 :const nil]] [11 :let "jc" [12 :if [13 :let "and__0" [14 :any "no-axiom nil?"] [15 :if [16 :var "and__0"] [17 :let "and__1" [18 :any "no-axiom reader-symbol?"] [19 :if [20 :var "and__1"] [21 :any "no-axiom nil?"] [22 :var "and__1"]]] [23 :var "and__0"]]] [24 :call "vs.analyzer/java-class-symbol" [25 :var "ns"] [26 :any "no-axiom reader-symbol-name"]] [27 :const nil]] [28 :if [29 :var "leg"] [30 :call "vs.analyzer/leg-new" [31 :var "leg"] [32 :var "form"] [33 :const 2] [34 :var "scope"] [35 :var "ns"] [36 :var "opts"]] [37 :if [38 :var "jc"] [39 :call "vs.analyzer/java-call-node" [40 :const :other] [41 :call "vs.analyzer/vs-analyze" [42 :var "jc"] [43 :var "scope"] [44 :var "ns"] [45 :var "opts"]] [46 :var "form"] [47 :const 2] [48 :var "scope"] [49 :var "ns"] [50 :var "opts"]] [51 :call "vs.analyzer/host-new" [52 :var "form"] [53 :var "scope"] [54 :var "ns"] [55 :var "opts"]]]]]]]]
+cost cir [0 :defn "vs.analyzer/vs-new" ["form" "scope" "ns" "opts"] [1 :let "classSym" [2 :any "no-axiom form-nth"] [3 :let "leg" [4 :if [5 :any "no-axiom reader-symbol?"] [6 :call "vs.analyzer/leg-class" [7 :any "no-axiom reader-symbol-ns"] [8 :any "no-axiom reader-symbol-name"] [9 :var "ns"]] [10 :const nil]] [11 :let "fr" [12 :if [13 :let "and__0" [14 :any "no-axiom nil?"] [15 :if [16 :var "and__0"] [17 :let "and__1" [18 :any "no-axiom reader-symbol?"] [19 :if [20 :var "and__1"] [21 :any "no-axiom nil?"] [22 :var "and__1"]]] [23 :var "and__0"]]] [24 :call "vs.analyzer/leg-foreign-class" [25 :any "no-axiom reader-symbol-name"] [26 :var "ns"]] [27 :const nil]] [28 :let "jc" [29 :if [30 :let "and__0'1" [31 :any "no-axiom nil?"] [32 :if [33 :var "and__0'1"] [34 :let "and__1'1" [35 :any "no-axiom nil?"] [36 :if [37 :var "and__1'1"] [38 :let "and__2" [39 :any "no-axiom reader-symbol?"] [40 :if [41 :var "and__2"] [42 :any "no-axiom nil?"] [43 :var "and__2"]]] [44 :var "and__1'1"]]] [45 :var "and__0'1"]]] [46 :call "vs.analyzer/java-class-symbol" [47 :var "ns"] [48 :any "no-axiom reader-symbol-name"]] [49 :const nil]] [50 :if [51 :var "leg"] [52 :call "vs.analyzer/leg-new" [53 :var "leg"] [54 :var "form"] [55 :const 2] [56 :var "scope"] [57 :var "ns"] [58 :var "opts"]] [59 :if [60 :var "fr"] [61 :call "vs.analyzer/leg-foreign-new" [62 :var "fr"] [63 :var "form"] [64 :const 2] [65 :var "scope"] [66 :var "ns"] [67 :var "opts"]] [68 :if [69 :var "jc"] [70 :call "vs.analyzer/java-call-node" [71 :const :other] [72 :call "vs.analyzer/vs-analyze" [73 :var "jc"] [74 :var "scope"] [75 :var "ns"] [76 :var "opts"]] [77 :var "form"] [78 :const 2] [79 :var "scope"] [80 :var "ns"] [81 :var "opts"]] [82 :call "vs.analyzer/host-new" [83 :var "form"] [84 :var "scope"] [85 :var "ns"] [86 :var "opts"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

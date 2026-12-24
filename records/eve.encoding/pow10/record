@@ -3,7 +3,7 @@ name eve.encoding/pow10
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:dcc3b604bf35a119900a867ca95f6528e12f7dba5ac3ec0fe0fe2add227d339c 84
 module meta meta.wasm sha256:13e2e48cec3973ebccde2558311427cd9e1894ef0c09b793b670e5e6717b912a 788 kind=0
-module fn fn.wasm sha256:d62720dfa63a990375e967d6ebcd449f0251c13c92170cb9c01d9574163666ef 1353 kind=1 arity=65
+module fn fn.wasm sha256:9995ebf13d77e61244da697107dbbda35b447950939fb5dbd88a0cdb0942c883 1353 kind=1 arity=65
 leaf meta 0 "eve.encoding/pow10"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/pow10" ["k"] [1 :loop [["i" [2 :const 0]] ["p" [3 :any "no-axiom vs.core/num-bigint"]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "i"] [7 :var "k"]] [8 :recur [9 :op "inc" ["raw"] [10 :var "i"]] [11 :any "no-axiom vs.core/num-mulp"]] [12 :var "p"]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

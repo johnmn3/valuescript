@@ -3,7 +3,7 @@ name eve.tally/free-claimed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:bb07bda4c1fb835d470a28efb26e3316c859fbe7accd980824191ea784219b0f 889
 module meta meta.wasm sha256:5ea63794367339cb1eeee320571c402b3023b2d3e99e46a3831be1c21fae0eb5 1313 kind=0
-module fn fn.wasm sha256:019dcee700da2f07ae999a860f0038c331e430b230590c41a6d4f113deafe9cf 7316 kind=1 arity=70
+module fn fn.wasm sha256:bc1623ba0aeea74cb7d9678af2c7a900469342b19326edf8b81cab11ec892e01 7423 kind=1 arity=70
 leaf meta 0 "eve.tally/free-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/free-claimed!" ["sio" "off" "kind" "row" "t" "park!"] [1 :if [2 :let "or__0" [3 :op "identical?" ["any" "any"] [4 :var "kind"] [5 :const :other]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "and__0" [10 :any "no-axiom vs.core/num-zero?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom not"] [14 :var "and__0"]]]]] [15 :any "op do"] [16 :let "rs" [17 :if [18 :any "no-axiom vs.core/num-zero?"] [19 :call "eve.tally/refs" [20 :var "sio"] [21 :var "off"] [22 :var "kind"]] [23 :op "vector" []]] [24 :let "freed?" [25 :call "eve.slab-io/free!" [26 :var "sio"] [27 :var "off"]] [28 :any "op do"]]]]]
 cost none :any 10
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

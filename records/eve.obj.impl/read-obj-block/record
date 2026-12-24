@@ -3,7 +3,7 @@ name eve.obj.impl/read-obj-block
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:949b04b022c7d760b2814ab267c0b8c6630ab6b122a848c3d0a769a7163a3053 315
 module meta meta.wasm sha256:be2579659e5039760580c89a102f1e39ccdcffed94303a61836dd580a4e606ff 889 kind=0
-module fn fn.wasm sha256:c9a7999047350953d117cbc8e951fcc5cb0b6ca7f50a5ab853e4c82b56def1ab 6950 kind=1 arity=66
+module fn fn.wasm sha256:91330b1fd83900c21b877d6aedb308e5829178fcb6a31cb71a53f0c05a7a2481 6950 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/read-obj-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj.impl/read-obj-block" ["sio" "slab-off"] [1 :let "o" [2 :call "eve.obj.impl/obj-from-offset" [3 :var "sio"] [4 :var "slab-off"]] [5 :let "schema" [6 :any "no-axiom first"] [7 :any "no-axiom vs.core/rt-kvmap-own"]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

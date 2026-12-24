@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-symbol
 source src/vs/core.vs
 span sha256:babc352214fe70375a3895e985f352e483af31bd45901560a61e7d5535b31356 107
-module fn fn.wasm sha256:e03a0ebc544acb8b452afa91305328a54f414e488f46c1947c717c8a49ed6e0b 917 kind=1
+module fn fn.wasm sha256:1fa849b134046b38c8b2f73acf10fec4b02317c403fdc94208a7190c779beb8c 1032 kind=1
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
 leaf fn 2 "vs.core/rt-str-find"
@@ -11,13 +11,14 @@ leaf fn 4 "clojure.core"
 leaf fn 5 "vs.core/rt-vec-lit"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/rt-ssub"
-leaf fn 8 "vs.core/rt-strlen"
-leaf fn 9 "vs.core/rt-seqat"
-leaf fn 10 "vs.core/rt-mksym2"
+leaf fn 8 "cohost.core"
+leaf fn 9 "vs.core/rt-strlen"
+leaf fn 10 "vs.core/rt-seqat"
+leaf fn 11 "vs.core/rt-mksym2"
 inline vs.core/prog-h-var-split
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-mksym2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-var-symbol" ["v"] [1 :let "p" [2 :any "no-axiom vs.core/prog-h-var-split"] [3 :any "no-axiom vs.core/rt-mksym2"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

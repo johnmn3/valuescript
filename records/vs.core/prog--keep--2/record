@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--keep--2
 source src/vs/core.vs
 span sha256:3208019777bcccd1ae28f3afa75e5b9b0146904b9d044aa9bf6e72bcedd8b92d 64
-module fn fn.wasm sha256:7a3a6ee4fb90afd832474fc0079a8e7b802785999ca0567f86a7face14ddc65a 414 kind=1
+module fn fn.wasm sha256:d49b828824d465204eda6d1ca4def7d7a14ca1934338e301596eae3d37f2f4b4 391 kind=1
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/prog-h-lzhof"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[[:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--keep--2" ["f" "c"] [1 :any "no-axiom vs.core/prog-h-lzhof"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

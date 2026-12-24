@@ -1,7 +1,7 @@
 vs-record 1
 name vs.core/prog-h-var-intern
 source src/vs/core.vs
-span sha256:e838c5033e41a187291372601ab9294275291c7ca05a0fb6266534f94f3ea842 374
+span sha256:a4156de14eec53cad5e9a981de5fa066801e457e5732c53635220711bcb82b82 377
 module fn fn.wasm sha256:b55c74df0f922c26d237139f968ce1198d4d3d9d59dc3cc9b22614f150f02f28 2805 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"
@@ -41,12 +41,12 @@ leaf fn 34 "vs.core/rt-str-find"
 leaf fn 35 "\x02:var"
 leaf fn 36 "vs.core/rt-kvmap-own"
 leaf fn 37 "vs.core/prog-h-ns-intern!"
-inline vs.core/prog-h-has-root?
+inline vs.core/prog-h-root-stored?
 inline vs.core/prog-h-unbound
 inline vs.core/prog-h-var-root!
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2] [:any [:no-summary "vs.core/rt-cs-split"]]] [:any [:no-summary "vs.core/rt-var-named"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2] [:any [:no-summary "vs.core/rt-hash-zipmap"]]] [:any [:no-summary "vs.core/rt-var-named"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-var-intern" ["n" "sym" "root?" "root"] [1 :let "s" [2 :if [3 :any "no-axiom vs.core/rt-sym?"] [4 :var "sym"] [5 :any "no-axiom vs.core/prog-h-cast-error"]] [6 :let "nm" [7 :any "no-axiom vs.core/rt-ns-name"] [8 :let "v" [9 :any "no-axiom vs.core/rt-var-named"] [10 :any "op do"]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

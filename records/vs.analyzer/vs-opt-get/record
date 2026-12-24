@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-opt-get" ["form" "start" "k"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "m" [4 :if [5 :let "and__0" [6 :any "no-axiom <"] [7 :if [8 :var "and__0"] [9 :any "no-axiom form-map?"] [10 :var "and__0"]]] [11 :any "no-axiom form-nth"] [12 :const nil]] [13 :if [14 :var "m"] [15 :let "mn" [16 :any "no-axiom form-count"] [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :any "no-axiom ="] [23 :any "no-axiom form-nth"] [24 :recur [25 :any "no-axiom +"]]] [26 :const nil]]]] [27 :loop [["i'1" [28 :var "start"]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :any "no-axiom ="] [33 :any "no-axiom form-nth"] [34 :recur [35 :any "no-axiom +"]]] [36 :const nil]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

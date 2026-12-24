@@ -2,7 +2,7 @@ vs-record 1
 name java.util.zip.CRC32/-walk
 source src/java/util/zip/CRC32.vs
 span sha256:b686386cb887c95f92e705fc0791c2dd2bced02db253a88f605948e5801d7dd8 346
-module fn fn.wasm sha256:74bf37f1f8a8460a3ea38d353fb2fbd0908247f461dfdf42739b7fd8ad81dee7 2266 kind=1 arity=68
+module fn fn.wasm sha256:9d4ee7b316cbbdf19be69c7adab991343d14b8b600e89b03a332d2d42a9dacf4 2345 kind=1 arity=68
 leaf fn 0 "java.util.zip.CRC32/-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mod"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.zip.CRC32/-walk" ["crc" "b" "off" "len"] [1 :let "end" [2 :any "no-axiom +"] [3 :loop [["c" [4 :any "no-axiom -"]] ["k" [5 :var "off"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :call "java.util.zip.CRC32/-xor" [10 :any "no-axiom nth"] [11 :any "no-axiom quot"]] [12 :any "no-axiom inc"]] [13 :any "no-axiom -"]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

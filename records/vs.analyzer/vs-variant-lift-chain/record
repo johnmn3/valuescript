@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-variant-lift-chain" ["mk-list" "mk-vec" "sym-fn" "rs" "mem" "out-ptr" "disc-sym"] [1 :let "cases" [2 :call "vs.analyzer/wit-cases" [3 :var "rs"]] [4 :let "ncases" [5 :any "no-axiom form-count"] [6 :loop [["ci" [7 :any "no-axiom -"]] ["chain" [8 :any "op call"]]] [9 :if [10 :any "no-axiom >="] [11 :let "c" [12 :any "no-axiom form-nth"] [13 :let "pk" [14 :call "vs.analyzer/wit-kind" [15 :call "vs.analyzer/wit-payload" [16 :var "c"]]] [17 :let "case-form" [18 :if [19 :any "no-axiom ="] [20 :any "op call"] [21 :if [22 :any "no-axiom ="] [23 :let "read-fn" [24 :call "vs.analyzer/vs-prim-read-fn" [25 :call "vs.analyzer/wit-name" [26 :call "vs.analyzer/wit-payload" [27 :var "c"]]]] [28 :any "op call"]] [29 :let "len-sym" [30 :any "op call"] [31 :any "op call"]]]] [32 :recur [33 :any "no-axiom -"] [34 :any "op call"]]]]] [35 :var "chain"]]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

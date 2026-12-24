@@ -1,29 +1,30 @@
 vs-record 1
 name vs.core/prog--ns-unmap--2
 source src/vs/core.vs
-span sha256:a0a002e76d63a4c5897f7a7d1db591acc572ab11cf4770101a1d7ad199b7d497 450
-module fn fn.wasm sha256:f4c9cc3d5efd74057cb9624a934126cca7278dd79a419b7d084be27385917739 701 kind=1
-module clo-8ae7bd38b3f26d9a clo-8ae7bd38b3f26d9a.wasm sha256:e7b3d0bba616268db0548bd0eaf063ed6c0a161945bd29729389574ab889905d 748 kind=1 cid=clo-8ae7bd38b3f26d9a capc=1 argc=1
+span sha256:bcf88eadfc18afa3643eea4fe678a9c5543f266139a384cf7fe04340c506c848 883
+module fn fn.wasm sha256:700091b2084f3d62b1c8c5c539e1aed04431fc87683b72c3d7fd94ad4fcd2d71 701 kind=1
+module clo-ec86c2d8fc412f7b clo-ec86c2d8fc412f7b.wasm sha256:a6885f76c631612c403948e1c53d4f695ff274030f08742a043ca8394dc2f23e 884 kind=1 cid=clo-ec86c2d8fc412f7b capc=1 argc=1
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
 leaf fn 2 "vs.core/rt-sym?"
 leaf fn 3 "vs.core/prog-h-cast-error"
 leaf fn 4 "identity"
-leaf fn 5 "clo-8ae7bd38b3f26d9a"
+leaf fn 5 "clo-ec86c2d8fc412f7b"
 leaf fn 6 "vs.core/prog-h-ns-update!"
 leaf fn 7 "vs.core/rt-nil"
-leaf clo-8ae7bd38b3f26d9a 0 "interns"
-leaf clo-8ae7bd38b3f26d9a 1 "vs.core/rt-nil"
-leaf clo-8ae7bd38b3f26d9a 2 "vs.core/-c2-get3"
-leaf clo-8ae7bd38b3f26d9a 3 "unmapped"
-leaf clo-8ae7bd38b3f26d9a 4 "vs.core/rt-map?"
-leaf clo-8ae7bd38b3f26d9a 5 "vs.core/rt-map0"
-leaf clo-8ae7bd38b3f26d9a 6 "vs.core/rt-map-dissoc"
-leaf clo-8ae7bd38b3f26d9a 7 "vs.core/rt-passoc"
+leaf clo-ec86c2d8fc412f7b 0 "interns"
+leaf clo-ec86c2d8fc412f7b 1 "vs.core/rt-nil"
+leaf clo-ec86c2d8fc412f7b 2 "vs.core/-c2-get3"
+leaf clo-ec86c2d8fc412f7b 3 "unmapped"
+leaf clo-ec86c2d8fc412f7b 4 "refers"
+leaf clo-ec86c2d8fc412f7b 5 "vs.core/rt-map?"
+leaf clo-ec86c2d8fc412f7b 6 "vs.core/rt-map0"
+leaf clo-ec86c2d8fc412f7b 7 "vs.core/rt-map-dissoc"
+leaf clo-ec86c2d8fc412f7b 8 "vs.core/rt-passoc"
 inline vs.core/prog-h-ns-of
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--ns-unmap--2" ["x" "sym"] [1 :let "nm" [2 :any "no-axiom vs.core/prog-h-ns-of"] [3 :let "s" [4 :if [5 :any "no-axiom vs.core/rt-sym?"] [6 :var "sym"] [7 :any "no-axiom vs.core/prog-h-cast-error"]] [8 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

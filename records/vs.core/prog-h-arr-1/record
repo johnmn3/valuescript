@@ -16,11 +16,11 @@ leaf fn 9 "vs.core/prog--next"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-double"
 inline vs.core/prog-h-arr-from
-type 1 [:fn [[:long [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-zeros"]]]]
+type 1 [:fn [[:long [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
 typed 0 long,any>any fn$t0
 typed 1 double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-arr-1" ["k" "x"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :any "no-axiom vs.core/prog-h-arr-sized"] [4 :any "no-axiom vs.core/prog-h-arr-from"]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

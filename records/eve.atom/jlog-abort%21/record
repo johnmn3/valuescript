@@ -3,7 +3,7 @@ name eve.atom/jlog-abort!
 source vendor/eve/src/eve/atom.cljc
 span sha256:82150e32094843a65862cd0daec022b75343a0a358f15258436128568fcf20de 238
 module meta meta.wasm sha256:025c6f0b4ef839deac6e6285f3132a104e00a55a30c46a884df90a2fb00c3284 972 kind=0
-module fn fn.wasm sha256:6f9bc66071f246ec6c7c9387c8419eae26bd5f51654be00e76aca0b85d8391aa 2005 kind=1 arity=67
+module fn fn.wasm sha256:048bb32fb88e3a431eb4dbb9abb30402bb9be7bbd136965c0c83f8df2b85adf5 2005 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-abort!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-abort!" ["ds" "seq" "cnt"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

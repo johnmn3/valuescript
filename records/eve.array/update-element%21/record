@@ -3,7 +3,7 @@ name eve.array/update-element!
 source vendor/eve/src/eve/array.cljc
 span sha256:223bdd5b6d4084bc03cd5b43ba0b7de99b13ddbfc3f99bb1484325c73151a1d3 1103
 module meta meta.wasm sha256:d339f907c4c92795b835a7289ad816b79861730b9c3c57501442c8edc04fc402 1052 kind=0
-module fn fn.wasm sha256:563a36608b2b13a45c9c547e8726ea79d88e6bb1372af40c0ed95c756e379c83 19262 kind=1 arity=69
+module fn fn.wasm sha256:3187664e67d262762ac3e92a40cc0121129ef014293c98ce8fce90dd35e71a84 19355 kind=1 arity=69
 leaf meta 0 "eve.array/update-element!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/update-element!" ["sio" "offset" "n" "subtype" "f"] [1 :let "es" [2 :call "eve.array/subtype->elem-size" [3 :var "subtype"]] [4 :let "fld" [5 :op "+" ["raw" "raw"] [6 :any "op var"] [7 :op "*" ["raw" "raw"] [8 :var "n"] [9 :var "es"]]] [10 :if [11 :any "no-axiom =="] [12 :loop [] [13 :let "w" [14 :call "eve.slab-io/read-i32" [15 :var "sio"] [16 :var "offset"] [17 :var "fld"]] [18 :let "old" [19 :call "eve.array/elem-value" [20 :var "subtype"] [21 :var "w"]] [22 :let "nw" [23 :any "no-axiom vs.core/num-uint"] [24 :if [25 :any "no-axiom =="] [26 :var "old"] [27 :recur]]]]]] [28 :let "wfld" [29 :op "bit-and" ["raw" "raw"] [30 :var "fld"] [31 :any "no-axiom vs.core/num-bnot"]] [32 :let "shift" [33 :op "*" ["raw" "raw"] [34 :const 8] [35 :op "bit-and" ["raw" "raw"] [36 :var "fld"] [37 :const 3]]] [38 :let "mask" [39 :if [40 :any "no-axiom =="] [41 :const 255] [42 :const 65535]] [43 :let "smask" [44 :any "no-axiom vs.core/num-shl"] [45 :loop [] [46 :let "w'1" [47 :call "eve.slab-io/read-i32" [48 :var "sio"] [49 :var "offset"] [50 :var "wfld"]] [51 :let "old'1" [52 :call "eve.array/elem-value" [53 :var "subtype"] [54 :op "bit-and" ["box" "box"] [55 :any "no-axiom vs.core/num-ushr"] [56 :var "mask"]]] [57 :let "nw'1" [58 :any "no-axiom vs.core/num-uint"] [59 :if [60 :any "no-axiom =="] [61 :var "old'1"] [62 :recur]]]]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -3,7 +3,7 @@ name eve.atom/view-read-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:e89b304f6a3451c9c24c959a76bf4a60a343657e61b00e8fa98bf8fc3b05afd0 829
 module meta meta.wasm sha256:5b46ffee1942e1195e4d1be36ad5c62334c0278c34aaea6681c8631533d0eb8b 1075 kind=0
-module fn fn.wasm sha256:42be312c0e87f196d6e07464af96874cbbe6b16a7d386f609b1d0c9ad6ade6fa 1188 kind=1 arity=64
+module fn fn.wasm sha256:662ed71c5b92afb4557fb2e9257bba976fa715c6284eda20b13d1e69dc7b122b 1330 kind=1 arity=64
 leaf meta 0 "eve.atom/view-read-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/view-read-fn" [] [1 :let "h" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom fn?"] [5 :var "h"] [6 :if [7 :op "identical?" ["any" "any"] [8 :const :other] [9 :var "h"]] [10 :const nil] [11 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

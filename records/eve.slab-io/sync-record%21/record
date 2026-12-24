@@ -3,7 +3,7 @@ name eve.slab-io/sync-record!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8535f8a35134459f058e94468d08ced2ee0da0c64ae9fcf844a81c696d447de0 391
 module meta meta.wasm sha256:9e49dd531a35747eb91bab7e37f6238ee0e623f1ca2d669b34742558685cb629 913 kind=0
-module fn fn.wasm sha256:680186e3d47a9ad087e77f6abec93e73f2349978074524377bbe33d8fe750829 6868 kind=1 arity=66
+module fn fn.wasm sha256:058bd725bc526dd6a9d987aa3dd28042918e9cb733bff984c6aef9eb7774da29 6868 kind=1 arity=66
 leaf meta 0 "eve.slab-io/sync-record!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/sync-record!" ["ctx" "h"] [1 :let "regions" [2 :if [3 :any "no-axiom vs.core/rt-var?"] [4 :any "no-axiom vs.core/prog-h-var-field-miss!"] [5 :any "no-axiom get"]] [6 :let "data" [7 :if [8 :any "no-axiom vs.core/rt-var?"] [9 :any "no-axiom vs.core/prog-h-var-field-miss!"] [10 :any "no-axiom get"]] [11 :let "sizes" [12 :if [13 :any "no-axiom vs.core/rt-var?"] [14 :any "no-axiom vs.core/prog-h-var-field-miss!"] [15 :any "no-axiom get"]] [16 :any "op do"]]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

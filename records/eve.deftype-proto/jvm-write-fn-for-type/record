@@ -3,7 +3,7 @@ name eve.deftype-proto/jvm-write-fn-for-type
 source vendor/eve/src/eve/deftype_proto.cljc
 span sha256:3e42c78bc39e7de8007026e3b8d9ee7c6b8ea65f4189b36c0530a627883a749a 2233
 module meta meta.wasm sha256:587defdfd78c35f95673d57b9cbce117decf91367fc7f6e39b8051de7abeaa40 1013 kind=0
-module fn fn.wasm sha256:c7e7698caa9b0c918d6a86bd9e7b5fb0822b28392a618ad917a9d4a89f1f2834 3410 kind=1 arity=68
+module fn fn.wasm sha256:8bb161ceba12d3c2bbc50cad8431ed6a650c32b1d893999142d9f54e108f6d3d 4341 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto/jvm-write-fn-for-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,4 +72,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto/jvm-write-fn-for-type" ["p__0" "slab-off-expr" "field-offset" "val-expr"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "type-hint" [9 :let "r__gdf1957119747_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1957119747_0"]]] [15 :let "type-class" [16 :let "r__gdf1957119747_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1957119747_1"]]] [22 :let "case__0" [23 :var "type-class"] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :let "case__0'1" [27 :var "type-hint"] [28 :if [29 :let "or__0" [30 :any "no-axiom vs.core/num-equals"] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :any "no-axiom vs.core/num-equals"]]] [35 :any "no-axiom list"] [36 :if [37 :let "or__0'1" [38 :any "no-axiom vs.core/num-equals"] [39 :if [40 :var "or__0'1"] [41 :var "or__0'1"] [42 :any "no-axiom vs.core/num-equals"]]] [43 :any "no-axiom list"] [44 :if [45 :any "no-axiom vs.core/num-equals"] [46 :any "no-axiom list"] [47 :if [48 :any "no-axiom vs.core/num-equals"] [49 :any "no-axiom list"] [50 :if [51 :any "no-axiom vs.core/num-equals"] [52 :any "no-axiom list"] [53 :if [54 :any "no-axiom vs.core/num-equals"] [55 :any "no-axiom list"] [56 :any "op throw"]]]]]]]] [57 :if [58 :any "no-axiom vs.core/num-equals"] [59 :any "no-axiom list"] [60 :any "no-axiom list"]]]]]]]]]
 cost none :any 5
 layout value collection
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

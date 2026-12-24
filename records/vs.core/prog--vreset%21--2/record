@@ -4,9 +4,9 @@ source src/vs/core.vs
 span sha256:b2c13a6c96236d63f36d0353825822cc7bcc781de03ae9327011f09ec10877fa 55
 module fn fn.wasm sha256:cfd2f07954fb9d5253565dec91638d53d52120c9a8a28dcd8e5c262a55eea4eb 356 kind=1
 leaf fn 0 "vs.core/prog--reset!--2"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--vreset!--2" ["vol" "x"] [1 :any "no-axiom vs.core/prog--reset!--2"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

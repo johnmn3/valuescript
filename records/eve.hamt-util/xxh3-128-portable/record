@@ -3,7 +3,7 @@ name eve.hamt-util/xxh3-128-portable
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9f397a181cc290b928ed61ad2aa2d1d5310804874e94f73e697550cbb93e29f3 662
 module meta meta.wasm sha256:859458dea95d24ea8cc941da2c6e30d0278a0eefd4e4f7038bf75ee8eb2fc274 996 kind=0
-module fn fn.wasm sha256:6bafd7f1bfc2825df6a5057a9df417a1fad708253c00a41e71917b33dc563d91 5289 kind=1 arity=65
+module fn fn.wasm sha256:0746df7de0b5b5a9bd8d8bd062cc76e575ea225dd3653fa5291ba8c5e3495e80 5289 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/xxh3-128-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xxh3-128-portable" ["buf"] [1 :let "len" [2 :call "eve.hamt-util/byte-len" [3 :var "buf"]] [4 :let "result" [5 :if [6 :any "no-axiom vs.core/num-zero?"] [7 :call "eve.hamt-util/xxh3-len-0"] [8 :if [9 :any "no-axiom vs.core/num-le"] [10 :call "eve.hamt-util/xxh3-len-1to3" [11 :var "buf"] [12 :var "len"]] [13 :if [14 :any "no-axiom vs.core/num-le"] [15 :call "eve.hamt-util/xxh3-len-4to8" [16 :var "buf"] [17 :var "len"]] [18 :if [19 :any "no-axiom vs.core/num-le"] [20 :call "eve.hamt-util/xxh3-len-9to16" [21 :var "buf"] [22 :var "len"]] [23 :if [24 :any "no-axiom vs.core/num-le"] [25 :call "eve.hamt-util/xxh3-len-17to128" [26 :var "buf"] [27 :var "len"]] [28 :if [29 :any "no-axiom vs.core/num-le"] [30 :call "eve.hamt-util/xxh3-len-129to240" [31 :var "buf"] [32 :var "len"]] [33 :call "eve.hamt-util/xxh3-long" [34 :var "buf"] [35 :var "len"]]]]]]]] [36 :call "eve.hamt-util/digest->bytes" [37 :var "result"]]]]]
 cost none :callee 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

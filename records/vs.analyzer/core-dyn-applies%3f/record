@@ -9,4 +9,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/core-dyn-applies?" ["sNs" "nm" "ns"] [1 :let "or__0" [2 :any "no-axiom not"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :any "no-axiom not"]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

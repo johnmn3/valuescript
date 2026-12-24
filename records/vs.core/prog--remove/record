@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--remove
 source src/vs/core.vs
 span sha256:966ca83ff055e721c0658257e9d46c871e6c9db1838815091155a699a15aaf78 63
-module fn fn.wasm sha256:fac6af65d8da46b6c281e8795b1b00fdc72e8c0f11aa994562b478d1889014ce 414 kind=1
+module fn fn.wasm sha256:ba835bef96f2a3c0419ae7a813e0d236bc719cc8b2e878b01b5f9bb29107b097 391 kind=1
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/prog-h-lzhof"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[[:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--remove" ["f" "c"] [1 :any "no-axiom vs.core/prog-h-lzhof"]]
 cost none :any 1
 layout none
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

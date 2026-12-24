@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/sbv-pat?" ["p"] [1 :if [2 :any "no-axiom form-vector?"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "b" [8 :any "no-axiom form-nth"] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :if [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom not"]]] [18 :const :other] [19 :recur [20 :any "no-axiom +"]]] [21 :if [22 :any "no-axiom form-vector?"] [23 :recur [24 :any "no-axiom +"]] [25 :if [26 :any "no-axiom form-map?"] [27 :recur [28 :any "no-axiom +"]] [29 :const :other]]]]] [30 :const :other]]] [31 :const :other]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

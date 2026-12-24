@@ -3,8 +3,8 @@ name eve.jlog/reserve!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:af25f812868d8a15edab63536fde6e2a015f3cbdb84e92f10bd20f280f0ed55a 1696
 module meta meta.wasm sha256:b061d6b1c44253e5ebe787c54c269ec2b90d1c676b53d5c84035d8edf94ce377 1343 kind=0
-module fn fn.wasm sha256:73c0ea86b3359aeca9af654622bfe2ffa6889995720559ad64f5f1f8e223def7 633 kind=1 arity=69
-module fn.1 fn.1.wasm sha256:e53bde9ef8da418dd7f7fd2ab57b7337343190315ccf4fbc8381670f5cf40259 8775 kind=1 arity=70
+module fn fn.wasm sha256:2d4e17a976189d6242cf649c1fa8d1845495e80d802c287687841ab300f731e4 726 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:5305efe06b7e6d2d8d092b3a21c29cd939d2661a62540b7a7086f602db5abf6a 8882 kind=1 arity=70
 leaf meta 0 "eve.jlog/reserve!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,4 +84,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/reserve!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

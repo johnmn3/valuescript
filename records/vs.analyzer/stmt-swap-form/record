@@ -1,33 +1,26 @@
 vs-record 1
 name vs.analyzer/stmt-swap-form
 source src/vs/analyzer.vs
-span sha256:b2596fb8de2232aaf14224070aa975e4c00bbc010f1b6dd084562a767c355f65 1087
-module fn fn.wasm sha256:8de5d1ce56fad0fc3165cc2e2957b4ce2f80b86f97e0e00d152f0c0bcd76a433 2090 kind=1
+span sha256:7beb2bd3d102e48e2c6c031ecde2524254c1074ac77212c9e2c8147fda1406ff 756
+module fn fn.wasm sha256:f4f6716fdfee02aa62447d6820305f487ca75f463493f82fdc673ecd68515e84 1162 kind=1
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "conj"
-leaf fn 3 "values-equal"
-leaf fn 4 "assoc"
-leaf fn 5 "assoc-in"
-leaf fn 6 "prog-h-state-swap-plain2"
-leaf fn 7 "prog-h-state-swap-plain3"
-leaf fn 8 "prog-h-state-swap-plain4"
-leaf fn 9 "vs.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/accumulator-1"
-leaf fn 12 "prog-h-state-swap-stmt2"
-leaf fn 13 "prog-h-state-swap-stmt3"
-leaf fn 14 "prog-h-state-swap-stmt4"
-leaf fn 15 "rt-win-open"
-leaf fn 16 "vs.analyzer/make-list"
-leaf fn 17 "rt-win-q1"
-leaf fn 18 "rt-win-q2"
-leaf fn 19 "vs.analyzer/accumulator-4"
-leaf fn 20 "vs.analyzer/reader-accum-push"
-inline vs.analyzer/stmt-swap-window?
+leaf fn 1 "values-equal"
+leaf fn 2 "prog-h-state-swap-stmt2"
+leaf fn 3 "prog-h-state-swap-stmt3"
+leaf fn 4 "prog-h-state-swap-stmt4"
+leaf fn 5 "vs.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "rt-win-open"
+leaf fn 8 "vs.analyzer/accumulator-1"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "rt-win-q1"
+leaf fn 11 "rt-win-q2"
+leaf fn 12 "vs.analyzer/accumulator-4"
+leaf fn 13 "js-nth"
+leaf fn 14 "vs.analyzer/reader-accum-push"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/stmt-swap-form" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "acc" [4 :if [5 :any "no-axiom not"] [6 :call "vs.analyzer/accumulator-1" [7 :call "vs.reader-host/sym" [8 :if [9 :any "no-axiom ="] [10 :const :other] [11 :if [12 :any "no-axiom ="] [13 :const :other] [14 :const :other]]] [15 :const :other]]] [16 :call "vs.analyzer/accumulator-4" [17 :call "vs.reader-host/sym" [18 :if [19 :any "no-axiom ="] [20 :const :other] [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :const :other]]] [25 :const :other]] [26 :call "vs.analyzer/make-list" [27 :call "vs.analyzer/accumulator-1" [28 :call "vs.reader-host/sym" [29 :const :other] [30 :const :other]]]] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/accumulator-1" [33 :call "vs.reader-host/sym" [34 :const :other] [35 :const :other]]]] [36 :call "vs.analyzer/make-list" [37 :call "vs.analyzer/accumulator-1" [38 :call "vs.reader-host/sym" [39 :const :other] [40 :const :other]]]]]] [41 :loop [["i" [42 :const 1]]] [43 :if [44 :any "no-axiom <"] [45 :any "op do"] [46 :call "vs.analyzer/make-list" [47 :var "acc"]]]]]]]
+cost cir [0 :defn "vs.analyzer/stmt-swap-form" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "acc" [4 :call "vs.analyzer/accumulator-4" [5 :call "vs.reader-host/sym" [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :const :other]]] [13 :const :other]] [14 :call "vs.analyzer/make-list" [15 :call "vs.analyzer/accumulator-1" [16 :call "vs.reader-host/sym" [17 :const :other] [18 :const :other]]]] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-1" [21 :call "vs.reader-host/sym" [22 :const :other] [23 :const :other]]]] [24 :call "vs.analyzer/make-list" [25 :call "vs.analyzer/accumulator-1" [26 :call "vs.reader-host/sym" [27 :const :other] [28 :const :other]]]]] [29 :loop [["i" [30 :const 1]]] [31 :if [32 :any "no-axiom <"] [33 :any "op do"] [34 :call "vs.analyzer/make-list" [35 :var "acc"]]]]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

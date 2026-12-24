@@ -1,9 +1,0 @@
-vs-record 1
-name vs.kernel.wasm.program-runtime/ds_mark_row
-source src/vs/kernel/wasm/program_runtime.vs
-span sha256:65dcd4b5bd4d4285c5a2fcfe746afdf33635bdb2ebd051dc8b917b60be7710fb 96
-module kbody k1.body sha256:d38c5b75aff95be8fe8865bcae5587d1f1138cc03e41638f2f4da675ee63ef87 8 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-ds-mark"
-layout kernel
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

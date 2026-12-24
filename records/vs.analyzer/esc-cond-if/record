@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/esc-cond-if" ["st" "j" "n"] [1 :if [2 :any "no-axiom <"] [3 :if [4 :let "t" [5 :any "no-axiom form-nth"] [6 :if [7 :any "no-axiom reader-keyword?"] [8 :const :other] [9 :any "no-axiom ="]]] [10 :any "no-axiom form-nth"] [11 :let "r" [12 :call "vs.analyzer/esc-cond-if" [13 :var "st"] [14 :any "no-axiom +"] [15 :var "n"]] [16 :if [17 :any "no-axiom nil?"] [18 :call "vs.analyzer/make-list" [19 :call "vs.analyzer/accumulator-3" [20 :call "vs.analyzer/reader-symbol" [21 :const :other]] [22 :any "no-axiom form-nth"] [23 :any "no-axiom form-nth"]]] [24 :call "vs.analyzer/make-list" [25 :call "vs.analyzer/accumulator-4" [26 :call "vs.analyzer/reader-symbol" [27 :const :other]] [28 :any "no-axiom form-nth"] [29 :any "no-axiom form-nth"] [30 :var "r"]]]]]] [31 :const nil]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

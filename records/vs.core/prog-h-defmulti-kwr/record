@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-defmulti-kwr
 source src/vs/core.vs
 span sha256:43a3c4359d9825134cb26aa6ea3d321ed562ec3a51d972d651817fe49f96e26e 264
-module fn fn.wasm sha256:45db11fcda0ab95f89b155a3e1e395ce02af4e37fa23bbb7bb7605ce8c510bc0 1615 kind=1
+module fn fn.wasm sha256:805d6d163b927a079813b8dde97843a3febfc4809f3e064ea41ffe0517d2a491 1618 kind=1
 module clo-069af16c5252cda2 clo-069af16c5252cda2.wasm sha256:a70b95696aa69c625a18d9f27554ee95591e102969a13c7bdaa084f3aa4d476f 351 kind=1 cid=clo-069af16c5252cda2 capc=0 argc=2
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
@@ -12,7 +12,7 @@ leaf fn 4 "vs.core/rt-fn?"
 leaf fn 5 "vs.core/rt-var-flags"
 leaf fn 6 "vs.core/prog--bit-and--2"
 leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-has-root?"
+leaf fn 8 "vs.core/prog-h-root-stored?"
 leaf fn 9 "vs.core/rt-var-get"
 leaf fn 10 "vs.core/rt-mfn?"
 leaf fn 11 "vs.core/prog-h-defmulti"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-defmulti-kwr" ["v" "nm" "d" "dflt" "h" "kr"] [1 :if [2 :if [3 :any "no-axiom vs.core/prog-h-defonce-rooted?"] [4 :any "no-axiom vs.core/rt-mfn?"] [5 :const :other]] [6 :any "no-axiom vs.core/rt-var-get"] [7 :let "mf" [8 :any "no-axiom vs.core/prog-h-defmulti"] [9 :any "op do"]]]]
 cost none :any 3
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

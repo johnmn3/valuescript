@@ -3,7 +3,7 @@ name eve.net.bytes/from-b64
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:c8ac47ed3be903abab0a648e563dedba770fab1418f7dca0fd93743a82405c0c 268
 module meta meta.wasm sha256:313e126522c153e8d0a920dc8812687b4646f841cbd5b54edd36d985d737904d 960 kind=0
-module fn fn.wasm sha256:7b1ee74f7daf998d322faba9e50e94e36363232a0fb432ec1cf8733469306d3f 2891 kind=1 arity=65
+module fn fn.wasm sha256:39fbe47649a390b7207fa37ed41773f6d9aad224ad336ca430c846afa3a5fab6 2891 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/from-b64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/from-b64" ["s"] [1 :if [2 :any "op var"] [3 :call "eve.net.bytes/of-host" [4 :call "eve.encoding/b64->bytes" [5 :var "s"]]] [6 :call "eve.net.bytes/from-b64-portable" [7 :var "s"]]]]
 cost none :any 2
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

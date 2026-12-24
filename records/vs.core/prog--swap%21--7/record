@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog--swap!--7
 source src/vs/core.vs
 span sha256:8d0defadfcae99545c4b53734f274f5269149c2756e82d1eb7096b45d2f7b37e 74
-module fn fn.wasm sha256:b47e1a2ed6e6cf76046e461a3690ff3ac91128725ec69212cb219bedd76d7148 638 kind=1
+module fn fn.wasm sha256:0a202bb32ed60759aa4198e4f7f1ff5c09a8d9e26012bd5c3fa9267858c2dbb6 652 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/rt-known-swap-fn?"
-leaf fn 2 "vs.core/rt-nil"
+leaf fn 2 "vs.core/prog-h-state-spread!"
 leaf fn 3 "vs.core/prog-h-state-commit-loop!"
 leaf fn 4 "vs.core/prog-h-state-swap-loop!"
 inline vs.core/prog-h-state-swapn
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog--swap!--7" ["a" "f" "x" "y" "z" "p" "q"] [1 :any "no-axiom vs.core/prog-h-state-swapn"]]
 cost none :any 1
 layout value
-minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
