@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/native-static
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:5543dfaaa3e221e4dbd471a842f6faf39ec57df4e988f20288d4b75e2453e4ee 70
-module meta meta.wasm sha256:4902ee9379241e64add10f1f49105feb10647056ab140c2e12c0555b510a02bd 761 kind=0
-module fn fn.wasm sha256:0842ffc2920b6bb7e9334df1fc5e9e2d49c80e0251fdd23fa595ce241ae36452 1738 kind=1 arity=66
+module meta meta.wasm sha256:1d3b31d6c9529f17408089135034053c7f33dd65a7d83b5c63bc9a7259295afc 744 kind=0
+module fn fn.wasm sha256:353a47de372eb2f0e3ddc3a76349d5222671a774b594aa04ec445c4d85194580 1596 kind=1 arity=66
 leaf meta 0 "cohost.adapter/native-static"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/native-static" ["c" "m"] [1 :let "when_let__0" [2 :call "cohost.adapter/cap" [3 :const :other]] [4 :if [5 :var "when_let__0"] [6 :let "f" [7 :var "when_let__0"] [8 :any "op call"]] [9 :const nil]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

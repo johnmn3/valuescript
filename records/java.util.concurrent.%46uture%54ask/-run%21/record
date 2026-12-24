@@ -3,7 +3,7 @@ name java.util.concurrent.FutureTask/-run!
 source src/java/util/concurrent/FutureTask.vs
 span sha256:d079feba30ea862a5f04fdee10852575cd12b3e5f10b477ddb65f6500ac912f3 863
 order 1
-module fn fn.wasm sha256:ea92abda697a2b0012b44c5eb12fd46262977603c39db913fb0afdfee8ab2d48 1205 kind=1 arity=66
+module fn fn.wasm sha256:6265d0c3da1719633ed90efe3ebf51ea7165ca4839a1c7e46b7efae6d882890a 1123 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -17,14 +17,11 @@ leaf fn 9 "compare-and-set!"
 leaf fn 10 "clo-fda1b7802bb4379f"
 leaf fn 11 "clo-6451c2d5aba5adc7"
 leaf fn 12 "try-runtime"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "clo-c368bf47adaabb47"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 13 "clo-c368bf47adaabb47"
+leaf fn 14 "vs.core/prog-h-state-swap-plain2"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Assoc t2 [:key :status] :keyword t2] [:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :status] t3] [:Get t2 [:key :task] [:fn [[] t4]]]] [:fn [[t0 [:fn [[[:fn [[] [:any :apply-unknown]]]] t1]]] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.concurrent.FutureTask/-run!" ["fut" "runner"] [1 :let "a" [2 :any "no-axiom get"] [3 :let "st" [4 :any "no-axiom deref"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

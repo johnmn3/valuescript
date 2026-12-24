@@ -2,20 +2,21 @@ vs-record 1
 name java.lang.Long/hashCode
 source src/java/lang/Long.vs
 span sha256:b5b60d3f64029cb80099405ce3053aecfdec460f2e1f957fc324e107c6433b35 125
-module fn fn.wasm sha256:e78f77d6e92549148555b774fd8bf4d77510f5fadb210725c0f776102187501a 1734 kind=1 arity=65
+module fn fn.wasm sha256:545ff7a724840d3a47ab2e7335868956146e0dff1c5f5eae5aaa4a197a3c5808 1754 kind=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-litbits-lo"
 leaf fn 3 "vs.core/rt-litbits-hi"
 leaf fn 4 "java.lang.Number/two32"
 leaf fn 5 "lookup-value"
-leaf fn 6 "quot"
-leaf fn 7 "less-than"
-leaf fn 8 "values-not-equal"
-leaf fn 9 "nth"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "quot"
+leaf fn 8 "less-than"
+leaf fn 9 "values-not-equal"
+leaf fn 10 "nth"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub t0 t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Long/hashCode" ["x"] [1 :let "vec__0" [2 :call "java.lang.Number/split64" [3 :var "x"]] [4 :let "hi" [5 :any "no-axiom clojure.core/nth"] [6 :let "lo" [7 :any "no-axiom clojure.core/nth"] [8 :any "no-axiom bit-xor"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

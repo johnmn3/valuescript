@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/resolve-core
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:dd801f2c65ffaaf01d916fdc77174b153ecc79ee0654406d915629e9118b9e47 51
-module meta meta.wasm sha256:8015c527167aff39c92bbe5d067b2b97bcda18ca96a6fa5b9b38dd73bdcc6354 748 kind=0
-module fn fn.wasm sha256:be1af37946b62df593391934a63534523a93dfad18b103a3fb3527f3740d1eb7 1610 kind=1 arity=65
+module meta meta.wasm sha256:e25844ca3cced4f6764201ada60cbe9915a3c963049b41ed6d120fce990e3276 732 kind=0
+module fn fn.wasm sha256:e03be5f2e4914ff1d208e7641cf18720445f14aa60004c45cb8c6b3620e08718 1468 kind=1 arity=65
 leaf meta 0 "cohost.adapter/resolve-core"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/resolve-core" ["sym"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

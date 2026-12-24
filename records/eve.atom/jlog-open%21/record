@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-open!
 source vendor/eve/src/eve/atom.cljc
 span sha256:e41354b252d020a4aa0ceec5c71ad642b434bbe59f319c76b352f43cf613a75b 1766
-module meta meta.wasm sha256:fb0784b0bee55cb99bf3a74055860340c7e7290fb23cf396e04f5c7ee23e2bfa 1426 kind=0
-module fn fn.wasm sha256:d79c4721a8b7aee7e9cb6726200bc2f5d71b0c02c332f913028cdc4b93a253df 3135 kind=1 arity=69
+module meta meta.wasm sha256:6fc23a23ce2dcc2fc7a5b58112905024fb94e6e3988ec389dca515a68d85426c 1410 kind=0
+module fn fn.wasm sha256:1ebfb7fc9a7d419140b3d7c3285ef80f8afa45407dd388061e9abdd5c664c188 2977 kind=1 arity=69
 leaf meta 0 "eve.atom/jlog-open!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-open!" ["root-r" "sio" "base-path" "create?" "opts"] [1 :if [2 :var "create?"] [3 :let "log" [4 :call "eve.jlog/create!" [5 :call "eve.atom/jlog-path" [6 :var "base-path"]] [7 :call "eve.atom/jlog-create-opts" [8 :var "opts"]]] [9 :let "_" [10 :call "eve.atom/jlog-anchor-fresh!" [11 :var "root-r"] [12 :var "log"]] [13 :let "slot-idx" [14 :call "eve.atom/claim-live-slot!" [15 :var "root-r"] [16 :const :other]] [17 :any "op do"]]]] [18 :let "res" [19 :call "eve.atom/with-recovery-hold*" [20 :var "root-r"] [21 :fn []]] [22 :if [23 :op "identical?" ["any" "any"] [24 :const :other] [25 :var "res"]] [26 :let "path" [27 :call "eve.atom/jlog-path" [28 :var "base-path"]] [29 :let "_'1" [30 :if [31 :any "no-axiom not"] [32 :any "op throw"] [33 :const nil]] [34 :let "log'1" [35 :call "eve.jlog/open" [36 :var "path"] [37 :any "op var"] [38 :call "eve.atom/jlog-region-opts" [39 :var "opts"]]] [40 :any "no-axiom vs.core/rt-kvmap-own"]]]] [41 :var "res"]]]]]
 cost none :callee 5
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

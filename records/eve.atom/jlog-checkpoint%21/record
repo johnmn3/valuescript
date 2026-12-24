@@ -2,9 +2,9 @@ vs-record 1
 name eve.atom/jlog-checkpoint!
 source vendor/eve/src/eve/atom.cljc
 span sha256:69798664dc5fe6928dae3d85e1d6fb894c8dc8de260329c040baa73c6ea73ae9 1150
-module meta meta.wasm sha256:0744d25d90993d1a362152f54594e1b687530945bf797b92d481f06c0c6446f9 1203 kind=0
+module meta meta.wasm sha256:66842e742a0e7d44951cc49fb804f8c3b46cfbe739f2f4e75ede3f624b0f35ea 1186 kind=0
 module value value.wasm sha256:c632ca1865d03dfac94b1fbe59377332026c473433eae413f8d58870367b2bb5 520 kind=2
-module meta.1 meta.1.wasm sha256:c34dabd1107b30768fa6fdbc781438bea3cde3c6ed81935f48e959eb838aa128 702 kind=0
+module meta.1 meta.1.wasm sha256:081a1fe5319353db95f39ab8f7a3774880317f6ff2db8cc981135fdad932d42e 692 kind=0
 module fn fn.wasm sha256:37aeb35ea94fc310f20df5926f129f3a5d8d8efa4b73bccbf504049552108539 4649 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-checkpoint!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -105,4 +105,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-checkpoint!" ["ds"] [1 :let "log" [2 :let "c__gdf78578815_0" [3 :let "r__gdf78578815_1" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf78578815_1"]]] [9 :let "r__gdf78578815_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf78578815_0"]]]] [15 :let "seq" [16 :call "eve.atom/jlog-reserve!" [17 :var "ds"] [18 :const :other]] [19 :any "op do"]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

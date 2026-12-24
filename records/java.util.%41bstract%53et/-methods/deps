@@ -26,12 +26,9 @@ java.util.AbstractSet/-st
 java.util.Iterator/-over
 reduce
 true?
-vs.core/prog-h-state-swap-stmt2
+vs.core/prog-h-state-swap-plain2
 vs.core/rt-kvec?
 vs.core/rt-kvmap-own
-vs.core/rt-win-open
-vs.core/rt-win-q1
-vs.core/rt-win-q2
 vs.interop/new-object
 vs.macros/doseq-core
 vs.macros/or-core

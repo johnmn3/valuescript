@@ -3,7 +3,7 @@ name cohost.thread/agent-var
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:69eeac7840e5ff028025ad82d85a19bb7a36d24409c41fcdf12701697108da45 181
 module value value.wasm sha256:dc302f6548c2e370db44476ac1ce26a61de38c3601ff3eb5b48eb99781b989fc 489 kind=2
-module meta meta.wasm sha256:516b202033a3bff860f4b5b548d7b0aadf6104dc916e9c6812e6bf4c23528cef 694 kind=0
+module meta meta.wasm sha256:218c915799742eedcf699c55029ae4063b0e16518799055cf5b86a3188255e42 684 kind=0
 leaf value 0 "cohost.thread/agent-var"
 leaf value 1 "atom"
 leaf value 2 "vs.core/rt-def-set!"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/agent-var" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

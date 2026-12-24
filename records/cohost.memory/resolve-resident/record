@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/resolve-resident
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:e68d3c9c3dcccf36487d24c0e0d3f37e3c2a27a98edbdf96161315a69114da96 452
-module meta meta.wasm sha256:7dd0fc51b138554f6828da7c20e092933fa70084be397319307a7c431b43d9b9 1158 kind=0
+module meta meta.wasm sha256:6078c783957f5c9a0d78784d8a15e27e6a0bdb52499e6365ce5ce195993b52f4 1142 kind=0
 module fn fn.wasm sha256:b60532a48cb606e3c2a442225440dfe03e1bc3a01d0e3dcc2acf0d5c842696e9 1114 kind=1 arity=65
 leaf meta 0 "cohost.memory/resolve-resident"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/resolve-resident" ["v"] [1 :if [2 :call "cohost.memory/hosting-registered?"] [3 :any "op call"] [4 :var "v"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

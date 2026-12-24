@@ -32,12 +32,9 @@ reset!
 second
 string?
 subs
-vs.core/prog-h-state-swap-stmt2
+vs.core/prog-h-state-swap-plain2
 vs.core/rt-drop-own
 vs.core/rt-kvec?
-vs.core/rt-win-open
-vs.core/rt-win-q1
-vs.core/rt-win-q2
 vs.interop/throw!
 vs.macros/and-core
 vs.macros/defn-core

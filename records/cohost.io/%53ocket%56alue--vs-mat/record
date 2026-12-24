@@ -3,18 +3,20 @@ name cohost.io/SocketValue--vs-mat
 source vendor/cohost/src/cohost/io.cljc
 span sha256:e7925f5b9dd59adc2d1dc1c549df3deacc524c6d22156e35a5a6a6b8b029c7df 129
 order 1000000
-module fn fn.wasm sha256:56c3c91b2340f98ea31b43a6ee818085b61510ef8f61d9ad923c88e74ac4d3dc 653 kind=1 arity=65
+module fn fn.wasm sha256:b2e3dd0e5536fc93b04325a7aec9e26486724eeed9fe54c70222ecdfb920f8ff 718 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "cohost.io/SocketValue"
 leaf fn 2 "\x02:kind"
 leaf fn 3 "vs.core/rt-struct-get"
 leaf fn 4 "\x02:state"
 leaf fn 5 "\x02:under"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "vs.core/rt-typed-t"
+leaf fn 6 "vs.core/rt-ds-lit"
+leaf fn 7 "vs.core/rt-ds-put"
+leaf fn 8 "vs.core/rt-kvmap-ds"
+leaf fn 9 "vs.core/rt-typed-t"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.io/SocketValue--vs-mat" ["s__vsrec"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

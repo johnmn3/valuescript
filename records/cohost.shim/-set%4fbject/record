@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-setObject
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e847c7880c5e5c0f403d83a4e35b60ceb621f3803e54e278ecf4b2a8614f41a3 41
-module value value.wasm sha256:1d7835cc5e2f7eff4c30f1c98cfcccdf45a9625eb2eb8d9ba10755c54406aa99 624 kind=2
+module value value.wasm sha256:fff844d66e3f3d07f6f0faea6a2fac9274ae5624d032b63ed3474ae72994ccc0 618 kind=2
 module meta meta.wasm sha256:8221af22dfd2be773d53ed15bcde537da4a0040f456e735864f0937fb0a154ab 487 kind=0
 leaf value 0 "cohost.shim/-setObject"
 leaf value 1 "setObject"
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-setObject" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

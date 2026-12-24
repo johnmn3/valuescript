@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/publish-refused-error?
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:7b51242915fe5def8316c29e7f7c58059b64ab0fa54246d137ff99fd2c1ce483 468
-module meta meta.wasm sha256:3549d4f19de85dfd04d070c65300ae03a6cb10c154f12762b28fc7cf6a4c59ff 1093 kind=0
-module fn fn.wasm sha256:a202a80477a7cb9ccfab35e2e446bf41483b9a41614134fdec1697730350bb2e 3485 kind=1 arity=65
+module meta meta.wasm sha256:6c01465934c96f2911d4ba206deba6c6b44bfefac84e0adf2673572dd08d69fe 1076 kind=0
+module fn fn.wasm sha256:77a54498ec9d6ccff78d8bc96defd70b374c5e9a7a68ba95695b52931478c83d 3059 kind=1 arity=65
 leaf meta 0 "cohost.atom/publish-refused-error?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/publish-refused-error?" ["e"] [1 :let "m" [2 :call "cohost.adapter/error-message" [3 :var "e"]] [4 :let "and__0" [5 :any "no-axiom string?"] [6 :if [7 :var "and__0"] [8 :let "or__0" [9 :any "no-axiom not"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom not"]]] [14 :var "and__0"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

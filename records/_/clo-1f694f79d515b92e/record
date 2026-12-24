@@ -1,0 +1,31 @@
+vs-record 1
+name clo-1f694f79d515b92e
+source src/java/text/SimpleDateFormat.vs
+span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
+module clo-1f694f79d515b92e clo-1f694f79d515b92e.wasm sha256:ae01fcbd2c8cf621186e9c69d185580a421de13f648a602f762924afec2ba59f 1158 kind=1 cid=clo-1f694f79d515b92e capc=0 argc=2 arity=66
+leaf clo-1f694f79d515b92e 0 "getTime"
+leaf clo-1f694f79d515b92e 1 "vs.interop/invoke"
+leaf clo-1f694f79d515b92e 2 "identity"
+leaf clo-1f694f79d515b92e 3 "\x02:state"
+leaf clo-1f694f79d515b92e 4 "get"
+leaf clo-1f694f79d515b92e 5 "deref"
+leaf clo-1f694f79d515b92e 6 "\x02:zone"
+leaf clo-1f694f79d515b92e 7 "\x02:millis"
+leaf clo-1f694f79d515b92e 8 "\x02:lenient"
+leaf clo-1f694f79d515b92e 9 "\x02:fdow"
+leaf clo-1f694f79d515b92e 10 "\x02:mdays"
+leaf clo-1f694f79d515b92e 11 "\x02:set"
+leaf clo-1f694f79d515b92e 12 "vs.core/rt-kvmap-own"
+leaf clo-1f694f79d515b92e 13 "\x02:stamps"
+leaf clo-1f694f79d515b92e 14 "\x02:next"
+leaf clo-1f694f79d515b92e 15 "vs.core/rt-ds-lit"
+leaf clo-1f694f79d515b92e 16 "vs.core/rt-ds-put"
+leaf clo-1f694f79d515b92e 17 "vs.core/rt-kvmap-ds"
+leaf clo-1f694f79d515b92e 18 "atom"
+leaf clo-1f694f79d515b92e 19 "\x02:vs-type"
+leaf clo-1f694f79d515b92e 20 "java.util.GregorianCalendar"
+leaf clo-1f694f79d515b92e 21 "assoc"
+leaf clo-1f694f79d515b92e 22 "clo-8d7ca9d61f716aae"
+leaf clo-1f694f79d515b92e 23 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

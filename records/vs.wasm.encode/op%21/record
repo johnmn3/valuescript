@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/op!
 source src/vs/wasm/encode.vs
 span sha256:2d06b0c0907c1ef21bfca8685828183c15f8d094ba6ba3037f39bef923c79d54 187
-module fn fn.wasm sha256:5d7a6e8114ee754ada56bc35c1dcb5995b53bd5f2799bbdb920ba00ed1b48060 1069 kind=1
+module fn fn.wasm sha256:d704501f3ba1053d8a64ff938d55a69ab689107d0344d6c9f36b3231478ccaea 1063 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "no instruction for this op at type "
 leaf fn 2 "str"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/op!" ["st" "op" "t"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.encode/refuse!" [4 :any "str of other than a text and a raw number"]] [5 :call "vs.jit.wasm-builder/wasm-buffer-byte" [6 :call "vs.wasm.encode/st-mb" [7 :var "st"]] [8 :var "op"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

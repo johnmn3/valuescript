@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ks-call!
 source src/vs/wasm/encode.vs
 span sha256:d0998cabac73a52f4ace8934e186ad979b3cba5adc1fbd01a467730397c1b3e8 258
-module fn fn.wasm sha256:46413c547cd1e0b5600df7942b8b350842448012699f46be88165db92fa855b5 1295 kind=1
+module fn fn.wasm sha256:909e27c35c0b3245e284a480b193059a640acf480ca513758707a752c936c4fb 1289 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
 leaf fn 2 "K1: the module binds no "
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/ks-call!" ["st" "sym"] [1 :let "r" [2 :call "vs.wasm.encode/fn-row" [3 :var "st"] [4 :var "sym"]] [5 :any "op do"]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

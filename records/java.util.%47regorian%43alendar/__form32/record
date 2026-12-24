@@ -2,7 +2,7 @@ vs-record 1
 name java.util.GregorianCalendar/__form32
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module meta meta.wasm sha256:629dd1faa2c3d8a62cfef3c3ba2316d1966759b66afb804f497b167a61c98d41 4074 kind=0
+module meta meta.wasm sha256:c4971c2e3149d9561d9c795fcbc51f2498cfe0782a0c4c50ee351ec5c0bd1ac5 4165 kind=0
 leaf meta 0 "java.util.GregorianCalendar"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.util.Calendar"
@@ -48,15 +48,15 @@ leaf meta 41 "clo-c2c01ab9209b3e50"
 leaf meta 42 "isLenient"
 leaf meta 43 "clo-e273ae0284aa7e62"
 leaf meta 44 "setLenient"
-leaf meta 45 "clo-07a36101dd19de38"
+leaf meta 45 "clo-34db018a60cc77fa"
 leaf meta 46 "getFirstDayOfWeek"
 leaf meta 47 "clo-1b06cfcb0a34b9a4"
 leaf meta 48 "setFirstDayOfWeek"
-leaf meta 49 "clo-57a62f33bdaffb1b"
+leaf meta 49 "clo-52cfdbc113d9e8c5"
 leaf meta 50 "getMinimalDaysInFirstWeek"
 leaf meta 51 "clo-c14207496be21a8b"
 leaf meta 52 "setMinimalDaysInFirstWeek"
-leaf meta 53 "clo-edb586f9767fc960"
+leaf meta 53 "clo-b53e5bc1f24ccfa2"
 leaf meta 54 "getMinimum"
 leaf meta 55 "clo-3f2f6e3d8a0f6c9b"
 leaf meta 56 "getMaximum"
@@ -98,7 +98,10 @@ leaf meta 91 "clo-ae392bca9f291810"
 leaf meta 92 "toZonedDateTime"
 leaf meta 93 "clo-ddb9c29baa1747bf"
 leaf meta 94 "vs.core/rt-kvmap-own"
-leaf meta 95 "vs.interop/register-class!"
+leaf meta 95 "vs.core/rt-ds-lit"
+leaf meta 96 "vs.core/rt-ds-put"
+leaf meta 97 "vs.core/rt-kvmap-ds"
+leaf meta 98 "vs.interop/register-class!"
 inline java.util.Date/-date
 inline java.util.GregorianCalendar/-at-local
 inline java.util.GregorianCalendar/-calendar
@@ -118,4 +121,4 @@ inline java.util.TimeZone/getDefault
 inline vs.interop/new-object
 inline vs.interop/throw!
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

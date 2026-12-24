@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-domain-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b845699cf33b20dbe165aa394ca5b9e560b40a1d6ba2ec37354c25a8bec81af4 1597
-module meta meta.wasm sha256:4909520ede19edae4a5ca4a8b737af63b308e014659e6375c9808af85db80999 1582 kind=0
-module fn fn.wasm sha256:0f2a22655a5241710865645c16b37198048d77e0f18791a30ac96976dc6495d7 1543 kind=1 arity=65
+module meta meta.wasm sha256:29a6f87c0cc57a07f65006d6476e775aac0157215d74f413f0140b8bd486c1ad 1566 kind=0
+module fn fn.wasm sha256:568dcfd48cdbfeab964ecb0a4d634894c45928309de7f3593241dd9c6bb5fd21 1535 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/ctx-domain-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/ctx-domain-bytes" ["ctx"] [1 :let "count-region" [2 :fn []] [3 :let "count-array" [4 :fn []] [5 :any "no-axiom second"]]]]
 cost none :any 5
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

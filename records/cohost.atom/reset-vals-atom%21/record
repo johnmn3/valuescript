@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/reset-vals-atom!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:a2a47649b2bab6bc9d2b4adc8159a21428d6a631a4d03ebdad4d90a514fad2a1 147
-module meta meta.wasm sha256:1f12c5c7f5995424b0cc362b1b640c6b2b805592428dfeacefe0778860587f0d 761 kind=0
-module fn fn.wasm sha256:f21cd17aa412382f6aede58696051a22b417b8d84143b3867b4d8ea7e0b30002 1661 kind=1 arity=66
+module meta meta.wasm sha256:c2f9addb662e62146de6cd6253a751dca38b3eb57dfd8f180999879ff337a6b2 744 kind=0
+module fn fn.wasm sha256:c2abccd6ec43bede648fa813643ba5575f6705738bb10f49ef116c559be53213 1377 kind=1 arity=66
 leaf meta 0 "cohost.atom/reset-vals-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/reset-vals-atom!" ["a" "v"] [1 :loop [] [2 :let "old" [3 :call "cohost.atom/deref-atom" [4 :var "a"]] [5 :if [6 :call "cohost.atom/compare-and-set-atom!" [7 :var "a"] [8 :var "old"] [9 :var "v"]] [10 :any "vector-items"] [11 :recur]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

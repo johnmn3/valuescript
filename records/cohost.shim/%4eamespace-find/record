@@ -2,10 +2,10 @@ vs-record 1
 name cohost.shim/Namespace-find
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e269da0b38ecdcc8b06d835bd034e07f4ed8031e3aaffbc98030b29c76463089 63
-module value value.wasm sha256:1518cfed400415c57317a171a0883160ea9bc642cf0a12ceb98fdee29600b03a 2520 kind=2
+module value value.wasm sha256:0fc07d9280644da443b27ebdda6e173c6523c366f8c7cc70b0379429cf7ba621 2236 kind=2
 module meta meta.wasm sha256:c14447ae7a3578ecdc8781aa8eb4271cda27ea0b76f7ca91d53bfbd06bf5f57e 491 kind=0
 module value.1 value.1.wasm sha256:64b6210a150553dd9fc79edc0505a1f4e7ab7447341e6511b49a43584802dd67 521 kind=2
-module meta.1 meta.1.wasm sha256:caf73685fa78558c96b1a20fea38a0a8f824ad794b3cb3fb52903421b6a4ee8e 704 kind=0
+module meta.1 meta.1.wasm sha256:0e183cd3edef6adeaeb5a216136ff1e32c341dc72d76642b041df659e46293aa 694 kind=0
 leaf value 0 "cohost.shim/Namespace-find"
 leaf value 1 "find-ns"
 leaf value 2 "cohost.shim/unsupported"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Namespace-find" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

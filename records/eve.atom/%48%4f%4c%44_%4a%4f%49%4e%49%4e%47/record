@@ -3,7 +3,7 @@ name eve.atom/HOLD_JOINING
 source vendor/eve/src/eve/atom.cljc
 span sha256:f209cc2b293ee41c11764a964ce922fbe1ff867b35828f3b2ee6899d0b8b7559 46
 module value value.wasm sha256:4d18ac3c78da1d4d8a9c214ab0a97ed0663ac58d6ea7e5c64057aa367f448e5b 560 kind=2
-module meta meta.wasm sha256:f2a1f915dc0cce5a161f7a24cdf8cf0203a42ef1c59b4a223d17fcbe03c2178d 688 kind=0
+module meta meta.wasm sha256:64743c4622700f94f910c23c5af28b86a93f9615ae005f482d3556b7d6a6a4e6 678 kind=0
 leaf value 0 "eve.atom/HOLD_JOINING"
 leaf value 1 "eve.deftype-proto.data/MAX_WORKERS"
 leaf value 2 "lookup-value"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/HOLD_JOINING" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

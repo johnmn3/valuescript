@@ -2,11 +2,11 @@ vs-record 1
 name eve.flat.chunk/handle-digest
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:53b67f40bbe92535517962c9aa277c21f8ef977591fef9c1186a0a229380e409 662
-module meta meta.wasm sha256:fa6b699e556af045369db1a5d0bea196c4abf6895db5363e3cb5a2249908a632 1078 kind=0
+module meta meta.wasm sha256:574e8ee3fe63aeda081cb7134403e05c7062db127da162f5dbbd11fa347ee36e 1058 kind=0
 module value value.wasm sha256:137d1bbc57630c0138a6a596655c0ee4461144c995d32e0acb0e3c2aab975034 523 kind=2
-module meta.1 meta.1.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
+module meta.1 meta.1.wasm sha256:cdde9837d656d771fec4c3cd9a252d7e8eb0937c175a7a978af4b72c58b5783f 698 kind=0
 module value.1 value.1.wasm sha256:137d1bbc57630c0138a6a596655c0ee4461144c995d32e0acb0e3c2aab975034 523 kind=2
-module meta.2 meta.2.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
+module meta.2 meta.2.wasm sha256:cdde9837d656d771fec4c3cd9a252d7e8eb0937c175a7a978af4b72c58b5783f 698 kind=0
 module fn fn.wasm sha256:8be4348c690ed59ae521705a2c4b9c327f5de86dc3137b75a5f108bdbe0bf299 1330 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/handle-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -77,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/handle-digest" ["ctx" "off"] [1 :let "or__0" [2 :if [3 :let "and__0" [4 :any "no-axiom =="] [5 :if [6 :var "and__0"] [7 :any "no-axiom some?"] [8 :var "and__0"]]] [9 :any "no-axiom vs.core/rt-field"] [10 :const nil]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "op try"]]]]
 cost none :any 4
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

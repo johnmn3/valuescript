@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/read-bytes
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:eff645680282b0361b83dcfa3a8d65e2ac37587d0f355edb81569c862cc60f81 262
-module meta meta.wasm sha256:6fd2277693747b2134e2d4ef6537d5e19276dd974217db72c552bdc1004e4608 777 kind=0
-module fn fn.wasm sha256:4c21c239a56d57da21012259d574970e5d88171e55d1c1652ff04dccf2eba189 3689 kind=1 arity=68
+module meta meta.wasm sha256:881b9485df15d62430931e30366c6a8f3205a638a2877c65458ce4b5cc4ff5c1 760 kind=0
+module fn fn.wasm sha256:db2537ffb66fed13a862acf08053c07022bed8c070a0e92af43f611115446396 3689 kind=1 arity=68
 leaf meta 0 "eve.slab-io/read-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/read-bytes" ["s" "off" "f" "len"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "b" [9 :any "no-axiom byte-array"] [10 :any "op do"]]] [11 :call "eve.deftype-proto.alloc/-sio-read-bytes" [12 :var "s"] [13 :var "off"] [14 :var "f"] [15 :var "len"]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

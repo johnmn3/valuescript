@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/__form48
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
-module meta meta.wasm sha256:0cca306cdb23454f245de092e112cf4f596f1baecd999f367c07ed09477898d3 800 kind=0
+module meta meta.wasm sha256:f7ae8d3066a541aad8946d6cf6549cebe450df031fa56aa95ca9f6691d017b26 783 kind=0
 leaf meta 0 "eve.flat.chunk/typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ inline eve.flat.chunk/TypedVal--vs-new
 inline eve.flat.chunk/type-key-of
 inline vs.interop/class-of
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

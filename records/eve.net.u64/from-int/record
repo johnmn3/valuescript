@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/from-int
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:44fb6f884d85e9d6c1bb65c17c68915493d42dc255def6ce779755074cf5bc2c 97
-module meta meta.wasm sha256:c88178c5b2b629090341a2d47c47e064b1ed3462b405740cb85da67827298edc 826 kind=0
-module fn fn.wasm sha256:879ed54d67ded1451f2dd9b921bc4c76fe2775f4c98a945aae663fc9a0003328 531 kind=1 arity=65
+module meta meta.wasm sha256:f28be581c77ddb2bc7f8876eb4ce4bc56a8522459495a3fe83386b13c2f7a892 810 kind=0
+module fn fn.wasm sha256:75b1ffcd4cb4097b466cf902673703b245be2137ddb4d537f07f3132e666adc0 553 kind=1 arity=65
 leaf meta 0 "eve.net.u64/from-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,9 +25,10 @@ leaf fn 0 "eve.net.u64/TWO32"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2] [[:Arith :mod t0 :long t2] [:Arith :quot t0 :long t1]] [:fn [[t0] [:tuple t1 t2]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.u64/from-int" ["n"] [1 :any "vector-items"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

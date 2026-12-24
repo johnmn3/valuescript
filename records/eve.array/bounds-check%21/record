@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/bounds-check!
 source vendor/eve/src/eve/array.cljc
 span sha256:f2d4edbb821306be2c3c8cc5fe654f4e9f4d401e84a0475a8618e84be9669f7b 213
-module meta meta.wasm sha256:c406b41047f6bc1081a1b25e3e5f91bbba7ae5e9f4d0e363aeb02d84e1519f57 827 kind=0
+module meta meta.wasm sha256:eecb4695bdc70d260978dc9878104589ac7d67caa41a53dddabb41e4fc4a818d 811 kind=0
 module fn fn.wasm sha256:e0da2d767990d98f2e9f9187f4f36b426f2a3e1394e79b744f22742ac783bfb2 1061 kind=1 arity=67
 leaf meta 0 "eve.array/bounds-check!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/bounds-check!" ["arr" "idx" "op"] [1 :let "cnt" [2 :call "eve.core/count" [3 :var "arr"]] [4 :if [5 :let "or__0" [6 :any "op < on a non-number"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom vs.core/num-ge"]]] [11 :any "op throw"] [12 :const nil]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

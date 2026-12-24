@@ -4,9 +4,9 @@ source src/vs/wasm/backend.vs
 span sha256:f68ea44407f274552e5f9ce4221d08158b1cd05815ac7561729ec7b555e99174 78
 module fn fn.wasm sha256:470120cb4a76d8921f580f53fe51b32a2306ce663390b215bdadc3787baaf6f4 368 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/cx-imp" ["cx"] [1 :call "vs.compiler-utils/form-nth" [2 :var "cx"] [3 :const 2]]]
 cost none :callee 1
 layout none
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

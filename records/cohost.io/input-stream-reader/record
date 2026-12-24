@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/input-stream-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:d60feca193d93ec385619e1a0d71f15fe2c0746cf5efb64f1d073e19f81cba94 282
-module meta meta.wasm sha256:6e9f9116ae6a4cfab1e1d2f561f3c7b52ee3b4e5e1622d6de4e895437ce6aa42 930 kind=0
-module fn fn.wasm sha256:f9e93682f324559dc40013d2567c1dde189b94dceee2f3b63ef50023e02d4bac 3313 kind=1 arity=65
+module meta meta.wasm sha256:199ade35f8fe5067d03d8d4927a10d65e171fba9c80c4a9971bdf74ceed9fb32 914 kind=0
+module fn fn.wasm sha256:cdcec9010fe5b785953526e7a740c0de417b5ea816399fee7c7d81ea57cacc08 3299 kind=1 arity=65
 leaf meta 0 "cohost.io/input-stream-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/input-stream-reader" ["in"] [1 :if [2 :call "cohost.io/is?" [3 :const :other] [4 :var "in"]] [5 :call "cohost.io/socket-reader" [6 :var "in"]] [7 :call "cohost.io/reader-over-text" [8 :const :other] [9 :call "cohost.io/stream-text" [10 :var "in"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

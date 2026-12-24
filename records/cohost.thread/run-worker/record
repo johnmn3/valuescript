@@ -2,9 +2,9 @@ vs-record 1
 name cohost.thread/run-worker
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:ca78646566d5db060cb9e05561a56d3b323b1f8c5d2eec825d2394260e55700b 827
-module meta meta.wasm sha256:aab6e0f68f0cd4c3f58a9b97a60b1a22220ffe23152e2c10985cd9e4a2c2ef32 801 kind=0
+module meta meta.wasm sha256:6853810850679fc163f21d09928f0165070efd302646ae15521783b00d731faf 784 kind=0
 module value value.wasm sha256:89b9dcc391734b03f5d1d6cb7f489aaee8afe1a45b2df1fc8e774647e3581fd7 519 kind=2
-module meta.1 meta.1.wasm sha256:fb846501ab07811cb4502a4f64828049046a4982fb18304f839e3e24db9ef7c4 700 kind=0
+module meta.1 meta.1.wasm sha256:fa051bce0ca0babd4e27313021d77fea8cf4072ce10055f4ffca6cc026cf9fe0 690 kind=0
 module fn fn.wasm sha256:62b51eb26b480134e14fb753f244d9c571f13dba318802d70f6bf17150d31dd9 597 kind=1 arity=65
 leaf meta 0 "cohost.thread/run-worker"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/run-worker" ["ex"] [1 :any "op try"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

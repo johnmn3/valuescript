@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/spit-file
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:b0b7debdd4b1e18e00b5fec2d7a3a5f788f45a1c9b5b06c9681cf0ea4a69297e 46
-module meta meta.wasm sha256:c3be318b02494dc81c48011e362b18fb9fc4deafe1cd4a61dcd1d1baea3482d4 756 kind=0
-module fn fn.wasm sha256:8e813814e9f29e9d9a3fce7b2875e779a601a110d90f2fe64cac770a934f85bc 1631 kind=1 arity=66
+module meta meta.wasm sha256:d26c2a4f25c52bef155567ceff8f8ba7326c300da60baf51671ee69fe877f485 739 kind=0
+module fn fn.wasm sha256:cc9a470401a389dcc92068dad5c9faa2cb32cb35e3e40d03dac6727aec6fa315 1489 kind=1 arity=66
 leaf meta 0 "cohost.adapter/spit-file"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/spit-file" ["path" "s"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

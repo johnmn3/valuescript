@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/map-rep-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d9b2c0f7b21e568aa3ebfc4bfeef7f4ec5055685768aeb103503c224c1d5cb42 54
-module meta meta.wasm sha256:726e320cc18018de7c2c34cf74b98da5a38658fd1cb0e3ace7f7c8f2e6498d72 802 kind=0
+module meta meta.wasm sha256:58f37939f91e0ea91dcf5b0205ddbce271a6c5dc3f72aebd0ecaae0821058231 785 kind=0
 module fn fn.wasm sha256:bddeb701890d8e1f26a82423cebe68acf4e7a8186b9bedb042a5a5198502214e 491 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/map-rep-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/map-rep-of" ["h"] [1 :call "eve.flat.chunk/entries-rep-of" [2 :call "eve.flat.chunk/-entries" [3 :var "h"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

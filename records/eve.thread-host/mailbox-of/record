@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread-host/mailbox-of
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:bbd018bac23fa709065da87dc3a5eef28af98c2f8c0de7f6c8d96135b160c0d4 46
-module meta meta.wasm sha256:a66e41ec883478cc4358a2b24eb4c79c56b2c061ef448a156bb489d6e309e972 807 kind=0
+module meta meta.wasm sha256:0a19632c8bdead2cababc7733133f8459eb6ffa260a7f96b25b3b9a6b1b4e749 790 kind=0
 module fn fn.wasm sha256:cfcbcb400cee090588f9b9666745c63bd65c57f9d7766ac1b4a774b1b6601642 592 kind=1 arity=65
 leaf meta 0 "eve.thread-host/mailbox-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/mailbox-of" ["addr"] [1 :let "c__gdf1289060088_0" [2 :any "no-axiom deref"] [3 :let "k__gdf1289060088_0" [4 :var "addr"] [5 :let "r__gdf1289060088_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1289060088_0"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

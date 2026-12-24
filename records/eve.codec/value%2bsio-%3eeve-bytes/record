@@ -2,10 +2,10 @@ vs-record 1
 name eve.codec/value+sio->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:2bb69986670411e69c51b6c03832ae052e77ba378e2b2e488f091b991ab98de0 4926
-module meta meta.wasm sha256:2447aab3852fed9c04561925431dc97745cd9f35a072c80bc688fd70672614a9 1237 kind=0
+module meta meta.wasm sha256:5e8a9d847c4d7535d2bd074f041eada39edc647775244d544ec54c5e67828a61 1221 kind=0
 module value value.wasm sha256:29fc976ec3f7af29d94dbdca131ad4b9173f403c9d3849373a07298e7bfac202 525 kind=2
-module meta.1 meta.1.wasm sha256:87dd86510581a9402e8afb527674fbd7936eaa4994e45d771548ae55dd2959d1 712 kind=0
-module fn fn.wasm sha256:016fd8113804f9adceeb9eaca30b94b03560f9a092833bb47b085d4346a10b43 21375 kind=1 arity=66
+module meta.1 meta.1.wasm sha256:7239898e539d9eb93f5dc2e9d69979ab54596f4a6687e809404d521c7a65c5c4 702 kind=0
+module fn fn.wasm sha256:efe4564b71a98efd25fbb72bbd19a806ac1bab38639116be8ca182c9d1e0b7cd 21357 kind=1 arity=66
 leaf meta 0 "eve.codec/value+sio->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -155,4 +155,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/value+sio->eve-bytes" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

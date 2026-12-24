@@ -2,7 +2,7 @@ vs-record 1
 name eve.crypto/sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:de3e3e543a43f10746c2620303c540b26cfd78a4ea8c4d084a744bbfb54fd273 108
-module meta meta.wasm sha256:09d0dc850971e7096d27579465970007a434b93fbf6d3f6d08bc5fc5441d6400 814 kind=0
+module meta meta.wasm sha256:dddb36e86922b66b3380f38755aea0e17444f33e61f76a4242ad4d0116cf40d9 798 kind=0
 module fn fn.wasm sha256:996af06915ad0b633c433325a862a81503389fae2b9f861fb88f4df74fe061af 1184 kind=1 arity=65
 leaf meta 0 "eve.crypto/sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/sha256" ["bs"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-sha256"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

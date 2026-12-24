@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/add-batch!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:9abcae4053b259d3a746b95a77a6bd29077888cd488080c13f9ab808b6d962c7 136
-module meta meta.wasm sha256:735f5e80829f217c3eb2248350e895ebdd7d78df48444ab9118c356246deac05 772 kind=0
-module fn fn.wasm sha256:27d4dd89b0a84a67da8e81de591d93510d6492333a2c7e2b3ec7b840cdc70f40 888 kind=1 arity=66 rest=1
+module meta meta.wasm sha256:188c7ee9fe89bcb8e2017867d2bbda2c11b2d23e0293bc62d0c9462225be1625 755 kind=0
+module fn fn.wasm sha256:f855d14488557424dff629b02f7678338e0da40637cedc83b182bd106eb7f7b7 908 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.sql/add-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,13 +29,14 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "\x02:batch"
 leaf fn 7 "conj"
 leaf fn 8 "str"
-leaf fn 9 "\x02:sql"
-leaf fn 10 "identity"
-leaf fn 11 "cohost.sql/params-of"
-leaf fn 12 "swap!"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "\x02:sql"
+leaf fn 11 "identity"
+leaf fn 12 "cohost.sql/params-of"
+leaf fn 13 "swap!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get [:or :nil t3] [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Get t0 [:key :sql] t5] [:Get t0 [:key :state] [:atom t2]] [:Get t0 [:key :state] [:atom t6]] [:Get t2 [:key :params] [:or :nil t3]] [:Join [:tuple :string [:tuple]] [:tuple t5 [:vec [:any [:no-summary "lazy-seq*"]]]] :keyword] [:Seqable [:or :nil t3] t9] [:Seqable t3 [:tuple t7 t8]]] [:fn [[t0 & t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.sql/add-batch!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

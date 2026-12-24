@@ -2,7 +2,7 @@ vs-record 1
 name java.util.GregorianCalendar/-resolve
 source src/java/util/GregorianCalendar.vs
 span sha256:ef7b80f295f16aacfb939118fdcc146512910cc48e454a2f701b0c30a2d890b1 449
-module fn fn.wasm sha256:b01b9cfb9ee43089cb3c21d3f00e2f290e3a1f2310d2bb23d43c5de8df400370 2477 kind=1 arity=65
+module fn fn.wasm sha256:a87058272a9d913cc2e82e60ea4207688009c1a3e451a23c7aa8ce7622934fab 2542 kind=1 arity=65
 leaf fn 0 "java.util.GregorianCalendar/-resolve-local"
 leaf fn 1 "\x02:set"
 leaf fn 2 "get"
@@ -26,12 +26,14 @@ leaf fn 19 "\x02:dst"
 leaf fn 20 "\x02:rule"
 leaf fn 21 "\x02:names"
 leaf fn 22 "vs.core/rt-vec-lit"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "greater-than"
-leaf fn 25 "java.util.TimeZone/-in-dst?"
+leaf fn 23 "vs.core/rt-ds-lit"
+leaf fn 24 "vs.core/rt-ds-put"
+leaf fn 25 "vs.core/rt-kvmap-ds"
+leaf fn 26 "greater-than"
+leaf fn 27 "java.util.TimeZone/-in-dst?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t82 t83 t84 t85 t86 t87 t88 t89 t90 t91 t92] [[:Arith :add [:any [:arity "+" 3]] t35 t7] [:Arith :add [:any [:arity "+" 3]] t35 t9] [:Arith :add t1 :long t2] [:Arith :add t11 :long t12] [:Arith :add t13 :long t14] [:Arith :add t13 :long t23] [:Arith :add t15 :long t16] [:Arith :add t15 :long t24] [:Arith :add t17 :long t18] [:Arith :add t19 :long t20] [:Arith :add t21 :long t22] [:Arith :add t25 :long t26] [:Arith :add t27 :long t28] [:Arith :add t29 :long t30] [:Arith :add t3 :long t4] [:Arith :add t31 :long t32] [:Arith :add t33 [:any :union-width] t34] [:Arith :add t5 :long t6] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mod t2 :long t5] [:Arith :mod t36 :long t37] [:Arith :mod t38 :long t39] [:Arith :mod t40 :long t41] [:Arith :mul :long t29 t25] [:Arith :mul :long t31 t27] [:Arith :mul :long t42 t11] [:Arith :mul :long t43 t21] [:Arith :mul t1 :long t44] [:Arith :mul t45 :long t46] [:Arith :mul t47 :long t35] [:Arith :mul t48 :long t49] [:Arith :mul t50 :long t51] [:Arith :mul t52 :long t53] [:Arith :quot t12 :long t29] [:Arith :quot t2 :long t48] [:Arith :quot t22 :long t31] [:Arith :quot t26 :long t62] [:Arith :quot t28 :long t63] [:Arith :quot t34 :long t45] [:Arith :quot t40 :long t54] [:Arith :quot t41 :long t55] [:Arith :quot t56 :long t50] [:Arith :quot t57 :long t52] [:Arith :quot t58 :long t59] [:Arith :quot t60 :long t61] [:Arith :sub [:any [:arity "+" 3]] t39 t65] [:Arith :sub [:any [:arity "+" 3]] t75 t38] [:Arith :sub [:any [:arity "+" 3]] t76 t57] [:Arith :sub [:any [:no-instance :Seqable "[:tuple :long [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] t0 t1 [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :long [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any [:no-summary \"vs.core/rt-kvmap-own\"]] [:any :union-width] [:any :union-width]]"]] t75 t36] [:Arith :sub [:any [:no-summary "vs.core/rt-kvmap-own"]] t76 t56] [:Arith :sub t1 [:any [:arity "+" 3]] t3] [:Arith :sub t2 t35 t58] [:Arith :sub t2 t35 t60] [:Arith :sub t29 :long t70] [:Arith :sub t31 :long t71] [:Arith :sub t34 t44 t40] [:Arith :sub t42 t62 t17] [:Arith :sub t43 t63 t19] [:Arith :sub t45 :long t64] [:Arith :sub t48 :long t67] [:Arith :sub t50 :long t68] [:Arith :sub t52 :long t69] [:Arith :sub t58 [:any [:arity "+" 3]] t42] [:Arith :sub t58 t59 t72] [:Arith :sub t60 [:any [:arity "+" 3]] t43] [:Arith :sub t60 t61 t73] [:Arith :sub t65 :long t66] [:Arith :sub t65 [:any [:arity "+" 3]] t74] [:Get t0 [:key :fdow] t75] [:Get t0 [:key :mdays] t82] [:Get t0 [:key :millis] t33] [:Get t0 [:key :set] t78] [:Get t0 [:key :stamps] t77] [:Get t0 [:key :zone] t80] [:Get t77 :long :long] [:Get t78 :long t79] [:Get t80 [:key :id] t81] [:Join :long t14 t83] [:Join :long t23 t84] [:Join t10 t9 t86] [:Join t16 t87 t88] [:Join t24 t89 t90] [:Join t30 t70 t91] [:Join t32 t71 t92] [:Join t64 t45 t1] [:Join t66 t65 t76] [:Join t67 t48 t47] [:Join t68 t50 t13] [:Join t69 t52 t15] [:Join t8 t7 t85] [:Join t80 t81 :string] [:Join t83 t14 t87] [:Join t84 t23 t89]] [:fn [[t0] [:any [:arity "-" 3]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.GregorianCalendar/-resolve" ["st"] [1 :let "local" [2 :call "java.util.GregorianCalendar/-resolve-local" [3 :var "st"]] [4 :let "sets" [5 :any "no-axiom get"] [6 :if [7 :let "or__0" [8 :any "no-axiom contains?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom contains?"]]] [13 :let "base" [14 :call "java.util.GregorianCalendar/-fields-of" [15 :var "st"]] [16 :let "lu__retf999191484_0" [17 :any "no-axiom -"] [18 :any "op do"]]] [19 :call "java.util.TimeZone/-utc-of-local" [20 :any "no-axiom get"] [21 :var "local"]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

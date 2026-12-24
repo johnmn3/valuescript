@@ -3,7 +3,7 @@ name cohost.shim/-setNanos
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ca1d3f19e5c8d63616f63f9c08089e7922fda5e3c5d0b473f874ee4a3025d774 362
 module meta meta.wasm sha256:ce641b4e28cef034af8b0a0e38d8150ab3447592f9bcf8f86f92fb3d889737bc 489 kind=0
-module fn fn.wasm sha256:c7c093281c73ebca6ee4cfb3d85042b9669ef55d86e2eea16f14318c0b66046d 1517 kind=1 arity=66
+module fn fn.wasm sha256:57a5a5b6f125ec93f4ea08f405e25b61fd2b92b56c87f47d943c3de5d8ce4efb 1385 kind=1 arity=66
 leaf meta 0 "cohost.shim/-setNanos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -12,30 +12,27 @@ leaf fn 1 "cohost.shim/TimestampVal"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "vs.core/rt-win-open"
-leaf fn 6 "vs.core/rt-win-q1"
-leaf fn 7 "vs.core/rt-win-q2"
-leaf fn 8 "\x02:state"
-leaf fn 9 "vs.core/rt-get-door"
-leaf fn 10 "vs.core/prog--get--2"
-leaf fn 11 "clo-9c0105735ba0d51e"
-leaf fn 12 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 13 "\x02:method"
-leaf fn 14 "\x01setNanos"
-leaf fn 15 "vs.core/rt-vec-lit"
-leaf fn 16 "cohost.shim/runtime-misses"
-leaf fn 17 "update"
-leaf fn 18 "vs.core/num-inc"
-leaf fn 19 "fnil"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 21 "cohost.shim: no shim for "
-leaf fn 22 "pr-str"
-leaf fn 23 "vs.core/rt-str2-door"
-leaf fn 24 "vs.core/prog--str--2"
-leaf fn 25 "\x02:cohost/missing"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "ex-info"
-leaf fn 28 "throw-error"
+leaf fn 5 "\x02:state"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--2"
+leaf fn 8 "clo-50e52a24da6334b6"
+leaf fn 9 "vs.core/prog-h-state-swap-plain2"
+leaf fn 10 "\x02:method"
+leaf fn 11 "\x01setNanos"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "cohost.shim/runtime-misses"
+leaf fn 14 "update"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "fnil"
+leaf fn 17 "vs.core/prog-h-state-swap-plain4"
+leaf fn 18 "cohost.shim: no shim for "
+leaf fn 19 "pr-str"
+leaf fn 20 "vs.core/rt-str2-door"
+leaf fn 21 "vs.core/prog--str--2"
+leaf fn 22 "\x02:cohost/missing"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "ex-info"
+leaf fn 25 "throw-error"
 inline cohost.shim/miss!
 inline cohost.shim/timestampval?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :quot t1 :long t2] [:Get t0 [:key :state] t3]] [:fn [[t0 t1] :nil]]]
@@ -43,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-setNanos" ["x" "n"] [1 :if [2 :call "cohost.shim/timestampval?" [3 :var "x"]] [4 :any "op do"] [5 :call "cohost.shim/miss!" [6 :any "vector-items"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/push-thread-bindings!
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:a75b7380b95404f1fed95a5e3eab7706f7cdd3e0eb99f6dfce156d0b61ad4654 65
-module meta meta.wasm sha256:6dd3f0c37838fb2cae3ec063f8ede9b3145a95fcb3826ce131a3a77fcc6fd7f3 764 kind=0
-module fn fn.wasm sha256:1d57d1d99a465f377f7a0af5b61816dfecffb25047e49ec86eb4d1657d52f256 1619 kind=1 arity=65
+module meta meta.wasm sha256:17d01c0c747d379013cb42f7843225859c83c3d1aa1e7cbf05de649cca4c3ee5 748 kind=0
+module fn fn.wasm sha256:e10e17e5d38282423e02e4bab49dc67215e0635bb7db1284d523de6d1c05d96c 1477 kind=1 arity=65
 leaf meta 0 "cohost.adapter/push-thread-bindings!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/push-thread-bindings!" ["m"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

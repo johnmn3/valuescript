@@ -2,7 +2,7 @@ vs-record 1
 name java.util.regex.Matcher/__form27
 source src/java/util/regex/Matcher.vs
 span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module meta meta.wasm sha256:9e7e72ab5a3135d44bf22f7be5cde55567282d218bc30b265dda656ac7c5120a 2906 kind=0
+module meta meta.wasm sha256:ae5fecc209c01f560d23b357776a80cb1355a20ba3a8f31ad411bc27ab8e26e4 3055 kind=0
 leaf meta 0 "java.util.regex.Matcher"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -40,7 +40,7 @@ leaf meta 33 "clo-46bf0deff14ee9c7"
 leaf meta 34 "pattern"
 leaf meta 35 "clo-5d6e775539f7d112"
 leaf meta 36 "usePattern"
-leaf meta 37 "clo-c92d23f7b1e81e67"
+leaf meta 37 "clo-f386c8f2732dc1b1"
 leaf meta 38 "region"
 leaf meta 39 "clo-775304c8fe172c44"
 leaf meta 40 "regionStart"
@@ -50,26 +50,28 @@ leaf meta 43 "clo-1e38256eca90b380"
 leaf meta 44 "hasTransparentBounds"
 leaf meta 45 "clo-8cd96c7d57d18af2"
 leaf meta 46 "useTransparentBounds"
-leaf meta 47 "clo-c99056f0a7393775"
+leaf meta 47 "clo-5917a5313d7c4a9b"
 leaf meta 48 "hasAnchoringBounds"
 leaf meta 49 "clo-5eeeefb6b4b6d845"
 leaf meta 50 "useAnchoringBounds"
-leaf meta 51 "clo-3394546c1bcb1fb2"
+leaf meta 51 "clo-0f7f45929feba100"
 leaf meta 52 "replaceAll"
 leaf meta 53 "clo-cd026dbb9ec5fb13"
 leaf meta 54 "replaceFirst"
 leaf meta 55 "clo-2a2dd43e92e39663"
 leaf meta 56 "appendReplacement"
-leaf meta 57 "clo-49e0589f4a18d901"
+leaf meta 57 "clo-8423ee12a4de9dd3"
 leaf meta 58 "appendTail"
 leaf meta 59 "clo-4bb2b76b94223bda"
 leaf meta 60 "toMatchResult"
 leaf meta 61 "clo-14f29fa3144821dd"
 leaf meta 62 "toString"
 leaf meta 63 "clo-a0d7fddd5eb2d37b"
-leaf meta 64 "vs.core/rt-kvmap-own"
-leaf meta 65 "zipmap"
-leaf meta 66 "vs.interop/register-class!"
+leaf meta 64 "vs.core/rt-ds-lit"
+leaf meta 65 "vs.core/rt-ds-put"
+leaf meta 66 "vs.core/rt-kvmap-ds"
+leaf meta 67 "zipmap"
+leaf meta 68 "vs.interop/register-class!"
 inline java.util.regex.Matcher/-anchored
 inline java.util.regex.Matcher/-cur
 inline java.util.regex.Matcher/-end
@@ -86,4 +88,4 @@ inline java.util.regex.Matcher/-whole
 inline vs.interop/new-object
 inline vs.interop/throw!
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

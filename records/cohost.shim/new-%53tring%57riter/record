@@ -3,8 +3,8 @@ name cohost.shim/new-StringWriter
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:167768db8914746e885b7b648c8c3642e836295a3ef4e97e2d25ffa55cbb82ea 77
 module meta meta.wasm sha256:bfe70e173326c4cae95a0a58d1110e8840acbd1935e1fcf4de5a3a40f0585e3f 496 kind=0
-module fn fn.wasm sha256:9d98f3a590a7899e710d82abb0651597c017700565f0fc8a5ae3f4923da7ad63 633 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:a9ad150d31ee5c9c8fb96494c61dd8b11e434b52e09a0900e40497ba40ba6874 653 kind=1 arity=65
+module fn fn.wasm sha256:6aeb2bfe6702d10a1e2de28eb9367f050d3f4dc564519cae3019ab665b075c0f 698 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:2c415b4ad188bc5767bb65e64544830b908f691b00554e8833ec372a877972c5 719 kind=1 arity=65
 leaf meta 0 "cohost.shim/new-StringWriter"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -14,22 +14,26 @@ leaf fn 2 "cohost.io/new-text-buf"
 leaf fn 3 "\x02:closed?"
 leaf fn 4 "\x02:file"
 leaf fn 5 "\x02:out"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "atom"
-leaf fn 8 "cohost.io/value"
+leaf fn 6 "vs.core/rt-ds-lit"
+leaf fn 7 "vs.core/rt-ds-put"
+leaf fn 8 "vs.core/rt-kvmap-ds"
+leaf fn 9 "atom"
+leaf fn 10 "cohost.io/value"
 leaf fn.1 0 "\x02:cohost.io/string-writer"
 leaf fn.1 1 "\x02:text"
 leaf fn.1 2 "cohost.io/new-text-buf"
 leaf fn.1 3 "\x02:closed?"
 leaf fn.1 4 "\x02:file"
 leaf fn.1 5 "\x02:out"
-leaf fn.1 6 "vs.core/rt-kvmap-own"
-leaf fn.1 7 "atom"
-leaf fn.1 8 "cohost.io/value"
+leaf fn.1 6 "vs.core/rt-ds-lit"
+leaf fn.1 7 "vs.core/rt-ds-put"
+leaf fn.1 8 "vs.core/rt-kvmap-ds"
+leaf fn.1 9 "atom"
+leaf fn.1 10 "cohost.io/value"
 inline cohost.io/string-writer
 type 1 [:all [t0] [] [:fn [[] [:any :call-any]] [[t0] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/new-StringWriter" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

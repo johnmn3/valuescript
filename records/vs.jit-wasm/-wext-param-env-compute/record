@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/-wext-param-env-compute" ["node"] [1 :let "base" [2 :call "vs.jit-wasm/w5-env-put" [3 :call "vs.jit-wasm/whost-param-env" [4 :var "node"]] [5 :call "vs.jit-wasm/w5-host-frame-key"] [6 :const 1]] [7 :let "base2" [8 :if [9 :call "vs.jit-wasm/body-uses-self-slot" [10 :var "node"]] [11 :call "vs.jit-wasm/w5-env-put" [12 :var "base"] [13 :call "vs.jit-wasm/ir-self-slot" [14 :var "node"]] [15 :call "vs.jit-wasm/w6-mt-host"]] [16 :var "base"]] [17 :call "vs.jit-wasm/w5-demote-env" [18 :var "base2"] [19 :call "vs.jit-wasm/ir-body" [20 :var "node"]]]]]]
 cost none :callee 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getErrorStream
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:159a5add3856eed60dfe5ae4a7cecf8b84a63dbbada00623aabed253916084db 101
-module value value.wasm sha256:05ce3f1db92076ffbe55ef169e116026d06e9ecd2b955f4bd7ffe718e8a40358 644 kind=2
+module value value.wasm sha256:0d7d6bec8df196815e70ab2e001a5aa839aa48bb020ce6ed10d4dfcee3e04366 638 kind=2
 module meta meta.wasm sha256:225dcd59fdfa38b9c3b90c610d372fc582b9532befdf055bbbc12e76556ed9ee 492 kind=0
 leaf value 0 "cohost.shim/-getErrorStream"
 leaf value 1 "getErrorStream"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getErrorStream" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

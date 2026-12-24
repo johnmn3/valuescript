@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/rs-row
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:5750026d72eb2f92fcba835b9582237d666dd567bc3c140a40bac780f236dd1e 42
-module meta meta.wasm sha256:a4f48313f9614399f6860eef98da0e08cac61c349ce9ca3f6f2a5d3e42f30a53 727 kind=0
+module meta meta.wasm sha256:39fe1c14a20f478b4bcdafacf4edffee9fbeba5cdf56ad317269a246cb4f2dd8 711 kind=0
 module fn fn.wasm sha256:0dd5a7dd7972282902fbd187cb1e6bd7371752e43965c721c37e1b93f93fecb9 631 kind=1 arity=65
 leaf meta 0 "cohost.sql/rs-row"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/rs-row" ["rs"] [1 :op "inc" ["raw"] [2 :let "c__gdf403881686_0" [3 :any "no-axiom deref"] [4 :let "r__gdf403881686_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf403881686_0"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

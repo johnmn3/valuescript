@@ -3,7 +3,7 @@ name cohost.shim/-getNanos
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3b6ee3e78f0a72e3b29f4d662283dbf444e7f9ff7932a46c225ce7908c039c3d 114
 module meta meta.wasm sha256:76adad46c950a4c3a7be4d213788d0c4d13e3c70104797817427fa72d7edd1fc 489 kind=0
-module fn fn.wasm sha256:fba89f8bc416d6aa739c716ec7cf1d0c60f0a6601f5d73f0508e2ef1bcceea67 1404 kind=1 arity=65
+module fn fn.wasm sha256:6a19815ea3674d5f77c0915bb5adac9549f351f3b88bee400e2cf91795739f43 1283 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getNanos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -20,22 +20,19 @@ leaf fn 9 "\x02:nanos"
 leaf fn 10 "\x02:method"
 leaf fn 11 "\x01getNanos"
 leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "cohost.shim/runtime-misses"
-leaf fn 17 "update"
-leaf fn 18 "vs.core/num-inc"
-leaf fn 19 "fnil"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 21 "cohost.shim: no shim for "
-leaf fn 22 "pr-str"
-leaf fn 23 "vs.core/rt-str2-door"
-leaf fn 24 "vs.core/prog--str--2"
-leaf fn 25 "\x02:cohost/missing"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "ex-info"
-leaf fn 28 "throw-error"
+leaf fn 13 "cohost.shim/runtime-misses"
+leaf fn 14 "update"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "fnil"
+leaf fn 17 "vs.core/prog-h-state-swap-plain4"
+leaf fn 18 "cohost.shim: no shim for "
+leaf fn 19 "pr-str"
+leaf fn 20 "vs.core/rt-str2-door"
+leaf fn 21 "vs.core/prog--str--2"
+leaf fn 22 "\x02:cohost/missing"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "ex-info"
+leaf fn 25 "throw-error"
 inline cohost.shim/miss!
 inline cohost.shim/timestampval?
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :nanos] t1]] [:fn [[t0] t1]]]
@@ -43,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getNanos" ["x"] [1 :if [2 :call "cohost.shim/timestampval?" [3 :var "x"]] [4 :let "c__gdf1943348486_0" [5 :any "no-axiom deref"] [6 :let "r__gdf1943348486_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1943348486_0"]]]] [12 :call "cohost.shim/miss!" [13 :any "vector-items"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

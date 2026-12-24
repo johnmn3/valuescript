@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/catches?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5dc8bba95e75742df6a74bf76e269d1deb74bb541213440ddeeb5aff7f756ad9 747
-module meta meta.wasm sha256:3dc17ba40f1ba8f067c69ccbac7d273c463a5582a57a93b0a20ba2eaa8ce6a44 872 kind=0
-module fn fn.wasm sha256:d73d9c0ad19b3c661e1ae48c675765ea0997318d885d0aeb0e0ac4a529566eae 6773 kind=1 arity=66
+module meta meta.wasm sha256:9fe65adde36b0813de5b6c0eb6e6e1e62115036c5557c19bb6598339b7108fc8 856 kind=0
+module fn fn.wasm sha256:efc33997b8ea5a3c952fc104534a2fbbf1f603f01aebee118ded9b27ea4eafc7 6347 kind=1 arity=66
 leaf meta 0 "cohost.shim/catches?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/catches?" ["c" "e"] [1 :let "c'1" [2 :call "cohost.shim/canon" [3 :var "c"]] [4 :if [5 :any "no-axiom contains?"] [6 :const :other] [7 :let "k" [8 :if [9 :any "no-axiom string?"] [10 :call "cohost.adapter/exception-class" [11 :var "e"]] [12 :let "or__0" [13 :let "c__gdf1593575038_0" [14 :any "no-axiom ex-data"] [15 :let "r__gdf1593575038_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf1593575038_0"]]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "or__1" [25 :if [26 :call "cohost.adapter/ex-info?" [27 :var "e"]] [28 :any "op quote"] [29 :const nil]] [30 :if [31 :var "or__1"] [32 :var "or__1"] [33 :call "cohost.adapter/exception-class" [34 :var "e"]]]]]]] [35 :call "cohost.shim/token-isa?" [36 :call "cohost.shim/canon" [37 :var "k"]] [38 :var "c'1"]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

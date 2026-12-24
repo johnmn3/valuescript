@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+9 2 4 3 4 78
-b0+63 2 4 60 4 68 vs.cost.axioms/pin
-b0+71 2 4 3 4 78
-b0+85 0 0 0 0 0
+b0+39 2 4 60 4 68 vs.cost.axioms/pin
+b0+47 2 4 3 4 78
+b0+117 0 0 0 0 0

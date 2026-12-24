@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/written-text
 source vendor/cohost/src/cohost/io.cljc
 span sha256:77082d4c40307fadfcf7b5a3ab76a2c316cf22daf4f906fd4a4918f8d1edc684 597
-module meta meta.wasm sha256:86230e1df680e4fc0ba28ee6843319edbdac3c787ebb9c19d7a14df7e88ffe57 921 kind=0
+module meta meta.wasm sha256:d91406ff9610c529337c5a042f2e9855990ed2155b501864c58b315b63a07237 905 kind=0
 module fn fn.wasm sha256:0da70f89788461da934a27513b232747fce0cff6754edb07d10165f223adedac 1927 kind=1 arity=65
 leaf meta 0 "cohost.io/written-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/written-text" ["w"] [1 :let "if_let__0" [2 :call "cohost.io/string-builder-under" [3 :var "w"]] [4 :if [5 :var "if_let__0"] [6 :let "sb" [7 :var "if_let__0"] [8 :call "cohost.io/text-buf-str" [9 :var "sb"]]] [10 :let "st" [11 :any "no-axiom deref"] [12 :if [13 :let "r__gdf1785655912_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf1785655912_1"]]] [19 :call "cohost.io/utf8-decode" [20 :call "cohost.io/output-bytes" [21 :let "r__gdf1785655912_2" [22 :any "no-axiom vs.core/rt-get-door"] [23 :if [24 :any "no-axiom vs.core/rt-same?"] [25 :any "no-axiom vs.core/prog--get--2"] [26 :var "r__gdf1785655912_2"]]]]] [27 :let "buf" [28 :let "r__gdf1785655912_3" [29 :any "no-axiom vs.core/rt-get-door"] [30 :if [31 :any "no-axiom vs.core/rt-same?"] [32 :any "no-axiom vs.core/prog--get--2"] [33 :var "r__gdf1785655912_3"]]] [34 :call "cohost.io/text-buf-str" [35 :var "buf"]]]]]]]]
 cost none :callee 8
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

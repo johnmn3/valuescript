@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/sioobe
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9f1185285006f8417322cd9fe8930aa4c99d12ad9ba1048f658255e1f1889b49 78
-module meta meta.wasm sha256:862831312e57525d0fe5ce4c573be28f62a416990a197b7b0b8c1c8d794f85a7 790 kind=0
+module meta meta.wasm sha256:0d60f6ea99e7dafcbfa8b5c14e3004fee858d3ce3c6b5938ec43ddacf9050486 773 kind=0
 module fn fn.wasm sha256:7614554ee99004d54af827929a18854476229ed6d8aac13d2d0820665fe2d15b 497 kind=1 arity=65
 leaf meta 0 "cohost.shim/sioobe"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/sioobe" ["msg"] [1 :call "cohost.adapter/ex*" [2 :any "op quote"] [3 :var "msg"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -7,7 +7,7 @@ module value value.wasm sha256:eb5b1f25e3c471d6991117d709fe8cc7efe630f9a45054d1c
 module meta meta.wasm sha256:9aa9555730dbc7c694b799c2d46622fd39d3eff94892a3f62ee12946a429a696 493 kind=0
 module meta.1 meta.1.wasm sha256:ab093a3d067d2faf7f5660e83d27b8a0fedf1978796a48d5f72b102638a7e6b6 714 kind=0
 module meta.2 meta.2.wasm sha256:d3e36bfe39987262d41b669d9e65026adb06b9949b8ed1b1ddd5a0e96ed8b4cd 530 kind=0
-module meta.3 meta.3.wasm sha256:4c3e3e931a79aa07e79f9138e6441c709fd9c89f77f531a5b69aea9c8bed88ac 768 kind=0
+module meta.3 meta.3.wasm sha256:aabb53865b328ea58ca344db521137a803db26f8a5a9a913700ac9d48946e0c4 752 kind=0
 leaf value 0 "eve.core/IIndexed--vs-t--nth"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/IIndexed--vs-t--nth" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

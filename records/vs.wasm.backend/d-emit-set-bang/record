@@ -2,63 +2,56 @@ vs-record 1
 name vs.wasm.backend/d-emit-set-bang
 source src/vs/wasm/backend.vs
 span sha256:b5f85d66f300e4cfa76d0ebea144027e57c7e1d173501b752d4173ff32f3fb07 1334
-module fn fn.wasm sha256:67f7288a46837397b10688c9d1f74b7c30be39417a58b533640ca4197be2f123 3188 kind=1
+module fn fn.wasm sha256:a16822a549289e6111c20f070a9165f281090139ec6f900042254c01f4414651 3248 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "target"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "val"
-leaf fn 4 "values-equal"
-leaf fn 5 "slot"
-leaf fn 6 "vs.wasm.backend/gap-mode"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 10 "UNI-GAP"
-leaf fn 11 "w5-emit-set-bang: a self-slot target (the current frame gaps)"
-leaf fn 12 "println"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "\x02:dsl-gap"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "throw-error"
-leaf fn 17 "vs.jit-wasm/w5-env-get"
-leaf fn 18 "\x01wasm\x00local-tee"
-leaf fn 19 "l"
-leaf fn 20 "str"
-leaf fn 21 "vs.reader-host/sym"
-leaf fn 22 "vs.jit-wasm/w5-rung-type?"
-leaf fn 23 "vs.wasm.backend/d-emit-rung"
-leaf fn 24 "vs.compiler-utils/pair"
-leaf fn 25 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 26 "vs.compiler-utils/pair-form"
-leaf fn 27 "vs.compiler-utils/dsl-list3"
-leaf fn 28 "vs.jit-wasm/host-call-abi"
-leaf fn 29 "kind"
-leaf fn 30 "vs.jit-wasm/-w6noff"
-leaf fn 31 "set-property"
-leaf fn 32 "vs.jit-wasm/wasm-intern-str"
-leaf fn 33 "less-than"
-leaf fn 34 "w5-emit-set-bang: an un-internable property name (the current frame gaps)"
-leaf fn 35 "vs.wasm.backend/d-host-operand-c"
-leaf fn 36 "vs.jit-wasm/wext-fi-d3"
-leaf fn 37 "vs.compiler-utils/form-conj"
-leaf fn 38 "vs.wasm.backend/callee"
-leaf fn 39 "vs.compiler-utils/dsl-list*"
-leaf fn 40 "vs.wasm.backend/host-type"
-leaf fn 41 "w5-emit-set-bang: a var or property target (the current frame gaps)"
-inline vs.jit-wasm/ir-interop-kind
-inline vs.jit-wasm/ir-interop-target
-inline vs.jit-wasm/ir-local-slot
-inline vs.jit-wasm/ir-set-bang-target
-inline vs.jit-wasm/ir-set-bang-val
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/ir-local-slot"
+leaf fn 3 "vs.wasm.backend/gap-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 7 "UNI-GAP"
+leaf fn 8 "w5-emit-set-bang: a self-slot target (the current frame gaps)"
+leaf fn 9 "println"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "\x02:dsl-gap"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.jit-wasm/w5-env-get"
+leaf fn 15 "\x01wasm\x00local-tee"
+leaf fn 16 "l"
+leaf fn 17 "str"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.jit-wasm/w5-rung-type?"
+leaf fn 20 "vs.wasm.backend/d-emit-rung"
+leaf fn 21 "vs.compiler-utils/pair"
+leaf fn 22 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 23 "vs.compiler-utils/pair-form"
+leaf fn 24 "vs.compiler-utils/dsl-list3"
+leaf fn 25 "vs.jit-wasm/host-call-abi"
+leaf fn 26 "vs.jit-wasm/ir-interop-kind"
+leaf fn 27 "vs.jit-wasm/-w6noff"
+leaf fn 28 "set-property"
+leaf fn 29 "vs.jit-wasm/wasm-intern-str"
+leaf fn 30 "less-than"
+leaf fn 31 "w5-emit-set-bang: an un-internable property name (the current frame gaps)"
+leaf fn 32 "vs.jit-wasm/ir-interop-target"
+leaf fn 33 "vs.wasm.backend/d-host-operand-c"
+leaf fn 34 "vs.jit-wasm/wext-fi-d3"
+leaf fn 35 "vs.compiler-utils/form-conj"
+leaf fn 36 "vs.wasm.backend/callee"
+leaf fn 37 "vs.compiler-utils/dsl-list*"
+leaf fn 38 "vs.wasm.backend/host-type"
+leaf fn 39 "w5-emit-set-bang: a var or property target (the current frame gaps)"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-set-bang" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "target" [5 :call "vs.jit-wasm/ir-set-bang-target" [6 :var "node"]] [7 :let "val" [8 :call "vs.jit-wasm/ir-set-bang-val" [9 :var "node"]] [10 :if [11 :any "no-axiom ="] [12 :let "slot" [13 :call "vs.jit-wasm/ir-local-slot" [14 :var "target"]] [15 :if [16 :any "no-axiom <"] [17 :call "vs.wasm.backend/gap!" [18 :const :other]] [19 :let "st" [20 :call "vs.jit-wasm/w5-env-get" [21 :var "env"] [22 :var "slot"]] [23 :call "vs.compiler-utils/pair" [24 :call "vs.compiler-utils/dsl-list3" [25 :any "op quote"] [26 :call "vs.wasm.backend/lsym" [27 :var "slot"]] [28 :call "vs.compiler-utils/pair-form" [29 :call "vs.wasm.backend/d-emit-as" [30 :var "cx"] [31 :var "val"] [32 :var "env"] [33 :var "st"]]]] [34 :var "st"]]]]] [35 :if [36 :let "and__0" [37 :call "vs.jit-wasm/host-call-abi" [38 :var "mb"]] [39 :if [40 :var "and__0"] [41 :let "and__1" [42 :any "no-axiom ="] [43 :if [44 :var "and__1"] [45 :any "no-axiom ="] [46 :var "and__1"]]] [47 :var "and__0"]]] [48 :let "noff" [49 :call "vs.jit-wasm/-w6noff" [50 :var "target"]] [51 :let "soff" [52 :call "vs.jit-wasm/wasm-intern-str" [53 :const :other]] [54 :if [55 :let "or__0" [56 :any "no-axiom <"] [57 :if [58 :var "or__0"] [59 :var "or__0"] [60 :any "no-axiom <"]]] [61 :call "vs.wasm.backend/gap!" [62 :const :other]] [63 :call "vs.compiler-utils/pair" [64 :call "vs.wasm.backend/dcall-form" [65 :var "cx"] [66 :call "vs.compiler-utils/dsl-list3" [67 :call "vs.wasm.backend/d-host-operand" [68 :var "cx"] [69 :call "vs.jit-wasm/ir-interop-target" [70 :var "target"]] [71 :var "env"]] [72 :var "noff"] [73 :call "vs.wasm.backend/d-host-operand" [74 :var "cx"] [75 :var "val"] [76 :var "env"]]] [77 :var "soff"] [78 :call "vs.jit-wasm/wext-fi-d3"]] [79 :any "op var"]]]]] [80 :call "vs.wasm.backend/gap!" [81 :const :other]]]]]]]]
 cost none :callee 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

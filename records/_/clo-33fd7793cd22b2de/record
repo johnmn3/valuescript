@@ -1,0 +1,22 @@
+vs-record 1
+name clo-33fd7793cd22b2de
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+module clo-33fd7793cd22b2de clo-33fd7793cd22b2de.wasm sha256:ac03925fe7f1ed6bfa6f5c9bdf8856343bd2f21f81ecdd287497849c79298779 2996 kind=1 cid=clo-33fd7793cd22b2de capc=2 argc=0 arity=66
+leaf clo-33fd7793cd22b2de 0 "clo-87c4fd3366288439"
+leaf clo-33fd7793cd22b2de 1 "vs.core/rt-indexed?"
+leaf clo-33fd7793cd22b2de 2 "vs.core/rt-count-raw"
+leaf clo-33fd7793cd22b2de 3 "vs.core/char-count"
+leaf clo-33fd7793cd22b2de 4 "vs.core/rt-lng-bits"
+leaf clo-33fd7793cd22b2de 5 "vs.core/rt-nth-door"
+leaf clo-33fd7793cd22b2de 6 "vs.core/prog--nth--2"
+leaf clo-33fd7793cd22b2de 7 "vs.core/num-sub"
+leaf clo-33fd7793cd22b2de 8 "reduced?"
+leaf clo-33fd7793cd22b2de 9 "unreduced"
+leaf clo-33fd7793cd22b2de 10 "vs.core/rt-range-parts"
+leaf clo-33fd7793cd22b2de 11 "vs.core/num-long"
+leaf clo-33fd7793cd22b2de 12 "seq"
+leaf clo-33fd7793cd22b2de 13 "first"
+leaf clo-33fd7793cd22b2de 14 "next"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

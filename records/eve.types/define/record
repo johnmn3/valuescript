@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/define
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:b017051c46b0e789156a3ce2b9280916d84ea6f85b223602c18845ab1e092278 83
-module meta meta.wasm sha256:fd00bd8b08ba3560f8c56df88edc23d13c4fb2e801d0b56051bcc1121348a4e5 825 kind=0
-module fn fn.wasm sha256:764532b3b3be92c2f1416628984d120eae23a59d935420e98b489d00438a9fe4 564 kind=1 arity=67
+module meta meta.wasm sha256:f540875e20b80100254b84b5732fa6e4412038982c7eb52edcaf4161dffa9d05 809 kind=0
+module fn fn.wasm sha256:cce2e469ebe4a4afd0479a205f147a5680fe029bf699853e0f3ca026208f65b8 588 kind=1 arity=67
 leaf meta 0 "eve.types/define"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,9 +26,10 @@ leaf fn 0 "\x01deftype"
 leaf fn 1 "list"
 leaf fn 2 "concat"
 leaf fn 3 "seq"
+leaf fn 4 "vs.core/rt-vec-lit"
 type 1 [:fn [[:string :string [:list :string]] [:tuple [:or :nil [:seq :string]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.types/define" ["type-name" "fields" "forms"] [1 :any "vector-items"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

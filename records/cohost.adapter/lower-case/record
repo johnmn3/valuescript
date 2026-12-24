@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/lower-case
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:d3566dd32c3be9d1c6ddfdf6984a02316959a348a68f3a43dbb9887b3ff1d523 43
-module meta meta.wasm sha256:1e3893d17f25729a7f580fc98a4a5113b54321da4eb402ae7aad73213d2573ce 742 kind=0
-module fn fn.wasm sha256:dce452a2699f9d12fa2930875e7d7b4a314c91b82424590d4c5e1f46c8b86bda 1608 kind=1 arity=65
+module meta meta.wasm sha256:bf8598ac8f4f6f41629337ecca46a6757cc679bc64d282c9bbc08eaa294692df 726 kind=0
+module fn fn.wasm sha256:74ccb759b4a32a90a26776c253b7ac85c0c5642773dca21a6ed550163ddcaccf 1466 kind=1 arity=65
 leaf meta 0 "cohost.adapter/lower-case"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/lower-case" ["s"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/stand-in-iter?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:26c0b724c8cf967fca0d660d073d698d35357755817e9112a7b02fdd0139fbff 126
-module meta meta.wasm sha256:eb0b354bd3861dc4375134cce49162d52c9a75b7010fefa154ffb2ddc4064293 810 kind=0
+module meta meta.wasm sha256:9225974daf736e99d9aab0c89a4c1f29e078fa21e2beed1bd47fbfce7d9d8195 793 kind=0
 module fn fn.wasm sha256:bcdf0baa6bef127e1f16a0d9af4baac164c51465d8ef8ef1ebef1c8a0e875189 591 kind=1 arity=65
 leaf meta 0 "cohost.adapter/stand-in-iter?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/stand-in-iter?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

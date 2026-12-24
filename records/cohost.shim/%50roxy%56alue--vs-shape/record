@@ -5,12 +5,12 @@ span sha256:86a68f1b39346b89f61aad8ce2ac5005fc6a9d656e62cfaa560cb12711d94547 159
 order 1
 module value value.wasm sha256:f792f441da9dd4f59e2de478d1ae761eb0bb26b25cee8bd611c26d3a23727ff3 661 kind=2
 module meta meta.wasm sha256:6737c4195fb5ce9c580114e01944ce66bf764f6d2a288c89e7a6182e3ba09b32 497 kind=0
-module meta.1 meta.1.wasm sha256:b8e124f29a72c5fe1b938b8fdbd02ab4687e02ff8df1c944530a4575e5efabcf 776 kind=0
-module meta.2 meta.2.wasm sha256:cd34bc5f56c73a78909c9b6a15a4f97c3fde8a07d04737638b53df2688d9451b 764 kind=0
-module meta.3 meta.3.wasm sha256:e87a233be6e21d75e15454991c46b44be62665692d355e4c20fab714b52404cc 822 kind=0
+module meta.1 meta.1.wasm sha256:c1fe21dbd3652c892582ea33840ebc512e15003002cb01f6cd0632fa644ea16e 759 kind=0
+module meta.2 meta.2.wasm sha256:cf3518be50c0a014e5a69028fc46c18b820b760904b9a7c947906c6e174f6542 747 kind=0
+module meta.3 meta.3.wasm sha256:e96ffebfbc5861f5b67adaa5ac2693e683dd49516a4be40c00024924202640aa 805 kind=0
 module meta.4 meta.4.wasm sha256:72ff548c8d2ecd16387e4f731dc1eab99889ecb40742d460bdd725141f80c3e8 616 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:27a293153871342420c7f080b1385b2cd5c16a8c499cf0e740899c74e4435fd4 749 kind=0
+module meta.6 meta.6.wasm sha256:40ad75408d3ca0cf56d66611caccc17b23bb5f8ff295a11871264e1d76dda9e4 733 kind=0
 leaf value 0 "cohost.shim/ProxyValue--vs-shape"
 leaf value 1 "cohost.shim/ProxyValue"
 leaf value 2 "methods"
@@ -99,4 +99,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/ProxyValue--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

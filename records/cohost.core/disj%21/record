@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/disj!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2ccffc9ab790070890f696f310cb94e568fe65a2645dee688ef37eff2253a3b1 428
-module meta meta.wasm sha256:1a0b5f09d8f8263e37ff69a297be634737fe57d913573bb714c3118f15d14d03 946 kind=0
+module meta meta.wasm sha256:0a447a254dd07bea189fddfc178002ab7cd4c3a1e6c10bc7bc7f7f013056f74e 1028 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:0d4ffdf44ad187805a9d5550d3e3043b50ba2803dadcd073c709deaf5e081b94 2976 kind=1 arity=66
 leaf meta 0 "cohost.core/disj!"
@@ -25,8 +25,11 @@ leaf meta 16 "disj[oin]. Returns a transient set of the same (hashed/sorted) typ
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.1"
 leaf meta 19 "\x02:static"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.core/dot$disjoin"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "\x01clojure.lang.ITransientSet"
@@ -73,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/disj!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

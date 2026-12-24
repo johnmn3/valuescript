@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/claim!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:4b3e2dd6123a1c297812f09027f6a1a898227438f7aac5625d83df6a3344be76 500
-module meta meta.wasm sha256:b10ae699e725e8b2c68250b64cbf0ad61835d612c77ba283832395afa233bef4 1006 kind=0
+module meta meta.wasm sha256:eb7404d524fa9dc326badcea81b8b34bf284bea0d9833e2af67e30bbb1661403 989 kind=0
 module fn fn.wasm sha256:7703c5ecf729c2bce71801b9aa01b5066cf7baaf31050f0287edd2bc829467c8 1240 kind=1 arity=65
 leaf meta 0 "cohost.atom/claim!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/claim!" ["a"] [1 :let "st" [2 :let "r__gdf1120198754_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1120198754_0"]]] [8 :loop [] [9 :let "s" [10 :any "no-axiom deref"] [11 :if [12 :let "and__0" [13 :op "identical?" ["any" "any"] [14 :const :other] [15 :let "r__gdf1120198754_1" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf1120198754_1"]]]] [21 :if [22 :var "and__0"] [23 :any "no-axiom vs.core/num-zero?"] [24 :var "and__0"]]] [25 :if [26 :any "no-axiom compare-and-set!"] [27 :var "s"] [28 :recur]] [29 :if [30 :op "identical?" ["any" "any"] [31 :const :other] [32 :let "r__gdf1120198754_3" [33 :any "no-axiom vs.core/rt-get-door"] [34 :if [35 :any "no-axiom vs.core/rt-same?"] [36 :any "no-axiom vs.core/prog--get--2"] [37 :var "r__gdf1120198754_3"]]]] [38 :const :other] [39 :recur]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

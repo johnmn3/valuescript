@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/slicer
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:5554733341c6de4083067f5f872191edc0fbca2682d8f68a0a80a7a9ce23a4e7 446
-module meta meta.wasm sha256:9b055aabcb6495c778bba92748dcfed8e3a848f98bf20f8f91576077e3addcb1 1017 kind=0
+module meta meta.wasm sha256:dfb4d189be732a64e63d6acdd3f8b43cd2460bceb6e48a6302877cb1edbcb0f1 1000 kind=0
 module fn fn.wasm sha256:a95d0fa39b9d0785de1ce48de8dbe09d19119b76ff145d6780e4a6bb81d6c665 782 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/slicer"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/slicer" ["items"] [1 :if [2 :any "no-axiom vector?"] [3 :let "i" [4 :any "no-axiom atom"] [5 :let "n" [6 :op "count" ["any"] [7 :var "items"]] [8 :fn []]]] [9 :let "s" [10 :any "no-axiom atom"] [11 :fn []]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

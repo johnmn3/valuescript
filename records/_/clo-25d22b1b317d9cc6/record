@@ -2,7 +2,7 @@ vs-record 1
 name clo-25d22b1b317d9cc6
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
-module clo-25d22b1b317d9cc6 clo-25d22b1b317d9cc6.wasm sha256:83b549b1cf39ce35a25688d227136a4b5a36c3ffda2604da5cbe328d3cce0122 2944 kind=1 cid=clo-25d22b1b317d9cc6 capc=0 argc=1 arity=65
+module clo-25d22b1b317d9cc6 clo-25d22b1b317d9cc6.wasm sha256:311502fb2ba1a313350a6a37c221641370c7224320600875c663e7a58e38b2c4 2540 kind=1 cid=clo-25d22b1b317d9cc6 capc=0 argc=1 arity=65
 leaf clo-25d22b1b317d9cc6 0 "\x02:host"
 leaf clo-25d22b1b317d9cc6 1 "\x02:type-class"
 leaf clo-25d22b1b317d9cc6 2 "vs.core/rt-get-door"
@@ -18,21 +18,22 @@ leaf clo-25d22b1b317d9cc6 11 "\x02:offset"
 leaf clo-25d22b1b317d9cc6 12 "eve.deftype-proto/jvm-read-fn-for-type"
 leaf clo-25d22b1b317d9cc6 13 "\x01let"
 leaf clo-25d22b1b317d9cc6 14 "\x01off__eve"
-leaf clo-25d22b1b317d9cc6 15 "\x01when"
-leaf clo-25d22b1b317d9cc6 16 "\x01not="
-leaf clo-25d22b1b317d9cc6 17 "list"
-leaf clo-25d22b1b317d9cc6 18 "\x02:type-hint"
-leaf clo-25d22b1b317d9cc6 19 "name"
-leaf clo-25d22b1b317d9cc6 20 "__from-slab"
-leaf clo-25d22b1b317d9cc6 21 "vs.core/rt-str2-door"
-leaf clo-25d22b1b317d9cc6 22 "vs.core/prog--str--2"
-leaf clo-25d22b1b317d9cc6 23 "symbol"
-leaf clo-25d22b1b317d9cc6 24 "\x01sio__"
-leaf clo-25d22b1b317d9cc6 25 "\x02:serialized"
-leaf clo-25d22b1b317d9cc6 26 "\x01eve.deftype.slab-runtime\x00slab-read-serialized"
-leaf clo-25d22b1b317d9cc6 27 "java.lang.IllegalArgumentException"
-leaf clo-25d22b1b317d9cc6 28 "No matching clause: "
-leaf clo-25d22b1b317d9cc6 29 "vs.core/prog-h-throwable"
-leaf clo-25d22b1b317d9cc6 30 "throw-error"
+leaf clo-25d22b1b317d9cc6 15 "vs.core/rt-vec-lit"
+leaf clo-25d22b1b317d9cc6 16 "\x01when"
+leaf clo-25d22b1b317d9cc6 17 "\x01not="
+leaf clo-25d22b1b317d9cc6 18 "list"
+leaf clo-25d22b1b317d9cc6 19 "\x02:type-hint"
+leaf clo-25d22b1b317d9cc6 20 "name"
+leaf clo-25d22b1b317d9cc6 21 "__from-slab"
+leaf clo-25d22b1b317d9cc6 22 "vs.core/rt-str2-door"
+leaf clo-25d22b1b317d9cc6 23 "vs.core/prog--str--2"
+leaf clo-25d22b1b317d9cc6 24 "symbol"
+leaf clo-25d22b1b317d9cc6 25 "\x01sio__"
+leaf clo-25d22b1b317d9cc6 26 "\x02:serialized"
+leaf clo-25d22b1b317d9cc6 27 "\x01eve.deftype.slab-runtime\x00slab-read-serialized"
+leaf clo-25d22b1b317d9cc6 28 "java.lang.IllegalArgumentException"
+leaf clo-25d22b1b317d9cc6 29 "No matching clause: "
+leaf clo-25d22b1b317d9cc6 30 "vs.core/prog-h-throwable"
+leaf clo-25d22b1b317d9cc6 31 "throw-error"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

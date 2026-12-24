@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/host-array
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:80bb9caf7788e2f6d15758915d52e68ad051328a758c85190032f57180bfa402 99
-module meta meta.wasm sha256:64b90f9c8e06c3089a7139ec6c32aa2eb59d74fea08b2b94d3fe43ac79a7a55f 844 kind=0
-module fn fn.wasm sha256:29787db604e4a49b2fde14a7c11e7ee14cde9a4b5c1353023dd59e636521cfc8 1606 kind=1 arity=65
+module meta meta.wasm sha256:df226dda68e9dfa73354db9a8c47c865c20df182d3a9a744bbfca00f84a64aa0 828 kind=0
+module fn fn.wasm sha256:aa868bf86d5cd79d4a4a241b53df5cf7ef64c55fdcede7f6016ce454d3b0874d 1464 kind=1 arity=65
 leaf meta 0 "cohost.adapter/host-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/host-array" ["coll"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

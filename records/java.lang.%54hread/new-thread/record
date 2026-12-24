@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Thread/new-thread
 source src/java/lang/Thread.vs
 span sha256:32df98719239068b36f724f12729aab11a7574ecc01f0268353f03356f836075 231
-module fn fn.wasm sha256:b4f63816c73b7ba7082a27eaf1b06fb870cb7b3ad57dc5bcd164bc9736657a2a 981 kind=1 arity=66
+module fn fn.wasm sha256:c818b209fd33c7eeb0541af3d96d3bec63df02adf82c18564ea0238e35bb254e 1046 kind=1 arity=66
 leaf fn 0 "java.lang.Thread/ids"
 leaf fn 1 "lookup-value"
 leaf fn 2 "inc"
@@ -14,13 +14,15 @@ leaf fn 7 "Thread-"
 leaf fn 8 "str"
 leaf fn 9 "\x02:run"
 leaf fn 10 "atom"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "\x02:vs-type"
-leaf fn 13 "java.lang.Thread"
-leaf fn 14 "assoc"
+leaf fn 11 "vs.core/rt-ds-lit"
+leaf fn 12 "vs.core/rt-ds-put"
+leaf fn 13 "vs.core/rt-kvmap-ds"
+leaf fn 14 "\x02:vs-type"
+leaf fn 15 "java.lang.Thread"
+leaf fn 16 "assoc"
 type 1 [:all [t0 t1 t2] [[:Join :string t1 t2]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Thread/new-thread" ["target" "name"] [1 :let "id" [2 :any "no-axiom swap!"] [3 :call "vs.interop/new-object" [4 :const :other] [5 :any "no-axiom vs.core/rt-kvmap-own"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

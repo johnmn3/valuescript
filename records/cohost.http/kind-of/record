@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/kind-of
 source vendor/cohost/src/cohost/http.cljc
 span sha256:e121fb9cdfd0c9de377fbf6a4a19820ba2047338bf2fcec741b18e158edc17ef 55
-module meta meta.wasm sha256:1348d6948196994a874fee430d4f4529f1b22859dc11affb8c875fcaab251ebb 730 kind=0
+module meta meta.wasm sha256:c476d6decd273eb6a8a0d5b3eafe0b79b3e4b3a5d9879444c1e5cb6eae68f0c1 714 kind=0
 module fn fn.wasm sha256:c9f20fb120613e65a55bb24ca2f0703e5b4f0c12bbdd7a6916f15d15b520b33e 642 kind=1 arity=65
 leaf meta 0 "cohost.http/kind-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/kind-of" ["x"] [1 :if [2 :any "no-axiom map?"] [3 :let "r__gdf1928858578_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1928858578_0"]]] [9 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

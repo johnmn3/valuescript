@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/cal-set!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1e4f27a82a25102d7987f071d8fccdd001b52081ed0d8f2f0f49e1c89051db2d 152
-module meta meta.wasm sha256:f579c3198962e754c5a161d88bd5073195707cf2517a676a2ab2deddd39c8818 876 kind=0
+module meta meta.wasm sha256:ab0cd2a38762b7d898fc457838c839d04a99fb5c4bb48a9c43f7f93b7e55b347 860 kind=0
 module fn fn.wasm sha256:dbcc134141b14834f6e917fa60447465ae58c43658b9461e305be55e0f6c3178 844 kind=1 arity=67
 leaf meta 0 "cohost.shim/cal-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/cal-set!" ["cal" "f" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

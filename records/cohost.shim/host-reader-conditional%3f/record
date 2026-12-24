@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-reader-conditional?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2d17c62ed4ef5bc8b2aa1e73ed4e1b74862a7d055506f5a750fc69d42990574e 120
-module value value.wasm sha256:e5c753cb650d2979a20f5473d7e8c4826351a2086c62db0ad3c3597bfa490c6a 2583 kind=2
-module meta meta.wasm sha256:326d045b3e6194f4e32f672d63e62f5077427189b65d0fc5d66fa4b2a5bfc8e2 720 kind=0
+module value value.wasm sha256:37731a68bb956a37982090cc430e2929d88bcee58c4162cc8c0b83fd12adf112 2299 kind=2
+module meta meta.wasm sha256:cb7f22b6b93662f393bbffa3900da7b1e6ec78629025069f4d41f1358bbbff6d 710 kind=0
 leaf value 0 "cohost.shim/host-reader-conditional?"
 leaf value 1 "clo-5702ac6fc5413bc1"
 leaf value 2 "cohost.adapter/installed"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-reader-conditional?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,21 @@
+vs-record 1
+name clo-d8d86859c61f5038
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-d8d86859c61f5038 clo-d8d86859c61f5038.wasm sha256:82f18cf2f83e4bb9930030c0134c6758b7ac809059480b4d81e419dcc5971650 2757 kind=1 cid=clo-d8d86859c61f5038 capc=1 argc=2 arity=67
+leaf clo-d8d86859c61f5038 0 "vec"
+leaf clo-d8d86859c61f5038 1 "vs.core/rt-lng-bits"
+leaf clo-d8d86859c61f5038 2 "vs.core/rt-nth-door"
+leaf clo-d8d86859c61f5038 3 "vs.core/prog--nth--2"
+leaf clo-d8d86859c61f5038 4 "vs.core/num-mod"
+leaf clo-d8d86859c61f5038 5 "vs.core/num-sub"
+leaf clo-d8d86859c61f5038 6 "vs.core/prog-h-ac-open"
+leaf clo-d8d86859c61f5038 7 "vs.core/num-add"
+leaf clo-d8d86859c61f5038 8 "vs.core/prog-h-ac-last"
+leaf clo-d8d86859c61f5038 9 "nth"
+leaf clo-d8d86859c61f5038 10 "assoc"
+leaf clo-d8d86859c61f5038 11 "rseq"
+leaf clo-d8d86859c61f5038 12 "vs.core/num-equals"
+leaf clo-d8d86859c61f5038 13 "vs.core/rt-vec-lit"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/supers
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:053d9c78d5e7c01c543206b34a3515a025986be4989d1015666560f2dec3db39 234
-module meta meta.wasm sha256:cfe0a2b9ef6a5efcb8eab623c58bd9a9c881b110dd91cfac9513754e4d08339a 842 kind=0
+module meta meta.wasm sha256:02a45e214a86f26928f8b16defcfc4fa173d3862ba28430f3e058b0b29ae7c63 818 kind=0
 module fn fn.wasm sha256:3388de0f3ce2749620a2037c761421efcb8dc4ef11a509ea8c57a798b470791b 2787 kind=1 arity=65
 leaf meta 0 "cohost.core/supers"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/supers" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

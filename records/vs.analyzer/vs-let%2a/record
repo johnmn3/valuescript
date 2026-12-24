@@ -19,9 +19,9 @@ leaf fn 12 "str"
 leaf fn 13 "vs.analyzer/ns-op-throw"
 inline vs.analyzer/let*-bad-binding
 inline vs.analyzer/vs-let
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[:nil [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-let*" ["form" "scope" "nsc" "opts"] [1 :let "bad" [2 :call "vs.analyzer/let*-bad-binding" [3 :any "no-axiom polymorphic-nth"]] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/vs-let" [7 :var "form"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"]] [11 :call "vs.analyzer/vs-analyze" [12 :call "vs.analyzer/ns-op-throw" [13 :const :other] [14 :any "str of other than a text and a raw number"]] [15 :var "scope"] [16 :var "nsc"] [17 :var "opts"]]]]]
 cost none :any 3
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

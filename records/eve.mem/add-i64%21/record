@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/add-i64!
 source vendor/eve/src/eve/mem.cljc
 span sha256:1d340fd3526202b4905a50985066dcffdd2efe9dd76d54f77ecbba080ab6923e 79
-module meta meta.wasm sha256:ab3e702d38fc8740deb703e84efcabffb6f31b12784507b2b9a399f520fcffc2 760 kind=0
+module meta meta.wasm sha256:2d1366704a4f0d143d7ded23f09805e6b23d6ef1c372da928c9256665cc64206 743 kind=0
 module fn fn.wasm sha256:01e8753040a2d984eb8cd492cc5a297634031fcca0c78e8d5264bc0908eaab25 557 kind=1 arity=67
 leaf meta 0 "eve.mem/add-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/add-i64!" ["r" "byte-off" "delta"] [1 :call "eve.mem/-add-i64!" [2 :var "r"] [3 :var "byte-off"] [4 :var "delta"]]]
 cost none :callee 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

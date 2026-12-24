@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/register-deref-deliver!
 source vendor/eve/src/eve/atom.cljc
 span sha256:4be88ea079b72b0a78278934a727ff85e89aa316916cc2664b95c0457c4f74e9 263
-module meta meta.wasm sha256:9f6458eba96b06a0fe712357e7cad335cbee3c07cbeaef379ea9ef4e33538ea8 997 kind=0
+module meta meta.wasm sha256:c02a26f561fea1b7be0aef70b6c9d6ab5dce08fe6caae621a4a39c992db82911 981 kind=0
 module fn fn.wasm sha256:d50386af86057d4c0b25f1c3b03a54c6659e1f0b042ba34dd4e2bcc401f65114 674 kind=1 arity=65
 leaf meta 0 "eve.atom/register-deref-deliver!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/register-deref-deliver!" ["f"] [1 :let "r__rdf833936511_0" [2 :any "no-axiom vs.core/rt-reset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--reset!--2"] [6 :var "r__rdf833936511_0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

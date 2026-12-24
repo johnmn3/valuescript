@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/atom?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:2eb235e6017d0c8dca7af4f0558dedfc89cf301e74833b63b87ad3f751f57e4c 33
-module meta meta.wasm sha256:c1bedb27cea5bf48725d7574dcb25133c5122ecfefa7be48b3fd518869909e44 729 kind=0
-module fn fn.wasm sha256:45f8629c000d991184adc615edcefa18a0da79a65937e0d1843a7fab11cdd4fe 1603 kind=1 arity=65
+module meta meta.wasm sha256:6bb1282fb62ac4f8886634eb7c02276d6456c7c54e0a46bcff504361d33d0d53 713 kind=0
+module fn fn.wasm sha256:8cd02b750b0c1dbb0f7d8038c928249a12ef54b4870e9dd009836a2fbc9a1ada 1461 kind=1 arity=65
 leaf meta 0 "cohost.adapter/atom?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/atom?" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

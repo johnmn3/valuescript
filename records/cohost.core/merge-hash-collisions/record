@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/merge-hash-collisions
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c29d711701a13e7986b00db77b933dc347ce127f8f360257c0467c55694e4edf 1573
-module meta meta.wasm sha256:60c4c798a0eac8ca2749b58e6c4c17c5700351c876dcceddf7236b78e3d6cb47 1445 kind=0
-module fn fn.wasm sha256:5e500b1d9e0dac5ed521625f3bf1864667a05b7c25cd463c1106c9c2e430fea2 7301 kind=1 arity=68
+module meta meta.wasm sha256:e56c9d6b5a5f0521380fc61a6c14279c70a7c1871ee02750d79d539304369b18 1420 kind=0
+module fn fn.wasm sha256:e36654b6379e2687eb092c31cef300eb72c4fb31b5001e4e9994e290be383134 7293 kind=1 arity=68
 leaf meta 0 "cohost.core/merge-hash-collisions"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -95,4 +95,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/merge-hash-collisions" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.retire/u32
 source vendor/eve/src/eve/retire.cljc
 span sha256:cbc370a937b48392a5778e72e3cbd7b6e9e1b36480376acf4a856ffee82f2a2c 41
-module meta meta.wasm sha256:e5bdf3f5df89ffcf6a634837341a388790d7b07a08a5f8ee63e5f685b250b600 722 kind=0
+module meta meta.wasm sha256:2d0c8975d24911a802ab1095bd7abb9e2b6e90c9bfb2b6b596f4af31120cb1a6 706 kind=0
 module fn fn.wasm sha256:f196552a01c0a072b1d3d913415735854795e6fd21a71c595110bba21f096844 698 kind=1 arity=65
 leaf meta 0 "eve.retire/u32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.retire/u32" ["off"] [1 :op "bit-and" ["raw" "raw"] [2 :var "off"] [3 :const 4294967295]]]
 cost none :overflow 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

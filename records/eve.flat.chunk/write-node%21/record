@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/write-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:773787880a6e938314fc717c56d49f0c2a067d697da0531ae3c4082703730ce3 3433
-module meta meta.wasm sha256:f14099f658f35e03329d4cc968bed42719b95275f2962a91efd21cc37cda0261 909 kind=0
+module meta meta.wasm sha256:cfd524b3aa8fecc496afb9a19533999c66a5c41704bab4ad161cf8294ed0727e 893 kind=0
 module value value.wasm sha256:1d48bda795b29f2ded4e164a0fb71cd0c3c45063530bd51f52581bc77bc3381a 521 kind=2
-module meta.1 meta.1.wasm sha256:d96000d716e2079f048992f0a38c185ba02b20475e8188092f43bba7a3f2a37f 704 kind=0
-module fn fn.wasm sha256:af9e7b7203ed9e3d55ed2398293bc2f6903d52970f34c1f2c403825dbd938c26 27413 kind=1 arity=67
+module meta.1 meta.1.wasm sha256:c5a3c421c68697d3685311eb75c485b399ff0fe54146ba836376cd15781e135e 694 kind=0
+module fn fn.wasm sha256:b7a128fcfda753d24cf006c7d1a38b36b54c19648bd6ca8d707da9e4e2f2fa09 27411 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -146,4 +146,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/write-node!" ["w" "cx" "rep"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

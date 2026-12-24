@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/lazy-seq-named" ["thunk" "cname"] [1 :let "b" [2 :any "no-axiom vs.core/frame-create"] [3 :let "a" [4 :any "no-axiom vs.core/rt-atom-new"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

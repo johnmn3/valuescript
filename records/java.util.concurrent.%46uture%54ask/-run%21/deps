@@ -6,10 +6,7 @@ first
 get
 java.util.concurrent.FutureTask/-call-task
 second
-vs.core/prog-h-state-swap-stmt2
+vs.core/prog-h-state-swap-plain2
 vs.core/rt-kvmap-own
-vs.core/rt-win-open
-vs.core/rt-win-q1
-vs.core/rt-win-q2
 vs.macros/defn-core
 vs.macros/when-core

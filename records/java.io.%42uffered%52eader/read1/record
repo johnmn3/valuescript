@@ -2,7 +2,7 @@ vs-record 1
 name java.io.BufferedReader/read1
 source src/java/io/BufferedReader.vs
 span sha256:eccba32e324c708b79d95c5ef62ccd2776c167e7889860b9d03ba45a3d33880d 353
-module fn fn.wasm sha256:359baf52da021d8c887e4a02553f4e309634b1266a51ac57e0b05ce4ae7c97b0 2289 kind=1 arity=66
+module fn fn.wasm sha256:96e031237353e277f8bdb8747f952a2985d37820bf2082ed61075432a6e4b7df 2281 kind=1 arity=66
 leaf fn 0 "deref"
 leaf fn 1 "\x02:nx"
 leaf fn 2 "get"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.BufferedReader/read1" ["st" "len"] [1 :let "s" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom >="] [5 :if [6 :let "and__0" [7 :any "no-axiom >="] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom <"] [12 :if [13 :var "and__1"] [14 :any "no-axiom not"] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :call "java.io.Reader/-read-chars" [18 :any "no-axiom get"] [19 :var "len"]] [20 :any "op do"]] [21 :call "java.io.BufferedReader/read1-buffered" [22 :var "st"] [23 :var "len"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

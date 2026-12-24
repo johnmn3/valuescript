@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/exception-message
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:833605041d50a93dfe3ec16cca68624c4d89ecbcdf48ed8069b1df40c4b9c1c9 57
-module meta meta.wasm sha256:558fde87cc1340102de8e44de055c10ea46c6edce979863e8e66db6c000c5eed 756 kind=0
-module fn fn.wasm sha256:8077b6db59cb0aa6e1c1518913024c96ffcace045ab6b09976617511e12249df 1615 kind=1 arity=65
+module meta meta.wasm sha256:86ca6b81602ada60f752b554c6443a7c548d77cd1e8b806624d18d9f99b33434 740 kind=0
+module fn fn.wasm sha256:f41c2711a78817432f1ba7dba3434617b0a3f810f36d06bbe41b8b575f6364b3 1473 kind=1 arity=65
 leaf meta 0 "cohost.adapter/exception-message"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/exception-message" ["e"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

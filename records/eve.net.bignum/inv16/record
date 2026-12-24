@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/inv16
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:15e1f8a30e19d75429c65a5d2bb1676ba377128a43f7a3291657cb1d29fda25d 180
-module meta meta.wasm sha256:9a76838c9cd456a2b910c97a67a4796a07377ecdbeacef417f661a111f8ade71 875 kind=0
+module meta meta.wasm sha256:88f1f6949f3b20396a9a92313bb7c41c0882c102fee29348a84f1bfb4f916c34 858 kind=0
 module fn fn.wasm sha256:b6aca2435080a0ca38a8db37ddc4844fbcc8442a525043d1c4182c074e35e215 952 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/inv16"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/inv16" ["x"] [1 :loop [["y" [2 :var "x"]] ["i" [3 :const 0]]] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :var "y"] [7 :recur [8 :any "no-axiom vs.core/num-mod"] [9 :op "inc" ["raw"] [10 :var "i"]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

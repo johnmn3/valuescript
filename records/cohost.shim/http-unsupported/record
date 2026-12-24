@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/http-unsupported
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5dee745b3082c2f72b930fc208fa48544e4c90710d1c7025a788d76bac06eaae 138
-module meta meta.wasm sha256:602ca9a7463f67da86c7585592fcda389223e37589e3c51f5cabe6ed3e305fe6 811 kind=0
+module meta meta.wasm sha256:8410b6521cdc3d960a6c38568bebf59c1c09407cf2768a6a5f3a355e27a7a946 794 kind=0
 module fn fn.wasm sha256:8bfe083555f88d04571efecd5138d36dc4c15b3e49a9ed1b3c033bdde8bdf69e 589 kind=1 arity=65
 leaf meta 0 "cohost.shim/http-unsupported"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/http-unsupported" ["what"] [1 :any "op throw"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

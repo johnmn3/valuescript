@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/find
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4843863e5c41d39675e2e67569d8a5f8056d047e1dfeeb4a92ab287552d1ad63 194
-module meta meta.wasm sha256:d5f085f44652fa6df812dbfbe6e093daa00ab66413d4375a71b42e985d048655 866 kind=0
+module meta meta.wasm sha256:203da5631f2def759e67c95aadf486b9f7af0f99a2dae30bb8f552031272d281 947 kind=0
 module fn fn.wasm sha256:fe42082d2ee3798116eeddab6240e68c7f87f0db5e74487ecee7137d46169521 477 kind=1 arity=66
 leaf meta 0 "cohost.core/find"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,12 +22,15 @@ leaf meta 14 "Returns the map entry for key, or nil if key not present."
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-find"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :cohost/kind] t8] [:Get t0 [:key :memory/scope] [:atom t2]] [:Get t0 [:key :memory/state] [:atom t4]] [:Get t0 [:key :memory/state] [:atom t6]] [:Get t0 t1 t9] [:Get t2 [:key :closed] t3] [:Get t4 [:key :root] t5] [:Get t6 [:key :sealed] t7]] [:fn [[t0 t1] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/find" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

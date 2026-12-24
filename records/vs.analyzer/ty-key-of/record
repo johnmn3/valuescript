@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-key-of
 source src/vs/analyzer.vs
 span sha256:6c7de561991395da74afa1dc7ffd01d837307191cfaca0c5b4ede9dbf47fc295 242
-module fn fn.wasm sha256:33ef8b439687443b7fb87b5e5112b8402607945920128c9b3a19e4d5f840527c 1076 kind=1
+module fn fn.wasm sha256:60e38b26bb59a97019ccdce5c42d9674613217237e3f93e49cd928da20bccafe 1074 kind=1
 leaf fn 0 "vector?"
 leaf fn 1 "count"
 leaf fn 2 "values-equal"
@@ -11,8 +11,8 @@ leaf fn 4 ":key"
 leaf fn 5 "string?"
 leaf fn 6 "subs"
 leaf fn 7 ":"
-leaf fn 8 "$bad"
-leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "$bad"
 leaf fn 10 "vs.analyzer/ty-term-of"
 inline vs.analyzer/ty-bad
 inline vs.analyzer/ty-keyword?
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-key-of" ["raw"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom ="] [7 :const :other]] [8 :if [9 :call "vs.analyzer/ty-keyword?" [10 :any "no-axiom nth"]] [11 :any "vector-items"] [12 :call "vs.analyzer/ty-bad"]] [13 :call "vs.analyzer/ty-term-of" [14 :var "raw"]]] [15 :call "vs.analyzer/ty-term-of" [16 :var "raw"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

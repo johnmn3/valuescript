@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/invoke
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ffc883364ec742186cb536598dcf7710c4303565be4221a91edded48a6e7231f 113
-module meta meta.wasm sha256:3186807a9affd6b23efb2577772ce3477c5d50c0a69d8a535c94d57cfe019660 808 kind=0
+module meta meta.wasm sha256:dcd85c4d166140cd9e4f71df842c1bf2e28b5719f7eed0e012e047b86617d921 792 kind=0
 module fn fn.wasm sha256:5d3c6204cf9ca3e5ee042670e3187c9ff8854f51cccdfb6d1de992721d2cc4d3 512 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:027460bafc58005c66e927bdea6983d3d5e376530b4aa8f1a6bcae58af113e51 474 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:9611a5050dabeb1b35a48c71e45f46569302f362f50a507f846d8a57d337c59e 511 kind=1 arity=67
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/invoke" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

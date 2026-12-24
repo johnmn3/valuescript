@@ -5,16 +5,16 @@ span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 221
 order 1
 module value value.wasm sha256:398d849f508c1699a4e3f4f6bd31f0044cc0c2c25b11c607234a558f8341154a 603 kind=2
 module meta meta.wasm sha256:27f848388f3d7bc3ff1a88e76cf23dfcc67389a6c7dede4587c8638044157807 492 kind=0
-module meta.1 meta.1.wasm sha256:34d6b224279282dbee1367e486609de1c64e4b59c8fe9adb550c7ac888affc43 778 kind=0
-module meta.2 meta.2.wasm sha256:6e1891d7885d2f2bb76a762f70ddece34a74435d1f795aa1b73fab3945b13b53 766 kind=0
+module meta.1 meta.1.wasm sha256:f7e3be915364a4ba8c0f2ae37599af6a2c6386eb426b44376c3712a2d98a3c55 761 kind=0
+module meta.2 meta.2.wasm sha256:76cbfa7e3a487f6351feb2290873ed655e659696285e2c324e2766945bfd4e75 749 kind=0
 module meta.3 meta.3.wasm sha256:4f443adab10f6b0c6becc339aa2907d7b29a38503a791a596a407f55a41ef636 558 kind=0
-module meta.4 meta.4.wasm sha256:068f8a623787c24bb604481fd561852590de15d2d9f341790087d5ded6454536 871 kind=0
+module meta.4 meta.4.wasm sha256:d1184745f3b0aff6de127408acf05ed57a50e9e992b45db32222b882493cc8b9 789 kind=0
 module meta.5 meta.5.wasm sha256:630ea1df17368d5cbc404b4a79022a35f146c5eac851a467ede79e8de36ee18e 560 kind=0
-module meta.6 meta.6.wasm sha256:6f6f161719e0d05d60e90c2fbfd65bc25a43e0b2656c634399808b126e7b25a3 880 kind=0
-module meta.7 meta.7.wasm sha256:a53f4c0c0380d89ed80e3e02808603c7be3f271f45e0f1c93afd67d452bb991f 881 kind=0
+module meta.6 meta.6.wasm sha256:a83ad858b65a8e7625bfc5ec2b6bc54b6334ddfea2b42342f2726a7f1b53092e 798 kind=0
+module meta.7 meta.7.wasm sha256:4ddb7765e4a4a3b143c9eef6a7b220acd5a336f8c99ebca1d48ac5cccbe8cf42 799 kind=0
 module meta.8 meta.8.wasm sha256:a93ca7234571aeb08a4291b85a8e9cdafcdcd00932b1b8ae60eab2a2f884e15f 568 kind=0
-module meta.9 meta.9.wasm sha256:5cbf3ae66bca85c2441aa0aca200272fc2c126be5efd6cd988a4b4d32922acc3 885 kind=0
-module meta.10 meta.10.wasm sha256:8a1475df875069a38f404e3005dfb91c2618b99c8146bb1e58787c178943c2d2 1921 kind=0
+module meta.9 meta.9.wasm sha256:a69d07ad1cb8719f31cf2935b47fdaaeb96108ff936feb24196a6d75c4690c3e 803 kind=0
+module meta.10 meta.10.wasm sha256:a83cc0df86626c79e23e20f79e9756f41ba1d17a957bb923be0b27595d881d7c 2014 kind=0
 leaf value 0 "eve.atom/MmapAtom--vs-shape"
 leaf value 1 "eve.atom/MmapAtom"
 leaf value 2 "domain-state"
@@ -65,14 +65,11 @@ leaf meta.4 1 "lookup-value"
 leaf meta.4 2 "vs.core/prog-h-type-key"
 leaf meta.4 3 "identity"
 leaf meta.4 4 "clo-8f84d8956e5bfa06"
-leaf meta.4 5 "vs.core/rt-win-open"
-leaf meta.4 6 "vs.core/rt-win-q1"
-leaf meta.4 7 "vs.core/rt-win-q2"
-leaf meta.4 8 "eve.core/IDeref"
-leaf meta.4 9 "clo-e6b755be82b18eb8"
-leaf meta.4 10 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.4 11 "-deref"
-leaf meta.4 12 "vs.core/prog-h-ptab-put!"
+leaf meta.4 5 "eve.core/IDeref"
+leaf meta.4 6 "clo-e6b755be82b18eb8"
+leaf meta.4 7 "vs.core/prog-h-state-swap-plain2"
+leaf meta.4 8 "-deref"
+leaf meta.4 9 "vs.core/prog-h-ptab-put!"
 leaf meta.5 0 "eve.atom/IEveAtom"
 leaf meta.5 1 "lookup-value"
 leaf meta.5 2 "eve.atom/MmapAtom"
@@ -83,27 +80,21 @@ leaf meta.6 1 "lookup-value"
 leaf meta.6 2 "vs.core/prog-h-type-key"
 leaf meta.6 3 "identity"
 leaf meta.6 4 "clo-f13a189c7c933c69"
-leaf meta.6 5 "vs.core/rt-win-open"
-leaf meta.6 6 "vs.core/rt-win-q1"
-leaf meta.6 7 "vs.core/rt-win-q2"
-leaf meta.6 8 "eve.atom/IEveAtom"
-leaf meta.6 9 "clo-cbc299a5dc12cd18"
-leaf meta.6 10 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.6 11 "-domain-state"
-leaf meta.6 12 "vs.core/prog-h-ptab-put!"
+leaf meta.6 5 "eve.atom/IEveAtom"
+leaf meta.6 6 "clo-cbc299a5dc12cd18"
+leaf meta.6 7 "vs.core/prog-h-state-swap-plain2"
+leaf meta.6 8 "-domain-state"
+leaf meta.6 9 "vs.core/prog-h-ptab-put!"
 leaf meta.7 0 "eve.atom/MmapAtom"
 leaf meta.7 1 "lookup-value"
 leaf meta.7 2 "vs.core/prog-h-type-key"
 leaf meta.7 3 "identity"
 leaf meta.7 4 "clo-333416d61eebb1c2"
-leaf meta.7 5 "vs.core/rt-win-open"
-leaf meta.7 6 "vs.core/rt-win-q1"
-leaf meta.7 7 "vs.core/rt-win-q2"
-leaf meta.7 8 "eve.atom/IEveAtom"
-leaf meta.7 9 "clo-5f14f066766c6a2c"
-leaf meta.7 10 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.7 11 "-atom-slot-idx"
-leaf meta.7 12 "vs.core/prog-h-ptab-put!"
+leaf meta.7 5 "eve.atom/IEveAtom"
+leaf meta.7 6 "clo-5f14f066766c6a2c"
+leaf meta.7 7 "vs.core/prog-h-state-swap-plain2"
+leaf meta.7 8 "-atom-slot-idx"
+leaf meta.7 9 "vs.core/prog-h-ptab-put!"
 leaf meta.8 0 "eve.core/IPrintWithWriter"
 leaf meta.8 1 "lookup-value"
 leaf meta.8 2 "eve.atom/MmapAtom"
@@ -114,14 +105,11 @@ leaf meta.9 1 "lookup-value"
 leaf meta.9 2 "vs.core/prog-h-type-key"
 leaf meta.9 3 "identity"
 leaf meta.9 4 "clo-7501a76c58223fa5"
-leaf meta.9 5 "vs.core/rt-win-open"
-leaf meta.9 6 "vs.core/rt-win-q1"
-leaf meta.9 7 "vs.core/rt-win-q2"
-leaf meta.9 8 "eve.core/IPrintWithWriter"
-leaf meta.9 9 "clo-19612b4c5e566f94"
-leaf meta.9 10 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.9 11 "-pr-writer"
-leaf meta.9 12 "vs.core/prog-h-ptab-put!"
+leaf meta.9 5 "eve.core/IPrintWithWriter"
+leaf meta.9 6 "clo-19612b4c5e566f94"
+leaf meta.9 7 "vs.core/prog-h-state-swap-plain2"
+leaf meta.9 8 "-pr-writer"
+leaf meta.9 9 "vs.core/prog-h-ptab-put!"
 leaf meta.10 0 "eve.atom.MmapAtom"
 leaf meta.10 1 "\x02:super"
 leaf meta.10 2 "\x02:interfaces"
@@ -160,12 +148,14 @@ leaf meta.10 34 "-pr-writer"
 leaf meta.10 35 "clo-7fe463db5f1530dd"
 leaf meta.10 36 "toString"
 leaf meta.10 37 "clo-723e69ab45a3d680"
-leaf meta.10 38 "vs.core/rt-kvmap-own"
-leaf meta.10 39 "zipmap"
-leaf meta.10 40 "vs.interop/register-class!"
+leaf meta.10 38 "vs.core/rt-ds-lit"
+leaf meta.10 39 "vs.core/rt-ds-put"
+leaf meta.10 40 "vs.core/rt-kvmap-ds"
+leaf meta.10 41 "zipmap"
+leaf meta.10 42 "vs.interop/register-class!"
 type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/MmapAtom--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

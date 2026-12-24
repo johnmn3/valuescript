@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/split-once
 source vendor/cohost/src/cohost/http.cljc
 span sha256:06362378e2a5a95eb4c91750b426b07c4b0c8bbdfab752747b04b86c344184e3 157
-module meta meta.wasm sha256:fe11894db3f61c37464f428efc916d9eb68dc47f07dc74774c049b16770ffe01 895 kind=0
-module fn fn.wasm sha256:73f3d99e6b684e20d846a9a5e1a27f072bec5b175606d5cca39166bbbd5564c8 2130 kind=1 arity=66
+module meta meta.wasm sha256:59c652ca7e95d71a5ebe21a9dfa6c697c83a0b1592bd9f3de5eb12cd962c652c 878 kind=0
+module fn fn.wasm sha256:a61e10cf47c8ee2ccd04caefff31e9e0845490b229bd37211439839deec53a90 1986 kind=1 arity=66
 leaf meta 0 "cohost.http/split-once"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/split-once" ["s" "sep"] [1 :let "if_let__0" [2 :call "cohost.http/idx" [3 :var "s"] [4 :var "sep"]] [5 :if [6 :var "if_let__0"] [7 :let "i" [8 :var "if_let__0"] [9 :any "vector-items"]] [10 :any "vector-items"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

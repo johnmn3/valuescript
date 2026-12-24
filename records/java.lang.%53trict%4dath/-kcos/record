@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/-kcos
 source src/java/lang/StrictMath.vs
 span sha256:249a21f3ae9892885e267e5a79590708c9ab98ebc328570efd6b65c7115336d6 917
-module fn fn.wasm sha256:e5ee030f9da1114a54556a50cc82e02b6dbf6c505331b5c19624f97c22f2ffec 4781 kind=1 arity=66
+module fn fn.wasm sha256:297e8b1307f797ea0f66ea8a53c02c90fd58f7c875596438f45be21397a40307 4775 kind=1 arity=66
 leaf fn 0 "NaN?"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "values-equal"
@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StrictMath/-kcos" ["x" "y"] [1 :let "ix" [2 :any "no-axiom bit-and"] [3 :if [4 :any "no-axiom <"] [5 :const :other] [6 :let "z" [7 :any "no-axiom *"] [8 :let "r" [9 :any "no-axiom *"] [10 :if [11 :any "no-axiom <"] [12 :any "no-axiom -"] [13 :let "qx" [14 :if [15 :any "no-axiom >"] [16 :const :other] [17 :call "java.lang.StrictMath/-from-words" [18 :any "no-axiom -"] [19 :const 0]]] [20 :let "hz" [21 :any "no-axiom -"] [22 :let "a" [23 :any "no-axiom -"] [24 :any "no-axiom -"]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,17 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-typed-raw-note!
 source src/vs/jit_wasm.vs
 span sha256:f1caf2270b6823a8d8ddadbf86dea236a8f6d4f07a92f4f1a1f9bbfda5e67612 178
-module fn fn.wasm sha256:da3fa66f9a464169c0373c7b01a2eb1f6558eced35c50de1a303713549e40be7 692 kind=1
+module fn fn.wasm sha256:263ec2809bc34f124a302cfc6f0ac6cc8992d1a27c11da032ce0eb0d823f8be5 714 kind=1
 leaf fn 0 "vs.jit-wasm/w5-typed-raw-watch"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "some?"
 leaf fn 4 "nth"
 leaf fn 5 "contains?"
-leaf fn 6 "reset!"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "reset!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-typed-raw-note!" ["slot"] [1 :let "w" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

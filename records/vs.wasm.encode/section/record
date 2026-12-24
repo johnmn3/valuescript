@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/section
 source src/vs/wasm/encode.vs
 span sha256:0b31e8c5f0adff663502e788b08518c9867bff04395dc3ce8a66d73732a45a95 88
-module fn fn.wasm sha256:f19cbe4f3cb8f73a1c7bb09b84af78be55c1f5a6b1684857206888d2ee9f2d77 1126 kind=1
+module fn fn.wasm sha256:c7bbdf78a3acaa36c18c8f7e2cf2951df80ec1ba67960eb7fbbfdf9415748e7b 1146 kind=1
 leaf fn 0 "vs.wasm.encode/od-byte-state"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,10 +10,11 @@ leaf fn 3 "second"
 leaf fn 4 "aget"
 leaf fn 5 "count"
 leaf fn 6 "vs.wasm.encode/od-uleb"
-leaf fn 7 "nth"
-leaf fn 8 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 9 "vs.wasm.encode/__vs-rt-strput"
-leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "nth"
+leaf fn 9 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 10 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 11 "vs.core/rt-lng-bits"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 type 1 [:all [t0] [[:Counted t0]] [:fn [[:long t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
@@ -22,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/section" ["id" "payload"] [1 :call "vs.wasm.encode/bcat" [2 :any "vector-items"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

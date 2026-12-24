@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/map?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:bc7953c129fb58471b6f93f87b186a82333dfb0b57d394831ff1072399fec235 178
-module meta meta.wasm sha256:af527892d51f716c21b41c019f8948a58d6e11940a5a96b0dbbfe4ca9f46b08a 837 kind=0
+module meta meta.wasm sha256:fa493bf83a33760b98c933b0c41328314db2f9a168e3b4b3133bac871023bb20 918 kind=0
 module fn fn.wasm sha256:d8058644927e1569032c9df2699d1d019a3aa998346086a0ae70ca40b16b0f9c 489 kind=1 arity=65
 leaf meta 0 "cohost.core/map?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Return true if x implements IPersistentMap"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.IPersistentMap"
 leaf fn 1 "cohost.shim/instance-of?"
 inline cohost.core/is$clojure_lang_IPersistentMap
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/map?" ["x"] [1 :call "cohost.core/is$clojure_lang_IPersistentMap" [2 :var "x"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

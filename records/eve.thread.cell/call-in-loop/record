@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/call-in-loop
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:9b68916b44129f672708c3997bc2e8ab5b83e8068487c69774d97ee4c28fc1e9 381
-module meta meta.wasm sha256:527ae76e64352c9e92de4aba88b5dd1ac9fc561d5bfca541a8217a1c53bc03f0 1007 kind=0
-module fn fn.wasm sha256:40ab8dd023d825d2831b4f56ddf820edd36bf6f9363e0064e578066262f64201 1095 kind=1 arity=66
+module meta meta.wasm sha256:7521f241d05668f6a0b302c99ed0c8fc5841f54e851e3f2edd2526d57355f70f 991 kind=0
+module fn fn.wasm sha256:4e7c46565afb22f83f61a7c00af3f09c979b9928c55c7004fe8f5fa4c992bc30 1085 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/call-in-loop"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/call-in-loop" ["member" "f"] [1 :if [2 :any "op var"] [3 :any "op call"] [4 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

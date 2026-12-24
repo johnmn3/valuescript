@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/ed25519-sign
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:3c463ce656aec66a3c02c5a6a4c057a659cc54fa88c66c86562f814d0babe4ac 256
-module meta meta.wasm sha256:75ff09d816542f0991bca8fde588d0e1354eaba3b138863f54b09b8f380c8dc7 906 kind=0
-module fn fn.wasm sha256:bcf0f81100412cfdad2e605bf619b3138ace0541dffaa9f81528b7adc625559a 1744 kind=1 arity=66
+module meta meta.wasm sha256:49deb863fc408e3679ae460bbac7c91fde051529cdadcd9621ae129eb51d4215 890 kind=0
+module fn fn.wasm sha256:9785820053a7400760ca43c46dd84d55b84fbfa46510d2797599cb764d326d99 1734 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/ed25519-sign" ["seed" "msg"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-ed25519-sign"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

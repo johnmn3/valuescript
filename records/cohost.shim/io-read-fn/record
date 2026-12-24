@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/io-read-fn
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9cd8b3962ae7705b19457a3ab386cffdbfee399bab21b448af1d59bcc134d273 945
-module meta meta.wasm sha256:d8a2cc09830d24269487c0975034e5869a384ddcdbd858f679c47e129a44f5aa 915 kind=0
-module fn fn.wasm sha256:fa9684a0b2b95cc72aa27f1bd0d808fba005bbb7a0c885c4fed4bc076400f670 10275 kind=1 arity=66 rest=1
+module meta meta.wasm sha256:697cf8715b72989e6ec8d717a273da9836a1532027a47b4b5fab9e1e583efbfe 898 kind=0
+module fn fn.wasm sha256:c7af6d41cf6012b6f1d3c8dc4f094d3460d45945e95f27a574662c67f88ff4b6 10146 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.shim/io-read-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,40 +54,37 @@ leaf fn 26 "cohost.shim/h-char-code"
 leaf fn 27 "vs.core/rt-count-raw"
 leaf fn 28 "vs.core/char-count"
 leaf fn 29 "first"
-leaf fn 30 "nth"
-leaf fn 31 "cohost.io/read-chars!"
-leaf fn 32 "vs.core/num-pos?"
-leaf fn 33 "vs.core/num-add"
-leaf fn 34 "vs.core/rt-nth-door"
-leaf fn 35 "vs.core/prog--nth--2"
-leaf fn 36 "aset"
-leaf fn 37 "vs.core/num-lt"
-leaf fn 38 "cohost.io/input-stream-kinds"
-leaf fn 39 "\x02:cohost.io/socket-input"
-leaf fn 40 "cohost.io/socket-read-byte!"
-leaf fn 41 "cohost.io/read-byte-whole!"
-leaf fn 42 "cohost.io/read-bytes!"
-leaf fn 43 "vs.core/num-gt"
-leaf fn 44 "vs.core/num-sub"
-leaf fn 45 "\x02:method"
-leaf fn 46 "\x01read"
-leaf fn 47 "vs.core/rt-vec-lit"
-leaf fn 48 "vs.core/rt-win-open"
-leaf fn 49 "vs.core/rt-win-q1"
-leaf fn 50 "vs.core/rt-win-q2"
-leaf fn 51 "cohost.shim/runtime-misses"
-leaf fn 52 "update"
-leaf fn 53 "vs.core/num-inc"
-leaf fn 54 "fnil"
-leaf fn 55 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 56 "cohost.shim: no shim for "
-leaf fn 57 "pr-str"
-leaf fn 58 "vs.core/rt-str2-door"
-leaf fn 59 "vs.core/prog--str--2"
-leaf fn 60 "\x02:cohost/missing"
-leaf fn 61 "vs.core/rt-kvmap-own"
-leaf fn 62 "ex-info"
-leaf fn 63 "throw-error"
+leaf fn 30 "vs.core/rt-vec-lit"
+leaf fn 31 "nth"
+leaf fn 32 "cohost.io/read-chars!"
+leaf fn 33 "vs.core/num-pos?"
+leaf fn 34 "vs.core/num-add"
+leaf fn 35 "vs.core/rt-nth-door"
+leaf fn 36 "vs.core/prog--nth--2"
+leaf fn 37 "aset"
+leaf fn 38 "vs.core/num-lt"
+leaf fn 39 "cohost.io/input-stream-kinds"
+leaf fn 40 "\x02:cohost.io/socket-input"
+leaf fn 41 "cohost.io/socket-read-byte!"
+leaf fn 42 "cohost.io/read-byte-whole!"
+leaf fn 43 "cohost.io/read-bytes!"
+leaf fn 44 "vs.core/num-gt"
+leaf fn 45 "vs.core/num-sub"
+leaf fn 46 "\x02:method"
+leaf fn 47 "\x01read"
+leaf fn 48 "cohost.shim/runtime-misses"
+leaf fn 49 "update"
+leaf fn 50 "vs.core/num-inc"
+leaf fn 51 "fnil"
+leaf fn 52 "vs.core/prog-h-state-swap-plain4"
+leaf fn 53 "cohost.shim: no shim for "
+leaf fn 54 "pr-str"
+leaf fn 55 "vs.core/rt-str2-door"
+leaf fn 56 "vs.core/prog--str--2"
+leaf fn 57 "\x02:cohost/missing"
+leaf fn 58 "vs.core/rt-kvmap-own"
+leaf fn 59 "ex-info"
+leaf fn 60 "throw-error"
 inline cohost.io/input-stream-value?
 inline cohost.io/read-byte!
 inline cohost.io/reader-value?
@@ -98,4 +95,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/io-read-fn" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

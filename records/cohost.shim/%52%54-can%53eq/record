@@ -3,7 +3,7 @@ name cohost.shim/RT-canSeq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:78181d72f71f148b597a73f5369945df46425277dc11d2bb1038fcec3405b5d3 341
 module meta meta.wasm sha256:eef37ffb8c7fb94606ab7e1d734d3f37081e0846421c5d6a9c396182565ffd71 489 kind=0
-module fn fn.wasm sha256:9b1daf4f9b6b3a9b6d3a7307e38f238a63c3bbdde4da96e62c98fd5d8789171b 4598 kind=1 arity=65
+module fn fn.wasm sha256:98aeb18ca900f4626b801eed77c1c5ce5ee31823c7b544843f54b38f83dbb9df 4456 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-canSeq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/RT-canSeq" ["x"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "or__0" [10 :call "cohost.adapter/seqable?*" [11 :var "x"]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :let "callee__v" [17 :any "op var"] [18 :any "op call"]] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :call "cohost.adapter/mlist?" [24 :var "x"]] [25 :if [26 :var "or__2"] [27 :var "or__2"] [28 :any "no-axiom boolean"]]]]]]] [29 :var "and__1"]]] [30 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

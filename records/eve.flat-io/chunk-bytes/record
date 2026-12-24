@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/chunk-bytes
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:4a1ad1aa44c91172082f67cb51ab792dbb1d9d0d64ee1eb246fef327a979867f 72
-module meta meta.wasm sha256:58a7b43adc815c414fb5481cf92ef30dba6ce48adec8189ee3a7a0a0a2944b13 833 kind=0
+module meta meta.wasm sha256:1b3345357f362aa355daf36dcc8b24a3acbc188c239ff8c1d77119c84cb9b344 817 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 leaf meta 0 "eve.flat-io/chunk-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

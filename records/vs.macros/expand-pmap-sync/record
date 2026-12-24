@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/expand-pmap-sync" ["f" "coll" "combiner"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :call "vs.macros/-throw-err" [8 :const :other]] [9 :if [10 :call "vs.macros/-defined?" [11 :var "combiner"]] [12 :call "vs.macros/-list4" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :var "f"] [16 :var "coll"] [17 :var "combiner"]] [18 :call "vs.macros/-list3" [19 :call "vs.macros/-sym" [20 :const :other]] [21 :var "f"] [22 :var "coll"]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

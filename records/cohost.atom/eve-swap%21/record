@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/eve-swap!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:74174def8929c61531b027c09fe5dbd7f69a2771a408e9d397ac05ec78c38eb2 917
-module meta meta.wasm sha256:83427b4123f80320453cb9928e735c4ec808b0281ca1521484fb897d237d6aea 1215 kind=0
+module meta meta.wasm sha256:a7a29b082a87d0b58df6e79dfb0ddd07b3cd06eab967a1baa4bc96b447681c42 1198 kind=0
 module fn fn.wasm sha256:c67130398724f4385befd67d994e6a49fb774f0fddfd37c3b650e79d06906630 1340 kind=1 arity=67
 leaf meta 0 "cohost.atom/eve-swap!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/eve-swap!" ["a" "f" "args"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "vf" [4 :let "r__gdf34314806_1" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf34314806_1"]]] [10 :let "k" [11 :let "r__gdf34314806_2" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--3"] [16 :var "r__gdf34314806_2"]]] [17 :let "f'" [18 :if [19 :let "or__0" [20 :var "vf"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom clojure.core/not"]]] [25 :fn []] [26 :fn []]] [27 :call "cohost.adapter/try-all" [28 :fn []] [29 :fn []]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

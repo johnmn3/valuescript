@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/cs-object?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:79e88677101a4fce45f9bdf3a5c8dfbd17f9fae788d89deb8e5fce9e3f9f8953 105
-module meta meta.wasm sha256:7ce5dd1d71050975b55a4afe7c23166ca3cc8ffcda368cacf935e47ba25dafa5 796 kind=0
+module meta meta.wasm sha256:7592596ff9edd5a3cae584cbf546a7ce7a2a2f175b81eb75f5bca4d80c6d2a7c 779 kind=0
 module value value.wasm sha256:fbd326f5bf7e20c0d8636fbb8cac0456927017ff6b33fd725ec4ab7596dc095f 517 kind=2
-module meta.1 meta.1.wasm sha256:7bccd92c88855d10648c6958f7e1ba70e1396ca1d0e4800fc63b570553cd0d02 696 kind=0
+module meta.1 meta.1.wasm sha256:d5963d5a2d52ef148eb6d41a5f421588c92a93c2a371bce876097acb6e92e143 686 kind=0
 module fn fn.wasm sha256:b147a0b84a57a489ad89219e1ff64349cae11f71403c25648a565e86fa6150f7 686 kind=1 arity=65
 leaf meta 0 "cohost.shim/cs-object?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/cs-object?" ["x"] [1 :let "and__0" [2 :call "cohost.shim/host-object?" [3 :var "x"]] [4 :if [5 :var "and__0"] [6 :any "no-axiom boolean"] [7 :var "and__0"]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

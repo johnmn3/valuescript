@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto-io/run
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:357760b1b13bbac191623f270db41549cd03d0540d57db41823cc0cd7ba97cd3 327
-module meta meta.wasm sha256:7f74023033a0b56107f758771557945d4e8e779a25ab1d8bb03c116c9398b616 903 kind=0
-module fn fn.wasm sha256:aa6c7ff03135fcedc7a84884c4cc63795f9404a39236981edf7e3b37d4099557 1851 kind=1 arity=66
+module meta meta.wasm sha256:3c1b8ddcb14cc77c1da69c75f0eb711af0491a820f7bf863bffaa4e234f099c6 887 kind=0
+module fn fn.wasm sha256:0934fa54aaf501959a342ea0c0c36e2dd690bd87bc4722a2f92afb30d3a62e4f 1853 kind=1 arity=66
 leaf meta 0 "eve.crypto-io/run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,23 +35,24 @@ leaf fn 9 "vs.core/rt-nth-door"
 leaf fn 10 "vs.core/prog--nth--2"
 leaf fn 11 "identity"
 leaf fn 12 "\x02:length"
-leaf fn 13 "eve.crypto-io/host-bytes-type"
-leaf fn 14 "vs.interop/type-of"
-leaf fn 15 "identical?"
-leaf fn 16 "alength"
-leaf fn 17 "eve.crypto/"
-leaf fn 18 ": not an eve.bin binary ("
-leaf fn 19 "pr-str"
-leaf fn 20 ") \xe2\x80\x94 a byte vector is made a "
-leaf fn 21 "binary where it is made (eve.net.bytes/of-ints for a literal), never converted here"
-leaf fn 22 "str"
-leaf fn 23 "\x02:type"
-leaf fn 24 "\x02:not-binary"
-leaf fn 25 "\x02:where"
-leaf fn 26 "\x02:got"
-leaf fn 27 "vs.core/rt-kvmap-own"
-leaf fn 28 "ex-info"
-leaf fn 29 "throw-error"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "eve.crypto-io/host-bytes-type"
+leaf fn 15 "vs.interop/type-of"
+leaf fn 16 "identical?"
+leaf fn 17 "alength"
+leaf fn 18 "eve.crypto/"
+leaf fn 19 ": not an eve.bin binary ("
+leaf fn 20 "pr-str"
+leaf fn 21 ") \xe2\x80\x94 a byte vector is made a "
+leaf fn 22 "binary where it is made (eve.net.bytes/of-ints for a literal), never converted here"
+leaf fn 23 "str"
+leaf fn 24 "\x02:type"
+leaf fn 25 "\x02:not-binary"
+leaf fn 26 "\x02:where"
+leaf fn 27 "\x02:got"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "ex-info"
+leaf fn 30 "throw-error"
 inline eve.crypto-io/host-bytes?
 inline eve.crypto-io/refuse
 inline eve.deftype-proto.serialize/bin-length
@@ -62,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto-io/run" ["x" "where"] [1 :if [2 :call "eve.deftype-proto.serialize/bin?" [3 :var "x"]] [4 :let "r" [5 :call "eve.deftype-proto.serialize/bin-run" [6 :var "x"]] [7 :any "vector-items"]] [8 :if [9 :call "eve.crypto-io/host-bytes?" [10 :var "x"]] [11 :any "vector-items"] [12 :call "eve.crypto-io/refuse" [13 :var "x"] [14 :var "where"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

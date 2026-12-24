@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/case-map
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:03e698c3cef73264ea04a8cf21ef17c6f0a28fa2b7dab050695f34e5e62505c3 429
-module meta meta.wasm sha256:8d187da97db14b5c1e21e5e8d5bdce2b40a8a40bc5ee4ba420bc866103c03e6b 1031 kind=0
+module meta meta.wasm sha256:635b627bf42f247b888a8e1623769e94be1c7bb303094839c233e6977ce71be8 1006 kind=0
 module fn fn.wasm sha256:92a578a05e976894c6d4c8415e0803b31d26d01786fe350d1ce4dedf1b902dc5 3884 kind=1 arity=68
 leaf meta 0 "cohost.core/case-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -85,4 +85,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/case-map" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

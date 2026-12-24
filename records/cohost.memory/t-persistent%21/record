@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/t-persistent!
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:66219cb8d67fb5947870f2ac563561072d627f98b26d79495bf1fe1ec774e113 358
-module meta meta.wasm sha256:887798c6f434bd5b1d0967cf232d04a70bfc3360869c13d93f76ba6283f86103 971 kind=0
+module meta meta.wasm sha256:fc4c4da6b841256c746ddf0aaf5134b8cf5563dd14818bfe5e0f8587f6efe1d1 955 kind=0
 module fn fn.wasm sha256:8481f73ce6d3175575c0a2b97b48a0cbbb41e4dd8d01cdff9398939f7fd70238 2236 kind=1 arity=65
 leaf meta 0 "cohost.memory/t-persistent!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/t-persistent!" ["t"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

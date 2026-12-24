@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/release-pending-sends
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:bcf230ffd7061ee5a80d883d5bfb66f84f26ae632930ba2409cecc3f443a0b4d 345
-module meta meta.wasm sha256:3fc14a457eb57e7426dd57fcbe710a86b299eb5c307a52ab677b46ab51430c13 958 kind=0
-module fn fn.wasm sha256:21894b4f158e3e52d84a680544c192a09af269f2dbd6fd74eca86e42f7660042 2021 kind=1 arity=64
+module meta meta.wasm sha256:5f7ca821e8f02a656e2531481f94110cd37f5017d1b8a361cf77ed0c08ca57b8 941 kind=0
+module fn fn.wasm sha256:3f56bec431d486d118253392a52c71e64edb69cc147ce4568b2e0ca64c8f4e18 1939 kind=1 arity=64
 leaf meta 0 "cohost.thread/release-pending-sends"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -36,19 +36,16 @@ leaf fn 12 "vs.core/prog--nth--2"
 leaf fn 13 "\x02:ag"
 leaf fn 14 "vs.core/rt-get-door"
 leaf fn 15 "vs.core/prog--get--2"
-leaf fn 16 "vs.core/rt-win-open"
-leaf fn 17 "vs.core/rt-win-q1"
-leaf fn 18 "vs.core/rt-win-q2"
-leaf fn 19 "\x02:queue"
-leaf fn 20 "cohost.thread/q-conj"
-leaf fn 21 "make-fn-value"
-leaf fn 22 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 23 "cohost.thread/kick!"
-leaf fn 24 "next"
+leaf fn 16 "\x02:queue"
+leaf fn 17 "cohost.thread/q-conj"
+leaf fn 18 "make-fn-value"
+leaf fn 19 "vs.core/prog-h-state-swap-plain3"
+leaf fn 20 "cohost.thread/kick!"
+leaf fn 21 "next"
 inline cohost.thread/release-held!
 type 1 [:fn [[] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.thread/release-pending-sends" [] [1 :if [2 :any "op var"] [3 :let "held" [4 :any "no-axiom deref"] [5 :any "op do"]] [6 :const 0]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

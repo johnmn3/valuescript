@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/with-redefs-fn
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c193973e2d1124dbb9cc853c4e90e5a2cd1207b1c00a0a51d6461952469f3bb0 1459
-module meta meta.wasm sha256:a6afdb6d95fd6fd6ca1f11df9d1c1db95d827ded98f92fc2d800a13f673729ba 1157 kind=0
+module meta meta.wasm sha256:1b79756e8c83bbdcd9947815df18fcd97a861130824dc82fcfbbab96be3416d2 1133 kind=0
 module fn fn.wasm sha256:d34fab257d7e4687ec68cbbb72bc76c44e47523c66626e7b99df98747eb14f91 908 kind=1 arity=66
 leaf meta 0 "cohost.core/with-redefs-fn"
 leaf meta 1 "vs.core/rt-var-of"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/with-redefs-fn" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/h-re-match-full
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1bfa9a78357c00cb8004f1be6de8d1e9af7800d79854d14523177497252984df 64
-module value value.wasm sha256:4ce80d30b67de0d9d3770302b38321b52ec7d359828d3f47fd1fc75825697c9e 1623 kind=2
-module meta meta.wasm sha256:e28a08beab52e6f20cbe51eccf9b9f0b2e2973d65d52c3f606c9a7149ad18b9e 702 kind=0
+module value value.wasm sha256:f0fb862351d688e0a3b54217db74406631188ce396ab8d39c7e46c8307b5fc55 1481 kind=2
+module meta meta.wasm sha256:0e763a3fe06add3c61802d7162a88910b28fae7ae6d9b1e4354d9d2de287a0e1 692 kind=0
 leaf value 0 "cohost.shim/h-re-match-full"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-re-match-full" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

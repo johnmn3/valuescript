@@ -3,7 +3,7 @@ name eve.tally/placed-write-counter
 source vendor/eve/src/eve/tally.cljc
 span sha256:30783584b271d7b6d446bb37e0eca1200a3f01aae3c6f5c7b7dd5c084c099b76 49
 module value value.wasm sha256:adb4e623669ac48cb205468a1bbafca440b08db58528322bd9b4f79db0050ce5 614 kind=2
-module meta meta.wasm sha256:ad736a297a09ce5f5ff32783c7bc88934694c6f098997d150ec42754fedecd22 708 kind=0
+module meta meta.wasm sha256:c465a23911f6765c9620786ab803a684812b602cd33cd91cfa22407553f52d51 698 kind=0
 leaf value 0 "eve.tally/placed-write-counter"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-f6f23472118fe008"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/placed-write-counter" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

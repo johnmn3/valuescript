@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-tagged-literal?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b8fde2154042a365ed9e4cab2036129779d77b04d8cc64ae0ccc24ac8af7610b 126
-module value value.wasm sha256:204bf8c13e21a27b18cfccfc8625650ab116c5a4d94f37c0aee5524a6e6aba78 2575 kind=2
-module meta meta.wasm sha256:6de318133469dc3413f5a0d57c1fb77c3618cdb0f43e6a1be1ebec48c1ce4530 712 kind=0
+module value value.wasm sha256:b62244621f5c53cb321a19b089139ccf5b1724c5b05549a984b6feb0e09c0463 2291 kind=2
+module meta meta.wasm sha256:e2dc7c1a54cabacc07e66b5ab5b1e45fda60c2e63724e28fc5aa842baf1a6f89 702 kind=0
 leaf value 0 "cohost.shim/host-tagged-literal?"
 leaf value 1 "clo-cd0b25004baaff18"
 leaf value 2 "cohost.adapter/installed"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-tagged-literal?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

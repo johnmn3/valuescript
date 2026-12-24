@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/ns-name
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:66f8ed86e0f279d4abbebd42030f9333171199202e69f651806f989307f27081 170
-module meta meta.wasm sha256:aeaff0ad2fdbc3828f71a31748595b183961d8a3d3626137655c4529b835476a 846 kind=0
+module meta meta.wasm sha256:106c215bc6bb99a3504878bd87d05386a566dc0e7e806c73084e0b73cb871300 927 kind=0
 module fn fn.wasm sha256:0635d7d3b497d539be75b362a6bc3ce5c0fb7c44489a518b9feed92daea2666a 524 kind=1 arity=65
 leaf meta 0 "cohost.core/ns-name"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns the name of the namespace, a symbol."
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$getName"
 leaf fn 1 "lookup-value"
 leaf fn 2 "the-ns"
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/ns-name" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

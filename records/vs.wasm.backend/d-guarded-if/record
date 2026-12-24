@@ -17,9 +17,9 @@ leaf fn 10 "vs.compiler-utils/acc-list"
 leaf fn 11 "vs.compiler-utils/form-conj"
 leaf fn 12 "vs.compiler-utils/dsl-list*"
 leaf fn 13 "vs.compiler-utils/dsl-list6"
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2] [:Seqable t1 t3]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-guarded-if" ["env" "gp"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const :other] [4 :const :other] [5 :call "vs.wasm.backend/d-guard-test" [6 :call "vs.jit-wasm/w5-guard-mask" [7 :var "env"]] [8 :call "vs.jit-wasm/w5-guard-smask" [9 :var "env"]] [10 :call "vs.jit-wasm/w5-guard-amask" [11 :var "env"]] [12 :call "vs.jit-wasm/w5-guard-dmask" [13 :var "env"]]] [14 :call "vs.compiler-utils/dsl-list*" [15 :any "op quote"] [16 :call "vs.compiler-utils/form-conj" [17 :call "vs.compiler-utils/acc-list" [18 :any "no-axiom nth"]] [19 :any "no-axiom nth"]]] [20 :any "no-axiom nth"]]]
 cost none :any 2
 layout none
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

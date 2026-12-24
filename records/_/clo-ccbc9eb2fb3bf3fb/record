@@ -2,7 +2,7 @@ vs-record 1
 name clo-ccbc9eb2fb3bf3fb
 source src/clojure/lang/LineNumberingPushbackReader.vs
 span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
-module clo-ccbc9eb2fb3bf3fb clo-ccbc9eb2fb3bf3fb.wasm sha256:d7dbf00b41f79102cfd47306766fd3799de59ce8c38878a93c52ac9df05a320e 977 kind=1 cid=clo-ccbc9eb2fb3bf3fb capc=0 argc=1 arity=65
+module clo-ccbc9eb2fb3bf3fb clo-ccbc9eb2fb3bf3fb.wasm sha256:1aadd508a002748e32211293b2bb7c155193476f48c65dfbd6a7ca494b04d00d 1062 kind=1 cid=clo-ccbc9eb2fb3bf3fb capc=0 argc=1 arity=65
 leaf clo-ccbc9eb2fb3bf3fb 0 "\x02:st"
 leaf clo-ccbc9eb2fb3bf3fb 1 "java.io.LineNumberReader"
 leaf clo-ccbc9eb2fb3bf3fb 2 "vs.interop/construct"
@@ -17,13 +17,16 @@ leaf clo-ccbc9eb2fb3bf3fb 10 "\x02:in"
 leaf clo-ccbc9eb2fb3bf3fb 11 "\x02:pb"
 leaf clo-ccbc9eb2fb3bf3fb 12 "\x02:size"
 leaf clo-ccbc9eb2fb3bf3fb 13 "\x02:closed"
-leaf clo-ccbc9eb2fb3bf3fb 14 "\x02:at-start"
-leaf clo-ccbc9eb2fb3bf3fb 15 "\x02:prev"
-leaf clo-ccbc9eb2fb3bf3fb 16 "\x02:col"
-leaf clo-ccbc9eb2fb3bf3fb 17 "zipmap"
-leaf clo-ccbc9eb2fb3bf3fb 18 "merge"
-leaf clo-ccbc9eb2fb3bf3fb 19 "atom"
-leaf clo-ccbc9eb2fb3bf3fb 20 "clojure.lang.LineNumberingPushbackReader"
-leaf clo-ccbc9eb2fb3bf3fb 21 "assoc"
+leaf clo-ccbc9eb2fb3bf3fb 14 "vs.core/rt-ds-lit"
+leaf clo-ccbc9eb2fb3bf3fb 15 "vs.core/rt-ds-put"
+leaf clo-ccbc9eb2fb3bf3fb 16 "vs.core/rt-kvmap-ds"
+leaf clo-ccbc9eb2fb3bf3fb 17 "\x02:at-start"
+leaf clo-ccbc9eb2fb3bf3fb 18 "\x02:prev"
+leaf clo-ccbc9eb2fb3bf3fb 19 "\x02:col"
+leaf clo-ccbc9eb2fb3bf3fb 20 "zipmap"
+leaf clo-ccbc9eb2fb3bf3fb 21 "merge"
+leaf clo-ccbc9eb2fb3bf3fb 22 "atom"
+leaf clo-ccbc9eb2fb3bf3fb 23 "clojure.lang.LineNumberingPushbackReader"
+leaf clo-ccbc9eb2fb3bf3fb 24 "assoc"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

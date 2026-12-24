@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/regex?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:6cdce23690a5ca3da717c3697b042c08f8f420fcbf2955a5d53eaccf3541e31c 35
-module meta meta.wasm sha256:f2412514796c480faace231b36b961b2826214cc7a6e5cb55543f07364e0df9c 731 kind=0
-module fn fn.wasm sha256:b2263631ada96149915bd2d16d643c8f21797a1f322e1ea21f75cacbbb9dc9cb 1604 kind=1 arity=65
+module meta meta.wasm sha256:e55c4825b14eeb79f5459a6d44da72d51593ee866ba11779dd58ddf1a08b660b 715 kind=0
+module fn fn.wasm sha256:9d17c76a5c834514745e5cdae85dfaeb59fc9d9a96eed6a96b9ce7baca1683bd 1462 kind=1 arity=65
 leaf meta 0 "cohost.adapter/regex?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/regex?" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/read-u32be
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:935a390b4c31c4deb2d743362e6e19ee441c0d8fe2e199a8c619877d2cdd423e 152
-module meta meta.wasm sha256:5f0e13969cad05e7deed58080f177680f595f47da5be5824a7ef752d8ebc2f8a 816 kind=0
+module meta meta.wasm sha256:e00d6fa27018454f6ff6e712dc705249870be1c0b31ee14c1e7a1411ac32ba6a 800 kind=0
 module fn fn.wasm sha256:2ec5a22ccd38ccb5befb77735963c4b46200d17d1e50f98c34a0f694a123bd69 5110 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/read-u32be"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/read-u32be" ["buf" "off"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :op "*" ["raw" "raw"] [3 :call "eve.hamt-util/ubyte" [4 :var "buf"] [5 :var "off"]] [6 :const 16777216]] [7 :op "*" ["raw" "raw"] [8 :call "eve.hamt-util/ubyte" [9 :var "buf"] [10 :op "+" ["box" "box"] [11 :var "off"] [12 :const 1]]] [13 :const 65536]] [14 :op "*" ["raw" "raw"] [15 :call "eve.hamt-util/ubyte" [16 :var "buf"] [17 :op "+" ["box" "box"] [18 :var "off"] [19 :const 2]]] [20 :const 256]] [21 :call "eve.hamt-util/ubyte" [22 :var "buf"] [23 :op "+" ["box" "box"] [24 :var "off"] [25 :const 3]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

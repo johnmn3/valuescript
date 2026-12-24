@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/mapv
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:de9acec32a02f939a730f83ad5ca6172952c4f2d597f6fbdf8a07da1adb55e86 672
-module meta meta.wasm sha256:9e60a106aee2648cc35f3f2f5234b1b25b4fb5f58517001e0d903cb7175bd196 1204 kind=0
+module meta meta.wasm sha256:ab2616e7bf8b1f26874a30e2146ad26b2f8ba751641b0e720cea55b4c6d8c546 1285 kind=0
 module fn fn.wasm sha256:d993174acf95c6551457fc1f012e48d27cd18b79e0f4b97a65912b35073e5cd0 3166 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:bd0f6c051ab3371495dc9945da521c5218db8eadf4ce342ac71e4ad8876dd8a2 602 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:4b4320a4bddad200ec42d771c8ad06f8fa22791bd7eb3690d3bcbfd7421d3875 798 kind=1 arity=68
@@ -29,8 +29,11 @@ leaf meta 19 "Returns a vector consisting of the result of applying f to the\x0a
 leaf meta 20 "\x02:added"
 leaf meta 21 "1.4"
 leaf meta 22 "\x02:static"
-leaf meta 23 "merge"
-leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-kvmap-ds"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/reduce"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-2907428dbaf50884"
@@ -89,4 +92,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/mapv" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

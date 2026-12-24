@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/varint-len
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:55931037195dd705859ec018c8292222b27ebe508a9e85c0ec70b86646e801ca 102
-module meta meta.wasm sha256:b85833b431125d39da6202123c5a15925bbbf17a6e4439a51052c8eb109b6784 736 kind=0
+module meta meta.wasm sha256:6992b6ed6cd7630bdc9a6644d1d9da0ec92506bdf3548d4d097b706f4415c04e 720 kind=0
 module fn fn.wasm sha256:a16827f76d675410c20a1470c79a4a2d33acf231852f752fba025fe2b9f84836 1111 kind=1 arity=65
 leaf meta 0 "eve.flat-io/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/varint-len" ["v"] [1 :loop [["v'1" [2 :var "v"]] ["n" [3 :const 1]]] [4 :if [5 :op "<" ["raw" "raw"] [6 :var "v'1"] [7 :const 128]] [8 :var "n"] [9 :recur [10 :any "no-axiom vs.core/num-ushr"] [11 :op "inc" ["raw"] [12 :var "n"]]]]]]
 cost none :any 10
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

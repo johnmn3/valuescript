@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/host-reducer
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7cf9d8fe520033448c90d755302f9ee830050731ac50770459185d20c5040845 49
-module meta meta.wasm sha256:deb128e4d6f23a83b15812b580a73f6d5afc5ef06d42c0af37b852c7ab715f99 800 kind=0
+module meta meta.wasm sha256:e2592393e581fee359267afda094d72aec65d9548e31327f46d51aeab0b184e2 783 kind=0
 module fn fn.wasm sha256:3c45e6a7d64ccd4e567c327218a939338a460abc737671352ba0a7615c1b1f3f 583 kind=1 arity=65
 leaf meta 0 "cohost.shim/host-reducer"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-reducer" ["f"] [1 :let "c__gdf1202586860_0" [2 :any "no-axiom deref"] [3 :let "k__gdf1202586860_0" [4 :var "f"] [5 :let "d__gdf1202586860_0" [6 :var "f"] [7 :let "r__gdf1202586860_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--3"] [12 :var "r__gdf1202586860_0"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

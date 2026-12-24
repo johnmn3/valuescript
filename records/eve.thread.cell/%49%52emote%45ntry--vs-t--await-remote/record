@@ -7,12 +7,12 @@ module value value.wasm sha256:35a8ecb62ff1a619b7a9c8a90f78a117a60112ab871e4b0f9
 module meta meta.wasm sha256:a7f1844c2d2e049381309fa960052401cb781740d88266a0c9f9685f77ea6a2b 513 kind=0
 module meta.1 meta.1.wasm sha256:5c12143bcdb452cbc867e0f56b4a110139ad8e858c2cd199ba88d95c78f0df6e 610 kind=0
 module meta.2 meta.2.wasm sha256:47c0d6e3206748d702ad7eb2bf5d150bbb3ff26210ce1ed79c93995e7b27d55d 570 kind=0
-module meta.3 meta.3.wasm sha256:4794eb362705f5fef84d2f45952e08333fff89cbc3c0aecbced63005280381e4 769 kind=0
+module meta.3 meta.3.wasm sha256:f539a3bd785604716f2e9057483a7276089dda82c11dfce74876a857bf0eace0 752 kind=0
 module value.1 value.1.wasm sha256:69c86a4e994db78c4b810a1ac436d6e86e50ea297ad4d0e874ffe407c80cf1c9 511 kind=2 fname=eve.thread.cell%2f%49%52emote%45ntry--vs-t--cancel-remote%21
 module meta.4 meta.4.wasm sha256:86afe785d94b4882af57eb85a365c13fbf1f6b4fe63ea7948c261fb4483ebd23 515 kind=0
 module meta.5 meta.5.wasm sha256:24ffd316a94482e0ccb6ae2f9cb63a6cd266a9ac8c0b909b37f3276ab8922a0a 612 kind=0
 module meta.6 meta.6.wasm sha256:710114b53b982bf56fc9dd767b52a656ae9f108b5f5a4b0702d2643972d28fc3 574 kind=0
-module meta.7 meta.7.wasm sha256:db348cb502bfe0c725c4f20157a77ae0f5a5f3235bd40ee1dfcccfe4c7b2fa7f 757 kind=0
+module meta.7 meta.7.wasm sha256:a52c310826072189dbd9b7d357bb51263ab818e3f34f65e336cf645c155b9dcc 741 kind=0
 leaf value 0 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -77,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/IRemoteEntry--vs-t--await-remote" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

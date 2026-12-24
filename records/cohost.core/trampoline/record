@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/trampoline
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c054a393b419e2c7aaf2c9c294f698c6d3a2c4c9b172bff3e552c0fb46fd5bfb 640
-module meta meta.wasm sha256:b03648bd8be58e5bf5486b760fde058680ae8fae06d92fe90e9ead8f8b82c740 1263 kind=0
+module meta meta.wasm sha256:a0516573ca22eddf5d9c1fcc367a0f0c921bcb1a4adfc1a0edbffc2c7b9b47bb 1344 kind=0
 module fn fn.wasm sha256:3cf7d2084312675f7d037d2b64a243ad0631cc1588a68c2bd56014893a88b470 643 kind=1 arity=65
 leaf meta 0 "cohost.core/trampoline"
 leaf meta 1 "vs.core/rt-var-of"
@@ -23,8 +23,11 @@ leaf meta 15 "trampoline can be used to convert algorithms requiring mutual\x0a 
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.Fn"
 leaf fn 1 "cohost.shim/instance-of?"
 inline cohost.core/fn?
@@ -33,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/trampoline" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

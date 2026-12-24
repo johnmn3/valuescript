@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/io.cljc
 span sha256:e7925f5b9dd59adc2d1dc1c549df3deacc524c6d22156e35a5a6a6b8b029c7df 129
 module value value.wasm sha256:fc892f13480b0d8ab48c9d542760c20a345271d46c636efb42386e657e056424 491 kind=2
 module meta meta.wasm sha256:037d9783df41de42945ea2a9ec49dcd1cbb71d01c3d861e1f9c59d4aa604af1e 486 kind=0
-module meta.1 meta.1.wasm sha256:accecbb9738fb5d2af8ddff9e01c7099074c33097cc7f6169b870cdac9109228 757 kind=0
+module meta.1 meta.1.wasm sha256:57ef0b9e23d6c124206e44c1d39539f380ae6e8894295a8aaf87c768d8734577 741 kind=0
 leaf value 0 "cohost.io/SocketValue"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/SocketValue" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/lock-try!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bd459b215c96c486b1cd7f9add49192977da0734e1f943dbbd644a1a014f1eee 267
-module meta meta.wasm sha256:25f75315a1cafb2de0dcb0c62ebe5c57aade377b95f2cdea8adb6ee21cb387d5 794 kind=0
-module fn fn.wasm sha256:c9e022dffbf161dee461c35d9cdfe65a321603230737cd244dd672705c08c544 1296 kind=1 arity=65
+module meta meta.wasm sha256:0eaac5cac6914230d3eba09c9a9275f4d6f07bed1bfb97ceccf39f4d9fb2382e 777 kind=0
+module fn fn.wasm sha256:9963e86f89ca2f6e2455e4a13ac06c31f55adf640080293c730fda31be598663 1175 kind=1 arity=65
 leaf meta 0 "cohost.shim/lock-try!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,15 +32,12 @@ leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "compare-and-set!"
 leaf fn 10 "boolean"
 leaf fn 11 "identical?"
-leaf fn 12 "vs.core/rt-win-open"
-leaf fn 13 "vs.core/rt-win-q1"
-leaf fn 14 "vs.core/rt-win-q2"
-leaf fn 15 "update"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 12 "update"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "vs.core/prog-h-state-swap-plain4"
 type 1 [:all [t0] [[:Get t0 [:key :state] [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]]] [:fn [[t0] [:any [:no-summary "boolean"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/lock-try!" ["x"] [1 :let "st" [2 :let "r__gdf984131823_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf984131823_0"]]] [8 :let "me" [9 :let "callee__v" [10 :any "op var"] [11 :any "op call"]] [12 :let "cur" [13 :any "no-axiom deref"] [14 :if [15 :any "no-axiom nil?"] [16 :any "no-axiom boolean"] [17 :if [18 :any "no-axiom identical?"] [19 :any "op do"] [20 :const :other]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

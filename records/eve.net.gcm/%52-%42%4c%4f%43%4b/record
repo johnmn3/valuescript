@@ -3,7 +3,7 @@ name eve.net.gcm/R-BLOCK
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:5a40b4f22ccbb42c2c31bf80799ede9d1b4de9f2aa1152599978a5a458e99e24 51
 module value value.wasm sha256:d01151d8c308e64e14dd175252a0e76ca5c58e2ab6db94aa7d541f9d48042c73 524 kind=2
-module meta meta.wasm sha256:d749faa517c44bf5846ef029b1165d858968580787e355fe2bf217a71c509c54 686 kind=0
+module meta meta.wasm sha256:a206d9a3e8373e4df88447fc52dcac8e7ad48d2584a113ab6d00ce890c9333df 676 kind=0
 leaf value 0 "eve.net.gcm/R-BLOCK"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "repeat"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.gcm/R-BLOCK" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

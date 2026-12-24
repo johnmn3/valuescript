@@ -2,8 +2,8 @@ vs-record 1
 name cohost.memory/as-transient
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:608c63d8bac6eff118612b250470c289d739515ea322550dabc5e4706c0092c6 344
-module meta meta.wasm sha256:28fbc9beeab2769fc35b204a10f3439001f4ad6a109b0568ae89a96708f6567f 913 kind=0
-module fn fn.wasm sha256:746ed57067448553975f0b09186d6f4b9a0a4af4c3ff769cbb5199594eb1947d 1710 kind=1 arity=65
+module meta meta.wasm sha256:687efd1c0a3cdf225aa68c7b5ed7e31b22bbc40bb965b2e25701465924f6611e 897 kind=0
+module fn fn.wasm sha256:dc24a8d01ff86b9c8342deca9f86fde0b8288705ae8421c0353d8e2cfbded452 1789 kind=1 arity=65
 leaf meta 0 "cohost.memory/as-transient"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,6 +49,9 @@ leaf fn 24 "\x02:cohost.memory/transient"
 leaf fn 25 "\x02:memory/kind"
 leaf fn 26 "\x02:memory/state"
 leaf fn 27 "\x02:memory/scope"
+leaf fn 28 "vs.core/rt-ds-lit"
+leaf fn 29 "vs.core/rt-ds-put"
+leaf fn 30 "vs.core/rt-vec-ds"
 inline cohost.memory/eve-kind
 inline cohost.memory/eve-root
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
@@ -56,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/as-transient" ["x"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

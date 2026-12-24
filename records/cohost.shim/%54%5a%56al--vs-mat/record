@@ -3,7 +3,7 @@ name cohost.shim/TZVal--vs-mat
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6e22812f60e1169edb8061d3a8f8b5af8151b2be3edf27cf552377b1a6e535fd 159
 order 1000000
-module fn fn.wasm sha256:e157d66777392a259279cdd83686440378cea5b845dbb5d66cc8abe52a31471a 626 kind=1 arity=65
+module fn fn.wasm sha256:d263b9ce13523b982bbf084ff133cf2887a6b8bfb7518ad7942cd80cd169da32 612 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "cohost.shim/TZVal"
 leaf fn 2 "\x02:offset-minutes"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/TZVal--vs-mat" ["s__vsrec"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

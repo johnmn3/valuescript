@@ -2,11 +2,12 @@ vs-record 1
 name vs.analyzer/ty-ss-new
 source src/vs/analyzer.vs
 span sha256:cef162afdd0ff290738d910a64322200445d0292fadfcd23dce1c1955a82813c 36
-module fn fn.wasm sha256:5fc3186dd15211b7eb5bdf9f49cab5a586f959c60423daab6775fc3e33d99806 403 kind=1
+module fn fn.wasm sha256:76fa9d1d90ea9a2402b154a1dbb483b5f7d003fcfdd40308cec9cfc50d0af50d 417 kind=1
 leaf fn 0 "vs.core/rt-kvmap-own"
+leaf fn 1 "vs.core/rt-vec-lit"
 type 1 [:fn [[] [:tuple :long [:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] :long [:any [:no-summary "vs.core/rt-kvmap-own"]] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-ss-new" [] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

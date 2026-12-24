@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/iter-next!
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:34996dd6ced7ba50e65de518adde23e974967bea7dc3a9836a80288d4d4a9efc 233
-module meta meta.wasm sha256:1b688849238fdc469ee6fc90304bee9c507c9fefbd7077e1545b19cb1bb4d85d 743 kind=0
-module fn fn.wasm sha256:9e1321184e2431f6220297b885f3ae05a4175a88325322ab8f2fbd0f3c228dd7 2292 kind=1 arity=65
+module meta meta.wasm sha256:f601a44f2ccc4a1e75faf068cec6372591e2ce1e1ecafb660cf0136d556e506b 727 kind=0
+module fn fn.wasm sha256:be67789a044e760d5c184e48cc3b32d25917efa7f4133dcfd3a7ffdd80e0b761 2150 kind=1 arity=65
 leaf meta 0 "cohost.adapter/iter-next!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/iter-next!" ["it"] [1 :if [2 :call "cohost.adapter/stand-in-iter?" [3 :var "it"]] [4 :let "s" [5 :any "no-axiom deref"] [6 :any "op do"]] [7 :any "op call"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

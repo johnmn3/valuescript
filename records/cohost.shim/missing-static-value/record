@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/missing-static-value
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e103c88aaac7f900ceb1d6f17d3daa6f2a2ccec79eca2fcf6f2545b84ed26d12 61
-module meta meta.wasm sha256:6e6b3ffc660552a884155cbba6373c9b63a59815aaf693f7dda3587a40bd9cc3 769 kind=0
-module fn fn.wasm sha256:eb8b380370af2af09e12dfc65e8e2062148a5ccc3a984284ac047b5d6b5c18a4 1019 kind=1 arity=66
+module meta meta.wasm sha256:63ad0bd21a4202668ce49fdf86327b596f20ac46ece902cce5108ae1a6197402 752 kind=0
+module fn fn.wasm sha256:f7339cdcf559f578abf415720dc9dc4b40e0f1bf97743329a39268e1f5e090d2 897 kind=1 arity=66
 leaf meta 0 "cohost.shim/missing-static-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,27 +21,24 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:static-field"
 leaf fn 1 "vs.core/rt-vec-lit"
-leaf fn 2 "vs.core/rt-win-open"
-leaf fn 3 "vs.core/rt-win-q1"
-leaf fn 4 "vs.core/rt-win-q2"
-leaf fn 5 "cohost.shim/runtime-misses"
-leaf fn 6 "lookup-value"
-leaf fn 7 "update"
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "fnil"
-leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 11 "cohost.shim: no shim for "
-leaf fn 12 "pr-str"
-leaf fn 13 "vs.core/rt-str2-door"
-leaf fn 14 "vs.core/prog--str--2"
-leaf fn 15 "\x02:cohost/missing"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "ex-info"
-leaf fn 18 "throw-error"
+leaf fn 2 "cohost.shim/runtime-misses"
+leaf fn 3 "lookup-value"
+leaf fn 4 "update"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "fnil"
+leaf fn 7 "vs.core/prog-h-state-swap-plain4"
+leaf fn 8 "cohost.shim: no shim for "
+leaf fn 9 "pr-str"
+leaf fn 10 "vs.core/rt-str2-door"
+leaf fn 11 "vs.core/prog--str--2"
+leaf fn 12 "\x02:cohost/missing"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
 inline cohost.shim/miss!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/missing-static-value" ["c" "m"] [1 :call "cohost.shim/miss!" [2 :any "vector-items"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

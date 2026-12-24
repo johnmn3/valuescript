@@ -3,7 +3,7 @@ name eve.flat.chunk/__form176
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
 order 2
-module meta meta.wasm sha256:1ee7c1d5c888570255ccdfa67934c7870c87e839c54f1b006411c918e3cbb023 804 kind=0
+module meta meta.wasm sha256:3c1ce7a7e05b4ce9d850851d88041324f65f94c2d35e32369ef1286841dfa400 787 kind=0
 leaf meta 0 "eve.flat.chunk/map-source?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/class-satisfies?
 inline eve.flat.chunk/plain-non-handle?
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

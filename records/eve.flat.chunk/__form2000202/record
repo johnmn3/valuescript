@@ -3,7 +3,7 @@ name eve.flat.chunk/__form2000202
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 order 8
-module meta meta.wasm sha256:4d1d50e096ce1bf416fb49796a67f3b87e6e5c55c64231f4303f692ede5929dc 810 kind=0
+module meta meta.wasm sha256:b5b7391870f9216330b78c883b2df1e1913199f859bc1917208b648b58d7851a 793 kind=0
 leaf meta 0 "eve.flat.chunk/node-digest-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

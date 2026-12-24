@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/generate
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:f1d28a2ab11f142a1ba9d3c6d1ec4977f8cab0184c2c7d9d223fb8a1ed8860d0 279
-module meta meta.wasm sha256:bee6a61f3abc1f98830c7e2e08701d5af49f716767e40db71fefb241059fd98c 916 kind=0
-module fn fn.wasm sha256:08844e03870a942db431dcc6b0ee3adfc376a2f3f2c133d3a6e4441532277ed8 2603 kind=1 arity=66
+module meta meta.wasm sha256:7f71094bb776ef155ea754937012da2f767f791a9a3c971e0b4855034dd19a6d 900 kind=0
+module fn fn.wasm sha256:732a0e47285ac58f704a8e50de52c0e8cb24fd4c4c046ef2572ae1a4aa6c6eb6 2603 kind=1 arity=66
 leaf meta 0 "eve.net.bytes/generate"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/generate" ["n" "f"] [1 :let "out" [2 :call "eve.encoding/make-bytes" [3 :var "n"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

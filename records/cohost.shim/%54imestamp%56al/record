@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:c9514055589edf6435d9f19312f8a43211d6fdb59bf345e71c591d9ae4681d00 125
 module value value.wasm sha256:6d3db79ddffc29ad4e6f2791c4b87c00cd306c9f614fd8c98b21c0d008796aa1 494 kind=2
 module meta meta.wasm sha256:d2ef1b7c22850fbeeb26afe8069a4f28cb70c41ee2a03d1eaf873edc64289d4e 489 kind=0
-module meta.1 meta.1.wasm sha256:aca0d0ae8ffd9ab63af09775ac5046e92d64c2a05972f7a821c47a06174eb64c 763 kind=0
+module meta.1 meta.1.wasm sha256:266c1e47c0bb626c610909f5251c62dce6e8a5ce8511c898ddacacdf69811152 747 kind=0
 leaf value 0 "cohost.shim/TimestampVal"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/TimestampVal" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

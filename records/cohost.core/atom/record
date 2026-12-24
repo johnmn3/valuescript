@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/atom
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f48478c473a42a46b60533e2fb3b0bec327dd05c323a0cbfcc161d50701308ee 646
-module meta meta.wasm sha256:5119ac4574682abd3238916717db62d7b1e00aefc8efe03c4898c6338cfa84d8 1278 kind=0
-module fn fn.wasm sha256:0db0e2a894d9e4eeb4a760fe627e83e7bc03c9c80394c884d75d00f5001159b8 1913 kind=1 arity=65
+module meta meta.wasm sha256:536e4548f7642eb841fd46aa2b9d75ef3c7a03c3d91be90b2973cf144f713a98 1359 kind=0
+module fn fn.wasm sha256:75e65aa7e21e4ee6ea0c1c76c92812a2e7809ec6800ccdf4724912861035ad73 1771 kind=1 arity=65
 leaf meta 0 "cohost.core/atom"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,11 @@ leaf meta 15 "Creates and returns an Atom with an initial value of x and zero or
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.atom/fill-flag"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -54,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/atom" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name java.io.OutputStreamWriter/-state
 source src/java/io/OutputStreamWriter.vs
 span sha256:16e3895ca04e9cf3acfbdbd661e322f07b2c063cca0d8d8a3d3ebdcdbf3b98bd 190
-module fn fn.wasm sha256:bb445f8980ed53f0ab29d52c2bdb73949b7be8cf207fa58a6804058a147ab85f 944 kind=1 arity=66
+module fn fn.wasm sha256:0dda8cf340e6c707a5cbc4ecd992de62ce523c356a6cae77b1885a673e02d345 1039 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -16,9 +16,12 @@ leaf fn 9 "java.nio.charset.Charset/-canonical"
 leaf fn 10 "\x02:parts"
 leaf fn 11 "\x02:n"
 leaf fn 12 "\x02:closed"
+leaf fn 13 "vs.core/rt-ds-lit"
+leaf fn 14 "vs.core/rt-ds-put"
+leaf fn 15 "vs.core/rt-kvmap-ds"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :name] t2] [:Get [:or :nil t1] [:key :vs-type] t3] [:Join t3 :boolean t4]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.OutputStreamWriter/-state" ["out" "c"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

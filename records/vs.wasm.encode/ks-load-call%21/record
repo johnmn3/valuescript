@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ks-load-call!
 source src/vs/wasm/encode.vs
 span sha256:dc8f091b02ee55e22fc038479ec17333d17c0ec58e91507de0f4bf2507f6e3c0 1141
-module fn fn.wasm sha256:62246bf63b97ad863942424eb4a5f7d226e465d9453bd7d9430b6c2d8dc8caae 2689 kind=1
+module fn fn.wasm sha256:fc37e45bb05b675f5d6e4d49958ed70d2732df00c94e961982f86ee8d43abbde 2683 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01ks_load32"
 leaf fn 2 "vs.wasm.encode/ks-call!"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/ks-load-call!" ["st" "op" "h"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.encode/ks-call!" [4 :var "st"] [5 :any "op quote"]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.wasm.encode/ks-call!" [9 :var "st"] [10 :any "op quote"]] [11 :if [12 :any "no-axiom ="] [13 :any "op do"] [14 :if [15 :any "no-axiom ="] [16 :call "vs.wasm.encode/ks-call!" [17 :var "st"] [18 :any "op quote"]] [19 :if [20 :any "no-axiom ="] [21 :any "op do"] [22 :if [23 :any "no-axiom ="] [24 :call "vs.wasm.encode/ks-call!" [25 :var "st"] [26 :any "op quote"]] [27 :if [28 :any "no-axiom ="] [29 :call "vs.wasm.encode/ks-call!" [30 :var "st"] [31 :any "op quote"]] [32 :if [33 :any "no-axiom ="] [34 :call "vs.wasm.encode/ks-call!" [35 :var "st"] [36 :any "op quote"]] [37 :if [38 :any "no-axiom ="] [39 :any "op do"] [40 :if [41 :any "no-axiom ="] [42 :any "op do"] [43 :if [44 :any "no-axiom ="] [45 :any "op do"] [46 :if [47 :any "no-axiom ="] [48 :any "op do"] [49 :if [50 :any "no-axiom ="] [51 :any "op do"] [52 :if [53 :any "no-axiom ="] [54 :any "op do"] [55 :call "vs.wasm.encode/refuse!" [56 :any "str of other than a text and a raw number"]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

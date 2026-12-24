@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/make-tier-handle
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:7868fee1b027a2709f76fe435d738fe9529b6b050b8d14fa600efcb434018cd5 365
-module meta meta.wasm sha256:de27d3ccaf710de46b2edf86980e685e493e5ac61e8e529c32928361876f9faa 838 kind=0
-module fn fn.wasm sha256:b54616f185e3fc3641a2338af7b12edfa64ce551a971a489b238e720e7411f3f 2184 kind=1 arity=67
+module meta meta.wasm sha256:2e369ae543d6a9b3d3b8687e39e7c36ad06f92b564eb6fb54313932f85abed36 822 kind=0
+module fn fn.wasm sha256:e3f923b017b9bebc67f1878cc4caf1c55174e5dfbd85f9bf4a0a8f7053d74f7f 2042 kind=1 arity=67
 leaf meta 0 "cohost.atom/make-tier-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/make-tier-handle" ["kind" "m" "init"] [1 :let "mk" [2 :let "c__gdf1885313376_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1885313376_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1885313376_0"]]]] [10 :any "op do"]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

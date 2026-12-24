@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/host-type
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:945ec04e981bd4caf5d6d2a600f64930309a639da525f2581505a2531a61230b 260
-module meta meta.wasm sha256:28fa19026ff3ef74c78f738fd72eabe640ec89ec55fc82eb74bdd1401c9ea851 936 kind=0
+module meta meta.wasm sha256:8852c3f0ebb22edc4e7445313da636b3502bfc149d16175faa724d11760768ad 919 kind=0
 module fn fn.wasm sha256:f9b65f1b466c6e6a4f4d9f52c753cdc6479d78cca3db5755b41c7737b6dfab17 830 kind=1 arity=68
 leaf meta 0 "eve.types/host-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.types/host-type" ["_env" "type-name" "fields" "parsed"] [1 :any "no-axiom clojure.core/seq"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

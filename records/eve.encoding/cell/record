@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/cell
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:55edee2d056387bc04a4944cc6c39003af2e9536d5c59486b2a16512b21921c6 78
-module meta meta.wasm sha256:b9165f16af3f2c8de2da57a97dc01f0a733ba13536f8d5b5d100de4cc5c8d02d 770 kind=0
+module meta meta.wasm sha256:d74df302b5961b3064c692ca77112e04837813e5d3af2157f2d4ce1af828b06e 753 kind=0
 module fn fn.wasm sha256:980be2f8b8c56bfbbe8930f75919b5789bbe538a0cc44160aeeb69f98044a427 707 kind=1 arity=64
 leaf meta 0 "eve.encoding/cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/cell" [] [1 :let "or__0" [2 :any "no-axiom deref"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "a__rdf1155583811_0" [7 :any "op var"] [8 :let "v__rdf1155583811_0" [9 :call "mmap/reserve!" [10 :any "op var"]] [11 :let "r__rdf1155583811_0" [12 :any "no-axiom vs.core/rt-reset-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--reset!--2"] [16 :var "r__rdf1155583811_0"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

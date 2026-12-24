@@ -3,7 +3,7 @@ name cohost.scan/clj-arm-eval
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:39d5522b7c7f4330fc426ab104f60ddb12a68f7613a5c65b01beeafc144c53cb 161
 module value value.wasm sha256:f90f406a362d2bf5156caa03051d239da53ce592bb693be3db877a8060a89627 490 kind=2
-module meta meta.wasm sha256:906c93ca57f416da889d00d870dc6c964f8fd8335f127708fa6efae015c23679 807 kind=0
+module meta meta.wasm sha256:9683d5a827f7afdc5cc0c768abf1efe88c72f27e31c8af5b03060b0d259fc040 797 kind=0
 leaf value 0 "cohost.scan/clj-arm-eval"
 leaf value 1 "atom"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/clj-arm-eval" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.future/descriptor-of
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:fcfcb9ffa9f8f34ca60ea0d83be026fc4ce270469dccfc212badb7f3cc46d5a9 36
-module meta meta.wasm sha256:54aa91f7fa6b1663c94f61bb7764adcc6f83b346b15992e11ec8471acaef01b9 754 kind=0
+module meta meta.wasm sha256:76a8e508bc692daf5ff0c66bcea04898f43be2c6faa5c3dc994faa933c32669d 738 kind=0
 module fn fn.wasm sha256:beb0e6fe2c981f08d9cb43929abdd9d138c8aedcc76fa8637c6e7e823f6a4c90 510 kind=1 arity=65
 leaf meta 0 "eve.thread.future/descriptor-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.future/descriptor-of" ["f"] [1 :any "no-axiom deref"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

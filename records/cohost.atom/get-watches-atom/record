@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/get-watches-atom
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:84018625945a661d1524591c46eb31a63443c3358bf12ad2cd9df38b8e584079 50
-module meta meta.wasm sha256:512cbb63d5bd1925804494a5c3d29cbd5fb5f169ebbfbd8b84ad32f336f5d153 748 kind=0
+module meta meta.wasm sha256:2ea4ad332ebcbcf18a9a06e040a3eb21f7ef9b06ceff8d9812c1163282cc2efd 732 kind=0
 module fn fn.wasm sha256:be774ba5f40e1941dc70d406a107929813373043859aeff5b08443cc2c04f547 596 kind=1 arity=65
 leaf meta 0 "cohost.atom/get-watches-atom"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/get-watches-atom" ["a"] [1 :let "c__gdf1548037271_0" [2 :any "no-axiom deref"] [3 :let "r__gdf1548037271_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf1548037271_0"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

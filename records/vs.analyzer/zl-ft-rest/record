@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/zl-ft-rest" ["x" "from" "step"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]] ["all" [5 :const :other]] ["none" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :call "vs.analyzer/zh-mentions?" [11 :any "no-axiom form-nth"] [12 :const :other]] [13 :recur [14 :any "no-axiom +"] [15 :var "all"] [16 :const :other]] [17 :recur [18 :any "no-axiom +"] [19 :const :other] [20 :var "none"]]] [21 :if [22 :var "none"] [23 :const 0] [24 :if [25 :var "all"] [26 :const 1] [27 :const 2]]]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/eval-form
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:1a459beaa8a279d8093196b428b0edd1cfd862bbeadcf7514aff04aae999221a 42
-module meta meta.wasm sha256:5fdecf2c208cce47f0eefd5a7722243e746b36958055a06599194209ec6ff2c8 743 kind=0
-module fn fn.wasm sha256:9aabd29467c9f1c60cb48f84906beaba74e7d057df67aafcb4eb08ab65b507e0 1602 kind=1 arity=65
+module meta meta.wasm sha256:2f0bfbf4d89fe8cbd082595f277cc8aea75ff07b9e59664e67f95a116682342f 727 kind=0
+module fn fn.wasm sha256:ea76cee76b6de9c606f354b40650aa7573f437fc0dab24d07c05f15e4f85208c 1460 kind=1 arity=65
 leaf meta 0 "cohost.adapter/eval-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/eval-form" ["form"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

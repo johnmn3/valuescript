@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/invoke-member
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:0c1a926aef757ef2d81a061dc5912881ac6af00c9c2f6f1de44886d5f9ddf2c1 79
-module meta meta.wasm sha256:bce30bad865b1791e4a14250924d614864f4c1a9e5448a8c82cd48fab4960235 794 kind=0
-module fn fn.wasm sha256:35fc27229c5c04110a1283ddfdcdd28c02396e585e46c6d5d5d8b8f04883a363 1844 kind=1 arity=68
+module meta meta.wasm sha256:94f0c634f4b0c87cde39a13fa387bd84cc52752e5f6f4f39d0a8d6a62dcc0b16 777 kind=0
+module fn fn.wasm sha256:74f9b5912d11ac92b284b2a3654fd76a8348b45926150252f28fb8974412fa2e 1702 kind=1 arity=68
 leaf meta 0 "cohost.adapter/invoke-member"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/invoke-member" ["x" "nm" "args" "absent"] [1 :any "op call"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/lc
 source vendor/cohost/src/cohost/http.cljc
 span sha256:85c87fd43c07ec6f8f78cf6b353163a1e9ff5257c8ebc9ed31448dad9b585e47 40
-module meta meta.wasm sha256:80473097e78a4beb96a6979bd7b5f529662b5e06c021935094a278c0658bc339 780 kind=0
-module fn fn.wasm sha256:ce58309e28a9675631153b5c6f2a163e32c1730281092eea28ec22bb714ea376 1625 kind=1 arity=65
+module meta meta.wasm sha256:4461dcfb7a7f7a3312326c5f8b9870d579b76fc10af3a208c978a0f55d465860 763 kind=0
+module fn fn.wasm sha256:02e2e0ed14ce9e69cebf9180f8169f9ec0fca82608130adc29e6df3b1c39f841 1483 kind=1 arity=65
 leaf meta 0 "cohost.http/lc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/lc" ["s"] [1 :call "cohost.adapter/lower-case" [2 :any "no-axiom str"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

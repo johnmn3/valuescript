@@ -3,7 +3,7 @@ name cohost.core/global-hierarchy
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0ad37899f728f37843649cc0aa88cdc48341adca6c9649af3c6c67d00185aa27 56
 module value value.wasm sha256:542e995af169b9ab0c7f79f4b8562e01842c60b28f735e15ecc16928d7c0bbc2 615 kind=2
-module meta meta.wasm sha256:f408ae04db596d76eb25c88f0f7045ae962f2c330e7cfb6beeadf66b493acba9 704 kind=0
+module meta meta.wasm sha256:b10bd80f2e076f6a0dd6258eda947383489d0f766178f59ec30363bdab989e51 694 kind=0
 module value.1 value.1.wasm sha256:5ddb2216c05a9da335547db245a11bdc95829ec1c619647606cd47480da2f1e4 530 kind=2
 module meta.1 meta.1.wasm sha256:439102aaa9156eb0eb9fbf17632133688c8bdc0348c741570bd07377e732d63e 496 kind=0
 leaf value 0 "cohost.core/global-hierarchy"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/global-hierarchy" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

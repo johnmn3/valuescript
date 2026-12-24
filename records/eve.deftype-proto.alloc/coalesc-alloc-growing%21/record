@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/coalesc-alloc-growing!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:bbf851a2e352ff16cc10f1e293d8747fde5782f26382f45a3a40b069d7bf39c6 2675
-module meta meta.wasm sha256:c6089be498a1504a18b85ac9c61fe70bf236580473445e54fa4690f283f43a94 1331 kind=0
+module meta meta.wasm sha256:4dd51cce7085b8aee28ae667f8a9ad1bc90b2778b1dad1d2b9a0ccd26e223122 1311 kind=0
 module fn fn.wasm sha256:ffec1bc992005c725bf0463fc78c5deedbfba5c072a0fd91abd4c37fa2a5b18f 9891 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/coalesc-alloc-growing!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -83,4 +83,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/coalesc-alloc-growing!" ["ctx" "size-bytes"] [1 :let "regions" [2 :any "no-axiom vs.core/rt-field"] [3 :if [4 :any "no-axiom clojure.core/aget"] [5 :let "or__0" [6 :let "when_let__0" [7 :call "eve.deftype-proto.coalesc/try-coalesc-alloc!" [8 :any "no-axiom clojure.core/aget"] [9 :var "size-bytes"]] [10 :if [11 :var "when_let__0"] [12 :let "byte-off" [13 :var "when_let__0"] [14 :call "eve.deftype-proto.alloc/encode-slab-offset" [15 :any "op var"] [16 :var "byte-off"]]] [17 :const nil]]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :loop [["attempts" [22 :const 0]]] [23 :if [24 :call "eve.deftype-proto.coalesc/descriptors-exhausted?" [25 :any "no-axiom clojure.core/aget"]] [26 :call "eve.deftype-proto.coalesc/coalesc-alloc!" [27 :any "no-axiom clojure.core/aget"] [28 :var "size-bytes"]] [29 :let "grew?" [30 :call "eve.deftype-proto.alloc/grow-coalesc-once!" [31 :var "ctx"]] [32 :let "if_let__0" [33 :call "eve.deftype-proto.coalesc/try-coalesc-alloc!" [34 :any "no-axiom clojure.core/aget"] [35 :var "size-bytes"]] [36 :if [37 :var "if_let__0"] [38 :let "byte-off'1" [39 :var "if_let__0"] [40 :call "eve.deftype-proto.alloc/encode-slab-offset" [41 :any "op var"] [42 :var "byte-off'1"]]] [43 :if [44 :let "and__0" [45 :var "grew?"] [46 :if [47 :var "and__0"] [48 :op "<" ["raw" "raw"] [49 :var "attempts"] [50 :const 20]] [51 :var "and__0"]]] [52 :recur [53 :op "inc" ["raw"] [54 :var "attempts"]]] [55 :let "budget" [56 :any "no-axiom vs.core/num-long"] [57 :any "op throw"]]]]]]]]]] [58 :any "op throw"]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/future-call
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:13435889de2515a6c1e55501606f97e0f872a095d7f3564a3ade204698e883e0 218
-module meta meta.wasm sha256:6dd13826e075d79df4766cbefb164e03d3096786d52e970767b4995326b57ae5 912 kind=0
-module fn fn.wasm sha256:7836e881d6d05a22964a0f365d33ae5d810f544bf746ee91464fb2d9b14fe373 1863 kind=1 arity=65
+module meta meta.wasm sha256:58c74eccd6f4710302226c613e6d6ec50a3452b45fceee89fa5d23d880be1f66 896 kind=0
+module fn fn.wasm sha256:f53185111c7f4023750cbbbcbf817b6abbdc60c346923cdb092c44e08ca2966a 1721 kind=1 arity=65
 leaf meta 0 "cohost.thread/future-call"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/future-call" ["f"] [1 :call "cohost.thread/submit-future" [2 :call "cohost.thread/send-executor"] [3 :call "cohost.thread/conveyed" [4 :call "cohost.thread/capture-bindings"] [5 :var "f"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

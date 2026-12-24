@@ -2,10 +2,10 @@ vs-record 1
 name eve.jlog/open
 source vendor/eve/src/eve/jlog.cljc
 span sha256:c15ee0514c5fdaa935f15e50863de46f9ed26ddde4eeb7b4cf32d279e627a2ef 1236
-module meta meta.wasm sha256:563792c63932565187a662c6440dc72cfdcaba8241527c2ff374f3f1b25e86d9 1140 kind=0
+module meta meta.wasm sha256:2944913f8634f22c4f7536ea49423635ba41f79a24e8427700793854b5b33bc3 1124 kind=0
 module fn fn.wasm sha256:c00ad5a0553b57d964950bae0935297a33926dafb994d1607017c21e54d34694 533 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:de61d2d5f18b19cb401e703df5828858fce522ebf5da3e530a076039ffce45ec 489 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:7b13202a77acbaf5217e1a4e3fa4b68324b3c51ece673b82aa8d20688dfabe36 7437 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:4a950133d16216c6e5d61b529029b96bed4eb882117416d54bae2402d2f3e5c2 7620 kind=1 arity=67
 leaf meta 0 "eve.jlog/open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,17 +84,20 @@ leaf fn.2 51 "\x02:version"
 leaf fn.2 52 "\x02:slot-bytes"
 leaf fn.2 53 "\x02:n"
 leaf fn.2 54 "\x02:s"
-leaf fn.2 55 "eve.mem/ISyncableRegion"
-leaf fn.2 56 "satisfies?"
-leaf fn.2 57 "eve.jlog: this host's region cannot force its pages to storage, so it cannot make durable"
-leaf fn.2 58 " commits; open the domain with :durable? false"
-leaf fn.2 59 "vs.core/rt-str2-door"
-leaf fn.2 60 "vs.core/prog--str--2"
-leaf fn.2 61 "eve.jlog/H_NONCE"
-leaf fn.2 62 "\x02:r"
-leaf fn.2 63 "\x02:mask"
-leaf fn.2 64 "\x02:nonce"
-leaf fn.2 65 "\x02:data-off"
+leaf fn.2 55 "vs.core/rt-ds-lit"
+leaf fn.2 56 "vs.core/rt-ds-put"
+leaf fn.2 57 "vs.core/rt-kvmap-ds"
+leaf fn.2 58 "eve.mem/ISyncableRegion"
+leaf fn.2 59 "satisfies?"
+leaf fn.2 60 "eve.jlog: this host's region cannot force its pages to storage, so it cannot make durable"
+leaf fn.2 61 " commits; open the domain with :durable? false"
+leaf fn.2 62 "vs.core/rt-str2-door"
+leaf fn.2 63 "vs.core/prog--str--2"
+leaf fn.2 64 "eve.jlog/H_NONCE"
+leaf fn.2 65 "\x02:r"
+leaf fn.2 66 "\x02:mask"
+leaf fn.2 67 "\x02:nonce"
+leaf fn.2 68 "\x02:data-off"
 inline eve.jlog/await-magic
 inline eve.jlog/check-syncable!
 inline eve.jlog/data-offset
@@ -108,4 +111,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/open" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

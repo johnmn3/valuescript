@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/seed-hash
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:a2af7f9fe3b1b1a3bfbb2337a7f259f5b7e0304c34e65afc806636a2c0fe5641 475
-module meta meta.wasm sha256:3e7c87f5c0d7fab5479174eea910ee579bf941f7addfa6403ecc4a14aaff6a86 874 kind=0
-module fn fn.wasm sha256:5e21de7bc85da28751b5b5327f81eede06535cb0fa23a3f4319c4cc19c34a088 1658 kind=1 arity=65
+module meta meta.wasm sha256:27eaae581eb345fee5b08bbf2974f1d1198e2cd4afcc4b50e54ff86dbf6312c7 858 kind=0
+module fn fn.wasm sha256:986c6b259cd2f4fe05c3d0713f01a8dbfeeaf8984824600591c5c73bc3050d59 1719 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/seed-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,12 +40,14 @@ leaf fn 15 "vs.core/rt-nth-door"
 leaf fn 16 "vs.core/prog--nth--2"
 leaf fn 17 "vs.core/num-mod"
 leaf fn 18 "vs.core/num-sub"
-leaf fn 19 "assoc"
+leaf fn 19 "vs.core/prog-h-ac-open"
 leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/prog-h-ac-last"
+leaf fn 22 "vs.core/rt-vec-lit"
 inline eve.net.sha512/sha512
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:vec [:any [:no-instance :Num ":nil"]]] [:vec [:any [:no-instance :Num ":nil"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ed25519/seed-hash" ["seed"] [1 :let "seed'1" [2 :any "no-axiom vec"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

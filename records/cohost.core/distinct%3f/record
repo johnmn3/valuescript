@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/distinct?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a50a5a8bb046587ca5730a25b5bffe44ec68dc0cb677d84e9c5e4bbdb1f88625 331
-module meta meta.wasm sha256:fe7b9855996997f3fc467f3f4340f79c8ea38db582723e0d0bc59234e2f912b7 897 kind=0
+module meta meta.wasm sha256:92f3b59d3387e6d8d87189dfeb453334f9e0d1c0bc1fe33423ba0a2ecb0c7952 979 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:29740ac968a839b20d7dff25288ecd793f322a087eb875e0ea76f6c67fb3131b 584 kind=1 arity=66
 leaf meta 0 "cohost.core/distinct?"
@@ -25,8 +25,11 @@ leaf meta 16 "Returns true if no two of the arguments are ="
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "\x02:static"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.core/="
 inline cohost.core/contains?
 inline cohost.core/not
@@ -35,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/distinct?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

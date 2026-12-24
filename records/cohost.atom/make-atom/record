@@ -2,9 +2,9 @@ vs-record 1
 name cohost.atom/make-atom
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:f205484036ca1899e4e31032139a3fcb0ce3a4a10a7b466fbaf1ca1c71fcdc98 2710
-module meta meta.wasm sha256:95c92ccf8ce5cf85be5c9a9a1e64ec7fdb27a2fc99e898ec878f7483a0971f26 1168 kind=0
+module meta meta.wasm sha256:c3a1026aa717c171010e997fec952d04639eae4d6ad65f93f07f514cdeeb2caf 1152 kind=0
 module fn fn.wasm sha256:48472cec131858cc00ce377e1cee8277e49c84e29555e16e43c6d6fc33f67161 468 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:436f8a96b97bc224ea1a399f2671aa037aa5af965adf81528f310d0199f74672 6254 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:b4d931c636b60872152042ed0a7c003a74de5798b77668d92e09239fe99d7080 5975 kind=1 arity=66
 leaf meta 0 "cohost.atom/make-atom"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -74,21 +74,24 @@ leaf fn.1 44 "\x02:root"
 leaf fn.1 45 "\x02:fresh"
 leaf fn.1 46 "\x02:watches"
 leaf fn.1 47 "\x02:readers"
-leaf fn.1 48 "atom"
-leaf fn.1 49 "\x02:cohost/kind"
-leaf fn.1 50 "\x02:cohost.atom/atom"
-leaf fn.1 51 "\x02:state"
-leaf fn.1 52 "\x01java.lang.IllegalStateException"
-leaf fn.1 53 "Invalid reference state"
-leaf fn.1 54 "cohost.adapter/ex*"
-leaf fn.1 55 "cohost.atom/check-kind-spec!"
-leaf fn.1 56 "cohost.atom/check-tier-value!"
-leaf fn.1 57 "\x02:make-tier-atom"
-leaf fn.1 58 "cohost.atom: this seat has no hosting for "
-leaf fn.1 59 "name"
-leaf fn.1 60 " atoms (NOT-YET on this seat; no fallback to :mem)"
-leaf fn.1 61 "\x02:kind-unavailable"
-leaf fn.1 62 "cohost.atom/register-conveying!"
+leaf fn.1 48 "vs.core/rt-ds-lit"
+leaf fn.1 49 "vs.core/rt-ds-put"
+leaf fn.1 50 "vs.core/rt-kvmap-ds"
+leaf fn.1 51 "atom"
+leaf fn.1 52 "\x02:cohost/kind"
+leaf fn.1 53 "\x02:cohost.atom/atom"
+leaf fn.1 54 "\x02:state"
+leaf fn.1 55 "\x01java.lang.IllegalStateException"
+leaf fn.1 56 "Invalid reference state"
+leaf fn.1 57 "cohost.adapter/ex*"
+leaf fn.1 58 "cohost.atom/check-kind-spec!"
+leaf fn.1 59 "cohost.atom/check-tier-value!"
+leaf fn.1 60 "\x02:make-tier-atom"
+leaf fn.1 61 "cohost.atom: this seat has no hosting for "
+leaf fn.1 62 "name"
+leaf fn.1 63 " atoms (NOT-YET on this seat; no fallback to :mem)"
+leaf fn.1 64 "\x02:kind-unavailable"
+leaf fn.1 65 "cohost.atom/register-conveying!"
 inline cohost.atom/kind-error
 inline cohost.atom/kind-of
 inline cohost.atom/layer-atom
@@ -100,4 +103,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/make-atom" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

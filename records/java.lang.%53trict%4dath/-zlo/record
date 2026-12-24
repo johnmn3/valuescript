@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StrictMath/-zlo" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom NaN?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom ="] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom ="]]]]]]] [18 :var "x"] [19 :let "a" [20 :call "java.lang.StrictMath/-fabs" [21 :var "x"]] [22 :let "r" [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom *"] [26 :let "em" [27 :call "java.lang.StrictMath/-bexp" [28 :var "a"]] [29 :any "no-axiom *"]]] [30 :if [31 :any "no-axiom <"] [32 :any "no-axiom -"] [33 :var "r"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

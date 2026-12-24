@@ -5,12 +5,12 @@ span sha256:17b33c3d46ec65759ac961983f1901f3b960d51c4dcd7b7612405d15c89d93a3 99
 order 1
 module value value.wasm sha256:52b076940648ef6e8162f2e1d00aa3c70e5bf6f778da8eb61f4cb3830d406912 635 kind=2
 module meta meta.wasm sha256:f3f4b1b92a7344ed76caf4f28ce193d1281382421d1235e01dacb3f44850b5d8 495 kind=0
-module meta.1 meta.1.wasm sha256:92736769311f4d244e4551bba3ae78a26ea2180b2d3f8c5b8d1d732e11d42788 752 kind=0
-module meta.2 meta.2.wasm sha256:054a84ce3f8841c55872973677f31283bc07ba77ffff9d6ecddd295250b46159 740 kind=0
-module meta.3 meta.3.wasm sha256:e11ab7a81f640903dfb24a8c85c919e2131e1c893fc7b9e994be2d63bb230765 799 kind=0
+module meta.1 meta.1.wasm sha256:02da47dc04b267f73c204c22ffff45905b0cd6f615db768eefb8f66aebe5b8c6 736 kind=0
+module meta.2 meta.2.wasm sha256:3d1b0f58de5ec3cb74785bffe8423c21e4161e7177f810a00d07d9fee27c65e4 724 kind=0
+module meta.3 meta.3.wasm sha256:0f84110968c7d6cd59e322451c89d9da6e01a17d17850b88bb56840a9af7ba8f 782 kind=0
 module meta.4 meta.4.wasm sha256:caeed4d3bdb9874e2546ae98b0de22712c7bf571c8f4a151e0dbb01575c3c3ca 596 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:51188b916fa6975cb8a63ca606b4d6fdcaa1fe237c1135a8f2edc6edc5f4bdcd 745 kind=0
+module meta.6 meta.6.wasm sha256:2c11973a0af72ab5e885c7b0721d516065b447e711e05d1e599db21bd78dd0df 729 kind=0
 leaf value 0 "cohost.adapter/MList--vs-shape"
 leaf value 1 "cohost.adapter/MList"
 leaf value 2 "state"
@@ -94,4 +94,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/MList--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

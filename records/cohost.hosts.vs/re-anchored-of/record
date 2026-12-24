@@ -3,7 +3,7 @@ name cohost.hosts.vs/re-anchored-of
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:49757ff7037bb172f0351bb6a56844999ea9479ef8d3b753872ae74c6c3acc37 40
 module value value.wasm sha256:1785d0bd64e42fe367823ff4b4dd481d3740067aab517b1cab642333d53858be 526 kind=2
-module meta meta.wasm sha256:8ea421cc3f05296c18dfb0c4e3dfc0bd6cd199016c8b1d2ea485b28d374727e3 708 kind=0
+module meta meta.wasm sha256:f310be150d02943cae222a0601db71aaead94a0281f742134d950822e5ba8d8d 698 kind=0
 leaf value 0 "cohost.hosts.vs/re-anchored-of"
 leaf value 1 "vs.core/rt-kvmap-own"
 leaf value 2 "atom"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.hosts.vs/re-anchored-of" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

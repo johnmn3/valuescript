@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/line-next
 source vendor/eve/src/eve/bin.cljc
 span sha256:eb8d18c24d7aa051fe7c60ec7e07be204bd0d8ed55f0b9a60ff8833cfa9cbd02 231
-module meta meta.wasm sha256:228843da8422b8ddea2a7ba412cd95f41a8bac9294a07b95f0581d7f50b81c84 1120 kind=0
+module meta meta.wasm sha256:8ca64105e32458f66bb4bef172f3c20f2fb52c13e2ffdd2e4f6ec864125b585d 1120 kind=0
 module fn fn.wasm sha256:f9aed1b0dbad7870cea90ca354ca280c57aeb4b5b3e5f74c6e74c1de99453609 3387 kind=1 arity=67
 leaf meta 0 "eve.bin/line-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -23,10 +23,11 @@ leaf meta 15 "with-meta"
 leaf meta 16 "\x01t"
 leaf meta 17 "\x01long"
 leaf meta 18 "\x01lim"
-leaf meta 19 "\x02:private"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 20 "\x02:private"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "aget"
@@ -39,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/line-next" ["hb" "t" "lim"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

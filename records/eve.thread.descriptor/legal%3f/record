@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.descriptor/legal?
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:5d8ba5b00bbb8fcfed6093db0de334c3b92e3b0fe630ca37f7fa2b6b7329e0b0 116
-module meta meta.wasm sha256:9d449e1e49bbf73cfca98aa70b5eb0619a38c2b75af0fdba4bd432731b9759c0 864 kind=0
+module meta meta.wasm sha256:d4ae81461176a94e3e8a934ff2da204792fe12557e263ce3cadd5e8cd7509567 848 kind=0
 module fn fn.wasm sha256:6fe08a072f283388fb932a4b2d25d0f7085c63d1920e0fbf7a1f7e9a6189cdf6 558 kind=1 arity=66
 leaf meta 0 "eve.thread.descriptor/legal?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.descriptor/legal?" ["from" "to"] [1 :any "no-axiom contains?"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

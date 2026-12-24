@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-executeLargeUpdate
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3f03b9b25246bd642eed635da5d5c1651ad17ff5019b1734e22d33bffa69da67 104
-module value value.wasm sha256:33834c639c7eaa927a1834582557ac3e7997ac605721d06d9479d8d738dd0bce 677 kind=2
+module value value.wasm sha256:5c4b63216e7b66e3c8d19e4b005ae1ed7ab7f333e40a0b48fcfdd576b8a31493 671 kind=2
 module meta meta.wasm sha256:bbfc44758b28938735503fa8380dc2f6956085106770f6fba7d49c4a5fd4908d 496 kind=0
 leaf value 0 "cohost.shim/-executeLargeUpdate"
 leaf value 1 "executeLargeUpdate"
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-executeLargeUpdate" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

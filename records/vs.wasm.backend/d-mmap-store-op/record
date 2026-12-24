@@ -13,9 +13,9 @@ leaf fn 6 "\x01wasm\x00i32-store8"
 leaf fn 7 "\x01wasm\x00i32-store16"
 leaf fn 8 "\x01wasm\x00i64-store"
 leaf fn 9 "\x02:i64"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-mmap-store-op" ["op" "a" "v"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :var "a"] [6 :var "v"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.compiler-utils/dsl-list4" [10 :any "op quote"] [11 :const :other] [12 :var "a"] [13 :var "v"]] [14 :if [15 :any "no-axiom ="] [16 :call "vs.compiler-utils/dsl-list3" [17 :any "op quote"] [18 :var "a"] [19 :var "v"]] [20 :if [21 :any "no-axiom ="] [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :var "a"] [25 :var "v"]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.compiler-utils/dsl-list3" [29 :any "op quote"] [30 :var "a"] [31 :var "v"]] [32 :call "vs.compiler-utils/dsl-list4" [33 :any "op quote"] [34 :const :other] [35 :var "a"] [36 :var "v"]]]]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

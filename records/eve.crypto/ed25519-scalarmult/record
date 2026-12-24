@@ -2,7 +2,7 @@ vs-record 1
 name eve.crypto/ed25519-scalarmult
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:bc27b07ef85181fed349147356ad2dd1ab6bcb128258a9361ad28c1ffdb9ddbc 323
-module meta meta.wasm sha256:5558b1d95a3edd14b46e57a81450b7204722c0807a145ed83d39daf35493a15b 923 kind=0
+module meta meta.wasm sha256:00e1a319def6c7cd76a3546806bcea5f8cc4700f02a10123c954df3e12c7402b 907 kind=0
 module fn fn.wasm sha256:de66f6de75584d192c5386c8e3f590eaf8e641f105bcbb54602c6668a1e1ae2d 1703 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto/ed25519-scalarmult" ["s" "p"] [1 :let "s'1" [2 :call "eve.crypto/b1" [3 :var "s"] [4 :const :other]] [5 :let "p'1" [6 :call "eve.crypto/b1" [7 :var "p"] [8 :const :other]] [9 :if [10 :let "and__0" [11 :any "no-axiom vs.core/num-equals"] [12 :if [13 :var "and__0"] [14 :any "no-axiom vs.core/num-equals"] [15 :var "and__0"]]] [16 :call "eve.crypto/out" [17 :any "no-axiom vs.core/rt-crypto-ed25519-scalarmult"]] [18 :const nil]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

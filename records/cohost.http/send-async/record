@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/send-async
 source vendor/cohost/src/cohost/http.cljc
 span sha256:ce6146c9f855881d6df6eba7fd2093d81371a21ef8ca20904e4426b7b58dd93d 160
-module meta meta.wasm sha256:46a575a608575b561dcce08949a11a3645cc50a0cd9dee92edd353b491a7688f 882 kind=0
+module meta meta.wasm sha256:d133c6af177d1de2bf6ec5a440460ca92f25f2597afe932440c518265c2c8a00 866 kind=0
 module fn fn.wasm sha256:834d84c55a320f1ffda89457a7cb66cf59ca34b855e14d5464b5f8fbab816510 605 kind=1 arity=67
 leaf meta 0 "cohost.http/send-async"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/send-async" ["client" "req" "handler"] [1 :call "cohost.http/run-async" [2 :fn []]]]
 cost none :callee 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

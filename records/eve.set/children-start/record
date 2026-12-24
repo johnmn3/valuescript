@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/children-start
 source vendor/eve/src/eve/set.cljc
 span sha256:9a6251106e8744e1e3884cd6b86e29503314d98bb61a60b7cabae48ae7754091 43
-module meta meta.wasm sha256:f836fab40d999dee5b6b7dbb4e18e4112c0ef5327fc1c954f2905ecaf2b345ff 780 kind=0
+module meta meta.wasm sha256:317677123fff0f0a48a6da38671fe55c4d1ae91b48a6a7ae6e28944de47f50dd 763 kind=0
 module fn fn.wasm sha256:97b52d197b3f30868b8211d5fac96f5e0e293d9f22b6a07eed3250b260f7e133 451 kind=1 arity=64
 leaf meta 0 "eve.set/children-start"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/children-start" [] [1 :any "op var"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

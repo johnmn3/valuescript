@@ -12,9 +12,6 @@ java.util.Random/-next-double!
 java.util.Random/-sqrt
 nil?
 not
-vs.core/prog-h-state-swap-stmt2
-vs.core/rt-win-open
-vs.core/rt-win-q1
-vs.core/rt-win-q2
+vs.core/prog-h-state-swap-plain2
 vs.macros/defn-core
 vs.macros/or-core

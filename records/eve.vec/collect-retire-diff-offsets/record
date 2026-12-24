@@ -2,10 +2,10 @@ vs-record 1
 name eve.vec/collect-retire-diff-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:d6b358bd485ef29657d82c5afde4988328a4296a0ee932e5efddccae39d840a0 2266
-module meta meta.wasm sha256:7807d15ff4bd958e35844db96fcc806e622c0bccd71b60e912e25d7815739e34 1303 kind=0
+module meta meta.wasm sha256:918ad4be7484bc67d7a23d504f7dd46285c1907a28ac53eb0abe8d704f48cac2 1287 kind=0
 module value value.wasm sha256:8b23b3250d16d08795ea513526b95d1e725a1b18182b513b5386b44cbfd6281e 530 kind=2
-module meta.1 meta.1.wasm sha256:4f5b895b88c8c9aa22218147ca4ef10ec748d1c3b94a997e6ce6d07d3f434a44 722 kind=0
-module fn fn.wasm sha256:43ce921318d58abccc7c65f340fe1cdd709d269d5dc77cdda42fcd941f71639f 9377 kind=1 arity=66
+module meta.1 meta.1.wasm sha256:9b6f6fbf2d7c511b940c1370f9e01f8278ef93c87432e2a2ad45c981df537e44 712 kind=0
+module fn fn.wasm sha256:7d462589c86f2c0b812883dc10f8ba430d760232e70f506bda096698e445cab9 9432 kind=1 arity=66
 leaf meta 0 "eve.vec/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,30 +60,32 @@ leaf fn 16 "eve.vec/SHIFT_STEP"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "identity"
 leaf fn 19 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 20 "vs.core/rt-vec-lit"
-leaf fn 21 "vs.core/rt-setof-own"
-leaf fn 22 "=="
-leaf fn 23 "cons"
-leaf fn 24 "seq-rest"
-leaf fn 25 "eve.vec/trie-diff!"
-leaf fn 26 "eve.vec/collect-trie-live!"
-leaf fn 27 "vs.core/num-not-equals"
-leaf fn 28 "deref"
-leaf fn 29 "conj!"
-leaf fn 30 "vreset!"
-leaf fn 31 "vs.core/num-lt"
-leaf fn 32 "persistent!"
-leaf fn 33 "set"
-leaf fn 34 "vs.core/rt-kvec?"
-leaf fn 35 "vs.core/rt-count-raw"
-leaf fn 36 "vs.core/char-count"
-leaf fn 37 "seq"
-leaf fn 38 "first"
-leaf fn 39 "vs.core/rt-nth-door"
-leaf fn 40 "vs.core/prog--nth--2"
-leaf fn 41 "contains?"
-leaf fn 42 "next"
-leaf fn 43 "rest"
+leaf fn 20 "vs.core/rt-ds-lit"
+leaf fn 21 "vs.core/rt-ds-put"
+leaf fn 22 "vs.core/rt-setof-ds"
+leaf fn 23 "=="
+leaf fn 24 "cons"
+leaf fn 25 "seq-rest"
+leaf fn 26 "eve.vec/trie-diff!"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "eve.vec/collect-trie-live!"
+leaf fn 29 "vs.core/num-not-equals"
+leaf fn 30 "deref"
+leaf fn 31 "conj!"
+leaf fn 32 "vreset!"
+leaf fn 33 "vs.core/num-lt"
+leaf fn 34 "persistent!"
+leaf fn 35 "set"
+leaf fn 36 "vs.core/rt-kvec?"
+leaf fn 37 "vs.core/rt-count-raw"
+leaf fn 38 "vs.core/char-count"
+leaf fn 39 "seq"
+leaf fn 40 "first"
+leaf fn 41 "vs.core/rt-nth-door"
+leaf fn 42 "vs.core/prog--nth--2"
+leaf fn 43 "contains?"
+leaf fn 44 "next"
+leaf fn 45 "rest"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/last-leaf
@@ -94,4 +96,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/collect-retire-diff-offsets" ["old-vec" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-vec"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-vec"]] [7 :let "vec__0" [8 :call "eve.vec/vec-shape" [9 :var "sio"] [10 :var "header-off"]] [11 :let "_" [12 :any "no-axiom clojure.core/nth"] [13 :let "shift0" [14 :any "no-axiom clojure.core/nth"] [15 :let "root0" [16 :any "no-axiom clojure.core/nth"] [17 :let "tail0" [18 :any "no-axiom clojure.core/nth"] [19 :let "tl0" [20 :any "no-axiom clojure.core/nth"] [21 :let "toff0" [22 :any "no-axiom clojure.core/nth"] [23 :let "result" [24 :any "no-axiom clojure.core/volatile!"] [25 :any "op do"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/pushback-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:8d050ae62167dedca7f79fead3a06f9ca4095b8b907a53d5c3c727b2d767062e 121
-module meta meta.wasm sha256:fdb0cda0153b182f961cb97cd6325b7fafbc2f17c098640a80f685192ac90b49 742 kind=0
+module meta meta.wasm sha256:7713e2746f99bedae98eb3a4f191c3dd729e75de88e060160880e5935844a463 726 kind=0
 module fn fn.wasm sha256:3b4a2f3c39b2b8c18f45123dae5fcaaffbe0111142297165b15673643bd1b2fa 2963 kind=1 arity=65
 leaf meta 0 "cohost.io/pushback-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/pushback-reader" ["r"] [1 :if [2 :call "cohost.io/reader-value?" [3 :var "r"]] [4 :call "cohost.io/value" [5 :const :other] [6 :any "no-axiom atom"] [7 :var "r"]] [8 :var "r"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

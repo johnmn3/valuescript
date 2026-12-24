@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Numbers-abs
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0183202f61e4cff1ac87672914e6e4b16fcf9b6e2db290743324bb1a41358de8 63
-module value value.wasm sha256:ea09087f04d59154bc36307b0e0ae6e99956f618bd65fe6bd217150e42b8d54d 2554 kind=2
+module value value.wasm sha256:7bc98a0b5c38bcf79112f99775e1e5e1194bef7c48e99809c7adf3b9e69e922c 2270 kind=2
 module meta meta.wasm sha256:c0bfb74b7fe0b08971d690060ca1bfa47044ef7697d873d4c157b0aa12a73626 488 kind=0
 leaf value 0 "cohost.shim/Numbers-abs"
 leaf value 1 "clo-7643cf9b6d6ca8f7"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Numbers-abs" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/static-aliases
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:ad2d6899495ca0f0ae91186aa4059774f7dd65b460687442b73a2baf78482c4c 54
-module meta meta.wasm sha256:61018141f68b32c42a4e064c3b8cd4741bedc40343c6608fba1baaffc0ff29a5 734 kind=0
-module fn fn.wasm sha256:e5e43a092ad08e2cf551a6c200f6af34c8246e0fc6a9d9566206d548411f372f 1658 kind=1 arity=64
+module meta meta.wasm sha256:3ac3e53854bab6e4f40aa957f994606ac83a14c28c720739359249220393f1da 718 kind=0
+module fn fn.wasm sha256:2b66a8710fb8645de70fe64380f3dff476b1e4578d04831c3ae902c13b8d4e5b 1516 kind=1 arity=64
 leaf meta 0 "cohost.adapter/static-aliases"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/static-aliases" [] [1 :let "or__0" [2 :call "cohost.adapter/cap" [3 :const :other]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :op "map" []]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

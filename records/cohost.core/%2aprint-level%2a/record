@@ -3,7 +3,7 @@ name cohost.core/*print-level*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e2a79d73c1b679c1b00a1714b688316758afb62e937c78a9d0c8501b210476a6 40
 module value value.wasm sha256:bb60c1796de32cbf1eecad7dfcbb19e7b024109235a8a201d4edf0dbb1c3a315 477 kind=2
-module meta meta.wasm sha256:fb73016587df645a7416955a5a61c9c16f18331cd7078632ccc16e40786a0c92 698 kind=0
+module meta meta.wasm sha256:42d6b5d6825349b093645c38145a0c9733d7ae4c8188e227c0aceba37ad37b5f 688 kind=0
 leaf value 0 "cohost.core/*print-level*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/*print-level*"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*print-level*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

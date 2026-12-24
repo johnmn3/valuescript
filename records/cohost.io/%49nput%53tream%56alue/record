@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/io.cljc
 span sha256:2c49ab9b30ef89466900f88869e1e3adac9dc9ae7b9b0cde57ef382ac37a7874 144
 module value value.wasm sha256:93101aab43f1f3f2d28992818841861306a553a7fc66351cf0d728dcef434b9d 496 kind=2
 module meta meta.wasm sha256:a61c87ced3137181d99cb723a4d99700a2053b83b6953db09438c4a46b39ba61 491 kind=0
-module meta.1 meta.1.wasm sha256:76fced36614fa4488e9c271bfa5ebb2055be94a0775fddc30417e895081e2025 767 kind=0
+module meta.1 meta.1.wasm sha256:8d43f9aa06b17b855fb4c7b3bb1f143a29d915b52acdf1bd885731052f292bc1 751 kind=0
 leaf value 0 "cohost.io/InputStreamValue"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/InputStreamValue" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

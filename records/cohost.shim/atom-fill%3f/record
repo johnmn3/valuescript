@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/atom-fill?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9f2f6b649986e6b9cb8bf6ecce087377fdb1f01f81b2b749bc3e3bce35e06a12 210
-module meta meta.wasm sha256:4a4ff4e53a6070d0500ea9b7e43de28e8872257520080f521be357c60a19a1e2 941 kind=0
+module meta meta.wasm sha256:d8477b18eda0b02d41f1ab37e6fdfd76d7d4282a77c93fe82ce5a59b2b08beb5 925 kind=0
 module fn fn.wasm sha256:74809fbd7aee91dfe0f9de9131de5ed4d135b32bce8014eae88b9dc25592a71b 624 kind=1 arity=64
 leaf meta 0 "cohost.shim/atom-fill?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/atom-fill?" [] [1 :let "and__0" [2 :call "cohost.atom/fill-active?"] [3 :if [4 :var "and__0"] [5 :call "cohost.atom/available?"] [6 :var "and__0"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

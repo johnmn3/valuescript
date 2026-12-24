@@ -7,7 +7,7 @@ module value value.wasm sha256:25388ea5dcf034f2f367f3b5a14ca95e5865afd2f1555ba19
 module meta meta.wasm sha256:39214c113d6f6581c61ff737fcdf7f37e7d6ced1f8c464868a89e5d2485abea9 502 kind=0
 module meta.1 meta.1.wasm sha256:b91b7df7643b625bbabbd982ae3d053bae4633748eb3996d5afe5656ca4062ac 599 kind=0
 module meta.2 meta.2.wasm sha256:29278199fa9efcf894483ccfbc9968b33fc5ef54916c73c953bdddd74373e312 548 kind=0
-module meta.3 meta.3.wasm sha256:8c92127c641cc496a07d2a75c696c7b57e2fa696f328b80303eb1c197474330c 741 kind=0
+module meta.3 meta.3.wasm sha256:991cbcbf14203fc56f744a8f4a691254ccaf68c56aa33a8aa9f106bcea25dc6f 725 kind=0
 leaf value 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj.impl/IEveObj--vs-t--obj-parts" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

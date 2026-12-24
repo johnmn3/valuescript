@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/register-flat-of!
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:db15dcfa20490787b2f4314aaf2197a69ab7e7736c9ffa94a3f58c9a2db3f10b 319
-module meta meta.wasm sha256:1bd9333979ccfd1517fa74a53c05dc2141192f4598925e13f7db4011dec41a87 1081 kind=0
+module meta meta.wasm sha256:9f2ff98cafb82c1ddf457e7349b27330e8f38e23cb86c9633e23473fb791c70e 1065 kind=0
 module fn fn.wasm sha256:75e9370d3b7866a4fe7b0677f57553f7aa4f4513e6c176f8fe46686d0aefd4d3 682 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/register-flat-of!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/register-flat-of!" ["f"] [1 :let "r__rdf311440539_0" [2 :any "no-axiom vs.core/rt-reset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--reset!--2"] [6 :var "r__rdf311440539_0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

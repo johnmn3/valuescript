@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/rsubseq
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:997d6710f0cef788ec961416b9ae79f66b1b7c95bbc50dffe6f21abde1e5be2f 908
-module meta meta.wasm sha256:7c4799d8508d9fcd55d64b123e89d3bc5295d724ef1460528cac6442418e5d70 1085 kind=0
-module fn fn.wasm sha256:3c11676ce41e80a01a4ce6a443960c6d5af0063425fbeca8712c66a87d2220ae 1380 kind=1 arity=67
+module meta meta.wasm sha256:a542b02c81c837bfd93f6346a5e91d77b6bc3f14f115de6a61555f90d4b758fd 1167 kind=0
+module fn fn.wasm sha256:37760e54dfa027230459c27381962bb32c548f8f7b101b657afd873bda871a7c 1433 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:9f0e11df1cd5ea1c42ef5ee8be970f58812ab0c5f54a6670874722081c3898f6 1115 kind=1 arity=69
 leaf meta 0 "cohost.core/rsubseq"
 leaf meta 1 "vs.core/rt-var-of"
@@ -28,8 +28,11 @@ leaf meta 19 "sc must be a sorted collection, test(s) one of <, <=, > or\x0a  >=
 leaf meta 20 "\x02:added"
 leaf meta 21 "1.0"
 leaf meta 22 "\x02:static"
-leaf meta 23 "merge"
-leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-kvmap-ds"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/mk-bound-fn"
 leaf fn 1 "cohost.core/<="
 leaf fn 2 "make-fn-value"
@@ -39,13 +42,15 @@ leaf fn 5 "cons"
 leaf fn 6 "make-arity-fn"
 leaf fn 7 "cohost.core/<"
 leaf fn 8 "\x01vacohost.core/<"
-leaf fn 9 "vs.core/rt-setof-own"
-leaf fn 10 "cohost.core/dot$seqFrom"
-leaf fn 11 "lookup-value"
-leaf fn 12 "nth"
-leaf fn 13 "cohost.core/next"
-leaf fn 14 "cohost.core/dot$seq"
-leaf fn 15 "cohost.core/take-while"
+leaf fn 9 "vs.core/rt-ds-lit"
+leaf fn 10 "vs.core/rt-ds-put"
+leaf fn 11 "vs.core/rt-setof-ds"
+leaf fn 12 "cohost.core/dot$seqFrom"
+leaf fn 13 "lookup-value"
+leaf fn 14 "nth"
+leaf fn 15 "cohost.core/next"
+leaf fn 16 "cohost.core/dot$seq"
+leaf fn 17 "cohost.core/take-while"
 leaf fn.1 0 "cohost.core/dot$seqFrom"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "nth"
@@ -57,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/rsubseq" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

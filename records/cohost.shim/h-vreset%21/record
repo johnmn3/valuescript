@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/h-vreset!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:639703209e231810492ed3d96c69a3cfa340e0da01a0cc5b80413926c1bb60e4 48
-module value value.wasm sha256:243f8ba078d0353100f8bce59fd0a1203763e5125002a9fd6640ca1010bc7776 2467 kind=2
-module meta meta.wasm sha256:0b740d85c4665ece1425bdd033cbd891fdf214d116c23e4cf1c773ba99492ba5 690 kind=0
+module value value.wasm sha256:4f3b45752ed4be6026666534374998884878548ef4d35bd5fb2876cc6eb43d60 2183 kind=2
+module meta meta.wasm sha256:4eb32320fc1ebc1529381725b43fefefda5336bc440bcc73999b60858f22f9b7 680 kind=0
 leaf value 0 "cohost.shim/h-vreset!"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-vreset!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

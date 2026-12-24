@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/element-region
 source vendor/eve/src/eve/array.cljc
 span sha256:39b09675a1d7682d1454b578a6827104283043f14babb1e33e7bc1e69f4a7171 189
-module meta meta.wasm sha256:3ff2dc993170fbd71dc08e030d621464feb2e3cf3353fdf22b79be3ba6afa8b5 916 kind=0
+module meta meta.wasm sha256:04b2b1db9fffd8e2d425952ce89a273263b80c9d038139475c0100433894e4a2 899 kind=0
 module fn fn.wasm sha256:cb3c10145258b0644902a31bad31c2605e41ab0c06ac7cae9e893859c83a031f 2052 kind=1 arity=66
 leaf meta 0 "eve.array/element-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/element-region" ["arr" "idx"] [1 :call "eve.slab-io/mem-region" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "arr"]] [4 :call "eve.deftype-proto.data/-root-header-off" [5 :var "arr"]] [6 :op "+" ["box" "box"] [7 :any "op var"] [8 :op "*" ["box" "box"] [9 :var "idx"] [10 :const 4]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/macro-wrap-style
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:0a1ffa2d6eb4dfee4f9a42f39986dfc5fa8c12480f042ab5d26d4bc873bafa01 50
-module meta meta.wasm sha256:b655c245266191a9079ab73426e9d1d48a0b6f2f4bc46b9d8cb428e9b222ef9c 738 kind=0
-module fn fn.wasm sha256:60e50aeb4fb060d99b0639b04d0eb35bcd9ee6f2fb4fb5900ae184abb8fbfd35 1562 kind=1 arity=64
+module meta meta.wasm sha256:6f027e20064636ae3217f68b7c6793adabe11e726a7eddd90ec44db33110519f 722 kind=0
+module fn fn.wasm sha256:eeea1458b418a011742916354a75a06426847644701844fabf622f5d98a4e83c 1420 kind=1 arity=64
 leaf meta 0 "cohost.adapter/macro-wrap-style"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/macro-wrap-style" [] [1 :call "cohost.adapter/cap" [2 :const :other]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

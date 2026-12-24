@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/inc-digits
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:81594759587268c799d651972f68c5070c44c8de21f0f9fd482a1fa37048fdf0 236
-module meta meta.wasm sha256:655e677069be77846e6ba444a1f237eaa4f2ca1307e6fc253097b367f12689eb 797 kind=0
+module meta meta.wasm sha256:6226fd0497a6cc81b76635b7c652abe16b7f5518d103c333dbf089f4785a14aa 780 kind=0
 module fn fn.wasm sha256:3e405e2b41611346a0ff243a3869171d04cda956b6fc5978a30f7e0715ae667e 1757 kind=1 arity=65
 leaf meta 0 "cohost.shim/inc-digits"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/inc-digits" ["ds"] [1 :loop [["i" [2 :op "dec" ["raw"] [3 :any "count-receiver"]]] ["tail" [4 :const :other]]] [5 :if [6 :any "no-axiom vs.core/num-neg?"] [7 :let "a__sdf1252369360_0" [8 :const :other] [9 :let "b__sdf1252369360_0" [10 :var "tail"] [11 :any "str of other than a text and a raw number"]]] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :recur [15 :op "dec" ["raw"] [16 :var "i"]] [17 :let "a__sdf1252369360_2" [18 :const :other] [19 :let "b__sdf1252369360_2" [20 :var "tail"] [21 :any "str of other than a text and a raw number"]]]] [22 :any "no-axiom str"]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/clear-params!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:c259096fcb6955cba03c8d55b3e53176623937049f19ed9237ea156456b130b1 80
-module meta meta.wasm sha256:830bc08d9f8093f96587f69aeb6e4d5d741d408812c492825fd5a402a66ec69f 743 kind=0
+module meta meta.wasm sha256:684c9b34fedd328978a274f1ba41c06f37f3f5ccf6728b3b25d851567527bd1d 727 kind=0
 module fn fn.wasm sha256:211e2588695624ac6b7a77de13c5bfed33da9b1b90e9c08d04995df5c694ecea 770 kind=1 arity=65
 leaf meta 0 "cohost.sql/clear-params!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/clear-params!" ["stmt"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

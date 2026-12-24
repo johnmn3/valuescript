@@ -2,7 +2,7 @@ vs-record 1
 name clo-7f204baa7ec1035b
 source src/java/util/StringJoiner.vs
 span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
-module clo-7f204baa7ec1035b clo-7f204baa7ec1035b.wasm sha256:767c7b20a84b53caeb0cce5d3476957a13e09fa00415f27af8bc24981be0e007 699 kind=1 cid=clo-7f204baa7ec1035b capc=0 argc=1 arity=65
+module clo-7f204baa7ec1035b clo-7f204baa7ec1035b.wasm sha256:03a549779f84fcfc70090b0ced786b1902a60810432f7a2513dc259f3c02fb2d 788 kind=1 cid=clo-7f204baa7ec1035b capc=0 argc=1 arity=65
 leaf clo-7f204baa7ec1035b 0 "\x02:state"
 leaf clo-7f204baa7ec1035b 1 "\x02:delim"
 leaf clo-7f204baa7ec1035b 2 "str"
@@ -11,10 +11,13 @@ leaf clo-7f204baa7ec1035b 4 ""
 leaf clo-7f204baa7ec1035b 5 "\x02:suffix"
 leaf clo-7f204baa7ec1035b 6 "\x02:parts"
 leaf clo-7f204baa7ec1035b 7 "\x02:empty"
-leaf clo-7f204baa7ec1035b 8 "vs.core/rt-kvmap-own"
-leaf clo-7f204baa7ec1035b 9 "atom"
-leaf clo-7f204baa7ec1035b 10 "\x02:vs-type"
-leaf clo-7f204baa7ec1035b 11 "java.util.StringJoiner"
-leaf clo-7f204baa7ec1035b 12 "assoc"
+leaf clo-7f204baa7ec1035b 8 "vs.core/rt-ds-lit"
+leaf clo-7f204baa7ec1035b 9 "vs.core/rt-ds-put"
+leaf clo-7f204baa7ec1035b 10 "vs.core/rt-kvmap-ds"
+leaf clo-7f204baa7ec1035b 11 "atom"
+leaf clo-7f204baa7ec1035b 12 "vs.core/rt-kvmap-own"
+leaf clo-7f204baa7ec1035b 13 "\x02:vs-type"
+leaf clo-7f204baa7ec1035b 14 "java.util.StringJoiner"
+leaf clo-7f204baa7ec1035b 15 "assoc"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

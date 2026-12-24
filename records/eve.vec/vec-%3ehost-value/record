@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/vec->host-value
 source vendor/eve/src/eve/vec.cljc
 span sha256:d839e834f5d7678c10d2025c5b8ccc87f3d1b90d08abf0f5efa07fe20b819ab3 419
-module meta meta.wasm sha256:87f1378a94a1a4ae635f552f1ef01fe49e980195378887157ae505b2459e794e 1000 kind=0
+module meta meta.wasm sha256:8152111772fd31fd172c709e5d756a3d384217d06452d1cc80b92ad5c170b6f1 983 kind=0
 module fn fn.wasm sha256:0fb7ae516932e3dbfc63411e373530fe3d759cd5dbd34118afcaba26f6028e4d 994 kind=1 arity=66
 leaf meta 0 "eve.vec/vec->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/vec->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.vec/read-vec-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "shift" [8 :any "no-axiom clojure.core/nth"] [9 :let "root" [10 :any "no-axiom clojure.core/nth"] [11 :let "tail" [12 :any "no-axiom clojure.core/nth"] [13 :let "_tail-len" [14 :any "no-axiom clojure.core/nth"] [15 :loop [["i" [16 :const 0]] ["acc" [17 :op "vector" []]]] [18 :if [19 :any "no-axiom vs.core/num-ge"] [20 :var "acc"] [21 :recur [22 :op "inc" ["raw"] [23 :var "i"]] [24 :op "conj" ["any" "any"] [25 :var "acc"] [26 :call "eve.vec/nth-impl" [27 :var "sio"] [28 :var "cnt"] [29 :var "shift"] [30 :var "root"] [31 :var "tail"] [32 :var "i"]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

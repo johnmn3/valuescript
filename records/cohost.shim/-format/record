@@ -3,7 +3,7 @@ name cohost.shim/-format
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6ee086c01fed2af8f3fc353832ba90f2dcd3f4e2d08cd5727dcff2a27b04cc08 291
 module meta meta.wasm sha256:6c9dbf3a24d3aaa60446793de693572a240d09f384b65a0d8d3b4c38fe5f372e 487 kind=0
-module fn fn.wasm sha256:8a3ddd552c46f4f3452afe79d9c88fe992690f7c083e1a2bfb45f9fa8a1c3dec 2122 kind=1 arity=66
+module fn fn.wasm sha256:000aafab259424ae35d65ca3cdb97cf0936b691be0eed3cd4314bfd75759fea8 1989 kind=1 arity=66
 leaf meta 0 "cohost.shim/-format"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -15,32 +15,29 @@ leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "\x02:method"
 leaf fn 6 "\x01format"
 leaf fn 7 "vs.core/rt-vec-lit"
-leaf fn 8 "vs.core/rt-win-open"
-leaf fn 9 "vs.core/rt-win-q1"
-leaf fn 10 "vs.core/rt-win-q2"
-leaf fn 11 "cohost.shim/runtime-misses"
-leaf fn 12 "update"
-leaf fn 13 "vs.core/num-inc"
-leaf fn 14 "fnil"
-leaf fn 15 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 16 "cohost.shim: no shim for "
-leaf fn 17 "pr-str"
-leaf fn 18 "vs.core/rt-str2-door"
-leaf fn 19 "vs.core/prog--str--2"
-leaf fn 20 "\x02:cohost/missing"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "ex-info"
-leaf fn 23 "throw-error"
-leaf fn 24 "cohost.shim/DateVal"
-leaf fn 25 "\x02:millis"
-leaf fn 26 "vs.core/rt-get-door"
-leaf fn 27 "vs.core/prog--get--2"
-leaf fn 28 "cohost.shim/sdf-format"
-leaf fn 29 "cohost.shim/TimestampVal"
-leaf fn 30 "\x02:state"
-leaf fn 31 "deref"
-leaf fn 32 "cohost.shim/GregCal"
-leaf fn 33 "cohost.shim/cal-millis"
+leaf fn 8 "cohost.shim/runtime-misses"
+leaf fn 9 "update"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "fnil"
+leaf fn 12 "vs.core/prog-h-state-swap-plain4"
+leaf fn 13 "cohost.shim: no shim for "
+leaf fn 14 "pr-str"
+leaf fn 15 "vs.core/rt-str2-door"
+leaf fn 16 "vs.core/prog--str--2"
+leaf fn 17 "\x02:cohost/missing"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "cohost.shim/DateVal"
+leaf fn 22 "\x02:millis"
+leaf fn 23 "vs.core/rt-get-door"
+leaf fn 24 "vs.core/prog--get--2"
+leaf fn 25 "cohost.shim/sdf-format"
+leaf fn 26 "cohost.shim/TimestampVal"
+leaf fn 27 "\x02:state"
+leaf fn 28 "deref"
+leaf fn 29 "cohost.shim/GregCal"
+leaf fn 30 "cohost.shim/cal-millis"
 inline cohost.shim/dateval?
 inline cohost.shim/gregcal?
 inline cohost.shim/miss!
@@ -51,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-format" ["x" "v"] [1 :if [2 :any "no-axiom not"] [3 :call "cohost.shim/miss!" [4 :any "vector-items"]] [5 :if [6 :call "cohost.shim/dateval?" [7 :var "v"]] [8 :call "cohost.shim/sdf-format" [9 :var "x"] [10 :let "r__gdf477382774_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf477382774_0"]]]] [16 :if [17 :call "cohost.shim/timestampval?" [18 :var "v"]] [19 :call "cohost.shim/sdf-format" [20 :var "x"] [21 :let "c__gdf477382774_1" [22 :any "no-axiom deref"] [23 :let "r__gdf477382774_1" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf477382774_1"]]]]] [29 :if [30 :call "cohost.shim/gregcal?" [31 :var "v"]] [32 :call "cohost.shim/sdf-format" [33 :var "x"] [34 :call "cohost.shim/cal-millis" [35 :var "v"]]] [36 :call "cohost.shim/miss!" [37 :any "vector-items"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

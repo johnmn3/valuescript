@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/coalesc-free!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:01001fa6324fab30a44f46be87d3997bc6774db268d0645282413ed331e4d572 1983
-module meta meta.wasm sha256:9e7aee49ab8c5f12027cf3e902601d74397e1e72ec73fe00174198d40b62117c 964 kind=0
+module meta meta.wasm sha256:cd63b4c258ed61c244176347568fd5a679f28b4b807ef499d8eef948a394943e 948 kind=0
 module fn fn.wasm sha256:ee57fd9e24f5ac3dc3c0723cbef520edec780ba87d83590f1e601fcd84e3d2a6 56422 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.coalesc/coalesc-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -72,4 +72,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.coalesc/coalesc-free!" ["region" "data-off-in-region"] [1 :let "dt-off" [2 :call "eve.deftype-proto.coalesc/desc-table-offset" [3 :var "region"]] [4 :let "max-desc" [5 :call "eve.deftype-proto.coalesc/max-descs" [6 :var "region"]] [7 :let "idx" [8 :call "eve.deftype-proto.coalesc/find-desc-by-data-offset" [9 :var "region"] [10 :var "dt-off"] [11 :var "max-desc"] [12 :var "data-off-in-region"]] [13 :if [14 :any "no-axiom =="] [15 :const :other] [16 :if [17 :call "eve.deftype-proto.coalesc/spin-lock!" [18 :var "region"] [19 :var "dt-off"] [20 :var "max-desc"] [21 :var "idx"] [22 :const 400]] [23 :let "status" [24 :call "eve.deftype-proto.coalesc/desc-load" [25 :var "region"] [26 :var "dt-off"] [27 :var "max-desc"] [28 :var "idx"] [29 :any "op var"]] [30 :if [31 :any "no-axiom =="] [32 :let "rfield" [33 :call "eve.deftype-proto.coalesc/desc-rung-field" [34 :var "region"] [35 :var "dt-off"] [36 :var "max-desc"] [37 :var "idx"]] [38 :if [39 :any "no-axiom vs.core/num-pos?"] [40 :any "op do"] [41 :any "op do"]]] [42 :any "op do"]]] [43 :const :other]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

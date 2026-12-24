@@ -2,7 +2,7 @@ vs-record 1
 name clo-60c8cccb521c1580
 source src/java/io/BufferedReader.vs
 span sha256:b9eae7fd26edb4402e92d2b722816eeb4526a5c144672306b2b11ae63abeb73c 68
-module clo-60c8cccb521c1580 clo-60c8cccb521c1580.wasm sha256:e522629c1b4c54e222ccdfc1a847f9f96c6be78e40136e15d09cdf071d93edc4 2216 kind=1 cid=clo-60c8cccb521c1580 capc=1 argc=2 arity=67
+module clo-60c8cccb521c1580 clo-60c8cccb521c1580.wasm sha256:4a730676e53923e7b96e9102a27f2ed3a9e90691782a272b77767687ad87af6f 2351 kind=1 cid=clo-60c8cccb521c1580 capc=1 argc=2 arity=67
 leaf clo-60c8cccb521c1580 0 "\x02:st"
 leaf clo-60c8cccb521c1580 1 "get"
 leaf clo-60c8cccb521c1580 2 "deref"
@@ -50,7 +50,10 @@ leaf clo-60c8cccb521c1580 43 "\x02:tb"
 leaf clo-60c8cccb521c1580 44 "\x02:tp"
 leaf clo-60c8cccb521c1580 45 "\x02:cr"
 leaf clo-60c8cccb521c1580 46 "\x02:lcr"
-leaf clo-60c8cccb521c1580 47 "reset!"
-leaf clo-60c8cccb521c1580 48 "apply"
+leaf clo-60c8cccb521c1580 47 "vs.core/rt-ds-lit"
+leaf clo-60c8cccb521c1580 48 "vs.core/rt-ds-put"
+leaf clo-60c8cccb521c1580 49 "vs.core/rt-kvmap-ds"
+leaf clo-60c8cccb521c1580 50 "reset!"
+leaf clo-60c8cccb521c1580 51 "apply"
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -3,7 +3,7 @@ name eve.flat.sister/thaw-hook
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:de099cc94ecf1624672b4b2434dcb74d694a9a112f4303a3d44bc77f510e3de1 40
 module value value.wasm sha256:df4cf04895bd134dd0ca5f894432f5639feba238fee311af63e856b547d058c9 623 kind=2
-module meta meta.wasm sha256:24295f5492c9c60284790e5d02b2359037d6970854a180e1863fbd7e7ecfc738 698 kind=0
+module meta meta.wasm sha256:a8d007e587442f7bf67b711624555faafa02f5d235717d2679ab66244b3a4472 688 kind=0
 leaf value 0 "eve.flat.sister/thaw-hook"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-413984bb1c0f2815"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/thaw-hook" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

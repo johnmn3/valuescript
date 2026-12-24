@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/owner-word
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9d70beb4b165ecd642b6478258ecc1a0caa062afc7e7d163dd0b6aa158fddb89 284
-module meta meta.wasm sha256:ce86e38c940ff9276046e0c39049ff95486c121c2022fbaf5b58893b5ac72912 1006 kind=0
+module meta meta.wasm sha256:366d0917028a4b65c49cde0d8649e344b5e506d59fbca6de398d25ea43b28c45 989 kind=0
 module fn fn.wasm sha256:0087065aa73b4c1362941b4d6670986c3fa75777f983bc7e7a83092edae87b94 1182 kind=1 arity=66
 leaf meta 0 "eve.jlog/owner-word"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/owner-word" ["seq" "me"] [1 :call "eve.int32/i32" [2 :op "bit-or" ["box" "box"] [3 :any "no-axiom vs.core/num-shl"] [4 :op "bit-and" ["box" "box"] [5 :op "inc" ["box"] [6 :var "me"]] [7 :const 65535]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

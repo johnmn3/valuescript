@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Var-getThreadBindings
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:742120bfe9ffd9d615166393d9af8a267916cfdb31d15c37890302f7c99fe898 174
-module value value.wasm sha256:ed00d316754321b5b621128e7e96df266f4c8c470dcd9f1fba1d09f086ff0c97 2650 kind=2
+module value value.wasm sha256:5309aced5d00cd9de8f162b811414df877c3b58f3b70ad350129f31a32556ed4 2366 kind=2
 module meta meta.wasm sha256:cdd4ce21e891ac0db7e2505d92de74515c98ae61660d73366d69f7990b8ff76c 498 kind=0
 leaf value 0 "cohost.shim/Var-getThreadBindings"
 leaf value 1 "clo-ee3c9877fd5e28ec"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Var-getThreadBindings" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

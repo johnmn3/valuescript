@@ -2,10 +2,10 @@ vs-record 1
 name cohost.io/read-bytes-whole!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:4996bbc6c4fdfe64346470141ca09f0e812c83cd0a58e87a8f0b78e2bcb31a5d 399
-module meta meta.wasm sha256:d5bfa78820695eadc76934c1377fbc3600f742ac3b231fdcd0bc1ecc16226c4f 821 kind=0
+module meta meta.wasm sha256:101215782e73757789cd574e1b32e26419dce8c3c80f3323d3dc20e696d91dbb 805 kind=0
 module value value.wasm sha256:db75bb3fec70fd49aa77e4796272fdbde723d19bb4535bf47af66b9f3e950c5b 522 kind=2
-module meta.1 meta.1.wasm sha256:28f44305d0cd89292418640592e4111059afce3ebfd8a34b456e5b378546357a 706 kind=0
-module fn fn.wasm sha256:4f0943d7c8e8e74966c34e53d9c7f4567b4930f691eb9c2d42ce19d5caee70a5 2217 kind=1 arity=66
+module meta.1 meta.1.wasm sha256:1f0b159e4b849b876ed05d6ed97a7a05b1e0872d90cbebdb42b685f87eea75e3 696 kind=0
+module fn fn.wasm sha256:2d997a96b2887bb72c2f6720bee34cdab7820a5813700bb86877ac768c355416 2213 kind=1 arity=66
 leaf meta 0 "cohost.io/read-bytes-whole!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/read-bytes-whole!" ["in" "len"] [1 :let "st" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

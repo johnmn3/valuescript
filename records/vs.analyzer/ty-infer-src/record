@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-infer-src
 source src/vs/analyzer.vs
 span sha256:6cd07dfad949d94579da2bf49587fd518dc7979a1a2e4fc4ad9a01dfb17f1dd2 1455
-module fn fn.wasm sha256:b672416efb4ddd47981f0a65507a6128b170500269e83e1648d704eb4bf330ea 2612 kind=1
+module fn fn.wasm sha256:7a5e28160379d213a345d44ee1daa5e9a2658c90457a7c4722904b14b3ef03b4 2632 kind=1
 module clo-121f0cb60310efef clo-121f0cb60310efef.wasm sha256:a9284f04c60844556f6dd9d25bc14de12b52a3a0af53a855d91904a270b66fd2 425 kind=1 cid=clo-121f0cb60310efef capc=1 argc=0
 module clo-08ddaa6fcba25d63 clo-08ddaa6fcba25d63.wasm sha256:fdc4042c057ebf974204b5b004da1a63138debef8d66b69c3d8ed951c6ff4fd8 510 kind=1 cid=clo-08ddaa6fcba25d63 capc=0 argc=1
 module clo-7c55f89950efbce5 clo-7c55f89950efbce5.wasm sha256:10a75e95d3c7cff9cc9263fc78d5e17dd28222aed81f259fe24229292ce0ba17 362 kind=1 cid=clo-7c55f89950efbce5 capc=1 argc=0
@@ -13,7 +13,7 @@ module clo-fbe23e0e6bc7e7da clo-fbe23e0e6bc7e7da.wasm sha256:202574ac34f48fb8a01
 module clo-d3e796fd69cab7e5 clo-d3e796fd69cab7e5.wasm sha256:47dfe9e71a26ae9a60fb789a7f773583f4425ad0666ae5bab85dc88810f231e5 510 kind=1 cid=clo-d3e796fd69cab7e5 capc=0 argc=1
 module clo-6c804835c7a91023 clo-6c804835c7a91023.wasm sha256:e30832dddb9dc921f252f9bf3dbcf1123ba0835d76688c4a3444cb19c23bb394 470 kind=1 cid=clo-6c804835c7a91023 capc=0 argc=0
 module clo-1208777c4c5b6f62 clo-1208777c4c5b6f62.wasm sha256:d9641aae128a4c60114a403e5cfea74dc21ff690ccaef9938d6d1fb46de97eea 510 kind=1 cid=clo-1208777c4c5b6f62 capc=0 argc=1
-module clo-1ae15d73fd2c265e clo-1ae15d73fd2c265e.wasm sha256:4dbe1f5824e07313857eac0a97d7c79a4326445ac03a108bbd26b571ec6202ba 378 kind=1 cid=clo-1ae15d73fd2c265e capc=1 argc=2
+module clo-1ae15d73fd2c265e clo-1ae15d73fd2c265e.wasm sha256:2f01a05e6d85bdd51e5b7a39004f47ca32604ef5d4331efa203ac0cebb070685 400 kind=1 cid=clo-1ae15d73fd2c265e capc=1 argc=2
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -22,28 +22,29 @@ leaf fn 4 "vs.analyzer/ty-frames"
 leaf fn 5 "vs.analyzer/ty-order-in"
 leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/ty-ver"
-leaf fn 9 "clo-121f0cb60310efef"
-leaf fn 10 "clo-08ddaa6fcba25d63"
-leaf fn 11 "try-runtime"
-leaf fn 12 "some?"
-leaf fn 13 "identity"
-leaf fn 14 "vs.analyzer-scope/nsc-new"
-leaf fn 15 "form-count"
-leaf fn 16 "js-nth"
-leaf fn 17 "ns"
-leaf fn 18 "values-equal"
-leaf fn 19 "in-ns"
-leaf fn 20 "clo-7c55f89950efbce5"
-leaf fn 21 "clo-6f40ff9f952c2a63"
-leaf fn 22 "clo-821b05114f52562c"
-leaf fn 23 "clo-d913396d0048b39b"
-leaf fn 24 "clo-fbe23e0e6bc7e7da"
-leaf fn 25 "clo-d3e796fd69cab7e5"
-leaf fn 26 "clo-6c804835c7a91023"
-leaf fn 27 "clo-1208777c4c5b6f62"
-leaf fn 28 "clo-1ae15d73fd2c265e"
-leaf fn 29 "reduce"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.analyzer/ty-ver"
+leaf fn 10 "clo-121f0cb60310efef"
+leaf fn 11 "clo-08ddaa6fcba25d63"
+leaf fn 12 "try-runtime"
+leaf fn 13 "some?"
+leaf fn 14 "identity"
+leaf fn 15 "vs.analyzer-scope/nsc-new"
+leaf fn 16 "form-count"
+leaf fn 17 "js-nth"
+leaf fn 18 "ns"
+leaf fn 19 "values-equal"
+leaf fn 20 "in-ns"
+leaf fn 21 "clo-7c55f89950efbce5"
+leaf fn 22 "clo-6f40ff9f952c2a63"
+leaf fn 23 "clo-821b05114f52562c"
+leaf fn 24 "clo-d913396d0048b39b"
+leaf fn 25 "clo-fbe23e0e6bc7e7da"
+leaf fn 26 "clo-d3e796fd69cab7e5"
+leaf fn 27 "clo-6c804835c7a91023"
+leaf fn 28 "clo-1208777c4c5b6f62"
+leaf fn 29 "clo-1ae15d73fd2c265e"
+leaf fn 30 "reduce"
 leaf clo-121f0cb60310efef 0 "vs.reader/read-string-all"
 leaf clo-121f0cb60310efef 1 "vs.analyzer-scope/form-vec-from-acc"
 leaf clo-08ddaa6fcba25d63 0 "java.lang.Throwable"
@@ -99,7 +100,8 @@ leaf clo-1208777c4c5b6f62 1 "vs.core/prog-h-catch?"
 leaf clo-1208777c4c5b6f62 2 "throw-error"
 leaf clo-1ae15d73fd2c265e 0 "get"
 leaf clo-1ae15d73fd2c265e 1 "\x02:text"
-leaf clo-1ae15d73fd2c265e 2 "conj"
+leaf clo-1ae15d73fd2c265e 2 "vs.core/rt-vec-lit"
+leaf clo-1ae15d73fd2c265e 3 "conj"
 inline vs.analyzer/form-vec
 inline vs.analyzer/ty-form-name
 inline vs.analyzer/ty-ns-form?
@@ -110,4 +112,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-infer-src" ["src"] [1 :let "env0" [2 :any "no-axiom deref"] [3 :let "ord0" [4 :any "no-axiom deref"] [5 :let "fr0" [6 :any "no-axiom deref"] [7 :let "in0" [8 :any "no-axiom deref"] [9 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

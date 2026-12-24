@@ -2,10 +2,10 @@ vs-record 1
 name eve.bin/bin-hash
 source vendor/eve/src/eve/bin.cljc
 span sha256:70ba76b9618b924c6364babb5a28bcaba0429fa5bf00becc93269bb2fd2aed4b 51
-module meta meta.wasm sha256:54d2e970d6516c9bff1f2d2013a59321ee441624e4e388eec718a3e0f1b86925 784 kind=0
+module meta meta.wasm sha256:97997e2e02e36218f3094f42f19b45439c63857d891d6bfd5c37e6e77cd2cce3 767 kind=0
 module value value.wasm sha256:85af99ee62521d93bb3221c7c09af0769f6e7c59cb27950af1acc0e867aedc85 511 kind=2
-module meta.1 meta.1.wasm sha256:6d5fdf987a11dd523fb2bae6c3189e74e6a57e193a5395be5cf5a0ee87ac8709 684 kind=0
-module fn fn.wasm sha256:2545b89942c55c0ded85a0931d6c62b989cb286ab8406e60630c8698342f3953 5680 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:ee0c589b4fc2ec84af029994678175b129fae4c858401d81142d594322e5337a 674 kind=0
+module fn fn.wasm sha256:7ebb1534ea742dd59bd3b2047268153c2bb2a875ef98c037b78ff54a00c24702 5700 kind=1 arity=65
 leaf meta 0 "eve.bin/bin-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,21 +54,22 @@ leaf fn 12 "lookup-value"
 leaf fn 13 "vs.interop/type-of"
 leaf fn 14 "identical?"
 leaf fn 15 "\x02:off"
-leaf fn 16 "eve.bin/->bytes"
-leaf fn 17 "vs.core/num-ubyte"
-leaf fn 18 "vs.core/rt-store!"
-leaf fn 19 "vs.core/rt-acc-set"
-leaf fn 20 "aset"
-leaf fn 21 "vs.core/rt-nth-door"
-leaf fn 22 "vs.core/prog--nth--2"
-leaf fn 23 "vs.core/rt-scope-open-mark"
-leaf fn 24 "vs.core/num-double"
-leaf fn 25 "aget"
-leaf fn 26 "vs.core/rt-drop-own"
-leaf fn 27 "eve.hamt-util/xxh3-128-native-impl"
-leaf fn 28 "deref"
-leaf fn 29 "eve.hamt-util/xxh3-128-portable"
-leaf fn 30 "eve.hamt-util/fold-hash-int"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "eve.bin/->bytes"
+leaf fn 18 "vs.core/num-ubyte"
+leaf fn 19 "vs.core/rt-store!"
+leaf fn 20 "vs.core/rt-acc-set"
+leaf fn 21 "aset"
+leaf fn 22 "vs.core/rt-nth-door"
+leaf fn 23 "vs.core/prog--nth--2"
+leaf fn 24 "vs.core/rt-scope-open-mark"
+leaf fn 25 "vs.core/num-double"
+leaf fn 26 "aget"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "eve.hamt-util/xxh3-128-native-impl"
+leaf fn 29 "deref"
+leaf fn 30 "eve.hamt-util/xxh3-128-portable"
+leaf fn 31 "eve.hamt-util/fold-hash-int"
 inline eve.bin/scalar-bytes
 inline eve.hamt-util/key-hash
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
@@ -76,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/bin-hash" ["b"] [1 :call "eve.hamt-util/key-hash" [2 :call "eve.bin/scalar-bytes" [3 :var "b"]]]]
 cost none :callee 2
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

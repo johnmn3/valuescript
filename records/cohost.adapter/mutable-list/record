@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/mutable-list
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:ee928ee1d210815168f0e2d7045f7f43e6e7dc57182116df8d4dfa04a5b9a939 76
-module meta meta.wasm sha256:418029d9fbc94e49a4ad6438bf12abb358ef11b51fd8d927a5e445d704ab6141 811 kind=0
+module meta meta.wasm sha256:45be73ad0566417645f88d41625532cbe0970365d075751283cda5bce76044bf 794 kind=0
 module fn fn.wasm sha256:23c7de9ac4f45bd6d3d7b4603f0bb8b84168665bfe07db23c48d2ade9f4d98ab 599 kind=1 arity=64
 leaf meta 0 "cohost.adapter/mutable-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/mutable-list" [] [1 :call "cohost.adapter/->MList" [2 :any "no-axiom atom"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

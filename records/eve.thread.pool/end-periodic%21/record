@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/end-periodic!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:d6cd9afb7a78a6a2a2b125af2fb44d56f5a72d2301753ce62ae8208faa1ad848 297
-module meta meta.wasm sha256:a8381eeb174a56136b7906b592de866d8c945a5f279e6028ee2a8f79f0d3cbb8 965 kind=0
+module meta meta.wasm sha256:59c378d8e031e99ca0f359af2cfab0f180e58e40812ca3325763c0710804279d 948 kind=0
 module fn fn.wasm sha256:a7a7c63873d6d38be794d007b34a1888fe35f5c8c366e59d37db392318031495 4336 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/end-periodic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -103,4 +103,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/end-periodic!" ["local?" "i"] [1 :if [2 :var "local?"] [3 :call "eve.thread.cell/cancel!" [4 :let "r__gdf256474083_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf256474083_0"]]]] [10 :call "eve.thread.pool/tell-home!" [11 :var "i"] [12 :any "op map"]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

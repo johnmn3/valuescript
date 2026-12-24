@@ -6,7 +6,7 @@ module fn fn.wasm sha256:3f922dbd509521e321d4041509644c0ff0641e1f2bb5017f5f74574
 module clo-f629c0dbd3924da0 clo-f629c0dbd3924da0.wasm sha256:1b105e3ae3dfff2b2a1208beb63b87ae1997dc0f121411d4c679f04bc96b4910 2024 kind=1 cid=clo-f629c0dbd3924da0 capc=3 argc=0
 module clo-0a27298892d2d9cd clo-0a27298892d2d9cd.wasm sha256:0de66289f5c6373d3331f6c325508ecd63dbea6e4618b1dc6a3219ae7cd0529a 351 kind=1 cid=clo-0a27298892d2d9cd capc=1 argc=1
 module clo-1918816795bac7f3 clo-1918816795bac7f3.wasm sha256:8573ea7a2fad230e3ab405512e8791f3e5cc73d4f26c8dcf1c3f9d88dea8c822 405 kind=1 cid=clo-1918816795bac7f3 capc=1 argc=1
-module clo-8465e779126696a3 clo-8465e779126696a3.wasm sha256:f396aef1989aa01300dd5b3c348dccb1ac940607a082044061547553459dbac5 1611 kind=1 cid=clo-8465e779126696a3 capc=1 argc=1
+module clo-8465e779126696a3 clo-8465e779126696a3.wasm sha256:2c4045119991e9f3c0be3e2bc97dd0dc4e17e16ed8a2ee8e64ef734949360f05 1633 kind=1 cid=clo-8465e779126696a3 capc=1 argc=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-atom-new"
 leaf fn 2 "identity"
@@ -40,6 +40,7 @@ leaf clo-8465e779126696a3 2 "vs.core/-c2-get3"
 leaf clo-8465e779126696a3 3 "vs.core/rt-ident?"
 leaf clo-8465e779126696a3 4 "\x02:value"
 leaf clo-8465e779126696a3 5 "vs.core/rt-atom-peek"
+leaf clo-8465e779126696a3 6 "vs.core/rt-vec-lit"
 inline vs.core/prog-h-aiter
 inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-vfuture-resolve
@@ -49,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/make-async-iterator" ["st" "thunk"] [1 :let "self" [2 :any "no-axiom vs.core/rt-atom-new"] [3 :let "it" [4 :any "no-axiom vs.core/prog-h-aiter"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

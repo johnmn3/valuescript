@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-alter-meta!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2551dadb30f5b71af4efd119230f20d0786f06676d6d30761cfc7921c0b08aa0 413
-module value value.wasm sha256:696523f4be2dfb52981c9794a5445856e8fa6fb40434c244afd2f8d69079313c 2597 kind=2
-module meta meta.wasm sha256:e1b61c5cb49de453b5a26412395d0eea06c77e737fd9bae670645833755a6835 704 kind=0
+module value value.wasm sha256:9303b0b00e99af742f70d870cd3f06e372ee38aff3f6fc211171027ac1b2c6da 2313 kind=2
+module meta meta.wasm sha256:5bf14e0136043082d1f446e14cc3b3aa124632256db91c9273cb3881609efe6e 694 kind=0
 leaf value 0 "cohost.shim/host-alter-meta!"
 leaf value 1 "clo-345a0ee23a189954"
 leaf value 2 "make-variadic-fn"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-alter-meta!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

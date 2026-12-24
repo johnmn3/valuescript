@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/prepare-statement
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:c9cc3b3d257f5570ff52dc372f6b739db325306eb1e5da47760347d3f1edfb66 274
-module meta meta.wasm sha256:a6a2c01beb682f2cd6b345061ae9ff59cbe5aedfc999864a42f80fa5d5ad6894 932 kind=0
-module fn fn.wasm sha256:ee145fd5eba558c3c21fd0381bc12bd1f8d3515526ea06e2075e264db61ba4e6 1066 kind=1 arity=67 rest=1
+module meta meta.wasm sha256:e4ec4fb60036791eef9cd7c00bd66ceaa2641571e40832febdeef777b3d8c2a9 915 kind=0
+module fn fn.wasm sha256:649e442995fb3cd84b0953e20c0e2ad8abb77e9b00ab72d4f6f88f5e14c6a325 1127 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.sql/prepare-statement"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,19 +27,20 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "seq-rest"
 leaf fn 2 "cohost.sql/create-statement"
-leaf fn 3 "\x02:sql"
-leaf fn 4 "str"
-leaf fn 5 "\x02:keys?"
-leaf fn 6 "cohost.sql/RETURN_GENERATED_KEYS"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-equals"
-leaf fn 9 "some?"
-leaf fn 10 "number?"
-leaf fn 11 "boolean"
-leaf fn 12 "assoc"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 & t2] [:any [:arity "assoc" 5]]]]]
+leaf fn 3 "str"
+leaf fn 4 "cohost.sql/RETURN_GENERATED_KEYS"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "some?"
+leaf fn 8 "number?"
+leaf fn 9 "boolean"
+leaf fn 10 "\x02:sql"
+leaf fn 11 "vs.core/prog-h-ac-open"
+leaf fn 12 "\x02:keys?"
+leaf fn 13 "vs.core/prog-h-ac-last"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 & t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.sql/prepare-statement" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.shim/long-min
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f1316247cf07f3d75dca9115e7938414d61190f1c701e14e4372170c91341437 39
 module value value.wasm sha256:ebc60faeee79ddc50d626b9826e404d106e7673f91e361a0f628f1b43e9f5a72 510 kind=2
-module meta meta.wasm sha256:14e1286f12715be1b63dd0f9f5e2c7a0c6b27dfa8e68147daa126168caac788a 688 kind=0
+module meta meta.wasm sha256:f10f82c9e088e068846ebd52a96a23ffb0703c3f50a060ced3dec6c2d3c62a28 678 kind=0
 leaf value 0 "cohost.shim/long-min"
 leaf value 1 "cohost.shim/long-min-value"
 leaf value 2 "lookup-value"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/long-min" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

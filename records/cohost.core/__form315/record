@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/__form315
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:085fdbc9c392fc0ff60eef7fe5af3de5ee09e5d344c5b4bb0d309dc8f04d19da 471
-module meta meta.wasm sha256:e10b953ba7ac5891590324c0c15b4b0184a6efc01cb6843ece5e0b436a803108 1007 kind=0
+module meta meta.wasm sha256:849b9f9a12ffe7b75a24f6a702b118df240b47c81d4eba9422646c1f4a2a0cd8 983 kind=0
 leaf meta 0 "cohost.core/delay"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 16 "1.0"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

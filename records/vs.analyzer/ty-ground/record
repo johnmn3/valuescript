@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-ground
 source src/vs/analyzer.vs
 span sha256:2428e36a426a34f5eddb7433798680f4a440efc42ea1025d8af1b15309139283 166
-module value value.wasm sha256:3941ca73c7fcc4601d045cb626ef72c977fd178a63edaa64e46a13e516396ccf 577 kind=2
+module value value.wasm sha256:52c073c717583dd932eeea17932530f5492765753f79caf51d8af06321627619 686 kind=2
 leaf value 0 ":nil"
 leaf value 1 ":boolean"
 leaf value 2 ":long"
@@ -19,9 +19,12 @@ leaf value 12 ":var"
 leaf value 13 ":uuid"
 leaf value 14 ":inst"
 leaf value 15 ":none"
+leaf value 16 "vs.core/rt-ds-lit"
+leaf value 17 "vs.core/rt-ds-put"
+leaf value 18 "vs.core/rt-vec-ds"
 type 1 [:tuple :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-ground" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

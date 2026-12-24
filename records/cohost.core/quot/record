@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/quot
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:14fa7f2f74d33d9209cff11b54f9f96311e0d5cae65b9aa6ffad8d53053736eb 341
-module meta meta.wasm sha256:b413bc7bdc70ecc9abe2822e8dc5efa06032b7cd37422518c09365493d42bace 967 kind=0
+module meta meta.wasm sha256:aebfea4ee668fae7092a825a74cd4fd3f20a3610eea0433e726a54c0ab530d41 1052 kind=0
 module fn fn.wasm sha256:ce2230b71b3b6c9d48449fd4c8dd771f72a97023f02c68dd3aca1e935a5f09f1 536 kind=1 arity=66
 leaf meta 0 "cohost.core/quot"
 leaf meta 1 "vs.core/rt-var-of"
@@ -24,8 +24,11 @@ leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
 leaf meta 18 "\x02:inline"
 leaf meta 19 "clo-7c28f0c102289573"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-quotient"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1 t2] [[:Arith :quot t0 t1 t2]] [:fn [[t0 t1] t2]]]
@@ -33,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/quot" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

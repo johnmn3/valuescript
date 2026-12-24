@@ -2,7 +2,7 @@ vs-record 1
 name cohost.thread/shutdown-agents
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:e91584cc6efc2a733c0f334b50eb2df54aef5700315a6f936297251334469ea9 183
-module meta meta.wasm sha256:4c673650e8735dd1a00fcaacd224d58949fb69bbc6b9f84fae0f8b73ea2f7c79 731 kind=0
+module meta meta.wasm sha256:e75a0ec8b606f82a4d7e12e8b10b6070dd86e6a8e44e69368ffd38966b696e72 715 kind=0
 module fn fn.wasm sha256:9e888c7f2c8e5e860fa84df34cf1ede6796be44f44660ac992c49947c3b8751f 2115 kind=1 arity=64
 leaf meta 0 "cohost.thread/shutdown-agents"
 leaf meta 1 "vs.core/rt-var-of"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/shutdown-agents" [] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

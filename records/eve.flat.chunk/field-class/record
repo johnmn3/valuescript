@@ -3,7 +3,7 @@ name eve.flat.chunk/field-class
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 7
-module fn fn.wasm sha256:025af09e3cf9745ce89184f8a5eb3d6c2927b19989c3e1a5acb806577b0f3a9d 3438 kind=1 arity=66
+module fn fn.wasm sha256:2d981c43a4411a96c694eed9c4718ce32c6f07e6d92e30d69d1afacb806f6d84 3428 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.flat.chunk/TypedVal"
 leaf fn 2 "lookup-value"
@@ -21,11 +21,11 @@ leaf fn 13 "vs.core/rt-slot-ref"
 leaf fn 14 "\x02:tkey"
 leaf fn 15 "vs.core/rt-field"
 leaf fn 16 "\x02:fp"
-leaf fn 17 "vs.interop/invoke"
-leaf fn 18 "coll?"
-leaf fn 19 "eve.flat.chunk/BytesVal"
-leaf fn 20 "\x02:prim"
-leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.interop/invoke"
+leaf fn 19 "coll?"
+leaf fn 20 "eve.flat.chunk/BytesVal"
+leaf fn 21 "\x02:prim"
 leaf fn 22 "eve.flat.chunk/MetaVal"
 leaf fn 23 "\x02:vs-lay--249236041"
 leaf fn 24 "\x02:inner"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/field-class" ["rep" "types"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :any "vector-items"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :call "eve.flat.chunk/field-class" [10 :any "no-axiom vs.core/rt-field"] [11 :var "types"]] [12 :if [13 :any "no-axiom coll?"] [14 :any "vector-items"] [15 :any "vector-items"]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/entries-hasheq-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c231a0b38460280c49f7e660da5a8000b30b7a98078e03bcdee7f988d4da6b3d 223
-module meta meta.wasm sha256:8661c9a16813ed8e4118d1f217b0c18011541aa3a06bdb5e9ff79864d4f0a2d3 1048 kind=0
+module meta meta.wasm sha256:53b7b9954175374e15db0ccac4f947433d255d7aa0a0058c2a267b107da45aad 1032 kind=0
 module fn fn.wasm sha256:65ab84451514043bcda4c69d56081e96f9b425e2a382caa1ad083e62afdcdea3 879 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/entries-hasheq-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/entries-hasheq-of" ["entries"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

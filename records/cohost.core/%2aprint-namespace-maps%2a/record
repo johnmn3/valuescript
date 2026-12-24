@@ -3,7 +3,7 @@ name cohost.core/*print-namespace-maps*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:23bbc2445378c868619704b6b1430e542e0b093cdf5007f68043c78eb7e67490 50
 module value value.wasm sha256:75c497a872629a8b86666bce6691b69b942362a1ead8aa8a05e5850fc9c3322d 486 kind=2
-module meta meta.wasm sha256:67ca0e2c4a80bdec498180b4436f28fa750a2d6fb64fa9f6cb9b48d5106a7b24 716 kind=0
+module meta meta.wasm sha256:49f2b65356ed9cf48e955db6c231410d468f570019724f92755dde9f0eb7a66f 706 kind=0
 leaf value 0 "cohost.core/*print-namespace-maps*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/*print-namespace-maps*"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*print-namespace-maps*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

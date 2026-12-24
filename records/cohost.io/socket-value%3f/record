@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/socket-value?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:c73f8e74debe51fc5c410db6519397e5e2f3e1b1bba62b56b700afbd21209a1a 100
-module meta meta.wasm sha256:97ba102f9fecb52fc4109d98bc300ad6690b49337a20c38bbcb31751a99cdeb6 738 kind=0
+module meta meta.wasm sha256:18281399965d41cf014d5d47a4fa8684164f1d7b92ebb77f82fdca146617d154 722 kind=0
 module fn fn.wasm sha256:d80f44049a426b78678189bfee6fd4de5635a9f3d1c0ed428b5b2dfd8adf4d3a 593 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/socket-value?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

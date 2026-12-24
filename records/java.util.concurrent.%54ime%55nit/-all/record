@@ -2,7 +2,7 @@ vs-record 1
 name java.util.concurrent.TimeUnit/-all
 source src/java/util/concurrent/TimeUnit.vs
 span sha256:953f5376641fe03473875459b59807501be983d56245aee1572767089376e2a8 77
-module value value.wasm sha256:c72c215f5ab25dec6c3e8b9e14e09d19f281981987d44f08bf5c69545c19af25 854 kind=2
+module value value.wasm sha256:a9ab8b6853dbcb3bdff241aeece62d4e6d2081b289be8b5857b6ac252ef0567f 946 kind=2
 leaf value 0 "java.util.concurrent.TimeUnit/-all"
 leaf value 1 "java.util.concurrent.TimeUnit/NANOSECONDS"
 leaf value 2 "lookup-value"
@@ -12,10 +12,13 @@ leaf value 5 "java.util.concurrent.TimeUnit/SECONDS"
 leaf value 6 "java.util.concurrent.TimeUnit/MINUTES"
 leaf value 7 "java.util.concurrent.TimeUnit/HOURS"
 leaf value 8 "java.util.concurrent.TimeUnit/DAYS"
-leaf value 9 "vs.core/rt-def-set!"
+leaf value 9 "vs.core/rt-ds-lit"
+leaf value 10 "vs.core/rt-ds-put"
+leaf value 11 "vs.core/rt-vec-ds"
+leaf value 12 "vs.core/rt-def-set!"
 type 1 [:tuple [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.concurrent.TimeUnit/-all" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

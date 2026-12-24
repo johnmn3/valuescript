@@ -4,9 +4,9 @@ source src/vs/analyzer.vs
 span sha256:3116ced23547267e744c8cc91f3fcca70a9f53f9765915ef2e84b55ffea8bb3c 1865
 module fn fn.wasm sha256:0171decdd75b9feec70c75ee0c245938355cd2479e44ea4bc171e0013c935e36 5284 kind=1
 module clo-dbbd170fea2dd636 clo-dbbd170fea2dd636.wasm sha256:680c9b6467c9f57986c3054cf16d966beeac9ca571c02671f7cc2ff14c071493 351 kind=1 cid=clo-dbbd170fea2dd636 capc=0 argc=2
-module clo-f92057616b6d8e76 clo-f92057616b6d8e76.wasm sha256:677030c2229909b851d099a4e7016f25a561b7c61102305b9ab492c69c41d2ca 2367 kind=1 cid=clo-f92057616b6d8e76 capc=1 argc=1
+module clo-f92057616b6d8e76 clo-f92057616b6d8e76.wasm sha256:759326595b39462f62bd588fa6060bec1b02290c1656aa0c1414d87e24af3db5 2365 kind=1 cid=clo-f92057616b6d8e76 capc=1 argc=1
 module clo-4c035e76fe476428 clo-4c035e76fe476428.wasm sha256:3d1fae5678af87394e8b1cef98624bc6f2d210a95821cf1d8f3491db5789ead9 338 kind=1 cid=clo-4c035e76fe476428 capc=0 argc=1
-module clo-8981eb7f6cf87c62 clo-8981eb7f6cf87c62.wasm sha256:ce8dca8056e78e01e23d1bea8ca702f35cfd60b2547369599bd44a612f5d855e 2260 kind=1 cid=clo-8981eb7f6cf87c62 capc=0 argc=2
+module clo-8981eb7f6cf87c62 clo-8981eb7f6cf87c62.wasm sha256:15eb5220659651ee58ba0615d875013ca3319c8aaff5d95be51e56d6f4850b3b 2282 kind=1 cid=clo-8981eb7f6cf87c62 capc=0 argc=2
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -91,8 +91,9 @@ leaf clo-8981eb7f6cf87c62 14 "deref"
 leaf clo-8981eb7f6cf87c62 15 "vs.analyzer/ty-zk"
 leaf clo-8981eb7f6cf87c62 16 "vs.analyzer/ty-gr?"
 leaf clo-8981eb7f6cf87c62 17 "get"
-leaf clo-8981eb7f6cf87c62 18 "vs.analyzer/ty-join-terms"
-leaf clo-8981eb7f6cf87c62 19 "assoc"
+leaf clo-8981eb7f6cf87c62 18 "vs.core/rt-vec-lit"
+leaf clo-8981eb7f6cf87c62 19 "vs.analyzer/ty-join-terms"
+leaf clo-8981eb7f6cf87c62 20 "assoc"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-bind!
 inline vs.analyzer/ty-fresh
@@ -107,4 +108,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-iterate!" ["cv"] [1 :let "s0" [2 :any "no-axiom deref"] [3 :let "p0" [4 :call "vs.analyzer/ty-pend"] [5 :let "cvs" [6 :loop [["i" [7 :const 0]] ["m" [8 :op "map" []]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "no-axiom assoc"]] [14 :var "m"]]] [15 :loop [["round" [16 :const 0]] ["g" [17 :any "no-axiom reduce"]]] [18 :if [19 :any "no-axiom <"] [20 :any "op do"] [21 :let "renamed" [22 :call "vs.analyzer/ty-vmap" [23 :fn []] [24 :var "p0"]] [25 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

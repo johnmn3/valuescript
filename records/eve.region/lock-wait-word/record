@@ -3,7 +3,7 @@ name eve.region/lock-wait-word
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:492628aaf719c5f554ab3c1c307f4072b98e7431af17312e9c07bc9f8c3037b4 52
 module value value.wasm sha256:4d2e911d5ebbdbebdf4572fbe42b6878e1f2161fb012e7eea13a09a65e3293a4 491 kind=2
-module meta meta.wasm sha256:3d5905de94ef4b181bae3824c97d4b4656804d2e88494c8a5469eb531371919c 698 kind=0
+module meta meta.wasm sha256:dd9f8e64598bbdfc6aa1a7a5addf7a05fea6b890bde4808adc145e34e6b23c3c 688 kind=0
 leaf value 0 "eve.region/lock-wait-word"
 leaf value 1 "mmap/reserve!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.region/lock-wait-word" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

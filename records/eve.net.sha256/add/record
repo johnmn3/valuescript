@@ -3,7 +3,7 @@ name eve.net.sha256/add
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
 order 2
-module fn fn.wasm sha256:e4fe7a5b1141db7090fc5409f15c99bad7063ff4f0309e94368ca2b1ae0b8c6d 6799 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:54054d93effc60ace79d1724ff3a4915f9355d70d74e32e4912a15a048dfbbab 6515 kind=1 arity=65 rest=1
 leaf fn 0 "reduce"
 leaf fn 1 "vs.core/rt-var-of"
 leaf fn 2 "deref"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.sha256/add" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

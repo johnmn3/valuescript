@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/refer-from-core!
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:3b8a2f4bc954f6f8ed4437903e2e9dec780cf9fdf5878ceed3e0e077512d6e38 75
-module meta meta.wasm sha256:a5d7cd277fda93b3df6119292826e797b5e88c03ab48ba9d8a64761210211d0a 775 kind=0
-module fn fn.wasm sha256:3f068b1bb2f610688ac097b5adc132aba823981831ca7587a4547308cb5d1800 1643 kind=1 arity=66
+module meta meta.wasm sha256:f020c4c29c873db8e84a795564002877ef7d7559d9609585e8c29021f87f7836 758 kind=0
+module fn fn.wasm sha256:28a453618e40e521d80f8b336f36e7c90665af58c0a08306995faffc7e1f9df4 1501 kind=1 arity=66
 leaf meta 0 "cohost.adapter/refer-from-core!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/refer-from-core!" ["into-ns" "sym"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-addAlias
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dbe66e4a52aab5890edfa8a460fb1a33bc3cb50d6c0a6439b4b8a2df12f52212 333
-module value value.wasm sha256:002777c110af1bd7da05a3246d5b0c36399666bd1aa4542736fb7e17610b40f3 2576 kind=2
+module value value.wasm sha256:f62302ff5c0f5fff7384954fc9a226383682edd218dc47a399ca97aa8fe5b20a 2292 kind=2
 module meta meta.wasm sha256:202e0030c391065b24cd8feb6fccdd1a78467f5b52b4942403dcb19c7b67b956 486 kind=0
 leaf value 0 "cohost.shim/-addAlias"
 leaf value 1 "cohost.adapter/installed"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-addAlias" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

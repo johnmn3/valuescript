@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:4b2ab6e94703b39f0996a10ef5390a4f24c4fa4f62c032171a1160db710f4e63 103
 module value value.wasm sha256:e90fc917b0729e129bb072439361ecf0e51ed30abc30046ff7d1a70adb1e5044 489 kind=2
 module meta meta.wasm sha256:4edd2857e1f42be259ac3c66d3b18b0941ea1542cac351d82bf954e13a6f1432 484 kind=0
-module meta.1 meta.1.wasm sha256:1cf5d652463dbab3b6a5561779088b1753603bb675306d1f0146358f384efb74 753 kind=0
+module meta.1 meta.1.wasm sha256:755eead6412ff3984c31104b6c6eb2637c9221758b6ecfd7860123e8ba25df6f 737 kind=0
 leaf value 0 "cohost.shim/Charset"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Charset" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

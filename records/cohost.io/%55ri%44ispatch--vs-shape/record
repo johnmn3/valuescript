@@ -5,12 +5,12 @@ span sha256:e3ebe7dc22bae5f1daf1ffd5fc3c858e820a6f5cfd30616d0e52ad024396f441 65
 order 1
 module value value.wasm sha256:7792a0106e03bc5f0113482b9198525e7b101bfba973ac17db7bf1963cce74c7 671 kind=2
 module meta meta.wasm sha256:64cc807a0b22f053fd7fd9d27e2d043e8fc80ed7e6fb838c270f941edb5d1045 496 kind=0
-module meta.1 meta.1.wasm sha256:c1b3467464ef32e5654ea5ee63590ef2e1ec091225b21f21822148d33f4844ac 786 kind=0
-module meta.2 meta.2.wasm sha256:cd4eb21ec8b5b6de2639a116eb882da48b2be36477e3c793c1b98fce6c5a7405 774 kind=0
-module meta.3 meta.3.wasm sha256:01edaa5e72562e1dc24daf260b722859e0594d67b1fe825d6a277c6f14378c22 832 kind=0
+module meta.1 meta.1.wasm sha256:f7fb1e43f0bdda9619d98b87e2d3e9c73b41397a12ef9f2017bccdce08b84107 769 kind=0
+module meta.2 meta.2.wasm sha256:1e0ad8765f77dbdddb7eccceb81c9af2bb1661da22059ceb6ea8c06dbaba27c8 757 kind=0
+module meta.3 meta.3.wasm sha256:94a4c8b73e3a15897aba084ccca946e3c8a1292b32ace02b1c414be657b22ff1 815 kind=0
 module meta.4 meta.4.wasm sha256:ceffb423fdae6ef0b01f4bab855deb2ad5c1884e5655f92e16eedfe16da02c08 626 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:4ca998eaa550a2725c07792800084cdea171eaa8ebc3e8772e422f114fa447e5 747 kind=0
+module meta.6 meta.6.wasm sha256:fa27b205ae3867a6ad1b8f86c3579b500e6f28a4c3b84d00ca474685116d804d 731 kind=0
 leaf value 0 "cohost.io/UriDispatch--vs-shape"
 leaf value 1 "cohost.io/UriDispatch"
 leaf value 2 "kind"
@@ -104,4 +104,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/UriDispatch--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

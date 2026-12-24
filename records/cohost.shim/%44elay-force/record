@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Delay-force
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d8027543d1cb24675c4f31bd406029ba3347201acc6ed85a347afa69978744d1 73
-module value value.wasm sha256:37a17e92e42ac64d2d839105354c2e043e24d8ab62e0e9d109e15ea5196bfa97 2556 kind=2
+module value value.wasm sha256:afc341bafc855752401dd5282bc68fe80439c1fd4b65f8ec8086f6e70cc1ad0e 2272 kind=2
 module meta meta.wasm sha256:f6f205696d3a8a2430df98f8e4ad015146cdfaa7c839b69aa3ca4486e020826e 488 kind=0
 leaf value 0 "cohost.shim/Delay-force"
 leaf value 1 "clo-eddfe1dd6280db5a"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Delay-force" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

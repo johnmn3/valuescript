@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/http-ctor
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b7fdc62bea7aec9a6f3ef501358560e3e9b373f1b634962ba0f0cfb4f9ddb4fe 438
-module meta meta.wasm sha256:a130035e625fd2cbe1c14b2f03a92fd3a33458780dceb5c5fd4cb0be8402a7ea 1004 kind=0
+module meta meta.wasm sha256:4adb81487a3642f63c57caf6cf411d70da8b01bebd57ad57a9c6acdf2ef187ad 987 kind=0
 module fn fn.wasm sha256:b1fc534729a38d51e32b07f8c08dbc464d3b72f935f1674f080e450f6effa2a5 618 kind=1 arity=67
 leaf meta 0 "cohost.shim/http-ctor"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

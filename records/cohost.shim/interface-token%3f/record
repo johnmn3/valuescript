@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/interface-token?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:343622debb7d59521089fda1dc9c7b46095b89b26bf4fdfbca2238d26896fa25 229
-module meta meta.wasm sha256:8a38c5111935627fc1b7bb0c7f6e2a3b3e68fc20861e25e9bcf66970234ae29b 808 kind=0
+module meta meta.wasm sha256:580c302374d75d15f1f81c7d3dd3b0911de8210ab74259cceb2120afe4a22c29 791 kind=0
 module fn fn.wasm sha256:5882052c81736b1572424e664badc0a98c66f6366afe6ed2ed2b94cb0d8ab14c 1150 kind=1 arity=65
 leaf meta 0 "cohost.shim/interface-token?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/interface-token?" ["t"] [1 :let "n" [2 :any "no-axiom name"] [3 :let "or__0" [4 :let "and__0" [5 :any "no-axiom vs.core/num-zero?"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :op ">" ["raw" "raw"] [10 :any "count-receiver"] [11 :const 14]] [12 :if [13 :var "and__1"] [14 :let "c" [15 :any "no-axiom vs.core/rt-text-subs3"] [16 :any "no-axiom vs.core/num-equals"]] [17 :var "and__1"]]] [18 :var "and__0"]]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom contains?"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

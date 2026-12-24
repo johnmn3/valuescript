@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-why-words
 source src/vs/analyzer.vs
 span sha256:31f665dad5ad55056055e1e24f6b5a86f24926e817d34cfada548b0a0aa8e1df 154
-module value value.wasm sha256:9f98b0295ef6b3c32ffc4cca40fca83527b66abb94ae3563dcc9f1be891d2396 520 kind=2
+module value value.wasm sha256:c23aa7726956ef3f47ba1531159288bd2a1fef95a43ea7415caf757dbb7abcfd 617 kind=2
 leaf value 0 ":eval"
 leaf value 1 ":apply-unknown"
 leaf value 2 ":multimethod"
@@ -13,9 +13,12 @@ leaf value 6 ":union-width"
 leaf value 7 ":loop-widen"
 leaf value 8 ":recursive-type"
 leaf value 9 ":ambiguous"
+leaf value 10 "vs.core/rt-ds-lit"
+leaf value 11 "vs.core/rt-ds-put"
+leaf value 12 "vs.core/rt-vec-ds"
 type 1 [:tuple :string :string :string :string :string :string :string :string :string :string]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-why-words" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

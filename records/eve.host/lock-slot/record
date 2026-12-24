@@ -2,8 +2,8 @@ vs-record 1
 name eve.host/lock-slot
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:5b328871d985e7937f9fbc4903451eb5cb074b6af3b851205d97beb56333c4d5 578
-module meta meta.wasm sha256:64b27346551c45b6de43cba1b263d05ee532fb867623df28729f748a37078af3 871 kind=0
-module fn fn.wasm sha256:6074ed41c562c82b4f979006dec3de9319b4f0ca78bf576df2d4fef6e9cd13ad 1823 kind=1 arity=65
+module meta meta.wasm sha256:657a8ce7e3f88987ee7c28d6d0a4aa3d6c374d3a48dde8b0d285b9af24db1a0c 854 kind=0
+module fn fn.wasm sha256:fcae462812e1f523c89529c833e5e90eb4d2441e4a967047e9b554f4f93064c8 1817 kind=1 arity=65
 leaf meta 0 "eve.host/lock-slot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/lock-slot" ["x"] [1 :let "a" [2 :any "no-axiom vs.core/rt-addr"] [3 :let "k" [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :const -2147483648] [7 :var "a"]] [8 :loop [["i" [9 :any "no-axiom vs.core/num-ushr"]] ["n" [10 :const 0]]] [11 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

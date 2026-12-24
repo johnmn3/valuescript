@@ -3,7 +3,7 @@ name cohost.scan/key-hosts
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:74c493b628b0d380acafadbe12c13c359d7453db0c09f2744f4697071c7407a1 188
 module value value.wasm sha256:29ea773b5cdb6c0d9021df9ce46af03e035353b030c70c7aa6cc0b2ad7126151 703 kind=2
-module meta meta.wasm sha256:ca2a15494850a71015a96731a9954aeb835ef3e31716c144e96e7964250e9351 750 kind=0
+module meta meta.wasm sha256:0c80d7b049a02d19be7afaf48d39ae0137c5ee2dd8d69eb401efff9833f77a31 740 kind=0
 leaf value 0 "cohost.scan/key-hosts"
 leaf value 1 "\x02:clj"
 leaf value 2 "\x02:bb"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/key-hosts" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

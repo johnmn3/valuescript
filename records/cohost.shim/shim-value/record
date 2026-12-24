@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/shim-value
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0335e6096c11c56b24149b5fb0d8039ca47aa092947c93b7cc8b325616b067fe 336
-module meta meta.wasm sha256:70109a9802eb55c0691fad067b32ff1d14c50ee219be86347cb5a3c801ec22df 996 kind=0
-module fn fn.wasm sha256:7cce2c5e18ab3caad291a97cfa5cc95f11a221f9e82ca697b954bfa6d5d6b5e7 1862 kind=1 arity=66
+module meta meta.wasm sha256:8b33bdc9e6b56ad9221d75bef5e8571af0b833c7d7f6ae15f8da3d4c12719086 980 kind=0
+module fn fn.wasm sha256:d5aa01032cda5ac75ec2d43020230bb70547cacba82128694fa2582db8bc8d12 1720 kind=1 arity=66
 leaf meta 0 "cohost.shim/shim-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/shim-value" ["vars" "nm"] [1 :let "some__0" [2 :let "c__gdf1026494793_0" [3 :var "vars"] [4 :let "k__gdf1026494793_0" [5 :any "no-axiom symbol"] [6 :let "r__gdf1026494793_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1026494793_0"]]]]] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :call "cohost.adapter/var-root" [16 :var "some__0"]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

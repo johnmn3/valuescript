@@ -3,7 +3,7 @@ name cohost.shim/mf-states
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:baca57af302254193a2523ec9776f4763b9f4defc5dfb3147168ba7f3b8c7626 35
 module value value.wasm sha256:4ad245342e3ad187133a57c73d046e5840e7262c6c60b3b3be814529f0e465d9 517 kind=2
-module meta meta.wasm sha256:8b9e13f48732b83a220826479b3332ce03b37466f362648fef25c058e1ab3a4e 690 kind=0
+module meta meta.wasm sha256:fff93e4038dfc2a64451d514ec29f063121cbdad0711b7b9c2cff03bf8870ac5 680 kind=0
 leaf value 0 "cohost.shim/mf-states"
 leaf value 1 "vs.core/rt-kvmap-own"
 leaf value 2 "atom"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/mf-states" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

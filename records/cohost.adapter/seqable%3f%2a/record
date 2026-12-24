@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/seqable?*
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:6d6d014c22262f43b539a3333876e44834eedb5ff2f1333d7b02a8c774befff3 65
-module meta meta.wasm sha256:206e769595f5b078b34eda3fed033e8494a9093e8e0d50b73e6c81ac173153a2 740 kind=0
+module meta meta.wasm sha256:89f79a7e3983c043706a26f6f4bd885ca4e35348aeb37217fc884bb10a7bf8f8 724 kind=0
 module fn fn.wasm sha256:df6006d64d5267667df6b98fcc05197ed972ba480eda441940497e5ef175c49c 814 kind=1 arity=65
 leaf meta 0 "cohost.adapter/seqable?*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/seqable?*" ["x"] [1 :let "or__0" [2 :any "no-axiom nil?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom coll?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom string?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom seq?"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

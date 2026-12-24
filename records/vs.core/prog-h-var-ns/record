@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-ns
 source src/vs/core.vs
 span sha256:d92b8eb37e3892f3d6b4114c53e4055ae81eacf267b70c99613c8da3c9301251 107
-module fn fn.wasm sha256:4b7caeb4beac9c1825a560c63d8d3782de4e28548244103cf8e11ec9a27cfd01 1294 kind=1
+module fn fn.wasm sha256:07428345f99bb294a46b3c8c5336a5b9fa631c176db24e2276bcf8eb0b25a4da 1292 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "values-equal"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-var-ns" ["v"] [1 :if [2 :any "no-axiom vs.core/prog-h-var-local?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :any "no-axiom vs.core/rt-ns-of"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

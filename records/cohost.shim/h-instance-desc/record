@@ -2,10 +2,10 @@ vs-record 1
 name cohost.shim/h-instance-desc
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:03c8b20065096ab016474339c05384a83dc80968e596d88077c90d2865879d43 64
-module value value.wasm sha256:69595bf790a6353aceae0adef88926a5cbbd1c13590d74567b33eec7d88fa691 1623 kind=2
-module meta meta.wasm sha256:589568f997ae8169dbf2c5315a1e170aacba86913fc499a644b95209700e86e6 702 kind=0
+module value value.wasm sha256:6e77e772ac39fc918dfd6463b69b78ce7e779c6d42e8ec87444a99c79d903121 1481 kind=2
+module meta meta.wasm sha256:8dc9f22bcdca370df4b40d0de821c680b3013cfc77e5668574bed88451db3a27 692 kind=0
 module value.1 value.1.wasm sha256:94b0e78eae2007bc71965a2ef73aa28e849096e7bed999b9364564976588c6f3 522 kind=2
-module meta.1 meta.1.wasm sha256:b61ba7df3acc342547290e542464ee4f3372690145d57b33fc266a7e6fd79e9f 706 kind=0
+module meta.1 meta.1.wasm sha256:8cd1a81335fe858057c5e7428892914857e3994943b73c1a5db2f77b4d73d0b2 696 kind=0
 leaf value 0 "cohost.shim/h-instance-desc"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-instance-desc" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

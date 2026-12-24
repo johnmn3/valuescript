@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/claim-of
 source src/vs/cost/infer.vs
 span sha256:89d8787839de1787b0ef3b6c1ea5f3e787fabcadb3178e32549b8e0b49b43977 249
-module fn fn.wasm sha256:d58173b5b6aa84a68d9b13be13407a0a433125813e59059f2bf56abe24127920 1361 kind=1
+module fn fn.wasm sha256:e296db1397e3b2722a3d5e69acb609e78f05e7f8d58d974388dc45901b743c1b 1357 kind=1
 leaf fn 0 " "
 leaf fn 1 "vs.cost.infer/s-split"
 leaf fn 2 "nth"
@@ -16,14 +16,14 @@ leaf fn 9 "get"
 leaf fn 10 "keyword"
 leaf fn 11 "identity"
 leaf fn 12 "vs.cost.infer/lf-of"
-leaf fn 13 "sink-only"
-leaf fn 14 "\x02:sink-only"
-leaf fn 15 "vs.cost.infer/s-long"
-leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "sink-only"
+leaf fn 15 "\x02:sink-only"
+leaf fn 16 "vs.cost.infer/s-long"
 inline vs.cost.infer/kw-of
 type 1 [:fn [[:string] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.cost.infer/claim-of" ["s"] [1 :let "ws" [2 :call "vs.cost.infer/s-split" [3 :var "s"] [4 :const :other] [5 :const 2]] [6 :let "k" [7 :any "no-axiom nth"] [8 :let "r" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom nth"] [12 :const nil]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :any "vector-items"] [24 :any "vector-items"]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

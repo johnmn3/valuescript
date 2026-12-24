@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/check-header-name
 source vendor/cohost/src/cohost/http.cljc
 span sha256:998f62f16ea8d389c56f3c2e87645e68e69a909909a4566ec602209223973830 220
-module meta meta.wasm sha256:3ce82ec52f1a17c8cbe43075404d871258a99090e1b4eb862287cd43f7c99e23 811 kind=0
-module fn fn.wasm sha256:414cfeff8578b7ba1aab4654f2058587b1a4d41a8377c40499f988ff93986206 1946 kind=1 arity=65
+module meta meta.wasm sha256:7c2be9ca6a829bad1b468c6253d74b0e4f94089444520c3e2cb71c4ae0c59afc 794 kind=0
+module fn fn.wasm sha256:ec3e4b6eafbe94e8d35f016b040cf1f02b63313bd8f30515051ba791f3e68d99 1804 kind=1 arity=65
 leaf meta 0 "cohost.http/check-header-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/check-header-name" ["nm"] [1 :if [2 :any "no-axiom contains?"] [3 :any "op throw"] [4 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name vs.cost.infer/lf-of
 source src/vs/cost/infer.vs
 span sha256:bc4838b752a6534cfae3163da0112c84ff879506351b2d473037f78dbb6f7574 400
 module fn fn.wasm sha256:47bb1b6784d9bd21be450b159eccfb435b6b39b93ac2a1d20441dd2362c9a5be 878 kind=1
-module clo-2300bff30d843a8a clo-2300bff30d843a8a.wasm sha256:13101055ea592443b030b5956304ffebdff22ec3eb112da8b5bdb9accb44998a 857 kind=1 cid=clo-2300bff30d843a8a capc=0 argc=1
+module clo-2300bff30d843a8a clo-2300bff30d843a8a.wasm sha256:ea85145fb5c18a5ce06efa24b372d96c504e4b78469fc4b140641b5d21369b2c 879 kind=1 cid=clo-2300bff30d843a8a capc=0 argc=1
 leaf fn 0 " "
 leaf fn 1 "vs.cost.infer/s-split"
 leaf fn 2 "nth"
@@ -21,6 +21,7 @@ leaf clo-2300bff30d843a8a 1 ":"
 leaf clo-2300bff30d843a8a 2 "subs"
 leaf clo-2300bff30d843a8a 3 "values-equal"
 leaf clo-2300bff30d843a8a 4 "vs.cost.infer/rat-of"
+leaf clo-2300bff30d843a8a 5 "vs.core/rt-vec-lit"
 inline vs.cost.infer/s-last-index
 inline vs.cost.infer/v-from
 type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
@@ -28,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/lf-of" ["s"] [1 :let "ws" [2 :call "vs.cost.infer/s-split" [3 :var "s"] [4 :const :other] [5 :const 0]] [6 :let "lu__retf404788732_0" [7 :call "vs.cost.infer/lf" [8 :call "vs.cost.infer/rat-of" [9 :any "no-axiom nth"]] [10 :call "vs.cost.infer/m-of" [11 :call "vs.cost.infer/v-map" [12 :fn []] [13 :call "vs.cost.infer/v-from" [14 :var "ws"] [15 :const 1]]]]] [16 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

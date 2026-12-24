@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/imr-bitmap-find-free
 source vendor/eve/src/eve/mem.cljc
 span sha256:d565630fb862155dece3d3b21d58e4425fab85502e48784b1cf917ef77e1c50e 761
-module meta meta.wasm sha256:3c6dc52ab947aa49d8e95d1e98c05c9bdb8523431a9d9221e6b13622f916bc27 1385 kind=0
+module meta meta.wasm sha256:6b6a5eaaf2dfa369fb740e2dd03118e1024534875b897efdd41f16405e598f2f 1368 kind=0
 module fn fn.wasm sha256:678edfb402ba41fb058a31ca0d9c98e6376a3990c7b66231b78e864f468a1d34 3483 kind=1 arity=68
 leaf meta 0 "eve.mem/imr-bitmap-find-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/imr-bitmap-find-free" ["region" "bm-byte-offset" "total-bits" "start-bit"] [1 :call "eve.mem/scan-free" [2 :fn []] [3 :any "no-axiom vs.core/num-min"] [4 :var "start-bit"]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

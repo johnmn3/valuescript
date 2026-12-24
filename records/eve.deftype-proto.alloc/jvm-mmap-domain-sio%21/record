@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/jvm-mmap-domain-sio!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:e47edaa6afb032a718ee6101bffe34c2e27bf165477e07bb20ec39df30f89ea3 5481
-module meta meta.wasm sha256:864fa9f6ab620649a8b5376034ef883da38db05d43225314a4db02b7c6470ef8 1150 kind=0
-module fn fn.wasm sha256:e6d21303564f2a856d7900f6c8d8996bfba59445f2577c55a035a8ec33709834 4452 kind=1 arity=66
+module meta meta.wasm sha256:fa2630bd790e610f7315d0b6d0d106a34ee8b8a82a9594b9826ef9e0e42ea5fb 1134 kind=0
+module fn fn.wasm sha256:3d0859024d826ced0a6f1dea68a6bdd64c9625d9203800d043e79da62f88a5f2 4543 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/jvm-mmap-domain-sio!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,34 +66,37 @@ leaf fn 33 "\x02:total-bytes"
 leaf fn 34 "\x02:desc-table-offset"
 leaf fn 35 "\x02:data-offset"
 leaf fn 36 "\x02:max-descriptors"
-leaf fn 37 "\x02:min"
-leaf fn 38 "vs.base.region/map-file!"
-leaf fn 39 "\x02:addr"
-leaf fn 40 "vs.core/rt-win-open"
-leaf fn 41 "vs.core/rt-win-q1"
-leaf fn 42 "vs.core/rt-win-q2"
-leaf fn 43 "eve.region/sizes"
-leaf fn 44 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 45 "eve.region/file-backed"
-leaf fn 46 "conj"
-leaf fn 47 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 48 "vs.core/num-lt"
-leaf fn 49 "vs.core/num-sub"
-leaf fn 50 "vs.core/num-min"
-leaf fn 51 "byte-array"
-leaf fn 52 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf fn 53 "vs.core/rt-ptc-call3"
-leaf fn 54 "eve.deftype-proto.coalesc/init-coalesc-region!"
-leaf fn 55 "vs.core/rt-drop-own"
-leaf fn 56 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
-leaf fn 57 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 58 "vs.core/rt-ptc-call2"
-leaf fn 59 "eve.deftype-proto.coalesc/COALESC_HDR_DATA_SIZE"
-leaf fn 60 "eve.mem/IMemRegion--vs-t--load-i64"
-leaf fn 61 "\x02:region"
-leaf fn 62 "\x02:bm-region"
-leaf fn 63 "\x02:desc-regions"
-leaf fn 64 "eve.deftype-proto.alloc/make-jvm-slab-ctx"
+leaf fn 37 "vs.core/rt-ds-lit"
+leaf fn 38 "vs.core/rt-ds-put"
+leaf fn 39 "vs.core/rt-kvmap-ds"
+leaf fn 40 "\x02:min"
+leaf fn 41 "vs.base.region/map-file!"
+leaf fn 42 "\x02:addr"
+leaf fn 43 "vs.core/rt-win-open"
+leaf fn 44 "vs.core/rt-win-q1"
+leaf fn 45 "vs.core/rt-win-q2"
+leaf fn 46 "eve.region/sizes"
+leaf fn 47 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 48 "eve.region/file-backed"
+leaf fn 49 "conj"
+leaf fn 50 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 51 "vs.core/num-lt"
+leaf fn 52 "vs.core/num-sub"
+leaf fn 53 "vs.core/num-min"
+leaf fn 54 "byte-array"
+leaf fn 55 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 56 "vs.core/rt-ptc-call3"
+leaf fn 57 "eve.deftype-proto.coalesc/init-coalesc-region!"
+leaf fn 58 "vs.core/rt-drop-own"
+leaf fn 59 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
+leaf fn 60 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 61 "vs.core/rt-ptc-call2"
+leaf fn 62 "eve.deftype-proto.coalesc/COALESC_HDR_DATA_SIZE"
+leaf fn 63 "eve.mem/IMemRegion--vs-t--load-i64"
+leaf fn 64 "\x02:region"
+leaf fn 65 "\x02:bm-region"
+leaf fn 66 "\x02:desc-regions"
+leaf fn 67 "eve.deftype-proto.alloc/make-jvm-slab-ctx"
 inline eve.deftype-proto.alloc/fill-zero!
 inline eve.deftype-proto.coalesc/coalesc-layout
 inline eve.mem/-load-i32
@@ -104,4 +107,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/jvm-mmap-domain-sio!" ["base-path" "p__1"] [1 :let "map__0" [2 :var "p__1"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "create?" [9 :let "r__gdf1283645860_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1283645860_0"]]] [15 :let "capacities" [16 :let "c__gdf1283645860_1" [17 :var "map__0'1"] [18 :let "d__gdf1283645860_1" [19 :op "map" []] [20 :let "r__gdf1283645860_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--3"] [25 :var "r__gdf1283645860_1"]]]]] [26 :let "lustre?" [27 :let "r__gdf1283645860_3" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf1283645860_3"]]] [33 :let "coalesc-descriptors" [34 :let "r__gdf1283645860_4" [35 :any "no-axiom vs.core/rt-get-door"] [36 :if [37 :any "no-axiom vs.core/rt-same?"] [38 :any "no-axiom vs.core/prog--get--3"] [39 :var "r__gdf1283645860_4"]]] [40 :let "mem-budget" [41 :let "r__gdf1283645860_5" [42 :any "no-axiom vs.core/rt-get-door"] [43 :if [44 :any "no-axiom vs.core/rt-same?"] [45 :any "no-axiom vs.core/prog--get--2"] [46 :var "r__gdf1283645860_5"]]] [47 :let "segment-bytes" [48 :let "r__gdf1283645860_6" [49 :any "no-axiom vs.core/rt-get-door"] [50 :if [51 :any "no-axiom vs.core/rt-same?"] [52 :any "no-axiom vs.core/prog--get--2"] [53 :var "r__gdf1283645860_6"]]] [54 :let "opts" [55 :let "G__0" [56 :const nil] [57 :let "G__0'1" [58 :if [59 :var "lustre?"] [60 :any "no-axiom assoc"] [61 :var "G__0"]] [62 :if [63 :var "segment-bytes"] [64 :any "no-axiom assoc"] [65 :var "G__0'1"]]]] [66 :let "slab-paths" [67 :any "no-axiom mapv"] [68 :let "bm-paths" [69 :any "no-axiom mapv"] [70 :let "per-class" [71 :any "no-axiom mapv"] [72 :let "coalesc-path" [73 :let "a__sdf1283645860_37" [74 :var "base-path"] [75 :let "b__sdf1283645860_37" [76 :const :other] [77 :any "str of other than a text and a raw number"]]] [78 :let "coalesc-r" [79 :if [80 :var "create?"] [81 :let "layout" [82 :call "eve.deftype-proto.coalesc/coalesc-layout" [83 :any "op var"] [84 :var "coalesc-descriptors"]] [85 :let "r" [86 :call "eve.region/open-mmap-region" [87 :var "coalesc-path"] [88 :let "r__gdf1283645860_40" [89 :any "no-axiom vs.core/rt-get-door"] [90 :if [91 :any "no-axiom vs.core/rt-same?"] [92 :any "no-axiom vs.core/prog--get--2"] [93 :var "r__gdf1283645860_40"]]] [94 :var "opts"]] [95 :let "lu__retf1283645860_38" [96 :any "op do"] [97 :any "op do"]]]] [98 :let "peek" [99 :call "eve.region/open-mmap-region" [100 :var "coalesc-path"] [101 :const 64] [102 :var "opts"]] [103 :let "data-off" [104 :call "eve.mem/-load-i32" [105 :var "peek"] [106 :any "op var"]] [107 :let "cur-sz" [108 :call "eve.mem/-load-i64" [109 :var "peek"] [110 :any "op var"]] [111 :call "eve.region/open-mmap-region" [112 :var "coalesc-path"] [113 :any "op + on a non-number"] [114 :var "opts"]]]]]] [115 :call "eve.deftype-proto.alloc/make-jvm-slab-ctx" [116 :any "conj-receiver"] [117 :any "conj-receiver"] [118 :op "conj" ["any" "any"] [119 :var "slab-paths"] [120 :var "coalesc-path"]] [121 :op "conj" ["any" "any"] [122 :var "bm-paths"] [123 :const nil]] [124 :const nil] [125 :any "conj-receiver"] [126 :any "no-axiom vs.core/num-long"] [127 :any "no-axiom vs.core/num-long"]]]]]]]]]]]]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

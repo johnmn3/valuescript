@@ -1,0 +1,28 @@
+vs-record 1
+name clo-8423ee12a4de9dd3
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-8423ee12a4de9dd3 clo-8423ee12a4de9dd3.wasm sha256:450dbd55dfc3c668301075fa62c95465bb75227a5851938212c957be89a06001 1237 kind=1 cid=clo-8423ee12a4de9dd3 capc=0 argc=3 arity=67
+leaf clo-8423ee12a4de9dd3 0 "\x02:state"
+leaf clo-8423ee12a4de9dd3 1 "get"
+leaf clo-8423ee12a4de9dd3 2 "deref"
+leaf clo-8423ee12a4de9dd3 3 "\x02:cur"
+leaf clo-8423ee12a4de9dd3 4 "\x02:vs-type"
+leaf clo-8423ee12a4de9dd3 5 "java.lang.IllegalStateException"
+leaf clo-8423ee12a4de9dd3 6 "\x02:message"
+leaf clo-8423ee12a4de9dd3 7 "No match found"
+leaf clo-8423ee12a4de9dd3 8 "\x02:cause"
+leaf clo-8423ee12a4de9dd3 9 "vs.core/rt-kvmap-own"
+leaf clo-8423ee12a4de9dd3 10 "throw-error"
+leaf clo-8423ee12a4de9dd3 11 "identity"
+leaf clo-8423ee12a4de9dd3 12 "append"
+leaf clo-8423ee12a4de9dd3 13 "\x02:input"
+leaf clo-8423ee12a4de9dd3 14 "\x02:append"
+leaf clo-8423ee12a4de9dd3 15 "first"
+leaf clo-8423ee12a4de9dd3 16 "subs"
+leaf clo-8423ee12a4de9dd3 17 "vs.interop/invoke"
+leaf clo-8423ee12a4de9dd3 18 "java.util.regex.Matcher/-expand-replacement"
+leaf clo-8423ee12a4de9dd3 19 "clo-63ca608d5d78d12b"
+leaf clo-8423ee12a4de9dd3 20 "vs.core/prog-h-state-swap-plain2"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

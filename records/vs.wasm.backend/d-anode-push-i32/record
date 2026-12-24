@@ -5,9 +5,9 @@ span sha256:8ac4316f3738ba34cdf75fde6aed6cd234164cc3259fe6717835370ac09227e2 171
 module fn fn.wasm sha256:6d5dae9b46bab83b2b8cc2e6a0654c3e5adfb6c0a69668c227e00756b7abd0e8 431 kind=1
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "vs.wasm.backend/unbox-int-form"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-anode-push-i32" ["cx" "node" "env"] [1 :call "vs.wasm.backend/unbox-int-form" [2 :var "cx"] [3 :call "vs.wasm.backend/d-host-operand-c" [4 :var "cx"] [5 :var "node"] [6 :var "env"] [7 :const :other]] [8 :const :other]]]
 cost none :callee 3
 layout none
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

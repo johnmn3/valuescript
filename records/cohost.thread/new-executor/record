@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/new-executor
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:ac5f49a2c66201a6162d58821db926dd8544531f0624a8f1ea844fc22c94eb84 364
-module meta meta.wasm sha256:216fb1f32c678cdb9b94f8d549bb53cd3228e100c1576a5ed0b317b6d9eecc03 956 kind=0
-module fn fn.wasm sha256:ef9f1fe94762a7c924f3999ccad994630bab11f36fde4cc50194bf8adb9223cf 3288 kind=1 arity=66
+module meta meta.wasm sha256:3bc42d50241b7cd5798ce635a47a77d426309b04c3998edbf8861ca4cf95f150 940 kind=0
+module fn fn.wasm sha256:2ce2d5fafa7a76219250935f120849def3a24c2dcb65f96216ed845b713a36ec 2943 kind=1 arity=66
 leaf meta 0 "cohost.thread/new-executor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,6 +58,9 @@ leaf fn 32 "\x02:running"
 leaf fn 33 "\x02:shutdown"
 leaf fn 34 "\x02:bell"
 leaf fn 35 "vs.core/rt-vec-lit"
+leaf fn 36 "vs.core/rt-ds-lit"
+leaf fn 37 "vs.core/rt-ds-put"
+leaf fn 38 "vs.core/rt-kvmap-ds"
 inline cohost.adapter/doorbell
 inline cohost.thread/empty-queue
 type 1 [:all [t0 t1 t2 t3] [[:Arith :max :long t1 t2] [:Join :long t2 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
@@ -65,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/new-executor" ["kind" "size"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

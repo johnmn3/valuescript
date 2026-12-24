@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/add-watch
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7d0726226b4039b1ec5de320ca9eec4faadfb4dbf49d71a55fd51f122f7961fe 1022
-module meta meta.wasm sha256:215038e03962dc797d42dbbb60b199ba00b79fe5c75e0b3e5ddf4342c8e3aa95 1685 kind=0
+module meta meta.wasm sha256:4254ebc1f91b2dd87d7232353cd8ddaeabcd6876007266a0311d3a0a0d021e9d 1766 kind=0
 module fn fn.wasm sha256:d9e523f4acdaace9af0b4de1b89b32cd79040345f1166229786c9a4f3c5b0b33 575 kind=1 arity=67
 leaf meta 0 "cohost.core/add-watch"
 leaf meta 1 "vs.core/rt-var-of"
@@ -23,8 +23,11 @@ leaf meta 15 "Adds a watch function to an agent/atom/var/ref reference. The watc
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$addWatch"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] t3]]]
@@ -32,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/add-watch" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

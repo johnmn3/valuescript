@@ -2,7 +2,7 @@ vs-record 1
 name cohost.hosts.vs/vskip-ws
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:249020d56c29b94f6022ace117835551e85bda807d92ac842199485ff6da62dc 165
-module meta meta.wasm sha256:8d80a5d016b06227d38b9f98b47b4309b18accef84757cefcafa81c9db30e9a8 825 kind=0
+module meta meta.wasm sha256:398837e20d9cbe12afb8d0783679d118cba6ed10623d737c24d77e57b5a8a309 809 kind=0
 module fn fn.wasm sha256:2e4a14edf50600cc696874fc6066535041f7def786b947f28c7dce74acc7df54 2249 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/vskip-ws"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.hosts.vs/vskip-ws" ["cs" "i" "n"] [1 :loop [["i'1" [2 :var "i"]]] [3 :if [4 :let "and__0" [5 :op "<" ["raw" "raw"] [6 :var "i'1"] [7 :var "n"]] [8 :if [9 :var "and__0"] [10 :let "c" [11 :let "r__gdf1447814012_0" [12 :any "no-axiom vs.core/rt-nth-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--nth--2"] [16 :var "r__gdf1447814012_0"]]] [17 :let "or__0" [18 :any "no-axiom vs.core/num-equals"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :any "no-axiom vs.core/num-equals"] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :let "or__2" [28 :any "no-axiom vs.core/num-equals"] [29 :if [30 :var "or__2"] [31 :var "or__2"] [32 :let "or__3" [33 :any "no-axiom vs.core/num-equals"] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :any "no-axiom vs.core/num-equals"]]]]]]]]]] [38 :var "and__0"]]] [39 :recur [40 :op "inc" ["raw"] [41 :var "i'1"]]] [42 :var "i'1"]]]]
 cost none :any 12
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

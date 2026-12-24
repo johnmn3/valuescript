@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/ex-message
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:429880a0c1d377c033adf894e103fb608d5a53e6285dd36b9692a72866748cd5 231
-module meta meta.wasm sha256:0bbeb77e1eb4894e6b4678dac0a55658abbbebc459a383dc2accea324161e5f3 851 kind=0
+module meta meta.wasm sha256:50a8f208c1f026d06ad3736bb0a7ba22bff231e6ce2afe5c3372178156424946 827 kind=0
 module fn fn.wasm sha256:b4527b153c3644b09f576335be009b7e4acb5d0f43ba421738912b6b4f57f1b8 678 kind=1 arity=65
 leaf meta 0 "cohost.core/ex-message"
 leaf meta 1 "vs.core/rt-var-of"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/ex-message" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

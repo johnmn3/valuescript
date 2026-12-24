@@ -2,9 +2,9 @@ vs-record 1
 name eve.map/build-batch-map
 source vendor/eve/src/eve/map.cljc
 span sha256:25584fca8f9ae76f42ad5e5d3c9474b9f5578fae5208acd5cfa51cdba1accaec 1437
-module meta meta.wasm sha256:4db8996028834632c7ce558f1cc266b63b45f47857ddf287fa7d9593e2fbcfb4 818 kind=0
+module meta meta.wasm sha256:de24b2d7d13e362edb3dfad1bd03690fb118d83c4f834fb4900268499de69020 802 kind=0
 module value value.wasm sha256:eadb404568d1306bee05d3f9139e55726786776ec41d3f06f051955177878da1 518 kind=2
-module meta.1 meta.1.wasm sha256:35ec7d413d04b902a88a37efc9150c29142088b22b49a7179a8b11be872c68de 698 kind=0
+module meta.1 meta.1.wasm sha256:f46c9d3c0aa7fc282aa7c597d895dc34ae3e19dec3c1f1a769d48027358c4d85 688 kind=0
 module fn fn.wasm sha256:b318324cba907e635d2fc23b781a9fec0478adcbfc3126c42bf987e63fdfed62 943 kind=1 arity=66
 leaf meta 0 "eve.map/build-batch-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/build-batch-map" ["sio" "entries"] [1 :let "entries'1" [2 :call "eve.hamt-batch/unique-entries" [3 :var "entries"]] [4 :let "root" [5 :if [6 :any "no-axiom empty?"] [7 :any "op var"] [8 :call "eve.hamt-batch/build" [9 :var "entries'1"] [10 :const 0] [11 :fn []] [12 :fn []]]] [13 :call "eve.map/hash-map-from-header" [14 :var "sio"] [15 :call "eve.map/write-map-header!" [16 :var "sio"] [17 :any "count-receiver"] [18 :var "root"]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

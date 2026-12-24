@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/input-stream
 source vendor/cohost/src/cohost/http.cljc
 span sha256:2ead086a770fd0142cf6441074a8397bbb0a4ab64b88e74c88b4316505b12b77 284
-module meta meta.wasm sha256:63790fd531ecbdaf6b8c82cd8f8e6462f39bd6b0652a152ed33d22b1785970fe 922 kind=0
-module fn fn.wasm sha256:648e94bd7e0a559a2f73f0263c40da1738a3d0067a84b7290033e2455c596c41 2032 kind=1 arity=65
+module meta meta.wasm sha256:9cffa34e350a6aa4d8a2ad50b866e9bf2280677b3bb71f444f3920cc396e929d 906 kind=0
+module fn fn.wasm sha256:61265622f6abf542e26e7b7a91ec82d923b205dfa180b8a59e66284444e588ee 1870 kind=1 arity=65
 leaf meta 0 "cohost.http/input-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/input-stream" ["body"] [1 :let "if_let__0" [2 :call "cohost.http/streams"] [3 :if [4 :var "if_let__0"] [5 :let "bs" [6 :var "if_let__0"] [7 :any "op call"]] [8 :any "no-axiom vs.core/rt-kvmap-own"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

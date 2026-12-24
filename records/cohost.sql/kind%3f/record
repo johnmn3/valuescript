@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/kind?
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:ad5b14a37580424b45dd5966337fed6a4e4f29e62259a3e590869accc3008407 57
-module meta meta.wasm sha256:7595beb278b7cda3b3eb43ee24da19cac328c0e5173610d3a3d7140e10373310 796 kind=0
+module meta meta.wasm sha256:b9cdc47b8e0fd23591bde99f4d3f205f6bb50079a62fcc21ec1d9f3f7e519d7e 780 kind=0
 module fn fn.wasm sha256:0a9cff633a98385903072cd9d14e5fea7a6cf011d0e923c7961181cf895f7eba 717 kind=1 arity=66
 leaf meta 0 "cohost.sql/kind?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/kind?" ["k" "x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-equals"] [6 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

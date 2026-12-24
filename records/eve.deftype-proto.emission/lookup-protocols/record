@@ -3,7 +3,7 @@ name eve.deftype-proto.emission/lookup-protocols
 source vendor/eve/src/eve/deftype_proto/emission.cljc
 span sha256:3d37608d8c2439e179fc4fd08295abe289df36d57c6ab3eccea604211210c55d 465
 module value value.wasm sha256:8fd7687b9c58757e6216f23c8a9355d791d6a95a07bcc1c949f3be7a07eb8862 625 kind=2
-module meta meta.wasm sha256:492686b8b375dc559cb7ebd4339672a1a2c6eb2eabda0c9a1407064f74265af7 734 kind=0
+module meta meta.wasm sha256:2e5549ff674cbb74c3ddc5527a92d72aaf02e328fedad5d10b76365a27de5b69 724 kind=0
 leaf value 0 "eve.deftype-proto.emission/lookup-protocols"
 leaf value 1 "\x01ILookup"
 leaf value 2 "\x01cljs.core\x00ILookup"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.emission/lookup-protocols" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

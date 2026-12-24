@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/thread-self
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:ec0991024af1e15e2eaf10ffc5abb3de95eec04f3dd697b2a1b094c5cd66a9a3 116
-module meta meta.wasm sha256:dc232b6d8ec181356a788c1a211b04319c1fdbee5390b12e490d5d1694ae9306 826 kind=0
-module fn fn.wasm sha256:11da25e0115960983860cd6d2c45a7b03c00fff875869972dd57eabe4e04a3ac 1685 kind=1 arity=64
+module meta meta.wasm sha256:755bddda4a0aeddd5973464a19dad94d21330141d4320b0d96a7cd6048aded07 809 kind=0
+module fn fn.wasm sha256:b2ada41c41affe2b88b8d67bad715b6ba07d05196d0b1a017a3bb27ae7ebc682 1543 kind=1 arity=64
 leaf meta 0 "cohost.adapter/thread-self"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/thread-self" [] [1 :let "when_let__0" [2 :call "cohost.adapter/cap" [3 :const :other]] [4 :if [5 :var "when_let__0"] [6 :let "f" [7 :var "when_let__0"] [8 :any "op call"]] [9 :const nil]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

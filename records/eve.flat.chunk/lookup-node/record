@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/lookup-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:13bbd7f602f0743ea3816b5553875fdc0140bd7005645902d7b85ef442b54633 691
-module meta meta.wasm sha256:8d66bbb625eae8a3b79539cc4e70226aa3dfc2c266c000bf8d9cc7972e389991 1239 kind=0
-module fn fn.wasm sha256:8f949f615a256d7287a698e2f71b598a819e59093c5560712c87723ba4eb054a 23148 kind=1 arity=68
+module meta meta.wasm sha256:058a6a1d2702050c819143be4b07bc581d91e895c670896c3aae2caea5d50041 1211 kind=0
+module fn fn.wasm sha256:67f543223b2692563aa2f406926ceca6f556cb51c1cd39c52d839c3c5bbaa694 23144 kind=1 arity=68
 module value value.wasm sha256:148f95b4fa629e015efa10cbc1611eb45cc3e5c03108d145728f956295f7e248 521 kind=2
-module meta.1 meta.1.wasm sha256:c0120fb6e4ee43837eb1d46b3388b530067cea05cdbe5d3978ea4fc6d3d67bd6 704 kind=0
+module meta.1 meta.1.wasm sha256:b156caff3d041dc12ad3c6f274792cf58b37f33ea0d35ee7fb205e259555a30c 694 kind=0
 leaf meta 0 "eve.flat.chunk/lookup-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,8 +40,8 @@ leaf fn 5 "binary-ubyte"
 leaf fn 6 "vs.core/num-ulong"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "nth"
-leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "nth"
 leaf fn 11 "\x02:shapes"
 leaf fn 12 "vs.core/rt-nth-door"
 leaf fn 13 "vs.core/prog--nth--2"
@@ -100,4 +100,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/lookup-node" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

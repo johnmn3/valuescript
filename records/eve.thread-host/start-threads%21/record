@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/start-threads!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
-module meta meta.wasm sha256:2fef40cd43630ec8fbb178a4497deb3ddb3b02e7a0ef0e75cbf307b9d0cdbe57 799 kind=0
-module fn fn.wasm sha256:26d0633b581664bb023f697ca7eef9abf149555be96e8c997836e076b6fff357 2523 kind=1 arity=68
+module meta meta.wasm sha256:62a9159295da5cde4e5ecd2dba1cebe98e981dc3fe914622613c202611bc8192 782 kind=0
+module fn fn.wasm sha256:41df4f3ecfcdd7f08aa6e2f47766f9d49c004f65bbf36aea719783a5ee1dab4f 2513 kind=1 arity=68
 leaf meta 0 "eve.thread-host/start-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,7 +50,7 @@ leaf fn 25 "vs.core/rt-kvmap-own"
 leaf fn 26 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 27 "identity"
 leaf fn 28 "get-thread-bindings"
-leaf fn 29 "clo-fc618fb1f2948eca"
+leaf fn 29 "clo-8959b6466087c566"
 leaf fn 30 "range"
 leaf fn 31 "mapv"
 inline eve.thread-host/mesh?
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread-host/start-threads!" ["n" "entry" "boot" "opts"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

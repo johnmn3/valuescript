@@ -3,7 +3,7 @@ name cohost.shim/DateVal--vs-mat
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:534d27b9093ffffd77fce186689b48606dc14fa271c6ed170676fbe7d8d38b6a 114
 order 1000000
-module fn fn.wasm sha256:c0085eda472789ec045e738579a3b1a31e21e576954e5d30a0acc065dca13f46 594 kind=1 arity=65
+module fn fn.wasm sha256:f72a59e7a15e2c65d7566b0c24f722e5a16e537662547911ae51705fae8abfed 584 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "cohost.shim/DateVal"
 leaf fn 2 "\x02:millis"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/DateVal--vs-mat" ["s__vsrec"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

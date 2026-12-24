@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/retire-tree-diff!
 source vendor/eve/src/eve/set.cljc
 span sha256:5af8c4ea1c277154a6731156d6b76f6b60c1b7f5a0ba8ffffc921e7fb72cd14d 1785
-module meta meta.wasm sha256:ed38402e0e48eb36ed1042bac658d5d30e33cff2f56f08f5ab74691dcd4f98b0 944 kind=0
+module meta meta.wasm sha256:dbc895e03a3f45cfc2b10f4594e230b1d0905b273faf4d7bd1a3b443ecea10ab 928 kind=0
 module fn fn.wasm sha256:a5e8e26983c4c5ac693eaeae1efff1a06d9a9db6f0e733da3c94ab6af00c89f8 925 kind=1 arity=67
 leaf meta 0 "eve.set/retire-tree-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/retire-tree-diff!" ["sio" "old-root" "new-root"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :let "walk" [9 :fn []] [10 :any "op call"]] [11 :const nil]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

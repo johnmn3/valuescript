@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/make-list
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:4f8022d9447108fc1f2e721b07c2872640b37b9bcdfd9aa5a23f96b3030a7bd3 129
-module meta meta.wasm sha256:75271b63c7e8b2cb7ad5f003013cbafe8ace6030c22c88854e3ebb79aacba5e1 844 kind=0
+module meta meta.wasm sha256:4e0e51e7e09c171f487fb5f4926f2a0bc6344f1097f2ca90a0b9b5c2a09d9d4c 828 kind=0
 module fn fn.wasm sha256:9a8a685e89e58f23118f60d9c39cda03067ec3e3bcad5296974c4beda06ed455 1055 kind=1 arity=65
 leaf meta 0 "cohost.memory/make-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/make-list" ["coll"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

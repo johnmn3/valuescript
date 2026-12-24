@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/spawn
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:297d3685f566fc604d17bf873d0e8f3c7b1a99386ba09159e9b322bdf2c102b2 1022
-module meta meta.wasm sha256:1e9b704558d8458b9425ba45bd766e946a9fa391ed5341e89de91a553a972091 995 kind=0
-module fn fn.wasm sha256:10416a54d696d1c2a7a92af9f94218aed9f2dc69125b31fda5b30e57e8a631b6 4425 kind=1 arity=65
+module meta meta.wasm sha256:3deb4e2bd08ff06493952960db758ceb6267abde4bb638b02018dffef1a4541c 979 kind=0
+module fn fn.wasm sha256:80d4797af96306f71e889518c6bef9dcccf961f70194c1f139d827b4aa5f0c78 4108 kind=1 arity=65
 leaf meta 0 "cohost.thread/spawn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,18 +56,21 @@ leaf fn 31 "\x02:state"
 leaf fn 32 "\x02:bell"
 leaf fn 33 "\x02:runnable"
 leaf fn 34 "\x02:handle"
-leaf fn 35 "clo-1c56c873d5dca9e0"
-leaf fn 36 "\x02:thread-spawn"
-leaf fn 37 "vs.core/rt-reset-door"
-leaf fn 38 "vs.core/prog--reset!--2"
-leaf fn 39 "\x01java.lang.IllegalStateException"
-leaf fn 40 "cohost.adapter/full-class"
-leaf fn 41 "cohost: this host provides no thread-spawn"
-leaf fn 42 "some?"
-leaf fn 43 "str"
-leaf fn 44 "\x02:new-exception"
-leaf fn 45 "\x02:cohost/class"
-leaf fn 46 "cohost.adapter/ex-info*"
+leaf fn 35 "vs.core/rt-ds-lit"
+leaf fn 36 "vs.core/rt-ds-put"
+leaf fn 37 "vs.core/rt-vec-ds"
+leaf fn 38 "clo-1c56c873d5dca9e0"
+leaf fn 39 "\x02:thread-spawn"
+leaf fn 40 "vs.core/rt-reset-door"
+leaf fn 41 "vs.core/prog--reset!--2"
+leaf fn 42 "\x01java.lang.IllegalStateException"
+leaf fn 43 "cohost.adapter/full-class"
+leaf fn 44 "cohost: this host provides no thread-spawn"
+leaf fn 45 "some?"
+leaf fn 46 "str"
+leaf fn 47 "\x02:new-exception"
+leaf fn 48 "\x02:cohost/class"
+leaf fn 49 "cohost.adapter/ex-info*"
 inline cohost.adapter/doorbell
 inline cohost.adapter/ex*
 inline cohost.adapter/thread-spawn
@@ -77,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/spawn" ["f"] [1 :let "state" [2 :any "no-axiom atom"] [3 :let "bell" [4 :call "cohost.adapter/doorbell"] [5 :let "rec" [6 :any "no-axiom vs.core/rt-kvmap-own"] [7 :let "if_let__0" [8 :call "cohost.adapter/thread-spawn" [9 :fn []]] [10 :if [11 :var "if_let__0"] [12 :let "h" [13 :var "if_let__0"] [14 :any "op do"]] [15 :any "op throw"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

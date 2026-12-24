@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/proxy-value?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:434399a66563c18672a00f76afc6e5d2c9ace43eab41514f4e5bb2f5b21cfe26 97
-module meta meta.wasm sha256:c54e46484ba6ed067b18906e9f8d12dbef960c15d9980c5ad0159d7b6dbf784f 740 kind=0
+module meta meta.wasm sha256:4489bbad545516b321201a1df901545cce962d968a270c4bacb9c30d71629eef 724 kind=0
 module value value.wasm sha256:fcc229536185f3db042be576e711145d794525cdc8946e3ad728aa83b0008373 519 kind=2
-module meta.1 meta.1.wasm sha256:0f2d16c9d657f5435a4b6e44412d9d95652661c118831ca3be5031e1217d342e 700 kind=0
+module meta.1 meta.1.wasm sha256:259322fc3da162836be25f31a3676720e02b272f1855f74fe988db70a34b1a35 690 kind=0
 module fn fn.wasm sha256:fea336f06edb39db251a3c97b6e143748de8f7f6f43a931c53272967ae464f6c 594 kind=1 arity=65
 leaf meta 0 "cohost.shim/proxy-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/proxy-value?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

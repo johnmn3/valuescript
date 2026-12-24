@@ -34,6 +34,8 @@ vs.core/prog--assoc!--3
 vs.core/prog--available-processors--0
 vs.core/prog--conj!--2
 vs.core/prog--nth--2
+vs.core/prog-h-ac-last
+vs.core/prog-h-ac-open
 vs.core/prog-h-def-meta!
 vs.core/prog-h-fold-counted?
 vs.core/prog-h-fold-site

@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/ratio->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ccbb7f4f778c5a586b7ce722a48046ca870decbf828501da51c91f776eaa2d41 313
-module meta meta.wasm sha256:97d601b074f2b32fdec8d166854b6bb0798545ec9a4364f1be6c4d46055eb6e1 913 kind=0
+module meta meta.wasm sha256:479b5109270c5f6e89d86af86c970b39a8af4a6914718e4e06c132dd207bac41 896 kind=0
 module fn fn.wasm sha256:e125b0ddc82d0a92f5c5d19a854d6e9d24592444145cf80b25debe4dc94870c1 3915 kind=1 arity=65
 leaf meta 0 "eve.codec/ratio->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/ratio->eve-bytes" ["r"] [1 :let "vec__0" [2 :call "eve.encoding/ratio-parts" [3 :var "r"]] [4 :let "n" [5 :any "no-axiom clojure.core/nth"] [6 :let "d" [7 :any "no-axiom clojure.core/nth"] [8 :let "nb" [9 :call "eve.encoding/integer->twos" [10 :var "n"]] [11 :let "db" [12 :call "eve.encoding/integer->twos" [13 :var "d"]] [14 :let "b" [15 :call "eve.codec/tagged" [16 :any "op var"] [17 :op "+" ["box" "box" "box"] [18 :const 11] [19 :op "count" ["any"] [20 :var "nb"]] [21 :op "count" ["any"] [22 :var "db"]]]] [23 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

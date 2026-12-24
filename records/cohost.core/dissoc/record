@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/dissoc
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:509a8a004b07ef3e4ed7532e3a5bc285519f66a86d44f3875d2bca5637bf7487 377
-module meta meta.wasm sha256:7a33173ae0fa7d2e85bb97398ddfe482adc2d19b11637a0f971cfca6cf7d03fe 959 kind=0
+module meta meta.wasm sha256:ba0cb3ec1da2552323970bafb4f5eccd232015040977e913b3d1b90031136036 1041 kind=0
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:82ae89d9c5a48b73472868d5bf555e9d76fa00c9ccbd1630e18a810f76bf282d 529 kind=1 arity=66
 leaf meta 0 "cohost.core/dissoc"
@@ -25,8 +25,11 @@ leaf meta 16 "dissoc[iate]. Returns a new map of the same (hashed/sorted) type,\
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "\x02:static"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cons"
 leaf fn.1 1 "seq-rest"
 leaf fn.1 2 "cohost.shim/RT-dissoc"
@@ -35,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/dissoc" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

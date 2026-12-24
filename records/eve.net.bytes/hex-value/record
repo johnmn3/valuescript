@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bytes/hex-value
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:4fcc32c1e1d7b57bbe6e8b03396d149a699c76212edc3965db138a528c7fa917 97
-module meta meta.wasm sha256:8ca85885ebe5424ef7f5c1f26c22c2b4811a765001ece7cb8b978feb5b162f33 840 kind=0
+module meta meta.wasm sha256:05a484c34aa956b06dba28a0974d375c3bb70dc3b543904b08d638941ecc51d2 824 kind=0
 module fn fn.wasm sha256:5623abe16b318dcc5e971f69d0134bd898f42e3891946e4b411e0c18fcd3bf78 587 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/hex-value" ["c"] [1 :let "c__gdf471396347_0" [2 :any "op var"] [3 :let "k__gdf471396347_0" [4 :any "no-axiom str"] [5 :let "r__gdf471396347_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf471396347_0"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/len4to8
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:afd63e79b67e139bae2738d67d94efff516ea7c51fb17fc70f0a7d7489afbd39 409
-module meta meta.wasm sha256:4c65940f25f2ded6f0aeeab27a8efe3bb70eb8ee0cdc64648b0e1a86ef2b0164 805 kind=0
-module fn fn.wasm sha256:c1ff6d4f0481b34e90d527fe0cae3ff5715b923636c4df1b4702bb0f6f7bb79c 25342 kind=1 arity=66
+module meta meta.wasm sha256:44ca1735875e854569cc3abc6c1721c8524022cd0bfd9e7e4662d799158ccf07 789 kind=0
+module fn fn.wasm sha256:2aee0988215420b9c0084c9a0f8c8763ff3434b9613861a6c5eb32281c3cef73 25314 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len4to8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/len4to8" ["bs" "n"] [1 :let "in-lo" [2 :call "eve.net.xxh3/u32-le" [3 :var "bs"] [4 :const 0]] [5 :let "in-hi" [6 :call "eve.net.xxh3/u32-le" [7 :var "bs"] [8 :op "-" ["box" "box"] [9 :var "n"] [10 :const 4]]] [11 :let "keyed" [12 :call "eve.net.u64/xor" [13 :any "vector-items"] [14 :call "eve.net.u64/xor" [15 :call "eve.net.xxh3/s64" [16 :const 16]] [17 :call "eve.net.xxh3/s64" [18 :const 24]]]] [19 :let "vec__0" [20 :call "eve.net.u64/mul128" [21 :var "keyed"] [22 :call "eve.net.u64/add" [23 :any "op var"] [24 :call "eve.net.u64/from-int" [25 :op "*" ["box" "box"] [26 :var "n"] [27 :const 4]]]]] [28 :let "mh" [29 :any "no-axiom clojure.core/nth"] [30 :let "ml" [31 :any "no-axiom clojure.core/nth"] [32 :let "mh'1" [33 :call "eve.net.u64/add" [34 :var "mh"] [35 :call "eve.net.u64/shl" [36 :var "ml"] [37 :const 1]]] [38 :let "ml'1" [39 :call "eve.net.u64/xor" [40 :var "ml"] [41 :call "eve.net.u64/shr" [42 :var "mh'1"] [43 :const 3]]] [44 :let "ml'2" [45 :call "eve.net.u64/xor" [46 :var "ml'1"] [47 :call "eve.net.u64/shr" [48 :var "ml'1"] [49 :const 35]]] [50 :let "ml'3" [51 :call "eve.net.u64/mul" [52 :var "ml'2"] [53 :any "op var"]] [54 :let "ml'4" [55 :call "eve.net.u64/xor" [56 :var "ml'3"] [57 :call "eve.net.u64/shr" [58 :var "ml'3"] [59 :const 28]]] [60 :any "vector-items"]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

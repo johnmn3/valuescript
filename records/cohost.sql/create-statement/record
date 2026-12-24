@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/create-statement
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:5a48e13c1c636ed8abb83e2a7080f8df0564fadaa1ad9dc8088ae91e4927e089 206
-module meta meta.wasm sha256:5ce23ccc513dd2b33b07b698525531e83a33017408b71d30d71f583f0d8febfd 774 kind=0
-module fn fn.wasm sha256:bab0c097f046159d24104de0c7e64d46d98348e080a2b112a5f32bb18d7458e3 818 kind=1 arity=66 rest=1
+module meta meta.wasm sha256:193708244e2c81c645bdbe226cd85b0b5153ad64c0200708fa136d47ee4c542d 757 kind=0
+module fn fn.wasm sha256:4dd98345efe374a04155ba2b84f70a1c4daa6b3e42f78e91f0f84fdc53083fb2 915 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.sql/create-statement"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,11 +33,13 @@ leaf fn 9 "\x02:update-count"
 leaf fn 10 "\x02:batch"
 leaf fn 11 "\x02:closed?"
 leaf fn 12 "\x02:keys"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "atom"
+leaf fn 13 "vs.core/rt-ds-lit"
+leaf fn 14 "vs.core/rt-ds-put"
+leaf fn 15 "vs.core/rt-kvmap-ds"
+leaf fn 16 "atom"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.sql/create-statement" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

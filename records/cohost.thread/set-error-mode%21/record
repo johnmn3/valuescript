@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/set-error-mode!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:b614848ee885950c4c201e12ecc24f7dd58e51b7839e95c2a3b6c88c2a9d517d 264
-module meta meta.wasm sha256:537fa20faf8a18bd0cf4910bdb166c9e774917b3140d409839b713a42cfbcd95 764 kind=0
-module fn fn.wasm sha256:89cb981d2be3270fab7309daa7cd4353cf6448101016eee9c10c25633e2c0cb6 2587 kind=1 arity=66
+module meta meta.wasm sha256:aaeb2eca9d8bda4262973dbf044c17026148f93ac11c3907ae6103add779303f 747 kind=0
+module fn fn.wasm sha256:a35bb10db870b7b664d14dde6bb1c587662b8443743f9defbe42538880fd8ea3 2445 kind=1 arity=66
 leaf meta 0 "cohost.thread/set-error-mode!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/set-error-mode!" ["ag" "mode"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

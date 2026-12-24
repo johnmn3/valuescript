@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/digest-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:54d4040ec6ea4fc6906961cb17d9f83713075219cf2a0581217c4e413e836066 32
-module meta meta.wasm sha256:c7fa58652c7f99f3c0a6b1bb5d7e7525574c5b841e3d3bd41ef5bd125b45be4c 740 kind=0
+module meta meta.wasm sha256:c6871a009a7a23f00fec093a301d0527858b08919f0617a36e131c23e3c050c6 724 kind=0
 module value value.wasm sha256:aaecd6789b4b8688e1ef09f08953485391d4d459df6af959cbd5706453b6537c 519 kind=2
-module meta.1 meta.1.wasm sha256:7a70d0ee3ead79266fbf59ff162c1a32993a46e7d998511c2331e78047a0648f 700 kind=0
+module meta.1 meta.1.wasm sha256:fbd30b670a351364ed7cc07f9ab7e0e77efe4311c67442edc7d9839ba50b8e76 690 kind=0
 module fn fn.wasm sha256:d6d2be0a1fa31eed1bfb00f6b65eb20471de7eb2e47080fa3d3baaa902cf2038 497 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/digest-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/digest-of" ["h"] [1 :call "eve.flat.chunk/-digest" [2 :var "h"]]]
 cost none :callee 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/tag-imps
 source src/vs/wasm/encode.vs
 span sha256:96486f4e39cbf3c133232e712f44e696c4f3dc0d9b2f18458da8a00558a48a81 462
-module fn fn.wasm sha256:abcb51aa4b10428bc08735d825f85b5fcd23c73d9d947377c786c16e5799a873 1890 kind=1
+module fn fn.wasm sha256:05294a88dadc14c66f5b3009586daff2f647f92b391582569539d48f6393b527 1904 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "count"
@@ -18,11 +18,12 @@ leaf fn 11 "second"
 leaf fn 12 "aget"
 leaf fn 13 "values-equal"
 leaf fn 14 "vs.wasm.encode/od-uleb"
-leaf fn 15 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 16 "vs.wasm.encode/__vs-rt-strput"
-leaf fn 17 "identity"
-leaf fn 18 "I tag t "
-leaf fn 19 "conj"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 17 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 18 "identity"
+leaf fn 19 "I tag t "
+leaf fn 20 "conj"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/qual
@@ -32,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/tag-imps" ["P"] [1 :let "pns" [2 :any "no-axiom nth"] [3 :let "tg" [4 :any "no-axiom nth"] [5 :let "types" [6 :any "no-axiom nth"] [7 :let "tsigs" [8 :any "no-axiom nth"] [9 :loop [["i" [10 :const 0]] ["v" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :let "s" [17 :any "no-axiom nth"] [18 :op "conj" ["any" "any"] [19 :var "v"] [20 :any "vector-items"]]]] [21 :var "v"]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

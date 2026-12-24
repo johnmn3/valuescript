@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/publish-claimed!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:e821743e7b4c94d7dcd4e6f57d6dbd1fbaf0f464c2d059403598772ca2648e75 521
-module meta meta.wasm sha256:0fb7ba40a5221f813caa97428c4e52a1a531604397fa717538b057d0fcf14fcb 1059 kind=0
-module fn fn.wasm sha256:731216361e8f5f64cdcc099b871a043ec1e3ca673cec090018ba90cda95b517d 3246 kind=1 arity=66
+module meta meta.wasm sha256:e3169776f36edbbf9d81f0f45b1d770d757253f9cd4e0474d881b7727aeabf28 1042 kind=0
+module fn fn.wasm sha256:99541b5cbc1a2f56c38404fbcbad63d479afbe7e1b6c23a552eb1022e88a8a6e 3104 kind=1 arity=66
 leaf meta 0 "cohost.atom/publish-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/publish-claimed!" ["s" "new"] [1 :if [2 :call "cohost.atom/root-representable?" [3 :var "new"]] [4 :call "cohost.adapter/try-all" [5 :fn []] [6 :fn []]] [7 :call "cohost.atom/host-outcome" [8 :var "s"] [9 :var "new"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

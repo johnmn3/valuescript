@@ -5,8 +5,8 @@ span sha256:5d14cb3b63df534130623600196799b1ca450a0d80c12bf76d218f992a481ead 48
 order 1000000
 module fn fn.wasm sha256:a0f2b86eadafdcf82d76f7b8261c4f8c5439d9967b284fbc698d6cf9dc96d364 7459 kind=1 arity=66
 module value value.wasm sha256:ecc81a94c62c1c9e797d860d00a82b12e6f929aad42929c0a5f06ca47a19fe82 519 kind=2
-module meta meta.wasm sha256:b96ac6c07aceae46571f10a309d2a81be1aef6610c0dc56bc12d34240061b843 700 kind=0
-module meta.1 meta.1.wasm sha256:67f66786fdb54eaa72b5bb744274ea86cd7f4e0881ff610f33e6add2a1626b96 918 kind=0
+module meta meta.wasm sha256:4e368796c2961a72433c96c9dbb7c8d062fb22548ee5b08587e8cddf47502e1f 690 kind=0
+module meta.1 meta.1.wasm sha256:a12310a5cfa6cc1762b34b708706e35dc495c013928f844867072c659f83cd89 901 kind=0
 leaf fn 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -85,4 +85,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/read-root-value" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

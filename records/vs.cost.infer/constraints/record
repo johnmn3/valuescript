@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/constraints
 source src/vs/cost/infer.vs
 span sha256:37bdfd996b9a5dc30145ec53229e86b8a2d388e2dd5bccf300987cb7500ccdcb 1275
-module fn fn.wasm sha256:e6b2a62e22bda4fbd0696ecd85f758d160db2c9d5b1c6592d9935c07e79a2a2b 1619 kind=1
+module fn fn.wasm sha256:ed77471e81c035c78fcce6f70b75cb8dd1153cabaad927949602ad22c27a4bcb 1605 kind=1
 module clo-336187b43db58966 clo-336187b43db58966.wasm sha256:609776e77a0adb0de9336550e4f66c1bbb4e6098f84432abe32b24ef6b2da468 612 kind=1 cid=clo-336187b43db58966 capc=3 argc=1
 module clo-c05a147e2cb4478b clo-c05a147e2cb4478b.wasm sha256:f0c3cde9d453aa83690d01c983234038fd31f53645449cbed2a9a5ccb2135a1b 348 kind=1 cid=clo-c05a147e2cb4478b capc=0 argc=1
 module clo-b004186923d1890a clo-b004186923d1890a.wasm sha256:b22b30f3b7ca9a131a8ebe9a8051d7e2e59e3903bdb58dc977c08a22d071d712 348 kind=1 cid=clo-b004186923d1890a capc=0 argc=1
@@ -44,9 +44,9 @@ leaf clo-b004186923d1890a 1 "get"
 leaf clo-4d392f929f91fa05 0 "\x02:rows"
 leaf clo-4d392f929f91fa05 1 "get"
 inline vs.cost.infer/v-from
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join t1 [:map [:or [:tuple :string [:tuple :string :string :string]] [:tuple :string [:tuple :string :string]] [:tuple :string [:tuple :string]] [:tuple :string [:tuple]]] [:any :union-width]] t3] [:Seqable t0 t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t3]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.cost.infer/constraints" ["cir" "table" "callees"] [1 :let "table'1" [2 :let "or__0" [3 :var "table"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "op var"]]] [8 :let "callees'1" [9 :let "or__0'1" [10 :var "callees"] [11 :if [12 :var "or__0'1"] [13 :var "or__0'1"] [14 :op "map" []]]] [15 :let "bl" [16 :call "vs.cost.infer/pass" [17 :any "no-axiom nth"] [18 :var "cir"] [19 :var "table'1"] [20 :var "callees'1"]] [21 :let "more" [22 :if [23 :any "no-axiom get"] [24 :op "vector" []] [25 :call "vs.cost.infer/v-keep" [26 :fn []] [27 :call "vs.cost.infer/v-from" [28 :any "op var"] [29 :const 1]]]] [30 :if [31 :any "no-axiom get"] [32 :var "bl"] [33 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]
 cost none :any 7
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/__form304
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6b90d8d343ec6c8043ac0dd2ce500d8a097c88bcecad9f99dd10c3b0a85fa259 612
-module meta meta.wasm sha256:18548476f18d414cc2e786b4c8e192dcab0df873da910b23b94bce74a926949c 1021 kind=0
+module meta meta.wasm sha256:b876bcc037fc9dc92edbae05238a6547b646b7ab40ce25366f8e03ed5bd9df09 997 kind=0
 leaf meta 0 "cohost.core/cond"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 inline cohost.core/second
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

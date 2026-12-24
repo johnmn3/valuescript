@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/macro-var?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:a7e2d89a99b9e109609f793d29f4f507ef7c533893373cb6e02d925db8ff5d2c 43
-module meta meta.wasm sha256:140769b32254d5fce9db0df7b4fb13579cec7c3d259548de909d95821248c278 742 kind=0
-module fn fn.wasm sha256:cea81583734232f5a829151ec77cc17335331a6fba48190728528cb5405856f5 1608 kind=1 arity=65
+module meta meta.wasm sha256:6888d0d1116ce2f07d338c5d02bbd3da04875ca4fb2da755719e57cb47c53d74 726 kind=0
+module fn fn.wasm sha256:2018d146ef84cb883fbf05e67096cc47727684bc5fa7df25c345127f8bf73fa8 1466 kind=1 arity=65
 leaf meta 0 "cohost.adapter/macro-var?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/macro-var?" ["h"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

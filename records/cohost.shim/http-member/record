@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/http-member
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5976f02fa08f46974e189bed1d5f0ddceebd9259aaf8c4cd0c2ef5b207295bd1 658
-module meta meta.wasm sha256:f6c3f9dba3c42d51911825576925fd7653ec1e13bda17b53fd94f1898a03bfef 1048 kind=0
+module meta meta.wasm sha256:447afff74ff33de98dd4da33711d0ef0516d1887ed3cff8bf8730ddaf3dd6bf6 1031 kind=0
 module fn fn.wasm sha256:123e4a3fe72fb9db5d26f3505c6d64c3634aa467290afbb3cfb2e9211195012e 660 kind=1 arity=66
 leaf meta 0 "cohost.shim/http-member"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/http-member" ["m" "table"] [1 :let "miss" [2 :call "cohost.shim/missing-method" [3 :any "no-axiom symbol"]] [4 :fn []]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/socket-closed?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:0871d7ea8f8fd2ea3e25efd5b636d55f70b50f0b4a0e7da021834fa176032bce 60
-module meta meta.wasm sha256:17465c02b844e3900f75448a9af62e5ae27df18c77e5e947ec1ea9c06c7c0b38 740 kind=0
+module meta meta.wasm sha256:0d5adc3d00c9edda2cf13b7afc8d532327abd94c5d5a6b2068b9a22b3767e471 724 kind=0
 module fn fn.wasm sha256:21a6ea9dbc91af71da1ea41ffc9ed94b891b464004c3f25d91a6aa052e0a1c0c 613 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-closed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/socket-closed?" ["s"] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

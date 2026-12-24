@@ -3,7 +3,7 @@ name cohost.shim/-reset
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:551b865f80e775456a74149d7758e61bbb56093ac8d5d9fb19a37f8ed86a2755 413
 module meta meta.wasm sha256:d5789438d1caedbe63112992f55ab16b322de245170ed3a2cd747d1bf2176c3e 486 kind=0
-module fn fn.wasm sha256:4a7d946f10db6e1366d3f43afe53795e7e74cc989ef9c54e3ef005d902dfb22f 2507 kind=1 arity=65
+module fn fn.wasm sha256:a73cf11987fc1f86dd4faef7b9ab9867c6f88d9bef33f5e558b6ff973f740120 2365 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:c9aa42f4fb7d31508727c963381df0095f9693ae7b4a22ea793f6e5c672a3b39 1398 kind=1 arity=66
 leaf meta 0 "cohost.shim/-reset"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-reset" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.shim/Executors-newFixedThreadPool
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8a65883cb7edb5620ece0cb0be107530fe9ac8c311662cf7d589ae9e3aaf2764 131
 module meta meta.wasm sha256:85e3ba6f3febb2292a5cc9e6af22f9b312171fa6936866516c8007dc14337149 508 kind=0
-module fn fn.wasm sha256:60a0d0a5a73e0200c571a96ded1966a8ae2c121021282ff9c79937a57c00a702 1956 kind=1 arity=65
+module fn fn.wasm sha256:177cc581c1c3ac8a5efa2312053efae5c4ec8ce55153600f828c895a98ed3253 1814 kind=1 arity=65
 leaf meta 0 "cohost.shim/Executors-newFixedThreadPool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Executors-newFixedThreadPool" ["n"] [1 :call "cohost.shim/thread-layer" [2 :const :other] [3 :fn []]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

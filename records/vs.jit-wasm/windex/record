@@ -2,20 +2,21 @@ vs-record 1
 name vs.jit-wasm/windex
 source src/vs/jit_wasm.vs
 span sha256:b912cda228f148ca1b808b131a432124fc69ef5fd663405a46407102535c8a73 126
-module fn fn.wasm sha256:93e31e07f648736d4e4a50f2ba74ed4d6789dd2c03088dd260418b30048f0cdc 766 kind=1
+module fn fn.wasm sha256:fa73db68301ed9bfc6f1b5e728060b64db557af79bfdb801a4834c9279cfc6d7 788 kind=1
 leaf fn 0 "vs.jit-wasm/w5-typed-raw-watch"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "some?"
 leaf fn 4 "nth"
 leaf fn 5 "contains?"
-leaf fn 6 "reset!"
-leaf fn 7 "_slotRemap"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "reset!"
+leaf fn 8 "_slotRemap"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
 inline vs.jit-wasm/w5-typed-raw-note!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/windex" ["mb" "slot"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

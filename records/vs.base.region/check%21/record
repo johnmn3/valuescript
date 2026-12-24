@@ -2,7 +2,7 @@ vs-record 1
 name vs.base.region/check!
 source src/vs/base/region.vs
 span sha256:1f8710e08af08fc61d659b29aefaf2ecb1eadf4d0e016b9a9a697e72527a22b3 376
-module fn fn.wasm sha256:04524fbcf035d89494aa53b1176a333154b99d64e2a2dbacf4b62644bfd2c26c 1044 kind=1 arity=67
+module fn fn.wasm sha256:9bb532a60689e9ad5c040f3851aff1a7fda2ae747d04e7d505c45b124ecf1b58 1034 kind=1 arity=67
 leaf fn 0 "number?"
 leaf fn 1 "less-than"
 leaf fn 2 "vs.mmap: "
@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.region/check!" ["what" "path" "x"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/class
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c7e0e950d5a8e2a7079432edb755ce4e40c358865144f429afe239a892085916 151
-module meta meta.wasm sha256:8bb4e6367bade9e931861d9f0b466de19ad7c1b208f83ff920c20eb06035704d 822 kind=0
+module meta meta.wasm sha256:edc976c4964d1ca9d45ecffa0fd164d0b0687a9c09e7d5309eca0b0b22022ed7 903 kind=0
 module fn fn.wasm sha256:1d1c07d8716881c3a63793e74633b80c88cfadb3353606cb9010481438f1c288 657 kind=1 arity=65
 leaf meta 0 "cohost.core/class"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns the Class of x"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Util-identical"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/dot$getClass"
@@ -32,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/class" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d5388c578e463da7
+source src/java/util/PriorityQueue.vs
+span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
+module clo-d5388c578e463da7 clo-d5388c578e463da7.wasm sha256:4692c3af61c2ae0bdf20d1d297ca506c9aa40aacc746a833c8ded34104d91acb 597 kind=1 cid=clo-d5388c578e463da7 capc=0 argc=1 arity=65
+leaf clo-d5388c578e463da7 0 "\x02:state"
+leaf clo-d5388c578e463da7 1 "get"
+leaf clo-d5388c578e463da7 2 "clo-70ce6aaac8881007"
+leaf clo-d5388c578e463da7 3 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/available?
 source vendor/cohost/src/cohost/http.cljc
 span sha256:5805b2b87419acd859b81f093d4094fc632fd9dcbbb9682cc80c037c7719ed98 118
-module meta meta.wasm sha256:2b02e8140d025bb83e076ed2332da7a0c800da77f46e196c7f381bda7583b509 824 kind=0
-module fn fn.wasm sha256:5c6ac9ba81d501f8d3d68d5738903d1fbb2017764f09804e375670bc93a3f269 1575 kind=1 arity=64
+module meta meta.wasm sha256:82d5026a4d0c6e1019457ec694bfb71dbd5be9713de974c095751bd0a4fc2909 807 kind=0
+module fn fn.wasm sha256:77f541bf9a72a89078714bb203c636297a1cc8e5041e99533006d7dd8360c690 1433 kind=1 arity=64
 leaf meta 0 "cohost.http/available?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/available?" [] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

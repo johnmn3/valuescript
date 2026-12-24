@@ -2,7 +2,7 @@ vs-record 1
 name clo-34efea97dd8f2666
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ca91ef213a337ad5c00c0bb1ac1b548e5759ff199c2f5856a73db670667d89cf 12104
-module clo-34efea97dd8f2666 clo-34efea97dd8f2666.wasm sha256:ab6121e413b580ecdf5526071bf88876ae0216e61ff494a521f65bc92c08de49 20114 kind=1 cid=clo-34efea97dd8f2666 capc=1 argc=1 arity=66
+module clo-34efea97dd8f2666 clo-34efea97dd8f2666.wasm sha256:ef87c40be0120f01a8deabb37fc212aaee1fd971149138e1c47b28f2e055fcd3 20102 kind=1 cid=clo-34efea97dd8f2666 capc=1 argc=1 arity=66
 leaf clo-34efea97dd8f2666 0 "vs.core/rt-scope-open-mark"
 leaf clo-34efea97dd8f2666 1 "nth"
 leaf clo-34efea97dd8f2666 2 "aget"
@@ -54,4 +54,4 @@ leaf clo-34efea97dd8f2666 47 "mmap/add-i32!"
 leaf clo-34efea97dd8f2666 48 "eve.mem/-sub-i32!"
 leaf clo-34efea97dd8f2666 49 "vs.core/num-pos?"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

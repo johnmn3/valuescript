@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/after-eval
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:609bc748c2f66241c2bd8ba1bfd919a701aea56966bbf68aafe6826511444f49 63
-module meta meta.wasm sha256:46d00b7eced17c940577a04b2a620789f6d270d35e12bd5ac0faad646f9652ab 763 kind=0
-module fn fn.wasm sha256:57ebbc4432065a2e8bca072ccd32fdd659b4f8c589e77d7dbee34fdc0a4c1bed 1637 kind=1 arity=66
+module meta meta.wasm sha256:25826d8bffb1496a020e79c14fed18969b36f4b2edd8e449b01613da2ea457fb 746 kind=0
+module fn fn.wasm sha256:e23cec2e0b96af4b27ccdf06cf4a204f7947772edf5ad224b10aec23401aefdb 1495 kind=1 arity=66
 leaf meta 0 "cohost.adapter/after-eval"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/after-eval" ["form" "ns-sym"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

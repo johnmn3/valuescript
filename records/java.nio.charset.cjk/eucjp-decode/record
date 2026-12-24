@@ -2,28 +2,29 @@ vs-record 1
 name java.nio.charset.cjk/eucjp-decode
 source src/java/nio/charset/cjk.vs
 span sha256:302c3c485aad46f07b1124ae41688cb73bdd08839dcbd500719813ffb406696f 1030
-module fn fn.wasm sha256:5a423e353d9ac30d2c43465abbb7ddcfe49fb2deaf80dcfe56046663ea7bad94 4688 kind=1 arity=66
+module fn fn.wasm sha256:c8eb7cc7a7b4cbbd0ed3bd794edb771c7f05397b5e0c14425bbadf81bb2a25b6 4706 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "transient"
 leaf fn 3 "persistent!"
 leaf fn 4 "java.nio.charset.cjk/from-code-points"
-leaf fn 5 "vs.core/rt-map?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "get"
-leaf fn 8 "charCodeAt"
-leaf fn 9 "vs.interop/invoke"
-leaf fn 10 "conj!"
-leaf fn 11 "values-equal"
-leaf fn 12 "greater-or-equal"
-leaf fn 13 "less-or-equal"
-leaf fn 14 "less-than"
-leaf fn 15 "greater-than"
-leaf fn 16 "zipmap"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "charCodeAt"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "conj!"
+leaf fn 12 "values-equal"
+leaf fn 13 "greater-or-equal"
+leaf fn 14 "less-or-equal"
+leaf fn 15 "less-than"
+leaf fn 16 "greater-than"
+leaf fn 17 "zipmap"
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t2] [:Join t2 :boolean t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:tuple [:any :apply-unknown] :long]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.nio.charset.cjk/eucjp-decode" ["bs" "eof?"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["k" [4 :const 0]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom >="] [8 :any "vector-items"] [9 :let "b" [10 :if [11 :if [12 :any "no-axiom vs.core/rt-map?"] [13 :any "no-axiom clojure.core/get"] [14 :const :other]] [15 :call "vs.interop/invoke" [16 :var "bs"] [17 :const :other] [18 :var "k"]] [19 :any "op interop"]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom inc"] [24 :op "conj" ["any" "any"] [25 :var "out"] [26 :var "b"]]] [27 :if [28 :let "or__0" [29 :any "no-axiom ="] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :let "and__0" [34 :any "no-axiom >="] [35 :if [36 :var "and__0"] [37 :any "no-axiom <="] [38 :var "and__0"]]]]] [39 :if [40 :any "no-axiom >="] [41 :if [42 :var "eof?"] [43 :recur [44 :var "n"] [45 :op "conj" ["any" "box"] [46 :var "out"] [47 :const 65533]]] [48 :any "vector-items"]] [49 :let "t" [50 :if [51 :if [52 :any "no-axiom vs.core/rt-map?"] [53 :any "no-axiom clojure.core/get"] [54 :const :other]] [55 :call "vs.interop/invoke" [56 :var "bs"] [57 :const :other] [58 :any "no-axiom inc"]] [59 :any "op interop"]] [60 :if [61 :let "or__0'1" [62 :any "no-axiom <"] [63 :if [64 :var "or__0'1"] [65 :var "or__0'1"] [66 :any "no-axiom >"]]] [67 :recur [68 :any "no-axiom inc"] [69 :op "conj" ["any" "box"] [70 :var "out"] [71 :const 65533]]] [72 :if [73 :any "no-axiom ="] [74 :recur [75 :any "no-axiom +"] [76 :op "conj" ["any" "any"] [77 :var "out"] [78 :if [79 :any "no-axiom <="] [80 :any "no-axiom +"] [81 :const 65533]]]] [82 :let "c" [83 :call "java.nio.charset.cjk/jis->cp" [84 :any "no-axiom -"] [85 :any "no-axiom -"]] [86 :recur [87 :any "no-axiom +"] [88 :op "conj" ["any" "any"] [89 :var "out"] [90 :if [91 :any "no-axiom nil?"] [92 :const 65533] [93 :var "c"]]]]]]]]] [94 :if [95 :any "no-axiom ="] [96 :if [97 :any "no-axiom >"] [98 :if [99 :var "eof?"] [100 :recur [101 :var "n"] [102 :op "conj" ["any" "box"] [103 :var "out"] [104 :const 65533]]] [105 :any "vector-items"]] [106 :recur [107 :any "no-axiom +"] [108 :op "conj" ["any" "box"] [109 :var "out"] [110 :const 65533]]]] [111 :recur [112 :any "no-axiom inc"] [113 :op "conj" ["any" "box"] [114 :var "out"] [115 :const 65533]]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9,149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

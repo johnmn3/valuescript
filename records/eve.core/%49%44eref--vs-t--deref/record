@@ -7,7 +7,7 @@ module value value.wasm sha256:c8c039d4d72f0d85e41f8553abde2776f1a90c71d3700b35a
 module meta meta.wasm sha256:9bd032d1af119766e9c840d1ee268a6b272dbfc1e67e92b4c893be4bb569b41e 493 kind=0
 module meta.1 meta.1.wasm sha256:99fcca8037a05aaa41891d80310f326418c8c0726c70adf178f7c7f29e13cbad 590 kind=0
 module meta.2 meta.2.wasm sha256:8a4d85fe78602ed52a377dcfe618e24ad86f4f985de7cdc0e0ae2e02d17375d2 530 kind=0
-module meta.3 meta.3.wasm sha256:2d910d51e4c4b344eb9fc6ecdf3ee5e7d92e9b0c7a13b5e9d42d4ad52b22a5da 725 kind=0
+module meta.3 meta.3.wasm sha256:35db1b579c98a3dc6738e97eed01c95f6a9e62b27266a16a0e247db99b90cec7 709 kind=0
 leaf value 0 "eve.core/IDeref--vs-t--deref"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/IDeref--vs-t--deref" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

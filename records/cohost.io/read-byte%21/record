@@ -2,9 +2,9 @@ vs-record 1
 name cohost.io/read-byte!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:29fedef6fa79d07637a8bf458d1a704b5abed3dec0ba8823ef3e216513c2a07a 169
-module meta meta.wasm sha256:70cd925a0399af99b25723e199e2cd7c2f4b9be80284c5923123ea6894e0b8e8 839 kind=0
+module meta meta.wasm sha256:ebb36f1e90c1662efc304b88ee75726e0878666c9065da4ac00f106d1b43aa4d 823 kind=0
 module value value.wasm sha256:6b19e87e0728a7ab10e47a152b24440f187f1ab35d395875690a306468eaf5b2 515 kind=2
-module meta.1 meta.1.wasm sha256:7d6b51e39199aed67f87b9c19a1fd929f8265e491320ccdc26420e187df3aca8 692 kind=0
+module meta.1 meta.1.wasm sha256:9182f4aa913a0696af64cb5e125b37c8cb3e77c7ba33d16de8ac92e1759d1f2e 682 kind=0
 module fn fn.wasm sha256:e587d0d4211518bcd2482092bca236390b9ebd2dac949e8f632b347526fa7e77 2708 kind=1 arity=65
 leaf meta 0 "cohost.io/read-byte!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -68,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/read-byte!" ["in"] [1 :if [2 :call "cohost.io/is?" [3 :const :other] [4 :var "in"]] [5 :call "cohost.io/socket-read-byte!" [6 :var "in"]] [7 :call "cohost.io/read-byte-whole!" [8 :var "in"]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/neg-zero?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1f41c235dcbba026b909e730e85eb68a8eaf22785e5ffc09084cffe86dc3ecee 65
-module meta meta.wasm sha256:51c2a203ed999fddc3c5cb9b18a7aee0c8362c147b7617dd167c6712eb9ade9d 794 kind=0
+module meta meta.wasm sha256:ee6b3dc515539516f8ed13a5b6a18f33d0aa34048d1bce8d075db0523e6450c1 777 kind=0
 module fn fn.wasm sha256:143279e840ae151e30d4bdcefb1d7753e1fbcbd063959ab5c31d5f03fb652767 929 kind=1 arity=65
 leaf meta 0 "cohost.shim/neg-zero?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/neg-zero?" ["x"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-float?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom vs.core/num-zero?"] [7 :if [8 :var "and__1"] [9 :any "no-axiom vs.core/num-neg?"] [10 :var "and__1"]]] [11 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

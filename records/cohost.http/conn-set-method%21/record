@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/conn-set-method!
 source vendor/cohost/src/cohost/http.cljc
 span sha256:498b8e623853a8added460b8b2f9058a46a1b0d75c37ddff15198a91c948dace 378
-module meta meta.wasm sha256:e862114b57db6861210a278046fbaec885c8a5037882e40e47dfde4085dafc34 761 kind=0
+module meta meta.wasm sha256:9e28d07b9b2fc6a22c397b01d0735e17d5cc994ad253665c6526a16f8c7b7dae 744 kind=0
 module fn fn.wasm sha256:82a39fc285e4e1d2f10e99919b1f1dae8e91ab7ff3f8fb8af751c7a0232a9707 1540 kind=1 arity=66
 leaf meta 0 "cohost.http/conn-set-method!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/conn-set-method!" ["c" "m"] [1 :let "m'1" [2 :any "no-axiom str"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

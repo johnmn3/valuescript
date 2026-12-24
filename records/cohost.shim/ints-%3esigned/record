@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/ints->signed
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e998580e258ea967ae4d85d0c0359847d363e3e3e83a8f284bc15b9b09727a1b 71
-module meta meta.wasm sha256:8f2c6a781a7f0f5f0280866e915c6db4f785175cb82fea190bcff043c6f430f0 801 kind=0
+module meta meta.wasm sha256:69adfe37a4180d5c04618a78906ba1e9b0df0a2c1df0c1a95f019fb62b76217f 784 kind=0
 module fn fn.wasm sha256:8aa9ca833cb0b96654e57e3422c7bc7c082d0ed8ce0118e236b8d4c2f64735d0 536 kind=1 arity=65
 leaf meta 0 "cohost.shim/ints->signed"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/ints->signed" ["bs"] [1 :any "no-axiom mapv"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

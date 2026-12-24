@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/caps-entry-add!
 source src/vs/analyzer.vs
 span sha256:518951c9f67ad4559d787b15c22b2479caf08c5c16d9de747b721866e668ec46 643
-module fn fn.wasm sha256:3dcc7d524dc16852b3df6ad9c73fc8cd99e0d1aa5070e935bb389fed19233b27 1565 kind=1
+module fn fn.wasm sha256:356f21171d915a9fa427bad99520df4090d1549e6f50ed7f13bc23f757de7ccb 1563 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "vs.analyzer/eo-self"
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/caps-entry-add!" ["e"] [1 :let "cals" [2 :if [3 :any "no-axiom <"] [4 :op "vector" []] [5 :any "no-axiom nth"]] [6 :let "self" [7 :any "no-axiom deref"] [8 :any "op do"]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

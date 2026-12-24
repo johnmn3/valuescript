@@ -1,8 +1,5 @@
 get
 java.util.AbstractMap/-del
 java.util.AbstractSet/-has?
-vs.core/prog-h-state-swap-stmt2
-vs.core/rt-win-open
-vs.core/rt-win-q1
-vs.core/rt-win-q2
+vs.core/prog-h-state-swap-plain2
 vs.macros/defn-core

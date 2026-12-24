@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/sha256
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6474e2e3559d219c3f46ee23f6317e26c8094b135784ece1a27601f497b73651 310
-module meta meta.wasm sha256:a1d43962f87ba753636ffa933a2216167f42a5bb94ebba31d6d66637a7f451bb 839 kind=0
-module fn fn.wasm sha256:64e51f2ebdc13d723cbaa92994c1d549dd295a9c90b219a7632a8d3bfc9dfd64 2338 kind=1 arity=65
+module meta meta.wasm sha256:338539ae638f4c57643d5868e9abb709860f5ab7803729356237558c605546a0 823 kind=0
+module fn fn.wasm sha256:6307fe089132bec08b0af8fffe73bab9607f925a93a867e8d7c17e909f3b70e6 2431 kind=1 arity=65
 leaf meta 0 "eve.net.sha256/sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,18 +30,21 @@ leaf fn 5 "conj"
 leaf fn 6 "repeat"
 leaf fn 7 "into"
 leaf fn 8 "vs.core/num-quot"
-leaf fn 9 "identity"
-leaf fn 10 "clo-78bf5b20ffae6e6d"
-leaf fn 11 "eve.net.sha256/H0"
-leaf fn 12 "lookup-value"
-leaf fn 13 "eve.net.u64/steps"
-leaf fn 14 "reduce"
-leaf fn 15 "clo-960c51d6984cb4ec"
-leaf fn 16 "mapcat"
+leaf fn 9 "vs.core/rt-ds-lit"
+leaf fn 10 "vs.core/rt-ds-put"
+leaf fn 11 "vs.core/rt-vec-ds"
+leaf fn 12 "identity"
+leaf fn 13 "clo-78bf5b20ffae6e6d"
+leaf fn 14 "eve.net.sha256/H0"
+leaf fn 15 "lookup-value"
+leaf fn 16 "eve.net.u64/steps"
+leaf fn 17 "reduce"
+leaf fn 18 "clo-960c51d6984cb4ec"
+leaf fn 19 "mapcat"
 inline eve.net.sha256/pad
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1 t1 t2]"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.sha256/sha256" ["bs"] [1 :let "m" [2 :call "eve.net.sha256/pad" [3 :var "bs"]] [4 :let "h" [5 :any "no-axiom reduce"] [6 :any "no-axiom vec"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

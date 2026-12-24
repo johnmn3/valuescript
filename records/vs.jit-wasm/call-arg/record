@@ -2,16 +2,12 @@ vs-record 1
 name vs.jit-wasm/call-arg
 source src/vs/jit_wasm.vs
 span sha256:1a9e3f4b248812ff2984cd00a1e4cd66f0b632bfe0c0f1cc981a518165a780ac 56
-module fn fn.wasm sha256:e07b16da91795da4aab2fda99fed829b51933ea0453e2ed89aeb27abd95747b1 603 kind=1
+module fn fn.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-double"
 type 1 [:all [t0 t1] [[:Arith :add t1 :double :long]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/call-arg" ["node" "i"] [1 :call "vs.jit-wasm/ir-nth" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :var "i"]]]
 cost none :callee 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

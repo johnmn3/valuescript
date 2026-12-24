@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/var-set
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4cb64805d07d12e987f1c5fcec210ee21a35b77dad9e3adc967ca007655911c8 202
-module meta meta.wasm sha256:04fe1f35d2d21eab8b2d47dba747eda47b1a37c12f98d0d039078c7225e415dc 892 kind=0
+module meta meta.wasm sha256:4337ff4c2f7c18f71fdcbcdb052bcd4ff951c27cacb9dcfd0e561c41533b500e 973 kind=0
 module fn fn.wasm sha256:a7644c2fdeb1d6f62c1213070a7dba89fc0ff7d486ed68dc11b12d281550c230 533 kind=1 arity=66
 leaf meta 0 "cohost.core/var-set"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,8 +22,11 @@ leaf meta 14 "Sets the value in the var object to val. The var must be\x0a threa
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$set"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] t2]]]
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/var-set" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

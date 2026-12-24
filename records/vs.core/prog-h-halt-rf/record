@@ -2,16 +2,16 @@ vs-record 1
 name vs.core/prog-h-halt-rf
 source src/vs/core.vs
 span sha256:286bc9abcc5e6f3ceaf700c4c62eb4a5cb57513ea6767e0f1678965f5e35768e 861
-module fn fn.wasm sha256:96043faf4aaa1e515eb8409f1180dab53e6b21ad3c6ae816217919eaf256ae11 610 kind=1
+module fn fn.wasm sha256:58c4c1d3ffa986a29a85f0c17241e0bc6d3be213433ccb4f3736a4ae09461da8 606 kind=1
 module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
 module clo-61c5a1a52479fdd6 clo-61c5a1a52479fdd6.wasm sha256:507ca6f2d70be65c52ddb560acc67c5f1bfc1e3569d9cc99f7354b4205c49cae 683 kind=1 cid=clo-61c5a1a52479fdd6 capc=1 argc=1
 module clo-81f96b54f04b0587 clo-81f96b54f04b0587.wasm sha256:fd8650b21377206c927c81bc6779786ad699e6610b190eacb1357a613de38f13 923 kind=1 cid=clo-81f96b54f04b0587 capc=1 argc=2
 leaf fn 0 "vs.core/rt-seqat"
-leaf fn 1 "identity"
-leaf fn 2 "clo-ee2983d5dcad2f34"
-leaf fn 3 "clo-61c5a1a52479fdd6"
-leaf fn 4 "clo-81f96b54f04b0587"
-leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "identity"
+leaf fn 3 "clo-ee2983d5dcad2f34"
+leaf fn 4 "clo-61c5a1a52479fdd6"
+leaf fn 5 "clo-81f96b54f04b0587"
 leaf fn 6 "vs.core/rt-afn"
 leaf clo-ee2983d5dcad2f34 0 "vs.core/rt-call0"
 leaf clo-61c5a1a52479fdd6 0 "vs.core/rt-map?"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-halt-rf" ["pv" "rf"] [1 :let "h" [2 :any "vector-items"] [3 :any "no-axiom vs.core/rt-afn"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

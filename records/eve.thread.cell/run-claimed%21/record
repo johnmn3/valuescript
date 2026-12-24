@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/run-claimed!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:f64dd32763c4b3ed81ab5d944fba859116a2e93facba81770247e64a64ac0e05 426
-module meta meta.wasm sha256:d0036fb6875ba7c10fcf8cb29b460f1c3616a2706287a3ea48823ed7c81b2095 917 kind=0
-module fn fn.wasm sha256:8ab2ecba16e4d85fb85eaf2171d3d24129b3a58db67e2b2893783535c1d8c246 1209 kind=1 arity=66
+module meta meta.wasm sha256:3f15fb2478ddee4f26e3c0bf651eac68bf76b934b1b49fe2578b03edaf646c3a 901 kind=0
+module fn fn.wasm sha256:9551da3209b340b5355d466930b2d54710d6c0240b17ce63445551d03f9032ef 1195 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/run-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,9 +44,9 @@ leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "eve.thread.cell/settle!"
 inline eve.thread-host/error-data
 inline eve.thread.cell/find-pool
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Get t0 [:key :claim] t8] [:Get t0 [:key :pool] t9] [:Get t0 [:key :state] t10] [:Get t0 [:key :work] t2] [:Get t2 [:key :args] t3] [:Get t2 [:key :conveyed] t4] [:Get t2 [:key :fargs] t5] [:Get t2 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t2 [:key :form] [:or :nil t6]] [:Get t2 [:key :frame] t7] [:Get t2 [:key :hash] :string] [:Get t2 [:key :task] :string] [:Join :nil [:tuple t0 t0] [:or :nil t11]] [:Seqable t11 t12] [:Seqable t13 t14] [:Seqable t4 t13]] [:fn [[[:atom t0] t1] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Assoc t0 [:key :state] :keyword t8] [:Assoc t2 [:key :blocked-on] :nil t3] [:Assoc t4 [:key :blocked-on] :nil t5] [:Assoc t6 [:key :done] [:any [:no-summary "System/currentTimeMillis"]] t2] [:Assoc t7 [:key :done] [:any [:no-summary "System/currentTimeMillis"]] t4] [:Assoc t8 [:key :error] [:any [:no-summary "vs.core/rt-kvmap-own"]] t7] [:Assoc t8 [:key :value] [:any [:no-summary "vs.core/rt-kvmap-own"]] t6] [:Assoc t9 [:key :waiters] [:any [:no-summary "vs.core/rt-setof-own"]] t10] [:Get t0 [:key :claim] t17] [:Get t0 [:key :pool] t18] [:Get t0 [:key :state] t19] [:Get t0 [:key :work] t11] [:Get t11 [:key :args] t12] [:Get t11 [:key :conveyed] t13] [:Get t11 [:key :fargs] t14] [:Get t11 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t11 [:key :form] [:or :nil t15]] [:Get t11 [:key :frame] t16] [:Get t11 [:key :hash] :string] [:Get t11 [:key :task] :string] [:Join :nil [:tuple t0 t0] [:or :nil t20]] [:Join t10 :nil [:or :nil t0]] [:Join t21 t0 t9] [:Join t3 t5 t21] [:Seqable t13 t23] [:Seqable t20 t22] [:Seqable t23 t24]] [:fn [[[:atom t0] t1] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/run-claimed!" ["e" "token"] [1 :let "dd" [2 :any "no-axiom deref"] [3 :let "pool" [4 :call "eve.thread.cell/find-pool" [5 :let "r__gdf122031569_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf122031569_0"]]]] [11 :let "ls" [12 :any "op var"] [13 :let "vec__0" [14 :call "eve.thread-host/attempt" [15 :fn []]] [16 :let "ok?" [17 :any "no-axiom clojure.core/nth"] [18 :let "v" [19 :any "no-axiom clojure.core/nth"] [20 :call "eve.thread.cell/settle!" [21 :var "e"] [22 :var "token"] [23 :var "ok?"] [24 :if [25 :var "ok?"] [26 :var "v"] [27 :call "eve.thread-host/error-data" [28 :var "v"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

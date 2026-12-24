@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Random/-new
 source src/java/util/Random.vs
 span sha256:747aacea533911b39c2d0eb9bf6208bf2c45d6185637d084c3a85d9f3f2703cd 106
-module fn fn.wasm sha256:f98602eb973c2bc187718bd60c7339c746e49b522b660db78d33890de43ced3f 1238 kind=1 arity=65
+module fn fn.wasm sha256:3dad5c84b0d4e7c7b3f4050f16a49c0d026fecab598408d04c3670352f83f545 1232 kind=1 arity=65
 leaf fn 0 "\x02:state"
 leaf fn 1 "java.util.Random/-p48"
 leaf fn 2 "lookup-value"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Random/-new" ["seed"] [1 :call "vs.interop/new-object" [2 :const :other] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

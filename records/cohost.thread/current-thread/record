@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/current-thread
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:2ccdaf67523e8429243afcf091efd69fbbcd1496502ac691df0b257bfcd6d97e 616
-module meta meta.wasm sha256:d10572b178e472fc2989bbfc1a9bcc8dc2d81e0b13675d9baf302276667a3b67 956 kind=0
-module fn fn.wasm sha256:7586747781902cf432b0c7e941955cd4fd14f5be1ade7971f04aacaa096a1cc5 3389 kind=1 arity=64
+module meta meta.wasm sha256:11d079bcda93ed5040e2968c4e987e4c3725b4e75e240bd0b269731c41141439 939 kind=0
+module fn fn.wasm sha256:19ad68e6a3ab73153710eb945dd144107c9b9097bc7976c27997575793cb0b21 3214 kind=1 arity=64
 leaf meta 0 "cohost.thread/current-thread"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,12 +57,15 @@ leaf fn 33 "\x02:state"
 leaf fn 34 "\x02:bell"
 leaf fn 35 "\x02:runnable"
 leaf fn 36 "\x02:handle"
-leaf fn 37 "vs.core/rt-win-open"
-leaf fn 38 "vs.core/rt-win-q1"
-leaf fn 39 "vs.core/rt-win-q2"
-leaf fn 40 "assoc-in"
-leaf fn 41 "vs.core/rt-vec-lit"
-leaf fn 42 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 37 "vs.core/rt-ds-lit"
+leaf fn 38 "vs.core/rt-ds-put"
+leaf fn 39 "vs.core/rt-vec-ds"
+leaf fn 40 "vs.core/rt-win-open"
+leaf fn 41 "vs.core/rt-win-q1"
+leaf fn 42 "vs.core/rt-win-q2"
+leaf fn 43 "assoc-in"
+leaf fn 44 "vs.core/rt-vec-lit"
+leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.adapter/doorbell
 inline cohost.adapter/thread-self
 inline cohost.thread/next-id!
@@ -72,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/current-thread" [] [1 :let "h" [2 :call "cohost.adapter/thread-self"] [3 :let "or__0" [4 :let "c__gdf1647264053_0" [5 :let "c__gdf1647264053_1" [6 :any "no-axiom deref"] [7 :let "r__gdf1647264053_1" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf1647264053_1"]]]] [13 :let "k__gdf1647264053_0" [14 :var "h"] [15 :let "r__gdf1647264053_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf1647264053_0"]]]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "rec" [25 :any "no-axiom vs.core/rt-kvmap-own"] [26 :call "cohost.thread/register-thread!" [27 :var "rec"] [28 :var "h"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

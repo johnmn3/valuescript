@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:2127607e241bfacd9f0806f591e9459d6af8bba426b711c61c18b905c008c208 164
 module meta meta.wasm sha256:454a729dd21a5dd8514fba06eeddf6bd7898c12ae252197a319bbf344efe12b4 486 kind=0
 module fn fn.wasm sha256:7be8f4f698f06a9b478c69baa222c4d19c3d5b713577390379a605a9324b191a 480 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:9af3d432f5a2afa76b4bafbe996a6a927322988f73f5b4ce40a592fbaf710e16 2699 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:e4ebd4715e6aa5df693cbbba74798a1ff75a70fc9739a1b7089c32de0e19842a 2415 kind=1 arity=67
 leaf meta 0 "cohost.shim/-split"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-split" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

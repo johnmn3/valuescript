@@ -2,9 +2,9 @@ vs-record 1
 name cohost.memory/canonical-form-of
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:e8ebc4868fff102d6f417b1bade9fa68709d2f8d9f0a8b7e8fd42bcb3c827ce2 437
-module meta meta.wasm sha256:8a993c1f577ccd2e3706d289e814a48f025ecd8cafb68b67897c09ca1d3070e2 1088 kind=0
+module meta meta.wasm sha256:e84449994553e4b9b69bc1c50935fd7889f6a833254fdd3f0b86b35eb74f0f3e 1072 kind=0
 module value value.wasm sha256:a10758390fb3945cad179182914857f0ae8de447ff23a2bc733bba4e3ee61184 526 kind=2
-module meta.1 meta.1.wasm sha256:03a65d34c3a60671e29b663741d117d68ad45c66b1b292e1b11f1c2130d3d0fd 714 kind=0
+module meta.1 meta.1.wasm sha256:b82a8ce10f45967a29632adadcdca485bd03b41cfc41f64b6ab9f80385f3d901 704 kind=0
 module fn fn.wasm sha256:f7f9beba0bfaeeb3112d15cde7eba6a78d44c5e3107cb68fa953ec1b18c1908a 1463 kind=1 arity=65
 leaf meta 0 "cohost.memory/canonical-form-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/canonical-form-of" ["x"] [1 :if [2 :call "cohost.memory/eve-value?" [3 :var "x"]] [4 :let "r__gdf1897137425_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1897137425_0"]]] [10 :if [11 :call "cohost.memory/hosting-registered?"] [12 :any "op call"] [13 :var "x"]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

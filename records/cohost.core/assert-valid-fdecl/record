@@ -2,10 +2,10 @@ vs-record 1
 name cohost.core/assert-valid-fdecl
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d972caec7c5c58960046df615fbae1e1840b35b39276da122186518a80290c4a 773
-module meta meta.wasm sha256:67af083ad83f32c4e192816db1364019b7287a6b4dc84cbadefef197be1a7414 895 kind=0
+module meta meta.wasm sha256:c84a2088266d83e8067b2cd902fdd52b9b45b8417d92222a17a77aa365ee639d 976 kind=0
 module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=3 arity=65
 module fn.1 fn.1.wasm sha256:ee84a4cdaeb1631d504e5c0a622c8a123e565e0806c3eaaa65ca14fb28675950 1489 kind=3 arity=65
-module meta.1 meta.1.wasm sha256:77c44a9d0264619b58469b25c5bd9331a3d7d5aecc9145652e0039f05775ee81 736 kind=0
+module meta.1 meta.1.wasm sha256:eb899f5e693b12f99122b6de8d5550c56c2ffc4767357f48c94ebb9904b74620 726 kind=0
 leaf meta 0 "cohost.core/assert-valid-fdecl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +22,11 @@ leaf meta 12 "vs.core/rt-vec-lit"
 leaf meta 13 "list"
 leaf meta 14 "\x02:doc"
 leaf meta 15 "A good fdecl looks like (([a] ...) ([a b] ...)) near the end of defn."
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-ds-lit"
+leaf meta 17 "vs.core/rt-ds-put"
+leaf meta 18 "vs.core/rt-kvmap-ds"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "\x01clojure.lang.Counted"
 leaf fn.1 1 "cohost.shim/instance-of?"
 leaf fn.1 2 "cohost.core/zero?"
@@ -60,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/assert-valid-fdecl" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

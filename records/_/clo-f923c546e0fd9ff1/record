@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f923c546e0fd9ff1
+source src/java/io/PipedInputStream.vs
+span sha256:38fdb7f0554f7eddb91938454850400788bcb0ade7dad8cd75fcdccd1d3a2055 1882
+module clo-f923c546e0fd9ff1 clo-f923c546e0fd9ff1.wasm sha256:3aa6ddf1934ffa6a578df21acfa500f2ca89d406d93347061b06631b7ca334f3 857 kind=1 cid=clo-f923c546e0fd9ff1 capc=0 argc=1 arity=65
+leaf clo-f923c546e0fd9ff1 0 "\x02:st"
+leaf clo-f923c546e0fd9ff1 1 "get"
+leaf clo-f923c546e0fd9ff1 2 "deref"
+leaf clo-f923c546e0fd9ff1 3 "\x02:pipe"
+leaf clo-f923c546e0fd9ff1 4 "clo-3948c5865211d58f"
+leaf clo-f923c546e0fd9ff1 5 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

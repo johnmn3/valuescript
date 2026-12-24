@@ -2,7 +2,7 @@ vs-record 1
 name eve.fast-proto/__form2
 source vendor/eve/src/eve/fast_proto.cljc
 span sha256:acda56c02703fdb462805c0188fa1f840706a7b1e3185d06b8b0c61d2a6047f7 560
-module meta meta.wasm sha256:674b6f0ee36a38b063e4d19ea58160da8a452dd1dfc2541ae9ecc5cc8513e6f0 1121 kind=0
+module meta meta.wasm sha256:f8a1049dcf15a98912ecc3c7459fcac7d617d01a896eb2c3cfba167b256f6015 1125 kind=0
 leaf meta 0 "eve.fast-proto/remembered"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,10 +20,11 @@ leaf meta 13 "\x02:tag"
 leaf meta 14 "\x01Class"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
-leaf meta 17 "\x01java.util.concurrent.ConcurrentHashMap"
-leaf meta 18 "\x02:private"
-leaf meta 19 "list"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x01java.util.concurrent.ConcurrentHashMap"
+leaf meta 19 "\x02:private"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

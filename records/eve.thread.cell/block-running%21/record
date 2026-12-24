@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/block-running!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:6ddc98447e99633ace6d3b6e27805af3193f10bc1853e281976959aa687b4b83 129
-module meta meta.wasm sha256:6ec38f1ed05a984070cf6208b1d641e9a0b52a0e2387aefdc9c34749c220e7eb 813 kind=0
+module meta meta.wasm sha256:cf132b0099729e6871bcbd38eecb9cdf11efae25290aa1c6230108f29c9e1001 796 kind=0
 module fn fn.wasm sha256:b1b4bc54dfe10fe1e08a9708efa5ae343bbbb20f4a3b3832ac1fa3243248430f 1456 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/block-running!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/block-running!" ["id"] [1 :let "when_let__0" [2 :call "eve.thread.cell/running-top"] [3 :if [4 :var "when_let__0"] [5 :let "vec__0" [6 :var "when_let__0"] [7 :let "e" [8 :any "no-axiom clojure.core/nth"] [9 :let "_" [10 :any "no-axiom clojure.core/nth"] [11 :call "eve.thread.cell/cas!" [12 :var "e"] [13 :fn []]]]]] [14 :const nil]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

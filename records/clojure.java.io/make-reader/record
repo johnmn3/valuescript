@@ -2,7 +2,7 @@ vs-record 1
 name clojure.java.io/make-reader
 source src/clojure/java/io.vs
 span sha256:a7eb436e641c7b9b99681ac4d58451e77992aaa9248d7b2d64e83d4fe3c8aab7 518
-module fn fn.wasm sha256:b6e87a2897458ab064baeea26a510877800cd7fabfcd2c0598463f609e77092f 5666 kind=1 arity=66
+module fn fn.wasm sha256:307f2ca4b266c698a55c31c82f53e7501c47c6843691a3ce1bcc8995afb9445d 5660 kind=1 arity=66
 leaf fn 0 "java.io.BufferedReader"
 leaf fn 1 "vs.interop/instance-of?"
 leaf fn 2 "java.io.Reader"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.java.io/make-reader" ["x" "opts"] [1 :if [2 :call "clojure.java.io/is?" [3 :const :other] [4 :var "x"]] [5 :var "x"] [6 :if [7 :call "clojure.java.io/is?" [8 :const :other] [9 :var "x"]] [10 :call "vs.interop/construct" [11 :const :other] [12 :var "x"]] [13 :if [14 :call "clojure.java.io/is?" [15 :const :other] [16 :var "x"]] [17 :call "clojure.java.io/make-reader" [18 :call "vs.interop/construct" [19 :const :other] [20 :var "x"] [21 :call "clojure.java.io/encoding" [22 :var "opts"]]] [23 :var "opts"]] [24 :if [25 :any "no-axiom nil?"] [26 :call "clojure.java.io/cannot-open" [27 :var "x"] [28 :const :other]] [29 :if [30 :call "clojure.java.io/char-array?" [31 :var "x"]] [32 :call "clojure.java.io/make-reader" [33 :call "vs.interop/construct" [34 :const :other] [35 :var "x"]] [36 :var "opts"]] [37 :let "or__0" [38 :call "clojure.java.io/file-reader" [39 :var "x"] [40 :var "opts"]] [41 :if [42 :var "or__0"] [43 :var "or__0"] [44 :call "clojure.java.io/make-reader" [45 :call "clojure.java.io/make-input-stream" [46 :var "x"] [47 :var "opts"]] [48 :var "opts"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

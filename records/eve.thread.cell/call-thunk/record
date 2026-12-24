@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/call-thunk
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:20c3acae51e5701f789dde662ee6d09c9e8492059b0afccd213285bdff2b951d 26
-module meta meta.wasm sha256:fdb2154a73d021d7a2e4626fbcdc2cf0461ebe161476c183ba078356a08f76ff 804 kind=0
+module meta meta.wasm sha256:f9ed7680a16add6b4c418d10a43240c96362f8c95c063860fd432926612dacd9 787 kind=0
 module fn fn.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/call-thunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/call-thunk" ["f"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

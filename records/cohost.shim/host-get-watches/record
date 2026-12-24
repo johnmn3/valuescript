@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-get-watches
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:147480f178dc3e8e8927abd634f1403ca7f366a7667f88878f70df41c580c433 67
-module value value.wasm sha256:5b7b4d23f8650e40f640bb9982f5f030b8425b1af98a5533bfc4440a70c7ec4f 2567 kind=2
-module meta meta.wasm sha256:1547b46a2d4ce0c18d7824a670f24ed1b715b755550b382ed591044c168635e1 704 kind=0
+module value value.wasm sha256:1414cdaaad0a0b21cdefc0d47ecd91e8ad4599b9a55ff644e7a4b9712e121f65 2283 kind=2
+module meta meta.wasm sha256:1ac47f10ecd3d4acf0928b9d9255482fc3ed51b3a990896f915edf4c5bbdcc12 694 kind=0
 leaf value 0 "cohost.shim/host-get-watches"
 leaf value 1 "clo-f4e0600457dc527c"
 leaf value 2 "cohost.adapter/installed"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-get-watches" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

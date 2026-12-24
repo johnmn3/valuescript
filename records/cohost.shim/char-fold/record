@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/char-fold
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:42ab57f84294484485411975ec9e2180bdd4fe3e0b36f1121584b4e403c5dfd8 81
-module meta meta.wasm sha256:2dd9bf26b73b4ed9082bf5894c3cef96c9407eac76ddd013fcc4c16c4439238d 794 kind=0
+module meta meta.wasm sha256:ea217efdc4ce6de9c41f9d9af25ca94dd2d69717e3fc6edea8c4dd45cb7f0ed4 777 kind=0
 module fn fn.wasm sha256:fe03a36cf08110683d74005e139fef8143d8ac09ff50cb87b47a07fb563f7f4e 620 kind=1 arity=65
 leaf meta 0 "cohost.shim/char-fold"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/char-fold" ["c"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

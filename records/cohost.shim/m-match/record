@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/m-match
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9d86600984b68d3535783bb56bb5b478b376f3358e030e93ace2772dce465be0 114
-module meta meta.wasm sha256:b725b4e2d274c3578fb151d61f7427426f3ab5fdf02cf475f77b7fe0a3486484 791 kind=0
+module meta meta.wasm sha256:1d3d517d7ef3613f690fee1322315f2fba5f3043bc813c09ab29e19a9f69dc56 774 kind=0
 module fn fn.wasm sha256:302be400ff417c6b355269782f6dc4e0a907213bc6aebcaaa033e35bcef2b162 792 kind=1 arity=65
 leaf meta 0 "cohost.shim/m-match"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/m-match" ["mt"] [1 :let "or__0" [2 :let "c__gdf1355436302_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1355436302_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1355436302_0"]]]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "op throw"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

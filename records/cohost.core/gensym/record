@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/gensym
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f0326dec386e87105f34fd7428b179b6b2ad6c08b769ba9534bad24017128a65 399
-module meta meta.wasm sha256:3be9e7fd03eb39471c1778e29e09621a81cbb810898f93f48c4985410665d741 989 kind=0
+module meta meta.wasm sha256:df980a90983ada6d7b4b1b548e1d81ac1227cc5ff22088bb94d69fc3acb0d44f 1070 kind=0
 module fn fn.wasm sha256:9a8c9e9ecd8a36165a3e1ddd87ce1b42791362a22c1678d9fc774e8258fdb209 436 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:24e424f1d475ea002a2a6fc0c2a3a1e77ee5c01c7b6de3becbb5995cdd36083c 608 kind=1 arity=65
 leaf meta 0 "cohost.core/gensym"
@@ -22,8 +22,11 @@ leaf meta 13 "Returns a new symbol with a unique name. If a prefix string is\x0a
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "G__"
 leaf fn 1 "cohost.core/gensym"
 leaf fn.1 0 "cohost.core/str"
@@ -39,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/gensym" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

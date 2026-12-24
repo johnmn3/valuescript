@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractSet/-methods
 source src/java/util/AbstractSet.vs
 span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
-module value value.wasm sha256:808eb4284f9d0c467ab1afce610dcfe764ed27dcdfd70c2e1d8545b7dd82ae31 1867 kind=2
+module value value.wasm sha256:0e2b8a26818fdbab75722e8d204055f84d3ad8d7c5bfcf4cf3c19a925cd6faf5 1988 kind=2
 leaf value 0 "java.util.AbstractSet/-methods"
 leaf value 1 "size"
 leaf value 2 "clo-9edba304f110ed78"
@@ -15,7 +15,7 @@ leaf value 8 "clo-a79e95eb8ef95f9c"
 leaf value 9 "remove"
 leaf value 10 "clo-38132ec442416b2e"
 leaf value 11 "clear"
-leaf value 12 "clo-6d7ae25135118f48"
+leaf value 12 "clo-ec7f5dbc912600c2"
 leaf value 13 "addAll"
 leaf value 14 "clo-fb57caff356840e0"
 leaf value 15 "removeAll"
@@ -43,8 +43,10 @@ leaf value 36 "toString"
 leaf value 37 "clo-7e9040b04c5646bf"
 leaf value 38 "clone"
 leaf value 39 "clo-d9840bcd87c320e2"
-leaf value 40 "vs.core/rt-kvmap-own"
-leaf value 41 "vs.core/rt-def-set!"
+leaf value 40 "vs.core/rt-ds-lit"
+leaf value 41 "vs.core/rt-ds-put"
+leaf value 42 "vs.core/rt-kvmap-ds"
+leaf value 43 "vs.core/rt-def-set!"
 inline java.util.AbstractCollection/-fn1
 inline java.util.AbstractCollection/-items
 inline java.util.AbstractMap/-count
@@ -58,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.AbstractSet/-methods" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

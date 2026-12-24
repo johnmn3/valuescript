@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/stream->text
 source vendor/cohost/src/cohost/http.cljc
 span sha256:01651bddfd9362d0112cad9e6c4ae6597ea260a3a44afb7e617258e85b24bba5 193
-module meta meta.wasm sha256:fac4b221f586bcafdbd86d21838fcdb5e622e4840662912ab0a8210926d886fb 800 kind=0
+module meta meta.wasm sha256:c82f4fcb89d5f10468949a158f1b6f1abd766c5066dab4c2b39649ae1126d743 783 kind=0
 module fn fn.wasm sha256:c3f0f5cb9fa070433729e211c7c27ea8ffc20fb0b0a18be4349bc3c492d270cb 1634 kind=1 arity=65
 leaf meta 0 "cohost.http/stream->text"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/stream->text" ["s"] [1 :if [2 :call "cohost.http/is?" [3 :const :other] [4 :var "s"]] [5 :call "cohost.http/stream-drain!" [6 :var "s"]] [7 :any "op throw"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

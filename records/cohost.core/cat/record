@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/cat
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:336c818c6cac1c181bff2c8cdd99aec0500456f3291cdb113e560373655ce1b6 310
-module meta meta.wasm sha256:341f6b55bd5441b657bdc6059ef59dfb7c353545c9ead585f2fc09839dc52259 864 kind=0
+module meta meta.wasm sha256:f2f6235757e8a271b915091058fc6063ac9cc85153788681ec5c2b97b28ad642 840 kind=0
 module value value.wasm sha256:6605a58efaee151ecef0a3434441454308fd2cbc7acc684e3320fa48db945bd8 523 kind=2
 module fn fn.wasm sha256:0d2737b089c8d44aa22a5cebf131aadcc1a9e3492375b7ef0d448d425234014d 789 kind=1 arity=65
 leaf meta 0 "cohost.core/cat"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/cat" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/class-bases
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:675c62c792a2799845728dcc09de5443dfdb996da8a3d3c117d57ba237458c29 353
-module meta meta.wasm sha256:719590edf4d174c0f93f0f6acc73f25df758a94783cbebda583b6bd5f9ca77dd 738 kind=0
-module fn fn.wasm sha256:f313bdb7c3a81b596d4a1020b554c9f99d93acff78af59ba7e5386bdb4c7306f 2813 kind=1 arity=65
+module meta meta.wasm sha256:ae1a1751bd7c32f4bd0026d55306bf5c0bfbd430cb78a1f4bf87737ef374af6b 722 kind=0
+module fn fn.wasm sha256:5dfdde707d71b59c3dd90afdbaa5d85c5ccd7927a5c3d08e66d752d56d5a26cd 2866 kind=1 arity=65
 leaf meta 0 "cohost.shim/class-bases"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,14 +53,16 @@ leaf fn 31 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 32 "vs.core/rt-setof-own"
 leaf fn 33 "next"
 leaf fn 34 "\x01java.lang.Object"
-leaf fn 35 "vs.core/rt-vec-lit"
-leaf fn 36 "remove"
-leaf fn 37 "identity"
-leaf fn 38 "clo-489a0c00e5c61e77"
+leaf fn 35 "vs.core/rt-ds-lit"
+leaf fn 36 "vs.core/rt-ds-put"
+leaf fn 37 "vs.core/rt-setof-ds"
+leaf fn 38 "remove"
+leaf fn 39 "identity"
+leaf fn 40 "clo-489a0c00e5c61e77"
 inline cohost.shim/class-supers
 type 1 [:all [t0 t1] [[:Join t0 :symbol t1]] [:fn [[t0] [:seq [:any [:arity "into" 3]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/class-bases" ["c"] [1 :let "all" [2 :call "cohost.shim/class-supers" [3 :var "c"]] [4 :let "all'1" [5 :if [6 :any "no-axiom next"] [7 :any "no-axiom remove"] [8 :var "all"]] [9 :any "no-axiom remove"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

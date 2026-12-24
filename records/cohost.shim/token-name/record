@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/token-name
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f1215f04903c1c3b3da2bad0c103d08fb4cbfa7332a1dddf40b5ac691c4f2a2a 123
-module meta meta.wasm sha256:6d93dda4ae7e88163bbba5330e02cbdbdca9a89397eeabc1325ebc87472975fe 813 kind=0
+module meta meta.wasm sha256:862dd38c5ae49f1181d1a366606e019d771b24d2f088d86ed73185aadf518214 797 kind=0
 module fn fn.wasm sha256:d94c81b1161701909321e753ada6db810346fd03c53dc9f146ce06884849ec40 712 kind=1 arity=66
 leaf meta 0 "cohost.shim/token-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/token-name" ["prefix" "c"] [1 :let "a__sdf332353393_0" [2 :var "prefix"] [3 :let "b__sdf332353393_0" [4 :any "no-axiom apply"] [5 :any "str of other than a text and a raw number"]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

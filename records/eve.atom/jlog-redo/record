@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/jlog-redo
 source vendor/eve/src/eve/atom.cljc
 span sha256:6c8e9e4d4f903b6b49cfab1ffaded26ee48ef6e32fe7846ce63c24825b5e6e82 664
-module meta meta.wasm sha256:3e5ab3fdf2147abd92e52966ccb38a8fcf8d2074a44d1c712342593828fbe9e2 1099 kind=0
-module fn fn.wasm sha256:e5918a128a7288ce78047423b88b40f29178bbb168e0c496cfd13cdb44068709 646 kind=1 arity=67
+module meta meta.wasm sha256:38191e7d6598cc9c5c21ab17897a97cb9af42ba6fbafc1c7a2ea77d9d2ad96ed 1082 kind=0
+module fn fn.wasm sha256:bdc2134c36689d1ff02ec2c663dfc956e7fe18bcdf4ae7936d9001244b06ee41 668 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-redo"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,9 +27,10 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-1560ae5098df6576"
 leaf fn 1 "mapv"
 leaf fn 2 "clo-2bcc1161f8cfc403"
+leaf fn 3 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Seqable t1 :long] [:Seqable t2 t5]] [:fn [[t0 t1 t2] [:tuple [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/jlog-redo" ["sio" "kept" "pins"] [1 :any "vector-items"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/round-up
 source vendor/eve/src/eve/jlog.cljc
 span sha256:58851b244ef142ccfc40e0ed1fe5e9fe478a5971060fb7d548618401791d6a11 51
-module meta meta.wasm sha256:0041d0528317036081f78e5183c162239e2592dae7a9b2b26e352b1283b0884a 798 kind=0
+module meta meta.wasm sha256:6a00c4ca1bdfa35ac8a37e7159161e87910d15c04c715e88b100219cb3b3bf6c 782 kind=0
 module fn fn.wasm sha256:5f4af7c610c46e77bca7232004f8d33312b68eafc1b3b768fd327891d198a985 570 kind=1 arity=66
 leaf meta 0 "eve.jlog/round-up"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -57,4 +57,4 @@ cost bound c15 0
 cost bound sigma 192
 cost kept blocks 0
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

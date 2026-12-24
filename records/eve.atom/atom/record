@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:039ec9daf4c0e5a3a7ec6756da75a9836d2e2cda55a3057ec14b0f71a7e970f4 550
-module meta meta.wasm sha256:68b37c4071dff2bdae83ab778f107f781a1e2a43bf05e44b1463599f097d7ee8 1076 kind=0
-module fn fn.wasm sha256:ab0c0a82262330d34ea03b6d683d4c16293d64c0048129c4d4b49bb7dd9be563 3452 kind=1 arity=65 rest=1
+module meta meta.wasm sha256:445371751e78c42e3060fd03705056f61e2f777379e27ed5d65ac02eabc6fd93 1060 kind=0
+module fn fn.wasm sha256:35ef53737a4e3f8a65f35199af3dd946c0067388e311f7ea68cba1ca865ffca7 3412 kind=1 arity=65 rest=1
 leaf meta 0 "eve.atom/atom"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/atom" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

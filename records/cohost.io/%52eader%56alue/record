@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/io.cljc
 span sha256:f4d70d61d9f88e6f111822710d54137d93ae674b569d4608a1dc36892fbe47b6 129
 module value value.wasm sha256:cf8f2a1c808308feb3eac63fa39c63d2adf43c155a1083322ba33c6e571658ec 491 kind=2
 module meta meta.wasm sha256:cfb4fa42190c2c41c797bc9f99c4eb7d8fbb1a4b8f6fe1a36d4e70816d7c67e4 486 kind=0
-module meta.1 meta.1.wasm sha256:c7ef3709ff23060f6387bfac42f6970e638f5fcf1752d78362e97455b491abd6 757 kind=0
+module meta.1 meta.1.wasm sha256:3f9c792a2fccfaf520cbbbcc58522e4d8dae8ab69bbb21b5793d1b6bd1146fbe 741 kind=0
 leaf value 0 "cohost.io/ReaderValue"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/ReaderValue" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

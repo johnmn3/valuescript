@@ -2,9 +2,9 @@ vs-record 1
 name cohost.thread/join-thread
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:ea56b655baa074a7b8fa4a7823f16c14b3c6b1dd3908fbb81df97229fc85c306 317
-module meta meta.wasm sha256:dc26d3622364e159dfed9c9120cfcdd1c7ba1db57977b611d234dc480302eb06 893 kind=0
-module fn fn.wasm sha256:cb53ec9efbd2e9a2feedda2bdc49988faff84f2474bb328fdf7c7b60b1c68ca0 1787 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:985ba5e5e875b043febf152d69d3f356eef6ff5b9c667fcc3d737bdf0020049f 2121 kind=1 arity=66
+module meta meta.wasm sha256:354b495e930532acaa2040763365a60c6aaca3e17342e3b60bd6935de3598c3c 876 kind=0
+module fn fn.wasm sha256:6cc672a56d952a1bbd216605c4dfc13c9838e0bfc61ba2352f53e98b0a2256b3 1645 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7685b818db9719e854d06f5e04b7c96722f12f478c72242c89f942e62d4129ed 1979 kind=1 arity=66
 leaf meta 0 "cohost.thread/join-thread"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/join-thread" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

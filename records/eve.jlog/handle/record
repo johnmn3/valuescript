@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/handle
 source vendor/eve/src/eve/jlog.cljc
 span sha256:adfa1955bcf4eb06354e18d4a2be679dc3508eb07453a8741aeafd303c312a60 118
-module meta meta.wasm sha256:f928334d9ec744ef038c4f382c1acc3890dbe8076cfe76f9e416109ba5e8913c 857 kind=0
-module fn fn.wasm sha256:0558a6adec844a7ffa2301f49d3e0d07b2bc9fa02509dff759d0222d59abb922 919 kind=1 arity=70
+module meta meta.wasm sha256:b2b8e78f5caa25b423ceebf3ccd2b8bf8155dea8726081fbf09d3687146ae715 840 kind=0
+module fn fn.wasm sha256:7e0ac7eb5b53f1b999060d5d18dd4257714f79b3344da2073ba4a89b2182a4cb 997 kind=1 arity=70
 leaf meta 0 "eve.jlog/handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,10 +33,12 @@ leaf fn 4 "\x02:mask"
 leaf fn 5 "vs.core/num-dec"
 leaf fn 6 "\x02:nonce"
 leaf fn 7 "\x02:data-off"
-leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 8 "vs.core/rt-ds-lit"
+leaf fn 9 "vs.core/rt-ds-put"
+leaf fn 10 "vs.core/rt-kvmap-ds"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Num t2]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/handle" ["r" "path" "n" "s" "nonce" "data-off"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

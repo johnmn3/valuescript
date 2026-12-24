@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/conn-response
 source vendor/cohost/src/cohost/http.cljc
 span sha256:a74f8c09baae8763f0c384f132f0e6b2c2d8567613b388bdad89911e4140b3b0 927
-module meta meta.wasm sha256:6f9fe44ee82f769c9a017dd5592ca02fd8ccfafd76934d6993153a395a32d3fb 935 kind=0
-module fn fn.wasm sha256:958f57b87ef65e3abeb7389bc7de4170b4a273c4f0f68c26f0c2e3656c6262f2 4265 kind=1 arity=65
+module meta meta.wasm sha256:7095bbf654c45ab5d152083b692e72a7441e791f156e87ec0d6c1f07a4ced3bb 919 kind=0
+module fn fn.wasm sha256:bc13308e1003d479f303ab55630d563fa280ac0e5902f283cffe38a5e087510d 3961 kind=1 arity=65
 leaf meta 0 "cohost.http/conn-response"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -79,4 +79,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/conn-response" ["c"] [1 :let "or__0" [2 :let "c__gdf478858671_0" [3 :call "cohost.http/conn-state" [4 :var "c"]] [5 :let "r__gdf478858671_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf478858671_0"]]]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "st" [15 :call "cohost.http/conn-state" [16 :var "c"]] [17 :let "bs" [18 :call "cohost.http/streams"] [19 :let "out" [20 :let "r__gdf478858671_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf478858671_2"]]] [26 :let "body" [27 :if [28 :any "no-axiom nil?"] [29 :const nil] [30 :if [31 :var "bs"] [32 :any "no-axiom vs.core/rt-kvmap-own"] [33 :any "no-axiom vs.core/rt-kvmap-own"]]] [34 :let "resp" [35 :call "cohost.http/eve-request" [36 :any "no-axiom merge"]] [37 :let "r" [38 :any "no-axiom vs.core/rt-kvmap-own"] [39 :any "op do"]]]]]]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

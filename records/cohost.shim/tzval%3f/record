@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/tzval?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1d1c3f947cd2dc53aba3e5312ee1edc6d2d06ac442c4989f4ad7c51758b9ac67 125
-module meta meta.wasm sha256:3029d0d3478eb54b56928d9ef3a98c820c3d9d47493b5706d7eb176e684c699b 728 kind=0
+module meta meta.wasm sha256:62c6a567472bddea40dd92efa01ad7dd2e2840e8d86192571258a746c3ba2d86 712 kind=0
 module value value.wasm sha256:9c1cb37e3e96b68600cd6cf2f6352939ac3a502c9dc744078f61bd31bffa97b9 513 kind=2
-module meta.1 meta.1.wasm sha256:3937f2832948343e8d658bd5d46e3e87bf924a12669d9767f7eafe9070fc73e5 688 kind=0
+module meta.1 meta.1.wasm sha256:855b3e7061195100a7366505d2a14c2cdc6d8a91fb6440d7d791345b14f91c8c 678 kind=0
 module fn fn.wasm sha256:f5268b8eeb4518577517e492a6065134fb2f5883ecb5ad050e855151e4842747 589 kind=1 arity=65
 leaf meta 0 "cohost.shim/tzval?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/tzval?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/deref?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:c6d4b0f9ac77a869345fcafc268ad1bbf45914e29512979b15c6408db227d7dd 35
-module meta meta.wasm sha256:d3d476bf3ec36fdc5bf9129ab4eaf81c514e697d8ae9c868ef2271fb0a3f0350 734 kind=0
-module fn fn.wasm sha256:cd336091358f804ec2510d5648bb37872f677efe1c309f88661b42acbd6319bf 1604 kind=1 arity=65
+module meta meta.wasm sha256:b50c98753728466f17bb48b3f8cf5128280f5d6a7588d782cfc4399b38099d25 718 kind=0
+module fn fn.wasm sha256:4cb04ddbaddc4ae58e6c8708bccb7764614da21e9dee91fba5c62dc631b8dc5a 1462 kind=1 arity=65
 leaf meta 0 "cohost.adapter/deref?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/deref?" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

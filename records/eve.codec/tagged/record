@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/tagged
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:8854d3bfcf3215d9fce439b1cdcfd1c30a17cdb9640f52eb4a9ef34b70ce3361 205
-module meta meta.wasm sha256:70e0245242d261c9044e5f2966466b0f548311921fbfced867022194dbfa58b4 889 kind=0
+module meta meta.wasm sha256:e6111f6001ab326ac1fa05e9baad449788429b2c0186e98f908c10993abc740a 872 kind=0
 module fn fn.wasm sha256:fe8dbed23b662fe2db19875230106ed6da470f213ae74f7ebaa910a55685a137 629 kind=1 arity=66
 leaf meta 0 "eve.codec/tagged"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/tagged" ["tag" "n"] [1 :let "doto__0" [2 :any "no-axiom clojure.core/byte-array"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

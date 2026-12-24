@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/rs-meta
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:55b748663744e5e9c5c402d53b891048326a483538f5a04d851e2a2911fb89aa 61
-module meta meta.wasm sha256:a97515d3e19aa24e316992455cd93542f9f9d6e8973a31b87ba95f66769e9a01 729 kind=0
+module meta meta.wasm sha256:45c54ff344670f8a2c4e06b38644b0e5bac9f68241bb9e63d55a47fedea8b174 713 kind=0
 module fn fn.wasm sha256:2a17c224062e0e79019cf352df5f2f84ba00b59130dc0e071edbbb1b78299e59 660 kind=1 arity=65
 leaf meta 0 "cohost.sql/rs-meta"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/rs-meta" ["rs"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

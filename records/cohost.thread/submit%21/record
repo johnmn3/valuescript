@@ -2,9 +2,9 @@ vs-record 1
 name cohost.thread/submit!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:1a4353ae90555ef5de7b748c3b051fce373b945987a066d0d6cbac712983d3ec 454
-module meta meta.wasm sha256:4cccd147c711555f41219548b83af65f30c1003882f7d37ca19744e554480ae0 947 kind=0
+module meta meta.wasm sha256:5e1fd10baf817f27af113567295466e252c680265c1eb4e16ac2d207b3ed8a18 930 kind=0
 module fn fn.wasm sha256:630f9721472423ded6953ad9050c57a84d49fa0672310c04bf314acd20160365 497 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:a1703fcb83bc3ede89d7e038cd1e3b78a4cd5c278e168e27b6c870a78a1fea02 2701 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:2a59e79052088ec960f1e13b9b6aeea580ccefd2123cd5dd57f1d4c52dc2607b 2477 kind=1 arity=67
 leaf meta 0 "cohost.thread/submit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,19 +52,16 @@ leaf fn.1 23 "vs.core/prog--str--2"
 leaf fn.1 24 "\x02:capability"
 leaf fn.1 25 "\x02:cohost/class"
 leaf fn.1 26 "cohost.adapter/ex-info*"
-leaf fn.1 27 "vs.core/rt-win-open"
-leaf fn.1 28 "vs.core/rt-win-q1"
-leaf fn.1 29 "vs.core/rt-win-q2"
-leaf fn.1 30 "\x02:queue"
-leaf fn.1 31 "cohost.thread/q-conj"
-leaf fn.1 32 "make-fn-value"
-leaf fn.1 33 "vs.core/prog-h-state-swap-stmt3"
-leaf fn.1 34 "cohost.thread/ensure-workers!"
-leaf fn.1 35 "cohost.thread/signal-workers!"
+leaf fn.1 27 "\x02:queue"
+leaf fn.1 28 "cohost.thread/q-conj"
+leaf fn.1 29 "make-fn-value"
+leaf fn.1 30 "vs.core/prog-h-state-swap-plain3"
+leaf fn.1 31 "cohost.thread/ensure-workers!"
+leaf fn.1 32 "cohost.thread/signal-workers!"
 inline cohost.adapter/ex*
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31] [[:Get t0 [:key :ctl] [:atom t10]] [:Get t0 [:key :ctl] [:atom t16]] [:Get t0 [:key :ctl] [:atom t21]] [:Get t0 [:key :ctl] [:atom t26]] [:Get t0 [:key :ctl] [:atom t6]] [:Get t0 [:key :queue] t27] [:Get t0 [:key :size] t28] [:Get t10 [:key :bell] t11] [:Get t12 [:key :bell] t13] [:Get t16 [:key :shutdown] t17] [:Get t18 [:key :shutdown] t19] [:Get t2 [:key :ctl] [:atom t12]] [:Get t2 [:key :ctl] [:atom t18]] [:Get t2 [:key :ctl] [:atom t24]] [:Get t2 [:key :ctl] [:atom t29]] [:Get t2 [:key :ctl] [:atom t8]] [:Get t2 [:key :queue] t30] [:Get t2 [:key :size] t31] [:Get t21 [:key :shutdown] t22] [:Get t24 [:key :shutdown] t25] [:Get t6 :keyword t7] [:Get t6 [:key :running] t14] [:Get t6 [:key :shutdown] t20] [:Get t8 :keyword t9] [:Get t8 [:key :running] t15] [:Get t8 [:key :shutdown] t23] [:Join t4 t2 t5] [:Num t7] [:Num t9]] [:fn [[t0 t1] [:any :ambiguous]] [[t2 t3 [:or :nil t4]] t5]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.thread/submit!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

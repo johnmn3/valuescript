@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/flat-map->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:fb4238285ffe5d6f95cd49e663bd50a7fccaa9bb419ba083c635f89c2bc57483 802
-module meta meta.wasm sha256:2f92a61e8a9330cf99d1b090f5092a611a7ee7405f05dedefe908cde2cb7ec81 1120 kind=0
+module meta meta.wasm sha256:0670252feed0a93e4172979b73a3d4cc75028da80f79fd08a95083d2f91428fa 1103 kind=0
 module fn fn.wasm sha256:72cf251d5f981b10f00aaa31666aa09bf94b07ad8592368795421376cf382ca8 2229 kind=1 arity=65
 leaf meta 0 "eve.codec/flat-map->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/flat-map->eve-bytes" ["m"] [1 :let "count" [2 :any "count-receiver"] [3 :let "encoded" [4 :any "no-axiom sort-by"] [5 :let "body" [6 :any "no-axiom reduce"] [7 :let "b" [8 :any "no-axiom clojure.core/byte-array"] [9 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

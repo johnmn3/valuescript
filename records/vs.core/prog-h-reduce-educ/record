@@ -7,9 +7,9 @@ leaf fn 0 "vs.core/prog--completing--1"
 leaf fn 1 "vs.core/prog--transduce--4"
 leaf fn 2 "vs.core/prog--sequence--2"
 leaf fn 3 "vs.core/prog--reduce--2"
-type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hash-zipmap"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-call1"]]]]
+type 1 [:fn [[[:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-call1"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-reduce-educ" ["f" "init" "c" "seeded"] [1 :let "xf" [2 :any "no-axiom vs.core/frame-slot-offset"] [3 :let "coll" [4 :any "no-axiom vs.core/frame-slot-offset"] [5 :if [6 :var "seeded"] [7 :any "no-axiom vs.core/prog--transduce--4"] [8 :any "no-axiom vs.core/prog--reduce--2"]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

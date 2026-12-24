@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.portable-crypto/sha384
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:cacef7bd7cfe1da77d04643398589c409752618c6e0826447d5d0fd28538cfbe 72
-module meta meta.wasm sha256:8b0a3382b7494b3d3e1bf6733d5ee808acf319cc615f5db61d4d7aa5d2e8f7f9 829 kind=0
+module meta meta.wasm sha256:a254773f550197827ff25edc0169d57e9e3b01ca35dfb8848b1e4e4a746af941 813 kind=0
 module fn fn.wasm sha256:2460cf9694593245165b9273c3984ec415aa9b350457db40f22b50f04a59a8dd 544 kind=1 arity=65
 leaf meta 0 "eve.net.portable-crypto/sha384"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.portable-crypto/sha384" ["bs"] [1 :call "eve.net.sha512/sha384" [2 :any "no-axiom vec"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

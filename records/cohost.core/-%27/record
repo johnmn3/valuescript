@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/-'
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ec2fdc04eb6b0db4aca2a5bbc51f43c7ddabfeec94530baeae0c955fda9ea27e 420
-module meta meta.wasm sha256:f2607f733d8d14c883f54e48494f11b97ceb24735c5ac67b7365f654e55508af 1017 kind=0
+module meta meta.wasm sha256:3c71a6a18bd3fe4f577f1cd81856b37de9dd3d58061628c1fab287b95b36c2d2 1099 kind=0
 module fn fn.wasm sha256:f5afacf5998c4c4f915a261d051d808ce1849e49a4606c09787abb69195bde2c 445 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:2dbab8bd0a1b43e4686cb9f8c0bebb3d36572ac891885d0ffcdbbbe8a7ac34c1 474 kind=1 arity=66
 leaf meta 0 "cohost.core/-'"
@@ -27,8 +27,11 @@ leaf meta 18 "\x01minusP"
 leaf meta 19 "cohost.core/nary-inline"
 leaf meta 20 "\x02:added"
 leaf meta 21 "1.0"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf meta 22 "vs.core/rt-ds-lit"
+leaf meta 23 "vs.core/rt-ds-put"
+leaf meta 24 "vs.core/rt-kvmap-ds"
+leaf meta 25 "merge"
+leaf meta 26 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-subp"
 leaf fn.1 0 "vs.core/num-subp"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub t1 t2 t3] [:Arith :sub t4 t5 [:any :ambiguous]]] [:fn [[t0] [:any [:arity "vs.core/num-subp" 1]]] [[t1 t2] t3] [[t4 t5 & t6] [:any :ambiguous]]]]
@@ -36,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/-'" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

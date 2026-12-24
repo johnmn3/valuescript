@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/core-in-ns
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ae4704680e8a8e92a15f6ad18f967f4c77a45ac88c7cea0eca63604e7937dda3 471
-module meta meta.wasm sha256:eed57ecf86b14d9ce1467113ea3d3beedcd5181d21504c4bbd8c8b664210f9db 878 kind=0
-module fn fn.wasm sha256:cd407e508b7ffefda65b17939619533a5474353516a06eef6f22d97fa2924a37 3403 kind=1 arity=65
+module meta meta.wasm sha256:b63661a97d058c57e0c4a5778ca2fba83395f113c9acebf479ec0fa9d915f7af 868 kind=0
+module fn fn.wasm sha256:3f01b4461dd746815abcedb2f7fad966c62b816c9220f55f135c0b96849dfba1 2977 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-in-ns"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/core-in-ns" ["ns-sym"] [1 :let "found" [2 :call "cohost.adapter/try-all" [3 :fn []]] [4 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

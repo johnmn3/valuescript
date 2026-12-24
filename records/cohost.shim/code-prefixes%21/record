@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/code-prefixes!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c37a6460da76ed558b054ff1aa1262e7917005f81e6997a48e5614aecbdbe748 971
-module meta meta.wasm sha256:755acf3ae553f040b9ec4ee813e02ecf95efa40d143b815574d4e7f0e469214c 1207 kind=0
+module meta meta.wasm sha256:7449c50aa80b3f97b135a32cfa7ac93ab9c30f6227d1a64b481856a1e8064368 1190 kind=0
 module fn fn.wasm sha256:26d4e63d1cc5455a52a23c394b09da3106280c2a2481b6469b201e46e06ad4aa 5862 kind=1 arity=66
 leaf meta 0 "cohost.shim/code-prefixes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -72,4 +72,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/code-prefixes!" ["rdr" "sb"] [1 :loop [] [2 :let "c" [3 :call "cohost.shim/code-peek" [4 :var "rdr"]] [5 :if [6 :any "no-axiom contains?"] [7 :any "op do"] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :any "op do"] [11 :if [12 :any "no-axiom vs.core/num-equals"] [13 :any "op do"] [14 :const nil]]]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

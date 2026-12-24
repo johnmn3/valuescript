@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/swap-vals-atom!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:076f381a4fb105968de61a1240910eb4c90af0fb8d702a93c95f55c47a59b0db 190
-module meta meta.wasm sha256:75c830e1833445f1dc8d9528620d4e0dcadbfde8e882b18e4756d864e11673f3 786 kind=0
-module fn fn.wasm sha256:54f53fec835f59d847b81fb6c3c3b43b3992b467f3b3f82e4ad60647490a1ac1 1718 kind=1 arity=67 rest=1
+module meta meta.wasm sha256:fdb686caddd7be28259ac53e143dd4c0f9809a311790c7e8ac48e2bd87924c92 769 kind=0
+module fn fn.wasm sha256:d835b12c007e64b560ac24754b051edd2cd1ae894dce27ca367c9e0303ec8d78 1434 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.atom/swap-vals-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/swap-vals-atom!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

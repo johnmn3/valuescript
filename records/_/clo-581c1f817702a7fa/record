@@ -2,7 +2,7 @@ vs-record 1
 name clo-581c1f817702a7fa
 source src/java/net/URL.vs
 span sha256:005b744b68bf79382f7a1564cb495523b9da24441ec805812bba72ce72c8da18 2316
-module clo-581c1f817702a7fa clo-581c1f817702a7fa.wasm sha256:25416557123a19844f2c4156fb0597bb854057fea3d1ae2634ccc3d12f8cfb66 3284 kind=1 cid=clo-581c1f817702a7fa capc=0 argc=4 arity=68
+module clo-581c1f817702a7fa clo-581c1f817702a7fa.wasm sha256:fdd7eada3062a1a31f3f43fc7098186564d9fbcf6a235df6691d426194fc828f 3395 kind=1 cid=clo-581c1f817702a7fa capc=0 argc=4 arity=68
 leaf clo-581c1f817702a7fa 0 "clojure.string/lower-case"
 leaf clo-581c1f817702a7fa 1 ":"
 leaf clo-581c1f817702a7fa 2 "clojure.string/index-of"
@@ -35,5 +35,8 @@ leaf clo-581c1f817702a7fa 28 "\x02:user-info"
 leaf clo-581c1f817702a7fa 29 "\x02:upath"
 leaf clo-581c1f817702a7fa 30 "\x02:query"
 leaf clo-581c1f817702a7fa 31 "\x02:ref"
+leaf clo-581c1f817702a7fa 32 "vs.core/rt-ds-lit"
+leaf clo-581c1f817702a7fa 33 "vs.core/rt-ds-put"
+leaf clo-581c1f817702a7fa 34 "vs.core/rt-kvmap-ds"
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

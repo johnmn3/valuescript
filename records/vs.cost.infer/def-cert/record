@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/def-cert
 source src/vs/cost/infer.vs
 span sha256:9fa238df4fb96f414c880add130f2417f5973c975a60d89194c5bd83976226c3 751
-module fn fn.wasm sha256:df5df7a7c0698df349a9edd2a6d321c44050e840f85b6d009f7b7cbf36357c7e 1309 kind=1
+module fn fn.wasm sha256:536bed71569cdbd1902042f92daf0128df4f1ca0117085b64d2d5b6f4f63319b 1400 kind=1
 leaf fn 0 "\x02:callees"
 leaf fn 1 "\x02:claims"
 leaf fn 2 "vs.core/rt-kvmap-own"
@@ -24,14 +24,17 @@ leaf fn 17 "\x02:claim"
 leaf fn 18 "values-equal"
 leaf fn 19 "\x02:why"
 leaf fn 20 "\x02:node"
-leaf fn 21 "zipmap"
-leaf fn 22 "ex-info"
-leaf fn 23 "throw-error"
-leaf fn 24 "vs.core/rt-vec-lit"
-leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 21 "vs.core/rt-ds-lit"
+leaf fn 22 "vs.core/rt-ds-put"
+leaf fn 23 "vs.core/rt-kvmap-ds"
+leaf fn 24 "zipmap"
+leaf fn 25 "ex-info"
+leaf fn 26 "throw-error"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t0] t3] [:Seqable t1 t4]] [:fn [[:string [:or :nil t0] t1 t2] [:tuple :string [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.cost.infer/def-cert" ["qualified" "cir" "claims" "callee-sigs"] [1 :let "text" [2 :call "vs.cost.infer/certificate" [3 :var "cir"] [4 :any "no-axiom vs.core/rt-kvmap-own"]] [5 :let "c" [6 :call "vs.cost.infer/parse-cert" [7 :var "text"] [8 :var "cir"]] [9 :let "cls" [10 :call "vs.cost.infer/v-of" [11 :var "claims"]] [12 :let "n" [13 :any "no-axiom count"] [14 :let "lu__retf191778952_0" [15 :any "op do"] [16 :any "op do"]]]]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

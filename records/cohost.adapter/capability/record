@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/capability
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:df5d49e4550737e6bcb9c98950f1bf5fbe5f28ef184864c0b31e466ca6a02197 163
-module meta meta.wasm sha256:8bd477213890cc00190228e5c7b53269e4195cde7747118e8d3a522aea74fbd2 919 kind=0
-module fn fn.wasm sha256:23ac47812efea2e275eb463ca9ad1a5ee8a8010ef7d827e1a566027a39bbc184 1558 kind=1 arity=65
+module meta meta.wasm sha256:033fedb4639db3bc63a02695141e4d184e3d37df631c852931cb11f8a90ba76e 903 kind=0
+module fn fn.wasm sha256:e71fc272ff318ba23feb80f6393fee2605295f3424776c38f1af36d3ca95ebc5 1416 kind=1 arity=65
 leaf meta 0 "cohost.adapter/capability"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/capability" ["k"] [1 :call "cohost.adapter/cap" [2 :var "k"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

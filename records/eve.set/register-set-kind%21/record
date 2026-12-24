@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/register-set-kind!
 source vendor/eve/src/eve/set.cljc
 span sha256:9b9082a09a13f74efd5dfcca291b025bd7a53197269961c3a2a007f8f3c34ab0 220
-module meta meta.wasm sha256:83d5765600d81a379b2a7198d1158b4a5993df2313a82efdc354a1a6bee7f08c 943 kind=0
+module meta meta.wasm sha256:20d21ad856379f17da9c7e96a634837424e8b22f3a194a8b5228cfb978628fe5 927 kind=0
 module fn fn.wasm sha256:557e8c0678909f9fa2db1d6f312f23ab6661bb23a0f4dbb7f7d488c83fd7f3ef 625 kind=1 arity=65
 leaf meta 0 "eve.set/register-set-kind!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/register-set-kind!" ["pred"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

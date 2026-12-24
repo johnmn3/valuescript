@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/pack
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:bee84888d700aba6b01ea8fcd3ba18b6fec805895e2ab85d91e1fd7a86772b7c 204
-module meta meta.wasm sha256:2a41478932b74fe29cfc846b359f69a4956aa0325bd5ac6869dbb465fe9e4c80 889 kind=0
+module meta meta.wasm sha256:2b76ef05d6b192a4ab90f779e1a5d4d07aac3f2f7e68dd60da20f4c511a7fa7f 872 kind=0
 module fn fn.wasm sha256:27e72f0f7292ee7fd03f34a823a6ffb421317a268dfe37b479d83779fb1b2256 1035 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/pack"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/pack" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "x" [4 :any "no-axiom clojure.core/nth"] [5 :let "y" [6 :any "no-axiom clojure.core/nth"] [7 :let "z" [8 :any "no-axiom clojure.core/nth"] [9 :let "_" [10 :any "no-axiom clojure.core/nth"] [11 :let "zi" [12 :call "eve.net.ed25519/inv" [13 :var "z"]] [14 :let "r" [15 :call "eve.net.ed25519/pack25519" [16 :call "eve.net.ed25519/fmul" [17 :var "y"] [18 :var "zi"]]] [19 :any "no-axiom assoc"]]]]]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

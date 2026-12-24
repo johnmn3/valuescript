@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.future/deliver
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:9e18a64caad7b4eb65efa4d3bba03f36b83c82fae046deddf1a0a20192252102 148
-module meta meta.wasm sha256:c0fa96e1037fafac5f767e49d4f57512e96acd58321f44cb7a9ccecc34edbad7 895 kind=0
+module meta meta.wasm sha256:1325516df22132b5271a91a292d84998f50949b3ab0fbe9c5f9d43355de45bcf 879 kind=0
 module fn fn.wasm sha256:5aac96ccd166843595d35314c183a4257121589ef4ae47fdb1c53f1836757a09 632 kind=1 arity=66
 leaf meta 0 "eve.thread.future/deliver"
 leaf meta 1 "vs.core/rt-var-of"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.future/deliver" ["p" "v"] [1 :if [2 :call "eve.thread.future/-deliver!" [3 :var "p"] [4 :var "v"]] [5 :var "p"] [6 :const nil]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

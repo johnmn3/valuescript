@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/fast-pr-on!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:2dfd8e7ddd389c35e23a4180970a666ce55302eaa7fd16bdf13008dc6271cb5b 3328
-module meta meta.wasm sha256:21fffe92d5fafffb330d44ded253b8394950c70e934bab076016ab9b11eee58e 1514 kind=0
+module meta meta.wasm sha256:8a7fe04b6ab0756f5bc2ad0fc91ce206d5b01ab477bae8e7ac986786568e067c 1615 kind=0
 module fn fn.wasm sha256:52463f30e8e3ae8e151052fd6c5057d557edb4b35436c34fe37b7c003d3a98fc 868 kind=1 arity=72
 leaf meta 0 "cohost.io/fast-pr-on!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -23,14 +23,17 @@ leaf meta 15 "\x01print-namespace-maps"
 leaf meta 16 "\x01print-meta"
 leaf meta 17 "\x01print-readably"
 leaf meta 18 "\x01fallback"
-leaf meta 19 "vs.core/rt-vec-lit"
-leaf meta 20 "list"
-leaf meta 21 "zipmap"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-vec-ds"
+leaf meta 22 "vs.core/rt-vec-lit"
+leaf meta 23 "list"
+leaf meta 24 "zipmap"
+leaf meta 25 "merge"
+leaf meta 26 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 [:fn [[t0 t1] t7]]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.io/fast-pr-on!" ["x" "w" "print-level" "print-length" "print-namespace-maps" "print-meta" "print-readably" "fallback"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

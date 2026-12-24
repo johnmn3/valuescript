@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/partition-all
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ad1f4ff91e0362d826296bd60d439122c01f2f547c1645d02493ff3f38fb2d84 935
-module meta meta.wasm sha256:9b6643dbf86364377872d21271b1a2daaf718ca0d85969c711bcb8a4ca9c7058 1032 kind=0
+module meta meta.wasm sha256:c7d4cbda4c0d57f765db0e30fa27690234ebbb086057253f793a5546b9a180f6 1114 kind=0
 module fn fn.wasm sha256:1c2c08ea756d2d08df2d1a776f8a3b97f739f8b603d3da2511305146950a1b92 550 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:31386309a1305816017ac609b196faa93bc553487bfdd702f3d175e5f74b04b2 485 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:5a471efba5c320c3e003c1a2a5fedb3b275f475e971c9e2a50179a5571434c1a 671 kind=1 arity=67
@@ -25,8 +25,11 @@ leaf meta 15 "Returns a lazy sequence of lists like partition, but may include\x
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.2"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-37d5e98170d9f8cd"
 leaf fn.1 0 "cohost.core/partition-all"
 leaf fn.2 0 "cohost.shim/new-LazySeq"
@@ -37,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/partition-all" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

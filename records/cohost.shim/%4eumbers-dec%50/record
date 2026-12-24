@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Numbers-decP
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c69e51107d5dac9e0057adf3520e8bc0750b5da7879ac0353c8a9dc66724095c 38
-module value value.wasm sha256:3ac6580974ebe04e7345f91b06f39d283ed7feb4f0c4a4768afbc1890e5ec753 2494 kind=2
+module value value.wasm sha256:1427519fff25820f6b489f01f7ac49822d97ffaeab9b151d903a247cb4dc9de4 2210 kind=2
 module meta meta.wasm sha256:50f00782f0199a5c19b90651105246ab523b59a918863f0a988a9cbfd643147a 489 kind=0
 leaf value 0 "cohost.shim/Numbers-decP"
 leaf value 1 "vs.core/num-dec"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Numbers-decP" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/pop-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9a71472da758ad24866bb89dcec4b7bafbaf62b8249b0f686c04d788be5ac993 972
-module meta meta.wasm sha256:c1518279373f7d80e8fb402dbaede4feb2dcee476c8d35f7a6f3a89547fd0fee 738 kind=0
+module meta meta.wasm sha256:43dd863bec0a0c9bc8d21ca924487058e4fa0eccb90a345b94c7f62822c9ab41 722 kind=0
 module value value.wasm sha256:212a9fc22f1ccd37e1dcb1b0536d836947afa30ed6a60b04384ec6b2226c0124 518 kind=2
-module meta.1 meta.1.wasm sha256:2dd882f37d55d7e94e2de00a54913a74957a811cf881e09a4e51b99786edf2c5 698 kind=0
+module meta.1 meta.1.wasm sha256:12c0b27c4569ed1036b7b156104ac4411b2886a807fdeabf6a7d911d5d6d8b37 688 kind=0
 module fn fn.wasm sha256:33fb67dac0041f69d196bc8acb9801124397a3e9a862b179ad27314b5abb5a19 2672 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pop-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -76,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/pop-flat" ["h"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :if [12 :any "no-axiom =="] [13 :let "offs" [14 :call "eve.flat.chunk/child-offsets-of" [15 :var "ctx"] [16 :var "off"]] [17 :if [18 :any "no-axiom empty?"] [19 :any "op throw"] [20 :let "or__0" [21 :call "eve.flat.chunk/append-attempt" [22 :fn []]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :call "eve.flat.chunk/repack" [27 :var "h"] [28 :fn []]]]]]] [29 :if [30 :any "no-axiom =="] [31 :let "offs'1" [32 :call "eve.flat.chunk/child-offsets-of" [33 :var "ctx"] [34 :var "off"]] [35 :if [36 :any "no-axiom empty?"] [37 :any "op throw"] [38 :let "or__0'1" [39 :call "eve.flat.chunk/append-attempt" [40 :fn []]] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :call "eve.flat.chunk/repack" [45 :var "h"] [46 :fn []]]]]]] [47 :call "eve.flat.chunk/repack" [48 :var "h"] [49 :fn []]]]]]]]]
 cost none :callee 2
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

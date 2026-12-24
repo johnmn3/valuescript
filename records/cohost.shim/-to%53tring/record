@@ -3,7 +3,7 @@ name cohost.shim/-toString
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:96347ad5df81f426a33071613d5b0b296298c949608731d822929adf262d1873 1069
 module meta meta.wasm sha256:2090c62784749fde2577a179a132c07d35f4e4d5b9828ee56097188985394cde 489 kind=0
-module fn fn.wasm sha256:d69b9ecdbfbc00b016dbced936d48836a91f673a2e3a48993cba4e385415ae03 10155 kind=1 arity=65
+module fn fn.wasm sha256:7b2bfe7d01ce191f9e6d4a9ac1303c81f2796ac2feeca8e4e9fd1bd8dfa75efa 10013 kind=1 arity=65
 leaf meta 0 "cohost.shim/-toString"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -84,4 +84,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-toString" ["x"] [1 :if [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :let "callee__v'1" [6 :any "op var"] [7 :any "op call"]] [8 :if [9 :let "callee__v'2" [10 :any "op var"] [11 :any "op call"]] [12 :call "cohost.adapter/re-source" [13 :var "x"]] [14 :if [15 :let "or__0" [16 :call "cohost.http/is?" [17 :const :other] [18 :var "x"]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "cohost.http/is?" [23 :const :other] [24 :var "x"]]]] [25 :let "r__gdf1364419921_0" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf1364419921_0"]]] [31 :if [32 :call "cohost.io/is?" [33 :const :other] [34 :var "x"]] [35 :call "cohost.io/file-path" [36 :var "x"]] [37 :if [38 :call "cohost.io/is?" [39 :const :other] [40 :var "x"]] [41 :call "cohost.io/written-text" [42 :var "x"]] [43 :if [44 :call "cohost.io/is?" [45 :const :other] [46 :var "x"]] [47 :call "cohost.io/utf8-decode" [48 :call "cohost.io/output-bytes" [49 :var "x"]]] [50 :if [51 :let "and__0" [52 :any "op var"] [53 :if [54 :var "and__0"] [55 :let "callee__v'3" [56 :any "op var"] [57 :any "op call"]] [58 :var "and__0"]]] [59 :let "callee__v'4" [60 :any "op var"] [61 :any "op call"]] [62 :if [63 :let "callee__v'5" [64 :any "op var"] [65 :any "op call"]] [66 :any "no-axiom str"] [67 :if [68 :let "and__0'1" [69 :any "op var"] [70 :if [71 :var "and__0'1"] [72 :any "no-axiom vs.core/num-float?"] [73 :var "and__0'1"]]] [74 :let "callee__v'6" [75 :any "op var"] [76 :any "op call"]] [77 :any "no-axiom str"]]]]]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

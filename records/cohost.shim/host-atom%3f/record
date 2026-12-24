@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-atom?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:91cdf61ed9ebb2b49900842bc46d312fc94c5d4963dd709da9f6a1c8f5659398 51
-module value value.wasm sha256:e1eca78f816a20c1000f5bd8d023463206933be15366a709200f8abe9ef018a8 1610 kind=2
-module meta meta.wasm sha256:267e37db7de437a263138a5772007cf7ed5ef8aaeea14302ca2f3bf45df8d7d7 692 kind=0
+module value value.wasm sha256:29bbb0838c505aab2217248d11968dfa3d01993f39442404319d49916e97564f 1468 kind=2
+module meta meta.wasm sha256:57c1a572f487fc0016632d4a446094aa04444b682c275a8cf375993e2ef6e477 682 kind=0
 leaf value 0 "cohost.shim/host-atom?"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-atom?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

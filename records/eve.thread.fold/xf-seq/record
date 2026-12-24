@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/xf-seq
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
-module meta meta.wasm sha256:b86f62dec2fec09dce22bf9a311f940d872c32a7ca314d98c868ee2b837ed2f2 1140 kind=0
+module meta meta.wasm sha256:95a59dd2ad67eccdf57173acff79c79f50ee054b9f98f996e68503070e64270f 1124 kind=0
 module fn fn.wasm sha256:45965e0ad2b86b60784c6e1d458e151be4f81e34c1fc4b670f338547233f499e 852 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/xf-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/xf-seq" ["xf" "coll"] [1 :let "buf" [2 :any "no-axiom atom"] [3 :let "rf" [4 :any "op call"] [5 :let "drain" [6 :fn []] [7 :let "step" [8 :fn []] [9 :any "op call"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

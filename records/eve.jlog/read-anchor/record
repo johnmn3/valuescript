@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/read-anchor
 source vendor/eve/src/eve/jlog.cljc
 span sha256:24ca1caf98b77829697c092a889b3af4c53b31d848b15116b21f19fec83745e7 1120
-module meta meta.wasm sha256:a7ccafe79a20f2b90630cdb23dcbd8b118674535e5c170077c9721047f19e9ac 1012 kind=0
-module fn fn.wasm sha256:61f11c24dacd3ec1ab132012928573f85e5d74f31f5b96adb3c900ceb61c1a7b 2811 kind=1 arity=66
+module meta meta.wasm sha256:aaae0f34a83309ab7b2fa8719372b9b177d8021f95a234c143c267470b791d37 996 kind=0
+module fn fn.wasm sha256:cf16287d617f099021d2631b77c5447d6dba5e0e79f0242aca29985204e6888a 2911 kind=1 arity=66
 leaf meta 0 "eve.jlog/read-anchor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,14 +44,17 @@ leaf fn 18 "range"
 leaf fn 19 "mapv"
 leaf fn 20 "clo-e1f53dc6dc7d0bf3"
 leaf fn 21 "every?"
-leaf fn 22 "\x02:body"
-leaf fn 23 "eve.jlog/concat-bodies"
+leaf fn 22 "eve.jlog/concat-bodies"
+leaf fn 23 "\x02:body"
 leaf fn 24 "map"
+leaf fn 25 "vs.core/prog-h-ac-open"
+leaf fn 26 "vs.core/prog-h-ac-step"
+leaf fn 27 "vs.core/prog-h-ac-last"
 inline eve.jlog/part-word
 inline eve.jlog/read-record
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add t1 :long t2] [:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :add t8 t9 t10] [:Arith :mul :long t11 t1] [:Arith :mul :long t12 t3] [:Arith :mul :long t2 t6] [:Arith :mul :long t4 t9] [:Get t0 [:key :mask] :long] [:Get t0 [:key :nonce] t15] [:Get t0 [:key :r] t16] [:Get t13 [:key :data-off] t5] [:Get t13 [:key :n] t11] [:Get t14 [:key :data-off] t8] [:Get t14 [:key :n] t12] [:Join [:map :keyword t17] t0 t13] [:Join [:map :keyword t18] t0 t14] [:Seqable t0 [:tuple :keyword t17]] [:Seqable t0 [:tuple :keyword t18]]] [:fn [[t0 :long] [:any [:arity "assoc" 5]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add t1 :long t2] [:Arith :add t3 :long t4] [:Arith :add t5 t6 t7] [:Arith :add t8 t9 t10] [:Arith :mul :long t11 t1] [:Arith :mul :long t12 t3] [:Arith :mul :long t2 t6] [:Arith :mul :long t4 t9] [:Get t0 [:key :mask] :long] [:Get t0 [:key :nonce] t15] [:Get t0 [:key :r] t16] [:Get t13 [:key :data-off] t5] [:Get t13 [:key :n] t11] [:Get t14 [:key :data-off] t8] [:Get t14 [:key :n] t12] [:Join [:map :keyword t17] t0 t13] [:Join [:map :keyword t18] t0 t14] [:Seqable t0 [:tuple :keyword t17]] [:Seqable t0 [:tuple :keyword t18]]] [:fn [[t0 :long] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/read-anchor" ["log" "seq"] [1 :let "when_let__0" [2 :call "eve.jlog/read-record" [3 :var "log"] [4 :var "seq"]] [5 :if [6 :var "when_let__0"] [7 :let "rec" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom =="] [11 :let "part" [12 :let "r__gdf466058455_1" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf466058455_1"]]] [18 :let "cnt" [19 :op "bit-and" ["raw" "raw"] [20 :var "part"] [21 :const 65535]] [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :any "no-axiom assoc"] [25 :if [26 :let "or__0" [27 :op "<" ["raw" "raw"] [28 :var "cnt"] [29 :const 2]] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :any "no-axiom not"]]] [34 :const nil] [35 :let "run" [36 :any "no-axiom mapv"] [37 :if [38 :any "no-axiom every?"] [39 :any "no-axiom assoc"] [40 :const nil]]]]]]] [41 :const nil]]] [42 :const nil]]]]
+cost cir [0 :defn "eve.jlog/read-anchor" ["log" "seq"] [1 :let "when_let__0" [2 :call "eve.jlog/read-record" [3 :var "log"] [4 :var "seq"]] [5 :if [6 :var "when_let__0"] [7 :let "rec" [8 :var "when_let__0"] [9 :if [10 :any "no-axiom =="] [11 :let "part" [12 :let "r__gdf466058455_1" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf466058455_1"]]] [18 :let "cnt" [19 :op "bit-and" ["raw" "raw"] [20 :var "part"] [21 :const 65535]] [22 :if [23 :any "no-axiom vs.core/num-zero?"] [24 :any "no-axiom assoc"] [25 :if [26 :let "or__0" [27 :op "<" ["raw" "raw"] [28 :var "cnt"] [29 :const 2]] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :any "no-axiom not"]]] [34 :const nil] [35 :let "run" [36 :any "no-axiom mapv"] [37 :if [38 :any "no-axiom every?"] [39 :let "a1__acf466058455_9" [40 :var "rec"] [41 :let "a5__acf466058455_9" [42 :var "cnt"] [43 :let "a7__acf466058455_9" [44 :call "eve.jlog/concat-bodies" [45 :any "no-axiom map"]] [46 :any "no-axiom vs.core/prog-h-ac-last"]]]] [47 :const nil]]]]]]] [48 :const nil]]] [49 :const nil]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

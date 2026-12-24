@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/string->byte-array
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f8cc48987c303447ef184ff08c850ebc8e1b0599ca5fdf589bbe924dfab92293 231
-module meta meta.wasm sha256:356b6e620a0a6e3abc1067a2908ea17c3f496a95836ed2d9b91118b5fb6c0afd 825 kind=0
+module meta meta.wasm sha256:a92d836d34edb2e52ece5d9c9ac45944e4ba4d6b4b3828c8200b36a35d5cfe93 809 kind=0
 module fn fn.wasm sha256:5259e105083d8a84bcf5c4e417f370041e62782c7b0cf2b43218e0e5eddf57c2 1505 kind=1 arity=66
 leaf meta 0 "cohost.shim/string->byte-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/string->byte-array" ["s" "cs"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

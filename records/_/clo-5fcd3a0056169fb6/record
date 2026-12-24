@@ -1,0 +1,14 @@
+vs-record 1
+name clo-5fcd3a0056169fb6
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:53307b4620fff15d9bfd19c1516444f644f6a0ce7411f634a0bec7545f683124 615
+module clo-5fcd3a0056169fb6 clo-5fcd3a0056169fb6.wasm sha256:68b23a2ce4bfd43f99815693b7ddccbeef154ae63380552b98f46f971a274576 822 kind=1 cid=clo-5fcd3a0056169fb6 capc=1 argc=0 arity=65
+leaf clo-5fcd3a0056169fb6 0 "clo-64e8756c0ed1b968"
+leaf clo-5fcd3a0056169fb6 1 "eve.thread.cell/hooks"
+leaf clo-5fcd3a0056169fb6 2 "lookup-value"
+leaf clo-5fcd3a0056169fb6 3 "deref"
+leaf clo-5fcd3a0056169fb6 4 "\x02:bind"
+leaf clo-5fcd3a0056169fb6 5 "vs.core/rt-get-door"
+leaf clo-5fcd3a0056169fb6 6 "vs.core/prog--get--2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

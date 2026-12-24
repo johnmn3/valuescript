@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/maybe-destructured
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3966f54e7925cd99ad59e23fb617b6217bd7aea5ef5e81c1521aedaf61d7eb3b 583
-module meta meta.wasm sha256:572bc3e17245e39ba60a6607ac474466966998585f8b40615cf8f187e4f9e48b 789 kind=0
+module meta meta.wasm sha256:4196f2d59483b0de33a9ad7e3a28249defceddf625816cb6189bff7d02df38a3 769 kind=0
 module fn fn.wasm sha256:c3b7d549e65fc5ba36c0b4dd900846bc61599efe11ac8d94555907712613d36f 1810 kind=1 arity=66
 leaf meta 0 "cohost.core/maybe-destructured"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/maybe-destructured" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

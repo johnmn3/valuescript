@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/io.cljc
 span sha256:25532cabdc4e2bfaa2c57b46a211ee585bd79681b325431e2d67e8950813fdf2 153
 module value value.wasm sha256:521680f73591d879a96f8ce1ae5b68a98bb8a08451a1a5e48a6258a481a7fb8c 499 kind=2
 module meta meta.wasm sha256:7757e97117f199424cf600ff130a9dad2af2486e6939d8ad2a4edfe4fe6b9ea8 494 kind=0
-module meta.1 meta.1.wasm sha256:59958ebd5e63069d71cf48c66809ef1b2dd193a3c2b7564a6c0329f4c8d2e80c 773 kind=0
+module meta.1 meta.1.wasm sha256:4ba583125ea19ed7bc0135ef66b55f8895ef3c85cfc0a4cbba08fefb3ab5a14d 757 kind=0
 leaf value 0 "cohost.io/BufferedWriterValue"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/BufferedWriterValue" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

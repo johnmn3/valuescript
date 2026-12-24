@@ -3,7 +3,7 @@ name cohost.shim/TransformerIterator-create
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7f9806a45d7ffd78dd5fbd76420d9acf6e54afd0cf62061c1945346d41aed9c4 83
 module meta meta.wasm sha256:e0e7deeced2d31ee4559bb5b2e4c14962df7062d1844909f683aec5aa6390943 506 kind=0
-module fn fn.wasm sha256:45e2511ff7433fa3d9b131bfd76df9e83370d2ed60977c603b43ca0b609b6382 1983 kind=1 arity=66
+module fn fn.wasm sha256:d5ae5fb916ca24797234d8cda96d68afb217bc9f85a92831ca1c8a3f6dd86797 1841 kind=1 arity=66
 leaf meta 0 "cohost.shim/TransformerIterator-create"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/TransformerIterator-create" ["xform" "it"] [1 :call "cohost.adapter/iter" [2 :call "cohost.shim/xform-seq" [3 :var "xform"] [4 :any "vector-items"]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

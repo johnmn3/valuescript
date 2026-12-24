@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:5a0a470fc7ec0527d6bd4e301ec110f4e9fa6d6976b61bd5aa896b390fde0b30 120
 module value value.wasm sha256:72d29fe2c635f77d7aa80e1a672c67f6b4e46cf26fe7ce57fa06d5cfb80e2cf9 488 kind=2
 module meta meta.wasm sha256:242cdcc4f3b60c6f921a0cd869481a13d07bf299e51c379365cec06a9b66c4ab 483 kind=0
-module meta.1 meta.1.wasm sha256:69288d69b3f0b601b68627a31774a64ab89b00c5aeb13d381f00c80c9ef45865 751 kind=0
+module meta.1 meta.1.wasm sha256:fbea2ad73198d5eaa0257b079b9fc84d17dec66a0cf89cfffa4d714e64391796 735 kind=0
 leaf value 0 "cohost.shim/SDFVal"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/SDFVal" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

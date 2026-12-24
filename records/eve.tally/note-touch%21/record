@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/note-touch!
 source vendor/eve/src/eve/tally.cljc
 span sha256:3bedda8b4ad77f5d0118b0e122ef1f6a1ffaebaf4dc32bdf30892839b8dae60a 77
-module meta meta.wasm sha256:e81cb49fbd52dad405d7f15fee51ef13c004572077840a5062f6a635bf4cbd33 796 kind=0
+module meta meta.wasm sha256:aefbd580e4297756c67c925256bfe6d49449ffe921e5cffa3708e14fd64ef959 779 kind=0
 module fn fn.wasm sha256:a27f397cf96636b51e739611205316cf7005bf8b2995ba9ab056ef5f306df0da 719 kind=1 arity=65
 leaf meta 0 "eve.tally/note-touch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/note-touch!" ["off"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

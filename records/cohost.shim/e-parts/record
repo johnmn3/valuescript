@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/e-parts
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bcc0f161dda49ae23f6660a1805a16c300c50f820c74f02ac2a30878842bf4c7 324
-module meta meta.wasm sha256:b072631d5d3c0ff796ec414ff563811315ae4d79c152e894aae9c4799829bdab 904 kind=0
-module fn fn.wasm sha256:1c451e52184c05c6edca973c9d299deb0cc0e5e6559d9ee07ac540244171c048 4896 kind=1 arity=66
+module meta meta.wasm sha256:a6d4e042ce8db7bb060f47bf6c1d634ed48aa84a0cfb3ec3e33c776ad7d659a2 887 kind=0
+module fn fn.wasm sha256:4cfb4ef2f72e4bd718bd23bdae7700d50df41a55a6d4f45c1a055bb3c35904b2 4872 kind=1 arity=66
 leaf meta 0 "cohost.shim/e-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,9 +32,9 @@ leaf fn 5 "str"
 leaf fn 6 "lookup-value"
 leaf fn 7 "repeat"
 leaf fn 8 "apply"
-leaf fn 9 "vs.core/rt-count-raw"
-leaf fn 10 "vs.core/char-count"
-leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/rt-nth-door"
 leaf fn 14 "vs.core/prog--nth--2"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/e-parts" ["x" "p"] [1 :let "vec__0" [2 :call "cohost.shim/dec-digits" [3 :var "x"]] [4 :let "ds" [5 :any "no-axiom clojure.core/nth"] [6 :let "e" [7 :any "no-axiom clojure.core/nth"] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :any "vector-items"] [11 :let "vec__0'1" [12 :call "cohost.shim/round-half-up" [13 :var "ds"] [14 :var "e"] [15 :op "inc" ["box"] [16 :var "p"]]] [17 :let "ds'1" [18 :any "no-axiom clojure.core/nth"] [19 :let "e'1" [20 :any "no-axiom clojure.core/nth"] [21 :let "ds'2" [22 :let "a__sdf1972787333_1" [23 :var "ds'1"] [24 :let "b__sdf1972787333_1" [25 :call "cohost.shim/zeros" [26 :op "-" ["box" "box"] [27 :op "inc" ["box"] [28 :var "p"]] [29 :any "count-receiver"]]] [30 :any "str of other than a text and a raw number"]]] [31 :any "vector-items"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

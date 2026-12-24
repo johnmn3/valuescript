@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/io-write-fn
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:506ea93097390ad28106712f490bf396ea4c1e3012941d576ce7bd2f904aa5e5 633
-module meta meta.wasm sha256:e6c57c74a811347c98407cfe8ab1f31885475f4e62bd9e556475aae7397dd561 926 kind=0
-module fn fn.wasm sha256:553b31a9165c25484e4c0ccabc79f7fad9a2a5a076e3f4e06ac3f16f41311e2b 7665 kind=1 arity=67 rest=1
+module meta meta.wasm sha256:683c3eadfbe593644a6b39af2f24ba231e971cc76e174213523f0f3bb77d4723 910 kind=0
+module fn fn.wasm sha256:f5b4c95b41f0f224cc9e5b1222a6a3651aa190a9af72755bdfb4bca566818105 7530 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.shim/io-write-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,35 +68,32 @@ leaf fn 39 "swap!"
 leaf fn 40 "cohost.shim/arr?"
 leaf fn 41 "seq"
 leaf fn 42 "vs.core/char-count"
-leaf fn 43 "nth"
-leaf fn 44 "identity"
-leaf fn 45 "clo-056d8d7c2b998dae"
-leaf fn 46 "vs.core/num-add"
-leaf fn 47 "range"
-leaf fn 48 "map"
-leaf fn 49 "vs.core/rt-kvec?"
-leaf fn 50 "vs.core/rt-count-raw"
-leaf fn 51 "first"
-leaf fn 52 "vs.core/rt-nth-door"
-leaf fn 53 "vs.core/prog--nth--2"
-leaf fn 54 "next"
-leaf fn 55 "\x02:method"
-leaf fn 56 "\x01write"
-leaf fn 57 "vs.core/rt-vec-lit"
-leaf fn 58 "vs.core/rt-win-open"
-leaf fn 59 "vs.core/rt-win-q1"
-leaf fn 60 "vs.core/rt-win-q2"
-leaf fn 61 "cohost.shim/runtime-misses"
-leaf fn 62 "vs.core/num-inc"
-leaf fn 63 "fnil"
-leaf fn 64 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 65 "cohost.shim: no shim for "
-leaf fn 66 "pr-str"
-leaf fn 67 "vs.core/rt-str2-door"
-leaf fn 68 "vs.core/prog--str--2"
-leaf fn 69 "\x02:cohost/missing"
-leaf fn 70 "vs.core/rt-kvmap-own"
-leaf fn 71 "ex-info"
+leaf fn 43 "vs.core/rt-vec-lit"
+leaf fn 44 "nth"
+leaf fn 45 "identity"
+leaf fn 46 "clo-056d8d7c2b998dae"
+leaf fn 47 "vs.core/num-add"
+leaf fn 48 "range"
+leaf fn 49 "map"
+leaf fn 50 "vs.core/rt-kvec?"
+leaf fn 51 "vs.core/rt-count-raw"
+leaf fn 52 "first"
+leaf fn 53 "vs.core/rt-nth-door"
+leaf fn 54 "vs.core/prog--nth--2"
+leaf fn 55 "next"
+leaf fn 56 "\x02:method"
+leaf fn 57 "\x01write"
+leaf fn 58 "cohost.shim/runtime-misses"
+leaf fn 59 "vs.core/num-inc"
+leaf fn 60 "fnil"
+leaf fn 61 "vs.core/prog-h-state-swap-plain4"
+leaf fn 62 "cohost.shim: no shim for "
+leaf fn 63 "pr-str"
+leaf fn 64 "vs.core/rt-str2-door"
+leaf fn 65 "vs.core/prog--str--2"
+leaf fn 66 "\x02:cohost/missing"
+leaf fn 67 "vs.core/rt-kvmap-own"
+leaf fn 68 "ex-info"
 inline cohost.io/append-byte!
 inline cohost.io/append-bytes!
 inline cohost.io/append-text!
@@ -108,4 +105,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/io-write-fn" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

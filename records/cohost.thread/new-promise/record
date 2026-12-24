@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/new-promise
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:7d1cb5a5be9a226564a8f8342e86a9258fddcc46c3f2cd889bb031a324306d58 103
-module meta meta.wasm sha256:dbb58f2e6d555b297c37eeccb31b568d8d3019f1b8cb7ebeabe9641193d9a441 726 kind=0
-module fn fn.wasm sha256:171859ce5642149866664ed3d2bcfc17427eda289f6f1b501b5609b86e964ac0 1896 kind=1 arity=64
+module meta meta.wasm sha256:db06ec5931faa0a9f7f914bed1eda5d34dc16c2d5904d7d8f602707e6414036d 710 kind=0
+module fn fn.wasm sha256:315905b783757c425eeddb4f1f4642933cc3ed0a8aa9c96a9806f525e618df0c 1754 kind=1 arity=64
 leaf meta 0 "cohost.thread/new-promise"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/new-promise" [] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

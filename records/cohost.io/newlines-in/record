@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/newlines-in
 source vendor/cohost/src/cohost/io.cljc
 span sha256:ac30e2d19e22db36d6b504f63b0b7cac01a47959326d1fc56607b654e1309a26 133
-module meta meta.wasm sha256:8b062e8bdd7d2dedda51203b7854a5fe526ebe0d27f45d4c1083ecc396252cd7 794 kind=0
-module fn fn.wasm sha256:ee0ed13550c7491f377ec37a0a0d1dc0e4c33da5102cbea090717f0038d83fac 1924 kind=1 arity=65
+module meta meta.wasm sha256:c5090ec6e817269e084b2bee4965a1ea7fc8d11b4564ca104d243d5cb5c95f7e 777 kind=0
+module fn fn.wasm sha256:11675f83d6123bf216d55ddb03d826e1e8e7cb539ae8635ea95381022a53f00c 1782 kind=1 arity=65
 leaf meta 0 "cohost.io/newlines-in"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/newlines-in" ["s"] [1 :loop [["n" [2 :const 0]] ["from" [3 :const 0]]] [4 :let "i" [5 :call "cohost.adapter/index-of" [6 :var "s"] [7 :const :other] [8 :var "from"]] [9 :if [10 :any "no-axiom vs.core/num-neg?"] [11 :var "n"] [12 :recur [13 :op "inc" ["raw"] [14 :var "n"]] [15 :op "inc" ["raw"] [16 :var "i"]]]]]]]
 cost none :callee 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

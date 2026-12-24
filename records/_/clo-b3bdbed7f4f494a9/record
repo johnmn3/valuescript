@@ -1,0 +1,20 @@
+vs-record 1
+name clo-b3bdbed7f4f494a9
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:eb146a7d5e9bb59b30cbdc1f1bed1c646289cb01aaf0eaf3fd3dd9a5f2745dca 1122
+module clo-b3bdbed7f4f494a9 clo-b3bdbed7f4f494a9.wasm sha256:b2ee54e29c03a6c8d012cb06f1c3672c2ae5bdda77fea622066c599933768505 773 kind=1 cid=clo-b3bdbed7f4f494a9 capc=2 argc=1 arity=67
+leaf clo-b3bdbed7f4f494a9 0 "\x02:eve"
+leaf clo-b3bdbed7f4f494a9 1 "vs.core/prog-h-ac-open"
+leaf clo-b3bdbed7f4f494a9 2 "\x02:gate"
+leaf clo-b3bdbed7f4f494a9 3 "\x02:open"
+leaf clo-b3bdbed7f4f494a9 4 "vs.core/prog-h-ac-step"
+leaf clo-b3bdbed7f4f494a9 5 "\x02:root"
+leaf clo-b3bdbed7f4f494a9 6 "\x02:kind"
+leaf clo-b3bdbed7f4f494a9 7 "nth"
+leaf clo-b3bdbed7f4f494a9 8 "\x02:meta"
+leaf clo-b3bdbed7f4f494a9 9 "\x02:readers"
+leaf clo-b3bdbed7f4f494a9 10 "vs.core/prog-h-ac-last"
+leaf clo-b3bdbed7f4f494a9 11 "\x02:fresh"
+leaf clo-b3bdbed7f4f494a9 12 "dissoc"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

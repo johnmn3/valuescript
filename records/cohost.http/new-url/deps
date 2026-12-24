@@ -1,4 +1,3 @@
-assoc
 clojure.core/merge
 cohost.adapter/ex*
 cohost.adapter/http-value
@@ -13,6 +12,8 @@ str
 vs.core/num-not-equals
 vs.core/prog--get--2
 vs.core/prog--str--2
+vs.core/prog-h-ac-last
+vs.core/prog-h-ac-open
 vs.core/prog-h-def-meta!
 vs.core/rt-get-door
 vs.core/rt-kvmap-own

@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/wasi
 source src/vs/meter/schedule.vs
 span sha256:cbd63423b38057065ac8026d8fd395dca8166611c23846a8040f934a8cb6c2d5 129
-module fn fn.wasm sha256:024b123f8b0784c71059be0811ef821bea6d3fcf681aff044332bc7e082300d4 523 kind=1
+module fn fn.wasm sha256:dd558977f1e9b65aabbc76e61391cb6b62d43238a7090fab83ae0ee924a48670 592 kind=1
 leaf fn 0 "\x02:sig"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "\x02:unit"
@@ -10,10 +10,12 @@ leaf fn 3 "\x02:measure"
 leaf fn 4 "\x02:charge"
 leaf fn 5 "\x02:status"
 leaf fn 6 "\x02:uncalibrated"
-leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.core/rt-ds-lit"
+leaf fn 8 "vs.core/rt-ds-put"
+leaf fn 9 "vs.core/rt-kvmap-ds"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/wasi" ["params" "results" "unit" "measure"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

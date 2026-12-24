@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/rand
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6fecd6654dab3b3ebfcb31a1b104dd8313b43ba24f7ab7261b2ab53f10878a71 236
-module meta meta.wasm sha256:cf17506c13fba145d78dbd1b747bdc835b346d88d31eb572804beee2612d1404 890 kind=0
+module meta meta.wasm sha256:a8d64a4fa213dfa693efbb3898553487c17433d8a497ca14ffcaa0e12edea718 971 kind=0
 module fn fn.wasm sha256:9005906f1eb518983efc2a52c36b1bad0b6892208864967a2e7c356552580144 480 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:655959b6e198ca63593fe313a1a4331e077d84d5abd63fb359e8de167aaac9a6 525 kind=1 arity=65
 leaf meta 0 "cohost.core/rand"
@@ -22,8 +22,11 @@ leaf meta 13 "Returns a random floating point number between 0 (inclusive) and\x
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Math-random"
 leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/Math-random"
@@ -35,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/rand" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

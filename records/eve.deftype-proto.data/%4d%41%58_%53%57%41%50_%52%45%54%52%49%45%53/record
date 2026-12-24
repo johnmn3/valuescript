@@ -3,7 +3,7 @@ name eve.deftype-proto.data/MAX_SWAP_RETRIES
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6092cb6fefe39d04a0c1e37fbefe36df418198c17c85f09a49e06e865543913d 35
 module value value.wasm sha256:02daab0fd2df73d8380c4c4a699e5024750d696fe9251bdb6d3ed787655c22fd 478 kind=2
-module meta meta.wasm sha256:a6266db0cc7e3f312c6de3b1e423e9726041b0ce7160e8578757f2fb60d38ad2 724 kind=0
+module meta meta.wasm sha256:757214dcc067cadf5cfa44d468ebbefd0199533663d41976869381891a610c58 714 kind=0
 leaf value 0 "eve.deftype-proto.data/MAX_SWAP_RETRIES"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/MAX_SWAP_RETRIES"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/MAX_SWAP_RETRIES" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

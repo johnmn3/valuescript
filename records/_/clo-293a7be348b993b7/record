@@ -1,0 +1,11 @@
+vs-record 1
+name clo-293a7be348b993b7
+source src/java/io/ByteArrayOutputStream.vs
+span sha256:be9c47b9d60c0a33f0834923355c8c8939f6fc1ff2f143d087c1a826c94f6504 1085
+module clo-293a7be348b993b7 clo-293a7be348b993b7.wasm sha256:ccd02ad6452f8ebef6c3d8365e68a5f0604b134e789179394fb0c14ddc498be3 624 kind=1 cid=clo-293a7be348b993b7 capc=0 argc=2 arity=66
+leaf clo-293a7be348b993b7 0 "\x02:st"
+leaf clo-293a7be348b993b7 1 "get"
+leaf clo-293a7be348b993b7 2 "clo-69369c7f864587f7"
+leaf clo-293a7be348b993b7 3 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-fmt-fill-dec" ["ds" "e" "p"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :if [4 :any "no-axiom >"] [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom vs.core/rt-scat"] [8 :let "t" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom -"] [12 :var "p"]] [13 :if [14 :any "no-axiom >"] [15 :any "no-axiom vs.core/rt-scat"] [16 :any "no-axiom vs.core/rt-ssub"]]]] [17 :let "z" [18 :if [19 :any "no-axiom <"] [20 :any "no-axiom -"] [21 :var "p"]] [22 :let "z'1" [23 :if [24 :any "no-axiom <"] [25 :const 0] [26 :var "z"]] [27 :let "t'1" [28 :if [29 :any "no-axiom <"] [30 :var "n"] [31 :any "no-axiom +"]] [32 :let "t'2" [33 :if [34 :any "no-axiom <"] [35 :const 0] [36 :var "t'1"]] [37 :if [38 :any "no-axiom >"] [39 :any "no-axiom vs.core/rt-scat"] [40 :if [41 :any "no-axiom >"] [42 :any "no-axiom vs.core/rt-scat"] [43 :const :other]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/sections
 source src/vs/toolchain/meter.vs
 span sha256:5ef8dad3d48495d1cb27115a1c0237c08d162ee5465b15403431b9fabe943168 350
-module fn fn.wasm sha256:40d3cf1642da5a6afae2ea3967c2c7c77e518d0dd76c584bf2ab044b83b84d7d 1317 kind=1
+module fn fn.wasm sha256:9586800c36e79fa2ddcea29ef4d8762bbf970c6656206b53613324c4aa4c2f43 1311 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 leaf fn 2 "nth"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.toolchain.meter/sections" ["bs"] [1 :loop [["p" [2 :const 8]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom >="] [6 :var "acc"] [7 :let "a" [8 :call "vs.toolchain.meter/leb-end" [9 :var "bs"] [10 :any "no-axiom +"]] [11 :let "e" [12 :any "no-axiom +"] [13 :any "op do"]]]]]]
 cost none :any 5
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

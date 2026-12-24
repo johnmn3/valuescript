@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/hash-map
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:400562a91b4352f68079ae0ce0224e66bb61cac19094a1e428218a2bb17b514f 317
-module meta meta.wasm sha256:d4df8ec4fccacfc03e368d586bfcfc66f4f9e86bbc4646927da01104cf0fb256 964 kind=0
+module meta meta.wasm sha256:5fd7c002960ff2446a92608f0a04cfb11a695cd07df5e25383f541515d274817 1045 kind=0
 module fn fn.wasm sha256:e1df9b3f3c2f80ac11438608d9ecd9025ecf29bb8074a83448031484cb876185 445 kind=1 arity=64
 leaf meta 0 "cohost.core/hash-map"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,8 +22,11 @@ leaf meta 14 "keyval => key val\x0a  Returns a new hash map with supplied mappin
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 inline cohost.shim/PersistentHashMap-create
 type 1 [:all [t0] [] [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[& t0] [:any :apply-unknown]]]]
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/hash-map" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

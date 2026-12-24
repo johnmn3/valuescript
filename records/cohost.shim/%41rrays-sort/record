@@ -3,8 +3,8 @@ name cohost.shim/Arrays-sort
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:855e3017534493eb0aa79c3f0c2fcc49fda325b8d8e5b57332bccbd609b71869 849
 module meta meta.wasm sha256:23220bc47202f970b0850c29c74d453ca9ac8e12ea2b6f3450a1adacefae3805 491 kind=0
-module fn fn.wasm sha256:b6dcace1a97b3b31061e27da97b4f226d25032e4ea40f08ddb4da3184cc907c7 1632 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4a76d3acb246e1b7f470691e2cfe545b9eb80cd586919c8763116596debc4419 3630 kind=1 arity=66
+module fn fn.wasm sha256:ad63d23d98086c55eaf2cf93051bd4453e3b737594e560e195186ac3fedc0d64 1490 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9fb975d9134055d1d4955afb6fd9d4e6cfcee227a72d8eeb988ed9642de5115e 3204 kind=1 arity=66
 leaf meta 0 "cohost.shim/Arrays-sort"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Arrays-sort" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

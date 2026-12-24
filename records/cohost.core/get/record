@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/get
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:34c0e00606a7fc3fac3de6581e731059aa16806d6bca2eb32513fd869f8d2346 518
-module meta meta.wasm sha256:b2cc8d4386125832af5da63018fc32daebee8d2929f1f7aa59949bf31cf509b5 1074 kind=0
+module meta meta.wasm sha256:d017056866d4e79cc290a281d3715336d18b78fc6764d5fd45e8d1aee744b060 1155 kind=0
 module fn fn.wasm sha256:7bdefda6f38cc67264ba90e58f4d028a5f129e5f82e9929612672cda4e57c5a7 2475 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:e4e95d58a5ad57b05b5f664d6b06633a0ba78c8a6dedcb2de488de6514ad98bb 513 kind=1 arity=67
 leaf meta 0 "cohost.core/get"
@@ -26,8 +26,11 @@ leaf meta 17 "clo-e03abc1a8a4c515e"
 leaf meta 18 "make-variadic-fn"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 21 "vs.core/rt-ds-lit"
+leaf meta 22 "vs.core/rt-ds-put"
+leaf meta 23 "vs.core/rt-kvmap-ds"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "map?"
@@ -60,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/get" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

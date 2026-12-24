@@ -2,9 +2,9 @@ vs-record 1
 name java.util.Calendar/getInstance
 source src/java/util/Calendar.vs
 span sha256:f82a6caaec18b507e1bb5502c6cc195cec52acf3855b0eb7bbd89fe8364b82db 369
-module fn fn.wasm sha256:e084c6a78248563f8679ed625c39b339c09c18fb7cf690e61cbc470002bac6f4 1518 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:d303aa93dcb20e6f04f368c3a16f5f233beb14d0f40ff458ca1797cd364b776e 1771 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:8f042389f09b14be1e9ca459a3a9992cf9d71626fcdea513968b2b323270efec 827 kind=1 arity=66
+module fn fn.wasm sha256:59e8cb1071eab14102ea6bbaa84984753c822a7d63b1e50a55857558455eeaa7 1619 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:b25a04505cad65b7ecc7aa2ff1da5278e5dc3c9f3655c4234af453482cb6287c 1872 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:33d3155d4d1b83416b719e2a5a4069e681be5f22a59fef8acc5fb3f6a0615e62 928 kind=1 arity=66
 leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "java.util.TimeZone/-default"
 leaf fn 2 "lookup-value"
@@ -31,8 +31,11 @@ leaf fn 22 "\x02:mdays"
 leaf fn 23 "\x02:set"
 leaf fn 24 "\x02:stamps"
 leaf fn 25 "\x02:next"
-leaf fn 26 "atom"
-leaf fn 27 "java.util.GregorianCalendar"
+leaf fn 26 "vs.core/rt-ds-lit"
+leaf fn 27 "vs.core/rt-ds-put"
+leaf fn 28 "vs.core/rt-kvmap-ds"
+leaf fn 29 "atom"
+leaf fn 30 "java.util.GregorianCalendar"
 leaf fn.1 0 "System/currentTimeMillis"
 leaf fn.1 1 "map?"
 leaf fn.1 2 "\x02:vs-type"
@@ -62,8 +65,11 @@ leaf fn.1 25 "\x02:mdays"
 leaf fn.1 26 "\x02:set"
 leaf fn.1 27 "\x02:stamps"
 leaf fn.1 28 "\x02:next"
-leaf fn.1 29 "atom"
-leaf fn.1 30 "java.util.GregorianCalendar"
+leaf fn.1 29 "vs.core/rt-ds-lit"
+leaf fn.1 30 "vs.core/rt-ds-put"
+leaf fn.1 31 "vs.core/rt-kvmap-ds"
+leaf fn.1 32 "atom"
+leaf fn.1 33 "java.util.GregorianCalendar"
 leaf fn.2 0 "System/currentTimeMillis"
 leaf fn.2 1 "\x02:state"
 leaf fn.2 2 "\x02:millis"
@@ -75,13 +81,16 @@ leaf fn.2 7 "\x02:set"
 leaf fn.2 8 "vs.core/rt-kvmap-own"
 leaf fn.2 9 "\x02:stamps"
 leaf fn.2 10 "\x02:next"
-leaf fn.2 11 "atom"
-leaf fn.2 12 "\x02:vs-type"
-leaf fn.2 13 "java.util.GregorianCalendar"
-leaf fn.2 14 "assoc"
+leaf fn.2 11 "vs.core/rt-ds-lit"
+leaf fn.2 12 "vs.core/rt-ds-put"
+leaf fn.2 13 "vs.core/rt-kvmap-ds"
+leaf fn.2 14 "atom"
+leaf fn.2 15 "\x02:vs-type"
+leaf fn.2 16 "java.util.GregorianCalendar"
+leaf fn.2 17 "assoc"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :vs-type] t3]] [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Calendar/getInstance" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

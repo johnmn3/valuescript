@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/written-as-text
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:09346590f550469e9e2017ce4d341ad5f1fb9b005260105d208d3352fc165088 649
-module meta meta.wasm sha256:2cfe394f19426350a9f137a8ba4b5a7e268ed159ef79f8417d4e2e4665f1c01d 1028 kind=0
+module meta meta.wasm sha256:a90176d6facfea1a1a02f0b2a81485009f465f1c1d291344daf819aa964eec6f 1011 kind=0
 module value value.wasm sha256:d88d72bac56675e8032774f61bd89b351f51db4a5013dd6824c1a27209c12995 522 kind=2
-module meta.1 meta.1.wasm sha256:7e44865916ea2e7166fbbb12144263f6cdd27b10679e36248cc4a8495cebfa52 706 kind=0
+module meta.1 meta.1.wasm sha256:0d8e8edee5de0a00d069c52ecbd0f5e99ce2fb0b06912f21b3b7843f0833b3de 696 kind=0
 module fn fn.wasm sha256:f9ee8f7ba7034cbfb0b0f72677b9acc17f18e97c6c20233c5ac75e20f8e433c2 4221 kind=1 arity=66
 leaf meta 0 "cohost.shim/written-as-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -79,4 +79,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/written-as-text" ["x" "args"] [1 :let "vec__0" [2 :var "args"] [3 :let "off" [4 :any "no-axiom clojure.core/nth"] [5 :let "len" [6 :any "no-axiom clojure.core/nth"] [7 :if [8 :any "no-axiom string?"] [9 :if [10 :var "off"] [11 :any "no-axiom vs.core/rt-text-subs3"] [12 :var "x"]] [13 :if [14 :let "callee__v" [15 :any "op var"] [16 :any "op call"]] [17 :let "xs" [18 :if [19 :var "off"] [20 :any "no-axiom take"] [21 :any "no-axiom seq"]] [22 :if [23 :op "identical?" ["any" "any"] [24 :const :other] [25 :call "cohost.shim/array-kind" [26 :var "x"]]] [27 :any "no-axiom apply"] [28 :let "v" [29 :any "no-axiom vec"] [30 :call "cohost.shim/decode-bytes" [31 :let "callee__v'1" [32 :any "op var"] [33 :any "op call"]] [34 :const 0] [35 :op "count" ["any"] [36 :var "v"]] [37 :const :other]]]]] [38 :if [39 :any "no-axiom number?"] [40 :call "cohost.shim/char-str" [41 :op "bit-and" ["box" "box"] [42 :var "x"] [43 :const 65535]]] [44 :any "no-axiom str"]]]]]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

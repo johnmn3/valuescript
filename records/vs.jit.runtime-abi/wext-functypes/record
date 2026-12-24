@@ -2,11 +2,14 @@ vs-record 1
 name vs.jit.runtime-abi/wext-functypes
 source src/vs/jit/runtime_abi.vs
 span sha256:8fa04d65f724d9a90d997fa3c35268b52b6fa865021fcddaec28495598586752 789
-module fn fn.wasm sha256:8e843a4166f03c871f819e7c65b64bc3288fae95bcf1d1dab44b802896dc54c7 826 kind=1
+module fn fn.wasm sha256:ac4364b778ce9b78b29654e28f3c869dc929cd451f35a193ed8a1c8621c2bd68 997 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/rt-ds-lit"
+leaf fn 2 "vs.core/rt-ds-put"
+leaf fn 3 "vs.core/rt-vec-ds"
 type 1 [:fn [[] [:tuple [:tuple [:tuple] [:tuple :long]] [:tuple [:tuple :long] [:tuple :long]] [:tuple [:tuple :long] [:tuple :long]] [:tuple [:tuple :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long :long :long :long :long] [:tuple :long]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wext-functypes" [] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

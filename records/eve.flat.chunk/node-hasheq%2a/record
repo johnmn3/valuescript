@@ -2,12 +2,12 @@ vs-record 1
 name eve.flat.chunk/node-hasheq*
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d001c848919f8887ea5779f89ae1771953c79e7eadcf4ebd3a82f0b7cc90cf54 1098
-module meta meta.wasm sha256:6befba68c5560fef1ca12607c6382888ec479764e2b2e03c1b1c1843a6fe7b44 970 kind=0
+module meta meta.wasm sha256:63ab21f4f12352e6c78ad4a1de1939904076650e76ea22d503a294b014fec3d8 974 kind=0
 module value value.wasm sha256:0e0811045205ceee4773e83d1f7dad8a2614805bb7d031276529f9f2783c8432 522 kind=2
-module meta.1 meta.1.wasm sha256:48b801c0d0eb513e729c30c258eba12e44b9ab418fab92f8ae8473376e552311 706 kind=0
+module meta.1 meta.1.wasm sha256:198edb81a597d0a1fbede1a3d546731e99d9c588e74d68b23557a2c766486376 696 kind=0
 module value.1 value.1.wasm sha256:0e0811045205ceee4773e83d1f7dad8a2614805bb7d031276529f9f2783c8432 522 kind=2
-module meta.2 meta.2.wasm sha256:48b801c0d0eb513e729c30c258eba12e44b9ab418fab92f8ae8473376e552311 706 kind=0
-module fn fn.wasm sha256:92985ba9650794efaa6acee8066cd945b0eab14bda61cb059badd073f260b557 26171 kind=1 arity=66
+module meta.2 meta.2.wasm sha256:198edb81a597d0a1fbede1a3d546731e99d9c588e74d68b23557a2c766486376 696 kind=0
+module fn fn.wasm sha256:a0d442ecfc4c217b9350d78981aaa142331824c9618340cf759fe3bb37c1ab17 26163 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/node-hasheq*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,10 +24,11 @@ leaf meta 12 "zipmap"
 leaf meta 13 "with-meta"
 leaf meta 14 "\x01off"
 leaf meta 15 "\x01long"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/node-hasheq*"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -88,8 +89,8 @@ leaf fn 24 "range"
 leaf fn 25 "map"
 leaf fn 26 "vs.core/num-lt"
 leaf fn 27 "vs.core/num-bnot"
-leaf fn 28 "nth"
-leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.core/rt-vec-lit"
+leaf fn 29 "nth"
 leaf fn 30 "\x02:shapes"
 leaf fn 31 "vs.core/rt-nth-door"
 leaf fn 32 "vs.core/prog--nth--2"
@@ -134,4 +135,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/node-hasheq*" ["ctx" "off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

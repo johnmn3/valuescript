@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/swap!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ccfdeff104697f92fda53a69527fea153b47943cbc2589b0fa4a1049f9bbff01 498
-module meta meta.wasm sha256:53e057597f0a757bb4dc2535983871be3ed90f81ff579f98f9fb7fa3bc43194f 1093 kind=0
+module meta meta.wasm sha256:cb12b9e24f598f2884ccf79497c05dc1c9f89b4e96aa5d9a660b74262b9046b8 1174 kind=0
 module fn fn.wasm sha256:6fa139c29839d920149508740003815789cc829d193da33f7e45f92d392c9a57 534 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:42f45ae9a882e5bdd226243518a36816600ffcb80323e7b19949172c25e043ee 571 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:5c8a64ccdcc25df42a1a947d44aebce38a7f337a814a49b4edf30bd1a261e3b4 739 kind=1 arity=68
@@ -28,8 +28,11 @@ leaf meta 18 "Atomically swaps the value of atom to be:\x0a  (apply f current-va
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "\x02:static"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf meta 22 "vs.core/rt-ds-lit"
+leaf meta 23 "vs.core/rt-ds-put"
+leaf meta 24 "vs.core/rt-kvmap-ds"
+leaf meta 25 "merge"
+leaf meta 26 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$swap"
 leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.core/dot$swap"
@@ -43,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/swap!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/encode-commit-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9cda57518bed123f9277927ed715dd115a8007790e8e91fbf2d491b1334b4a77 1000
-module meta meta.wasm sha256:c7da702d3d5c6ae0db9efdb63dfbe611dc5a6fc3e15182cd72d732ae2a2ae5c9 1243 kind=0
+module meta meta.wasm sha256:02cf2d637aca4d75396c47ba164bf211186c528529a8e29ec3e54f7f897e0d44 1227 kind=0
 module fn fn.wasm sha256:ef5cf44cbb2aae20d19743a9f33042b87a6dbde8bf52d3b41eac242a23e9718a 540 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:923fb3c1ada139886119da610c7f66494731df6ab1fd66e8c76228964cc0a40a 4398 kind=1 arity=68
 leaf meta 0 "eve.jlog/encode-commit-body"
@@ -65,4 +65,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/encode-commit-body" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.shim/property-defaults
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:30739c1e594247a3c11e15c7812b3c104ae3c5d30cb9f2262e51e6df53e88d8b 191
 module value value.wasm sha256:1b1ef804032e8708da4cb3bcdcce31cc95cc5427c3df3e75785563a67f76e56f 518 kind=2
-module meta meta.wasm sha256:eb0ea48b7c3bcca775b6c8d8111cc4b728bcf99091dc12f21d2cd978e2903894 866 kind=0
+module meta meta.wasm sha256:8bbc8572e9860834925bf490f6213a5f2035141d49805623ec7a91ae28ce46fa 856 kind=0
 leaf value 0 "cohost.shim/property-defaults"
 leaf value 1 "line.separator"
 leaf value 2 "\x0a"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/property-defaults" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/__form68
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-module meta meta.wasm sha256:4f0ae48c9d1595d68f2359acc713dbd79cfe88e6ff656ec36e8fcd464c6fe7eb 1049 kind=0
+module meta meta.wasm sha256:ef60ea387861a6d2edc803010379a60c85ccd35962bc0e63e21755cd05031051 1025 kind=0
 leaf meta 0 "eve.map/make-hash-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
 inline eve.map/EveHashMap--vs-new
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

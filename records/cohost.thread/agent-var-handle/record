@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/agent-var-handle
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:debc7a1238665329611face937d9a0798b98dbc5f62bf96ba010a4fad8cba8dd 420
-module meta meta.wasm sha256:7c3bbdc89417cda99c80d56dde35c6e075410e732c5143cd939912d4f3949b5a 796 kind=0
-module fn fn.wasm sha256:2a26e07f096c89a015f66f9d95203ae16507d6b8c328ddc95275a4a12716e8b5 2851 kind=1 arity=64
+module meta meta.wasm sha256:6825fa94587e68842580d66014fc87792b58bbb4d7d37c0a8fd18ba70a2bf8ca 779 kind=0
+module fn fn.wasm sha256:4b54df9f9fb47f6fc595ffc5d5139ab9ed491608ed0978dfccf167e109a6cede 2567 kind=1 arity=64
 leaf meta 0 "cohost.thread/agent-var-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/agent-var-handle" [] [1 :let "or__0" [2 :any "no-axiom deref"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "v" [7 :let "or__0'1" [8 :call "cohost.adapter/interned-var" [9 :any "op quote"] [10 :any "op quote"]] [11 :if [12 :var "or__0'1"] [13 :var "or__0'1"] [14 :call "cohost.adapter/resolve-core" [15 :any "op quote"]]]] [16 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

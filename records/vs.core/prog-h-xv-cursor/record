@@ -2,20 +2,21 @@ vs-record 1
 name vs.core/prog-h-xv-cursor
 source src/vs/core.vs
 span sha256:93c795d4b6d5a621c0dff39ced08326a5521f4250378cd8fc5f62c1e8da28803 306
-module fn fn.wasm sha256:66506a4494b3127d66eac03ad5144a5741ad57967e17cf181e59610871e77e4f 1597 kind=1
+module fn fn.wasm sha256:68ada0b9b5b7bcf3381eba98a2f8a290a2cdc742b781e2c55085bb22100eb723 1617 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-long"
-leaf fn 2 "false?"
-leaf fn 3 "vs.core/rt-vec?"
-leaf fn 4 "vs.core/rt-accnew"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/rt-count"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "false?"
+leaf fn 4 "vs.core/rt-vec?"
+leaf fn 5 "vs.core/rt-accnew"
+leaf fn 6 "vs.core/rt-accpush"
+leaf fn 7 "vs.core/rt-count"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-seqat"
 inline vs.core/rt-range-parts
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accpush"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-xv-cursor" ["c"] [1 :let "rp" [2 :any "no-axiom vs.core/rt-range-parts"] [3 :if [4 :any "no-axiom false?"] [5 :if [6 :any "no-axiom vs.core/rt-vec?"] [7 :any "no-axiom vs.core/rt-accpush"] [8 :any "no-axiom vs.core/rt-nil"]] [9 :any "no-axiom vs.core/rt-accpush"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,9 +2,9 @@ vs-record 1
 name eve.coll/ci-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:821a165df97e205ae0e4ff190e35acce1b6386c660f6252ac44e68a174a7c23c 612
-module meta meta.wasm sha256:1cc9665e1b37c3ededa7c15681776bbb3b55bbe73de9db5737ad29a67de90371 881 kind=0
-module fn fn.wasm sha256:67588075e4e53deec7ff0e73e2119985e882f54daa6a70a078238bf97eb70e63 1745 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:f202ed62bfb967d5d40819de3d1ba60c8bc6aad206f23b2c67df491345b75ed9 2624 kind=1 arity=67
+module meta meta.wasm sha256:b81c2d1818e17043165f4a4719a09e4fd81ae09149d0a2dc38be6572e7e7e215 864 kind=0
+module fn fn.wasm sha256:3470b519b0e27b83c516f941b30fc32b300f5d76920c2f768a34299ba02a8c40 1745 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:d6f928410f5c6c4a4553bf41d75898b4254132528d86addb8de3317d351fcc99 2624 kind=1 arity=67
 leaf meta 0 "eve.coll/ci-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.coll/ci-reduce" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/lookup-contains?
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:d75caca5ea8cea8ce0d78c31e5654fd6aa57c5342ec476543dfeb061ff346e0c 188
-module meta meta.wasm sha256:76ce32d424350561a60550a1be3f0de3b558cd9c2118e7693a9aaf6de1316b0a 870 kind=0
+module meta meta.wasm sha256:d5992185637b89a3edbc961f0ce5f99f7933bb8d414cf13cbed91c177faee5bc 854 kind=0
 module fn fn.wasm sha256:204486d615ab1ea97fd99ff8c17e80e6a61720254e51c93fc60f708be5057bf9 1757 kind=1 arity=66
 leaf meta 0 "cohost.memory/lookup-contains?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/lookup-contains?" ["coll" "k"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :any "no-axiom boolean"] [6 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name java.util.AbstractSet/-add!
 source src/java/util/AbstractSet.vs
 span sha256:eb9a02e3901436d7611175768ca720bdb739506c06b8bd4d7faef91f45c23538 115
 order 1
-module fn fn.wasm sha256:2503b6f5ef4f38b439ccee8cb7a5f0e9ee44c837b618b7384a7031e596ca0f55 2927 kind=1 arity=66
+module fn fn.wasm sha256:df93e71684165ec3fb0672ced862f9884417fdc8355ba28124f44d19c5451e01 2843 kind=1 arity=66
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -29,14 +29,11 @@ leaf fn 21 "vs.interop/invoke"
 leaf fn 22 "second"
 leaf fn 23 "\x02:m"
 leaf fn 24 "contains?"
-leaf fn 25 "vs.core/rt-win-open"
-leaf fn 26 "vs.core/rt-win-q1"
-leaf fn 27 "vs.core/rt-win-q2"
-leaf fn 28 "clo-712b01867a104a7c"
-leaf fn 29 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 25 "clo-712b01867a104a7c"
+leaf fn 26 "vs.core/prog-h-state-swap-plain2"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t2] [:Get t0 [:key :state] [:atom t3]] [:Get t3 [:key :cmp] [:or :nil [:fn [[[:or :nil t1] [:or :nil t1]] t4]]]] [:Get t3 [:key :es] t2] [:Get t3 [:key :m] t5] [:Get t3 [:key :sorted] t6] [:Get t5 [:or :nil t1] t7] [:Join :long t4 t8] [:Join :long t8 t9] [:Join [:tuple [:or :nil t1] t7] :nil t12] [:Join t10 :nil t11] [:Join t11 t12 t13] [:Seqable t10 t1] [:Seqable t2 t10]] [:fn [[t0 [:or :nil t1]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractSet/-add!" ["this" "x"] [1 :if [2 :call "java.util.AbstractSet/-has?" [3 :var "this"] [4 :var "x"]] [5 :const :other] [6 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

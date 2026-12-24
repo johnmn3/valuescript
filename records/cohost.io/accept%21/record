@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/accept!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:f5199a6402ad0af0d1c9910e5df07f3f2ba9709a736661882f9adb2f839642bd 484
-module meta meta.wasm sha256:e29f76851989d2eca0bfb3d464761aa0aaa80c4e429b94e642784727118b0684 939 kind=0
-module fn fn.wasm sha256:89ccc4bf256021429130edb3b4b44c9eff4287dd107b7e4a225f772d104cc54a 3410 kind=1 arity=65
+module meta meta.wasm sha256:291d8d6d8d5d204c5566ec7da741fae162a4402b5d86c5fda2c29618e9a86135 923 kind=0
+module fn fn.wasm sha256:9d34435a61f6bcb6b1ef57dae381e53d3b5fe3a0df09b68e4e89c4d3df13cb5b 3044 kind=1 arity=65
 leaf meta 0 "cohost.io/accept!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,27 +34,24 @@ leaf fn 9 "throw-error"
 leaf fn 10 "\x02:queue"
 leaf fn 11 "seq"
 leaf fn 12 "first"
-leaf fn 13 "vs.core/rt-win-open"
-leaf fn 14 "vs.core/rt-win-q1"
-leaf fn 15 "vs.core/rt-win-q2"
-leaf fn 16 "clo-5c730e1491c113ac"
-leaf fn 17 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 18 "cohost.adapter/installed"
-leaf fn 19 "lookup-value"
-leaf fn 20 "\x02:doorbell"
-leaf fn 21 "\x02:cohost.adapter/absent"
-leaf fn 22 "vs.core/prog--get--3"
-leaf fn 23 "identical?"
-leaf fn 24 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "ex-info"
-leaf fn 27 "contains?"
-leaf fn 28 "cohost: adapter provides no "
-leaf fn 29 "vs.core/rt-str2-door"
-leaf fn 30 "vs.core/prog--str--2"
-leaf fn 31 "\x02:capability"
-leaf fn 32 "\x02:doorbell-wait"
-leaf fn 33 "vs.core/rt-drop-own"
+leaf fn 13 "clo-5c730e1491c113ac"
+leaf fn 14 "vs.core/prog-h-state-swap-plain2"
+leaf fn 15 "cohost.adapter/installed"
+leaf fn 16 "lookup-value"
+leaf fn 17 "\x02:doorbell"
+leaf fn 18 "\x02:cohost.adapter/absent"
+leaf fn 19 "vs.core/prog--get--3"
+leaf fn 20 "identical?"
+leaf fn 21 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "ex-info"
+leaf fn 24 "contains?"
+leaf fn 25 "cohost: adapter provides no "
+leaf fn 26 "vs.core/rt-str2-door"
+leaf fn 27 "vs.core/prog--str--2"
+leaf fn 28 "\x02:capability"
+leaf fn 29 "\x02:doorbell-wait"
+leaf fn 30 "vs.core/rt-drop-own"
 inline cohost.io/server-closed?
 inline cohost.io/state-of
 inline cohost.io/wait-brief!
@@ -63,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/accept!" ["srv"] [1 :loop [] [2 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

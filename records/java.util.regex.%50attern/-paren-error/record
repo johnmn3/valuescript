@@ -3,7 +3,7 @@ name java.util.regex.Pattern/-paren-error
 source src/java/util/regex/Pattern.vs
 span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
 order 2
-module fn fn.wasm sha256:028cac3e6d66b3d8ec24b3987dc3e506987cbcb845945ef4f1fdf89168e61335 4341 kind=1 arity=65
+module fn fn.wasm sha256:555fab6e805d3764bf680356aebf466476324c22aeb0b6bdd6a1b3f89a784bc4 4027 kind=1 arity=65
 leaf fn 0 "count"
 leaf fn 1 "vs.core/rt-var-of"
 leaf fn 2 "deref"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.regex.Pattern/-paren-error" ["src"] [1 :let "opens" [2 :if [3 :if [4 :op "identical?" ["any" "any"] [5 :any "no-axiom clojure.core/deref"] [6 :any "op var"]] [7 :op "identical?" ["any" "any"] [8 :any "no-axiom clojure.core/deref"] [9 :any "op var"]] [10 :const :other]] [11 :let "b--vs-c9" [12 :any "no-axiom range"] [13 :let "r--vs-c9" [14 :any "no-axiom vs.core/prog-h-c9-site-e"] [15 :if [16 :op "identical?" ["any" "any"] [17 :var "r--vs-c9"] [18 :const :other]] [19 :let "par__f3" [20 :fn []] [21 :let "par__i3" [22 :const 0] [23 :let "par__s3" [24 :var "b--vs-c9"] [25 :let "par__q3" [26 :fn []] [27 :if [28 :if [29 :any "no-axiom vs.core/prog-h-worker?"] [30 :const nil] [31 :if [32 :any "no-axiom <"] [33 :const nil] [34 :if [35 :any "no-axiom vs.core/prog-h-fold-counted?"] [36 :any "no-axiom <"] [37 :const nil]]]] [38 :any "no-axiom vs.core/prog-h-fold-site"] [39 :any "op call"]]]]]] [40 :var "r--vs-c9"]]]] [41 :any "op call"]] [42 :let "closes" [43 :if [44 :if [45 :op "identical?" ["any" "any"] [46 :any "no-axiom clojure.core/deref"] [47 :any "op var"]] [48 :op "identical?" ["any" "any"] [49 :any "no-axiom clojure.core/deref"] [50 :any "op var"]] [51 :const :other]] [52 :let "b--vs-c9'1" [53 :any "no-axiom range"] [54 :let "r--vs-c9'1" [55 :any "no-axiom vs.core/prog-h-c9-site-e"] [56 :if [57 :op "identical?" ["any" "any"] [58 :var "r--vs-c9'1"] [59 :const :other]] [60 :let "par__f7" [61 :fn []] [62 :let "par__i7" [63 :const 0] [64 :let "par__s7" [65 :var "b--vs-c9'1"] [66 :let "par__q7" [67 :fn []] [68 :if [69 :if [70 :any "no-axiom vs.core/prog-h-worker?"] [71 :const nil] [72 :if [73 :any "no-axiom <"] [74 :const nil] [75 :if [76 :any "no-axiom vs.core/prog-h-fold-counted?"] [77 :any "no-axiom <"] [78 :const nil]]]] [79 :any "no-axiom vs.core/prog-h-fold-site"] [80 :any "op call"]]]]]] [81 :var "r--vs-c9'1"]]]] [82 :any "op call"]] [83 :if [84 :any "no-axiom >"] [85 :const :other] [86 :const :other]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

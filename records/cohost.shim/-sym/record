@@ -3,7 +3,7 @@ name cohost.shim/-sym
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ef9592e9ed87c4798d241ee0e65fdcf1115af5c867301a3a6d008f34761fe40f 86
 module meta meta.wasm sha256:3ad85e045eca4e7e51ed484756fe7492c755811947a98bead6f0bc126c7f8fc6 484 kind=0
-module fn fn.wasm sha256:d067c326900bf23e459b002f9f19ec7c3519d3b6b994eacc636a788484359822 1762 kind=1 arity=65
+module fn fn.wasm sha256:e112dda411c0b010520273e3e8bf59458e92eb03a9e62a9701cd7ba96582dc84 1620 kind=1 arity=65
 leaf meta 0 "cohost.shim/-sym"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-sym" ["x"] [1 :if [2 :any "no-axiom keyword?"] [3 :any "no-axiom symbol"] [4 :call "cohost.adapter/var-sym" [5 :var "x"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

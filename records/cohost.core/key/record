@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/key
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7d680891d4bf697ba73d5974ba57a29ef685be44f1135f8c5f9bc8145c3b5090 142
-module meta meta.wasm sha256:bb483dfde4652bbe6e929d121d98a01e9552a92004ccc7f01aeec4fcf5412dbd 826 kind=0
+module meta meta.wasm sha256:81e4b95f312233a3a872570979359d1f0086b0ed2ee882d444ae28a107abac4a 907 kind=0
 module fn fn.wasm sha256:e6e0842ec57b38763b383ae4c0a4d811452a9f3029dc99ed05f7cee97b4f34ee 507 kind=1 arity=65
 leaf meta 0 "cohost.core/key"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns the key of the map entry."
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$getKey"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
@@ -30,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/key" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

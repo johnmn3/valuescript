@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/read-line-chars!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:3196aaf86877ef454d6aac7ff01741ba4c8518bbf1d29528dfbbe50ccbadb870 569
-module meta meta.wasm sha256:0535715b4923e48767569c6471c78f663baef8c96327557632e9f9370ac011ee 974 kind=0
+module meta meta.wasm sha256:0021a2885fabb452813d315340886e92ea9da3af2cd33add174864d761fad8a0 957 kind=0
 module fn fn.wasm sha256:285c62fce387f31729833f3ed46c9bde5a9272d7b2f0fb9ca4e2f4a3ac017cf6 1621 kind=1 arity=65
 leaf meta 0 "cohost.io/read-line-chars!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/read-line-chars!" ["r"] [1 :loop [["sb" [2 :call "cohost.io/line-buffer"]]] [3 :let "c" [4 :call "cohost.io/read-char!" [5 :var "r"]] [6 :if [7 :any "no-axiom number?"] [8 :if [9 :any "no-axiom vs.core/num-pos?"] [10 :call "cohost.io/lb-str" [11 :var "sb"]] [12 :const nil]] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :call "cohost.io/lb-str" [16 :var "sb"]] [17 :if [18 :any "no-axiom vs.core/num-equals"] [19 :let "d" [20 :call "cohost.io/read-char!" [21 :var "r"]] [22 :any "op do"]] [23 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

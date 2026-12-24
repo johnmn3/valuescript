@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/dispatch-class
 source vendor/cohost/src/cohost/io.cljc
 span sha256:0a68cf6dfd216569086295e41496319e13ea6b62af3e0815aa88eee74463ee2d 1344
-module meta meta.wasm sha256:3bd957fd8591a625bcfd00e8fe4a36eee81cd2559c5a9cf1f34961c6e8243a15 919 kind=0
+module meta meta.wasm sha256:69fa67f6f993f0aed2a511978a0eb11dbbe5b1833e63eac8a30a45c478b05fbc 903 kind=0
 module fn fn.wasm sha256:121c5c7d6681b754123d72f497f7adab39a30b2077ac5123b0349b56eacc3ee7 2513 kind=1 arity=65
 leaf meta 0 "cohost.io/dispatch-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/dispatch-class" ["token"] [1 :let "case__0" [2 :var "token"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :any "op var"] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :any "op var"] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :any "op var"] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :any "op var"] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :any "op var"] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :any "op var"] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :any "op var"] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :any "op var"] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :any "op var"] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :any "op var"] [33 :if [34 :any "no-axiom vs.core/num-equals"] [35 :any "op var"] [36 :if [37 :any "no-axiom vs.core/num-equals"] [38 :any "op var"] [39 :if [40 :any "no-axiom vs.core/num-equals"] [41 :any "op var"] [42 :const nil]]]]]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

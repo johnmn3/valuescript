@@ -2,7 +2,7 @@ vs-record 1
 name cohost.scan/source-path
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:c25bd35a2af11293220a8e3d367c0f5e2a7d70a048cecb8777a998144ec04312 281
-module meta meta.wasm sha256:5f5e694816f8406141cbe425cc590851e93c43f9c911d98851d745047df022db 975 kind=0
+module meta meta.wasm sha256:dce5ab747a1642c4ced3f09f28b6ea901b9e4902664c1aa64debf2ef85ec3dda 958 kind=0
 module fn fn.wasm sha256:53acba20b7868f3e37842f280e514f32aa46e9596ee013b55c9aeec6c21614d7 694 kind=1 arity=64
 leaf meta 0 "cohost.scan/source-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/source-path" [] [1 :let "when_let__0" [2 :any "no-axiom first"] [3 :if [4 :var "when_let__0"] [5 :let "info" [6 :var "when_let__0"] [7 :let "c__gdf1117185970_0" [8 :any "no-axiom deref"] [9 :let "r__gdf1117185970_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1117185970_0"]]]]] [15 :const nil]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/f6-emit" ["c" "init" "rf" "src" "xf"] [1 :let "step" [2 :if [3 :any "no-axiom nil?"] [4 :var "rf"] [5 :call "vs.macros/-list2" [6 :var "xf"] [7 :var "rf"]]] [8 :let "comb" [9 :call "vs.macros/f6-combiner-form" [10 :var "c"]] [11 :call "vs.macros/-list3" [12 :var "comb"] [13 :var "init"] [14 :call "vs.macros/-list4" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :var "comb"] [18 :var "step"] [19 :var "src"]]]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

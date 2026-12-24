@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/splice-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:a54d4273d7f43e3596d23c1303fc2866c03fa138cf8971557141452850c5fef6 683
-module meta meta.wasm sha256:9b6da6f5b7d2ed9e8f7f4487931686965db5087979a3a70f46ab50ee900c4ae9 1235 kind=0
+module meta meta.wasm sha256:05b99b75ace99ee858d8cceb46478ace0fda9db75573cb744a1f916ba919b534 1218 kind=0
 module fn fn.wasm sha256:1f2b5e2d91f9892fb1f8d27b89753af6d4a9f4f23fb489054f8e59067c8c5faf 1107 kind=1 arity=70
 leaf meta 0 "eve.vec/splice-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/splice-vec" ["v" "from" "splice-from" "splice-to" "to" "xs"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "v"]] [4 :let "offs" [5 :call "eve.vec/elem-block-offsets" [6 :var "v"]] [7 :let "mid" [8 :any "no-axiom mapv"] [9 :call "eve.vec/build-vec" [10 :var "sio"] [11 :any "no-axiom into"]]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

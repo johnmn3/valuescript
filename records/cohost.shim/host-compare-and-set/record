@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-compare-and-set
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d84721d4f010da29b9798636a41e2e4ee687471d90dd4a938b94760ecc5f22c8 97
-module value value.wasm sha256:3d0aa80469d0faf513c45af2fc7692af093e8a554f94c2ecded53c26cbd1df2d 2544 kind=2
-module meta meta.wasm sha256:506f7d5422368d5a421c598046ad87f18caab30d76d7e829c59c82b335275d37 712 kind=0
+module value value.wasm sha256:bad9b3a6443e608af89783b8c8b350dfa682b89a1deaafe51ce509eed290179e 2260 kind=2
+module meta meta.wasm sha256:fcc506c5a576fd024bb93678121426d477c6c5856e8d543f45a1adaf72d8b03f 702 kind=0
 leaf value 0 "cohost.shim/host-compare-and-set"
 leaf value 1 "compare-and-set!"
 leaf value 2 "cohost.shim/unsupported"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-compare-and-set" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

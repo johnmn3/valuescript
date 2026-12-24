@@ -2,8 +2,8 @@ vs-record 1
 name cohost.hosts.vs/runtime-roots
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:c5aaa999b1d6df9ab73a396b097d90c84efc02861dd7481119c383978a6b4ad0 113
-module value value.wasm sha256:a9401b93fc08f585a32b3e04cfae0832e2ce07a86b7a868a78614436c51b1c80 643 kind=2
-module meta meta.wasm sha256:a8b642f1ffabb789d44b043d3cbae37206568c5ce4a9e994eaea3490c6ab4d86 706 kind=0
+module value value.wasm sha256:d053316bfc4dbac68de4214e56a3c7d80b26567ac5095c9febce9397a33c3bb0 629 kind=2
+module meta meta.wasm sha256:57396db6b6d46928cc8cded58b920698ba12affad041427c92e057e9319cf7d3 696 kind=0
 leaf value 0 "cohost.hosts.vs/runtime-roots"
 leaf value 1 "*print-meta*"
 leaf value 2 "vs.core/rt-dyn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.hosts.vs/runtime-roots" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

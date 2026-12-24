@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/statement-closed?
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:42f2586bd594c94a61c1eb4e51748325dcb8cd02eaddb9b9c1f8faf788d23d25 57
-module meta meta.wasm sha256:075b90beecc8cf65edb976607938ed37042c84cbeb083f1db7bd61606d65f4d7 751 kind=0
+module meta meta.wasm sha256:5455d6b61e15a6768979d98cfe1e5fb701f652ec6e65da2fb6f4719b1a3101e4 735 kind=0
 module fn fn.wasm sha256:dc91628c441e0acab1c3e59d4f72f58863e4505a058e73eba7b6d988ec5531dd 596 kind=1 arity=65
 leaf meta 0 "cohost.sql/statement-closed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/statement-closed?" ["stmt"] [1 :let "c__gdf600406550_0" [2 :any "no-axiom deref"] [3 :let "r__gdf600406550_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf600406550_0"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

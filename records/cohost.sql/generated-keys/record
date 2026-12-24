@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/generated-keys
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:98a9841b989ad80dff5855e0007021f4cb9d812cd45fc0bd754250bd1c3f8ce9 77
-module meta meta.wasm sha256:fd4eb9c56d19705354e4d4fc323c625c5e5d441d72736164501f19ea86c55e8c 745 kind=0
-module fn fn.wasm sha256:68b0128abdb939474ff238291d5173c6f60541d9ab6cd29e449f5081ab338e61 1153 kind=1 arity=65
+module meta meta.wasm sha256:b8b76318fca550cbe3a73e27b737b5a6d0727533fb0e04541eedf82567c1dcbe 729 kind=0
+module fn fn.wasm sha256:90b6d0e4aadbebbf5ce9407209dd5f5c0cda196e68745d50b76ee7832552d50d 1222 kind=1 arity=65
 leaf meta 0 "cohost.sql/generated-keys"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,11 +40,13 @@ leaf fn 18 "\x02:closed?"
 leaf fn 19 "\x02:was-null?"
 leaf fn 20 "zipmap"
 leaf fn 21 "atom"
-leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 22 "vs.core/rt-ds-lit"
+leaf fn 23 "vs.core/rt-ds-put"
+leaf fn 24 "vs.core/rt-kvmap-ds"
 inline cohost.sql/result-set
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :state] [:atom t1]] [:Get t1 [:key :keys] [:or :nil t2]] [:Join t2 [:tuple] [:or :nil t3]] [:Seqable [:or :nil t3] t5] [:Seqable [:or :nil t4] [:tuple t6 t7]] [:Seqable t3 t4]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.sql/generated-keys" ["stmt"] [1 :call "cohost.sql/result-set" [2 :let "or__0" [3 :let "c__gdf2005826718_0" [4 :any "no-axiom deref"] [5 :let "r__gdf2005826718_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf2005826718_0"]]]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :op "vector" []]]] [15 :var "stmt"]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bytes/u32be
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:9ec85f13a0d14134532373ac7101d20d9eb7387864caf9f97b03ed9f4e2a3946 340
-module meta meta.wasm sha256:b7e3708f9b07698ec0df56467e40a296b69b7c69767ac1dba8ce4dc62215911d 821 kind=0
+module meta meta.wasm sha256:e9ccc23775f3d01f6053b0508f2c6d927c5ef213a8db6894b3e5c71ad9aa891c 805 kind=0
 module fn fn.wasm sha256:e5a6933218228444f5732c5ed90a1acc48c814ab84a6f97f4b7bfe1dc1e827b7 1248 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/u32be"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/u32be" ["x"] [1 :let "out" [2 :call "eve.encoding/make-bytes" [3 :const 4]] [4 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

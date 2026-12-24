@@ -2,10 +2,10 @@ vs-record 1
 name cohost.atom/deref-atom
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:21b54539a73182728f91e877393ff830f0799a7f47c9091984bad4c24cecc482 274
-module meta meta.wasm sha256:18caa2ec1dde315f383f367be7a168492020226c15007548006123cef5ae06cc 736 kind=0
+module meta meta.wasm sha256:71fe4040b8bed0526a62ebf77a94743dc6a477530cd72bdb46fd23001a53fa47 720 kind=0
 module value value.wasm sha256:f48c3c2366a08343164e3fb93226159091a7e3a2fb0442c4a585a6aef4b36036 517 kind=2
-module meta.1 meta.1.wasm sha256:6ddd97c60e87d643d900496ef38273883c05257b9ef9c4aee8dc386e3acb7071 696 kind=0
-module fn fn.wasm sha256:29488e5e84606a7c9074332c90cfc4c35c6d6ea5f84deedd037e046c429a74ff 1447 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:1a167f72b273167667530c6a065f5c2e8293f358441464441446c25b8047aaf3 686 kind=0
+module fn fn.wasm sha256:22d4ccb1b9fb950b681849e3b1ea7a4d59d129e023a921d58276c19c1465d539 1163 kind=1 arity=65
 leaf meta 0 "cohost.atom/deref-atom"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/deref-atom" ["a"] [1 :loop [] [2 :let "s" [3 :any "no-axiom deref"] [4 :let "case__0" [5 :let "r__gdf669600225_1" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf669600225_1"]]] [11 :if [12 :any "no-axiom vs.core/num-equals"] [13 :let "r__gdf669600225_2" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf669600225_2"]]] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :any "no-axiom deref"] [22 :recur]]]]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

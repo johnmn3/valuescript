@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/mmap-claim-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:10d20dff3d74e1740cbe9a09d3b15ab4dde96dc3990b0b7db3b14133ab3e9da2 1437
-module meta meta.wasm sha256:ff62341d99b21cfdd4fe18ff5ca794ab617474677a83f7461a8ab8c9768cdf36 1048 kind=0
+module meta meta.wasm sha256:9a326ee2b39533618e5f15005bc73b08f5069e2636782baaa03a5a06432e9d84 1031 kind=0
 module fn fn.wasm sha256:1fb5518399abbc409743cddbefbaa2bc529c7556160027a07d15d6a7cdb9ee7b 3239 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-claim-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/mmap-claim-slot!" ["root-r"] [1 :let "or__0" [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "op < on a non-number"] [6 :let "status-off" [7 :call "eve.atom/worker-slot-offset" [8 :var "i"] [9 :any "op var"]] [10 :let "witness" [11 :call "eve.mem/-cas-i32!" [12 :var "root-r"] [13 :var "status-off"] [14 :any "op var"] [15 :any "op var"]] [16 :if [17 :any "no-axiom =="] [18 :any "op do"] [19 :recur [20 :any "op inc on a non-number"]]]]] [21 :const nil]]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :let "or__1" [26 :loop [["i'1" [27 :const 0]]] [28 :if [29 :any "op < on a non-number"] [30 :let "status" [31 :call "eve.mem/-load-i32" [32 :var "root-r"] [33 :call "eve.atom/worker-slot-offset" [34 :var "i'1"] [35 :any "op var"]]] [36 :if [37 :let "and__0" [38 :any "no-axiom =="] [39 :if [40 :var "and__0"] [41 :call "eve.atom/heartbeat-stale?" [42 :var "root-r"] [43 :var "i'1"]] [44 :var "and__0"]]] [45 :let "witness'1" [46 :call "eve.mem/-cas-i32!" [47 :var "root-r"] [48 :call "eve.atom/worker-slot-offset" [49 :var "i'1"] [50 :any "op var"]] [51 :any "op var"] [52 :any "op var"]] [53 :if [54 :any "no-axiom =="] [55 :any "op do"] [56 :recur [57 :any "op inc on a non-number"]]]] [58 :recur [59 :any "op inc on a non-number"]]]] [60 :const nil]]] [61 :if [62 :var "or__1"] [63 :var "or__1"] [64 :any "op throw"]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.core/*print-dup*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:eaac3d955db5d80601fd26f6f9afe4d1d51c90a73f5e164410b55759cd6e5709 40
 module value value.wasm sha256:2c5d5d737d14bb222c98e2d864e1a0ffad7992beb610ed2796b08e19ff500bff 475 kind=2
-module meta meta.wasm sha256:63e479e6617669c1b4456c57992a4613eb0a06fcfbb485eecf5ca243cbf4cd03 694 kind=0
+module meta meta.wasm sha256:d4ed52ae027f49d9be0598730bf9cb92e2419219969363d2bf0044f2bf9306fe 684 kind=0
 leaf value 0 "cohost.core/*print-dup*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/*print-dup*"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*print-dup*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

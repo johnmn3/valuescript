@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/RT-alength
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e9e49b5f4a30241113288fed7d78703f1ac2a95b57f462fd61c5b819f0e026b2 66
-module value value.wasm sha256:0b6aba3bfdebfcb72b200a9d7b26e5c0aed1a7eee87278e4c89d568154d03319 2498 kind=2
+module value value.wasm sha256:eeabf38c7bc6646a19ae444a8f0e07996e8320aa05fd1cfd8579354461b0a46f 2214 kind=2
 module meta meta.wasm sha256:cd5182205ee0b359cd662fd848f02e6b7f5c322443b3340af002965449ea9f7a 487 kind=0
 leaf value 0 "cohost.shim/RT-alength"
 leaf value 1 "vs.core/char-count"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/RT-alength" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

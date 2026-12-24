@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/core-flush
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3b9a31c420b358ddc09472457c6a3cac6abed3c5c633a58af7f13af6a91c169e 201
-module meta meta.wasm sha256:28e76ce7297feffa6f2119806b25cd04a8cf61fdbe9b3e8e18387ad67b93f369 743 kind=0
+module meta meta.wasm sha256:d535c042b3d05fccb1edd1421d391b499ede368a8f1bbedadede07726e3ea744 733 kind=0
 module fn fn.wasm sha256:7bc26ef7d75247b94838b53af09ac28f31cacd6e1967079e91a1f4f1b9622c6c 2688 kind=1 arity=64
 leaf meta 0 "cohost.shim/core-flush"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/core-flush" [] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

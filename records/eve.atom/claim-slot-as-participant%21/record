@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/claim-slot-as-participant!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ca044ec175d72c06a693ab837378566a39b5fe798388c41119e8adc9c6705e08 333
-module meta meta.wasm sha256:6a32cc7884023b92ec27ad47850ac78e6975c3e42e18ee0295a6a499dd8f4181 1002 kind=0
+module meta meta.wasm sha256:6dfd28465e0e95f3e11eb06819da0880ca0975bd7a794745a1ee1357632a7b8c 985 kind=0
 module fn fn.wasm sha256:5f82b25ca5cf06fbde83802178289635680753d295bc3754bb4306f93a170552 778 kind=1 arity=65
 leaf meta 0 "eve.atom/claim-slot-as-participant!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/claim-slot-as-participant!" ["root-r"] [1 :let "lock-only?" [2 :any "no-axiom not"] [3 :call "eve.atom/with-root-write*" [4 :var "root-r"] [5 :var "lock-only?"] [6 :any "op var"] [7 :fn []]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

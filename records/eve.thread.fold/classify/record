@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.fold/classify
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:4c12fc9a3890cafc84291b6e67e89aa4ae9b40ad4e557ef82230a721fab38419 562
-module meta meta.wasm sha256:4678036ff23134fdd09f1e363f1b2cf4be6b03ca5ba7633d3db19a057dd31886 1031 kind=0
-module fn fn.wasm sha256:8195881eaa280d271b859a4c87b38f3981e8684f5d9bf858aff9965156bd5d91 1989 kind=1 arity=66
+module meta meta.wasm sha256:482e58a50549db7a4efebb544f8f182478ca99988455410c933d68e88facb27b 1015 kind=0
+module fn fn.wasm sha256:c4ffd8a5986143d7d54c4e87e56c6f341dc328567ca5c61af603ac562577890c 1987 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/classify"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,8 +42,8 @@ leaf fn 16 "\x02:parallel"
 leaf fn 17 "true?"
 leaf fn 18 "\x02:par"
 leaf fn 19 "\x02:seq"
-leaf fn 20 "\x02:step"
-leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "\x02:step"
 inline eve.thread.fold/parallel?
 inline eve.thread.fold/registered-key
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:tuple :keyword [:or :keyword :nil]]]]]
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/classify" ["qhead" "form"] [1 :let "k" [2 :call "eve.thread.fold/registered-key" [3 :var "qhead"]] [4 :let "arities" [5 :let "c__gdf464929766_0" [6 :let "r__gdf464929766_1" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf464929766_1"]]] [12 :let "r__gdf464929766_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf464929766_0"]]]] [18 :let "xf?" [19 :let "and__0" [20 :var "k"] [21 :if [22 :var "and__0"] [23 :if [24 :any "no-axiom symbol?"] [25 :any "no-axiom contains?"] [26 :let "and__0'1" [27 :any "no-axiom seq?"] [28 :if [29 :var "and__0'1"] [30 :any "no-axiom contains?"] [31 :var "and__0'1"]]]] [32 :var "and__0"]]] [33 :if [34 :var "xf?"] [35 :any "vector-items"] [36 :any "vector-items"]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

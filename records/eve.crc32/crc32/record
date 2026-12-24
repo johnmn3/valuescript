@@ -2,7 +2,7 @@ vs-record 1
 name eve.crc32/crc32
 source vendor/eve/src/eve/crc32.cljc
 span sha256:e2c10bb67dde6acc4b5807d60b22a01fcd80c4a6dace69f7faa4d9ff6b2e3bba 547
-module meta meta.wasm sha256:e67f63d3b66df17ba45dede6e866d7252192f68a7d424065cbd3b85f9e619560 890 kind=0
+module meta meta.wasm sha256:fa646617bbb17a844ef8e9ea466899655041342bd1ba435c4e962f84b517b2c5 874 kind=0
 module fn fn.wasm sha256:7cfa1fed2f59d98da1176e28abda96ae40c48ba50f28822c54d2b8fa17bbb933 713 kind=1 arity=67
 leaf meta 0 "eve.crc32/crc32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crc32/crc32" ["b" "off" "len"] [1 :let "c" [2 :call "vs.interop/construct" [3 :const :other]] [4 :any "op do"]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

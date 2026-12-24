@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/arr?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c939b8b7034b21d670ddc2becf2b1a7cb557abb2bb85d67db888275f6103ea75 78
-module value value.wasm sha256:f4048c5f1dde547fc0c5284c4f52c5ed782446f2a2ca8702e293f53d47bf4457 2660 kind=2
-module meta meta.wasm sha256:cc0594a3c2d6735d948a21d4ca5dbca7d2524e25575b71ee59fd28a283598e10 680 kind=0
+module value value.wasm sha256:e4753d6a19e28e2c8c15432064f8215d48350a39eb0fb5ca9283d9325beb2fa4 2376 kind=2
+module meta meta.wasm sha256:89154018c30b20c2b043adba935c5c3d522cf0cc58abbb915297ad132d4b2352 670 kind=0
 leaf value 0 "cohost.shim/arr?"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/arr?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

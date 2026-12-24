@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/lookup-or-create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:dc230bd4282234f39c9b6cbcaf06ec13d2529c35aad0c692e363f6a8797d1ec6 523
-module meta meta.wasm sha256:01ef1aef202756a961d22561fef49fcc3a137fc907d624c58e1c032c5463dc36 928 kind=0
+module meta meta.wasm sha256:eead76661ed7d0aac27e211332c3b248c2e996d9c1f75833b84f7420ae4886cc 912 kind=0
 module fn fn.wasm sha256:3c425841773218035435236909c7f9d65dda8ffe071231fec8e02cb4b7a70dbb 1474 kind=1 arity=67
 leaf meta 0 "eve.atom/lookup-or-create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/lookup-or-create-mmap-atom!" ["domain" "kw-str" "initial-val"] [1 :let "cache" [2 :call "eve.atom/-registry-cache" [3 :var "domain"]] [4 :let "ds" [5 :call "eve.atom/atom-domain-state" [6 :var "domain"]] [7 :let "if_let__0" [8 :let "c__gdf1227895238_0" [9 :any "no-axiom deref"] [10 :let "k__gdf1227895238_0" [11 :var "kw-str"] [12 :let "r__gdf1227895238_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1227895238_0"]]]]] [18 :if [19 :var "if_let__0"] [20 :let "cached-idx" [21 :var "if_let__0"] [22 :call "eve.atom/MmapAtom--vs-new" [23 :var "ds"] [24 :var "cached-idx"]]] [25 :let "reg" [26 :call "eve.atom/read-registry" [27 :var "ds"]] [28 :let "if_let__0'1" [29 :let "r__gdf1227895238_1" [30 :any "no-axiom vs.core/rt-get-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--get--2"] [34 :var "r__gdf1227895238_1"]]] [35 :if [36 :var "if_let__0'1"] [37 :let "slot-idx" [38 :var "if_let__0'1"] [39 :any "op do"]] [40 :call "eve.atom/create-mmap-atom!" [41 :var "domain"] [42 :var "kw-str"] [43 :var "initial-val"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

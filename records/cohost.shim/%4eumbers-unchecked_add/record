@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Numbers-unchecked_add
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1b2e38ac9bd1857c8d866592f8c8a3c64aa1a0601c1a96c7a71c2abb06604b11 54
-module value value.wasm sha256:a759f543ff94ae21e61b6eb2d781d0a5212d61bb981fa27a09ec0c3e66719c9e 2512 kind=2
+module value value.wasm sha256:9ccf82d67ca75a96f309396c2a9cadddbab97f3c7ceb468f58165f9297f9e50e 2228 kind=2
 module meta meta.wasm sha256:f97a8a915b6999aed1a75dd5ebfcf43d82dd1a2cad7c35c80b5a122269fe97c7 498 kind=0
 leaf value 0 "cohost.shim/Numbers-unchecked_add"
 leaf value 1 "vs.core/num-add"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Numbers-unchecked_add" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

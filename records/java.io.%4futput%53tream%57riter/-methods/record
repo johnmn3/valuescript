@@ -3,7 +3,7 @@ name java.io.OutputStreamWriter/-methods
 source src/java/io/OutputStreamWriter.vs
 span sha256:1215538f91cd59c198a3f10af4795b6c89c297fb82ce2779bf72b8a5a9fe59c9 1083
 order 1
-module fn fn.wasm sha256:b6a36bc73d19dd70d205f778690b895aec99cf549836bd72b52662cefc0b203b 795 kind=1 arity=64
+module fn fn.wasm sha256:fb5878a569ffc3e54fd357295f0f93fc0b4c7e7701f2e8bb2b72b18a6fcb5dc8 860 kind=1 arity=64
 leaf fn 0 "-writeStr"
 leaf fn 1 "clo-7e1b97fee8b4a451"
 leaf fn 2 "flush"
@@ -12,10 +12,12 @@ leaf fn 4 "close"
 leaf fn 5 "clo-d4d77a604715ed70"
 leaf fn 6 "getEncoding"
 leaf fn 7 "clo-91cec16a53904011"
-leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 8 "vs.core/rt-ds-lit"
+leaf fn 9 "vs.core/rt-ds-put"
+leaf fn 10 "vs.core/rt-kvmap-ds"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.OutputStreamWriter/-methods" [] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

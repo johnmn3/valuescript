@@ -4,9 +4,9 @@ source src/vs/wasm/backend.vs
 span sha256:d87b97c60fc549cab0c3b2793f9eae8fc5ecc95cfc3e33994857981b9b9aa4b0 136
 module fn fn.wasm sha256:fd6d9ed27b05be93bd10c765fb8b8435b7f7ba5a149b3df6dcbdcf7c3321774b 369 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-loop-at"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-loop-value" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-emit-loop-at" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :const -1]]]
 cost none :callee 1
 layout none
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

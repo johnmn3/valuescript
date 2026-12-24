@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/drop
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:17f1305c0e40c08ff8c1d38593e35b13a5af866b6598718b6278c03cb9585a20 861
-module meta meta.wasm sha256:c69a6c7b44ce5a436184b1695a97f90f285a6fb93ee2b1e2075f503e2bde693c 955 kind=0
+module meta meta.wasm sha256:2924e096aaee950411a3c71e93a6807c6279f8a1ab18ce25a5e0b210d510b1b7 1036 kind=0
 module fn fn.wasm sha256:b05d08c5d1f62ce498a239014e10afa0909615dfe2102b813f8011ee62f763ba 550 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:5beab0bd6eab61dbd11f7032486c4152d1060eac5fa23fc495ce7fb10b002b97 1653 kind=1 arity=66
 leaf meta 0 "cohost.core/drop"
@@ -23,8 +23,11 @@ leaf meta 14 "Returns a laziness-preserving sequence of all but the first n item
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-c1daf3671a48b12d"
 leaf fn.1 0 "\x01clojure.lang.IDrop"
 leaf fn.1 1 "cohost.shim/instance-of?"
@@ -49,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/drop" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name vs.wasm.encode/typed-bodies!
 source src/vs/wasm/encode.vs
 span sha256:c228d59c8da0f53b009df7228b72015561606341a9f07e7bb0241de30c8688e7 1595
 module fn fn.wasm sha256:2704e9e84658b59e67ca6ef19c13e01a5301f58e0c5a96f25094926832e41295 1542 kind=1
-module clo-bf2f5870a94ad5df clo-bf2f5870a94ad5df.wasm sha256:bfa8b8e3ddc454ca9c06503bc8a4cc414abfb2747ebc1ec465458d578b35a222 1444 kind=1 cid=clo-bf2f5870a94ad5df capc=1 argc=1
+module clo-bf2f5870a94ad5df clo-bf2f5870a94ad5df.wasm sha256:6d35bb292b76b245424efb71109f4084a2b46daaa15be6bdf017cdf1cfbfc867 1438 kind=1 cid=clo-bf2f5870a94ad5df capc=1 argc=1
 module clo-a79053f934713081 clo-a79053f934713081.wasm sha256:2ccebde1f4c21fcd3f121f0ba3be8218635651e015eb4c74c3d918b4dc8bf4dd 613 kind=1 cid=clo-a79053f934713081 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "count"
@@ -58,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/typed-bodies!" ["st" "dt" "arity" "positions" "efi" "tp"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

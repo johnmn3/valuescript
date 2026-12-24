@@ -2,10 +2,10 @@ vs-record 1
 name cohost.atom/register-conveying!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:c80df26024aa8bbb7657d51eb2ea039a32c7c6e5f8941ab9e8a3c9883f7c07dc 343
-module meta meta.wasm sha256:ca1f434ba8caf1c19c362c5bd3fd3d396c9f79d7f877fddd9c6a2872095746f7 923 kind=0
+module meta meta.wasm sha256:57cc9a57157f76265ce06e883a56797e75b8c1dc93fb60a8bd79651efcd3ea22 907 kind=0
 module value value.wasm sha256:dbe608cfb0be003f5c21974422a39c67c98cfee03a685e49bba79849e2f4895e 526 kind=2
-module meta.1 meta.1.wasm sha256:38456eee0b8aa29d849d395fbf1d210737542d8d34e1b8d6f94c15a8c8facaaf 714 kind=0
-module fn fn.wasm sha256:6ee065e95f9bc261f7bd622f42a504388b338f0bfbe9c171e2e91a89761c2bee 1150 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:c2c9f61f7e635840baa43d18ffc1a048c34f9a0d1439940129d682b27cb6575e 704 kind=0
+module fn fn.wasm sha256:b54e07580f56fd5338b732dd62690fa814ca7a0df9c8871430a76f3c8640460f 1068 kind=1 arity=65
 leaf meta 0 "cohost.atom/register-conveying!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,20 +47,17 @@ leaf fn 4 "\x02:meta"
 leaf fn 5 "\x02:eve/conveys"
 leaf fn 6 "true?"
 leaf fn 7 "cohost.atom/frame-handle"
-leaf fn 8 "vs.core/rt-win-open"
-leaf fn 9 "vs.core/rt-win-q1"
-leaf fn 10 "vs.core/rt-win-q2"
-leaf fn 11 "cohost.atom/conveying"
-leaf fn 12 "lookup-value"
-leaf fn 13 "clo-525a90900b56d275"
-leaf fn 14 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 15 "cohost.atom/convey-frame"
-leaf fn 16 "make-fn-value"
-leaf fn 17 "cohost.thread/set-capture-hook!"
+leaf fn 8 "cohost.atom/conveying"
+leaf fn 9 "lookup-value"
+leaf fn 10 "clo-525a90900b56d275"
+leaf fn 11 "vs.core/prog-h-state-swap-plain2"
+leaf fn 12 "cohost.atom/convey-frame"
+leaf fn 13 "make-fn-value"
+leaf fn 14 "cohost.thread/set-capture-hook!"
 inline cohost.atom/conveying?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :state] [:atom t3]] [:Get t0 [:key :state] [:atom t7]] [:Get t1 [:key :eve/conveys] t2] [:Get t3 [:key :eve] t4] [:Get t3 [:key :frame] [:or :nil t5]] [:Get t3 [:key :kind] t6] [:Get t7 [:key :meta] t1] [:Join t6 :keyword t8]] [:fn [[t0] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.atom/register-conveying!" ["a"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

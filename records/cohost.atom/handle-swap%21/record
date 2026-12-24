@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/handle-swap!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:f3d7c8738d69bb53fe2e758589cf4b3213e87d6b4a6428ea2ff55d516e1c14b2 476
-module meta meta.wasm sha256:45cafdb72e70bbb41508a075ac58f0522bf36f64ca867976559f250fff13b542 1225 kind=0
+module meta meta.wasm sha256:42efcb01257d6d436f9de845d5fe8b69e1dfb0592834b731e69d00faab2d628e 1209 kind=0
 module fn fn.wasm sha256:640181b2fe298feae54d78af1c868915a8b1cac32d58caec2687b5a9fe022ffc 805 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.atom/handle-swap!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/handle-swap!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

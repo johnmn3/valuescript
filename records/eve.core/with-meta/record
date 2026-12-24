@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/with-meta
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:729ccd6a377abf2285a0b22e0122884a3902eeaed67f8d0fa94544d6d1955cf7 39
-module meta meta.wasm sha256:c5fbab21e160092fec77339c77883c414d8a3242573303d00984b1e057354a12 738 kind=0
+module meta meta.wasm sha256:dc41e4cbf5e14a4c05003694ee3c32213833545fc2fcacd10236efbd016d0a66 721 kind=0
 module value value.wasm sha256:dae9a2ceec58514086da1e6dcb7211e8d7181a60cfeba549e68b0d88df5e23f9 510 kind=2
-module meta.1 meta.1.wasm sha256:493062cc1933f241a3ab4b661b6314a0a7e32b68396c364e5369ddd2c7416937 685 kind=0
+module meta.1 meta.1.wasm sha256:951b5bc758641a3af5050ddedbb7b2fe970c68508d53f9161823d05b976feb85 675 kind=0
 module fn fn.wasm sha256:bc58c027d42a123f5089ac5866037a155b6117a8e98b0cc5044e4a151be593a3 521 kind=1 arity=66
 leaf meta 0 "eve.core/with-meta"
 leaf meta 1 "vs.core/rt-var-of"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/with-meta" ["o" "m"] [1 :call "eve.core/-with-meta" [2 :var "o"] [3 :var "m"]]]
 cost none :callee 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

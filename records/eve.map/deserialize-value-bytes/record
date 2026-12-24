@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/deserialize-value-bytes
 source vendor/eve/src/eve/map.cljc
 span sha256:2954966f87007ac33c9401d7891aa1e7057e2c8921351954c40daff71cb8aa78 159
-module meta meta.wasm sha256:8e85d4db07bfc7eaa0954ea7302b1f81a161bf48a9e82a345edd32e48ca682bb 948 kind=0
+module meta meta.wasm sha256:22a3452b71f799394ec92638e37b362fa26dd9c40fc9f59e156f40ac7c5a23a6 931 kind=0
 module fn fn.wasm sha256:766ffe8cff406009daa31bae80053e26cb15f4f9f99df7f2288516e1b81d7b21 502 kind=1 arity=66
 leaf meta 0 "eve.map/deserialize-value-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/deserialize-value-bytes" ["val-bytes" "sio"] [1 :call "eve.codec/decode" [2 :var "sio"] [3 :var "val-bytes"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

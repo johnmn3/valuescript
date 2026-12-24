@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/nn
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2e6d6f224e68a124dded32cfba94310fb2abe1fc4d96d9425690b2fd392048dc 84
-module meta meta.wasm sha256:af1491c0ca77de8d83b08afcb690555146383ac66f9b01d31de6f7bac22a9b52 780 kind=0
+module meta meta.wasm sha256:d05b4d3e16d1cbc57345247ee8a9433540c1157a722d15a871c6038cadb8e36c 763 kind=0
 module value value.wasm sha256:dfcf760d0bdff8735ac42c66225890bdd53dbcc6177f7419ed18f65f10efafce 509 kind=2
-module meta.1 meta.1.wasm sha256:f32981572905bd901ef9c9b50620c24aa2684c302f184fda8c94b75a5573cf0e 680 kind=0
+module meta.1 meta.1.wasm sha256:36c570eddf1d121b1a78a08466ca2424ba06803aecfcd31f88cb515d4b8fa045 670 kind=0
 module fn fn.wasm sha256:d88d9c7558c1de4e4df25160244487113ac615cbca31e78e76ef24e337781fed 672 kind=1 arity=65
 leaf meta 0 "cohost.shim/nn"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/nn" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :any "op throw"] [4 :var "x"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

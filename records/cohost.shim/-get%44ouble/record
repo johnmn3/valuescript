@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getDouble
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5cde97211152d39d7d4d874bb0114516b93c12a282e5d867553dbff39fc13f3d 85
-module value value.wasm sha256:15e51b5c4f53bea219fbe6e6f9ab76d437cc52f078568c62388439a684a9ef4e 628 kind=2
+module value value.wasm sha256:26f9664e4cfd2af4c8b580805b053f6f4875b6be07b799cda3de2467105e540c 622 kind=2
 module meta meta.wasm sha256:c8a800246613dc5f6bb05c88eacc12f527c9b8f8bbe305a6cd4d0405ec2cbffc 487 kind=0
 leaf value 0 "cohost.shim/-getDouble"
 leaf value 1 "getDouble"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getDouble" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

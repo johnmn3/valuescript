@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/writer-over
 source vendor/cohost/src/cohost/io.cljc
 span sha256:754f00590c3bcfd00b13e219ba0e61eca9404e2f6622c07cbcfc99b07f5fde85 116
-module meta meta.wasm sha256:ec89a120868e96e96736a2405305bdfc36d40a87783c043925688a37b2ad0f66 767 kind=0
-module fn fn.wasm sha256:2c3a4178379f91d86f66a22235ba9b91b5a36173b944667bcbdcc8d1f9108aca 680 kind=1 arity=67
+module meta meta.wasm sha256:b5dbb840078c2c714ffcbddce1fcf71cb7590cc6e8c8398c3355a7fd7266c95f 750 kind=0
+module fn fn.wasm sha256:fc8752654b4afee83abbce8a0aae62dfa6dfcf23874076907d9988eaf85bcce9 745 kind=1 arity=67
 leaf meta 0 "cohost.io/writer-over"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,12 +25,14 @@ leaf fn 1 "cohost.io/new-text-buf"
 leaf fn 2 "\x02:closed?"
 leaf fn 3 "\x02:file"
 leaf fn 4 "\x02:out"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "atom"
-leaf fn 7 "cohost.io/value"
+leaf fn 5 "vs.core/rt-ds-lit"
+leaf fn 6 "vs.core/rt-ds-put"
+leaf fn 7 "vs.core/rt-kvmap-ds"
+leaf fn 8 "atom"
+leaf fn 9 "cohost.io/value"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.io/writer-over" ["kind" "file" "out"] [1 :call "cohost.io/value" [2 :var "kind"] [3 :any "no-axiom atom"]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

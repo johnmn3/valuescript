@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/rs-next!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:73df0c9291f5d6611e592bfc641d3256960beedb5e0c4d1a228a6f1533d5e2fb 117
-module meta meta.wasm sha256:f1ceb2cf15d954f72664a7250ddc501ecffb682dba88d17febdbcaf742804d2e 731 kind=0
+module meta meta.wasm sha256:e36bd97907376f17cff205a91d34cc819d30c69cd4a77a1da48df72fb8c062fa 715 kind=0
 module fn fn.wasm sha256:a5c523f57d864c9daeea75dd83b117eadfd00d9c35432403a9c3c70e27f718be 942 kind=1 arity=65
 leaf meta 0 "cohost.sql/rs-next!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/rs-next!" ["rs"] [1 :let "st" [2 :let "r__gdf192114391_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf192114391_0"]]] [8 :let "i" [9 :op "inc" ["raw"] [10 :let "c__gdf192114391_1" [11 :any "no-axiom deref"] [12 :let "r__gdf192114391_1" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf192114391_1"]]]]] [18 :any "op do"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

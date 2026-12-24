@@ -5,12 +5,12 @@ span sha256:eccd43ebb6274eda3d05c453f56a87058c1e3b116f82ee63c2e608d24f83667b 153
 order 1
 module value value.wasm sha256:0fb42dba7ac412e5555e841b9295af48a258dc3b762267a16f263fb9e14d3563 695 kind=2
 module meta meta.wasm sha256:a117a9c11110231d48dee9774d74757e83e16ef6626b85cf8f26ac429da186c8 504 kind=0
-module meta.1 meta.1.wasm sha256:3bb518bcce4c5302484732a704bc7926a87728d5c9a541afb3b4c95fe3c7f826 802 kind=0
-module meta.2 meta.2.wasm sha256:1954fbabe4112a83dff840ff4ffe6b6811d8275a813f2487fbb4ae67f8c0997f 790 kind=0
-module meta.3 meta.3.wasm sha256:f6e7160def4ffb42d09451e06bc4606cc501d1e7c5d3bc3e7998960f1a77f333 848 kind=0
+module meta.1 meta.1.wasm sha256:a9d70546f743ea8eb9dc33ee4005292a497e8f7139c51b79ba02af0002abfe0e 785 kind=0
+module meta.2 meta.2.wasm sha256:1bde63fd368c6b669074e760624f37a4903cb0647b2297b6d68ce1d1813699ea 773 kind=0
+module meta.3 meta.3.wasm sha256:30142dab4fe07aa29637bd61da392e70a2b0760ed8cf8761e5a4c56cc52d423c 831 kind=0
 module meta.4 meta.4.wasm sha256:7f16471e344ca4996f20eec308c7171765e1f1bde6374f86cd1e8c108b289da3 634 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:fff526908a2f95e742349179bbc38d91482d8ff1e5233b763a9821629965c0dd 763 kind=0
+module meta.6 meta.6.wasm sha256:f83ff5f05e3b76d653d1b4fc3590220185c22f2b99962ee26936275d930a670a 747 kind=0
 leaf value 0 "cohost.io/BufferedReaderValue--vs-shape"
 leaf value 1 "cohost.io/BufferedReaderValue"
 leaf value 2 "kind"
@@ -104,4 +104,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/BufferedReaderValue--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

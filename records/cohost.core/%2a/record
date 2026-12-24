@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:10e4b1613a441a8e69b30371ed78b64a8996eb16010d9571a695d5af255b6bc8 403
-module meta meta.wasm sha256:41312f0aff8cad982441bed3203d0a104db7f74184f717dcf65ea57024fdf996 1009 kind=0
+module meta meta.wasm sha256:7e0827b7bcfb9c9a2d12aaf65fdd120eb4084d06acc45af187317112d8fa4165 1090 kind=0
 module fn fn.wasm sha256:29e4a54995ae37df536c067cc3cda952aa78e9430d31f8ab52644230c0ae34f4 393 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:893c4eea9f4965472a9314a5916564fe4b63fef133944833c31716f70bd66ced 2864 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:41d0feda6dec2624157ab600bb94c8b8513832120da869a06d8579ab65673952 536 kind=1 arity=66
@@ -29,8 +29,11 @@ leaf meta 19 "\x01unchecked_multiply"
 leaf meta 20 "cohost.core/nary-inline"
 leaf meta 21 "\x02:added"
 leaf meta 22 "1.2"
-leaf meta 23 "merge"
-leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-kvmap-ds"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.shim/Util-identical"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "\x01java.lang.Number"
@@ -78,4 +81,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

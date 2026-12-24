@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/sequence
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:36f6e933ceefdc649aba1ab090ca39937a27e55dfad6e238bf47d53cb45a30eb 1193
-module meta meta.wasm sha256:9661ab95b0597c2af1526af1c75b57106ea51a1d16f5d9f00c55d2e48a97abfe 1348 kind=0
+module meta meta.wasm sha256:5a64339f309c036032acb9c259055b25ac2b90be2dea748c19d395cfde24d6eb 1430 kind=0
 module fn fn.wasm sha256:5225f912c3dac27ba4a490efcbd60d2e64b23e0cbdea23f1b6b708b891d9921f 754 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:1f7a782a79711f32231d99dc9c497d975e6158802b09a71234afc2d54843a862 4013 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:7a94aade44d0aac939723af7eb9c36fe03b37b24da30273fbd20955455f4d11b 3587 kind=1 arity=66
 leaf meta 0 "cohost.core/sequence"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,8 +25,11 @@ leaf meta 16 "Coerces coll to a (possibly empty) sequence, if it is not already\
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "\x02:static"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-kvmap-ds"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.ISeq"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.core/seq"
@@ -74,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/sequence" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

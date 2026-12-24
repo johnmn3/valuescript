@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getAuthority
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0cc5610826b559ec3cdcfee21a15050cd0ea5db6573e64c51ae12ab5f3d89412 78
-module value value.wasm sha256:02192bf93f52793ae6de0177db866c223d40c8ea283f97ec7d34d4e8c630a76e 660 kind=2
+module value value.wasm sha256:81cf711a56007b93a2813625c9601a28ac53482873e515a2d651cb1ed711b4b9 650 kind=2
 module meta meta.wasm sha256:326c6e981e96a85bfa9cfb2ba9314d96f704c8b2f3840d64d9943bc598018a77 490 kind=0
 leaf value 0 "cohost.shim/-getAuthority"
 leaf value 1 "getAuthority"
@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getAuthority" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

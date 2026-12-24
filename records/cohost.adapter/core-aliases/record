@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/core-aliases
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:58a8ed473ad2e131f13d54edcace36e25d6aaaea04a5e40f8e9730d641e78369 51
-module meta meta.wasm sha256:29bc02a4f97200a465cb4490c7dc5c91261668754f790b17ab0f6a6f62408438 730 kind=0
-module fn fn.wasm sha256:1f2fa8f8634f5ed2128450e90cdbad7ffedc96ce498494a4286e068f653e1d72 1682 kind=1 arity=64
+module meta meta.wasm sha256:d2f4f129b6ac5eed17b8a42ca7df8fbc290ee58cb6f629fa5b4513ddd9630e5f 714 kind=0
+module fn fn.wasm sha256:973cc28d70c36a3df466257abb30b2e765d6d680c054b942cd75cb1be5466c94 1540 kind=1 arity=64
 leaf meta 0 "cohost.adapter/core-aliases"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/core-aliases" [] [1 :let "or__0" [2 :call "cohost.adapter/cap" [3 :const :other]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom vs.core/rt-setof-own"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

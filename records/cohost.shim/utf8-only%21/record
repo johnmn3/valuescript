@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/utf8-only!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bb8b92acb770263e55d3f97e5df7455f25579cb1a971502b033dde3c6f8b5270 397
-module meta meta.wasm sha256:ecf1a7b44b928d7e54a078878b2453da8f4ba63478659559e1ed92326e4f73cf 938 kind=0
+module meta meta.wasm sha256:ed47ea8cba2b9c8f299b097d45eedc37b4da5867e98cfed9747ce33dc4adebd9 921 kind=0
 module fn fn.wasm sha256:86c79b343b2a0363e712ce079aa0547407e6ead457ed003156658f3ee7401697 1286 kind=1 arity=65
 leaf meta 0 "cohost.shim/utf8-only!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/utf8-only!" ["cs"] [1 :if [2 :var "cs"] [3 :let "n" [4 :let "callee__v" [5 :any "op var"] [6 :any "op call"]] [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]]] [11 :const nil]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

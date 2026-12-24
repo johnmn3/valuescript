@@ -3,7 +3,7 @@ name eve.core/__form55
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e2ce01e00542f9e2f85e9a4467027021cf5a9d2a40fdb457d8ce36e8e4924057 102
 module meta meta.wasm sha256:c18e437d1e3dbec20b02d8b09864c53525717e6a9636af7996662e9c856ae6da 508 kind=0
-module meta.1 meta.1.wasm sha256:07cdafec30b2c2bdcb3ac69ce2e3421b7d09a657f8fe0dc217a37ea5cf57d9a6 1080 kind=0
+module meta.1 meta.1.wasm sha256:84fe416aadb34f8af690a67a4d5b7fc49aad4c8b4aec6974c29a1ba17f289835 998 kind=0
 leaf meta 0 "eve.core/IFn"
 leaf meta 1 "lookup-value"
 leaf meta 2 "default"
@@ -16,14 +16,11 @@ leaf meta.1 4 "clo-39f630a6e766f18e"
 leaf meta.1 5 "clo-2143afa6ccc5c264"
 leaf meta.1 6 "cons"
 leaf meta.1 7 "make-arity-fn"
-leaf meta.1 8 "vs.core/rt-win-open"
-leaf meta.1 9 "vs.core/rt-win-q1"
-leaf meta.1 10 "vs.core/rt-win-q2"
-leaf meta.1 11 "eve.core/IFn"
-leaf meta.1 12 "lookup-value"
-leaf meta.1 13 "clo-b4d90c5774297c21"
-leaf meta.1 14 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.1 15 "-invoke"
-leaf meta.1 16 "vs.core/prog-h-ptab-put!"
+leaf meta.1 8 "eve.core/IFn"
+leaf meta.1 9 "lookup-value"
+leaf meta.1 10 "clo-b4d90c5774297c21"
+leaf meta.1 11 "vs.core/prog-h-state-swap-plain2"
+leaf meta.1 12 "-invoke"
+leaf meta.1 13 "vs.core/prog-h-ptab-put!"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

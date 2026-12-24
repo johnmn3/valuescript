@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.portable-crypto/x25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:6f79a0a427d0ba7ce9358fb958eecd29d751b7395905d34ec6e454c90bb05113 133
-module meta meta.wasm sha256:8ffee10d13f4cf6ed0a2da478f3e5c9f9aa62867541951ce49e63c5ef3066dde 897 kind=0
+module meta meta.wasm sha256:63a93b7bcf8ab83e62c3003e99265a183f24edea0203fc2641be3381e1904be0 881 kind=0
 module fn fn.wasm sha256:975827b3e2e21b382030079aa1b76ca68fcdc72331283490a67d585f6d8cb81e 497 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/x25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.portable-crypto/x25519" ["k" "u"] [1 :call "eve.net.ed25519/x25519" [2 :any "no-axiom vec"] [3 :any "no-axiom vec"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

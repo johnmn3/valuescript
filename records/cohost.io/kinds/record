@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/kinds
 source vendor/cohost/src/cohost/io.cljc
 span sha256:6c0b45a157af5645fd83f94c253cdbcb8d0a3914cff46ab2be395666fd1d5057 1585
-module value value.wasm sha256:82dd85213966afa1d3165f0f4fd030744bd5682aeb0419a9fce0c32c978b0535 2300 kind=2
+module value value.wasm sha256:92f0e2c5da0f2ab39c8ca6a6fb30f8ca4a35a14608fd63c7539db27fa52fd2cd 2465 kind=2
 module meta meta.wasm sha256:bd7bd9f35cd0ddf80f7806cd94d47c1fb08d844a9c7c17e81ab930c4ceb31207 480 kind=0
 leaf value 0 "cohost.io/kinds"
 leaf value 1 "\x02:cohost.io/file"
@@ -58,8 +58,10 @@ leaf value 50 "\x02:cohost.io/socket-output"
 leaf value 51 "\x02:cohost.io/socket-reader"
 leaf value 52 "\x02:cohost.io/host-writer"
 leaf value 53 "\x02:cohost.io/host-reader"
-leaf value 54 "vs.core/rt-kvmap-own"
-leaf value 55 "vs.core/rt-def-set!"
+leaf value 54 "vs.core/rt-ds-lit"
+leaf value 55 "vs.core/rt-ds-put"
+leaf value 56 "vs.core/rt-kvmap-ds"
+leaf value 57 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.io/kinds"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -68,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/kinds" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/RT-doubleCast
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b58da948ea5d0e03ce370febbe86f3ac6cb75050abae2a9cb9c447f2c902011a 63
-module value value.wasm sha256:fceebba98c4f0cdf07beef9562c7d69bf30e4d6a9dfc5ee55b9076e8e4cee7d8 3986 kind=2
+module value value.wasm sha256:c5c2a8d5583c980fb2db5e7156876fb54ca06cd0c76e5f807d6f8a6671c95291 3418 kind=2
 module meta meta.wasm sha256:656c6e86631cebbc86f7833f8c26249b48fe1e2696f4b8b48e8f106595bfb99b 490 kind=0
 leaf value 0 "cohost.shim/RT-doubleCast"
 leaf value 1 "identity"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/RT-doubleCast" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

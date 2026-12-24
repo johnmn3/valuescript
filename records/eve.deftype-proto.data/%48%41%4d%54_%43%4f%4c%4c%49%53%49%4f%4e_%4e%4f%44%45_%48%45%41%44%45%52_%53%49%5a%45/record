@@ -3,7 +3,7 @@ name eve.deftype-proto.data/HAMT_COLLISION_NODE_HEADER_SIZE
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:223a89ff628babd0509390d42823397e61f07df7b9ca494d03ccd01c629a3a0a 47
 module value value.wasm sha256:9abd75154f4668feeea10bfc13a65eb25fef8044e5be605b3d33b8f624d7bea8 492 kind=2
-module meta meta.wasm sha256:e65baf0247bcb1158ee2ea14b2864632144533fd10a6e2d79def9fc2e6ebe253 754 kind=0
+module meta meta.wasm sha256:bf0d06ef0199b6e420a90a2da96b20976035c99e38e27bcdabb856928c575b07 744 kind=0
 leaf value 0 "eve.deftype-proto.data/HAMT_COLLISION_NODE_HEADER_SIZE"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/HAMT_COLLISION_NODE_HEADER_SIZE"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/HAMT_COLLISION_NODE_HEADER_SIZE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

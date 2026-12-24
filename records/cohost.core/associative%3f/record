@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/associative?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4975d95ef8e76900efb0452c3e44d028e24d70e9112c28747e45d2c2315f0d0a 187
-module meta meta.wasm sha256:51f6191455057d3a083a9a9b234466a516fb53c755e85a679628d7286e8a781b 857 kind=0
+module meta meta.wasm sha256:03ba60b5f8c956d982b51768328d7a5c9e22ae4e01986fd1ddc066485614cb71 938 kind=0
 module fn fn.wasm sha256:66ffff296510e220fd085e2e568a9a9ee9f2fcd4920c048db4dd7009d85c315e 486 kind=1 arity=65
 leaf meta 0 "cohost.core/associative?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns true if coll implements Associative"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.Associative"
 leaf fn 1 "cohost.shim/instance-of?"
 inline cohost.core/is$clojure_lang_Associative
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/associative?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

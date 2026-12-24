@@ -3,8 +3,8 @@ name cohost.shim/new-OutputStreamWriter
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0672ba17f24c1c7f13bffd199c1b13b5da94bcbf4ad613a902b556dc5c53eb8b 136
 module meta meta.wasm sha256:7fe1771e599e509b4713585bf1410f922d8838b49b5491a98d6d179af10d03ec 502 kind=0
-module fn fn.wasm sha256:ea39e6c19e49e6f5b879abcc95c11cf8008573f798373464335a3288d5c03eb3 658 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:25a1c8e0af7607a82ddffd2e161d323c48c0579e45e2f90cb23c77fa902ea4aa 1533 kind=1 arity=66
+module fn fn.wasm sha256:c003c22f5f4071f89d68d4a6667845a2916d4f02872279b8c37746a01d867521 724 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:6ee10ffbf15e82ab064bbb1ba6d0ceaa9a61493463c3175c5ce7c7ef1a509041 1598 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-OutputStreamWriter"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -14,9 +14,11 @@ leaf fn 2 "cohost.io/new-text-buf"
 leaf fn 3 "\x02:closed?"
 leaf fn 4 "\x02:file"
 leaf fn 5 "\x02:out"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "atom"
-leaf fn 8 "cohost.io/value"
+leaf fn 6 "vs.core/rt-ds-lit"
+leaf fn 7 "vs.core/rt-ds-put"
+leaf fn 8 "vs.core/rt-kvmap-ds"
+leaf fn 9 "atom"
+leaf fn 10 "cohost.io/value"
 leaf fn.1 0 "cohost.shim/h-upper-case"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "string?"
@@ -40,9 +42,11 @@ leaf fn.1 19 "cohost.io/new-text-buf"
 leaf fn.1 20 "\x02:closed?"
 leaf fn.1 21 "\x02:file"
 leaf fn.1 22 "\x02:out"
-leaf fn.1 23 "vs.core/rt-kvmap-own"
-leaf fn.1 24 "atom"
-leaf fn.1 25 "cohost.io/value"
+leaf fn.1 23 "vs.core/rt-ds-lit"
+leaf fn.1 24 "vs.core/rt-ds-put"
+leaf fn.1 25 "vs.core/rt-kvmap-ds"
+leaf fn.1 26 "atom"
+leaf fn.1 27 "cohost.io/value"
 inline cohost.io/output-stream-writer
 inline cohost.shim/utf8-only!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t2 [:key :name] t3] [:Join t2 t3 t4]] [:fn [[t0] [:any :call-any]] [[t1 [:or :nil t2]] [:any :call-any]]]]
@@ -50,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/new-OutputStreamWriter" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

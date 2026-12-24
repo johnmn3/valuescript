@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/bit-set
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9c1731c75b8fb9a73883bdc18b858d5ebc1f8b276cb699228bfc7fb8079a653a 168
-module meta meta.wasm sha256:7dbc95463f68c4013b171b23ca148cf7ffde7d862e85d7f56ff055ac791f13ec 829 kind=0
+module meta meta.wasm sha256:4e2b193d23bc8da12c56157a68730bd709acfedb408f0529f3c2d92dda9ec1d0 910 kind=0
 module fn fn.wasm sha256:c01d22a4eb8ebe6befd3524da448324e766514ed1fe94ac743c3d6a76f21ff3a 474 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-set"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,12 +22,15 @@ leaf meta 14 "Set bit at index n"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bset"
 type 1 [:fn [[:long :long] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/bit-set" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

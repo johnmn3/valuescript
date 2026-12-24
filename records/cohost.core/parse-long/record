@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/parse-long
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ab18def6014195eb0a2e058555b864f836fd66e7d9165a18aa3f6fb579c4c60a 453
-module meta meta.wasm sha256:baeebe07c96b1afb1a9f13601c9c53f9858d9a1e3d4d614ed8ee7daeb80c7752 874 kind=0
+module meta meta.wasm sha256:752bd6e36ff9d982d86072d5d016df29c3fd6c662fee15a0c78de2dfbf8abbd2 850 kind=0
 module fn fn.wasm sha256:29bfa23f4602604630a87da56889791ec4741ec8e62bce59755e9e7bb368db35 1253 kind=1 arity=65
 leaf meta 0 "cohost.core/parse-long"
 leaf meta 1 "vs.core/rt-var-of"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/parse-long" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

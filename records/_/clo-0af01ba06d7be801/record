@@ -2,7 +2,7 @@ vs-record 1
 name clo-0af01ba06d7be801
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:b9af0e319d6b2a26023ac6cf92455aa69dc64e9384a4fe19c980e39aabd722a0 624
-module clo-0af01ba06d7be801 clo-0af01ba06d7be801.wasm sha256:a344e958114ef1ef424b9389207cd3efff14581f40e0ecd6e30e5d590c04af27 1141 kind=1 cid=clo-0af01ba06d7be801 capc=2 argc=0 arity=66
+module clo-0af01ba06d7be801 clo-0af01ba06d7be801.wasm sha256:61a074a48f07e255444b2823de7acf4bcb0dc09cecb78ab935b2c309edf5e683 1131 kind=1 cid=clo-0af01ba06d7be801 capc=2 argc=0 arity=66
 leaf clo-0af01ba06d7be801 0 "vs.base.region/OP_FUNLOCK"
 leaf clo-0af01ba06d7be801 1 "lookup-value"
 leaf clo-0af01ba06d7be801 2 "vs.base.region/request!"
@@ -18,4 +18,4 @@ leaf clo-0af01ba06d7be801 11 "vs.core/rt-kvmap-own"
 leaf clo-0af01ba06d7be801 12 "ex-info"
 leaf clo-0af01ba06d7be801 13 "throw-error"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

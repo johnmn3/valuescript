@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/memory
 source src/vs/meter/schedule.vs
 span sha256:3a76c97a9377445b8c93baf104cfa4bb724b06839316b6e19ddd4ee4cffbaf7d 553
-module value value.wasm sha256:caff280ddaf995b709d22a1921e251b35c4a0db15c2e86099ba9b27d1e9aa893 1057 kind=2
+module value value.wasm sha256:70c262ab9c7e8f9ee881945799fb99a9941fffb4b25a1bf1a7a028ec9984473f 1184 kind=2
 leaf value 0 "i32.load"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "i64.load"
@@ -29,9 +29,12 @@ leaf value 22 "i64.store16"
 leaf value 23 "i64.store32"
 leaf value 24 "memory.size"
 leaf value 25 "memory.grow"
+leaf value 26 "vs.core/rt-ds-lit"
+leaf value 27 "vs.core/rt-ds-put"
+leaf value 28 "vs.core/rt-vec-ds"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/memory" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/node-u8
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:c3d71cf328d0234d6e208a97f4dddf0404901ed9fe4e0bbfdfb7183b129f45b2 875
-module meta meta.wasm sha256:e3227d5810920fd1a22bde7da54378077e83441ba158a5233dc42f64ec82317e 1049 kind=0
+module meta meta.wasm sha256:7885e1278b19fef9c05e5908d10700ffef26b5becfa6efcb872b275ebd185622 1049 kind=0
 module fn fn.wasm sha256:fccc6ba26fcc242417a8f4c0bc1d745e0dcfaa004127570d24c2e5e137bc685b 12258 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/node-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,9 +22,10 @@ leaf meta 14 "\x01long"
 leaf meta 15 "zipmap"
 leaf meta 16 "with-meta"
 leaf meta 17 "\x01field-off"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/prog-h-vs-type"
 leaf fn 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -67,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/node-u8" ["sio" "slab-off" "field-off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

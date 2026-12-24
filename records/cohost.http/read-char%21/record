@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/read-char!
 source vendor/cohost/src/cohost/http.cljc
 span sha256:2e9d63c8011e2137a2636656e79f2bed7b611bef785917d76a3c13d0ff53530a 312
-module meta meta.wasm sha256:1c019cbfb65b7a3cd749057e44151085f449a5a3fd545e55fdfb3470d54878d2 913 kind=0
+module meta meta.wasm sha256:024f2f71071a5ad3be4138ff1a05a5084979ed87d84489befd02eceff867816c 897 kind=0
 module fn fn.wasm sha256:0a6ba4415291652e85628c35c074cdfadf37492b5ba5a0deebc72c230f25b34f 1248 kind=1 arity=65
 leaf meta 0 "cohost.http/read-char!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/read-char!" ["r"] [1 :let "map__0" [2 :any "no-axiom deref"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "text" [9 :let "r__gdf154074114_2" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf154074114_2"]]] [15 :let "pos" [16 :let "r__gdf154074114_3" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf154074114_3"]]] [22 :if [23 :op "<" ["raw" "raw"] [24 :var "pos"] [25 :any "count-receiver"]] [26 :any "op do"] [27 :const -1]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

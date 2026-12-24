@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/finish-mid
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:ebeb35db2ca764377165a9445ce2dd58724759b5145b6b0a4b58764920940870 166
-module meta meta.wasm sha256:e9c561e4291b131e8659fbb2ccc302e0236d016b42a9ad6a3f81ce3138128c7a 903 kind=0
-module fn fn.wasm sha256:a58b9b83f15a680bd68f94ca31775a443090e740802cb8a35133987660df9748 1533 kind=1 arity=66
+module meta meta.wasm sha256:9899905cf46023967519b381e4be0f4e7f0a872204afccc66689cdba806d1723 887 kind=0
+module fn fn.wasm sha256:d7ee12f6bb30ba6a3207d2abf8dd46d4d33d5cc9664c797b14b3c48ca0b0d39f 1527 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/finish-mid"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,12 +31,12 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.core/num-mod"
 leaf fn 6 "identity"
-leaf fn 7 "eve.net.xxh3/P64-1"
-leaf fn 8 "eve.net.u64/mul"
-leaf fn 9 "eve.net.xxh3/P64-4"
-leaf fn 10 "vs.core/num-quot"
-leaf fn 11 "eve.net.xxh3/P64-2"
-leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "eve.net.xxh3/P64-1"
+leaf fn 9 "eve.net.u64/mul"
+leaf fn 10 "eve.net.xxh3/P64-4"
+leaf fn 11 "vs.core/num-quot"
+leaf fn 12 "eve.net.xxh3/P64-2"
 inline eve.net.u64/add
 inline eve.net.u64/from-int
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mod t1 :long t2] [:Arith :quot t1 :long t3] [:Seqable t0 t4]] [:fn [[t0 t1] [:tuple [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]] [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]]]]]]
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/finish-mid" ["p__0" "n"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "lo" [4 :any "no-axiom clojure.core/nth"] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :any "vector-items"]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

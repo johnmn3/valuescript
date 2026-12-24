@@ -3,7 +3,7 @@ name cohost.shim/-resetVals
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b19f21a03f327ca9a310fa0b75417402aa75544b19ef2faf4067fc940e6ab44b 222
 module meta meta.wasm sha256:e9a439d55a6855795a2f949a094d275056e40c5981770f7c8f285bad50c5d1f6 490 kind=0
-module fn fn.wasm sha256:810bfad00c8d62e7d7f563850a81a04029a6332337292c8a3d262d288085e834 2101 kind=1 arity=66
+module fn fn.wasm sha256:15d10615a299e8bb9dc74d9d4fa4f7d58c612d8eb0622bb645145bbaf950f014 1817 kind=1 arity=66
 leaf meta 0 "cohost.shim/-resetVals"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-resetVals" ["a" "x"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "a"]] [4 :call "cohost.atom/reset-vals-atom!" [5 :var "a"] [6 :var "x"]] [7 :loop [] [8 :let "old" [9 :any "no-axiom deref"] [10 :if [11 :any "no-axiom compare-and-set!"] [12 :any "vector-items"] [13 :recur]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

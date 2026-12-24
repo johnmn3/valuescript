@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/send-off-executor
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:4614a47245af1d179374a3a5fbe34f31cbb116e4ab7914e75db67bc2a60e4015 318
-module meta meta.wasm sha256:c498a6c8bd068d7f566b1c4144c184dc57c01bc1fc9c1afd93b7c09b91238abe 902 kind=0
-module fn fn.wasm sha256:2823fd0e63bb592afee15cfa2687bc5d3e3ab2191789dcdd2aae1f76c0f39279 3742 kind=1 arity=64
+module meta meta.wasm sha256:ede637f9d583919040f3ee3cbf97d96cacd824dffa64f113cd732f30d08aa8c2 885 kind=0
+module fn fn.wasm sha256:00e4ca6b2e8603a18f0d4396365ae6c9d4274c19e1c7db383bd0875e5318bfcc 3397 kind=1 arity=64
 leaf meta 0 "cohost.thread/send-off-executor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,15 +59,18 @@ leaf fn 35 "\x02:running"
 leaf fn 36 "\x02:shutdown"
 leaf fn 37 "\x02:bell"
 leaf fn 38 "vs.core/rt-vec-lit"
-leaf fn 39 "vs.core/rt-win-open"
-leaf fn 40 "vs.core/rt-win-q1"
-leaf fn 41 "vs.core/rt-win-q2"
-leaf fn 42 "assoc"
-leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 39 "vs.core/rt-ds-lit"
+leaf fn 40 "vs.core/rt-ds-put"
+leaf fn 41 "vs.core/rt-kvmap-ds"
+leaf fn 42 "vs.core/rt-win-open"
+leaf fn 43 "vs.core/rt-win-q1"
+leaf fn 44 "vs.core/rt-win-q2"
+leaf fn 45 "assoc"
+leaf fn 46 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.thread/new-executor
 type 1 [:fn [[] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.thread/send-off-executor" [] [1 :let "or__0" [2 :let "c__gdf342109526_0" [3 :any "no-axiom deref"] [4 :let "r__gdf342109526_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf342109526_0"]]]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "ex" [14 :call "cohost.thread/new-executor" [15 :const :other] [16 :const 1]] [17 :any "op do"]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

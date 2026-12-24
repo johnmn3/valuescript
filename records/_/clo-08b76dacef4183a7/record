@@ -1,0 +1,22 @@
+vs-record 1
+name clo-08b76dacef4183a7
+source vendor/eve/src/eve/atom.cljc
+span sha256:7806fb61350fb7b3c223b48f46e47061fb44797f3631f1b0c0d049436530c053 3085
+module clo-08b76dacef4183a7 clo-08b76dacef4183a7.wasm sha256:baf1d143a1bc29ddcb94a3b2811f43b567f5ac2eace9d8c4c591d5717028d451 2173 kind=1 cid=clo-08b76dacef4183a7 capc=2 argc=0 arity=66
+leaf clo-08b76dacef4183a7 0 "System/currentTimeMillis"
+leaf clo-08b76dacef4183a7 1 "vs.core/rt-lng-bits"
+leaf clo-08b76dacef4183a7 2 "vs.core/num-quot"
+leaf clo-08b76dacef4183a7 3 "vs.core/num-mul"
+leaf clo-08b76dacef4183a7 4 "vs.core/num-sub"
+leaf clo-08b76dacef4183a7 5 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf clo-08b76dacef4183a7 6 "lookup-value"
+leaf clo-08b76dacef4183a7 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-08b76dacef4183a7 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-08b76dacef4183a7 9 "vs.core/num-add"
+leaf clo-08b76dacef4183a7 10 "vs.core/num-uint"
+leaf clo-08b76dacef4183a7 11 "vs.core/num-long"
+leaf clo-08b76dacef4183a7 12 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-08b76dacef4183a7 13 "vs.core/rt-ptc-call3"
+leaf clo-08b76dacef4183a7 14 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

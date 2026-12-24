@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-fire!
 source src/vs/core.vs
 span sha256:354626c3d65502df21543ac670cb737d2686443704c29c35924d8ff6afcea516 386
-module fn fn.wasm sha256:8173678cd3bd5dcd5fbb502215fd2d3f5e58451ab08872b7d748ed2ddb6f56cf 1661 kind=1
+module fn fn.wasm sha256:ba1c7ca3a355adced44273ead0e206e7019bb759707138703f5dcacb25a9f422 1677 kind=1
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -13,16 +13,17 @@ leaf fn 6 "vs.core/deref"
 leaf fn 7 "vs.core/rt-seqat"
 leaf fn 8 "vs.core/task-clear!"
 leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/rt-vconj"
-leaf fn 11 "vs.core/-atom?"
-leaf fn 12 "vs.core/prog--reset!--2"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.core/prog-h-iatom-reset"
-leaf fn 15 "timer"
-leaf fn 16 "vs.core/task-run!"
-leaf fn 17 "vs.core/task-run-micro!"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-double"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/rt-vconj"
+leaf fn 12 "vs.core/-atom?"
+leaf fn 13 "vs.core/prog--reset!--2"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.core/prog-h-iatom-reset"
+leaf fn 16 "timer"
+leaf fn 17 "vs.core/task-run!"
+leaf fn 18 "vs.core/task-run-micro!"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-double"
 inline vs.core/reset!
 inline vs.core/task-timers
 type 1 [:fn [[:long [:any [:no-summary "System/currentTimeMillis"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
@@ -32,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/task-fire!" ["i" "now"] [1 :let "e" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "id" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "f" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "iv" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "args" [10 :any "no-axiom vs.core/rt-seqat"] [11 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/resolve-void!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d4bf41cda78b1485bdf8fac0fb861de031819998fd747f4503f439fee588c480 711
-module meta meta.wasm sha256:8e39da4f303e07dee3c3b7dde65defd29b5c43a73d27f189be0292611fe0460f 1145 kind=0
+module meta meta.wasm sha256:48bf1ba257fc8c5c7d88bdbdf55218d1b5a960e2aef642a19eca61cd9f6820a1 1128 kind=0
 module fn fn.wasm sha256:7a017f4b2c45c89466e5ef3afeae4f6236ffc2633573279d5bdcdef102d62250 6462 kind=1 arity=67
 leaf meta 0 "eve.jlog/resolve-void!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -68,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/resolve-void!" ["log" "h" "force!"] [1 :let "r" [2 :let "r__gdf1056370632_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1056370632_0"]]] [8 :let "o" [9 :call "eve.jlog/sowner-off" [10 :var "log"] [11 :const 0] [12 :op "bit-and" ["box" "box"] [13 :var "h"] [14 :let "r__gdf1056370632_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf1056370632_1"]]]]] [20 :let "w" [21 :call "eve.mem/-load-i32" [22 :var "r"] [23 :var "o"]] [24 :let "resolved" [25 :call "eve.int32/i32" [26 :op "bit-or" ["box" "box"] [27 :any "no-axiom vs.core/num-shl"] [28 :any "op var"]]] [29 :any "op do"]]]]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

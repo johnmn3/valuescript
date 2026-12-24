@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/read-value-block
 source vendor/eve/src/eve/vec.cljc
 span sha256:3c0a378aee1c6e3f12079144c98f01d4ae3feafba4fd29423650de683e14ba3c 227
-module meta meta.wasm sha256:94cf0b79a9fa709e4d94b6f470cf9fc688d033bf6d857dce951ae0c34401f13d 820 kind=0
-module fn fn.wasm sha256:50765fe68e96ae397b4c7cc84a8508919ea2f087662ee5ae05daaef3ded5ada5 4805 kind=1 arity=66
+module meta meta.wasm sha256:0996e3cf6ddedd540f11e9f0fa0bc458a8b53765463a9540fb16e3f8fd48b154 804 kind=0
+module fn fn.wasm sha256:7dffac87c32dcba9f7bce46f08bccba16d33bd063cc567c2929323bb0c269c0b 4805 kind=1 arity=66
 leaf meta 0 "eve.vec/read-value-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/read-value-block" ["sio" "val-off"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "val-len" [4 :call "eve.deftype-proto.alloc/node-i32" [5 :var "sio"] [6 :var "val-off"] [7 :const 0]] [8 :let "val-bs" [9 :call "eve.slab-io/read-bytes" [10 :var "sio"] [11 :var "val-off"] [12 :const 4] [13 :var "val-len"]] [14 :call "eve.vec/deserialize-element-bytes" [15 :var "val-bs"] [16 :var "sio"]]]] [17 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

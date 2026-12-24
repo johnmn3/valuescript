@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/written-text
 source vendor/cohost/src/cohost/http.cljc
 span sha256:7d80fdc22a6ff696bfa67496c6637c36a53ae85daed419995015b83608bfaec3 43
-module meta meta.wasm sha256:68922e0fa7cd1dd56f66351a5451f0bbbfeb9773729f36b0e9fec7c3ede878cc 740 kind=0
+module meta meta.wasm sha256:6aeed76c49315b3b3e7bf0321f454ff5e87de52150e30ce767e5bf2bcbad53f6 724 kind=0
 module fn fn.wasm sha256:f71263faa270e6f8499d0dc48f00392237d8f0885fbb9e7cd471d328ff5aa71a 593 kind=1 arity=65
 leaf meta 0 "cohost.http/written-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/written-text" ["o"] [1 :let "c__gdf985184790_0" [2 :any "no-axiom deref"] [3 :let "r__gdf985184790_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf985184790_0"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.shim/Compiler-loadFile
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d491aaddc842024bbcc852e2804efdf0a0007c8857cd273fc3283ed966022d44 262
 module meta meta.wasm sha256:0ec0f150078d15cb6237b2c1d7822f7d88060f25e471bb0dae81f3bc9ef4e481 497 kind=0
-module fn fn.wasm sha256:816bf8870eea90e4658629f531534eef9c051c687afabb602c7b0b1666277300 5819 kind=1 arity=65
+module fn fn.wasm sha256:c65b32ec622910352b6a38892200b5e745b9d293966e685d89e184058572497b 5521 kind=1 arity=65
 leaf meta 0 "cohost.shim/Compiler-loadFile"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Compiler-loadFile" ["path"] [1 :call "cohost.shim/core-load-reader" [2 :call "cohost.shim/new-LineNumberingPushbackReader" [3 :call "cohost.shim/new-FileReader" [4 :var "path"]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

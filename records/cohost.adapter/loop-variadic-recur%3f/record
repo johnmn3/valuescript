@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/loop-variadic-recur?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:a89280593f520b0d150c881c4a08904df025e8aa988fe2e102ccd75b9667ddc5 70
-module meta meta.wasm sha256:8babcf2ca27bb4782a4bc7eb8f10b2fac3cc46f3052eb8157c224edf8c60b4c4 746 kind=0
-module fn fn.wasm sha256:b779209b8395d6cfda6499713c4697ab365e7bb70da70c6c0a51d7948b74e560 1586 kind=1 arity=64
+module meta meta.wasm sha256:c2865cb3e8f9d4bb6b73f58c05897d700ce34502843632d36c02031b82ff03f3 730 kind=0
+module fn fn.wasm sha256:2e9f9b64cf4b98339b9fa9246e356f17345b46ae410e0752b9886ead84958d00 1444 kind=1 arity=64
 leaf meta 0 "cohost.adapter/loop-variadic-recur?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/loop-variadic-recur?" [] [1 :op "identical?" ["any" "any"] [2 :const :other] [3 :call "cohost.adapter/cap" [4 :const :other]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

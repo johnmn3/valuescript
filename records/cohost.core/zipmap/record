@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/zipmap
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:455da4a1262935a61e947c1ac49a20e44f7685df3860dc02bb284d1085e86af5 396
-module meta meta.wasm sha256:a299e7f58cbd04904a18cf50052eea212df729df777776c1f197acb9e0c51ec5 876 kind=0
+module meta meta.wasm sha256:4883678e17d6a7e5a1e09b4ac18c6034bb92a0acae220a76692dc06b8e5bd9b9 957 kind=0
 module fn fn.wasm sha256:731a56964d3d6b6ee67db158413d0019da72efd67f07c9095411f2fc25aac8fb 3569 kind=1 arity=66
 leaf meta 0 "cohost.core/zipmap"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,8 +22,11 @@ leaf meta 14 "Returns a map with the keys mapped to the corresponding vals."
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "cohost.core/dot$asTransient"
 leaf fn 2 "lookup-value"
@@ -77,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/zipmap" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

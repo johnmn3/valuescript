@@ -2,15 +2,16 @@ vs-record 1
 name vs.core/rt-window-parts
 source src/vs/core.vs
 span sha256:9b5706cf642f87b77e57a55288e3369caa4d7e2253c4ecf6e13cc0f8e7645fd1 200
-module fn fn.wasm sha256:6dded0ac113807cfa50b97778f778549e65b0a86ba0a0db3f3f898b3addec990 1319 kind=1
+module fn fn.wasm sha256:68a5e0455c65ff1452e35a412f9a3856f5e44f354ca8b5e5d20042bd1f44a83c 1335 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/num-long"
-leaf fn 2 "vs.core/rt-vec?"
-leaf fn 3 "vs.core/rt-vcount"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.core/rt-vec?"
+leaf fn 4 "vs.core/rt-vcount"
 inline vs.core/prog-h-gen-kind
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Join [:tuple [:any [:no-summary "vs.core/frame-slot-offset"]] :long :long] t2 t1] [:Join [:tuple t0 :long :long] :boolean t2]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/rt-window-parts" ["c"] [1 :if [2 :any "no-axiom ="] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vs.core/rt-vec?"] [6 :any "vector-items"] [7 :const :other]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

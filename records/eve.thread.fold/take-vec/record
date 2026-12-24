@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/take-vec
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:adb73f63cf27856cdb0b1fac3671a7268e879834ac4da0dd65a6185abe403246 224
-module meta meta.wasm sha256:036eef287f417a8f87f029e759a9faaec63bc0e9a3b10386d8837691bae97dc1 950 kind=0
+module meta meta.wasm sha256:8978645927029e6910219fa549b1bc7a933e2e54f54ae6647bdcb5f35ccbab85 933 kind=0
 module fn fn.wasm sha256:17f696265384f92913e1b8e20223c323b4ff9655331818d232dc3b7cbebf626a 1474 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/take-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/take-vec" ["s" "k"] [1 :loop [["s'1" [2 :var "s"]] ["v" [3 :op "vector" []]]] [4 :if [5 :let "and__0" [6 :var "s'1"] [7 :if [8 :var "and__0"] [9 :op "<" ["raw" "raw"] [10 :op "count" ["any"] [11 :var "v"]] [12 :var "k"]] [13 :var "and__0"]]] [14 :recur [15 :any "no-axiom next"] [16 :let "t__tdf794320662_0" [17 :var "v"] [18 :let "x__tdf794320662_0" [19 :any "no-axiom first"] [20 :op "conj" ["any" "any"] [21 :var "t__tdf794320662_0"] [22 :var "x__tdf794320662_0"]]]]] [23 :any "vector-items"]]]]
 cost none :any 15
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

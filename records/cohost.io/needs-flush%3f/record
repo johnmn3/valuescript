@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/needs-flush?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:ba1c2b10ea665a611e1db0a0a7848d694dce3d1389e23851b224985c897b592e 362
-module meta meta.wasm sha256:9718342bfcbc537d34e19b808441d52c82b7c3477f86790486637b8e7142d982 954 kind=0
+module meta meta.wasm sha256:dd84d9b6d53553979d1615581d30ddf6d76ad95e43d644a6663864f52b4cffeb 937 kind=0
 module fn fn.wasm sha256:4c912dfa67b3a24141e9220645bf2d4d30c5641c305d9a7f9afb0bfb1aa6af47 452 kind=1 arity=65
 leaf meta 0 "cohost.io/needs-flush?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/needs-flush?" ["w"] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

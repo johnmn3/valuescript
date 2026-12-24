@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-subtract
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:d609e68f570e94a2aa32d4c8588e53c92486c14d6e90cc7a0caf6a21c4c57839 412
-module meta meta.wasm sha256:2a023e3adc6864a02db080e6191546048f2067a312217ee7298dcc23033cbcd3 1008 kind=0
+module meta meta.wasm sha256:9dfd8bd2d19aae398a6d0744795637ae7b75fd1da70c9240edda23327489a663 1090 kind=0
 module fn fn.wasm sha256:e9c381d334468e508be009b6dc16da65332cb5b4fc64bdf8ed5613e3438054a8 543 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-subtract"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -23,8 +23,11 @@ leaf meta 15 "\x02:inline"
 leaf meta 16 "clo-d117f8c02afca27d"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_minus"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :call-any]]]]
@@ -32,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/unchecked-subtract" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

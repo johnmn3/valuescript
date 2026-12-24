@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/__form535
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e82d9344f11b2ac397d1d24892b6bd0dcfbf1e9925704da60101251390691792 801
-module meta meta.wasm sha256:42cf821bfb3a423cca8b5e3418a6a43abf87ad78be2e35f2a608ec79a5c25fd5 1016 kind=0
+module meta meta.wasm sha256:d9a72d831cc470517615e1b548076f2133d57d87a6aacc1d10ba9b88666dd1a3 992 kind=0
 leaf meta 0 "cohost.core/doto"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf meta 17 "1.0"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/register-swap-cost!
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:7437084536954ed90cc7f441bb273a207454c2df4067db2fa9c3905c0382ec0d 299
-module meta meta.wasm sha256:f4d6467bf2d0b7047f8bb492a45d8b0f5b8d08c1a2331350c1fc72e2c22361fa 1045 kind=0
+module meta meta.wasm sha256:d77abdf30907a17bd6bfa101cb2165bae0d16b2ed944a9f5f3ec3cbd0f27b1e5 1029 kind=0
 module fn fn.wasm sha256:5712bc5ef08df39665245f074c6a563cde961d832b6f28fa155f3b269fddcbf3 703 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/register-swap-cost!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/register-swap-cost!" ["form" "f"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

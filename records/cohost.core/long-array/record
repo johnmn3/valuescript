@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/long-array
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:17a4f4f50d8254f6de4f14ba2d569d7340f16aba9e9c2007e3fd2c40135c38f8 423
-module meta meta.wasm sha256:0c99c92d97709582f211aad5a06811f13ff8801f360ccd78613d57714b61ca63 985 kind=0
+module meta meta.wasm sha256:c3a5c0b9ee6a072c2ded01c1fae99eba8c898e755991022d37ea168a5de2b521 1066 kind=0
 module fn fn.wasm sha256:a2b7b536e2dbc68f88deea43bc7f46e7a4fc417a7b3b4e47c919ad9f6c33cca6 509 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:c0036c9e403f78cb2dd884ba065939d5ecb81b41b19ceb392d19dec950c7ff62 538 kind=1 arity=66
 leaf meta 0 "cohost.core/long-array"
@@ -26,8 +26,11 @@ leaf meta 17 "clo-9d88d7d81049dc7c"
 leaf meta 18 "make-variadic-fn"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 21 "vs.core/rt-ds-lit"
+leaf meta 22 "vs.core/rt-ds-put"
+leaf meta 23 "vs.core/rt-kvmap-ds"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-long_array"
 leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.shim/Numbers-long_array"
@@ -37,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/long-array" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name clo-c10babbc6fb64b08
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:0970be047a7e3bb5b939ef437b88ff6ad275ff212c428e359cededde164e62dc 1176
-module clo-c10babbc6fb64b08 clo-c10babbc6fb64b08.wasm sha256:c1d26e0c5fc92a6701533ef75a57124f52aaf5a7575b298059a760438695020a 786 kind=1 cid=clo-c10babbc6fb64b08 capc=0 argc=1 arity=65
+module clo-c10babbc6fb64b08 clo-c10babbc6fb64b08.wasm sha256:7cbe967bd5bee3ae490536d6d2eddfc39e0f86a79985d6098856eb6249999289 808 kind=1 cid=clo-c10babbc6fb64b08 capc=0 argc=1 arity=65
 leaf clo-c10babbc6fb64b08 0 "nth"
 leaf clo-c10babbc6fb64b08 1 "eve.obj.impl/type-alignments"
 leaf clo-c10babbc6fb64b08 2 "lookup-value"
@@ -11,5 +11,6 @@ leaf clo-c10babbc6fb64b08 4 "vs.core/rt-get-door"
 leaf clo-c10babbc6fb64b08 5 "vs.core/prog--get--3"
 leaf clo-c10babbc6fb64b08 6 "vs.core/num-sub"
 leaf clo-c10babbc6fb64b08 7 "str"
+leaf clo-c10babbc6fb64b08 8 "vs.core/rt-vec-lit"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

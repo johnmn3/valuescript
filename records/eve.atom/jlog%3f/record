@@ -2,9 +2,9 @@ vs-record 1
 name eve.atom/jlog?
 source vendor/eve/src/eve/atom.cljc
 span sha256:eacd37791d59a667e4756d51287a4c1968569103735dbebed4bdbe3a7033e6da 103
-module meta meta.wasm sha256:8287081b125d1f24f43a11fd0ea5416e19877cc78e8a2509f030be1e05a188e3 873 kind=0
+module meta meta.wasm sha256:cc26a69f2c3bb379ac72d2334a02c052816a5c81eedbf16fed827ca0790c4b64 856 kind=0
 module value value.wasm sha256:8fd6914a014d7827e999b56dac9c914b0979d66b2506044c472b0ec33d9150cb 509 kind=2
-module meta.1 meta.1.wasm sha256:809c480ad9221aebc93dc25a50fd073b520875afe0214df060375d2ca4a9617a 680 kind=0
+module meta.1 meta.1.wasm sha256:948c45f7c89b936ade02acbdc268def8d20070a65a791839b71ea2741c1037ae 670 kind=0
 module fn fn.wasm sha256:201c97fe7e475f83d753b74fd8afd2c8e977a5911cc2d5629dbbdb452dc6e3ed 547 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog?" ["ds"] [1 :any "no-axiom some?"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

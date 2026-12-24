@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/body-args
 source vendor/cohost/src/cohost/http.cljc
 span sha256:6b220d7ec0670e6434025e1d0c5c2259bdbf9f2462ca593bea00bfd6621f7b71 181
-module meta meta.wasm sha256:e010f49d5b0e463c265961dcf45e3984011fbf54a0092bb2015cce41bb0a021d 796 kind=0
+module meta meta.wasm sha256:0ee59619692f0a1acb4a7610909f9527d152136d1a997cf6f77089258de35f0d 779 kind=0
 module fn fn.wasm sha256:0bee503938a988f8d46b3f0d5b50445fe4eb7f73786347f27a3421e8053d0065 1064 kind=1 arity=65
 leaf meta 0 "cohost.http/body-args"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/body-args" ["pub"] [1 :if [2 :any "no-axiom nil?"] [3 :op "map" []] [4 :if [5 :any "no-axiom contains?"] [6 :any "no-axiom vs.core/rt-kvmap-own"] [7 :if [8 :any "no-axiom contains?"] [9 :any "no-axiom vs.core/rt-kvmap-own"] [10 :op "map" []]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

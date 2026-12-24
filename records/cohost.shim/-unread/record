@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-unread
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0d7211ed4d9420d282d87b3d1849ad0ce48ed7875a4f82ea9fa28cfaddd6e029 313
-module value value.wasm sha256:192904f564e1658f5870b711743ef25736c2ec3ed77bb954fe9151004e49d41a 690 kind=2
+module value value.wasm sha256:d478eb2888cfed3d58361c5a58310b66d4adfe4ca1036453801ef77a2052283c 684 kind=2
 module meta meta.wasm sha256:4436deee126626966012281212cb2fabfd89e4bc347581dd4abde33c879ce24e 484 kind=0
 leaf value 0 "cohost.shim/-unread"
 leaf value 1 "unread"
@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-unread" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name eve.codec/TAG-DATE
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:1dc03b6c01bba20e3fc86e627e098aa49bd2f58e89dc5ef57e6696f9b88b248c 64
 module value value.wasm sha256:0c0ab2ddb545417144b5bef7ba4afffac26be8134653a6de9eae5a606a2b6995 483 kind=2
-module meta meta.wasm sha256:e35b1d4bce47d85690a1ccf90085fda9fdf2d6392f9cafd4b450dd522d0d2854 707 kind=0
+module meta meta.wasm sha256:4796a48a02b7ab3a6c9aa034368e20cafedd6b0112bc20fc45e68d79b3f30d56 697 kind=0
 leaf value 0 "eve.codec/TAG-DATE"
 leaf value 1 "vs.core/num-ubyte"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/TAG-DATE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

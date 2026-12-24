@@ -2,8 +2,8 @@ vs-record 1
 name eve.jlog/logical
 source vendor/eve/src/eve/jlog.cljc
 span sha256:0bb753dfb94079379c9e347dfeca1e42fdf58c219d9fc9aa76cfc799c7465e5e 1350
-module meta meta.wasm sha256:95002dfea8294832dfe5adf2b5bec347be0e5b04a4e3b4b0bc7b9922f79df323 1105 kind=0
-module fn fn.wasm sha256:e41f08bf96b091113c2d75bdfadf0cf2974ce4f14d7de08c16f417f116ef0518 2070 kind=1 arity=65
+module meta meta.wasm sha256:381899ba831df66c38294f38219330055880467cf8eb0659fdfc328b897f9b35 1089 kind=0
+module fn fn.wasm sha256:93d0c0382eb465721e34956b095075dd1c93ef07d0e0d714e5305f598fd1a776 2127 kind=1 arity=65
 leaf meta 0 "eve.jlog/logical"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,11 +46,12 @@ leaf fn 21 "nthnext"
 leaf fn 22 "\x02:body"
 leaf fn 23 "map"
 leaf fn 24 "eve.jlog/concat-bodies"
-leaf fn 25 "assoc"
-leaf fn 26 "persistent!"
+leaf fn 25 "vs.core/prog-h-ac-open"
+leaf fn 26 "vs.core/prog-h-ac-last"
+leaf fn 27 "persistent!"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil [:seq t2]] [:or :nil [:seq [:any [:no-summary "nthnext"]]]] t3] [:Seqable t0 t2]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/logical" ["recs"] [1 :loop [["rs" [2 :any "no-axiom seq"]] ["acc" [3 :op "vector" []]]] [4 :let "if_let__0" [5 :any "no-axiom first"] [6 :if [7 :var "if_let__0"] [8 :let "rec" [9 :var "if_let__0"] [10 :let "cnt" [11 :op "bit-and" ["raw" "raw"] [12 :let "r__gdf210103907_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf210103907_0"]]] [18 :const 65535]] [19 :if [20 :any "no-axiom vs.core/num-le"] [21 :recur [22 :any "no-axiom next"] [23 :if [24 :any "no-axiom vs.core/num-zero?"] [25 :op "conj" ["any" "any"] [26 :var "acc"] [27 :var "rec"]] [28 :var "acc"]]] [29 :let "run" [30 :any "no-axiom vec"] [31 :let "ok?" [32 :let "and__0" [33 :any "no-axiom =="] [34 :if [35 :var "and__0"] [36 :any "no-axiom every?"] [37 :var "and__0"]]] [38 :if [39 :var "ok?"] [40 :recur [41 :any "no-axiom nthnext"] [42 :let "t__tdf210103907_13" [43 :var "acc"] [44 :let "x__tdf210103907_13" [45 :any "no-axiom assoc"] [46 :op "conj" ["any" "any"] [47 :var "t__tdf210103907_13"] [48 :var "x__tdf210103907_13"]]]]] [49 :recur [50 :any "no-axiom next"] [51 :var "acc"]]]]]]]] [52 :var "acc"]]]]]
+cost cir [0 :defn "eve.jlog/logical" ["recs"] [1 :loop [["rs" [2 :any "no-axiom seq"]] ["acc" [3 :op "vector" []]]] [4 :let "if_let__0" [5 :any "no-axiom first"] [6 :if [7 :var "if_let__0"] [8 :let "rec" [9 :var "if_let__0"] [10 :let "cnt" [11 :op "bit-and" ["raw" "raw"] [12 :let "r__gdf210103907_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf210103907_0"]]] [18 :const 65535]] [19 :if [20 :any "no-axiom vs.core/num-le"] [21 :recur [22 :any "no-axiom next"] [23 :if [24 :any "no-axiom vs.core/num-zero?"] [25 :op "conj" ["any" "any"] [26 :var "acc"] [27 :var "rec"]] [28 :var "acc"]]] [29 :let "run" [30 :any "no-axiom vec"] [31 :let "ok?" [32 :let "and__0" [33 :any "no-axiom =="] [34 :if [35 :var "and__0"] [36 :any "no-axiom every?"] [37 :var "and__0"]]] [38 :if [39 :var "ok?"] [40 :recur [41 :any "no-axiom nthnext"] [42 :let "t__tdf210103907_13" [43 :var "acc"] [44 :let "x__tdf210103907_13" [45 :let "a1__acf210103907_14" [46 :var "rec"] [47 :let "a5__acf210103907_14" [48 :call "eve.jlog/concat-bodies" [49 :any "no-axiom map"]] [50 :any "no-axiom vs.core/prog-h-ac-last"]]] [51 :op "conj" ["any" "any"] [52 :var "t__tdf210103907_13"] [53 :var "x__tdf210103907_13"]]]]] [54 :recur [55 :any "no-axiom next"] [56 :var "acc"]]]]]]]] [57 :var "acc"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

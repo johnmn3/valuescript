@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/put-flat-elements!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:9fd4e593271377e83ec1cc8bc70ee6b2652a53c10fb0173babe57cdee2df7098 367
-module meta meta.wasm sha256:55580de6aa8ff039cd99070639b23e37d55730f09fae162440629e411653a68a 1080 kind=0
+module meta meta.wasm sha256:6696095c3a37ec4b2977bc0ba8bec6c7a18c744b8df30e50eb74a0d6a67bfc1d 1056 kind=0
 module fn fn.wasm sha256:a65523b24570543bc83fde7a50c2da25130b2598f319f1a428258170b1b3dcc3 590 kind=1 arity=67
 leaf meta 0 "eve.codec/put-flat-elements!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/put-flat-elements!" ["b" "pos" "es"] [1 :any "no-axiom reduce"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/lib-fills
 source vendor/cohost/src/cohost/http.cljc
 span sha256:eb9be96abe3b28896471761bd6283b336545a4b31dbeebe3ad4bef78563b26ae 416
-module value value.wasm sha256:54d6601ce596ce966ac08a8707b4efe378e93e4829f0e2611f1d205a5b8f24bd 938 kind=2
-module meta meta.wasm sha256:f61c3e704c8828224ec0ed6c2991b7ea7ce8c6e71243149b570cf86d22591f4c 815 kind=0
+module value value.wasm sha256:447ef3d6af9441c8cc0d0c0fec3b834516e7033943ecf4080ca8116d3278532f 1031 kind=2
+module meta meta.wasm sha256:b0b989fa31883bcb966b458ffb76b4f97d56d36917877c37b156acbd772c760d 805 kind=0
 leaf value 0 "cohost.http/lib-fills"
 leaf value 1 "\x01clojure.java.io"
 leaf value 2 "\x01as-url"
@@ -20,8 +20,11 @@ leaf value 12 "\x01writer"
 leaf value 13 "cohost.http/io-writer"
 leaf value 14 "\x01copy"
 leaf value 15 "cohost.http/io-copy"
-leaf value 16 "vs.core/rt-kvmap-own"
-leaf value 17 "vs.core/rt-def-set!"
+leaf value 16 "vs.core/rt-ds-lit"
+leaf value 17 "vs.core/rt-ds-put"
+leaf value 18 "vs.core/rt-kvmap-ds"
+leaf value 19 "vs.core/rt-kvmap-own"
+leaf value 20 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.http/lib-fills"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -40,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/lib-fills" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

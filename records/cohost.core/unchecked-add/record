@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-add
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2b618b02b2b01890c08b69d50b108d9f704669c9ad70b03f597d429647b50269 391
-module meta meta.wasm sha256:e903c0af4fb5fa20dc5d17542300ad8cba41a6311e4021411cff4e12366e7e57 991 kind=0
+module meta meta.wasm sha256:47774edcad60a6dfef5edc86ae742dd410620d6c4858d988deb5879cd2f8c9a9 1073 kind=0
 module fn fn.wasm sha256:0f307ee066571006af0da8c6c39b273b2d0ec135ed09a28ed624dbfb93948d23 541 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -23,8 +23,11 @@ leaf meta 15 "\x02:inline"
 leaf meta 16 "clo-2fbd959889136676"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Numbers-unchecked_add"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :call-any]]]]
@@ -32,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/unchecked-add" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

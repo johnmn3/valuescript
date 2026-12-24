@@ -2,57 +2,50 @@ vs-record 1
 name vs.wasm.backend/d-emit-t1-loop
 source src/vs/wasm/backend.vs
 span sha256:f90f449c764cbbdc604754e9cf12bee31e56030605c7762fd8460cf0655d46dc 2477
-module fn fn.wasm sha256:5ef7a0472d124634411d60f9e4c7bc282372fa6e89f88dd53c2ef4af85ef8d5e 6013 kind=1
+module fn fn.wasm sha256:034179155e18fe023dcc81b7d70c5a2a714bd321f50f86db730799a76d286d07 2500 kind=1
 module clo-0364cff37bf0f930 clo-0364cff37bf0f930.wasm sha256:ec30b4bc47b421eb580297f178a64edb4f82633aa23bc9958ba0f221a0df0e9c 710 kind=1 cid=clo-0364cff37bf0f930 capc=4 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "identity"
 leaf fn 2 "vs.jit-wasm/w5-loop-slots"
 leaf fn 3 "vs.jit-wasm/w5-loop-mts"
-leaf fn 4 "bindings"
-leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "vs.jit-wasm/w5-t1-host-idxs"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/-ACCB-TK"
-leaf fn 10 "lookup-value"
-leaf fn 11 "count"
-leaf fn 12 "vs.jit-wasm/w5-t1-plan-env"
-leaf fn 13 "greater-or-equal"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "nth"
-leaf fn 16 "vs.jit-wasm/w5-t1-bx-j"
-leaf fn 17 "T"
-leaf fn 18 "vs.compiler-utils/fresh-label"
-leaf fn 19 "vs.jit-wasm/w5-t1-carry-j"
-leaf fn 20 "vs.jit-wasm/w5-t1-remap-on"
-leaf fn 21 "vs.wasm.backend/host-type"
-leaf fn 22 "vs.wasm.backend/d-emit-loop-at2"
-leaf fn 23 "vs.compiler-utils/pair-form"
-leaf fn 24 "vs.jit-wasm/w5-t1-remap-off"
-leaf fn 25 "\x01wasm\x00do"
-leaf fn 26 "\x01wasm\x00set!"
-leaf fn 27 "l"
-leaf fn 28 "str"
-leaf fn 29 "vs.reader-host/sym"
-leaf fn 30 "vs.compiler-utils/dsl-list3"
-leaf fn 31 "clo-0364cff37bf0f930"
-leaf fn 32 "vs.wasm.backend/lsym"
-leaf fn 33 "\x01wasm\x00when"
-leaf fn 34 "\x01wasm\x00zero?"
-leaf fn 35 "vs.compiler-utils/dsl-list2"
-leaf fn 36 "vs.jit-wasm/w5-t1-carry-mt-j"
-leaf fn 37 "vs.wasm.backend/d-box-local"
-leaf fn 38 "vs.jit-wasm/windex"
-leaf fn 39 "vs.compiler-utils/dsl-list5"
-leaf fn 40 "\x01wasm\x00block"
-leaf fn 41 "\x02:-"
-leaf fn 42 "\x02:i32"
-leaf fn 43 "\x01t1-bail"
-leaf fn 44 "\x01wasm\x00br"
-leaf fn 45 "vs.compiler-utils/dsl-list6"
-leaf fn 46 "vs.compiler-utils/pair"
-leaf fn 47 "vs.core/rt-drop-own"
-leaf fn 48 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/nbinds"
+leaf fn 5 "vs.jit-wasm/w5-t1-host-idxs"
+leaf fn 6 "vs.jit-wasm/-vcount"
+leaf fn 7 "vs.jit-wasm/w5-t1-plan-env"
+leaf fn 8 "vs.jit-wasm/-vnth"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.jit-wasm/w5-t1-bx-j"
+leaf fn 11 "T"
+leaf fn 12 "vs.compiler-utils/fresh-label"
+leaf fn 13 "vs.jit-wasm/w5-t1-carry-j"
+leaf fn 14 "vs.jit-wasm/w5-t1-remap-on"
+leaf fn 15 "vs.wasm.backend/host-type"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.wasm.backend/d-emit-loop-at2"
+leaf fn 18 "vs.compiler-utils/pair-form"
+leaf fn 19 "vs.jit-wasm/w5-t1-remap-off"
+leaf fn 20 "\x01wasm\x00do"
+leaf fn 21 "\x01wasm\x00set!"
+leaf fn 22 "l"
+leaf fn 23 "str"
+leaf fn 24 "vs.reader-host/sym"
+leaf fn 25 "vs.compiler-utils/dsl-list3"
+leaf fn 26 "clo-0364cff37bf0f930"
+leaf fn 27 "vs.wasm.backend/lsym"
+leaf fn 28 "\x01wasm\x00when"
+leaf fn 29 "\x01wasm\x00zero?"
+leaf fn 30 "vs.compiler-utils/dsl-list2"
+leaf fn 31 "vs.jit-wasm/w5-t1-carry-mt-j"
+leaf fn 32 "vs.wasm.backend/d-box-local"
+leaf fn 33 "vs.jit-wasm/windex"
+leaf fn 34 "vs.compiler-utils/dsl-list5"
+leaf fn 35 "\x01wasm\x00block"
+leaf fn 36 "\x02:-"
+leaf fn 37 "\x02:i32"
+leaf fn 38 "\x01t1-bail"
+leaf fn 39 "\x01wasm\x00br"
+leaf fn 40 "vs.compiler-utils/dsl-list6"
+leaf fn 41 "vs.compiler-utils/pair"
 leaf clo-0364cff37bf0f930 0 "vs.jit-wasm/w5-t1-bx-j"
 leaf clo-0364cff37bf0f930 1 "l"
 leaf clo-0364cff37bf0f930 2 "str"
@@ -65,16 +58,12 @@ leaf clo-0364cff37bf0f930 8 "vs.jit-wasm/w5-t1-carry-j"
 leaf clo-0364cff37bf0f930 9 "vs.jit-wasm/w5-t1-carry-mt-j"
 leaf clo-0364cff37bf0f930 10 "vs.wasm.backend/d-box-local"
 leaf clo-0364cff37bf0f930 11 "vs.compiler-utils/dsl-list3"
-inline vs.jit-wasm/-vcount
-inline vs.jit-wasm/-vnth
-inline vs.jit-wasm/nbinds
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-loop-at1
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-typed 0 any,any,any,long>any fn$t0
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.backend/d-emit-t1-loop" ["cx" "node" "env" "a"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "slots" [5 :call "vs.jit-wasm/w5-loop-slots" [6 :var "node"]] [7 :let "as" [8 :call "vs.jit-wasm/w5-t1-host-idxs" [9 :call "vs.jit-wasm/w5-loop-mts" [10 :var "node"] [11 :var "env"]] [12 :call "vs.jit-wasm/nbinds" [13 :var "node"]]] [14 :let "k" [15 :call "vs.jit-wasm/-vcount" [16 :var "as"]] [17 :let "e1" [18 :call "vs.jit-wasm/w5-t1-plan-env" [19 :var "node"] [20 :var "env"] [21 :var "as"]] [22 :let "s" [23 :call "vs.jit-wasm/-vnth" [24 :var "slots"] [25 :var "a"]] [26 :let "s1" [27 :if [28 :any "no-axiom ="] [29 :call "vs.jit-wasm/-vnth" [30 :var "slots"] [31 :call "vs.jit-wasm/-vnth" [32 :var "as"] [33 :const 1]]] [34 :const -1]] [35 :let "bx" [36 :call "vs.jit-wasm/w5-t1-bx-j" [37 :var "mb"] [38 :var "env"] [39 :const 0]] [40 :let "out" [41 :call "vs.compiler-utils/fresh-label" [42 :const :other]] [43 :let "tok" [44 :call "vs.jit-wasm/w5-t1-remap-on" [45 :var "mb"] [46 :var "s"] [47 :call "vs.jit-wasm/w5-t1-carry-j" [48 :var "mb"] [49 :var "e1"] [50 :const 0]]] [51 :let "tok1" [52 :if [53 :any "no-axiom ="] [54 :call "vs.jit-wasm/w5-t1-remap-on" [55 :var "mb"] [56 :var "s1"] [57 :call "vs.jit-wasm/w5-t1-carry-j" [58 :var "mb"] [59 :var "e1"] [60 :const 1]]] [61 :const -1]] [62 :let "rung" [63 :call "vs.compiler-utils/pair-form" [64 :call "vs.wasm.backend/d-emit-loop-at1" [65 :var "cx"] [66 :var "node"] [67 :var "e1"] [68 :any "op var"]]] [69 :let "_" [70 :if [71 :any "no-axiom ="] [72 :call "vs.jit-wasm/w5-t1-remap-off" [73 :var "mb"] [74 :var "s1"] [75 :var "tok1"]] [76 :const nil]] [77 :let "_'1" [78 :call "vs.jit-wasm/w5-t1-remap-off" [79 :var "mb"] [80 :var "s"] [81 :var "tok"]] [82 :let "zero" [83 :if [84 :any "no-axiom ="] [85 :call "vs.compiler-utils/dsl-list3" [86 :any "op quote"] [87 :call "vs.compiler-utils/dsl-list3" [88 :any "op quote"] [89 :call "vs.wasm.backend/lsym" [90 :var "bx"]] [91 :const 0]] [92 :call "vs.compiler-utils/dsl-list3" [93 :any "op quote"] [94 :call "vs.wasm.backend/lsym" [95 :call "vs.jit-wasm/w5-t1-bx-j" [96 :var "mb"] [97 :var "env"] [98 :const 1]]] [99 :const 0]]] [100 :call "vs.compiler-utils/dsl-list3" [101 :any "op quote"] [102 :call "vs.wasm.backend/lsym" [103 :var "bx"]] [104 :const 0]]] [105 :let "fix" [106 :fn []] [107 :let "land" [108 :call "vs.compiler-utils/pair-form" [109 :call "vs.wasm.backend/d-emit-loop-at2" [110 :var "cx"] [111 :var "node"] [112 :var "env"] [113 :any "op var"] [114 :var "bx"] [115 :var "a"]]] [116 :let "land'1" [117 :if [118 :any "no-axiom ="] [119 :call "vs.compiler-utils/dsl-list5" [120 :any "op quote"] [121 :any "op call"] [122 :any "op call"] [123 :call "vs.compiler-utils/dsl-list3" [124 :any "op quote"] [125 :call "vs.wasm.backend/lsym" [126 :call "vs.jit-wasm/windex" [127 :var "mb"] [128 :var "s1"]]] [129 :call "vs.wasm.backend/lsym" [130 :call "vs.jit-wasm/w5-t1-bx-j" [131 :var "mb"] [132 :var "env"] [133 :const 1]]]] [134 :var "land"]] [135 :var "land"]] [136 :let "lu__retf1102756378_0" [137 :call "vs.compiler-utils/pair" [138 :call "vs.compiler-utils/dsl-list6" [139 :any "op quote"] [140 :var "out"] [141 :const :other] [142 :const :other] [143 :call "vs.compiler-utils/dsl-list5" [144 :any "op quote"] [145 :any "op quote"] [146 :var "zero"] [147 :var "rung"] [148 :call "vs.compiler-utils/dsl-list2" [149 :any "op quote"] [150 :var "out"]]] [151 :var "land'1"]] [152 :any "op var"]] [153 :any "op do"]]]]]]]]]]]]]]]]]]]]]
+cost cir [0 :defn "vs.wasm.backend/d-emit-t1-loop" ["cx" "node" "env" "a"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "slots" [5 :call "vs.jit-wasm/w5-loop-slots" [6 :var "node"]] [7 :let "as" [8 :call "vs.jit-wasm/w5-t1-host-idxs" [9 :call "vs.jit-wasm/w5-loop-mts" [10 :var "node"] [11 :var "env"]] [12 :call "vs.jit-wasm/nbinds" [13 :var "node"]]] [14 :let "k" [15 :call "vs.jit-wasm/-vcount" [16 :var "as"]] [17 :let "e1" [18 :call "vs.jit-wasm/w5-t1-plan-env" [19 :var "node"] [20 :var "env"] [21 :var "as"]] [22 :let "s" [23 :call "vs.jit-wasm/-vnth" [24 :var "slots"] [25 :var "a"]] [26 :let "s1" [27 :if [28 :any "no-axiom ="] [29 :call "vs.jit-wasm/-vnth" [30 :var "slots"] [31 :call "vs.jit-wasm/-vnth" [32 :var "as"] [33 :const 1]]] [34 :const -1]] [35 :let "bx" [36 :call "vs.jit-wasm/w5-t1-bx-j" [37 :var "mb"] [38 :var "env"] [39 :const 0]] [40 :let "out" [41 :call "vs.compiler-utils/fresh-label" [42 :const :other]] [43 :let "tok" [44 :call "vs.jit-wasm/w5-t1-remap-on" [45 :var "mb"] [46 :var "s"] [47 :call "vs.jit-wasm/w5-t1-carry-j" [48 :var "mb"] [49 :var "e1"] [50 :const 0]]] [51 :let "tok1" [52 :if [53 :any "no-axiom ="] [54 :call "vs.jit-wasm/w5-t1-remap-on" [55 :var "mb"] [56 :var "s1"] [57 :call "vs.jit-wasm/w5-t1-carry-j" [58 :var "mb"] [59 :var "e1"] [60 :const 1]]] [61 :const -1]] [62 :let "rung" [63 :call "vs.compiler-utils/pair-form" [64 :call "vs.wasm.backend/d-emit-loop-at1" [65 :var "cx"] [66 :var "node"] [67 :var "e1"] [68 :any "op var"]]] [69 :let "_" [70 :if [71 :any "no-axiom ="] [72 :call "vs.jit-wasm/w5-t1-remap-off" [73 :var "mb"] [74 :var "s1"] [75 :var "tok1"]] [76 :const nil]] [77 :let "_'1" [78 :call "vs.jit-wasm/w5-t1-remap-off" [79 :var "mb"] [80 :var "s"] [81 :var "tok"]] [82 :let "zero" [83 :if [84 :any "no-axiom ="] [85 :call "vs.compiler-utils/dsl-list3" [86 :any "op quote"] [87 :call "vs.compiler-utils/dsl-list3" [88 :any "op quote"] [89 :call "vs.wasm.backend/lsym" [90 :var "bx"]] [91 :const 0]] [92 :call "vs.compiler-utils/dsl-list3" [93 :any "op quote"] [94 :call "vs.wasm.backend/lsym" [95 :call "vs.jit-wasm/w5-t1-bx-j" [96 :var "mb"] [97 :var "env"] [98 :const 1]]] [99 :const 0]]] [100 :call "vs.compiler-utils/dsl-list3" [101 :any "op quote"] [102 :call "vs.wasm.backend/lsym" [103 :var "bx"]] [104 :const 0]]] [105 :let "fix" [106 :fn []] [107 :let "land" [108 :call "vs.compiler-utils/pair-form" [109 :call "vs.wasm.backend/d-emit-loop-at2" [110 :var "cx"] [111 :var "node"] [112 :var "env"] [113 :any "op var"] [114 :var "bx"] [115 :var "a"]]] [116 :let "land'1" [117 :if [118 :any "no-axiom ="] [119 :call "vs.compiler-utils/dsl-list5" [120 :any "op quote"] [121 :any "op call"] [122 :any "op call"] [123 :call "vs.compiler-utils/dsl-list3" [124 :any "op quote"] [125 :call "vs.wasm.backend/lsym" [126 :call "vs.jit-wasm/windex" [127 :var "mb"] [128 :var "s1"]]] [129 :call "vs.wasm.backend/lsym" [130 :call "vs.jit-wasm/w5-t1-bx-j" [131 :var "mb"] [132 :var "env"] [133 :const 1]]]] [134 :var "land"]] [135 :var "land"]] [136 :call "vs.compiler-utils/pair" [137 :call "vs.compiler-utils/dsl-list6" [138 :any "op quote"] [139 :var "out"] [140 :const :other] [141 :const :other] [142 :call "vs.compiler-utils/dsl-list5" [143 :any "op quote"] [144 :any "op quote"] [145 :var "zero"] [146 :var "rung"] [147 :call "vs.compiler-utils/dsl-list2" [148 :any "op quote"] [149 :var "out"]]] [150 :var "land'1"]] [151 :any "op var"]]]]]]]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

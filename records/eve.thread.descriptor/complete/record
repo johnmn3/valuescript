@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.descriptor/complete
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:9af124c0b7cbb5e556ae439cb987e18faee039ffc85a39cfcd30763ec158b415 540
-module meta meta.wasm sha256:14712e18a2d8c5a91d707473e1a19e67bb68bd501becf2dd986b72f699605a83 1122 kind=0
-module fn fn.wasm sha256:878b0d201679c1b8ed53ed9fa8c4a6d3de2d77c5138315bb7e7ff597c9bbd85a 1457 kind=1 arity=69
+module meta meta.wasm sha256:f52fcd7f41d297518522c889e91724fc3116e190326b95e208f966d54b99c8fb 1105 kind=0
+module fn fn.wasm sha256:5fc67c7d66aa9e85a1e164d1119e5b88380dc4b91fb0b218501fa07517e9c26b 1546 kind=1 arity=69
 leaf meta 0 "eve.thread.descriptor/complete"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,14 +34,16 @@ leaf fn 5 "\x02:state"
 leaf fn 6 "identical?"
 leaf fn 7 "\x02:blocked"
 leaf fn 8 "\x02:done"
-leaf fn 9 "\x02:value"
-leaf fn 10 "assoc"
-leaf fn 11 "\x02:blocked-on"
-leaf fn 12 "\x02:failed"
-leaf fn 13 "\x02:error"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :claim] t5] [:Get t0 [:key :state] t6]] [:fn [[t0 t1 [:or :nil t2] t3 t4] [:any [:arity "assoc" 5]]]]]
+leaf fn 9 "vs.core/prog-h-ac-open"
+leaf fn 10 "\x02:value"
+leaf fn 11 "vs.core/prog-h-ac-step"
+leaf fn 12 "\x02:blocked-on"
+leaf fn 13 "vs.core/prog-h-ac-last"
+leaf fn 14 "\x02:failed"
+leaf fn 15 "\x02:error"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Assoc t0 [:key :state] :keyword t12] [:Assoc t10 [:key :done] t4 t6] [:Assoc t11 [:key :done] t4 t8] [:Assoc t12 [:key :error] t3 t11] [:Assoc t12 [:key :value] t3 t10] [:Assoc t6 [:key :blocked-on] :nil t7] [:Assoc t8 [:key :blocked-on] :nil t9] [:Get t0 [:key :claim] t13] [:Get t0 [:key :state] t14] [:Join t15 t0 t5] [:Join t7 t9 t15]] [:fn [[t0 t1 [:or :nil t2] t3 t4] t5]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.descriptor/complete" ["d" "token" "ok?" "v" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-equals"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :op "identical?" ["any" "any"] [8 :const :other] [9 :let "r__gdf705694356_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf705694356_1"]]]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :op "identical?" ["any" "any"] [19 :const :other] [20 :let "r__gdf705694356_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf705694356_2"]]]]]] [26 :var "and__0"]]] [27 :if [28 :var "ok?"] [29 :any "no-axiom assoc"] [30 :any "no-axiom assoc"]] [31 :var "d"]]]
+cost cir [0 :defn "eve.thread.descriptor/complete" ["d" "token" "ok?" "v" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-equals"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :op "identical?" ["any" "any"] [8 :const :other] [9 :let "r__gdf705694356_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf705694356_1"]]]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :op "identical?" ["any" "any"] [19 :const :other] [20 :let "r__gdf705694356_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf705694356_2"]]]]]] [26 :var "and__0"]]] [27 :if [28 :var "ok?"] [29 :any "no-axiom vs.core/prog-h-ac-last"] [30 :any "no-axiom vs.core/prog-h-ac-last"]] [31 :var "d"]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

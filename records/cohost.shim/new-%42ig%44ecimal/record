@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/new-BigDecimal
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b3c0751fa06cfb892a82f2dfd6ed6eb15a6be1c2c6b360ad1df4ba128dab36de 47
-module value value.wasm sha256:a78cd3e4289e7b607a92145cfa4ff55844d902cb9977bc57c6d415c260bc5cb5 2491 kind=2
+module value value.wasm sha256:f4772c86bfc81e7f1569ab84ddb77acbba47a817e0ce4edf1e4ff5371c6e21e4 2207 kind=2
 module meta meta.wasm sha256:b377bbcf5adb08d676dc97a501f50e7409df13cd5f69d70043b7724c215be65e 491 kind=0
 leaf value 0 "cohost.shim/new-BigDecimal"
 leaf value 1 "identity"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/new-BigDecimal" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/dot
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fb7df12f4b40c94bb540a49dc5b44a8ff5175c5572946663a9f31d922dec827c 1134
-module meta meta.wasm sha256:6f581f199fc05c54b93a985f1194d86394be6e827635719629f66db7b91ea468 735 kind=0
+module meta meta.wasm sha256:729ca22e57ab5f6fd18a5c9b673319dbdeb274fc250ae6b00cb576f5b9a4f607 718 kind=0
 module value value.wasm sha256:b3ef25bf45c29df332aef424d4047117b0cea2dea8b2335efe415ad8380ba60f 510 kind=2
-module meta.1 meta.1.wasm sha256:68bad134272b59014ea4b1e9396bc2bd8cc4e33436346c4d17b2f702c404ca8d 682 kind=0
+module meta.1 meta.1.wasm sha256:d74c0348449c1e8d926081f00772cd694282e63ad5b2ad0c187b2cf4150711a3 672 kind=0
 module fn fn.wasm sha256:d5cd447583b131e02321e9bc5d990980f5f14a9df611d9e27abccb651a86d2f5 1206 kind=1 arity=66
 leaf meta 0 "cohost.shim/dot"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/dot" ["m" "f"] [1 :let "own?" [2 :if [3 :any "no-axiom contains?"] [4 :any "op var"] [5 :any "op var"]] [6 :fn []]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

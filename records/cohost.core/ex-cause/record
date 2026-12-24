@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/ex-cause
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3b6919f7ba2d89ec77e410b1ec1f8e7209c05c9d69f07458baa6e839acc5dd1f 216
-module meta meta.wasm sha256:2dbb45a5ee52c5699a979f1e00ec4aa613d384b8fe95732312bd0d9e12e6d387 836 kind=0
+module meta meta.wasm sha256:8bb152cfdb30e5d6ede6ea1f0e59183fe54d192a1beb059e5a8e7012f1d6efec 812 kind=0
 module fn fn.wasm sha256:4925e0c3e21540b2ce594cd72340616e78193ba0e2f9ae82a24ddb33812bd73d 676 kind=1 arity=65
 leaf meta 0 "cohost.core/ex-cause"
 leaf meta 1 "vs.core/rt-var-of"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/ex-cause" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.sha512/block-words
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:5a1dce810b5b0fbaaf6d333df3350c59efe187db53c01124848a82f6cfdb2fe9 377
-module meta meta.wasm sha256:f77358b6577bcfd9fbe64336d4bf9b29a51bd3fbb6a1370114cd2e77d8ee55aa 933 kind=0
+module meta meta.wasm sha256:4b3caff529ec6811b6cf05953e96a11e42938cb564e69846c63607fd5776fcb3 916 kind=0
 module fn fn.wasm sha256:8e5a61a87f336f04cb17c49b112e5e052494cb5d61a46b5a787ec8228c52428d 598 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/block-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.sha512/block-words" ["m" "o"] [1 :any "no-axiom mapv"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

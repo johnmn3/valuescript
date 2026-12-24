@@ -2,7 +2,7 @@ vs-record 1
 name cohost.scan/rank-of
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:1ae7258aa7adc1550a5df8fc6c9f743303a32d6d67b386cec63c617e2f5f61db 131
-module meta meta.wasm sha256:46c23ac1e2237d4ac6a8828aa6cbd738b573577daa94c3270acc528841fd1398 808 kind=0
+module meta meta.wasm sha256:0171709e8a6ad5864b0da7423c75d0ba2e61615edc8e00f70b22193588e4d0e9 792 kind=0
 module fn fn.wasm sha256:b95a09c85bdc9d1cfe7338261a509a76c04d8e9286e5a9c47e2868db7b1498ce 1666 kind=1 arity=66
 leaf meta 0 "cohost.scan/rank-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/rank-of" ["ranking" "k"] [1 :loop [["r" [2 :any "no-axiom seq"]] ["n" [3 :const 0]]] [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :var "n"] [10 :recur [11 :any "no-axiom next"] [12 :op "inc" ["raw"] [13 :var "n"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

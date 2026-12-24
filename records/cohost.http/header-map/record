@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/header-map
 source vendor/cohost/src/cohost/http.cljc
 span sha256:bbde90a32c6bfbd0b8f3738c10dc1e132e7b59a80efc24c6a67b606f213425da 254
-module meta meta.wasm sha256:171267513aa7791a3456476689cfa5e1da2288a0f33a8a57fd3baeeebb624fe1 963 kind=0
+module meta meta.wasm sha256:699b2b0e7335bed5fc4a152665f4256e5578277680347717982ba1c6442096ab 946 kind=0
 module fn fn.wasm sha256:d9495f63018d1aa185a44b697914f6993bb9b909c48cf955419ef04a1ec086b3 558 kind=1 arity=65
 leaf meta 0 "cohost.http/header-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/header-map" ["pairs"] [1 :any "no-axiom reduce"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

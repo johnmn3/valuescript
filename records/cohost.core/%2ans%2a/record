@@ -3,7 +3,7 @@ name cohost.core/*ns*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:87573b292caed130aa55cfe8c75c03145667b1d5782427299073f3e553898644 31
 module value value.wasm sha256:4de18c2a379330b78a04aec117d11a21730d4b55e2c89784c17b59c573882220 468 kind=2
-module meta meta.wasm sha256:ed4686211ad1f750300c1726316ae5f3f117c68573d0103b69c5ccd58c3fb06f 680 kind=0
+module meta meta.wasm sha256:fe7121bacf7557bcdad01a4651a489e7b860949cb73c598174896697d1d7eefe 670 kind=0
 leaf value 0 "cohost.core/*ns*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/*ns*"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*ns*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

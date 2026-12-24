@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-agg-pure-roster
 source src/vs/macros.vs
 span sha256:c2c7d315defac3bb7226dbc4038b6d6d148bf5c3dfdb67fd6bb20d67a6f8e0f7 776
-module fn fn.wasm sha256:7dadd25dff2d5a29b5549f937b3aa906277ad1411bc2a5cfad99cc8ab2959f20 1471 kind=1
+module fn fn.wasm sha256:00dc5330d58b8ca845cde49a5881d6985b70d2aed5fb484a2980d97c7bc78af9 1588 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "inc"
 leaf fn 2 "dec"
@@ -24,12 +24,15 @@ leaf fn 17 "neg?"
 leaf fn 18 "zero?"
 leaf fn 19 "odd?"
 leaf fn 20 "even?"
-leaf fn 21 "vs.form-runtime/formCount"
-leaf fn 22 "vs.macros/-fnth"
-leaf fn 23 "vs.kernel-collections/reader_accum_push"
-leaf fn 24 "vs.form-runtime/isVector"
-leaf fn 25 "vs.form-runtime/isList"
-leaf fn 26 "vs.form-runtime/makeVector"
+leaf fn 21 "vs.core/rt-ds-lit"
+leaf fn 22 "vs.core/rt-ds-put"
+leaf fn 23 "vs.core/rt-vec-ds"
+leaf fn 24 "vs.form-runtime/formCount"
+leaf fn 25 "vs.macros/-fnth"
+leaf fn 26 "vs.kernel-collections/reader_accum_push"
+leaf fn 27 "vs.form-runtime/isVector"
+leaf fn 28 "vs.form-runtime/isList"
+leaf fn 29 "vs.form-runtime/makeVector"
 inline vs.macros/-acc-into
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
@@ -38,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-agg-pure-roster" [] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-into" [3 :call "vs.macros/-acc0"] [4 :any "vector-items"]]]]
 cost none :callee 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

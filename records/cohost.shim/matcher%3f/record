@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/matcher?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:131d0eae04e91d0a91c85d4d624f9fbfb5c46a783baa24ac2e8dca25c3d02d1f 130
-module meta meta.wasm sha256:867832152841b2f31a382bae098eb70b1ca0f3adcae47dd43f9b5a45a2e94f60 732 kind=0
+module meta meta.wasm sha256:d41eb1bd8932ef8d8043d0d4c3fb893ad8276898623e6052939298d142ba0ccd 716 kind=0
 module value value.wasm sha256:d08dcc74ffa5dd1314ef80e3a189820c5817ae82a28ad827b3b3e1bc3977002f 515 kind=2
-module meta.1 meta.1.wasm sha256:34b5b588c43b2cb366c6c5babb69669dcf779c611b5fff636d06f35560f283d7 692 kind=0
+module meta.1 meta.1.wasm sha256:0644bb9d289d6fa12e2f9dbf0db3373acabbe961fd3d0d9cc284ad389cbf6465 682 kind=0
 module fn fn.wasm sha256:4397d57348d5a785edbe9650c629a2485d49293148d5b45d77ac07928fe2a4bc 591 kind=1 arity=65
 leaf meta 0 "cohost.shim/matcher?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/matcher?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

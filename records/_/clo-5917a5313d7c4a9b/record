@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5917a5313d7c4a9b
+source src/java/util/regex/Matcher.vs
+span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
+module clo-5917a5313d7c4a9b clo-5917a5313d7c4a9b.wasm sha256:1dc1d2bb906172fafa50194609f12268a3116ab32cc4cd9e60276dd921c553c3 611 kind=1 cid=clo-5917a5313d7c4a9b capc=0 argc=2 arity=66
+leaf clo-5917a5313d7c4a9b 0 "\x02:state"
+leaf clo-5917a5313d7c4a9b 1 "get"
+leaf clo-5917a5313d7c4a9b 2 "clo-8986584251d14d7f"
+leaf clo-5917a5313d7c4a9b 3 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

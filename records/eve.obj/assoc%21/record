@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/assoc!
 source vendor/eve/src/eve/obj.cljc
 span sha256:3b86743ef1e274d18569949c6521dcd438a9acc05d73be8dca8ba99b41d2eafe 237
-module meta meta.wasm sha256:f1d13af6d86e0a2f7c66ba47b9d18bce415c9ec41401289c50ad326d4c5f9d36 828 kind=0
+module meta meta.wasm sha256:e89d075c581c5bdbc4bf330464bb4e825527bf479fa4a541b979f3adc3413e47 812 kind=0
 module fn fn.wasm sha256:11275b16c9e81a82444d189c5662b7d181b1c6c37e45591e1e68818d1738b5e3 1267 kind=1 arity=67
 leaf meta 0 "eve.obj/assoc!"
 leaf meta 1 "vs.core/rt-var-of"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj/assoc!" ["o" "k" "v"] [1 :let "vec__0" [2 :call "eve.obj.impl/-obj-parts" [3 :var "o"]] [4 :let "_" [5 :any "no-axiom clojure.core/nth"] [6 :let "sio" [7 :any "no-axiom clojure.core/nth"] [8 :let "slab-off" [9 :any "no-axiom clojure.core/nth"] [10 :let "data-off" [11 :any "no-axiom clojure.core/nth"] [12 :let "info" [13 :call "eve.obj/field-info" [14 :var "o"] [15 :var "k"]] [16 :any "op do"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

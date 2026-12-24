@@ -2,7 +2,7 @@ vs-record 1
 name clo-e8a11e5261067488
 source src/java/io/FileWriter.vs
 span sha256:dccf152b7cc9bc8efb04b9093b0f3a425b6a5e5b58223e4289da2075df398066 251
-module clo-e8a11e5261067488 clo-e8a11e5261067488.wasm sha256:6a3d07de8955a4a7d6100ad5b048c8874119fada4ff0678ac46795f169fc9289 1131 kind=1 cid=clo-e8a11e5261067488 capc=0 argc=3 arity=67
+module clo-e8a11e5261067488 clo-e8a11e5261067488.wasm sha256:63ff417eff8e6dea4f4d282893f089ef908309ca6a68c061ac73208ee80a346a 1220 kind=1 cid=clo-e8a11e5261067488 capc=0 argc=3 arity=67
 leaf clo-e8a11e5261067488 0 "\x02:st"
 leaf clo-e8a11e5261067488 1 "java.io.FileOutputStream"
 leaf clo-e8a11e5261067488 2 "vs.interop/construct"
@@ -19,8 +19,11 @@ leaf clo-e8a11e5261067488 12 "java.nio.charset.Charset/-canonical"
 leaf clo-e8a11e5261067488 13 "\x02:parts"
 leaf clo-e8a11e5261067488 14 "\x02:n"
 leaf clo-e8a11e5261067488 15 "\x02:closed"
-leaf clo-e8a11e5261067488 16 "atom"
-leaf clo-e8a11e5261067488 17 "java.io.FileWriter"
-leaf clo-e8a11e5261067488 18 "assoc"
+leaf clo-e8a11e5261067488 16 "vs.core/rt-ds-lit"
+leaf clo-e8a11e5261067488 17 "vs.core/rt-ds-put"
+leaf clo-e8a11e5261067488 18 "vs.core/rt-kvmap-ds"
+leaf clo-e8a11e5261067488 19 "atom"
+leaf clo-e8a11e5261067488 20 "java.io.FileWriter"
+leaf clo-e8a11e5261067488 21 "assoc"
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/BigInt-valueOf
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2e79b3c2ff130ffad156033da25e7dcf6a72daa8f7c00a033bbbf94af3f6a052 47
-module value value.wasm sha256:9d3505cb78c1b9e8ac1400c0af65499d596db6c7b6ac8cf336b1d69c462c25e9 2491 kind=2
+module value value.wasm sha256:91686c1000511f40edf6224c3a588219dc162e5debcac5f012abb3da7f3343bd 2207 kind=2
 module meta meta.wasm sha256:599e8c5ba43cf232cf4edd02df03255069a7e4a0d4bf8f4a1b81d3be64c2d20d 491 kind=0
 leaf value 0 "cohost.shim/BigInt-valueOf"
 leaf value 1 "identity"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/BigInt-valueOf" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

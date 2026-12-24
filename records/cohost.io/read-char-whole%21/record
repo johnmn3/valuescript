@@ -2,9 +2,9 @@ vs-record 1
 name cohost.io/read-char-whole!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:7b07a512f5fca7c6602ae1a38ba7094913834c8bf3bc8079778fd852f6d1edfe 246
-module meta meta.wasm sha256:1fbf8ef6e2634ae9fe4027eda67885fc83909af782f109a8bdd0e4db7833ad1a 804 kind=0
+module meta meta.wasm sha256:7c73c63f09d727b0a3444d3a6a0252f6a706f60a59aa1e94f78e7a7b7914aafe 787 kind=0
 module value value.wasm sha256:d724b756b06cf72a7f500c278e545b765ee7f7954f5a6292e695ce4842010e2c 521 kind=2
-module meta.1 meta.1.wasm sha256:686ad74def33683959c4e1a11a2cd87df7d1923a024a0a5e134510edc9e57558 704 kind=0
+module meta.1 meta.1.wasm sha256:689513dfe57cff3ebbad416be94d782a197e6cdb0c30535496045c303428cbf5 694 kind=0
 module fn fn.wasm sha256:ff8e3c1cb3cd9e81d0ccf36a7133137457ca0e117742dffd1f9317731556af48 1016 kind=1 arity=65
 leaf meta 0 "cohost.io/read-char-whole!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/read-char-whole!" ["r"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/splitv-at
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:bc914347b60e2690b09210abcdf506947c8dd0c096de7096b3fc49f20158f63e 197
-module meta meta.wasm sha256:34beca6780d7be3ce5b2a6ec4560ee51f9c2c37421cfca26cb22088ef1b70510 839 kind=0
-module fn fn.wasm sha256:87dcc564198bb4559113aa655788b40d74ad0a97908622e513653fde71e37b92 625 kind=1 arity=66
+module meta meta.wasm sha256:1ba8289f33b5de03de16acc38f5eb031d8f4a9e160b8bd88d9307fc647e3100f 815 kind=0
+module fn fn.wasm sha256:3e1e7983c759d660bfa3752d1af2a513962ef8b48a5efa40b33d7df5d7d4090d 647 kind=1 arity=66
 leaf meta 0 "cohost.core/splitv-at"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,9 +28,10 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/take"
 leaf fn 3 "identity"
 leaf fn 4 "cohost.core/drop"
+leaf fn 5 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50] [[:Counted t0] [:Counted t1] [:Counted t3] [:Counted t4] [:Get t0 [:key :cohost/kind] [:or :nil t5]] [:Get t0 [:key :cohost/kind] [:or :nil t6]] [:Get t0 [:key :cohost/kind] [:or :nil t7]] [:Get t0 [:key :cohost/kind] [:or :nil t8]] [:Get t0 [:key :kind] t9] [:Get t0 [:key :supers] t4] [:Get t1 [:key :cohost/kind] [:or :nil t10]] [:Get t1 [:key :kind] t11] [:Get t1 [:key :supers] t3] [:Join :keyword t12 t13] [:Join :keyword t14 t15] [:Join :keyword t16 t17] [:Join :keyword t18 t19] [:Join :keyword t20 t21] [:Join [:or :nil [:seq t47]] :nil t48] [:Join [:or :nil [:seq t49]] [:or :nil [:seq t28]] t27] [:Join [:or :nil [:seq t50]] [:or :nil [:seq t31]] t30] [:Join [:or :nil [:seq t50]] [:or :nil [:seq t34]] t33] [:Join [:or :nil [:seq t50]] [:or :nil [:seq t37]] t36] [:Join [:or :nil [:seq t50]] [:or :nil [:seq t40]] t39] [:Join [:or :nil t10] :nil t45] [:Join [:or :nil t5] :nil t42] [:Join [:or :nil t6] :nil t43] [:Join [:or :nil t7] :nil t44] [:Join [:or :nil t8] :nil t46] [:Join t10 t11 t22] [:Join t22 :nil t12] [:Join t23 :nil t18] [:Join t24 :nil t20] [:Join t25 :nil t14] [:Join t26 :nil t16] [:Join t27 [:or :nil [:seq t28]] [:or :nil t29]] [:Join t30 [:or :nil [:seq t31]] [:or :nil t32]] [:Join t33 [:or :nil [:seq t34]] [:or :nil t35]] [:Join t36 [:or :nil [:seq t37]] [:or :nil t38]] [:Join t39 [:or :nil [:seq t40]] [:or :nil t41]] [:Join t5 t9 t24] [:Join t6 t9 t25] [:Join t7 t9 t26] [:Join t8 t9 t23] [:Num [:or :nil t0]] [:Seqable [:or :nil t1] t47] [:Seqable t29 t28] [:Seqable t3 t49] [:Seqable t32 t31] [:Seqable t35 t34] [:Seqable t38 t37] [:Seqable t4 t50] [:Seqable t41 t40]] [:fn [[[:or :nil t0] [:or :nil t1]] [:tuple t2 [:any [:refused "literal"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/splitv-at" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

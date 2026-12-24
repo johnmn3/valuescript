@@ -2,7 +2,7 @@ vs-record 1
 name cohost.scan/coll-end
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:6e94563b70ba43188bd91cc90768285cdfa7f49862e0bb54fc01aa9b21a20013 202
-module meta meta.wasm sha256:60b259b7f8a274d69e5f42a565b751330d63b06eb761a2fcfc26c44742137f00 821 kind=0
+module meta meta.wasm sha256:534b778be5887982b7a80ddeee6291f04dcbadb983e43baf6b8116407607f802 805 kind=0
 module fn fn.wasm sha256:f84e4e144ba319a1120c4d6ad05bcc57587c8f7771d47e877285c9429f67ec39 7749 kind=1 arity=67
 leaf meta 0 "cohost.scan/coll-end"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/coll-end" ["cs" "i" "close"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i'1" [4 :call "cohost.scan/skip-ws" [5 :var "cs"] [6 :var "i"]]]] [7 :if [8 :any "no-axiom vs.core/num-ge"] [9 :var "n"] [10 :if [11 :any "no-axiom vs.core/num-equals"] [12 :op "inc" ["raw"] [13 :var "i'1"]] [14 :recur [15 :call "cohost.scan/skip-ws" [16 :var "cs"] [17 :call "cohost.scan/form-end" [18 :var "cs"] [19 :var "i'1"]]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

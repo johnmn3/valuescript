@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/bit-clear
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:65ee889fa78d617907a271f876c7b435579128ec1473dab41d2bdbf68ea66099 174
-module meta meta.wasm sha256:2fe9cc5f218fe2325c37f4c7e26b235c6e549a95b5515a91e2cf529317900fd2 835 kind=0
+module meta meta.wasm sha256:c4d0ef97f9bf3bb90e501e9dcc0d56e1085a615fba67f0e45408e77165921625 916 kind=0
 module fn fn.wasm sha256:764f0c76956eac3b0514d12ca29ac7dcbf32101c706503916ecafd84925c956d 474 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-clear"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,12 +22,15 @@ leaf meta 14 "Clear bit at index n"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bclr"
 type 1 [:fn [[:long :long] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/bit-clear" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

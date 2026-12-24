@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/root-representable?
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:75185891f7319bd28fcc7ca05f137816d9e22a99865642d13ff1e39ab68666c0 281
-module meta meta.wasm sha256:67128c5d105c6313ec8aa42983f1135b7eebc893fabfbb19300fb60358548b80 1002 kind=0
+module meta meta.wasm sha256:d736b8cf8561a25a672ba72027107e251d26f7e938829153d9429d00f57397ed 986 kind=0
 module fn fn.wasm sha256:613e6ba668e29983f7c57e16896892de4addc8914397c897ec408543f9244f7b 972 kind=1 arity=65
 leaf meta 0 "cohost.atom/root-representable?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/root-representable?" ["v"] [1 :let "or__0" [2 :call "cohost.atom/representable?" [3 :var "v"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "cohost.atom/eve-typed?" [8 :var "v"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

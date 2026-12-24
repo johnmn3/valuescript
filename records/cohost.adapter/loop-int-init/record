@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/loop-int-init
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:5971e9a8d454c912c49eed1b86615a9ce56692e29b08c567e1d60f0b01268f2b 98
-module meta meta.wasm sha256:a5998a09091f71448ff63765cb2d33e676e8f17675be4b688426bbf60a9173dc 822 kind=0
+module meta meta.wasm sha256:7858899643e5b427fb79b0e1067b9d7c765fb6a8ee73f42496aef161ec8166ed 805 kind=0
 module fn fn.wasm sha256:3032304cf1f75c83cf3eadedf91b24c566237206c22736c3175cec83756bc001 589 kind=1 arity=64
 leaf meta 0 "cohost.adapter/loop-int-init"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/loop-int-init" [] [1 :let "c__gdf535212724_0" [2 :any "no-axiom deref"] [3 :let "r__gdf535212724_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf535212724_0"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-setLineNumber
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:27fde3d6313fbe0481a488257796feaf9e0c3c5fcbd7a7efb299f5c294e31e8d 99
-module value value.wasm sha256:840632d3b75042994fb209a071dbfdcee8542ace97e2b0e331d0ea7aa3548ce7 642 kind=2
+module value value.wasm sha256:06a10f5b82a6131e67c6bd633674cf7a0800f43a4fb0840b25a25d40dbc21e21 636 kind=2
 module meta meta.wasm sha256:5834e162a09d95314b3f5d332a7310baac4f4098b14a1ec83ad82c89bacb9871 491 kind=0
 leaf value 0 "cohost.shim/-setLineNumber"
 leaf value 1 "setLineNumber"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-setLineNumber" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

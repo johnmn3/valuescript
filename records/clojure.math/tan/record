@@ -2,7 +2,7 @@ vs-record 1
 name clojure.math/tan
 source src/clojure/math.vs
 span sha256:7fdbea7aa5e6f6096a72b0f6b66afc127fbecfe7905706ddbd6fc86b4a884b0c 33
-module fn fn.wasm sha256:4890007d68896ce3554b8f0b636349b16804e1a5835d9ba815d250cf0e3dc4ac 3873 kind=1 arity=65
+module fn fn.wasm sha256:9a7ca27dc04df234a7fc74975830a333b4faee7b4931e6fc3c50029370abfe4b 3867 kind=1 arity=65
 leaf fn 0 "double"
 leaf fn 1 "number?"
 leaf fn 2 "\x02:vs-type"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.math/tan" ["a"] [1 :call "java.lang.Math/tan" [2 :any "no-axiom double"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

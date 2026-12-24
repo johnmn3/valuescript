@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StrictMath/-acos
 source src/java/lang/StrictMath.vs
 span sha256:e295433fc364855e4de115086f6af990786b989a34d0ad85873e65da4a6f6dad 1202
-module fn fn.wasm sha256:a2aaae8249c8cb75c80d201307ffd9c8c8dc6024a86edc1ade47ef9c40d1b756 7048 kind=1 arity=65
+module fn fn.wasm sha256:75c2b32e63fa785446771239389944fb1fc91838add16c05d3c9bb7cc52a3b73 7036 kind=1 arity=65
 leaf fn 0 "NaN?"
 leaf fn 1 "vs.core/rt-vec-lit"
 leaf fn 2 "values-equal"
@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StrictMath/-acos" ["x"] [1 :let "hx" [2 :call "java.lang.StrictMath/-hi" [3 :var "x"]] [4 :let "ix" [5 :any "no-axiom bit-and"] [6 :if [7 :any "no-axiom >="] [8 :if [9 :let "and__0" [10 :any "no-axiom ="] [11 :if [12 :var "and__0"] [13 :any "no-axiom ="] [14 :var "and__0"]]] [15 :if [16 :any "no-axiom >"] [17 :const :other] [18 :any "no-axiom +"]] [19 :const :other]] [20 :if [21 :any "no-axiom <"] [22 :if [23 :any "no-axiom <="] [24 :any "no-axiom +"] [25 :let "z" [26 :any "no-axiom *"] [27 :let "pq" [28 :call "java.lang.StrictMath/-asin-pq" [29 :var "z"]] [30 :let "r" [31 :call "/" [32 :any "no-axiom nth"] [33 :any "no-axiom nth"]] [34 :let "lu__retf1863201261_0" [35 :any "no-axiom -"] [36 :any "op do"]]]]]] [37 :if [38 :any "no-axiom <"] [39 :let "z'1" [40 :any "no-axiom *"] [41 :let "pq'1" [42 :call "java.lang.StrictMath/-asin-pq" [43 :var "z'1"]] [44 :let "s" [45 :call "java.lang.StrictMath/-sqrt" [46 :var "z'1"]] [47 :let "r'1" [48 :call "/" [49 :any "no-axiom nth"] [50 :any "no-axiom nth"]] [51 :let "w" [52 :any "no-axiom -"] [53 :let "lu__retf1863201261_2" [54 :any "no-axiom -"] [55 :any "op do"]]]]]]] [56 :let "z'2" [57 :any "no-axiom *"] [58 :let "s'1" [59 :call "java.lang.StrictMath/-sqrt" [60 :var "z'2"]] [61 :let "df" [62 :call "java.lang.StrictMath/-zlo" [63 :var "s'1"]] [64 :let "c" [65 :call "/" [66 :any "no-axiom -"] [67 :any "no-axiom +"]] [68 :let "pq'2" [69 :call "java.lang.StrictMath/-asin-pq" [70 :var "z'2"]] [71 :let "r'2" [72 :call "/" [73 :any "no-axiom nth"] [74 :any "no-axiom nth"]] [75 :let "w'1" [76 :any "no-axiom +"] [77 :let "lu__retf1863201261_4" [78 :any "no-axiom *"] [79 :any "op do"]]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

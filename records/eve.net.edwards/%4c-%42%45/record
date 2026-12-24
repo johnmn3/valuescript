@@ -2,10 +2,13 @@ vs-record 1
 name eve.net.edwards/L-BE
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:9421d81119b68598186133f2bf6e86b7fa0dabbcf6f2f1785d58909b29ad1532 220
-module value value.wasm sha256:bbea13c06272627567c66e5a40996a580e6a6bae1c967e7d22124acc611ca49a 663 kind=2
-module meta meta.wasm sha256:5507e1f8bbba5752021000c8fbf8ffa834d5aefdb8509aab86469c2ab8fb9700 799 kind=0
+module value value.wasm sha256:bdbb4de99b1642878e72b7c3b7b2a269efd51da240a0812af1f02ee189abd01b 804 kind=2
+module meta meta.wasm sha256:cbb30c0382972ba5dd9ec6e980b1aa9d0f64e8b151a6f14eee4e2c294be7580a 789 kind=0
 leaf value 0 "eve.net.edwards/L-BE"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-ds-lit"
+leaf value 2 "vs.core/rt-ds-put"
+leaf value 3 "vs.core/rt-vec-ds"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.edwards/L-BE"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.edwards/L-BE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

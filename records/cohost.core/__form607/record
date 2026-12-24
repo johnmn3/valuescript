@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/__form607
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9f895b0df27ffd4de1b8f06b5859565ad1b041b7683d99054bac5eb5904b23a3 727
-module meta meta.wasm sha256:b286d32a910bb8a20a27f3f57f9c92373aaea869254eba7a90bd1d9f7efb8bbf 1014 kind=0
+module meta meta.wasm sha256:bf9e24c8c058cb60ee3e0a935025e58ef368c8ad1bb6ac7602157ab38ab01795 990 kind=0
 leaf meta 0 "cohost.core/amap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf meta 18 "1.0"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

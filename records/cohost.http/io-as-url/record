@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/io-as-url
 source vendor/cohost/src/cohost/http.cljc
 span sha256:759e8f266927eb9de476bdad35cb3a354909342a7b5ea0226b647c0d87cf5fd4 318
-module meta meta.wasm sha256:cee246e0fae9b513b62de5b1b29a6ff51068015efc08313e6ad0b8ff78fe4d4d 847 kind=0
+module meta meta.wasm sha256:430ec6ee65a93807d450463c5f28371901294855fe74da412d755410b133d6bf 831 kind=0
 module fn fn.wasm sha256:d8bffa9629abdcc387d4aee91085a592b97ffac9c3e1b12c7cfa61fcf09c7f95 1780 kind=1 arity=65
 leaf meta 0 "cohost.http/io-as-url"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/io-as-url" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "cohost.http/is?" [6 :const :other] [7 :var "x"]] [8 :var "x"] [9 :if [10 :call "cohost.http/is?" [11 :const :other] [12 :var "x"]] [13 :call "cohost.http/uri->url" [14 :var "x"]] [15 :if [16 :any "no-axiom string?"] [17 :call "cohost.http/new-url" [18 :var "x"]] [19 :any "op throw"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

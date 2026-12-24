@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/interface-class-tokens
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d5f3c5dc263287e3e75f64acc537e44980382f2f4ec945343f4f567f2351e96a 787
-module value value.wasm sha256:13b6bf2cd5fa4dc3c098dd4c422beb118d48a4f7a5459343e3c4b3e2bdbe415b 1479 kind=2
-module meta meta.wasm sha256:ec16b427ac434e42965870d740076bb51e169934d59bd5d94498fa49fc22e435 716 kind=0
+module value value.wasm sha256:bca5b8d679572478eb636214e55e650ca5ed14aa0d9b52ad2841464ce251146a 1618 kind=2
+module meta meta.wasm sha256:eade04836058fc084771d9f8a8c89a12c9e3d687e743a278f2e82e38b5e68801 706 kind=0
 leaf value 0 "cohost.shim/interface-class-tokens"
 leaf value 1 "\x01clojure.lang.Seqable"
 leaf value 2 "\x01clojure.lang.Sequential"
@@ -36,8 +36,11 @@ leaf value 28 "\x01java.util.concurrent.Callable"
 leaf value 29 "\x01java.util.concurrent.Future"
 leaf value 30 "\x01java.lang.constant.Constable"
 leaf value 31 "\x01java.lang.constant.ConstantDesc"
-leaf value 32 "set"
-leaf value 33 "vs.core/rt-def-set!"
+leaf value 32 "vs.core/rt-ds-lit"
+leaf value 33 "vs.core/rt-ds-put"
+leaf value 34 "vs.core/rt-vec-ds"
+leaf value 35 "set"
+leaf value 36 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/interface-class-tokens"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -55,4 +58,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/interface-class-tokens" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

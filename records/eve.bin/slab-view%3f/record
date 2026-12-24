@@ -2,7 +2,7 @@ vs-record 1
 name eve.bin/slab-view?
 source vendor/eve/src/eve/bin.cljc
 span sha256:27d55157311c3d72c9d03ec29970fb175bd9b71751ef70d85088da0c403c746d 122
-module meta meta.wasm sha256:e9ec8e6f73dd11cde9f9a3daf4d76875818662c3f9c053aed69d85ed5476927f 831 kind=0
+module meta meta.wasm sha256:19eb54da1f4c3593cd6c9dc573bf1bbc41f2259223cef8f733bd4b5e8a45663a 815 kind=0
 module fn fn.wasm sha256:96a2edf60801a0a0480ecc55d94d22f8b738fe58255bb333ba005ecdf45d5fa0 944 kind=1 arity=65
 leaf meta 0 "eve.bin/slab-view?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/slab-view?" ["b"] [1 :let "and__0" [2 :call "eve.bin/bin?" [3 :var "b"]] [4 :if [5 :var "and__0"] [6 :any "no-axiom nil?"] [7 :var "and__0"]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

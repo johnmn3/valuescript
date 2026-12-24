@@ -5,7 +5,7 @@ span sha256:721b3ab76ed9bb88f554c1b61cb93035fdc2c43e0f73bed8c6b8205220542169 392
 module value value.wasm sha256:5e82541864d35e5ecfe6570fbe51fe9d63bd4b129fe82b97773eb3731b134c14 868 kind=2
 module meta meta.wasm sha256:bc25662e0a4c2952385f9b5d986dac794b8dad08160fa1f4fff42ea2fa78b0c7 486 kind=0
 module value.1 value.1.wasm sha256:9cb726b05b33f83181eca004c6e9cc461af35abd2035683ac9a7f82d46fa358a 516 kind=2
-module meta.1 meta.1.wasm sha256:c845cfe3cd5b2ebf01d4ceb7df14b8d0fc703c90e37b753ed7dd29e0bc36da18 694 kind=0
+module meta.1 meta.1.wasm sha256:f25ea63cfdeb6e55fb985a1fa4092718f30f92888ea0aafe2a6e993214ce788c 684 kind=0
 leaf value 0 "cohost.shim/-hashCode"
 leaf value 1 "clo-c5b7145c458c0e2f"
 leaf value 2 "cohost.adapter/installed"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-hashCode" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/aset-short
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9022056f3c678ca1bf81160ca8db20fade7291563fbbe6c7ae59a0732c5a6c53 641
-module meta meta.wasm sha256:be0a5bf0dc3518092ebde8911e7a5a4704710ccf5478c942ab916db6e506d26b 916 kind=0
+module meta meta.wasm sha256:c36012d0b05096d1822677452148d6df893455fa0c056bbead6d02916db0d8a5 891 kind=0
 module fn fn.wasm sha256:f13a374168dd500a0720804172f311b46d272c6f71a8c2b18fa8a4f68ef9ae47 601 kind=1 arity=67
 leaf meta 0 "cohost.core/aset-short"
 leaf meta 1 "vs.core/rt-var-of"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/aset-short" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,17 +2,18 @@ vs-record 1
 name vs.analyzer/ns-op-spec-names
 source src/vs/analyzer.vs
 span sha256:fcbcd094c4d93f66f8bfeab93ba4f28157bae753a6345a98cc14237361ea58ab 872
-module fn fn.wasm sha256:6192f76445b793df2d6c7eb0e4a8065ae166b98593441cd9aa5361403fb8ec9e 2935 kind=1
+module fn fn.wasm sha256:0f9a0e27ecf0a7e54467230c1bebc4c84cc404c26c9fc09991cdd69f77a3a176 2959 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-qual-name"
-leaf fn 1 "form-count"
-leaf fn 2 "greater-than"
-leaf fn 3 "js-nth"
-leaf fn 4 "."
-leaf fn 5 "str"
-leaf fn 6 "conj"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "form-count"
+leaf fn 3 "greater-than"
+leaf fn 4 "js-nth"
+leaf fn 5 "."
+leaf fn 6 "str"
+leaf fn 7 "conj"
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ns-op-spec-names" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "vector-items"] [4 :if [5 :let "and__0" [6 :any "no-axiom form-vector?"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom >"] [11 :if [12 :var "and__1"] [13 :any "no-axiom reader-symbol?"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :any "vector-items"] [17 :if [18 :let "and__0'1" [19 :any "no-axiom form-list?"] [20 :if [21 :var "and__0'1"] [22 :let "and__1'1" [23 :any "no-axiom >"] [24 :if [25 :var "and__1'1"] [26 :any "no-axiom reader-symbol?"] [27 :var "and__1'1"]]] [28 :var "and__0'1"]]] [29 :let "p" [30 :call "vs.analyzer-scope/ns-qual-name" [31 :any "no-axiom form-nth"]] [32 :let "n" [33 :any "no-axiom form-count"] [34 :loop [["i" [35 :const 1]] ["out" [36 :op "vector" []]]] [37 :if [38 :any "no-axiom >="] [39 :var "out"] [40 :let "e" [41 :any "no-axiom form-nth"] [42 :recur [43 :any "no-axiom +"] [44 :if [45 :any "no-axiom reader-symbol?"] [46 :op "conj" ["any" "any"] [47 :var "out"] [48 :any "no-axiom str"]] [49 :if [50 :let "and__0'2" [51 :any "no-axiom form-vector?"] [52 :if [53 :var "and__0'2"] [54 :let "and__1'2" [55 :any "no-axiom >"] [56 :if [57 :var "and__1'2"] [58 :any "no-axiom reader-symbol?"] [59 :var "and__1'2"]]] [60 :var "and__0'2"]]] [61 :op "conj" ["any" "any"] [62 :var "out"] [63 :any "no-axiom str"]] [64 :var "out"]]]]]]]]] [65 :op "vector" []]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

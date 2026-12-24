@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/RT-isReduced
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1b7425b03f9832aa44d829a75ec3ba20778e630c861efee87487626cee615214 63
-module value value.wasm sha256:5f927b0360418d03c944a2fcf59ec7b68be152f0a003456b5b9ec5c576b511d0 2520 kind=2
+module value value.wasm sha256:a02ac7b3d0e9ea91f211ab05b792f944c90aa241f25bfd08d5f44c1e3ef78851 2236 kind=2
 module meta meta.wasm sha256:263bfbac4438338a57e62ec43598474ad017c898e7284520dd5fd5b6f2598a78 489 kind=0
 leaf value 0 "cohost.shim/RT-isReduced"
 leaf value 1 "reduced?"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/RT-isReduced" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

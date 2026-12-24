@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cost-core
 source src/vs/analyzer.vs
 span sha256:fe250e414a607b4f006d2b0fbae7d2663787cf78245b2dc32640f47def1b071e 1182
-module fn fn.wasm sha256:9a5a6703c190c67aa8b48b4366ad23b427bd685026b64365f472d41e4db0424f 5705 kind=1
+module fn fn.wasm sha256:4e6b3f9602a8f0156c569196b1f44bdde4a8af6085f747c3c63fbaf4fe245e8a 5701 kind=1
 module clo-3eeb37ffdf3450d8 clo-3eeb37ffdf3450d8.wasm sha256:3e34fca4c539db780710e85261d337ee4b4eba3d0328c02a9a6410372f7cce10 512 kind=1 cid=clo-3eeb37ffdf3450d8 capc=1 argc=1
 module clo-74987ef2920fcd21 clo-74987ef2920fcd21.wasm sha256:4452b635d806b5d121d6831c64f854d672c4d274f47b2f55f2a4107796f87baa 354 kind=1 cid=clo-74987ef2920fcd21 capc=1 argc=1
 module clo-b844362a579eaf77 clo-b844362a579eaf77.wasm sha256:4452b635d806b5d121d6831c64f854d672c4d274f47b2f55f2a4107796f87baa 354 kind=1 cid=clo-b844362a579eaf77 capc=1 argc=1
@@ -76,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/cost-core" ["ts" "n"] [1 :if [2 :any "no-axiom nil?"] [3 :any "vector-items"] [4 :let "op" [5 :any "op interop-prop"] [6 :let "c" [7 :fn []] [8 :if [9 :any "no-axiom ="] [10 :any "vector-items"] [11 :if [12 :any "no-axiom ="] [13 :let "k" [14 :call "vs.ir/__vs-litKind" [15 :any "op interop-prop"]] [16 :any "vector-items"]] [17 :if [18 :any "no-axiom ="] [19 :any "vector-items"] [20 :if [21 :any "no-axiom ="] [22 :any "vector-items"] [23 :if [24 :any "no-axiom ="] [25 :any "vector-items"] [26 :if [27 :any "no-axiom ="] [28 :any "vector-items"] [29 :if [30 :any "no-axiom ="] [31 :any "vector-items"] [32 :if [33 :any "no-axiom ="] [34 :any "vector-items"] [35 :if [36 :any "no-axiom ="] [37 :let "fs" [38 :call "vs.analyzer/cost-list" [39 :any "op interop-prop"] [40 :fn []]] [41 :if [42 :any "no-axiom ="] [43 :any "no-axiom nth"] [44 :any "vector-items"]]] [45 :if [46 :any "no-axiom ="] [47 :let "f" [48 :call "vs.analyzer/cost-anode" [49 :any "op interop-prop"]] [50 :let "as" [51 :call "vs.analyzer/cost-list" [52 :any "op interop-prop"] [53 :fn []]] [54 :if [55 :any "no-axiom ="] [56 :any "vector-items"] [57 :if [58 :if [59 :any "no-axiom ="] [60 :any "no-axiom <"] [61 :const :other]] [62 :any "vector-items"] [63 :any "vector-items"]]]]] [64 :any "vector-items"]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,20 +3,21 @@ name eve.flat.chunk/fingerprint
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
 order 8
-module fn fn.wasm sha256:acedc0970349e964a0a03db0cc1c4b4fff6804bafc3eb7dea30ac65d7ab4cae6 1987 kind=1 arity=66
+module fn fn.wasm sha256:a784438eb70e67c3d412eccabbe0cddf250e3a18f83e52ca7dace3c3bcb7ce5c 2007 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "clo-c4d55100bcad9472"
 leaf fn 2 "mapv"
-leaf fn 3 "pr-str"
-leaf fn 4 "eve.flat.chunk/sha-vec"
-leaf fn 5 "lookup-value"
-leaf fn 6 "eve.flat.chunk/utf8-bytes"
-leaf fn 7 "vs.core/rt-nth-door"
-leaf fn 8 "vs.core/prog--nth--2"
-leaf fn 9 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "pr-str"
+leaf fn 5 "eve.flat.chunk/sha-vec"
+leaf fn 6 "lookup-value"
+leaf fn 7 "eve.flat.chunk/utf8-bytes"
+leaf fn 8 "vs.core/rt-nth-door"
+leaf fn 9 "vs.core/prog--nth--2"
+leaf fn 10 "vs.core/num-bnot"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/fingerprint" ["tkey" "fields"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

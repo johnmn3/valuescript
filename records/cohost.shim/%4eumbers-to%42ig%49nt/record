@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Numbers-toBigInt
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ff2f520e1c830a751e75a7f43a3338063d818ec3149f55e0dbc20fed05e69cd4 49
-module value value.wasm sha256:616d15b6038b342c408aa1302e44f7e46354f56690527c87171e9f3ce9dfccf0 2493 kind=2
+module value value.wasm sha256:1057b9fcbe17de13e49a57f8404fdfb6cfd640de397b99b0c7d95fa4d90cde72 2209 kind=2
 module meta meta.wasm sha256:8f823cde6c56878c885e52f9d2320309250b80ee75ab20b93f2ff93d84928e0a 493 kind=0
 leaf value 0 "cohost.shim/Numbers-toBigInt"
 leaf value 1 "identity"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Numbers-toBigInt" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

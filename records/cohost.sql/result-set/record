@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/result-set
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:0c5a51a73d05d25f91da2446dcc354aea4a1e29990df46b1f706d613db9ace9e 229
-module meta meta.wasm sha256:b03e45a224199f19d9788b7a99e7d520d30ca7bf7e2cf30b217c50e7ee242e80 812 kind=0
-module fn fn.wasm sha256:f56a275af95c1b1e09636854a8ba130c39425864e831e769f7da85db08f4edad 940 kind=1 arity=66
+module meta meta.wasm sha256:4439337e63fbffb224c1d7ba1419e6bfe025471645e8477a3707b797ead2485d 796 kind=0
+module fn fn.wasm sha256:ef7012684719ac38ae4e85266ad519c673bc719574c282b061430eed39296fad 1009 kind=1 arity=66
 leaf meta 0 "cohost.sql/result-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,10 +39,12 @@ leaf fn 14 "\x02:closed?"
 leaf fn 15 "\x02:was-null?"
 leaf fn 16 "zipmap"
 leaf fn 17 "atom"
-leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 18 "vs.core/rt-ds-lit"
+leaf fn 19 "vs.core/rt-ds-put"
+leaf fn 20 "vs.core/rt-kvmap-ds"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Seqable [:or :nil t0] t5] [:Seqable [:or :nil t2] [:tuple t3 t4]] [:Seqable t0 t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.sql/result-set" ["rows" "stmt"] [1 :let "cols" [2 :if [3 :any "no-axiom seq"] [4 :any "no-axiom vec"] [5 :op "vector" []]] [6 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

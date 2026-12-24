@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-len-4to8
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:f866835db4353a4614d978e4a336bcf0b0caaa776a931aa924482d1bc848b71c 501
-module meta meta.wasm sha256:7057315385ef9e9b04e182e7ee1c5f65c95d87eb52f8e4d6b8b0728668cae26e 822 kind=0
-module fn fn.wasm sha256:948f0c307df706c664b80d6611302b96d7aa9d98bd288ebee3f075c4d14c9aea 43324 kind=1 arity=66
+module meta meta.wasm sha256:af1470b5f79764f332eaf1f32ab33b5b31a64bd1fb9d35b775eab45673f1d95d 806 kind=0
+module fn fn.wasm sha256:3de7df31f3db0f9f12ee4175ae81dd713838d125d99965d3880c7eed91207739 43292 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-4to8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xxh3-len-4to8" ["buf" "len"] [1 :let "input-lo" [2 :call "eve.hamt-util/read-u32le" [3 :var "buf"] [4 :const 0]] [5 :let "input-hi" [6 :call "eve.hamt-util/read-u32le" [7 :var "buf"] [8 :op "-" ["box" "box"] [9 :var "len"] [10 :const 4]]] [11 :let "keyed" [12 :call "eve.hamt-util/xor64" [13 :any "vector-items"] [14 :call "eve.hamt-util/xor64" [15 :call "eve.hamt-util/s64" [16 :const 16]] [17 :call "eve.hamt-util/s64" [18 :const 24]]]] [19 :let "vec__0" [20 :call "eve.hamt-util/mul128" [21 :var "keyed"] [22 :call "eve.hamt-util/add64" [23 :any "op var"] [24 :any "vector-items"]]] [25 :let "m-hi" [26 :any "no-axiom clojure.core/nth"] [27 :let "m-lo" [28 :any "no-axiom clojure.core/nth"] [29 :let "m-hi'1" [30 :call "eve.hamt-util/add64" [31 :var "m-hi"] [32 :call "eve.hamt-util/shl64" [33 :var "m-lo"] [34 :const 1]]] [35 :let "m-lo'1" [36 :call "eve.hamt-util/xor64" [37 :var "m-lo"] [38 :call "eve.hamt-util/shr64" [39 :var "m-hi'1"] [40 :const 3]]] [41 :let "m-lo'2" [42 :call "eve.hamt-util/xor64" [43 :var "m-lo'1"] [44 :call "eve.hamt-util/shr64" [45 :var "m-lo'1"] [46 :const 35]]] [47 :let "m-lo'3" [48 :call "eve.hamt-util/mul64" [49 :var "m-lo'2"] [50 :any "op var"]] [51 :let "m-lo'4" [52 :call "eve.hamt-util/xor64" [53 :var "m-lo'3"] [54 :call "eve.hamt-util/shr64" [55 :var "m-lo'3"] [56 :const 28]]] [57 :let "m-hi'2" [58 :call "eve.hamt-util/xxh3-avalanche" [59 :var "m-hi'1"]] [60 :any "vector-items"]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

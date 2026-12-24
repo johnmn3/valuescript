@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.cell/result-message
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:fed16a2a0ad95d0e959bb360185f226ade23c2c677a89e5f99bd7e4d06730c77 170
-module meta meta.wasm sha256:048f000f93f01b2c3be9b36b1e32bf3b5aa4d9568ee3d5f3c9371ce180d1179a 855 kind=0
-module fn fn.wasm sha256:f6c48ae34b1dca3bb58de31ece17a0b569974dbd748df78c0522c5572151ad9c 1058 kind=1 arity=68
+module meta meta.wasm sha256:de4a26a336c529893e3265a80e04a4364d0f5e53c9e7fa7941a2d1ff71fd6a87 839 kind=0
+module fn fn.wasm sha256:c4d250c189cacbdc27c79eca4ed5541e90137b54394a792d590827b0999502e4 1135 kind=1 arity=68
 leaf meta 0 "eve.thread.cell/result-message"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,21 +28,24 @@ leaf fn 1 "\x02:result"
 leaf fn 2 "\x02:id"
 leaf fn 3 "\x02:token"
 leaf fn 4 "\x02:ok"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "\x02:value"
-leaf fn 7 "assoc"
-leaf fn 8 "\x02:error"
-leaf fn 9 "\x02:class"
-leaf fn 10 "vs.interop/type-of"
-leaf fn 11 "str"
-leaf fn 12 "\x02:message"
-leaf fn 13 "ex-message"
-leaf fn 14 "\x02:data"
-leaf fn 15 "ex-data"
+leaf fn 5 "vs.core/rt-ds-lit"
+leaf fn 6 "vs.core/rt-ds-put"
+leaf fn 7 "vs.core/rt-kvmap-ds"
+leaf fn 8 "\x02:value"
+leaf fn 9 "assoc"
+leaf fn 10 "\x02:error"
+leaf fn 11 "\x02:class"
+leaf fn 12 "vs.interop/type-of"
+leaf fn 13 "str"
+leaf fn 14 "\x02:message"
+leaf fn 15 "ex-message"
+leaf fn 16 "\x02:data"
+leaf fn 17 "ex-data"
+leaf fn 18 "vs.core/rt-kvmap-own"
 inline eve.thread-host/error-data
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/result-message" ["id" "token" "ok?" "v"] [1 :let "m" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :if [4 :var "ok?"] [5 :any "no-axiom assoc"] [6 :any "no-axiom assoc"]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

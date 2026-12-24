@@ -2,7 +2,7 @@ vs-record 1
 name java.io.StringWriter/__form3
 source src/java/io/StringWriter.vs
 span sha256:5e4b07ea325a2123be2359c6b09a0f048833cbd3478c2bc70eb33c923e047866 472
-module meta meta.wasm sha256:1db9793b41020ca997736c72e36c35e4ee124dc97fbcd049d5ff30853c228858 1096 kind=0
+module meta meta.wasm sha256:7aed11f0280c2aa743d099bcfa5f0cb9edcb0278d6a819a86533f5a3297ba797 1185 kind=0
 leaf meta 0 "java.io.StringWriter"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.io.Writer"
@@ -14,7 +14,7 @@ leaf meta 7 "cons"
 leaf meta 8 "make-arity-fn"
 leaf meta 9 "\x02:methods"
 leaf meta 10 "-writeStr"
-leaf meta 11 "clo-e541040766f7b639"
+leaf meta 11 "clo-1705cc652a6c70ef"
 leaf meta 12 "toString"
 leaf meta 13 "java.io.StringWriter/-text"
 leaf meta 14 "make-fn-value"
@@ -22,10 +22,12 @@ leaf meta 15 "getBuffer"
 leaf meta 16 "flush"
 leaf meta 17 "clo-fbc315dde97e9c86"
 leaf meta 18 "close"
-leaf meta 19 "vs.core/rt-kvmap-own"
-leaf meta 20 "vs.interop/register-class!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "vs.interop/register-class!"
 inline java.io.StringWriter/-new
 inline java.io.Writer/-st
 inline vs.interop/throw!
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

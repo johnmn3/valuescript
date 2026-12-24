@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/slot-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:0b76ca6baaa9810d41c17deaf2a0ece4dfe590d8629e9a4ff76f2fa036868d10 322
-module meta meta.wasm sha256:8a713ac58e854568c348aa3cba721002a28649365ac8eac04f0dad18a2819e7d 993 kind=0
-module fn fn.wasm sha256:37a4939f8404d71610f234826a12de1b4ce5feaf93016f59cbd5bb75577878ae 13803 kind=1 arity=69
+module meta meta.wasm sha256:c64bce650e4b1f57f63b41422b276859e0f5aa05dff6b93920024be66076be0c 977 kind=0
+module fn fn.wasm sha256:5e954ebf3e7b048995ca5ca1d97ebe5774ac370fe098dbddba47123cdf6af992 13815 kind=1 arity=69
 leaf meta 0 "eve.tally/slot-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,11 +43,12 @@ leaf fn 13 "lookup-value"
 leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/rt-conj-door"
-leaf fn 18 "vs.core/prog--conj!--2"
-leaf fn 19 "conj"
-leaf fn 20 "vs.core/num-add"
-leaf fn 21 "vs.core/num-ge"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.core/rt-conj-door"
+leaf fn 19 "vs.core/prog--conj!--2"
+leaf fn 20 "conj"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "vs.core/num-ge"
 inline eve.slab-io/read-i32
 inline eve.tally/live?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5] [:Conj t6 [:tuple [:any [:no-summary "mmap/load-i32"]] t2] t7] [:Join t3 t8 t6] [:Join t7 t6 t8]] [:fn [[t0 :long t1 [:fn [[:long] t2]] t3] [:any :ambiguous]]]]
@@ -55,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/slot-refs" ["sio" "off" "n" "kind-of" "acc"] [1 :if [2 :if [3 :any "no-axiom clojure.core/vector?"] [4 :const :other] [5 :if [6 :any "no-axiom clojure.core/map?"] [7 :if [8 :any "no-axiom clojure.core/record?"] [9 :const :other] [10 :any "no-axiom clojure.core/nil?"]] [11 :const :other]]] [12 :loop [["i" [13 :const 0]] ["acc'1" [14 :var "acc"]]] [15 :if [16 :any "no-axiom vs.core/num-ge"] [17 :var "acc'1"] [18 :let "c" [19 :call "eve.slab-io/read-i32" [20 :var "sio"] [21 :var "off"] [22 :op "*" ["box" "box"] [23 :const 4] [24 :var "i"]]] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]] [28 :if [29 :call "eve.tally/live?" [30 :var "c"]] [31 :let "t__tdf619776403_0" [32 :var "acc'1"] [33 :let "x__tdf619776403_0" [34 :any "vector-items"] [35 :any "conj-receiver"]]] [36 :var "acc'1"]]]]]] [37 :loop [["i'1" [38 :const 0]] ["acc'2" [39 :var "acc"]]] [40 :if [41 :any "no-axiom vs.core/num-ge"] [42 :var "acc'2"] [43 :let "c'1" [44 :call "eve.slab-io/read-i32" [45 :var "sio"] [46 :var "off"] [47 :op "*" ["box" "box"] [48 :const 4] [49 :var "i'1"]]] [50 :recur [51 :op "inc" ["raw"] [52 :var "i'1"]] [53 :if [54 :call "eve.tally/live?" [55 :var "c'1"]] [56 :any "conj-receiver"] [57 :var "acc'2"]]]]]]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

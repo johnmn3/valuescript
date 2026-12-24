@@ -3,7 +3,7 @@ name cohost.shim/new-Atom
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6b498df036543a374e80fba5cc5d05452e8b2f41601a907599c750c84c5cb93a 282
 module meta meta.wasm sha256:cdc4794a6b987a26d1f0f416391ea610266c005f11283571d5f6f00145e78d70 488 kind=0
-module fn fn.wasm sha256:6cf7d6c0405b644a3f97f6109e844cc64b22ad5101bddf096b0d81b99a239411 1913 kind=1 arity=65
+module fn fn.wasm sha256:522227301b9f11140127c51320c4a0bc71dc9d31ff7431a0d8ddd4abe9f32c25 1771 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:6b91f8ee41d63d3cfeb28973098f68a8825635dc79c9e36a178cbece1fc011d0 868 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-Atom"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/new-Atom" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

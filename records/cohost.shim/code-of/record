@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/code-of
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:64b8df456835ef0113b44a32521cdfd9fca0cf8ddbdaaef0990e0263920e04c8 54
-module meta meta.wasm sha256:44cc02ab7bafe3b89830eb2fae34d86b65e21607ffd7a4009f5454b316a8d947 790 kind=0
+module meta meta.wasm sha256:2b7c18bae74323b6b00ae7bf02ee76f39ce02e4316476182682901cd95e42d4a 773 kind=0
 module fn fn.wasm sha256:ae475382519f8e96f6c0fcaead4a932fe3f86a7ddcf5b6546ab144847d4d5b51 614 kind=1 arity=65
 leaf meta 0 "cohost.shim/code-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/code-of" ["c"] [1 :if [2 :any "no-axiom number?"] [3 :var "c"] [4 :let "callee__v" [5 :any "op var"] [6 :any "op call"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

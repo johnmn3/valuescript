@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getLong
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0d619eef5544d494efa9ab276fb6763cac314989200ba08234682347a69d805c 79
-module value value.wasm sha256:84b335b20fa29b09236fe771d57998a1ee599918eec331f0a605ed077dfea5eb 622 kind=2
+module value value.wasm sha256:c3ae35ce19c5c5e3fee890896c6bd0bae18441216b13e637a07a758d1f3bb02c 616 kind=2
 module meta meta.wasm sha256:cb0ecf252a860abb8905d98a00bb24cf8221480256ed391389dc698598ed0daa 485 kind=0
 leaf value 0 "cohost.shim/-getLong"
 leaf value 1 "getLong"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getLong" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name java.util.TimeZone/-info
 source src/java/util/TimeZone.vs
 span sha256:6c467a960bb6a41aa2e515c71cfb8084923d3de9a23f726ed9619a50f319433e 363
-module fn fn.wasm sha256:8d676c1aaeebd469ec21d65b698c23ad03eb1a1e82b39a793d887480c00787e0 1211 kind=1 arity=65
+module fn fn.wasm sha256:fb128f3c07cb788d4406eb59eb86cef1d9458ca6fe9730131a074050ca5b4aa0 1276 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"
 leaf fn 2 "get"
@@ -16,10 +16,12 @@ leaf fn 9 "\x02:dst"
 leaf fn 10 "\x02:rule"
 leaf fn 11 "\x02:names"
 leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 13 "vs.core/rt-ds-lit"
+leaf fn 14 "vs.core/rt-ds-put"
+leaf fn 15 "vs.core/rt-kvmap-ds"
 type 1 [:all [t0 t1] [[:Get t0 [:key :id] t1] [:Join t0 t1 :string]] [:fn [[t0] [:any :union-width]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.TimeZone/-info" ["z"] [1 :let "id" [2 :if [3 :any "no-axiom string?"] [4 :var "z"] [5 :any "no-axiom get"]] [6 :let "or__0" [7 :any "no-axiom get"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :any "no-axiom get"] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "off" [17 :call "java.util.TimeZone/-custom-offset" [18 :var "id"]] [19 :if [20 :any "no-axiom nil?"] [21 :any "no-axiom get"] [22 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

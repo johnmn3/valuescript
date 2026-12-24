@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/check-kind-spec!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:dcd84ab8c48dc22a62ef2cd629a05ef2a3c1f0194d6edb5eb83b82f4afca159c 537
-module meta meta.wasm sha256:e0b25228874b91ecd014bb677f931306ec57b403a62f2a3a1da54d2215bfa6bd 823 kind=0
-module fn fn.wasm sha256:c1cb4e2962229a75b158c1d2ca4296b3571666696ffa4ee0522a977396e978fc 4225 kind=1 arity=66
+module meta meta.wasm sha256:297588aa7762cb4b7a83704a5ee401b2a664905cec7c7356df671bc44e644da9 807 kind=0
+module fn fn.wasm sha256:459190b4f2adf76529bf199f02f38f3a64bd3f39474a85abbf5b7646613fd262 3941 kind=1 arity=66
 leaf meta 0 "cohost.atom/check-kind-spec!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/check-kind-spec!" ["kind" "m"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

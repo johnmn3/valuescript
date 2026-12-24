@@ -2,11 +2,11 @@ vs-record 1
 name eve.flat.chunk/sha-vec
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d1a90e8fa87751bdc8e370153e371a90ce50ac59a5008c734fa31c799dfdf82b 1004
-module meta meta.wasm sha256:9706f3f6c63a5f6e5f0ab1870fc182c3d61588169c87bfd3a04f5dbb7aa77f6d 1020 kind=0
+module meta meta.wasm sha256:92b6a053ca12bbc074505044669a215ae792b77ee7d2fe3a764d6b31080a8914 1003 kind=0
 module value value.wasm sha256:14c57392cc544f1d6cfcee8e49ede94c4da70d7f117e89d4f3c0a67182d3bc3b 517 kind=2
-module meta.1 meta.1.wasm sha256:22c0cb54ca32fd299b34842cb68fc32293c6314627a9d236173a28468c2b8b18 696 kind=0
+module meta.1 meta.1.wasm sha256:7bf3c6a6552b9196a1b85823e279499572f8f1774a4cd6e10e005ffc8aaaf5aa 686 kind=0
 module value.1 value.1.wasm sha256:14c57392cc544f1d6cfcee8e49ede94c4da70d7f117e89d4f3c0a67182d3bc3b 517 kind=2
-module meta.2 meta.2.wasm sha256:22c0cb54ca32fd299b34842cb68fc32293c6314627a9d236173a28468c2b8b18 696 kind=0
+module meta.2 meta.2.wasm sha256:7bf3c6a6552b9196a1b85823e279499572f8f1774a4cd6e10e005ffc8aaaf5aa 686 kind=0
 module fn fn.wasm sha256:57af606ea1c91d0a317a8e5de4ddd32a2fd5bb3f13066b8dba54857932e5d1d9 1234 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sha-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -83,4 +83,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/sha-vec" ["bs"] [1 :call "eve.crypto-io/ints" [2 :call "eve.crypto/sha256" [3 :var "bs"]] [4 :const :other]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

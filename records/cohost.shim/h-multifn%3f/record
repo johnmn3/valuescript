@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/h-multifn?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:138bb6738963ab472a8edf349004141cbceca17a04d573b259d87bb5bca6dc51 54
-module value value.wasm sha256:7468a75ae25bb5dd00b37f69aab0521a390ee397c7e2ecdc03b689f8c98aea1d 1613 kind=2
-module meta meta.wasm sha256:9c54ca4af9440e71df3094838806450d2fe6099403de9f2f305da6d20f2f9582 692 kind=0
+module value value.wasm sha256:d08992d6d2ef3ab465409e9c2ed410fc52d1608c45e45be5beb97bfca83cb029 1471 kind=2
+module meta meta.wasm sha256:320cbca2b7f332b36c33392a7ecf609b4910c72e0643df88eab8def8d4396b82 682 kind=0
 leaf value 0 "cohost.shim/h-multifn?"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-multifn?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

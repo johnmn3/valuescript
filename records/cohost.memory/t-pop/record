@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/t-pop
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:04eaf836595948780033e7fc0f6358af943636fe4a6ad77f1dba88005679673c 86
-module meta meta.wasm sha256:2f44914f15212d1af641088d3be5f09f8b8c76c5032954324ba0499e38acd0ec 797 kind=0
+module meta meta.wasm sha256:45b7aa28fb0a03d6373440837a1e8bb87c987959de8f40962b068074a1695e1a 781 kind=0
 module fn fn.wasm sha256:f2e61f1bac8631b5830ff7c5ba94c2e3720000e7ea799fb5e239965b88e26047 1073 kind=1 arity=65
 leaf meta 0 "cohost.memory/t-pop"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/t-pop" ["t"] [1 :call "cohost.memory/t-swap-root!" [2 :var "t"] [3 :let "c__gdf685604637_0" [4 :call "cohost.memory/host-fn*" [5 :const :other]] [6 :let "r__gdf685604637_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf685604637_0"]]]]]]
 cost none :callee 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

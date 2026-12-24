@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/flatten
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:cc9d18989b46c24f9081ebd5fcbbb6a81657a7d37d786986cbdd498ac52101f8 347
-module meta meta.wasm sha256:fe3fe5267922ee0262fda913700171650a30fa154002af4aea5d4918b80c36f8 979 kind=0
+module meta meta.wasm sha256:6356d0a70049fb7bc3e4907b599563c246b1b72ce332378e27d956d7fa2b024e 1060 kind=0
 module value value.wasm sha256:9db9068a71dac618cc37310a06cba1dd7aceb55f518ddebb2666c1c01f90cf41 531 kind=2
 module fn fn.wasm sha256:22f20db1d3aa22d2839aa109a0e3610a4449f108fcbc00a9c519a1ffe38a93db 686 kind=1 arity=65
 leaf meta 0 "cohost.core/flatten"
@@ -22,8 +22,11 @@ leaf meta 13 "Takes any nested combination of sequential things (lists, vectors,
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.2"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.core/flatten"
 leaf value 1 "flatten"
 leaf value 2 "vs.core/rt-var-of"
@@ -42,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/flatten" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

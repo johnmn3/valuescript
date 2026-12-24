@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-map
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8f7dd6e6e5e37fabd806653e533688d7fc5acb280e373b3f1d68f10a7130822e 70
-module value value.wasm sha256:95d67c2ea43e45847cb2960face5e5733932f694156d6394b92a6ebfeb95ef11 613 kind=2
+module value value.wasm sha256:e6728f1fcaaff1b6787053e6d341b22bf3361ad9e4da5983f1c02f0510d5f849 607 kind=2
 module meta meta.wasm sha256:785e5ebefc127222a4321e1c62079105b3071eccf359c60d7b1e4cf77c0e4a18 481 kind=0
 leaf value 0 "cohost.shim/-map"
 leaf value 1 "map"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-map" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

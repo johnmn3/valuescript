@@ -12,9 +12,9 @@ leaf fn 5 "vs.analyzer/java-lowering?"
 leaf fn 6 "vs.analyzer-scope/nsc-lang?"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/td-head?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ac-call?" ["x" "scope" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >="] [5 :if [6 :any "no-axiom ="] [7 :call "vs.analyzer/td-head?" [8 :any "no-axiom form-nth"] [9 :const :other] [10 :var "x"] [11 :any "no-axiom form-count"] [12 :var "scope"] [13 :var "ns"]] [14 :const :other]] [15 :const :other]] [16 :const :other]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

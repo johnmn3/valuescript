@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/ieee-div-zero
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9e5f7a7a4310cf0983a143b1f75b031d6ba918ae7981911df0c48a640f8197fb 301
-module meta meta.wasm sha256:d0f989848572de632f891a46d65e2e0509ccd17ad36240938e5cecc69f550281 814 kind=0
-module fn fn.wasm sha256:a4379d26140f7138c92d995e2f45300c88b5abecd19dfdeda2286d34a57d83c5 3778 kind=1 arity=66
+module meta meta.wasm sha256:812a55ecc26768158eb12c0f99b50462e1821bd69c0f3d4abdcb3742e2ed5fc5 798 kind=0
+module fn fn.wasm sha256:4dab3687a4b3d1d39f70b6b89aba68853233428e579355c3b0b9f2e47384032c 3352 kind=1 arity=66
 leaf meta 0 "cohost.shim/ieee-div-zero"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/ieee-div-zero" ["x" "y"] [1 :let "cs" [2 :let "c__gdf640447095_0" [3 :call "cohost.adapter/math-fns"] [4 :let "k__gdf640447095_0" [5 :any "op quote"] [6 :let "r__gdf640447095_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf640447095_0"]]]]] [12 :let "neg-y" [13 :any "no-axiom boolean"] [14 :if [15 :let "or__0" [16 :let "callee__v" [17 :any "op var"] [18 :any "op call"]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom vs.core/num-zero?"]]] [23 :call "cohost.adapter/parse-double*" [24 :const :other]] [25 :if [26 :any "no-axiom vs.core/num-not-equals"] [27 :call "cohost.adapter/parse-double*" [28 :const :other]] [29 :call "cohost.adapter/parse-double*" [30 :const :other]]]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

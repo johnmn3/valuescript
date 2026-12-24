@@ -3,7 +3,7 @@ name eve.map/__form1000066
 source vendor/eve/src/eve/map.cljc
 span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 order 4
-module meta meta.wasm sha256:d4a081ed6385cd2f735f550e7a9ffb08b13d98088bf5b4292286b9b8c86a0b03 1261 kind=0
+module meta meta.wasm sha256:fe98d75a8dec018105dcf3b412bc1f0c8a98a28fa4531be178c56107ca195353 1444 kind=0
 leaf meta 0 "eve.map/EveHashMap"
 leaf meta 1 "lookup-value"
 leaf meta 2 "\x02:type-id"
@@ -31,10 +31,13 @@ leaf meta 23 "\x02:name"
 leaf meta 24 "cnt"
 leaf meta 25 "\x02:mutability"
 leaf meta 26 "\x02:immutable"
-leaf meta 27 "vs.core/rt-kvmap-own"
-leaf meta 28 "\x01root-off"
-leaf meta 29 "root-off"
-leaf meta 30 "\x02:record/portable?"
-leaf meta 31 "eve.deftype.registry/register-host-type!"
+leaf meta 27 "vs.core/rt-ds-lit"
+leaf meta 28 "vs.core/rt-ds-put"
+leaf meta 29 "vs.core/rt-kvmap-ds"
+leaf meta 30 "\x01root-off"
+leaf meta 31 "root-off"
+leaf meta 32 "vs.core/rt-vec-lit"
+leaf meta 33 "\x02:record/portable?"
+leaf meta 34 "eve.deftype.registry/register-host-type!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

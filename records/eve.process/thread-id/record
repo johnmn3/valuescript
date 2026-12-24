@@ -2,7 +2,7 @@ vs-record 1
 name eve.process/thread-id
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:fca0bb0701f443a89dda229f7ed6472679ab95ccb99748816ec555e9937ac6b1 40
-module meta meta.wasm sha256:9a0dec40c82e279c73d48f2d3fcc79a2abc3781892e363df4d303a552d8b2d0c 718 kind=0
+module meta meta.wasm sha256:c0f228a24313d14d3f490ef5c7245307ec6b609081d421d50058f90872952153 702 kind=0
 module fn fn.wasm sha256:efa0efadb867e826306ffe4adcb33c90ab6062ead2bbeb3c1ed6e693e6eec0a1 473 kind=1 arity=64
 leaf meta 0 "eve.process/thread-id"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.process/thread-id" [] [1 :op "inc" ["raw"] [2 :call "vs.base.thread/worker-id"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

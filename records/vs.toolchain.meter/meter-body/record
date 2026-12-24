@@ -2,14 +2,14 @@ vs-record 1
 name vs.toolchain.meter/meter-body
 source src/vs/toolchain/meter.vs
 span sha256:cfbc64044d72f9439e30020cbc0692da797a51983022093788e3cd84c309b4b4 498
-module fn fn.wasm sha256:5bb978227d32c10d52533f91ba03cc2e4bde81d048cc84a0394af0693b2c4054 1698 kind=1
+module fn fn.wasm sha256:9452119f7a81dbc337e7040dd05eaf541ae5e150421251fbbe9ef8c1da507b73 1696 kind=1
 leaf fn 0 "vs.toolchain.meter/locals-end"
 leaf fn 1 "nth"
 leaf fn 2 "conj"
 leaf fn 3 "count"
-leaf fn 4 "vs.toolchain.meter/block-at"
-leaf fn 5 "vs.toolchain.meter/charge"
-leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.toolchain.meter/block-at"
+leaf fn 6 "vs.toolchain.meter/charge"
 leaf fn 7 "vs.toolchain.meter/instr-end"
 leaf fn 8 "vs.toolchain.meter/copy-instr"
 leaf fn 9 "vs.core/rt-drop-own"
@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.toolchain.meter/meter-body" ["bs" "a" "e" "k" "entry"] [1 :let "le" [2 :call "vs.toolchain.meter/locals-end" [3 :var "bs"] [4 :var "a"]] [5 :loop [["p" [6 :var "le"]] ["out" [7 :call "vs.toolchain.meter/put-range" [8 :op "vector" []] [9 :var "bs"] [10 :var "a"] [11 :var "le"]]] ["bps" [12 :op "vector" []]] ["fee0" [13 :var "entry"]]] [14 :if [15 :any "no-axiom >="] [16 :any "vector-items"] [17 :let "blk" [18 :call "vs.toolchain.meter/block-at" [19 :var "bs"] [20 :var "p"] [21 :var "e"]] [22 :let "fee" [23 :any "no-axiom +"] [24 :let "cb" [25 :call "vs.toolchain.meter/copy-block" [26 :var "bs"] [27 :var "p"] [28 :any "no-axiom nth"] [29 :if [30 :any "no-axiom >"] [31 :call "vs.toolchain.meter/charge" [32 :var "out"] [33 :var "fee"] [34 :var "k"]] [35 :var "out"]] [36 :var "bps"] [37 :var "k"]] [38 :let "lu__af1158266387_1_1" [39 :any "no-axiom nth"] [40 :let "lu__af1158266387_1_2" [41 :any "no-axiom nth"] [42 :let "lu__af1158266387_1_3" [43 :any "no-axiom nth"] [44 :any "op do"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

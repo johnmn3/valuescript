@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/count-of
 source vendor/eve/src/eve/tally.cljc
 span sha256:d100aa37f22bb0bb2d58dd041af80825af3b54235baa951b1b5667e583935ff7 361
-module meta meta.wasm sha256:de65c5506669afde14a3aa0ae9ae909f11e49d762491ba16fa25c166c7c9758a 937 kind=0
+module meta meta.wasm sha256:abc7cc344305f7a2db67758001a86b30b044ac48adbc0a61413707db110cfdfa 921 kind=0
 module fn fn.wasm sha256:a9c3d55b7458b42a58330f1f9e266e0a07fa59cdf7724afa6f8253eed5e48b19 2844 kind=1 arity=66
 leaf meta 0 "eve.tally/count-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/count-of" ["sio" "off"] [1 :let "if_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "if_let__0"] [7 :let "row" [8 :var "if_let__0"] [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :const -1] [12 :let "c" [13 :call "eve.tally/cnt" [14 :var "row"]] [15 :if [16 :any "no-axiom =="] [17 :const 0] [18 :if [19 :any "no-axiom vs.core/num-neg?"] [20 :const 2147483647] [21 :var "c"]]]]]] [22 :const -1]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

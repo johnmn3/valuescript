@@ -3,7 +3,7 @@ name eve.vec/vec-assoc-n-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
 order 5
-module fn fn.wasm sha256:4d8f9ce0c47aed09f8767f63a1ac96964e43111317adf727e3f68ff325c68b46 18177 kind=1 arity=72
+module fn fn.wasm sha256:6de4959b47adad1c171dc722ca9acc9109b7866455ca07a77b2a45791bb74d5b 18177 kind=1 arity=72
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-add"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/vec-assoc-n-impl" ["sio" "cnt" "shift" "root" "tail" "tail-len" "n" "v"] [1 :let "val-bytes" [2 :call "eve.vec/serialize-element-bytes" [3 :var "sio"] [4 :var "v"]] [5 :let "val-off" [6 :call "eve.vec/make-value-block!" [7 :var "sio"] [8 :var "val-bytes"]] [9 :let "toff" [10 :call "eve.vec/tail-offset-calc" [11 :var "cnt"]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :let "new-tail" [15 :call "eve.vec/clone-node!" [16 :var "sio"] [17 :var "tail"]] [18 :any "op do"]] [19 :let "new-root" [20 :call "eve.vec/do-assoc" [21 :var "sio"] [22 :var "shift"] [23 :var "root"] [24 :var "n"] [25 :var "val-off"]] [26 :call "eve.vec/make-vec-impl" [27 :var "sio"] [28 :var "cnt"] [29 :var "shift"] [30 :var "new-root"] [31 :var "tail"] [32 :var "tail-len"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

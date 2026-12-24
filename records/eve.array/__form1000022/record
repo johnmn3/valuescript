@@ -3,7 +3,7 @@ name eve.array/__form1000022
 source vendor/eve/src/eve/array.cljc
 span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
 order 3
-module meta meta.wasm sha256:a1467759b2003bd6f4c85dbe90d3fa6099bfd91ba955cd8a29ec70d8893c0e5d 1741 kind=0
+module meta meta.wasm sha256:0094d6e024b57a13335ba3b51524d6aee5391acf2dfadf77248652cba86b6db2 2038 kind=0
 leaf meta 0 "eve.array/EveArray"
 leaf meta 1 "lookup-value"
 leaf meta 2 "\x02:type-id"
@@ -31,18 +31,21 @@ leaf meta 23 "\x02:name"
 leaf meta 24 "cnt"
 leaf meta 25 "\x02:mutability"
 leaf meta 26 "\x02:immutable"
-leaf meta 27 "vs.core/rt-kvmap-own"
-leaf meta 28 "\x01subtype__"
-leaf meta 29 "\x02:cached"
-leaf meta 30 "subtype__"
-leaf meta 31 "\x01elem-shift__"
-leaf meta 32 "elem-shift__"
-leaf meta 33 "\x01atomic?__"
-leaf meta 34 "atomic?__"
-leaf meta 35 "\x01hash-cache__"
-leaf meta 36 "\x02:mutable"
-leaf meta 37 "hash-cache__"
-leaf meta 38 "\x02:record/portable?"
-leaf meta 39 "eve.deftype.registry/register-host-type!"
+leaf meta 27 "vs.core/rt-ds-lit"
+leaf meta 28 "vs.core/rt-ds-put"
+leaf meta 29 "vs.core/rt-kvmap-ds"
+leaf meta 30 "\x01subtype__"
+leaf meta 31 "\x02:cached"
+leaf meta 32 "subtype__"
+leaf meta 33 "\x01elem-shift__"
+leaf meta 34 "elem-shift__"
+leaf meta 35 "\x01atomic?__"
+leaf meta 36 "atomic?__"
+leaf meta 37 "\x01hash-cache__"
+leaf meta 38 "\x02:mutable"
+leaf meta 39 "hash-cache__"
+leaf meta 40 "vs.core/rt-vec-lit"
+leaf meta 41 "\x02:record/portable?"
+leaf meta 42 "eve.deftype.registry/register-host-type!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,7 +2,7 @@ vs-record 1
 name clojure.java.io/file-reader
 source src/clojure/java/io.vs
 span sha256:bd8d91b76b2b778f2d9ff8d8fc16b5af37ea704466e58b3e42b5be7ff0c99735 330
-module fn fn.wasm sha256:14183055cf48d01715c5386a8da8a9d250f5d9f447d50c94c81f4fd48a50dfa4 2753 kind=1 arity=66
+module fn fn.wasm sha256:2b96b4239757b6cc4d83d2a0fd02dd1799bc116dfc08d1fa676a4e80d56e8348 2747 kind=1 arity=66
 leaf fn 0 "UTF-8"
 leaf fn 1 "\x02:encoding"
 leaf fn 2 "get"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.java.io/file-reader" ["x" "opts"] [1 :let "fl" [2 :if [3 :call "clojure.java.io/utf8?" [4 :var "opts"]] [5 :call "clojure.java.io/file-of" [6 :var "x"]] [7 :const nil]] [8 :if [9 :any "no-axiom nil?"] [10 :const nil] [11 :let "p" [12 :call "java.io.File/-stream-path" [13 :var "fl"]] [14 :let "r" [15 :call "java.io.File/-hread" [16 :var "p"]] [17 :any "op do"]]]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/strip-inline?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:f6c4ae9bf9b3b0d7df98f9c392cefe24fb6e5c77350f325c01f27bc53f224716 53
-module meta meta.wasm sha256:715d7be8ec8cbbe85bb6f0a6893b18cf9e047adf8e545143d0022dd38122ccfd 732 kind=0
-module fn fn.wasm sha256:4cf3b612a1e73dd3a1923efd742002855bdcdf7132421f787a245e5afb3d4207 1576 kind=1 arity=64
+module meta meta.wasm sha256:7af075b549b3a6c7d9248e351a327de202007346b0a5993a8cf53f092545a8c4 716 kind=0
+module fn fn.wasm sha256:0f565e5f6943772c63b2ef81488c97708645d185a70e84d4d7cf87d8da35b3f7 1434 kind=1 arity=64
 leaf meta 0 "cohost.adapter/strip-inline?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/strip-inline?" [] [1 :op "identical?" ["any" "any"] [2 :const :other] [3 :call "cohost.adapter/cap" [4 :const :other]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

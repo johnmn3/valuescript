@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w6-bool-op-names
 source src/vs/jit_wasm.vs
 span sha256:49f2d46946017f78bcd9704cffc4748f82ecc1dfa40de9c412a6b88137939e43 903
-module fn fn.wasm sha256:1df3502fbb1ad5af4deb8275c12b79240d4021856486d669cc3a84e18197d9c2 1301 kind=1
+module fn fn.wasm sha256:20c2f05921a6a46e5c7546c679c92e8b1c440fc2a428d5e3bc1e8d42dfb4f490 1472 kind=1
 leaf fn 0 "="
 leaf fn 1 "not="
 leaf fn 2 "strict-equal?"
@@ -50,9 +50,12 @@ leaf fn 43 "ref-instance?"
 leaf fn 44 "ns-defs-has?"
 leaf fn 45 "ns-resolve-alias"
 leaf fn 46 "ns-resolve-refer"
+leaf fn 47 "vs.core/rt-ds-lit"
+leaf fn 48 "vs.core/rt-ds-put"
+leaf fn 49 "vs.core/rt-vec-ds"
 type 1 [:fn [[] [:tuple :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w6-bool-op-names" [] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

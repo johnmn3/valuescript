@@ -3,7 +3,7 @@ name eve.thread/__form3
 source vendor/eve/src/eve/thread.cljc
 span sha256:9f1d41e954fbf343d73fcd18acf961081592a5f8a9aa09da003111cdfc2dad8e 10
 order 38
-module meta meta.wasm sha256:86346fed705e7eea4af3908c63ea9c06a322ae143ab46e2452b8b29bc9c3c755 965 kind=0
+module meta meta.wasm sha256:dd3bc293eaa102418f99ffa95892dc53fae31652bca17b8a29855930af223924 948 kind=0
 leaf meta 0 "eve.thread/deref"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 inline eve.thread.future/deref-within
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

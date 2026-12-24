@@ -3,7 +3,7 @@ name cohost.shim/EdnReader-readString
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0f6841231d2c98b7d857e5843d967e26059134e5aca32328164b14df0db1c764 70
 module meta meta.wasm sha256:473cd3dd58df4665543f953d0726693b95c8fc8a3daa2a5626c38db5d6dc7499 500 kind=0
-module fn fn.wasm sha256:246546bef810ee8b6820d2d332ee0d0df76c919c8c6d8f6a1299a272a459daa0 1642 kind=1 arity=66
+module fn fn.wasm sha256:766b9788ca2f63dfdef13026dc116fe6846b1abfde83b9c59a5749af1c271cb5 1500 kind=1 arity=66
 leaf meta 0 "cohost.shim/EdnReader-readString"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/EdnReader-readString" ["s" "opts"] [1 :call "cohost.adapter/edn-read-string" [2 :var "opts"] [3 :var "s"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

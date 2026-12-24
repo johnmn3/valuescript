@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/check-cast
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e3748d4231d7063f14c1d71b17c57c43234f8c46d997e1831a0dbf70aa86e70a 292
-module meta meta.wasm sha256:a08463d7c6654492ec22f2b433f6c69ddc1b9ef033a314e8a3650be09c8180bc 951 kind=0
+module meta meta.wasm sha256:673c2acc05ee269bbd6ad400cd675125ac13dccd7ba7bc73e6a043a4b3cf994a 935 kind=0
 module fn fn.wasm sha256:cf2e4750920f485b5025532d636f0ef526a01924576263e8b9b2fb3a1940edf7 2872 kind=1 arity=66
 leaf meta 0 "cohost.shim/check-cast"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/check-cast" ["c" "x"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "cohost.shim/instance-of?" [8 :var "c"] [9 :var "x"]]]] [10 :var "x"] [11 :any "op throw"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

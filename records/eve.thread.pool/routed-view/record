@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.pool/routed-view
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:f97c973741f83c90ed4aafd18685c8fcbdca3c015656280cd25441bad57cac78 588
-module meta meta.wasm sha256:f1ec245d4767dd8f9fab073af5d8c7217a455d18ae7686e234b6c1b777f50fa0 960 kind=0
-module fn fn.wasm sha256:1cf901e237b2f0eb200e249be0327c34880d3f8e1a1b044e8621eca460c98ef8 1931 kind=1 arity=65
+module meta meta.wasm sha256:03242f33bb9611183741860df07fa34d5258d335e6b79a90b7abe1b30460df60 943 kind=0
+module fn fn.wasm sha256:cb9a461f2bdcfad6d0b6031afbdeb61c21d770dad2c50291e0c0f8e3fdcbe3c9 2058 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/routed-view"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,23 +48,26 @@ leaf fn 22 "\x02:door"
 leaf fn 23 "\x02:timer"
 leaf fn 24 "\x02:timer-done"
 leaf fn 25 "\x02:view"
-leaf fn 26 "atom"
-leaf fn 27 "\x02:forms"
-leaf fn 28 "identity"
-leaf fn 29 "\x02:retry"
-leaf fn 30 "vs.core/rt-vec-lit"
-leaf fn 31 "eve.thread.pool/Pool--vs-shape"
-leaf fn 32 "\x02:vs-lay--1709635700"
-leaf fn 33 "vs.core/rt-struct-set-mut"
-leaf fn 34 "\x02:routed"
-leaf fn 35 "vs.core/rt-win-open"
-leaf fn 36 "vs.core/rt-win-q1"
-leaf fn 37 "vs.core/rt-win-q2"
-leaf fn 38 "eve.thread.cell/pools"
-leaf fn 39 "assoc"
-leaf fn 40 "eve.thread.cell/IPoolEngine--vs-t--pool-name"
-leaf fn 41 "vs.core/rt-ptc-call1"
-leaf fn 42 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 26 "vs.core/rt-ds-lit"
+leaf fn 27 "vs.core/rt-ds-put"
+leaf fn 28 "vs.core/rt-kvmap-ds"
+leaf fn 29 "atom"
+leaf fn 30 "\x02:forms"
+leaf fn 31 "identity"
+leaf fn 32 "\x02:retry"
+leaf fn 33 "vs.core/rt-vec-lit"
+leaf fn 34 "eve.thread.pool/Pool--vs-shape"
+leaf fn 35 "\x02:vs-lay--1709635700"
+leaf fn 36 "vs.core/rt-struct-set-mut"
+leaf fn 37 "\x02:routed"
+leaf fn 38 "vs.core/rt-win-open"
+leaf fn 39 "vs.core/rt-win-q1"
+leaf fn 40 "vs.core/rt-win-q2"
+leaf fn 41 "eve.thread.cell/pools"
+leaf fn 42 "assoc"
+leaf fn 43 "eve.thread.cell/IPoolEngine--vs-t--pool-name"
+leaf fn 44 "vs.core/rt-ptc-call1"
+leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread.cell/register-pool!
 inline eve.thread.pool/->Pool
 inline eve.thread.pool/->RoutedCell
@@ -73,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/routed-view" ["desc"] [1 :let "p" [2 :call "eve.thread.pool/->Pool" [3 :let "r__gdf512918390_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf512918390_0"]]] [9 :let "r__gdf512918390_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf512918390_1"]]] [15 :const :other] [16 :let "r__gdf512918390_2" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf512918390_2"]]] [22 :call "eve.thread.pool/->RoutedCell"] [23 :any "no-axiom atom"] [24 :any "no-axiom vs.core/rt-kvmap-own"]] [25 :any "op do"]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

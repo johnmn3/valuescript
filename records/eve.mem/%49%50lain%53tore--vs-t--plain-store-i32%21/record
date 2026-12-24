@@ -7,12 +7,12 @@ module value value.wasm sha256:9bccee244523e40ed7184041db81fcdf1a1b8b46701dc6fca
 module meta meta.wasm sha256:9b28aa554fdfa6a2ff5ce271d17c1eee455d2c409b4f24d6c0fd33567ec4effe 508 kind=0
 module meta.1 meta.1.wasm sha256:6d618f953ae0fce51a9f88d446970afaedfe88e5edb88279e1bea8af4dcf1582 605 kind=0
 module meta.2 meta.2.wasm sha256:e3dd7bab9bc10e43832dddf10e92905460f406585df443dcd6beb471a8c5d526 560 kind=0
-module meta.3 meta.3.wasm sha256:5a79f889d6c6ef05c34e36b68763bc9cdeba872403a4982b1e433a7cf4cae8e8 776 kind=0
+module meta.3 meta.3.wasm sha256:498ce8531e318d733d3c3265a2ac8267904666f064bbf0591a057e8a197ad9f2 759 kind=0
 module value.1 value.1.wasm sha256:b445fb3b18e7c43e34f8aaa61c684d223eafb9ac92a4a96ddfec2dcb988578dd 503 kind=2 fname=eve.mem%2f%49%50lain%53tore--vs-t--plain-store-u8%21
 module meta.4 meta.4.wasm sha256:a7e69867bef01045ab07f0088cfd9cfb69ee031be618db62a1b95891dbb56b08 507 kind=0
 module meta.5 meta.5.wasm sha256:d887b7a25d229d9a4eba27f37f379089b21eb217af93510d61dd021ff6e1f1e8 604 kind=0
 module meta.6 meta.6.wasm sha256:94a6b778eb8ff2aaf4a71d231da3ebef94cb42ef73f8aadad021df2877210b62 558 kind=0
-module meta.7 meta.7.wasm sha256:dbe9bd9728735717655fb23f72e4d9a769a6f2035e2aa51fd6122c0e9ae01822 774 kind=0
+module meta.7 meta.7.wasm sha256:f9e0c35b938174ad67a7decc9227d3dcec04b9b79ac1adb61bd60922d8e5d25a 757 kind=0
 leaf value 0 "eve.mem/IPlainStore--vs-t--plain-store-i32!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -80,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/IPlainStore--vs-t--plain-store-i32!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

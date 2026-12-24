@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/put-u32!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:aacf5473aa9b5370ca92aec7c4cd80718e9215b6d9b383da308e1baa9b6b09f1 342
-module meta meta.wasm sha256:c245633d1daa8d52548ea40f8d9a6cbf8061a53820934f5c79ae1673c6327af3 899 kind=0
+module meta meta.wasm sha256:3a5caab3116328046de00fe94bfda692c9a39c54c27094d2a8b950f670e09e39 875 kind=0
 module fn fn.wasm sha256:a0c36ae276f331f15cdc6b898c6e0f28e31ce2b3e88f6ee0192dcfc43ca830be 1804 kind=1 arity=67
 leaf meta 0 "eve.jlog/put-u32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/put-u32!" ["b" "off" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

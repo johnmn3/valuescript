@@ -5,12 +5,12 @@ span sha256:bd146007d7bae48cd9c540fa588f09b0b6541ba3baec7c44c0d4b3f86b493b70 123
 order 1
 module value value.wasm sha256:13d4ed2c9b695c822a185af75ddcd4e1d7bdb146b113781885cecabc91b11d69 646 kind=2
 module meta meta.wasm sha256:bd14a358b998590c6cefde4d1042511c03913e57d77edcbde7d481f4542edb06 494 kind=0
-module meta.1 meta.1.wasm sha256:fe27c11090b3b1a10b89e27d53990357a7ade98b90da2f5c09bd65baf22e05b6 764 kind=0
-module meta.2 meta.2.wasm sha256:5a578405202331f0c08a716af39ac6cb955fff6423e3f9d2fa47e664a8cdbe9c 752 kind=0
-module meta.3 meta.3.wasm sha256:7384a1583ad7bcc7633760194c59158c31f0ff99409fc5f95dbf9b50586eceae 810 kind=0
+module meta.1 meta.1.wasm sha256:ed09a4b5381a1778cee7e5e8af004ddc048a76b4c19ae26551472d5fbfe67384 747 kind=0
+module meta.2 meta.2.wasm sha256:dd554112a138348ecfb2abe12b51b018b804bc22f4592002e26b420851429b27 735 kind=0
+module meta.3 meta.3.wasm sha256:dee3fdd7e7ade147680a91311f809b4ba8b797a2315dd96bc7ffbdf594d42e4b 793 kind=0
 module meta.4 meta.4.wasm sha256:637462f83e24ea9518eacbd7b27e7df76645ee99c20fc3785ee6eb3be2c61e58 607 kind=0
 module meta.5 meta.5.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
-module meta.6 meta.6.wasm sha256:29a45aebd1c250ef7326d1ced48bbee06298eb27fa50439c1369953d076458c3 743 kind=0
+module meta.6 meta.6.wasm sha256:8adfa92b25daab596d5f9d71e6c8200964af19f6890c3abbe96ace30ed7e2ef2 727 kind=0
 leaf value 0 "cohost.shim/Matcher--vs-shape"
 leaf value 1 "cohost.shim/Matcher"
 leaf value 2 "re"
@@ -99,4 +99,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Matcher--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

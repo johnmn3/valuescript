@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/build-client
 source vendor/cohost/src/cohost/http.cljc
 span sha256:767d0fdd64827d863a26b3fa706a0aa9a97f91366c37dc7dd8623eec74d67051 63
-module meta meta.wasm sha256:1f091c94453494a7118bc2a5009729436a4ab01b3669f9e3913d2e1980f769aa 740 kind=0
+module meta meta.wasm sha256:eab4573d6fcaf9378055c01a487ef31e067fa913b7bc154ecaf9512558fce5a2 724 kind=0
 module fn fn.wasm sha256:9122dce7040a327cc9a296f5dc45b0c3b1bb439849e2a61eda5664d0bf9167d3 660 kind=1 arity=65
 leaf meta 0 "cohost.http/build-client"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/build-client" ["b"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

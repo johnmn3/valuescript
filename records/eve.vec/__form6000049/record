@@ -3,7 +3,7 @@ name eve.vec/__form6000049
 source vendor/eve/src/eve/vec.cljc
 span sha256:ef34e157b3c34bb82851687043764946f460c2b410eaba52dd7b9a8b2711bb28 785
 order 7
-module meta meta.wasm sha256:0b3442fff76c274e6e79f19ef68a8584f926b3eb7f03f5e23c7aec58f207a3db 841 kind=0
+module meta meta.wasm sha256:2baff92b0ef0897ed429adba9366a452fdcaacc6aa122e59e5d14c53abdde11f 824 kind=0
 leaf meta 0 "eve.vec/eve-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 inline eve.vec/default-sio
 inline eve.vec/empty-vec
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/eve-kind
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:271c8eeddfeb32ec7b93bcd77113596f3a4dfeb713aad0a4942299f2458d24c2 92
-module meta meta.wasm sha256:381ed1ccb4675a9a98f96f564b694322a51968a0a80f67a61b4a517bca293ca4 829 kind=0
+module meta meta.wasm sha256:9fd7c114b129f8a2490eebcc59f45b23e2572cfdc8369c09c66694d47b853f0b 813 kind=0
 module fn fn.wasm sha256:4d4e5e156ed2344d09d719a303b47a517b471fcb97a90e07dc3ae392a3e2f593 1000 kind=1 arity=65
 leaf meta 0 "cohost.memory/eve-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/eve-kind" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

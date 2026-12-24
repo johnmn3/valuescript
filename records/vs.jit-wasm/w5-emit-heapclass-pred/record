@@ -2,14 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-emit-heapclass-pred
 source src/vs/jit_wasm.vs
 span sha256:3189424f5da332cb63961fd178e930fa88ebdba85567ee9114f8fec0abee114e 90
-module fn fn.wasm sha256:73e58963fec1c301a67e0bce07746cfe2b9c691bcb0fa465b9e56cc35a99ec16 548 kind=1
+module fn fn.wasm sha256:e4d559a2d73135c27f6381aa8aef01cadbb3df7be36a2344a1649f2691e86d0e 389 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-heapclass-pred-x"
-leaf fn 1 "vs.core/rt-lng-bits"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
-typed 0 any,any,any>long fn$t0
-typed-call vs.jit-wasm/w5-emit-heapclass-pred-x any,any,any,any>long
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-heapclass-pred" ["mb" "node" "env"] [1 :call "vs.jit-wasm/w5-emit-heapclass-pred-x" [2 :var "mb"] [3 :var "node"] [4 :var "env"] [5 :const :other]]]
 cost none :callee 1
 layout none
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

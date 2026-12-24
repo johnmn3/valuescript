@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/claim!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:c43553abebd9e702509757dc76840aa2cfbf2be446fce69361a27bc31c1b4093 537
-module meta meta.wasm sha256:a07f34077a75c4cec9bc712f280aa97e9fdfd7e4c8252e5e171512056dab1126 892 kind=0
-module fn fn.wasm sha256:ba0f561c4d325411325dfca5658c00cbf6d0883a7fce417cf107f254b61a0192 929 kind=1 arity=65
+module meta meta.wasm sha256:2186af9b0735c9a690e6e99d54088b7d622cd141265a0fafa3df99b174d2c270 875 kind=0
+module fn fn.wasm sha256:2d4f63703a3be9088ab95562950cf1f3680610a945ef2e2150114238ecf6d62b 847 kind=1 arity=65
 leaf meta 0 "cohost.thread/claim!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,16 +25,13 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cohost.thread/none"
 leaf fn 1 "atom"
 leaf fn 2 "identity"
-leaf fn 3 "vs.core/rt-win-open"
-leaf fn 4 "vs.core/rt-win-q1"
-leaf fn 5 "vs.core/rt-win-q2"
-leaf fn 6 "clo-a70a38f5a3d379de"
-leaf fn 7 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 8 "deref"
-leaf fn 9 "identical?"
+leaf fn 3 "clo-a70a38f5a3d379de"
+leaf fn 4 "vs.core/prog-h-state-swap-plain2"
+leaf fn 5 "deref"
+leaf fn 6 "identical?"
 type 1 [:all [t0] [] [:fn [[t0] [:or :keyword :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.thread/claim!" ["q"] [1 :let "got" [2 :any "no-axiom atom"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

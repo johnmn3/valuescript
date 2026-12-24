@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.portable-crypto/ed25519-sign
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:5aa54c8eb5dfe7f9fa0c9b3181701a2dcdf1775707be1f4a4810e229e2e60b8f 137
-module meta meta.wasm sha256:3531f3539bb7f3cb379ebb66bf82fdb1cfc6d83c82cd039e68dd2794f9fe8082 914 kind=0
+module meta meta.wasm sha256:c95c0dbf2aebbdaa11f4a74b7736970b5ea055c4b9299faef00168addba7b27d 898 kind=0
 module fn fn.wasm sha256:0368bbf95faaf8d86810bdad6ec8a3af7ff1a7224fd5e3e9031795144bafa07e 478 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/ed25519-sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.portable-crypto/ed25519-sign" ["seed" "msg"] [1 :call "eve.net.ed25519/sign" [2 :var "seed"] [3 :var "msg"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

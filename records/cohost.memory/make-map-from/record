@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/make-map-from
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:a4dba09bf66f9206988e1ac286aa604a6b80717a4473a8f33ae1453c0ade70d7 183
-module meta meta.wasm sha256:f667ac2b4e2e6662d4d4c5a1b32e8a67b0e6b0fca443784a441004bb65cc43c9 901 kind=0
+module meta meta.wasm sha256:31507302df5fd6e00aa5096eb8a73c9d34b2a194ba12c903dcd207c4adb3c1e2 885 kind=0
 module fn fn.wasm sha256:91c8034d961d73a0bbaf917466d8295f3c4f3fa2e29d184a426088e3c58e54a8 1059 kind=1 arity=65
 leaf meta 0 "cohost.memory/make-map-from"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/make-map-from" ["m"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

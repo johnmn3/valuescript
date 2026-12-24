@@ -2,7 +2,7 @@ vs-record 1
 name eve.fast-proto/fast-satisfies?-impl
 source vendor/eve/src/eve/fast_proto.cljc
 span sha256:9c03a6fbb55f7eb3bc85cff63d8617d415cc47bdfe61de47d205e465b90754cd 1037
-module meta meta.wasm sha256:7d54bf24ffe58ecc6ca73e860cb5f52600630e3550e1395b909a5c568296a1f8 1228 kind=0
+module meta meta.wasm sha256:5524da367a84bec2f2ff91c989e3be88d7f1642943ce5bd7f0cc510591bd89da 1212 kind=0
 module fn fn.wasm sha256:1f02c7c0db58cd3d0506c0a01322744a347d7316d3c8cd0a1905db9e88e27ade 3647 kind=1 arity=66
 leaf meta 0 "eve.fast-proto/fast-satisfies?-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.fast-proto/fast-satisfies?-impl" ["p" "x"] [1 :let "i" [2 :let "r__gdf773184667_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf773184667_0"]]] [8 :if [9 :let "and__0" [10 :var "i"] [11 :if [12 :var "and__0"] [13 :call "vs.interop/invoke" [14 :var "i"] [15 :const :other] [16 :var "x"]] [17 :var "and__0"]]] [18 :const :other] [19 :if [20 :let "or__0" [21 :any "no-axiom nil?"] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :any "no-axiom nil?"]]] [26 :any "no-axiom boolean"] [27 :let "m" [28 :call "eve.fast-proto/remembered" [29 :var "p"] [30 :var "i"]] [31 :let "c" [32 :call "vs.interop/class-of" [33 :var "x"]] [34 :let "hit" [35 :if [36 :if [37 :any "no-axiom vs.core/rt-map?"] [38 :let "r__gdf773184667_1" [39 :any "no-axiom vs.core/rt-get-door"] [40 :if [41 :any "no-axiom vs.core/rt-same?"] [42 :any "no-axiom vs.core/prog--get--2"] [43 :var "r__gdf773184667_1"]]] [44 :any "no-axiom vs.core/rt-var?"]] [45 :call "vs.interop/invoke" [46 :var "m"] [47 :const :other] [48 :var "c"]] [49 :if [50 :any "no-axiom coll?"] [51 :let "r__gdf773184667_2" [52 :any "no-axiom vs.core/rt-get-door"] [53 :if [54 :any "no-axiom vs.core/rt-same?"] [55 :any "no-axiom vs.core/prog--get--2"] [56 :var "r__gdf773184667_2"]]] [57 :call "vs.interop/invoke" [58 :var "m"] [59 :const :other] [60 :var "c"]]]] [61 :if [62 :any "no-axiom nil?"] [63 :let "r" [64 :any "no-axiom boolean"] [65 :any "op do"]] [66 :any "no-axiom boolean"]]]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

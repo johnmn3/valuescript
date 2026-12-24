@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-add-watch
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:85e2ba33282dd80e0a44077787bf8d2096e75220201d763ce592702f3c6e9392 77
-module value value.wasm sha256:098382aa29595f149314fc5bf3b021d53c3650b1048e0e2fbf0b5a0781a36e8c 2524 kind=2
-module meta meta.wasm sha256:4e458c4d54af7e87333deac6ec99eaf763db66c9d2129d620ad926104868fab5 700 kind=0
+module value value.wasm sha256:27986d8b8337e2fe4f2ddb67f0cecc3ad2f98c187228448f532fe5d419fdc8e2 2240 kind=2
+module meta meta.wasm sha256:d915fd3e467fc860074745ac02e6e3be0d218e34c8efd1c24168c2d88c867449 690 kind=0
 leaf value 0 "cohost.shim/host-add-watch"
 leaf value 1 "add-watch"
 leaf value 2 "cohost.shim/unsupported"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-add-watch" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

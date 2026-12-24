@@ -1,0 +1,15 @@
+vs-record 1
+name clo-9d2c48ed82b7be22
+source src/java/util/StringJoiner.vs
+span sha256:88cc0c937ebf01052cc3b20a9d164d9b71aa4bc9e5546a04e21dc2c5fc83bf6d 1348
+module clo-9d2c48ed82b7be22 clo-9d2c48ed82b7be22.wasm sha256:db93f09741244782deb6260a290130a0394d448d82099c9b1d1e340136baaf5d 877 kind=1 cid=clo-9d2c48ed82b7be22 capc=0 argc=2 arity=66
+leaf clo-9d2c48ed82b7be22 0 "\x02:state"
+leaf clo-9d2c48ed82b7be22 1 "get"
+leaf clo-9d2c48ed82b7be22 2 "deref"
+leaf clo-9d2c48ed82b7be22 3 "identity"
+leaf clo-9d2c48ed82b7be22 4 "\x02:parts"
+leaf clo-9d2c48ed82b7be22 5 "empty?"
+leaf clo-9d2c48ed82b7be22 6 "clo-8ce7fb78cf372a39"
+leaf clo-9d2c48ed82b7be22 7 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.macros/eve-extend-type*
 source vendor/eve/src/eve/deftype/macros.cljc
 span sha256:f32f88d9da5a5e4f2b5cb3d9d4e0cead6c8747678c86fcc88eaad715c4b2b621 1028
-module meta meta.wasm sha256:cbedb33f1f0ffb890fd7dc9333e2d7c22eed5d2d3d78096058bf06a3fc975dc2 1131 kind=0
-module fn fn.wasm sha256:036eff22d4c547e00cce19e7fa0d213b5630218493277a077506724f79d32ae7 2832 kind=1 arity=67
+module meta meta.wasm sha256:79beb811db7d3eb638ebc4a68620504c4e76589ac762974c565e645416f9204c 1115 kind=0
+module fn fn.wasm sha256:71fc074306b35c06c9929ccbdcef2ed7b251836b66d6cc39724c7e754ecf6ab9 2917 kind=1 arity=67
 leaf meta 0 "eve.deftype.macros/eve-extend-type*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,7 +64,10 @@ leaf fn 37 "\x02:type-name"
 leaf fn 38 "\x02:field-map"
 leaf fn 39 "\x02:parsed-protos"
 leaf fn 40 "\x02:has-volatile?"
-leaf fn 41 "eve.deftype-proto.sio/extend-eve-type"
+leaf fn 41 "vs.core/rt-ds-lit"
+leaf fn 42 "vs.core/rt-ds-put"
+leaf fn 43 "vs.core/rt-kvmap-ds"
+leaf fn 44 "eve.deftype-proto.sio/extend-eve-type"
 inline eve.deftype-proto/parse-protocol-impls
 inline eve.deftype.registry/lookup-type
 inline eve.types/extend-eve-type
@@ -73,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype.macros/eve-extend-type*" ["env" "type-name" "body"] [1 :let "type-str" [2 :any "no-axiom name"] [3 :let "type-reg" [4 :call "eve.deftype.registry/lookup-type" [5 :var "type-str"]] [6 :let "_" [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]] [11 :let "fields" [12 :let "r__gdf353616618_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf353616618_0"]]] [18 :let "field-map" [19 :any "no-axiom into"] [20 :let "has-volatile?" [21 :call "eve.deftype-proto/has-volatile-fields?" [22 :var "fields"]] [23 :let "parsed-protos" [24 :call "eve.deftype-proto/parse-protocol-impls" [25 :var "body"]] [26 :call "eve.types/extend-eve-type" [27 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

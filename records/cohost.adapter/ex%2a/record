@@ -2,9 +2,9 @@ vs-record 1
 name cohost.adapter/ex*
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:64f96145fa7712e23ea52c307ff6a8ae8775ec6aa5b517bb92343b692bbd8843 473
-module meta meta.wasm sha256:08a3357efe16aacc93128af4b61eeccac3da4e95d128f22633d22bff53a27cd7 1051 kind=0
+module meta meta.wasm sha256:4707b4e10d6dbf8eb7f4d8eaa0b789e1a2c2c373ab04f6e1e099e3764682034e 1034 kind=0
 module fn fn.wasm sha256:f4109c2891b5ccaea0a9039a4cf39788b0b2b9556dee950c6377b3d04ef5794f 494 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:5009779331100dc3ac31575ee63bdc091893ed485fa6d15515235ed266c75102 1992 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:4fdc4e1ae4fce93f543dce3216c7205690cd5282fa409bef8ee4f0d9fc432d97 1850 kind=1 arity=67
 leaf meta 0 "cohost.adapter/ex*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/ex*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

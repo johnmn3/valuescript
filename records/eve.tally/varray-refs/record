@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/varray-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
-module meta meta.wasm sha256:b732b9518797afed8c43257dec56bf943482d904a258da1893f5be597e8871eb 1080 kind=0
+module meta meta.wasm sha256:396457e4153ef3e56b680422b386c4730f9ad52604ebacca411eac96936c575b 1063 kind=0
 module fn fn.wasm sha256:b341186c110780e9a7818a58d9e861f2c33e3742d97778f47694df259fad3dac 12623 kind=1 arity=66
 leaf meta 0 "eve.tally/varray-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -65,4 +65,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/varray-refs" ["sio" "off"] [1 :let "n" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :const 4]] [6 :let "base" [7 :op "bit-and" ["raw" "raw"] [8 :op "+" ["raw" "raw" "raw"] [9 :const 8] [10 :op "*" ["raw" "raw"] [11 :const 2] [12 :var "n"]] [13 :const 3]] [14 :any "no-axiom vs.core/num-bnot"]] [15 :loop [["i" [16 :const 0]] ["acc" [17 :op "vector" []]]] [18 :if [19 :any "no-axiom vs.core/num-ge"] [20 :var "acc"] [21 :let "kind" [22 :call "eve.slab-io/read-u8" [23 :var "sio"] [24 :var "off"] [25 :op "+" ["box" "box"] [26 :const 8] [27 :var "i"]]] [28 :let "p" [29 :call "eve.slab-io/read-i32" [30 :var "sio"] [31 :var "off"] [32 :op "+" ["box" "box"] [33 :var "base"] [34 :op "*" ["box" "box"] [35 :const 4] [36 :var "i"]]]] [37 :let "r" [38 :if [39 :any "no-axiom =="] [40 :let "when_let__0" [41 :call "eve.tally/tag-kind" [42 :call "eve.slab-io/read-u8" [43 :var "sio"] [44 :var "off"] [45 :op "+" ["box" "box" "box"] [46 :const 8] [47 :var "n"] [48 :var "i"]]]] [49 :if [50 :var "when_let__0"] [51 :let "k" [52 :var "when_let__0"] [53 :any "vector-items"]] [54 :const nil]]] [55 :if [56 :any "no-axiom =="] [57 :any "vector-items"] [58 :const nil]]] [59 :recur [60 :op "inc" ["raw"] [61 :var "i"]] [62 :if [63 :let "and__0" [64 :var "r"] [65 :if [66 :var "and__0"] [67 :call "eve.tally/live?" [68 :var "p"]] [69 :var "and__0"]]] [70 :op "conj" ["any" "any"] [71 :var "acc"] [72 :var "r"]] [73 :var "acc"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

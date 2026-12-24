@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/write-uni-module!
 source src/vs/wasm/encode.vs
 span sha256:d50934bef04c50c315244f2b0cfdd12e3f8c85a6b189c8a66904b22ad74ee82f 6214
-module fn fn.wasm sha256:25e038cbe1000bdc6caa330bc94b1eeddf38d08f264c0ad99dc39af184b49e2c 9596 kind=1
+module fn fn.wasm sha256:bae19b0c9890575048748223a8995267a1626c622c9874d228692c32b4e36943 9572 kind=1
 module clo-e4166cff2bc74e3b clo-e4166cff2bc74e3b.wasm sha256:3f199214682e18ed50c4b42d5f40431396806c657137c0ad9975b11be1b8a177 401 kind=1 cid=clo-e4166cff2bc74e3b capc=1 argc=1
 module clo-b48c3a0693af3127 clo-b48c3a0693af3127.wasm sha256:4428b57c9f9995dfdc4dadced059bc5010ecacc836a841f8e6940c57044c046c 449 kind=1 cid=clo-b48c3a0693af3127 capc=1 argc=1
 module clo-325354d870243922 clo-325354d870243922.wasm sha256:1c7656b2aab53309561f0452572c1eadd2cf8b306db4255a518124e368ad2f76 445 kind=1 cid=clo-325354d870243922 capc=1 argc=1
@@ -10,7 +10,7 @@ module clo-3c7d4ed7388bf6e9 clo-3c7d4ed7388bf6e9.wasm sha256:4a4797a6e93708bda54
 module clo-1c79d91a77ad86af clo-1c79d91a77ad86af.wasm sha256:38b441f83358a587e6363098b2322d6e9e4b6cffef3c6b35e673adede6f7bd50 368 kind=1 cid=clo-1c79d91a77ad86af capc=0 argc=1
 module clo-18bb4c11b3a993d4 clo-18bb4c11b3a993d4.wasm sha256:bf1c299c9ab8c0672bae8aa9e7f7af6114e6f5170f6fb77f5cae88af8fbe5165 429 kind=1 cid=clo-18bb4c11b3a993d4 capc=1 argc=1
 module clo-0e4c9a1ec6c62cea clo-0e4c9a1ec6c62cea.wasm sha256:a25c4748f804ed6284c4a93a51a713efca54af9319df24dddf46fc9697deade2 436 kind=1 cid=clo-0e4c9a1ec6c62cea capc=0 argc=1
-module clo-ac53473c14e4bbfe clo-ac53473c14e4bbfe.wasm sha256:bfa8b8e3ddc454ca9c06503bc8a4cc414abfb2747ebc1ec465458d578b35a222 1444 kind=1 cid=clo-ac53473c14e4bbfe capc=1 argc=1
+module clo-ac53473c14e4bbfe clo-ac53473c14e4bbfe.wasm sha256:6d35bb292b76b245424efb71109f4084a2b46daaa15be6bdf017cdf1cfbfc867 1438 kind=1 cid=clo-ac53473c14e4bbfe capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/dsl-form?"
 leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "greater-than"
@@ -129,4 +129,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/write-uni-module!" ["mb" "form"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

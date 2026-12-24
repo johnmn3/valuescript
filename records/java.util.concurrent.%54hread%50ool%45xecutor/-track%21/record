@@ -3,17 +3,14 @@ name java.util.concurrent.ThreadPoolExecutor/-track!
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:787538da068e89b8c78e46f03a607fa3e30c0d724d47cbe11d7a4dda6ac667be 266
 order 1
-module fn fn.wasm sha256:23ce76a0786f545be59452a62e8fe42d45b31f5365a5cb8ae8ac959d6bd141d5 693 kind=1 arity=66
-leaf fn 0 "vs.core/rt-win-open"
-leaf fn 1 "vs.core/rt-win-q1"
-leaf fn 2 "vs.core/rt-win-q2"
-leaf fn 3 "\x02:state"
-leaf fn 4 "get"
-leaf fn 5 "clo-49f8d78a4ab82c94"
-leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+module fn fn.wasm sha256:fa8ad314c6edb5f998bd740a7d074cc3d331444f4f1ec17d68d65a73a3b679b2 611 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "clo-49f8d78a4ab82c94"
+leaf fn 3 "vs.core/prog-h-state-swap-plain2"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] t2]] [:fn [[t0 t1] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.concurrent.ThreadPoolExecutor/-track!" ["this" "f"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

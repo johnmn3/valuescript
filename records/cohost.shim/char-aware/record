@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/char-aware
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:acae127327de5e061c02273ed1156a017928b45c63154be9b6009f0fbe403356 70
-module meta meta.wasm sha256:a8da59e10ce94822b28be41417ece7acbe7bbf3836acf2170bca6ab5c52e1142 796 kind=0
+module meta meta.wasm sha256:c77308e24c9df36d7b154e65fa55f7b2b46cb3ee9f5e7a24552a42588651b543 779 kind=0
 module fn fn.wasm sha256:f4d1d74ffcca4154b2eda2b46a3111c4b64a84d98b502090c7eb8bbedc55b6b3 536 kind=1 arity=65
 leaf meta 0 "cohost.shim/char-aware"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

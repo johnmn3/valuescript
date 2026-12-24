@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/reset-vals!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a3d6983283bfdfac9c6a9f332019539ed0ae6f76fcfbe49868c63151758d7783 243
-module meta meta.wasm sha256:843156f42302f1991ba260cc5f3b219ec9131f889e8731a8cde2cc601e6535b3 893 kind=0
+module meta meta.wasm sha256:b3d685fe3c982b3158e244b6073cf1f4fadab5b5c8aae5fb8ba9297cd4b47208 869 kind=0
 module fn fn.wasm sha256:e8a71f9986f4a7a9b8e664cb8bdb5b87d2c16fa9592f1bd73d96b605aef9e307 539 kind=1 arity=66
 leaf meta 0 "cohost.core/reset-vals!"
 leaf meta 1 "vs.core/rt-var-of"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/reset-vals!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

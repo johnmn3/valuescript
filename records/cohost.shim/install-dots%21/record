@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/install-dots!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8d22e9487b207c4f6bea7cd5a885eb604914a86c8baf3c3ea4229c74c93c31f9 2909
-module meta meta.wasm sha256:5dc0fd46150a29a9c5010a8be4e1768bef294287285ec34d9f8729453a77a10e 1143 kind=0
-module fn fn.wasm sha256:242fc67582f323a2c6259bd3b2f653abe4bf9e8fadc465c72f72976dfa61cf27 5503 kind=1 arity=65
+module meta meta.wasm sha256:d020f356638aa58f968692292c2122b22de01fab8cca6d77de10e180d210455f 1127 kind=0
+module fn fn.wasm sha256:dcc4a0f9dc8de9d48abccc0bfc1bafaf938e1527bf0c512c905fedddb6f6f26b 4838 kind=1 arity=65
 leaf meta 0 "cohost.shim/install-dots!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,27 +44,28 @@ leaf fn 19 "clo-3fc588abbcf5309e"
 leaf fn 20 "keep"
 leaf fn 21 "vec"
 leaf fn 22 "\x01dot$write"
-leaf fn 23 "vs.core/rt-vec-lit"
-leaf fn 24 "vs.core/rt-setof-own"
-leaf fn 25 "some"
-leaf fn 26 "write"
-leaf fn 27 "cohost.shim/-write"
-leaf fn 28 "cohost.shim/dot"
-leaf fn 29 "cohost.shim/write-dot"
-leaf fn 30 "\x02:intern!"
-leaf fn 31 "\x01dot$toString"
-leaf fn 32 "toString"
-leaf fn 33 "cohost.shim/-toString"
-leaf fn 34 "make-fn-value"
-leaf fn 35 "clo-5a62d5455c11c15c"
-leaf fn 36 "\x01dot$append"
-leaf fn 37 "append"
-leaf fn 38 "cohost.shim/-append"
-leaf fn 39 "cohost.shim/append-dot"
-leaf fn 40 "\x01dot$flush"
-leaf fn 41 "flush"
-leaf fn 42 "cohost.shim/-flush"
-leaf fn 43 "cohost.shim/flush-dot"
+leaf fn 23 "vs.core/rt-ds-lit"
+leaf fn 24 "vs.core/rt-ds-put"
+leaf fn 25 "vs.core/rt-setof-ds"
+leaf fn 26 "some"
+leaf fn 27 "write"
+leaf fn 28 "cohost.shim/-write"
+leaf fn 29 "cohost.shim/dot"
+leaf fn 30 "cohost.shim/write-dot"
+leaf fn 31 "\x02:intern!"
+leaf fn 32 "\x01dot$toString"
+leaf fn 33 "toString"
+leaf fn 34 "cohost.shim/-toString"
+leaf fn 35 "make-fn-value"
+leaf fn 36 "clo-5a62d5455c11c15c"
+leaf fn 37 "\x01dot$append"
+leaf fn 38 "append"
+leaf fn 39 "cohost.shim/-append"
+leaf fn 40 "cohost.shim/append-dot"
+leaf fn 41 "\x01dot$flush"
+leaf fn 42 "flush"
+leaf fn 43 "cohost.shim/-flush"
+leaf fn 44 "cohost.shim/flush-dot"
 inline cohost.adapter/intern!
 inline cohost.adapter/ns-interns-map
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec :symbol]]]]
@@ -72,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/install-dots!" ["method-syms"] [1 :let "vars" [2 :call "cohost.adapter/ns-interns-map" [3 :any "op quote"]] [4 :let "installed" [5 :any "no-axiom vec"] [6 :any "op do"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

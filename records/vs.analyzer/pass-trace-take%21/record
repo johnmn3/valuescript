@@ -9,9 +9,9 @@ leaf fn 2 "deref"
 leaf fn 3 "vs.jit-wasm/rung-trace-take!"
 leaf fn 4 "reset!"
 leaf fn 5 "into"
-type 1 [:fn [[] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
+type 1 [:fn [[] [:vec [:any [:no-summary "vs.jit-wasm/rung-trace-take!"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/pass-trace-take!" [] [1 :let "r" [2 :any "no-axiom deref"] [3 :let "jr" [4 :call "vs.jit-wasm/rung-trace-take!"] [5 :any "op do"]]]]
 cost none :any 2
 layout none
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

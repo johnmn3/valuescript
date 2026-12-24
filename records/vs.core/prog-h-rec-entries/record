@@ -2,23 +2,24 @@ vs-record 1
 name vs.core/prog-h-rec-entries
 source src/vs/core.vs
 span sha256:9ec3b18876030d202b301b3dec53c9f2c6c6e4efe09f4ea1cce8c4053287eec8 548
-module fn fn.wasm sha256:cf6d575d74acb22fae413861d3c890307d07d0b184423b03fa2740417b82e0a6 1792 kind=1
+module fn fn.wasm sha256:a63bf30dcb3a0f5c8031f523f2726d447352c05819af8398c0b0db91d87baf44 1812 kind=1
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/-c2-nth2"
 leaf fn 2 "vs.core/prog--contains?--2"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
-leaf fn 5 "vs.core/prog--conj"
-leaf fn 6 "vs.core/prog--seq"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "vs.core/prog--first"
-leaf fn 9 "vs.core/prog--next"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "values-equal"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/prog--conj"
+leaf fn 7 "vs.core/prog--seq"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/prog--first"
+leaf fn 10 "vs.core/prog--next"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "values-equal"
 inline vs.core/prog-h-rec-field?
-type 1 [:fn [[[:any :recursive-type] [:any :recursive-type]] [:any [:no-summary "vs.core/rt-hash-zipmap"]]]]
+type 1 [:fn [[[:any :recursive-type] [:any :recursive-type]] [:any :recursive-type]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-rec-entries" ["x" "fs"] [1 :let "a" [2 :loop [["i" [3 :const 0]] ["acc" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom vs.core/rt-vec-in?"] [7 :let "k" [8 :any "no-axiom vs.core/-c2-nth2"] [9 :recur [10 :any "no-axiom +"] [11 :if [12 :any "no-axiom vs.core/prog--contains?--2"] [13 :any "no-axiom vs.core/prog--conj"] [14 :var "acc"]]]] [15 :var "acc"]]] [16 :loop [["s" [17 :any "no-axiom vs.core/prog--seq"]] ["acc'1" [18 :var "a"]]] [19 :if [20 :any "no-axiom vs.core/rt-nil?"] [21 :var "acc'1"] [22 :let "e" [23 :any "no-axiom vs.core/prog--first"] [24 :let "k'1" [25 :any "no-axiom vs.core/-c2-nth2"] [26 :recur [27 :any "no-axiom vs.core/prog--next"] [28 :if [29 :if [30 :any "no-axiom ="] [31 :const :other] [32 :any "no-axiom vs.core/prog-h-rec-field?"]] [33 :var "acc'1"] [34 :any "no-axiom vs.core/prog--conj"]]]]]]]]]
 cost none :any 6
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -7,7 +7,7 @@ module value value.wasm sha256:efc3fb1e4561c943f81b483c10db68c1f7ee5615d60bf7465
 module meta meta.wasm sha256:fdf2e6ec42226a6d6e8f9d9d164ebd7eb91ea06ce80465b8c921c03d4025efda 493 kind=0
 module meta.1 meta.1.wasm sha256:a321ce7a6097210a24f3f45cfcacfa516ab163d7f8b4c10c3131e53dcada99d0 590 kind=0
 module meta.2 meta.2.wasm sha256:77bdb2075f3d381be2fc1ce818a3fc96a5f0a52bd263a5452a25bc48e2759a23 530 kind=0
-module meta.3 meta.3.wasm sha256:3e8bcd7208f041c8e23ed1af23c3020147878b798c4332c243f63387ff5403ad 721 kind=0
+module meta.3 meta.3.wasm sha256:e0ecf6d7d98081cb8bf692c977f2f8ed3ec66799c0ecc59994c06dcdcc0fcea7 705 kind=0
 leaf value 0 "eve.core/ISeqable--vs-t--seq"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/ISeqable--vs-t--seq" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.memory/transient-class-token
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:9a6a9e1fd4ea12c1834e7e0ab55bc91b44df851f5d2011a95f00652f22c106e7 404
-module meta meta.wasm sha256:0b3a765500e6c3975a3c10c952e73538813f08c2ed1cf7c073dd1e09dba258bc 937 kind=0
-module fn fn.wasm sha256:189cdbb31fcbafb7c9e9ea32a0cb57e18e2bdd0cec4c6ddc1ca3e542ff542942 1823 kind=1 arity=65
+module meta meta.wasm sha256:8e9b4cb3d142e06d1d9f573cc82ad397cfc616c11761a9794bce9c62d0824050 921 kind=0
+module fn fn.wasm sha256:83b208c3ab88958a63b5b5b378dede0231de178c54599874de478ef7b644fd60 1397 kind=1 arity=65
 leaf meta 0 "cohost.memory/transient-class-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/transient-class-token" ["t"] [1 :let "case__0" [2 :let "r__gdf1847759343_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1847759343_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :any "op quote"] [11 :if [12 :any "no-axiom vs.core/num-equals"] [13 :any "op quote"] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :any "op quote"] [17 :any "op quote"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

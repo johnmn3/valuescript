@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/buf-u16
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:ab95bac1c96fd586c1b8056a90c6474583f6c5a28e8050e2b3d46e418f02b3bf 66
-module meta meta.wasm sha256:66fa5ae8e29dacf8faa67406b48d8e24121687c5a6c42090dd76f347fc8b82a4 743 kind=0
-module fn fn.wasm sha256:90880043412dc18a6b713b02acd4e0f4309cfd0eb73813fca05fb74acd77ccea 7548 kind=1 arity=66
+module meta meta.wasm sha256:3483e77f4948fb6c1a57dda958b0b61dd5823aa350fdae2bf91590df664d5304 726 kind=0
+module fn fn.wasm sha256:6c24ae9f87cf7f9edcf443d925f4b74be347e4cb25ce6727c6358ca073c39609 7548 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-u16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-u16" ["w" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

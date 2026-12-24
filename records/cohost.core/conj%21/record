@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/conj!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f73c7f2542616bb99725bc81bb5756e980630ec123607f46acbae1648d0022a5 344
-module meta meta.wasm sha256:d22084833913e9fdc5e3f7c1ff51040b17826b42840935f0f1b201ca405c36b4 953 kind=0
+module meta meta.wasm sha256:1ec127df27e48ca89165c5b8afa8292023d4c029f3f0aa7c641bfcd9a133353a 1034 kind=0
 module fn fn.wasm sha256:5b7ba754dd83fe9b09ba5e49de6b98e699b783fe82a2eae0c1d2b45f2584c11c 496 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:b5d59bcf995f058e5849978853819cf20906ffd122fa67616af42e7d855c8d07 2980 kind=1 arity=66
@@ -24,8 +24,11 @@ leaf meta 14 "Adds x to the transient collection, and return coll. The 'addition
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.1"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$asTransient"
 leaf fn 1 "lookup-value"
 leaf fn.2 0 "cohost.core/dot$conj"
@@ -75,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/conj!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

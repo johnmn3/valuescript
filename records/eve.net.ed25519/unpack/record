@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/unpack
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:f324f779e17ed780d160ec4efb83d87171be5065bbc8d6408a836808e0aaa6f2 320
-module meta meta.wasm sha256:fee311b47254307076b3d95b3542fc7f46b1e3b342669c6055acdce7b6bab037 874 kind=0
-module fn fn.wasm sha256:59129bf24bd266e352271fb900f73ba62651754d6868faad09452a837c26164f 2917 kind=1 arity=65
+module meta meta.wasm sha256:a4bef7fcb4d669c6d075fe937f1f15f7c39747709f455cbf0c2daff468278ba6 858 kind=0
+module fn fn.wasm sha256:c45bf0cc8742f7d56e2faa5cd1dd0290505c1254cdebee7a5bbf416129696ba3 2911 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/unpack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,9 +43,9 @@ leaf fn 18 "eve.net.ed25519/pow2523"
 leaf fn 19 "eve.net.ed25519/SQRTM1"
 leaf fn 20 "vs.core/num-quot"
 leaf fn 21 "eve.net.ed25519/gf0"
-leaf fn 22 "nth"
-leaf fn 23 "identity"
-leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "nth"
+leaf fn 24 "identity"
 inline eve.net.ed25519/fsub
 inline eve.net.ed25519/unpack-neg
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:or :nil [:tuple [:any [:arity "mapv" 3]] :nil :nil [:any [:arity "mapv" 3]]]]]]]
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/unpack" ["p"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :let "p'1" [4 :any "no-axiom vec"] [5 :let "yb" [6 :any "no-axiom assoc"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :let "when_let__0" [10 :call "eve.net.ed25519/unpack-neg" [11 :var "p'1"]] [12 :if [13 :var "when_let__0"] [14 :let "vec__0" [15 :var "when_let__0"] [16 :let "x" [17 :any "no-axiom clojure.core/nth"] [18 :let "y" [19 :any "no-axiom clojure.core/nth"] [20 :let "z" [21 :any "no-axiom clojure.core/nth"] [22 :let "t" [23 :any "no-axiom clojure.core/nth"] [24 :any "vector-items"]]]]]] [25 :const nil]]] [26 :const nil]]]] [27 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.wasm-builder/wbuf-slot-names
 source src/vs/jit/wasm_builder.vs
 span sha256:97e603daee7c00e2e73ea66f56bed737ac01680ec25de7c3440cab01ec6ba5b2 736
-module value value.wasm sha256:731f87fd0766888315a98383949ebc16f5bbde4e813ed1b57496476985c08f5f 1398 kind=2
+module value value.wasm sha256:2a23430f3eaee202bb974e8c70dff1c78e5227f842e3a225e62d0f7e2fd781fe 1579 kind=2
 leaf value 0 "_anodeCtorFi"
 leaf value 1 "_applyArrFi"
 leaf value 2 "_applyBase"
@@ -55,9 +55,12 @@ leaf value 48 "_w39ParamEnvFn"
 leaf value 49 "_w39ParamEnv"
 leaf value 50 "_w39PairsFn"
 leaf value 51 "_w39Pairs"
+leaf value 52 "vs.core/rt-ds-lit"
+leaf value 53 "vs.core/rt-ds-put"
+leaf value 54 "vs.core/rt-vec-ds"
 type 1 [:tuple :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.wasm-builder/wbuf-slot-names" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

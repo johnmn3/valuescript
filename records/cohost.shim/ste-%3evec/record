@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/ste->vec
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3b38b62a8e0335bd18a20a3b6420933d8456436b1743ca8365b48e043f094732 138
-module meta meta.wasm sha256:d4ac04f9eabcfd03a021e261c02904cd24eba103911cb435f4cfd08b34ca60cf 796 kind=0
+module meta meta.wasm sha256:8d3f6b2f6e9a1c94d0f03affe9c9b6e99b6ae0512a9d2d8db6339b8e1154f8c3 779 kind=0
 module fn fn.wasm sha256:0262c2057c023a7c940eaf305f1c61620f267581bb86c25c4c914103201d06f2 1966 kind=1 arity=65
 leaf meta 0 "cohost.shim/ste->vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/ste->vec" ["frame"] [1 :any "vector-items"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,14 +2,15 @@ vs-record 1
 name java.lang.Character/toChars
 source src/java/lang/Character.vs
 span sha256:4b09fcf6c84159ff1c9aa2d9db002d230409848c2b84def4ad768e6ce5ace68a 296
-module fn fn.wasm sha256:200f3fca45484d86d6ed3c48e4b548fff19c34a02d5fd0110291ed9455dd50ac 872 kind=1 arity=65
+module fn fn.wasm sha256:2e652553a6a19920c0711c16d839366b1da76f39292a51dae62708e4cf9c99a1 894 kind=1 arity=65
 leaf fn 0 "char"
-leaf fn 1 "quot"
-leaf fn 2 "rem"
-leaf fn 3 "char-array"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "quot"
+leaf fn 3 "rem"
+leaf fn 4 "char-array"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add :long t1 t2] [:Arith :add :long t3 t4] [:Arith :quot t5 :long t1] [:Arith :rem t5 :long t3] [:Arith :sub t0 :long t5]] [:fn [[t0] [:any [:no-summary "char-array"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Character/toChars" ["p"] [1 :any "no-axiom char-array"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

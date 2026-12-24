@@ -2,9 +2,9 @@ vs-record 1
 name eve.atom/swap-attempt-vals!
 source vendor/eve/src/eve/atom.cljc
 span sha256:f79b165505f6ecc71b24b83044356264d0eab9ad05fe7d996150c8e4645e1cb4 12739
-module meta meta.wasm sha256:6f1e2b21858d327da85191a7958faaa97de86f5b9da80f378322e0860c30ae63 965 kind=0
+module meta meta.wasm sha256:bedb7fb143f29780180c25c524750078f8818b4b4b224b525064224516455e8c 1066 kind=0
 module value value.wasm sha256:9e4e5bac1eb8270d3953288d6b7b0428b663116c02e4e168491da32fd0bb9887 522 kind=2
-module meta.1 meta.1.wasm sha256:0c31eee406ec1aeaea62d1c4c29eaf853cc2a3b1053fbd52390f04d8c263dd02 706 kind=0
+module meta.1 meta.1.wasm sha256:86f5d30c5a73860f125f3efb921492a3dc2a698fdad24f5a5161e9ac9f9ab11d 696 kind=0
 module fn fn.wasm sha256:1a83dd7fe5b71ebc86bda0821b2f8a7d9d5de9ae4f2c4f5a647eb1a5c4f66393 5430 kind=1 arity=71 rest=1
 leaf meta 0 "eve.atom/swap-attempt-vals!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -23,12 +23,15 @@ leaf meta 13 "\x01args"
 leaf meta 14 "\x01exclusive?"
 leaf meta 15 "\x01want-vals?"
 leaf meta 16 "\x01answer?"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-vec-ds"
+leaf meta 20 "vs.core/rt-vec-lit"
+leaf meta 21 "\x02:private"
+leaf meta 22 "zipmap"
+leaf meta 23 "list"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/swap-attempt-vals!"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -124,4 +127,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/swap-attempt-vals!" ["ds" "ptr-off" "atom-slot-idx" "f" "args" "exclusive?" "want-vals?" "answer?"] [1 :let "root-r" [2 :let "r__gdf679774651_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf679774651_0"]]] [8 :let "sio" [9 :let "r__gdf679774651_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf679774651_1"]]] [15 :let "durable-commits?" [16 :let "r__gdf679774651_2" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf679774651_2"]]] [22 :let "journal" [23 :let "r__gdf679774651_3" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf679774651_3"]]] [29 :let "pin-e" [30 :any "op do"] [31 :any "op do"]]]]]]]
 cost none :any 3
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

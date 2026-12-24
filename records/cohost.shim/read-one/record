@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/read-one
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dcf8a01306219f8483fb4e2480f86dee9617848ddcb1c0d08c87ee30b1e51cec 408
-module meta meta.wasm sha256:65fae4eafc3b04fc6fb52cc9a8f38990bdd68f20f776a545dc2bf06007106a92 931 kind=0
-module fn fn.wasm sha256:ff4ad89fa3b981c3f074123e198ea2614240ce1608be521bdf6f10191fe52d13 4770 kind=1 arity=65
+module meta meta.wasm sha256:2cf40a1983090a3fc6806398fd92631b3f18419b226468383923c9fa66da1feb 914 kind=0
+module fn fn.wasm sha256:159cf8beeb8ee447d21a3ac7a7c8c82a533cdb8c3291d9249b06b65ec8c2af92 4628 kind=1 arity=65
 leaf meta 0 "cohost.shim/read-one"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -86,4 +86,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/read-one" ["rdr"] [1 :let "sb" [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :any "op do"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

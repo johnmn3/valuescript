@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/compare-and-set!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0fb96028c003b40ec04a8b8d3aba0de9afe6ed7571239e688ffd285a83ef5184 339
-module meta meta.wasm sha256:aca4ac9cb2ddb038f2222cf5036063beb0f98af939e91f7bbc3e4398f3c700f0 1010 kind=0
+module meta meta.wasm sha256:54d81b1e708c84981f8bc16726e12406c24a35c856f2b55d925c3fb2c2008efa 1091 kind=0
 module fn fn.wasm sha256:93f9e4e666ece961fe272470d881504a3cec24180585476ddd913e0064ddbd5d 580 kind=1 arity=67
 leaf meta 0 "cohost.core/compare-and-set!"
 leaf meta 1 "vs.core/rt-var-of"
@@ -23,8 +23,11 @@ leaf meta 15 "Atomically sets the value of atom to newval if and only if the\x0a
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$compareAndSet"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] t3]]]
@@ -32,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/compare-and-set!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

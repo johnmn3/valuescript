@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bytes/bcount
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:73bd8aa660b4f988785bd3e2b21b0383f8f5d71d17aa69ace47b03a704ff9d94 157
-module meta meta.wasm sha256:28a8689a0589a6e6ce45a482dde710ae752214dfe5c3c1bf54bca7fa3be4540b 872 kind=0
+module meta meta.wasm sha256:e04a0080d7b4686382d1e216c4c7d93dc5cb22db5ddb9e59c78661e7c46c666e 856 kind=0
 module fn fn.wasm sha256:cc4d6493d1c30877bd3a1a66ccab932c4434c90799a1ca4b3d7f9424fb89667b 1418 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/bcount"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bytes/bcount" ["b"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

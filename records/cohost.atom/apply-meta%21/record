@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/apply-meta!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:e8ff17b163fde9207cf079c4770b37a8c514fa3af379d61b27bd0a70dc2bc60a 870
-module meta meta.wasm sha256:95e394af52983adf870fb3f86aea289568711d8edd50e059a8950299d69106d5 811 kind=0
-module fn fn.wasm sha256:22462de5ac64d2acd46949425bf3ee0f3ac13fb951fbd8e21afad5ddec0e8f93 4087 kind=1 arity=66
+module meta meta.wasm sha256:8af721d4674e494469a9f340d775b8dcb72aaa47bf0610c88664813022cfdcc1 795 kind=0
+module fn fn.wasm sha256:94f65434dcbd2c7fa8cff62b1bbfb26e9dfaaacb15a21c41f23f69741d4929ad 3803 kind=1 arity=66
 leaf meta 0 "cohost.atom/apply-meta!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/apply-meta!" ["a" "m1"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "k0" [4 :let "r__gdf944190835_1" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--3"] [9 :var "r__gdf944190835_1"]]] [10 :let "k1" [11 :call "cohost.atom/kind-of" [12 :var "m1"]] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :any "op do"] [16 :if [17 :any "no-axiom not"] [18 :any "op do"] [19 :if [20 :op "<" ["raw" "raw"] [21 :let "callee__v" [22 :any "op var"] [23 :any "op call"]] [24 :let "callee__v'1" [25 :any "op var"] [26 :any "op call"]]] [27 :any "op throw"] [28 :call "cohost.atom/promote!" [29 :var "a"] [30 :var "k0"] [31 :var "k1"] [32 :var "m1"]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

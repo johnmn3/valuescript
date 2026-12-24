@@ -3,7 +3,7 @@ name cohost.shim/System-clearProperty
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0c7b6bc9e093bdd7162e5ec0f3461379a3ad729ad5da3683aae07a242ca6f413 139
 module meta meta.wasm sha256:ff62d5bb2ecc2494912b94d814659122f9df5fa87f633603b37c0c668f3c6b2d 500 kind=0
-module fn fn.wasm sha256:1c8ee70a192999ba44d552829dec0564bc5d193e00402f65424bc2463782dcc8 753 kind=1 arity=65
+module fn fn.wasm sha256:c316b3c03f2e105141575ec9e4be87168ddd7a4bf6282365bd95467fdeaeb228 671 kind=1 arity=65
 leaf meta 0 "cohost.shim/System-clearProperty"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -12,14 +12,11 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "vs.core/rt-win-open"
-leaf fn 6 "vs.core/rt-win-q1"
-leaf fn 7 "vs.core/rt-win-q2"
-leaf fn 8 "dissoc"
-leaf fn 9 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 5 "dissoc"
+leaf fn 6 "vs.core/prog-h-state-swap-plain3"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/System-clearProperty" ["k"] [1 :let "old" [2 :let "c__gdf462903014_0" [3 :any "no-axiom deref"] [4 :let "k__gdf462903014_0" [5 :var "k"] [6 :let "r__gdf462903014_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf462903014_0"]]]]] [12 :any "op do"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

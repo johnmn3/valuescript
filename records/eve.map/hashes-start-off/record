@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/hashes-start-off
 source vendor/eve/src/eve/map.cljc
 span sha256:6fb22cd5336f5f8f4eeaa112e5feac36315e3adbc12f1f25b4fa3577d771a7a2 169
-module meta meta.wasm sha256:a99914b044de9cd0524dc639f783c95365a0a3d117ebd9878c8639df585391e1 1002 kind=0
+module meta meta.wasm sha256:e04b82758170860ad54812985defcca117102f6cde41df8df232b1b2454f7d50 1010 kind=0
 module fn fn.wasm sha256:e63edbead1da92a6372371e7f4f35d0722d77413f85aaaf764209437eadfd408 1283 kind=1 arity=65
 leaf meta 0 "eve.map/hashes-start-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,10 +20,11 @@ leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01long"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "\x02:private"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/NODE_HEADER_SIZE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -36,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/hashes-start-off" ["node-bm"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

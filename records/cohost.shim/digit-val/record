@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/digit-val
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:de65125f2ee515e1135a2a725285a835e415d23fa76185a66cd6cf519e07d4f5 44
-module meta meta.wasm sha256:53381a131109003e15c987718be47c9af037c9b723d74dcfbdbce60e61def26e 794 kind=0
+module meta meta.wasm sha256:d74815d5436246cc93bca8c1955bbd4f20be5c2337aae8002eb1e1edb7ac0de8 777 kind=0
 module fn fn.wasm sha256:9d6bf7d975fcbaa533ee6927b0ec06baa9d3a3a0a0e0aef2f4a3a4be0c09f0c4 553 kind=1 arity=65
 leaf meta 0 "cohost.shim/digit-val"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/digit-val" ["c"] [1 :op "-" ["raw" "raw"] [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :const 48]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

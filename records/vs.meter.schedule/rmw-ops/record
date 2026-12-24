@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/rmw-ops
 source src/vs/meter/schedule.vs
 span sha256:04959f730a7664598e78deff5d615e79b4470b9c6d01559ae2efc42107e1c022 71
-module value value.wasm sha256:a09660fc21607548b217cc83ab507a7da08a0107bf4327d7f0c6843c51893061 416 kind=2
+module value value.wasm sha256:3b866a69397f29fc2d944f845757238b3fd61b8771c45432cef363deb82eeded 507 kind=2
 leaf value 0 "add"
 leaf value 1 "sub"
 leaf value 2 "and"
@@ -10,9 +10,12 @@ leaf value 3 "or"
 leaf value 4 "xor"
 leaf value 5 "xchg"
 leaf value 6 "cmpxchg"
+leaf value 7 "vs.core/rt-ds-lit"
+leaf value 8 "vs.core/rt-ds-put"
+leaf value 9 "vs.core/rt-vec-ds"
 type 1 [:tuple :string :string :string :string :string :string :string]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/rmw-ops" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

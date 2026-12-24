@@ -25,9 +25,9 @@ leaf fn 18 "str"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 inline vs.analyzer/sq-dotted?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1 t2] [:any [:no-summary "vs.reader-host/sym"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.reader-host/sym"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/sq-symbol" ["sym" "scope" "ns" "gs"] [1 :let "n" [2 :any "no-axiom reader-symbol-name"] [3 :let "sn" [4 :any "no-axiom reader-symbol-ns"] [5 :let "k" [6 :any "no-axiom string-length"] [7 :if [8 :any "no-axiom not"] [9 :let "a" [10 :call "vs.analyzer-scope/nsc-resolve-alias" [11 :var "ns"] [12 :var "sn"]] [13 :if [14 :any "no-axiom nil?"] [15 :var "sym"] [16 :call "vs.reader-host/sym" [17 :var "n"] [18 :var "a"]]]] [19 :if [20 :call "vs.analyzer/sq-special?" [21 :var "n"]] [22 :var "sym"] [23 :if [24 :let "and__0" [25 :any "no-axiom >"] [26 :if [27 :var "and__0"] [28 :any "no-axiom string-ends-with?"] [29 :var "and__0"]]] [30 :call "vs.analyzer/sq-gensym" [31 :var "n"] [32 :var "gs"]] [33 :if [34 :any "no-axiom string-starts-with?"] [35 :var "sym"] [36 :if [37 :let "and__0'1" [38 :any "no-axiom not"] [39 :if [40 :var "and__0'1"] [41 :any "no-axiom not"] [42 :var "and__0'1"]]] [43 :var "sym"] [44 :if [45 :any "no-axiom string-starts-with?"] [46 :var "sym"] [47 :if [48 :let "and__0'2" [49 :any "no-axiom >"] [50 :if [51 :var "and__0'2"] [52 :any "no-axiom string-ends-with?"] [53 :var "and__0'2"]]] [54 :let "c" [55 :any "no-axiom subs"] [56 :let "cls" [57 :call "vs.analyzer/java-class-symbol" [58 :var "ns"] [59 :var "c"]] [60 :call "vs.reader-host/sym" [61 :any "str of other than a text and a raw number"] [62 :const nil]]]] [63 :if [64 :call "vs.analyzer/sq-dotted?" [65 :var "n"]] [66 :var "sym"] [67 :call "vs.analyzer/sq-qualify" [68 :var "n"] [69 :var "ns"]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

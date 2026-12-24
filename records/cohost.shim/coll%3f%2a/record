@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/coll?*
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7f5f78b1f66991b79934c7a8320cafa58d9cbc6ccadc8274f853299aa4b54da2 255
-module meta meta.wasm sha256:ce8e6dd478f5145816ea32f0f5a8be1e07dfab099a771e5d43794ca233b89699 968 kind=0
+module meta meta.wasm sha256:f7a0d6356a34133d97ad5e7f4eccd08ad57142081e33125340c66ec826bde662 951 kind=0
 module fn fn.wasm sha256:2afcabc6c3aaa36423d5f9052cb763553c1da671bf7f63d97264f7c4971e178c 434 kind=1 arity=65
 leaf meta 0 "cohost.shim/coll?*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/coll?*" ["x"] [1 :any "no-axiom coll?"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

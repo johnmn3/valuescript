@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/distinct
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
-module meta meta.wasm sha256:eeb852270c6aac5e4dcf299e99581e970c089120e8bcfe7745c8601c83a49acb 945 kind=0
+module meta meta.wasm sha256:d3ba88f33da7ea5892b6b96d252dc35779a01fe4a3c0b45fa521372b8f2dd4fe 1026 kind=0
 module fn fn.wasm sha256:f0253fccb2a7911f686c4bdf5b1526ddbc0755c0487b412350dcdf50b868630b 528 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:b423d6c8c47d52f572014c368fe5acecaa13423fa6211cf7abb588482ac1a093 592 kind=1 arity=65
 leaf meta 0 "cohost.core/distinct"
@@ -22,8 +22,11 @@ leaf meta 13 "Returns a lazy sequence of the elements of coll with duplicates re
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-59e1c8398e7e943e"
 leaf fn.1 0 "clo-c6fa7d8268085d14"
 leaf fn.1 1 "vs.core/rt-setof-own"
@@ -32,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/distinct" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

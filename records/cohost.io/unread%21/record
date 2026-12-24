@@ -2,9 +2,9 @@ vs-record 1
 name cohost.io/unread!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:6b8bace2851ed5fd4c488528c440e2e8f1f880e6e12cc466c5d67d97ed8599bf 248
-module meta meta.wasm sha256:71566eab387b9288207ab63d496870362d68cb649333bd40461ac5b9e976ff8f 850 kind=0
+module meta meta.wasm sha256:6aea15b6d2a9094f8cd39979800ce3ecf7fa2266ccefab70bda49e058df66866 834 kind=0
 module value value.wasm sha256:7492be74a8a282017a8eade99d4769e8542e9379856c78eec33ac1af680b27ea 512 kind=2
-module meta.1 meta.1.wasm sha256:4f0cc50c97fbab0f476e7ec0222c81e038d9bc135039536964b46de282331ea6 686 kind=0
+module meta.1 meta.1.wasm sha256:f32c181b055d466426432ddadecdef0212dd4f67fd5c544676635dc9fa7ac0bb 676 kind=0
 module fn fn.wasm sha256:c2729403932aec10681f5b3481d11ad3d7957ff82f1cfeb19407c29459c636cc 2950 kind=1 arity=66
 leaf meta 0 "cohost.io/unread!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -77,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/unread!" ["r" "s"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

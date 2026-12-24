@@ -2,7 +2,7 @@ vs-record 1
 name java.util.concurrent.FutureTask/__form14
 source src/java/util/concurrent/FutureTask.vs
 span sha256:729715db07b6111dff32b333af783a8fcd88f2081f1f3669c77314b173ce9141 2913
-module meta meta.wasm sha256:2baa6e5d3d01fe5997728dd567fd92a408b4d530b7c6c552f00ba9930bf62fa0 1673 kind=0
+module meta meta.wasm sha256:257a5bc7c110f596b64c3bf180a2f577c82bc8bf6c32951c246e733de96871f9 1778 kind=0
 leaf meta 0 "java.util.concurrent.FutureTask"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -36,12 +36,14 @@ leaf meta 29 "state"
 leaf meta 30 "clo-3f45e1b055bddc81"
 leaf meta 31 "toString"
 leaf meta 32 "clo-bdb82091ca8b03e3"
-leaf meta 33 "vs.core/rt-kvmap-own"
-leaf meta 34 "vs.interop/register-class!"
+leaf meta 33 "vs.core/rt-ds-lit"
+leaf meta 34 "vs.core/rt-ds-put"
+leaf meta 35 "vs.core/rt-kvmap-ds"
+leaf meta 36 "vs.interop/register-class!"
 inline java.util.concurrent.FutureTask/-get
 inline java.util.concurrent.FutureTask/-ms
 inline java.util.concurrent.FutureTask/-settled?
 inline java.util.concurrent.FutureTask/-throwable-text
 inline vs.interop/throw!
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

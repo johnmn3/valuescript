@@ -2,7 +2,7 @@ vs-record 1
 name cohost.thread/q-empty?
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:7b24188ce2eaae8fffd67a76e90d21c8def4c0b3c89b465356d0f706745997b9 108
-module meta meta.wasm sha256:0df34cb55c9ddd284ef802c8362ff6083189bccb59b331f53e2b918e017e975e 796 kind=0
+module meta meta.wasm sha256:91cc99196644738f6d097e015cfdc86ac3098b66112595356051b0cf3963d810 779 kind=0
 module fn fn.wasm sha256:45f1d5cce7225f38cf2252fc45d24ff9694d8e674b9fa17146612347a023ac36 984 kind=1 arity=65
 leaf meta 0 "cohost.thread/q-empty?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/q-empty?" ["q"] [1 :if [2 :call "cohost.thread/queue-value?" [3 :var "q"]] [4 :let "and__0" [5 :any "no-axiom empty?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom empty?"] [9 :var "and__0"]]] [10 :any "no-axiom empty?"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-1705cc652a6c70ef
+source src/java/io/StringWriter.vs
+span sha256:5e4b07ea325a2123be2359c6b09a0f048833cbd3478c2bc70eb33c923e047866 472
+module clo-1705cc652a6c70ef clo-1705cc652a6c70ef.wasm sha256:c70d49dc0b5b59d3069328ff91651635c80c76e6caba70f788b768c34921eecf 624 kind=1 cid=clo-1705cc652a6c70ef capc=0 argc=2 arity=66
+leaf clo-1705cc652a6c70ef 0 "\x02:st"
+leaf clo-1705cc652a6c70ef 1 "get"
+leaf clo-1705cc652a6c70ef 2 "clo-045fae85e0b70cb3"
+leaf clo-1705cc652a6c70ef 3 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

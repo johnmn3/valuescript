@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lit-typed-fields
 source src/vs/analyzer.vs
 span sha256:e72bb509e375b4271cf2db8ee0b2496b34ec4d00b817afe34b62e1bd1ec850fc 1544
-module fn fn.wasm sha256:4f62814af912d8361e0ca735f6e0a43b5f9bdca1a67c44e29fb63eff1d5d6bd1 2229 kind=1
+module fn fn.wasm sha256:7d939f776e734a6bcaa4b54ee1bcd45b25cec28f69ce215b796451ea519bd1d5 2221 kind=1
 leaf fn 0 "vs.analyzer/leg-fields"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,13 +12,13 @@ leaf fn 5 "values-equal"
 leaf fn 6 "vs.analyzer/reader-accum-new"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-vector"
-leaf fn 9 "vs.analyzer/lit-hints-of"
-leaf fn 10 "vs.macros/-leg-layout"
-leaf fn 11 "vs.analyzer/vs-kw-text"
-leaf fn 12 "vs.core/rt-vec-lit"
-type 1 [:all [t0 t1] [[:Join t0 :string :string]] [:fn [[t0 t1] [:any :ambiguous]]]]
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.analyzer/lit-hints-of"
+leaf fn 11 "vs.macros/-leg-layout"
+leaf fn 12 "vs.analyzer/vs-kw-text"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lit-typed-fields" ["qname" "tns"] [1 :let "cur" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :let "n" [7 :any "no-axiom form-count"] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "e" [13 :any "no-axiom form-nth"] [14 :if [15 :any "no-axiom ="] [16 :let "lid" [17 :any "no-axiom form-nth"] [18 :let "run" [19 :loop [["j" [20 :var "i"]] ["names" [21 :call "vs.analyzer/reader-accum-new"]] ["codes" [22 :call "vs.analyzer/reader-accum-new"]]] [23 :if [24 :any "no-axiom <"] [25 :let "e2" [26 :any "no-axiom form-nth"] [27 :if [28 :let "and__0" [29 :any "no-axiom ="] [30 :if [31 :var "and__0"] [32 :any "no-axiom ="] [33 :var "and__0"]]] [34 :let "ak" [35 :any "no-axiom form-nth"] [36 :recur [37 :any "no-axiom +"] [38 :call "vs.analyzer/reader-accum-push" [39 :var "names"] [40 :any "no-axiom form-nth"]] [41 :call "vs.analyzer/reader-accum-push" [42 :var "codes"] [43 :any "no-axiom bit-and"]]]] [44 :any "vector-items"]]] [45 :any "vector-items"]]] [46 :let "names'1" [47 :any "no-axiom js-nth"] [48 :let "codes'1" [49 :any "no-axiom js-nth"] [50 :if [51 :any "no-axiom ="] [52 :any "vector-items"] [53 :recur [54 :any "no-axiom js-nth"]]]]]]] [55 :recur [56 :any "no-axiom +"]]]] [57 :const nil]]]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

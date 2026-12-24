@@ -2,9 +2,9 @@ vs-record 1
 name cohost.adapter/read-forms
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:1dd2a489b0de4d912b2681aec8fb63bace896e9bd6f14e1766aa168f49e7a699 1841
-module meta meta.wasm sha256:aec46f24fc16b77e6512487770444a57f92baed8e5f18b4e24b1df1acd1ad356 1414 kind=0
+module meta meta.wasm sha256:d5f57eb915de171e940e685394ed42fbf72f9a5ddaca19753b11b155140d8cdb 1397 kind=0
 module fn fn.wasm sha256:cd81c9406add4c1ddca20f0eb10d31ae880c23fed9f174f10c0e87df24ddb9d6 501 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:130059db01153cfbbaa8f59fcecfd822d386a52862992b5f425942f0cac365c5 2401 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:78c6a33d51ab06cd5568f6e25de3ed063d1f7c29110bf34b58b2ddf5da73184e 2259 kind=1 arity=67
 leaf meta 0 "cohost.adapter/read-forms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,7 +55,7 @@ leaf fn.1 26 "mapv"
 leaf fn.1 27 "cohost.scan/resolve*"
 leaf fn.1 28 "nth"
 leaf fn.1 29 "identity"
-leaf fn.1 30 "clo-5316d43f05e780a6"
+leaf fn.1 30 "clo-d1f4802769405034"
 leaf fn.1 31 "cohost.scan/with-source"
 inline cohost.adapter/cap
 inline cohost.adapter/current
@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/read-forms" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

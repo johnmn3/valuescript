@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/build-core-impls
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
-module meta meta.wasm sha256:3c149340c660e497396cc453d3d417241e4a0baac7cf8647c279207aead7c2d0 1051 kind=0
-module fn fn.wasm sha256:3a7b533d9c5bbd02ca9e1089e569a26d06f2ec6f04e817cb19c654cf6c5d1be8 2459 kind=1 arity=64
+module meta meta.wasm sha256:f4361459c51c49c8d22d4af76115ca57b749a073037e4269de86283ee19a767b 1034 kind=0
+module fn fn.wasm sha256:a238d6ba787f691624f7fa6923739fad0ca034683022c88984cbf1d7c7f4b128 2620 kind=1 arity=64
 leaf meta 0 "cohost.thread/build-core-impls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,10 +78,12 @@ leaf fn 54 "\x01pmap"
 leaf fn 55 "cohost.thread/pmap*"
 leaf fn 56 "\x01pcalls"
 leaf fn 57 "cohost.thread/pcalls*"
-leaf fn 58 "vs.core/rt-kvmap-own"
+leaf fn 58 "vs.core/rt-ds-lit"
+leaf fn 59 "vs.core/rt-ds-put"
+leaf fn 60 "vs.core/rt-kvmap-ds"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.thread/build-core-impls" [] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

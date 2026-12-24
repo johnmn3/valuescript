@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/convey-frame
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:cc3cc2a5737f6d87267b8959e840a12fa5b6ce1c7095a21289351f35936fa973 804
-module meta meta.wasm sha256:2fb3c206e48257d3131b7165873add79e385c91f83e89c90ba75fa25065020f6 909 kind=0
+module meta meta.wasm sha256:d3a42e3216dfeffd31dbabce1ddb75734a9c14cc5c9f0d7d50f6e5d949e54a56 893 kind=0
 module fn fn.wasm sha256:6f7ca4b3ca0f093606d23620d0aa70d29a3f8957040ca17bfebb0d5c9f5ae36c 1172 kind=1 arity=65
 leaf meta 0 "cohost.atom/convey-frame"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/convey-frame" ["b"] [1 :if [2 :let "or__0" [3 :any "no-axiom not"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom empty?"]]] [8 :var "b"] [9 :any "op do"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

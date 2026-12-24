@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/execute!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:dea1a0be819500f04ae7f645d8486c7e4bc4769bec713f724be24cb6f49c4857 229
-module meta meta.wasm sha256:fc8dd8554e4d79c3ad906d65ac7661aba6d485422d4a40511c110712a98fc049 939 kind=0
-module fn fn.wasm sha256:2cd39031fcde43359cd86dac0303f82f0a284ba4f56746159bc8a05882204e77 2212 kind=1 arity=65
+module meta meta.wasm sha256:780f2ff93dc76cbf6b7b414b6a41504d0ae1474c813bf27a9420a1ecd2e4dca4 922 kind=0
+module fn fn.wasm sha256:551ba05c58c9bce8ccf6b72f9b16db6799189db31bd295639d1411d0dc4d0f70 2281 kind=1 arity=65
 leaf meta 0 "cohost.sql/execute!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,26 +56,28 @@ leaf fn 28 "\x02:closed?"
 leaf fn 29 "\x02:was-null?"
 leaf fn 30 "zipmap"
 leaf fn 31 "atom"
-leaf fn 32 "vs.core/rt-kvmap-own"
-leaf fn 33 "\x02:update-count"
-leaf fn 34 "\x02:keys"
-leaf fn 35 "swap!"
-leaf fn 36 "insert"
-leaf fn 37 "update"
-leaf fn 38 "delete"
-leaf fn 39 "replace"
-leaf fn 40 "SELECT changes() AS n"
-leaf fn 41 "n"
-leaf fn 42 "vs.core/rt-lng-bits"
-leaf fn 43 "vs.core/prog--get--3"
-leaf fn 44 "\x02:keys?"
-leaf fn 45 "SELECT last_insert_rowid() AS \"last_insert_rowid()\""
-leaf fn 46 "vs.core/num-long"
-leaf fn 47 "boolean"
+leaf fn 32 "vs.core/rt-ds-lit"
+leaf fn 33 "vs.core/rt-ds-put"
+leaf fn 34 "vs.core/rt-kvmap-ds"
+leaf fn 35 "\x02:update-count"
+leaf fn 36 "\x02:keys"
+leaf fn 37 "swap!"
+leaf fn 38 "insert"
+leaf fn 39 "update"
+leaf fn 40 "delete"
+leaf fn 41 "replace"
+leaf fn 42 "SELECT changes() AS n"
+leaf fn 43 "n"
+leaf fn 44 "vs.core/rt-lng-bits"
+leaf fn 45 "vs.core/prog--get--3"
+leaf fn 46 "\x02:keys?"
+leaf fn 47 "SELECT last_insert_rowid() AS \"last_insert_rowid()\""
+leaf fn 48 "vs.core/num-long"
+leaf fn 49 "boolean"
 inline cohost.sql/run-sql!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Get [:or :nil t5] [:any [:no-summary "vs.core/prog--nth--2"]] t6] [:Get t0 [:key :keys?] t7] [:Get t0 [:key :sql] t8] [:Get t0 [:key :state] [:atom t4]] [:Get t0 [:key :state] [:atom t9]] [:Get t1 [:key :keys?] t10] [:Get t1 [:key :state] [:atom t11]] [:Get t4 [:key :params] [:or :nil t5]] [:Seqable [:or :nil t5] t14] [:Seqable t5 [:tuple t12 t13]]] [:fn [[t0] [:any [:no-summary "boolean"]]] [[t1 t2 & t3] [:any [:no-summary "boolean"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.sql/execute!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

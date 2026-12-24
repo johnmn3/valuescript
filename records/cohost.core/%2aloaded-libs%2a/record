@@ -3,9 +3,9 @@ name cohost.core/*loaded-libs*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5c4b6e0077f6a4b85e973dbb08017949622ec6e9feb272b8dfacbb6db13d3ad1 151
 module value value.wasm sha256:d2d870eed2260394ce790ddf51bbc7144aa0fa1b844cf764fb43ad366aab9586 651 kind=2
-module meta meta.wasm sha256:8d7eb6bcf421b9e2cf723886e33497c65cb0146f9e1d677f352b97cdce86efaf 805 kind=0
+module meta meta.wasm sha256:49459daa75f4121a5e571acb7e1a1441030ca90ea837f56b80862009c4a4b8b5 795 kind=0
 module value.1 value.1.wasm sha256:c6b1b2d14d3ed289876208d0ea1d3dcbecbdabcfba8c0a8dbf04b23c6fbe7286 477 kind=2
-module meta.1 meta.1.wasm sha256:5c7e00209b950e7b478b174787cf3163f3d288cebe1272cc2530c2ea957f45f2 698 kind=0
+module meta.1 meta.1.wasm sha256:d0c54e702ec1eef27a4b8dae39c69f79a596eac405d65dfbb154df5c1b1f5b50 688 kind=0
 leaf value 0 "cohost.core/*loaded-libs*"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-1da3dbbc335a4516"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*loaded-libs*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

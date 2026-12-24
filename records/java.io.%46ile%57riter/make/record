@@ -2,7 +2,7 @@ vs-record 1
 name java.io.FileWriter/make
 source src/java/io/FileWriter.vs
 span sha256:2d7170548a747becbb539911c4506b967e138da4b6288b94c303bdb079c6dd45 157
-module fn fn.wasm sha256:d6b2b284651342aa6151a3826d8a137f5ab18e743b5322e2302d37713fb3b19d 1131 kind=1 arity=67
+module fn fn.wasm sha256:2113f8f470a09b75a7d4b87102e8be69a9365be4e41d527eab1d3add885b94b1 1220 kind=1 arity=67
 leaf fn 0 "\x02:st"
 leaf fn 1 "java.io.FileOutputStream"
 leaf fn 2 "vs.interop/construct"
@@ -19,12 +19,15 @@ leaf fn 12 "java.nio.charset.Charset/-canonical"
 leaf fn 13 "\x02:parts"
 leaf fn 14 "\x02:n"
 leaf fn 15 "\x02:closed"
-leaf fn 16 "atom"
-leaf fn 17 "java.io.FileWriter"
-leaf fn 18 "assoc"
+leaf fn 16 "vs.core/rt-ds-lit"
+leaf fn 17 "vs.core/rt-ds-put"
+leaf fn 18 "vs.core/rt-kvmap-ds"
+leaf fn 19 "atom"
+leaf fn 20 "java.io.FileWriter"
+leaf fn 21 "assoc"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :name] t3] [:Get [:or :nil t1] [:key :vs-type] t4] [:Join t4 :boolean t5]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.FileWriter/make" ["f" "c" "append"] [1 :call "vs.interop/new-object" [2 :const :other] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.task/ordinal
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6aa4441dde294d607f556e4ffa863a3567188147a0981785975300cd6bd323b2 438
-module meta meta.wasm sha256:cf032cf548c47297f31dbd41ff23d91e2b9a508e80f7fde54c2b75fd2be07e31 1018 kind=0
+module meta meta.wasm sha256:bbfa7bca7dd165d82f32089375d216c6b58a5852851d0f342980bafcdefc9fc7 1001 kind=0
 module fn fn.wasm sha256:a292689e67ef1668e2402bc6b54aa083658414892e33b165be806f602eae8f1b 2567 kind=1 arity=66
 leaf meta 0 "eve.thread.task/ordinal"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.task/ordinal" ["a" "b"] [1 :loop [["x" [2 :any "no-axiom seq"]] ["y" [3 :any "no-axiom seq"]]] [4 :if [5 :let "and__0" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom nil?"] [10 :var "and__0"]]] [11 :const 0] [12 :if [13 :any "no-axiom nil?"] [14 :const -1] [15 :if [16 :any "no-axiom nil?"] [17 :const 1] [18 :let "c" [19 :any "no-axiom compare"] [20 :if [21 :any "no-axiom vs.core/num-zero?"] [22 :recur [23 :any "no-axiom next"] [24 :any "no-axiom next"]] [25 :var "c"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

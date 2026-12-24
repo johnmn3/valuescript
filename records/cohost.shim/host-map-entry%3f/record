@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-map-entry?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:72cd1bae9389d42a84ba707a491f1854331334a5c8f9606a319a2aed54b13de9 96
-module value value.wasm sha256:918a22c6aa2bf97bfbcb26baab6b159fc925763242c2437456c6b2e441c23573 2565 kind=2
-module meta meta.wasm sha256:623f53aa9f8702c3bd59d1bdc7c4a7218490557d9575fc4352f8319e9545e632 702 kind=0
+module value value.wasm sha256:9cfd35aae64c7c96e702234a3695fcd0fddf52b4a37a222a7a8c261327a392aa 2281 kind=2
+module meta meta.wasm sha256:5ee985da7b3048e1786299a927d2b65744cb855b69aae91084ec7c63274e75c7 692 kind=0
 leaf value 0 "cohost.shim/host-map-entry?"
 leaf value 1 "clo-c5c10506690d9fa5"
 leaf value 2 "cohost.adapter/installed"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-map-entry?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

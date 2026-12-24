@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unreduced
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a3c824f9318366b2bcaa8d218ea7289387e10d0268217cffe27904404a5ffe76 168
-module meta meta.wasm sha256:7e2845ca7ee102ae3a522b466054705a1b00fce5960bfcbc59c68ae60a4c9301 817 kind=0
+module meta meta.wasm sha256:3a97eb7e6591812f048b6bf1acc1b36870aca2681ca25363c066c0e95735d114 793 kind=0
 module fn fn.wasm sha256:b40d792bb27e19cd5cad0bd5c1e5681e27c2d0136b05d86f6beca2473ef234a1 801 kind=1 arity=65
 leaf meta 0 "cohost.core/unreduced"
 leaf meta 1 "vs.core/rt-var-of"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/unreduced" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

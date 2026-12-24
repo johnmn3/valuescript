@@ -4,7 +4,7 @@ source vendor/eve/src/eve/vec.cljc
 span sha256:ef34e157b3c34bb82851687043764946f460c2b410eaba52dd7b9a8b2711bb28 785
 order 1000000
 module value value.wasm sha256:39cf89402ae847f7c3743a5a513a5d40c75a44d400df6203bb5ae580dbe27830 518 kind=2
-module meta meta.wasm sha256:761ce706ecd0276dbccf031a192b5bd30ca5dc74ccacd91f4d537473766620af 698 kind=0
+module meta meta.wasm sha256:f3ca3998aed7f84111e7d734246343d37de71c7625fc3e6a2975f51e270373f7 688 kind=0
 module fn fn.wasm sha256:103125268038eafba0928305502f1303e667047034dca1fd6ddefc6b67ebd6c5 639 kind=1 arity=66
 leaf value 0 "eve.vec/vec-from-header"
 leaf value 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/vec-from-header" ["sio" "header-off"] [1 :call "eve.vec/EveVector--vs-new" [2 :var "sio"] [3 :var "header-off"]]]
 cost none :callee 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

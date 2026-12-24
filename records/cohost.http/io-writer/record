@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/io-writer
 source vendor/cohost/src/cohost/http.cljc
 span sha256:9b3831f9cafacafa1a1b556d7ad1ff0971d3f1c8e6ece98b13d2bd3032900509 199
-module meta meta.wasm sha256:af5093bdd7aee2c591d7f84b0ed192f25ebfc383450464616de73c954f2d6cc5 904 kind=0
+module meta meta.wasm sha256:78571f202502e260164623a71ca360a3be19896c9117b996cde1b0f6a920d91d 888 kind=0
 module fn fn.wasm sha256:9b864c6feb006a4d633383aa80f30e6c07069e951c4bd34c863c61f551124698 1071 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.http/io-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/io-writer" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

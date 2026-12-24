@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/core-extras
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:826b49d374849bad97efd6c00fae2ccd1a8a148b6af2ab68d05029f4e1a6276c 54
-module meta meta.wasm sha256:a8a8bcce9206593bf0e5c1decbee2b37b67c3519c4891a656ce7c367bf591ca4 728 kind=0
+module meta meta.wasm sha256:ec2a54dae22c84219de7ae5b3c299bdd2f87104d929a2b9c9b769b69714cd205 712 kind=0
 module fn fn.wasm sha256:22b5be5dc2e6bb9497f2eba9c7388aa188d94c66cd4e7f27a4eb9ad6e23348c0 623 kind=1 arity=64
 leaf meta 0 "cohost.adapter/core-extras"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/core-extras" [] [1 :let "c__gdf200684152_0" [2 :any "no-axiom deref"] [3 :let "d__gdf200684152_0" [4 :op "map" []] [5 :let "r__gdf200684152_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--3"] [10 :var "r__gdf200684152_0"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

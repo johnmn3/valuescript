@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/keyword-str
 source vendor/eve/src/eve/atom.cljc
 span sha256:23bb57567bd779a7ee36c11c9e49659a4ac5d1b1eefa8560e267a62f488c0873 58
-module meta meta.wasm sha256:c41d1379f7f3c24707db83cb98204112223b72295ffc1731d740869b524ffd7e 792 kind=0
+module meta meta.wasm sha256:97395ad91e646efe9f7a893e4216a41cbf601c880fe75a1447ed03ec2dfba689 775 kind=0
 module fn fn.wasm sha256:7d33d0f432349b5e246eb74f0ae6501de1ae35f2404765f64d6556155518b555 550 kind=1 arity=65
 leaf meta 0 "eve.atom/keyword-str"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/keyword-str" ["k"] [1 :call "vs.interop/java-str" [2 :any "no-axiom namespace"] [3 :const :other] [4 :any "no-axiom name"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

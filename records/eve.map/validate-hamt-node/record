@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/validate-hamt-node
 source vendor/eve/src/eve/map.cljc
 span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
-module meta meta.wasm sha256:4f920e6cae839cc6077562acaa788a4f363a182e1f884bd10b9642d55a6329a2 946 kind=0
-module fn fn.wasm sha256:cb144adf5257888ff9de90a00821dd04bec9fa7d1495194f2ae7a8176e691e41 10985 kind=1 arity=69
+module meta meta.wasm sha256:e85a7dca51675f962baf75cf6a3dcf78014172a5d8493964aeef006fc9bdefe3 930 kind=0
+module fn fn.wasm sha256:bcd4b7772d14f3b8524d6eda9923749177414ded508189ff3526a20623716dbc 11190 kind=1 arity=69
 leaf meta 0 "eve.map/validate-hamt-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,36 +43,39 @@ leaf fn 13 "cons"
 leaf fn 14 "seq-rest"
 leaf fn 15 "vs.interop/java-str"
 leaf fn 16 "conj"
-leaf fn 17 "deref"
-leaf fn 18 "contains?"
-leaf fn 19 "cycle detected: offset "
-leaf fn 20 " already visited"
-leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "vs.core/num-not-equals"
-leaf fn 23 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 24 "vs.core/num-bnot"
-leaf fn 25 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 26 "invalid class-idx="
-leaf fn 27 " (expected 0-5)"
-leaf fn 28 "negative block-idx="
-leaf fn 29 "suspiciously large block-idx="
-leaf fn 30 "invalid offset "
-leaf fn 31 ": "
-leaf fn 32 "vreset!"
-leaf fn 33 "number?"
-leaf fn 34 "mmap/u8"
-leaf fn 35 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 36 "vs.core/num-int"
-leaf fn 37 "vs.core/num-equals"
-leaf fn 38 "mmap/load-i32"
-leaf fn 39 "mmap/i32"
-leaf fn 40 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 41 "vs.core/num-long"
-leaf fn 42 "clo-6c2dc4e4139d189d"
-leaf fn 43 "range"
-leaf fn 44 "mapv"
-leaf fn 45 "invalid node type "
-leaf fn 46 "vs.core/num-add"
+leaf fn 17 "vs.core/rt-ds-lit"
+leaf fn 18 "vs.core/rt-ds-put"
+leaf fn 19 "vs.core/rt-kvmap-ds"
+leaf fn 20 "deref"
+leaf fn 21 "contains?"
+leaf fn 22 "cycle detected: offset "
+leaf fn 23 " already visited"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-not-equals"
+leaf fn 26 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 27 "vs.core/num-bnot"
+leaf fn 28 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 29 "invalid class-idx="
+leaf fn 30 " (expected 0-5)"
+leaf fn 31 "negative block-idx="
+leaf fn 32 "suspiciously large block-idx="
+leaf fn 33 "invalid offset "
+leaf fn 34 ": "
+leaf fn 35 "vreset!"
+leaf fn 36 "number?"
+leaf fn 37 "mmap/u8"
+leaf fn 38 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 39 "vs.core/num-int"
+leaf fn 40 "vs.core/num-equals"
+leaf fn 41 "mmap/load-i32"
+leaf fn 42 "mmap/i32"
+leaf fn 43 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 44 "vs.core/num-long"
+leaf fn 45 "clo-6c2dc4e4139d189d"
+leaf fn 46 "range"
+leaf fn 47 "mapv"
+leaf fn 48 "invalid node type "
+leaf fn 49 "vs.core/num-add"
 inline eve.hamt-util/popcount32
 inline eve.map/validate-slab-offset
 inline eve.slab-io/read-i32
@@ -82,4 +85,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/validate-hamt-node" ["sio" "slab-off" "depth" "visited" "errors-acc"] [1 :if [2 :any "no-axiom =="] [3 :any "no-axiom vs.core/rt-kvmap-own"] [4 :if [5 :any "op > on a non-number"] [6 :any "no-axiom vs.core/rt-kvmap-own"] [7 :if [8 :any "no-axiom contains?"] [9 :any "no-axiom vs.core/rt-kvmap-own"] [10 :let "offset-err" [11 :call "eve.map/validate-slab-offset" [12 :var "slab-off"]] [13 :if [14 :var "offset-err"] [15 :any "no-axiom vs.core/rt-kvmap-own"] [16 :let "_" [17 :let "volf847139409_r0" [18 :var "visited"] [19 :any "no-axiom clojure.core/vreset!"]] [20 :let "node-type" [21 :call "eve.slab-io/read-u8" [22 :var "sio"] [23 :var "slab-off"] [24 :const 0]] [25 :let "case__0" [26 :any "no-axiom vs.core/num-int"] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :let "node-bm" [30 :call "eve.slab-io/read-i32" [31 :var "sio"] [32 :var "slab-off"] [33 :const 8]] [34 :let "child-count" [35 :call "eve.hamt-util/popcount32" [36 :var "node-bm"]] [37 :let "children" [38 :any "no-axiom mapv"] [39 :any "no-axiom vs.core/rt-kvmap-own"]]]] [40 :if [41 :any "no-axiom vs.core/num-equals"] [42 :any "no-axiom vs.core/rt-kvmap-own"] [43 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

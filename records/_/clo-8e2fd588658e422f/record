@@ -2,7 +2,7 @@ vs-record 1
 name clo-8e2fd588658e422f
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:9a9e689bd6c2ba5a5501453f7d94730101e04f9b0171120624e348809af80325 633
-module clo-8e2fd588658e422f clo-8e2fd588658e422f.wasm sha256:d866a93256bdb1a886cf0230e7df688881494286f7e2944aa3a92aebf6162037 2608 kind=1 cid=clo-8e2fd588658e422f capc=0 argc=2 arity=66
+module clo-8e2fd588658e422f clo-8e2fd588658e422f.wasm sha256:8f5b9fbadd600210e0e5b183578941dc5fdc2583cb0d430813d36c64fae32568 2606 kind=1 cid=clo-8e2fd588658e422f capc=0 argc=2 arity=66
 leaf clo-8e2fd588658e422f 0 "nth"
 leaf clo-8e2fd588658e422f 1 "symbol?"
 leaf clo-8e2fd588658e422f 2 "eve.thread.fold/core-namespaces"
@@ -24,8 +24,8 @@ leaf clo-8e2fd588658e422f 17 "\x02:parallel"
 leaf clo-8e2fd588658e422f 18 "true?"
 leaf clo-8e2fd588658e422f 19 "\x02:par"
 leaf clo-8e2fd588658e422f 20 "\x02:seq"
-leaf clo-8e2fd588658e422f 21 "\x02:step"
-leaf clo-8e2fd588658e422f 22 "vs.core/rt-vec-lit"
+leaf clo-8e2fd588658e422f 21 "vs.core/rt-vec-lit"
+leaf clo-8e2fd588658e422f 22 "\x02:step"
 leaf clo-8e2fd588658e422f 23 "peek"
 leaf clo-8e2fd588658e422f 24 "identical?"
 leaf clo-8e2fd588658e422f 25 "\x02:kind"
@@ -37,4 +37,4 @@ leaf clo-8e2fd588658e422f 30 "update"
 leaf clo-8e2fd588658e422f 31 "\x02:keys"
 leaf clo-8e2fd588658e422f 32 "vs.core/rt-kvmap-own"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

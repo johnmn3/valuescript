@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/flush-writer!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:969d05e5faf7f457a00da59c65b54a9d30783bfdedf8dec67fa7fec79f26696d 577
-module meta meta.wasm sha256:e5869c033e09815a64ca3da532273cec116208c105666022afcdd660f38136e4 738 kind=0
-module fn fn.wasm sha256:e226ba20403c3196ef204e96084d21e4873ba056c3fabfcfa3239c98c5c07b74 5832 kind=1 arity=65
+module meta meta.wasm sha256:3a7986322715f5c5eef83e7e427f837607bbdb0cdb5fe2ef9259b54d794c3b97 722 kind=0
+module fn fn.wasm sha256:8a8f73fedb6f8943cda227f87789843c8128e298654629d6046a778ee566ef1b 5406 kind=1 arity=65
 leaf meta 0 "cohost.io/flush-writer!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -74,4 +74,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/flush-writer!" ["w"] [1 :if [2 :call "cohost.io/string-builder-under" [3 :var "w"]] [4 :const nil] [5 :let "st" [6 :any "no-axiom deref"] [7 :any "op do"]]]]
 cost none :any 6
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

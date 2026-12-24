@@ -2,7 +2,7 @@ vs-record 1
 name clo-bd172ed6ffa95cb8
 source src/java/io/StringWriter.vs
 span sha256:5e4b07ea325a2123be2359c6b09a0f048833cbd3478c2bc70eb33c923e047866 472
-module clo-bd172ed6ffa95cb8 clo-bd172ed6ffa95cb8.wasm sha256:e852d66e551d006f3fe5e70ebe9e5ab4210b1815a329a4f89311072016b90c13 566 kind=1 cid=clo-bd172ed6ffa95cb8 capc=0 argc=0 arity=64
+module clo-bd172ed6ffa95cb8 clo-bd172ed6ffa95cb8.wasm sha256:495910eadfeec48d8d0ed20fefdd5b83858b9ab4379c86b6d4fa07e6d193f45b 560 kind=1 cid=clo-bd172ed6ffa95cb8 capc=0 argc=0 arity=64
 leaf clo-bd172ed6ffa95cb8 0 "\x02:st"
 leaf clo-bd172ed6ffa95cb8 1 "\x02:parts"
 leaf clo-bd172ed6ffa95cb8 2 "zipmap"
@@ -12,4 +12,4 @@ leaf clo-bd172ed6ffa95cb8 5 "\x02:vs-type"
 leaf clo-bd172ed6ffa95cb8 6 "java.io.StringWriter"
 leaf clo-bd172ed6ffa95cb8 7 "assoc"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

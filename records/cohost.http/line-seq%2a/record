@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/line-seq*
 source vendor/cohost/src/cohost/http.cljc
 span sha256:13a0afeb10fb04b43bbea77409351425df8f86d5f6a04dcb6e65b486b0ebecee 369
-module meta meta.wasm sha256:bd5f414cc29631e36c8d10193b1d192c48ecd84480901a54e501abac5f12e934 940 kind=0
-module fn fn.wasm sha256:8545e081b76739ad0716bb4f53f5c4720ec3f37118fe98850f332354e6181e9c 4039 kind=1 arity=65
+module meta meta.wasm sha256:257580b41b3e1517cfa7dce825ba858c188495c27e5972d23457596f82bd4e7d 924 kind=0
+module fn fn.wasm sha256:fc7584d05b0c0696e61ea7f4611d3416ba9754e16f89e2a012b98747e86b1065 3897 kind=1 arity=65
 leaf meta 0 "cohost.http/line-seq*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/line-seq*" ["rdr"] [1 :let "when_let__0" [2 :if [3 :call "cohost.http/is?" [4 :const :other] [5 :var "rdr"]] [6 :call "cohost.http/read-line!" [7 :var "rdr"]] [8 :call "cohost.adapter/invoke-member" [9 :var "rdr"] [10 :const :other] [11 :op "vector" []] [12 :const nil]]] [13 :if [14 :var "when_let__0"] [15 :let "line" [16 :var "when_let__0"] [17 :any "no-axiom cons"]] [18 :const nil]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

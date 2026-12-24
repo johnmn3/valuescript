@@ -4,7 +4,7 @@ source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
 order 1000000
 module value value.wasm sha256:22f3532987c7c1708b51f9fbdcbd3aed03e4f51208661b155cbfbea36c31b337 516 kind=2
-module meta meta.wasm sha256:59071f993b2e086706bbfaeb997cd3397a7e7139289c62af42df847468f9f9a0 694 kind=0
+module meta meta.wasm sha256:507a260a0e56c67ba3b93bc5592fc304c0e5326b771f375948aa395251145c6f 684 kind=0
 module fn fn.wasm sha256:b6b7e92c5cd830029df9abcd48c74d6f0b5567a358dbcc5586338d4d2f73c11d 717 kind=1 arity=67
 leaf value 0 "eve.set/make-hash-set"
 leaf value 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/make-hash-set" ["sio" "cnt" "root-off"] [1 :let "hdr" [2 :call "eve.set/write-set-header!" [3 :var "sio"] [4 :var "cnt"] [5 :var "root-off"]] [6 :call "eve.set/EveHashSet--vs-new" [7 :var "sio"] [8 :var "hdr"]]]]
 cost none :callee 2
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

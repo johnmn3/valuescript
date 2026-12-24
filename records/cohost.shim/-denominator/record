@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-denominator
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1148102a1e4135521366e46b59deeb198149889cdb32860d97632f0fbb31e071 218
-module value value.wasm sha256:08ae0fc039dbea81ce1feec82325f18636c29cc81cf5a3d51cd3f31ee01e7195 2502 kind=2
+module value value.wasm sha256:0fc9547e612e3f9a8007b59e4668f859c1f4385985bddc36aa07630a9b48daca 2218 kind=2
 module meta meta.wasm sha256:1ba3e23bca6c84f893fe9cf0ebd5cfc15adc88590797a55c21ac33796bef9705 489 kind=0
 leaf value 0 "cohost.shim/-denominator"
 leaf value 1 "constantly"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-denominator" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

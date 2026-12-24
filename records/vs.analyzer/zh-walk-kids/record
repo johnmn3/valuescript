@@ -8,9 +8,9 @@ leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/zh-walk"
 leaf fn 4 "vs.analyzer/reader-accum-push"
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-walk-kids" ["f" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :call "vs.analyzer/reader-accum-new"]] ["ch" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :let "w" [12 :call "vs.analyzer/zh-walk" [13 :var "x"] [14 :var "locals"] [15 :var "ns"]] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.analyzer/reader-accum-push" [19 :var "a"] [20 :if [21 :any "no-axiom nil?"] [22 :var "x"] [23 :var "w"]]] [24 :if [25 :any "no-axiom nil?"] [26 :var "ch"] [27 :const :other]]]]] [28 :if [29 :var "ch"] [30 :var "a"] [31 :const nil]]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

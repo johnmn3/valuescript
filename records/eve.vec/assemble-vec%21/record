@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/assemble-vec!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
-module meta meta.wasm sha256:c228739cd01e81cc52a9cfa569d6e9b9efe4e81249add892bd6e23287f10b8b0 1018 kind=0
-module fn fn.wasm sha256:6cdf527996881486e7e09ab0be6d41f00cba34bdfa83aca8df6ae27f6dac0c00 2315 kind=1 arity=66
+module meta meta.wasm sha256:09fdbd6a462c090cd663c27b0d4ba95b91a727e8e8babaf7048f31edc3700a6b 1001 kind=0
+module fn fn.wasm sha256:fa6a5334f33203ecbc05d397ca619042fa22832e32610a4cdd55abc7b30f9b7e 2335 kind=1 arity=66
 leaf meta 0 "eve.vec/assemble-vec!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,18 +36,19 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "subvec"
 leaf fn 12 "empty?"
-leaf fn 13 "clo-8605dcd40a4357da"
-leaf fn 14 "partition-all"
-leaf fn 15 "mapv"
-leaf fn 16 "vs.core/num-le"
-leaf fn 17 "clo-b1db1de84008c46c"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "identity"
-leaf fn 20 "nth"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "clo-8605dcd40a4357da"
+leaf fn 15 "partition-all"
+leaf fn 16 "mapv"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "clo-b1db1de84008c46c"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "identity"
+leaf fn 21 "nth"
 inline eve.vec/tail-offset-calc
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Join [:vec [:or :long t1]] [:vec t1] t4]] [:fn [[t0 [:vec t1]] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.vec/assemble-vec!" ["sio" "val-offs"] [1 :let "cnt" [2 :op "count" ["any"] [3 :var "val-offs"]] [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :let "empty-tail" [7 :call "eve.vec/write-node!" [8 :var "sio"] [9 :op "vector" []]] [10 :call "eve.vec/write-vec-header!" [11 :var "sio"] [12 :const 0] [13 :any "op var"] [14 :any "op var"] [15 :var "empty-tail"] [16 :const 0]]] [17 :let "toff" [18 :call "eve.vec/tail-offset-calc" [19 :var "cnt"]] [20 :let "tail-off" [21 :call "eve.vec/write-node!" [22 :var "sio"] [23 :any "no-axiom subvec"]] [24 :let "trie-val-offs" [25 :any "no-axiom subvec"] [26 :let "vec__0" [27 :if [28 :any "no-axiom empty?"] [29 :any "vector-items"] [30 :let "leaf-nodes" [31 :any "no-axiom mapv"] [32 :loop [["nodes" [33 :var "leaf-nodes"]] ["sh" [34 :any "op var"]]] [35 :if [36 :any "no-axiom vs.core/num-le"] [37 :any "vector-items"] [38 :recur [39 :any "no-axiom mapv"] [40 :any "op + on a non-number"]]]]]] [41 :let "root" [42 :any "no-axiom clojure.core/nth"] [43 :let "sft" [44 :any "no-axiom clojure.core/nth"] [45 :call "eve.vec/write-vec-header!" [46 :var "sio"] [47 :var "cnt"] [48 :var "sft"] [49 :var "root"] [50 :var "tail-off"] [51 :op "-" ["box" "box"] [52 :var "cnt"] [53 :var "toff"]]]]]]]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

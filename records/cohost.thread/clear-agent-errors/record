@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/clear-agent-errors
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:33c322a941d41c5af31a3d05a75814f38fb935cdc6535f0dca0b284ec219f1d1 210
-module meta meta.wasm sha256:2d3f7ba90ee6b2142e48f9032087dea0cd4c3491a33b2a131a8f1e6ff597388f 754 kind=0
-module fn fn.wasm sha256:4f7f6462f7cede779aebe97d4d702f5aaf6fed9da2b13b2b5ad97d6b3e05fa71 2367 kind=1 arity=65
+module meta meta.wasm sha256:c8267d52b945687ebc751c8d845800a1632c81f93e02d4eb6694345e8863e164 738 kind=0
+module fn fn.wasm sha256:ac37d822b26596049d34d79f03b05eac6adfe41e66a24854b421fa8a6d5c3100 2225 kind=1 arity=65
 leaf meta 0 "cohost.thread/clear-agent-errors"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/clear-agent-errors" ["ag"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

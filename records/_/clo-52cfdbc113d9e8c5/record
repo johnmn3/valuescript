@@ -1,0 +1,12 @@
+vs-record 1
+name clo-52cfdbc113d9e8c5
+source src/java/util/GregorianCalendar.vs
+span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
+module clo-52cfdbc113d9e8c5 clo-52cfdbc113d9e8c5.wasm sha256:f98a9f3696665b898e748745dd51285e41412b97aecb599be48df575334a6db9 677 kind=1 cid=clo-52cfdbc113d9e8c5 capc=0 argc=2 arity=66
+leaf clo-52cfdbc113d9e8c5 0 "java.util.GregorianCalendar/-complete"
+leaf clo-52cfdbc113d9e8c5 1 "\x02:state"
+leaf clo-52cfdbc113d9e8c5 2 "get"
+leaf clo-52cfdbc113d9e8c5 3 "clo-cfd193d02c5471b8"
+leaf clo-52cfdbc113d9e8c5 4 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/install!
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:8b183e45a2920c6c204cd2134f736a2c0409b52ca27401965c1d96dbac0a8bcd 764
-module meta meta.wasm sha256:9873c8f6aa1f84738c88b67788d6ea89785735539f6b5be8dddfaa1e938e0989 913 kind=0
+module meta meta.wasm sha256:2ff7f761452d44bae11ed4c559a14fbc85dff79cc4350b9246778631b9913777 897 kind=0
 module fn fn.wasm sha256:dca52eb8d78afbb49facc2b5865593fedb60e9fc1af39956aa038b062f462b73 1344 kind=1 arity=65
 leaf meta 0 "cohost.adapter/install!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/install!" ["m"] [1 :let "missing" [2 :call "cohost.adapter/missing-capabilities" [3 :var "m"]] [4 :let "unknown" [5 :call "cohost.adapter/unknown-capabilities" [6 :var "m"]] [7 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

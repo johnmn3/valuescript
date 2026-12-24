@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-ns-intern!
 source src/vs/core.vs
 span sha256:4ecf3f9e1c0bec0adc3fd62c439f7beec2dccd246b41a9102cc6c3a223c5bb9f 209
-module fn fn.wasm sha256:68da0375bede38b61699650e7f641103ef3c10bd7119ba4b18bc99ab5f058fac 1204 kind=1
+module fn fn.wasm sha256:3dc85738c332727eb9b9a1b072ac980fa9bba6ec6a00c63ba2b16089d8f1b189 1202 kind=1
 module clo-8fe5515d099a5248 clo-8fe5515d099a5248.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-8fe5515d099a5248 capc=2 argc=1
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-ns-intern!" ["v"] [1 :let "p" [2 :any "no-axiom vs.core/prog-h-var-split"] [3 :let "nm" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "k" [6 :any "no-axiom vs.core/rt-mksym2"] [7 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

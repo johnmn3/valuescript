@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/block-at
 source src/vs/toolchain/meter.vs
 span sha256:598d618ac1bea79c97fe3230f336de3b7cdfa92c8ad50f3252de21a2e62a7cb0 580
-module fn fn.wasm sha256:40e08813973a568553c8a1ca836cef10dca95ca494882f967869a01467349d16 1658 kind=1
+module fn fn.wasm sha256:32dd8fc3718951c6a59565633620c4505d79a2e6ecd947e68689ca83d707aa61 1644 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.toolchain.meter/op-key-at"
 leaf fn 2 "vs.meter.schedule/cost"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.toolchain.meter/block-at" ["bs" "p" "e"] [1 :loop [["q" [2 :var "p"]] ["fee" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :any "vector-items"] [7 :let "k" [8 :call "vs.toolchain.meter/op-key-at" [9 :var "bs"] [10 :var "q"]] [11 :let "c" [12 :call "vs.meter.schedule/cost" [13 :var "k"]] [14 :let "r" [15 :call "vs.toolchain.meter/instr-end" [16 :var "bs"] [17 :var "q"]] [18 :any "op do"]]]]]]]
 cost none :any 5
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

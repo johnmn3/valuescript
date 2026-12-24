@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/add-module-path!
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:beaf04c64b005abc25e928b1efbf0cb892e0ff4822011f289921cb5bdcd92f08 61
-module meta meta.wasm sha256:3c943edabbd5b2498e895ff478e53800dbaa827e26b513b59e65abdcffc7532a 757 kind=0
-module fn fn.wasm sha256:9bd4464247015466722c0edd21b4e7a30d2a75aa44cbfb83f6c72e10f42269db 1614 kind=1 arity=65
+module meta meta.wasm sha256:8f6afdda0ef8eeee3032f95da60695a364d55f256cdf1cddd71de685835a2015 741 kind=0
+module fn fn.wasm sha256:ef41f635454d81b6c001ba9acc9debbecb0565f2e9351c237ccae9000423d58b 1472 kind=1 arity=65
 leaf meta 0 "cohost.adapter/add-module-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/add-module-path!" ["path"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

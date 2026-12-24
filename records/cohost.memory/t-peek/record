@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/t-peek
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:33fbba07dc763223317bbf363e0297ca05d73683fb18c55603150cf6390cdadd 77
-module meta meta.wasm sha256:221b91be7f52f6791020cdd653f90dfddb1cb6625e1354f60c0b55b3464aacc0 732 kind=0
+module meta meta.wasm sha256:fc078bac9cdfab3431b2a66e910a8ef2ad7ccbbee9f58497f2d22ea8c531bc3d 716 kind=0
 module fn fn.wasm sha256:9c3d7cf2a5a0dc6bc2d5c14906d1e360162fe45c613c4adfd33dd81781fedf34 1740 kind=1 arity=65
 leaf meta 0 "cohost.memory/t-peek"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/t-peek" ["t"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

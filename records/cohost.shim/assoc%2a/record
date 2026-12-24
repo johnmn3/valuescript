@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/assoc*
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c4f3033d62e1240c256815ef478e6b4b4fd5a1082d638b41465292aed0b3b1d7 1183
-module meta meta.wasm sha256:6530a19e0127be1264af956f2787409f2e6834c1eddeaa8ebe2f67b76ac0ef42 687 kind=0
-module fn fn.wasm sha256:5d6f8ea7fed254fc6ec1a707547b83169e2bcf312b011529ca1dc726c2016545 3392 kind=1 arity=67
+module meta meta.wasm sha256:c8c443c6f156bf12c06cfb3b394cd55e4d9941dc99225fe9c19b3102be1536bc 677 kind=0
+module fn fn.wasm sha256:fc060c231287bce4e30a225e8d53a4fb29e23c408f69b770ccdcfb45633625e8 2966 kind=1 arity=67
 leaf meta 0 "cohost.shim/assoc*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/assoc*" ["m" "k" "v"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "m"]] [4 :any "op throw"] [5 :if [6 :call "cohost.memory/eve-backed?" [7 :var "m"]] [8 :call "cohost.memory/assoc-checked" [9 :var "m"] [10 :var "k"] [11 :var "v"]] [12 :any "no-axiom assoc"]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

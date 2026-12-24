@@ -2,7 +2,7 @@ vs-record 1
 name eve.region/make-heap-region
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:42964c4a10ded9f7b3dff78c21e4886b6faf9442c31e847b0255c0ba8415f943 429
-module meta meta.wasm sha256:94579a73e900c999c236ed5ffa3ea4c51b0fcc2562a41d89ea754fcbb59eb73d 999 kind=0
+module meta meta.wasm sha256:bd733cece91d827c00d9ee05e69b58db9d8ea67cb7efbcf633d615f0dd38f1bf 983 kind=0
 module fn fn.wasm sha256:90e92de416a0a0deebb0154baa2d662bb7b8721a23a8837e836a19e4f4cca7b6 980 kind=1 arity=65
 leaf meta 0 "eve.region/make-heap-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.region/make-heap-region" ["size-bytes"] [1 :let "w" [2 :call "mmap/reserve!" [3 :var "size-bytes"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

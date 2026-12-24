@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/keys
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6d470f4f1827460e6c2df0b937a35ba4f38ac8afa93bd48f9f552981ad47c9c6 194
-module meta meta.wasm sha256:8bcc1a074678c42b220c1cee159bc0ae4ad66146b65c918a0e7bc33ef00c0878 866 kind=0
+module meta meta.wasm sha256:92c21ac4d52c39d2d8e37b9f377a17d3b2b6173b74d04c17ace963d385fcd369 947 kind=0
 module fn fn.wasm sha256:6603774a9c20b8a6ef8d2b4b6c2bc332682126c5e27c41b8d4ff350a28173d33 498 kind=1 arity=65
 leaf meta 0 "cohost.core/keys"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns a sequence of the map's keys, in the same order as (seq ma
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-keys"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 [:tuple t1 t2]]] [:fn [[t0] [:seq t1]]]]
@@ -30,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/keys" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

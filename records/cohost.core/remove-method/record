@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/remove-method
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7a9a95a13f0118d49601a0bcfb7850d12f310dcf43ec00a1b4a2902f90e87a15 247
-module meta meta.wasm sha256:e06ab55dc5bb6207cf5fd02d0410b7716d67b2999ee0c7e400a09c069293111b 905 kind=0
+module meta meta.wasm sha256:dc43d22bad0ea1fb43c0bfe81be6de4e5fed999ab04adc154d021383842a5487 986 kind=0
 module fn fn.wasm sha256:0f78eab6e3c72685a78e89fdd0fdf3c4ea0d8156efdbda018129bc7c6e0be1a8 542 kind=1 arity=66
 leaf meta 0 "cohost.core/remove-method"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,8 +22,11 @@ leaf meta 14 "Removes the method of multimethod associated with dispatch-value."
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$removeMethod"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] t2]]]
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/remove-method" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

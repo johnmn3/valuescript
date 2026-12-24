@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/__form54
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-module meta meta.wasm sha256:8335ec351e02a35e4f1feaf9bab48673bddfcd5d042f07e8520532759b2ce7e6 1023 kind=0
+module meta meta.wasm sha256:ace3eafa235adf74b059e630c47c97ed7259b4644012d052eda25cd4031985a8 995 kind=0
 leaf meta 0 "eve.flat.chunk/scan-map!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

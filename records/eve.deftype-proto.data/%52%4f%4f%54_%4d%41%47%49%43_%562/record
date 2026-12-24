@@ -3,7 +3,7 @@ name eve.deftype-proto.data/ROOT_MAGIC_V2
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:ea9eef30ab03341af2704612be47ac97ec4ba7a77315728f85202be9f6a91270 38
 module value value.wasm sha256:1547c508f746156cdfae4d68c776a448345f5ca87f6b27bfc1f33e0401dc7f05 478 kind=2
-module meta meta.wasm sha256:45b1c2e21b863960702614e014cb9ef5c2865793a623be2b8638352c1fee6fd3 718 kind=0
+module meta meta.wasm sha256:4682f5c48c0430af4317cad5848325273e77f5b47d70373f02e3fe4d0eba0543 708 kind=0
 leaf value 0 "eve.deftype-proto.data/ROOT_MAGIC_V2"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.data/ROOT_MAGIC_V2"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/ROOT_MAGIC_V2" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

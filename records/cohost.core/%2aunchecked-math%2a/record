@@ -3,7 +3,7 @@ name cohost.core/*unchecked-math*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4870ea78870762d29e73ac16d1de6155dcb7edacdbcfd91e1136dc7f1550d48d 45
 module value value.wasm sha256:b10c1c5748f49299979b5c7f194fd67ab7b2c7069e5482320ae1b09c7dfea67b 480 kind=2
-module meta meta.wasm sha256:bcf9613f6195c0c9fa838a6fd9b01fc4aae91ee16c704c144547ba2b9f10b912 704 kind=0
+module meta meta.wasm sha256:95e387f855554e3d16f19dc239dcd7a677fdf419bcd10895e6249ce022bc3b8b 694 kind=0
 leaf value 0 "cohost.core/*unchecked-math*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/*unchecked-math*"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*unchecked-math*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

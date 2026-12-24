@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/layer-conj
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4cea227e9eb46632da09d8ea4608a5fab95db9315d81bba637f354d9e7391532 378
-module meta meta.wasm sha256:98d443b74fc3eb66e3c7de4ba4fbb0f0116bb31797b1579000c02f2dc041b8ab 811 kind=0
-module fn fn.wasm sha256:36c928faec626d14588d327ef469df790ca5a550ef71eb798b17fab56287383d 3362 kind=1 arity=66
+module meta meta.wasm sha256:8889c0134034ac3ae6690217060d24c98d50bc9ca47d330a004fd6b416d4ac8a 795 kind=0
+module fn fn.wasm sha256:aa83386ab82e91a05c065105abf7eb4842c195ca296d553f7ca8580d3c41657c 2936 kind=1 arity=66
 leaf meta 0 "cohost.shim/layer-conj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/layer-conj" ["coll" "x"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "coll"]] [4 :any "op throw"] [5 :if [6 :call "cohost.memory/eve-backed?" [7 :var "coll"]] [8 :call "cohost.memory/conj-checked" [9 :var "coll"] [10 :var "x"]] [11 :any "conj-receiver"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

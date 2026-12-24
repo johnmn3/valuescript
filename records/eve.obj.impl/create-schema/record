@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/create-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:cd3d6d0e98ec6a5636df81cf11a957a21abd1bd8b855e0eec169b2268e4efc7a 389
-module meta meta.wasm sha256:30c9f4a5032a606da7c7962b37e8fc9c6a929d383842a457d11b4bc153c91751 987 kind=0
-module fn fn.wasm sha256:d9ad8b1c112e57fe23694e53944b2c9163c90984190e11b0c8f90fea8cded0dc 828 kind=1 arity=65
+module meta meta.wasm sha256:f5fb9c5b532d8b1a4e6d83cdbf90c50e582993c2e942d1e95b09cfd6c7d41bc8 971 kind=0
+module fn fn.wasm sha256:8172a12cbed88652ec01e8653fd2bb4cdbd20b23a25f84c89f161857c75e18cd 921 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/create-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,10 +32,13 @@ leaf fn 7 "\x02:field-map"
 leaf fn 8 "\x02:layout"
 leaf fn 9 "\x02:size"
 leaf fn 10 "\x02:field-keys"
-leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 11 "vs.core/rt-ds-lit"
+leaf fn 12 "vs.core/rt-ds-put"
+leaf fn 13 "vs.core/rt-vec-ds"
+leaf fn 14 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] t3] [:Seqable t0 t1] [:Seqable t1 t4] [:Seqable t2 t5] [:Seqable t3 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/create-schema" ["field-map"] [1 :let "layout" [2 :call "eve.obj.impl/compute-layout" [3 :var "field-map"]] [4 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

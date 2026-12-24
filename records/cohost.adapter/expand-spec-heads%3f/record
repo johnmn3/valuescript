@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/expand-spec-heads?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:149c1e223e98582bbb8a29c2a475ddd0c1f59c175d12634a07f89f5065ce14ec 64
-module meta meta.wasm sha256:34f12f89249a70e1b8f3f2e0042da97442577b780cee0d7aedc20f0c934fae65 742 kind=0
-module fn fn.wasm sha256:d061e5cbd8f11f48762e5cd8d0a4e1e8a9f3a588f5b2af30dce8be30aa7296f2 1581 kind=1 arity=64
+module meta meta.wasm sha256:a4f95c7eeaa839f3a09977a01aa44c6890c34e1f20bf5f597858ca6f01946f07 726 kind=0
+module fn fn.wasm sha256:7a7b4288781129e32c5ba3d14e9ca1daf84946bf4e2322f8a73bc027d96cc801 1439 kind=1 arity=64
 leaf meta 0 "cohost.adapter/expand-spec-heads?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/expand-spec-heads?" [] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

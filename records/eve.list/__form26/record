@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/__form26
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-module meta meta.wasm sha256:0e3ebc261cc54cd20916a5962a2026a660d2d6ec3617420f2c93ca53067e9f1d 915 kind=0
+module meta meta.wasm sha256:e6d8d72bc8fd111dc92dd9aae18600cea701731fbeb1dd3a2aef4a672dcfb8b0 898 kind=0
 leaf meta 0 "eve.list/make-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 inline eve.list/EveList--vs-new
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

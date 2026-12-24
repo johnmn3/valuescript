@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/meta-column-type
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:df81fbe291259fb5e2511f5d8fc9944c9534d04394637127d0904bf01b5cb959 34
-module meta meta.wasm sha256:923523c0e2ab8ae350fe1c983d557141c6e3006323fa13377b16fb581d173c86 751 kind=0
+module meta meta.wasm sha256:3dad9a2bf0ca74d49517f78d87cb10e2934f37c606f4b5e6a4e33f6283ab693e 734 kind=0
 module fn fn.wasm sha256:5e567aa6d1918d349723b01f0a5b5658a0dc6d97e461a5f0d8153655d321bd02 441 kind=1 arity=66
 leaf meta 0 "cohost.sql/meta-column-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-rseq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:69ee95f7a6117a71a956b6fc9a88595b79b9ece4a7c06d024118a9aa1bc5a10b 926
-module value value.wasm sha256:6eeeebced416b269dda74022b8ef05d953ab57a80db27c1b4c084b34cabe316f 2571 kind=2
+module value value.wasm sha256:87425df49b56e6dacf202fa34c82de334c139dd31b9b2a38ca98fb37ab0da76d 2287 kind=2
 module meta meta.wasm sha256:3c8c2cb1abe1bd9a880e789ecf47f27db786a40f0b1ed44d50fe514c5ba5750d 482 kind=0
 leaf value 0 "cohost.shim/-rseq"
 leaf value 1 "cohost.adapter/installed"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-rseq" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

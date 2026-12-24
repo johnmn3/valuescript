@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/underive
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a8b1153d667c0af25bbee3b4761c60f6dfb032a2747fdf520d0dfa6560bbf7ee 832
-module meta meta.wasm sha256:3e4bf323761e6700c650153cda939d729e5d0f89cdaf95b63959e54af3e78407 981 kind=0
+module meta meta.wasm sha256:b2e8ffa854638ed7e74ad74234b567159853b18389b4723ed619877a24b02d34 956 kind=0
 module fn fn.wasm sha256:c523ef10a029950d2466cbba2d423fa6812d88cb291e57ecf4d5ffe7a2ddf6c5 661 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:27344415cc8178cbae7f61f05b68d13f10aedd43594ea59b9648f039a0cf6bf9 1603 kind=1 arity=67
 leaf meta 0 "cohost.core/underive"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/underive" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

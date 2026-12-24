@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/big-integer?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2d90b01d2b029622745fa10d310027aa2144fb5731c1dff6e8f88758e4c94238 173
-module meta meta.wasm sha256:d363d571218e126e33231f7b228bc40d7e7de5afd773181738ff8dde331ac307 899 kind=0
+module meta meta.wasm sha256:037b7e9b9adbd7d3838738dd6c0bc605ae14415dbe830f77c4f22d1d7ea2d76e 883 kind=0
 module fn fn.wasm sha256:09e7f42855dab850e010319f0d7b96d4ffbad39ddb18bba459803d8a9a80d9c4 666 kind=1 arity=65
 leaf meta 0 "eve.encoding/big-integer?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/big-integer?" ["v"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-integer?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,8 +3,8 @@ name cohost.shim/-deref
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:11f95df608eac9e91fb60caaa4865efe2d70f04b8c67947b60a2674ae888afae 828
 module meta meta.wasm sha256:59e6f97972cd850c88d4258109f7c1d88a3710b60788b5d7feedcb77a3d63209 486 kind=0
-module fn fn.wasm sha256:064c6555d445213de2be1569aabf8b519b6e3449b3ead89bb2c96e776117b669 3249 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:1aaa056a1190203bd5a97836649bdeaf996020c4a3743b57ff3b799396130ec7 2351 kind=1 arity=67
+module fn fn.wasm sha256:893332ad97d1153a561739881591c049f70d74c001b2bb2f62943d18cb6e1400 2965 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:b13536ddf17bc2dda87d53ae7c8925e46b5c25d22d9a469980f5f6cc6139e51f 2067 kind=1 arity=67
 leaf meta 0 "cohost.shim/-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -68,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-deref" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

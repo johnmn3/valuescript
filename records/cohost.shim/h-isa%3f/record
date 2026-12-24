@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/h-isa?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7dd6f35dc07e43093a335c43e2e6804c86a21fdb5f82e172c0fc3fc7a4130fa1 871
-module meta meta.wasm sha256:f4c663df08c8d58e5cc4387d0a5fa4aed7483e908ded8b8ae5df9288c760c6f6 821 kind=0
-module fn fn.wasm sha256:0083a1065e27e82563775ec59561a8f144175bc0c74df9dc2560662f6d3027c7 14963 kind=1 arity=67
+module meta meta.wasm sha256:7635264760137853099b10bd7d5b5b640a3cd7362621bae0318fe4058dbd4fd6 805 kind=0
+module fn fn.wasm sha256:7007de1647798eb18c7b7d260467aba247ebd7cdd9de50ef2209624d5f076923 14808 kind=1 arity=67
 leaf meta 0 "cohost.shim/h-isa?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -87,4 +87,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-isa?" ["h" "child" "parent"] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

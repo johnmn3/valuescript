@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/free-hamt-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:0e43c67957d1b2c4872e19d350c3310a958fb87c5b86e84def437bb3ab5860d8 823
-module meta meta.wasm sha256:a9aa2ecc6995077a78868b216df0b7d8ded8c2b0d837b79e3b2eee7ae5391254 919 kind=0
-module fn fn.wasm sha256:022b744e13d4a850804cadf30799d2d2464428a5d29890dad696b5e7aa3c6cb3 11130 kind=1 arity=66
+module meta meta.wasm sha256:3bacd71fa6270dcb68215e2d89105c19ef0ee2d44df3daf47078059d26c0225c 902 kind=0
+module fn fn.wasm sha256:463a07dfa8d4ebb701917a3fd62518fe37c7799e7ae56bce467df7a1814eab19 11104 kind=1 arity=66
 leaf meta 0 "eve.map/free-hamt-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/free-hamt-node!" ["sio" "slab-off"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "node-type" [4 :call "eve.slab-io/read-u8" [5 :var "sio"] [6 :var "slab-off"] [7 :const 0]] [8 :let "case__0" [9 :any "no-axiom vs.core/num-int"] [10 :if [11 :any "no-axiom vs.core/num-equals"] [12 :let "node-bm" [13 :call "eve.slab-io/read-i32" [14 :var "sio"] [15 :var "slab-off"] [16 :const 8]] [17 :let "child-count" [18 :call "eve.hamt-util/popcount32" [19 :var "node-bm"]] [20 :let "children" [21 :any "no-axiom mapv"] [22 :any "op do"]]]] [23 :if [24 :any "no-axiom vs.core/num-equals"] [25 :call "eve.slab-io/free!" [26 :var "sio"] [27 :var "slab-off"]] [28 :call "eve.slab-io/free!" [29 :var "sio"] [30 :var "slab-off"]]]]]] [31 :const nil]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

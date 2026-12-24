@@ -2,7 +2,7 @@ vs-record 1
 name vs.toolchain.meter/find-type
 source src/vs/toolchain/meter.vs
 span sha256:5e619d0e5c584d2be2aba1291a472191931c51a38081688e009174d758158bfc 602
-module fn fn.wasm sha256:08f09f7e67e8cec8366807870787cbf1feea4fb2565d4e4f94c050bc9f470545 2410 kind=1
+module fn fn.wasm sha256:9acd910e9ef5ed489f3a5e04e1d99f2dca21897fcd1ede94698d3f4fba7d778f 2404 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.toolchain.meter/leb-end"
 leaf fn 2 "values-not-equal"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.toolchain.meter/find-type" ["bs" "a"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["found" [10 :const -1]]] [11 :if [12 :any "no-axiom <"] [13 :any "op do"] [14 :any "vector-items"]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

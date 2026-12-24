@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-readLine
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b3ba7ade392edfc54fa9b82a84f93c799639a589f04118783b308d014baed6c9 178
-module value value.wasm sha256:bba6072766169180965d613bf7460b630237eadfafee10f227d1725bd6f0dae7 755 kind=2
+module value value.wasm sha256:0ad3e68266aa8047e1a6b63f6837404db770bbb7e259facacb28b2f95d9b6386 749 kind=2
 module meta meta.wasm sha256:74320dc70e76d1f9f01cb3fa30158dda164dede0c133cf61245b150beb1075f3 486 kind=0
 leaf value 0 "cohost.shim/-readLine"
 leaf value 1 "readLine"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-readLine" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

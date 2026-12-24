@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.pool/task-namespaces
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:1fc06f2c2772c6d65a888136b7e38295284f2da9f565d1bdb9dffd26559f4e8b 294
-module meta meta.wasm sha256:c5e2ab9a40452d21556c69e1b2c7b7ef6ba5689cb2aef2e6b1764a8e6dfce01a 949 kind=0
+module meta meta.wasm sha256:788d01d8c58a878d8e336a63201e937c1b226c087feea8b257f7b2b7c97d04b1 933 kind=0
 module fn fn.wasm sha256:db321eb31dc3c0070dbce0a1513617629c9093ec3661290d0fde897d660fe4ac 688 kind=1 arity=64
 leaf meta 0 "eve.thread.pool/task-namespaces"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/task-namespaces" [] [1 :any "no-axiom distinct"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

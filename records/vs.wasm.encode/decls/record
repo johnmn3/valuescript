@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/decls
 source src/vs/wasm/encode.vs
 span sha256:f5d887a4fbec9c1d2bfa90d50a47774d5ac15b8ac3374e974687d1c1aed23ecc 403
-module fn fn.wasm sha256:b9f77deb23331ed285091df3e633cf313f5662254eff6b0df21079fbbee9df09 1742 kind=1
+module fn fn.wasm sha256:6fad8cf093c11ae90aed153ee7e4a1752778d70d8e2b054ae055b37b3c5fcec5 1762 kind=1
 leaf fn 0 "\x01wasm\x00type"
 leaf fn 1 "vs.wasm.encode/items-of"
 leaf fn 2 "count"
@@ -18,6 +18,7 @@ leaf fn 11 "identity"
 leaf fn 12 "conj"
 leaf fn 13 "vs.core/rt-supersede"
 leaf fn 14 "\x02:none"
+leaf fn 15 "vs.core/rt-vec-lit"
 inline vs.wasm.encode/fidx
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
@@ -27,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/decls" ["ctx"] [1 :let "td" [2 :call "vs.wasm.encode/items-of" [3 :var "ctx"] [4 :any "op quote"]] [5 :loop [["i" [6 :const 0]] ["v" [7 :op "vector" []]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom inc"] [12 :let "x" [13 :any "no-axiom nth"] [14 :let "j" [15 :call "vs.wasm.encode/fidx" [16 :var "x"] [17 :const :other]] [18 :let "r" [19 :if [20 :any "no-axiom >="] [21 :call "vs.wasm.encode/kwv" [22 :call "vs.wasm.encode/fnth" [23 :var "x"] [24 :any "no-axiom inc"]]] [25 :const :other]] [26 :op "conj" ["any" "any"] [27 :var "v"] [28 :any "vector-items"]]]]]] [29 :var "v"]]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

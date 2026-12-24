@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/handler-of
 source vendor/cohost/src/cohost/http.cljc
 span sha256:82b1b87ab90efb77174aba78d1f6f07f842c358dbc3a0c536c258b54f5ba1441 54
-module meta meta.wasm sha256:97f37a0de89e1f0116048ce4c65d652b0ff8b659803aa74564e4c32accce576e 737 kind=0
+module meta meta.wasm sha256:aba13b9b9b8ef11df210eefa06a6af61c3402517c2f9212f5d1404327e43a149 721 kind=0
 module fn fn.wasm sha256:f9451130c4d435790ccc5db3c6ba2ffb660093f21340f20c35ca43395be13e5c 511 kind=1 arity=65
 leaf meta 0 "cohost.http/handler-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/handler-of" ["as"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

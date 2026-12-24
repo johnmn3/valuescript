@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/t-conj
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:ca0e580b5202c9b471ceb8997759d7106c6dabc241b3d79e1c00abd0825721bb 755
-module meta meta.wasm sha256:aaaca0a708d73a5b4532171a4e0cad17c9162f05df9dd1a7eb4da0490030cd40 912 kind=0
+module meta meta.wasm sha256:a82eebf5e46666a8cbdd7ff03aeaf79f2bb12e090aa1f416a710268d96a2466a 896 kind=0
 module fn fn.wasm sha256:7c74a5d3814606a73bb709eb603cbd48df9d4d88462cc11f9feed2a0eddea604 3100 kind=1 arity=66
 leaf meta 0 "cohost.memory/t-conj"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -76,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/t-conj" ["t" "x"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

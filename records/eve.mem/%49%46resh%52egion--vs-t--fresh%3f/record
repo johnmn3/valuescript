@@ -7,7 +7,7 @@ module value value.wasm sha256:555f8cc82bcf58d75ee84105007cff34771bec6fd73b93dae
 module meta meta.wasm sha256:00e019fb56140eccc4c4f2a793ac936d92db1a2828058a06323a9657c9e6992d 499 kind=0
 module meta.1 meta.1.wasm sha256:9bf523a6148d2aa1498c15b0e095ad2c66298d769ebc3a663823e450b87984bc 596 kind=0
 module meta.2 meta.2.wasm sha256:8eefa8b5935f507946973b8c6c13ca7e68e0f82237dd6579e30e300eac887c95 542 kind=0
-module meta.3 meta.3.wasm sha256:3836b2f209f9f5877be6b58833373f1e6ccb10ab61a070e121a4ad496d240d89 725 kind=0
+module meta.3 meta.3.wasm sha256:e12b5b508e7cc1805bf70db6bec218fa5ce6b9c5ff52986640213275d7defca9 709 kind=0
 leaf value 0 "eve.mem/IFreshRegion--vs-t--fresh?"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/IFreshRegion--vs-t--fresh?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

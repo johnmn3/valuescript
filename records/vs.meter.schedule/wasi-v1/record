@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/wasi-v1
 source src/vs/meter/schedule.vs
 span sha256:fdd0e6ec5a6762aba79681467f9c6124ddb8f4d3f040dd04cbf1501d9886021b 2607
-module value value.wasm sha256:6f0c43c96122e3a90548f1d17fd8c535b08384aad519941b192c0b854a0dae6d 2579 kind=2
+module value value.wasm sha256:8288b63c8bb3ff08da63896850c4d3d4a635f57abccce7b419a0b7cca8557cd2 2674 kind=2
 leaf value 0 "args_sizes_get"
 leaf value 1 "args_get"
 leaf value 2 "environ_sizes_get"
@@ -33,13 +33,16 @@ leaf value 26 "vs.core/rt-vec-lit"
 leaf value 27 "\x02:uncalibrated"
 leaf value 28 "zipmap"
 leaf value 29 "\x02:i64"
-leaf value 30 "\x02:byte"
-leaf value 31 "\x02:param"
-leaf value 32 "\x02:u32-at"
-leaf value 33 "\x02:subscription"
+leaf value 30 "vs.core/rt-ds-lit"
+leaf value 31 "vs.core/rt-ds-put"
+leaf value 32 "vs.core/rt-vec-ds"
+leaf value 33 "\x02:byte"
+leaf value 34 "\x02:param"
+leaf value 35 "\x02:u32-at"
+leaf value 36 "\x02:subscription"
 type 1 [:map :string [:any :union-width]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/wasi-v1" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

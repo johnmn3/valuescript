@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.sha256/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:bd4dda8c4ca05a847f3a54b3d20735f533386322a823395eea1142b849fba67c 40
-module meta meta.wasm sha256:58892461a10051956b6b57e3045082859e5ed03406503224fd5510f6eefc9e5b 802 kind=0
+module meta meta.wasm sha256:bd40f087fd31624aafc010fbaac2b3b0191a5a6d13fe975b9ed5f5c0185b80f1 786 kind=0
 module fn fn.wasm sha256:2e0a7eed7381529a46f8ac0fb824d725c03de2adf338b517ba289dfa08cd9059 1538 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/rotr"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.sha256/rotr" ["x" "n"] [1 :call "eve.net.u64/rotl32" [2 :var "x"] [3 :op "-" ["box" "box"] [4 :const 32] [5 :var "n"]]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

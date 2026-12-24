@@ -3,17 +3,14 @@ name java.util.GregorianCalendar/-set-millis!
 source src/java/util/GregorianCalendar.vs
 span sha256:055590a203e45e6e132201a2c441aae1c68b10e340af1912263e220114438534 112
 order 1
-module fn fn.wasm sha256:d0286ea2dff64b9d8d9e92b09e04ec750e7f11d81f71e2fde510dbaf799e5933 709 kind=1 arity=66
-leaf fn 0 "vs.core/rt-win-open"
-leaf fn 1 "vs.core/rt-win-q1"
-leaf fn 2 "vs.core/rt-win-q2"
-leaf fn 3 "\x02:state"
-leaf fn 4 "get"
-leaf fn 5 "clo-e5ecb649d1173427"
-leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+module fn fn.wasm sha256:17747449638c067f5f1189d21c11e694342d5abebaec162c1df4fa2b2a6d4805 627 kind=1 arity=66
+leaf fn 0 "\x02:state"
+leaf fn 1 "get"
+leaf fn 2 "clo-e5ecb649d1173427"
+leaf fn 3 "vs.core/prog-h-state-swap-plain2"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :state] t2]] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.GregorianCalendar/-set-millis!" ["this" "m"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

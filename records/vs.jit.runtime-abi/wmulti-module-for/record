@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:7279bc30ca9dea7df6ac066b1dc899fe2a99557c7716f4bd00273df7415ee18f 6335
-module fn fn.wasm sha256:384bb7980a61aac039193477fe96145633126c9aefc9946dca761b42b6f82554 8846 kind=1
+module fn fn.wasm sha256:6c49ca474660dbd7f550c87357d12d18e1d2559575d884e7409a07b39f1c94be 8836 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/emit-gap"
@@ -96,4 +96,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit.runtime-abi/wmulti-module-for" ["mb" "fn"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.jit-wasm/emit-gap"] [4 :let "maxa" [5 :call "vs.jit.runtime-abi/wmulti-max-arity" [6 :var "fn"]] [7 :let "maxslot" [8 :call "vs.jit.runtime-abi/wmulti-max-slot" [9 :var "fn"]] [10 :let "tidx" [11 :call "vs.jit.runtime-abi/wuni-arity-typeidx" [12 :any "no-axiom +"]] [13 :let "mc?" [14 :call "vs.jit.runtime-abi/wmulti-cond" [15 :var "fn"] [16 :const 1]] [17 :let "r1?" [18 :call "vs.jit.runtime-abi/wmulti-cond" [19 :var "fn"] [20 :const 2]] [21 :let "mcN?" [22 :call "vs.jit.runtime-abi/wmulti-cond" [23 :var "fn"] [24 :const 3]] [25 :let "pc?" [26 :call "vs.jit.runtime-abi/wmulti-cond" [27 :var "fn"] [28 :const 4]] [29 :let "nb?" [30 :call "vs.jit.runtime-abi/wmulti-cond" [31 :var "fn"] [32 :const 0]] [33 :let "wc?" [34 :call "vs.jit.runtime-abi/wmulti-cond" [35 :var "fn"] [36 :const 5]] [37 :let "ncond" [38 :any "no-axiom +"] [39 :let "wcbase" [40 :any "no-axiom +"] [41 :let "hfi" [42 :any "no-axiom +"] [43 :let "entryfi" [44 :any "no-axiom +"] [45 :let "sck" [46 :loop [["i" [47 :const 0]] ["m" [48 :const 0]]] [49 :if [50 :any "no-axiom <"] [51 :recur [52 :any "no-axiom inc"] [53 :let "q" [54 :call "vs.jit-wasm/w5-sc-need" [55 :call "vs.jit.runtime-abi/ir-body" [56 :call "vs.jit.runtime-abi/arity-nth" [57 :var "fn"] [58 :var "i"]]]] [59 :if [60 :any "no-axiom >"] [61 :var "q"] [62 :var "m"]]]] [63 :any "no-axiom +"]]] [64 :if [65 :any "no-axiom <"] [66 :call "vs.jit-wasm/emit-gap"] [67 :any "op do"]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

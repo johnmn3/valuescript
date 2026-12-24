@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/infinite?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
-module meta meta.wasm sha256:6a517c26ae29535e437634362d5fc365340b94845f470cdd083f6a7a5d43d483 943 kind=0
+module meta meta.wasm sha256:c4f994cb5e4e1d5fc0ffc8314f9eb04169b13fc595d3390d40fa47251e3f8ebd 1025 kind=0
 module fn fn.wasm sha256:384b0eb5ad1637adec2c7db57307c79ba50648e341b01259eb3153bea8739ba7 532 kind=1 arity=65
 leaf meta 0 "cohost.core/infinite?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,8 +22,11 @@ leaf meta 14 "\x02:inline"
 leaf meta 15 "clo-ac3c47affc29b2ac"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.11"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/h-infinite?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.shim/nn"
@@ -33,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/infinite?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

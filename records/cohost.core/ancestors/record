@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/ancestors
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3bcac816c18b6f0c3d1c6661fe637947316712ca864500676c3ed4a3446547d4 605
-module meta meta.wasm sha256:d102cedb16124b640e9ea61effd80bda09420ef09eaf2426425c1421fa09313f 1033 kind=0
+module meta meta.wasm sha256:9902bd95f95a13d1c9e10c383dc356ece0f7d74e69f7087d03434cda96e781cd 1008 kind=0
 module fn fn.wasm sha256:fa6958410d59a0a637585c36d5abbaf45e0db775de2f7ea2fe2b30a1aace9d7f 508 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:a40d40462d22d9685d21af04bc545134e15a3aaa7fd6ad1b5c5606ad261d9b16 5256 kind=1 arity=66
 leaf meta 0 "cohost.core/ancestors"
@@ -100,4 +100,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/ancestors" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

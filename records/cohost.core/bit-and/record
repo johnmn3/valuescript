@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/bit-and
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c0475b220776b2783db5269565ded5b73fdb68a1ba058c91aa5ff1cbbd252433 229
-module meta meta.wasm sha256:ba1cc71f18f02c5b9c58599e880e8ad42bcc9788b7db1a93f1d472b624e52e87 880 kind=0
+module meta meta.wasm sha256:4db9fcf3baeddcdf423e9c98f037e674a102a92f704143b1cf5d4376990ca7e2 962 kind=0
 module fn fn.wasm sha256:237ddb0fafe177e924dee957998d4aebf79e96adcc2e70cdd6f1fb73c8cfc94f 893 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-and"
 leaf meta 1 "vs.core/rt-var-of"
@@ -26,8 +26,11 @@ leaf meta 18 "\x01and"
 leaf meta 19 "cohost.core/nary-inline"
 leaf meta 20 "\x02:added"
 leaf meta 21 "1.0"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf meta 22 "vs.core/rt-ds-lit"
+leaf meta 23 "vs.core/rt-ds-put"
+leaf meta 24 "vs.core/rt-kvmap-ds"
+leaf meta 25 "merge"
+leaf meta 26 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 inline cohost.shim/Numbers-and
@@ -36,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/bit-and" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

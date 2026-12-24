@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/socket-read-line!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:601130200f74e00decccc85faf679f8768c3604dee88b4d7bc0f60225653c785 566
-module meta meta.wasm sha256:5517c7eb5671b79a2f161377f4b0c85f320fb82fca1dd06fc3194e2a074df296 841 kind=0
-module fn fn.wasm sha256:222b099ce7513c18d4ab7da03eed285f7ce9a770d25536fb4acde28823d53015 1822 kind=1 arity=65
+module meta meta.wasm sha256:aabb907592e7e2f31040cfaca8bd6268825ecf402af918b2a483253e4f836e33 825 kind=0
+module fn fn.wasm sha256:2649335d38e31044d40a7f9d611bf7c0e60c3e11586b5e6ba1499dc81a51f3de 1701 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-read-line!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,15 +35,12 @@ leaf fn 10 "\x04\x0a"
 leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "\x04\x0d"
 leaf fn 13 "vs.core/num-not-equals"
-leaf fn 14 "vs.core/rt-win-open"
-leaf fn 15 "vs.core/rt-win-q1"
-leaf fn 16 "vs.core/rt-win-q2"
-leaf fn 17 "\x02:state"
-leaf fn 18 "vs.core/rt-get-door"
-leaf fn 19 "vs.core/prog--get--2"
-leaf fn 20 "\x02:pending"
-leaf fn 21 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 22 "append"
+leaf fn 14 "\x02:state"
+leaf fn 15 "vs.core/rt-get-door"
+leaf fn 16 "vs.core/prog--get--2"
+leaf fn 17 "\x02:pending"
+leaf fn 18 "vs.core/prog-h-state-swap-plain4"
+leaf fn 19 "append"
 inline cohost.io/lb-append!
 inline cohost.io/lb-length
 inline cohost.io/lb-str
@@ -54,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/socket-read-line!" ["r"] [1 :let "assoc__h8" [2 :any "op var"] [3 :loop [["sb" [4 :call "cohost.io/line-buffer"]]] [5 :let "c" [6 :call "cohost.io/socket-read-char!" [7 :var "r"]] [8 :if [9 :any "no-axiom number?"] [10 :if [11 :any "no-axiom vs.core/num-pos?"] [12 :call "cohost.io/lb-str" [13 :var "sb"]] [14 :const nil]] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :call "cohost.io/lb-str" [18 :var "sb"]] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :any "op do"] [22 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

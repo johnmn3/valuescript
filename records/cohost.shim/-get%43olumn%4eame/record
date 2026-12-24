@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getColumnName
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3e52d50d1a605e60a71c6fdcf371807f7eedfd0ec25dddfa0acd2eb1e6e1c53d 94
-module value value.wasm sha256:79a0c0bc5d39c491ca16bce791c35c8a39dbffd7d02211658ea9fe1264e09392 637 kind=2
+module value value.wasm sha256:b21078615ccd73eb1839cc4b911ee1ed6dfe2c8faddf0fbf0b4567db60d5b9ef 631 kind=2
 module meta meta.wasm sha256:34405a7d23e3cdbb44eec8f826d87d077d488289609ca54c2753521b77c1d0d2 491 kind=0
 leaf value 0 "cohost.shim/-getColumnName"
 leaf value 1 "getColumnName"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getColumnName" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

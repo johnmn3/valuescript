@@ -2,10 +2,10 @@ vs-record 1
 name cohost.shim/host-object?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:257c1019898ee1d0199987b81b347ebb1c34d64f3f1489267c4bc543e70b197a 1009
-module meta meta.wasm sha256:26ab9b7ba554a09fa730cf0fc646e435fc099450b4ba50dd2b62ea241bdfe332 740 kind=0
+module meta meta.wasm sha256:116f6511da279e93822e3a1e173e167a5ab24bbb82c95ea17cee24454b9ae73e 724 kind=0
 module value value.wasm sha256:9243008f8b74bc13494c48e196db3fc1ce3050a27a292a0194a3c4e092220301 519 kind=2
-module meta.1 meta.1.wasm sha256:8dd55c9b26617f4fe1b0a744d8d84e8636e5eff8b25ae725e399dad86b975f63 700 kind=0
-module fn fn.wasm sha256:782271687069e8a5ac0b152be29dd5eb61a05918037a2120badf17192ccd8c90 4761 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:0ebe07fb904486c19fcaa9356792a1356a488cb78ae16660918cf18490e06396 690 kind=0
+module fn fn.wasm sha256:858d2ac1aacbb8c6cad92f1ee46d106226426ddcd6c7e063e2f332f7e95f3684 4619 kind=1 arity=65
 leaf meta 0 "cohost.shim/host-object?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -93,4 +93,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-object?" ["x"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "t" [10 :call "vs.interop/class-of" [11 :var "x"]] [12 :let "hit" [13 :let "c__gdf1839164609_0" [14 :any "no-axiom deref"] [15 :let "k__gdf1839164609_0" [16 :var "t"] [17 :let "d__gdf1839164609_0" [18 :any "op var"] [19 :let "r__gdf1839164609_0" [20 :any "no-axiom vs.core/rt-get-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--get--3"] [24 :var "r__gdf1839164609_0"]]]]]] [25 :if [26 :any "no-axiom identical?"] [27 :let "r" [28 :any "no-axiom boolean"] [29 :any "op do"]] [30 :var "hit"]]]] [31 :var "and__1"]]] [32 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

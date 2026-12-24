@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/dorun
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:abc58d114196c8593e1fb6c035dae917172d875df0b53584294a89d01f7cb8ee 714
-module meta meta.wasm sha256:3ae8ca67d47e399aaa2ff150b752382ed430f35ef726c91ddfb4ea3fd120664e 1140 kind=0
+module meta meta.wasm sha256:f15bfce525346098c8729499bddf2c5fc1557e01763a512856a24de6333c5fd6 1221 kind=0
 module fn fn.wasm sha256:ee9fe6e0df432df0d539364ad756bb97903814889d83232873012c5c1fe3790f 688 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:9570695bebb6978be33d286adc598392446935c3ed0ac0d01ddc5df3f4195a1b 892 kind=1 arity=66
 leaf meta 0 "cohost.core/dorun"
@@ -23,8 +23,11 @@ leaf meta 14 "When lazy sequences are produced via functions that have side\x0a 
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/seq"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/next"
@@ -39,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/dorun" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

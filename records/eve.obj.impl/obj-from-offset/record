@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/obj-from-offset
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6a78f4625f833f197fdcdc3c2741431e13b25843d7706e627d213bc69b12d73b 271
-module meta meta.wasm sha256:5e48b5ab2e6ec01be275366a0b2761b7f0a4982513e82a670467f394d1eb92cc 864 kind=0
-module fn fn.wasm sha256:134bacc86594547f5da19cbaf8e9114b172060a000d8c8a9008f35780465e1bc 6452 kind=1 arity=66
+module meta meta.wasm sha256:c6f76939e02ac576b41e1aee2c8908eff4e507c55bfa5770d44331513b916694 848 kind=0
+module fn fn.wasm sha256:3fbb3a4a4ca73305183a7cde7b29c6602eb13cb6be3152447a1646444bbb4c3b 6569 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/obj-from-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,15 +46,18 @@ leaf fn 20 "\x02:field-map"
 leaf fn 21 "\x02:layout"
 leaf fn 22 "\x02:size"
 leaf fn 23 "\x02:field-keys"
-leaf fn 24 "vs.core/rt-kvmap-own"
-leaf fn 25 "vs.core/num-add"
-leaf fn 26 "eve.obj.impl/Obj--vs-shape"
-leaf fn 27 "lookup-value"
-leaf fn 28 "\x02:vs-lay--96311099"
-leaf fn 29 "vs.core/rt-struct-alloc-t"
-leaf fn 30 "vs.core/rt-struct-set-mut"
-leaf fn 31 "vs.core/num-bnot"
-leaf fn 32 "mmap/i32"
+leaf fn 24 "vs.core/rt-ds-lit"
+leaf fn 25 "vs.core/rt-ds-put"
+leaf fn 26 "vs.core/rt-vec-ds"
+leaf fn 27 "vs.core/rt-kvmap-own"
+leaf fn 28 "vs.core/num-add"
+leaf fn 29 "eve.obj.impl/Obj--vs-shape"
+leaf fn 30 "lookup-value"
+leaf fn 31 "\x02:vs-lay--96311099"
+leaf fn 32 "vs.core/rt-struct-alloc-t"
+leaf fn 33 "vs.core/rt-struct-set-mut"
+leaf fn 34 "vs.core/num-bnot"
+leaf fn 35 "mmap/i32"
 inline eve.obj.impl/->Obj
 inline eve.obj.impl/create-schema
 inline eve.slab-io/read-bytes
@@ -64,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj.impl/obj-from-offset" ["sio" "slab-off"] [1 :let "slen" [2 :call "eve.slab-io/read-u16" [3 :var "sio"] [4 :var "slab-off"] [5 :const 2]] [6 :let "schema" [7 :call "eve.obj.impl/create-schema" [8 :call "eve.obj.impl/decode-obj-schema" [9 :call "eve.slab-io/read-bytes" [10 :var "sio"] [11 :var "slab-off"] [12 :const 4] [13 :var "slen"]]]] [14 :call "eve.obj.impl/->Obj" [15 :var "schema"] [16 :var "sio"] [17 :var "slab-off"] [18 :op "+" ["box" "box"] [19 :const 4] [20 :var "slen"]] [21 :const nil]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

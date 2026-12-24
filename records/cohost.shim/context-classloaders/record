@@ -3,7 +3,7 @@ name cohost.shim/context-classloaders
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b03d611ea0ff94f1214e65137160984125a43e9d0a9819eb81ed54782300a2b2 46
 module value value.wasm sha256:0f857fef2878ec00332c3f5a39768d1644ed76b3997308b0f84cfbb4573b536a 528 kind=2
-module meta meta.wasm sha256:7008283bb0fa1375f9528e7a3c3de5aaa9044745e4b2bb9f1275329995515054 712 kind=0
+module meta meta.wasm sha256:1912cc89b841feef659aa91cbdea3ae246b4ad3cccf9302be5e52c43ddac311f 702 kind=0
 leaf value 0 "cohost.shim/context-classloaders"
 leaf value 1 "vs.core/rt-kvmap-own"
 leaf value 2 "atom"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/context-classloaders" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

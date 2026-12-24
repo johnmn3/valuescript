@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/current-time-millis
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:5ae3e8ec60e5fac1510b06162cbde89698bd2c9bbd7a1e70254f83ee6620319d 58
-module meta meta.wasm sha256:727dc6d65ff29eb1f837951d7bad6d0e9f31303dae3cd844baf43156293a3383 744 kind=0
-module fn fn.wasm sha256:5b1e142fd5f3ead3d550ade917e64826bb1a912cb12071df9a37e3ec01264e14 1595 kind=1 arity=64
+module meta meta.wasm sha256:78e00e9deed68b7a0d389e59497d7bad5e1a38a662b0d0c310985f414ced0772 728 kind=0
+module fn fn.wasm sha256:70c3653887b32eee22e93fac2e4e3545ed1db70a561b5ea984ce4c73c920cb44 1453 kind=1 arity=64
 leaf meta 0 "cohost.adapter/current-time-millis"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/current-time-millis" [] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

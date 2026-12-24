@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/rs-get-long
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:e1877e469ee4dbf7884076ce75da227c2579840b41d7e9e389ef3c3f9899943b 121
-module meta meta.wasm sha256:2cb11b3680f0e11c8b868711e1c109817b73f77426676b64e9db9acb11887757 750 kind=0
-module fn fn.wasm sha256:fa16d0ab0bf2d224de70ee770d102bf40742daea75b447162902bcaff2296c13 1977 kind=1 arity=66
+module meta meta.wasm sha256:323942ecb1fb864b70647a67fcb060fdfddfe68ea1d3590518dd58af658ac3d6 733 kind=0
+module fn fn.wasm sha256:866d77083a36b6bd79cc57a6bb5b4860de77e8a5ff8a6665ef365c5693b807a3 1835 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-get-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/rs-get-long" ["rs" "c"] [1 :let "v" [2 :call "cohost.sql/rs-get" [3 :var "rs"] [4 :var "c"]] [5 :if [6 :any "no-axiom nil?"] [7 :const 0] [8 :if [9 :any "no-axiom number?"] [10 :any "no-axiom vs.core/num-long"] [11 :call "cohost.adapter/parse-long*" [12 :any "no-axiom str"]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

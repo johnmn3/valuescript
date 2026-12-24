@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/deserialize-element-bytes
 source vendor/eve/src/eve/vec.cljc
 span sha256:8b3f0ab22070f5aac81d0829e1702a016f2248648037aafe95d30d97f111cddb 82
-module meta meta.wasm sha256:f2a779377f4f690dce7f6a3e5c7ff0d6983d0e53353ae89de7e474106649f309 840 kind=0
+module meta meta.wasm sha256:e192f6ccba99565f4cb288dd49474cc1241ede4b63fbbfe766dfca95f7d7c347 824 kind=0
 module fn fn.wasm sha256:766ffe8cff406009daa31bae80053e26cb15f4f9f99df7f2288516e1b81d7b21 502 kind=1 arity=66
 leaf meta 0 "eve.vec/deserialize-element-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/deserialize-element-bytes" ["val-bytes" "sio"] [1 :call "eve.codec/decode" [2 :var "sio"] [3 :var "val-bytes"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

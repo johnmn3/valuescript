@@ -54,9 +54,9 @@ inline vs.wasm.backend/d-unbox-q
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-rung-bit-door" ["cx" "a" "env"] [1 :let "ti" [2 :call "vs.jit-wasm/w5-mmap-scratch" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]]] [5 :let "t" [6 :call "vs.wasm.backend/lsym" [7 :var "ti"]] [8 :let "noff" [9 :call "vs.jit-wasm/wasm-intern-str" [10 :const :other]] [11 :if [12 :any "no-axiom <"] [13 :call "vs.wasm.backend/gap!" [14 :const :other]] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :var "t"] [20 :call "vs.compiler-utils/pair-form" [21 :call "vs.wasm.backend/d-emit-as-boxed" [22 :var "cx"] [23 :var "a"] [24 :var "env"] [25 :any "op var"]]]] [26 :call "vs.compiler-utils/dsl-list6" [27 :any "op quote"] [28 :const :other] [29 :const :other] [30 :call "vs.wasm.backend/d-guard-test-one" [31 :var "ti"]] [32 :call "vs.wasm.backend/d-unbox-q" [33 :var "t"]] [34 :call "vs.compiler-utils/dsl-list3" [35 :any "op quote"] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :var "t"] [39 :call "vs.wasm.backend/dcall-form" [40 :var "cx"] [41 :call "vs.compiler-utils/dsl-list1" [42 :var "t"]] [43 :var "noff"] [44 :call "vs.jit-wasm/wu-fi-d1"]]] [45 :call "vs.compiler-utils/dsl-list3" [46 :any "op quote"] [47 :call "vs.wasm.backend/d-lng-of" [48 :var "t"]] [49 :const -1]]]]]]]]]]
 cost none :callee 3
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

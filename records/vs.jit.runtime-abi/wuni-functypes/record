@@ -2,11 +2,14 @@ vs-record 1
 name vs.jit.runtime-abi/wuni-functypes
 source src/vs/jit/runtime_abi.vs
 span sha256:53d369cc1f2d33aab8a79cba964221b46b68fe64ecd30049c220c21d6cea13fa 850
-module fn fn.wasm sha256:4c2bd2d33da72d0e2fb40dedb84b6a994723b319c9f888c75ec26e396f288e1f 673 kind=1
+module fn fn.wasm sha256:be7bdb3976bb44013e0f3a6a1874c331196ca3f46615f57662ece605d398eb5b 790 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/rt-ds-lit"
+leaf fn 2 "vs.core/rt-ds-put"
+leaf fn 3 "vs.core/rt-vec-ds"
 type 1 [:fn [[] [:tuple [:tuple [:tuple] [:tuple :long]] [:tuple [:tuple :long] [:tuple :long]] [:tuple [:tuple :long] [:tuple :long]] [:tuple [:tuple :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long :long] [:tuple :long]] [:tuple [:tuple :long :long :long :long :long :long :long] [:tuple :long]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wuni-functypes" [] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/partition-by
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
-module meta meta.wasm sha256:959227a259839f104438a61b10943e34cef6fd1a3e619eaa99f742e86b1c6073 1013 kind=0
+module meta meta.wasm sha256:3f365349bd76b1454edb6e43acfb25e2568e74288ee4bd8634ecf380d3d4b7d6 1094 kind=0
 module fn fn.wasm sha256:370f8deeefb933c0b21d8f91b9da194e671720053ab561454d118c9bcb1f0062 550 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:eb9b0428b3e8ea4077551b7200408212f112bdd0000ba710544447c85dca6310 634 kind=1 arity=66
 leaf meta 0 "cohost.core/partition-by"
@@ -23,8 +23,11 @@ leaf meta 14 "Applies f to each value in coll, splitting it each time f returns 
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.2"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-869b9cec1c693462"
 leaf fn.1 0 "cohost.shim/new-LazySeq"
 leaf fn.1 1 "lookup-value"
@@ -34,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/partition-by" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

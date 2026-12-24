@@ -3,8 +3,5 @@ cohost.shim/live-locals
 cohost.shim/var-create*
 vs.core/num-inc
 vs.core/prog-h-def-var!
-vs.core/prog-h-state-swap-stmt2
+vs.core/prog-h-state-swap-plain2
 vs.core/rt-var-of-fn
-vs.core/rt-win-open
-vs.core/rt-win-q1
-vs.core/rt-win-q2

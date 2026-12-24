@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/buffered-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:af160241ca3168d7f740dfeb8c16b6f7c188fcefc50b3738a39e52d4e4c032a9 140
-module meta meta.wasm sha256:cff299a10a99d7189a043bd7e43214026a3bbd78750f9f2fe797d23302daa056 742 kind=0
+module meta meta.wasm sha256:aba49b2798fb9a7e88d3c8af8fd86a0818f4289adf9bf7a55a6fa8578d2f875d 726 kind=0
 module fn fn.wasm sha256:1c5df01f045bae0196fff847ac641b40bc32ca88f970483d5545a1d018768501 4605 kind=1 arity=65
 leaf meta 0 "cohost.io/buffered-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/buffered-reader" ["r"] [1 :if [2 :let "and__0" [3 :call "cohost.io/reader-value?" [4 :var "r"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom not"] [8 :var "and__0"]]] [9 :call "cohost.io/value" [10 :const :other] [11 :call "cohost.io/state-of" [12 :var "r"]] [13 :var "r"]] [14 :var "r"]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/shl64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9b26e12cd1490c0fbc025da4cc3c64e5193f6f2adfd1bfd51177e115856b3410 188
-module meta meta.wasm sha256:08bed587142998ddff87ff92ecf82306119e5f3f91f5c6f5a8a54b1d18807c8d 899 kind=0
-module fn fn.wasm sha256:db827d9c23176aeebe732d7f4ee8aae494ac247307e1d96ff87c9951444da758 1623 kind=1 arity=66
+module meta meta.wasm sha256:9c4bc662c59f8209997494be77ca1c57bf70df9ff96d16bbcdaf5a0b5066a930 883 kind=0
+module fn fn.wasm sha256:35bf120e372d51384371fc84d74df3ef48c6de7eb754423ca036d9835f925e1e 1643 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/shl64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,11 +36,12 @@ leaf fn 8 "vs.core/num-quot"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "eve.hamt-util/u32-range"
 leaf fn 11 "vs.core/num-mod"
-leaf fn 12 "vs.core/num-sub"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/num-sub"
 inline eve.hamt-util/pow2
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Seqable t0 t3]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/prog--nth--2"]] [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/shl64" ["p__0" "n"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :let "p" [8 :call "eve.hamt-util/pow2" [9 :var "n"]] [10 :let "q" [11 :call "eve.hamt-util/pow2" [12 :op "-" ["box" "box"] [13 :const 32] [14 :var "n"]]] [15 :any "vector-items"]]]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

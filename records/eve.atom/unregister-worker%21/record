@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/unregister-worker!
 source vendor/eve/src/eve/atom.cljc
 span sha256:97e324d47f87c9268bc30e4006989d326c8989407b90d66c55d45113734800a1 86
-module meta meta.wasm sha256:5340d63e472b00115c666c5f03b124c6944d73ca57a27929b2268a994a8e0607 768 kind=0
+module meta meta.wasm sha256:7a96fd0ac77e57b2b2a9a1f1d3aa76ce6b83cacd3238b60ebcefd8957548659a 751 kind=0
 module fn fn.wasm sha256:99872042ce108b0c9c1ace6c68023142826ebb59bef4b9bb8390d9a5d4c7f11e 1280 kind=1 arity=66
 leaf meta 0 "eve.atom/unregister-worker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/unregister-worker!" ["env" "slot-idx"] [1 :call "eve.atom/mmap-release-slot!" [2 :let "r__gdf1631212227_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1631212227_0"]]] [8 :var "slot-idx"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

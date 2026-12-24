@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/clone-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:4aeace03772967125c78f8f77fb1f2ef6f6c24208c283a0d8aba81a9dee856ef 182
-module meta meta.wasm sha256:e5530330ac97628fee89590dd47302b712d922256a875346c91d8db280700410 810 kind=0
+module meta meta.wasm sha256:68a47fa5c1f16381443db465ba477cc4178f5889fefafd97c986ec0fc4d6a22e 794 kind=0
 module fn fn.wasm sha256:bad32cc551be5219845542f47731410330c9189974397a2206aba365b6194bb2 4312 kind=1 arity=66
 leaf meta 0 "eve.vec/clone-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/clone-node!" ["sio" "src-off"] [1 :let "byte-size" [2 :op "*" ["raw" "raw"] [3 :any "op var"] [4 :const 4]] [5 :let "new-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :var "byte-size"]] [9 :any "op do"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

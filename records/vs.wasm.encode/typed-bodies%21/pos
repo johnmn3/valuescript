@@ -62,7 +62,7 @@ b0+684 0 0 0 0 0
 vs-pos 1 relative
 b0+11 2 11 69 11 87
 b0+19 2 11 60 11 88 vs.wasm.encode/vt-byte
-b0+743 0 0 0 0 0
+b0+737 0 0 0 0 0
 == clo-a79053f934713081
 vs-pos 1 relative
 b0+11 2 18 112 18 123

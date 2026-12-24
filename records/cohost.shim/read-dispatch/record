@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/read-dispatch
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:07baee1783fca584d4c5633d4d9085c211f8828ff7e3e9535d4db3c1fffc26b6 351
-module meta meta.wasm sha256:741c715a084db73fc52d89af4ff3e744d498ff98f126d26a2f8d43685e3be861 825 kind=0
-module fn fn.wasm sha256:be754c69288c77920a60f4b846493250c1db17c3a4c23df666674e4e66d8dc8a 2908 kind=1 arity=66
+module meta meta.wasm sha256:96ce31ce4bfa26ecc781a4688473305ef3ff9bab22c7e63db7f63d4e8dbf8a51 809 kind=0
+module fn fn.wasm sha256:92154bbadc8a60b26b8c8b85a6e891b6534dbe2142c9e4253fc985c13c5bafe0 2624 kind=1 arity=66
 leaf meta 0 "cohost.shim/read-dispatch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/read-dispatch" ["layer" "host-sym"] [1 :let "own" [2 :call "cohost.shim/host-fn" [3 :var "host-sym"] [4 :const nil]] [5 :let "pick" [6 :fn []] [7 :fn []]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

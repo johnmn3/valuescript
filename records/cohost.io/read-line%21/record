@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/read-line!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:fe4eb72e274758fafa1998dda464f3a370a8c37eaf6d4f8a4966d55123728b45 378
-module meta meta.wasm sha256:de780d57634404ef8af5a282c790d4fdd153fdd1ee9537d7a972b850b174360c 880 kind=0
-module fn fn.wasm sha256:707f1e29b121df221a8c7db9611537325032a7316990a82d76fc736e9d4ce7a4 8302 kind=1 arity=65
+module meta meta.wasm sha256:6e5e424df2d256c11fe778277c45e14f47a6075eb3e1bc130fee5c2290662681 864 kind=0
+module fn fn.wasm sha256:b6468cf7f9a5f77eeff9dadb980cd2985642d345d27684686b4237956d60bdc8 8181 kind=1 arity=65
 leaf meta 0 "cohost.io/read-line!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,24 +54,21 @@ leaf fn 29 "toString"
 leaf fn 30 "\x04\x0a"
 leaf fn 31 "\x04\x0d"
 leaf fn 32 "vs.core/num-not-equals"
-leaf fn 33 "vs.core/rt-win-open"
-leaf fn 34 "vs.core/rt-win-q1"
-leaf fn 35 "vs.core/rt-win-q2"
-leaf fn 36 "\x02:state"
-leaf fn 37 "\x02:pending"
-leaf fn 38 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 39 "append"
-leaf fn 40 "\x02:cohost.io/host-reader"
-leaf fn 41 "cohost.io/host-read-line!"
-leaf fn 42 "\x02:cohost.io/buffered-reader"
-leaf fn 43 "\x02:under"
-leaf fn 44 "cohost.io/read-line!"
-leaf fn 45 "cohost.io/socket-backed?"
-leaf fn 46 "cohost.io/read-char!"
-leaf fn 47 "vs.core/rt-count-raw"
-leaf fn 48 "vs.core/char-count"
-leaf fn 49 "cohost.io/unread!"
-leaf fn 50 "cohost.io/read-line-whole!"
+leaf fn 33 "\x02:state"
+leaf fn 34 "\x02:pending"
+leaf fn 35 "vs.core/prog-h-state-swap-plain4"
+leaf fn 36 "append"
+leaf fn 37 "\x02:cohost.io/host-reader"
+leaf fn 38 "cohost.io/host-read-line!"
+leaf fn 39 "\x02:cohost.io/buffered-reader"
+leaf fn 40 "\x02:under"
+leaf fn 41 "cohost.io/read-line!"
+leaf fn 42 "cohost.io/socket-backed?"
+leaf fn 43 "cohost.io/read-char!"
+leaf fn 44 "vs.core/rt-count-raw"
+leaf fn 45 "vs.core/char-count"
+leaf fn 46 "cohost.io/unread!"
+leaf fn 47 "cohost.io/read-line-whole!"
 inline cohost.io/is?
 inline cohost.io/read-line-chars!
 inline cohost.io/socket-read-line!
@@ -81,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/read-line!" ["r"] [1 :if [2 :call "cohost.io/is?" [3 :const :other] [4 :var "r"]] [5 :call "cohost.io/socket-read-line!" [6 :var "r"]] [7 :if [8 :call "cohost.io/is?" [9 :const :other] [10 :var "r"]] [11 :call "cohost.io/host-read-line!" [12 :var "r"]] [13 :if [14 :call "cohost.io/is?" [15 :const :other] [16 :var "r"]] [17 :call "cohost.io/read-line!" [18 :call "cohost.io/under-of" [19 :var "r"]]] [20 :if [21 :call "cohost.io/socket-backed?" [22 :var "r"]] [23 :call "cohost.io/read-line-chars!" [24 :var "r"]] [25 :call "cohost.io/read-line-whole!" [26 :var "r"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

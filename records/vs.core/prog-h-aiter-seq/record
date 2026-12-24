@@ -3,7 +3,7 @@ name vs.core/prog-h-aiter-seq
 source src/vs/core.vs
 span sha256:b38cc42447bb727fe5cf0df4dc93520b54af42486679c85dccc0d34af36ca97f 184
 module fn fn.wasm sha256:15bb9087c0f28c8494f1d2c752409c582d5cc028062a52aae364f70e1242f981 510 kind=1
-module clo-d18f1d6d05a21c10 clo-d18f1d6d05a21c10.wasm sha256:d38e99583725aa0513d9fa43bb3fafc997581696904a4b12bb754d40d2837970 675 kind=1 cid=clo-d18f1d6d05a21c10 capc=1 argc=0
+module clo-d18f1d6d05a21c10 clo-d18f1d6d05a21c10.wasm sha256:527afa6ecfd2fa4706c073f17130713fe89240ffff3af29cbae2a70bf0192234 697 kind=1 cid=clo-d18f1d6d05a21c10 capc=1 argc=0
 leaf fn 0 "clo-d18f1d6d05a21c10"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -17,6 +17,7 @@ leaf clo-d18f1d6d05a21c10 3 "vs.core/prog-h-vfuture-settle!"
 leaf clo-d18f1d6d05a21c10 4 "vs.core/prog--first"
 leaf clo-d18f1d6d05a21c10 5 "vs.core/prog--next"
 leaf clo-d18f1d6d05a21c10 6 "vs.core/prog-h-aiter-seq"
+leaf clo-d18f1d6d05a21c10 7 "vs.core/rt-vec-lit"
 inline vs.core/prog-h-aiter
 inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-vfuture-done
@@ -25,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-aiter-seq" ["s"] [1 :any "no-axiom vs.core/prog-h-aiter"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

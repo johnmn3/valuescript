@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/wrap32
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e297108e3ddeaab72d3a65c2fd8470a1e4dff947ba7e53353942ee3eab28d55e 94
-module meta meta.wasm sha256:8bd627a8b51f1193f818ae4628d7fc3aac236afbc2ec32f3b8f73d863f40684c 788 kind=0
+module meta meta.wasm sha256:bdd693ff5cbc28d71f5a0e9e295959821d574235fd1e764926025efb77ffa82e 771 kind=0
 module fn fn.wasm sha256:9b4a5c390f888b978cadf95b5e514fa8428b601f1ee90be851acbad794afbde3 985 kind=1 arity=65
 leaf meta 0 "cohost.shim/wrap32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/wrap32" ["n"] [1 :let "m" [2 :op "bit-and" ["raw" "raw"] [3 :var "n"] [4 :const 4294967295]] [5 :if [6 :any "no-axiom vs.core/num-ge"] [7 :op "-" ["raw" "raw"] [8 :var "m"] [9 :const 4294967296]] [10 :var "m"]]]]
 cost none :overflow 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

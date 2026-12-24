@@ -3,7 +3,7 @@ name eve.atom/last-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:b4f86cb4bfdefcb368fe49c402260700bafdf12118777687cd122a7a545ae92c 60
 module value value.wasm sha256:333ac5f268475bf1e8a7a26446af82cd05a71dcb27aa4282632eae4f59b32af2 623 kind=2
-module meta meta.wasm sha256:b69adddba816dfe346491c046eeabd530e609038a632610fdd9e6e334b89103b 698 kind=0
+module meta meta.wasm sha256:fef43cc480a9bda59bf3563bafc59efa8bb8b25e24ee767d3a5e150479639c56 688 kind=0
 leaf value 0 "eve.atom/last-atom-domain"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-413984bb1c0f2815"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/last-atom-domain" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

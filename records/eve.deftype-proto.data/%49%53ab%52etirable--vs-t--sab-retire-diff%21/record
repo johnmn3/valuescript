@@ -7,7 +7,7 @@ module value value.wasm sha256:75ad5b0c1870abf816a5f8886f303af2103abce9464792c0a
 module meta meta.wasm sha256:bf14074df21ab5b18ecf121af7277eb6bc2ed9a14301f9c3266cc90ff2efd293 525 kind=0
 module meta.1 meta.1.wasm sha256:4d27ea8d02e8f9e5a59a6b461acc49e3added1f3cca41e3f37a51158c2e29423 594 kind=0
 module meta.2 meta.2.wasm sha256:310f267a4de6d190e18d510cb3c6a6ac48e45a44cb49481f7fee127f9c61e451 594 kind=0
-module meta.3 meta.3.wasm sha256:84de28d99b719f13b2b9c62df378ede1e42479004a3a5e8d7b5c905382224629 821 kind=0
+module meta.3 meta.3.wasm sha256:e3e140c6a8a2527a2a6176790d9d6399772742f6e488189acd858a4cf842daa3 804 kind=0
 leaf value 0 "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/ISabRetirable--vs-t--sab-retire-diff!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

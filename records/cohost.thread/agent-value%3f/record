@@ -2,7 +2,7 @@ vs-record 1
 name cohost.thread/agent-value?
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:37adc26df0ab1cdccd4a9a8c7667e7ffe30d8c00fd772546dd98a9a9f9ea63d6 67
-module meta meta.wasm sha256:d330c7a56b97638100a6f7652f023eae86967323693a2dcfe137142590097da7 744 kind=0
+module meta meta.wasm sha256:a8edb77eeb43ffa6c2347d301e805d14a64d70048107e45e777b93649e794112 728 kind=0
 module fn fn.wasm sha256:8980bb7448965116eeb6dd22666155513a8e36b98aeb1c99d6051d28f0883f21 693 kind=1 arity=65
 leaf meta 0 "cohost.thread/agent-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/agent-value?" ["x"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :op "identical?" ["any" "any"] [6 :const :other] [7 :let "r__gdf2116431716_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf2116431716_0"]]]] [13 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

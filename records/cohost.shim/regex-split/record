@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/regex-split
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d4ca83cfa7e4b704d724eb36d478fe09853b78c8d3c5cce71d52a1805a210655 1097
-module meta meta.wasm sha256:51cb3a8c5abd23d9851951c0abc2a5b26a9a2b81e89e8fa51681fe4df5e3ccae 998 kind=0
-module fn fn.wasm sha256:7f2f33a8529a07d2e071eaac94ec3976fdb389a21813862b22fdfbe7b7f09e45 14569 kind=1 arity=67
+module meta meta.wasm sha256:5d5df78e3966370e6cca785537efeab75f0efaf6a53137e96e9ccc71b01c8181 981 kind=0
+module fn fn.wasm sha256:3fec760e6595a48742f25a0ebef24e21d20fbfd1e55e0ed5b18068d83063a5bf 14368 kind=1 arity=67
 leaf meta 0 "cohost.shim/regex-split"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,34 +84,37 @@ leaf fn 56 "\x02:s"
 leaf fn 57 "\x02:m"
 leaf fn 58 "\x02:from"
 leaf fn 59 "\x02:append"
-leaf fn 60 "atom"
-leaf fn 61 "cohost.shim/Matcher--vs-shape"
-leaf fn 62 "\x02:vs-lay-1349688210"
-leaf fn 63 "vs.core/rt-struct-alloc-t"
-leaf fn 64 "vs.core/rt-struct-set-mut"
-leaf fn 65 "\x02:state"
-leaf fn 66 "seq?"
-leaf fn 67 "seq-to-map-for-destructuring"
-leaf fn 68 "vs.core/num-gt"
-leaf fn 69 "cohost.shim/h-re-find-at"
-leaf fn 70 "\x02:re"
-leaf fn 71 "nth"
-leaf fn 72 "vs.core/num-inc"
-leaf fn 73 "swap!"
-leaf fn 74 "\x01java.lang.IllegalStateException"
-leaf fn 75 "No match found"
-leaf fn 76 "vs.core/num-zero?"
-leaf fn 77 "vs.core/rt-text-subs3"
-leaf fn 78 "conj"
-leaf fn 79 "empty?"
-leaf fn 80 "vs.core/rt-text-subs2"
-leaf fn 81 "seq"
-leaf fn 82 "peek"
-leaf fn 83 "pop"
-leaf fn 84 "vs.core/num-pos?"
-leaf fn 85 "vs.core/num-dec"
-leaf fn 86 "vs.core/num-ge"
-leaf fn 87 "vs.core/num-lt"
+leaf fn 60 "vs.core/rt-ds-lit"
+leaf fn 61 "vs.core/rt-ds-put"
+leaf fn 62 "vs.core/rt-kvmap-ds"
+leaf fn 63 "atom"
+leaf fn 64 "cohost.shim/Matcher--vs-shape"
+leaf fn 65 "\x02:vs-lay-1349688210"
+leaf fn 66 "vs.core/rt-struct-alloc-t"
+leaf fn 67 "vs.core/rt-struct-set-mut"
+leaf fn 68 "\x02:state"
+leaf fn 69 "seq?"
+leaf fn 70 "seq-to-map-for-destructuring"
+leaf fn 71 "vs.core/num-gt"
+leaf fn 72 "cohost.shim/h-re-find-at"
+leaf fn 73 "\x02:re"
+leaf fn 74 "nth"
+leaf fn 75 "vs.core/num-inc"
+leaf fn 76 "swap!"
+leaf fn 77 "\x01java.lang.IllegalStateException"
+leaf fn 78 "No match found"
+leaf fn 79 "vs.core/num-zero?"
+leaf fn 80 "vs.core/rt-text-subs3"
+leaf fn 81 "conj"
+leaf fn 82 "empty?"
+leaf fn 83 "vs.core/rt-text-subs2"
+leaf fn 84 "seq"
+leaf fn 85 "peek"
+leaf fn 86 "pop"
+leaf fn 87 "vs.core/num-pos?"
+leaf fn 88 "vs.core/num-dec"
+leaf fn 89 "vs.core/num-ge"
+leaf fn 90 "vs.core/num-lt"
 inline cohost.shim/cast-message
 inline cohost.shim/cs-object-str
 inline cohost.shim/cs-object?
@@ -123,4 +126,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/regex-split" ["re" "s" "limit"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

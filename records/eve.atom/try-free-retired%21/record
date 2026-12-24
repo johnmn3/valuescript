@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/try-free-retired!
 source vendor/eve/src/eve/atom.cljc
 span sha256:4ec9f2dc26e0e06452f77c8d8dae54488095a10f53e6bfbbdfc38b7db3e3ae83 385
-module meta meta.wasm sha256:daff8c508b2b4fe1597942e98292c56e2b8d8eb9f5b82aea9aa672755db0accf 772 kind=0
-module fn fn.wasm sha256:20ee9d3ab20bc006ad9a775e6b1c03eac36519f08d1898b4a370e860927d1ba4 3331 kind=1 arity=66
+module meta meta.wasm sha256:1c37582d52e30adf632bade8935a98906e1024d84a01c8ddf070946e0abc4dc9 755 kind=0
+module fn fn.wasm sha256:151e79f33015e6de3f64121bb0a379199765379a8720ec58c56147246ead8de3 3249 kind=1 arity=66
 leaf meta 0 "eve.atom/try-free-retired!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,18 +48,15 @@ leaf fn 25 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 26 "vs.core/num-gt"
 leaf fn 27 "vs.core/num-min"
 leaf fn 28 "\x02:epoch"
-leaf fn 29 "vs.core/rt-win-open"
-leaf fn 30 "vs.core/rt-win-q1"
-leaf fn 31 "vs.core/rt-win-q2"
-leaf fn 32 "dissoc"
-leaf fn 33 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 34 "\x02:freed"
-leaf fn 35 "\x02:has-readers"
-leaf fn 36 "\x02:not-retired"
+leaf fn 29 "dissoc"
+leaf fn 30 "vs.core/prog-h-state-swap-plain3"
+leaf fn 31 "\x02:freed"
+leaf fn 32 "\x02:has-readers"
+leaf fn 33 "\x02:not-retired"
 inline eve.atom/get-min-active-epoch
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :root-r] t2]] [:fn [[t0 t1] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/try-free-retired!" ["env" "descriptor-idx"] [1 :let "if_let__0" [2 :let "c__gdf1992258162_0" [3 :any "no-axiom deref"] [4 :let "k__gdf1992258162_0" [5 :var "descriptor-idx"] [6 :let "r__gdf1992258162_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1992258162_0"]]]]] [12 :if [13 :var "if_let__0"] [14 :let "entry" [15 :var "if_let__0"] [16 :let "min-epoch" [17 :call "eve.atom/get-min-active-epoch" [18 :var "env"]] [19 :let "retired-epoch" [20 :let "r__gdf1992258162_1" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf1992258162_1"]]] [26 :if [27 :let "or__0" [28 :any "no-axiom nil?"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "op > on a non-number"]]] [33 :any "op do"] [34 :const :other]]]]] [35 :const :other]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

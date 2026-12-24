@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/row-entries
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5521adc743d7c62569601e859c6be714b6c4fbd9b65d071d11fd1e8067b166c1 234
-module meta meta.wasm sha256:b32816ced081eb0e054e5524f5c930b0d316a8e631626ad70f4eaa224aae30a7 1011 kind=0
+module meta meta.wasm sha256:e1e4827aef21bfa2a3402710cd8b93852bc7ce5fc02e977bc46cbbdc03b66484 987 kind=0
 module value value.wasm sha256:e9855b325cb2534963b15462963565f1834c56c52a3a6944e4f1e926410cb944 521 kind=2
-module meta.1 meta.1.wasm sha256:d007fc0d7a83e6c83b2e292b586a1615b02ec7c911ecfe40571e7607cdc44f5c 704 kind=0
+module meta.1 meta.1.wasm sha256:b40d55db6f531f654f0fa36e8fde594f23dad8472a829a09209e3cdddff500e4 694 kind=0
 module fn fn.wasm sha256:122e2b7f5954ff3ab27dab9974d3a4f8fcf915d6ce1958116086993d581380b6 3518 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/row-entries"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -77,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/row-entries" ["ctx" "boff" "row"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["boff'1" [3 :any "no-axiom vs.core/num-long"]] ["row'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "bp" [6 :call "eve.flat.chunk/batch-parts" [7 :var "ctx'1"] [8 :var "boff'1"]] [9 :let "sh" [10 :let "v__gdf866389854_0" [11 :any "no-axiom vs.core/rt-field"] [12 :let "i__gdf866389854_0" [13 :let "r__gdf866389854_1" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf866389854_1"]]] [19 :let "r__gdf866389854_0" [20 :any "no-axiom vs.core/rt-nth-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--nth--2"] [24 :var "r__gdf866389854_0"]]]]] [25 :let "cols" [26 :any "no-axiom deref"] [27 :any "no-axiom mapv"]]]]]]
 cost none :any 3
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

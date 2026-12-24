@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-typed-array
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9ef476f94248bd66d0cfd1c6da1b0a3fd115f072acf6a3476dab35339fb4615b 363
-module meta meta.wasm sha256:98b60903b9c029e57034241d531480696068ab90daf06197a3ce148e06d1b897 849 kind=0
-module fn fn.wasm sha256:3f93e13e65eb3dc4b1a2ec69f12a74bf56eb3af4538f9c4c4eb9037dea8fd42e 2835 kind=1 arity=67
+module meta meta.wasm sha256:ac340ef980f19655efc7170ae5fe11c0f532c528a78967914d124087e873e8d8 833 kind=0
+module fn fn.wasm sha256:986199475e79c89230389944af0db41c0f162dea39d5f112f184b71970a2e6b2 2551 kind=1 arity=67
 leaf meta 0 "cohost.shim/host-typed-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-typed-array" ["host-fn-name" "zero" "cast"] [1 :let "fallback" [2 :call "cohost.shim/typed-array" [3 :var "zero"] [4 :var "cast"]] [5 :let "if_let__0" [6 :call "cohost.shim/host-fn" [7 :var "host-fn-name"] [8 :const nil]] [9 :if [10 :var "if_let__0"] [11 :let "h" [12 :var "if_let__0"] [13 :fn []]] [14 :var "fallback"]]]]]
 cost none :callee 6
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

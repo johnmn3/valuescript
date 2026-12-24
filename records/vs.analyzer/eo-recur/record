@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-recur
 source src/vs/analyzer.vs
 span sha256:915adb1fb6a6b2460bbe12a2e75ceeae57235a42232e17b706b3938ae266e4a5 735
-module fn fn.wasm sha256:8e2915a5bb7bdae6c8d16b59607a55b325062ca6879503510f5d8607c8780edd 3740 kind=1
+module fn fn.wasm sha256:082ef450d9154fbf41c5ecade7700fbacd53c92b82c27df9d1ac369c01035ac1 3762 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-walk"
@@ -15,15 +15,16 @@ leaf fn 8 "count"
 leaf fn 9 "values-equal"
 leaf fn 10 "nth"
 leaf fn 11 "vs.analyzer/eo-join"
-leaf fn 12 "reset!"
-leaf fn 13 "vs.analyzer/eo-none"
-leaf fn 14 "vs.analyzer/eo-self"
-leaf fn 15 "vs.analyzer/eo-self-ents"
-leaf fn 16 "less-than"
-leaf fn 17 "vs.analyzer/eo-self-used"
-leaf fn 18 "vs.analyzer/eo-fate!"
-leaf fn 19 "vs.core/rt-drop-own"
-leaf fn 20 "vs.analyzer/eo-apply-vals"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/eo-none"
+leaf fn 15 "vs.analyzer/eo-self"
+leaf fn 16 "vs.analyzer/eo-self-ents"
+leaf fn 17 "less-than"
+leaf fn 18 "vs.analyzer/eo-self-used"
+leaf fn 19 "vs.analyzer/eo-fate!"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "vs.analyzer/eo-apply-vals"
 inline vs.analyzer/eo-escape-vals!
 inline vs.analyzer/eo-join-each
 inline vs.analyzer/eo-self-find
@@ -34,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-recur" ["f" "env"] [1 :let "args" [2 :call "vs.analyzer/eo-vals" [3 :var "f"] [4 :const 1] [5 :var "env"]] [6 :let "ls" [7 :any "no-axiom deref"] [8 :let "k" [9 :any "no-axiom count"] [10 :let "top" [11 :if [12 :any "no-axiom ="] [13 :const nil] [14 :any "no-axiom nth"]] [15 :let "kind" [16 :if [17 :any "no-axiom nil?"] [18 :const 2] [19 :any "no-axiom nth"]] [20 :if [21 :any "no-axiom ="] [22 :any "op do"] [23 :if [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom not"] [27 :const :other]] [28 :let "e" [29 :call "vs.analyzer/eo-self-find" [30 :any "no-axiom count"]] [31 :any "op do"]] [32 :any "op do"]]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

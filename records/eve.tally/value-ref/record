@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/value-ref
 source vendor/eve/src/eve/tally.cljc
 span sha256:6b6b59d170491fd4d3dc4e1354abaea9cc0ef7d87d4d0a62a5a472e508bcee4c 497
-module meta meta.wasm sha256:4417a69d992e329b5740af7d03cb44dff8cb55fefd4cd24d7e81811deaefa94e 977 kind=0
+module meta meta.wasm sha256:a43818fe4626d657d445cca1fa70b73880defbf19cab0301991f02a50d94beac 961 kind=0
 module fn fn.wasm sha256:9e348d761f6e80dbabfbc44d1593dc9fd72c5df86604d220c848242f5c60728f 10284 kind=1 arity=68
 leaf meta 0 "eve.tally/value-ref"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/value-ref" ["sio" "blk" "pos" "len"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom =="] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom =="]]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom =="] [13 :if [14 :var "and__1"] [15 :any "no-axiom =="] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "tag" [19 :call "eve.slab-io/read-u8" [20 :var "sio"] [21 :var "blk"] [22 :op "+" ["box" "box"] [23 :var "pos"] [24 :const 2]]] [25 :let "k" [26 :if [27 :any "no-axiom =="] [28 :if [29 :any "no-axiom =="] [30 :const :other] [31 :const nil]] [32 :call "eve.tally/tag-kind" [33 :var "tag"]]] [34 :if [35 :var "k"] [36 :any "vector-items"] [37 :const nil]]]] [38 :const nil]]]
 cost none :any 4
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

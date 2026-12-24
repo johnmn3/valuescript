@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/collect-hamt-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:c08d59c5fd935f05cf556a4e8c4c68ccbb7bcb3a401ad09fe3720e3c31f5fdac 1747
-module meta meta.wasm sha256:9cbffbf0f4016bf2026c5ddc719e3026d75efe0861005b7893d297b67c636566 966 kind=0
+module meta meta.wasm sha256:b083fc3539595b9dd65ea9894915c1b09176a55d33535cf261bda5ec2464eb31 950 kind=0
 module fn fn.wasm sha256:588360ff9c655c6ccbec71ab77cda90eb283f20b20547446c31e4946dccbcb70 1080 kind=1 arity=68
 leaf meta 0 "eve.set/collect-hamt-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/collect-hamt-diff-offsets" ["sio" "old-root" "new-root" "result"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-not-equals"] [7 :var "and__0"]]] [8 :let "walk" [9 :fn []] [10 :any "op call"]] [11 :const nil]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

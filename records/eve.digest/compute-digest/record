@@ -2,7 +2,7 @@ vs-record 1
 name eve.digest/compute-digest
 source vendor/eve/src/eve/digest.cljc
 span sha256:80425d6c441104157fe0bcba1b8f8c5a5d18df51b1c31ed3301aed836f2f839e 935
-module meta meta.wasm sha256:5d54f05366005c4fd26a6c232cf9cedb25ee4d9570a65f17920baecbc7179377 1121 kind=0
+module meta meta.wasm sha256:69db2b2316d4846b66a7896474f77f7cdb75d057040b0b2f88402296a40d27f1 1104 kind=0
 module fn fn.wasm sha256:1ce89b0f362502e561dd21b23e4408f980a996b34bab928af1e36cc8b47a7763 694 kind=1 arity=65
 leaf meta 0 "eve.digest/compute-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.digest/compute-digest" ["v"] [1 :let "vec__0" [2 :call "eve.thread-host/attempt" [3 :fn []]] [4 :let "ok?" [5 :any "no-axiom clojure.core/nth"] [6 :let "words" [7 :any "no-axiom clojure.core/nth"] [8 :if [9 :var "ok?"] [10 :var "words"] [11 :const nil]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

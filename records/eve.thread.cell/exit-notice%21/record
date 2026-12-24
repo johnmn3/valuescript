@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.cell/exit-notice!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:d4e113f2f4b347854eafbb13f12c2140d859158eae1e3df2134380e86deaca3a 129
-module meta meta.wasm sha256:9cfeef96910aa16a4ae8833023785eb16bfa48ba9a4c27013d04dbe524f30819 808 kind=0
+module meta meta.wasm sha256:fd042ccc946e27f1913824521581748a22a00b071b4e32b8dea952e13e273030 791 kind=0
 module fn fn.wasm sha256:b331ca7bc0b9820b16c5d2db3b72b721374e2e99525fc1f6f111d3327be329ea 1168 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/exit-notice!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.cell/exit-notice!" ["m"] [1 :let "if_let__0" [2 :call "eve.thread.cell/find-pool" [3 :let "c__gdf1030679991_0" [4 :any "no-axiom deref"] [5 :let "k__gdf1030679991_0" [6 :let "r__gdf1030679991_1" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1030679991_1"]]] [12 :let "r__gdf1030679991_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1030679991_0"]]]]]] [18 :if [19 :var "if_let__0"] [20 :let "p" [21 :var "if_let__0"] [22 :call "eve.thread.cell/-on-exit!" [23 :var "p"] [24 :var "m"]]] [25 :call "eve.thread.cell/foreign!" [26 :var "m"]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

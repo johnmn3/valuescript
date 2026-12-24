@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/db-product-name
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:0adba1e686f88b80a55ab1ad18c023821e32221d4c222973e5dc2c80319e941d 35
-module meta meta.wasm sha256:774f5d06624a03b858203a907735714ed64a1c69850dedd1f7cecf7bbdd7376b 744 kind=0
+module meta meta.wasm sha256:08f0522a14789e91dacd44839cd1601f8210dda7e39b62fed00103ada882b679 728 kind=0
 module fn fn.wasm sha256:3646c53ea6e97bf5003afb37ac93fed2979d3d5830bbf18659757ef0f16a7d34 423 kind=1 arity=65
 leaf meta 0 "cohost.sql/db-product-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/hexf-of-text
 source src/vs/wasm/encode.vs
 span sha256:04c78b35c1104730f9f96bbeb4710f06228c863dfcf8188a116f69e378a2980f 966
-module fn fn.wasm sha256:fb341b804a914636ff37ce34cd40ac9e9775a1db0161de49595d0d404db11915 2758 kind=1
+module fn fn.wasm sha256:ec92797851140121f38b3799a95fd67f40e746bf197ea1152354d1ea4f46822b 2752 kind=1
 leaf fn 0 "count"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "vs.core/rt-str-byte-at"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/hexf-of-text" ["v"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "pe" [4 :loop [["i" [5 :const 2]]] [6 :if [7 :let "or__0" [8 :any "no-axiom >="] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom ="]]] [13 :var "i"] [14 :recur [15 :any "no-axiom inc"]]]] [16 :let "m" [17 :loop [["i'1" [18 :const 2]] ["m'1" [19 :const :other]]] [20 :if [21 :any "no-axiom >="] [22 :var "m'1"] [23 :let "c" [24 :any "no-axiom vs.core/rt-str-byte-at"] [25 :recur [26 :any "no-axiom inc"] [27 :any "no-axiom +"]]]]] [28 :let "neg" [29 :let "and__0" [30 :any "no-axiom <"] [31 :if [32 :var "and__0"] [33 :any "no-axiom ="] [34 :var "and__0"]]] [35 :let "e" [36 :loop [["i'2" [37 :if [38 :let "and__0'1" [39 :any "no-axiom <"] [40 :if [41 :var "and__0'1"] [42 :let "or__0'1" [43 :var "neg"] [44 :if [45 :var "or__0'1"] [46 :var "or__0'1"] [47 :any "no-axiom ="]]] [48 :var "and__0'1"]]] [49 :any "no-axiom +"] [50 :any "no-axiom inc"]]] ["e'1" [51 :const 0]]] [52 :if [53 :any "no-axiom >="] [54 :var "e'1"] [55 :recur [56 :any "no-axiom inc"] [57 :any "no-axiom +"]]]] [58 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

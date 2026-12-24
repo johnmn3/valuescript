@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/vt-byte
 source src/vs/wasm/encode.vs
 span sha256:605090beabcb7c2c6af082efcf7bcfc8420803d399525d50dc2e6e1f36013070 187
-module fn fn.wasm sha256:c66b72a9a3af5bd66a0e61462b972d0d49e3ec82dc4afa23c38c150f74d82832 1395 kind=1
+module fn fn.wasm sha256:c4258dca8af98b3cf5581a749fc2091db13d523b9e2bf5cd572b9acc34389174 1389 kind=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x02:f64"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/vt-byte" ["t"] [1 :if [2 :any "no-axiom ="] [3 :const 127] [4 :if [5 :any "no-axiom ="] [6 :const 124] [7 :if [8 :any "no-axiom ="] [9 :const 126] [10 :if [11 :any "no-axiom ="] [12 :const 125] [13 :if [14 :any "no-axiom ="] [15 :const 123] [16 :call "vs.wasm.encode/refuse!" [17 :any "str of other than a text and a raw number"]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

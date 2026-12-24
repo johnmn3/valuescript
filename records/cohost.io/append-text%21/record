@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/append-text!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9e43870272e3d2dfabf006e5678389e1d294000dccf07c002cd703a6b146185c 630
-module meta meta.wasm sha256:f25833f9bdcc0e3fca169678098f3b5d83f01eac46daecb53ff0a283290019a3 1075 kind=0
+module meta meta.wasm sha256:886975a09c9324b94bdbdb6789d2075957f75bd65ada7a6a5f1ca940eed4e72c 1059 kind=0
 module fn fn.wasm sha256:eb8ddcbb3d5919369ee36bfb268026cf344882d934745b7ca519e6c2bf027f95 485 kind=1 arity=66
 leaf meta 0 "cohost.io/append-text!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/append-text!" ["w" "t"] [1 :call "cohost.io/append-text-slow!" [2 :var "w"] [3 :var "t"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

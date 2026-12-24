@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/text-writer
 source vendor/cohost/src/cohost/http.cljc
 span sha256:fdb96e09fa5c6565b617f54780f68d932af21708507fcb59fd5d3e5df7e7bf28 120
-module meta meta.wasm sha256:41f9314126c053bd821c0ad5f9527ac46d531510d784acc93999d841989b2e5d 833 kind=0
+module meta meta.wasm sha256:60da737f60658226bfe60f3d403bd9ea201861180e2aafd9345bd298a9db6240 817 kind=0
 module fn fn.wasm sha256:abfa21a6df00da8917a70e5a5ea664d4e6a139b8d1616c886fb98cb4a2fc6c84 661 kind=1 arity=65
 leaf meta 0 "cohost.http/text-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/text-writer" ["out"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -9,8 +9,8 @@ swap!
 update
 vs.core/num-inc
 vs.core/prog-h-def-meta!
+vs.core/prog-h-state-swap-plain4
 vs.core/prog-h-state-swap-stmt3
-vs.core/prog-h-state-swap-stmt4
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

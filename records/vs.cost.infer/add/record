@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/add
 source src/vs/cost/infer.vs
 span sha256:cb6f23aae4ba2128f6ef0de42c7543bc076aec81c427ee96d085b6f3d86d65a6 151
-module fn fn.wasm sha256:d7df54255c097e4a23420400027b0c92d8c5eb8945731b0e93a513e5a2901369 721 kind=1
+module fn fn.wasm sha256:7e3d1a5d6902ccc9016c7566383596b4ca6081c68f0c13b0b94f2cad37dda6ef 786 kind=1
 leaf fn 0 "\x02:rows"
 leaf fn 1 "get"
 leaf fn 2 "\x02:rule"
@@ -10,16 +10,18 @@ leaf fn 3 "\x02:node"
 leaf fn 4 "\x02:lhs"
 leaf fn 5 "\x02:rhs"
 leaf fn 6 "vs.cost.infer/v-of"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "conj"
-leaf fn 9 "\x02:sol"
-leaf fn 10 "vs.cost.infer/total"
-leaf fn 11 "vs.cost.infer/lf-max"
-leaf fn 12 "assoc"
+leaf fn 7 "vs.core/rt-ds-lit"
+leaf fn 8 "vs.core/rt-ds-put"
+leaf fn 9 "vs.core/rt-kvmap-ds"
+leaf fn 10 "conj"
+leaf fn 11 "\x02:sol"
+leaf fn 12 "vs.cost.infer/total"
+leaf fn 13 "vs.cost.infer/lf-max"
+leaf fn 14 "assoc"
 inline vs.cost.infer/raise
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t5 t3 [:any [:no-summary "vs.core/rt-kvmap-own"]] t6] [:Conj t7 [:any [:no-summary "vs.core/rt-kvmap-own"]] t8] [:Get t0 [:key :rows] t7] [:Get t0 [:key :sol] t5] [:Get t5 :nil [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]] [:Get t5 t3 [:or :nil t9]] [:Get t9 [:key :coef] [:or :nil t10]] [:Get t9 [:key :const] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:Seqable t11 t12] [:Seqable t4 t11]] [:fn [[t0 t1 t2 t3 t4] [:any [:arity "assoc" 5]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.cost.infer/add" ["st" "rule" "node" "lhs" "rhs"] [1 :any "no-axiom assoc"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

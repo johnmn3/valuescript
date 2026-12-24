@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/prn*!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9643270c7f7eb9ce84654334a8060219c3082967b21f9c9fc4b1c79d594b1b34 371
-module meta meta.wasm sha256:83b433cc7bec328989eb8a10e6cce5a7174c3b8fb0483cb1f63f725a60d506fd 832 kind=0
+module meta meta.wasm sha256:2d4532409c8ea29e3e523d477fdfda0050f2760eb8368a31cfd9a420f4f64ed8 816 kind=0
 module fn fn.wasm sha256:c3c83d6ed01fbbb442830fee55650411306f20d097b23288a8192d7bbd545ede 4047 kind=1 arity=66
 leaf meta 0 "cohost.io/prn*!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -76,4 +76,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/prn*!" ["x" "more"] [1 :let "w" [2 :call "cohost.io/current-out"] [3 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

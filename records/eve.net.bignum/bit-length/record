@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/bit-length
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:f636b6438fce527fe3602b3c647d51d8ad5524a46f612220de882f7687b5eceb 177
-module meta meta.wasm sha256:41c1d32cd5806692c9fe2e7015334d3debbdf29fd97d43da7b392fca7d581637 742 kind=0
+module meta meta.wasm sha256:3833fe85f1267794d566d0f32191b466c96e4e41a07cb6d3e5c12a0672847cf4 726 kind=0
 module fn fn.wasm sha256:f8b886f29a01b339a029342bdad54be329c2460d657558b41ed7b25c73e0cb2b 1050 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/bit-length"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/bit-length" ["a"] [1 :if [2 :any "no-axiom empty?"] [3 :const 0] [4 :let "top" [5 :any "no-axiom peek"] [6 :op "+" ["raw" "raw"] [7 :op "*" ["raw" "raw"] [8 :const 16] [9 :op "dec" ["raw"] [10 :any "count-receiver"]]] [11 :loop [["t" [12 :var "top"]] ["n" [13 :const 0]]] [14 :if [15 :any "no-axiom vs.core/num-zero?"] [16 :var "n"] [17 :recur [18 :op "quot" ["raw" "raw"] [19 :var "t"] [20 :const 2]] [21 :op "inc" ["raw"] [22 :var "n"]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

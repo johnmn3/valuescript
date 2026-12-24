@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/type-key-of
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:2ec340eb44d21844ea7dbbd60db224bf832bf46300c169854849324dd97cf626 469
-module meta meta.wasm sha256:99834f137f8961041f3051bcc80d22c6dcb72461f5491dae3b1fa23c78371e83 1010 kind=0
+module meta meta.wasm sha256:0c31e321d2bb53c4ea1086a9e5a553f4d98bff396e98823b4fc869dea4beb866 994 kind=0
 module fn fn.wasm sha256:03e55bc1aabc54b37043270c72f9b39a543091e38bba76f17a35ee5dc615bd9b 722 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/type-key-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/type-key-of" ["x"] [1 :if [2 :call "eve.fast-proto/fast-satisfies?-impl" [3 :any "op var"] [4 :var "x"]] [5 :call "eve.deftype-proto.data/-sabp-type-key" [6 :var "x"]] [7 :const nil]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

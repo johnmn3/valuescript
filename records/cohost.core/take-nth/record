@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/take-nth
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2b189d2065fc3d935cd6da9e81b68d4ee177b8ae21eaf6e3bcdfa60bf48275ac 621
-module meta meta.wasm sha256:c4243a195754f3ab4cd632a47c11af3cb1b632526b118d541160e138fef4f577 932 kind=0
+module meta meta.wasm sha256:759fde29ffbeb069fd2af205da5dd427b85c5a0c6fd3fca8ed74ac28cece32f3 1013 kind=0
 module fn fn.wasm sha256:5f3d6d6e03b066eb8e22ad42ddff0f6f914821532c1fb2b89c359f8e7f53f682 550 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:8218eb045ae4f8a3322a0dc02d371723d2166d1510a0b9ca0c119916550dfa02 634 kind=1 arity=66
 leaf meta 0 "cohost.core/take-nth"
@@ -23,8 +23,11 @@ leaf meta 14 "Returns a lazy seq of every nth item in coll.  Returns a stateful\
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-3831c3078cbb79b1"
 leaf fn.1 0 "cohost.shim/new-LazySeq"
 leaf fn.1 1 "lookup-value"
@@ -34,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/take-nth" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

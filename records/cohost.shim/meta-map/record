@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/meta-map
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:cce0eacd68721477eeba9dab3d7296a0c6276a4f6cb6ae3cf26e2533729206d1 147
-module meta meta.wasm sha256:24f83aee6e028ec45295bd301683f27d200355f8213cd3d87008774f3e9b3a86 792 kind=0
+module meta meta.wasm sha256:4dbbd8b965d9803d61743c83c51ba37a82bd00227cea70d510b76b4c4370c91a 775 kind=0
 module fn fn.wasm sha256:169e97069cd735bb2adf62fd8a65c4df28628890f707d8c2cfc5029935163504 2857 kind=1 arity=65
 leaf meta 0 "cohost.shim/meta-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -65,4 +65,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/meta-map" ["m"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom map?"]]] [8 :var "m"] [9 :any "op throw"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

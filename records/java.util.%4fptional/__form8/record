@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Optional/__form8
 source src/java/util/Optional.vs
 span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
-module meta meta.wasm sha256:1b2fb322aeb1982cc16f75b0b1d0a0712e5289432a5c0539eef4f377a1ebe162 1750 kind=0
+module meta meta.wasm sha256:69ddb114e56b38858ec8b875720ab7f65ea8faf75d8d40b13d4340a651e0aff2 1859 kind=0
 leaf meta 0 "java.util.Optional"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -40,9 +40,11 @@ leaf meta 33 "hashCode"
 leaf meta 34 "clo-5113bd64fc68d862"
 leaf meta 35 "toString"
 leaf meta 36 "clo-219ea72a743a6941"
-leaf meta 37 "vs.core/rt-kvmap-own"
-leaf meta 38 "zipmap"
-leaf meta 39 "vs.interop/register-class!"
+leaf meta 37 "vs.core/rt-ds-lit"
+leaf meta 38 "vs.core/rt-ds-put"
+leaf meta 39 "vs.core/rt-kvmap-ds"
+leaf meta 40 "zipmap"
+leaf meta 41 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-fn1
 inline java.util.AbstractCollection/-java-hash
 inline java.util.AbstractCollection/-java-str
@@ -51,4 +53,4 @@ inline java.util.Optional/-present?
 inline java.util.Optional/ofNullable
 inline vs.interop/throw!
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

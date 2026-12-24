@@ -3,7 +3,7 @@ name eve.vec/__form2000036
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
 order 3
-module meta meta.wasm sha256:ab3bf74a35c6f62c6bd8baeb07ff9b225be3bdb99005529477cdd18aaeae5295 934 kind=0
+module meta meta.wasm sha256:f56300eeeac2938d8fa388952e2f0cc22976fa4d14f96a2b718bf24b40974ad1 1035 kind=0
 leaf meta 0 "eve.vec/vec-assoc-n-impl"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,16 +21,19 @@ leaf meta 13 "\x01tail"
 leaf meta 14 "\x01tail-len"
 leaf meta 15 "\x01n"
 leaf meta 16 "\x01v"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "\x02:private"
-leaf meta 19 "zipmap"
-leaf meta 20 "list"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-vec-ds"
+leaf meta 20 "vs.core/rt-vec-lit"
+leaf meta 21 "\x02:private"
+leaf meta 22 "zipmap"
+leaf meta 23 "list"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 inline eve.vec/clone-node!
 inline eve.vec/make-value-block!
 inline eve.vec/node-set!
 inline eve.vec/serialize-element-bytes
 inline eve.vec/tail-offset-calc
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

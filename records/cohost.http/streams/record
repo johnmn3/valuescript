@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/streams
 source vendor/cohost/src/cohost/http.cljc
 span sha256:a3d6c6050a4e4df70611b4af7a61593f017afc712ae3ef3773dff0a1bfe016c6 38
-module meta meta.wasm sha256:4d234875d4cc73b8061a5c87ab7b80af7ede1bbce4bc032f0b3ce3c0c07ef2e1 774 kind=0
-module fn fn.wasm sha256:b34f5bc062e2a12fea5466b0df92483760fd697ac5232607cabad558a8734ec1 1686 kind=1 arity=64
+module meta meta.wasm sha256:8d4997bdf60ba96c96b01dbcb75218f8d92e36ade2aac3561d7a53fb4f681362 757 kind=0
+module fn fn.wasm sha256:fc121bb6b13545c8b2d01af0a51f38eee4bda66335731a6c0a92332c92033f6a 1544 kind=1 arity=64
 leaf meta 0 "cohost.http/streams"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/streams" [] [1 :call "cohost.adapter/byte-streams"]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

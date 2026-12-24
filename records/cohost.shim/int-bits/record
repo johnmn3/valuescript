@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/int-bits
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7297ec1a58baf33943f23eec0b5be39179d46a9e080d4d8ec7fd44a792cb1d9a 175
-module meta meta.wasm sha256:6d13c8306269220892256a20c43ce344832e2ea2da3a07e37b0c7d9f29844851 792 kind=0
+module meta meta.wasm sha256:f4f5d801be5b271c6474e7ebf3051ef79d2e4ee259a67f26d4145197ea899070 775 kind=0
 module fn fn.wasm sha256:4845f68beb6b7dcf1d1452f3d180a63a2357a579f44940ea4290d6597f16c364 1249 kind=1 arity=65
 leaf meta 0 "cohost.shim/int-bits"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/int-bits" ["x"] [1 :if [2 :let "callee__v" [3 :any "op var"] [4 :any "op call"]] [5 :let "callee__v'1" [6 :any "op var"] [7 :any "op call"]] [8 :if [9 :any "no-axiom vs.core/num-integer?"] [10 :var "x"] [11 :call "cohost.shim/d2l" [12 :let "callee__v'2" [13 :any "op var"] [14 :any "op call"]] [15 :const -2147483648] [16 :const 2147483647]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

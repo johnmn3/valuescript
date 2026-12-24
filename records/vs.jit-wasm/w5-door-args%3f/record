@@ -2,20 +2,16 @@ vs-record 1
 name vs.jit-wasm/w5-door-args?
 source src/vs/jit_wasm.vs
 span sha256:953ed848032dfa4c5db572b3f7af1543be5fd293ae128b805940783faeba28f9 181
-module fn fn.wasm sha256:18e582a1047692140b62b7b4ef38be921a35347afef3dc5f873c5efced339554 975 kind=1
+module fn fn.wasm sha256:97f43b2288fa170b700ae8ebbf6c032d66d99c35204bcfa6a92cdef428d70067 823 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.jit-wasm/w5-door-tree?"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t2]] [:Num t3] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] :boolean]]]
-typed 0 any,any,any,long>any fn$t0
-typed 1 any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-door-args?" ["mb" "node" "env" "depth"] [1 :let "n" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.jit-wasm/w5-door-tree?" [10 :var "mb"] [11 :call "vs.jit-wasm/call-arg" [12 :var "node"] [13 :var "i"]] [14 :var "env"] [15 :var "depth"]] [16 :recur [17 :any "no-axiom inc"]] [18 :const :other]] [19 :const :other]]]]]
 cost none :callee 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

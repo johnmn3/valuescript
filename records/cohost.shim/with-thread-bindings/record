@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/with-thread-bindings
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0d3324e53b546264f564529dfc24ec1583287f7334d5cc40312b48ca0f08dffe 127
-module meta meta.wasm sha256:378d8c6c4f37413e6f0256e0c75ea4be3941fb9b52466516e9523e003626cade 769 kind=0
+module meta meta.wasm sha256:71779137f2f1e987d2ef88c57d6a387c40ed4c48db0678989ed381521a641949 752 kind=0
 module fn fn.wasm sha256:c05854307df0587f6f3580f350b82f890b9767c8b99bbb417bf7ba108fc966ba 653 kind=1 arity=66
 leaf meta 0 "cohost.shim/with-thread-bindings"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/with-thread-bindings" ["m" "f"] [1 :any "op try"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

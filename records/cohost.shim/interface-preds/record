@@ -3,7 +3,7 @@ name cohost.shim/interface-preds
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
 module value value.wasm sha256:4a580e176e5ea040a28ff5df32437842f4f04fdee859a22c7a8e0290f8e5bba5 5584 kind=2
-module meta meta.wasm sha256:5d9b04b37a4ded3e365615f9d49ac745e23dfc02256f2f7e80c8f30772880d8e 702 kind=0
+module meta meta.wasm sha256:135643f054c34f391afee1774d5ad715f13646b8bf5acc4fbd4934598c473cba 692 kind=0
 leaf value 0 "cohost.shim/interface-preds"
 leaf value 1 "\x01clojure.lang.IPersistentVector"
 leaf value 2 "vector?"
@@ -171,4 +171,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/interface-preds" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

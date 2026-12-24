@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/open-heap-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:74b373d54575b63bdd43ce3a04fddb6795732ba347d547ba103c63472fa0cc8a 507
-module meta meta.wasm sha256:c3ec99282de64bc2806443cd541a87c396960c30acc04fccdd6310ce6760825c 977 kind=0
-module fn fn.wasm sha256:c00ca30d39a33b2bfd2e6cb7844959033b59794ae1c686b1ae6ca3095e5a18c6 6412 kind=1 arity=65
+module meta meta.wasm sha256:e639bcff085aa30e6995aa5b1309bfa9fb6af54af6de507f822671743563a579 960 kind=0
+module fn fn.wasm sha256:a0aee124d420815d518a099a838c8cfccaae4781275c50f18c140406dd4fcd01 6559 kind=1 arity=65
 leaf meta 0 "eve.atom/open-heap-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -104,9 +104,12 @@ leaf fn 78 "\x02:watches"
 leaf fn 79 "\x02:validators"
 leaf fn 80 "\x02:foreign-policy"
 leaf fn 81 "\x02:throw"
-leaf fn 82 "eve.atom/park-fn"
-leaf fn 83 "eve.tally/register-parker!"
-leaf fn 84 "vs.core/rt-drop-own"
+leaf fn 82 "vs.core/rt-ds-lit"
+leaf fn 83 "vs.core/rt-ds-put"
+leaf fn 84 "vs.core/rt-kvmap-ds"
+leaf fn 85 "eve.atom/park-fn"
+leaf fn 86 "eve.tally/register-parker!"
+leaf fn 87 "vs.core/rt-drop-own"
 inline eve.atom/make-domain-state
 inline eve.atom/mmap-claim-slot!
 inline eve.atom/write-heartbeat!
@@ -117,4 +120,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/open-heap-domain!" ["opts"] [1 :let "sio" [2 :call "eve.deftype-proto.alloc/heap-domain-sio!" [3 :var "opts"]] [4 :let "root-r" [5 :call "eve.region/make-heap-region" [6 :any "op var"]] [7 :let "rmap-r" [8 :call "eve.region/make-heap-region" [9 :any "op var"]] [10 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

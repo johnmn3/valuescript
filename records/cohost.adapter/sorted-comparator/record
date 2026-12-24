@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/sorted-comparator
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:2956bccbe023cc710b8c48c3dc8e4d4adafd03d806e1971b42198683a8a9a081 57
-module meta meta.wasm sha256:78abbba4a7a5c8b87007f182f62d52f02ea828b4ebb8b4a91a687a31d45785d7 756 kind=0
-module fn fn.wasm sha256:a23d4829aa1fc09e0f17e8dc182ea73bcfd848e6afaddd537a205b1162cac57f 1615 kind=1 arity=65
+module meta meta.wasm sha256:9188738d04ec7b6c384d45ba316915360063b8d405441c3667b492974ab5f26a 740 kind=0
+module fn fn.wasm sha256:2f9545fdc216b8d08c3630c6fce134f93ba0cba81531590ba64a2bffe565ca48 1473 kind=1 arity=65
 leaf meta 0 "cohost.adapter/sorted-comparator"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/sorted-comparator" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

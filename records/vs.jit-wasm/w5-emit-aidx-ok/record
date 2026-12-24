@@ -13,9 +13,9 @@ leaf fn 6 "vs.jit.wasm-builder/i32-load"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 8 "vs.jit.wasm-builder/i32-const"
 inline vs.jit-wasm/w5-emit-aidx
-type 1 [:all [t0 t1 t2] [[:Join t1 :long :long] [:Join t2 :long :long]] [:fn [[t0 t1 t2] :keyword]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-aidx-ok" ["mb" "p" "lw"] [1 :any "op do"]]
 cost none :any 1
 layout none
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

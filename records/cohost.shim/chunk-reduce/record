@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/chunk-reduce
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e11e3f0788ca9fcf1b355a15aa65bf8708125c458118ba71dfe87db8752982a2 454
-module meta meta.wasm sha256:7f53522654d62415072e2b2208d66e94192f4d79afd2b801b3f3bde3a5e2fb67 1074 kind=0
+module meta meta.wasm sha256:9f375c0c9e8e25517318e4d4bef6430c3e889ac652dfcfb849d9a2a41a9a5709 1058 kind=0
 module fn fn.wasm sha256:8ee7d31ae30f762b72decb1b63056299c97fb083eb23b12c92e1a3aa9fc69d87 1595 kind=1 arity=67
 leaf meta 0 "cohost.shim/chunk-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/chunk-reduce" ["c" "f" "init"] [1 :let "n" [2 :any "count-receiver"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :var "init"]]] [6 :if [7 :op "<" ["raw" "raw"] [8 :var "i"] [9 :var "n"]] [10 :let "acc'1" [11 :any "op call"] [12 :if [13 :any "no-axiom reduced?"] [14 :var "acc'1"] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :var "acc'1"]]]] [19 :var "acc"]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

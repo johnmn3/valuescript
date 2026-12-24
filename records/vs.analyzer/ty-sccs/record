@@ -2,17 +2,18 @@ vs-record 1
 name vs.analyzer/ty-sccs
 source src/vs/analyzer.vs
 span sha256:847e1dd22983a035e651860970ae348ccdbda6f0a6d620326040c328b16727e3 371
-module fn fn.wasm sha256:e32eeb3f07d3d425d071ff7a44b8daeed9f76456f66882052e5c0cd83c6e7bbb 816 kind=1
+module fn fn.wasm sha256:8dd5f609b4b9af64ca48b2e7f8ac22885920afdc354df0f5b2f3e61950e6f263 834 kind=1
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "atom"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "deref"
-leaf fn 5 "get"
-leaf fn 6 "vs.analyzer/ty-scc-visit!"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "count"
+leaf fn 4 "nth"
+leaf fn 5 "deref"
+leaf fn 6 "get"
+leaf fn 7 "vs.analyzer/ty-scc-visit!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t3 [:any :recursive-type] :long t3] [:Assoc t3 t4 :none t3] [:Counted t0] [:Counted t5] [:Get t1 t4 [:or :nil t5]] [:Get t3 t4 [:or :nil t6]] [:Join t6 t7 t9] [:Join t7 :nil t8] [:Join t7 t10 t7] [:Join t7 t9 t10] [:Seqable t0 t4] [:Seqable t5 t4]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-sccs" ["nodes" "edges"] [1 :let "st" [2 :any "vector-items"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/default-capacity-for-class
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:7dc28dea53521244fa2c3fa1426394e7a6185851a90acffb14686691073c8383 274
-module meta meta.wasm sha256:745b91b5bc8035b87c6471c250ef8be7761bca6a0b9e5cddcbdbc67bcaac32e7 902 kind=0
+module meta meta.wasm sha256:ec5af026de860d58b7f57247b395f73cd1e6c9cf103f45e54f7d86ef38a440eb 886 kind=0
 module fn fn.wasm sha256:3d3934168957d5943bbd9ab517276930f0a0f76cf7222f36099a52dc29719701 1117 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/default-capacity-for-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/default-capacity-for-class" ["class-idx"] [1 :let "caps" [2 :any "op var"] [3 :let "len" [4 :op "count" ["any"] [5 :var "caps"]] [6 :if [7 :let "and__0" [8 :any "no-axiom vs.core/num-ge"] [9 :if [10 :var "and__0"] [11 :op "<" ["raw" "raw"] [12 :var "class-idx"] [13 :var "len"]] [14 :var "and__0"]]] [15 :let "r__gdf1261809429_0" [16 :any "no-axiom vs.core/rt-nth-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--nth--2"] [20 :var "r__gdf1261809429_0"]]] [21 :any "op var"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

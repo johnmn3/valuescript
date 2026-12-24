@@ -2,9 +2,9 @@ vs-record 1
 name eve.deftype-proto.alloc/host-op
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:6661600435d9da6c08eb594bcfc46b7bde0bee729b08a4209637a4129d561396 38
-module meta meta.wasm sha256:4c49d051f0c61d61f16998211b1105318f0ea07b3ccedc92780d393fd05e9932 814 kind=0
+module meta meta.wasm sha256:832329a10208fcbb19193092a9e6e48508a71937301ddf0c538266311b24d64f 797 kind=0
 module value value.wasm sha256:5dce7257dca96598ef0d54cc447e1db6d22f85f6d6802981f08b7f6ddc4d5d2c 526 kind=2
-module meta.1 meta.1.wasm sha256:d7d299754d86bddab4c92fe5df48066209b296d6ec6589d132d8a39924e80e06 714 kind=0
+module meta.1 meta.1.wasm sha256:93368d80a6b1795cff5fb5799a34a8a9fc83c4cd50521941ad651e7080857a8f 704 kind=0
 module fn fn.wasm sha256:21cd0e56fdc5f837cea27f3feb7b1ffd2e220a336d7498a6b0d88ccd1b20d514 601 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/host-op"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/host-op" ["k"] [1 :let "c__gdf607270297_0" [2 :any "no-axiom deref"] [3 :let "k__gdf607270297_0" [4 :var "k"] [5 :let "r__gdf607270297_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf607270297_0"]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

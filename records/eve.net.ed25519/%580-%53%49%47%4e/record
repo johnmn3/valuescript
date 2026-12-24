@@ -2,15 +2,17 @@ vs-record 1
 name eve.net.ed25519/X0-SIGN
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:77a10ccc659ce47f7ac719a3ab130a17b673e02b28294e72b0fbfe1d731c7822 290
-module value value.wasm sha256:78107790787e301b8e22d0ece8ec4724ac13f172a2f44ba7b19c9c3254080889 644 kind=2
-module meta meta.wasm sha256:fc23ddc191360b0565adc4ceeb6486d0ce25a7b505aa29a62be4360c79011656 694 kind=0
+module value value.wasm sha256:e3de4b49e1d1e6dd58df2776838400b545a20e0fcabdf4abd80bc437feff4811 698 kind=2
+module meta meta.wasm sha256:47d6e4b3389be773ceb19d7f2fbf018f988e19c46178162e5874d8ae8d933f16 684 kind=0
 leaf value 0 "eve.net.ed25519/X0-SIGN"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "repeat"
 leaf value 3 "concat"
 leaf value 4 "into"
-leaf value 5 "vs.core/rt-setof-own"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 5 "vs.core/rt-ds-lit"
+leaf value 6 "vs.core/rt-ds-put"
+leaf value 7 "vs.core/rt-setof-ds"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.ed25519/X0-SIGN"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/X0-SIGN" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

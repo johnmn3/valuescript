@@ -2,15 +2,16 @@ vs-record 1
 name eve.thread.fold/core-namespaces
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:2269d837fcdd0226205434bd424a9d667516f68e69d98d7c39f10980721b0227 224
-module value value.wasm sha256:b253985b8ee02146dfba153fe4b69b8f224820c1df4e3ff0f50614d9cede7395 567 kind=2
-module meta meta.wasm sha256:5c47bfac99cfdae2deed458823047fa759052bc5ba0e6f102c9ca046159c76de 878 kind=0
+module value value.wasm sha256:8d52c1227e9c418223a66ccbe749a911e2e500f84894804493e1363ae2eab0c7 587 kind=2
+module meta meta.wasm sha256:dfeadc4170193fe0854ecf65365c9526584cfb7a17b9ad3fc3600d840241dede 868 kind=0
 leaf value 0 "eve.thread.fold/core-namespaces"
 leaf value 1 "clojure.core"
 leaf value 2 "cljs.core"
 leaf value 3 "\x01clojure.core\x00map"
 leaf value 4 "namespace"
-leaf value 5 "set"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 5 "vs.core/rt-vec-lit"
+leaf value 6 "set"
+leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "eve.thread.fold/core-namespaces"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -30,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/core-namespaces" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

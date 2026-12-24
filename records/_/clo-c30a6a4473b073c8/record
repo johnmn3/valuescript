@@ -2,7 +2,7 @@ vs-record 1
 name clo-c30a6a4473b073c8
 source src/java/util/Date.vs
 span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
-module clo-c30a6a4473b073c8 clo-c30a6a4473b073c8.wasm sha256:34bd3967a71f58cee7cd3b0c6785e83d6b76240bee293417eb35aac05d292b8e 4387 kind=1 cid=clo-c30a6a4473b073c8 capc=0 argc=3 arity=67
+module clo-c30a6a4473b073c8 clo-c30a6a4473b073c8.wasm sha256:369eda1fe736e999f3705857ad865bf30f648160121d7978f59f9d5ea6306d6c 4478 kind=1 cid=clo-c30a6a4473b073c8 capc=0 argc=3 arity=67
 leaf clo-c30a6a4473b073c8 0 "java.util.TimeZone/-default"
 leaf clo-c30a6a4473b073c8 1 "lookup-value"
 leaf clo-c30a6a4473b073c8 2 "deref"
@@ -32,9 +32,12 @@ leaf clo-c30a6a4473b073c8 25 "\x02:dst"
 leaf clo-c30a6a4473b073c8 26 "\x02:rule"
 leaf clo-c30a6a4473b073c8 27 "\x02:names"
 leaf clo-c30a6a4473b073c8 28 "vs.core/rt-vec-lit"
-leaf clo-c30a6a4473b073c8 29 "greater-than"
-leaf clo-c30a6a4473b073c8 30 "java.util.TimeZone/-in-dst?"
-leaf clo-c30a6a4473b073c8 31 "\x02:millis"
-leaf clo-c30a6a4473b073c8 32 "java.util.Date"
+leaf clo-c30a6a4473b073c8 29 "vs.core/rt-ds-lit"
+leaf clo-c30a6a4473b073c8 30 "vs.core/rt-ds-put"
+leaf clo-c30a6a4473b073c8 31 "vs.core/rt-kvmap-ds"
+leaf clo-c30a6a4473b073c8 32 "greater-than"
+leaf clo-c30a6a4473b073c8 33 "java.util.TimeZone/-in-dst?"
+leaf clo-c30a6a4473b073c8 34 "\x02:millis"
+leaf clo-c30a6a4473b073c8 35 "java.util.Date"
 layout value collection
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

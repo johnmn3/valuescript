@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/multifn?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:b57f78725de126ce5e43b2f89368b62e7f24a35f9be70efb2b36eaa7d4ddca48 39
-module meta meta.wasm sha256:eff731f5861cca4627a4318a22c78842b488dcda36d3180ba41c35227c68f41d 738 kind=0
-module fn fn.wasm sha256:8a4b6199690d343d66facd8d32a70123dd94017bec3744ef1453eed8d02b4e9c 1606 kind=1 arity=65
+module meta meta.wasm sha256:9a092ddc5fef0030648e91dde56fa4d684c486fde7e223bb806e1b5239c3bfca 722 kind=0
+module fn fn.wasm sha256:42a7a34f6a7b903490f3dc8f2ae242deda67f9fad3afb0b6d1f37d894b79c797 1464 kind=1 arity=65
 leaf meta 0 "cohost.adapter/multifn?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/multifn?" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

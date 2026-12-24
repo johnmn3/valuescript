@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/full-decodes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0cba1038957d3d108e3e3c92e336ca980fc7952851ae0d09b6e87118868599ee 207
-module meta meta.wasm sha256:ce0bb5ddcfd9c3341cd7394ad34c5d59afad2c2108c21b744ab5076937870801 1011 kind=0
+module meta meta.wasm sha256:c4aaca9787b6ee90e3c945a57491a10d71e135f2fcc886544263d1d860b78500 995 kind=0
 module fn fn.wasm sha256:5516a29ff62d3b2daa34c43d579f9e7865c45374dddf02c2d7356e01021691ba 1132 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/full-decodes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/full-decodes" ["h"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

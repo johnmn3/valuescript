@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/socket-local-port
 source vendor/cohost/src/cohost/io.cljc
 span sha256:29939642edc8cfe47ab2155b413dcda90d116276a75efede9e734f5878392bae 56
-module meta meta.wasm sha256:d00827c95a21e29554f08e04bf54d9a753736666aca451f341b4f15785a79818 746 kind=0
+module meta meta.wasm sha256:295623fe783608f87170e13f9eb3ae066c4af8fb48e39a4067eef5d42b527768 730 kind=0
 module fn fn.wasm sha256:3930c5a6ef9c5171f701f7e33c79f61b227530204b2740f0edab1ce2be7e2d8d 599 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-local-port"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/socket-local-port" ["s"] [1 :let "c__gdf562125040_0" [2 :any "no-axiom deref"] [3 :let "r__gdf562125040_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf562125040_0"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

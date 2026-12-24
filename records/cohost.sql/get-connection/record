@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/get-connection
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:6240253bca116cc1093b58bbb6c9e13c9e0707ed2b7c9435b7ff8db01a81b5d8 327
-module meta meta.wasm sha256:6d73b158f38edf90424f90354487442958feeb1d602d91cfcca0935937a97fdf 914 kind=0
-module fn fn.wasm sha256:951edf879e8d453374b56262538075b204e9c4428f107d414d3b708f2cc1ae22 2156 kind=1 arity=66 rest=1
+module meta meta.wasm sha256:d0388db2eb434306ff37ac672feb500a1cc8bcc20575d343886c948254df604c 898 kind=0
+module fn fn.wasm sha256:6c192ea31f39a3669032783ab8f4dfa82d142fba84295d9893f4e41bc3feef59 2000 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.sql/get-connection"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/get-connection" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

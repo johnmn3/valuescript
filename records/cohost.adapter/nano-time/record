@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/nano-time
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:7ca533f9496498a05e6dc12081bca2e8b301742bc4fe752b9d8fc2a79b073cde 38
-module meta meta.wasm sha256:04d748913e8a7a6e413617bb0ac9c7da2109e477433393e5bc16573a91ca4a4f 724 kind=0
-module fn fn.wasm sha256:3ea85b99d7f9a6d1aa5d4afa2fa968d947797886d9c3dfdb1eb19044d1751f50 1585 kind=1 arity=64
+module meta meta.wasm sha256:24d12c95f701b521cbae2cba7b694902e6310ce5d6567219ec73f29388100545 708 kind=0
+module fn fn.wasm sha256:bcabb82df77f7556ff7d69d0f0523a8035eb0846913edd981d5fc487f018956a 1443 kind=1 arity=64
 leaf meta 0 "cohost.adapter/nano-time"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/nano-time" [] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

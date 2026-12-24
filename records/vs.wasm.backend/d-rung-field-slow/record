@@ -29,9 +29,9 @@ leaf fn 22 "vs.compiler-utils/dsl-list3"
 leaf fn 23 "vs.wasm.backend/d-lng-of"
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-rung-field-slow" ["cx" "node" "env" "t"] [1 :let "noff" [2 :call "vs.jit-wasm/wasm-intern-str" [3 :const :other]] [4 :if [5 :any "no-axiom <"] [6 :call "vs.wasm.backend/gap!" [7 :const :other]] [8 :call "vs.compiler-utils/dsl-list3" [9 :any "op quote"] [10 :call "vs.compiler-utils/dsl-list3" [11 :any "op quote"] [12 :var "t"] [13 :call "vs.wasm.backend/dcall-form" [14 :var "cx"] [15 :call "vs.compiler-utils/dsl-list1" [16 :call "vs.wasm.backend/d-field-slow" [17 :var "cx"] [18 :var "node"] [19 :var "env"] [20 :var "t"]]] [21 :var "noff"] [22 :call "vs.jit-wasm/wu-fi-d1"]]] [23 :call "vs.wasm.backend/d-lng-of" [24 :var "t"]]]]]]
 cost none :callee 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

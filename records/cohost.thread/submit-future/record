@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/submit-future
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:4f9c756fb8c23c54d92ec39088072136cfb98bd40dd9910b76dc571b52ee3d44 522
-module meta meta.wasm sha256:25e8d92e571a050f251ff01db64abc1f65c6b58a6c4d8ca4999bbbf6d9d1d72a 1033 kind=0
-module fn fn.wasm sha256:52fd0d34a25f154fdcccb7685cc31afb78cfc6d9993b39381c663bc17d067a92 3791 kind=1 arity=66
+module meta meta.wasm sha256:9e867ec701b652ca67fdd35b51501aef7f5d95eac834219d44948371a1e5752b 1017 kind=0
+module fn fn.wasm sha256:0022128db12f7da41cf317939f84d1fd9efc3436a30d98ac15ad7c5026f671a8 3425 kind=1 arity=66
 leaf meta 0 "cohost.thread/submit-future"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,15 +61,12 @@ leaf fn 35 "str"
 leaf fn 36 "\x02:new-exception"
 leaf fn 37 "\x02:cohost/class"
 leaf fn 38 "cohost.adapter/ex-info*"
-leaf fn 39 "vs.core/rt-win-open"
-leaf fn 40 "vs.core/rt-win-q1"
-leaf fn 41 "vs.core/rt-win-q2"
-leaf fn 42 "\x02:queue"
-leaf fn 43 "cohost.thread/q-conj"
-leaf fn 44 "make-fn-value"
-leaf fn 45 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 46 "cohost.thread/ensure-workers!"
-leaf fn 47 "cohost.thread/signal-workers!"
+leaf fn 39 "\x02:queue"
+leaf fn 40 "cohost.thread/q-conj"
+leaf fn 41 "make-fn-value"
+leaf fn 42 "vs.core/prog-h-state-swap-plain3"
+leaf fn 43 "cohost.thread/ensure-workers!"
+leaf fn 44 "cohost.thread/signal-workers!"
 inline cohost.thread/new-future*
 inline cohost.thread/submit!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Get t0 [:key :ctl] [:atom t12]] [:Get t0 [:key :ctl] [:atom t2]] [:Get t0 [:key :ctl] [:atom t4]] [:Get t0 [:key :ctl] [:atom t7]] [:Get t0 [:key :ctl] [:atom t9]] [:Get t0 [:key :queue] t13] [:Get t0 [:key :size] t14] [:Get t2 :keyword t3] [:Get t2 [:key :running] t6] [:Get t2 [:key :shutdown] t11] [:Get t4 [:key :bell] t5] [:Get t7 [:key :shutdown] t8] [:Get t9 [:key :shutdown] t10] [:Num t3]] [:fn [[t0 [:fn [[] t1]]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
@@ -77,4 +74,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/submit-future" ["ex" "f"] [1 :let "fut" [2 :call "cohost.thread/new-future*"] [3 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

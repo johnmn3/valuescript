@@ -3,7 +3,7 @@ name cohost.shim/utc-tz
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f3893a7c67771db95fcb8962a3cad404d1c82a6c1c137e0a320a535361c014e6 40
 module value value.wasm sha256:b75733897f0565f9968758f9a7cddf8f6fd292108aeb52c7318c83f4f580fc32 656 kind=2
-module meta meta.wasm sha256:c15ab5cbb2ca9d14588bf6615a382674313d2be9dd961f9326e896f03371ca23 684 kind=0
+module meta meta.wasm sha256:e6b4a44448e4f21b2f3a66904fb514e030aa2d1530f42899e5812bf32582c874 674 kind=0
 leaf value 0 "cohost.shim/utc-tz"
 leaf value 1 "cohost.shim/TZVal--vs-shape"
 leaf value 2 "lookup-value"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/utc-tz" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

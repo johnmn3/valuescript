@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/lock-acquire!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d89d4525538f01a7326f16af9c6ee9d80d1db0bb17dd165404409de99ea5bf03 356
-module meta meta.wasm sha256:c91597a6c7e3525bb44edb7226a2b57839e03591c32b094df187bf0d034d0271 802 kind=0
-module fn fn.wasm sha256:ee32e72d84fe1641ad714df240f9d1f7a6302638b61267faa049e7f1773c3f59 3386 kind=1 arity=65
+module meta meta.wasm sha256:85d3b02dc571f3752e5a7fc0bfa134535cdf850d1d59a8a9fac9cdeabb3cd274 785 kind=0
+module fn fn.wasm sha256:f50968f898f4726771ed08886d54672ab5e24a266324f004ca7f33d6ebb4ea1c 3102 kind=1 arity=65
 leaf meta 0 "cohost.shim/lock-acquire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/lock-acquire!" ["x"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,17 +2,18 @@ vs-record 1
 name java.text.SimpleDateFormat/-match-names
 source src/java/text/SimpleDateFormat.vs
 span sha256:f6bff9b5d58bbaa531155d890fc1494348a14b47b35b9c00c2feb099db9810bf 486
-module fn fn.wasm sha256:483cf8aa95e0cb63985051bcb90b894676174a8d853b14ac9a0036d80e3a5da0 1537 kind=1 arity=67
+module fn fn.wasm sha256:3f8360e6008cbad8620641df5ae847fa63f54b78233fe1730fdcfeb26c82e30e 1559 kind=1 arity=67
 leaf fn 0 "subs"
 leaf fn 1 "clojure.string/lower-case"
 leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "greater-than"
-leaf fn 5 "less-or-equal"
-leaf fn 6 "values-equal"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "nth"
+leaf fn 5 "greater-than"
+leaf fn 6 "less-or-equal"
+leaf fn 7 "values-equal"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join :nil [:tuple t2 :long] t1] [:Join [:or :long :nil] [:or :nil t2] [:or :nil t2]] [:Seqable t0 t3]] [:fn [[:string :long t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.text.SimpleDateFormat/-match-names" ["s" "k" "names"] [1 :let "low" [2 :call "clojure.string/lower-case" [3 :any "no-axiom subs"]] [4 :loop [["j" [5 :const 0]] ["best" [6 :const nil]] ["blen" [7 :const 0]]] [8 :if [9 :any "no-axiom >="] [10 :if [11 :any "no-axiom nil?"] [12 :const nil] [13 :any "vector-items"]] [14 :let "nm" [15 :call "clojure.string/lower-case" [16 :any "no-axiom nth"]] [17 :let "l" [18 :any "no-axiom count"] [19 :if [20 :let "and__0" [21 :any "no-axiom >"] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom <="] [26 :if [27 :var "and__1"] [28 :any "no-axiom ="] [29 :var "and__1"]]] [30 :var "and__0"]]] [31 :recur [32 :any "no-axiom +"] [33 :var "j"] [34 :var "l"]] [35 :recur [36 :any "no-axiom +"] [37 :var "best"] [38 :var "blen"]]]]]]]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

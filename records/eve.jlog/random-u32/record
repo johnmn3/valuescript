@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/random-u32
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d320160a40d147b650d44bfe7c1d91c32e8f124d7e9bef1ddbf421f2ef1c3c2a 153
-module meta meta.wasm sha256:9d6e7c13fe84201ccce4b99e73fa6f323ffb596f1cabcb28cd7aec1cd32db163 774 kind=0
+module meta meta.wasm sha256:2d57e633c2c8617f5baed52c8db412ddd762b022bb01e6bd39d66b68a4f33e4b 757 kind=0
 module fn fn.wasm sha256:8c6cebf115bc52850cfb3472a77f1a1cd8b65aacddc7615912f5c5c5d1cdd3f3 1361 kind=1 arity=64
 leaf meta 0 "eve.jlog/random-u32"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/random-u32" [] [1 :let "vec__0" [2 :call "eve.process/random-bytes" [3 :const 4]] [4 :let "a" [5 :any "no-axiom clojure.core/nth"] [6 :let "b" [7 :any "no-axiom clojure.core/nth"] [8 :let "c" [9 :any "no-axiom clojure.core/nth"] [10 :let "e" [11 :any "no-axiom clojure.core/nth"] [12 :call "eve.int32/i32" [13 :any "op bit-or on a non-number"]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

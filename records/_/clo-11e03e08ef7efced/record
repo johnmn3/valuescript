@@ -1,0 +1,13 @@
+vs-record 1
+name clo-11e03e08ef7efced
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:c83ef23cd1b82719c59edf95d68482c5a0bad54fd1dfcac54ba8dc033b482079 334
+module clo-11e03e08ef7efced clo-11e03e08ef7efced.wasm sha256:9efec4daa31c573438f1e479ee5a5824337b30dbbc002ddc9b46f507c4108b24 766 kind=1 cid=clo-11e03e08ef7efced capc=1 argc=1 arity=66
+leaf clo-11e03e08ef7efced 0 "\x02:queued"
+leaf clo-11e03e08ef7efced 1 "vs.core/rt-get-door"
+leaf clo-11e03e08ef7efced 2 "vs.core/prog--get--2"
+leaf clo-11e03e08ef7efced 3 "vs.core/rt-reset-door"
+leaf clo-11e03e08ef7efced 4 "vs.core/prog--reset!--2"
+leaf clo-11e03e08ef7efced 5 "assoc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

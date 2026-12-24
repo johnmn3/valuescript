@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/input-stream-over-bytes
 source vendor/cohost/src/cohost/io.cljc
 span sha256:88a22db9f2f8bc402f3364253b5cedcc8730271b3bcbca4ac43a2bbc3261e3c0 104
-module meta meta.wasm sha256:53a91426d435c7067080b95e02997feabf6994d836ce10b848d8972f4cc2cae9 775 kind=0
-module fn fn.wasm sha256:5d882a6fc1a234ac87f2905bb22b68957b0119bd8833e254548ad48e92600767 612 kind=1 arity=66
+module meta meta.wasm sha256:966656be4520b235febef8d5ee2e73f789c558f8d57e792da4eb0d6ac8dbcc4d 758 kind=0
+module fn fn.wasm sha256:c0e3f155570480b655b743d8801033c4fdaff06c9b9957709a900ddbde23e7bd 597 kind=1 arity=66
 leaf meta 0 "cohost.io/input-stream-over-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/input-stream-over-bytes" ["kind" "bs"] [1 :call "cohost.io/value" [2 :var "kind"] [3 :any "no-axiom atom"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

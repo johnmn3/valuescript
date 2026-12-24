@@ -1,0 +1,31 @@
+vs-record 1
+name clo-d6637f146e23070e
+source vendor/eve/src/eve/fsync.cljc
+span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
+module clo-d6637f146e23070e clo-d6637f146e23070e.wasm sha256:4f118bd0e9bc7001bbafedf50d5dc948a1122fa312021bca28edba9b78b71985 2003 kind=1 cid=clo-d6637f146e23070e capc=1 argc=2 arity=67
+leaf clo-d6637f146e23070e 0 "nth"
+leaf clo-d6637f146e23070e 1 "eve.fsync/EXT4_SUPER_MAGIC"
+leaf clo-d6637f146e23070e 2 "lookup-value"
+leaf clo-d6637f146e23070e 3 "eve.fsync/XFS_SUPER_MAGIC"
+leaf clo-d6637f146e23070e 4 "vs.core/rt-ds-lit"
+leaf clo-d6637f146e23070e 5 "vs.core/rt-ds-put"
+leaf clo-d6637f146e23070e 6 "vs.core/rt-setof-ds"
+leaf clo-d6637f146e23070e 7 "contains?"
+leaf clo-d6637f146e23070e 8 "=="
+leaf clo-d6637f146e23070e 9 "vs.core/rt-vec-lit"
+leaf clo-d6637f146e23070e 10 "eve.fsync/trusted"
+leaf clo-d6637f146e23070e 11 "deref"
+leaf clo-d6637f146e23070e 12 "vs.core/rt-get-door"
+leaf clo-d6637f146e23070e 13 "vs.core/prog--get--2"
+leaf clo-d6637f146e23070e 14 "vs.core/num-equals"
+leaf clo-d6637f146e23070e 15 "conj"
+leaf clo-d6637f146e23070e 16 "vs.core/rt-win-open"
+leaf clo-d6637f146e23070e 17 "vs.core/rt-win-q1"
+leaf clo-d6637f146e23070e 18 "vs.core/rt-win-q2"
+leaf clo-d6637f146e23070e 19 "assoc"
+leaf clo-d6637f146e23070e 20 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-d6637f146e23070e 21 "dissoc"
+leaf clo-d6637f146e23070e 22 "vs.core/prog-h-state-swap-plain3"
+leaf clo-d6637f146e23070e 23 "vs.core/num-inc"
+layout value collection
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

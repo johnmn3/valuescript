@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/class-token
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9a8315968401f06b41055d2e201bc5f1f69e55604e87dc8362c741af85840019 46
-module meta meta.wasm sha256:9f4e07b3bdc94a8887e849543d7d178a37cadd4a6d31b33601a7407b655640b4 734 kind=0
+module meta meta.wasm sha256:168b43a183c3d462b916a83372af2ed26525d6d5c37f83b233cb7661f7098689 718 kind=0
 module fn fn.wasm sha256:f3511aaa7b5b551f1bd4fe31979f412c8a92e13ad05d34487be66cd9307df1dc 2543 kind=1 arity=65
 leaf meta 0 "cohost.io/class-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/class-token" ["x"] [1 :let "c__gdf378375070_0" [2 :any "op var"] [3 :let "k__gdf378375070_0" [4 :call "cohost.io/kind-of" [5 :var "x"]] [6 :let "r__gdf378375070_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf378375070_0"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

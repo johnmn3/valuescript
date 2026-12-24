@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/==
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5addc254c213940ddb3fc294cc750bbfd6dac7fd4c8eef365bc3cc2c07f56e3d 485
-module meta meta.wasm sha256:36a0161b1a742e93def5c82b4e1d009c87b143bbc1f7ac1d728ef725943a3119 1001 kind=0
+module meta meta.wasm sha256:3b2a6bc702ae8536f56fb5c26ecceed4450cebc75b33c7b09e738bcfda504acb 1082 kind=0
 module fn fn.wasm sha256:fbaaca746484c27b048985eb5a0a028ae8301526ff789b004a3d2f16f7b27ac0 427 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:83b73e0324102f16e0242ebc9d5067552f0ed5af780d7e5ebdbdbd2d7d19240f 483 kind=1 arity=66
 leaf meta 0 "cohost.core/=="
@@ -26,12 +26,15 @@ leaf meta 17 "\x02:inline"
 leaf meta 18 "clo-17bd5a5187cf5a9f"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
-leaf meta 21 "merge"
-leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf meta 21 "vs.core/rt-ds-lit"
+leaf meta 22 "vs.core/rt-ds-put"
+leaf meta 23 "vs.core/rt-kvmap-ds"
+leaf meta 24 "merge"
+leaf meta 25 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "cohost.shim/Numbers-equiv"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0] :boolean] [[t1 t2] :boolean] [[t3 t4 & t5] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/==" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

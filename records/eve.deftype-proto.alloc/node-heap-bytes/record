@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/node-heap-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:dbfb34214a45426ac8542517830431ddc48a0d8ff9f130838014f529a713a3f0 289
-module meta meta.wasm sha256:2414b8efc77cadb60b0be95d85234f242e758876fb46172fbe06afbf13f0df80 1101 kind=0
+module meta meta.wasm sha256:2511cc402d5c1c42b463b676e7e02ea226768b12adf716cfea8ea12f6770fe3a 1081 kind=0
 module fn fn.wasm sha256:5f66fe8cb3c0326143a16190d0ddc3d430f63237554b36b7c4ab522d327bdce7 1983 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/node-heap-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/node-heap-bytes" ["ctx" "slab-off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["slab-off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "ci" [5 :any "no-axiom vs.core/num-ushr"] [6 :call "eve.mem/-heap-bytes" [7 :any "no-axiom clojure.core/aget"]]]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

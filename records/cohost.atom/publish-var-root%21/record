@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/publish-var-root!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:ae7af2606774a36b3e159fddbdf27abb6f3787011e7dbdb24e04607511750db2 540
-module meta meta.wasm sha256:12227a1594a6e7ded72f4e685a73387f9f964d9b0384c044d06e2090c46e5534 1117 kind=0
+module meta meta.wasm sha256:25a62add3ca014aa2cf8ba3303dba3b0c1c987680af2780dca1eb8738e2d58fa 1101 kind=0
 module fn fn.wasm sha256:b43f056648c0063711671ccb0505a901e0646c9e672e5d7d340fc84c1c080b41 1327 kind=1 arity=67
 leaf meta 0 "cohost.atom/publish-var-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/publish-var-root!" ["ns-sym" "var-sym" "root"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

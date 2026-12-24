@@ -2,8 +2,8 @@ vs-record 1
 name cohost.hosts.vs/re-walk
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:78e71cdcc2f2a894057c80130910c2a6d527f12a52b4acabef6e143e0b63be9c 850
-module meta meta.wasm sha256:f4fbe1fb5288d62fc575c034a84497a46cece2f888fa03d208790fc5e7a02208 956 kind=0
-module fn fn.wasm sha256:a4e27f1bfe95b41438dab9c8a69b1bb3bbda5aa704704aabcf51503182461a60 3548 kind=1 arity=67
+module meta meta.wasm sha256:7a519e5e2e097974c6bceb43580e1904aac5fda326ff604956096a2290d28825 939 kind=0
+module fn fn.wasm sha256:11b8beeee726ff54acbc75fad5c843b0c01b27008408d50f0b561146bf562429 3540 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/re-walk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.hosts.vs/re-walk" ["re" "s" "base"] [1 :let "sub" [2 :if [3 :any "no-axiom vs.core/num-zero?"] [4 :var "s"] [5 :any "no-axiom vs.core/rt-text-subs2"]] [6 :let "ms" [7 :any "no-axiom re-seq"] [8 :if [9 :any "no-axiom nil?"] [10 :op "vector" []] [11 :let "ms'1" [12 :any "no-axiom vec"] [13 :let "parts" [14 :call "clojure.string/split" [15 :var "sub"] [16 :var "re"] [17 :const -1]] [18 :let "n" [19 :op "count" ["any"] [20 :var "ms'1"]] [21 :let "skip0" [22 :op "<" ["raw" "raw"] [23 :any "count-receiver"] [24 :op "inc" ["raw"] [25 :var "n"]]] [26 :loop [["k" [27 :const 0]] ["pos" [28 :const 0]] ["pi" [29 :const 0]] ["out" [30 :op "vector" []]]] [31 :if [32 :any "no-axiom vs.core/num-ge"] [33 :var "out"] [34 :let "m" [35 :let "r__gdf101322610_0" [36 :any "no-axiom vs.core/rt-nth-door"] [37 :if [38 :any "no-axiom vs.core/rt-same?"] [39 :any "no-axiom vs.core/prog--nth--2"] [40 :var "r__gdf101322610_0"]]] [41 :let "g" [42 :if [43 :any "no-axiom string?"] [44 :any "vector-items"] [45 :any "no-axiom vec"]] [46 :let "z" [47 :let "and__0" [48 :var "skip0"] [49 :if [50 :var "and__0"] [51 :any "no-axiom vs.core/num-zero?"] [52 :var "and__0"]]] [53 :let "start" [54 :if [55 :var "z"] [56 :const 0] [57 :op "+" ["raw" "raw"] [58 :var "pos"] [59 :any "count-receiver"]]] [60 :let "end" [61 :op "+" ["raw" "raw"] [62 :var "start"] [63 :any "count-receiver"]] [64 :recur [65 :op "inc" ["raw"] [66 :var "k"]] [67 :var "end"] [68 :if [69 :var "z"] [70 :var "pi"] [71 :op "inc" ["raw"] [72 :var "pi"]]] [73 :let "t__tdf101322610_2" [74 :var "out"] [75 :let "x__tdf101322610_2" [76 :any "vector-items"] [77 :op "conj" ["any" "any"] [78 :var "t__tdf101322610_2"] [79 :var "x__tdf101322610_2"]]]]]]]]]]]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

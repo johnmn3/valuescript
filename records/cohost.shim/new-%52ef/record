@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/new-Ref
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:32c45d58a952b129174ce346187011f32854e13f417952a685caffa72395d51a 79
-module value value.wasm sha256:774d95e97d56636d4d1b59f73a01a5b5013b46fc54946627183ac2c9a415dee9 2659 kind=2
+module value value.wasm sha256:52b8e913e2d76ae37855101dc4f944eec37d04e174b5b894c81772c903b84200 2375 kind=2
 module meta meta.wasm sha256:a3859ae484966bf1cb468c1a8209c75bfc5cdd9328b8a0355e89c331fd20cc00 484 kind=0
 leaf value 0 "cohost.shim/new-Ref"
 leaf value 1 "clo-33e291cd58974e1a"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/new-Ref" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

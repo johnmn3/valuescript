@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/decimal?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7664edfeba905e7f4e60f7aea32f949a18a724a182672089bcd45b7e29dc0a0d 160
-module meta meta.wasm sha256:c11a3d3646d2abed25eb93b9f4ffe882c52daeef5e8fbdd436c31070a190977e 836 kind=0
+module meta meta.wasm sha256:1acd4f394546817c58b4d3fb6ed364ec629b64490610eb103dfb7627648f693c 917 kind=0
 module fn fn.wasm sha256:f76dd555d487f0330955e2ae014f139dcc3b0a4f02213d55bace546f1ae5aaa1 482 kind=1 arity=65
 leaf meta 0 "cohost.core/decimal?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns true if n is a BigDecimal"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01java.math.BigDecimal"
 leaf fn 1 "cohost.shim/instance-of?"
 inline cohost.core/is$java_math_BigDecimal
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/decimal?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -4,9 +4,9 @@ source src/vs/core.vs
 span sha256:c9c485edf405bf8b6d2e7e738e1eda1e4a740e99705b10d78d3ea12dd24e41b5 1715
 module fn fn.wasm sha256:0fcc4c498fde7658e5812a5b16af9fe9086ebb631fde5b6350f8df1a9c79029c 3819 kind=1
 module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3c700ef4714a021a75e0441ced57acca0d0b7e0f8b30e7 485 kind=1 cid=clo-28c8901af02825a9 capc=1 argc=1
-module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
-module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:80a14d1e3b33be0fdeea5f09e39bb7952ffb261d5d5d7aa1b3a0241d00cf5ca5 752 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
-module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:7b8f833b4a2238222d731913f4408e9e6f1dfb8c66a1d042e31da405fb67008d 2417 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
+module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:d0b7d86f1d3066f74912a737a3c1cd25239b1858543195e0376cd23ff9249f9b 385 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
+module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:2ed9072beb4178d059508d3f5d1e019a6728d08e7f9e4b3c8048fc24cf8095fa 750 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
+module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:46aa39dc25caf882f6cba5ab88c68b767bfd6579f55eee1ea43e50b1e2145f1d 2397 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
 module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:c1b527ce8c1ab96645bbbdcfd3f434a190e53d8f215919eb855c1916fcf9e4e8 391 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
 leaf fn 0 "clo-28c8901af02825a9"
 leaf fn 1 "identity"
@@ -29,6 +29,7 @@ leaf fn 17 "vs.core/prog--next"
 leaf clo-28c8901af02825a9 0 "clo-2cf8bce5e31ddba1"
 leaf clo-28c8901af02825a9 1 "clo-9b7790a347cb854f"
 leaf clo-28c8901af02825a9 2 "try-runtime"
+leaf clo-2cf8bce5e31ddba1 0 "vs.core/rt-vec-lit"
 leaf clo-9b7790a347cb854f 0 "vs.core/rt-map?"
 leaf clo-9b7790a347cb854f 1 "\x02:data"
 leaf clo-9b7790a347cb854f 2 "vs.core/rt-nil"
@@ -42,40 +43,40 @@ leaf clo-1c15f8f47b70d389 0 "vs.core/line-range?"
 leaf clo-1c15f8f47b70d389 1 "\x02:line-view"
 leaf clo-1c15f8f47b70d389 2 "vs.core/rt-struct-get"
 leaf clo-1c15f8f47b70d389 3 "vs.core/rt-addr"
-leaf clo-1c15f8f47b70d389 4 "vs.core/rt-vec?"
-leaf clo-1c15f8f47b70d389 5 "\x02:vector"
-leaf clo-1c15f8f47b70d389 6 "vs.core/prog-h-gen-kind"
-leaf clo-1c15f8f47b70d389 7 "values-equal"
-leaf clo-1c15f8f47b70d389 8 "\x02:range"
-leaf clo-1c15f8f47b70d389 9 "vs.core/rt-nil"
-leaf clo-1c15f8f47b70d389 10 "identity"
-leaf clo-1c15f8f47b70d389 11 "vs.core/rt-nil?"
-leaf clo-1c15f8f47b70d389 12 "vs.core/prog-h-fold-cache"
-leaf clo-1c15f8f47b70d389 13 "lookup-value"
-leaf clo-1c15f8f47b70d389 14 "vs.core/deref"
-leaf clo-1c15f8f47b70d389 15 "vs.core/rt-get-door"
-leaf clo-1c15f8f47b70d389 16 "vs.core/rt-text?"
-leaf clo-1c15f8f47b70d389 17 "vs.core/rt-str-char-at"
-leaf clo-1c15f8f47b70d389 18 "clojure.lang.ILookup"
-leaf clo-1c15f8f47b70d389 19 "valAt"
-leaf clo-1c15f8f47b70d389 20 "vs.core/prog-h-iface-method"
-leaf clo-1c15f8f47b70d389 21 "vs.core/-c2-get3"
-leaf clo-1c15f8f47b70d389 22 "vs.core/rt-call2"
-leaf clo-1c15f8f47b70d389 23 "vs.core/prog--nth--2"
-leaf clo-1c15f8f47b70d389 24 "clo-68b3ee99eca64bd8"
-leaf clo-1c15f8f47b70d389 25 "vs.core/rt-known-swap-fn?"
-leaf clo-1c15f8f47b70d389 26 "vs.core/prog-h-state-commit-loop!"
-leaf clo-1c15f8f47b70d389 27 "vs.core/prog-h-state-swap-loop!"
-leaf clo-1c15f8f47b70d389 28 "vs.core/rt-vec-lit"
+leaf clo-1c15f8f47b70d389 4 "vs.core/rt-vec-lit"
+leaf clo-1c15f8f47b70d389 5 "vs.core/rt-vec?"
+leaf clo-1c15f8f47b70d389 6 "\x02:vector"
+leaf clo-1c15f8f47b70d389 7 "vs.core/prog-h-gen-kind"
+leaf clo-1c15f8f47b70d389 8 "values-equal"
+leaf clo-1c15f8f47b70d389 9 "\x02:range"
+leaf clo-1c15f8f47b70d389 10 "vs.core/rt-nil"
+leaf clo-1c15f8f47b70d389 11 "identity"
+leaf clo-1c15f8f47b70d389 12 "vs.core/rt-nil?"
+leaf clo-1c15f8f47b70d389 13 "vs.core/prog-h-fold-cache"
+leaf clo-1c15f8f47b70d389 14 "lookup-value"
+leaf clo-1c15f8f47b70d389 15 "vs.core/deref"
+leaf clo-1c15f8f47b70d389 16 "vs.core/rt-get-door"
+leaf clo-1c15f8f47b70d389 17 "vs.core/rt-text?"
+leaf clo-1c15f8f47b70d389 18 "vs.core/rt-str-char-at"
+leaf clo-1c15f8f47b70d389 19 "clojure.lang.ILookup"
+leaf clo-1c15f8f47b70d389 20 "valAt"
+leaf clo-1c15f8f47b70d389 21 "vs.core/prog-h-iface-method"
+leaf clo-1c15f8f47b70d389 22 "vs.core/-c2-get3"
+leaf clo-1c15f8f47b70d389 23 "vs.core/rt-call2"
+leaf clo-1c15f8f47b70d389 24 "vs.core/prog--nth--2"
+leaf clo-1c15f8f47b70d389 25 "clo-68b3ee99eca64bd8"
+leaf clo-1c15f8f47b70d389 26 "vs.core/rt-known-swap-fn?"
+leaf clo-1c15f8f47b70d389 27 "vs.core/prog-h-state-commit-loop!"
+leaf clo-1c15f8f47b70d389 28 "vs.core/prog-h-state-swap-loop!"
 leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
 leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
 inline vs.core/prog--get--2
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
-type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[[:any :call-any] [:any :recursive-type]] [:any :call-any]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] [:any :call-any] [:any :call-any] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[[:any :recursive-type] [:any :recursive-type]] [:any :recursive-type]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] [:any :call-any] [:any :recursive-type] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fold-site" ["rf" "slice-fn" "slices" "init" "rerun"] [1 :let "unit" [2 :fn []] [3 :let "runner" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "unit"] [7 :fn []]] [8 :loop [["us" [9 :any "no-axiom vs.core/prog--seq"]] ["acc" [10 :var "init"]]] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :var "acc"] [14 :let "u" [15 :any "no-axiom vs.core/prog--first"] [16 :let "code" [17 :any "no-axiom vs.core/prog--nth--2"] [18 :if [19 :any "no-axiom ="] [20 :any "op call"] [21 :if [22 :any "no-axiom ="] [23 :any "op throw"] [24 :let "r" [25 :any "no-axiom vs.core/rt-call2"] [26 :if [27 :any "no-axiom vs.core/prog-h-reduced?"] [28 :any "no-axiom vs.core/frame-slot-offset"] [29 :recur [30 :any "no-axiom vs.core/prog--next"] [31 :var "r"]]]]]]]]]]]]]
 cost none :any 5
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

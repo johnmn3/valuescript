@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-toExternalForm
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:030ca1cb56389e697bf74852f0b52e394dd9cb2f3601499423bc4e983225e5cd 87
-module value value.wasm sha256:d2eb6353652e1a52f0b916a1d72063d8e8b4c50c874e35d0723e1b3fbb54962b 630 kind=2
+module value value.wasm sha256:9c96c0091e8941de192339a5df53f80fa1ece47e9d2d43fcbbcc4cc2372a87d6 624 kind=2
 module meta meta.wasm sha256:a42ad44d2561729e67b84a7139e672d11be27610c1f339765749a729d0ea7ae1 492 kind=0
 leaf value 0 "cohost.shim/-toExternalForm"
 leaf value 1 "toExternalForm"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-toExternalForm" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

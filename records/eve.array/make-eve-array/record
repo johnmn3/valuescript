@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/make-eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:2d1bfab7434f1a3d4f62f16126173beee730fc600d9d4f0331bc696370b9c496 271
-module meta meta.wasm sha256:7cdf71f586a722621ecfba93d56ab99fa0374a795a02e5956bc6fe57fd0f4cc4 851 kind=0
-module fn fn.wasm sha256:4c5bad1722b1c95d61e58c89c02011613b23447997c015c11c8efebf4114a667 17988 kind=1 arity=68
+module meta meta.wasm sha256:209a9469953e3a8af888ccce9e95106782e861e83d1a861bf06f7ff3c4ecdf63 835 kind=0
+module fn fn.wasm sha256:82cd631efa29bbc05883abb7f633285e8c129772824a7d46cdd03843de20cb01 15541 kind=1 arity=68
 leaf meta 0 "eve.array/make-eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,10 +75,12 @@ leaf fn 48 "\x02:elem-shift__"
 leaf fn 49 "\x02:atomic?__"
 leaf fn 50 "\x02:hash-cache__"
 leaf fn 51 "vs.core/prog-h-field-cell"
-leaf fn 52 "vs.core/rt-kvmap-own"
-leaf fn 53 "vs.core/rt-typed-t"
-leaf fn 54 "vs.core/num-add"
-leaf fn 55 "mmap/i32"
+leaf fn 52 "vs.core/rt-ds-lit"
+leaf fn 53 "vs.core/rt-ds-put"
+leaf fn 54 "vs.core/rt-kvmap-ds"
+leaf fn 55 "vs.core/rt-typed-t"
+leaf fn 56 "vs.core/num-add"
+leaf fn 57 "mmap/i32"
 inline eve.array/make-eve-array-instance
 inline eve.array/type-kw->subtype
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add :long t3 t4] [:Arith :add :long t5 t6] [:Arith :add t0 :long t7] [:Arith :add t5 t9 t10] [:Arith :add t7 :long t8] [:Arith :min t5 t11 t9] [:Arith :mul t1 :long t3] [:Arith :sub t3 t5 t11] [:Join :long t10 t5] [:Join t2 :long t12]] [:fn [[t0 :string t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
@@ -86,4 +88,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/make-eve-array" ["sio" "type-kw" "n" "init-val"] [1 :let "subtype" [2 :call "eve.array/type-kw->subtype" [3 :var "type-kw"]] [4 :let "slab-off" [5 :call "eve.array/alloc-eve-region" [6 :var "sio"] [7 :var "subtype"] [8 :var "n"]] [9 :let "fill-val" [10 :let "or__0" [11 :var "init-val"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :const 0]]] [16 :any "op do"]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

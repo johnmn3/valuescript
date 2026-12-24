@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/cond-if
 source src/vs/wasm/encode.vs
 span sha256:9bdcd5c06211a9f3e3fd3d7f17886d5a30f3d9ca0a443b25e4fcd70201938758 489
-module fn fn.wasm sha256:bac1a061d2d5c9442cf9141b3fd349ff3b392d43b4a0f109a69efe4203fbfc91 1563 kind=1
+module fn fn.wasm sha256:83e93477475a356419ef4de700df77df25943a99c29b313c3d12c99475a78668 1557 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "\x02:else"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/cond-if" ["form"] [1 :let "nc" [2 :any "no-axiom -"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

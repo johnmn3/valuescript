@@ -4,7 +4,7 @@ source vendor/eve/src/eve/thread/task.cljc
 span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
 module value value.wasm sha256:8e10c6a9dcf5efc3becd641f9ec04d2de99bc3d2817af5851a51fed69f13809d 489 kind=2
 module meta meta.wasm sha256:3880a32cd6e81b374dc608b763137c06960566b963668f0cf144506a02840661 484 kind=0
-module meta.1 meta.1.wasm sha256:8467ce79cd63f6a2b841e3a5dfb90c2a2aa155576fb74299400753d88bce9ac4 753 kind=0
+module meta.1 meta.1.wasm sha256:53f3672c18e040f8d5ccb16538195633985716fec8afbefacf30d1604cbfbe05 737 kind=0
 leaf value 0 "eve.thread.task/Tfn"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.task/Tfn" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

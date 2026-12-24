@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/boolean
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7245a64d357b5bc99bc208fc8cfebe486d703169f885f6c8c761f8ac0d315331 254
-module meta meta.wasm sha256:06c04aac918bffa71bd19f36555a327d05ff4293a4e920c2d71c631bf6e26278 889 kind=0
+module meta meta.wasm sha256:790026cc930b907149d0f3d5a66c4518dcdb2622ed498cb679e3a4da5dd9cea3 971 kind=0
 module fn fn.wasm sha256:539d99e32a837b228e951b893df362fe70c7e845c4619fa981d58aa2539ef7f5 505 kind=1 arity=65
 leaf meta 0 "cohost.core/boolean"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,8 +22,11 @@ leaf meta 14 "\x02:inline"
 leaf meta 15 "clo-8cbad3b83d7504d5"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/RT-booleanCast"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/boolean" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

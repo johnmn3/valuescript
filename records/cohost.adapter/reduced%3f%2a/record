@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/reduced?*
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:26d2e3dce483ffe5a04111b6ebed7a1f8adfd00605ecbc491610d80a3453e79d 40
-module meta meta.wasm sha256:814ebd5bc4b5ee9ad7b63329df8099cb721ee7631348a740bf1f2174a35b6b83 740 kind=0
-module fn fn.wasm sha256:12f3d52d8873d4ff8e926687b36a32c3e606883d1737fc03ce8923ae782e4d71 1606 kind=1 arity=65
+module meta meta.wasm sha256:08f93994d9e13c609342eaa49e65ff36302c3a8a8b82fb1f6baea23adf4ce4d3 724 kind=0
+module fn fn.wasm sha256:d0f709cc3b6ee0609627b86b840262c3c99863ef6e404953f9c094aa04f36a3d 1464 kind=1 arity=65
 leaf meta 0 "cohost.adapter/reduced?*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/reduced?*" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

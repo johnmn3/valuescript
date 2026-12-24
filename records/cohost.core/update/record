@@ -2,11 +2,11 @@ vs-record 1
 name cohost.core/update
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f967f60cf1b8cc336d2c434f6af5569bd2edd1855b9da9c4b92e0634b669bd16 644
-module meta meta.wasm sha256:7551c65d9876ed95a8ea55586650da008989245cdf7f78d2961cf43249767001 1195 kind=0
+module meta meta.wasm sha256:0ce5849772646d033ea22044c36560d5f0ad9e8d8e5aef8a3b4f1fdd679bf58a 1323 kind=0
 module fn fn.wasm sha256:7158788950bddcf8dce11f380405195cbae049e77cac5179c965b299df8650d7 2544 kind=1 arity=67
 module fn.1 fn.1.wasm sha256:6e71d57be5a931a6c233e65953076779bb9a5a4fabef04c2801f9acf89277fa2 2699 kind=1 arity=68
 module fn.2 fn.2.wasm sha256:bdebd3ef04c1ce5081e198bd334a17db68b2e31e62792819efa9ad060b4b71bb 2740 kind=1 arity=69
-module fn.3 fn.3.wasm sha256:6a7b0562f392c8641e2ef6ca5755c0560614a97af9f0c6d69c9302c7e245e32f 2804 kind=1 arity=70
+module fn.3 fn.3.wasm sha256:505d46ac9126911f4e4d20702f3d11e6e6d763264157eed9e96ecc8de38f785a 2822 kind=1 arity=70
 leaf meta 0 "cohost.core/update"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,14 +25,18 @@ leaf meta 14 "\x01y"
 leaf meta 15 "\x01z"
 leaf meta 16 "\x01&"
 leaf meta 17 "\x01more"
-leaf meta 18 "list"
-leaf meta 19 "\x02:doc"
-leaf meta 20 "'Updates' a value in an associative structure, where k is a\x0a  key and f is a function that will take the old value\x0a  and any supplied args and return the new value, and returns a new\x0a  structure.  If the key does not exist, nil is passed as the old value."
-leaf meta 21 "\x02:added"
-leaf meta 22 "1.7"
-leaf meta 23 "\x02:static"
-leaf meta 24 "merge"
-leaf meta 25 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-vec-ds"
+leaf meta 21 "list"
+leaf meta 22 "\x02:doc"
+leaf meta 23 "'Updates' a value in an associative structure, where k is a\x0a  key and f is a function that will take the old value\x0a  and any supplied args and return the new value, and returns a new\x0a  structure.  If the key does not exist, nil is passed as the old value."
+leaf meta 24 "\x02:added"
+leaf meta 25 "1.7"
+leaf meta 26 "\x02:static"
+leaf meta 27 "vs.core/rt-kvmap-ds"
+leaf meta 28 "merge"
+leaf meta 29 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "map?"
@@ -136,12 +140,13 @@ leaf fn.3 21 "throw-error"
 leaf fn.3 22 "vs.core/num-integer?"
 leaf fn.3 23 "\x02:ops"
 leaf fn.3 24 "\x02:get"
-leaf fn.3 25 "apply"
-leaf fn.3 26 "cohost.core/assoc"
+leaf fn.3 25 "vs.core/rt-vec-lit"
+leaf fn.3 26 "apply"
+leaf fn.3 27 "cohost.core/assoc"
 inline cohost.core/get
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75 t76 t77] [[:Assoc t0 t1 t2 t25] [:Assoc t12 t13 t17 t26] [:Assoc t3 t4 t6 t27] [:Assoc t7 t8 t11 t28] [:Get t0 [:key :cohost/kind] t59] [:Get t0 [:key :memory/kind] t60] [:Get t0 [:key :memory/scope] [:atom t29]] [:Get t0 [:key :memory/state] [:atom t39]] [:Get t0 [:key :memory/state] [:atom t49]] [:Get t0 t1 t61] [:Get t12 [:key :cohost/kind] t62] [:Get t12 [:key :memory/kind] t63] [:Get t12 [:key :memory/scope] [:atom t35]] [:Get t12 [:key :memory/state] [:atom t45]] [:Get t12 [:key :memory/state] [:atom t55]] [:Get t12 t13 t64] [:Get t18 [:key :cohost/kind] t65] [:Get t18 [:key :memory/kind] t66] [:Get t18 [:key :memory/scope] [:atom t37]] [:Get t18 [:key :memory/state] [:atom t47]] [:Get t18 [:key :memory/state] [:atom t57]] [:Get t18 t19 t67] [:Get t29 [:key :closed] t30] [:Get t3 [:key :cohost/kind] t68] [:Get t3 [:key :memory/kind] t69] [:Get t3 [:key :memory/scope] [:atom t31]] [:Get t3 [:key :memory/state] [:atom t41]] [:Get t3 [:key :memory/state] [:atom t51]] [:Get t3 t4 t70] [:Get t31 [:key :closed] t32] [:Get t33 [:key :closed] t34] [:Get t35 [:key :closed] t36] [:Get t37 [:key :closed] t38] [:Get t39 [:key :root] t40] [:Get t41 [:key :root] t42] [:Get t43 [:key :root] t44] [:Get t45 [:key :root] t46] [:Get t47 [:key :root] t48] [:Get t49 [:key :sealed] t50] [:Get t51 [:key :sealed] t52] [:Get t53 [:key :sealed] t54] [:Get t55 [:key :sealed] t56] [:Get t57 [:key :sealed] t58] [:Get t7 [:key :cohost/kind] t71] [:Get t7 [:key :memory/kind] t72] [:Get t7 [:key :memory/scope] [:atom t33]] [:Get t7 [:key :memory/state] [:atom t43]] [:Get t7 [:key :memory/state] [:atom t53]] [:Get t7 t8 t73] [:Join :nil t74 t75] [:Join [:or :nil [:seq t24]] t76 t74] [:Join [:seq [:or :nil [:seq t24] t77]] :nil t76] [:Seqable t75 t77]] [:fn [[t0 t1 [:fn [[[:any :call-any]] t2]]] [:any :call-any]] [[t3 t4 [:fn [[[:any :call-any] t5] t6]] t5] [:any :call-any]] [[t7 t8 [:fn [[[:any :call-any] t9 t10] t11]] t9 t10] [:any :call-any]] [[t12 t13 [:fn [[[:any :call-any] t14 t15 t16] t17]] t14 t15 t16] [:any :call-any]] [[t18 t19 t20 t21 t22 t23 & t24] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/update" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,9 +2,9 @@ vs-record 1
 name eve.guard/wrap
 source vendor/eve/src/eve/guard.clj
 span sha256:c8104966244caf5c8bad618133f7a65f7686364087aed2b3918de314f73c7fac 369
-module meta meta.wasm sha256:330bf855deaadc1276ee5ff7b3b7206110c46afbcbcd4caa9a900627329f5272 898 kind=0
+module meta meta.wasm sha256:bf73bd77c6d311e6f8897bb585a3b1f8bfda4a0919c74770650e388895613b31 882 kind=0
 module value value.wasm sha256:4260315e872b1d31ce74801ea9dfc8a0e748335de8658a6f2a4b06ac86229e4b 509 kind=2
-module meta.1 meta.1.wasm sha256:ae5ebb3cad1a274dafc93376130467d91c09d51da64964a9bef7a4240ef3d24a 680 kind=0
+module meta.1 meta.1.wasm sha256:2b9ca5a3d762e438fe3f455a99a2700f124f832b7e4332b1e1a58683b674ba2c 670 kind=0
 module fn fn.wasm sha256:69f84eb0b20aaa9f9674d9126e15a278ad3540ac3ef7f04cf6e60ab856b8c03f 1677 kind=1 arity=66
 leaf meta 0 "eve.guard/wrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -62,4 +62,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/wrap" ["x" "cell"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom number?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom string?"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :let "or__3" [18 :any "no-axiom keyword?"] [19 :if [20 :var "or__3"] [21 :var "or__3"] [22 :any "no-axiom boolean?"]]]]]]]]] [23 :var "x"] [24 :if [25 :call "vs.interop/instance-of?" [26 :any "no-axiom vs.core/prog-h-type-object"] [27 :var "x"]] [28 :if [29 :call "vs.interop/instance-of?" [30 :any "no-axiom vs.core/prog-h-type-object"] [31 :var "x"]] [32 :call "eve.guard/LazyMap--vs-new" [33 :var "x"] [34 :var "cell"]] [35 :call "eve.guard/LazyColl--vs-new" [36 :var "x"] [37 :var "cell"]]] [38 :var "x"]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

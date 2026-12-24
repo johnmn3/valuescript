@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/missing-ctor
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ac8588546c6e805f7f73df5a9f8ad5d807cbbaef7ba1587b4449bbddcdc2dfe2 56
-module meta meta.wasm sha256:ec533f26f546d0b90d55d7f1be3cb14a9dcc14f857ad395540323a2bb4584c42 740 kind=0
+module meta meta.wasm sha256:c7de352b2b582c288651c5a826e94a2f3455ef3ac13c3bc97524919af191796b 724 kind=0
 module fn fn.wasm sha256:ffd64748212126747e53e58d0f08e683a1d42960571e1641b4dbec5a2d340f47 538 kind=1 arity=65
 leaf meta 0 "cohost.shim/missing-ctor"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

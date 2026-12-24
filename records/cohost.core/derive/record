@@ -2,9 +2,9 @@ vs-record 1
 name cohost.core/derive
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:97a25eefac9a684e65ebaf8b4534bdd7bb48d28d1265920d82230d31f0df67c9 2468
-module meta meta.wasm sha256:2454e357b80daa8cf3eb79ba0f6d2715a9f653456219bc0a3b6704e550dbe184 1116 kind=0
+module meta meta.wasm sha256:20efbc9b42212da9f7aadaaae722bf09835e5bfd65ec483bb33ceceb389b80c3 1091 kind=0
 module fn fn.wasm sha256:c7916ecd65dc7faab3f835ba48bdb411d312606007c6f149cfce3ee60bed15fa 1545 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:5c64175923fde52e1e43b1742482bcfa4331ba583b7c930e34916abda3c36db0 2667 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:d4afe1dcc13493ae295ff2c39923fd3e441b599630b58452390666be18dab460 2653 kind=1 arity=67
 leaf meta 0 "cohost.core/derive"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -97,4 +97,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/derive" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

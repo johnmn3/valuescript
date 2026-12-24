@@ -2,8 +2,8 @@ vs-record 1
 name cohost.io/reader-text+pos
 source vendor/cohost/src/cohost/io.cljc
 span sha256:67c58fcd44296e9863dc2c7b62bef28eda3c5147f85d52db02a9912d8732dd8f 436
-module meta meta.wasm sha256:51d9f80748c136697014e1f7636ff54564a382ecf89a51082666ef99c66ac01c 1032 kind=0
-module fn fn.wasm sha256:e8d3a2adc0d585c4619d419db6f507890573a18328c4b718d082e7e4a6b6881a 3122 kind=1 arity=65
+module meta meta.wasm sha256:d4ce06ad0546eda2685dc0a0eb3ff43e633ff45b74f8c004c0a34b38f004fce5 1015 kind=0
+module fn fn.wasm sha256:1a9f986284ebd40965a92e34283f6d85b41cbf17150b3ba594daf3f6988e6bd4 3120 kind=1 arity=65
 leaf meta 0 "cohost.io/reader-text+pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,8 +51,8 @@ leaf fn 25 "\x02:text"
 leaf fn 26 "\x02:pos"
 leaf fn 27 "vs.core/rt-text-subs2"
 leaf fn 28 "vs.interop/java-str"
-leaf fn 29 "identity"
-leaf fn 30 "vs.core/rt-vec-lit"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "identity"
 inline cohost.io/is?
 inline cohost.io/state-of
 inline cohost.io/under-of
@@ -61,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/reader-text+pos" ["r"] [1 :if [2 :call "cohost.io/is?" [3 :const :other] [4 :var "r"]] [5 :let "buf" [6 :let "c__gdf1711409415_0" [7 :any "no-axiom deref"] [8 :let "r__gdf1711409415_0" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf1711409415_0"]]]] [14 :let "ust" [15 :any "no-axiom deref"] [16 :any "vector-items"]]] [17 :let "st" [18 :any "no-axiom deref"] [19 :any "vector-items"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/vector-rest-args?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:337340c3059e8a1a6683f2496e4f7bddf41db25c6bd6779ee2628ac67a46512b 56
-module meta meta.wasm sha256:9619193724fa870c0d8b273b1f8b8c58ce12a0c021ceb0dd61a158e664999778 740 kind=0
-module fn fn.wasm sha256:d520b57a3446fddb21625ec890c1ebb91f1ab4fcda949ed9834be31a2904f224 1575 kind=1 arity=64
+module meta meta.wasm sha256:b7b80a528c0e1b9d62398c1bd3ca623d7853acd93f28971b53d4d1d26a373809 724 kind=0
+module fn fn.wasm sha256:d75dd8dfdbfe0f7c70da2b0f30cb899bdf528c6b575d2807b3cb4a12e5ecaa33 1433 kind=1 arity=64
 leaf meta 0 "cohost.adapter/vector-rest-args?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/vector-rest-args?" [] [1 :op "identical?" ["any" "any"] [2 :const :other] [3 :call "cohost.adapter/cap" [4 :const :other]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

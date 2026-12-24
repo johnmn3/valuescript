@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/delay*
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:8eedb1fe2c97db96607a17d758208dae43f878043f723d19ee2d22b07583af1d 42
-module meta meta.wasm sha256:280387af0157404398817dae368c05bd22e664571b11874538a382a708e29ae9 735 kind=0
-module fn fn.wasm sha256:bce694dbe1bcbb6dc6c90dca5fbca6cddc14c80368e07313a70084f7846a47a5 1603 kind=1 arity=65
+module meta meta.wasm sha256:ad166a830c63542c52325e6fd7117c35de74534aa7b7efacd2fb08fe4a90a9db 719 kind=0
+module fn fn.wasm sha256:908305979d72484315ff0b006d8d19f83be5cae01e6b85019ec9f469560eb9e3 1461 kind=1 arity=65
 leaf meta 0 "cohost.adapter/delay*"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/delay*" ["thunk"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

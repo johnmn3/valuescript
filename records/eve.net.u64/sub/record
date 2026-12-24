@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/sub
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:28a84d5c2802fd85070f4138b50750bc49976fb6c0c3f56b116f8b13f9ae571b 51
-module meta meta.wasm sha256:ad27e7b20e755af37bb898ce63acf18f9a251c88265176fd3c6f410c1b909809 800 kind=0
-module fn fn.wasm sha256:4811d711bcd8bae4814ba15ec14ffa61d8379f0459fac8caf9245549839af943 1211 kind=1 arity=66
+module meta meta.wasm sha256:6b77e8edbcecc4cc2b1fbcf4f2a5902ba9c67517c02e3396f91dde30fabc0b92 784 kind=0
+module fn fn.wasm sha256:8b07fcf22c0e539579f641920eb28657d117a67442dea4ac2acc5bd06ff10f0f 1233 kind=1 arity=66
 leaf meta 0 "eve.net.u64/sub"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,6 +32,7 @@ leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "identity"
+leaf fn 10 "vs.core/rt-vec-lit"
 inline eve.net.u64/add
 inline eve.net.u64/neg
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]]]]]
@@ -39,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.u64/sub" ["a" "b"] [1 :call "eve.net.u64/add" [2 :var "a"] [3 :call "eve.net.u64/neg" [4 :var "b"]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

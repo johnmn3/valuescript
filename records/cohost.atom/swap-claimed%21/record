@@ -2,8 +2,8 @@ vs-record 1
 name cohost.atom/swap-claimed!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:6c74dba6e5e811db251fc4df1858991cdf0a5aa7011c6c9e4597d8baf7de0270 570
-module meta meta.wasm sha256:2c75407f2a7bf7e743f53e4a35dd81265a6580b9c912bc3aa54445bab865dffa 829 kind=0
-module fn fn.wasm sha256:4f25648799e5616de7de58a44cb40e8eb8c611fc0371b8eddc1d1513d3e251fd 3679 kind=1 arity=67
+module meta meta.wasm sha256:963e0b526e6aed15369bbc0382421b291b2f1a2f17ecd0cf766a1bc7e9948f0d 813 kind=0
+module fn fn.wasm sha256:6a25918e10ffebf2138ad393f7ac5af95bc085268d5e72745477e0f9c334e8ea 3537 kind=1 arity=67
 leaf meta 0 "cohost.atom/swap-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,4 +68,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/swap-claimed!" ["a" "f" "args"] [1 :let "s" [2 :call "cohost.atom/claim!" [3 :var "a"]] [4 :if [5 :op "identical?" ["any" "any"] [6 :const :other] [7 :var "s"]] [8 :call "cohost.atom/swap-host!" [9 :var "a"] [10 :var "f"] [11 :var "args"]] [12 :let "released" [13 :any "no-axiom volatile!"] [14 :any "op try"]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

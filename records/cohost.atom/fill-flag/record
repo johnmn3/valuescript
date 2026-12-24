@@ -3,7 +3,7 @@ name cohost.atom/fill-flag
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:74f4cef0fd27b4460e2900e9e3fa806b866077af7a494c9d53d5547e84012ac9 42
 module value value.wasm sha256:5f030fe1af67dbafbe7ff1ba41fd258c52b9a0a391e83b1ad0824d286187f10a 619 kind=2
-module meta meta.wasm sha256:ed2364b733e2310962f40f8f6d4bc04f6de6697e7b0b0e93a5b92d0c40e4c1c4 690 kind=0
+module meta meta.wasm sha256:5bcac3de50c243259901f3c520a2c61f158b1b19f82ece9021807f0615dc08ea 680 kind=0
 leaf value 0 "cohost.atom/fill-flag"
 leaf value 1 "vs.core/rt-var-of"
 leaf value 2 "clo-e6479f504f7b8297"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/fill-flag" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

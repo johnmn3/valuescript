@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/rs-find-column
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:25318c9fdc0b1a3ffb1ad236642f3945d41c0d9a13a91c6fbe235b7ab74b208c 178
-module meta meta.wasm sha256:7e7bbf614b8395243d41d9a2382a505130d721f25c7f0ddff46b19d11f447603 760 kind=0
+module meta meta.wasm sha256:30797b72e8e2c1f1f25c6935f644f299c9d0bc26f17edd31cb97dcf5d88db85a 743 kind=0
 module fn fn.wasm sha256:efba49680b70c1014c304b6f91c5b56909293bb733789c0c579ade50ed6cf907 1024 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-find-column"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/rs-find-column" ["rs" "label"] [1 :let "i" [2 :any "no-axiom first"] [3 :if [4 :var "i"] [5 :any "op inc on a non-number"] [6 :call "cohost.sql/sql-error" [7 :let "a__sdf1003071830_1" [8 :const :other] [9 :let "b__sdf1003071830_1" [10 :var "label"] [11 :any "str of other than a text and a raw number"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

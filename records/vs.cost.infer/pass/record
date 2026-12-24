@@ -4,7 +4,7 @@ source src/vs/cost/infer.vs
 span sha256:26162bbce60c7396ca4bce11e46f0dfcd25ba2afa4b93402dd860f4bfbd92f59 299
 module fn fn.wasm sha256:a0c61ea29ce5e7475493089f5459960c455110bd446cf290e776c1f09a261ca1 461 kind=1
 module clo-60c9d7db74b374ca clo-60c9d7db74b374ca.wasm sha256:0b5f67c3c18c6b86dbed4ab21ab6af52acd5e2db405568277dbc8d1827dd1669 362 kind=1 cid=clo-60c9d7db74b374ca capc=4 argc=0
-module clo-d14ca19a4f0ead80 clo-d14ca19a4f0ead80.wasm sha256:03f53f704e6d9898014532cf6533a25da32521b5ecf7334a45ad0826e83f4a58 601 kind=1 cid=clo-d14ca19a4f0ead80 capc=0 argc=1
+module clo-d14ca19a4f0ead80 clo-d14ca19a4f0ead80.wasm sha256:64d625396a849e98d64c4b94bc792f840f393e7670cd1993013c99491ccb665b 591 kind=1 cid=clo-d14ca19a4f0ead80 capc=0 argc=1
 leaf fn 0 "clo-60c9d7db74b374ca"
 leaf fn 1 "clo-d14ca19a4f0ead80"
 leaf fn 2 "try-runtime"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/pass" ["res" "cir" "table" "callees"] [1 :any "op try"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

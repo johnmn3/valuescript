@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/string-chars
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:41b1481776c2f9634ce8ce5e1c2b191b432e9780b9c756ad33aab4f20eebed35 47
-module meta meta.wasm sha256:5062e7aca5a580f7576c47b0765e72e7d0f7545f740f16b09c138a8559077888 746 kind=0
-module fn fn.wasm sha256:66f1043d38f87299b67285259294ac26a8bc5670ea116a799146414cc7cdbc60 1610 kind=1 arity=65
+module meta meta.wasm sha256:15f2c6c1eceaffeb3d81c699f2ef8bc732b1d8e76133706538d7a59047174486 730 kind=0
+module fn fn.wasm sha256:9dabd27e89498dc9866ae2ed6d04d3ba54518e9062a9237e5e6505e455134628 1468 kind=1 arity=65
 leaf meta 0 "cohost.adapter/string-chars"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/string-chars" ["s"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

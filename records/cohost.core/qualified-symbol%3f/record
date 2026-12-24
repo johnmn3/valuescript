@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/qualified-symbol?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7b21ae7e2d970b84475cce094a657b3b19d9d5e16e14e46ed5390873e54d0ae1 329
-module meta meta.wasm sha256:8f988d8a8207edaa1897bfd650f20c1122decdf2b46ffead8a9783613cd70639 827 kind=0
+module meta meta.wasm sha256:48204424e8dfcf97a909615dbb8a9e45a46f1ca2d32282ebca50ec5d28894abc 803 kind=0
 module fn fn.wasm sha256:ad702fa167ca030752c98039afa1be929a1dc72e0ef35509d5b235f7aa17a0c1 821 kind=1 arity=65
 leaf meta 0 "cohost.core/qualified-symbol?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/qualified-symbol?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

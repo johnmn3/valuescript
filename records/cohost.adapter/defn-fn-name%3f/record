@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/defn-fn-name?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:3c9b3b82998ea0b579d19b00e552ecc6c53d3ceacd900b2f621a2f7cb62b479a 54
-module meta meta.wasm sha256:587f922d081ffd267a097a17217fd01afbe081ce2ba528ccc1f8a57df3b459ca 732 kind=0
-module fn fn.wasm sha256:06e3c468150cf383fa674a4a0298091e1fa88f492a3dac0bd30ca6fce5840c79 1576 kind=1 arity=64
+module meta meta.wasm sha256:1fcb81dc5a7552633dd0ee27be30889fa25440749ea2ff9d0f3da0af5da22ab7 716 kind=0
+module fn fn.wasm sha256:ca5c8368764d2d51dbe7737530f9c3e681a7971f62785d86f5a92f7befde329e 1434 kind=1 arity=64
 leaf meta 0 "cohost.adapter/defn-fn-name?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/defn-fn-name?" [] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

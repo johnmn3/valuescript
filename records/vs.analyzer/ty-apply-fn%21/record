@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-apply-fn!
 source src/vs/analyzer.vs
 span sha256:d5125d240a32be9746e40c0c78db26e9a15615f1eadf983b11437fd61457c66c 705
-module fn fn.wasm sha256:b8ee11c53d6240959aff838a981a15edea7844b9442c37ee613c56d7ab654fcb 2448 kind=1
+module fn fn.wasm sha256:8024f7c65cc7e4b9676961de6a37ba852261e57691ea77a24356d33b49eae901 2444 kind=1
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-apply-fn!" ["f0" "ats" "nm"] [1 :let "f" [2 :call "vs.analyzer/ty-walk" [3 :var "f0"]] [4 :if [5 :call "vs.analyzer/ty-var?" [6 :var "f"]] [7 :let "r" [8 :call "vs.analyzer/ty-fresh"] [9 :any "op do"]] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :call "vs.analyzer/ty-any?" [15 :var "f"]] [16 :if [17 :any "no-axiom ="] [18 :var "f"] [19 :call "vs.analyzer/ty-any" [20 :const :other]]] [21 :if [22 :if [23 :any "no-axiom vector?"] [24 :any "no-axiom ="] [25 :const :other]] [26 :let "ars" [27 :call "vs.analyzer/ty-drop" [28 :var "f"] [29 :const 1]] [30 :let "k" [31 :call "vs.analyzer/ty-arity-pick" [32 :var "ars"] [33 :any "no-axiom count"]] [34 :if [35 :any "no-axiom <"] [36 :call "vs.analyzer/ty-any" [37 :any "vector-items"]] [38 :let "a" [39 :any "no-axiom nth"] [40 :let "ps" [41 :any "no-axiom nth"] [42 :any "op do"]]]]]] [43 :call "vs.analyzer/ty-any" [44 :const :other]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

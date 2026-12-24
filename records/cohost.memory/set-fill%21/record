@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/set-fill!
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:af61454ec3b70cb4425a2b0c0b42812a60247bc1e1051e4e9f984d5d32ce6076 212
-module meta meta.wasm sha256:b93ba3c69e898a2bc09efda565a06ffe919ce3157b5f4f7a2c8cac2a0df5b8f0 921 kind=0
+module meta meta.wasm sha256:4cd6573c09c9cec36bc2ebc32efed11ac9a0c96ddbebb4946eb6c3ef972254c4 905 kind=0
 module fn fn.wasm sha256:57c567c022eead5972ac9679e2042d835fa68cc39faf6fc48f029522a91d8efe 720 kind=1 arity=65
 leaf meta 0 "cohost.memory/set-fill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/set-fill!" ["on?"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

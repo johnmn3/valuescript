@@ -2,12 +2,15 @@ vs-record 1
 name java.lang.Character/whitespace-ranges
 source src/java/lang/Character.vs
 span sha256:cf7362f59359cdf0358fc4dd003896682fe3ab73621af603c25c7f7dfe35bd26 98
-module value value.wasm sha256:100bee5750db38cafac72c020199c5fa8b4d86558cf7e212c40393f74ad8857d 593 kind=2
+module value value.wasm sha256:b38ff7e61d3b52b58e32677f33ca20fa29bdb478b22c3410e0752979f69d7889 702 kind=2
 leaf value 0 "java.lang.Character/whitespace-ranges"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-ds-lit"
+leaf value 2 "vs.core/rt-ds-put"
+leaf value 3 "vs.core/rt-vec-ds"
+leaf value 4 "vs.core/rt-def-set!"
 type 1 [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Character/whitespace-ranges" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

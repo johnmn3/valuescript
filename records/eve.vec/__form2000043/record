@@ -3,7 +3,7 @@ name eve.vec/__form2000043
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
 order 5
-module meta meta.wasm sha256:6d12aa93eb5e1f75727094da2e353b69c44a89e56f35e4164e3c22b1d666827f 993 kind=0
+module meta meta.wasm sha256:b0fbeccd2643a3acdb5f1c807360b6ed252063dd241056769c4ce6931934c617 977 kind=0
 leaf meta 0 "eve.vec/EveVector?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 inline eve.deftype-proto.data/type-key-of
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

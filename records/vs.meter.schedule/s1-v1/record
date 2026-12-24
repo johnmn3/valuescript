@@ -2,7 +2,7 @@ vs-record 1
 name vs.meter.schedule/s1-v1
 source src/vs/meter/schedule.vs
 span sha256:bb95e590e64073b2f2ebd019a35a91e4b0c985d6273fbef3464e7ba2bcd337c4 845
-module value value.wasm sha256:6dce46997b034f1cad71a81326626c1ebffcc0d6944278ecf4c64efebaae4626 1220 kind=2
+module value value.wasm sha256:e6b4b255b0695742e16fdff46b1247d8ed2d5a76513a81c12a6e468de6891cb9 1301 kind=2
 leaf value 0 "\x02:unit"
 leaf value 1 "\x02:operand"
 leaf value 2 "\x02:per-unit"
@@ -10,10 +10,12 @@ leaf value 3 "\x02:page"
 leaf value 4 "zipmap"
 leaf value 5 "\x02:byte"
 leaf value 6 "\x02:element"
-leaf value 7 "vs.core/rt-kvmap-own"
+leaf value 7 "vs.core/rt-ds-lit"
+leaf value 8 "vs.core/rt-ds-put"
+leaf value 9 "vs.core/rt-kvmap-ds"
 type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.meter.schedule/s1-v1" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

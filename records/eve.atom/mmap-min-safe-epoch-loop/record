@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/mmap-min-safe-epoch-loop
 source vendor/eve/src/eve/atom.cljc
 span sha256:8381fb681bbcd6ddf9cff49987ec5a42330197bcb44dc2a76ed57734824cdc62 589
-module meta meta.wasm sha256:fdc5606a819ff743eeac05c8b5480c148c4ecc2e6e5534dcc6afc9d534d9a375 912 kind=0
+module meta meta.wasm sha256:be0ed4fde4bd6165dc87f442e2fe8924b0f02cf0eb546533e234296c55abed26 895 kind=0
 module fn fn.wasm sha256:4ed58e31fa7bf6cd5a797e730b12df45ca5b11f47395cdba01ef0d1fcd5bd93f 2515 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-min-safe-epoch-loop"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/mmap-min-safe-epoch-loop" ["root-r"] [1 :loop [["i" [2 :const 0]] ["result" [3 :const nil]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :var "result"] [7 :let "status" [8 :call "eve.mem/-load-i32" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "i"] [12 :any "op var"]]] [13 :let "epoch" [14 :call "eve.mem/-load-i32" [15 :var "root-r"] [16 :call "eve.atom/worker-slot-offset" [17 :var "i"] [18 :any "op var"]]] [19 :if [20 :let "and__0" [21 :any "no-axiom =="] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom not"] [26 :if [27 :var "and__1"] [28 :any "no-axiom not"] [29 :var "and__1"]]] [30 :var "and__0"]]] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]] [34 :if [35 :any "no-axiom nil?"] [36 :var "epoch"] [37 :any "no-axiom vs.core/num-min"]]] [38 :recur [39 :op "inc" ["raw"] [40 :var "i"]] [41 :var "result"]]]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

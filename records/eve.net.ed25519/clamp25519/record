@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/clamp25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:210134ad725dabf0b1d4e49f4fd4d687c8a71a10c0b50d1a62c5e8c58c6977e7 212
-module meta meta.wasm sha256:18ab6bbd34d17842be46d5cb3f266f16091828b514ba367bce7c5cabc895903c 934 kind=0
-module fn fn.wasm sha256:bd2d78d4f7b65a0bf1f4d269c8bf8a4254217b4e7bef21a9c81047088faf516c 960 kind=1 arity=65
+module meta meta.wasm sha256:ffa71d0d92c036fd14006e55c5cada8b28f3a4352f8143345499229f3fdd1c4e 917 kind=0
+module fn fn.wasm sha256:8d47a0da084024aac9db2dd4ab54ecffd75b46f2c163b5a19f1a96059fb7f52c 1005 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/clamp25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,11 +28,12 @@ leaf fn 2 "vs.core/rt-nth-door"
 leaf fn 3 "vs.core/prog--nth--2"
 leaf fn 4 "vs.core/num-mod"
 leaf fn 5 "vs.core/num-sub"
-leaf fn 6 "assoc"
+leaf fn 6 "vs.core/prog-h-ac-open"
 leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/prog-h-ac-last"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.net.ed25519/clamp25519" ["k"] [1 :any "no-axiom assoc"]]
+cost cir [0 :defn "eve.net.ed25519/clamp25519" ["k"] [1 :any "no-axiom vs.core/prog-h-ac-last"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

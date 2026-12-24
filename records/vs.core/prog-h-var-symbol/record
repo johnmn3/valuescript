@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-symbol
 source src/vs/core.vs
 span sha256:babc352214fe70375a3895e985f352e483af31bd45901560a61e7d5535b31356 107
-module fn fn.wasm sha256:1fa849b134046b38c8b2f73acf10fec4b02317c403fdc94208a7190c779beb8c 1032 kind=1
+module fn fn.wasm sha256:da179af9d3ce518bcd38803259596e35033bfa511c7db87badf4fcec7e64ac12 1030 kind=1
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
 leaf fn 2 "vs.core/rt-str-find"
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-var-symbol" ["v"] [1 :let "p" [2 :any "no-axiom vs.core/prog-h-var-split"] [3 :any "no-axiom vs.core/rt-mksym2"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

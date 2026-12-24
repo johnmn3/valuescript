@@ -3,7 +3,7 @@ name cohost.shim/-getMethod
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:a40c2679f790c5dbc3b127fb2394764c7d87e26c9ab9deb5a072874da08d5241 114
 module meta meta.wasm sha256:8318f42b0aadea1998d1eeadc45bcf581f8d03f8bef4c8561a3772fa14b37935 490 kind=0
-module fn fn.wasm sha256:2f27ad9d5b9bda7e008fbc76cc065960fcfaefbd832927e93e6b037870da3dac 2272 kind=1 arity=66
+module fn fn.wasm sha256:6e7092ee58564b3da828e905b6a3db75f63419c71f4188ca437786c80e006e88 2130 kind=1 arity=66
 leaf meta 0 "cohost.shim/-getMethod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getMethod" ["mf" "dv"] [1 :if [2 :call "cohost.shim/host-mf?" [3 :var "mf"]] [4 :call "cohost.adapter/multifn-op" [5 :var "mf"] [6 :const :other] [7 :any "vector-items"]] [8 :call "cohost.shim/mf-find-method" [9 :any "no-axiom deref"] [10 :var "dv"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

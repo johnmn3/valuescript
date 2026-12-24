@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/url-string?
 source vendor/cohost/src/cohost/http.cljc
 span sha256:6d51c3d63365daa83d3c0e5c1e8d299f106748e17a76931e7d8325b6ca9f74fc 93
-module meta meta.wasm sha256:9c9c525173632200a851e7b64d2bad1cb32b44012ed81fd4bc04f2624b2ab149 798 kind=0
-module fn fn.wasm sha256:0e06ba421fefaef6021ecc8125b3bfd97b2eb7594e7e78681e2ae54d1d24b132 3551 kind=1 arity=65
+module meta meta.wasm sha256:10fa6d0b83dfe100178d38a16fe74ffb8cd7a6f39d3395db6111b443ad41a33f 781 kind=0
+module fn fn.wasm sha256:88b3aa8494ccb0572db38ab4934b85f3650d04653503c7601da00baea7c3462f 3376 kind=1 arity=65
 leaf meta 0 "cohost.http/url-string?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,10 +51,13 @@ leaf fn 27 "\x02:path"
 leaf fn 28 "\x02:query"
 leaf fn 29 "\x02:fragment"
 leaf fn 30 "\x02:raw"
-leaf fn 31 "cohost.http/url-protocols"
-leaf fn 32 "vs.core/prog--get--2"
-leaf fn 33 "str"
-leaf fn 34 "\x02:lower-case"
+leaf fn 31 "vs.core/rt-ds-lit"
+leaf fn 32 "vs.core/rt-ds-put"
+leaf fn 33 "vs.core/rt-vec-ds"
+leaf fn 34 "cohost.http/url-protocols"
+leaf fn 35 "vs.core/prog--get--2"
+leaf fn 36 "str"
+leaf fn 37 "\x02:lower-case"
 inline cohost.http/lc
 inline cohost.http/parse
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
@@ -62,4 +65,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/url-string?" ["s"] [1 :let "when_let__0" [2 :call "cohost.http/parse" [3 :var "s"]] [4 :if [5 :var "when_let__0"] [6 :let "p" [7 :var "when_let__0"] [8 :any "no-axiom contains?"]] [9 :const nil]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

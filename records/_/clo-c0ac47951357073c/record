@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c0ac47951357073c
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:c83ef23cd1b82719c59edf95d68482c5a0bad54fd1dfcac54ba8dc033b482079 334
+module clo-c0ac47951357073c clo-c0ac47951357073c.wasm sha256:baf680689b0a6633e4f63dafd70ead508664e3c030bbbfcd55be3a96a8deb129 527 kind=1 cid=clo-c0ac47951357073c capc=2 argc=0 arity=66
+leaf clo-c0ac47951357073c 0 "cohost.thread/drain"
+leaf clo-c0ac47951357073c 1 "lookup-value"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

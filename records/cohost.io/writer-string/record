@@ -2,9 +2,9 @@ vs-record 1
 name cohost.io/writer-string
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9c54778ef454e983fba976785f36452a87cfa15c5f53d8186d4ab7f48d220474 455
-module meta meta.wasm sha256:51d0b556dd19c07f0bcf8e290c908983f84c530e94997438ddd342e958b1c05a 906 kind=0
+module meta meta.wasm sha256:34a53cc28203f07538d3eca06358b5095853e432b6c3b37bf7a57738cd4db571 890 kind=0
 module value value.wasm sha256:f1d5f01893c359e9110e654c3ae5c3aff7062329b6f9d2e903b03be8eee792dd 518 kind=2
-module meta.1 meta.1.wasm sha256:01993017dc67f21fecafd3030ff9d8dd918e25f8f8d826db8ef378539441788b 698 kind=0
+module meta.1 meta.1.wasm sha256:0e5f2f6494397b6389cceea2d7933edb16d849f8e97033446dbc9b98504cb3f8 688 kind=0
 module fn fn.wasm sha256:25a878ef451491d964d63e9fd4dc2936afd66f943d5bbadbdf98426e23c1cd0c 6131 kind=1 arity=65
 leaf meta 0 "cohost.io/writer-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -84,4 +84,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/writer-string" ["w"] [1 :let "if_let__0" [2 :call "cohost.io/string-builder-under" [3 :var "w"]] [4 :if [5 :var "if_let__0"] [6 :let "sb" [7 :var "if_let__0"] [8 :call "cohost.io/text-buf-str" [9 :var "sb"]]] [10 :if [11 :call "cohost.io/is?" [12 :const :other] [13 :var "w"]] [14 :call "cohost.io/written-text" [15 :var "w"]] [16 :call "vs.interop/java-str" [17 :call "cohost.io/class-token" [18 :var "w"]] [19 :const :other] [20 :call "vs.interop/java-hash" [21 :var "w"]]]]]]]
 cost none :callee 8
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

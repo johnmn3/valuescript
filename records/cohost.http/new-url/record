@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/new-url
 source vendor/cohost/src/cohost/http.cljc
 span sha256:512de3b3f83c02b037aae162f5b338e2a0f5dce56accbe9ff415e44e095bfbff 721
-module meta meta.wasm sha256:3bf386f1ccf8b137b1ee29ea1ac5e3ab6b065ba7817f944068aa2620aec42920 959 kind=0
-module fn fn.wasm sha256:16464ec6690b45c3532e0f8e7af309b5e2c3a6a384cf3a0f44ad675188501b25 6472 kind=1 arity=65
+module meta meta.wasm sha256:07e142ddfa67b5852213f9072a639b148e339ecfb961e4aeda7c36d13e2e274d 942 kind=0
+module fn fn.wasm sha256:fca5e7b18a3c64188ab3542a228193e93ea05f0fca2605f5bcd0dde90bec95b3 5928 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:3af51a770cd311e4754e3c92ea205c8f37e0f512355d24a4f420b9a04a5e0ff9 1402 kind=1 arity=68
 leaf meta 0 "cohost.http/new-url"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -60,15 +60,19 @@ leaf fn 30 "\x02:path"
 leaf fn 31 "\x02:query"
 leaf fn 32 "\x02:fragment"
 leaf fn 33 "\x02:raw"
-leaf fn 34 "no protocol: "
-leaf fn 35 "cohost.http/url-protocols"
-leaf fn 36 "vs.core/prog--get--2"
-leaf fn 37 "\x02:lower-case"
-leaf fn 38 "unknown protocol: "
-leaf fn 39 "\x02:cohost/kind"
-leaf fn 40 "\x02:cohost.http/url"
-leaf fn 41 "assoc"
-leaf fn 42 "\x02:http-value"
+leaf fn 34 "vs.core/rt-ds-lit"
+leaf fn 35 "vs.core/rt-ds-put"
+leaf fn 36 "vs.core/rt-vec-ds"
+leaf fn 37 "no protocol: "
+leaf fn 38 "cohost.http/url-protocols"
+leaf fn 39 "vs.core/prog--get--2"
+leaf fn 40 "\x02:lower-case"
+leaf fn 41 "unknown protocol: "
+leaf fn 42 "\x02:cohost/kind"
+leaf fn 43 "\x02:cohost.http/url"
+leaf fn 44 "vs.core/prog-h-ac-open"
+leaf fn 45 "vs.core/prog-h-ac-last"
+leaf fn 46 "\x02:http-value"
 leaf fn.1 0 "://"
 leaf fn.1 1 "vs.core/rt-lng-bits"
 leaf fn.1 2 "vs.core/num-not-equals"
@@ -85,4 +89,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/new-url" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

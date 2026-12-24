@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/float
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:68f600c6444328508691ebf1f96aed45e327bc0c95af2b4d6c69a70b54117157 339
-module meta meta.wasm sha256:491ca0cab0f607768bb29197b55ed04b0c58cbdeabe5ce11f378c3f3fea54dce 883 kind=0
+module meta meta.wasm sha256:f26e866b325ba94116fd722953d2cf6bd41c35661cf55f7a1f23064ab521f13d 965 kind=0
 module fn fn.wasm sha256:e9abe6ae34ecda3b8efe58a6f580c9c18d7bde99302d8dd1c4561a91b593b57a 434 kind=1 arity=65
 leaf meta 0 "cohost.core/float"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,12 +22,15 @@ leaf meta 14 "\x02:inline"
 leaf meta 15 "clo-641b91286e50897a"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "float"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "clojure.core/float"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/float" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

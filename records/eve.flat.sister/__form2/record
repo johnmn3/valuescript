@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/__form2
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:8d88bc6233a8c864fc008a49a13344f51579d52625da62a67b7ab3127bf39b88 4316
-module meta meta.wasm sha256:5be6a9adbc7d91d4951735aa4750ac8db3eba6289c5c80cdfb7d9d6fb2cb93af 1302 kind=0
+module meta meta.wasm sha256:5224fddb56f47caef3ff3e5c5eb1d599eddfc6737bb6fb06bc2a4812b78c1dca 1286 kind=0
 leaf meta 0 "eve.flat.sister/layout-fingerprint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

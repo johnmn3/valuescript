@@ -1,0 +1,23 @@
+vs-record 1
+name clo-64e8756c0ed1b968
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:53307b4620fff15d9bfd19c1516444f644f6a0ce7411f634a0bec7545f683124 615
+module clo-64e8756c0ed1b968 clo-64e8756c0ed1b968.wasm sha256:9f1d16940f04e5cd35d0b36c6321d61861ea8eae138a2b3ecc2b5d02ec715862 1600 kind=1 cid=clo-64e8756c0ed1b968 capc=0 argc=0 arity=64
+leaf clo-64e8756c0ed1b968 0 "assoc"
+leaf clo-64e8756c0ed1b968 1 "lookup-value"
+leaf clo-64e8756c0ed1b968 2 "eve.thread.cell/*loop*"
+leaf clo-64e8756c0ed1b968 3 "\x02:st"
+leaf clo-64e8756c0ed1b968 4 "vs.core/rt-get-door"
+leaf clo-64e8756c0ed1b968 5 "vs.core/rt-same?"
+leaf clo-64e8756c0ed1b968 6 "vs.core/prog--get--2"
+leaf clo-64e8756c0ed1b968 7 "deref"
+leaf clo-64e8756c0ed1b968 8 "\x02:stop"
+leaf clo-64e8756c0ed1b968 9 "eve.thread-host/receive!"
+leaf clo-64e8756c0ed1b968 10 "\x02:eve.thread/timeout"
+leaf clo-64e8756c0ed1b968 11 "identical?"
+leaf clo-64e8756c0ed1b968 12 "eve.thread.cell/handle!"
+leaf clo-64e8756c0ed1b968 13 "\x02:eve.thread/stop"
+leaf clo-64e8756c0ed1b968 14 "vs.core/prog-h-state-swap-plain4"
+leaf clo-64e8756c0ed1b968 15 "\x02:stopped"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

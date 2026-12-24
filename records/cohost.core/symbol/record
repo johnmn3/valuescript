@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/symbol
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5a9f779e6c40aa19c83ae34d88cb42fd369ac03c9d3295f129731e1f06c1834a 546
-module meta meta.wasm sha256:56adf6ad49e3086f4c734a541b02360c2e8497f84cee6842031d0b7f1855bf41 918 kind=0
+module meta meta.wasm sha256:d7cead509ace5df3e801f8f33fff2abc8a3d00369ef8a38f31094388eb5a2772 999 kind=0
 module fn fn.wasm sha256:75e10370a73beecbabe9a03e04bfe835d4b56a5618cef4738b2049bc7977ac4d 1289 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:ef6b9b6fa054734c1071cb9574c9bcedaaf06391b2ceda43e349bcaf675a1d30 483 kind=1 arity=66
 leaf meta 0 "cohost.core/symbol"
@@ -23,8 +23,11 @@ leaf meta 14 "Returns a Symbol with the given namespace and name. Arity-1 works\
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.Symbol"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "\x01java.lang.String"
@@ -49,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/symbol" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

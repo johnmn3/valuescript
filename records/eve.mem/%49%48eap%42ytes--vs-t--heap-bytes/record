@@ -7,7 +7,7 @@ module value value.wasm sha256:3e3ff84df0cf2957fffbdc5fdf6cf45821d1a698431dc7729
 module meta meta.wasm sha256:987c97ad41986511d5a6d63aca4e652be7a1ee2e1ce28ea489cb4c64c9c04fa2 501 kind=0
 module meta.1 meta.1.wasm sha256:c6db8a2c9bc3a8fe1bfa2241b9b210feb17a8c16dc5e9fc5ef1ada027ad825b9 598 kind=0
 module meta.2 meta.2.wasm sha256:ad381e6554ef39788bf4b3b6d1745301534c7f38e5fddbef118665c0705c2ff6 546 kind=0
-module meta.3 meta.3.wasm sha256:d167d3b0a7619abfdf61264fc8acdc57d6cc6ecb51fbd771c098b1293b262944 733 kind=0
+module meta.3 meta.3.wasm sha256:8090b378cb016072a8ce5da240eaaed2fb064fe49e5a1ed1787358de3902a367 717 kind=0
 leaf value 0 "eve.mem/IHeapBytes--vs-t--heap-bytes"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/IHeapBytes--vs-t--heap-bytes" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

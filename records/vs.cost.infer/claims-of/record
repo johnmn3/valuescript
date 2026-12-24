@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/claims-of
 source src/vs/cost/infer.vs
 span sha256:ac39c096ce7cd11ad2b82b30f77b8a6801b4a3e9fa7d0b0398d6e376df9eed37 231
-module fn fn.wasm sha256:e55de6eaf19db06bcb7cbd187f1ae416dd8034af29ec64fba067d64ab9948215 2460 kind=1
+module fn fn.wasm sha256:e01450fafe53e65f00f2cc733750db9265b964c12960876f0d2b408d3fdf8e2d 2450 kind=1
 module clo-b26aabf51e50363c clo-b26aabf51e50363c.wasm sha256:61c7acee1085d5378f5f3f29ee337d22c66da27eba9ec5118bc636f124541821 352 kind=1 cid=clo-b26aabf51e50363c capc=0 argc=2
 leaf fn 0 "clo-b26aabf51e50363c"
 leaf fn 1 "\x02:no-alloc"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/claims-of" ["m"] [1 :any "no-axiom reduce"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

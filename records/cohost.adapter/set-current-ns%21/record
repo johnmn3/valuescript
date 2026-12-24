@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/set-current-ns!
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:12e94703186c7dc61221ef7ec44dd8e3cd3a4895a90bf79f46f7b8b676e5e2af 63
-module meta meta.wasm sha256:15838c8a6a154418d37d5f1b1dc5b0a6425d9057112325eb06054d4ea52a26fe 757 kind=0
-module fn fn.wasm sha256:492c39a50a9426ceaada22f71df572c9ff36bb6eeff474658e046ee16f11add6 1613 kind=1 arity=65
+module meta meta.wasm sha256:acaf967fa331b2852241f6d32cd24aa37068be73ba51eb73e7d9628dcc785281 741 kind=0
+module fn fn.wasm sha256:7890ac3e8c000a3ee9191c707991a4e64dde22f9072a790a754bc6e7a06e9112 1471 kind=1 arity=65
 leaf meta 0 "cohost.adapter/set-current-ns!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/set-current-ns!" ["ns-sym"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-toURL
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d5b6c9cb97d5bc794472b38817ca18f32c58a7a7f8b5bc2ae84768048274852a 176
-module value value.wasm sha256:cc63ec27fddeada2b3cbe84f9f9cc8a04f9c41d853f226f5344f3f4ff09ba08e 755 kind=2
+module value value.wasm sha256:811dc5dbdafd4780262c87f32d7cd05fec45cd2f0eb52fa991e745cef419e1fd 745 kind=2
 module meta meta.wasm sha256:0e5921a93d4c655e5e0ec5583fe6b56e6b171ce4b3317511b7bdd995c05d6bb7 483 kind=0
 leaf value 0 "cohost.shim/-toURL"
 leaf value 1 "toURL"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-toURL" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

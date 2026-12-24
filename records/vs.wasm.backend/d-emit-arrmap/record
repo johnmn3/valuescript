@@ -2,53 +2,51 @@ vs-record 1
 name vs.wasm.backend/d-emit-arrmap
 source src/vs/wasm/backend.vs
 span sha256:6aaf0c09e4da0e15d14d2fff35d560d5b536b1a1a1981fe2f9057a93002ad09e 861
-module fn fn.wasm sha256:50f4cf56b2c5694e5ab412751997c9523035acc52142a4a7077be5c3dd03bd4e 2489 kind=1
-module clo-40553d4ac9093471 clo-40553d4ac9093471.wasm sha256:7cdec11e9e68634af0924a5453869bd87cde7e45e3b012f1aeb82248c08908b4 383 kind=1 cid=clo-40553d4ac9093471 capc=1 argc=1
+module fn fn.wasm sha256:ebc67f3e87690ad3500a64da5c3b42623ef7ae42fe6c959a484a5f65c7043927 2448 kind=1
+module clo-40553d4ac9093471 clo-40553d4ac9093471.wasm sha256:4a5cebd7e8d72f61ca8ae8605c0fa9e03ce22b93e81aad6884f0345e582a71f2 364 kind=1 cid=clo-40553d4ac9093471 capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-host-operand-c"
-leaf fn 4 "vs.jit-wasm/uni-arrmap-gname-off"
-leaf fn 5 "vs.jit-wasm/uni-arrmap-self-slot"
-leaf fn 6 "vs.jit-wasm/uni-self-name-off"
-leaf fn 7 "less-than"
-leaf fn 8 "greater-or-equal"
-leaf fn 9 "vs.jit-wasm/uni-self-slot"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.wasm.backend/gap-mode"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 15 "UNI-GAP"
-leaf fn 16 "w5-emit-arrmap: a self map whose slot does not resolve (the current frame gaps)"
-leaf fn 17 "println"
-leaf fn 18 "vs.jit-wasm/emit-gap"
-leaf fn 19 "\x02:dsl-gap"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "throw-error"
-leaf fn 22 "vs.jit-wasm/uni-mcn-fi"
-leaf fn 23 "vs.jit-wasm/uni-arrmap-elempos"
-leaf fn 24 "vs.jit-wasm/uni-arrmap-ncaps"
-leaf fn 25 "clo-40553d4ac9093471"
-leaf fn 26 "vs.jit-wasm/wu-fi-vc"
-leaf fn 27 "vs.compiler-utils/dsl-list0"
-leaf fn 28 "vs.wasm.backend/callee"
-leaf fn 29 "vs.compiler-utils/dsl-list*"
-leaf fn 30 "vs.jit-wasm/wu-fi-vj"
-leaf fn 31 "vs.compiler-utils/dsl-list2"
-leaf fn 32 "vs.compiler-utils/dsl-list4"
-leaf fn 33 "vs.wasm.backend/host-type"
-leaf fn 34 "vs.compiler-utils/pair"
+leaf fn 1 "vs.jit-wasm/uni-arrmap-arr"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.jit-wasm/uni-arrmap-gname-off"
+leaf fn 4 "vs.jit-wasm/uni-arrmap-self-slot"
+leaf fn 5 "vs.jit-wasm/uni-self-name-off"
+leaf fn 6 "less-than"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "vs.jit-wasm/uni-self-slot"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 14 "UNI-GAP"
+leaf fn 15 "w5-emit-arrmap: a self map whose slot does not resolve (the current frame gaps)"
+leaf fn 16 "println"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "\x02:dsl-gap"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.jit-wasm/uni-mcn-fi"
+leaf fn 22 "vs.jit-wasm/uni-arrmap-elempos"
+leaf fn 23 "vs.jit-wasm/uni-arrmap-ncaps"
+leaf fn 24 "clo-40553d4ac9093471"
+leaf fn 25 "vs.jit-wasm/wu-fi-vc"
+leaf fn 26 "vs.compiler-utils/dsl-list0"
+leaf fn 27 "vs.wasm.backend/callee"
+leaf fn 28 "vs.compiler-utils/dsl-list*"
+leaf fn 29 "vs.jit-wasm/wu-fi-vj"
+leaf fn 30 "vs.compiler-utils/dsl-list2"
+leaf fn 31 "vs.compiler-utils/dsl-list4"
+leaf fn 32 "vs.wasm.backend/host-type"
+leaf fn 33 "vs.compiler-utils/pair"
 leaf clo-40553d4ac9093471 0 "vs.jit-wasm/uni-arrmap-cap-node"
-inline vs.jit-wasm/uni-arrmap-arr
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-arrmap" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "arr" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/uni-arrmap-arr" [8 :var "node"]] [9 :var "env"]] [10 :let "goff" [11 :call "vs.jit-wasm/uni-arrmap-gname-off" [12 :var "node"]] [13 :let "g" [14 :if [15 :any "no-axiom >="] [16 :var "goff"] [17 :let "sslot" [18 :call "vs.jit-wasm/uni-arrmap-self-slot" [19 :var "node"]] [20 :let "soff" [21 :call "vs.jit-wasm/uni-self-name-off" [22 :var "mb"]] [23 :if [24 :let "and__0" [25 :any "no-axiom <"] [26 :if [27 :var "and__0"] [28 :let "and__1" [29 :any "no-axiom >="] [30 :if [31 :var "and__1"] [32 :let "or__0" [33 :any "no-axiom ="] [34 :if [35 :var "or__0"] [36 :var "or__0"] [37 :any "no-axiom ="]]] [38 :var "and__1"]]] [39 :var "and__0"]]] [40 :var "soff"] [41 :call "vs.wasm.backend/gap!" [42 :const :other]]]]]] [43 :call "vs.compiler-utils/pair" [44 :call "vs.wasm.backend/call-fi" [45 :var "cx"] [46 :call "vs.jit-wasm/uni-mcn-fi" [47 :var "mb"]] [48 :call "vs.compiler-utils/dsl-list4" [49 :var "arr"] [50 :var "g"] [51 :call "vs.jit-wasm/uni-arrmap-elempos" [52 :var "node"]] [53 :call "vs.wasm.backend/conj-all" [54 :var "cx"] [55 :var "env"] [56 :call "vs.jit-wasm/uni-arrmap-ncaps" [57 :var "node"]] [58 :fn []]]]] [59 :any "op var"]]]]]]]
 cost none :callee 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

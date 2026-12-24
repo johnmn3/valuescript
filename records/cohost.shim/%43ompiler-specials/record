@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Compiler-specials
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:23cbe1b5eee8af77bf097ef93b9f1ff800920ef51d46979bebe99914f19189d0 194
-module value value.wasm sha256:0dae68d7ccedcedd16c359af314f151e2dc83e039fd1f8c32ca35059fb0d6ef0 874 kind=2
+module value value.wasm sha256:986e69d33a6502eb35aa30d0251e49860a928c1ed3f838d2328da1692238e0f4 1000 kind=2
 module meta meta.wasm sha256:c5f06a8bfbb9260b9a8209b665f9e575a8d8676aaa3d28ec51240d5d2ee5438d 494 kind=0
 leaf value 0 "cohost.shim/Compiler-specials"
 leaf value 1 "\x01def"
@@ -29,8 +29,11 @@ leaf value 21 "\x01letfn*"
 leaf value 22 "\x01case*"
 leaf value 23 "\x01&"
 leaf value 24 "\x01clojure.core\x00import*"
-leaf value 25 "set"
-leaf value 26 "vs.core/rt-def-set!"
+leaf value 25 "vs.core/rt-ds-lit"
+leaf value 26 "vs.core/rt-ds-put"
+leaf value 27 "vs.core/rt-vec-ds"
+leaf value 28 "set"
+leaf value 29 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Compiler-specials"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -39,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Compiler-specials" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

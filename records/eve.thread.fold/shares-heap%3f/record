@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/shares-heap?
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:840883919f0fe43059a6168898c1339c7e447cbd46f1857c656c421bb18338e6 68
-module meta meta.wasm sha256:a8d53cc571dfa0ba8e0e86439177932931491b3b8e7d3f6ee97e057042980a35 808 kind=0
+module meta meta.wasm sha256:5dee77739ad8e60177fcfdab6a789f210cc72ade041fe76b6de46b36330d3509 791 kind=0
 module fn fn.wasm sha256:fd3f7a2a352e14c2ed1a833892127fe1aa01c549fabf74d83f3c4f752b3ffe54 660 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/shares-heap?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/shares-heap?" ["p"] [1 :op "identical?" ["any" "any"] [2 :const :other] [3 :let "c__gdf1128198077_0" [4 :call "eve.thread.pool/pool-descriptor" [5 :var "p"]] [6 :let "r__gdf1128198077_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1128198077_0"]]]]]]
 cost none :callee 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

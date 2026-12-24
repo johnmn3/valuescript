@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/sort-by-key-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:05b15545587bb30ece6dde580c087bceece2323246685fa7ed0a83c37cff6717 778
-module meta meta.wasm sha256:59702224b3f453ca9c603efbc7211f50b50e7eb05ec6fd546c629c9cae722575 1307 kind=0
+module meta meta.wasm sha256:ce573d4365ce1c99d97d2a462474b8f937fb20c355b201fed9405b9b183ade8e 1290 kind=0
 module fn fn.wasm sha256:8c8fdb15ae3857a88bfd09e8045d0f9481ce2a97b5de0ca29520932397afef06 677 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sort-by-key-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/sort-by-key-bytes" ["xs"] [1 :any "no-axiom mapv"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

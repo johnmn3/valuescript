@@ -1,0 +1,34 @@
+vs-record 1
+name clo-7aaca6f813838ddb
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+module clo-7aaca6f813838ddb clo-7aaca6f813838ddb.wasm sha256:748200d7f028992ced1c5ccb3512065e2389c92e48c33e5edad729be9451a114 4457 kind=1 cid=clo-7aaca6f813838ddb capc=0 argc=2 arity=66
+leaf clo-7aaca6f813838ddb 0 "vs.core/rt-nth-door"
+leaf clo-7aaca6f813838ddb 1 "vs.core/rt-same?"
+leaf clo-7aaca6f813838ddb 2 "vs.core/prog--nth--2"
+leaf clo-7aaca6f813838ddb 3 "vector?"
+leaf clo-7aaca6f813838ddb 4 "map?"
+leaf clo-7aaca6f813838ddb 5 "record?"
+leaf clo-7aaca6f813838ddb 6 "meta"
+leaf clo-7aaca6f813838ddb 7 "transient"
+leaf clo-7aaca6f813838ddb 8 "vs.core/rt-lng-bits"
+leaf clo-7aaca6f813838ddb 9 "eve.net.ed25519/L"
+leaf clo-7aaca6f813838ddb 10 "lookup-value"
+leaf clo-7aaca6f813838ddb 11 "vs.core/num-mul"
+leaf clo-7aaca6f813838ddb 12 "vs.core/num-sub"
+leaf clo-7aaca6f813838ddb 13 "vs.core/num-add"
+leaf clo-7aaca6f813838ddb 14 "vs.core/num-mod"
+leaf clo-7aaca6f813838ddb 15 "vs.core/num-quot"
+leaf clo-7aaca6f813838ddb 16 "vs.core/rt-assoc-door"
+leaf clo-7aaca6f813838ddb 17 "vs.core/prog--assoc!--3"
+leaf clo-7aaca6f813838ddb 18 "persistent!"
+leaf clo-7aaca6f813838ddb 19 "vs.core/rt-vec-lit"
+leaf clo-7aaca6f813838ddb 20 "identity"
+leaf clo-7aaca6f813838ddb 21 "assoc"
+leaf clo-7aaca6f813838ddb 22 "nth"
+leaf clo-7aaca6f813838ddb 23 "vs.core/prog-h-ac-open"
+leaf clo-7aaca6f813838ddb 24 "vs.core/prog-h-ac-last"
+leaf clo-7aaca6f813838ddb 25 "vs.core/num-lt"
+leaf clo-7aaca6f813838ddb 26 "vs.core/num-inc"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

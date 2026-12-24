@@ -3,7 +3,7 @@ name cohost.shim/short-name-extra
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d13fd1ff556901fa2624dca92b234a551531a8af5ce4560b67893db7ecf03f94 445
 module value value.wasm sha256:4ca6147f7083bd36bc4ef7ccd0b415955a100e36280447a653b515534d02e5d5 1067 kind=2
-module meta meta.wasm sha256:e3fe6399cff927b966adf240e467a14b7eca45dc982d963d33f37abecb4d90be 704 kind=0
+module meta meta.wasm sha256:f46d9b280d1731ce9156ccaf48cc9b458c03efc3c9ccc8f286b44e3d4455423b 694 kind=0
 leaf value 0 "cohost.shim/short-name-extra"
 leaf value 1 "\x01BigInteger"
 leaf value 2 "\x01BigDecimal"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/short-name-extra" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

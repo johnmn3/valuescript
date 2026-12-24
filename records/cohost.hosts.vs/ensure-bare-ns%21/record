@@ -2,7 +2,7 @@ vs-record 1
 name cohost.hosts.vs/ensure-bare-ns!
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:50aefe3eb6388991a2777c82d89749ae39f728c9b896cec8eff9bc1d548e047b 139
-module meta meta.wasm sha256:b9033f54a48f0bdbed6fbce65723dad24f3406921fd33e44e16f40175ec00592 819 kind=0
+module meta meta.wasm sha256:173c27ffb1c984b32725a01abe2e67e19125c5a195f7cedb4c2399a39a1079bc 802 kind=0
 module fn fn.wasm sha256:d23314d7fd8ddfcb886af62464414ab08d5341245de0ce4d9a1a4f0768118afc 616 kind=1 arity=65
 leaf meta 0 "cohost.hosts.vs/ensure-bare-ns!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.hosts.vs/ensure-bare-ns!" ["ns-sym"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

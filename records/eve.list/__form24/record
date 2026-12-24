@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/__form24
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-module meta meta.wasm sha256:68b54e8f165e83051fc3f3be55201e72360ca08a70608708a7ce85f732fd2b91 916 kind=0
+module meta meta.wasm sha256:f33206b49537a2054e46fe562d4046aa077ce496c4e43fee7bc42b24df2a28c1 899 kind=0
 leaf meta 0 "eve.list/free-list-chain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 inline eve.list/read-node-next
 inline eve.slab-io/free!
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

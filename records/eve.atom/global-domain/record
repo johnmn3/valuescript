@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/global-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:a33aaea9591e63b9894c844d5be738aa449ef2604f4c72f642ba56b74d4eb3a1 196
-module meta meta.wasm sha256:f4aa302807ba142b78a53f5b22f615fa2bb6e3178530b3495a914bc177cb1eff 888 kind=0
+module meta meta.wasm sha256:df75050f8f4e305459f96579b66198a2c17d436422fb39d88368edf7895f841f 871 kind=0
 module fn fn.wasm sha256:a6c53c3602cc9d2d078a31c6857c72e14cca8ded049b07b325b0f6b23cc43f07 603 kind=1 arity=64
 leaf meta 0 "eve.atom/global-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/global-domain" [] [1 :let "or__0" [2 :any "op var"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom deref"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

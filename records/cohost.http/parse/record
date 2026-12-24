@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/parse
 source vendor/cohost/src/cohost/http.cljc
 span sha256:37f693a2db085434377c7e2e7a467d24a3c7a6daefa4c84d86063d207e8bf659 342
-module meta meta.wasm sha256:ecf49feb0934fa94a0a6b8604780862070c401396b94a7341dfee4021190137f 786 kind=0
-module fn fn.wasm sha256:1cde567686115b0a2331910f1fdd5ffe4fc56bdd75091cc591dc66294b2b2ac7 2624 kind=1 arity=65
+module meta meta.wasm sha256:5e515f6c3a27d57d3ba1ade14388c5f1c6756685edb5e3e010fc9a02ca399b5e 769 kind=0
+module fn fn.wasm sha256:43165514a22956c441ed1901c0e5294d6e1377934ebba30bb63a3772f59399dc 2591 kind=1 arity=65
 leaf meta 0 "cohost.http/parse"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,10 +51,13 @@ leaf fn 27 "\x02:path"
 leaf fn 28 "\x02:query"
 leaf fn 29 "\x02:fragment"
 leaf fn 30 "\x02:raw"
+leaf fn 31 "vs.core/rt-ds-lit"
+leaf fn 32 "vs.core/rt-ds-put"
+leaf fn 33 "vs.core/rt-vec-ds"
 inline cohost.adapter/parse-long*
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.http/parse" ["s"] [1 :let "when_let__0" [2 :any "no-axiom re-matches"] [3 :if [4 :var "when_let__0"] [5 :let "vec__0" [6 :var "when_let__0"] [7 :let "_" [8 :any "no-axiom clojure.core/nth"] [9 :let "scheme" [10 :any "no-axiom clojure.core/nth"] [11 :let "userinfo" [12 :any "no-axiom clojure.core/nth"] [13 :let "hst" [14 :any "no-axiom clojure.core/nth"] [15 :let "port" [16 :any "no-axiom clojure.core/nth"] [17 :let "path" [18 :any "no-axiom clojure.core/nth"] [19 :let "query" [20 :any "no-axiom clojure.core/nth"] [21 :let "fragment" [22 :any "no-axiom clojure.core/nth"] [23 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]] [24 :const nil]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

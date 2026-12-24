@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/cal-from-millis
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ba41db5ec57d1d31e47344b138162e6dd7659378418a3461e593303ac5f3de47 526
-module meta meta.wasm sha256:a9c369d1bc2500361dee912e9e4f9bd43f56e3e1263b3f5bad5e0cc3ab92edd3 820 kind=0
-module fn fn.wasm sha256:7b4dc3d1908eecb6fa25ba933428987c77a5e47fd91f9a14d7070e9b9f5725db 3448 kind=1 arity=66
+module meta meta.wasm sha256:179eb6bfe92284d3151c3863f57294bfa7872db02be935738232e4bb08a835e9 804 kind=0
+module fn fn.wasm sha256:e6bb1e97f04d9cc22b25bb110a657c31f3304b4272fbee12545b1a8500c3bd2c 3563 kind=1 arity=66
 leaf meta 0 "cohost.shim/cal-from-millis"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,13 +42,16 @@ leaf fn 17 "vs.core/num-le"
 leaf fn 18 "vs.core/num-inc"
 leaf fn 19 "\x02:fields"
 leaf fn 20 "vs.core/num-mod"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "\x02:tz"
-leaf fn 23 "atom"
-leaf fn 24 "cohost.shim/GregCal--vs-shape"
-leaf fn 25 "\x02:vs-lay--2057571048"
-leaf fn 26 "vs.core/rt-struct-alloc-t"
-leaf fn 27 "vs.core/rt-struct-set-mut"
+leaf fn 21 "vs.core/rt-ds-lit"
+leaf fn 22 "vs.core/rt-ds-put"
+leaf fn 23 "vs.core/rt-kvmap-ds"
+leaf fn 24 "\x02:tz"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "atom"
+leaf fn 27 "cohost.shim/GregCal--vs-shape"
+leaf fn 28 "\x02:vs-lay--2057571048"
+leaf fn 29 "vs.core/rt-struct-alloc-t"
+leaf fn 30 "vs.core/rt-struct-set-mut"
 inline cohost.shim/->GregCal
 inline cohost.shim/cal-civil-from-days
 inline cohost.shim/cal-fdiv
@@ -58,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/cal-from-millis" ["ms" "tz"] [1 :let "local" [2 :op "+" ["raw" "raw"] [3 :var "ms"] [4 :op "*" ["raw" "raw"] [5 :call "cohost.shim/tz-offset-minutes" [6 :var "tz"]] [7 :const 60000]]] [8 :let "days" [9 :call "cohost.shim/cal-fdiv" [10 :var "local"] [11 :any "op var"]] [12 :let "rem" [13 :op "-" ["raw" "raw"] [14 :var "local"] [15 :op "*" ["raw" "raw"] [16 :var "days"] [17 :any "op var"]]] [18 :let "vec__0" [19 :call "cohost.shim/cal-civil-from-days" [20 :var "days"]] [21 :let "y" [22 :any "no-axiom clojure.core/nth"] [23 :let "m" [24 :any "no-axiom clojure.core/nth"] [25 :let "d" [26 :any "no-axiom clojure.core/nth"] [27 :call "cohost.shim/->GregCal" [28 :any "no-axiom atom"]]]]]]]]]]
 cost none :callee 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

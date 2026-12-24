@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/aset-char
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7049c22c979c90dc071f8850ed3da72918d5c3863b620eaa3df92c51d49619a8 635
-module meta meta.wasm sha256:fe02b88c8f9763470e19c89a9a8aca49d54306d92bfa263359e4bf37dc6fc8c1 913 kind=0
+module meta meta.wasm sha256:cbb707de67f09fb923f0c591ce77d21ee97c54446ffc04188758d9e305b580ce 888 kind=0
 module fn fn.wasm sha256:c97115be993f1746cd95d3d46fdb05ab517a1659953aacbf64b1cf3a59acb5c2 587 kind=1 arity=67
 leaf meta 0 "cohost.core/aset-char"
 leaf meta 1 "vs.core/rt-var-of"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/aset-char" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

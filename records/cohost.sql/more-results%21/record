@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/more-results!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:03ca4416c9b5f90eaf6921b440a6418844be45a10df55bdac9d19d909070a97b 94
-module meta meta.wasm sha256:aea3ed4b5855316d656271b36dc6cb6860a15b511e8260b5bc30eb93fc423d84 768 kind=0
+module meta meta.wasm sha256:26078333007592a2f8eb2f78ec45173ef1dc3efdfbf8f337b2add7f673f428a4 751 kind=0
 module fn fn.wasm sha256:b7f302a2d29e9bc08f8d0298047c0e57192d99c29299a9dbc4966c026543dd48 659 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.sql/more-results!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/more-results!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

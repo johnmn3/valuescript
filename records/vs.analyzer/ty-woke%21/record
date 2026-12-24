@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-woke!
 source src/vs/analyzer.vs
 span sha256:ca61b239360bdd097f4e40e2e4d5095335370382f63941c333a2bcc69f139317 1436
-module fn fn.wasm sha256:9741d4523f14fb965f5b60116e495bae8b4255ce4f34ea6ae2b312416cf8d4aa 2141 kind=1
+module fn fn.wasm sha256:2933893eb6519af2139a3638680e0ad43d2b12637a52c3e06fb561f0abbd1500 2131 kind=1
 leaf fn 0 "vs.analyzer/ty-ss"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-woke!" ["v"] [1 :let "st" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom some?"] [5 :let "ws" [6 :any "no-axiom get"] [7 :if [8 :any "no-axiom some?"] [9 :let "dead" [10 :any "no-axiom nth"] [11 :let "nw" [12 :any "no-axiom count"] [13 :loop [["i" [14 :const 0]] ["lo" [15 :any "no-axiom nth"]] ["lh" [16 :any "no-axiom nth"]] ["ch" [17 :const :other]]] [18 :if [19 :any "no-axiom <"] [20 :let "pos" [21 :any "no-axiom nth"] [22 :if [23 :any "no-axiom some?"] [24 :recur [25 :any "no-axiom +"] [26 :var "lo"] [27 :var "lh"] [28 :var "ch"]] [29 :let "n" [30 :any "no-axiom count"] [31 :if [32 :any "no-axiom ="] [33 :recur [34 :any "no-axiom +"] [35 :any "vector-items"] [36 :const 0] [37 :const :other]] [38 :if [39 :any "no-axiom <"] [40 :recur [41 :any "no-axiom +"] [42 :any "conj-receiver"] [43 :var "lh"] [44 :const :other]] [45 :if [46 :any "no-axiom ="] [47 :recur [48 :any "no-axiom +"] [49 :var "lo"] [50 :var "lh"] [51 :var "ch"]] [52 :any "op do"]]]]]]] [53 :if [54 :var "ch"] [55 :any "no-axiom reset!"] [56 :const nil]]]]]] [57 :const nil]]] [58 :const nil]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

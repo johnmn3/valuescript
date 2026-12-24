@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/buf-seek
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:f497227a8b071e3bed1800fd756d710a120607bbb0560ba19bc1fdc56f4b0a8a 96
-module meta meta.wasm sha256:60a16cbe91c086e5d72d345bbbdf20f2d9e188c55a84e965e1c2cacc0cf17e5d 848 kind=0
+module meta meta.wasm sha256:f1b3f1ffeb7f7d2db8d605b57b5a9e6470d4892907acc262689170a56d8840d1 832 kind=0
 module fn fn.wasm sha256:1891f620b7dc8b35afb4456bbb6814c3e07fde1bd33c888b5736c7abad7452e7 645 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-seek"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-seek" ["w" "p"] [1 :let "a__rdf1462757919_0" [2 :let "r__gdf1462757919_1" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1462757919_1"]]] [8 :let "v__rdf1462757919_0" [9 :var "p"] [10 :let "r__rdf1462757919_0" [11 :any "no-axiom vs.core/rt-reset-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--reset!--2"] [15 :var "r__rdf1462757919_0"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

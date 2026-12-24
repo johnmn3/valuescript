@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/xor64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9fd6497df06839f7e4294b62ab604747f6ac2f2a33cacabb678c7aaf70c0ec48 63
-module meta meta.wasm sha256:4a3006a8437cb31d9e44d49565fb6a59822d9dde42777709a1a64e73e9271471 847 kind=0
+module meta meta.wasm sha256:54ba5bf781d7708081ff0077948a2daa6f6a80218902cc5fe561070a50648342 830 kind=0
 module fn fn.wasm sha256:db31d7771140ce340b804df3b4627352726ed54e7c0af6240096c45a9bac344d 1494 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xor64"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/xor64" ["p__0" "p__1"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "ah" [4 :any "no-axiom clojure.core/nth"] [5 :let "al" [6 :any "no-axiom clojure.core/nth"] [7 :let "vec__0'1" [8 :var "p__1"] [9 :let "bh" [10 :any "no-axiom clojure.core/nth"] [11 :let "bl" [12 :any "no-axiom clojure.core/nth"] [13 :any "vector-items"]]]]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

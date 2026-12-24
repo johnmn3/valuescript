@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/sign
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
-module meta meta.wasm sha256:162ad385537fb1e0355159958e1d5e6be8bac30d69cf4df8986ca351d8245ff0 890 kind=0
-module fn fn.wasm sha256:868b89104dc56cf4ed8c84194b9a8687ad18e682d6961fa49128e7931c4b7ce7 3031 kind=1 arity=66
+module meta meta.wasm sha256:3c9d51b535892446aaa20937f5d7124630d562672eeefc47d073b445d8a2727c 874 kind=0
+module fn fn.wasm sha256:bb4f7bb7fdc601562ec9ac43983748fd64d5a9c25dabdb2c7e1b1a16d7f0dd89 3091 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,24 +41,27 @@ leaf fn 15 "vs.core/rt-nth-door"
 leaf fn 16 "vs.core/prog--nth--2"
 leaf fn 17 "vs.core/num-mod"
 leaf fn 18 "vs.core/num-sub"
-leaf fn 19 "assoc"
+leaf fn 19 "vs.core/prog-h-ac-open"
 leaf fn 20 "vs.core/num-add"
-leaf fn 21 "nth"
-leaf fn 22 "identity"
-leaf fn 23 "eve.net.ed25519/BX"
-leaf fn 24 "eve.net.ed25519/BY"
-leaf fn 25 "eve.net.ed25519/gf1"
-leaf fn 26 "eve.net.ed25519/fmul"
-leaf fn 27 "eve.net.ed25519/scalarmult"
-leaf fn 28 "eve.net.ed25519/inv"
-leaf fn 29 "eve.net.ed25519/pack25519"
-leaf fn 30 "vs.core/num-mul"
-leaf fn 31 "into"
-leaf fn 32 "eve.net.ed25519/mod-l"
-leaf fn 33 "clo-794c4d8e51647a3c"
-leaf fn 34 "repeat"
-leaf fn 35 "range"
-leaf fn 36 "reduce"
+leaf fn 21 "vs.core/prog-h-ac-last"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "nth"
+leaf fn 24 "identity"
+leaf fn 25 "eve.net.ed25519/BX"
+leaf fn 26 "eve.net.ed25519/BY"
+leaf fn 27 "eve.net.ed25519/gf1"
+leaf fn 28 "eve.net.ed25519/fmul"
+leaf fn 29 "eve.net.ed25519/scalarmult"
+leaf fn 30 "eve.net.ed25519/inv"
+leaf fn 31 "eve.net.ed25519/pack25519"
+leaf fn 32 "vs.core/num-mul"
+leaf fn 33 "assoc"
+leaf fn 34 "into"
+leaf fn 35 "eve.net.ed25519/mod-l"
+leaf fn 36 "clo-794c4d8e51647a3c"
+leaf fn 37 "repeat"
+leaf fn 38 "range"
+leaf fn 39 "reduce"
 inline eve.net.ed25519/pack
 inline eve.net.ed25519/scalarbase
 inline eve.net.ed25519/seed-hash
@@ -68,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/sign" ["seed" "msg"] [1 :let "vec__0" [2 :call "eve.net.ed25519/seed-hash" [3 :var "seed"]] [4 :let "s" [5 :any "no-axiom clojure.core/nth"] [6 :let "prefix" [7 :any "no-axiom clojure.core/nth"] [8 :let "msg'1" [9 :any "no-axiom vec"] [10 :let "a" [11 :call "eve.net.ed25519/pack" [12 :call "eve.net.ed25519/scalarbase" [13 :var "s"]]] [14 :let "r" [15 :call "eve.net.ed25519/mod-l" [16 :call "eve.net.sha512/sha512" [17 :any "no-axiom into"]]] [18 :let "rr" [19 :call "eve.net.ed25519/pack" [20 :call "eve.net.ed25519/scalarbase" [21 :var "r"]]] [22 :let "k" [23 :call "eve.net.ed25519/mod-l" [24 :call "eve.net.sha512/sha512" [25 :any "no-axiom into"]]] [26 :let "x" [27 :any "no-axiom reduce"] [28 :any "no-axiom into"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

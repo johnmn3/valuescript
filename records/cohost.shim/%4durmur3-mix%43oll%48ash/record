@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Murmur3-mixCollHash
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fc82b26480f986339f55b9dc47286552af0505960b36975044216985288944d8 70
-module value value.wasm sha256:5156c199b29fed205a2aa2b01f8eedb8965664288efcb918c4bb0ef3eed4524f 2578 kind=2
+module value value.wasm sha256:aac628ae9b91ace773a1f4c6cfce85ef591ce13f8ce989660744f8671a2813e4 2294 kind=2
 module meta meta.wasm sha256:e270a7cab8e516c7b6bd7b55cd827a4cab52d6923121e70f8e0b3cfafbb0ecd7 496 kind=0
 leaf value 0 "cohost.shim/Murmur3-mixCollHash"
 leaf value 1 "clo-5d5e13beb276b338"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Murmur3-mixCollHash" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

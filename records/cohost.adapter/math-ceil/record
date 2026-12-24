@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/math-ceil
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:3950d3e8b21841752b08691c375f0e77c37650e195e5846297ac945f25eecaf2 41
-module meta meta.wasm sha256:5ed4ecc5b940471e75b975f25e56345b8d30968b3730c9e8cfda5def7ddc5fbd 740 kind=0
-module fn fn.wasm sha256:290905a326d7d1ee6df2e6bc4bf898d18f21843e790ccb46801657b86213cf0b 1607 kind=1 arity=65
+module meta meta.wasm sha256:72c7c5f4b3116774c5df8cb09536b319797844e11c080fb5acea4cc68bf573c0 724 kind=0
+module fn fn.wasm sha256:926b7fd05418c9e8a145752472ac775b9f4837f3b2b09f52bba7f8f1edb27731 1465 kind=1 arity=65
 leaf meta 0 "cohost.adapter/math-ceil"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/math-ceil" ["x"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

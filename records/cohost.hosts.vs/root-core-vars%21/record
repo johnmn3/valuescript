@@ -2,8 +2,8 @@ vs-record 1
 name cohost.hosts.vs/root-core-vars!
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:7587d9d590928e004e532271a8159436cf5e12f23685b231c3db4e472b4c2d55 679
-module meta meta.wasm sha256:db093e495311c5ea8ccee94f9d9556856e7a30ede4a20e054bfcad7c879fb663 798 kind=0
-module fn fn.wasm sha256:228bfa246358c566dc5eb23aec8b3d8b67511980da9451541018a765e2227983 2691 kind=1 arity=64
+module meta meta.wasm sha256:27a4fbab4bc470ca0788a53e116fb63f81ae776398dff2964ab46109104969f5 781 kind=0
+module fn fn.wasm sha256:fea84f4bc7374194b1d0a433b17a5b37090c3bad4d98b80af5db9f64fae6e02d 2788 kind=1 arity=64
 leaf meta 0 "cohost.hosts.vs/root-core-vars!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,15 +51,18 @@ leaf fn 28 "\x01*data-readers*"
 leaf fn 29 "\x01*default-data-reader-fn*"
 leaf fn 30 "\x01*command-line-args*"
 leaf fn 31 "\x01*assert*"
-leaf fn 32 "vs.core/prog-h-lin-asis?"
-leaf fn 33 "clo-6624b9fcc37f0f54"
-leaf fn 34 "reduce"
-leaf fn 35 "clo-ffff032926ee6f06"
-leaf fn 36 "vs.core/prog-h-lin-seal"
-leaf fn 37 "push-thread-bindings"
+leaf fn 32 "vs.core/rt-ds-lit"
+leaf fn 33 "vs.core/rt-ds-put"
+leaf fn 34 "vs.core/rt-vec-ds"
+leaf fn 35 "vs.core/prog-h-lin-asis?"
+leaf fn 36 "clo-6624b9fcc37f0f54"
+leaf fn 37 "reduce"
+leaf fn 38 "clo-ffff032926ee6f06"
+leaf fn 39 "vs.core/prog-h-lin-seal"
+leaf fn 40 "push-thread-bindings"
 type 1 [:fn [[] [:any [:no-summary "push-thread-bindings"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.hosts.vs/root-core-vars!" [] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

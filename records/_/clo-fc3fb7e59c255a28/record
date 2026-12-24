@@ -1,0 +1,11 @@
+vs-record 1
+name clo-fc3fb7e59c255a28
+source src/java/util/concurrent/CompletableFuture.vs
+span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
+module clo-fc3fb7e59c255a28 clo-fc3fb7e59c255a28.wasm sha256:6fc7dd4bb7cbe5ac49fe993b2cc6bec98d9ce046ea222d6a239684086edc069d 627 kind=1 cid=clo-fc3fb7e59c255a28 capc=0 argc=2 arity=66
+leaf clo-fc3fb7e59c255a28 0 "\x02:state"
+leaf clo-fc3fb7e59c255a28 1 "get"
+leaf clo-fc3fb7e59c255a28 2 "clo-142754d2933c2373"
+leaf clo-fc3fb7e59c255a28 3 "vs.core/prog-h-state-swap-plain2"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

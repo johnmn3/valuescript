@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/calc-kv-size
 source vendor/eve/src/eve/map.cljc
 span sha256:33254942a2eecb80d98a52e054828164c280141ded5c6bda3cceb5ddf0025289 118
-module meta meta.wasm sha256:8bf53041bb7ed8a1852a306ddfec1bde4c7d0f0e289c236c9987c44544456d01 880 kind=0
+module meta meta.wasm sha256:28f6c2330f96c91b646ccb532fe788213753b50d23be0e1a191272f6f7df2fe3 863 kind=0
 module fn fn.wasm sha256:2a736e3f3b1ceae21af8559e62a8d1fb3c61478fde8be1e4141d37cd50f744c0 519 kind=1 arity=66
 leaf meta 0 "eve.map/calc-kv-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/calc-kv-size" ["kb" "vb"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :const 4] [3 :call "eve.map/bytes-length" [4 :var "kb"]] [5 :const 4] [6 :call "eve.map/bytes-length" [7 :var "vb"]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

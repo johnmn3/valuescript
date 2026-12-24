@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/io-read-line
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:443d1b19a0b97bc0ed035bd4db60a30d455ba8f7e1e4deb952ce17588197928d 62
-module meta meta.wasm sha256:754802d5d451088ba6492e59e09d5455c618bc8246dc3e7061f4cb38f482d04b 746 kind=0
-module fn fn.wasm sha256:c99ebfa13db5cb69edce9633a79aba177fb40f8ee91773028a7e81aede46afee 1686 kind=1 arity=65
+module meta meta.wasm sha256:3f7c8902090a1c5abfd4edaab49b3de1ee5b3354a93f440441eaf068e3dc9ac2 730 kind=0
+module fn fn.wasm sha256:13e796b774cf84b454b6fd6e363aa8facf1af2d152a531b4ef88bf46b92c38d2 1544 kind=1 arity=65
 leaf meta 0 "cohost.adapter/io-read-line"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/io-read-line" ["h"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

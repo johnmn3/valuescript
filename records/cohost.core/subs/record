@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/subs
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2d3a4d545ce2bd56731652a6cd99f3ae9069ae998a97af62caefa09784c778b3 309
-module meta meta.wasm sha256:def78806317dcba9c4c938d0ed1db8bbe6c872023513be01c0c50da5e07cdbec 948 kind=0
+module meta meta.wasm sha256:3824cf700050b18747836c866b975341cceda952b2e51229b25f0b3399e79328 1029 kind=0
 module fn fn.wasm sha256:3ffd05bd8175bda3d6d6510cbca07b5815bc2a93452890482b0f853a8a15744f 539 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:61b93f461aa279c13ce9959cfc62d4c5b4a0cac890a086a2d33212e6fafbe9ab 576 kind=1 arity=67
 leaf meta 0 "cohost.core/subs"
@@ -24,8 +24,11 @@ leaf meta 15 "Returns the substring of s beginning at start inclusive, and endin
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$substring"
 leaf fn 1 "lookup-value"
 leaf fn.1 0 "cohost.core/dot$substring"
@@ -35,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/subs" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

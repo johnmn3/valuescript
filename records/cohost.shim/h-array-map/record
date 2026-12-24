@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/h-array-map
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:a49602ac3c34a6d54cb19f049fad1e33f95e5a65840cb6bbee1fa9ec61c7bb36 52
-module value value.wasm sha256:334ace36d332580e790ead8e4b8c090a73f791e4438a2589fde061c122aaf724 2471 kind=2
-module meta meta.wasm sha256:04f52f00284d352e1951aef62b05d78c3ddf566d99e52c1892c1e36165905cbb 694 kind=0
+module value value.wasm sha256:85c6ac2f7f3f6f67c90ae4925df479b51ba320d5f9b0f971609123c37afefa87 2187 kind=2
+module meta meta.wasm sha256:b3d767072dc7a8278af78df134f7b5bb2ec401913182c09a90c881d348dcdac8 684 kind=0
 leaf value 0 "cohost.shim/h-array-map"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-array-map" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

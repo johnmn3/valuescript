@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/socket-backed?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9251d7223eaefcecadd9e139469c606d1acc9b5beafcd0a6d66ed6f6f88633b6 417
-module meta meta.wasm sha256:d64d5e15ae0a3184d9078626de629a85a36b3d6f1f0f991ea9c444ae77598c81 996 kind=0
+module meta meta.wasm sha256:88d89aee41e200f6cac3afd000791691c7a73bed73efab72bc4a9ae74550db79 979 kind=0
 module fn fn.wasm sha256:97d3d73117c891f68d84a6ff43f725f8aa070f24cf71e0d7c37a40a0055f1871 15088 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-backed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/socket-backed?" ["r"] [1 :loop [["x" [2 :var "r"]]] [3 :if [4 :any "no-axiom nil?"] [5 :const :other] [6 :if [7 :call "cohost.io/is?" [8 :const :other] [9 :var "x"]] [10 :const :other] [11 :if [12 :call "cohost.io/is?" [13 :const :other] [14 :var "x"]] [15 :const :other] [16 :if [17 :let "or__0" [18 :call "cohost.io/is?" [19 :const :other] [20 :var "x"]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :call "cohost.io/is?" [25 :const :other] [26 :var "x"]]]] [27 :recur [28 :call "cohost.io/under-of" [29 :var "x"]]] [30 :const :other]]]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

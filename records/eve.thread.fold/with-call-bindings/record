@@ -2,7 +2,7 @@ vs-record 1
 name eve.thread.fold/with-call-bindings
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:af8b42918e1ba25ddbe76fdcf3a06ab21d30753190770cbba722b78316fb0858 319
-module meta meta.wasm sha256:f63927f3f1938a4527e42b959cf1e65912f3bdb87b53a8311461460b652152c8 1126 kind=0
+module meta meta.wasm sha256:2b0989915cc7022742e4865db0b47b2a3953c5320517f2e91394025c9f55ddda 1110 kind=0
 module fn fn.wasm sha256:adf3b12eff2fc64bc7ed4516c6e1423a813ed43238c28e05dd6d948c849def89 901 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/with-call-bindings"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.fold/with-call-bindings" ["p__0" "f"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "frame" [9 :let "r__gdf1545106837_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1545106837_0"]]] [15 :let "conveyed" [16 :let "r__gdf1545106837_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1545106837_1"]]] [22 :call "eve.thread-host/call-with-frame" [23 :var "frame"] [24 :fn []]]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

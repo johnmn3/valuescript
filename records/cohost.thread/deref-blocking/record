@@ -2,7 +2,7 @@ vs-record 1
 name cohost.thread/deref-blocking
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:e5514be7050c9683e9c7d435b2f0f254d89f84bb055854c8fad3916152b3c87d 170
-module meta meta.wasm sha256:3698886746e69a071eff33803e710c3ec736f5569ba345b56349db7a091c7cfe 902 kind=0
+module meta meta.wasm sha256:d0e48a23925d9f54e5765aa537b7472e27c62cca662badfee7feedffb38a2c70 885 kind=0
 module fn fn.wasm sha256:467c053dfb09cc8764e1dc1d8e5e586dd9930a307a69f42734862c6ba519643c 455 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:48ea3a0e37f69a4845812128f86bd1551d18bbd5cfb8bf19ed4de4f0f623df56 521 kind=1 arity=67
 leaf meta 0 "cohost.thread/deref-blocking"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/deref-blocking" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

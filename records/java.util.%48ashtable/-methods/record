@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Hashtable/-methods
 source src/java/util/Hashtable.vs
 span sha256:bad92518d15a959ed24ec6cecea839c0eb04457dc044b0e411ab3abc25440f9b 785
-module value value.wasm sha256:2beda1e33291681487285944cfb45c2cd114a56fd06867bff5b858854ca8de60 1344 kind=2
+module value value.wasm sha256:973a3b489f8cdb5f8a1bfbf5176429cc979b3b6e4073e8a6c6127ec87858da9c 1429 kind=2
 leaf value 0 "java.util.Hashtable/-methods"
 leaf value 1 "java.util.AbstractMap/-methods"
 leaf value 2 "lookup-value"
@@ -26,9 +26,11 @@ leaf value 19 "keys"
 leaf value 20 "clo-a307f30dab4930f6"
 leaf value 21 "elements"
 leaf value 22 "clo-20493cabe18e0ad9"
-leaf value 23 "vs.core/rt-kvmap-own"
-leaf value 24 "merge"
-leaf value 25 "vs.core/rt-def-set!"
+leaf value 23 "vs.core/rt-ds-lit"
+leaf value 24 "vs.core/rt-ds-put"
+leaf value 25 "vs.core/rt-kvmap-ds"
+leaf value 26 "merge"
+leaf value 27 "vs.core/rt-def-set!"
 inline java.util.AbstractMap/-st
 inline java.util.Enumeration/-over
 inline java.util.Hashtable/-m
@@ -38,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Hashtable/-methods" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

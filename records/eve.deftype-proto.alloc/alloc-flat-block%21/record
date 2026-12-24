@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/alloc-flat-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5d6aee93b766decbb305fa43d4ecf0ca4433a29d0abca211bea99c09adce71ca 321
-module meta meta.wasm sha256:07943b91adb45638e99dd1694a10baea51fdabbb7710e2663386d0a8ec750891 1010 kind=0
+module meta meta.wasm sha256:61cbd2725725e1b6a53de51001ee8c1a558a3dd362087e2513c2783565292670 994 kind=0
 module fn fn.wasm sha256:a432e322b32d43a182bcdbddfa2a294140944bcc9bd7c0e4b1a92495f5b1c038 3166 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/alloc-flat-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/alloc-flat-block!" ["ctx" "size-bytes"] [1 :if [2 :call "eve.deftype-proto.alloc/IFlatDoor--vs-sat?" [3 :var "ctx"]] [4 :call "eve.deftype-proto.alloc/-sio-alloc-flat-block!" [5 :var "ctx"] [6 :var "size-bytes"]] [7 :call "eve.deftype-proto.alloc/-sio-alloc!" [8 :var "ctx"] [9 :var "size-bytes"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

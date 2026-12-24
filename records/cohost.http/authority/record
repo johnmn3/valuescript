@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/authority
 source vendor/cohost/src/cohost/http.cljc
 span sha256:a932251ad0b9c20ae52719dd20abf3e15061ac91d2057e33bdccf8ed3c9f1ee9 162
-module meta meta.wasm sha256:8e25715905b503b8aa4236ee2ecdaff71a7eaa5762852888002b03dc6bfc2f42 734 kind=0
+module meta meta.wasm sha256:46b038f3ad2987ef86a8f6bd7379206e2a0541e3e72e45a60c86462d12191e43 718 kind=0
 module fn fn.wasm sha256:d906105be0a41d70d8153f0b5e4c092bf5b4e883ced5d3eabfd00e93026e5fcf 1472 kind=1 arity=65
 leaf meta 0 "cohost.http/authority"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/authority" ["u"] [1 :if [2 :let "r__gdf947764088_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf947764088_0"]]] [8 :any "no-axiom str"] [9 :const nil]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

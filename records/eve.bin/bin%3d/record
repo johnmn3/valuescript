@@ -2,10 +2,10 @@ vs-record 1
 name eve.bin/bin=
 source vendor/eve/src/eve/bin.cljc
 span sha256:007279409f61f31b33f45aee9e8628458244a840d1162c2bedf46e4e14745deb 476
-module meta meta.wasm sha256:8d7f2a8233c0c69b2445749355b73ba0a69f8adc124c69f1f4787dbb1f120cfe 869 kind=0
+module meta meta.wasm sha256:527e9f79231c44e08f29e25942225e7a823ca87d52e98db7b6852bd69fd8de41 849 kind=0
 module value value.wasm sha256:a97504731a83c42058fa7ae395f7dfc1d98a2be34a63d31345a3b9bb0907c297 507 kind=2
-module meta.1 meta.1.wasm sha256:8ec82fd755597cc80608a60a30ceb75c154b206c7ae4558c9a037e4866c66e61 676 kind=0
-module fn fn.wasm sha256:1688ba035660e43a25c20f72ef9efee95e4afe5e113d9ec8b5102461bba12ac5 7030 kind=1 arity=66
+module meta.1 meta.1.wasm sha256:ca1cfe10e58027028c8a0905c4973d643af9563aad424258b6eee554362b6546 666 kind=0
+module fn fn.wasm sha256:7e300efe385208894be09201e9cd88a327ee72fa15138a6a6573ccbb843124e8 7030 kind=1 arity=66
 leaf meta 0 "eve.bin/bin="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -80,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/bin=" ["a" "o"] [1 :let "and__0" [2 :call "eve.bin/bin?" [3 :var "o"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom =="] [8 :if [9 :var "and__1"] [10 :let "ca" [11 :any "no-axiom vs.core/rt-field"] [12 :let "co" [13 :any "no-axiom vs.core/rt-field"] [14 :let "n" [15 :any "no-axiom vs.core/rt-field"] [16 :if [17 :let "and__0'1" [18 :any "no-axiom some?"] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom some?"] [22 :var "and__0'1"]]] [23 :any "no-axiom boolean"] [24 :loop [["i" [25 :const 0]]] [26 :if [27 :any "no-axiom vs.core/num-ge"] [28 :const :other] [29 :if [30 :any "no-axiom =="] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]]] [34 :const :other]]]]]]]] [35 :var "and__1"]]] [36 :var "and__0"]]]]
 cost none :callee 2
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

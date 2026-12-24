@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/get-in
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:fbc0201c1a5123b9b7c100ec43d9bd54a5ef8ed8938d522aa40573d8314ef62e 498
-module meta meta.wasm sha256:ee30855a5d923c08998efabd1efc55def3d7f7df6d0385472fa23443a4573bc0 1000 kind=0
+module meta meta.wasm sha256:79922315a138ca97381fdd75f8cb35280393b608b2ccde1e750234e7f007480d 1081 kind=0
 module fn fn.wasm sha256:8b1f98fe024f387a93da398a71d7ed79b1ac9c82308043657a5ac5aa3a57c0d3 523 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:f725d2108b80de1b9c64c736804023c08fc360031e12f34663f52fda56b08d02 1085 kind=1 arity=67
 leaf meta 0 "cohost.core/get-in"
@@ -24,8 +24,11 @@ leaf meta 15 "Returns the value in a nested associative structure,\x0a  where ks
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.2"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/get"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "cohost.core/reduce1"
@@ -44,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/get-in" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-cand-init?" ["init" "ns"] [1 :if [2 :any "no-axiom form-map?"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/eo-oc-cand?" [9 :any "no-axiom form-nth"] [10 :var "ns"]] [11 :const :other] [12 :recur [13 :any "no-axiom +"]]] [14 :const :other]]] [15 :if [16 :if [17 :any "no-axiom form-list?"] [18 :any "no-axiom <"] [19 :const :other]] [20 :let "hn" [21 :call "vs.analyzer/eo-bare-sym-name" [22 :any "no-axiom form-nth"]] [23 :if [24 :any "no-axiom nil?"] [25 :const :other] [26 :if [27 :if [28 :any "no-axiom ="] [29 :any "no-axiom <"] [30 :const :other]] [31 :call "vs.analyzer/eo-cand-init?" [32 :any "no-axiom form-nth"] [33 :var "ns"]] [34 :call "vs.analyzer/eo-fresh-result?" [35 :any "no-axiom str"]]]]] [36 :const :other]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

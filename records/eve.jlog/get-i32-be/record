@@ -2,7 +2,7 @@ vs-record 1
 name eve.jlog/get-i32-be
 source vendor/eve/src/eve/jlog.cljc
 span sha256:46c582c9d97f9c265faa5ca53de5fae72fb1d2eb4b7780007c4273b6ebea00c9 375
-module meta meta.wasm sha256:2c407d539f3eac75ed00a805a7ac69c3c4a0f50b3958ca0ccdf9267a202075ce 992 kind=0
+module meta meta.wasm sha256:649bff85a763b5c9815c280cb5ae17443f3260419d9eb00e165aaed871664f30 972 kind=0
 module fn fn.wasm sha256:753a3cbce366239eeabcbd3e3ac07cc74106d8ef3c8f8ec6b4bfbd8501b58766 2279 kind=1 arity=66
 leaf meta 0 "eve.jlog/get-i32-be"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/get-i32-be" ["b" "off"] [1 :call "eve.int32/i32" [2 :op "bit-or" ["box" "box" "box" "box"] [3 :any "no-axiom vs.core/num-shl"] [4 :any "no-axiom vs.core/num-shl"] [5 :any "no-axiom vs.core/num-shl"] [6 :op "bit-and" ["box" "box"] [7 :any "no-axiom clojure.core/aget"] [8 :const 255]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/illegal-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:53961dcd6ef4946973c6fb27c71e5b6fffce375f61511f25ae4d44db8fff43bb 301
-module meta meta.wasm sha256:606d503d92b694a48ce33d45b5c70320df5087e7de729d07c3cd5829ea198a75 798 kind=0
+module meta meta.wasm sha256:902451c203b96fcdd40df7cf2a717c78266c39ae287851a312993bff3d304b54 781 kind=0
 module fn fn.wasm sha256:394852f2a14d91450f0d5dd5c7181ac4f315e4531468e3813b65c8af8056cd5b 488 kind=1 arity=65
 leaf meta 0 "eve.atom/illegal-state"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/illegal-state" ["msg"] [1 :call "vs.interop/construct" [2 :const :other] [3 :var "msg"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

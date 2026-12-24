@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/cohost-inst?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b23c56a4122c940d5e954a561324a660c460a0915c26978a8f90fe1a2d5c9b73 275
-module meta meta.wasm sha256:0d3ae415036ca4ff3dc5f428a32e17e7f7cfccf23f49ac5c9261bfa4aa5dea4e 1037 kind=0
+module meta meta.wasm sha256:c923325a92e0f54257f89a288f6964b1df7a6bc3e0b4c7466affc9dffd58ad96 1020 kind=0
 module fn fn.wasm sha256:7a210eaa4fd701cf7f0a8c2b7efe6ef4e3ddc4a23047f78082544cab161f2b85 427 kind=1 arity=65
 leaf meta 0 "cohost.shim/cohost-inst?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

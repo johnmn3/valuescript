@@ -2,10 +2,10 @@ vs-record 1
 name cohost.adapter/error-message
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:630b39f81e47ba1fcbc8ee9fbad8d9813dd48bc9c78b27fff1bf748755d08e45 49
-module meta meta.wasm sha256:8fcd429b703a245aecb1b3bb912bec46ff7264791530090644b5c7dee436d195 748 kind=0
+module meta meta.wasm sha256:782815d13856361b4decc050fb10ea3f402d2f810925957cef2f682feb54f7ca 732 kind=0
 module value value.wasm sha256:25271ba070e76a9abc7038d1ef3b8f5d1add0ef49994c15a8a560123cff8211c 523 kind=2
-module meta.1 meta.1.wasm sha256:40f672fd7bcb5584d85bad53db58a76535fa1b75bf280e23e39938ee16c05708 708 kind=0
-module fn fn.wasm sha256:6ecb41562879af2cce4a4033ded307a0be2155aab3a264a91eb54fd7a3d98fdd 1611 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:05b036860a6b62e4da48952561ddf0e1558c3170f9380386597c19b6156eb0b8 698 kind=0
+module fn fn.wasm sha256:2b2993e1dc0227ae9f1cacd6f21caaa46a83dcf743497c1a8d274e5f909a4c22 1469 kind=1 arity=65
 leaf meta 0 "cohost.adapter/error-message"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/error-message" ["e"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

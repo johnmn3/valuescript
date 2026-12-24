@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Numbers-multiplyP
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6d29a8dbabe8b9d6cc8aa79b8069cb83e84efdfcb09b6fc6c40b6c3e749df5f6 39
-module value value.wasm sha256:25fcac19ce38c14bdeff8f7ebc970eb32976b4c94185e3b907937894b8965094 2497 kind=2
+module value value.wasm sha256:bb569497ec5e36690d1fad1a5ecf05705fead4d39fbe1357ee254f59181d288f 2213 kind=2
 module meta meta.wasm sha256:b96d448ebc741221ca83d6bc6f11311ce7b261687c03e6d36dea13efce7dfbf5 494 kind=0
 leaf value 0 "cohost.shim/Numbers-multiplyP"
 leaf value 1 "vs.core/num-mul"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Numbers-multiplyP" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.sql/run-sql!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:43322e7f3e1fb785c9d7a19f30696b31bff50fde8a71bf70430fa91f43ae536e 527
-module meta meta.wasm sha256:d0151498e03b449d4f24a10de1f7ef7c850a47722513f3bc37174d92829f0b97 825 kind=0
-module fn fn.wasm sha256:066f10d34910ad4641e0c53ad886799e8d9168933d133d67b4efc92c0cff1e00 2193 kind=1 arity=67
+module meta meta.wasm sha256:6b891385d1cb05ff00c583f65869abd3581d421ad01a2f28d95051203f43ef02 809 kind=0
+module fn fn.wasm sha256:0fb1dad9f5883dac21e039de6c72e02b5be90b8723f85b8ad278a26099d332a3 2262 kind=1 arity=67
 leaf meta 0 "cohost.sql/run-sql!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,22 +52,24 @@ leaf fn 26 "\x02:closed?"
 leaf fn 27 "\x02:was-null?"
 leaf fn 28 "zipmap"
 leaf fn 29 "atom"
-leaf fn 30 "vs.core/rt-kvmap-own"
-leaf fn 31 "\x02:update-count"
-leaf fn 32 "\x02:keys"
-leaf fn 33 "swap!"
-leaf fn 34 "insert"
-leaf fn 35 "update"
-leaf fn 36 "delete"
-leaf fn 37 "replace"
-leaf fn 38 "SELECT changes() AS n"
-leaf fn 39 "n"
-leaf fn 40 "vs.core/rt-lng-bits"
-leaf fn 41 "vs.core/prog--get--3"
-leaf fn 42 "\x02:keys?"
-leaf fn 43 "SELECT last_insert_rowid() AS \"last_insert_rowid()\""
-leaf fn 44 "vs.core/num-long"
-leaf fn 45 "boolean"
+leaf fn 30 "vs.core/rt-ds-lit"
+leaf fn 31 "vs.core/rt-ds-put"
+leaf fn 32 "vs.core/rt-kvmap-ds"
+leaf fn 33 "\x02:update-count"
+leaf fn 34 "\x02:keys"
+leaf fn 35 "swap!"
+leaf fn 36 "insert"
+leaf fn 37 "update"
+leaf fn 38 "delete"
+leaf fn 39 "replace"
+leaf fn 40 "SELECT changes() AS n"
+leaf fn 41 "n"
+leaf fn 42 "vs.core/rt-lng-bits"
+leaf fn 43 "vs.core/prog--get--3"
+leaf fn 44 "\x02:keys?"
+leaf fn 45 "SELECT last_insert_rowid() AS \"last_insert_rowid()\""
+leaf fn 46 "vs.core/num-long"
+leaf fn 47 "boolean"
 inline cohost.sql/dml-text?
 inline cohost.sql/query-text?
 inline cohost.sql/result-set
@@ -76,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/run-sql!" ["stmt" "text" "params"] [1 :let "rows" [2 :call "cohost.sql/exec" [3 :var "text"] [4 :var "params"]] [5 :let "query?" [6 :let "or__0" [7 :any "no-axiom seq"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :call "cohost.sql/query-text?" [12 :var "text"]]]] [13 :let "st" [14 :let "r__gdf1357107440_0" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf1357107440_0"]]] [20 :any "op do"]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

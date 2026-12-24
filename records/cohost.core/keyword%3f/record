@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/keyword?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f798cdfaacd3904661845e217366f1c0830c9502616b03e8f2ffd11944a6c064 156
-module meta meta.wasm sha256:79a4ef1fc7e3804a6ccfa9f97561e5fdb71b2f3b69d19320382a323cf9f7f388 832 kind=0
+module meta meta.wasm sha256:c1fd02560faa78ab992223dab534c0da21ccd9dd5ae5508a2f1a73f971849bce 913 kind=0
 module fn fn.wasm sha256:fe2321ceaac5265e14cd79d787bf7deeab2e7397fc4083d4737cf6321241d27b 482 kind=1 arity=65
 leaf meta 0 "cohost.core/keyword?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Return true if x is a Keyword"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.Keyword"
 leaf fn 1 "cohost.shim/instance-of?"
 inline cohost.core/is$clojure_lang_Keyword
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/keyword?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

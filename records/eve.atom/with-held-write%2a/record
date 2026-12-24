@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/with-held-write*
 source vendor/eve/src/eve/atom.cljc
 span sha256:f4af8535cd599d3f491bd7ca4eebee18e827d3ba8f23962fc58adee400473717 1069
-module meta meta.wasm sha256:9e2f061ebc9d5a85676fb8d650246088a57795f97e1d07822c41d9012e789eec 1293 kind=0
+module meta meta.wasm sha256:ea223137b765db833fbe5530bb96a3252f03e47526c3f7913cb44df32db11287 1276 kind=0
 module fn fn.wasm sha256:86b43e4db89352c9499f30e7cd46c10670fdd4dd38fa25a1050b05c35e62cffd 4358 kind=1 arity=67
 leaf meta 0 "eve.atom/with-held-write*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -78,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/with-held-write*" ["root-r" "hold-value" "f"] [1 :loop [] [2 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

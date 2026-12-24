@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/make-child-and-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:555f091c0c4f17ee80a101db4f51fbf2acf1b558aaa1ef37e2ccb61eaf36c84a 675
-module meta meta.wasm sha256:33383f8148185d00fc1b98ed19a5c52a6655a89109fff950430c2eafa225941f 1028 kind=0
+module meta meta.wasm sha256:02d1edde0a825ef979e6352550181d93b34421bb6fb73c15d653d0bf381ac7fc 1125 kind=0
 module fn fn.wasm sha256:79290f41b4354d8633bb091ca1d501f993f80d0f812134a6eae566d0c1e47a7b 18082 kind=1 arity=71
 leaf meta 0 "eve.map/make-child-and-entry-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -22,12 +22,15 @@ leaf meta 14 "\x01child-off"
 leaf meta 15 "\x01kh"
 leaf meta 16 "\x01kb"
 leaf meta 17 "\x01vb"
-leaf meta 18 "vs.core/rt-vec-lit"
-leaf meta 19 "\x02:private"
-leaf meta 20 "zipmap"
-leaf meta 21 "list"
-leaf meta 22 "merge"
-leaf meta 23 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-vec-ds"
+leaf meta 21 "vs.core/rt-vec-lit"
+leaf meta 22 "\x02:private"
+leaf meta 23 "zipmap"
+leaf meta 24 "list"
+leaf meta 25 "merge"
+leaf meta 26 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "eve.map/NODE_HEADER_SIZE"
@@ -64,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/make-child-and-entry-node!" ["sio" "data-bm" "node-bm" "child-off" "kh" "kb" "vb"] [1 :let "kv-size" [2 :call "eve.map/calc-kv-size" [3 :var "kb"] [4 :var "vb"]] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box" "box" "box"] [9 :any "op var"] [10 :const 4] [11 :const 4] [12 :var "kv-size"]]] [13 :any "op do"]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

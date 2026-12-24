@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/h-var-set
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8e0334b37eb4c0eb1b2762dc666980a485b92157b50d95ba0a8ca0274dc8cfda 71
-module value value.wasm sha256:b2f0d1e9df10984c551b5f8bf89aab7bbbb3ddc026a8a9fb0f2a0466adf395a7 2467 kind=2
-module meta meta.wasm sha256:27d2470b006583d9a3dfa5170c1cf3fad9e2609822dfd0312dc58e2c9efc67d9 690 kind=0
+module value value.wasm sha256:945513763aebaf695a5d08b71e5bfa60a1bdb1d5726c974f4198da12f783cf36 2183 kind=2
+module meta meta.wasm sha256:192270873e01017cc0618f1dd93a57548dd6510bf26bf8113cb8a03c8cdcb0d9 680 kind=0
 leaf value 0 "cohost.shim/h-var-set"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-var-set" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

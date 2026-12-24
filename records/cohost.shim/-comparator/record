@@ -3,7 +3,7 @@ name cohost.shim/-comparator
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fead2f434bd97b6a1540ddcf8874c631787fd9db2a6ed9ada90a80e794b9fa57 59
 module meta meta.wasm sha256:6fcd0283f1191472f6c9797710d3720fa9497f3cbb8176cb2eea75d63b5ece66 491 kind=0
-module fn fn.wasm sha256:4c7a1665d98de4f566983a070087a1c29a06c57252889b57bd95bfaf49f4b28b 1615 kind=1 arity=65
+module fn fn.wasm sha256:0ce1b0329e94cb4c4cbd301a8ced41bb5e35fd6a39ba9b502996a8deaad47c10 1473 kind=1 arity=65
 leaf meta 0 "cohost.shim/-comparator"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-comparator" ["coll"] [1 :call "cohost.adapter/sorted-comparator" [2 :var "coll"]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

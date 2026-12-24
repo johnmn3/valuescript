@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/line-view-line-at" ["e" "v" "g" "p"] [1 :let "cstr" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "leaf" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "vhi" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :loop [] [8 :let "cs" [9 :any "op call"] [10 :let "csv" [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :any "no-axiom vs.core/rt-vec0"] [14 :var "cs"]] [15 :let "cur" [16 :if [17 :any "no-axiom <"] [18 :any "no-axiom vs.core/rt-seqat"] [19 :any "no-axiom vs.core/rt-nil"]] [20 :if [21 :any "no-axiom vs.core/rt-nil?"] [22 :let "le" [23 :any "no-axiom vs.core/line-range-eol"] [24 :let "s" [25 :if [26 :if [27 :any "no-axiom ="] [28 :any "no-axiom ="] [29 :const :other]] [30 :var "leaf"] [31 :any "no-axiom vs.core/line-range-line"]] [32 :if [33 :any "no-axiom vs.core/lazy-cas!"] [34 :var "s"] [35 :recur]]]] [36 :var "cur"]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name cohost.shim/catch-all-tokens
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:faf1c552d5f61c727ff4dd5a771d3d5c452a2de384f3512165184a9bf9b32249 78
 module value value.wasm sha256:dadfe83d4087d587eb2de8e0a8e4ff83cd9da4e2de27d60a5d570d9bb0d04c32 556 kind=2
-module meta meta.wasm sha256:464c45d6e6be1b9adf7d918ec7f3a2a1a4e13d11f65af9a0c9251fcb11fe1ca7 704 kind=0
+module meta meta.wasm sha256:9bf2eff36be666cf09b8aefe5b661ed1c23c3aa1b36ea392de6c448e8a5bc8df 694 kind=0
 leaf value 0 "cohost.shim/catch-all-tokens"
 leaf value 1 "\x01java.lang.Throwable"
 leaf value 2 "\x01java.lang.Object"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/catch-all-tokens" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/rb-method
 source vendor/cohost/src/cohost/http.cljc
 span sha256:1d69040f015b0a266075d0991a693ad2d56b92aae9588b06de31261aec9bd3cf 67
-module meta meta.wasm sha256:b6bfad2113edb85cd4cf72b394491af996a12b6b29b2a5ae4cfa4887299cfd92 761 kind=0
-module fn fn.wasm sha256:dc42f121470fb7a000843f8dbeccc5731d1c210f7ae102b67e6b96d2c77eace9 548 kind=1 arity=67
+module meta meta.wasm sha256:16430baa37124b6723152ea852fa0be11294f56d35b13a824aea45fe8720cb62 744 kind=0
+module fn fn.wasm sha256:7d206596436ee7fbb51a78b5f95160cc494569f1276e09ce3d62cbc9f7a3d40a 611 kind=1 arity=67
 leaf meta 0 "cohost.http/rb-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,13 +20,14 @@ leaf meta 12 "vs.core/rt-vec-lit"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:method"
-leaf fn 1 "str"
-leaf fn 2 "\x02:publisher"
-leaf fn 3 "assoc"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:arity "assoc" 5]]]]]
+leaf fn 0 "str"
+leaf fn 1 "\x02:method"
+leaf fn 2 "vs.core/prog-h-ac-open"
+leaf fn 3 "\x02:publisher"
+leaf fn 4 "vs.core/prog-h-ac-last"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Assoc t0 [:key :method] :string t4] [:Assoc t4 [:key :publisher] t2 t3]] [:fn [[t0 t1 t2] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "cohost.http/rb-method" ["b" "m" "pub"] [1 :any "no-axiom assoc"]]
-cost none :any 1
+cost cir [0 :defn "cohost.http/rb-method" ["b" "m" "pub"] [1 :let "a1__acf1530129418_0" [2 :var "b"] [3 :let "a3__acf1530129418_0" [4 :any "no-axiom str"] [5 :let "a5__acf1530129418_0" [6 :var "pub"] [7 :any "no-axiom vs.core/prog-h-ac-last"]]]]]
+cost none :any 4
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

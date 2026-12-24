@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/ffirst
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c80b2b75f354ffc8a8ea596a0fc8ae37664827e43ea8d57f57af3e6d6912aaf5 148
-module meta meta.wasm sha256:a1bb124c08104a46faf955e81fefbc03da94326705b7e42c97d02387714d78a3 824 kind=0
+module meta meta.wasm sha256:d8bf6da3251752d1e8b9a809872d574bbe448e09fbef5c6fa20fcbe581e66b77 905 kind=0
 module fn fn.wasm sha256:04137f96c3fe2e0860996befd11f257dbcc06053f1b1470caa39b27c818d198e 514 kind=1 arity=65
 leaf meta 0 "cohost.core/ffirst"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "list"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/first"
 leaf fn 1 "lookup-value"
 type 1 [:all [t0 t1 t2] [[:Seqable [:or :nil t2] t1] [:Seqable t0 t2]] [:fn [[t0] [:or :nil t1]]]]
@@ -30,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/ffirst" ["x"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -8,9 +8,9 @@ leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--next"
 leaf fn 3 "vs.core/prog--first"
 leaf fn 4 "vs.core/prog--conj"
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-hash-zipmap"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any :recursive-type]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-hier-union" ["a" "b"] [1 :loop [["s" [2 :any "no-axiom vs.core/prog--seq"]] ["r" [3 :var "a"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "r"] [7 :recur [8 :any "no-axiom vs.core/prog--next"] [9 :any "no-axiom vs.core/prog--conj"]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

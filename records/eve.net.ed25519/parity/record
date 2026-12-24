@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/parity
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:9611ec5d59b7a7b6bf01b16650c89fa9208c3d4539728bb831ec8d61b2a075a5 47
-module meta meta.wasm sha256:ea7be9ee928e27b998c5a734512285033c3d2b440b927687ee639833b589fbe8 736 kind=0
+module meta meta.wasm sha256:58f5ee515106658d4828a8a0072fcc385d881f657a1ccfed7b1fb092aba92e6b 720 kind=0
 module fn fn.wasm sha256:7a6b9df9bac4c48b7c5a849b31ad7ae29a296e252d61bb5503eef443d67f1045 575 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/parity"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/parity" ["a"] [1 :any "no-axiom vs.core/num-mod"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

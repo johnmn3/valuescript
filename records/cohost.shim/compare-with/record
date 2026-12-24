@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/compare-with
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fa0f89cdb17d169e6248753f7be7b9ec1710b6d7be8719d087536ec9202a80b5 480
-module meta meta.wasm sha256:00908b15fae914fbbace5eee4d2e53896c435e8293dd8a6d27a79864858be3aa 1009 kind=0
-module fn fn.wasm sha256:8ed716df52605f9aa45ef460f10e6231b486be90a4030b4838bff3b835193d76 4237 kind=1 arity=67
+module meta meta.wasm sha256:9f71c15128cabc903b5b02204d8793dbd94cb613cc620e089faa9c9dabf3bdb2 992 kind=0
+module fn fn.wasm sha256:7e2a737294040f8fd1f7f6cd7a42fcd7b5b6b2fceb0e23b9bc25d567f0a3af89 4095 kind=1 arity=67
 leaf meta 0 "cohost.shim/compare-with"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -82,4 +82,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/compare-with" ["cmp" "a" "b"] [1 :if [2 :any "no-axiom ifn?"] [3 :let "r" [4 :any "op call"] [5 :if [6 :any "no-axiom number?"] [7 :var "r"] [8 :if [9 :var "r"] [10 :const -1] [11 :if [12 :any "op call"] [13 :const 1] [14 :const 0]]]]] [15 :let "r'1" [16 :call "cohost.adapter/invoke-member" [17 :var "cmp"] [18 :const :other] [19 :any "vector-items"] [20 :any "op var"]] [21 :if [22 :any "no-axiom identical?"] [23 :any "op throw"] [24 :var "r'1"]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

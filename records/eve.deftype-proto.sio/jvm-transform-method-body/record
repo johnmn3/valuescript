@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.sio/jvm-transform-method-body
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:a86d551e750262890eb2976de731c2b07c278a50f2b19afc5024ad35de07ea40 407
-module meta meta.wasm sha256:12d47935766060332dc9a67cac16d348c7463f8c536f007e320ed2835943b9b9 962 kind=0
+module meta meta.wasm sha256:e432de833537133e00664a24a1d40a08f7106fa33ec52f8c5a488f59471b48d4 945 kind=0
 module fn fn.wasm sha256:3a935370d2119b5b02ef8f5f89f6776ee5260d1a2abe627018fcf677f73c40b6 873 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.sio/jvm-transform-method-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.sio/jvm-transform-method-body" ["body" "fields" "field-map"] [1 :let "slab-off-sym" [2 :any "op quote"] [3 :let "field-read-bindings" [4 :call "eve.deftype-proto.sio/jvm-field-bindings" [5 :var "fields"] [6 :var "slab-off-sym"]] [7 :let "rewritten" [8 :any "no-axiom map"] [9 :if [10 :any "no-axiom empty?"] [11 :var "rewritten"] [12 :any "no-axiom list"]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

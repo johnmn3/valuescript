@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat-io/varint-next
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:d9dfe2cea4859ab13df2518288bfa0ce9c507951dec8cf477094c0f2181b2f9e 162
-module meta meta.wasm sha256:8ecf87de052d61d4e3b7b6fedeffb51cb3c4e63245172e4814a073e4eb9095e0 870 kind=0
+module meta meta.wasm sha256:72d155047fbce960071f32096b7c2792c6ff860d37a66a65cad7ed4b9330aa25 854 kind=0
 module fn fn.wasm sha256:e5c6404397c8ad8312da5980a5d2c3dc15b414fc4bbf0ad1162c0b5a9733e1cc 1041 kind=1 arity=66
 leaf meta 0 "eve.flat-io/varint-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/varint-next" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :call "eve.flat-io/u8" [6 :var "c"] [7 :var "i'1"]] [8 :const 128]] [9 :op "inc" ["raw"] [10 :var "i'1"]] [11 :recur [12 :op "inc" ["raw"] [13 :var "i'1"]]]]]]
 cost none :callee 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

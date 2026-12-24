@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/conn-input-stream
 source vendor/cohost/src/cohost/http.cljc
 span sha256:134c9858f72c6bd9b522837ab94e114f4bccf476a40ae49bfe6d933453375ff9 421
-module meta meta.wasm sha256:6a2b0e2b59b4247e47af40e22e4f3bfed4a45144b5016ed6026e8557a9963591 750 kind=0
-module fn fn.wasm sha256:ef158a147cd6df6883b96156f30502b810883668c57087fc556595c83a1d639b 3464 kind=1 arity=65
+module meta meta.wasm sha256:63202ec0f65ab63f0d616f90260f51d1427d14ffc5f58a05ee934137e933a5dc 734 kind=0
+module fn fn.wasm sha256:0544091d83e0096664a81f8aa091cb0d752187c2773353d8f67352fabd8f3829 3302 kind=1 arity=65
 leaf meta 0 "cohost.http/conn-input-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/conn-input-stream" ["c"] [1 :let "r" [2 :call "cohost.http/conn-response" [3 :var "c"]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :any "op throw"] [7 :call "cohost.http/input-stream" [8 :let "r__gdf2079622730_8" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf2079622730_8"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,40 +2,35 @@ vs-record 1
 name vs.wasm.backend/d-emit-dslit
 source src/vs/wasm/backend.vs
 span sha256:fc4f5eed6d8499cde0eb581329b17b197601ab0b64b10f37cb0c057635745844 858
-module fn fn.wasm sha256:bcd924f2b0c305ef37f2368cd4a4de70fe6ae42274f9b920e6779abf9c40b864 1376 kind=1
-module clo-1c73a889ba9336eb clo-1c73a889ba9336eb.wasm sha256:d26ab1dd7badad9267d1989e5806db659a6c2ea1dd93401b9431408b34ac24c0 535 kind=1 cid=clo-1c73a889ba9336eb capc=3 argc=1
+module fn fn.wasm sha256:929f1814197135018b5d25c838fdc0f5a7026e1cbb8b1413c97bb2612a17cd19 1339 kind=1
+module clo-1c73a889ba9336eb clo-1c73a889ba9336eb.wasm sha256:a18506441bb20ba6d4c62bac173fdc350b5a3fc302e3cb34db949d33f4115208 423 kind=1 cid=clo-1c73a889ba9336eb capc=3 argc=1
 leaf fn 0 "vs.jit-wasm/w5-dslit-vec"
 leaf fn 1 "identity"
-leaf fn 2 "items"
-leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.jit-wasm/ir-count"
-leaf fn 5 "vs.core/rt-ds-put"
-leaf fn 6 "vs.jit-wasm/wasm-intern-str"
-leaf fn 7 "clo-1c73a889ba9336eb"
-leaf fn 8 "vs.compiler-utils/form-range"
-leaf fn 9 "vs.compiler-utils/dsl-list1"
-leaf fn 10 "vs.core/rt-ds-lit"
-leaf fn 11 "vs.jit-wasm/wu-fi-d1"
-leaf fn 12 "vs.compiler-utils/form-conj"
-leaf fn 13 "vs.wasm.backend/callee"
-leaf fn 14 "vs.compiler-utils/dsl-list*"
-leaf fn 15 "vs.compiler-utils/form-nth"
-leaf fn 16 "vs.compiler-utils/dsl-list2"
-leaf fn 17 "vs.jit-wasm/wu-fi-d2"
-leaf fn 18 "vs.jit-wasm/w5-dslit-name"
-leaf fn 19 "vs.wasm.backend/host-type"
-leaf fn 20 "lookup-value"
-leaf fn 21 "vs.compiler-utils/pair"
-leaf clo-1c73a889ba9336eb 0 "items"
-leaf clo-1c73a889ba9336eb 1 "vs.jit-wasm/ir-get"
-leaf clo-1c73a889ba9336eb 2 "vs.wasm.backend/d-host-operand-c"
-inline vs.jit-wasm/ir-vec-count
-inline vs.jit-wasm/vec-item
+leaf fn 2 "vs.jit-wasm/ir-vec-count"
+leaf fn 3 "vs.core/rt-ds-put"
+leaf fn 4 "vs.jit-wasm/wasm-intern-str"
+leaf fn 5 "clo-1c73a889ba9336eb"
+leaf fn 6 "vs.compiler-utils/form-range"
+leaf fn 7 "vs.compiler-utils/dsl-list1"
+leaf fn 8 "vs.core/rt-ds-lit"
+leaf fn 9 "vs.jit-wasm/wu-fi-d1"
+leaf fn 10 "vs.compiler-utils/form-conj"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "vs.compiler-utils/form-nth"
+leaf fn 14 "vs.compiler-utils/dsl-list2"
+leaf fn 15 "vs.jit-wasm/wu-fi-d2"
+leaf fn 16 "vs.jit-wasm/w5-dslit-name"
+leaf fn 17 "vs.wasm.backend/host-type"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.compiler-utils/pair"
+leaf clo-1c73a889ba9336eb 0 "vs.jit-wasm/vec-item"
+leaf clo-1c73a889ba9336eb 1 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-dslit" ["cx" "node" "env"] [1 :let "a" [2 :call "vs.jit-wasm/w5-dslit-vec" [3 :var "node"]] [4 :let "n" [5 :call "vs.jit-wasm/ir-vec-count" [6 :var "a"]] [7 :let "poff" [8 :call "vs.jit-wasm/wasm-intern-str" [9 :const :other]] [10 :let "items" [11 :call "vs.compiler-utils/form-range" [12 :var "n"] [13 :fn []]] [14 :let "run" [15 :loop [["i" [16 :any "no-axiom dec"]] ["acc" [17 :call "vs.wasm.backend/dcall-form" [18 :var "cx"] [19 :call "vs.compiler-utils/dsl-list1" [20 :var "n"]] [21 :call "vs.jit-wasm/wasm-intern-str" [22 :const :other]] [23 :call "vs.jit-wasm/wu-fi-d1"]]]] [24 :if [25 :any "no-axiom >="] [26 :recur [27 :any "no-axiom dec"] [28 :call "vs.wasm.backend/dcall-form" [29 :var "cx"] [30 :call "vs.compiler-utils/dsl-list2" [31 :call "vs.compiler-utils/form-nth" [32 :var "items"] [33 :var "i"]] [34 :var "acc"]] [35 :var "poff"] [36 :call "vs.jit-wasm/wu-fi-d2"]]] [37 :var "acc"]]] [38 :call "vs.compiler-utils/pair" [39 :call "vs.wasm.backend/dcall-form" [40 :var "cx"] [41 :call "vs.compiler-utils/dsl-list1" [42 :var "run"]] [43 :call "vs.jit-wasm/wasm-intern-str" [44 :call "vs.jit-wasm/w5-dslit-name" [45 :var "node"] [46 :var "env"]]] [47 :call "vs.jit-wasm/wu-fi-d1"]] [48 :any "op var"]]]]]]]]
 cost none :callee 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name clo-cd28080ad54fc70a
 source src/java/io/OutputStreamWriter.vs
 span sha256:509cbff2bc27cd18fe4cff58c4b04098d1a4254422a7ee9b7fa18039ccf037d1 405
-module clo-cd28080ad54fc70a clo-cd28080ad54fc70a.wasm sha256:26b95cc8eb4157418ab2510e0b3807bc349fab1dbfd1e0b1de5f93fd6da51016 1012 kind=1 cid=clo-cd28080ad54fc70a capc=0 argc=1 arity=65
+module clo-cd28080ad54fc70a clo-cd28080ad54fc70a.wasm sha256:fa1b2470db9c18b0ae9eb55d5bc9f4db68421761c35419120bd5594006848c65 1101 kind=1 cid=clo-cd28080ad54fc70a capc=0 argc=1 arity=65
 leaf clo-cd28080ad54fc70a 0 "\x02:st"
 leaf clo-cd28080ad54fc70a 1 "\x02:vs-type"
 leaf clo-cd28080ad54fc70a 2 "java.lang.NullPointerException"
@@ -17,8 +17,11 @@ leaf clo-cd28080ad54fc70a 10 "java.nio.charset.Charset/-canonical"
 leaf clo-cd28080ad54fc70a 11 "\x02:parts"
 leaf clo-cd28080ad54fc70a 12 "\x02:n"
 leaf clo-cd28080ad54fc70a 13 "\x02:closed"
-leaf clo-cd28080ad54fc70a 14 "atom"
-leaf clo-cd28080ad54fc70a 15 "java.io.OutputStreamWriter"
-leaf clo-cd28080ad54fc70a 16 "assoc"
+leaf clo-cd28080ad54fc70a 14 "vs.core/rt-ds-lit"
+leaf clo-cd28080ad54fc70a 15 "vs.core/rt-ds-put"
+leaf clo-cd28080ad54fc70a 16 "vs.core/rt-kvmap-ds"
+leaf clo-cd28080ad54fc70a 17 "atom"
+leaf clo-cd28080ad54fc70a 18 "java.io.OutputStreamWriter"
+leaf clo-cd28080ad54fc70a 19 "assoc"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

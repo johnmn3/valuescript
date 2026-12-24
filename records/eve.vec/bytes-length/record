@@ -2,7 +2,7 @@ vs-record 1
 name eve.vec/bytes-length
 source vendor/eve/src/eve/vec.cljc
 span sha256:bc1ce1b6947f7a93ced1ed0907fa4774d5d8d8bcac7d85fe67bcb676a4ef0e67 47
-module meta meta.wasm sha256:3de62fab27077015022e61504c2d1f9e8bd8090431cfe48067779fa02ad2e19c 872 kind=0
+module meta meta.wasm sha256:f21aba4f8a28485bb1963f94a25bbacb56fdf84f6e0233ad8fa228bc5d38bc43 856 kind=0
 module fn fn.wasm sha256:c368bef94ef6d2d0ee90d848d2d2857f394fe1b01d0dd5b507da0d0a16df8c16 436 kind=1 arity=65
 leaf meta 0 "eve.vec/bytes-length"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/bytes-length" ["ba"] [1 :any "no-axiom clojure.core/alength"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

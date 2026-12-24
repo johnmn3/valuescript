@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/macroexpand-1*
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:b9479fce20340065a326c92476b6f3d765bbf54093f40582bf0918c5940036ca 56
-module meta meta.wasm sha256:36f1591e0e541a631cdf3f7c46915300f6a0e49ee92f63556d99fefa468ceefb 753 kind=0
-module fn fn.wasm sha256:6791e8be470232cb7a7930896c8d15ae5f6ec4a1a31ccc12f651defc63458fc0 1611 kind=1 arity=65
+module meta meta.wasm sha256:5ae62236ef03b662ddd6882d47ff7fedd75bd5507c2bd27bb36276d82d3b381c 737 kind=0
+module fn fn.wasm sha256:77119680a64ac0fdeebb1525c9a3400d7be955d44b624ba80d7dd420d9135a8e 1469 kind=1 arity=65
 leaf meta 0 "cohost.adapter/macroexpand-1*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/macroexpand-1*" ["form"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/eo-frame-run
 source src/vs/analyzer.vs
 span sha256:1f6b0921a97d6af513621b7a0e7393b433bf37447cf193f112eb52a27a6d5f7f 1600
-module fn fn.wasm sha256:331859e7e49a66e193e057ea85615d500d4308caa10dbeb5d11655c627fb7d58 4693 kind=1
+module fn fn.wasm sha256:86b8042392bb5027ca6148a6b85f8550d744983e40c5df3c155259726c200f87 4814 kind=1
 leaf fn 0 "vs.analyzer/eo-frame-reset!"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "vs.analyzer/eo-fuel"
@@ -30,15 +30,18 @@ leaf fn 23 "identity"
 leaf fn 24 "conj"
 leaf fn 25 "vs.core/rt-supersede"
 leaf fn 26 "shared"
-leaf fn 27 "vs.analyzer/eo-lab"
-leaf fn 28 "vs.analyzer/eo-cells"
-leaf fn 29 "count"
-leaf fn 30 "nth"
-leaf fn 31 "r:"
-leaf fn 32 "vs.analyzer/eo-rm"
-leaf fn 33 "vs.analyzer/eo-lat"
-leaf fn 34 "vs.analyzer/eo-result-text"
-leaf fn 35 "vs.analyzer/eo-capv"
+leaf fn 27 "vs.core/rt-ds-lit"
+leaf fn 28 "vs.core/rt-ds-put"
+leaf fn 29 "vs.core/rt-vec-ds"
+leaf fn 30 "vs.analyzer/eo-lab"
+leaf fn 31 "vs.analyzer/eo-cells"
+leaf fn 32 "count"
+leaf fn 33 "nth"
+leaf fn 34 "r:"
+leaf fn 35 "vs.analyzer/eo-rm"
+leaf fn 36 "vs.analyzer/eo-lat"
+leaf fn 37 "vs.analyzer/eo-result-text"
+leaf fn 38 "vs.analyzer/eo-capv"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-body
 inline vs.analyzer/eo-has?
@@ -49,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-frame-run" ["q" "ps" "f" "i"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

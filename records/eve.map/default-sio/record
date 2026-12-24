@@ -2,7 +2,7 @@ vs-record 1
 name eve.map/default-sio
 source vendor/eve/src/eve/map.cljc
 span sha256:8537a4e8f296d09b9a640e768248e4877d373d3c71af976b47571f8a49e1325c 195
-module meta meta.wasm sha256:3e159f3f0e58d405f222f0e5c6ff10bbaebe491e8c783b705b71efb4dd43e5d9 956 kind=0
+module meta meta.wasm sha256:9502c5fa8113ab8a70cca4676922908f711f5350a791fc105bb85ab4a711226b 940 kind=0
 module fn fn.wasm sha256:8a9782ca7f65a112c48a27c61a2abb044d19ba62aaabf98fec59246f404e0bec 757 kind=1 arity=64
 leaf meta 0 "eve.map/default-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/default-sio" [] [1 :call "eve.deftype-proto.alloc/current-sio"]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

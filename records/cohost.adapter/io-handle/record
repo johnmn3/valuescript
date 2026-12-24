@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/io-handle
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:71a15b59fc3491bd5b9f6e6f96cd4e621f3409a88b2d0ed54d64421e6e35eb6b 65
-module meta meta.wasm sha256:e465d2c5b29c8ba2494b2dc7d8b631cf5f80b721f6e85212cbc86beb71403795 740 kind=0
-module fn fn.wasm sha256:946a6b49601a9534adb2ac56d15eb2e88064be5e791b7e8d49102ec3c2bc656b 1769 kind=1 arity=65
+module meta meta.wasm sha256:9dd8af0c3652cc9198c61a5a590e7a39d906f673bc3d24bfdf81d4a63f67e3d0 724 kind=0
+module fn fn.wasm sha256:ee8b12f0c539e764d790cff7d597c56b32aec198336814b412369e4c2a2c2913 1627 kind=1 arity=65
 leaf meta 0 "cohost.adapter/io-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/io-handle" ["k"] [1 :let "when_let__0" [2 :let "c__gdf453650816_0" [3 :call "cohost.adapter/cap" [4 :const :other]] [5 :let "k__gdf453650816_0" [6 :var "k"] [7 :let "r__gdf453650816_0" [8 :any "no-axiom vs.core/rt-get-door"] [9 :if [10 :any "no-axiom vs.core/rt-same?"] [11 :any "no-axiom vs.core/prog--get--2"] [12 :var "r__gdf453650816_0"]]]]] [13 :if [14 :var "when_let__0"] [15 :let "f" [16 :var "when_let__0"] [17 :any "op call"]] [18 :const nil]]]]
 cost none :callee 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name eve.jlog/ANCHOR_RIDS_MAX
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d20e7c5cbe35b02f716abb886d212c2cfdc0724af1d6575537672ec03e24be67 131
 module value value.wasm sha256:dce43e877683da86080b7bf6112018ac40d18b3a11c774196e2894f2900a571a 463 kind=2
-module meta meta.wasm sha256:e1b3d359935c434e85cb8683d8004148884d30a0aebc5f39253c7372abf7f7f2 818 kind=0
+module meta meta.wasm sha256:e32a059f791837ea74823fc8d7ae607df23262e9e27678fe4f383ce7b322d730 808 kind=0
 leaf value 0 "eve.jlog/ANCHOR_RIDS_MAX"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.jlog/ANCHOR_RIDS_MAX"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/ANCHOR_RIDS_MAX" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

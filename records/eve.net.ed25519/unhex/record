@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/unhex
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:79ba233444a965125c5cad684ecaa809e9787a023faf20f797d709b9dc9b0313 153
-module meta meta.wasm sha256:f91ca2947bebde588969221a65024fe61b2c83f5403f158e6f475d8b1088661b 794 kind=0
+module meta meta.wasm sha256:91604cfffefaed0b1d0fbf8f1dd64f0edeb0e5ee979583f530564552e25dc3ae 777 kind=0
 module fn fn.wasm sha256:85fb822d4582f87a078a30ac6d0e70165b3ab6fee66a224c2bb5f0542b324c98 712 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/unhex"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/unhex" ["h"] [1 :let "d" [2 :fn []] [3 :any "no-axiom mapv"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

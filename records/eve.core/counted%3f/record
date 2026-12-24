@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/counted?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:3714f194efed0fddf8295cd046556b5c5de5d70ab5b057e26edada2bc12ec0b7 74
-module meta meta.wasm sha256:ba06a1acc75445a0136097172f99520d7ffecd3dcfea8ecf5f1f5a32a96efb39 723 kind=0
+module meta meta.wasm sha256:650a4840ebda351c730cd64ef99bbc067de1d1681f2ebde4dc7e5de52cc0b41a 707 kind=0
 module value value.wasm sha256:671a5710bb0b322da2089fbb621c7083c43b640d37bbe3c23ee720ac5264fe6d 509 kind=2
-module meta.1 meta.1.wasm sha256:cc76ae9b7d75a2a5328c5eed5015e992902401e27d723d6dd6ac5c8aa0ce8464 683 kind=0
+module meta.1 meta.1.wasm sha256:de75de10fee49248923bae28c566cea15eb96b7fdd500c114dee3a0e82951318 673 kind=0
 module fn fn.wasm sha256:e875297d4db4b1be1d7d3560d7d408914111c1f31c79f560d80997b0ec3a9507 2980 kind=1 arity=65
 leaf meta 0 "eve.core/counted?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -80,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/counted?" ["x"] [1 :let "or__0" [2 :any "no-axiom clojure.core/counted?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :call "eve.core/ICounted--vs-sat?" [7 :var "x"]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

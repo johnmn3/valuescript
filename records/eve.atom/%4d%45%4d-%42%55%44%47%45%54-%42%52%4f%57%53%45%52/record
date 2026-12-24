@@ -3,7 +3,7 @@ name eve.atom/MEM-BUDGET-BROWSER
 source vendor/eve/src/eve/atom.cljc
 span sha256:50ff429f92fa2c95a7628ffb964bbfd97bcc9cd716ee02e16363687773e8b1ea 125
 module value value.wasm sha256:3e9488cca884495e3ece5948db88bcd0bbb8166352d9a401674453ad645dfb83 551 kind=2
-module meta meta.wasm sha256:43546222635bbd097a9f48513077946c0769c656535f0ff2f56780fd07e774ed 763 kind=0
+module meta meta.wasm sha256:235675ab451921d482e36257ead519f84b723893688083fa0ca3ca0cf63af814 753 kind=0
 leaf value 0 "eve.atom/MEM-BUDGET-BROWSER"
 leaf value 1 "vs.core/rt-lng-bits"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/MEM-BUDGET-BROWSER" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

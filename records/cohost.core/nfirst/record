@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/nfirst
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c62f22ee0292b1582fdf253b4e60970bec406d64a3a2ab33e21b00735848e6b7 146
-module meta meta.wasm sha256:00d9e22280f2a7948c9808a9c20b60aadbf5a326468f4d8a74e31af522b0b171 823 kind=0
+module meta meta.wasm sha256:ef8b547a9e03b6fabf70f61d75d487c8c8f75d2039069c2bf93c30cfc1ad00ab 904 kind=0
 module fn fn.wasm sha256:298b27177e20375a9f633b487c7b2c04acc5b4c9cd9838cd5d57daa916f0f306 536 kind=1 arity=65
 leaf meta 0 "cohost.core/nfirst"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "list"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/next"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/first"
@@ -31,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/nfirst" ["x"] [1 :let "callee__v" [2 :any "op var"] [3 :any "op call"]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

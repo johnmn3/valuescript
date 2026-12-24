@@ -2,10 +2,10 @@ vs-record 1
 name cohost.thread/deref-future
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:60a9fa75292915ddd0aa7ea2ea4a1e4e76ca13ea15d9ea1f1f9d2837216693b8 853
-module meta meta.wasm sha256:3f3e79b71f7c6954ddc0ead92a4b0eec20d025db4deaf1454658f18155b2ea3b 999 kind=0
+module meta meta.wasm sha256:04a0f70cdc768f54e5df6716f00537c58c0313b89431168eef8b183fbd8c15fb 983 kind=0
 module fn fn.wasm sha256:75801a0fd159074583a8c9b5e2abb947bc096105ebaef2f90116e97b3b88f75e 481 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:f59afb95dbde22147b194fb86ad55ecc566c7503fee73a4ae6b50a0fb1525542 539 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:4ca2ccde50b1272ee2694da1811b553b074c172ad0ff60da252447e59aa5839e 12635 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:0af86ad6a009e4487f5b76f49fbe37c9d458455db384907979a72716efdc4be3 10363 kind=1 arity=68
 leaf meta 0 "cohost.thread/deref-future"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,4 +77,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/deref-future" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

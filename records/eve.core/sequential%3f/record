@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/sequential?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c8af6bd06d749fbaeab55b274ff0d94f5878930c19554a07a04760c9622094ca 83
-module meta meta.wasm sha256:0aaad76492e1288cd84de8a6dda0d5aa4dfbb1f05b13eb0cb979fccb864d8ad6 729 kind=0
+module meta meta.wasm sha256:3018274668f74f2ede217883ee497f98ad6994d5f175f6cd2fb4c51ea08dff70 713 kind=0
 module value value.wasm sha256:45b56422c370a76ea733cdef8129f0cbe9f2fad8f878c0c0f44ab6ceb5264352 512 kind=2
-module meta.1 meta.1.wasm sha256:819eb823c935e5944f3a6969cabe64f395ca1b9bfc3556414383abb7832d9b6c 689 kind=0
+module meta.1 meta.1.wasm sha256:121fbda4adffe901f5ae39d9efb2aba41ae3ec6a1296d134f4e86cebbb723d1e 679 kind=0
 module fn fn.wasm sha256:326812cc271372ddc98462bd254c9a3999185c27b5dc1d72669e7a41d56352c9 2986 kind=1 arity=65
 leaf meta 0 "eve.core/sequential?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -80,4 +80,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/sequential?" ["x"] [1 :let "or__0" [2 :any "no-axiom clojure.core/sequential?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :call "eve.core/ISequential--vs-sat?" [7 :var "x"]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/__form313
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:dc60fb55ead8f7ecaa48cd32ca2624b57f66810b11640f2bcd81f5d70620d830 465
-module meta meta.wasm sha256:9e505f7d9ce1ad1e0d9bb198114f77d661d397d785bd9dbcc5d9f05e99f9111b 1019 kind=0
+module meta meta.wasm sha256:ec71707d4b40a7be679134e4721e0239e57e595d8ff0273c9f19926cefa7b7f7 995 kind=0
 leaf meta 0 "cohost.core/lazy-seq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 16 "1.0"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

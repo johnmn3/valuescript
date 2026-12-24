@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Murmur3-hashOrdered
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:caf6659b1be3de85343a3d1d29d3943396b66d27a6407918fa2cbce830fa9e6b 84
-module value value.wasm sha256:178b3b6d49dffa6f9ce1b8d394dfd64c8ae44653a431343c3e2ed14532d07f7d 2576 kind=2
+module value value.wasm sha256:2a797e1816de01616b855cc7314e508ea10b5d7c02b3da2ccf73f1e7632f54b5 2292 kind=2
 module meta meta.wasm sha256:ccce359dda6a08a6ba535303acf29e5b71bf53519595d2478ff39dc4c8b5ff84 496 kind=0
 leaf value 0 "cohost.shim/Murmur3-hashOrdered"
 leaf value 1 "clo-0bed2223adc66f74"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Murmur3-hashOrdered" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

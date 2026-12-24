@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/set-direct-map-encoder!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:36d979cf9af5adb20e31b0daa8497b8d03187898b9146d1295f3cdd534690e17 196
-module meta meta.wasm sha256:398bbfe3a38723f7d6e11c8663dcdafeb4ade8c4c8f28d22e0eb7ce0dd39f73d 958 kind=0
+module meta meta.wasm sha256:46a9ae07a81aae512a8f935640280c81f7ddc69c0d3a247302057e96bb893331 942 kind=0
 module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65
 leaf meta 0 "eve.codec/set-direct-map-encoder!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/h-index-of
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d8aef75b7738df12727b500ed5c79f824fe4efaf58f56fd408f3e27e75a8d418 54
-module value value.wasm sha256:9c9cea99031f63052a5c02e3301edb31ba67481315e614824e8631862d51b957 1613 kind=2
-module meta meta.wasm sha256:99d9da26faff03b3cf2906d74442ae7c5ffdf341587f1d538872879cb81e123e 692 kind=0
+module value value.wasm sha256:22fcdc3fd300220eca2b2846346e00e502d4b0fe91cc537afe34f2d9c18312be 1471 kind=2
+module meta meta.wasm sha256:f9eceda05504296031ff419102d2f10c24ab21db1f51abb5489125bbdf58287f 682 kind=0
 leaf value 0 "cohost.shim/h-index-of"
 leaf value 1 "cohost.adapter/installed"
 leaf value 2 "lookup-value"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/h-index-of" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

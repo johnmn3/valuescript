@@ -16,11 +16,11 @@ leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-double"
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :sub :long t6 t7] [:Join t2 :long :long] [:Join t2 t3 t8] [:Join t3 :long :long] [:Join t4 :long :long] [:Join t7 t6 t9] [:Join t8 :long :long]] [:fn [[t0 t1 t2 t3 t4 t5 t6] :keyword]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :sub :long t6 t7] [:Join t2 t3 t9] [:Join t7 t6 t8]] [:fn [[t0 t1 t2 t3 t4 t5 t6] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
 typed 0 any,any,any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-ovf-flag" ["mb" "op" "s0" "s1" "s2" "ks" "kv"] [1 :if [2 :any "no-axiom ="] [3 :any "op do"] [4 :if [5 :any "no-axiom ="] [6 :any "op do"] [7 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-51b63619020c457f
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c8f6949fb90bfc80c406c4e9fc500e68fb9020679fe1faac567e9368eb69e87a 118
+module clo-51b63619020c457f clo-51b63619020c457f.wasm sha256:c274556400ab0b4823beca25c5f62210dc8dbe8e1cfffba494c9d21defb60e1c 684 kind=1 cid=clo-51b63619020c457f capc=1 argc=1 arity=66
+leaf clo-51b63619020c457f 0 "\x02:gate"
+leaf clo-51b63619020c457f 1 "vs.core/rt-get-door"
+leaf clo-51b63619020c457f 2 "vs.core/prog--get--2"
+leaf clo-51b63619020c457f 3 "\x02:root"
+leaf clo-51b63619020c457f 4 "vs.core/prog-h-ac-open"
+leaf clo-51b63619020c457f 5 "vs.core/prog-h-ac-last"
+layout value
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

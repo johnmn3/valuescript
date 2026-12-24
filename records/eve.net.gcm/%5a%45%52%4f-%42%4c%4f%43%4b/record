@@ -3,7 +3,7 @@ name eve.net.gcm/ZERO-BLOCK
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:04d5b5fbff6d63d4cbc33e199d1571aac1263f0690d309a0c8ef53e1ca37d7fd 46
 module value value.wasm sha256:527ba413e922224332a1d131f7f3b424511ccc32906640c9f3b031b5aebf6690 493 kind=2
-module meta meta.wasm sha256:e6d4547e1259f23a0ea091e5c85c57ebe65aaba06f3bf15d3ff9e0f42c31ea03 692 kind=0
+module meta meta.wasm sha256:a4883f30faa6cf17309b8c7f672256c65e58a043fcd690d0788870bcff5c22de 682 kind=0
 leaf value 0 "eve.net.gcm/ZERO-BLOCK"
 leaf value 1 "repeat"
 leaf value 2 "vec"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.gcm/ZERO-BLOCK" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

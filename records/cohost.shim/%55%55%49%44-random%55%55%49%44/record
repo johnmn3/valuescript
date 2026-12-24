@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/UUID-randomUUID
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:30d0b9488f3344a697ce2a4e0546a6dbdc8ce1255772dfceabcefdb24379fb3e 72
-module value value.wasm sha256:81f35728d2d9a80fe67f440dc9fab06dd78e4b5f23f7926535e570ac66d3ccdb 2529 kind=2
+module value value.wasm sha256:d266c90dc55e828e44f86a90096bf045ab91cf9a4de447cb463218508bc5094a 2245 kind=2
 module meta meta.wasm sha256:6bc242081ff07b226ee3c1367849ad3de31a24b76081193e326873ca450f27b1 492 kind=0
 leaf value 0 "cohost.shim/UUID-randomUUID"
 leaf value 1 "random-uuid"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/UUID-randomUUID" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

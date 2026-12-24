@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.LineNumberingPushbackReader/__form4
 source src/clojure/lang/LineNumberingPushbackReader.vs
 span sha256:5df45e08340920244a9c3039584f214e2708172075c52f983a4a41849b4f51dc 1690
-module meta meta.wasm sha256:0f31037d2f15f451b7f2570167da2533764d22eabd4bb66c974244a8850d26b4 1446 kind=0
+module meta meta.wasm sha256:285ebda9fcfee5142efaf40b22c9be6df1bbfc55d32751dcdcd06d696f1ae4a0 1543 kind=0
 leaf meta 0 "clojure.lang.LineNumberingPushbackReader"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.io.PushbackReader"
@@ -29,8 +29,10 @@ leaf meta 22 "getColumnNumber"
 leaf meta 23 "clo-1c9ca5946492076e"
 leaf meta 24 "atLineStart"
 leaf meta 25 "clo-a9ecb64787c00d73"
-leaf meta 26 "vs.core/rt-kvmap-own"
-leaf meta 27 "vs.interop/register-class!"
+leaf meta 26 "vs.core/rt-ds-lit"
+leaf meta 27 "vs.core/rt-ds-put"
+leaf meta 28 "vs.core/rt-kvmap-ds"
+leaf meta 29 "vs.interop/register-class!"
 inline clojure.lang.LineNumberingPushbackReader/-read
 inline clojure.lang.LineNumberingPushbackReader/lnr
 inline clojure.lang.LineNumberingPushbackReader/state
@@ -38,4 +40,4 @@ inline java.io.PushbackReader/-unread
 inline java.io.Reader/-st
 inline vs.interop/new-object
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

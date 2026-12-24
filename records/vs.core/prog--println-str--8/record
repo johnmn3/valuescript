@@ -2,13 +2,16 @@ vs-record 1
 name vs.core/prog--println-str--8
 source src/vs/core.vs
 span sha256:ab717f8729bd2bcbd71483b67fa6208d95012f7b4da42ad0327f147014a5d686 100
-module fn fn.wasm sha256:9e253ecb4089f4ff045e899a7b0eb873bfe3a8e37bf10b8e0899ccb21a287926 462 kind=1
-leaf fn 0 "vs.core/prog-h-pr-join"
-leaf fn 1 "\x0a"
-leaf fn 2 "vs.core/rt-scat"
+module fn fn.wasm sha256:784c0dc59ab4e2f818d7338fa03b49c12d86a62a7ba814b1fc49feffbadd4df0 555 kind=1
+leaf fn 0 "vs.core/rt-ds-lit"
+leaf fn 1 "vs.core/rt-ds-put"
+leaf fn 2 "vs.core/rt-vec-ds"
+leaf fn 3 "vs.core/prog-h-pr-join"
+leaf fn 4 "\x0a"
+leaf fn 5 "vs.core/rt-scat"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] [:any [:no-summary "vs.core/rt-scat"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--println-str--8" ["a" "b" "c" "d" "e" "f" "g" "h"] [1 :any "no-axiom vs.core/rt-scat"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

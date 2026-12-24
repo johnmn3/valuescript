@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/vector
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5de1de65ecb90b1439a6c2d3d8cad8e75b84a4391f305f5703149a9eb3d01932 460
-module meta meta.wasm sha256:8dacf4b8c2b68b448c418e666cbcfb2639ed5d86c259d6b4cf888d26988cc3f1 1019 kind=0
+module meta meta.wasm sha256:46a93fd8c2c65d16e79dae0a9b8e1ffa3675d55d692acb240fa1bde573f9b611 1171 kind=0
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:6862da187a9327a2ce3c5ba44d8810daab692b7f9a12c8aa00c035fc23614da7 447 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:f892905382b76b24d320c57ec73cbb210d03e8a4d930b21787672b44378a8afb 476 kind=1 arity=66
@@ -28,14 +28,18 @@ leaf meta 14 "\x01e"
 leaf meta 15 "\x01f"
 leaf meta 16 "\x01&"
 leaf meta 17 "\x01args"
-leaf meta 18 "vs--listv"
-leaf meta 19 "\x02:doc"
-leaf meta 20 "Creates a new vector containing the args."
-leaf meta 21 "\x02:added"
-leaf meta 22 "1.0"
-leaf meta 23 "\x02:static"
-leaf meta 24 "merge"
-leaf meta 25 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-vec-ds"
+leaf meta 21 "vs--listv"
+leaf meta 22 "\x02:doc"
+leaf meta 23 "Creates a new vector containing the args."
+leaf meta 24 "\x02:added"
+leaf meta 25 "1.0"
+leaf meta 26 "\x02:static"
+leaf meta 27 "vs.core/rt-kvmap-ds"
+leaf meta 28 "merge"
+leaf meta 29 "vs.core/prog-h-def-meta!"
 leaf fn.1 0 "vs.core/rt-vec-lit"
 leaf fn.2 0 "vs.core/rt-vec-lit"
 leaf fn.3 0 "vs.core/rt-vec-lit"
@@ -48,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/vector" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

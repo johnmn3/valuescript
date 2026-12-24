@@ -2,10 +2,10 @@ vs-record 1
 name eve.array/afill!
 source vendor/eve/src/eve/array.cljc
 span sha256:d69df5bc3f6a9b2e355a494647d5f7b243df4bd496b9dd98c6faeb6aaec078d2 423
-module meta meta.wasm sha256:65b79bc86b594afca2e6dc293f7e2e49a30b4ec9eb2cbc2fbeeb5bdbabc3aeaf 1120 kind=0
+module meta meta.wasm sha256:0b3f9488ae19b958763a46955949e64310c7eb50fd5643dca9d778f822fecaaf 1080 kind=0
 module fn fn.wasm sha256:abce669660b1914994797e9cd714713705903e2dcc4b2ce52c461e1d36ca9a7f 548 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:73fbe67f2edfd911406f94c4c3b84adb48e60ee5a108905b33d3081c091dd58c 581 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:90b9bbb6284671f7cdc4cc25e9327bc3764073369431c0e4945d2176eaef81b2 2746 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:170b40e46a29ed3a7d18a17ab1331f92a54308dd88d0dd6ef93874bd02318f05 2746 kind=1 arity=68
 leaf meta 0 "eve.array/afill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,9 @@ leaf meta 13 "\x01EveArray"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
 leaf meta 16 "\x01val"
-leaf meta 17 "\x01start"
-leaf meta 18 "\x01end"
-leaf meta 19 "vs.core/rt-vec-lit"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x01start"
+leaf meta 19 "\x01end"
 leaf meta 20 "list"
 leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/afill!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

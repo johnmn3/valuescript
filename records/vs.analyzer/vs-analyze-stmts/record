@@ -17,9 +17,9 @@ leaf fn 10 "vs.analyzer/vs-analyze"
 leaf fn 11 "vs.analyzer/reader-accum-push"
 leaf fn 12 "vs.analyzer/form-vec"
 inline vs.analyzer/vs-stmt
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-analyze-stmts" ["coll" "scope" "ns" "opts" "startidx" "usechildopts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "t" [6 :any "no-axiom deref"] [7 :loop [["i" [8 :var "startidx"]]] [9 :if [10 :any "no-axiom <"] [11 :let "co" [12 :if [13 :var "usechildopts"] [14 :call "vs.analyzer/vs-child-opts" [15 :var "opts"] [16 :var "i"]] [17 :var "opts"]] [18 :let "f" [19 :any "no-axiom polymorphic-nth"] [20 :let "_" [21 :any "no-axiom reset!"] [22 :let "child" [23 :call "vs.analyzer/vs-analyze" [24 :if [25 :any "no-axiom <"] [26 :call "vs.analyzer/lu-stmt-form" [27 :call "vs.analyzer/vs-stmt" [28 :var "f"] [29 :var "scope"] [30 :var "ns"]] [31 :var "ns"] [32 :var "scope"]] [33 :var "f"]] [34 :var "scope"] [35 :var "ns"] [36 :var "co"]] [37 :any "op do"]]]]] [38 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

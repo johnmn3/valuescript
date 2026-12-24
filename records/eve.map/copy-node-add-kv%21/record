@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/copy-node-add-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:ba8f01c1102a3996b027ceccde06d9d6a76455ae267b33992df489554bf15aa5 1989
-module meta meta.wasm sha256:910828d7117c0372001d5fb0d5e2f0edc3ddafb0495b7dcbdc9345d1391a59ad 1063 kind=0
-module fn fn.wasm sha256:6970200084eade90c4397d27aaf12612a0b8354a5f1d44d63ee14478f2188326 34086 kind=1 arity=71 rest=1
+module meta meta.wasm sha256:23854d0578ae092209ca7fe275b2082261b2964cd6f2d8b6c75d7827cf4ce52f 1168 kind=0
+module fn fn.wasm sha256:0ccc35e43222c1c7268ec6f279e501f7e064d154f3885f913a27988f366a6338 34041 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-add-kv!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,12 +24,15 @@ leaf meta 16 "\x01data-idx"
 leaf meta 17 "\x01kh"
 leaf meta 18 "\x01kb"
 leaf meta 19 "\x01vb"
-leaf meta 20 "vs.core/rt-vec-lit"
-leaf meta 21 "\x02:private"
-leaf meta 22 "zipmap"
-leaf meta 23 "list"
-leaf meta 24 "merge"
-leaf meta 25 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-vec-ds"
+leaf meta 23 "vs.core/rt-vec-lit"
+leaf meta 24 "\x02:private"
+leaf meta 25 "zipmap"
+leaf meta 26 "list"
+leaf meta 27 "merge"
+leaf meta 28 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-add"
@@ -83,4 +86,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/copy-node-add-kv!" ["sio" "src-off" "src-data-bm" "new-data-bm" "node-bm" "data-idx" "kh" "kb" "vb"] [1 :let "new-kv-size" [2 :call "eve.map/calc-kv-size" [3 :var "kb"] [4 :var "vb"]] [5 :let "old-kv-total" [6 :call "eve.map/node-kv-total-size" [7 :var "sio"] [8 :var "src-off"] [9 :var "src-data-bm"] [10 :var "node-bm"]] [11 :let "new-kv-total" [12 :op "+" ["raw" "raw"] [13 :var "old-kv-total"] [14 :var "new-kv-size"]] [15 :let "cc" [16 :call "eve.hamt-util/popcount32" [17 :var "node-bm"]] [18 :let "new-dc" [19 :call "eve.hamt-util/popcount32" [20 :var "new-data-bm"]] [21 :let "old-dc" [22 :call "eve.hamt-util/popcount32" [23 :var "src-data-bm"]] [24 :let "nsize" [25 :op "+" ["raw" "raw" "raw" "raw"] [26 :any "op var"] [27 :op "*" ["raw" "raw"] [28 :const 4] [29 :var "cc"]] [30 :op "*" ["raw" "raw"] [31 :const 4] [32 :var "new-dc"]] [33 :var "new-kv-total"]] [34 :let "dst-off" [35 :call "eve.slab-io/alloc!" [36 :var "sio"] [37 :var "nsize"]] [38 :any "op do"]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

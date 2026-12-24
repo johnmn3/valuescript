@@ -3,7 +3,7 @@ name eve.guard/*proxy-same-domain?*
 source vendor/eve/src/eve/guard.clj
 span sha256:d49b336c40c8ba7efabb787f0dcae87c06458c420c86fb09eac6828313f671c9 241
 module value value.wasm sha256:d2ba780b0b4f14398fdcc7ea6bb5242e2563ecf6c1a3886df98e53e044f20d46 482 kind=2
-module meta meta.wasm sha256:fd1dcad21b348ee2781974aafb8d689e031c086e27986b66d6165c12870de025 935 kind=0
+module meta meta.wasm sha256:f338a193fe3b2b630630eddc973708b97860089c276ef7c8340481e73d11d28c 925 kind=0
 leaf value 0 "eve.guard/*proxy-same-domain?*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.guard/*proxy-same-domain?*"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.guard/*proxy-same-domain?*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

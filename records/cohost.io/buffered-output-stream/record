@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/buffered-output-stream
 source vendor/cohost/src/cohost/io.cljc
 span sha256:eba1793947b844b7fedb0e1da132fa619388402a43fcf7efff758441a9ea809b 129
-module meta meta.wasm sha256:b37ac341ab8b4452d078ba98640a334a77130d7db6eee9d6e107454778e3dc20 758 kind=0
+module meta meta.wasm sha256:d5c1351fed0ff5b5d02de9b6c9dfd3288e1eb1adf432589e5fa39e24be69898b 742 kind=0
 module fn fn.wasm sha256:e14f0f689d4924a606023f78652a645eff2df0d31f9cdec2d85e7474a7aa9574 2738 kind=1 arity=65
 leaf meta 0 "cohost.io/buffered-output-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -50,4 +50,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/buffered-output-stream" ["out"] [1 :if [2 :call "cohost.io/output-stream-value?" [3 :var "out"]] [4 :call "cohost.io/value" [5 :const :other] [6 :call "cohost.io/state-of" [7 :var "out"]]] [8 :var "out"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

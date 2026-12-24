@@ -2,7 +2,7 @@ vs-record 1
 name eve.retire/val-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:ce707fb33aa85160c585dcc5dcb3c7a8228f2aa783e8dbe19de29ac5b81c93ad 543
-module meta meta.wasm sha256:a56c6cb3820890293a7fae55550b93685246663de6e870cf06836e3396db17cc 901 kind=0
+module meta meta.wasm sha256:338c0d949cf81f6bf788085c21b061e4a96c18f803be2f2f025619b87f01f2d5 884 kind=0
 module fn fn.wasm sha256:ade69ec9c8f7e4f8255012c00ee9194be9df1116c0cb79cb8b9e497a7015c920 13956 kind=1 arity=66
 leaf meta 0 "eve.retire/val-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.retire/val-children" ["sio" "off"] [1 :let "t" [2 :call "eve.slab-io/read-u8" [3 :var "sio"] [4 :var "off"] [5 :const 0]] [6 :let "case__0" [7 :any "no-axiom vs.core/num-int"] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :let "r" [11 :call "eve.slab-io/read-i32" [12 :var "sio"] [13 :var "off"] [14 :const 8]] [15 :if [16 :any "no-axiom =="] [17 :op "vector" []] [18 :any "vector-items"]]] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :let "r'1" [22 :call "eve.slab-io/read-i32" [23 :var "sio"] [24 :var "off"] [25 :const 8]] [26 :if [27 :any "no-axiom =="] [28 :op "vector" []] [29 :any "vector-items"]]] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :call "eve.retire/vec-header-children" [33 :var "sio"] [34 :var "off"]] [35 :if [36 :any "no-axiom vs.core/num-equals"] [37 :let "h" [38 :call "eve.slab-io/read-i32" [39 :var "sio"] [40 :var "off"] [41 :const 8]] [42 :if [43 :any "no-axiom =="] [44 :op "vector" []] [45 :any "vector-items"]]] [46 :if [47 :any "no-axiom vs.core/num-equals"] [48 :op "vector" []] [49 :if [50 :any "no-axiom vs.core/num-equals"] [51 :op "vector" []] [52 :if [53 :any "no-axiom vs.core/num-equals"] [54 :op "vector" []] [55 :if [56 :any "no-axiom vs.core/num-equals"] [57 :call "eve.retire/varr-children" [58 :var "sio"] [59 :var "off"]] [60 :call "eve.retire/deftype-children" [61 :var "sio"] [62 :var "off"] [63 :var "t"]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

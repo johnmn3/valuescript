@@ -2,8 +2,8 @@ vs-record 1
 name cohost.scan/form-start
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:39d069502cd99ed30a052f9e265520d40e0fca6864e98c4f30029c67b83c0df3 490
-module meta meta.wasm sha256:a7a64945ca848be344046ace8ed4bc90f6965eaf38c586486222896de4575d94 990 kind=0
-module fn fn.wasm sha256:c2806972f0ecda5be8d91ef2f8acf2ff44b5106280a7574769f6b0d9cb9d5dd9 3972 kind=1 arity=66
+module meta meta.wasm sha256:d69732b3e775e71d65950333c20f63f28453691cd238fa121c63be80f66fa59a 974 kind=0
+module fn fn.wasm sha256:9ade8d4936beffe04501091347a0db0cee9c5b7328fb21c0e1be9d50d4d1c07c 3968 kind=1 arity=66
 leaf meta 0 "cohost.scan/form-start"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/form-start" ["text" "n"] [1 :if [2 :let "and__0" [3 :any "no-axiom some?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-le"] [7 :var "and__0"]]] [8 :let "ext" [9 :call "cohost.scan/top-extents" [10 :var "text"]] [11 :if [12 :op "<" ["raw" "raw"] [13 :var "n"] [14 :any "count-receiver"]] [15 :let "a" [16 :let "v__gdf987851423_0" [17 :let "r__gdf987851423_1" [18 :any "no-axiom vs.core/rt-nth-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--nth--2"] [22 :var "r__gdf987851423_1"]]] [23 :let "i__gdf987851423_0" [24 :const 0] [25 :let "r__gdf987851423_0" [26 :any "no-axiom vs.core/rt-nth-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--nth--2"] [30 :var "r__gdf987851423_0"]]]]] [31 :let "starts" [32 :call "cohost.scan/line-starts" [33 :var "text"]] [34 :let "line" [35 :call "cohost.scan/line-of" [36 :var "starts"] [37 :var "a"]] [38 :any "vector-items"]]]] [39 :const nil]]] [40 :const nil]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

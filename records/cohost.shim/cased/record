@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/cased
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:91acc506feed678039cdf38230ac128ead10a8e29be848391c6d276823a259d0 91
-module meta meta.wasm sha256:518f43cc8723405f44e1406837b5c94bd908a64f22f1e57c1c1492af45dc71d5 798 kind=0
+module meta meta.wasm sha256:701343454ec56bb9c148778d5ad215e252e343d390743ed7897817821fcdfb6e 782 kind=0
 module fn fn.wasm sha256:b297a86b44774a340f84c5b023ec59c72d7aeba43cdae1fc9c98dee06bc80ee7 886 kind=1 arity=66
 leaf meta 0 "cohost.shim/cased"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/cased" ["f" "c"] [1 :let "s" [2 :call "cohost.shim/char-str" [3 :var "c"]] [4 :let "r" [5 :any "op call"] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :any "no-axiom first"] [9 :any "no-axiom first"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

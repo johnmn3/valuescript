@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-firstValue
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e5861c350f9a282f9bf7664bc1c3f175cb4f71a3e6bb3b938ffd220ac1ad3932 84
-module value value.wasm sha256:6b56da7f745e24c968d1582f6404d117a172ec94a19b3d8bfca8aaf528efbd79 627 kind=2
+module value value.wasm sha256:8dc66d2a1d20ad9614e44241bdc8f5c6a1855e4461b67a89a12da5aca22839f0 621 kind=2
 module meta meta.wasm sha256:a0b864b189646d7caba2dc89014378c6295b539047ff0111a7ba5cb3de70540b 488 kind=0
 leaf value 0 "cohost.shim/-firstValue"
 leaf value 1 "firstValue"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-firstValue" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

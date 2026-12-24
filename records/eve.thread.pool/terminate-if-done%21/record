@@ -2,9 +2,9 @@ vs-record 1
 name eve.thread.pool/terminate-if-done!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:3fcdbe37bffa2b58c97f792ffaebef36b1368a712616b8045addd1b7199cbac3 300
-module meta meta.wasm sha256:b4263a383a36085976f147dae9947b2360343a9b10279d29e75d283ede2e3e1c 820 kind=0
+module meta meta.wasm sha256:2859cca8fdf017a8842b57cda21f249d34f10d930d9fb0a1e2f88d13f74ad007 803 kind=0
 module value value.wasm sha256:ffe86de17c2c94baf49a15650bafd72d538c0f75304b490c971f378b95eb0ebe 529 kind=2
-module meta.1 meta.1.wasm sha256:3547ec455484700aa4161bc85143752caa1c5e4a8a0963b6af249ca73bc4630d 720 kind=0
+module meta.1 meta.1.wasm sha256:d9e8f47d9a649e75d722ca22342e6e1ade8cb0b806143ab504febfc2bfdc8cc8 710 kind=0
 module fn fn.wasm sha256:b36e67c30758fd6c77a1e67d0a99a2bba712ebedf04698bf607b4c3693b455fa 634 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/terminate-if-done!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/terminate-if-done!" ["p"] [1 :any "no-axiom swap!"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

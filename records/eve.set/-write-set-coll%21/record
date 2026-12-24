@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/-write-set-coll!
 source vendor/eve/src/eve/set.cljc
 span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
-module meta meta.wasm sha256:ab9156e0e72582479a58144c612822e858f53a523cca601647867778ecba2847 993 kind=0
+module meta meta.wasm sha256:c991098a766a8c350adc089c46c8e7035f1aeed229f40b217d57528b0567baa7 976 kind=0
 module fn fn.wasm sha256:4beccd0ee927fd5f18c5d10fad571d8e8b5806d3d6224d091d49e22c7201c10d 924 kind=1 arity=67
 leaf meta 0 "eve.set/-write-set-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/-write-set-coll!" ["sio" "_serialize-elem" "coll"] [1 :let "entries" [2 :any "no-axiom mapv"] [3 :if [4 :any "no-axiom empty?"] [5 :call "eve.set/write-set-header!" [6 :var "sio"] [7 :const 0] [8 :any "op var"]] [9 :let "root-off" [10 :any "no-axiom reduce"] [11 :call "eve.set/write-set-header!" [12 :var "sio"] [13 :any "count-receiver"] [14 :var "root-off"]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

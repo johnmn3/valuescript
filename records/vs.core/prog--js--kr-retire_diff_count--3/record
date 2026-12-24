@@ -2,14 +2,15 @@ vs-record 1
 name vs.core/prog--js--kr-retire_diff_count--3
 source src/vs/core.vs
 span sha256:f6f78ce775e226213818784f1d2682fb4ad567e71a81cb3f9f157d54f8610862 96
-module fn fn.wasm sha256:492fcd5de6e5376678c4766ab785b192d0ddc36750fa58ec2ece379718a98caa 505 kind=1
+module fn fn.wasm sha256:2d5c12adb1fbb46896c21c1b36b02ed0a2986720045fce2b4d860b1ddbe76e4a 519 kind=1
 leaf fn 0 "vs.core/rt-kstat-retire-count"
 leaf fn 1 "vs.core/rt-kstat-at"
-leaf fn 2 "vs.core/rt-kstat-free"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.core/rt-kstat-free"
 inline vs.core/prog-h-state-retire-count
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:tuple [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--js--kr-retire_diff_count--3" ["old" "new" "keep"] [1 :any "no-axiom vs.core/prog-h-state-retire-count"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

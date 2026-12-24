@@ -4,7 +4,7 @@ source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
 order 9
 module meta meta.wasm sha256:abcc63615d9b75907533473e2a9b05ea63afc11afff5ca072fbd545475309bf3 578 kind=0
-module meta.1 meta.1.wasm sha256:2320b35db8410bf42abb26d6a49242272e23bbd1b387c77c778b539a5940050f 902 kind=0
+module meta.1 meta.1.wasm sha256:e85c957c0bba173dc758289fd24d00c2374829f8c7f723d697f66f30baedd176 820 kind=0
 leaf meta 0 "eve.deftype-proto.data/ISabRetirable"
 leaf meta 1 "lookup-value"
 leaf meta 2 "eve.list/EveList"
@@ -15,16 +15,13 @@ leaf meta.1 1 "lookup-value"
 leaf meta.1 2 "vs.core/prog-h-type-key"
 leaf meta.1 3 "identity"
 leaf meta.1 4 "clo-3adc1a5d17d8d901"
-leaf meta.1 5 "vs.core/rt-win-open"
-leaf meta.1 6 "vs.core/rt-win-q1"
-leaf meta.1 7 "vs.core/rt-win-q2"
-leaf meta.1 8 "eve.deftype-proto.data/ISabRetirable"
-leaf meta.1 9 "clo-84f5043bb5029108"
-leaf meta.1 10 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.1 11 "-sab-retire-diff!"
-leaf meta.1 12 "vs.core/prog-h-ptab-put!"
+leaf meta.1 5 "eve.deftype-proto.data/ISabRetirable"
+leaf meta.1 6 "clo-84f5043bb5029108"
+leaf meta.1 7 "vs.core/prog-h-state-swap-plain2"
+leaf meta.1 8 "-sab-retire-diff!"
+leaf meta.1 9 "vs.core/prog-h-ptab-put!"
 inline eve.deftype-proto.data/-root-header-off
 inline eve.list/retire-replaced-chain!
 inline eve.slab-io/read-i32
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.bignum/modinv
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:1593aeaf2fb35062e942787495d2a084ddd9895ce337f556700bea938285791d 230
-module meta meta.wasm sha256:746900acd8533a648c3c7c6cbb6841b8acbdafb838a2fe151f9a5108f8fd6744 881 kind=0
+module meta meta.wasm sha256:0cc3e6954fa08ea956027583b983a68ae0e768ca58b9f08c98f5ddfa2d87c301 865 kind=0
 module fn fn.wasm sha256:58473ab8b22815ced0f2c9ab1fa01af7f478c8351d65aeebc4f3d4cce56a512b 1687 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bignum/modinv" ["a" "n"] [1 :let "nl" [2 :call "eve.net.bignum/from-bytes-be" [3 :var "n"]] [4 :let "some__0" [5 :call "eve.net.bignum/modinv-limbs" [6 :call "eve.net.bignum/mod-limbs" [7 :call "eve.net.bignum/from-bytes-be" [8 :var "a"]] [9 :var "nl"]] [10 :var "nl"]] [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :call "eve.net.bignum/to-bytes-be" [15 :var "some__0"] [16 :call "eve.net.bignum/bytes-len" [17 :var "n"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

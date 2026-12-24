@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/http-serve-leaf
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:f906cd9fd50bcfdd696a8f9d49b9174e830a578616084795a8b04e3485aefc9b 43
-module meta meta.wasm sha256:c078b0e7127469d43c8b58d72915dca1748b713d29e1daf525c4c057f6d079fb 736 kind=0
-module fn fn.wasm sha256:dba88f46cb64b0fab537cc6dbd23e71478a3b2ee68e84fe871860e625f36cc8e 1556 kind=1 arity=64
+module meta meta.wasm sha256:5fabccd31cbe106a9eb5a2012b352dbb185d8c52702882dcee36e3ce95eae352 720 kind=0
+module fn fn.wasm sha256:9994e2102a3bf14a164d8d84da4c68fc8863093f17d32d22024959972c7a3676 1414 kind=1 arity=64
 leaf meta 0 "cohost.adapter/http-serve-leaf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/http-serve-leaf" [] [1 :call "cohost.adapter/cap" [2 :const :other]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

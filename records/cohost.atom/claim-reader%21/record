@@ -2,7 +2,7 @@ vs-record 1
 name cohost.atom/claim-reader!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:371ce77f1fb356b57c1175f85a19f1e6e21a23ff7c02c6d019c0758eac8e8a95 222
-module meta meta.wasm sha256:6da92ed958df17ad26d1645bc667c25eac63c0a0a737d117518f982613f7154e 802 kind=0
+module meta meta.wasm sha256:89ee303290c4796ee24d8ac13d91cc72f4a3bbe1346b015a3d75dca604fca943 785 kind=0
 module fn fn.wasm sha256:251e687bd7a0455a44ab79cc2cb583b0534d161c23eace14389db672dbcf89c8 1027 kind=1 arity=65
 leaf meta 0 "cohost.atom/claim-reader!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.atom/claim-reader!" ["a"] [1 :let "st" [2 :let "r__gdf365724073_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf365724073_0"]]] [8 :let "inc__h8" [9 :any "op var"] [10 :loop [] [11 :let "s" [12 :any "no-axiom deref"] [13 :if [14 :any "no-axiom clojure.core/not"] [15 :const :other] [16 :if [17 :any "no-axiom compare-and-set!"] [18 :const :other] [19 :recur]]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

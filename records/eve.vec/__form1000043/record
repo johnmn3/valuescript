@@ -3,7 +3,7 @@ name eve.vec/__form1000043
 source vendor/eve/src/eve/vec.cljc
 span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
 order 4
-module meta meta.wasm sha256:06488bc2c6cb6067a50dddf38108dd3b563dc19328c32e9cd6671add1e1f2539 1653 kind=0
+module meta meta.wasm sha256:ffad70a4f66e746de4d52167cb08141b3d27d25dde6ace796708a57ad72dde10 1950 kind=0
 leaf meta 0 "eve.vec/EveVector"
 leaf meta 1 "lookup-value"
 leaf meta 2 "\x02:type-id"
@@ -31,16 +31,19 @@ leaf meta 23 "\x02:name"
 leaf meta 24 "cnt"
 leaf meta 25 "\x02:mutability"
 leaf meta 26 "\x02:immutable"
-leaf meta 27 "vs.core/rt-kvmap-own"
-leaf meta 28 "\x01shift"
-leaf meta 29 "shift"
-leaf meta 30 "\x01root"
-leaf meta 31 "root"
-leaf meta 32 "\x01tail"
-leaf meta 33 "tail"
-leaf meta 34 "\x01tail-len"
-leaf meta 35 "tail-len"
-leaf meta 36 "\x02:record/portable?"
-leaf meta 37 "eve.deftype.registry/register-host-type!"
+leaf meta 27 "vs.core/rt-ds-lit"
+leaf meta 28 "vs.core/rt-ds-put"
+leaf meta 29 "vs.core/rt-kvmap-ds"
+leaf meta 30 "\x01shift"
+leaf meta 31 "shift"
+leaf meta 32 "\x01root"
+leaf meta 33 "root"
+leaf meta 34 "\x01tail"
+leaf meta 35 "tail"
+leaf meta 36 "\x01tail-len"
+leaf meta 37 "tail-len"
+leaf meta 38 "vs.core/rt-vec-lit"
+leaf meta 39 "\x02:record/portable?"
+leaf meta 40 "eve.deftype.registry/register-host-type!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

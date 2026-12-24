@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Character/__form64
 source src/java/lang/Character.vs
 span sha256:6ab24f6a233168925ce272c64c7f64a3f128e35d486f06c5a30a4fdd91cbde38 415
-module meta meta.wasm sha256:ee6773dc90aafd9bc9246fc32e9be8da564853d3866768e1c29fc101d738e87f 1093 kind=0
+module meta meta.wasm sha256:68101434949d29f62d5ae1cd74f1f2c66abe996d9535dc92b71cd3e63385e86f 1182 kind=0
 leaf meta 0 "java.lang.Character"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -22,10 +22,12 @@ leaf meta 15 "hashCode"
 leaf meta 16 "clo-c148eceaf774cbfc"
 leaf meta 17 "toString"
 leaf meta 18 "clo-96115d9396fc6af5"
-leaf meta 19 "vs.core/rt-kvmap-own"
-leaf meta 20 "vs.interop/register-class!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "vs.interop/register-class!"
 inline java.lang.Character/compare-chars
 inline java.lang.Character/hashCode
 inline java.lang.Character/toString
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

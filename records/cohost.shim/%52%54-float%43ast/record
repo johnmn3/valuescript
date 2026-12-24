@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/RT-floatCast
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ee99ee5950c2620e9b927e0622d414a3b45e8b3fa59c115ac016c0848a2c3806 44
-module value value.wasm sha256:3f268c2c5278536eed92cbeb640037642a02ea07a3211593e9f0a9be0962c80f 2488 kind=2
+module value value.wasm sha256:6c9cf208c3154e4fbe5a22f520fe3ee4f5dbea09e2f3f689875469990f4ac878 2204 kind=2
 module meta meta.wasm sha256:5936bc3851151eeb4ad6c51b205d21fda4ab0d1f439529ac96062ae17332ad91 489 kind=0
 leaf value 0 "cohost.shim/RT-floatCast"
 leaf value 1 "identity"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/RT-floatCast" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

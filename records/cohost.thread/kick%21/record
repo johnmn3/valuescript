@@ -2,10 +2,10 @@ vs-record 1
 name cohost.thread/kick!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:c83ef23cd1b82719c59edf95d68482c5a0bad54fd1dfcac54ba8dc033b482079 334
-module meta meta.wasm sha256:4410c851c073ba48f13cc75e788cfca85649c66b0a41b5e9d7b9afb4ee499e56 791 kind=0
+module meta meta.wasm sha256:5d77ff2f9e09857e00e5b2e07222b94fe7e2a4b192904dfdd4880274f367193f 774 kind=0
 module value value.wasm sha256:d7cd17e1c722e0696c2743211ea2a3728461420e3f70d93b3776a33fbb74ad40 514 kind=2
-module meta.1 meta.1.wasm sha256:aeefeb4d13ab26e1b8ee4c4f215623b03281fbf2c42cd845728f502a8592f897 690 kind=0
-module fn fn.wasm sha256:add04ea9532bff0ba64b09f44c8db36ba9ea418205dcd9065c7f452facb076d6 1976 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:b4abd905431fa6c06eb4e21f85769cc8ff1323a83e8a840c03b81a7551b63590 680 kind=0
+module fn fn.wasm sha256:d0da3c138d06d8cd8f2b065c9a38f45192569e09b8828af8701271922caf9b90 1955 kind=1 arity=65
 leaf meta 0 "cohost.thread/kick!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,37 +40,35 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "atom"
 leaf fn 1 "identity"
-leaf fn 2 "vs.core/rt-win-open"
-leaf fn 3 "vs.core/rt-win-q1"
-leaf fn 4 "vs.core/rt-win-q2"
-leaf fn 5 "\x02:ctl"
-leaf fn 6 "vs.core/rt-get-door"
-leaf fn 7 "vs.core/prog--get--2"
-leaf fn 8 "clo-c806b56ad1f7410d"
-leaf fn 9 "vs.core/prog-h-state-swap-stmt2"
-leaf fn 10 "deref"
-leaf fn 11 "\x02:queue"
-leaf fn 12 "map?"
-leaf fn 13 "\x02:cohost.thread/queue"
-leaf fn 14 "\x02:cohost/kind"
-leaf fn 15 "identical?"
-leaf fn 16 "\x02:front"
-leaf fn 17 "empty?"
-leaf fn 18 "\x02:back"
-leaf fn 19 "seq"
-leaf fn 20 "reverse"
-leaf fn 21 "list"
-leaf fn 22 "assoc"
-leaf fn 23 "first"
-leaf fn 24 "peek"
-leaf fn 25 "\x02:executor"
-leaf fn 26 "cohost.thread/send-executor"
-leaf fn 27 "clo-d6a9b5cf630e77c5"
-leaf fn 28 "cohost.thread/submit!"
+leaf fn 2 "\x02:ctl"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "clo-11e03e08ef7efced"
+leaf fn 6 "vs.core/prog-h-state-swap-plain2"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:queue"
+leaf fn 9 "map?"
+leaf fn 10 "\x02:cohost.thread/queue"
+leaf fn 11 "\x02:cohost/kind"
+leaf fn 12 "identical?"
+leaf fn 13 "\x02:front"
+leaf fn 14 "empty?"
+leaf fn 15 "\x02:back"
+leaf fn 16 "seq"
+leaf fn 17 "reverse"
+leaf fn 18 "list"
+leaf fn 19 "vs.core/prog-h-ac-open"
+leaf fn 20 "vs.core/prog-h-ac-last"
+leaf fn 21 "first"
+leaf fn 22 "peek"
+leaf fn 23 "\x02:executor"
+leaf fn 24 "cohost.thread/send-executor"
+leaf fn 25 "clo-c0ac47951357073c"
+leaf fn 26 "cohost.thread/submit!"
 inline cohost.thread/q-peek
 type 1 [:fn [[[:any [:no-summary "vs.core/prog--nth--2"]]] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.thread/kick!" ["ag"] [1 :let "won" [2 :any "no-axiom atom"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

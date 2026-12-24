@@ -2,8 +2,8 @@ vs-record 1
 name eve.bin/of-bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:8b0356ecee9ec23b97a117c2acb868f14b5c3f61fb6331d9379f5625b9918262 199
-module meta meta.wasm sha256:497b7153f74632c898e12e8a6139bbf01f8ccb06f5fc7d9da92e6e78346a544e 955 kind=0
-module fn fn.wasm sha256:d22044c9caa4f61da7aa8f34dd34162a34725cb581ec07f51af795c206932c1f 2187 kind=1 arity=65
+module meta meta.wasm sha256:9fae67d522bc0f59d71de44696668c6afbaafeb4cc9195359a9b16e3cdede8ab 939 kind=0
+module fn fn.wasm sha256:17828d20d0dec7f80c155a22855c7a3927258fe9e2902d889ec00b810721a143 2187 kind=1 arity=65
 leaf meta 0 "eve.bin/of-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/of-bytes" ["bs"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :call "eve.bin/view-bytes" [4 :call "eve.bin/copy-run" [5 :var "bs"] [6 :const 0] [7 :var "n"]] [8 :const 0] [9 :var "n"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

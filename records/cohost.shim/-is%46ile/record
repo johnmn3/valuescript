@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-isFile
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9ce4819142ebe1e9361a276e2f82f699ffa89f3808b38a0ffcdc5a6a272a2d2d 70
-module value value.wasm sha256:8a0dc4a0d3c28fbb3d3f2b35a35dbb30d72271854a86d3772204fd545965aef6 613 kind=2
+module value value.wasm sha256:0f3217b6f80da286ea3229299f981e0b77ab0218e40aa1034da5d70a87f0caab 607 kind=2
 module meta meta.wasm sha256:0f4e6c5e1d35942d2c472ea3a059b130dfca23ee5e2f3544c05f1dd075a87ddd 484 kind=0
 leaf value 0 "cohost.shim/-isFile"
 leaf value 1 "isFile"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-isFile" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.sister/own-type-instance?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3de258549b9af27bc3182d03c5c526c8e7505d5a3e0d795ed8f92908be90ac46 719
-module meta meta.wasm sha256:8eba7fc1e54048658432c16ac5ccf31bca3bfaa7925b445d32259d17ed33055c 1014 kind=0
+module meta meta.wasm sha256:a5d1e7237e538714a57477c2ad165ff21b94731ddbc5f02ee355b0dce7bcb4d5 998 kind=0
 module fn fn.wasm sha256:a07b0abc78d44c9c2e3fa7fa417939e3c9def35cd3423968e5d1261648142b65 4826 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type-instance?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -86,4 +86,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.sister/own-type-instance?" ["v"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom satisfies?"] [15 :if [16 :var "and__3"] [17 :let "and__4" [18 :any "no-axiom satisfies?"] [19 :if [20 :var "and__4"] [21 :let "and__5" [22 :any "no-axiom satisfies?"] [23 :if [24 :var "and__5"] [25 :let "tkey" [26 :call "eve.deftype-proto.data/-sabp-type-key" [27 :var "v"]] [28 :let "desc" [29 :call "eve.flat.sister/descriptor" [30 :var "tkey"]] [31 :let "and__0'1" [32 :var "desc"] [33 :if [34 :var "and__0'1"] [35 :let "and__1'1" [36 :op "identical?" ["any" "any"] [37 :const :other] [38 :let "r__gdf366754892_0" [39 :any "no-axiom vs.core/rt-get-door"] [40 :if [41 :any "no-axiom vs.core/rt-same?"] [42 :any "no-axiom vs.core/prog--get--2"] [43 :var "r__gdf366754892_0"]]]] [44 :if [45 :var "and__1'1"] [46 :let "and__2'1" [47 :any "no-axiom not"] [48 :if [49 :var "and__2'1"] [50 :any "no-axiom vs.core/num-equals"] [51 :var "and__2'1"]]] [52 :var "and__1'1"]]] [53 :var "and__0'1"]]]]] [54 :var "and__5"]]] [55 :var "and__4"]]] [56 :var "and__3"]]] [57 :var "and__2"]]] [58 :var "and__1"]]] [59 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

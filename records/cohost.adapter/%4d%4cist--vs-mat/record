@@ -3,7 +3,7 @@ name cohost.adapter/MList--vs-mat
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:17b33c3d46ec65759ac961983f1901f3b960d51c4dcd7b7612405d15c89d93a3 99
 order 1000000
-module fn fn.wasm sha256:ff7440980d443d3655e5a36204a8f3ff1c2349f9d20b323ceb8ebdd6c9911b44 594 kind=1 arity=65
+module fn fn.wasm sha256:15d28a4e7102400cf128419ea5a7812a42a80280aab312cc9900ad49cfaa8fa9 584 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "cohost.adapter/MList"
 leaf fn 2 "\x02:state"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/MList--vs-mat" ["s__vsrec"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

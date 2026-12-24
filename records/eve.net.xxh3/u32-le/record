@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.xxh3/u32-le
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:42c4fb5439577d43c2989db4f6476e1339ded7baf036d1267e47e790dad59d7d 120
-module meta meta.wasm sha256:5958f330338deb013c3e8995e8fd589eff62b2d29398b54adb2246f565c438cd 803 kind=0
+module meta meta.wasm sha256:d7e2a0fcc2182a4fdd246cba9f71d299ef12192d2310f534c69e8efc8c567ea3 787 kind=0
 module fn fn.wasm sha256:07fcd609bc9d2e142477e0d0cdddcdf316da4d548ea063b2621c7004168ef6e9 1277 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/u32-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/u32-le" ["bs" "i"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :let "r__gdf1580761762_0" [3 :any "no-axiom vs.core/rt-nth-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--nth--2"] [7 :var "r__gdf1580761762_0"]]] [8 :op "*" ["raw" "raw"] [9 :const 256] [10 :let "v__gdf1580761762_1" [11 :var "bs"] [12 :let "i__gdf1580761762_1" [13 :op "inc" ["raw"] [14 :var "i"]] [15 :let "r__gdf1580761762_1" [16 :any "no-axiom vs.core/rt-nth-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--nth--2"] [20 :var "r__gdf1580761762_1"]]]]]] [21 :op "*" ["raw" "raw"] [22 :const 65536] [23 :let "v__gdf1580761762_2" [24 :var "bs"] [25 :let "i__gdf1580761762_2" [26 :op "+" ["raw" "raw"] [27 :var "i"] [28 :const 2]] [29 :let "r__gdf1580761762_2" [30 :any "no-axiom vs.core/rt-nth-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--nth--2"] [34 :var "r__gdf1580761762_2"]]]]]] [35 :op "*" ["raw" "raw"] [36 :const 16777216] [37 :let "v__gdf1580761762_3" [38 :var "bs"] [39 :let "i__gdf1580761762_3" [40 :op "+" ["raw" "raw"] [41 :var "i"] [42 :const 3]] [43 :let "r__gdf1580761762_3" [44 :any "no-axiom vs.core/rt-nth-door"] [45 :if [46 :any "no-axiom vs.core/rt-same?"] [47 :any "no-axiom vs.core/prog--nth--2"] [48 :var "r__gdf1580761762_3"]]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

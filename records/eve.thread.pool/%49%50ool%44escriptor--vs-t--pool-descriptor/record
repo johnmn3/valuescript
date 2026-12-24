@@ -7,7 +7,7 @@ module value value.wasm sha256:8e9d316f8f0c55cc3f90306f3c8ec9def8f7f081f1a55acb7
 module meta meta.wasm sha256:cac3e82e6d00f224f4b0aea2ef163426cdd0e536d33ad76302a1fff4c7cfeef2 519 kind=0
 module meta.1 meta.1.wasm sha256:0b23a0b450c16c9881438402fd72ad4429ac640ac6bfcaa3e0edb197da043691 616 kind=0
 module meta.2 meta.2.wasm sha256:05ba37dd7f99af52612e2cea41998a3193e966a306689fd118bf475067e0c048 582 kind=0
-module meta.3 meta.3.wasm sha256:0bebe462fc0d65da84b1a261bc6fec058535ce7951cd077137fe14ecce8c9c4b 759 kind=0
+module meta.3 meta.3.wasm sha256:1336c1c92096c6919396bd3add5ee0e2e360e61976317895bbdc7066d3be8264 743 kind=0
 leaf value 0 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

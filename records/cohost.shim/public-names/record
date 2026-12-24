@@ -3,7 +3,7 @@ name cohost.shim/public-names
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:a6104686fa396ba44e3d7e8f41c3463b9420fd6048ba09fc4a170ba3b8d40928 181
 module value value.wasm sha256:85444cb64ac91d4e3f88ccdf36ca738f09ea7057574d584b1c6eb9226dc142e1 525 kind=2
-module meta meta.wasm sha256:c1919ed6584ffc3fd7d0f9d22408f80c32ad6706d786bf3b2aaf76eded9087c4 742 kind=0
+module meta meta.wasm sha256:441ce615d485e26ed5b2fcc0acdb84cac45eeac51ffcf1ba8b5be44c587b1f0c 732 kind=0
 leaf value 0 "cohost.shim/public-names"
 leaf value 1 "\x01cohost.shim"
 leaf value 2 "ns-publics"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/public-names" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

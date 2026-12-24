@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/async?
 source vendor/cohost/src/cohost/http.cljc
 span sha256:eb2eda3378dc5a3edc99e7638660491177f0deb2d909b121d80097cba5c2fda7 72
-module meta meta.wasm sha256:3af94b8ef03651f7251a1586eec27bcef937474d5039f602d66b59a58ffc09cf 728 kind=0
+module meta meta.wasm sha256:dc458252513c5b8693e6e1a6ad6cde90c22221af6a738c3ebfa8f9c8b8a3f4b6 712 kind=0
 module fn fn.wasm sha256:329ac22c30e855021bbc1e2f84a67e2701017ad7556369647a732f44f799deb6 688 kind=1 arity=65
 leaf meta 0 "cohost.http/async?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/async?" ["x"] [1 :let "and__0" [2 :call "cohost.thread/future-value?" [3 :var "x"]] [4 :if [5 :var "and__0"] [6 :any "no-axiom true?"] [7 :var "and__0"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

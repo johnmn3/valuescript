@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/copy-node-patch-child!
 source vendor/eve/src/eve/set.cljc
 span sha256:5efc0a1e30654ff48465a960517aea320f7b2f6d06e3a63f3608854c20d6ddc5 335
-module meta meta.wasm sha256:8143086f0f25e4b8e13b6c6ce3934f8fe72b4fd2de6d6ebf3f75699c7fd1a3c0 913 kind=0
+module meta meta.wasm sha256:f3b4fd607d533c1625c7a4b778c93967da34df2fe05e311f6cbbc1b2cb93ee05 896 kind=0
 module fn fn.wasm sha256:a932c18cd5828e7eabdc977d0cab94edea20be402bc86e5f285f3098f7ea118f 7132 kind=1 arity=70
 leaf meta 0 "eve.set/copy-node-patch-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/copy-node-patch-child!" ["sio" "src-off" "data-bm" "node-bm" "child-idx" "new-child-off"] [1 :let "nsize" [2 :call "eve.set/node-byte-size" [3 :var "sio"] [4 :var "src-off"] [5 :var "data-bm"] [6 :var "node-bm"]] [7 :let "dst-off" [8 :call "eve.slab-io/alloc!" [9 :var "sio"] [10 :var "nsize"]] [11 :any "op do"]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

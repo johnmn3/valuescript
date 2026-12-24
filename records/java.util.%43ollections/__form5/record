@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Collections/__form5
 source src/java/util/Collections.vs
 span sha256:98f66942c07fcc593092862f2a1b778c55bdbe49b782f330f41e7924717821df 627
-module meta meta.wasm sha256:63a03e44225326267bd5f2cdfac00a31e32ba70c0695c6f1bc5686d33f01fb2e 1401 kind=0
+module meta meta.wasm sha256:8f1479b317bf68defc92cb807123b983611e7cc7aa02bf2c3c8e98c99ce4b6d5 1512 kind=0
 leaf meta 0 "java.util.Collections$UnmodifiableSet"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -27,24 +27,27 @@ leaf meta 20 "headSet"
 leaf meta 21 "tailSet"
 leaf meta 22 "subSet"
 leaf meta 23 "descendingSet"
-leaf meta 24 "concat"
-leaf meta 25 "java.util.Collections/-through"
-leaf meta 26 "add"
-leaf meta 27 "addAll"
-leaf meta 28 "remove"
-leaf meta 29 "removeAll"
-leaf meta 30 "retainAll"
-leaf meta 31 "removeIf"
-leaf meta 32 "clear"
-leaf meta 33 "pollFirst"
-leaf meta 34 "pollLast"
-leaf meta 35 "java.util.Collections/-refuse"
-leaf meta 36 "iterator"
-leaf meta 37 "clo-2513f37b569771ce"
-leaf meta 38 "vs.core/rt-kvmap-own"
-leaf meta 39 "merge"
-leaf meta 40 "vs.interop/register-class!"
+leaf meta 24 "vs.core/rt-ds-lit"
+leaf meta 25 "vs.core/rt-ds-put"
+leaf meta 26 "vs.core/rt-vec-ds"
+leaf meta 27 "concat"
+leaf meta 28 "java.util.Collections/-through"
+leaf meta 29 "add"
+leaf meta 30 "addAll"
+leaf meta 31 "remove"
+leaf meta 32 "removeAll"
+leaf meta 33 "retainAll"
+leaf meta 34 "removeIf"
+leaf meta 35 "clear"
+leaf meta 36 "pollFirst"
+leaf meta 37 "pollLast"
+leaf meta 38 "java.util.Collections/-refuse"
+leaf meta 39 "iterator"
+leaf meta 40 "clo-2513f37b569771ce"
+leaf meta 41 "vs.core/rt-kvmap-own"
+leaf meta 42 "merge"
+leaf meta 43 "vs.interop/register-class!"
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

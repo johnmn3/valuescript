@@ -2,9 +2,9 @@ vs-record 1
 name cohost.shim/class-token?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:731a701962b0cfd73dccfc46cc2c17999a266fdd6c7ee60c55913b2b8b256fb6 210
-module meta meta.wasm sha256:babb578efe9ac322d9b0bcfa3017aefca5a01de2ddc291e010eef18617c62ff6 905 kind=0
+module meta meta.wasm sha256:e36072be1b238e7809c74d9b5d8537388d916f5fc2b5388902a78e5c0a2f7914 888 kind=0
 module value value.wasm sha256:63a8d24850263b601a6f55009162b6acb5ed5a90eab964ea39a970f87ac0dfe4 519 kind=2
-module meta.1 meta.1.wasm sha256:d3c5e3a417d6b54f7e0eaf06535fe2ff56e911fe17a02cd5378990e3e29051a3 700 kind=0
+module meta.1 meta.1.wasm sha256:4e932b65ebd5f11bc3af18a90b6164bad360b1140a751e9ec4199e17dbd7bdd6 690 kind=0
 module fn fn.wasm sha256:85b48e1661220461de660541718089b74d7b4cfad9d6ab893cb0f121027b5d2d 2683 kind=1 arity=65
 leaf meta 0 "cohost.shim/class-token?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -79,4 +79,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/class-token?" ["x"] [1 :let "and__0" [2 :any "no-axiom symbol?"] [3 :if [4 :var "and__0"] [5 :let "c" [6 :call "cohost.shim/canon" [7 :var "x"]] [8 :let "or__0" [9 :any "no-axiom contains?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom contains?"]]]] [14 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

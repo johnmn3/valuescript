@@ -28,6 +28,8 @@ list
 not
 vs.core/prog--get--2
 vs.core/prog--str--2
+vs.core/prog-h-ac-last
+vs.core/prog-h-ac-open
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-get-door

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/type-method-style
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:95ffe0a6c36aa86e563530aeaabd8f96e9f8f8eb0fd622a9fe6cd41e7c132d87 52
-module meta meta.wasm sha256:688ec8485d7e688a2c236f2d58d3b6eeee03ad939584b426113cdd6377abeb30 740 kind=0
-module fn fn.wasm sha256:2bdf761c2fa520e090c2c01f06c77a18cb8927bd88fdb619cd23c2bd77a7c5ac 1563 kind=1 arity=64
+module meta meta.wasm sha256:93b44d4ada99f87f0336c5cca53ea5db0345d200ba4a8ab96fe0f0f81c7b8ec4 724 kind=0
+module fn fn.wasm sha256:39b19f50ef04467e960993131194bb028ee04dc504f0fb7193564614d31243f6 1421 kind=1 arity=64
 leaf meta 0 "cohost.adapter/type-method-style"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/type-method-style" [] [1 :call "cohost.adapter/cap" [2 :const :other]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

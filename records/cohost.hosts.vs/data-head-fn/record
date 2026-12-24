@@ -2,8 +2,8 @@ vs-record 1
 name cohost.hosts.vs/data-head-fn
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:74b3232bd90676791081f9af80d7dbfe6883bba0c5461f179c4b1787ff2adb33 898
-module meta meta.wasm sha256:a7fb0fcc151b707a31116fa653f86aa1b38119a8ad9a17c33fa71af9d3c5e33e 898 kind=0
-module fn fn.wasm sha256:243bd750a11a72bb450e7cd4f3efc6c4d2542d9a363e146cc0f18a388e9b8eb9 2791 kind=1 arity=66
+module meta meta.wasm sha256:b20a1fd7b6b29e9fa275f1a1880a02f1244c1979102cd218858934e87b387d1c 881 kind=0
+module fn fn.wasm sha256:79a0f87b4828d7ac7b4d9561ad14cd7001c1b111a15f190da817616aee26ca53 2832 kind=1 arity=66
 leaf meta 0 "cohost.hosts.vs/data-head-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,24 +45,25 @@ leaf fn 18 "vs.analyzer/mx-lookup"
 leaf fn 19 "some?"
 leaf fn 20 "\x01resolve"
 leaf fn 21 "\x01clojure.core\x00resolve"
-leaf fn 22 "vs.core/rt-vec-lit"
-leaf fn 23 "vs.core/rt-setof-own"
-leaf fn 24 "contains?"
-leaf fn 25 "clo-4438b24fe7e76990"
-leaf fn 26 "\x01ns-resolve"
-leaf fn 27 "\x01clojure.core\x00ns-resolve"
-leaf fn 28 "clo-e0d4287c8e0dc529"
-leaf fn 29 "clo-c9fa35a463e5da11"
-leaf fn 30 "cons"
-leaf fn 31 "make-arity-fn"
-leaf fn 32 "var-get"
-leaf fn 33 "ifn?"
-leaf fn 34 "cohost.hosts.vs/data-ev"
-leaf fn 35 "lookup-value"
+leaf fn 22 "vs.core/rt-ds-lit"
+leaf fn 23 "vs.core/rt-ds-put"
+leaf fn 24 "vs.core/rt-setof-ds"
+leaf fn 25 "contains?"
+leaf fn 26 "clo-4438b24fe7e76990"
+leaf fn 27 "\x01ns-resolve"
+leaf fn 28 "\x01clojure.core\x00ns-resolve"
+leaf fn 29 "clo-e0d4287c8e0dc529"
+leaf fn 30 "clo-c9fa35a463e5da11"
+leaf fn 31 "cons"
+leaf fn 32 "make-arity-fn"
+leaf fn 33 "var-get"
+leaf fn 34 "ifn?"
+leaf fn 35 "cohost.hosts.vs/data-ev"
+leaf fn 36 "lookup-value"
 inline cohost.hosts.vs/macro-var?
 type 1 [:all [t0 t1] [[:Join :var t0 t1]] [:fn [[:nil [:fn [[] t0]]] [:any [:no-summary "var-get"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.hosts.vs/data-head-fn" ["h" "fail"] [1 :let "v" [2 :if [3 :any "no-axiom symbol?"] [4 :any "no-axiom resolve"] [5 :const nil]] [6 :if [7 :let "or__0" [8 :any "no-axiom special-symbol?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "and__0" [13 :any "no-axiom var?"] [14 :if [15 :var "and__0"] [16 :call "cohost.hosts.vs/macro-var?" [17 :var "v"]] [18 :var "and__0"]]]]] [19 :any "op call"] [20 :if [21 :any "no-axiom contains?"] [22 :fn []] [23 :if [24 :any "no-axiom contains?"] [25 :fn []] [26 :if [27 :any "no-axiom symbol?"] [28 :let "f" [29 :if [30 :any "no-axiom var?"] [31 :any "no-axiom var-get"] [32 :var "v"]] [33 :if [34 :any "no-axiom ifn?"] [35 :var "f"] [36 :any "op call"]]] [37 :let "f'1" [38 :call "cohost.hosts.vs/data-ev" [39 :var "h"] [40 :var "fail"]] [41 :if [42 :any "no-axiom ifn?"] [43 :var "f'1"] [44 :any "op call"]]]]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/NaN?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ca0912f7b34b440fc0d22991e6e9f46a5148438304f87d59c10ea9aa57d23bed 259
-module meta meta.wasm sha256:5a28fe8af1747339e4fd085f1cab0f28b9ccda78f769888f385089dd084e1699 907 kind=0
+module meta meta.wasm sha256:c4b8429d653be4362b1612b7be5a515db2054ecb88d3db7fa66be81c941d563c 989 kind=0
 module fn fn.wasm sha256:2348b84d5de8bec6c784925bc9660ac41c951dadaef886a34ca61289191f3b3a 527 kind=1 arity=65
 leaf meta 0 "cohost.core/NaN?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,8 +22,11 @@ leaf meta 14 "\x02:inline"
 leaf meta 15 "clo-03c5df3de4c7d0c9"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.11"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/h-nan?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.shim/nn"
@@ -33,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/NaN?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

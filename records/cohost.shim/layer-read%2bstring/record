@@ -2,12 +2,12 @@ vs-record 1
 name cohost.shim/layer-read+string
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ad36a02c2e20c9a4b68d59da8bc88fd8fbf834864b60189a309017d051e51314 980
-module meta meta.wasm sha256:28167164a3a6c17adcf67dd71299395c9aa739b45b4f4e1d87a2cc73657a5a57 709 kind=0
+module meta meta.wasm sha256:328703181552b3f166e96cb6d58d518c8c091fe773bbdcfff0826c4924d2f698 699 kind=0
 module fn fn.wasm sha256:7323104b72a66372866968a1ed6ab539faa84df0d3fe943dd41dcd84b8db8740 485 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:17ba6a5572ecdedd80cfbd6d861bf4b37c6b1b445ae2494ac17b3109413a4d20 1750 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:27db838c4dec4b766d7cfb33ef7ed619212b798fef7ccc9e6150a90b35684fdf 1466 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:74d0fa5baa853bc81f376f7a67a11b5dd685d98403cdd025a2d7d30590b3068b 480 kind=1 arity=65
 module fn.3 fn.3.wasm sha256:29583bf8e7d147c5098caa118ea00bd94e4b8473d9f5420e67084f5eedd9110e 542 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:55d3a9ee0d3b9e2c2112ce5bc525f49ff8635ea4e1060174da9573954f89039a 1356 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:e1b30a906792b6c85c4bd1dda3b1f4746975fdd565c9152be14280e2f72a46f5 1214 kind=1 arity=68
 leaf meta 0 "cohost.shim/layer-read+string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/layer-read+string" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

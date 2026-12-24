@@ -3,7 +3,7 @@ name cohost.shim/Double-valueOf
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4210704d2f2aa00f352392e1a4e38fd7cb9af491c4d7f34d3c18b81b21b0d65d 88
 module meta meta.wasm sha256:d535c523d07f7250be0159ab4cf251ab522c3a4064ab3eacd78557ec974e226d 494 kind=0
-module fn fn.wasm sha256:3450534578de168143c42b69e9487f8464e65f998cbfd4e7911026b3a642fb6c 2721 kind=1 arity=65
+module fn fn.wasm sha256:f40287aaa738f9e5cbff8af758a2037626716f1b6e02c7b81b4e6e3be64f1159 2579 kind=1 arity=65
 leaf meta 0 "cohost.shim/Double-valueOf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/Double-valueOf" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :call "cohost.shim/parse-double-strict" [4 :var "x"]] [5 :let "callee__v" [6 :any "op var"] [7 :any "op call"]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

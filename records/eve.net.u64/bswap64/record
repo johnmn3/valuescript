@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/bswap64
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:97d0c874c291c7944350c97f95891d57bdcd7849c2b041e619a9341467906ed0 77
-module meta meta.wasm sha256:4cc22945756d6375071d8fcb9a66e1f539d497e74089ef337d4cc78f220223c5 827 kind=0
-module fn fn.wasm sha256:81f85b46a923c556a8b01ce70eb9c9e9da5dd4c8d2c92eb77a3fc25d9ae591af 809 kind=1 arity=65
+module meta meta.wasm sha256:c5e0cf52b6ff7deb4ed0308ba157f71413d9d8925299e904ff00fb47f53ef565 810 kind=0
+module fn fn.wasm sha256:8442428657a6e778c08ae39ac86640d181a3e949b51e8c7a1c0843b8329bf452 831 kind=1 arity=65
 leaf meta 0 "eve.net.u64/bswap64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,10 +27,11 @@ leaf fn 1 "vs.core/num-mod"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-quot"
 leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/rt-vec-lit"
 inline eve.net.u64/bswap32
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:tuple [:any [:arity "vs.core/num-add" 4]] [:any [:arity "vs.core/num-add" 4]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.u64/bswap64" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :any "vector-items"]]]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name eve.net.u64/TWO16
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:40170b1353661ce9d71be2c4c28fb1c176eccfc63d14d8186e971fb0d20fd0a1 25
 module value value.wasm sha256:c448731863d3d7b580d4a0ce73ceb6527d0b145dd15960ff637e8b47e2b2816b 460 kind=2
-module meta meta.wasm sha256:1dbdd28c7288af8fe644d31a491539e461e5c56231bc9f59e45e409f859b3a8c 680 kind=0
+module meta meta.wasm sha256:1a32bb98511232cd728c01b9316bfa127249aef616c651f9b0f0d6de00c77773 670 kind=0
 leaf value 0 "eve.net.u64/TWO16"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.u64/TWO16"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.u64/TWO16" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

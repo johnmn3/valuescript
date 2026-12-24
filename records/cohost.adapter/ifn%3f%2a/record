@@ -2,7 +2,7 @@ vs-record 1
 name cohost.adapter/ifn?*
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:6f197c318488c732983822b4cf54be0f0141cecb7b13835bd4fa017b6bf726f6 25
-module meta meta.wasm sha256:ad314e0de528f930e06c6e2b1f2b478edc1531224e2ae642b6a8ce84e9d5fe4c 732 kind=0
+module meta meta.wasm sha256:1674b5e7e2fec35eb9a00941d248350ae286dd8f96827c352185835a82dc23fb 716 kind=0
 module fn fn.wasm sha256:800aa46d1cbe133047788a509ce4acc8a2dcc23cbcd876401f1accd32bd321cd 433 kind=1 arity=65
 leaf meta 0 "cohost.adapter/ifn?*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/ifn?*" ["x"] [1 :any "no-axiom ifn?"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

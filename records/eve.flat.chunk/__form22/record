@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/__form22
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:053a342a4aef083e37d099b03efd9866ed5fd5a6369c7c1b77ce299da1c80ea1 183
-module meta meta.wasm sha256:fc1a3c1d469170e7607385ee6908c0bd4ad2800cabe6c4be443b6700f023638f 882 kind=0
+module meta meta.wasm sha256:a3e462e8086ad940a40fb0b0c9290c54a5c28ac02b0b24176bf11f51ce0126d2 865 kind=0
 leaf meta 0 "eve.flat.chunk/fp-cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,4 +22,4 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/publisher-of-string
 source vendor/cohost/src/cohost/http.cljc
 span sha256:3d5d47def53afd863ed0bf23ad089c3ee1ccc2f390794049b1053e84444d5788 71
-module meta meta.wasm sha256:1ff98dbb01061921ea4aa6a3c693d05ce335c343a415ea5d1175d0e70c7729b9 754 kind=0
-module fn fn.wasm sha256:b44ead02cb478b1bbf5e573cb1568873dd86c705f6d98f0e6ea873ef478f7ad1 538 kind=1 arity=65
+module meta meta.wasm sha256:35ce0119d7310808e4eadc87ec23521a94d6fd96b21d3f919805b66e51cc21d1 738 kind=0
+module fn fn.wasm sha256:5420470e1464b2f57fbc47c15a5b11517d3ee84e12dc78940e922e4624fc4bc5 528 kind=1 arity=65
 leaf meta 0 "cohost.http/publisher-of-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/publisher-of-string" ["s"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

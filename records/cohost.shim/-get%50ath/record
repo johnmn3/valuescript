@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-getPath
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7a20a162fd54d61b02d6b78e304f24ed40e09288535ebd0fab7ffc465c53c757 155
-module value value.wasm sha256:8654dd2829cd6fc3ada0283eccf6bfbe19430110c35f9254d84d179c74bcf14f 792 kind=2
+module value value.wasm sha256:c407299f24bdf100c9b94523f10561eec4ece65cbf15126c3748863597f39861 786 kind=2
 module meta meta.wasm sha256:dde72a53c02109d20eebf66eea859d565511ad1180ec451c66ad3b95402746ca 485 kind=0
 leaf value 0 "cohost.shim/-getPath"
 leaf value 1 "getPath"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-getPath" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

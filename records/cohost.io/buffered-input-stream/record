@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/buffered-input-stream
 source vendor/cohost/src/cohost/io.cljc
 span sha256:15fb008a15384ab857a90dfd352d0053f6a2da4f13a12ff9c0cc19e94d4bd159 231
-module meta meta.wasm sha256:3b75af4a62b3845a88d08328e90f66ec526b39d6d659cc9fa1ff1493b3fe1b14 907 kind=0
+module meta meta.wasm sha256:5932e2757cf5bd5b38f87352bbe7632f3e651c21b958b5f7a54f4a60963e75ef 891 kind=0
 module fn fn.wasm sha256:59b315edf935d81d15221418846a6b1f9593e593feb70f482efd4f635a56f9b7 2736 kind=1 arity=65
 leaf meta 0 "cohost.io/buffered-input-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -53,4 +53,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/buffered-input-stream" ["in"] [1 :if [2 :call "cohost.io/input-stream-value?" [3 :var "in"]] [4 :call "cohost.io/value" [5 :const :other] [6 :call "cohost.io/state-of" [7 :var "in"]]] [8 :var "in"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

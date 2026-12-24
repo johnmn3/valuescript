@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/rewrite-inline?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:e154d1e47378534fb70e1509c5bc077cee198e078458e0fe9df2fb77ca3d3d63 58
-module meta meta.wasm sha256:a64e0d80426347124ac1d834eb7893ca1f48ae8454109f62b5b4fda60d8abd15 736 kind=0
-module fn fn.wasm sha256:75a119db1638868a70468ef968164eee2e70b74673d8fe58e52232f8956f7a05 1578 kind=1 arity=64
+module meta meta.wasm sha256:099da49d63644208e5b2559f4127939961a2f5ceeddd627caae57a3c0e33ca87 720 kind=0
+module fn fn.wasm sha256:1e26f3a9a5fb0b4d81b2b7d47ffd6f3e6379b856950cbfa2b46eabd5357e6fe5 1436 kind=1 arity=64
 leaf meta 0 "cohost.adapter/rewrite-inline?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/rewrite-inline?" [] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

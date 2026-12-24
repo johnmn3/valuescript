@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/syntax-quote-source?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:ba3c7b21a28011f75f674f2f77ca4790cb6c4bd0abf9fb19f61300f8e0174f08 68
-module meta meta.wasm sha256:6993fe42617a730408bcaa4c07a0764b0c1e1f2ae3b8ebf0caf872f8899d7728 746 kind=0
-module fn fn.wasm sha256:926a5948502e05dcc94ec16af082a74563a91a9369e3000c9deef314eda63b7b 1583 kind=1 arity=64
+module meta meta.wasm sha256:d6fe5cc7f6138d8f36bd2ae3ee6940782928696d5d797e24b4369ca5cf418927 730 kind=0
+module fn fn.wasm sha256:92f24753627d3f15a02ec16ed950b4510b4b0e985973064afccea8d174fed3b2 1441 kind=1 arity=64
 leaf meta 0 "cohost.adapter/syntax-quote-source?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/syntax-quote-source?" [] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

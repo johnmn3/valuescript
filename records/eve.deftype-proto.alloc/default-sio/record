@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/default-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5c4bdb171d6dfb7600d3982da8e6f7853fbd62a4b3066565fcc53d32534d8b0c 215
-module meta meta.wasm sha256:dff5003551598bea0630aaadf2d72f605098aafaf27328049a5b1175b9ed92a5 915 kind=0
+module meta meta.wasm sha256:c0ab8b0dc9608aa13427a4728cfc95f737b97c3e698579b63968ec9b893231ef 898 kind=0
 module fn fn.wasm sha256:1a4373b7b08e31919c5a4d93684d0046589300c93b129ad8cf4f120bf626d419 782 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.alloc/default-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/default-sio" [] [1 :let "if_let__0" [2 :call "eve.deftype-proto.alloc/host-op" [3 :const :other]] [4 :if [5 :var "if_let__0"] [6 :let "f" [7 :var "if_let__0"] [8 :any "op call"]] [9 :any "no-axiom deref"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

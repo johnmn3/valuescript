@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread.descriptor/descriptor
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:08102c01f699779b84fa70ab89a8575e374ad57ca259e636596470929291298e 1034
-module meta meta.wasm sha256:cd95f333ed6fd398db0917a57544f83c0f46e2c2453c36b5027dc40aa280153c 1380 kind=0
-module fn fn.wasm sha256:10dc9ad50f943c323319d911fd1e3407a87fc17a863e677069c69f28d8874ece 2117 kind=1 arity=67
+module meta meta.wasm sha256:45cbb52252da84f8396617d4ebd5e109d08f31f2d37449cf6f2292477a1f42ec 1364 kind=0
+module fn fn.wasm sha256:9e142d663e9c8d330a3cb646aea02613b0932ae57b9d0299331d1d971a4a6637 2214 kind=1 arity=67
 leaf meta 0 "eve.thread.descriptor/descriptor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,19 +33,22 @@ leaf fn 6 "\x02:state"
 leaf fn 7 "\x02:queued"
 leaf fn 8 "\x02:work"
 leaf fn 9 "\x02:attempts"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "\x02:pool"
-leaf fn 12 "assoc"
-leaf fn 13 "\x02:origin"
-leaf fn 14 "\x02:scope"
-leaf fn 15 "\x02:after"
-leaf fn 16 "seq"
-leaf fn 17 "\x02:needs"
-leaf fn 18 "\x02:priority"
-leaf fn 19 "\x02:submitted"
+leaf fn 10 "vs.core/rt-ds-lit"
+leaf fn 11 "vs.core/rt-ds-put"
+leaf fn 12 "vs.core/rt-vec-ds"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "\x02:pool"
+leaf fn 15 "assoc"
+leaf fn 16 "\x02:origin"
+leaf fn 17 "\x02:scope"
+leaf fn 18 "\x02:after"
+leaf fn 19 "seq"
+leaf fn 20 "\x02:needs"
+leaf fn 21 "\x02:priority"
+leaf fn 22 "\x02:submitted"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Get t2 [:key :after] t3] [:Get t2 [:key :needs] t4] [:Get t2 [:key :origin] t5] [:Get t2 [:key :pool] t6] [:Get t2 [:key :priority] t7] [:Get t2 [:key :retry] [:or :nil t8]] [:Get t2 [:key :scope] t9] [:Get t2 [:key :submitted] t10] [:Join t8 :keyword t11] [:Seqable t3 t12] [:Seqable t4 t13]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.descriptor/descriptor" ["id" "work" "opts"] [1 :let "G__0" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :let "G__0'1" [4 :if [5 :let "r__gdf913275927_2" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf913275927_2"]]] [11 :any "no-axiom assoc"] [12 :var "G__0"]] [13 :let "G__0'2" [14 :if [15 :let "r__gdf913275927_4" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf913275927_4"]]] [21 :any "no-axiom assoc"] [22 :var "G__0'1"]] [23 :let "G__0'3" [24 :if [25 :let "r__gdf913275927_6" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf913275927_6"]]] [31 :any "no-axiom assoc"] [32 :var "G__0'2"]] [33 :let "G__0'4" [34 :if [35 :any "no-axiom seq"] [36 :any "no-axiom assoc"] [37 :var "G__0'3"]] [38 :let "G__0'5" [39 :if [40 :any "no-axiom seq"] [41 :any "no-axiom assoc"] [42 :var "G__0'4"]] [43 :let "G__0'6" [44 :if [45 :let "r__gdf913275927_12" [46 :any "no-axiom vs.core/rt-get-door"] [47 :if [48 :any "no-axiom vs.core/rt-same?"] [49 :any "no-axiom vs.core/prog--get--2"] [50 :var "r__gdf913275927_12"]]] [51 :any "no-axiom assoc"] [52 :var "G__0'5"]] [53 :if [54 :let "r__gdf913275927_14" [55 :any "no-axiom vs.core/rt-get-door"] [56 :if [57 :any "no-axiom vs.core/rt-same?"] [58 :any "no-axiom vs.core/prog--get--2"] [59 :var "r__gdf913275927_14"]]] [60 :any "no-axiom assoc"] [61 :var "G__0'6"]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

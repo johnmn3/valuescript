@@ -3,8 +3,8 @@ name cohost.shim/new-Socket
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9474c106570b28ead3fd9f047c1400ed9d9f27fe6a93971b34ff9ad078aac729 145
 module meta meta.wasm sha256:5d9bda659f3143ecb3ef3ddf48e6fcd879a06e69da8a3ffff5665d93cb47fcb0 490 kind=0
-module fn fn.wasm sha256:a4b41b5f34a70c0cee422082ed78afce5b3b362a3b65a8135283f29210d69d38 1076 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:946da1cc9c98db133f787de8f60fb786f22ccd424e9eecbd4ec48b0010f8ca94 2552 kind=1 arity=66
+module fn fn.wasm sha256:c70397d9842068afda5ac42fae2fee203be2557ccb29b0af0e93cc6c6aa18075 1153 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:299de9d15ef79bff4963cb2e6f36d44281122ecd3cd9c1d6ee490932fe80e78e 2661 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-Socket"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -28,8 +28,10 @@ leaf fn 16 "vs.core/num-inc"
 leaf fn 17 "swap!"
 leaf fn 18 "\x02:in"
 leaf fn 19 "\x02:out"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "cohost.io/value"
+leaf fn 20 "vs.core/rt-ds-lit"
+leaf fn 21 "vs.core/rt-ds-put"
+leaf fn 22 "vs.core/rt-kvmap-ds"
+leaf fn 23 "cohost.io/value"
 leaf fn.1 0 "map?"
 leaf fn.1 1 "\x02:cohost.io/inet-address"
 leaf fn.1 2 "\x02:cohost/kind"
@@ -69,14 +71,16 @@ leaf fn.1 35 "vs.core/num-inc"
 leaf fn.1 36 "swap!"
 leaf fn.1 37 "\x02:in"
 leaf fn.1 38 "\x02:out"
-leaf fn.1 39 "vs.core/rt-kvmap-own"
-leaf fn.1 40 "cohost.io/value"
-leaf fn.1 41 "vs.core/rt-win-open"
-leaf fn.1 42 "vs.core/rt-win-q1"
-leaf fn.1 43 "vs.core/rt-win-q2"
-leaf fn.1 44 "\x02:queue"
-leaf fn.1 45 "conj"
-leaf fn.1 46 "vs.core/prog-h-state-swap-stmt3"
+leaf fn.1 39 "vs.core/rt-ds-lit"
+leaf fn.1 40 "vs.core/rt-ds-put"
+leaf fn.1 41 "vs.core/rt-kvmap-ds"
+leaf fn.1 42 "cohost.io/value"
+leaf fn.1 43 "vs.core/rt-win-open"
+leaf fn.1 44 "vs.core/rt-win-q1"
+leaf fn.1 45 "vs.core/rt-win-q2"
+leaf fn.1 46 "\x02:queue"
+leaf fn.1 47 "conj"
+leaf fn.1 48 "vs.core/prog-h-state-swap-stmt3"
 inline cohost.io/connect!
 inline cohost.io/inet-address?
 inline cohost.io/inet-host
@@ -86,4 +90,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/new-Socket" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/mark-rung-allocated!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:6b88c13fd96fc1be616179c8967bcf5c9a06f5cf483fc1b9217155e2baa4fcf6 834
-module meta meta.wasm sha256:576b4cd4200b22bab3c9a270a9b59f3e44a6437efaf556ea870591001b323f67 1144 kind=0
+module meta meta.wasm sha256:ba6fb733c4b252aa325eccac47607bd87459eba553e452015f1201f4e676120a 1128 kind=0
 module fn fn.wasm sha256:44bf4e2a84f229e338f5acaf951ba9597345edf8909a0f24e9073a57eb8ded4e 19423 kind=1 arity=70
 leaf meta 0 "eve.deftype-proto.coalesc/mark-rung-allocated!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.coalesc/mark-rung-allocated!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name eve.crypto-io/host-bytes-type
 source vendor/eve/src/eve/crypto_io.cljc
 span sha256:3a204d80666a4379ef3a8ac97f961511688a8c97d1190e778b79971a8b7f3136 150
 module value value.wasm sha256:f2ee415aa681ad33837511f8159f033cfb1931922c9824b4ae9e5a6d019a087d 515 kind=2
-module meta meta.wasm sha256:5da92adbcafda2f94fdde4da95274cf8d6a215d8568524650fc217929b3f9d78 706 kind=0
+module meta meta.wasm sha256:fc4e0bc3ef0e3f841f8605a0bea413a8c6b7f55c555d1cf62090d3cc34524f9f 696 kind=0
 leaf value 0 "eve.crypto-io/host-bytes-type"
 leaf value 1 "byte-array"
 leaf value 2 "vs.interop/type-of"
@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.crypto-io/host-bytes-type" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

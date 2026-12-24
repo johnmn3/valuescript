@@ -2,9 +2,9 @@ vs-record 1
 name eve.bin/ubyte
 source vendor/eve/src/eve/bin.cljc
 span sha256:29ab047d5662a655a74038d96cd9866fd17c04f99856cc7eb9ae4b34a1a8eaa9 299
-module meta meta.wasm sha256:b48f89f6df2463e7461e3704c7ab65d0a3d1ba8caa4aa57d5fd0f0ddf98783f1 934 kind=0
+module meta meta.wasm sha256:ac81accfe3a021ec1bfc302ebcb15e27804fc2de9e90f2c42f88aedad32c59e3 914 kind=0
 module value value.wasm sha256:67be967e4129abe7d3bdd4339f7e8262cd0508c63d9354ed336839883d068e60 508 kind=2
-module meta.1 meta.1.wasm sha256:4a5d37bb4a720b148e278bdf820b0b0772ecd6c4aeda83af246f0ebfe4b03f65 678 kind=0
+module meta.1 meta.1.wasm sha256:8d5c3f7cdec2af80ee2e8e1bfd0a31ca7e5cbaa88895ae9e34c92fcaadfba603 668 kind=0
 module fn fn.wasm sha256:0c160b1381d9368285b7d8dbb729b66ac726b93c26a24cdb2bc27494e142f5bb 3452 kind=1 arity=66
 leaf meta 0 "eve.bin/ubyte"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.bin/ubyte" ["b" "i"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-integer?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom vs.core/num-le"] [8 :if [9 :var "and__1"] [10 :any "op < on a non-number"] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "eve.bin/run-u8" [14 :var "b"] [15 :any "op + on a non-number"]] [16 :call "eve.encoding/throw-index-out-of-bounds" [17 :call "vs.interop/java-str" [18 :const :other] [19 :var "i"] [20 :const :other] [21 :any "no-axiom vs.core/rt-field"] [22 :const :other]]]]]
 cost none :any 3
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

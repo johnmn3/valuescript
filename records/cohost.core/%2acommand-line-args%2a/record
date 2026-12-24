@@ -3,7 +3,7 @@ name cohost.core/*command-line-args*
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:773e5cf6796bb12e8d97b400018837dd7341a46df64a983d8e6a452d125ba572 46
 module value value.wasm sha256:f96f98bde218e03a8dc74e1d277ed71f6a7e5a0a58b80711798a2e37d090bf09 483 kind=2
-module meta meta.wasm sha256:c2ba058d03f9740b4cebf2d40fb3e5959955d65e27651f16ada3cbe429f45bf1 710 kind=0
+module meta meta.wasm sha256:db7bab26434bba35bcea9e2c0dfe4057d37c85475fabd3304b2ef07c8296db8f 700 kind=0
 leaf value 0 "cohost.core/*command-line-args*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.core/*command-line-args*"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/*command-line-args*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

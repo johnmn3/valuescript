@@ -3,7 +3,7 @@ name vs.analyzer/cost-binds
 source src/vs/analyzer.vs
 span sha256:10836e40dd70b7c115fc4c0eb626aff1f61cd5d749dc96c4e557c5025a06bc70 138
 module fn fn.wasm sha256:13c1aee40cc360be5f7c20acd45e93156a1b28b2fe4fef1d31a3df4107465c28 1090 kind=1
-module clo-a969717318db9f1f clo-a969717318db9f1f.wasm sha256:856ed79de32a1878cbb7b01022998fcf8c86487e3ed810977dc408e4bde713d2 926 kind=1 cid=clo-a969717318db9f1f capc=1 argc=1
+module clo-a969717318db9f1f clo-a969717318db9f1f.wasm sha256:a7c14a6e5cfc07f03aa469b9ce38e5f68878656f7221c2ce91f25cdf8f22fc55 944 kind=1 cid=clo-a969717318db9f1f capc=1 argc=1
 leaf fn 0 "clo-a969717318db9f1f"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -22,6 +22,7 @@ leaf clo-a969717318db9f1f 7 "init"
 leaf clo-a969717318db9f1f 8 "vs.analyzer/js-number?"
 leaf clo-a969717318db9f1f 9 "vs.analyzer/__vs-anodeViewOf"
 leaf clo-a969717318db9f1f 10 "vs.analyzer/cost-core"
+leaf clo-a969717318db9f1f 11 "vs.core/rt-vec-lit"
 inline vs.analyzer/cost-anode
 inline vs.analyzer/cost-list
 inline vs.analyzer/cost-ty
@@ -30,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/cost-binds" ["ts" "arr"] [1 :call "vs.analyzer/cost-list" [2 :var "arr"] [3 :fn []]]]
 cost none :callee 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

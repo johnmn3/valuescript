@@ -3,7 +3,7 @@ name cohost.http/b64-index
 source vendor/cohost/src/cohost/http.cljc
 span sha256:288526b607bea4a4eada03e48dd26822e8a727632e7c88271fbce6986047bcf7 97
 module value value.wasm sha256:dc7bf238110a72b9a553768f85f21d3e921946e2415cf573a577ba29b7314d10 639 kind=2
-module meta meta.wasm sha256:d18a5d0c1485adfb2c62fb174339bd8a8df570ed8f96f7bbce287f051a1fde19 690 kind=0
+module meta meta.wasm sha256:93d7727341a24eb2e45b543b69d59a675f2f8ed5ed39d54d78dd14dea281162c 680 kind=0
 leaf value 0 "cohost.http/b64-index"
 leaf value 1 "vs.core/rt-kvmap-own"
 leaf value 2 "clo-67a9595e79c61870"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/b64-index" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

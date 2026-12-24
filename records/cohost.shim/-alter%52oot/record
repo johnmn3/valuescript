@@ -3,7 +3,7 @@ name cohost.shim/-alterRoot
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b2636dbc4157bde50fe5ee7f538ca8378d808a664a65b43457ad52440f1a1b15 316
 module meta meta.wasm sha256:e90458143c67c1a9662a1fa5dc4db3ee7ec1efc32ad29ee0220714091c0fffd2 490 kind=0
-module fn fn.wasm sha256:cf8d3289010d479ec09accc1d893ecdbf0864b7bda64253f785171aa88c83576 4693 kind=1 arity=67
+module fn fn.wasm sha256:78ac660097f39ef6a7e8b74b289d4943b41d6376c19f912f3ba4f0d183f76f46 4125 kind=1 arity=67
 leaf meta 0 "cohost.shim/-alterRoot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-alterRoot" ["v" "f" "args"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

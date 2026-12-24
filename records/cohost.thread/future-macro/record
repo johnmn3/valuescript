@@ -2,8 +2,8 @@ vs-record 1
 name cohost.thread/future-macro
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:22ff58cf7447ff8f73c0b7224d46d2b24885649b4074f82ee0e38af2a798b68a 512
-module meta meta.wasm sha256:bbf6b60237a9da7cb39c0e4880040c1125622224c7dc1d68f0970a6c55787418 849 kind=0
-module fn fn.wasm sha256:54e13a82841fb87e92a88c4e1b47c36eea625583ad9f7f92883596a648e77813 2323 kind=1 arity=67 rest=1
+module meta meta.wasm sha256:8466a0a657e8c564b576ccbc36bc688cfee21942e4a29dfb1cbad70ef25c3280 833 kind=0
+module fn fn.wasm sha256:ce0c39b3440ca78ff06185121f940ddce1a2f6f0bdac27459678f910f707b282 2181 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.thread/future-macro"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.thread/future-macro" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

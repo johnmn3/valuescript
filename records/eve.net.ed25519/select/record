@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ed25519/select
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:be9b39dbb763b4c6d323a1d3ffce536aa3fcd64ffc56779961a72cf1bd72d8ab 136
-module meta meta.wasm sha256:b901fc776ae28ab62a0c56aba29118b238fc9a1d4be3911e8ae0673ce0f31034 869 kind=0
+module meta meta.wasm sha256:defa28938f84625ee587558cc81cde2d1fe8fb814661631017e97994e046c4bf 853 kind=0
 module fn fn.wasm sha256:620b2ccbf377dbc1dcbe69690f20b9d0f01a158ed1472899ab890cecb85ce778 588 kind=1 arity=67
 leaf meta 0 "eve.net.ed25519/select"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ed25519/select" ["x" "y" "b"] [1 :any "no-axiom mapv"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

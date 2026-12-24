@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/instance-field
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:44d2f51507cee65ef71d3bc54b56cd9f2fe68b6649d7a5650da7e1290ddfb700 55
-module meta meta.wasm sha256:be7e589745c3c6fd2738ed555f49d0567292e139deea96111d557b318dc1fc76 763 kind=0
-module fn fn.wasm sha256:eb4c6a4ad50936eadb98f2b34185604decc91796cc9754a4c1bd53e4ff500fc4 1641 kind=1 arity=66
+module meta meta.wasm sha256:92db58a63e80acce88bcdf19833c2eef0a8da69539ac3a6b91480fa9220daef6 746 kind=0
+module fn fn.wasm sha256:71505ce8c9e6352fe690a86f13083f8d26b359002c8603de457feb3e910a492b 1499 kind=1 arity=66
 leaf meta 0 "cohost.adapter/instance-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/instance-field" ["x" "i"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

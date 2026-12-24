@@ -7,7 +7,7 @@ module value value.wasm sha256:2667ed478395ca3b3a55e7a9bb35dd743242f0b3ea0defb41
 module meta meta.wasm sha256:d5f7aff492fe6c06b9ffa1e96456519b8fa2048eb8d629316f8848f58b92c49d 522 kind=0
 module meta.1 meta.1.wasm sha256:fd1741ce80b5478e294f8a44527ac2022e9b951cb91cb3462e9eb321693ca0c8 619 kind=0
 module meta.2 meta.2.wasm sha256:e4fe58dc2bff0b4f222caba4544a10d40ffb1625b2ccfe674c63e7c54ba61e20 588 kind=0
-module meta.3 meta.3.wasm sha256:a9a9fc3c8ed90d1a3b50294db86b743ce42ab66dda224421a11bd492be124972 804 kind=0
+module meta.3 meta.3.wasm sha256:152c466c798dc960cc04a5dfcde861de18af2a695564029dd1fb8f4578d6b846 787 kind=0
 leaf value 0 "eve.deftype-proto.alloc/ISlabRegion--vs-t--sio-mem-region"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/ISlabRegion--vs-t--sio-mem-region" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

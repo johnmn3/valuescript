@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/byte-vec
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4923b02c52cbe88c23eb71c39dc8604e11b1a3eec118e79532daec708002d851 150
-module meta meta.wasm sha256:437801e243e99728b896024bd580efba982cec9e503bc55348a1aff4639598cf 873 kind=0
+module meta meta.wasm sha256:090b4663a2245aba933568764bf2ce9abead15716f31b71bce682464381f8d20 856 kind=0
 module fn fn.wasm sha256:0929f92d0cad30927f9c42b99cdaa145be4d32c3b13f2e4e77537aa03b9dc3bd 714 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/byte-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/byte-vec" ["bs"] [1 :let "c" [2 :call "eve.flat-io/chunk" [3 :var "bs"]] [4 :any "no-axiom mapv"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -3,7 +3,7 @@ name eve.jlog/STRIPE_BASE
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9ac8f3b551421f00ac3c8bc90cfc696aa2f553a746e94ab979806d8617dd2c70 28
 module value value.wasm sha256:47cf8f3962df405e14bfd84d5d816c1a4bd0448b5bd30505c85967ffaa3f2d0d 459 kind=2
-module meta meta.wasm sha256:6231e01d85e658a0c620fcc717323fc03c27b46f545d8cb4e74e88a2d996e3f9 686 kind=0
+module meta meta.wasm sha256:4ea67c5066e3b7bbb1b0e9ee58a565fe4095088f3a7f20340300652a3366d3cb 676 kind=0
 leaf value 0 "eve.jlog/STRIPE_BASE"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.jlog/STRIPE_BASE"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.jlog/STRIPE_BASE" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

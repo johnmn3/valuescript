@@ -2,10 +2,10 @@ vs-record 1
 name cohost.scan/resolve*
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:0d3c841ee35b7dcb24e8638ad1d09c3c6eeceedf9b3f3d1bfbbb537d37bd79c5 1125
-module meta meta.wasm sha256:c94918c9f024c08c62ce42987ed1e4bc922a1d30c90dbf05de936ea2f21cda39 907 kind=0
+module meta meta.wasm sha256:535b4416cf162b38b8085f7e5e62cf5d8049f88639981ad047bdd1847ee2451c 890 kind=0
 module value value.wasm sha256:158b09251ab92ff62284d2a1885d4da8db2ff618e0ac6e93c93c67cea771ed94 515 kind=2
-module meta.1 meta.1.wasm sha256:cde7f6316985ce79ad29af528f451a4ef399ece82cc0456e29731d2cb77db04e 692 kind=0
-module fn fn.wasm sha256:8dc5ab678b0e18be6a0f2b42a34be8806ef5901e484b451161b1b983bf45ec0c 7318 kind=1 arity=66
+module meta.1 meta.1.wasm sha256:0886ac6ee8e03569ea6f88f386eeaac49cf0b2fcd135322bc4eeb688af188dac 682 kind=0
+module fn fn.wasm sha256:4e465a6318c05b28315867c28c5c3bc86dae457312f6e400159a4e262d08187b 7340 kind=1 arity=66
 leaf meta 0 "cohost.scan/resolve*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,40 +52,41 @@ leaf fn 7 "empty?"
 leaf fn 8 "subvec"
 leaf fn 9 "apply"
 leaf fn 10 "conj"
-leaf fn 11 "vs.core/rt-nth-door"
-leaf fn 12 "vs.core/prog--nth--2"
-leaf fn 13 "\x04 "
-leaf fn 14 "vs.core/num-equals"
-leaf fn 15 "\x04,"
-leaf fn 16 "\x04\x0a"
-leaf fn 17 "\x04\x09"
-leaf fn 18 "\x04\x0d"
-leaf fn 19 "\x04\x0c"
-leaf fn 20 "\x04("
-leaf fn 21 "\x04)"
-leaf fn 22 "\x04["
-leaf fn 23 "\x04]"
-leaf fn 24 "\x04{"
-leaf fn 25 "\x04}"
-leaf fn 26 "\x04'"
-leaf fn 27 "\x04`"
-leaf fn 28 "\x04~"
-leaf fn 29 "\x04@"
-leaf fn 30 "\x04^"
-leaf fn 31 "set"
-leaf fn 32 "contains?"
-leaf fn 33 "vs.core/num-inc"
-leaf fn 34 "\x04;"
-leaf fn 35 "\x04\""
-leaf fn 36 "\x04\\"
-leaf fn 37 "vs.core/num-add"
-leaf fn 38 "cohost.scan/delims"
-leaf fn 39 "\x04#"
-leaf fn 40 "vs.core/num-lt"
-leaf fn 41 "\x04?"
-leaf fn 42 "cohost.scan/branch"
-leaf fn 43 "nth"
-leaf fn 44 "into"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/rt-nth-door"
+leaf fn 13 "vs.core/prog--nth--2"
+leaf fn 14 "\x04 "
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "\x04,"
+leaf fn 17 "\x04\x0a"
+leaf fn 18 "\x04\x09"
+leaf fn 19 "\x04\x0d"
+leaf fn 20 "\x04\x0c"
+leaf fn 21 "\x04("
+leaf fn 22 "\x04)"
+leaf fn 23 "\x04["
+leaf fn 24 "\x04]"
+leaf fn 25 "\x04{"
+leaf fn 26 "\x04}"
+leaf fn 27 "\x04'"
+leaf fn 28 "\x04`"
+leaf fn 29 "\x04~"
+leaf fn 30 "\x04@"
+leaf fn 31 "\x04^"
+leaf fn 32 "set"
+leaf fn 33 "contains?"
+leaf fn 34 "vs.core/num-inc"
+leaf fn 35 "\x04;"
+leaf fn 36 "\x04\""
+leaf fn 37 "\x04\\"
+leaf fn 38 "vs.core/num-add"
+leaf fn 39 "cohost.scan/delims"
+leaf fn 40 "\x04#"
+leaf fn 41 "vs.core/num-lt"
+leaf fn 42 "\x04?"
+leaf fn 43 "cohost.scan/branch"
+leaf fn 44 "nth"
+leaf fn 45 "into"
 inline cohost.scan/at
 inline cohost.scan/cut
 inline cohost.scan/string-end
@@ -96,4 +97,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.scan/resolve*" ["src" "ranking"] [1 :let "cs" [2 :any "no-axiom vec"] [3 :let "n" [4 :op "count" ["any"] [5 :var "cs"]] [6 :let "str__h8" [7 :any "op var"] [8 :loop [["i" [9 :const 0]] ["start" [10 :const 0]] ["out" [11 :op "vector" []]] ["spans" [12 :op "vector" []]]] [13 :if [14 :any "no-axiom vs.core/num-ge"] [15 :any "vector-items"] [16 :let "c" [17 :let "r__gdf245217333_0" [18 :any "no-axiom vs.core/rt-nth-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--nth--2"] [22 :var "r__gdf245217333_0"]]] [23 :if [24 :let "or__0" [25 :call "cohost.scan/ws?" [26 :var "c"]] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :any "no-axiom contains?"]]] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]] [34 :var "start"] [35 :var "out"] [36 :var "spans"]] [37 :if [38 :any "no-axiom vs.core/num-equals"] [39 :recur [40 :loop [["j" [41 :var "i"]]] [42 :if [43 :let "or__0'1" [44 :any "no-axiom vs.core/num-ge"] [45 :if [46 :var "or__0'1"] [47 :var "or__0'1"] [48 :any "no-axiom vs.core/num-equals"]]] [49 :var "j"] [50 :recur [51 :op "inc" ["raw"] [52 :var "j"]]]]] [53 :var "start"] [54 :var "out"] [55 :var "spans"]] [56 :if [57 :any "no-axiom vs.core/num-equals"] [58 :recur [59 :call "cohost.scan/string-end" [60 :var "cs"] [61 :var "i"]] [62 :var "start"] [63 :var "out"] [64 :var "spans"]] [65 :if [66 :any "no-axiom vs.core/num-equals"] [67 :recur [68 :call "cohost.scan/token-end" [69 :var "cs"] [70 :op "+" ["box" "box"] [71 :var "i"] [72 :const 2]]] [73 :var "start"] [74 :var "out"] [75 :var "spans"]] [76 :if [77 :any "no-axiom vs.core/num-equals"] [78 :let "d" [79 :call "cohost.scan/at" [80 :var "cs"] [81 :op "inc" ["box"] [82 :var "i"]]] [83 :if [84 :any "no-axiom vs.core/num-equals"] [85 :recur [86 :call "cohost.scan/string-end" [87 :var "cs"] [88 :op "inc" ["box"] [89 :var "i"]]] [90 :var "start"] [91 :var "out"] [92 :var "spans"]] [93 :if [94 :any "no-axiom vs.core/num-equals"] [95 :let "vec__0" [96 :call "cohost.scan/branch" [97 :var "src"] [98 :var "cs"] [99 :var "i"] [100 :var "ranking"]] [101 :let "text" [102 :any "no-axiom clojure.core/nth"] [103 :let "end" [104 :any "no-axiom clojure.core/nth"] [105 :let "sp" [106 :any "no-axiom clojure.core/nth"] [107 :recur [108 :var "end"] [109 :var "end"] [110 :any "no-axiom conj"] [111 :any "no-axiom into"]]]]]] [112 :recur [113 :op "inc" ["raw"] [114 :var "i"]] [115 :var "start"] [116 :var "out"] [117 :var "spans"]]]]] [118 :recur [119 :call "cohost.scan/token-end" [120 :var "cs"] [121 :var "i"]] [122 :var "start"] [123 :var "out"] [124 :var "spans"]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

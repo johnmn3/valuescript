@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/m-find
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:08d29c7a7b1d91e9d8df51c8d978b76c9411e5d5fddfd0c1486d106d72dd83b3 592
-module meta meta.wasm sha256:c47e903c718c2e458c6d305b63d88fc2c76450d3ecf2b32b88c2f4f78cc2913a 817 kind=0
+module meta meta.wasm sha256:bdf527a55ad81cca332ee14dc4151fa6f50279f41cb239c17fd4ba8dd9b8e14a 800 kind=0
 module fn fn.wasm sha256:1b1610d05e53a06400beef5dbda7c9afe12026a09e7421ec8f592c6f0cfc5a56 1865 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:3f3382ba02c85806b9b7e0279ee6f2f7c827b4a1662120cac9fd4072980117c8 2371 kind=1 arity=66
 leaf meta 0 "cohost.shim/m-find"
@@ -86,4 +86,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/m-find" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

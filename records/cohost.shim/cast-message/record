@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/cast-message
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9af11cd588166f2aa540df308cdbf83f90872d44812dd8cb465d7e2bb08dba16 93
-module meta meta.wasm sha256:8d5796268810610ac5095949bcdb6ac3bf51fce1741ba9e6175688b1bc7ddfe2 753 kind=0
+module meta meta.wasm sha256:aeb890df2f0ddd1240a057adf7cac16ee4546f22129b51e4579bd5755e8cc167 736 kind=0
 module fn fn.wasm sha256:05f0f6b7853dd3a541e6efd65ce5c100ae13b296c5d85cf555471908796c0552 2515 kind=1 arity=66
 leaf meta 0 "cohost.shim/cast-message"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/cast-message" ["c" "x"] [1 :any "no-axiom str"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

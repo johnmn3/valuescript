@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-set-validator
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6149a323fc64474d2af4f4526aaf4b704528bead8b1284733b27e1db8a7d3aea 91
-module value value.wasm sha256:68bc66bf6a78154a01f230e2c0a36c7d6f5db4bbca077a15997d3aa0144ee476 2538 kind=2
-module meta meta.wasm sha256:337782b7fc672b8b4fd3e9c1b45c23270be890afe2961485ddb6c4a717fb4812 708 kind=0
+module value value.wasm sha256:ffb41124d05789e2e9e1440723c57c468df4050b1b6e2f15a54d6d9c4880591d 2254 kind=2
+module meta meta.wasm sha256:413b76a00d1892bdf93686525c2827c13d6c1ada36b19853deb72d2f5aa90197 698 kind=0
 leaf value 0 "cohost.shim/host-set-validator"
 leaf value 1 "set-validator!"
 leaf value 2 "cohost.shim/unsupported"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-set-validator" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

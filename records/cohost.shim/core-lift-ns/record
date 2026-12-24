@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/core-lift-ns
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7c3afcc942b8253820c2d1f173f9131c97fa4e8c61828ce6d70c0b59c1a28731 658
-module meta meta.wasm sha256:abd0f44356bace00037da530c1b487e5cd045f323a659c1fd15f580804f1e709 833 kind=0
-module fn fn.wasm sha256:cf01c9ff6e456fdef0e46f0bf0efae0995f3080ab896cb223ad740e84f13df2a 2023 kind=1 arity=65
+module meta meta.wasm sha256:2045c53ee0790872e52fa4a9b9d8c112bad7147861c3b172d268d21efb079b4c 823 kind=0
+module fn fn.wasm sha256:b83ed75f785c65714d3c20f7375beb00bb3060abab1dc95fd110cad20f0a7b0f 2019 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-lift-ns"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,12 +31,12 @@ leaf fn 10 "symbol?"
 leaf fn 11 "name"
 leaf fn 12 "symbol"
 leaf fn 13 "keyword"
-leaf fn 14 "conj"
-leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "conj"
 inline cohost.shim/strip-ns
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil [:seq t4]] [:or :nil [:seq t2]] t1] [:Join t1 [:or :nil [:seq t2]] t3] [:Seqable [:or :nil t2] t6] [:Seqable [:or :nil t4] t5] [:Seqable t0 t4] [:Seqable t3 t2]] [:fn [[t0] [:or :nil [:tuple [:or :nil :string] [:vec [:tuple [:or :keyword :symbol] :nil]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/core-lift-ns" ["m"] [1 :if [2 :call "cohost.shim/core-var-value" [3 :any "op quote"]] [4 :let "ns" [5 :const nil] [6 :let "loop__f447302463_0_2" [7 :any "no-axiom seq"] [8 :let "vec__0" [9 :var "loop__f447302463_0_2"] [10 :let "seq__0" [11 :any "no-axiom clojure.core/seq"] [12 :let "first__1" [13 :any "no-axiom clojure.core/first"] [14 :let "seq__1" [15 :any "no-axiom clojure.core/next"] [16 :let "vec__2" [17 :var "first__1"] [18 :let "k" [19 :any "no-axiom clojure.core/nth"] [20 :let "v" [21 :any "no-axiom clojure.core/nth"] [22 :let "entry" [23 :var "vec__2"] [24 :let "entries" [25 :var "seq__1"] [26 :let "kvs" [27 :op "vector" []] [28 :loop [["ns'1" [29 :var "ns"]] ["loop__f447302463_0_2'1" [30 :var "loop__f447302463_0_2"]] ["kvs'1" [31 :var "kvs"]]] [32 :let "ns'2" [33 :var "ns'1"] [34 :let "vec__0'1" [35 :var "loop__f447302463_0_2'1"] [36 :let "seq__0'1" [37 :any "no-axiom clojure.core/seq"] [38 :let "first__1'1" [39 :any "no-axiom clojure.core/first"] [40 :let "seq__1'1" [41 :any "no-axiom clojure.core/next"] [42 :let "vec__2'1" [43 :var "first__1'1"] [44 :let "k'1" [45 :any "no-axiom clojure.core/nth"] [46 :let "v'1" [47 :any "no-axiom clojure.core/nth"] [48 :let "entry'1" [49 :var "vec__2'1"] [50 :let "entries'1" [51 :var "seq__1'1"] [52 :let "kvs'2" [53 :var "kvs'1"] [54 :if [55 :var "entry'1"] [56 :if [57 :let "and__0" [58 :any "no-axiom ident?"] [59 :if [60 :var "and__0"] [61 :any "no-axiom some?"] [62 :var "and__0"]]] [63 :if [64 :var "ns'2"] [65 :if [66 :any "no-axiom vs.core/num-equals"] [67 :recur [68 :var "ns'2"] [69 :var "entries'1"] [70 :op "conj" ["any" "any"] [71 :var "kvs'2"] [72 :any "vector-items"]]] [73 :const nil]] [74 :let "when_let__0" [75 :any "no-axiom namespace"] [76 :if [77 :var "when_let__0"] [78 :let "new-ns" [79 :var "when_let__0"] [80 :recur [81 :var "new-ns"] [82 :var "entries'1"] [83 :op "conj" ["any" "any"] [84 :var "kvs'2"] [85 :any "vector-items"]]]] [86 :const nil]]]] [87 :const nil]] [88 :any "vector-items"]]]]]]]]]]]]]]]]]]]]]]]]]] [89 :const nil]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

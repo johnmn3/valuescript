@@ -2,7 +2,7 @@ vs-record 1
 name cohost.sql/meta-column-label
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:307fe88568c852a6c1046b8fa099dde3d5a2885ce1b8c7b6eb837fdfa318cc5d 61
-module meta meta.wasm sha256:2a0694bb0bffe79e6d1c890354874dbf511fe15705a0e80b565a0a71d69f5684 761 kind=0
+module meta meta.wasm sha256:604f5f3ada525d43fb866221848d6c7c04c0d22dee233f9cdd847399379a56db 744 kind=0
 module fn fn.wasm sha256:9f1f5bdc04ff30ed0dd9979d1e58305b47dbf5444c4186eb3be2cd036a01ef83 1171 kind=1 arity=66
 leaf meta 0 "cohost.sql/meta-column-label"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.sql/meta-column-label" ["m" "i"] [1 :let "v__gdf1769596023_0" [2 :let "r__gdf1769596023_1" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1769596023_1"]]] [8 :let "i__gdf1769596023_0" [9 :op "dec" ["raw"] [10 :any "no-axiom vs.core/num-long"]] [11 :let "r__gdf1769596023_0" [12 :any "no-axiom vs.core/rt-nth-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--nth--2"] [16 :var "r__gdf1769596023_0"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

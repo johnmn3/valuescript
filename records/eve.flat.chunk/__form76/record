@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/__form76
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:702277a0f9d775e00f9c7d0f9ba2aa9945e4037210a72d862288d5ad67b41006 214
-module meta meta.wasm sha256:11ab907184d6a4d29a8bb24fcb27f7c45844d128c48fb9341e833ad42f16a167 800 kind=0
+module meta meta.wasm sha256:b399cde6a9729e58b65112dcbdb7f580add6b094534bff7fe5a4511ff9d8c00c 784 kind=0
 leaf meta 0 "eve.flat.chunk/ile"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,4 +21,4 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9

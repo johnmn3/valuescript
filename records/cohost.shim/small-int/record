@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/small-int
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:85a090a90c82d95df727feb9f14a1e8533d1a2558d1d90e27517be336241a498 185
-module meta meta.wasm sha256:f6d5df948cf4c8daf874af80244c64a843b8325acfc3f4f9ac2321df565cafaf 794 kind=0
+module meta meta.wasm sha256:25e808f0fc3b9b407cd55fde0e36661c2731c0262498ac6c0289339eafb9691f 777 kind=0
 module fn fn.wasm sha256:3ebdc1ccfeefb41ada2e53f032aa59e803c35ecb1176b49d8ad30e5e2af1abe0 947 kind=1 arity=65
 leaf meta 0 "cohost.shim/small-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/small-int" ["t"] [1 :let "neg" [2 :any "no-axiom vs.core/num-equals"] [3 :let "t'1" [4 :if [5 :any "no-axiom contains?"] [6 :any "no-axiom vs.core/rt-text-subs2"] [7 :var "t"]] [8 :op "*" ["raw" "raw"] [9 :if [10 :var "neg"] [11 :const -1] [12 :const 1]] [13 :any "no-axiom reduce"]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

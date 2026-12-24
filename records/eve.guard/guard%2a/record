@@ -2,9 +2,9 @@ vs-record 1
 name eve.guard/guard*
 source vendor/eve/src/eve/guard.clj
 span sha256:6a550c752d173a7439d80d8dfc69c54b21a5bfe62f3fd027bb7f730aa9604776 795
-module meta meta.wasm sha256:fe3083e5472c30e2855ac421699c001410974b0b5515eb013ca334d38b73a783 1144 kind=0
+module meta meta.wasm sha256:dd6f96b6e160125bbbe8916ed66316fd8328c1701fbe7c1fd4d218e496f20242 1127 kind=0
 module fn fn.wasm sha256:944bbb12a0beb31f31c190bb181758e6e3cf748106b0a2db0793a3409923c861 463 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:50e6d9df08c18e75c1eeb21cb077aa89c36ea54bcd75f9e7c2b545a8df62ddda 1586 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:ee936e77046807bf88b413188c12299902fe6fcd4d3fdb1685c374845f13fbe0 1679 kind=1 arity=66
 leaf meta 0 "eve.guard/guard*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,14 +39,17 @@ leaf fn.1 11 "atom"
 leaf fn.1 12 "\x02:domain"
 leaf fn.1 13 "\x02:held"
 leaf fn.1 14 "\x02:parent"
-leaf fn.1 15 "vs.core/rt-kvmap-own"
-leaf fn.1 16 "clo-b7a68420f5b37f74"
-leaf fn.1 17 "clo-9df10086630e621d"
-leaf fn.1 18 "try-runtime"
+leaf fn.1 15 "vs.core/rt-ds-lit"
+leaf fn.1 16 "vs.core/rt-ds-put"
+leaf fn.1 17 "vs.core/rt-vec-ds"
+leaf fn.1 18 "vs.core/rt-kvmap-own"
+leaf fn.1 19 "clo-b7a68420f5b37f74"
+leaf fn.1 20 "clo-9df10086630e621d"
+leaf fn.1 21 "try-runtime"
 inline eve.guard/Cell--vs-new
 type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[] t0]]] t0] [[[:or :nil t1] [:fn [[] t2]]] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.guard/guard*" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

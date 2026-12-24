@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/-
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:eaa3838a7b9e17dd259bac4124786cc4d5976f4a7bc6c779614dca15cb6d309a 442
-module meta meta.wasm sha256:4aa7ecf7c985680a7cd87b11c12f04791674c434959ec6cda18292caaae9f3a1 1062 kind=0
+module meta meta.wasm sha256:8e515fdf4620eec2b6ed91025c5b60e23f7e101e21fd4a206845fcac7558c79e 1144 kind=0
 module fn fn.wasm sha256:0f2c748aa58910d8c98e3f18a898d5d4b1ac6e9d307b48810b1d230fb3c3cd12 460 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:ba78cb471c7ab41a07b1b0087e1622dbba302c92f068008ac073f76fbb862b28 483 kind=1 arity=66
 leaf meta 0 "cohost.core/-"
@@ -28,8 +28,11 @@ leaf meta 19 "\x01unchecked_minus"
 leaf meta 20 "cohost.core/nary-inline"
 leaf meta 21 "\x02:added"
 leaf meta 22 "1.2"
-leaf meta 23 "merge"
-leaf meta 24 "vs.core/prog-h-def-meta!"
+leaf meta 23 "vs.core/rt-ds-lit"
+leaf meta 24 "vs.core/rt-ds-put"
+leaf meta 25 "vs.core/rt-kvmap-ds"
+leaf meta 26 "merge"
+leaf meta 27 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-sub"
 leaf fn.1 0 "cohost.shim/Numbers-minus"
 inline cohost.shim/Numbers-minus
@@ -38,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/-" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name clo-6c64497efa30116e
 source src/java/util/TimeZone.vs
 span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
-module clo-6c64497efa30116e clo-6c64497efa30116e.wasm sha256:fd92db607cadd519cda41a9dade5747182a750ce46afb0fc5c79da81cebd1de4 2247 kind=1 cid=clo-6c64497efa30116e capc=0 argc=2 arity=66
+module clo-6c64497efa30116e clo-6c64497efa30116e.wasm sha256:0ec8f5604a64c2b9c2765c6be8171081e7ffc6dd726cc879357703aeb52fb3f4 2332 kind=1 cid=clo-6c64497efa30116e capc=0 argc=2 arity=66
 leaf clo-6c64497efa30116e 0 "string?"
 leaf clo-6c64497efa30116e 1 "\x02:id"
 leaf clo-6c64497efa30116e 2 "get"
@@ -16,7 +16,9 @@ leaf clo-6c64497efa30116e 9 "\x02:dst"
 leaf clo-6c64497efa30116e 10 "\x02:rule"
 leaf clo-6c64497efa30116e 11 "\x02:names"
 leaf clo-6c64497efa30116e 12 "vs.core/rt-vec-lit"
-leaf clo-6c64497efa30116e 13 "vs.core/rt-kvmap-own"
-leaf clo-6c64497efa30116e 14 "values-equal"
+leaf clo-6c64497efa30116e 13 "vs.core/rt-ds-lit"
+leaf clo-6c64497efa30116e 14 "vs.core/rt-ds-put"
+leaf clo-6c64497efa30116e 15 "vs.core/rt-kvmap-ds"
+leaf clo-6c64497efa30116e 16 "values-equal"
 layout value
-minter d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257 cutoff=8881f3d3ecef8c1ab37aa2a67b2e3a296e56065f594d9b50734b3a326cff99f5,e08b72a305d97469867d514481fb8d8f201323bc548fa68e8cbb7f7e9cc019bc,d3831ba2b7643aee2155b8139c56460755a999beb694e31041dd736a9e363968,f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd,cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257

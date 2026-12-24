@@ -3,7 +3,7 @@ name cohost.shim/-setTimeZone
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c099dc858b403bfffb1c272dc35c4e66865edfa2f8ef43385837a3d4d80b8eca 207
 module meta meta.wasm sha256:c5222605f8f4639f2177ef55cc52bebda77ddfec116b4c05afe9cec3bd094ab4 492 kind=0
-module fn fn.wasm sha256:da0ee4ee017bc78830bddfa2bc1e8841c857101399b9c0602f75218995b4f680 1610 kind=1 arity=66
+module fn fn.wasm sha256:97947a7d8820d51f8cbd553141096c8cc4519f36df047e8b9b06633ca92b086c 1636 kind=1 arity=66
 leaf meta 0 "cohost.shim/-setTimeZone"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,14 +29,15 @@ leaf fn 18 "cohost.shim/runtime-misses"
 leaf fn 19 "update"
 leaf fn 20 "vs.core/num-inc"
 leaf fn 21 "fnil"
-leaf fn 22 "cohost.shim: no shim for "
-leaf fn 23 "pr-str"
-leaf fn 24 "vs.core/rt-str2-door"
-leaf fn 25 "vs.core/prog--str--2"
-leaf fn 26 "\x02:cohost/missing"
-leaf fn 27 "vs.core/rt-kvmap-own"
-leaf fn 28 "ex-info"
-leaf fn 29 "throw-error"
+leaf fn 22 "vs.core/prog-h-state-swap-plain4"
+leaf fn 23 "cohost.shim: no shim for "
+leaf fn 24 "pr-str"
+leaf fn 25 "vs.core/rt-str2-door"
+leaf fn 26 "vs.core/prog--str--2"
+leaf fn 27 "\x02:cohost/missing"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "ex-info"
+leaf fn 30 "throw-error"
 inline cohost.shim/gregcal?
 inline cohost.shim/miss!
 inline cohost.shim/sdfval?
@@ -45,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-setTimeZone" ["x" "tz"] [1 :if [2 :call "cohost.shim/gregcal?" [3 :var "x"]] [4 :any "op do"] [5 :if [6 :call "cohost.shim/sdfval?" [7 :var "x"]] [8 :any "op do"] [9 :call "cohost.shim/miss!" [10 :any "vector-items"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

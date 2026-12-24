@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/var-ns
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:12c605c866c3813bfe8387778cf6b1f0d7c8d7775ea92eebf42001c3b3b5f1c3 35
-module meta meta.wasm sha256:be7199fc8c5a0867923d110b0e647371f366dd98bcf7365bb799d90f49285677 734 kind=0
-module fn fn.wasm sha256:a5b181f906af7e3ffb587ba36a7c471253427409b12b9a44c64670e1e1d595dc 1604 kind=1 arity=65
+module meta meta.wasm sha256:f68a59f870cceb4c5c49bf21716541651863f63d8a9da9d7da7fd2ee355195fb 718 kind=0
+module fn fn.wasm sha256:433c2e33acd7e1ec3e4576d2b3cb991c0f26046ac9eb2c6698222bd18ac49fde 1462 kind=1 arity=65
 leaf meta 0 "cohost.adapter/var-ns"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/var-ns" ["h"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

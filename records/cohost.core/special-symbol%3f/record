@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/special-symbol?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8c3d4848904c5caa10d5a642a03b8f79a02251726cf3c6dfffa86a763b951b76 188
-module meta meta.wasm sha256:3dd51d00b2a708826cc81263957489a2cc3928d6c9f657637c795e3509aba98c 855 kind=0
+module meta meta.wasm sha256:ecfadef798f1f399de1febcb76f77f66eeac9a976e3c11ff7ba72fe2f223fc11 936 kind=0
 module fn fn.wasm sha256:62dafe10f8b9bd6e67ce81b2ea589c958e853d14b94de3e43a4141f5a1bb9110 517 kind=1 arity=65
 leaf meta 0 "cohost.core/special-symbol?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns true if s names a special form"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/Compiler-specials"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.shim/RT-contains"
@@ -32,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/special-symbol?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.io/file-value?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:fc8ebd08f4bf40836db99ba4805cae33d7d681506093811485515e2b8acdf922 97
-module meta meta.wasm sha256:7740f192c7b61675e2fe3d77d4e40a42f1bb5d9a14a854d49ef4024a0ed895e8 794 kind=0
+module meta meta.wasm sha256:e9ef49885df8971c8888e2e7b6543a261202730ff95550f68d96cf0c5b936853 777 kind=0
 module fn fn.wasm sha256:e3ed7e3a54a453894462f60dac399e49e17b369aea5d9a2d9b4430818f7e8a8c 591 kind=1 arity=65
 leaf meta 0 "cohost.io/file-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/file-value?" ["x"] [1 :any "no-axiom vs.core/num-equals"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

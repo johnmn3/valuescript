@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/apply
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3caad0f04ff2e36d7d0d4a874f1c0431d1313b283ea2962db271eef9b301609b 507
-module meta meta.wasm sha256:7b93191dd4521fa812c63d7566a283585ff294070b40cf47f0e31315ce114877 1026 kind=0
+module meta meta.wasm sha256:4ba82c0b67da7da179c5b4f728621646695f54aaef19efd5dd5422eddf890c58 1152 kind=0
 module fn fn.wasm sha256:512ab4af3cdb409191514d6e576ee429efb3a66dff4fa01234104fb47607cf88 570 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:90bbe4260f33d6e4fbbf511780be6243c664d6a62f4d1f47a5d658792fc34490 601 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:6718a1f1431afecce396905a6cbf804434d886eadcd7d3074e74dcd1b26d7788 756 kind=1 arity=68
@@ -27,14 +27,18 @@ leaf meta 16 "\x01b"
 leaf meta 17 "\x01c"
 leaf meta 18 "\x01d"
 leaf meta 19 "\x01&"
-leaf meta 20 "list"
-leaf meta 21 "\x02:doc"
-leaf meta 22 "Applies fn f to the argument list formed by prepending intervening arguments to args."
-leaf meta 23 "\x02:added"
-leaf meta 24 "1.0"
-leaf meta 25 "\x02:static"
-leaf meta 26 "merge"
-leaf meta 27 "vs.core/prog-h-def-meta!"
+leaf meta 20 "vs.core/rt-ds-lit"
+leaf meta 21 "vs.core/rt-ds-put"
+leaf meta 22 "vs.core/rt-vec-ds"
+leaf meta 23 "list"
+leaf meta 24 "\x02:doc"
+leaf meta 25 "Applies fn f to the argument list formed by prepending intervening arguments to args."
+leaf meta 26 "\x02:added"
+leaf meta 27 "1.0"
+leaf meta 28 "\x02:static"
+leaf meta 29 "vs.core/rt-kvmap-ds"
+leaf meta 30 "merge"
+leaf meta 31 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$applyTo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/seq"
@@ -52,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/apply" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

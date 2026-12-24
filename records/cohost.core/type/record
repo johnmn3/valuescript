@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/type
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:cda7884dd6c44ddebdcc2a22f44aa667601981b41deebe83b4a6c514fce10581 250
-module meta meta.wasm sha256:417ec841fa192d41b8a027ed4b2118b5ce8e5a21a1b071080589a9599d2803c0 848 kind=0
+module meta meta.wasm sha256:de096fad8dcbd0dada5039623626ea1a3d1896d3528aacfdafe082ed2d23aec6 929 kind=0
 module fn fn.wasm sha256:ca8ce9e4182a8ec954ba9f17681e05891099018c7643f1d284b73ee71f6ca3c9 2907 kind=1 arity=65
 leaf meta 0 "cohost.core/type"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns the :type metadata of x, or its Class if none"
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.IMeta"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.core/dot$meta"
@@ -61,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/type" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,17 +2,17 @@ vs-record 1
 name vs.meter.schedule/instructions
 source src/vs/meter/schedule.vs
 span sha256:7b8f17e906d4ac41526cedb504b8031148a1bd8aeff7f008a75449167980e7fb 850
-module value value.wasm sha256:3a8c602ed152604674bbe463afe8292aa4833946d200c78d858b9a21c22c3358 1782 kind=2
+module value value.wasm sha256:815620c62eee9d4e1fd10075b8888c7f770e6e1df2dd1a29bbe834bd44e5e883 1766 kind=2
 leaf value 0 "vs.meter.schedule/control"
 leaf value 1 "lookup-value"
 leaf value 2 "vs.meter.schedule/parametric-variable-table"
 leaf value 3 "vs.meter.schedule/memory"
 leaf value 4 "vs.meter.schedule/numeric"
 leaf value 5 "vs.meter.schedule/reference"
-leaf value 6 "vs.meter.schedule/prefix-fc"
-leaf value 7 "vs.meter.schedule/prefix-fe-plain"
-leaf value 8 "vs.meter.schedule/prefix-fe-rmw"
-leaf value 9 "vs.core/rt-vec-lit"
+leaf value 6 "vs.core/rt-vec-lit"
+leaf value 7 "vs.meter.schedule/prefix-fc"
+leaf value 8 "vs.meter.schedule/prefix-fe-plain"
+leaf value 9 "vs.meter.schedule/prefix-fe-rmw"
 leaf value 10 "count"
 leaf value 11 "nth"
 leaf value 12 "conj"
@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.meter.schedule/instructions" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

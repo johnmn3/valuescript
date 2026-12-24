@@ -2,10 +2,10 @@ vs-record 1
 name cohost.io/read-byte-whole!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:4dfaaebb481b012247b4408b444cfc852cb98085e4b7a1e57f51949b86d55e28 298
-module meta meta.wasm sha256:49eacd254735780eaae10d061f68c787694cf55c409052fb13ba940256931d1b 805 kind=0
+module meta meta.wasm sha256:2b265e7c22f89a86120e1b7e94591762d631b492204e1925d4a58b6eaf49cb52 788 kind=0
 module value value.wasm sha256:ac64beb875425b86ca4f9c25f386cac46d4a42455ff5683645d1f9b701201335 521 kind=2
-module meta.1 meta.1.wasm sha256:1bfbb62f39c1009d2a2907428cfbfded71dd72b20215c2b286f3ef4e00ae7743 704 kind=0
-module fn fn.wasm sha256:43482cccc81b0b0dd78ab4a99ac4d5742e1a80298cf90604df24695d426c93c4 1442 kind=1 arity=65
+module meta.1 meta.1.wasm sha256:dfd64c65864877d8d58a7d2b65cce51f5e88349cc57f33925a8b30f8824019a2 694 kind=0
+module fn fn.wasm sha256:47ff5750219cf17b95913ac43943ac4087c44d8ecc91772eb3a21b9b40f98969 1321 kind=1 arity=65
 leaf meta 0 "cohost.io/read-byte-whole!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,17 +53,14 @@ leaf fn 11 "vs.core/char-count"
 leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.core/rt-nth-door"
 leaf fn 14 "vs.core/prog--nth--2"
-leaf fn 15 "vs.core/rt-win-open"
-leaf fn 16 "vs.core/rt-win-q1"
-leaf fn 17 "vs.core/rt-win-q2"
-leaf fn 18 "update"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 15 "update"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "vs.core/prog-h-state-swap-plain4"
 inline cohost.io/state-of
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Get t0 [:key :state] [:atom t2]] [:Get t2 [:key :bytes] t1] [:Get t2 [:key :closed?] t3] [:Get t2 [:key :pos] t4]] [:fn [[t0] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.io/read-byte-whole!" ["in"] [1 :let "st" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

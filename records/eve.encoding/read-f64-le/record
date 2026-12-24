@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/read-f64-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2ed4929ca536371a3f788979c37a8046fecb7fdd13e0d7abaad821f0cc4e9aac 59
-module meta meta.wasm sha256:fde54ccb0c184fa4faa7910f62c2a5345f4a3d0de923ffe63241feed55a093cc 755 kind=0
+module meta meta.wasm sha256:a30d465d85b4ed8d5e5800b0d0cf74058a4ddc2e8db713a70bc9feb94612e57a 738 kind=0
 module fn fn.wasm sha256:6c3ec2ce48fb1ba9b79f9763d09caf5d1c971864b53ed6cb95532d15ffbdfdfa 4392 kind=1 arity=66
 leaf meta 0 "eve.encoding/read-f64-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/read-f64-le" ["b" "off"] [1 :call "mmap/f64" [2 :call "eve.encoding/bytes->cell" [3 :var "b"] [4 :var "off"] [5 :const 8]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

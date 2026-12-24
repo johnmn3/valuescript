@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/array-values
 source vendor/eve/src/eve/array.cljc
 span sha256:e6afd189eaac880f7bc04960fd8bc2e46142ad84db40b1b787b2f45e43878714 187
-module meta meta.wasm sha256:e67ee9dc13313213bd0508f566d9304de826464ab429360b74830f0789d70ab5 860 kind=0
-module fn fn.wasm sha256:3c8d721178c8e2ba9208f919543c33faf07c0eb58b0c40557e963e4e6cf6b461 10442 kind=1 arity=66
+module meta meta.wasm sha256:38077defa9d6c749c2b3d382c97f9c404d5ef08bf96c519e1ad4fdd420ed809a 844 kind=0
+module fn fn.wasm sha256:ecbecbc32fb66856dda44afca36f1fdfa25697fc3337ad51022ffcc39e6bdaca 10551 kind=1 arity=66
 leaf meta 0 "eve.array/array-values"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,17 +45,19 @@ leaf fn 19 "\x02:elem-shift__"
 leaf fn 20 "\x02:atomic?__"
 leaf fn 21 "\x02:hash-cache__"
 leaf fn 22 "vs.core/prog-h-field-cell"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "vs.core/rt-typed-t"
-leaf fn 25 "identity"
-leaf fn 26 "clo-8b73388c185cb022"
-leaf fn 27 "eve.core/ICounted--vs-t--count"
-leaf fn 28 "vs.core/rt-ptc-call1"
-leaf fn 29 "range"
-leaf fn 30 "mapv"
-leaf fn 31 "vs.core/num-bnot"
-leaf fn 32 "vs.core/num-add"
-leaf fn 33 "mmap/i32"
+leaf fn 23 "vs.core/rt-ds-lit"
+leaf fn 24 "vs.core/rt-ds-put"
+leaf fn 25 "vs.core/rt-kvmap-ds"
+leaf fn 26 "vs.core/rt-typed-t"
+leaf fn 27 "identity"
+leaf fn 28 "clo-8b73388c185cb022"
+leaf fn 29 "eve.core/ICounted--vs-t--count"
+leaf fn 30 "vs.core/rt-ptc-call1"
+leaf fn 31 "range"
+leaf fn 32 "mapv"
+leaf fn 33 "vs.core/num-bnot"
+leaf fn 34 "vs.core/num-add"
+leaf fn 35 "mmap/i32"
 inline eve.array/eve-array-from-offset
 inline eve.core/count
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:vec [:any [:open-protocol "eve.array/IEveArray"]]]]]]
@@ -63,4 +65,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.array/array-values" ["sio" "slab-off"] [1 :let "a" [2 :call "eve.array/eve-array-from-offset" [3 :var "sio"] [4 :var "slab-off"]] [5 :any "no-axiom mapv"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

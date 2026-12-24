@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.vocab/rename-syms
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:c27b416af2c5274d7de2c71bf6da59a6800c82f60fe8e420ca1ea44605b60e1c 614
-module meta meta.wasm sha256:7be235c24c07faa02d0bad5c8c9b465896831b9c93d38602efd9a3409d247bc4 934 kind=0
+module meta meta.wasm sha256:de484128f934655960b2f5eed8b47927f27d510190a7332bdf1f6365afa34ed3 918 kind=0
 module fn fn.wasm sha256:4eaeac77e1279e66c0bf8971f2624edb156c27c67d5633af25c3f95ed5c27234 1308 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/rename-syms"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.vocab/rename-syms" ["form" "renames"] [1 :if [2 :any "no-axiom symbol?"] [3 :let "r__gdf1864896981_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--3"] [8 :var "r__gdf1864896981_0"]]] [9 :if [10 :any "no-axiom seq?"] [11 :any "no-axiom with-meta"] [12 :if [13 :any "no-axiom vector?"] [14 :any "no-axiom with-meta"] [15 :if [16 :any "no-axiom map?"] [17 :any "no-axiom with-meta"] [18 :var "form"]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

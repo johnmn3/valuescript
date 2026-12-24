@@ -3,7 +3,7 @@ name cohost.shim/live-locals
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3282485fc997750714ec684e25e8a66e3793dc07e6afe1e8f93842fdcd831679 36
 module value value.wasm sha256:570192712e6a05359ccc02b2270074bdbafb1da11cd4979ecd1af918e998f1f5 475 kind=2
-module meta meta.wasm sha256:3d4fdd8671f1eb3b1d2010aafca0a082a3021185e99494891da9ed16b26b035b 694 kind=0
+module meta meta.wasm sha256:739480e71efc1ae18b56fa902b5a7ecf2a84a80681b881154e0235dd37ffa6d1 684 kind=0
 leaf value 0 "cohost.shim/live-locals"
 leaf value 1 "atom"
 leaf value 2 "vs.core/rt-def-set!"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/live-locals" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

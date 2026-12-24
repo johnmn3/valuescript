@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/type-layout
 source vendor/eve/src/eve/tally.cljc
 span sha256:5cc6d6e13f85e1b4cbbcdf1d96d6684537fde2488c4bd4c166c212e9c3f7aef1 462
-module meta meta.wasm sha256:944b92c1b84448e9f60a7fd018c6a82d223e4cf05efbdb4c9cdda723cee23228 1042 kind=0
+module meta meta.wasm sha256:26c9693243ca3d758807e38fa4cb69d1ecbb358fd16ad689693ef540d94860ce 1025 kind=0
 module fn fn.wasm sha256:997f7be031983112f50ad3e99f361fa988598637dd23981e43f46c6daedfe152 7840 kind=1 arity=66
 leaf meta 0 "eve.tally/type-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/type-layout" ["sio" "off"] [1 :call "eve.deftype-proto.serialize/type-refs" [2 :call "eve.slab-io/read-u8" [3 :var "sio"] [4 :var "off"] [5 :const 0]] [6 :op "bit-or" ["box" "box" "box"] [7 :call "eve.slab-io/read-u8" [8 :var "sio"] [9 :var "off"] [10 :const 1]] [11 :any "no-axiom vs.core/num-shl"] [12 :any "no-axiom vs.core/num-shl"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

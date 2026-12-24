@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/nary-inline
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f7c309c95af6642c6df1c9cd15fd1e0360089c50111c5a7d50aad00cfc69c4bf 848
-module meta meta.wasm sha256:091dab2e7a00ec2974d79d02b2ef3921e65c8348c7aa5ca0ad2774ff704a0c4c 785 kind=0
+module meta meta.wasm sha256:7ae66af4059fb181b8302f7ab614bcc902dbd8c8cd04dc1e2db32f5e95839d38 765 kind=0
 module fn fn.wasm sha256:c8830610048341e4d026d713cfbeb7402dfda011df47369920952f951782cae4 454 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:2d80b48b17f041a24a1f5b8cd90ae5a4bfaa2ed34b663a789ef1c80ea26245f0 760 kind=1 arity=66
 leaf meta 0 "cohost.core/nary-inline"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/nary-inline" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

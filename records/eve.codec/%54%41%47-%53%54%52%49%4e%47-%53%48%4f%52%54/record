@@ -3,7 +3,7 @@ name eve.codec/TAG-STRING-SHORT
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:46e52df61bc69004e46565add80ec3b856679fb5644c305c0554d5c4523dacff 64
 module value value.wasm sha256:028ebc42787797a438b281fcca7d293227078bb9d8d66b39d7b54092d26533e9 491 kind=2
-module meta meta.wasm sha256:d197027babebdc486725019694f5fb559406b839ffdb932b54a6a6c07534c89e 723 kind=0
+module meta meta.wasm sha256:f600f4621884de315b619a253a0fde7377fe990a02a5ebd20a003c240c83b503 713 kind=0
 leaf value 0 "eve.codec/TAG-STRING-SHORT"
 leaf value 1 "vs.core/num-ubyte"
 leaf value 2 "vs.core/rt-def-set!"
@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.codec/TAG-STRING-SHORT" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

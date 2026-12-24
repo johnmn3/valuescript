@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/__form739
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a6119880fd2f18b7d56162a8fa7393ee00cebc6d47c0545d7ef439de5a61bacd 657
-module meta meta.wasm sha256:3907d26b68203e001dc4726dc55f3cda5af856d91b90257016746651bab991fc 911 kind=0
+module meta meta.wasm sha256:0a3ab6e91289b7bd41a86bed91b6b3452790afe459ce29d6164dbafc0cfb2b94 887 kind=0
 leaf meta 0 "cohost.core/some->>"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ inline cohost.core/butlast
 inline cohost.core/empty?
 inline cohost.core/repeat
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

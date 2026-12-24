@@ -2,11 +2,12 @@ vs-record 1
 name eve.net.xxh3/PMX2
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:c71001aa681e85c50e94e663d441ad9eaa09f4da73f83fbaa85c07a839e23e5e 33
-module value value.wasm sha256:c8ea73549a4a7183294e18c4715647931951c4e1e2b76bbd6f173f6dd0a4304a 506 kind=2
+module value value.wasm sha256:dd1b8e3aec657451be13d027036e1335c5dfba864fb18b6af23e11b11953694e 528 kind=2
 module meta meta.wasm sha256:d86a0654094f38e0aa55668ccfe0caf90ea65b24c5a2aaf0360905bdb0a7c597 482 kind=0
 leaf value 0 "eve.net.xxh3/PMX2"
 leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/rt-def-set!"
+leaf value 2 "vs.core/rt-vec-lit"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.net.xxh3/PMX2"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -15,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/PMX2" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577 diverged=f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd

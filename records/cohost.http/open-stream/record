@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/open-stream
 source vendor/cohost/src/cohost/http.cljc
 span sha256:864686026fcccf51ce7ae1876ce2b195c321bca7c43e5c09bfc6eb75136d50b2 125
-module meta meta.wasm sha256:5779ac1535fede61d1ed6d114ef9cdd650a4a219588de791b2b1573a72a0a6f6 840 kind=0
-module fn fn.wasm sha256:30bf4694afe1ad69307feb139b2206ee09039f569e7ac56adb18b5fd792fb688 1382 kind=1 arity=65
+module meta meta.wasm sha256:71a029c9db3b9a9f3f88c74f8d1240bf401da4e34c2ce3906cc79ca0fd0713aa 824 kind=0
+module fn fn.wasm sha256:ccbb1e744f65bd636f24b2252a0d7ec3fde77cf6615a6b5fa87745005a195942 1368 kind=1 arity=65
 leaf meta 0 "cohost.http/open-stream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/open-stream" ["url"] [1 :call "cohost.http/conn-input-stream" [2 :call "cohost.http/open-connection" [3 :var "url"]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

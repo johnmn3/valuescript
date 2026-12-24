@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-str-lt" ["a" "b"] [1 :let "na" [2 :any "no-axiom count"] [3 :let "nb" [4 :any "no-axiom count"] [5 :let "n" [6 :if [7 :any "no-axiom <"] [8 :var "na"] [9 :var "nb"]] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "ca" [15 :any "op interop"] [16 :let "cb" [17 :any "op interop"] [18 :if [19 :any "no-axiom <"] [20 :const :other] [21 :if [22 :any "no-axiom >"] [23 :const :other] [24 :recur [25 :any "no-axiom +"]]]]]] [26 :any "no-axiom <"]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

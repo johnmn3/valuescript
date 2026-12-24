@@ -2,7 +2,7 @@ vs-record 1
 name cohost.http/new-request-builder
 source vendor/cohost/src/cohost/http.cljc
 span sha256:d979a328bbeac4ac05037f3a53239f21dfc650e7f060714fee6d89b6595da7ad 174
-module meta meta.wasm sha256:f6b7a88dad4f2be92ef9451139a8ca8038458002f73d83f3752806414879df7f 761 kind=0
+module meta meta.wasm sha256:1c1c77234386e5b9c3215aab053f6f9a416ebf9d44630a13e6d30da14ca02555 744 kind=0
 module fn fn.wasm sha256:dea8680d1fc65aaac13b496ce7eebefe1d4f204ab4dbecc56cbdf403e6533e73 647 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:2680a493cc3a963473b90a5a4c1498299ad1f1df2a664a7113b700b6e7f33a61 687 kind=1 arity=65
 leaf meta 0 "cohost.http/new-request-builder"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/new-request-builder" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

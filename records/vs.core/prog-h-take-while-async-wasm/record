@@ -3,7 +3,7 @@ name vs.core/prog-h-take-while-async-wasm
 source src/vs/core.vs
 span sha256:d35d3fc4eec0cb41d624dbb935522f3059717eb9db629d6e3a4b410da27f7201 386
 module fn fn.wasm sha256:5c7731d07666ad2fcb08b7d8a80a4a1b02cbb0a880ddf11b8a9eb92d5ac082c1 512 kind=1
-module clo-0b92d174d5144b9a clo-0b92d174d5144b9a.wasm sha256:e42963aedebeafb0d8b8ecefac46c66df12d2a578f37546a9c305c2db1a1f57d 963 kind=1 cid=clo-0b92d174d5144b9a capc=2 argc=0
+module clo-0b92d174d5144b9a clo-0b92d174d5144b9a.wasm sha256:4e0af74634ec1e1b7d26a873579fc4d5470260eb25918391c6ec82321c71470b 985 kind=1 cid=clo-0b92d174d5144b9a capc=2 argc=0
 leaf fn 0 "clo-0b92d174d5144b9a"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -22,6 +22,7 @@ leaf clo-0b92d174d5144b9a 8 "vs.core/rt-seqat"
 leaf clo-0b92d174d5144b9a 9 "vs.core/rt-call1"
 leaf clo-0b92d174d5144b9a 10 "vs.core/rt-truthy?"
 leaf clo-0b92d174d5144b9a 11 "vs.core/prog-h-take-while-async-wasm"
+leaf clo-0b92d174d5144b9a 12 "vs.core/rt-vec-lit"
 inline vs.core/prog-h-aiter
 inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-async-step
@@ -31,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-take-while-async-wasm" ["pred" "coll"] [1 :any "no-axiom vs.core/prog-h-aiter"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

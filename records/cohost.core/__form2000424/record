@@ -7,4 +7,4 @@ module meta meta.wasm sha256:d1aed44a9571dd3e1926b6ed9eccca027b36df4370d7043fd5e
 leaf meta 0 "cohost.core/assert-args"
 leaf meta 1 "vs.core/rt-var-of-fn"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name java.text.SimpleDateFormat/-parse-zone-name
 source src/java/text/SimpleDateFormat.vs
 span sha256:c28134db96a9dd621c1c0e83fae306581f31ad7c8eb0c18c6a7b91221e15af0c 547
-module fn fn.wasm sha256:97025e6af71ef3aff4e1768f457a40386a88dfa51ecbd4e39670d06da43f24b8 2867 kind=1 arity=67
+module fn fn.wasm sha256:a6d52de694d2120c99bd951b37d1ed91c9854de243d23ab7f0a6f5b199bf34f7 2920 kind=1 arity=67
 leaf fn 0 "java.text.SimpleDateFormat/-name-order"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cons"
@@ -20,19 +20,21 @@ leaf fn 13 "\x02:dst"
 leaf fn 14 "\x02:rule"
 leaf fn 15 "\x02:names"
 leaf fn 16 "vs.core/rt-vec-lit"
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "nth"
-leaf fn 19 "subs"
-leaf fn 20 "clojure.string/lower-case"
-leaf fn 21 "count"
-leaf fn 22 "greater-than"
-leaf fn 23 "less-or-equal"
-leaf fn 24 "values-equal"
-leaf fn 25 "rest"
-leaf fn 26 "second"
+leaf fn 17 "vs.core/rt-ds-lit"
+leaf fn 18 "vs.core/rt-ds-put"
+leaf fn 19 "vs.core/rt-kvmap-ds"
+leaf fn 20 "nth"
+leaf fn 21 "subs"
+leaf fn 22 "clojure.string/lower-case"
+leaf fn 23 "count"
+leaf fn 24 "greater-than"
+leaf fn 25 "less-or-equal"
+leaf fn 26 "values-equal"
+leaf fn 27 "rest"
+leaf fn 28 "second"
 type 1 [:all [t0] [] [:fn [[:string :long t0] [:or :nil [:tuple [:any [:no-instance :Seqable "[:tuple :string :string :string :string :string :string :string :string :string :string :string :string :string :string]"]] [:any [:no-instance :Seqable "[:tuple :long :long :long :long]"]] [:any [:no-summary "second"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.text.SimpleDateFormat/-parse-zone-name" ["s" "k" "own"] [1 :loop [["ids" [2 :any "no-axiom cons"]]] [3 :if [4 :any "no-axiom empty?"] [5 :const nil] [6 :let "names" [7 :any "no-axiom get"] [8 :let "m" [9 :call "java.text.SimpleDateFormat/-match-names" [10 :var "s"] [11 :var "k"] [12 :any "vector-items"]] [13 :if [14 :any "no-axiom nil?"] [15 :recur [16 :any "no-axiom rest"]] [17 :any "vector-items"]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

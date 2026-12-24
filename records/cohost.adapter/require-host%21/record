@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/require-host!
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:90d816ddee1a4d873d3cf4287a2d0e8a9fb4de0d32c6163865c7ca91d8bb88b3 53
-module meta meta.wasm sha256:09cd8d8422dfadbbe84699562e11586e4a23a25198417a6a69588fc9c9ee16a3 750 kind=0
-module fn fn.wasm sha256:a240ef3e6490e6bc948085a946b7b827ab3adf04a0c0bf695411c547be580279 1611 kind=1 arity=65
+module meta meta.wasm sha256:4e51f90334050045f1e1e09478e4a57a59da8177466595afaabbb0a0cf4dd44b 734 kind=0
+module fn fn.wasm sha256:dff80215fc633d53caa2ba1b7be7b7fa15c92817b394ce286016092744dfa364 1469 kind=1 arity=65
 leaf meta 0 "cohost.adapter/require-host!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/require-host!" ["lib"] [1 :any "op call"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/refuse!
 source src/vs/wasm/encode.vs
 span sha256:1c45f425110766cc7dff8c521a6ad9530bfbbe9c0188f5ea78706aa26d86653f 350
-module fn fn.wasm sha256:f0b4d76cd55fbace10b5ce6470964eaea852c3289ea186766525939d3ad00dd3 825 kind=1
+module fn fn.wasm sha256:1546456d1d1ff68538a83dec642310a444762ef78a0a4987591d7e064fce43f8 819 kind=1
 leaf fn 0 "vs.wasm.backend/gap-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.wasm.encode/refuse!" ["why"] [1 :if [2 :any "no-axiom ="] [3 :any "op do"] [4 :any "op throw"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

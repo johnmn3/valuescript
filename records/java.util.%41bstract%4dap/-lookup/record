@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-lookup
 source src/java/util/AbstractMap.vs
 span sha256:e7d9b0127575438ed816e4be954ae8a483d8acef4556da191ed029807bac402a 240
-module fn fn.wasm sha256:8caeb23e8c637b2b770617fae83e76563bbceb9789601e1de887da14714b1dc7 999 kind=1 arity=66
+module fn fn.wasm sha256:f12571887aec9b806acddbac0c84d39d32e95e85dba7ae4b43a9a041d89a9b33 1019 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -10,10 +10,11 @@ leaf fn 3 "string?"
 leaf fn 4 "containsKey"
 leaf fn 5 "vs.interop/invoke"
 leaf fn 6 "true?"
-leaf fn 7 "contains?"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "contains?"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t3] [:Get [:or :nil t0] t1 t4] [:Join [:tuple t1 [:any :apply-unknown]] :nil t5] [:Join [:tuple t1 t4] :nil t6] [:Join t5 t6 t2]] [:fn [[[:or :nil t0] t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-lookup" ["o" "k"] [1 :if [2 :call "java.util.AbstractCollection/-shim?" [3 :var "o"]] [4 :if [5 :any "no-axiom true?"] [6 :any "vector-items"] [7 :const nil]] [8 :if [9 :any "no-axiom contains?"] [10 :any "vector-items"] [11 :const nil]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

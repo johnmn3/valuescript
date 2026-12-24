@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/re-find
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:b9bd6316df16c6c829760bce545f6e8fc782bed9fe49321decfc03e2508ad255 332
-module meta meta.wasm sha256:68ea62cba6c79310881368e7e96020c4045d69e686052051dc8c276585080652 966 kind=0
+module meta meta.wasm sha256:1393dd0fca5e677480461ac174e475a24772f18f28d1e76dee0a3d38e51e9405 1047 kind=0
 module fn fn.wasm sha256:6564fc8561d99e6601865c85965eecac368ffa9cf488c90743b79f4875c149ef 1171 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:7d73c6df4bf6e1e09fb53ce072e12bdcca5e1d00e8339ec68a3ea3e8602c31b1 3665 kind=1 arity=66
 leaf meta 0 "cohost.core/re-find"
@@ -24,8 +24,11 @@ leaf meta 15 "Returns the next regex match, if any, of string to pattern, using\
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "\x02:static"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 19 "vs.core/rt-ds-lit"
+leaf meta 20 "vs.core/rt-ds-put"
+leaf meta 21 "vs.core/rt-kvmap-ds"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/dot$find"
 leaf fn 1 "lookup-value"
 leaf fn 2 "cohost.core/dot$groupCount"
@@ -91,4 +94,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/re-find" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

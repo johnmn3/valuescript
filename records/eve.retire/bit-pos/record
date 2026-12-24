@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/bit-pos
 source vendor/eve/src/eve/retire.cljc
 span sha256:8fcdc044e2da69f0659c1690c89cc33a6f2974dd667fd1f3600393830ba84f9c 93
-module meta meta.wasm sha256:6033632b0486628b5d053e07f15b2bffee2292ea0419d2166072b8a305d5f675 867 kind=0
-module fn fn.wasm sha256:36306e89dbc1e96f9c0e2cf76e3393bfbdc886adcc66b623f0768605b1a6b132 1095 kind=1 arity=65
+module meta meta.wasm sha256:37a40ba40b8b2c0e5ec606ab698c4ad90e41766aa85eb4e5481041c28863c5b9 850 kind=0
+module fn fn.wasm sha256:ef69a5eff7f0b4b6a0dda0b64b466da77855c60329f5f891f0c5b50ff3915b2b 1082 kind=1 arity=65
 leaf meta 0 "eve.retire/bit-pos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.retire/bit-pos" ["b"] [1 :call "eve.hamt-util/popcount32" [2 :op "dec" ["box"] [3 :var "b"]]]]
 cost none :callee 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

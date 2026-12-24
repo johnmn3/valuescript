@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/mf-fast-method
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9ca3e8ff183f2140d8f46a7c666f39a6f88601c61afb806fd281cc2ca1119d8e 1205
-module meta meta.wasm sha256:ff7878eb673663c290f9fea60957c5a6a14cd01ca9f8184cb39f7063222557b0 1299 kind=0
-module fn fn.wasm sha256:af3022cd87eb2caccf71810f87aa941472255523e4ace0529f6139a988513fa9 1717 kind=1 arity=67
+module meta meta.wasm sha256:886d04c46ec1b07f7f8138d8ebef3eeca5d344bf2202020e0b1d9710a2a17396 1282 kind=0
+module fn fn.wasm sha256:9e3dc36f16eb3ae0c2f80d5885b317fb491c4beeeb76d4052580b74aa0486b95 1729 kind=1 arity=67
 leaf meta 0 "cohost.shim/mf-fast-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,12 +35,13 @@ leaf fn 7 "find"
 leaf fn 8 "val"
 leaf fn 9 "cohost.shim/mf-find-method"
 leaf fn 10 "assoc"
-leaf fn 11 "vs.core/rt-reset-door"
-leaf fn 12 "vs.core/prog--reset!--2"
-leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/rt-reset-door"
+leaf fn 13 "vs.core/prog--reset!--2"
+leaf fn 14 "vs.core/rt-kvmap-own"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Get t0 [:key :hierarchy] [:atom t26]] [:Get t12 [:any [:arity "into" 3]] t13] [:Get t14 [:any [:arity "into" 3]] t15] [:Get t16 [:any [:arity "into" 3]] t17] [:Get t19 [:any [:arity "into" 3]] t20] [:Get t2 :string t3] [:Get t2 [:any [:arity "into" 3]] t18] [:Get t22 [:key :ancestors] t2] [:Get t22 [:key :parents] t16] [:Get t23 [:key :ancestors] t4] [:Get t23 [:key :parents] t19] [:Get t24 [:key :default] t7] [:Get t24 [:key :hierarchy] [:atom t22]] [:Get t24 [:key :methods] t6] [:Get t24 [:key :name] :string] [:Get t24 [:key :prefers] t12] [:Get t25 [:key :default] t10] [:Get t25 [:key :hierarchy] [:atom t23]] [:Get t25 [:key :methods] t9] [:Get t25 [:key :name] :string] [:Get t25 [:key :prefers] t14] [:Get t4 :string t5] [:Get t4 [:any [:arity "into" 3]] t21] [:Get t6 t7 t8] [:Get t9 t10 t11] [:Join [:map :keyword t37] t0 t24] [:Join [:map :keyword t38] t0 t25] [:Join [:or :nil [:tuple :string t33]] t29 [:or :nil [:tuple :string t33]]] [:Join [:or :nil [:tuple :string t35]] t32 [:or :nil [:tuple :string t35]]] [:Join t27 [:tuple :string t33] t28] [:Join t27 t28 t29] [:Join t30 [:tuple :string t35] t31] [:Join t30 t31 t32] [:Join t33 t8 [:or :nil t34]] [:Join t35 t11 [:or :nil t36]] [:Seqable t0 [:tuple :keyword t37]] [:Seqable t0 [:tuple :keyword t38]] [:Seqable t17 [:any [:arity "into" 3]]] [:Seqable t20 [:any [:arity "into" 3]]] [:Seqable t27 :string] [:Seqable t30 :string] [:Seqable t6 t27] [:Seqable t9 t30]] [:fn [[[:atom t0] [:atom [:or :nil t1]] :string] [:any [:no-summary "vs.core/prog--nth--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/mf-fast-method" ["state" "mc" "dv"] [1 :let "e" [2 :any "no-axiom deref"] [3 :let "st" [4 :any "no-axiom deref"] [5 :let "href" [6 :let "r__gdf1134536190_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1134536190_0"]]] [12 :let "h" [13 :any "no-axiom deref"] [14 :if [15 :let "and__0" [16 :var "e"] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom identical?"] [21 :if [22 :var "and__1"] [23 :any "no-axiom identical?"] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :let "if_let__0" [27 :any "no-axiom find"] [28 :if [29 :var "if_let__0"] [30 :let "hit" [31 :var "if_let__0"] [32 :any "no-axiom val"]] [33 :let "m" [34 :call "cohost.shim/mf-find-method" [35 :var "st"] [36 :var "dv"]] [37 :any "op do"]]]] [38 :let "m'1" [39 :call "cohost.shim/mf-find-method" [40 :var "st"] [41 :var "dv"]] [42 :any "op do"]]]]]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

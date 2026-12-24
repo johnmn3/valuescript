@@ -2,7 +2,7 @@ vs-record 1
 name eve.net.ell2/fpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e128c4c11d870a3906e5aa8324c3d9a4c8d7617ef9f24800500bd3096713aab0 108
-module meta meta.wasm sha256:4b31434d1e5eac649ebb940dc55237edccc4b3cd659a56792c50c29847138c32 850 kind=0
+module meta meta.wasm sha256:e059504fddfd32bf36de42c6de0c18a9f5971950040e73a17006b9a83e6c981c 834 kind=0
 module fn fn.wasm sha256:83dbf4edd59db9a6d6034eed95bdaa398c23cacb04ff0228e3594c21108a646a 679 kind=1 arity=67
 leaf meta 0 "eve.net.ell2/fpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.ell2/fpow" ["modpow" "a" "e"] [1 :call "eve.net.ell2/be->fe" [2 :any "op call"]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

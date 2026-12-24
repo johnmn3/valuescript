@@ -2,8 +2,8 @@ vs-record 1
 name cohost.adapter/host-aliases?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:38f922f290a74fa03958cd3ca18a1f81dc1d3cd2301abd7b1c3b6154593d94c5 54
-module meta meta.wasm sha256:746fe39dc0ff70cf0e93a4315178c1ea0852adb74b41814bbdd570e2bd12a6cf 732 kind=0
-module fn fn.wasm sha256:b4da66dae759352702c84c43694e12763c0fe470438ea93725a30e7b727d86ec 1576 kind=1 arity=64
+module meta meta.wasm sha256:d5ca017be4ae399a838f8f36a0962256e8ba17d5f78c34eaa8794fad68c9a1e1 716 kind=0
+module fn fn.wasm sha256:e251faa51f673d23ea0cce488e9b47bd9a4108cc6e4822cc6423a640f91cf3c0 1434 kind=1 arity=64
 leaf meta 0 "cohost.adapter/host-aliases?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.adapter/host-aliases?" [] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

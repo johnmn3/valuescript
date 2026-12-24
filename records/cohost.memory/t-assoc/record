@@ -2,7 +2,7 @@ vs-record 1
 name cohost.memory/t-assoc
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:523000f92abb2f247a53cc36ea20b6b52a4a8d819ce31ab9d0620a046e6d58f4 132
-module meta meta.wasm sha256:a35a86ce93110ef489bfb878feef6575ee960d45c058e58adeecc1e548fcf486 859 kind=0
+module meta meta.wasm sha256:bea1e0af421f18b97d7d4abb7d75590724cecaca7b533d4e00d1c5771ce30793 843 kind=0
 module fn fn.wasm sha256:fa43f0903bfa55700b76663afec5fefd5adefef327c1a82104089ec06581339d 1158 kind=1 arity=67
 leaf meta 0 "cohost.memory/t-assoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.memory/t-assoc" ["t" "k" "v"] [1 :call "cohost.memory/t-swap-root!" [2 :var "t"] [3 :let "c__gdf1224954446_0" [4 :call "cohost.memory/host-fn*" [5 :const :other]] [6 :let "r__gdf1224954446_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1224954446_0"]]]] [12 :var "k"] [13 :var "v"]]]
 cost none :callee 4
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

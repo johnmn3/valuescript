@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/empty?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:98a4b8e04892f6fd2b135558495734145bc09688060d9368c0842ba43afd845b 290
-module meta meta.wasm sha256:38ea91d30bb0594a12ec289c9cf2ef2d4f44bee9ed1e8d93fd11b45bd1315dc3 929 kind=0
+module meta meta.wasm sha256:f7baec203452a183d4e7ba1385ec9a285543f13878da4af7bc38ba9d6a9b893f 1010 kind=0
 module fn fn.wasm sha256:5ee8d47e105dfff77a9539089ccf48303aef9c8868905f8b534bcb920efa76a1 833 kind=1 arity=65
 leaf meta 0 "cohost.core/empty?"
 leaf meta 1 "vs.core/rt-var-of"
@@ -21,8 +21,11 @@ leaf meta 13 "Returns true if coll has no items. To check the emptiness of a seq
 leaf meta 14 "\x02:added"
 leaf meta 15 "1.0"
 leaf meta 16 "\x02:static"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 17 "vs.core/rt-ds-lit"
+leaf meta 18 "vs.core/rt-ds-put"
+leaf meta 19 "vs.core/rt-kvmap-ds"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01clojure.lang.Counted"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.core/zero?"
@@ -36,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/empty?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/slab-layout
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6810ab8a120f899a5e853ad50ecbf29e8782c8880b2c422809373d47a6aad60d 878
-module meta meta.wasm sha256:1bd61582143f158b5995793a47714448187983e46cd5723e0f0c8f648b899723 1140 kind=0
-module fn fn.wasm sha256:3dc8ac534cb6240fe9be1da4e35b80c0b2dff06e1b19ffa805e14aac0e9e4aa7 1317 kind=1 arity=66
+module meta meta.wasm sha256:a5b80252060f9e581b211df1219205685b40d1e14691b3f0e674dd57fb543f8d 1124 kind=0
+module fn fn.wasm sha256:79f700524280062fb632c7d09b214093b4fdbab94989882d11ba988fedbb64b5 1418 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,9 @@ leaf fn 9 "\x02:bitmap-size"
 leaf fn 10 "\x02:desc-offset"
 leaf fn 11 "\x02:data-offset"
 leaf fn 12 "\x02:total-blocks"
-leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 13 "vs.core/rt-ds-lit"
+leaf fn 14 "vs.core/rt-ds-put"
+leaf fn 15 "vs.core/rt-kvmap-ds"
 inline eve.deftype-proto.data/bitmap-byte-size
 inline eve.deftype-proto.data/desc-table-byte-size
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add :long t2 t3] [:Arith :add t10 t11 t12] [:Arith :add t3 t13 t10] [:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Arith :add t8 :long t9] [:Arith :mul t14 :long t13] [:Arith :mul t15 :long t2] [:Arith :mul t4 :long t6] [:Arith :mul t4 t0 t11] [:Arith :quot t1 t0 t4] [:Arith :quot t5 :long t8] [:Arith :quot t7 :long t14] [:Arith :quot t9 :long t15]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
@@ -43,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/slab-layout" ["block-size" "capacity-bytes"] [1 :let "total-blocks" [2 :op "quot" ["raw" "raw"] [3 :var "capacity-bytes"] [4 :var "block-size"]] [5 :let "bitmap-offset" [6 :any "op var"] [7 :let "bm-size" [8 :call "eve.deftype-proto.data/bitmap-byte-size" [9 :var "total-blocks"]] [10 :let "desc-offset" [11 :op "+" ["raw" "raw"] [12 :var "bitmap-offset"] [13 :var "bm-size"]] [14 :let "data-offset" [15 :op "+" ["raw" "raw"] [16 :var "desc-offset"] [17 :call "eve.deftype-proto.data/desc-table-byte-size" [18 :var "total-blocks"]]] [19 :let "total-bytes" [20 :op "+" ["raw" "raw"] [21 :var "data-offset"] [22 :op "*" ["raw" "raw"] [23 :var "total-blocks"] [24 :var "block-size"]]] [25 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]
 cost none :any 6
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

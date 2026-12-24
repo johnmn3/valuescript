@@ -2,8 +2,8 @@ vs-record 1
 name cohost.http/idx
 source vendor/cohost/src/cohost/http.cljc
 span sha256:b1ac24ec01d343a8357d506590335884c4895787dce3a9d13d235734983cadd2 79
-module meta meta.wasm sha256:f306ea7f3f421d1b1164d68fc38094ea4824393b083a6b2f363a90dead0dfd20 796 kind=0
-module fn fn.wasm sha256:4ce5863edb249f638a96c4613cb8e6d215d31280afafbf692f1078f3317046f2 1869 kind=1 arity=66
+module meta meta.wasm sha256:dbd1b3bb52151a138cbe8d17cd8def8980b7eac8b5d9259b3c4e46c63fc308a0 780 kind=0
+module fn fn.wasm sha256:42dad7d36b22809f5945a5c57c5fb1da0ace62d8b7ae10458b05b7419429ee7a 1727 kind=1 arity=66
 leaf meta 0 "cohost.http/idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.http/idx" ["s" "sub"] [1 :let "i" [2 :call "cohost.adapter/index-of" [3 :var "s"] [4 :var "sub"] [5 :const 0]] [6 :if [7 :let "and__0" [8 :var "i"] [9 :if [10 :var "and__0"] [11 :any "no-axiom vs.core/num-ge"] [12 :var "and__0"]]] [13 :var "i"] [14 :const nil]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

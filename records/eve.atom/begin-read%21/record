@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/begin-read!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f05d439cdc27597be1c7612fc4875b3a47d2411699b9a58be468f9f2ad4cf94 175
-module meta meta.wasm sha256:c6a02fc3755add33f7004b89c9a47d35147112502e5a48450c601b27260c04b1 754 kind=0
+module meta meta.wasm sha256:7a8a1aadd7f6cc6796112c8c0f2b38d1c9acaf7a628f35e5e8fe855924d072e5 737 kind=0
 module fn fn.wasm sha256:a93935b57dc8ad84706b5ee75cae4c36369c1e64482965143e40fb954bc1a822 1228 kind=1 arity=66
 leaf meta 0 "eve.atom/begin-read!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -40,4 +40,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/begin-read!" ["env" "slot-idx"] [1 :let "root-r" [2 :let "r__gdf23234376_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf23234376_0"]]] [8 :let "epoch" [9 :call "eve.mem/-load-i32" [10 :var "root-r"] [11 :any "op var"]] [12 :any "op do"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

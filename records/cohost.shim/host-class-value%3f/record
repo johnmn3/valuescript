@@ -2,8 +2,8 @@ vs-record 1
 name cohost.shim/host-class-value?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e23f303c23b82ffca5b59c125cc1220ba4b4b8bbaf65979e46f5b5cc76717e3e 1548
-module value value.wasm sha256:29ecab1bfba44111a7af3f65f9e363181c45f2a9df3860c2691ca1e3681ceee9 2498 kind=2
-module meta meta.wasm sha256:4afe26fa94f271c91c5bbd73c16c384a603b31216a03aa13dd8baeafb26998e3 706 kind=0
+module value value.wasm sha256:28fbdc506b627df4f5c3e6a0cecb8bfd5f0f7c2d2c3629f7a2ca0f40a35bb478 2214 kind=2
+module meta meta.wasm sha256:35c155d41d938c1d95abfaba8dc15cf96164fd24ce0590ff8d33a726b0edeb26 696 kind=0
 leaf value 0 "cohost.shim/host-class-value?"
 leaf value 1 "constantly"
 leaf value 2 "cohost.adapter/installed"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/host-class-value?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/interpose
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:68fffc7d0f7f43f52e67f3eaf5bde44b9444b78f8edd6b7e11beb2c74e4d30b2 530
-module meta meta.wasm sha256:99fa91a63d983708826bf1b4f6a2f83e45def3325d721ac62481fcef6b88662f 950 kind=0
+module meta meta.wasm sha256:7c7cfa581d717033b426bbd5feff0cc42f1a6c2153d01d7e9843fc4b3e3e631f 1031 kind=0
 module fn fn.wasm sha256:e4aad9ffbc8eacf1863e2cf649f4e387347a1aa4b6cb24dc11af48a630fc6df3 550 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:fc8e644b01076a98319cb65490bf8228d4b7d5636665b07283effbce310e08c5 595 kind=1 arity=66
 leaf meta 0 "cohost.core/interpose"
@@ -23,8 +23,11 @@ leaf meta 14 "Returns a lazy seq of the elements of coll separated by sep.\x0a  
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "\x02:static"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf meta 18 "vs.core/rt-ds-lit"
+leaf meta 19 "vs.core/rt-ds-put"
+leaf meta 20 "vs.core/rt-kvmap-ds"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-455d49c02ee8dcfb"
 leaf fn.1 0 "cohost.shim/Repeat-create"
 leaf fn.1 1 "lookup-value"
@@ -36,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/interpose" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 7f39dc69ba6be0c324f12c456e014d3e94c0c999909a0112832f331d2230a577
