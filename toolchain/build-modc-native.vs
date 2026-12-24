@@ -134,7 +134,9 @@
     (s/join (entry nm k
                    (fn [t]
                      (let [c (s/join t "c")
-                           cp (str/join cpsep (concat (map #(s/join cls %) ["overlay" "tpatch-gc" "tpatch" "njcl" "njplug"])
+                           ;; njcl before tpatch: Track B's folder has its own MessageDigest since (SHA-256 alone), and
+                           ;; ModC names a long label by SHA-1 (hex16), so the front's emit died in it (2026-12-24)
+                           cp (str/join cpsep (concat (map #(s/join cls %) ["overlay" "tpatch-gc" "njcl" "tpatch" "njplug"])
                                                       tcp jz [(s/join cls "driver") (s/join cls dir) jar]))
                            r (run! (str "TeaVM C generation of " main)
                                    [java "-Xmx4g" "-Dejt.minHeapMiB=64" "-Dejt.maxHeapMiB=2047" "-cp" cp
