@@ -2019,7 +2019,7 @@
                  (wasm/loop cl
                    ;; … or a lifted closure
                    (wasm/br-if cd (wasm/>=u ci nc))
-                   (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl ci 4))))
+                   (wasm/set! e (clo_row cr ci))
                    (wasm/when (wasm/= (wasm/i32-load e) a)
                      (wasm/i32-store8 rp 2 :offset 8)
                      (wasm/i32-store rp 8 :offset 20)
@@ -4712,10 +4712,10 @@
          (wasm/i32-store (wasm/- (wasm/i32-load L :offset 800) 8) 262144)
          (wasm/i32-store L (lk_alloc L 32768) :offset 808)   ;; a flag per K-list entry
          (wasm/memory-fill (wasm/i32-load L :offset 808) 0 32768)
-         (wasm/i32-store L (lk_alloc L 262144) :offset 812)   ;; 8,192 rows x 32
-         (wasm/i32-store L 16383 :offset 836)
-         (wasm/i32-store L (lk_alloc L 65536) :offset 832)   ;; 16,384 key slots
-         (wasm/memory-fill (wasm/i32-load L :offset 832) 0 65536)
+         (wasm/i32-store L (lk_alloc L 524288) :offset 812)   ;; 16,384 rows x 32
+         (wasm/i32-store L 32767 :offset 836)
+         (wasm/i32-store L (lk_alloc L 131072) :offset 832)   ;; 32,768 key slots
+         (wasm/memory-fill (wasm/i32-load L :offset 832) 0 131072)
          (wasm/i32-store L (lk_alloc L 164) :offset 840)
          (wasm/memory-fill (wasm/i32-load L :offset 840) 0 164)
          (wasm/i32-store L (lk_alloc L 49152) :offset 844)   ;; 4,096 shaping adapters x 12
@@ -4749,7 +4749,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i nc))
-             (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row cr i))
              (wasm/when (lk_leafp L (wasm/i32-load e))
                (wasm/drop (lk_rowadd L 1 (wasm/i32-load e) (wasm/i32-load e :offset 4))))
              (wasm/set! i (wasm/+ i 1))
@@ -4771,13 +4771,14 @@
      (wasm/defn- lk_rowno {:raw-memory true} [L a]
        (wasm/+ (wasm/i32-load L :offset 820) (wasm/shr-u (wasm/- a (wasm/i32-load L :offset 812)) 5)))
      ;; the row keyed by leaf $k's text — made on first sight, of kind $kind — -> its row number (always below 65536,
-     ;; where no leaf lives: a CLO's cid field tells a row from a leaf)
+     ;; where no leaf lives: a CLO's cid field tells a row from a leaf). MEASURED before (2026-12-23): at 8,192 rows the
+     ;; mirror's page (8,490 rows; eve's library alone is about 8,000) died 83
      (wasm/defn- lk_rowadd {:raw-memory true} [L kind k capc]
        (wasm/let [a 0 r 0 h 0]
          (wasm/set! a (lk_rowfind L k))
          (wasm/when a (wasm/return (lk_rowno L a)))
          (wasm/set! r (wasm/i32-load L :offset 816))
-         (wasm/when (wasm/bit-or (wasm/>=u r 8192) (wasm/>=u (wasm/+ (wasm/i32-load L :offset 820) r) 16384))
+         (wasm/when (wasm/bit-or (wasm/>=u r 16384) (wasm/>=u (wasm/+ (wasm/i32-load L :offset 820) r) 16384))
            (die 83))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 812) (wasm/shl r 5)))
          (wasm/memory-fill a 0 32)
@@ -7734,7 +7735,7 @@
                      (wasm/block cd
                        (wasm/loop cl
                          (wasm/br-if cd (wasm/>=u i nc))
-                         (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))
+                         (wasm/set! e (clo_row cr i))
                          (wasm/set! capc (wasm/i32-load e :offset 4))
                          (wasm/set! argc (wasm/i32-load e :offset 8))
                          (wasm/set! pk 0)
@@ -7751,7 +7752,7 @@
                                (wasm/set! e (wasm/+ (wasm/i32-load L :offset 348) (wasm/* j 12)))
                                (wasm/when (wasm/bit-and
                                             (wasm/= (wasm/i32-load e)
-                                              (wasm/i32-load (wasm/+ cr (wasm/+ 16 (wasm/shl i 4)))))
+                                              (wasm/i32-load (clo_row cr i)))
                                             (wasm/= (wasm/i32-load e :offset 8)
                                               (wasm/+ capc (wasm/select pk k pk))))
                                  (wasm/set! mfi (wasm/i32-load e :offset 4))
@@ -8780,7 +8781,7 @@
          (wasm/block zd
            (wasm/loop zl
              (wasm/br-if zd (wasm/>=u i nclo))
-             (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row r i))
              (wasm/set! v (wasm/i32-load e))   ;; the cid leaf
              (o_u L (wasm/i32-load v :offset 16))
              (o_bytes L (wasm/+ v 24) (wasm/i32-load v :offset 16))
@@ -8897,7 +8898,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load r)))
-             (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row r i))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) cid)
                           (wasm/bit-and (wasm/= (wasm/i32-load e :offset 4) capc)
                             (wasm/= (wasm/i32-load e :offset 8) argc)))
@@ -12920,6 +12921,10 @@
      ;; at creation, so it is never read unwritten). A row's address is clo_row's walk down the chain. MEASURED before
      ;; (main's pair d96a5aa51e72963b): a compile of cohost (its shim, rewrite and boot) with the REPL engine passed 4094
      ;; lifted closures and died `(die 122)` after 28 minutes with nothing printed; the table was one block.
+     ;; EVERY reader takes a row by clo_row, never by r + 16 + 16 i: past row 4093 that address is the next slab block.
+     ;; MEASURED before (2026-12-23, pair 3c962a81719309be): pair_dump wrote the clojurians mirror's page (4,157 lifted
+     ;; closures) with 63 rows of an empty name and 60 closures lost, rc 0; THE LINK gave the empty name a row, so every
+     ;; "" of the program was that row's number and its first (ns …) trapped.
      (wasm/defn- clo_blk_new []
        (wasm/let [pg 0 b 0]
          (wasm/set! pg (kernel/alloc_coalesc_page 0))
@@ -16893,7 +16898,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i (wasm/i32-load r)))
-             (wasm/when (lk_leq (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4)))) v) (wasm/return 1))
+             (wasm/when (lk_leq (wasm/i32-load (clo_row r i)) v) (wasm/return 1))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          0))
@@ -17227,7 +17232,7 @@
          (wasm/block yd
            (wasm/loop yl
              (wasm/br-if yd (wasm/>=u i nc))
-             (wasm/when (ses_cidc stg incb (wasm/i32-load (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))) (wasm/set! k (wasm/+ k 1)))
+             (wasm/when (ses_cidc stg incb (wasm/i32-load (clo_row cr i))) (wasm/set! k (wasm/+ k 1)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br yl)))
          (ses_wu ss fd 2)
@@ -17237,7 +17242,7 @@
          (wasm/block zd
            (wasm/loop zl
              (wasm/br-if zd (wasm/>=u i nc))
-             (wasm/set! e (wasm/+ cr (wasm/+ 16 (wasm/shl i 4))))
+             (wasm/set! e (clo_row cr i))
              (wasm/when (wasm/zero? (ses_cidc stg incb (wasm/i32-load e)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br zl))
@@ -17880,12 +17885,7 @@
            (wasm/i32-store r 0)
            (tx_open r)
            (wasm/i32-store stg r :offset 4024)
-           (wasm/set! pg (kernel/alloc_coalesc_page 0))
-           (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 65536))
-           (wasm/when (wasm/< r 0) (die 70))
-           (wasm/i32-store r 0)
-           (wasm/i32-store stg r :offset 4032)
+           (wasm/i32-store stg (clo_blk_new) :offset 4032)   ;; its next-block field is stored too (clo_row's chain)
            (wasm/i32-store ss 0 :offset 1480)
            (wasm/i32-store ss 0 :offset 1484)
            (wasm/i32-store stg 1 :offset 4148))
