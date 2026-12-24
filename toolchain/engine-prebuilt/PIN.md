@@ -107,6 +107,16 @@ build's `src/engine/aot/out` and `prebuilt`, and it recompiled the modules the f
 don't clean between a failed run and its rerun. Not measured: whether keeping those directories alone avoids the
 recompile.
 
+THE NATIVE MODULE COMPILER (since 2026-12-24; John, 2026-12-23: a new function must not need Java). The pack ships
+ModC and ModI as native programs, so `vs-aot` compiles a program it has never seen with no Java on PATH.
+`toolchain/build-modc-native.vs` makes them on a machine with a JDK, for this host and, with `MODC_NATIVE_CROSS_HOST`,
+for the Mac from the same C; it publishes nothing unless every byte this host's pair writes is the JVM's. Its store is
+the pack's `prebuilt`: `src/engine/aot/prebuilt/modc-native/<toolchain id>/<host>/modc` and `modi-native/<translator
+id>/<host>/modi`. The ids are the module compiler's sources', so build it again after a change to ModC, `vsmod.h`, the
+Endive patch or the jar, or the pack needs Java again and `define-e` row 3 turns red. Its heap is 2 GB, the most
+TeaVM's collector takes. MEASURED 2026-12-24, linux-x86_64: a `vs -e` program (20.6 MB) and a 25.5 MB module compile; a
+32.5 MB one does not: `vs-aot` says it needs a JDK, and the next launch says so at once (`<key>.toolarge`).
+
 The pack's engine key (the sha256 of each of the engine's own sources, \`check-pin.sh --engine-key\`) is written beside its
 source key in \`PIN-<host>.txt\` as \`ENGINE_KEY=\`; copy it into the host's \`ENGINE_PREBUILT_ENGINE_KEY\` in \`pin.h\`.
 \`check-pin.sh\` refuses a pin whose engine key is not the tree's, and \`fetch.sh\` in a dev tree says "STALE for this tree"

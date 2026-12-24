@@ -19,6 +19,7 @@
    $MODC_NATIVE_CACHE, default $HOME/.cache/vs/modc-native (<name>-<key> entries, built in tmp, renamed into place).
      EJT_M2            a Maven repository (read only)  default $HOME/.m2/repository
      JAVA, JAVAC, CC   default java, javac, cc on PATH
+     MODC_NATIVE_CROSS_HOST, MODC_NATIVE_CROSS_CC, MODC_NATIVE_CROSS_ENV   another host's translators as well (below)
    Prints `MODC-NATIVE ok <path>` and exits 0."
   {:vs/lang true}
   (:require [clojure.string :as str]
@@ -36,6 +37,14 @@
 (def java (env "JAVA" "java"))
 (def javac (env "JAVAC" "javac"))
 (def cc (env "CC" "cc"))
+;; another host's translators as well, once this host's passed the gate: its name (darwin-aarch64) and a cc that makes
+;; its programs (aot/out/cc-wasm-boot), with that cc's own environment as NAME=value words (VS_CC_WASM_TARGET, VS_CC_WASM,
+;; SDKROOT), which no other step sees. They are compiled from the C the gate proved
+;; and not run here: that host's own gate runs them.
+(def cross-host (env "MODC_NATIVE_CROSS_HOST" nil))
+(def cross-cc (env "MODC_NATIVE_CROSS_CC" nil))
+(def cross-env (into {} (map (fn [w] (let [i (str/index-of w "=")] [(subs w 0 i) (subs w (inc i))]))
+                             (remove #(= "" %) (str/split (env "MODC_NATIVE_CROSS_ENV" "") #" ")))))
 (def cpsep (env "MODC_CP_SEP" ":"))   ; a Java class path's separator (";" on Windows)
 
 (defn- fail [& xs] (throw (ex-info (apply str xs) {})))
@@ -127,23 +136,31 @@
     (concat ["-O2" "-w"] (when (s/starts? hostname "darwin") ["-I" (s/join lane "darwin")])
             ["all.c" "-o" out "-lm"] (when (s/starts? hostname "linux") ["-lrt"]) ["-pthread"])))
 (defn- exe [hostname nm] (if (s/starts? hostname "windows") (str nm ".exe") nm))
-(defn- native [nm main dir cls tcp jz jar hostname]
+;; TeaVM's C for the main class, kept: every host's program is compiled from the same C (darwin's fiber.c replaced), so
+;; the bytes the gate proves on this host are those of the translator a cross-built one is made of.
+(defn- c-dir [nm main dir cls tcp jz jar]
+  (entry (str nm "-c") (key-of [nm main dir cls (version-line [java "-version"])])
+         (fn [t]
+           (let [c (s/join t "c")
+                 ;; njcl before tpatch: Track B's folder has its own MessageDigest since (SHA-256 alone), and
+                 ;; ModC names a long label by SHA-1 (hex16), so the front's emit died in it (2026-12-24)
+                 cp (str/join cpsep (concat (map #(s/join cls %) ["overlay" "tpatch-gc" "njcl" "tpatch" "njplug"])
+                                            tcp jz [(s/join cls "driver") (s/join cls dir) jar]))
+                 r (run! (str "TeaVM C generation of " main)
+                         [java "-Xmx4g" "-Dejt.minHeapMiB=64" "-Dejt.maxHeapMiB=2047" "-cp" cp
+                          "ejt.Build" main c "c" "2"])]
+             (println (str "MODC-NATIVE teavm " (last (s/text-lines (str (:out r))))))))))
+(defn- native [nm main dir cls tcp jz jar hostname cc cc-env]
   (let [out (exe hostname nm)
-        k (key-of (concat [nm main dir cls (version-line [java "-version"]) (version-line [cc "--version"])]
+        gen (c-dir nm main dir cls tcp jz jar)
+        k (key-of (concat [gen hostname cc (file-sha cc) (version-line [cc "--version"]) (pr-str (sort cc-env))]
                           (cc-flags hostname out)))]
     (s/join (entry nm k
                    (fn [t]
-                     (let [c (s/join t "c")
-                           ;; njcl before tpatch: Track B's folder has its own MessageDigest since (SHA-256 alone), and
-                           ;; ModC names a long label by SHA-1 (hex16), so the front's emit died in it (2026-12-24)
-                           cp (str/join cpsep (concat (map #(s/join cls %) ["overlay" "tpatch-gc" "njcl" "tpatch" "njplug"])
-                                                      tcp jz [(s/join cls "driver") (s/join cls dir) jar]))
-                           r (run! (str "TeaVM C generation of " main)
-                                   [java "-Xmx4g" "-Dejt.minHeapMiB=64" "-Dejt.maxHeapMiB=2047" "-cp" cp
-                                    "ejt.Build" main c "c" "2"])]
-                       (println (str "MODC-NATIVE teavm " (last (s/text-lines (str (:out r))))))
+                     (let [c (s/join t "c")]
+                       (run! "cp" ["cp" "-R" (s/join gen "c") c])
                        (when (s/starts? hostname "darwin") (spit (s/join c "fiber.c") (slurp (s/join lane "darwin/fiber.c"))))
-                       (run! (str "cc " nm) (concat [cc] (cc-flags hostname out)) {:cwd c})
+                       (run! (str "cc " nm) (concat [cc] (cc-flags hostname out)) {:cwd c :env cc-env})
                        (s/rename! (s/join c out) (s/join t out))
                        (s/rm-tree! c))))
             out)))
@@ -212,8 +229,8 @@
           jar (str/trim (str (:out (run! "vs-aot --jar" [aot "--jar"]))))
           tcp (jars "tcp") jz (jars "jzlib")
           cls (classes tcp jar)
-          modc (native "modc" "spike.modc.ModC" "modc" cls tcp jz jar hostname)
-          modi (native "modi" "spike.modc.ModI" "modall" cls tcp jz jar hostname)
+          modc (native "modc" "spike.modc.ModC" "modc" cls tcp jz jar hostname cc {})
+          modi (native "modi" "spike.modc.ModI" "modall" cls tcp jz jar hostname cc {})
           work (s/join cache (str "gate-" (now-ms)))
           inputs (str "classes " cls "\n"
                       (str/join (map (fn [p] (str (file-sha p) "  " (subs p (count repo)) "\n")) (mapcat val (sort (sources))))))]
@@ -222,6 +239,12 @@
       (s/rm-tree! work)
       (publish! "modc-native" tid hostname modc inputs)
       (publish! "modi-native" trid hostname modi inputs)
+      (when cross-host
+        (when-not cross-cc (fail "MODC_NATIVE_CROSS_HOST=" cross-host " needs MODC_NATIVE_CROSS_CC"))
+        (publish! "modc-native" tid cross-host
+                  (native "modc" "spike.modc.ModC" "modc" cls tcp jz jar cross-host cross-cc cross-env) inputs)
+        (publish! "modi-native" trid cross-host
+                  (native "modi" "spike.modc.ModI" "modall" cls tcp jz jar cross-host cross-cc cross-env) inputs))
       0)
     (catch :default e
       (println (str "MODC-NATIVE FAIL " (ex-message e)))

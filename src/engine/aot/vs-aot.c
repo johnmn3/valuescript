@@ -51,6 +51,8 @@
  *                                          MODULE was at fault (module_refused: the emitter refused it, or fell over
  *                                          on it); a failure of the tools (no Java, no jar, a full disk, an input
  *                                          deleted under it) is kept at <key>.tools and the next launch builds again.
+ *                                          A module too large for the native module compiler's 2 GB heap is kept at
+ *                                          <key>.toolarge: said at once until a Java is reachable, then built.
  *                                          VS_AOT_RETRY=1 builds a <key>.failed again — but a
  *                                          step the kernel KILLED is run again once (R4, 677ca941e1 / fdc0270c51); killed
  *                                          twice, the signal is named, its log kept at <key>.killed (not .failed;
@@ -351,8 +353,13 @@ static void logf_(const char *log, const char *fmt, const char *a, double ms) {
   fprintf(f, fmt, a, ms);
   fclose(f);
 }
+/* THE NATIVE MODULE COMPILER'S HEAP is 2047 MB, the most TeaVM's collector takes (toolchain/build-modc-native.vs); on a
+ * module that needs more it prints this and aborts. MEASURED 2026-12-24: a 34,677,400 B module, after 100 s. The same
+ * module fails the same way each time, so it is neither run again nor tried at the next launch without a JVM. */
+#define NATIVE_OOM "Application crashed due to lack of free memory"
 /* run, without the java options, once more when the kernel killed it (the OOM killer's SIGKILL under memory pressure);
  * *killed is set when the last try died by a signal: no fault of the module, so its build is not kept as failed */
+static int log_has(const char *log, const char *pat);
 static int run_kill_retry(char *const argv[], const char *log, int *killed) {
   for (int t = 0;; t++) {
     int st;
@@ -361,6 +368,7 @@ static int run_kill_retry(char *const argv[], const char *log, int *killed) {
     while (waitpid(pid, &st, 0) < 0)
       if (errno != EINTR) return 0;
     if (!WIFSIGNALED(st)) return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+    if (log_has(log, NATIVE_OOM)) return 0;
     if (t == 1) { *killed = last_signal = WTERMSIG(st); return 0; } /* the signal, for the .killed message (Batch C merge) */
     logf_(log, "vs-aot: %s was killed by a signal; running it again%.0f\n", argv[0], 0);
   }
@@ -662,6 +670,12 @@ static int emitter_say(void) {
   return 0;
 }
 
+static void die_too_large(const char *log) {   /* vs.c tier_done reads these words (TOO_LARGE_SAID) */
+  fprintf(stderr, "vs-aot: this program is too large for the engine pack's own module compiler (its heap is 2 GB): "
+                  "compiling it needs a JDK on PATH; log %s\n", log);
+  exit(72);
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], cls[4400], clsclass[4500],
@@ -737,6 +751,16 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     }
     else logf_(log, native ? "vs-aot: emit-c with the native module compiler (%s), %.0f ms\n"
                            : "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+  }
+  if (!ok && native && log_has(log, NATIVE_OOM)) {
+    snprintf(failed, sizeof failed, "%s.toolarge", keydir);
+    rm_rf(failed);
+    mkdirs(failed);
+    snprintf(failedlog, sizeof failedlog, "%s/build.log", failed);
+    copy_file(log, failedlog);
+    rm_rf(tmp);
+    unlock(lock);
+    die_too_large(failedlog);
   }
   if (!ok && log_has(log, "OutOfMemoryError")) { /* the emitter's heap, not the module: said, and no .failed */
     char oomlog[4500];
@@ -1699,6 +1723,11 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
       /* the emitter refused this module with this toolchain: deterministic, so not re-run on every launch */
       fprintf(stderr, "vs-aot: this module's build failed earlier (log %s); VS_AOT_RETRY=1 builds it again\n", failed);
       exit(72);
+    }
+    snprintf(failed, sizeof failed, "%s.toolarge/build.log", keydir);
+    if (exists(failed) && !(retry && !strcmp(retry, "1"))) {
+      char nat[4400];
+      if (native_translator(cache, tid, nat, sizeof nat)) die_too_large(failed);
     }
     if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);
     else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
