@@ -1,5 +1,5 @@
 (ns vs.base.net.snapshot
-  "vs.base.net.snapshot (was vs.net.snapshot; that facade over eve.net.snapshot was deleted in U4 — no source required it — and a program names eve.net.snapshot or this namespace: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — the atom's root blob (P5, eve's doc/network-atoms/WIRE.md §7): `VSNP` — magic u32 LE 0x56534E50,
+  "vs.base.net.snapshot (was vs.net.snapshot, which is now the facade over eve.net.snapshot and this base: a program names the facade: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — the atom's root blob (P5, eve's doc/network-atoms/WIRE.md §7): `VSNP` — magic u32 LE 0x56534E50,
    entry count u32 LE, then per top-level entry [klen u32 LE][key][vlen u32 LE][value], each key and value in the
    kernel's serial form (vs/src/vs/kernel/wasm/eve.vs serialize_value_write): nil is empty; false / true / an int32 /
    a float64 / a string-shaped value are [0xEE 0xDB][tag][payload] (tags 1 2 3 4, 5 short string ≤ 255 bytes with a

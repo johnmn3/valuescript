@@ -1,5 +1,5 @@
 (ns vs.base.net.crypto
-  "vs.base.net.crypto (was vs.net.blob-crypto; the base — its facade vs.net.crypto was deleted in U4: a program names eve.net.crypto, or this base for the names eve's do not take: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.blob-crypto — blob encryption with a per-block key (L14 C8, G11), byte-identical to VSv1's crypto.js
+  "vs.base.net.crypto (was vs.net.blob-crypto; the base — its facade is vs.net.crypto, eve.net.crypto's names beside this base's: a program names the facade: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.blob-crypto — blob encryption with a per-block key (L14 C8, G11), byte-identical to VSv1's crypto.js
    `encryptBlob` / `decryptBlob` and to the kernel's own enc.vs / aes.vs (the same functions, in `.vs` that a program
    can call; the kernel's are not program-callable until a surface is added to the runtime).
 
