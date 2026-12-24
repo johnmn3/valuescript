@@ -89,6 +89,15 @@
 (defn- text "the bytes [a, z) of the binary b as a string: one cut (rt-bin-sub), one string view" [b a z]
   (vs.core/rt-bin-str (bytes/slice b a z)))
 
+(defn- within
+  "to, the end a length inside the binary b names; refused past b's own end. MEASURED before (2026-12-24, wasmtime, one
+   byte of a six-entry blob changed): the byte-string reader answered 24 of the damaged lengths with whatever memory lay
+   after the blob, and the clamped cut took 16 more as if they were whole"
+  [b to]
+  (if (> to (bytes/len b))
+    (throw (ex-info (str "snapshot: a length past the end (" to " of " (bytes/len b) " bytes)") {:end to :len (bytes/len b)}))
+    to))
+
 (defn- string-value
   "the value of a string-shaped payload (the binary b's bytes [a, z)): a keyword for a ':' lead byte, a symbol for
    0x01, else the string"
@@ -117,8 +126,8 @@
           (= tag TAG-TRUE) true
           (= tag TAG-INT32) (bytes/read-i32le s 3)
           (= tag TAG-FLOAT64) (vs.core/rt-dbl-bits (bytes/read-i32le s 7) (bytes/read-i32le s 3))
-          (= tag TAG-STR-SHORT) (string-value s 4 (+ 4 (bytes/at s 3)))
-          (= tag TAG-STR-LONG) (string-value s 7 (+ 7 (bytes/read-u32le s 3)))
+          (= tag TAG-STR-SHORT) (string-value s 4 (within s (+ 4 (bytes/at s 3))))
+          (= tag TAG-STR-LONG) (string-value s 7 (within s (+ 7 (bytes/read-u32le s 3))))
           :else (throw (ex-info (str "snapshot: unknown tag " tag) {:tag tag})))))))
 
 (defn snapshot-serialize
@@ -143,9 +152,9 @@
         (if (>= i n)
           m
           (let [klen (bytes/read-u32le b off)
-                kb (bytes/slice b (+ off 4) (+ off 4 klen))
+                kb (bytes/slice b (+ off 4) (within b (+ off 4 klen)))
                 vlen (bytes/read-u32le b (+ off 4 klen))
-                vb (bytes/slice b (+ off 8 klen) (+ off 8 klen vlen))]
+                vb (bytes/slice b (+ off 8 klen) (within b (+ off 8 klen vlen)))]
             (recur (inc i) (+ off 8 klen vlen) (assoc m (deserialize-value kb) (deserialize-value vb))))))))))
 
 (defn root-key
