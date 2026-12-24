@@ -433,8 +433,10 @@ src/vs/net.vs
 src/vs/net/blobs.vs
 src/vs/net/broker.vs
 src/vs/net/bytes.vs
+src/vs/net/presign.vs
 src/vs/net/run.vs
 src/vs/net/s3_sign.vs
+src/vs/net/store.vs
 src/vs/net/wire.vs
 src/vs/nexus.vs
 src/vs/nrepl/bencode.vs

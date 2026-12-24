@@ -53,6 +53,22 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.net.presign",
+    ns = "vs.net.presign",
+    srcs = ["//:src/vs/net/presign.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.net.run",
     ns = "vs.net.run",
     srcs = ["//:src/vs/net/run.vs"],
@@ -73,6 +89,22 @@ vs_library(
     ns = "vs.net.s3-sign",
     srcs = ["//:src/vs/net/s3_sign.vs"],
     deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.net.store",
+    ns = "vs.net.store",
+    srcs = ["//:src/vs/net/store.vs"],
+    deps = [],
     sisters = [
         "cloudflare",
         "eve-mmap",
