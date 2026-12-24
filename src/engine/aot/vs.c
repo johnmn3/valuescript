@@ -1472,7 +1472,7 @@ static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t
   if (err) { posix_spawn_file_actions_adddup2(&fa, pe[1], 2); posix_spawn_file_actions_addclose(&fa, pe[0]); posix_spawn_file_actions_addclose(&fa, pe[1]); }
   else if (logfd >= 0) posix_spawn_file_actions_adddup2(&fa, logfd, 2);
   pid_t pid;
-  int r = posix_spawn(&pid, av[0], &fa, 0, av, environ);
+  int r = posix_spawnp(&pid, av[0], &fa, 0, av, environ);
   posix_spawn_file_actions_destroy(&fa);
   if (out) close(po[1]);
   if (err) close(pe[1]);

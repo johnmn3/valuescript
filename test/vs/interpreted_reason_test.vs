@@ -32,16 +32,16 @@
     (testing "every source of the front is under one of them"
       (let [srcs (keep (fn [l] (second (str/split (str/trim l) #" +"))) (str/split-lines (text "src/vs/main/front.sources")))]
         (is (pos? (count srcs)))
-        (is (= [] (vec (remove (fn [p] (some (fn [r] (or (= p r) (str/starts-with? p (str r "/")))) reads) srcs)))))))))
+        (is (= [] (vec (remove (fn [p] (some (fn [r] (or (= p r) (str/starts-with? p (str r "/")))) reads)) srcs))))))))
 
 (deftest every-interpreted-line-says-why
   (let [c (text "src/engine/aot/vs.c")
         b (between c "static int tier_build(" "int lk = tier_lock(glock, 1);")]
-    (is (str/includes? c "vs: this line's definitions run interpreted, which is slow: %s."))
-    (is (= 1 (count (re-seq #"\"0\"\)\) \|\| !self_aot" b))) "the one silent return: VS_E_TIER=0")
-    (is (<= 6 (count (re-seq #"tier_why\(" b))))
-    (testing "the reason does not wait for a terminal"
-      (is (not (re-find #"if \(tty[^\n]*TIER_WHY" c))))))
+    (testing "said before the line runs, on a terminal or not"
+      (is (str/includes? c "if (edefs && TIER_WHY[0]) fprintf(stderr, \"vs: this line's definitions run interpreted, which is slow: %s.\\n\", TIER_WHY);")))
+    (testing "the one silent return: the caller's own switch (VS_E_TIER=0)"
+      (is (str/includes? b "if ((x && !strcmp(x, \"0\")) || !self_aot || !*self_aot) return 0;")))
+    (is (<= 7 (dec (count (str/split b #"tier_why[(]")))) "a reason at every other return")))
 
 (deftest a-failure-ends-with-its-cause
   (let [c (text "src/engine/aot/vs.c") a (text "src/engine/aot/vs-aot.c")]
