@@ -9,8 +9,10 @@
     "dot$" (if (ns-resolve 'cohost.shim (symbol (str "-" nm)))
              (str "(def dot$" nm " (cohost.shim/dot \"" nm "\" cohost.shim/-" nm "))")
              (str "(def dot$" nm " (cohost.shim/dot \"" nm "\" (cohost.shim/missing-method (quote " nm "))))"))
-    "is$" (str "(def is$" nm " (fn [x] (cohost.shim/instance-of? (quote " (get is-classes nm (token->class nm)) ") x)))")
-    "cast$" (str "(def cast$" nm " (fn [x] (cohost.shim/check-cast (quote " (token->class nm) ") x)))")))
+    ;; the class's predicate looked up once, at load, never per call. MEASURED before (2026-12-24, pair 7f39dc69): the
+    ;; lookup, a symbol in a map of ~80, was 1,840 ns of every (conj! t x) and (deref a); 210 ns so
+    "is$" (str "(def is$" nm " (cohost.shim/instance-fn (quote " (get is-classes nm (token->class nm)) ")))")
+    "cast$" (str "(def cast$" nm " (cohost.shim/cast-fn (quote " (token->class nm) ")))")))
 (def disp-names (distinct (map (fn [m] [(re-find #"^[a-z]+\$" (subs m 12)) (subs m (+ 12 (count (re-find #"^[a-z]+\$" (subs m 12)))))])
                               (re-seq #"cohost\.shim/(?:dot|is|cast)\$[A-Za-z0-9_$]+" all-text0))))
 (def dots (map (fn [[k nm]] (dispatcher-def k nm)) (remove (fn [[k nm]] (= nm "setMacro")) disp-names)))
@@ -80,6 +82,21 @@
               (and (sym-delim? (if (> i 0) (nth body (dec i)) nil))
                    (sym-delim? (if (< (+ i k) n) (nth body (+ i k)) nil))) true
               :else (recur (inc i)))))))
+;; SORTED-MAP-BY, SORTED-SET-BY: a def of one arity [comparator & keyvals] has only its private raw row, which THE
+;; SESSION's lazy install never matches to a request's plain name (boot.vs ses_nmatch), so each carries a one-argument
+;; arity, answering what [comparator & keyvals] answered with no keyvals. MEASURED before (980c4edbb6c, 2026-12-10):
+;; usermanager's compojure reached instaparse's (sorted-map-by >) at expansion, E 5 2898. (That commit wrote it into the
+;; emitted file by hand; the rule is the emitter's, so a re-emit keeps it.) Exactly one site each, or the emit stops.
+(defn sorted-by-arities [body]
+  (reduce (fn [b [cls rest-nm]]
+            (let [at (str "(clojure.core/fn ([comparator & " rest-nm "] (cohost.shim/" cls "-create comparator " rest-nm ")))")
+                  i (.indexOf b at)]
+              (when (or (neg? i) (<= 0 (.indexOf (subs b (inc i)) at)))
+                (throw (ex-info (str "emit: not exactly one " at) {})))
+              (str (subs b 0 i) "(clojure.core/fn ([comparator] (cohost.shim/" cls "-create comparator nil)) "
+                   (subs b (+ i (count "(clojure.core/fn "))))))
+          body
+          [["PersistentTreeMap" "keyvals"] ["PersistentTreeSet" "keys"]]))
 (defn mod-text [nsn]
   (let [body (clojure.string/join "\n" (map wrap-src (get bodies nsn)))]
     (if (= nsn "cohost.core")
@@ -88,7 +105,7 @@
            "  (:require [cohost.hosts.vs] [cohost.shim] [cohost.adapter]))\n"
            (clojure.string/join "\n" dots) "\n\n"
            (clojure.string/join "\n" (map second take-defs)) "\n\n"
-           (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "$1"))
+           (sorted-by-arities (clojure.string/replace body #"cohost\.shim/((?:dot|is|cast)\$)" "$1")))
       ;; a library or program namespace resolves a bare name as cohost's loader set it up (ns! refers the booted core):
       ;; cohost.core's own definition where stock defines one, else the host's (a take — the same value VS's core
       ;; holds); and keeps its ns form's requires, each booted library under its booted name (MEASURED before,

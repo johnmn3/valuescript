@@ -84,6 +84,9 @@
 (def ^:private h-sb-str (host/capability :sb-string))
 (def ^:private h-string-builder (host/capability :string-builder))
 (def ^:private h-char-code (host/capability :char-code))
+;; only a host whose parser refuses what Long.parseLong refuses (js/parseInt
+;; reads "12x" as 12); the others' digits are read by parse-radix itself
+(def ^:private h-parse-long #?(:vs (host/capability :parse-long) :default (fn [_] nil)))
 (def ^:private h-index-of (host/capability :index-of))
 (def ^:private h-upper-case (host/capability :upper-case))
 (def ^:private h-lower-case (host/capability :lower-case))
@@ -787,8 +790,9 @@
   [c x]
   (if (or (nil? x) (instance-of? c x)) x (throw (host/ex* 'java.lang.ClassCastException (cast-message c x)))))
 
-(defn- cast-fn
-  "check-cast for the one class token c, its predicate looked up once."
+(defn cast-fn
+  "check-cast for the one class token c, its predicate looked up once (the
+   emitted core's cast$<class> dispatchers: emitter-tail.repl)."
   [c]
   (let [p (get interface-preds c)
         c' (if p c (canon c))
@@ -810,8 +814,9 @@
 (defn- token-name [prefix c]
   (str prefix (apply str (map (fn [ch] (let [ch (str ch)] (if (= "." ch) "_" ch))) (str c)))))
 
-(defn- instance-fn
-  "instance-of? for the one class token c, its predicate looked up once."
+(defn instance-fn
+  "instance-of? for the one class token c, its predicate looked up once (the
+   emitted core's is$<class> dispatchers: emitter-tail.repl)."
   [c]
   (let [p (get interface-preds c)
         c' (if p c (canon c))
@@ -3272,10 +3277,14 @@
     (when (< d radix) d)))
 (defn- parse-radix
   "Long.parseLong / Integer.parseInt: an optional sign and the radix's digits,
-   in [lo, hi], else NumberFormatException."
+   in [lo, hi], else NumberFormatException. Decimal asks the host's own
+   parser first (h-parse-long); the text it refuses is read here, for the
+   message."
   [s radix lo hi]
   (when-not (string? s) (throw (nfe nil)))
-  (let [n (count s)
+  (if-let [v (when (= radix 10) (h-parse-long s))]
+   (if (and (<= lo v) (<= v hi)) v (throw (nfe s radix)))
+   (let [n (count s)
         c0 (when (pos? n) (str (nth s 0)))
         start (if (contains? #{"-" "+"} c0) 1 0)]
     (when (< radix 2) (throw (host/ex* 'java.lang.NumberFormatException (str "radix " radix " less than Character.MIN_RADIX"))))
@@ -3287,7 +3296,7 @@
           (recur (inc i) (Numbers-addP (Numbers-multiplyP acc radix) d))
           (throw (nfe s radix)))
         (let [v (if (= "-" c0) (Numbers-minusP acc) acc)]
-          (if (or (< v lo) (> v hi)) (throw (nfe s radix)) v))))))
+          (if (or (< v lo) (> v hi)) (throw (nfe s radix)) v)))))))
 (def ^:private lmin long-min-value)
 (def ^:private lmax 9223372036854775807)
 (defn- parse-long-strict [s] (parse-radix s 10 lmin lmax))

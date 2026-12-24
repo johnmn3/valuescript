@@ -25,7 +25,11 @@
 (defn- user-inst? [x]
   ;; not `map?`: MEASURED (scratchpad rec27, d110fee30b8) (map? seg) is false for such an object, its (get seg :vs-type)
   ;; "instaparse.gll/Segment"
-  (and (let [t (get x :vs-type)] (and (string? t) (string/includes? t "/")))
+  ;; such an object is a map block or a struct: any other value is answered by the two block tests, no lookup. This is
+  ;; asked at every member call (dot$<m>, host-object?). MEASURED before (2026-12-24, pair 7f39dc69): 4,500 ns on a
+  ;; transient, of (conj! t x)'s 7,000; 35 ns after
+  (and (if (vs.core/rt-map? x) true (vs.core/prog-h-struct? x))
+       (let [t (get x :vs-type)] (and (string? t) (string/includes? t "/")))
        (not= 1 (vs.core/rt-typed-kind x))))
 ;; does that object's class define member nm (its own Java method, never java.lang.Object's)? Not a protocol's dot
 ;; method: MEASURED (scratchpad rec26, b8694db0371) the shim's own Matcher record then took `.lookingAt` from the
@@ -518,8 +522,9 @@
    :math-ceil (fn [x] (Math/ceil x))
    :math-floor (fn [x] (Math/floor x))
    :math-sqrt (fn [x] (Math/sqrt x))
-   :parse-long (fn [s] (adapter/try-all (fn [] (Long/parseLong s)) (fn [_] nil)))
    :parse-double (fn [s] (Double/parseDouble s))
+   ;; MEASURED before (2026-12-24, pair 7f39dc69, `vs run`): (parse-long "125") on the default core 14,091 ns, 80 on VS's
+   :parse-long parse-long
    :nan? (fn [x] (and (number? x) (Double/isNaN (double x))))
    :infinite? (fn [x] (and (number? x) (Double/isInfinite (double x))))
    :format (fn [fmt & args] (apply format fmt args))
