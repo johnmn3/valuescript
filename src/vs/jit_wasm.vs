@@ -13063,8 +13063,15 @@
 ;; the handle in every context (step 5a), except the operand of a door (step 5b, THE TYPED CALL AT A DOOR below), which
 ;; takes the tag: tag 0 continues raw. Each site is noted as its record's typed-call row (w5-typed-call-note!).
 ;; [sig fi] when the site is typed, else nil
+;; A long's park is an i64 only where the frame declares one: the host-call frames' scope block, or a rung frame's scratch
+;; (-wuni-local-bytes-from). A plain uni frame has an i32 there or nothing, so its site is not typed (-1) and the call takes
+;; u.d<n>. MEASURED 2026-12-24: `(typed (str nm "z"))` as a whole body parked its long in that i32, vs.wasm.encode refused
+;; the frame, and the def fell to the host-call frame, which calls a slab-frame primitive by a name the pair does not hold
 (defn w5-typed-park [mb env sig]
-  (let [r (nth sig 1)] (w5-sc-raw-park mb env (cond (= r "long") 0xF2 (= r "double") 0xF3 :else 0x7f))))
+  (let [r (nth sig 1)]
+    (if (and (= r "long") (< (w5-scb env) 0) (not (w5-rung-frame? env)))
+      -1
+      (w5-sc-raw-park mb env (cond (= r "long") 0xF2 (= r "double") 0xF3 :else 0x7f)))))
 (defn w5-typed-site [mb node env]
   (if (nil? (w5-typed-calls-of mb))
     nil
