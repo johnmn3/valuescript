@@ -181,3 +181,12 @@
     (let [d (w/decode e)]
       (is (= m d) "decoded back equal")
       (is (= (root-sha m) (root-sha d)) "its root digest unchanged (M6)"))))
+
+(deftest a-message-cut-short-is-refused
+  ;; a body off the network can end anywhere. Until U4 the reader took a missing length as NaN and handed it to the
+  ;; kernel's cut: `EE DB 05` alone trapped the module (out of bounds memory access, MEASURED 2026-12-24 on 3409d0e2419)
+  (doseq [v ["hi there" :admin :eve/coop 5 2147483648 [1 "a" nil] {"a" 1 "b" [1 "x"]} #{1 2}]]
+    (let [b (bin/bin (w/encode v)) n (bin/len b)]
+      (is (= v (w/decode b)) (pr-str v))
+      (doseq [k (range 1 n)]
+        (is (= :refused (try (w/decode (bin/slice b 0 k)) (catch :default _ :refused))) (str (pr-str v) " cut to " k))))))
