@@ -1988,6 +1988,8 @@ static int tier_host_dir(const char *self_aot, char *out, size_t n) {
 static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t *olen, char **err, size_t *elen);
 /* what this machine translates a new module with, in vs-aot's words (`vs-aot --emitter`: `native <path>`, `java`,
  * `none <why>`), and in `sig` the state a failed build is remembered under */
+#define TIER_DISK_MB 512
+static unsigned long long TIER_FREE_MB = ~0ULL;   /* free where the caches are (tier_sig): a failed compile says it when short */
 static void tier_sig(const char *self_aot, char *emitter, size_t en, char sig[17]) {
   char bin[PATH_MAX + 16], text[1200], hex[65], *out = 0, *err = 0;
   size_t len = 0, elen = 0;
@@ -2000,8 +2002,9 @@ static void tier_sig(const char *self_aot, char *emitter, size_t en, char sig[17
   free(out);
   free(err);
   struct statvfs v;
-  int full = statvfs(xdg && *xdg ? xdg : h && *h ? h : "/", &v) == 0 &&
-             (unsigned long long) v.f_bavail * v.f_frsize < 512ULL * 1024 * 1024;
+  if (statvfs(xdg && *xdg ? xdg : h && *h ? h : "/", &v) == 0)
+    TIER_FREE_MB = (unsigned long long) v.f_bavail * v.f_frsize / 1048576;
+  int full = TIER_FREE_MB < TIER_DISK_MB;
   snprintf(text, sizeof text, "%s\n%s\n%d\n", emitter, cap ? cap : "", full);
   sha256 s;
   sha_init(&s);
@@ -2027,6 +2030,9 @@ static int tier_done(const char *f, const char *head, const char *sig, const cha
     return 1;
   }
   if (none) tier_why("they need compiling and %s. They are compiled at the first run after that changes", emitter + 5);
+  else if (TIER_FREE_MB < TIER_DISK_MB)
+    tier_why("compiling them failed, and the disk the caches are on has %llu MB free, too little for a compile. They are "
+             "compiled at the first run after it has %d MB; log: %s/log", TIER_FREE_MB, TIER_DISK_MB, dir);
   else if (k >= TIER_TRIES) tier_why("compiling them failed %d times; log: %s/log. VS_AOT_RETRY=1 tries again", k, dir);
   else tier_why("compiling them failed (try %d of %d; the next run tries again); log: %s/log", k, TIER_TRIES, dir);
   return k >= (none ? 1 : TIER_TRIES);

@@ -32,6 +32,7 @@
 #include <time.h>
 #include <unistd.h>
 
+#define NEED_MB 3072   /* the rows' compiles keep about 1.6 GB and use more while they run (traced 2026-12-24) */
 #define NATIVE_MS 1500.0
 
 static char TREE[PATH_MAX], WORK[PATH_MAX], NOJAVA[PATH_MAX + 16];
@@ -141,13 +142,15 @@ static int log_named(const char *text, const char *mark, char *out, size_t n) { 
   if (L && out[L - 1] == '.') out[L - 1] = 0;
   return 1;
 }
+static long long disk_mb(void) {
+  const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  struct statvfs v;
+  return statvfs(x && *x ? x : h && *h ? h : "/", &v) ? -1 : (long long) ((unsigned long long) v.f_bavail * v.f_frsize / 1048576);
+}
 static void evidence(void) {
   static char text[1 << 20];
   char p[PATH_MAX], q[PATH_MAX];
-  const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
-  struct statvfs v;
-  if (statvfs(x && *x ? x : h && *h ? h : "/", &v) == 0)
-    printf("    disk free where the caches are: %llu MB\n", (unsigned long long) v.f_bavail * v.f_frsize / 1048576);
+  printf("    disk free where the caches are: %lld MB\n", disk_mb());
   if (log_named(ERR, "log: ", p, sizeof p)) {
     tail_of(p, text, sizeof text);
     if (log_named(text, " ms; log ", q, sizeof q)) tail_of(q, text, sizeof text);
@@ -194,6 +197,13 @@ int main(int argc, char **argv) {
   if (!mkdtemp(WORK) || !nojava_path()) { perror("define-e: the work directory"); return 2; }
   printf("======== define-e: a new function runs at native speed ========\n");
   if (!git("diff", "--quiet", "HEAD")) { row(0, "the tree is not clean, so no case means anything"); return 1; }
+
+  /* a compile fails on a full disk, and the row would blame the pack (2026-12-24: 4.5 GB free at the gate's start, 0.1 GB
+   * at these rows, two compiles dead of "No space left on device") */
+  if (disk_mb() >= 0 && disk_mb() < NEED_MB) {
+    row(0, "%lld MB free where the caches are, and these rows need %d: nothing was measured", disk_mb(), NEED_MB);
+    return 1;
+  }
 
   native("1. a clean tree", "gate-fib-a", 1);
 

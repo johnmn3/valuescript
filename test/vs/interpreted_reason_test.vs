@@ -46,5 +46,8 @@
 (deftest a-failure-ends-with-its-cause
   (let [c (text "src/engine/aot/vs.c") a (text "src/engine/aot/vs-aot.c")]
     (is (str/includes? c "if (strcmp(was, sig)) return 0;"))
+    (testing "a nearly full disk is named, with what it has left, and is part of the cause"
+      (is (str/includes? c "the disk the caches are on has %llu MB free, too little for a compile"))
+      (is (str/includes? c "int full = TIER_FREE_MB < TIER_DISK_MB;")))
     (is (str/includes? a "if (!refused) snprintf(failed, sizeof failed, \"%s.tools\", keydir);"))
     (is (str/includes? a "exists(failed) && module_refused(failed)"))))
