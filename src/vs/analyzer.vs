@@ -141,21 +141,30 @@
 ;; name -> the refer's target "cohost.core/<nm>", else nil (no surface, no refer, or the namespace refers another's).
 ;; MEASURED before (2026-12-11 9:46 AM ET, the default core, p1.vs): (resolve 'clojure.core/map) was a different var
 ;; from (resolve 'map).
-(defn surface-core-target [ns sNs nm]
+(defn surface-core-target [ns sNs nm head?]        ;; head?: a call's head, where an inlined core name is no refer
   (if (and (not (nil? ns)) (not (nil? sNs))
            (= (or (vs.analyzer-scope/nsc-resolve-alias ns sNs) sNs) "clojure.core"))
-    (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
+    (let [r (if head? (vs.analyzer-scope/nsc-resolve-refer ns nm) (vs.analyzer-scope/nsc-resolve-refer-var ns nm))]
       (if (and (not (nil? r)) (= r (str "cohost.core/" nm))) r nil))
     nil))
+(defn core-inline-head? [ns sNs nm scope]
+  (if (nil? sNs)
+    (and (= (vs.analyzer-scope/nsc-name ns) "cohost.core") (vs.analyzer-scope/core-inline? nm) (nil? (scope-local scope nm)))
+    (and (= (or (vs.analyzer-scope/nsc-resolve-alias ns sNs) sNs) "cohost.core") (vs.analyzer-scope/core-inline? nm))))
 (defn vs-analyze-symbol [sym scope ns opts]
   (let [nm  (reader-symbol-name sym)
         sNs (reader-symbol-ns sym)
+        head? (= (.-allowUnresolved opts) "call-head")          ;; this symbol heads a call (vs-analyze-call)
         argc @call-head-argc                                    ;; 2 or 3: this symbol heads such a call (subs-call-name)
         _ac (if (= argc -1) nil (reset! call-head-argc -1))]    ;; taken here: every nested analysis reads -1
     (cond
       ;; clojure.core/<nm> on the default core's surface: the referred cohost.core var (surface-core-target)
-      (not (nil? (surface-core-target ns sNs nm)))
+      (not (nil? (surface-core-target ns sNs nm head?)))
         (vs-analyze-symbol (vs.reader-host/sym nm "cohost.core") scope ns opts)
+      ;; a call of a name Clojure's compiler inlines (vs.analyzer-scope/core-inline?), spelled cohost.core/<nm> or, inside
+      ;; core.clj itself, bare: the operation, clojure.core/<nm> as VS's own core compiles it
+      (and head? (not (nil? ns)) (core-inline-head? ns sNs nm scope))
+        (vs-analyze-symbol (vs.reader-host/sym nm "clojure.core") scope ns opts)
       ;; a `js/` name: the CLJS lowering's in a ClojureScript namespace (CLJS INTEROP, end of file); in a user namespace
       ;; one the artifact serves (vs.analyzer-scope/js-arm?, the JS-ARMS roster) or refused here, as Clojure refuses a
       ;; symbol nothing binds — bare or a call head, `(js/Uint8Array. 4)` too (L15 C1, C3; MEASURED before: `js/console`
@@ -274,7 +283,9 @@
         (let [localObj (scope-local scope nm)]
           (if localObj
             (make-local-node (vs.analyzer-scope/bind-slot localObj) nm)
-            (let [referred (cljs-reserved-route ns (cljs-string-route ns (vs.analyzer-scope/nsc-resolve ns nm)))]
+            (let [referred (cljs-reserved-route ns (cljs-string-route ns (if head?
+                                                                           (vs.analyzer-scope/nsc-resolve ns nm)
+                                                                           (vs.analyzer-scope/nsc-resolve-var ns nm))))]
               (if referred
                 (let [r (subs-call-name ns (num-full-name ns (text-full-name ns referred)) argc)]   ;; a referred index-of in chars (UP1 A1; CLJS routes already in `referred`); a referred subs called, its kernel row
                   (make-var-node (__vs-internId r) r))
@@ -1694,15 +1705,15 @@
   (let [v-ns (reader-symbol-ns var-sym)
         v-name (reader-symbol-name var-sym)]
     (cond
-      (and v-ns (not (nil? (surface-core-target ns v-ns v-name))))
-      (surface-core-target ns v-ns v-name)
+      (and v-ns (not (nil? (surface-core-target ns v-ns v-name false))))
+      (surface-core-target ns v-ns v-name false)
       v-ns
       (let [resolved (or (vs.analyzer-scope/nsc-resolve-alias ns v-ns) v-ns)]
         (if (and (or (= resolved "clojure.core") (= resolved "cljs.core")) (or (core-var? v-name) (core-macro-var-name? v-name)))
           v-name
           (str resolved "/" v-name)))
       ns
-      (let [referred (vs.analyzer-scope/nsc-resolve ns v-name)]
+      (let [referred (vs.analyzer-scope/nsc-resolve-var ns v-name)]
         (cond
           referred referred
           (core-var? v-name) v-name
@@ -27645,7 +27656,7 @@
     (vs.analyzer-scope/nsc-defs-has? ns n) (vs.reader-host/sym n (vs.analyzer-scope/nsc-name ns))
     ;; a cohost.core refer (the default core's surface) qualifies as Clojure spells it, clojure.core/<n>, which
     ;; surface-core-target reads back as the same var
-    (= (vs.analyzer-scope/nsc-resolve-refer ns n) (str "cohost.core/" n)) (vs.reader-host/sym n "clojure.core")
+    (= (vs.analyzer-scope/nsc-resolve-refer-var ns n) (str "cohost.core/" n)) (vs.reader-host/sym n "clojure.core")
     (not (nil? (vs.analyzer-scope/nsc-resolve-refer ns n))) (sq-split-qualified (vs.analyzer-scope/nsc-resolve-refer ns n))
     (and (sq-core? n) (vs.analyzer-scope/nsc-core-referred? ns n)) (vs.reader-host/sym n "clojure.core")
     :else (let [cls (java-class-symbol ns n)]

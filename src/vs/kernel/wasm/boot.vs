@@ -20156,7 +20156,7 @@
      ;; ($lk_mesh_imgchunk) and $lk_mesh_image's other-setter pass, which lacked it. MEASURED before (2026-12-23, pair
      ;; 149fe813939a249f): `(def st [1 2 3]) (println (pmap (fn [i] (nth st i)) [0 1]))` threw "nth: can't apply to
      ;; function" under `vs run`: `_start.r0` read as another setter of all 33 of a program's own leaves, so the image left
-     ;; them out and a worker read 0 for each. test/vs/worker_constants_test.vs
+     ;; them out and a worker read 0 for each. toolchain/wasm-threads/tests/progs/worker_constants.vs
      (wasm/defn- lk_rchunkp {:raw-memory true} [L x]
        (wasm/let [j 0 a 0 p 0]
          (wasm/set! j (wasm/- (wasm/- x (wasm/i32-load L :offset 36)) (wasm/i32-load L :offset 40)))

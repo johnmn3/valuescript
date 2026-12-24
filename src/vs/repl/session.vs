@@ -586,7 +586,7 @@
         base (nth sp 1)
         nsc (nsc-for cur)
         full (if nsp (let [a (vs.analyzer-scope/nsc-resolve-alias nsc nsp)] (if (string? a) a nsp)) nil)
-        rf (if nsp nil (vs.analyzer-scope/nsc-resolve-refer nsc nm))
+        rf (if nsp nil (vs.analyzer-scope/nsc-resolve-refer-var nsc nm))
         cands (if nsp [(str full "/" base)] [(str cur "/" nm) (if (string? rf) rf "") (str "user/" nm)])
         metas @ev/var-meta
         qn (some (fn [k] (if (contains? metas k) k nil)) cands)]

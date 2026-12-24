@@ -1146,19 +1146,20 @@
         mcN?  (or (body-has-mcn? fn) (body-has-arrmap? fn))   ;; interop .map mcN OR a map-array self/cap map → import u.mcN (CONDITIONAL)
         pc?   (body-has-predcall? fn)    ;; body has a prop-eq predicate call → import u.pc (CONDITIONAL)
         nb?   (body-has-nilbool? fn)    ;; body has a nil/bool VALUE → import r.bn/r.bb (CONDITIONAL)
-        wc?   (vs.jit-wasm/body-has-paramcall fn)   ;; body has a higher-order param-call (f acc x) → import u.W0..u.W3 (CONDITIONAL)
+        w8f   (vs.jit-wasm/w8-body-flags fn)   ;; the call bits of the body, one walk (jit_wasm.vs w8-flags)
+        wc?   (vs.jit-wasm/w8-flag? w8f 9)   ;; body has a higher-order param-call (f acc x) → import u.W0..u.W3 (CONDITIONAL)
         cl?   (vs.jit-wasm/w5-body-has-valuefn fn)  ;; body has a value-position closure → import u.C0..u.C4 (CONDITIONAL; native walker)
         ncond (+ (if mc? 1 0) (if r1? 1 0) (if mcN? 1 0) (if pc? 1 0))   ;; # conditional u.* imports before r.bn
         wcbase (+ 21 ncond (if nb? 2 0))       ;; u.W0 funcidx (after r.bn/r.bb)
         clbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0))  ;; u.C0 funcidx (after u.W0..3)
-        sym?  (vs.jit-wasm/body-has-symslice fn)    ;; body calls reader-symbol-name/reader-symbol-ns → import r.sn/r.sx (CONDITIONAL)
+        sym?  (vs.jit-wasm/w8-flag? w8f 5)    ;; body calls reader-symbol-name/reader-symbol-ns → import r.sn/r.sx (CONDITIONAL)
         symbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0))  ;; r.sn funcidx (after u.C0..4); r.sx = +1
         ;; Body builds an ANODE through a make-*-node call → import the ANODE ctor block
         ;; k.ac1..ac5 + k.amc (CONDITIONAL; a body without one imports none). acbase = the
         ;; k.ac1 funcidx; k.ac2 = acbase+1 … k.amc = acbase+5. The i32-field unbox
         ;; (var/var-ref/local id/slot) uses the INLINE w5-uni-unbox-i32 idiom (off+16
         ;; i32.load — value-identical to runtime_unbox_i32), so NO r.u import is needed.
-        ac?   (vs.jit-wasm/body-has-anode-ctor fn)
+        ac?   (vs.jit-wasm/w8-flag? w8f 6)
         acbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0))
         ;; Object model: a body calling a GET-family arm (hmHasArm/hmGetArm/vecNthArm/
         ;; vecGetArm) imports the 9-entry objmodel bundle (CONDITIONAL, after the ANODE
@@ -1169,7 +1170,7 @@
         ;; key codec and the index marshal (to-int-offset) inline over box_i32, so
         ;; neither needs a call-direct import.
         ;;
-        om?   (vs.jit-wasm/body-has-objmodel-arm fn)
+        om?   (vs.jit-wasm/w8-flag? w8f 1)
         ombase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0))
         ;; Intern/core-name (j3CoreName/coreName → runtime_core_name,
         ;; j3IsCoreId/isCoreId → runtime_is_core_id). CONDITIONAL, appended LAST after
@@ -1177,20 +1178,20 @@
         ;; cnbase = r.cn funcidx; r.ci = cnbase+1. Operand is an
         ;; INT32 block offset (the leaves take an internId id_off); result is a STRING|
         ;; NIL block (cn) or BOOL block (ci) offset → w6-mt-host, no rebox.
-        cn?   (vs.jit-wasm/body-has-corename fn)
+        cn?   (vs.jit-wasm/w8-flag? w8f 2)
         cnbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0) (if om? 9 0))
         ;; Form-READ discriminant: a body calling a form-read leaf
         ;; (formCount/jsLen/len/alen/formNth/jsNth/nth) imports runtime_is_slab_form so
         ;; the read arm can guard `is_slab_form(off) ? native : u.d1` — making the
         ;; read safe over a runtime-array HANDLE. CONDITIONAL, appended LAST after
         ;; r.cn/r.ci; a body without one imports none. sfbase = r.sf funcidx (1 import).
-        sf?   (vs.jit-wasm/body-has-formread fn)
+        sf?   (vs.jit-wasm/w8-flag? w8f 3)
         sfbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0) (if om? 9 0) (if cn? 2 0))
         ;; Unintern (id → STRING|NIL) → native runtime_unintern
         ;; (the reverse intern-table reader, a runtime.wasm export bound at io.r.un).
         ;; CONDITIONAL, appended LAST after r.sf; a body without one imports none. unbase = r.un
         ;; funcidx (1 import). Same id_off→offset shape as r.cn (no rebox).
-        un?   (vs.jit-wasm/body-has-unintern fn)
+        un?   (vs.jit-wasm/w8-flag? w8f 4)
         unbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0) (if om? 9 0) (if cn? 2 0) (if sf? 1 0))
         ;; Fn-node ctors: the fnc trailing block (k.fnn/fna/fnm) — appended LAST
         ;; (after r.un), gated on ac? (a fn-ctor body IS an anode-ctor body). fncbase = the
@@ -1201,14 +1202,14 @@
         ;; (r.su/sw/mm/scf/ew/ic/je; CONDITIONAL, appended after the ac? fnc block). strbase =
         ;; r.su funcidx; sw=+1 mm=+2 scf=+3 ew=+4 ic=+5 je=+6. The w5-emit-call string arms
         ;; fire ONLY on the mark (str-fi ≥ 0) — a frame without the block never emits them.
-        strop? (vs.jit-wasm/body-has-strop fn)
+        strop? (vs.jit-wasm/w8-flag? w8f 8)
         strbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0) (if om? 9 0) (if cn? 2 0) (if sf? 1 0) (if un? 1 0) (if ac? 4 0))
         ;; Body calls a grounded reader-control ctor (reader-keyword /
         ;; reader-wrap-symbol / reader-wrap-deref-await — w8-callee-in?'s READER_CTOR set) →
         ;; import the 3-entry rdc block (k.kw/ws/wd; CONDITIONAL, appended LAST
         ;; after the strop block so a body without one imports none).
         ;; rdcbase = k.kw funcidx; ws=+1, wd=+2.
-        rdc? (vs.jit-wasm/body-has-reader-ctor fn)
+        rdc? (vs.jit-wasm/w8-flag? w8f 7)
         rdcbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0) (if om? 9 0) (if cn? 2 0) (if sf? 1 0) (if un? 1 0) (if ac? 4 0) (if strop? 7 0))
         ;; Cursor byte ops: body has a cursor byte-op core-call → import the
         ;; 2-entry cursor block (r.pb/r.ab; appended LAST after the rdc block so
@@ -1225,7 +1226,7 @@
         eqbase (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0) (if om? 9 0) (if cn? 2 0) (if sf? 1 0) (if un? 1 0) (if ac? 4 0) (if strop? 7 0) (if rdc? 3 0) (if cur? 2 0))
         ;; A 7- or 8-arg static named call (not `str`, which folds) → import u.d7 + u.d8 (appended LAST, after r.qe).
         ;; w7base = u.d7's funcidx; u.d8 = w7base+1. w7?=false adds no imports.
-        w7? (vs.jit-wasm/body-has-call78 fn)
+        w7? (vs.jit-wasm/w8-flag? w8f 11)
         w7base (+ 21 ncond (if nb? 2 0) (if wc? 4 0) (if cl? 5 0) (if sym? 4 0) (if ac? 6 0) (if om? 9 0) (if cn? 2 0) (if sf? 1 0) (if un? 1 0) (if ac? 4 0) (if strop? 7 0) (if rdc? 3 0) (if cur? 2 0) (if eq? 1 0))
         ;; A VALUE-position IRSymRef (a host global such as core.vs vs--mk-async-iter's Symbol) → import h.V
         ;; getvar, the getvar channel that w5-emit-typed's symref arm reads through w5-getvar-fi. Without it

@@ -966,39 +966,6 @@
       (if (= kind 1) (frame-set-slot-string nm (+ hit 1) v) (frame-set-slot-offset nm (+ hit 1) v)))
     nm))
 
-;; the key slot of k among m's first n slots, or -1 (-map-index over a map still being written)
-(defn -map-index-upto [m k n]
-  (loop [i 0] (if (>= i n) -1 (if (= (frame-slot-string m i) k) i (recur (+ i 2))))))
-;; is s among the first k strings of the LIST-form l
-(defn -strlist-has-before? [l k s]
-  (loop [i 0] (if (< i k) (if (= (frame-slot-string l i) s) true (recur (+ i 1))) false)))
-;; m with every name r of names[0, upto) put to "<nsname>/<r>" — what -map-put of each in turn answers (a key m holds
-;; keeps its position, a new key appends, once), built as ONE map: the new keys are counted first and the frame sized
-;; for them, so every slot it holds is written (m's copied, the new keys and their values)
-(defn -map-put-refers [m names nsname upto]
-  (let [n (if (= 0 m) 0 (frame-count m))
-        fresh (loop [k 0 c 0]
-                (if (< k upto)
-                  (let [r (frame-slot-string names k)]
-                    (recur (+ k 1) (if (or (>= (-map-index m r) 0) (-strlist-has-before? names k r)) c (+ c 1))))
-                  c))
-        nm (frame-create -FORM-MAP-TK (+ n (* 2 fresh)))]
-    (loop [i 0]
-      (when (< i n)
-        (frame-set-slot-offset nm i (frame-slot-offset m i))
-        (recur (+ i 1))))
-    (loop [k 0 at n]
-      (when (< k upto)
-        (let [r (frame-slot-string names k)
-              hit (-map-index-upto nm r at)]
-          (if (< hit 0)
-            (do (frame-set-slot-string nm at r)
-                (frame-set-slot-string nm (+ at 1) (str nsname "/" r))
-                (recur (+ k 1) (+ at 2)))
-            (do (frame-set-slot-string nm (+ hit 1) (str nsname "/" r))
-                (recur (+ k 1) at))))))
-    nm))
-
 ;; ── SET-form scans ──────────────────────────────────────────────────────
 ;; a SET-form of STRING_LEAF names (the NSCTX defs set)
 (defn -nameset-new
@@ -1029,8 +996,14 @@
                   (= m 2) (bit-and w 65535)
                   (= m 3) (bit-and w 16777215)
                   :else w)]
-          (recur (+ i 1) (bit-and (bit-xor (* h 31) w) 16777215)))
-        h))))
+          ;; a word's top byte is folded back in, and the finished hash's high bits into the low ones a table's mask keeps:
+          ;; MEASURED before (2026-12-24, cohost.core's def names in 1,024 slots): the 24-bit mask dropped every fourth
+          ;; character and the low bits read only the first of each four, so a lookup compared 1.96 names, 42 at worst
+          ;; (now 1.35 and 7)
+          (recur (+ i 1) (bit-and (bit-xor (bit-xor (* h 31) (bit-and w 16777215))
+                                           (* (bit-and (bit-shift-right w 24) 255) 2654))
+                                  16777215)))
+        (let [a (bit-xor h (bit-shift-right h 7))] (bit-xor a (bit-shift-right a 13)))))))
 
 (defn -nameset-probe
   "the slot of name k in hashed name set s, or the empty slot k would take: open addressing from (-name-hash k), names
@@ -1177,25 +1150,118 @@
             found))))))
 
 ;; ── NsContext (NSCTX: 0 name · 1 aliases · 2 defs · 3 refers · 4 imports ·
-;;    5 jsModules · 6 gitDeps · 7 wasmModules · 8 witModules · 9 meta)
+;;    5 jsModules · 6 gitDeps · 7 wasmModules · 8 witModules · 9 meta · 10 the refers' index, THE REFERS' INDEX)
 (defn nsc-new [name]
-  (let [x (frame-create -NSCTX-TK 10)]
+  (let [x (frame-create -NSCTX-TK 11)]
     (frame-set-slot-string x 0 (if (nil? name) "user" name))
     (loop [i 1]
-      (when (< i 10)
+      (when (< i 11)
         (frame-set-slot-offset x i 0)
         (recur (+ i 1))))
     x))
 (defn nsc-name [ns] (frame-slot-string (-nx ns) 0))
 (defn nsc-defs-has? [ns nm] (-nameset-has? (frame-slot-offset (-nx ns) 2) nm))
 (defn nsc-resolve-alias [ns alias] (-map-get-str (frame-slot-offset (-nx ns) 1) alias))
-(defn nsc-resolve-refer [ns sym] (-map-get-str (frame-slot-offset (-nx ns) 3) sym))
+;; THE REFERS' INDEX (NSCTX slot 10): a refer's name -> where it stands in the refers map, by one probe chain, as the
+;; defs set is asked (-nameset-has?). The map (slot 3) keeps the refers in order for nsc-refers-text. MEASURED before
+;; (2026-12-24, the dev image of pair 7f39dc69, a session): every source on THE DEFAULT CORE refers cohost.core's 646
+;; publics, and each name the analyzer resolved scanned them by content — 907 us a miss, 1,239 us a hit at 600 of 646,
+;; 549 ms to build the map; through the index 33 us a miss. An entry is two slots, the name and an int: 0 for an empty
+;; one, else (position + 1) * 2, plus 1 for a name core-inlined? answers
+(def -REFIX-TK 0x52495831)                                       ;; 'RIX1' (odd: never leaf-like)
+(defn -refix-new [cap]                                           ;; cap entries, a power of two; every slot written
+  (let [x (frame-create -REFIX-TK (+ 1 (* 2 cap)))]
+    (frame-set-slot-int x 0 0)
+    (loop [i 1]
+      (when (<= i (* 2 cap))
+        (frame-set-slot-offset x i 0)
+        (frame-set-slot-int x (+ i 1) 0)
+        (recur (+ i 2))))
+    x))
+(defn -refix-probe [x k]                                         ;; k's name slot, or the empty one k would take
+  (let [m (- (bit-shift-right (frame-count x) 1) 1)]
+    (loop [j (bit-and (-name-hash k) m)]
+      (let [i (+ 1 (* 2 j))]
+        (if (= 0 (frame-slot-int x (+ i 1)))
+          i
+          (if (= (frame-slot-string x i) k) i (recur (bit-and (+ j 1) m))))))))
+(defn -refix-put! [x k e]                                        ;; k's entry is e; x has room (-refix-room)
+  (let [i (-refix-probe x k)]
+    (when (= 0 (frame-slot-int x (+ i 1)))
+      (frame-set-slot-string x i k)
+      (frame-set-slot-int x 0 (+ (frame-slot-int x 0) 1)))
+    (frame-set-slot-int x (+ i 1) e)
+    nil))
+(defn -refix-room [x more]                                       ;; x (0: none) with room for more names, at most half full
+  (let [n (if (= 0 x) 0 (frame-slot-int x 0))
+        cap (if (= 0 x) 0 (bit-shift-right (frame-count x) 1))]
+    (if (<= (* 2 (+ n more)) cap)
+      x
+      (let [g (-refix-new (loop [c 16] (if (>= c (* 2 (+ n more))) c (recur (* 2 c)))))]
+        (loop [i 1]
+          (when (<= i (* 2 cap))
+            (when (not (= 0 (frame-slot-int x (+ i 1))))
+              (-refix-put! g (frame-slot-string x i) (frame-slot-int x (+ i 1))))
+            (recur (+ i 2))))
+        g))))
+(defn -refix-get [x k]                                           ;; k's entry, 0 when k is not referred
+  (if (= 0 x) 0 (frame-slot-int x (+ (-refix-probe x k) 1))))
+;; THE NAMES CLOJURE'S COMPILER INLINES: core.clj's fns whose definition carries :inline (1.12.0's, less the array casts
+;; its definline makes). (+ a b) compiles on the JVM to Numbers.add(a, b) and never reads the var #'+, so a redefinition
+;; of one does not reach a call of it. On THE DEFAULT CORE such a call therefore compiles as it does under VS's own core
+;; — the operation, not a call of core.clj's fn over the shim's fn over the operation — and the name in any other
+;; position, or #'+, is still cohost.core's var (nsc-resolve-refer-var). MEASURED before (2026-12-24, pair 7f39dc69, ns a
+;; call, VS's own core / the default core): quot 123 / 1,418, min 122 / 1,702, (= c \a) 90 / 3,018, get 2,257 / 6,390, and
+;; mod, core.clj's fn over them, 6 / 4,068 (docs/receipts/2026-12-24-merge-pair/default-core-ops.txt)
+(def core-inlines-text
+  (str "nil? identical? = compare int < inc' inc +' + *' * / -' - <= > >= == max min abs dec' dec zero? count "
+       "nth pos? neg? unchecked-inc-int unchecked-inc unchecked-dec-int unchecked-dec unchecked-negate-int "
+       "unchecked-negate unchecked-add-int unchecked-add unchecked-subtract-int unchecked-subtract "
+       "unchecked-multiply-int unchecked-multiply unchecked-divide-int unchecked-remainder-int quot rem bit-not "
+       "bit-and bit-or bit-xor bit-and-not bit-shift-left bit-shift-right unsigned-bit-shift-right get boolean "
+       "reduced? num long float double short byte char unchecked-byte unchecked-short unchecked-char "
+       "unchecked-int unchecked-long unchecked-float unchecked-double alength aclone aget aset float-array "
+       "boolean-array byte-array char-array short-array double-array object-array int-array long-array NaN? "
+       "infinite?"))
+(def core-inlines (atom 0))                                      ;; the names above as a hashed set, made once
+(defn core-inline? [nm]
+  (let [s @core-inlines
+        s (if (= 0 s)
+            (let [t core-inlines-text
+                  n (string-length t)
+                  g (loop [i 0 from 0 g (-nameset-new 256)]
+                      (if (> i n)
+                        g
+                        (if (if (= i n) true (= (subs t i (+ i 1)) " "))
+                          (recur (+ i 1) (+ i 1) (-nameset-add g (subs t from i)))
+                          (recur (+ i 1) from g))))]
+              (reset! core-inlines g)
+              g)
+            s)]
+    (-nameset-has? s nm)))
+(defn core-inlined? [nsname nm] (if (= nsname "cohost.core") (core-inline? nm) false))
+;; the var a refer names, whatever the position: #'x, x as a value
+(defn nsc-resolve-refer-var [ns sym]
+  (let [x (-nx ns)
+        e (-refix-get (frame-slot-offset x 10) sym)]
+    (if (= 0 e) nil (frame-slot-string (frame-slot-offset x 3) (bit-shift-right e 1)))))
+;; the refer a call head names, nil for an inlined core name — "is this name the core's?" to every asker that reads nil so
+(defn nsc-resolve-refer [ns sym]
+  (let [x (-nx ns)
+        e (-refix-get (frame-slot-offset x 10) sym)]
+    (if (= 0 e)
+      nil
+      (if (= 1 (bit-and e 1)) nil (frame-slot-string (frame-slot-offset x 3) (bit-shift-right e 1))))))
 (defn nsc-import-get [ns nm] (-map-get-str (frame-slot-offset (-nx ns) 4) nm))
 ;; resolve — `defs.has(sym) ? name/sym : refers[sym] || null`
 (defn nsc-resolve [ns sym]
   (if (nsc-defs-has? ns sym)
     (str (nsc-name ns) "/" sym)
     (nsc-resolve-refer ns sym)))
+(defn nsc-resolve-var [ns sym]                                   ;; nsc-resolve over nsc-resolve-refer-var
+  (if (nsc-defs-has? ns sym)
+    (str (nsc-name ns) "/" sym)
+    (nsc-resolve-refer-var ns sym)))
 ;; the aliases as "a t a t …" text — what the analyzer hands vs.core at run time (analyzer.vs ns-load-form, UP1 finish
 ;; unit 4: the run-time *ns*'s aliases)
 (defn nsc-aliases-text [ns]
@@ -1251,13 +1317,45 @@
     (frame-set-slot-offset x 1 (-map-put (frame-slot-offset x 1) alias target 1))
     nil))
 (defn nsc-add-refer! [ns sym qn]
-  (let [x (-nx ns)]
-    (frame-set-slot-offset x 3 (-map-put (frame-slot-offset x 3) sym qn 1))
+  (let [x (-nx ns)
+        m (frame-slot-offset x 3)
+        ix (-refix-room (frame-slot-offset x 10) 1)
+        e (-refix-get ix sym)
+        p (if (= 0 e) (if (= 0 m) 0 (frame-count m)) (- (bit-shift-right e 1) 1))]
+    (-refix-put! ix sym (+ (* 2 (+ p 1)) (if (if (= qn (str "cohost.core/" sym)) (core-inline? sym) false) 1 0)))
+    (frame-set-slot-offset x 10 ix)
+    (frame-set-slot-offset x 3 (-map-put m sym qn 1))
     nil))
-;; addRefer for each name of names[0, upto) (a LIST-form), to "<nsname>/<name>", in one map build (-map-put-refers)
+;; addRefer for each name of names[0, upto) (a LIST-form), to "<nsname>/<name>": the refers map built once. A name the map
+;; holds keeps its position and a new one appends, once: the index hands out the positions first, so the frame is sized
+;; for them and every slot it holds is written (the map's copied, then each name's own two)
 (defn nsc-add-refers! [ns nsname names upto]
-  (let [x (-nx ns)]
-    (frame-set-slot-offset x 3 (-map-put-refers (frame-slot-offset x 3) names nsname upto))
+  (let [x (-nx ns)
+        m (frame-slot-offset x 3)
+        n (if (= 0 m) 0 (frame-count m))
+        ix (-refix-room (frame-slot-offset x 10) upto)
+        end (loop [k 0 at n]
+              (if (< k upto)
+                (let [r (frame-slot-string names k)
+                      e (-refix-get ix r)
+                      p (if (= 0 e) at (- (bit-shift-right e 1) 1))]
+                  (-refix-put! ix r (+ (* 2 (+ p 1)) (if (core-inlined? nsname r) 1 0)))
+                  (recur (+ k 1) (if (= 0 e) (+ at 2) at)))
+                at))
+        nm (frame-create -FORM-MAP-TK end)]
+    (loop [i 0]
+      (when (< i n)
+        (frame-set-slot-offset nm i (frame-slot-offset m i))
+        (recur (+ i 1))))
+    (loop [k 0]
+      (when (< k upto)
+        (let [r (frame-slot-string names k)
+              p (- (bit-shift-right (-refix-get ix r) 1) 1)]
+          (frame-set-slot-string nm p r)
+          (frame-set-slot-string nm (+ p 1) (str nsname "/" r)))
+        (recur (+ k 1))))
+    (frame-set-slot-offset x 10 ix)
+    (frame-set-slot-offset x 3 nm)
     nil))
 (defn nsc-add-import! [ns nm qn]
   (let [x (-nx ns)]

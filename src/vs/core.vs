@@ -240,7 +240,7 @@
 (declare prog-h-hof-apply prog-h-hof-applyv prog-h-hof-bitfn? prog-h-hof-cat prog-h-hof-lzapply-afn prog-h-hof-lzmapn prog-h-hof-lzsrcs)
 (declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfdone prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
 (declare prog-h-host-unseqable? prog-h-ident-key? prog-h-idrop-count prog-h-int-cast prog-h-interleave prog-h-jdouble-small)
-(declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
+(declare prog-h-cast-num prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
 (declare prog-h-misc-join prog-h-misc-last-slash prog-h-ns-intern! prog-h-nth-method prog-h-nth-unsupported prog-h-nth-unsupported?)
 (declare prog-h-iface-method prog-h-implements? prog-h-reduce3 prog-h-reduce2)
@@ -6289,7 +6289,15 @@
 ;; char-escape-string / char-name-string answer as Clojure's maps do when called (nil for any other char); the
 ;; roster (core_vars.vs) names both, so a program's call resolves.
 (defn prog--char?--1 [x] (rt-char? x))
-(defn prog--char--1 [x] (if (rt-char? x) x (rt-char-of-code x)))
+;; a number is range-checked before it is made an int, as short's is: MEASURED before (2026-12-24), (char 2147483648.0) ended
+;; the program — rt-char-of-code reads its operand with a trapping truncation — where the JVM throws
+(defn prog--char--1 [x]
+  (if (rt-char? x)
+    x
+    (let [v (prog-h-cast-num x)]
+      (if (if (rt-nan? v) true (if (> v 1114111) true (< v 0)))
+        (throw (prog-h-throwable "java.lang.IllegalArgumentException" (rt-scat "Value out of range for char: " (prog-h-jnum-str v))))
+        (rt-char-of-code (rt-trunc v))))))
 (defn prog--char-escape-string--1 [c]
   (cond (= c \newline) "\\n" (= c \tab) "\\t" (= c \return) "\\r" (= c \") "\\\"" (= c \\) "\\\\"
         (= c \formfeed) "\\f" (= c \backspace) "\\b" :else nil))

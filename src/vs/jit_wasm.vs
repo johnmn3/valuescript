@@ -18599,16 +18599,19 @@
    [0x4e4e4557 "IRNew" [["classId" "i32"] ["args" "ref"]]]])
 (def ir-node-shape-count 26)
 ;; the shape INDEX of a typekey (the table's row), -1 when the typekey is not an IR node's
+;; (the common shapes first, and what is no IR typekey — 'N' leads every one — at the first test)
 (defn ir-node-shape-index [tk]
   (cond
+    (not (= (bit-and tk -16777216) 0x4e000000)) -1
+    (= tk 0x4e43414c) 5  ;; IRCall
+    (= tk 0x4e53594d) 2  ;; IRSymRef
     (= tk 0x4e4c4954) 0  ;; IRLiteral
     (= tk 0x4e4c4f43) 1  ;; IRLocal
-    (= tk 0x4e53594d) 2  ;; IRSymRef
-    (= tk 0x4e565246) 3  ;; IRVarRef
-    (= tk 0x4e4e5320) 4  ;; IRNs
-    (= tk 0x4e43414c) 5  ;; IRCall
+    (= tk 0x4e4c4554) 17 ;; IRLet
     (= tk 0x4e494620) 6  ;; IRIf
     (= tk 0x4e444f20) 7  ;; IRDo
+    (= tk 0x4e565246) 3  ;; IRVarRef
+    (= tk 0x4e4e5320) 4  ;; IRNs
     (= tk 0x4e4d4150) 8  ;; IRMap
     (= tk 0x4e564543) 9  ;; IRVector
     (= tk 0x4e534554) 10 ;; IRSet
@@ -18618,7 +18621,6 @@
     (= tk 0x4e4a5320) 14 ;; IRJsStar
     (= tk 0x4e444546) 15 ;; IRDef
     (= tk 0x4e464e20) 16 ;; IRFn
-    (= tk 0x4e4c4554) 17 ;; IRLet
     (= tk 0x4e4c5020) 18 ;; IRLoop
     (= tk 0x4e4c464e) 19 ;; IRLetfn
     (= tk 0x4e524543) 20 ;; IRRecur
@@ -18631,14 +18633,16 @@
 ;; (typekey, field name) -> (slot << 2) | kind (0 i32 · 1 ref · 2 ref-handle · 3 i32n), -1 when the shape has no such field
 (defn ir-node-field [tk name]
   (cond
+    (not (= (bit-and tk -16777216) 0x4e000000)) -1
+    (= tk 0x4e43414c) (cond (= name "fn") 1 (= name "args") 5 :else -1)   ;; IRCall
+    (= tk 0x4e53594d) (cond (= name "internId") 0 :else -1)   ;; IRSymRef
     (= tk 0x4e4c4954) (cond (= name "value") 0 (= name "kind") 4 (= name "valueHi") 8 :else -1)   ;; IRLiteral
     (= tk 0x4e4c4f43) (cond (= name "slot") 0 :else -1)   ;; IRLocal
-    (= tk 0x4e53594d) (cond (= name "internId") 0 :else -1)   ;; IRSymRef
-    (= tk 0x4e565246) (cond (= name "internId") 0 :else -1)   ;; IRVarRef
-    (= tk 0x4e4e5320) (cond (= name "nameId") 0 :else -1)   ;; IRNs
-    (= tk 0x4e43414c) (cond (= name "fn") 1 (= name "args") 5 :else -1)   ;; IRCall
+    (= tk 0x4e4c4554) (cond (= name "bindings") 1 (= name "body") 5 :else -1)   ;; IRLet
     (= tk 0x4e494620) (cond (= name "test") 1 (= name "then") 5 (= name "else") 9 :else -1)   ;; IRIf
     (= tk 0x4e444f20) (cond (= name "forms") 1 :else -1)   ;; IRDo
+    (= tk 0x4e565246) (cond (= name "internId") 0 :else -1)   ;; IRVarRef
+    (= tk 0x4e4e5320) (cond (= name "nameId") 0 :else -1)   ;; IRNs
     (= tk 0x4e4d4150) (cond (= name "keys") 1 (= name "vals") 5 :else -1)   ;; IRMap
     (= tk 0x4e564543) (cond (= name "items") 1 :else -1)   ;; IRVector
     (= tk 0x4e534554) (cond (= name "items") 1 :else -1)   ;; IRSet
@@ -18648,7 +18652,6 @@
     (= tk 0x4e4a5320) (cond (= name "template") 1 (= name "args") 5 :else -1)   ;; IRJsStar
     (= tk 0x4e444546) (cond (= name "nameId") 0 (= name "init") 5 (= name "meta") 9 :else -1)   ;; IRDef
     (= tk 0x4e464e20) (cond (= name "params") 1 (= name "body") 5 (= name "meta") 10 (= name "selfSlot") 12 (= name "variadic") 16 :else -1)   ;; IRFn
-    (= tk 0x4e4c4554) (cond (= name "bindings") 1 (= name "body") 5 :else -1)   ;; IRLet
     (= tk 0x4e4c5020) (cond (= name "bindings") 1 (= name "body") 5 (= name "budget") 11 :else -1)   ;; IRLoop
     (= tk 0x4e4c464e) (cond (= name "bindings") 1 (= name "body") 5 :else -1)   ;; IRLetfn
     (= tk 0x4e524543) (cond (= name "args") 1 :else -1)   ;; IRRecur
@@ -18986,10 +18989,14 @@
 ;; slab block it is: a node that is not a node block has no fields (nil), a
 ;; vector that is not a 'list' FORM (after the INT32-box unwrap) has no
 ;; elements (nil / 0).
+;; the shape is asked once: ir-node-field answers -1 for a block that is no node, and -ir-slab-get nil for -1. MEASURED
+;; before (2026-12-24, usermanager's harvest session sampled 565 times over 70 s): ir-get was on 21 % of the stacks —
+;; ir-node-shape-index 10 %, a walk of the 26 typekeys to learn that the node is one, then ir-node-field 7 %, the same
+;; walk again
 (defn ir-get [node fieldName]
   (if (nil? node)
     nil
-    (if (-ir-node-block? node) (-ir-slab-get node fieldName) nil)))   ;; the node IS the block
+    (if (= 0 node) nil (-ir-slab-get node fieldName))))   ;; the node IS the block
 
 (defn ir-nth [vec0 i]
   (if (nil? vec0) nil (-ir-slab-nth vec0 i)))
@@ -19932,13 +19939,12 @@
 ;; and it is the only implementation, on both legs. Each recognizer drives a CONDITIONAL
 ;; import, so a body without the shape stays byte-identical (the fixed-point property).
 ;;
-;;   • w8-walk descends every ref field of every type (the w6nb-walk skeleton) with the hit
-;;     selected by an INTEGER mode (plain data, like w9-walk's `which`): 0 = the SHORT callee
-;;     name (-wcnm, after the last '/') is in name set `which`; 1 = a param-call (the callee is NOT a
-;;     static IRSymRef: an IRLocal with a NON-NEGATIVE slot — a fn-valued param/local; a
-;;     negative slot is the self-ref — or any other node, a computed fn value); 2 = a big call
-;;     (more than six args AND a static IRSymRef callee — argc ≥ 7 needs the wxc spread). A
-;;     non-node entry answers false (the JS getTypeName → nil case); let inits are not walked.
+;;   • w8-flags descends every ref field of every type (the w6nb-walk skeleton) once and ORs the bits its calls set:
+;;     0 .. 8 = the SHORT callee name (-wcnm, after the last '/') is in that name set (w8-callee-in?); 9 = a param-call
+;;     (the callee is NOT a static IRSymRef: an IRLocal with a NON-NEGATIVE slot — a fn-valued param/local; a
+;;     negative slot is the self-ref — or any other node, a computed fn value); 10 = a big call (more than six args AND
+;;     a static IRSymRef callee — argc ≥ 7 needs the wxc spread); 11 = a 7- or 8-arg static call; 12 = one past u.d8 that
+;;     takes the spread. A non-node entry sets none (the JS getTypeName → nil case); let inits are not walked.
 ;;   • the name sets are string compares (w8-callee-in?), one per callee-name Set of the JS
 ;;     recognizers, selected by an integer.
 ;;   • scanread-scratch-count: 9 when the body has a scan-read leaf, else 0
@@ -20072,85 +20078,85 @@
           (= nm "json-stringify") true
           (= nm "jit-json-stringify") true
           :else false)))
-(defn w8-hit? [n mode which]
-  (if (= mode 0)
-    (w8-callee-in? (-wcnm n) which)
-    (let [f   (ir-get n "fn")
-          ftk (ir-type-key f)]
-      (if (= mode 1)
-        (if (= ftk 0)
-          false                                                  ;; no callee node → not a param-call
-          (if (= ftk 0x4e53594d)
-            false                                                ;; a static IRSymRef → a named call
-            (if (= ftk 0x4e4c4f43)
-              (>= (ir-get f "slot") 0)                       ;; IRLocal: a fn-valued param/local; negative = the self-ref
-              true)))                                            ;; any other node: a computed fn value
-        (if (= mode 2)
-          (if (> (ir-call-argc n) 6)                             ;; mode 2: a wide call …
-            (= ftk 0x4e53594d)                                   ;; … with a static IRSymRef callee
-            false)
-          (if (= mode 4)
-            (if (> (ir-call-argc n) 8)                           ;; mode 4: a static call past u.d8 that takes the spread —
-              (if (= ftk 0x4e53594d)                             ;; not `str` / a js-obj (they fold), not a scalar op (inline)
+(defn w8-name-flags [nm]                                ;; bit i: nm is in name set i, 0 .. 8
+  ;; every name of the sets is 6 characters or longer and, but unintern, has its first '-' at 2 .. 6, 9 or 11: any
+  ;; other name — most of a program's calls — is in none, and compared with none
+  (if (< (string-length nm) 6)
+    0
+    (let [p (.indexOf nm "-")]
+      (if (if (< p 0) (= nm "unintern") (or (and (>= p 2) (<= p 6)) (= p 9) (= p 11)))
+        (loop [i 0 f 0]
+          (if (< i 9)
+            (recur (+ i 1) (if (w8-callee-in? nm i) (bit-or f (bit-shift-left 1 i)) f))
+            f))
+        0))))
+(defn w8-call-flags [n]                                 ;; an IRCall's own bits
+  (let [f    (ir-get n "fn")
+        ftk  (ir-type-key f)
+        sym? (= ftk 0x4e53594d)
+        argc (if sym? (ir-call-argc n) 0)]
+    (if sym?
+      (bit-or (w8-name-flags (-wcnm n))
+              ;; 10: a wide call with a static IRSymRef callee · 11: a 7- or 8-arg static call — `str` too: it is one call
+              ;; through u.d7/u.d8 when the frame has them (w5-emit-call's uni arm, FIXES-d2a.md D2b) and folds only
+              ;; without them, and the fold re-renders its nested results (MEASURED on fa268d80: (str 1 (byte 1) 2 (byte
+              ;; 1) 3 (byte 1) 4) was [49 50 51 52], the 0x01-led pieces read as symbols; str_bytes_test
+              ;; every-operand-count, 7 and 8 operands) · 12: a static call past u.d8 that takes the spread — not `str` /
+              ;; a js-obj (they fold), not a scalar op (inline)
+              (if (> argc 6) 1024 0)
+              (if (or (= argc 7) (= argc 8)) 2048 0)
+              (if (> argc 8)
                 (let [cn (-wcnm n)]
-                  (not (or (= (call-core-name n) "str") (= cn "js-obj") (w7i-scalar-op? cn))))
-                false)
-              false)
-            ;; mode 3: a 7- or 8-arg static call — `str` too: it is one call through u.d7/u.d8 when the frame has them
-            ;; (w5-emit-call's uni arm, FIXES-d2a.md D2b) and folds only without them, and the fold re-renders its
-            ;; nested results (MEASURED on fa268d80: (str 1 (byte 1) 2 (byte 1) 3 (byte 1) 4) was [49 50 51 52], the
-            ;; 0x01-led pieces read as symbols; str_bytes_test every-operand-count, 7 and 8 operands)
-            (let [argc (ir-call-argc n)]
-              (if (or (= argc 7) (= argc 8))
-                (= ftk 0x4e53594d)
-                false))))))))
-(declare w8-walk)
-;; w8-seq carries the SAME count-polymorphism as w6nb-seq above — its `(w8-walk c
-;; mode which)` fallback is the "no elements ⇒ walk it as one node" arm — so it
-;; needs the same total count.
-(defn w8-seq [c mode which]
+                  (if (or (= (call-core-name n) "str") (= cn "js-obj") (w7i-scalar-op? cn)) 0 4096))
+                0))
+      ;; 9: no callee node (0) is no param-call; an IRLocal a fn-valued param/local, its slot negative the self-ref; any
+      ;; other node a computed fn value
+      (if (= ftk 0)
+        0
+        (if (= ftk 0x4e4c4f43)
+          (if (>= (ir-get f "slot") 0) 512 0)
+          512)))))
+(declare w8-flags)
+;; w8-seq carries the SAME count-polymorphism as w6nb-seq above — its `(w8-flags c acc)` fallback is the "no elements ⇒
+;; walk it as one node" arm — so it needs the same total count.
+(defn w8-seq [c acc]
   (let [n (if (w8j-number? c) (ir-count c) 0)]
     (if (> n 0)
-      (loop [i 0]
-        (if (< i n)
-          (if (w8-walk (ir-nth c i) mode which) true (recur (inc i)))
-          false))
-      (w8-walk c mode which))))
-(defn w8-walk [n mode which]
+      (loop [i 0 a acc]
+        (if (< i n) (recur (inc i) (w8-flags (ir-nth c i) a)) a))
+      (w8-flags c acc))))
+(defn w8-flags [n acc]                                  ;; acc with the bits of n's subtree
   (let [tn (ir-type-key n)]
     (cond
-      (= tn 0x4e43414c) (if (w8-hit? n mode which)                                                                   ;; IRCall: the hit, else fn + args
-                          true
-                          (or (w8-seq (ir-get n "fn") mode which) (w8-seq (ir-get n "args") mode which)))
-      (= tn 0x4e4c4554) (or (w8-seq (ir-get n "bindings") mode which) (w8-seq (ir-get n "body") mode which))   ;; IRLet
-      (= tn 0x4e4c5020) (or (w8-seq (ir-get n "bindings") mode which) (w8-seq (ir-get n "body") mode which))   ;; IRLoop
-      (= tn 0x4e494620) (or (w8-seq (ir-get n "test") mode which) (w8-seq (ir-get n "then") mode which)
-                            (w8-seq (ir-get n "else") mode which))                                                    ;; IRIf
-      (= tn 0x4e444f20) (w8-seq (ir-get n "forms") mode which)                                                       ;; IRDo
-      (= tn 0x4e524543) (w8-seq (-ir-args n) mode which)                                                        ;; IRRecur
-      (= tn 0x4e564543) (w8-seq (ir-get n "items") mode which)                                                       ;; IRVector
-      (= tn 0x4e534554) (w8-seq (ir-get n "items") mode which)                                                       ;; IRSet
-      (= tn 0x4e4d4150) (or (w8-seq (ir-get n "keys") mode which) (w8-seq (ir-get n "vals") mode which))         ;; IRMap
-      (= tn 0x4e494e54) (if (and (= mode 1) (w6-fn-call-method? n))                                                   ;; IRInterop: `(.call f this a …)` is a
-                          true                                                                                          ;; param-call (w6-emit-fn-call-method → u.W<argc>)
-                          (or (w8-seq (ir-get n "target") mode which) (w8-seq (-ir-args n) mode which)))              ;; else target + args
-      (= tn 0x4e4e4557) (w8-seq (ir-get n "args") mode which)                                                        ;; IRNew
-      (= tn 0x4e534221) (or (w8-seq (ir-get n "target") mode which) (w8-seq (ir-get n "val") mode which))        ;; IRSetBang
-      (= tn 0x4e464e20) (or (w8-seq (ir-get n "params") mode which) (w8-seq (ir-get n "body") mode which)
-                            (w8-seq (ir-get n "meta") mode which))                                                    ;; IRFn
-      (= tn 0x4e444546) (or (w8-seq (ir-get n "init") mode which) (w8-seq (ir-get n "meta") mode which))         ;; IRDef
-      (= tn 0x4e545259) (or (w8-seq (ir-get n "body") mode which) (w8-seq (ir-get n "catches") mode which)
-                            (w8-seq (ir-get n "finally") mode which))                                                 ;; IRTry
-      (= tn 0x4e434154) (w8-seq (ir-get n "body") mode which)                                                        ;; IRCatch
-      (= tn 0x4e544852) (w8-seq (ir-get n "expr") mode which)                                                        ;; IRThrow
-      (= tn 0x4e415754) (w8-seq (ir-get n "expr") mode which)                                                        ;; IRJsAwait
-      (= tn 0x4e515420) (w8-seq (ir-get n "form") mode which)                                                        ;; IRQuote
-      (= tn 0x4e4a5320) (or (w8-seq (ir-get n "template") mode which) (w8-seq (ir-get n "args") mode which))     ;; IRJsStar
-      (= tn 0x4e4c464e) (or (w8-seq (ir-get n "bindings") mode which) (w8-seq (ir-get n "body") mode which))     ;; IRLetfn
-      :else false)))                                                                                                      ;; IRSymRef / IRLocal / IRVarRef / IRNs / not a node
-(defn w8-body [node mode which]
-  (w8-walk (ir-get node "body") mode which))
-(defn body-has-scanread [node] (w8-body node 0 0))          ;; sr arm ON
+      (= tn 0x4e43414c) (w8-seq (ir-get n "args") (w8-seq (ir-get n "fn") (bit-or acc (w8-call-flags n))))   ;; IRCall: its own, fn, args
+      (= tn 0x4e4c4554) (w8-seq (ir-get n "body") (w8-seq (ir-get n "bindings") acc))   ;; IRLet
+      (= tn 0x4e4c5020) (w8-seq (ir-get n "body") (w8-seq (ir-get n "bindings") acc))   ;; IRLoop
+      (= tn 0x4e494620) (w8-seq (ir-get n "else") (w8-seq (ir-get n "then") (w8-seq (ir-get n "test") acc)))   ;; IRIf
+      (= tn 0x4e444f20) (w8-seq (ir-get n "forms") acc)   ;; IRDo
+      (= tn 0x4e524543) (w8-seq (-ir-args n) acc)   ;; IRRecur
+      (= tn 0x4e564543) (w8-seq (ir-get n "items") acc)   ;; IRVector
+      (= tn 0x4e534554) (w8-seq (ir-get n "items") acc)   ;; IRSet
+      (= tn 0x4e4d4150) (w8-seq (ir-get n "vals") (w8-seq (ir-get n "keys") acc))   ;; IRMap
+      (= tn 0x4e494e54) (w8-seq (-ir-args n) (w8-seq (ir-get n "target")   ;; IRInterop: `(.call f this a …)`
+                                                     (if (w6-fn-call-method? n) (bit-or acc 512) acc)))  ;; is a param-call (w6-emit-fn-call-method)
+      (= tn 0x4e4e4557) (w8-seq (ir-get n "args") acc)   ;; IRNew
+      (= tn 0x4e534221) (w8-seq (ir-get n "val") (w8-seq (ir-get n "target") acc))   ;; IRSetBang
+      (= tn 0x4e464e20) (w8-seq (ir-get n "meta") (w8-seq (ir-get n "body") (w8-seq (ir-get n "params") acc)))   ;; IRFn
+      (= tn 0x4e444546) (w8-seq (ir-get n "meta") (w8-seq (ir-get n "init") acc))   ;; IRDef
+      (= tn 0x4e545259) (w8-seq (ir-get n "finally") (w8-seq (ir-get n "catches") (w8-seq (ir-get n "body") acc)))   ;; IRTry
+      (= tn 0x4e434154) (w8-seq (ir-get n "body") acc)   ;; IRCatch
+      (= tn 0x4e544852) (w8-seq (ir-get n "expr") acc)   ;; IRThrow
+      (= tn 0x4e415754) (w8-seq (ir-get n "expr") acc)   ;; IRJsAwait
+      (= tn 0x4e515420) (w8-seq (ir-get n "form") acc)   ;; IRQuote
+      (= tn 0x4e4a5320) (w8-seq (ir-get n "args") (w8-seq (ir-get n "template") acc))   ;; IRJsStar
+      (= tn 0x4e4c464e) (w8-seq (ir-get n "body") (w8-seq (ir-get n "bindings") acc))   ;; IRLetfn
+      :else acc)))   ;; IRSymRef / IRLocal / IRVarRef / IRNs / not a node
+;; the body's bits, one walk: what a frame asks of a body (wuni-module-for, uni-module) it reads out of one answer.
+;; MEASURED before (2026-12-24, usermanager's harvest session sampled 565 times): 10 % of its time was this walk, made
+;; anew for each of the 13 questions, nine of them comparing every call's name with up to 58 strings
+(defn w8-body-flags [node] (w8-flags (ir-get node "body") 0))
+(defn w8-flag? [flags bit] (not (= 0 (bit-and flags (bit-shift-left 1 bit)))))
+(defn body-has-scanread [node] (w8-flag? (w8-body-flags node) 0))          ;; sr arm ON
 (defn scanread-scratch-count [node] (if (body-has-scanread node) 9 0))    ;; SCANREAD_SCRATCH
 ;; does this defn's body call (vs.core/rt-scan16 …) anywhere? (the v128 local's gate in
 ;; -wuni-local-bytes-from). Its own walk — w8-callee-in?'s mode sets are the scanread /
@@ -20160,18 +20166,9 @@
   (or (and (= (ir-type-key node) 0x4e43414c) (= (w5-rung-op node) 69))
       (let [n (ir-count node)]
         (loop [i 0] (if (< i n) (if (w5-body-scan16? (ir-nth node i)) true (recur (inc i))) false)))))
-(defn body-has-objmodel-arm [node] (w8-body node 0 1))
-(defn body-has-corename [node] (w8-body node 0 2))          ;; cn arm ON
-(defn body-has-formread [node] (w8-body node 0 3))
-(defn body-has-unintern [node] (w8-body node 0 4))          ;; un arm ON
-(defn body-has-symslice [node] (w8-body node 0 5))
-(defn body-has-anode-ctor [node] (w8-body node 0 6))
-(defn body-has-reader-ctor [node] (w8-body node 0 7))
-(defn body-has-strop [node] (w8-body node 0 8))
-(defn body-has-paramcall [node] (w8-body node 1 0))
-(defn body-has-big-call [node] (w8-body node 2 0))
-(defn body-has-call78 [node] (w8-body node 3 0))   ;; the wuni w7? flag: a 7/8-arg static named call (str included)
-(defn body-has-spread-call [node] (w8-body node 4 0))   ;; def-module-for's wxc route: a call past u.d8 the spread takes
+(defn body-has-paramcall [node] (w8-flag? (w8-body-flags node) 9))
+(defn body-has-big-call [node] (w8-flag? (w8-body-flags node) 10))
+(defn body-has-spread-call [node] (w8-flag? (w8-body-flags node) 12))   ;; def-module-for's wxc route: a call past u.d8 the spread takes
 
 ;; ── the five wuni body recognizers, in .vs ─────────────────────────────────────────────────────
 ;; The conditional-import decisions in runtime_abi.vs ask `body-has-{mapcap,reduce,mcn,predcall,arrmap}?`,
