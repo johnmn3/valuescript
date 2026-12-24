@@ -1,4 +1,5 @@
 vs.core/prog-h-state-commit-loop-w!
 vs.core/prog-h-state-known4?
 vs.core/prog-h-state-swap-loop!
+vs.core/rt-win-close
 vs.macros/defn-core

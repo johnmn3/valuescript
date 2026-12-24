@@ -1122,7 +1122,8 @@ dependent's `built/` stamp names, so a changed summary line re-stamps and recomp
 **The memory model it describes.** THE TALLY (`docs/memory-model.md` §THE TALLY): the writer holds what it stores and
 drops what it lets go; a count reaching zero queues the block under the epoch; a lost CAS frees its own log; a frame's
 own last-use frees skip a block a holder counts. "What the model does not contain" (memory-model.md :124-143): no
-reachability scan, no collector, no arena or scratch beyond rule 12's four clauses. Ownership here adds no mechanism:
+reachability scan, no collector, no arena or scratch beyond rule 12's four clauses (CORRECTION 2026-12-22: and
+beyond John's 2026-12-06 arena for temporaries ESC proves local, memory-model.md). Ownership here adds no mechanism:
 it decides, at compile time, which of the existing operations (an in-place transient write, `rt-drop-own`,
 `rt-supersede`, no cell at all) a site may use. Volatiles are ephemeral atoms and `vswap!` is a swap
 (`docs/semantics.md` §Volatiles, :304-317); a plain-write `vswap!` was dropped by ruling (archaeology row 9) — this unit

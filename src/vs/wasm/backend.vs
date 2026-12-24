@@ -2517,17 +2517,31 @@
   (loop [i 0 acc (call-fi cx (jw/wu-fi-vc) (cu/dsl-list0))]
     (if (< i n) (recur (inc i) (call-fi cx (jw/wu-fi-vj) (cu/dsl-list2 acc (d-host-operand cx (item i) env)))) acc)))
 
+(defn d-emit-dslit
+  "w5-emit-dslit: THE LITERAL ON THE DATA STACK (jit_wasm.vs) — rt-ds-put(x0, rt-ds-put(x1, … rt-ds-put(x_{n-1},
+   rt-ds-lit(n)))), whose evaluation order is the byte emitter's: the items in order, the run, the puts from the last"
+  [cx node env]
+  (let [a (jw/w5-dslit-vec node) n (jw/ir-vec-count a) poff (jw/wasm-intern-str "vs.core/rt-ds-put")
+        items (cu/form-range n (fn [i] (d-host-operand cx (jw/vec-item a i) env)))
+        run (loop [i (dec n) acc (dcall-form cx (cu/dsl-list1 n) (jw/wasm-intern-str "vs.core/rt-ds-lit") (jw/wu-fi-d1))]
+              (if (>= i 0)
+                (recur (dec i) (dcall-form cx (cu/dsl-list2 (cu/form-nth items i) acc) poff (jw/wu-fi-d2)))
+                acc))]
+    (cu/pair (dcall-form cx (cu/dsl-list1 run) (jw/wasm-intern-str (jw/w5-dslit-name node env)) (jw/wu-fi-d1)) host-type)))
+
 (defn d-emit-vector
   "wuni-emit-vector: a vector literal — vec_create, then vec_conj_off per element; THE VECTOR LITERAL IN ONE CALL
    (jit_wasm.vs): one to six items, none a temporary (jw/w5-vlit-n), as the arguments of vs.core/rt-vec-lit/<n> through
    u.d<n>, the name leaf last"
   [cx node env]
-  (let [vn (jw/w5-vlit-n node)
+  (let [vn (jw/w5-vlit-n node env)
         noff (if (> vn 0) (jw/w5-vlit-off) -1)]
     (if (>= noff 0)
       (cu/pair (dcall-form cx (cu/form-range vn (fn [i] (d-host-operand cx (jw/vec-item node i) env))) noff (jw/w5-vlit-ufi vn))
                host-type)
-      (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type))))
+      (if (jw/w5-dslit? node env)
+        (d-emit-dslit cx node env)
+        (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type)))))
 
 (defn d-emit-set
   "wuni-emit-set: a set literal — its element vector, then one u.d1 call of `set` over it (w5-emit-dcall: the name
@@ -4755,10 +4769,13 @@
         (some? (jw/w5-typed-site mb node env))
           (let [ts (jw/w5-typed-site mb node env)] (d-emit-typed-call cx node env (nth ts 0) (nth ts 1) noff))
         ;; THE ARGUMENT LITERAL (jw/w5-kvlit-k): a short map literal's 2k items, the arguments of rt-kvmap-own/<2k>
-        (> (jw/w5-kvlit-k node) 0)
-          (let [k (jw/w5-kvlit-k node) a (jw/call-arg node 0)]
+        (> (jw/w5-kvlit-k node env) 0)
+          (let [k (jw/w5-kvlit-k node env) a (jw/call-arg node 0)]
             (cu/pair (dcall-form cx (cu/form-range (* 2 k) (fn [i] (d-host-operand cx (jw/vec-item a i) env)))
                          noff (jw/w5-kvlit-ufi k)) host-type))
+        ;; THE LITERAL ON THE DATA STACK (jw/w5-dslit?): a wider map literal, or a set literal
+        (jw/w5-dslit? node env)
+          (d-emit-dslit cx node env)
         (and (= name "str") (> argc 6) (or (> argc 8) (< (jw/w5-wide-fi-d env) 0)))
           (d-emit-str-runs cx node env noff argc 6)
         (jw/w5-wide-jsobj? node argc)

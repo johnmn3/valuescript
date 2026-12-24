@@ -542,6 +542,20 @@
      ;; value handed out is kept by the scope it is handed out in; an in-place store into a counted container is the store
      ;; rule (tally_store); a runtime table's entry lives for the run (tally_permanent) or is held by its table
      (wasm/import kernel/tally_hold [:i32])
+     ;; P4 THE DATA STACK (thread_word.vs): the rt-ds-* rows at the module's end
+     (wasm/import kernel/tally_ds_mark [])
+     (wasm/import kernel/tally_ds_release [:i32] :- :none)
+     (wasm/import kernel/tally_ds_box [])
+     (wasm/import kernel/tally_ds_in [:i32])
+     (wasm/import kernel/tally_ds_promote [:i32])
+     (wasm/import kernel/tally_ds_promoted [])
+     (wasm/import kernel/tally_ds_used [])
+     ;; THE DATA STACK'S RUNS (thread_word.vs): $dskey, $kvl_side and the rt-ds-lit rows
+     (wasm/import kernel/tally_ds_run [:i32])
+     (wasm/import kernel/tally_ds_drop [:i32] :- :none)
+     (wasm/import kernel/tally_ds_hits [])
+     (wasm/import kernel/tally_ds_misses [])
+     (wasm/import kernel/eve_int32_cid [:i32] :- :none)   ;; rt-ds-box-i32 writes the INT32 CID as ec_box_i32 does
      (wasm/import kernel/tally_drop [:i32])
      (wasm/import kernel/tally_store [:i32 :i32 :i32])
      (wasm/import kernel/tally_release [:i32 :i32])
@@ -10294,10 +10308,10 @@
          (wasm/when (wasm/zero? (k7_kncrootp root)) (wasm/unreachable))
          (wasm/when (wasm/not= (k7_tag root) 237) (wasm/unreachable))
          (wasm/set! key (scanon root key))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! koff (k7tokey key))
+         (wasm/set! koff (dskey key))
          (wasm/when (wasm/< koff 0) (oom_map))   ;; alloc sentinel
          (wasm/set! r (pg_kp root koff))
-         (wasm/drop (kernel/free_block_off koff))
+         (dskey_free koff)
          (box_bool (wasm/not= r 0))))
      ;; ── __vs-typeOf, and the f64/i32 REINTERPRET arms ──────────────
      ;; __vs-typeOf — the core host leg typeOf, which `the IR host leg` simply
@@ -10440,13 +10454,13 @@
          (wasm/when (wasm/zero? (k7_kncrootp root)) (wasm/unreachable))
          (wasm/when (wasm/not= (k7_tag root) 237) (wasm/unreachable))
          (wasm/set! key (scanon root key))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! koff (k7tokey key))
+         (wasm/set! koff (dskey key))
          (wasm/when (wasm/< koff 0) (oom_map))   ;; alloc sentinel
          (wasm/when (wasm/zero? (pg_kp root koff))
-           (wasm/drop (kernel/free_block_off koff))
+           (dskey_free koff)
            (wasm/return nf))
          (wasm/set! r (pg_rt_get root koff))
-         (wasm/drop (kernel/free_block_off koff))
+         (dskey_free koff)
          r))
      ;; __vs-amGetArm — the u.f2 spelling, notFound ≡ nil.
      (wasm/defn k7amget [root key]
@@ -21361,8 +21375,13 @@
      (wasm/defn- eek_issue {:return :none} [epoch]
        (wasm/let [root 0 b 0 base 0 nh 0 st 0 ms 0]
          ;; THE SWITCHES' EEK counters (1BRC Unit 1, header-map.vs 904..920; read by kernel tally_knobs): one atomic add per
-         ;; call — one per won CAS — on the counters' own 64-B line; the ring-wrap branch's two below are rare
-         (wasm/drop (wasm/atomic-rmw-add :i32 904 1))                                          ;; EEK_CNT_ISSUE_OFF
+         ;; call — one per won CAS — while the run has ONE thread; from the second thread on (TALLY_MT_OFF, cell 928: raised
+         ;; before a task is posted, never lowered) this add and the skip's below are not made: every won CAS of every thread
+         ;; wrote this one line, and at three threads storing to three atoms the two adds were 11 % of a store (MEASURED
+         ;; 2026-12-23, docs/receipts/2026-12-22-perf-memory-rulings §7). Observation only: no path reads either count.
+         ;; The ring-wrap branch's two below are rare and always counted
+         (wasm/when (wasm/zero? (wasm/i32-load 928))                                           ;; TALLY_MT_OFF
+           (wasm/drop (wasm/atomic-rmw-add :i32 904 1)))                                       ;; EEK_CNT_ISSUE_OFF
          (wasm/set! root (kernel/enc_root))
          (wasm/when (wasm/<= root 0) (wasm/return))
          (wasm/set! base (wasm/+ root 64))                                                   ;; enc.vs ENC_BASE_OFF
@@ -21392,10 +21411,11 @@
          ;; the sweep floor) has already run. The test is the shared flag, not this instance's mirror, so a worker whose
          ;; mirror has not yet been synced (ks_sync) over a keyed slab still draws. Nothing in the slab consumes the key
          ;; (above); a pool batch left unserved stays bound by eek_pool_issue's serve-time 64-epoch check (enc.vs) once
-         ;; draws resume. One atomic add per skip (EEK_CNT_SKIPPED_OFF), on the line the 904 add above already wrote.
+         ;; draws resume. One atomic add per skip (EEK_CNT_SKIPPED_OFF), one thread only, as the 904 add above.
          (wasm/when (wasm/i32-load 968)                                                      ;; EEK_MODE_OFF: 1 skip while the keystream is off
            (wasm/when (wasm/zero? (kernel/ks_enabled))
-             (wasm/drop (wasm/atomic-rmw-add :i32 920 1))                                    ;; EEK_CNT_SKIPPED_OFF
+             (wasm/when (wasm/zero? (wasm/i32-load 928))                                     ;; TALLY_MT_OFF
+               (wasm/drop (wasm/atomic-rmw-add :i32 920 1)))                                 ;; EEK_CNT_SKIPPED_OFF
              (wasm/return)))
          (wasm/when (kernel/eek_pool_issue root epoch) (wasm/return))                        ;; a slice of the batch: no host call
          (wasm/set! b (kernel/eek_pool_block))                                                ;; the next batch: an area of the key ring's region
@@ -21635,8 +21655,19 @@
      ;; alloc.vs stamps every class-15 block with the clock when it hands one out. A window the clock has left by less
      ;; than 65536 saw no store; a big string stamped at or after the window opened was made inside it, and nothing the
      ;; window did not make holds it.
+     ;; THE WINDOW GATE (scaling-solutions-design.md §4.4; ruled 2026-12-22): a store advances the clock only while a
+     ;; window is open anywhere (cell 65472, alloc.vs THE OPEN WINDOWS). The clock answers one question — did a store
+     ;; happen inside this window — so a store with no window open answers nobody.
+     ;; Why no store that matters is missed: a window's reader asks whether something kept what the window MADE. What it
+     ;; made is its own thread's until that thread stores it or hands it to another thread, and both come after the
+     ;; window's own open, which raises the count before it reads the clock. A store that read 0 had not been handed
+     ;; anything the window made. The order of the two is $win_open's: the count first, then the clock.
+     ;; An open whose close never runs (an operand, a validator or a watch threw) leaves the count high: from there every
+     ;; store advances the clock, which is what every store did before the gate — never a wrong answer.
+     ;; MEASURED before: see docs/receipts/2026-12-22-perf-memory-rulings/README.md §7 E1.
      (wasm/defn- store_bump {:return :none} []
-       (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536)))
+       (wasm/when (wasm/atomic-load :i32 65472)
+         (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536))))
      (wasm/defn- win_now {:return :i64} []
        (wasm/atomic-load :i64 53320))
      ;; the clock value a window opened at: its low 48 bits from the three 16-bit quarters the statement entry carries
@@ -22289,14 +22320,14 @@
              (wasm/br-if d (wasm/>= i n))
              ;; the key minted CANONICAL ($k7tokey, knc toKey) — the key every reader ($k7_hmget, $k7kp)
              ;; mints for its lookup. MEASURED without it: raw keyword keys made `(:a {:a 1})` answer nil.
-             (wasm/set! x (k7tokey (fnthr ks i)))
+             (wasm/set! x (dskey (fnthr ks i)))
              (wasm/when (wasm/< x 0) (oom_map))
              (wasm/set! n0 (pg_hm_assoc_off m x (fnthr vs i)))
              (wasm/when (wasm/< n0 0) (oom_map))
              (wasm/set! n0 (aord_w m x n0 lim))
              ;; EM7: the mint is dead, as $passoc's — hm_assoc_off copied its canonical bytes into the node
              ;; (make_single_entry_node) and aord_w kept a fingerprint; it was one leaf left per entry (L08 C7's rule)
-             (wasm/drop (kernel/free_block_off x))
+             (dskey_free x)
              ;; L21: m is this loop's own version, never handed out, superseded by n0 -- the walk frees what it held
              ;; that n0 does not (its root and path copy), at once (VSv1 core.js:1053-1056 freed the superseded root as
              ;; hashMap grew). Only when the step ADDED a key: a replaced value (a later equal key) may be a block the
@@ -22327,11 +22358,11 @@
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
                (wasm/set! e (fnthr c i))
-               (wasm/set! x (k7tokey e))
+               (wasm/set! x (dskey e))
                (wasm/when (wasm/< x 0) (oom_set))
                (wasm/set! n0 (pg_hm_assoc_off m x e))
                (wasm/when (wasm/< n0 0) (oom_set))
-               (wasm/drop (kernel/free_block_off x))   ;; EM7: the mint is dead, as $zipmap_o's
+               (dskey_free x)   ;; EM7: the mint is dead, as $zipmap_o's
                ;; L21: the superseded intermediate, as $zipmap_o (only when a member was added)
                (wasm/when (wasm/> (kernel/cnt n0) (kernel/cnt m))
                  (wasm/drop (kernel/retire_tree_diff_free m n0)))
@@ -22406,12 +22437,12 @@
                (wasm/set! v (fnthr vs vi))
                (wasm/set! vi (wasm/+ vi 1)))
              ;; the key minted CANONICAL, as $zipmap mints it
-             (wasm/set! x (k7tokey k))
+             (wasm/set! x (dskey k))
              (wasm/when (wasm/< x 0) (wasm/unreachable))
              (wasm/set! r (pg_hm_assoc_off m x v))
              (wasm/when (wasm/< r 0) (wasm/unreachable))
              (wasm/set! m (aord_w m x r lim))
-             (wasm/drop (kernel/free_block_off x))   ;; EM7: the mint is dead, as $zipmap_o's
+             (dskey_free x)   ;; EM7: the mint is dead, as $zipmap_o's
              (wasm/br l)))
          m))
      ;; __vs-eveListRawArr — core's `list` (vs-list: `(__vs-eveListRawArr items)`, the rest vec): a
@@ -23420,10 +23451,10 @@
        (wasm/let [koff 0 n 0]
          (wasm/when (wasm/zero? (sortedp root)) (wasm/return key))
          ;; the key present under its own hash: no lookup. One mint, one free.
-         (wasm/set! koff (k7tokey key))
+         (wasm/set! koff (dskey key))
          (wasm/when (wasm/< koff 0) (oom_map))
          (wasm/set! n (pg_kp root koff))
-         (wasm/drop (kernel/free_block_off koff))
+         (dskey_free koff)
          (wasm/when n (wasm/return key))
          (sidx_lookup root key)))
      ;; the stored key of the sorted root that its comparator calls equal to key, else key — the HASH HAS ALREADY MISSED
@@ -23684,10 +23715,10 @@
      ;; ($k7hmget would run $scanon first — a second mint and probe a key the hash already holds does not need)
      (wasm/defn- sx_val [root key]
        (wasm/let [x 0 r 0]
-         (wasm/set! x (k7tokey key))
+         (wasm/set! x (dskey key))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_rt_get root x))
-         (wasm/drop (kernel/free_block_off x))
+         (dskey_free x)
          r))
      (wasm/defn- sorted_enum [root vals]
        (wasm/let [ks 0 out 0 n 0 i 0]
@@ -25487,18 +25518,18 @@
          (wasm/when (tupp m) (wasm/return (pvassoc (tup_items m) k v)))   ;; (assoc tuple i v): the promoted vector's assoc (census :21613)
          (wasm/when (wasm/zero? (mapp m)) (pthrow_cast m))   ;; (UP1 A3) a trap before
          (wasm/set! k (scanon m k))   ;; a sorted map keeps the key that compares 0 (UP1 A2 slice 6)
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          (wasm/when (wasm/< x 0) (oom_map))
          ;; the key held with a value identical to v: the map itself, as Clojure's assoc answers (UP1 finish; MEASURED
          ;; before, the b9 builder: (let [m {:a 1 :b 2}] (identical? m (assoc m :a 1))) false — c1903, c1904)
          (wasm/when (pg_kp m x)
            (wasm/when (ident_raw (pg_rt_get m x) v)
-             (wasm/drop (kernel/free_block_off x))
+             (dskey_free x)
              (wasm/return m)))
          (wasm/set! r (pg_hm_assoc_off m x v))
          (wasm/when (wasm/< r 0) (oom_map))
          (wasm/set! r (aord_w m x (sorted_write m k r) 8))   ;; COLLSEQ: a sorted map stays sorted; an array map ordered (unit 11)
-         (wasm/drop (kernel/free_block_off x))   ;; the mint is dead: hm_assoc_off hashed its span
+         (dskey_free x)   ;; the mint is dead: hm_assoc_off hashed its span
          r))
      ;; `assoc` on a kernel VECTOR: index n (the count) appends, as Clojure's does; 0..n-1 replaces
      ;; through the kernel's vec_assoc_n, whose value operand is a 64-B slot (the v3 core, FORMAT.md §2.1) — staged
@@ -30116,25 +30147,25 @@
      (wasm/defn f1093 {:export "prog:vs.core/rt-set-assoc"} [c x]
        (wasm/let [r 0 k 0]
          (wasm/set! x (scanon c x))   ;; a sorted set keeps the member that compares 0 (UP1 A2 slice 6)
-         (wasm/set! k (k7tokey x))
+         (wasm/set! k (dskey x))
          (wasm/when (wasm/< k 0) (oom_set))
          (wasm/when (pg_kp c k)   ;; an equal member keeps the one stored, as conj's (UP1 finish unit 14)
-           (wasm/drop (kernel/free_block_off k))   ;; L08 C7: the mint is dead
+           (dskey_free k)   ;; L08 C7: the mint is dead
            (wasm/return c))
          (wasm/set! r (pg_hm_assoc_off c k x))
-         (wasm/drop (kernel/free_block_off k))   ;; the mint is dead: hm_assoc_off hashed its span
+         (dskey_free k)   ;; the mint is dead: hm_assoc_off hashed its span
          (wasm/when (wasm/< r 0) (oom_set))
          (wasm/i32-store8 r (wasm/bit-or (wasm/i32-load8-u r :offset 325) 1) :offset 325)
          (sorted_write c x r)))
      (wasm/defn f1094 {:export "prog:vs.core/rt-map-assoc"} [c k v]
        (wasm/let [r 0 x 0]
          (wasm/set! k (scanon c k))   ;; a sorted map keeps the key that compares 0 (UP1 A2 slice 6)
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_assoc_off c x v))
          (wasm/when (wasm/< r 0) (oom_map))
          (wasm/set! r (aord_w c x (sorted_write c k r) 8))   ;; an array map ordered (UP1 finish unit 11)
-         (wasm/drop (kernel/free_block_off x))   ;; L08 C7: the mint is dead: hm_assoc_off hashed its span
+         (dskey_free x)   ;; L08 C7: the mint is dead: hm_assoc_off hashed its span
          r))
      ;; THE CALL: a program value invoked with 0-3 arguments (a closure, a fn object, a keyword / collection as a
      ;; fn — $pcall0-3, the rows' own invoke) · truthiness, Clojure's (only nil and false are false)
@@ -30604,12 +30635,12 @@
      (wasm/defn f1149 {:export "prog:vs.core/rt-coll-map-dissoc"} [c k]
        (wasm/let [x 0 r 0]
          (wasm/set! k (scanon c k))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_dissoc_off c x))
          (wasm/when (wasm/< r 0) (oom_map))
          (wasm/set! r (aord_w c x (sorted_write2 c k r 0) 0))   ;; COLLSEQ: a sorted map stays sorted (its index loses k); an array map ordered (unit 11)
-         (wasm/drop (kernel/free_block_off x))   ;; L08 C7: the mint is dead: hm_dissoc_off hashed its span
+         (dskey_free x)   ;; L08 C7: the mint is dead: hm_dissoc_off hashed its span
          r))
      (wasm/defn f1150 {:export "prog:vs.core/rt-set-flag"} [c]
        (wasm/i32-store8 c (wasm/bit-or (wasm/i32-load8-u c :offset 325) 1) :offset 325)
@@ -30617,10 +30648,10 @@
      (wasm/defn f1151 {:export "prog:vs.core/rt-coll-map-has?"} [m k]
        (wasm/let [x 0 r 0]
          (wasm/set! k (scanon m k))   ;; a sorted root by its comparator (UP1 A2 slice 6, L08)
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hmck m x))
-         (wasm/drop (kernel/free_block_off x))   ;; L08 C7: the mint is dead after the probe
+         (dskey_free x)   ;; L08 C7: the mint is dead after the probe
          (box_bool r)))
      ;; TRANSIENT MAPS AND SETS: a kernel MAP / SET root edited in place under the kernel's transient discipline
      ;; (hamt.vs hm_transient · hm_assoc_mut_off · hm_persistent). The transient IS a map root, so every read of a map
@@ -30675,10 +30706,10 @@
            (wasm/set! d (wasm/f64-convert-i32-u k))
            (wasm/when (wasm/>=u k 65536) (wasm/set! d (wasm/f64-convert-i32 (wasm/i32-load k :offset 16))))
            (wasm/return (pg_hm_get_num m d nf)))
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! r (pg_hm_get_or m x nf))
-         (wasm/drop (kernel/free_block_off x))
+         (dskey_free x)
          r))
      ;; THE KEY SCRATCH (lane D2, 2026-11-23; root CLAUDE.md rule 12's per-thread scratch, docs/memory-model.md): a get of a
      ;; program KEYWORD probes the map with the key's BYTES — [1][":ns/name"], the canonical bytes $kw_key's leaf would hold
@@ -30790,7 +30821,7 @@
                (store_bump)
                (wasm/return t))))
          (wasm/set! k (scanon t k))   ;; a sorted map keeps the key that compares 0 (GAP-COLL-1); numbers too
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          ;; an allocation's sentinel (H7, MD-1 C5): the slab is exhausted — the persistent rows' message, then the trap
          ;; (MEASURED before, 8e6eb848c: a 1,000,000-entry transient build trapped `unreachable` with no line)
          (wasm/when (wasm/< x 0) (oom_map))
@@ -30811,7 +30842,7 @@
            (oom_map))   ;; the slab is exhausted (H7, as above)
          (wasm/drop (kernel/eve_defer_seal_set dfr))
          (aord_tadd t x c)   ;; an array map's order (UP1 finish unit 11)
-         (wasm/drop (kernel/free_block_off x))   ;; the mint is dead: hm_assoc_mut_off hashed its span
+         (dskey_free x)   ;; the mint is dead: hm_assoc_mut_off hashed its span
          (wasm/when srt
            (wasm/when (wasm/> (nkind k) 0)   ;; scanon's guard, as sorted_write sets it
              (wasm/i32-store8 t (wasm/bit-or (wasm/i32-load8-u t :offset 325) 128) :offset 325))
@@ -30827,7 +30858,7 @@
      (wasm/defn tr_dissoc {:export "prog:vs.core/rt-transient-dissoc"} [t k]
        (wasm/let [x 0 r 0 c 0 srt 0 idx 0 b 0]
          (wasm/set! k (scanon t k))   ;; a sorted map drops the key that compares 0 (GAP-COLL-1)
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          (wasm/when (wasm/< x 0) (wasm/unreachable))
          (wasm/set! c (kernel/cnt t))
          (wasm/set! srt (sortedp t))
@@ -30838,7 +30869,7 @@
          (wasm/when (wasm/not= r t)   ;; the count and the child slot, under the store rule (L24: hamt.vs hm_take_root)
            (wasm/drop (kernel/hm_take_root t r)))
          (aord_tdel t x c)   ;; an array map's order (UP1 finish unit 11)
-         (wasm/drop (kernel/free_block_off x))   ;; the mint is dead: hm_dissoc_off hashed its span
+         (dskey_free x)   ;; the mint is dead: hm_dissoc_off hashed its span
          (wasm/when srt
            (wasm/set! b (scbox t))
            (wasm/when b
@@ -31080,12 +31111,12 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= (wasm/+ i 1) n))
-             (wasm/set! x (k7tokey (fnthr kvs i)))
+             (wasm/set! x (dskey (fnthr kvs i)))
              (wasm/when (wasm/< x 0) (oom_map))
              (wasm/set! n0 (pg_hm_assoc_off m x (fnthr kvs (wasm/+ i 1))))
              (wasm/when (wasm/< n0 0) (oom_map))
              (wasm/set! n0 (aord_w m x n0 8))
-             (wasm/drop (kernel/free_block_off x))
+             (dskey_free x)
              (wasm/when (wasm/> (kernel/cnt n0) (kernel/cnt m))
                (wasm/drop (kernel/retire_tree_diff_free m n0)))
              (wasm/set! m n0)
@@ -31418,7 +31449,7 @@
      (wasm/defn rk_atrread {:export "prog:vs.core/rt-alloc-trace-read"} []
        (wasm/let [s 0]
          (wasm/set! s (alloc_sized 12164))   ;; count + 760 records x 16 B
-         (wasm/i32-store s (kernel/alloc_trace_read (wasm/+ s 4) 760))
+         (wasm/i32-store s (kernel/alloc_trace_read (wasm/+ s 4) 759))
          s))
      (wasm/defn rk_aclsz {:export "prog:vs.core/rt-class-block-size"} [c]
        (cbox_i32 (kernel/class_to_block_size (uzp c))))
@@ -31673,6 +31704,7 @@
      ;; touched since (a store may have kept what the window made; retire.vs retire_blob_fresh; a BOOL) · a store the
      ;; rows make themselves (a program's array or transient-vector write), counted (answers nil)
      (wasm/defn win_open {:export "prog:vs.core/rt-win-open"} []
+       (wasm/drop (wasm/atomic-rmw-add :i32 65472 1))   ;; THE WINDOW GATE: counted before the clock is read ($store_bump)
        (wasm/i32-wrap-i64 (wasm/bit-and (wasm/+ (wasm/atomic-rmw-add :i64 53320 1) 1) 65535)))
      (wasm/defn win_q1 {:export "prog:vs.core/rt-win-q1"} []
        (wasm/i32-wrap-i64 (wasm/bit-and (wasm/shr-u (win_now) 16) 65535)))
@@ -31696,10 +31728,12 @@
      (wasm/defn f1179 {:export "prog:vs.core/rt-map-dissoc"} [m k]
        (wasm/let [r 0 x 0]
          (wasm/set! k (scanon m k))   ;; a sorted root by `compare` (UP1 A2 slice 6)
-         (wasm/set! x (k7tokey k))
+         (wasm/set! x (dskey k))
          (wasm/set! r (pg_hm_dissoc_off m x))
          (wasm/when (wasm/< r 0) (oom_map))
-         (aord_w m x (meta_carry m r) 0)))   ;; dissoc carries metadata (UP1 A5) and an array map's order (unit 11)
+         (wasm/set! r (aord_w m x (meta_carry m r) 0))
+         (dskey_free x)   ;; the mint is dead (2026-12-22: before, it was left to the scope's toss)
+         r))   ;; dissoc carries metadata (UP1 A5) and an array map's order (unit 11)
      ;; THE BINDING STACK (the DYNAMIC BINDINGS arms above; the fn-object call legs push / pop it around a 'bfn '
      ;; call): a frame pushed — each named var set, its previous value remembered ($bpush) — and the newest frame
      ;; popped, its vars restored ($bpop), each answering nil · the stack itself, a builder of frames [name old …]
@@ -92059,7 +92093,7 @@
      (wasm/defn f1301u {:export "prog:vs.core/rt-map-find"} [m k]
        (wasm/let [sk 0 x 0 present 0 v 0]
          (wasm/set! sk (scanon m k))
-         (wasm/set! x (k7tokey sk))
+         (wasm/set! x (dskey sk))
          (wasm/when (wasm/< x 0) (oom_map))
          (wasm/set! present (pg_kp m x))
          (wasm/when present
@@ -92072,7 +92106,7 @@
              (wasm/when (wasm/zero? (k7_handlep sk))
                (wasm/when (k7_collrootp sk)
                  (wasm/set! sk (k7_fromkey x))))))
-         (wasm/drop (kernel/free_block_off x))
+         (dskey_free x)
          (wasm/when (wasm/zero? present) (wasm/return 0))
          (ment sk v)))
      (wasm/defn f1301p {:export "prog:vs.core/rt-stored-key"} [k]
@@ -95851,7 +95885,7 @@
                (wasm/do (wasm/set! x (wasm/i32-load e :offset 4))
                         (wasm/set! f (wasm/i32-load e :offset 8))
                         (wasm/set! mm (wasm/bit-or mm (wasm/shl 1 j))))
-               (wasm/do (wasm/set! x (k7tokey (wasm/i32-load (wasm/+ raws (wasm/shl j 2)))))
+               (wasm/do (wasm/set! x (dskey (wasm/i32-load (wasm/+ raws (wasm/shl j 2)))))
                         (wasm/when (wasm/< x 0) (oom_map))
                         (wasm/set! f (kfp x))))
              (wasm/i32-store (wasm/+ t (wasm/shl j 3)) x)
@@ -95869,21 +95903,22 @@
          (wasm/when (wasm/zero? dup)
            (wasm/set! root (pg_hm_build t k))
            (wasm/when (wasm/< root 0) (oom_map))   ;; the slab's sentinel is no map (pscr_promote_core's K3 rule)
-           (aord_on root k)                         ;; k <= 3: ordered, as aord_w leaves a map of fewer than 8
-           (wasm/set! i 0)
-           (wasm/block d3
-             (wasm/loop l3
-               (wasm/br-if d3 (wasm/>= i k))
-               (aord_put root i (wasm/i32-load (wasm/+ fps (wasm/shl i 2))))
-               (wasm/set! i (wasm/+ i 1))
-               (wasm/br l3))))
+           (wasm/when (wasm/<=u k 8)                ;; ordered over at most 8, as rk_kvmapown (aord_w's rule)
+             (aord_on root k)
+             (wasm/set! i 0)
+             (wasm/block d3
+               (wasm/loop l3
+                 (wasm/br-if d3 (wasm/>= i k))
+                 (aord_put root i (wasm/i32-load (wasm/+ fps (wasm/shl i 2))))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l3)))))
          ;; the mints are dead either way (the build copied their spans; the chain mints its own): j of them were made
          (wasm/set! i 0)
          (wasm/block d4
            (wasm/loop l4
              (wasm/br-if d4 (wasm/>= i j))
              (wasm/when (wasm/zero? (wasm/bit-and mm (wasm/shl 1 i)))   ;; a memo's leaf is kept
-               (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ t (wasm/shl i 3))))))
+               (dskey_free (wasm/i32-load (wasm/+ t (wasm/shl i 3)))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l4)))
          ;; a key given twice, or two fingerprints alike: the chain, as rk_kvmap_chain builds it from the vector — k
@@ -95894,12 +95929,12 @@
            (wasm/block d5
              (wasm/loop l5
                (wasm/br-if d5 (wasm/>= i k))
-               (wasm/set! x (k7tokey (wasm/i32-load (wasm/+ raws (wasm/shl i 2)))))
+               (wasm/set! x (dskey (wasm/i32-load (wasm/+ raws (wasm/shl i 2)))))
                (wasm/when (wasm/< x 0) (oom_map))
                (wasm/set! n0 (pg_hm_assoc_off m x (wasm/i32-load (wasm/+ t (wasm/shl i 3)) :offset 4)))
                (wasm/when (wasm/< n0 0) (oom_map))
                (wasm/set! n0 (aord_w m x n0 8))
-               (wasm/drop (kernel/free_block_off x))
+               (dskey_free x)
                (wasm/when (wasm/> (kernel/cnt n0) (kernel/cnt m))
                  (wasm/drop (kernel/retire_tree_diff_free m n0)))
                (wasm/set! m n0)
@@ -96084,8 +96119,10 @@
      ;; eve_slot_resolve per level and once for the element: nine calls, four of them across the module edge.
      ;; THE PAGE'S OWN CID (P, 2026-12-10): a slot that carries a page CID is read here too — eve_slot_resolve's second
      ;; arm written out: the region at INNER_OFFSET (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
-     ;; PAGE_MAGIC and, at PHV2_PAGE_CID 4, the slot's 16 CID bytes, and the slab has no list region (REGION_FL_OFF 176's
-     ;; word <=u 1: region_in_foreign_run answers 0 unread). alloc.vs page_init stamps EVERY page region with its magic
+     ;; PAGE_MAGIC and, at PHV2_PAGE_CID 4, the slot's 16 CID bytes, and the region is no foreign run's (the record is
+     ;; asked, kernel region_in_foreign_run, only once a list region exists: REGION_FL_OFF 176's word >u 1. Until
+     ;; 2026-12-22 any list region answered 0 here and in $slot_fast, so one region freed or marked anywhere closed both
+     ;; reads for the process: vec-nth 27.9 → 78.8 ns, kw-lookup 47.1 → 115 ns). alloc.vs page_init stamps EVERY page region with its magic
      ;; and a fresh page CID (next_page_cid, alloc.vs:1397), and eve.vs _eve_page_cid_to copies it into every slot that
      ;; names a block of such a region — so the first arm alone held for no slot of a vector built in pages, and the
      ;; fused read missed every time. MEASURED before on pair 95dacd8c7b9c0544 (vec-nth, native, 69.5 ns; perf call
@@ -96102,7 +96139,6 @@
          (wasm/when (wasm/atomic-load :i32 148) (wasm/return 0))   ;; PAGE_TABLE_ROOT_OFF
          (wasm/when (wasm/atomic-load :i32 180) (wasm/return 0))   ;; SHA_TABLE_ROOT_OFF
          (wasm/when (wasm/>u (wasm/atomic-load :i32 164) 65535) (wasm/return 0))   ;; PR_TIER_POLICY_OFF
-         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/return 0))   ;; REGION_FL_OFF: a list region
          (wasm/when (wasm/atomic-load :i32 480) (wasm/return 0))   ;; KS_ENABLED_OFF: a keyed slab's words are the kernel's to read
          (wasm/set! n (wasm/i32-load c :offset 257))
          (wasm/when (wasm/< ix 0) (wasm/return 0))
@@ -96129,6 +96165,8 @@
              (wasm/do
                (wasm/when (wasm/<u nd 65536) (wasm/return 0))
                (wasm/when (wasm/>u nd m) (wasm/return 0))
+               (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1)   ;; REGION_FL_OFF: a list region, so a foreign record
+                 (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
                (wasm/set! r (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
                (wasm/when (wasm/not= (wasm/i32-load r) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
                (wasm/when (wasm/not= (wasm/i64-load r :offset 4) lo) (wasm/return 0))
@@ -96355,8 +96393,8 @@
      ;;     table (PAGE_TABLE_ROOT_OFF 148) nor a SHA table (SHA_TABLE_ROOT_OFF 180) — no region of it is adopted, so
      ;;     _pt_in_adopted answers 0 (vnth_fast's entry tests). 0 (an empty slot, a by-SHA one) is the kernel's.
      ;;   a page CID: INNER_OFFSET when the region at it (HEADER_SIZE + ((inner − HEADER_SIZE) & −REGION_SIZE)) carries
-     ;;     PAGE_MAGIC and the same 16 bytes at PHV2_PAGE_CID 4, inner inside memory by 32, and the slab has no list region
-     ;;     (REGION_FL_OFF 176's word <=u 1: region_in_foreign_run answers 0 unread) — the arm reads no table.
+     ;;     PAGE_MAGIC and the same 16 bytes at PHV2_PAGE_CID 4, inner inside memory by 32, and the region is no foreign
+     ;;     run's (asked only when the slab has a list region: $vnth_fast) — the arm reads no table.
      ;; Anything else (a CID of a page gone or elsewhere, a block page, a fault) is 0 and the kernel decides it as before,
      ;; and so is every slot of a keyed slab (KS_ENABLED_OFF 480 set: its words are read through the kernel's keystream).
      ;; alloc.vs page_init stamps every page region with PAGE_MAGIC and a page CID, so the second arm is the common one.
@@ -96375,7 +96413,8 @@
            (wasm/return nd))
          (wasm/when (wasm/<u nd 65536) (wasm/return 0))
          (wasm/when (wasm/>u nd (wasm/- (wasm/shl (wasm/memory-size) 16) 32)) (wasm/return 0))
-         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1) (wasm/return 0))   ;; REGION_FL_OFF: a list region
+         (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1)   ;; REGION_FL_OFF: a list region, so a foreign record
+           (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
          (wasm/set! r (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
          (wasm/when (wasm/not= (wasm/i32-load r) 1346455365) (wasm/return 0))   ;; PAGE_MAGIC
          (wasm/when (wasm/not= (wasm/i64-load r :offset 4) lo) (wasm/return 0))
@@ -96494,7 +96533,11 @@
      (wasm/defn- kvl_side [n]
        (wasm/let [b 0]
          (wasm/set! b (cas_scratch))
-         (wasm/when (wasm/i32-load b :offset 572) (wasm/return (alloc_sized n)))
+         ;; past the scratch's 48 B (a literal of 4 to 32 pairs, rt-kvmap-ds), or the scratch in use: a run of the data
+         ;; stack, else a block
+         (wasm/when (wasm/bit-or (wasm/i32-load b :offset 572) (wasm/>u n 48))
+           (wasm/set! b (kernel/tally_ds_run n))
+           (wasm/return (wasm/if b b (alloc_sized n))))
          (wasm/i32-store b 1 :offset 572)
          (wasm/+ b 512)))
      (wasm/defn- kvl_side_done {:return :none} [t n]
@@ -96502,7 +96545,7 @@
          (wasm/set! b (cas_scratch))
          (wasm/if (wasm/= t (wasm/+ b 512))
            (wasm/i32-store b 0 :offset 572)
-           (free_sized t n))))
+           (wasm/if (kernel/tally_ds_in t) (kernel/tally_ds_drop t) (free_sized t n)))))
      ;; ── THE LITERAL'S SIDE BLOCK IS THE THREAD'S ── end
      ;; ── THE STR DOOR'S RAW LONG (P, 2026-12-10) ── appended, so no function index moves.
      ;; (vs.core/rt-str2-door-l a lo hi): THE STR DOOR AT THE CALL ($pm_str2_door, above) whose number is a long the jit
@@ -97047,6 +97090,173 @@
          ;; the block under a builder's handle, as $rt_arr_vec's is: this call's temporary
          (wasm/set! h (acc_handle (arr_chunks_boxed q kk m f0) f0))
          (accvecs (acc_data h) f0 q kk m)))
+     ;; ── THE DATA STACK's rows (wave 8 P4; kernel thread_word.vs THE DATA STACK) — appended last, so no index moves ──────
+     ;; (vs.core/rt-ds-mark) → the bump pointer as a long (0: no region); (vs.core/rt-ds-release m) puts it back.
+     ;; (vs.core/rt-ds-box-i32 n) → n as an INT32 box: a cached box where cbox_i32 has one (-1024 .. 65,535: the wide and
+     ;; constant tables; an immediate below 65,536 is no block at all), else a 32-B TEMPORARY of this thread's data stack —
+     ;; written whole here, as runtime_box_i32 writes a counted one — or, with no room, a counted box as today.
+     ;; (vs.core/rt-ds-escape x) → the word to keep: x's promoted counted copy when x is a temporary, else x. Every edge out
+     ;; of the scope that made a temporary — a return, a store, a capture, a call the analysis does not see into — takes
+     ;; it first (P4-scopes.md §5). (vs.core/rt-ds-in x) → 1 / 0; (vs.core/rt-ds-stats) → [used-bytes promoted].
+     ;; These rows are the frame lowering's, and the pins' (test/vs/dstack_test.vs); a program that calls them by hand and
+     ;; lets a temporary outlive its release reads what the next bump wrote — rule 12's sanctioned exception, as
+     ;; vs.ThreadUnsafePscr is.
+     (wasm/defn ds_mark_row {:export "prog:vs.core/rt-ds-mark"} [] (cbox_i32 (kernel/tally_ds_mark)))
+     (wasm/defn ds_release_row {:export "prog:vs.core/rt-ds-release"} [m]
+       (kernel/tally_ds_release (wasm/i32-wrap-i64 (lngv m)))
+       0)
+     (wasm/defn ds_box_i32_row {:export "prog:vs.core/rt-ds-box-i32"} [nv]
+       (wasm/let [v :- :i32 0 r :- :i32 0]
+         (wasm/set! v (wasm/i32-wrap-i64 (lngv nv)))
+         (wasm/when (wasm/bit-and (wasm/>= v -1024) (wasm/< v 65536)) (wasm/return (cbox_i32 v)))
+         (wasm/set! r (kernel/tally_ds_box))
+         (wasm/when (wasm/zero? r) (wasm/return (cbox_i32 v)))
+         (kernel/eve_int32_cid r)
+         (wasm/i32-store (wasm/+ r 16) v)
+         r))
+     (wasm/defn ds_escape_row {:export "prog:vs.core/rt-ds-escape"} [x]
+       (wasm/if (kernel/tally_ds_in x) (kernel/tally_ds_promote x) x))
+     (wasm/defn ds_in_row {:export "prog:vs.core/rt-ds-in"} [x] (cbox_i32 (kernel/tally_ds_in x)))
+     (wasm/defn ds_stats_row {:export "prog:vs.core/rt-ds-stats"} []
+       (cbox_i32 (wasm/+ (wasm/shl (kernel/tally_ds_promoted) 20) (kernel/tally_ds_used))))
+     ;; ── THE WINDOW GATE's close (2026-12-22) ── appended, so no function index moves.
+     ;; (vs.core/rt-win-close) — one window this thread opened (rt-win-open) is judged and done: the count goes down by
+     ;; one. Every opener closes exactly once on its normal way out (core.vs prog-h-state-swap-stmt2/3/4, prog-h-ea-held,
+     ;; prog-h-ea-aset); a way out by an exception closes nothing ($store_bump says what that costs). Answers nil.
+     ;; Never below 0 (the design's step 2): a close with no window open, taken as -1, would bring the next open to 0 and
+     ;; silence its stores. So a compare-and-swap that stops at 0, not a subtract.
+     (wasm/defn win_close {:export "prog:vs.core/rt-win-close"} []
+       (wasm/let [n 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/set! n (wasm/atomic-load :i32 65472))
+             (wasm/br-if d (wasm/zero? n))
+             (wasm/br-if l (wasm/not= (wasm/atomic-rmw-cas :i32 65472 n (wasm/- n 1)) n))))
+         0))
+     ;; ── THE WINDOW GATE's close ── end
+     ;; ── THE KEY'S LEAF ON THE DATA STACK (persistent scratch, John 2026-11-05; docs/memory-model.md) ── appended, so no
+     ;; function index moves.
+     ;; dskey(k) → k's canonical key leaf: $k7tokey's leaf byte for byte (a STRING_LEAF block: CID @0, length @16, 0 @20,
+     ;; the key bytes @24), written in a run of this thread's data stack (kernel tally_ds_run) in place of a staging block
+     ;; and a leaf claimed from the allocator and freed again by the same row. For a row whose callee COPIES the key's
+     ;; bytes out (the HAMT writes them inline in the node it builds: the copy on escape) or only reads them (a probe);
+     ;; never for one that keeps the leaf ($sidx_own's decode, THE KEYWORD'S KEY MEMO). dskey_free(x) ends it, whichever
+     ;; it is. Taken for an integer ($ksw_iv: [0][f64], kernel tkn), a program keyword ([1][text], $kw_key) and a string
+     ;; leaf of 1 to 1,949 bytes whose first byte $str_key does not escape ([1][text]); any other key, or no room, is
+     ;; $k7tokey's leaf, freed as before. Rule 12's clauses are the run's (thread_word.vs THE DATA STACK'S RUNS). A probe
+     ;; or a build that waits on a serve finds the leaf unchanged on its retry: rows run meanwhile take runs above it.
+     (wasm/defn- dskey_text [p n]
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/tally_ds_run (wasm/+ n 25)))
+         (wasm/when (wasm/zero? b) (wasm/return 0))
+         (wasm/i64-store b (wasm/i64-const "-7523094288207667918"))              ;; STRING_LEAF_CID_LO
+         (wasm/i64-store b (wasm/i64-const "-6148914691236517206") :offset 8)    ;; STRING_LEAF_CID_HI
+         (wasm/i32-store b (wasm/+ n 1) :offset 16)
+         (wasm/i32-store b 0 :offset 20)
+         (wasm/i32-store8 b 1 :offset 24)
+         (wasm/memory-copy (wasm/+ b 25) p n)
+         b))
+     (wasm/defn- dskey [k]
+       (wasm/let [b 0 n 0]
+         (wasm/if (ksw_iv k)
+           (wasm/do
+             (wasm/set! b (kernel/tally_ds_run 33))
+             (wasm/when b
+               (wasm/i64-store b (wasm/i64-const "-7523094288207667918"))
+               (wasm/i64-store b (wasm/i64-const "-6148914691236517206") :offset 8)
+               (wasm/i32-store b 9 :offset 16)
+               (wasm/i32-store b 0 :offset 20)
+               (wasm/i32-store8 b 0 :offset 24)
+               (wasm/f64-store b (wasm/f64-convert-i32 (wasm/if (wasm/<u k 65536) k (wasm/i32-load k :offset 16))) :offset 25 :align 1)))
+           (wasm/when (wasm/>u k 65535)
+             (wasm/when (wasm/<u k (wasm/- (wasm/shl (wasm/memory-size) 16) 25))
+               (wasm/set! n (wasm/i32-load k :offset 16))
+               (wasm/when (wasm/<u (wasm/- n 1) 1949)
+                 (wasm/if (wasm/= (wasm/i32-load k) 1802988646)   ;; a program KEYWORD
+                   (wasm/set! b (dskey_text (wasm/+ k 24) n))
+                   (wasm/when (wasm/= (wasm/i64-load k) (wasm/i64-const "-7523094288207667918"))
+                     (wasm/when (wasm/= (wasm/i64-load k :offset 8) (wasm/i64-const "-6148914691236517206"))
+                       (wasm/when (wasm/bit-and (wasm/>=u (wasm/i32-load8-u k :offset 24) 32) (wasm/not= (wasm/i32-load8-u k :offset 24) 58))
+                         (wasm/set! b (dskey_text (wasm/+ k 24) n))))))))))
+         (wasm/if b b (k7tokey k))))
+     (wasm/defn- dskey_free {:return :none} [x]
+       (wasm/if (kernel/tally_ds_in x)
+         (kernel/tally_ds_drop x)
+         (wasm/drop (kernel/free_block_off x))))
+     ;; ── THE KEY'S LEAF ON THE DATA STACK ── end
+     ;; ── THE LITERAL ON THE DATA STACK (the arena, John 2026-11-24 / 2026-12-06; docs/memory-model.md THE DATA STACK) ──
+     ;; A literal too wide for THE ARGUMENT LITERAL's rows, or a set literal: the frame evaluates its n items (n ≤ 64) onto
+     ;; the wasm operand stack, then (rt-ds-lit n) takes a run for them — [n, the next slot, n words] — and n calls of
+     ;; (rt-ds-put x run) store them from the last back (jit_wasm.vs w5-emit-dslit, both emitters); rt-kvmap-ds /
+     ;; rt-setof-ds / rt-vec-ds builds the collection from the run and gives the run back. The item vector those literals
+     ;; were made from — a temporary no program ever saw — is gone: its vec_create, its n pushes and its drop. No program
+     ;; code runs between rt-ds-lit and the build, so nothing can throw past the run or hold an item only the run names
+     ;; (each item is as held as an argument is). With no room the run is a block ($alloc_sized), counted a miss.
+     (wasm/defn ds_lit_row {:export "prog:vs.core/rt-ds-lit"} [n]
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/tally_ds_run (wasm/+ (wasm/shl n 2) 8)))
+         (wasm/when (wasm/zero? b) (wasm/set! b (alloc_sized (wasm/+ (wasm/shl n 2) 8))))
+         (wasm/i32-store b n)
+         (wasm/i32-store b n :offset 4)
+         b))
+     (wasm/defn ds_put_row {:export "prog:vs.core/rt-ds-put"} [x b]
+       (wasm/let [i 0]
+         (wasm/set! i (wasm/- (wasm/i32-load b :offset 4) 1))
+         (wasm/i32-store b i :offset 4)
+         (wasm/i32-store (wasm/+ b (wasm/shl i 2)) x :offset 8)
+         b))
+     (wasm/defn- ds_lit_done {:return :none} [b]
+       (wasm/if (kernel/tally_ds_in b)
+         (kernel/tally_ds_drop b)
+         (free_sized b (wasm/+ (wasm/shl (wasm/i32-load b) 2) 8))))
+     ;; {k0 v0 …}: $rk_kvlit over k pairs (4 ≤ k ≤ 32: its memo mask is one i32), its side block $kvl_side's
+     (wasm/defn ds_kvmap_row {:export "prog:vs.core/rt-kvmap-ds"} [b]
+       (wasm/let [k 0 t 0 j 0 r 0]
+         (wasm/set! k (wasm/shr-u (wasm/i32-load b) 1))
+         (wasm/set! t (kvl_side (wasm/shl k 4)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= j k))
+             (rk_kvlit_put t k j (wasm/i32-load (wasm/+ b (wasm/shl j 3)) :offset 8)
+                                 (wasm/i32-load (wasm/+ b (wasm/shl j 3)) :offset 12))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))
+         (wasm/set! r (rk_kvlit t k))
+         (ds_lit_done b)
+         r))
+     ;; #{x0 …}: $setof's build, item for item, over the run's words
+     (wasm/defn ds_setof_row {:export "prog:vs.core/rt-setof-ds"} [b]
+       (wasm/let [n 0 m 0 i 0 x 0 e 0 n0 0]
+         (wasm/set! m (khm0))
+         (wasm/set! n (wasm/i32-load b))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! e (wasm/i32-load (wasm/+ b (wasm/shl i 2)) :offset 8))
+             (wasm/set! x (dskey e))
+             (wasm/when (wasm/< x 0) (oom_set))
+             (wasm/set! n0 (pg_hm_assoc_off m x e))
+             (wasm/when (wasm/< n0 0) (oom_set))
+             (dskey_free x)
+             (wasm/when (wasm/> (kernel/cnt n0) (kernel/cnt m))
+               (wasm/drop (kernel/retire_tree_diff_free m n0)))
+             (wasm/set! m n0)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/i32-store8 m (wasm/bit-or (wasm/i32-load8-u m :offset 325) 1) :offset 325)   ;; knc-flag-set
+         (ds_lit_done b)
+         m))
+     ;; [x0 …]: one vec_from_offs over the run's words ($pg_vlit), as rt-vec-lit builds its one to six
+     (wasm/defn ds_vec_row {:export "prog:vs.core/rt-vec-ds"} [b]
+       (wasm/let [v 0]
+         (wasm/set! v (pg_vlit (wasm/+ b 8) (wasm/i32-load b)))
+         (wasm/when (wasm/< v 0) (oom_vec))
+         (ds_lit_done b)
+         v))
+     ;; (vs.core/rt-ds-hits) / (vs.core/rt-ds-misses): this thread's runs taken, and asked for with none given
+     (wasm/defn ds_hits_row {:export "prog:vs.core/rt-ds-hits"} [] (cbox_i32 (kernel/tally_ds_hits)))
+     (wasm/defn ds_misses_row {:export "prog:vs.core/rt-ds-misses"} [] (cbox_i32 (kernel/tally_ds_misses)))
+     ;; ── THE LITERAL ON THE DATA STACK ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

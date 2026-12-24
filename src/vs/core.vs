@@ -280,6 +280,8 @@
 (declare rt-clo? rt-coll-map-dissoc rt-coll-map-has? rt-compare rt-cons-mark! rt-cons?)
 (declare rt-core-var? rt-count rt-cs-split rt-dbl-bits rt-defer-seal! rt-dyn)
 (declare rt-eek-count rt-eek-key-hash rt-epoch-begin rt-epoch-current rt-epoch-end rt-epoch-inc rt-extcid-core rt-extcid-f-active rt-extcid-flags-off rt-extcid-inner-off rt-extcid-sha-off rt-extcid-version rt-extcid-version-off)
+(declare rt-ds-box-i32 rt-ds-escape rt-ds-hits rt-ds-in rt-ds-lit rt-ds-mark rt-ds-misses rt-ds-put rt-ds-release rt-ds-stats)   ;; P4 THE DATA STACK (program_runtime.vs, last rows)
+(declare rt-kvmap-ds rt-setof-ds rt-vec-ds)   ;; THE LITERAL ON THE DATA STACK (the emitter calls these by name)
 (declare rt-epoch-min-safe rt-epoch-pin rt-epoch-readers rt-epoch-swept! rt-epoch-unpin rt-f32)
 (declare rt-fc rt-finite? rt-first-char rt-float? rt-floor-div rt-fn-copy)
 (declare rt-fn? rt-fnth rt-fobj-cst rt-fobj-jxt rt-form-in? rt-form-tag?)
@@ -338,7 +340,7 @@
 (declare rt-var-set! rt-var-set-binding! rt-var-text rt-var? rt-vconj rt-vconj-lin)
 (declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)
 (declare rt-vfn-call rt-vfn? rt-volatile-new rt-vpop rt-vslice rt-win-fresh?)
-(declare rt-win-open rt-win-q1 rt-win-q2 rt-write rt-xf-arg rt-xf-argn)
+(declare rt-win-close rt-win-open rt-win-q1 rt-win-q2 rt-write rt-xf-arg rt-xf-argn)
 (declare rt-xf-callable rt-xf-kind rt-xf-new rt-xf-new-n rt-xf? rt-xlit rt-xnum-pr)
 (declare rt-xnum? rt-zipmap satisfies seq-chain seq-from seq-from-iterable)
 (declare set-count set-disj-arm set-has-arm shape-registry-from-data shape-registry-to-map slab-struct-alloc)
@@ -9999,6 +10001,27 @@
           m (prog--meta--1 init)]
       (if (rt-nil? m) p (prog--with-meta--2 p m)))
     r))
+;; THE ASSOC CHAIN (John, 2026-12-23: in-place writes "only where the compiler can prove a single-owner assoc chain";
+;; analyzer.vs ac-* is the compile half, docs/memory-model.md THE ASSOC CHAIN). (assoc (assoc m k1 v1) k2 v2): the inner
+;; answer is an operand of the outer call and has no name, so nothing else can hold it. The site calls prog-h-ac-open for
+;; the first write, prog-h-ac-step for each between and prog-h-ac-last for the last. The first write that changes a
+;; PLAIN map with no metadata takes its transient (prog-h-lin-map?), the rest write that transient in place, and the last
+;; seals it: one map made where each assoc made its own. m itself is never written. As the written calls answer:
+;;   - a write of the value the key already holds answers its map (passoc's rule), so a chain that changes nothing
+;;     answers m, the very object;
+;;   - every other target — nil, a vector, a record, a sorted or flat map, a map with metadata, a set, a deftype, a
+;;     transient the program made — goes through prog--assoc--3, which answers or throws as it always has. A nil's or a
+;;     flat map's first answer is a plain map, and the next write opens it.
+;; Rule 11: the transient is made, written and sealed on one thread and no other frame can name it.
+(defn prog-h-ac-open [m k v]
+  (if (if (prog-h-lin-map? m) (if (rt-kroot? m) (rt-nil? (rt-root-meta m)) false) false)
+    (if (rt-ident? (-c2-get3 m k prog-h-lin-none) v)
+      m
+      (prog-h-assoc! (rt-transient m) k v))
+    (prog--assoc--3 m k v)))
+(defn prog-h-ac-step [t k v] (if (rt-transient? t) (prog-h-assoc! t k v) (prog-h-ac-open t k v)))
+(defn prog-h-ac-last [t k v]
+  (if (rt-transient? t) (prog--persistent!--1 (prog-h-assoc! t k v)) (prog--assoc--3 t k v)))
 (defn prog-h-coll-merge-with [f a0 b0]
   (let [a (if (rt-map? a0) a0 (flat-promote a0)) b (if (rt-map? b0) b0 (flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (rt-nil? b)
@@ -11834,18 +11857,39 @@
 (defn prog--swap!--7 [a f x y z p q] (prog-h-state-swapn a f [x y z p q]))
 (defn prog--swap!--8 [a f x y z p q r] (prog-h-state-swapn a f [x y z p q r]))
 ;; THE STATEMENT ENTRIES — a `swap!` whose value nothing takes (vs.analyzer/vs-stmt-form rewrites it to these): q0 q1 q2
-;; are its WRITE WINDOW (`rt-win-open` `rt-win-q1` `rt-win-q2`, evaluated before the swap's own operands)
+;; are its WRITE WINDOW (`rt-win-open` `rt-win-q1` `rt-win-q2`, evaluated before the swap's own operands). Each closes
+;; the window it was handed (rt-win-close, program_runtime.vs THE WINDOW GATE): the known arm once the write is done, the
+;; others at once, since nothing there reads it. A throw closes nothing, and every later store then advances the clock,
+;; as every store did before the gate.
 (defn prog-h-state-swap-stmt2 [q0 q1 q2 a f]
+  (rt-win-close)
   (if (prog-h-state-known? f)
     (prog-h-state-commit-loop! a f (rt-nil) (rt-nil) 0 true)
     (prog-h-state-swap-loop! a f (rt-nil) (rt-nil) 0 false)))
 (defn prog-h-state-swap-stmt3 [q0 q1 q2 a f x]
   (if (prog-h-state-known? f)
-    (prog-h-state-commit-loop-w! a f x (rt-nil) 1 q0 q1 q2)
-    (prog-h-state-swap-loop! a f x (rt-nil) 1 false)))
+    (let [r (prog-h-state-commit-loop-w! a f x (rt-nil) 1 q0 q1 q2)] (rt-win-close) r)
+    (do (rt-win-close) (prog-h-state-swap-loop! a f x (rt-nil) 1 false))))
 (defn prog-h-state-swap-stmt4 [q0 q1 q2 a f x y]
   (if (prog-h-state-known4? f y)
-    (prog-h-state-commit-loop-w! a f x y 2 q0 q1 q2)
+    (let [r (prog-h-state-commit-loop-w! a f x y 2 q0 q1 q2)] (rt-win-close) r)
+    (do (rt-win-close) (prog-h-state-swap-loop! a f x y 2 false))))
+;; THE STATEMENT ENTRIES WITHOUT A WINDOW (2026-12-22) — a statement `swap!` whose fn the site does not name `conj`,
+;; `assoc` or `assoc-in` (vs.analyzer/stmt-swap-window?): no other known fn writes a value the program handed it
+;; (prog-h-state-own?), so nothing would read a window and none is opened. The test is made again here on the fn's own
+;; name, once: an fn that turns out to be one of the three (a local bound to `conj`) writes its version marked, as a
+;; value-position swap! does.
+(defn prog-h-state-swap-plain2 [a f]
+  (if (prog-h-state-known? f)
+    (prog-h-state-commit-loop! a f (rt-nil) (rt-nil) 0 true)
+    (prog-h-state-swap-loop! a f (rt-nil) (rt-nil) 0 false)))
+(defn prog-h-state-swap-plain3 [a f x]
+  (if (prog-h-state-known? f)
+    (prog-h-state-commit-loop! a f x (rt-nil) 1 (num-equals (num-long (rt-swap-own-kind f)) 0))
+    (prog-h-state-swap-loop! a f x (rt-nil) 1 false)))
+(defn prog-h-state-swap-plain4 [a f x y]
+  (if (prog-h-state-known4? f y)
+    (prog-h-state-commit-loop! a f x y 2 (num-equals (num-long (rt-swap-own-kind f)) 0))
     (prog-h-state-swap-loop! a f x y 2 false)))
 ;; THE DIRECT WRITE (wave 8 paths, reset-direct-write): an ATOM or VOLATILE block whose aux word is empty (rt-atom-meta
 ;; nil: no meta atom yet, or one holding no map) has no validator and no watches, so prog-h-state-aset-body's write
@@ -22806,7 +22850,9 @@
 (defn prog-h-ea-held [h v]
   (if (rt-str? v)
     (let [q0 (rt-win-open) q1 (rt-win-q1) q2 (rt-win-q2)]
-      (if (rt-win-fresh? v q0 q1 q2) v (do (rt-atom-mark! h (js/kr.runtime_deref h)) v)))
+      (let [own (rt-win-fresh? v q0 q1 q2)]
+        (rt-win-close)
+        (if own v (do (rt-atom-mark! h (js/kr.runtime_deref h)) v))))
     v))
 (defn prog-h-ea-aget [h k]
   (let [i (prog-h-int-cast k)   ;; the index cast before the pin: its raise (nil, a non-number, past the int range) holds no pin
@@ -22869,6 +22915,7 @@
   (let [i (rt-idx k)
         q0 (rt-win-open) q1 (rt-win-q1) q2 (rt-win-q2)
         own (rt-win-fresh? v q0 q1 q2)]
+    (rt-win-close)
     (rt-store!)
     (loop []
       (let [e (rt-epoch-pin)

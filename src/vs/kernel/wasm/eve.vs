@@ -2602,7 +2602,10 @@
              (wasm/return))                                                                                  ;; past the run
            (wasm/unreachable))
          (wasm/when (wasm/not= (wasm/i32-load region :memory data) 1313296966) (wasm/return))              ;; 'FRGN'
-         (wasm/when (wasm/not= (wasm/i32-load (wasm/+ region 8) :memory data) 1380143952) (wasm/return))   ;; 'PSCR'
+         ;; 'PSCR' — or 'DSTK' (thread_word.vs THE DATA STACK, P4): a temporary that reached a store not taught to promote it
+         (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load (wasm/+ region 8) :memory data) 1380143952)
+                                  (wasm/not= (wasm/i32-load (wasm/+ region 8) :memory data) 1263817540))
+           (wasm/return))
          (wasm/unreachable)))
 
      (wasm/defn- _hold_bind_at [off depth]

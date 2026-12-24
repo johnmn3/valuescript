@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_cid_at
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6a3dcc9018dc4aa3907f17a950d9ff3c1c7f2ff3bf31dc4a0a4c491cfa73d710 989
-module kbody k1.body sha256:94162d57ac97cb215cb88c437dea57e30b996b822c15b398021bfc3c22cf68cc 241 mode=k1
+module kbody k1.body sha256:59c03fe20b82b490cd431d02e9af37ae86edfbc21631f7740a8e08faf5369ab7 241 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-page-cid-at"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

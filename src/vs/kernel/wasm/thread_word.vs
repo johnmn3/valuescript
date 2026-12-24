@@ -223,6 +223,121 @@
            (wasm/when (wasm/< b 0) (wasm/return -1))
            (wasm/global-set ThreadUnsafe_THW_HMA_SCRATCH b))
          b))
+   
+     ;; ── THE DATA STACK (wave 8 P4, P4-scopes.md §3 half (b); John ruled 2026-12-06 7:13 PM ET: the arena is allowed) ──────
+     ;; A per-thread region for TEMPORARIES the analyzer's escape analysis (analyzer.vs ESC) proves never leave their scope:
+     ;; a scope saves the bump pointer (tally_ds_mark) in its own local, a temporary is bumped (tally_ds_box, 32 B: the
+     ;; class-3 block every number box is — ec_box_i32 / _f64 / _long, cbox_i32's miss arm) and written whole by its
+     ;; builder (rule 12 (c): never zeroed), and the close restores the pointer with one store (tally_ds_release). Nothing
+     ;; here is known to the allocator, the tally, the epoch or a free list (rule 12 (d)); the region is the thread's for
+     ;; the instance's life, as THE SCRATCH's runs are.
+     ;; THE ONE POINT THE RULING CHANGES (P4-scopes.md §4): a data-stack address MAY be a value word in its own thread's
+     ;; frames inside its scope — locals, arguments, returns. It may never be STORED: a counted store, an atom's write, a
+     ;; frame-slot store, a keeper, a capture or a post to another thread first PROMOTES it (tally_hold_w / tally_store_w:
+     ;; a fresh counted copy, the word to store), and a site not yet taught to promote TRAPS instead (eve.vs
+     ;; _pscr_backstop: the region is marked foreign as a scratch run is — 'FRGN' @+0 stored last, region count @+4 — and
+     ;; tagged 'DSTK' @+8, so tl_desc answers 0 for every address in it and the d = 0 arm of tally_hold / tally_store /
+     ;; tally_permanent / a region bind reaches the backstop). So an escaping temporary costs today's box plus one range
+     ;; compare, and one that reaches an unmigrated store is a trap, never a use-after-free: the region is never freed
+     ;; under a holder because nothing counted ever names it. Another thread's address is outside this thread's
+     ;; [BASE, LIM): its hold reaches the same backstop.
+     ;; Layout: one 1 MiB region; [0, 64) its header, temporaries from BASE = region + 64 to LIM = region + 1 MiB. A box
+     ;; that does not fit answers 0 and the caller boxes as today (never a trap, never a wrap). Appended LAST — after
+     ;; every global and function above — so no existing global or function index moves.
+     (wasm/global ThreadUnsafe_THW_DS_BASE {:mut :i32} 0)   ;; this thread's first temporary address, 0 = no region claimed
+     (wasm/global ThreadUnsafe_THW_DS_SP {:mut :i32} 0)     ;; the bump pointer
+     (wasm/global ThreadUnsafe_THW_DS_LIM {:mut :i32} 0)    ;; the first byte past the region
+     (wasm/global ThreadUnsafe_THW_DS_PROMOTED {:mut :i32} 0)   ;; stats: temporaries promoted on this thread (the escape count)
+
+     ;; _ds_claim() → 1 when this thread's region is claimed now, 0 when none could be (claim_regions at the ceiling) — the
+     ;; marking order is pscr_claim_run's: the -1 tombstone first, the tag and count, 'FRGN' last.
+     ;; NOT IN THE FOREIGN-REGION RECORD (2026-12-22; alloc.vs region_foreign_mark): the record is for a region whose first
+     ;; word may be a mapped file's byte, or past the file's end a SIGBUS. This region's first word is 'FRGN' for the
+     ;; instance's life — its 64-B header is written here and by nobody else — so each reader that asks the record first
+     ;; answers the same without it, from the word: tl_desc, eve_slot_check / _resolve / _resolve_held, _bp_gen,
+     ;; _pt_in_adopted and pm_cid_at want PAGE_MAGIC (or EVCT); region_foreign_p and free_block_off want FRGN with a count.
+     ;; What recording it cost: the record's first mark makes the slab's list region (1 MiB), and rt-nth-door and rt-get's
+     ;; door read slots in place only while there is none. MEASURED (native, stored-row loops, 100,000 a row, 4 runs,
+     ;; pair c96fffa6ac170d1f against 3c962a81719309be): vec-nth 27.9 → 78.8 ns, kw-lookup 47.1 → 115 ns.
+     (wasm/defn- _ds_claim []
+       (wasm/let [first :- :i32 0]
+         (wasm/set! first (claim_regions 1))
+         (wasm/when (wasm/< first 0) (wasm/return 0))
+         (wasm/atomic-store :i32 first -1)
+         (wasm/i32-store first 1263817540 :offset 8)   ;; 'DSTK'
+         (wasm/i32-store first 0 :offset 12)
+         (wasm/i32-store first 0 :offset 44)            ;; owner allocator id 0, read_page_owner's slot (as a scratch run)
+         (wasm/i32-store first 1 :offset 4)             ;; one region
+         (wasm/atomic-store :i32 first 1313296966)      ;; 'FRGN', last
+         (wasm/global-set ThreadUnsafe_THW_DS_BASE (wasm/+ first 64))
+         (wasm/global-set ThreadUnsafe_THW_DS_SP (wasm/+ first 64))
+         (wasm/global-set ThreadUnsafe_THW_DS_LIM (wasm/+ first 1048576))
+         1))
+     ;; tally_ds_mark() → the bump pointer a scope saves at its open (its own local), claiming the region on first use; 0
+     ;; when no region could be claimed (every tally_ds_box then answers 0: the scope boxes as today)
+     (wasm/defn tally_ds_mark {:export true} []
+       (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_THW_DS_BASE))
+         (wasm/when (wasm/zero? (_ds_claim)) (wasm/return 0)))
+       (wasm/global-get ThreadUnsafe_THW_DS_SP))
+     ;; tally_ds_release(m) — the close: the pointer back to the mark its open saved. 0 (no region) does nothing; a mark
+     ;; outside [BASE, LIM] is a frame's lowering bug and traps
+     (wasm/defn tally_ds_release {:export true :return :none} [m]
+       (wasm/when (wasm/zero? m) (wasm/return))
+       (wasm/when (wasm/bit-or (wasm/<u m (wasm/global-get ThreadUnsafe_THW_DS_BASE))
+                               (wasm/>u m (wasm/global-get ThreadUnsafe_THW_DS_LIM)))
+         (wasm/unreachable))
+       (wasm/global-set ThreadUnsafe_THW_DS_SP m))
+     ;; tally_ds_box() → a 32-B temporary (the class-3 block a number box is), for its builder to write whole; 0 when no
+     ;; region or no room — the caller then allocates as today
+     (wasm/defn tally_ds_box {:export true} []
+       (wasm/let [r :- :i32 0]
+         (wasm/set! r (wasm/global-get ThreadUnsafe_THW_DS_SP))
+         (wasm/when (wasm/zero? r) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ r 32) (wasm/global-get ThreadUnsafe_THW_DS_LIM)) (wasm/return 0))
+         (wasm/global-set ThreadUnsafe_THW_DS_SP (wasm/+ r 32))
+         r))
+     ;; tally_ds_in(v) → 1 iff v is a temporary of THIS thread's data stack: one unsigned range compare (BASE 0 makes
+     ;; every v fail: no region, no temporary)
+     (wasm/defn tally_ds_in {:export true} [v]
+       (wasm/bit-and (wasm/>=u v (wasm/global-get ThreadUnsafe_THW_DS_BASE))
+                     (wasm/bit-and (wasm/<u v (wasm/global-get ThreadUnsafe_THW_DS_LIM))
+                                   (wasm/not= (wasm/global-get ThreadUnsafe_THW_DS_BASE) 0))))
+     ;; tally_ds_promote(v) → a fresh counted class-3 block holding v's 32 bytes, in eve shape already (a number box has no
+     ;; self offset, no edge: the copy is the box). The new block is the allocator's, noted by the open log as any
+     ;; allocation is; the caller's hold or store counts it from there. Refused allocation traps, as ec_box_* do
+     (wasm/defn tally_ds_promote {:export true} [v]
+       (wasm/let [r :- :i32 0]
+         (wasm/set! r (alloc_block 3))
+         (wasm/when (wasm/< r 0) (wasm/unreachable))
+         (wasm/memory-copy r v 32)
+         (wasm/global-set ThreadUnsafe_THW_DS_PROMOTED (wasm/+ (wasm/global-get ThreadUnsafe_THW_DS_PROMOTED) 1))
+         r))
+     ;; tally_hold_w(v) → THE WORD TO STORE (P4-scopes.md §3 "the choke point"): a temporary of this thread is promoted and
+     ;; the copy held; any other v is held as tally_hold holds it (its refusal and its no-block answer included: the word
+     ;; answered is v, which the caller stores as it stored it before). A caller that records what it holds keeps
+     ;; tally_hold's 1/0; a caller that STORES the value it holds moves to this, one site at a time — an unmoved site that
+     ;; meets a temporary traps (the backstop), never stores it
+     (wasm/defn tally_hold_w {:export true} [v]
+       (wasm/let [p :- :i32 0]
+         (wasm/when (tally_ds_in v)
+           (wasm/set! p (tally_ds_promote v))
+           (wasm/drop (tally_hold p))
+           (wasm/return p))
+         (wasm/drop (tally_hold v))
+         v))
+     ;; tally_store_w(c, old, new) → the word to store into c: tally_store's store rule over new, or over its promoted
+     ;; copy when new is a temporary of this thread
+     (wasm/defn tally_store_w {:export true} [c old new]
+       (wasm/let [p :- :i32 new]
+         (wasm/when (tally_ds_in new) (wasm/set! p (tally_ds_promote new)))
+         (wasm/drop (tally_store c old p))
+         p))
+     ;; stats: the temporaries promoted on this thread (an escape the analysis did not prove away), and the bytes in use
+     (wasm/defn tally_ds_promoted {:export true} [] (wasm/global-get ThreadUnsafe_THW_DS_PROMOTED))
+     (wasm/defn tally_ds_used {:export true} []
+       (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_THW_DS_BASE))
+         0
+         (wasm/- (wasm/global-get ThreadUnsafe_THW_DS_SP) (wasm/global-get ThreadUnsafe_THW_DS_BASE))))
    ])
 
 ;; THE KEYWORD'S KEY MEMO's word (P, 2026-12-09): k 8 of thw_memo — program_runtime.vs THE KEYWORD'S KEY MEMO (4 KB), 0 = not
@@ -278,3 +393,33 @@
           (wasm/return 1))
         (wasm/global-set ThreadUnsafe_THW_METER (wasm/+ s f))
         0))])
+;; THE DATA STACK'S RUNS (2026-12-22; John's arena rulings of 2026-11-24 and 2026-12-06, docs/memory-model.md THE DATA
+;; STACK): n bytes of THE DATA STACK (above) that ONE kernel or runtime row takes for itself and gives back before it
+;; answers — a literal's items, a key's canonical leaf. Rule 12's four clauses: (a) the region is this thread's,
+;; ThreadUnsafe_THW_DS_*; (b) no value is ever stored in it that outlives the row, and its address is stored nowhere —
+;; the row that took a run is the only code that knows it; (c) its taker writes every byte it reads; (d) the tally, the
+;; epoch and the free lists never learn of it.
+;; Runs nest: a row that waits on a serve may let a program run on this thread, whose own rows take runs above this one
+;; and give them back first. tally_ds_drop therefore only ever LOWERS the pointer, so several runs may be given back in
+;; any order once all are dead, and a run left by a row an exception ended is given back with the next one below it.
+;; HIT: the run was on the stack. MISS: 0 is answered (no region, no room, or VS_U1_OFF=dstack) and the caller takes a
+;; block from the allocator. Appended LAST in kernel.vs, so every existing function and global keeps its index.
+(def ds-run-body
+  '[(wasm/global ThreadUnsafe_THW_DS_HITS {:mut :i32} 0)
+    (wasm/global ThreadUnsafe_THW_DS_MISSES {:mut :i32} 0)
+    (wasm/defn tally_ds_run {:export true} [n]
+      (wasm/let [p :- :i32 (tally_ds_mark) e :- :i32 0]
+        (wasm/set! e (wasm/+ p (wasm/bit-and (wasm/+ n 7) -8)))
+        (wasm/when (wasm/bit-or (wasm/bit-or (wasm/zero? p) (wasm/>u n 1048512))
+                                (wasm/bit-or (wasm/>u e (wasm/global-get ThreadUnsafe_THW_DS_LIM))
+                                             (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) 64)))
+          (wasm/global-set ThreadUnsafe_THW_DS_MISSES (wasm/+ (wasm/global-get ThreadUnsafe_THW_DS_MISSES) 1))
+          (wasm/return 0))
+        (wasm/global-set ThreadUnsafe_THW_DS_SP e)
+        (wasm/global-set ThreadUnsafe_THW_DS_HITS (wasm/+ (wasm/global-get ThreadUnsafe_THW_DS_HITS) 1))
+        p))
+    (wasm/defn tally_ds_drop {:export true :return :none} [p]
+      (wasm/when (wasm/<u p (wasm/global-get ThreadUnsafe_THW_DS_SP))
+        (wasm/global-set ThreadUnsafe_THW_DS_SP p)))
+    (wasm/defn tally_ds_hits {:export true} [] (wasm/global-get ThreadUnsafe_THW_DS_HITS))
+    (wasm/defn tally_ds_misses {:export true} [] (wasm/global-get ThreadUnsafe_THW_DS_MISSES))])

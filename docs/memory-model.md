@@ -182,6 +182,60 @@ explicitly."_ Recorded beside rule 12, whose block stands above unchanged: this 
 the zero-heap project only, built to those semantics — fully thread-local by default, and thread-safe only
 where a site makes it so explicitly.
 
+**Widened — the per-thread arena for non-escaping temporaries (John, 2026-12-06 7:13 PM ET, relayed to the ESC
+lane; recorded at `wave8-perf/PLAN.md` §0 and `perf-research/GEOMEAN-LEVERS.md` T1, carried here 2026-12-22).** A
+per-thread data stack (`wave8-perf/P4-scopes.md` §3, half (b)) is allowed for temporaries the analyzer's ESC proves
+do not escape, freed at scope close. Anything that escapes — a counted store, an atom write, a frame-slot store, a
+keeper, a capture, a post to another thread — is promoted first or never placed there; an arena temporary that
+escapes is never freed under it. The tagged-immediate refusal stands. Its design is
+`valuescript@ebbdac9e7:specs/fold-fix/zeroheap/PROGRESS-zh.md` §"Arena design"; what is built of it is the next
+section. See `receipts/2026-12-22-perf-memory-rulings/README.md`.
+
+### THE DATA STACK — the arena as built (2026-12-22)
+
+One 1 MiB region a thread claims on first use (`src/vs/kernel/wasm/thread_word.vs`), a bump pointer, and three rules:
+
+- **A run is one row's.** `tally_ds_run(n)` answers n bytes, and the row that took them gives them back
+  (`tally_ds_drop`) before it answers. The run's address is stored in no block, no slot and no scope log, so rule 12's
+  (a)–(d) hold of it: the region is `ThreadUnsafe_THW_DS_*`, its taker writes every byte it reads, and the tally, the
+  epoch and the free lists never learn of it.
+- **A run that cannot be had is a block.** No region, no room, or `VS_U1_OFF=dstack` answers 0; the row then allocates as
+  it did before. `(vs.core/rt-ds-hits)` and `(vs.core/rt-ds-misses)` count the two on the calling thread.
+- **An address that escapes traps.** The region's first word says `FRGN`, as a scratch run's does, so a counted store,
+  hold or region bind that meets one of its addresses reaches the scratch backstop (`eve.vs`). It is never freed under a
+  holder. The region is not in the allocator's foreign-region record: that record is for regions whose first word may be a
+  mapped file's byte, and this one's never is. Recording it was the first build's mistake. It put the record's test on
+  every hold and release, and closed the in-place reads of `nth` and `get` for the whole process (the receipt, §7).
+
+Who takes runs:
+
+- **A literal's items.** A map literal of 4 to 32 pairs, a set literal of 1 to 64 items and a vector literal of 7 to 64
+  put their evaluated items in a run and build the collection from it (`rt-ds-lit`, `rt-ds-put`, then `rt-kvmap-ds`,
+  `rt-setof-ds` or `rt-vec-ds`). The items were a vector no program ever saw. The run is taken after the last item is
+  evaluated, so no program code runs while it is held.
+- **A key's leaf — the persistent scratch beyond the stats table (John, 2026-11-05).** `assoc`, `dissoc`, `get`,
+  `contains?`, `conj` and `disj` need a key's canonical bytes laid out as a string leaf. The leaf is written in a run, in
+  eve's shape; the map that keeps the key copies those bytes into its own node, which is the copy on escape. A key that
+  is not an integer, a keyword or a short plain string still takes the allocator's leaf.
+
+Number boxes are not in it: `tally_ds_box`, `tally_ds_promote` and `tally_hold_w` exist and are pinned by
+`test/vs/dstack_test.vs`, but no frame emits them, because a box may only go there once every store it can reach promotes
+it.
+
+### THE ASSOC CHAIN — a write in place without reading a count (2026-12-23)
+
+John, 2026-12-23: "keep all three guarantees … B proceeds only where the compiler can prove a single-owner assoc chain."
+The three are: a count of 1 is not proof of one reference; counts and counted bits update atomically; a zero waits out
+the two-epoch margin. In-place reuse is therefore decided by the compiler or not at all — never by a block's count at run
+time.
+
+The proof is the form. In `(assoc (assoc m k1 v1) k2 v2)`, and between the writes of `(assoc m k1 v1 k2 v2)`, an
+answer is only an operand of the next write: it has no name, so no local, closure, collection, atom or thread can hold
+it. `analyzer.vs` (ac-\*) turns two or more such writes into one transient, written in place and sealed once
+(`core.vs` prog-h-ac-open / -step / -last), as THE LINEAR ACCUMULATOR does for a loop. The transient is an ordinary block of the open
+scope's log; its edits, its seal and what a throw leaves behind are the transients' own rules, and the tally sees nothing
+new. `m` itself is never written. An answer the program binds to a name ends the chain.
+
 ## Operator ruling, 2026-11-21 (ET) — allocate nothing, reclaim nothing, on every pathway
 
 Verbatim:

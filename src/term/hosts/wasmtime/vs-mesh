@@ -484,7 +484,8 @@ def main():
     for t in threads:
         t.join(max(0.0, deadline - time.time()))
     if os.environ.get("VS_MESH_STATS") == "1":
-        # one line: wall, each thread's CPU, and the write window's clock (slab header 53320, i64, +65536 a store) as
+        # one line: wall, each thread's CPU, and the write window's clock (slab header 53320, i64, +65536 a store made while a
+        # window is open; VS_U1_OFF=wingate counts every store) as
         # a count of bumps -- mesh.mjs prints the same line (L05 C17's measurement)
         clock = ctypes.c_int64.from_address(base_addr + 53320).value // 65536
         # u1off=: header cell 972, THE SPIKE's U1_OFF mask as boot.vs enc-policy! wrote it (lazy 1 · flushgate 2 ·

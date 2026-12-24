@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/srcpositions
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d6875771500b831e52ba5d8504c540f3e1733511843065cd23eb8ee4aa291331 306
-module kbody k1.body sha256:89997df604d044d4b0a5c041f5a23d94a89f79248981750ccf6fdaa452d75ef0 33 mode=k1
+module kbody k1.body sha256:c683e87745868ea01ab1c05a125e8fc62c53ccb7a9b20facc8255fb250ccab54 33 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-srcPositions"
 layout kernel
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

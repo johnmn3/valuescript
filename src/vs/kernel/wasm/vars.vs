@@ -332,8 +332,9 @@
                     (wasm/when val
                       (wasm/drop (kernel/tally_refuse_transient val)))
                     ;; a var write is a store a program makes into a place that outlives the call: THE WRITE WINDOW's clock (slab
-                    ;; header 53320, alloc.vs WIN_CLOCK_OFF; program-runtime.wat $store_bump) advances by a store's 65536
-                    (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536))
+                    ;; header 53320, alloc.vs WIN_CLOCK_OFF; program-runtime.wat $store_bump) advances by a store's 65536,
+                    ;; while a window is open (cell 65472: $store_bump's THE WINDOW GATE)
+                    (wasm/when (wasm/atomic-load :i32 65472) (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536)))
                     ;; THE EQUALITY IS THE LOOKUP'S. `vr-find-str` — the arm the eval seam resolves every source symbol
                     ;; through — matches by CONTENT. A symbol just read from source is a freshly minted STRING_LEAF, so if a
                     ;; write keyed by OFFSET, `(def x 1)` then `(def x 2)` would make a second Var and every later `x` would
@@ -394,7 +395,7 @@
                              x 0
                              a 0
                              r 0]
-                    (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536))   ;; a store into a place that outlives the call
+                    (wasm/when (wasm/atomic-load :i32 65472) (wasm/drop (wasm/atomic-rmw-add :i64 53320 65536)))   ;; a store into a place that outlives the call
                     (wasm/set! e (kernel/retire_begin_read))
                     (wasm/set! x (vr_lookup name))
                     (wasm/block out

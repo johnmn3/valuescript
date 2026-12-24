@@ -74,7 +74,7 @@
 (declare w5-rng w5-rng-env w5-rng-loop-env w5-loop-rngs w5-rng-carried-env w5-collect-recur-rngs w5-rng-env-get w5-rngs-put w5-rng-union w5-rng-narrow w5-rng-let-env)
 
 (declare w1-emit-interned)              ;; slice-strings: string/keyword slab-intern leaf
-(declare w5-vlit-n w5-vlit-off w5-emit-vlit w5-ah-cand-kind? wext-d-funcidx)   ;; THE VECTOR LITERAL IN ONE CALL (w5-emit-vector asks first)
+(declare w5-vlit-n w5-vlit-off w5-emit-vlit w5-ah-cand-kind? w5-sc-k wext-d-funcidx)   ;; THE VECTOR LITERAL IN ONE CALL (w5-emit-vector asks first)
 (declare w5-floor-row w5-sc-lazy? w5-sc-let-lazy?)   ;; THE READ FLOOR AT THE SCOPE: asked before their defns (the mint, MEASURED)
 (declare w5-sc-room? w5-sc-base w5-emit-sc-open w5-emit-sc-close-neutral)   ;; THE ARM'S OWN SCOPE (w5-emit-arr-aset-stmt)
 (declare w5-holds-kids?)                ;; w5-holds?'s fallback arm, defined after it
@@ -8385,7 +8385,7 @@
     (emit-gap)
     (do
       ;; THE VECTOR LITERAL IN ONE CALL in the wxc frame (a host-call frame with a coll base): its d<n> by wext-d-funcidx
-      (let [vn (if (host-call-abi mb) (w5-vlit-n node) 0)
+      (let [vn (if (host-call-abi mb) (w5-vlit-n node env) 0)
             vfi (if (> vn 0) (wext-d-funcidx vn) -1)
             noff (if (>= vfi 0) (w5-vlit-off) -1)]
         (if (>= noff 0)
@@ -11893,7 +11893,7 @@
                           (w6-mt-host))
                       :else (emit-gap))
                     (let [ts (w5-typed-site mb node env)        ;; THE TYPED CALL (U2 step 4 1d): u.t:<sig>, when typed
-                          kv (if (nil? ts) (w5-kvlit-k node) 0)] ;; THE ARGUMENT LITERAL: its 2k items through d<2k>
+                          kv (if (nil? ts) (w5-kvlit-k node env) 0)] ;; THE ARGUMENT LITERAL: its 2k items through d<2k>
                       (cond
                         (some? ts) (w5-emit-typed-call mb node env (nth ts 0) (nth ts 1) noff)
                         (> kv 0)
@@ -14753,10 +14753,17 @@
 ;; the wasm stack as unheld as the arguments do. Empty `[]`, a wider literal and one with a temporary keep the chain. The
 ;; analyzer's output is unchanged, so the REPL's evaluator (vs.repl.eval, by row name) never meets the call.
 ;; MEASURED before (pair 220fc409133a1236, perf, stored-vec2's `(reset! a [i i])`, 958 samples): k.vc 45 and k.vp 128.
-(defn w5-vlit-n [node]                                  ;; n (1 … 6) for such a literal, else 0
+;; A TEMPORARY IS AN ITEM TOO IN A FRAME WITH SCOPES (2026-12-22): there a call's arguments take no hold (w5-ah-locals,
+;; L24) — a callee's answer is kept into this frame's open scope by the callee's own close — so a call, an if or a do is
+;; as alive on the operand stack while the items after it run as it was in the chain's vector, which held it no better
+;; (an unheld vector's items are not counted). Only a frame without scopes still sends such a literal to the chain.
+(defn w5-lit-item-ok? [n env] (if (w5-ah-cand-kind? n) (> (w5-sc-k env) 0) true))
+(defn w5-lit-items-ok? [node env]                       ;; every item of the vector node may be an argument
   (let [n (ir-vec-count node)]
-    (if (and (>= n 1) (<= n 6)
-             (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item node i)) false (recur (inc i))) true)))
+    (loop [i 0] (if (< i n) (if (w5-lit-item-ok? (vec-item node i) env) (recur (inc i)) false) true))))
+(defn w5-vlit-n [node env]                              ;; n (1 … 6) for such a literal, else 0
+  (let [n (ir-vec-count node)]
+    (if (and (>= n 1) (<= n 6) (w5-lit-items-ok? node env))
       n
       0)))
 (defn w5-vlit-off [] (wasm-intern-str "vs.core/rt-vec-lit"))   ;; -1: not internable → the chain
@@ -14771,6 +14778,49 @@
   (w5-emit-dcall mb noff fi)
   (w6-mt-host))
 ;; ── THE VECTOR LITERAL IN ONE CALL ── end
+;; ── THE LITERAL ON THE DATA STACK (2026-12-22; the arena, John 2026-11-24 / 2026-12-06) ───────────────────────────────
+;; A literal THE ARGUMENT LITERAL and THE VECTOR LITERAL IN ONE CALL do not take — a map of 4 to 32 pairs, a set of 1 to
+;; 64 items, a vector of 7 to 64 — of items that may be arguments (w5-lit-item-ok?), in the uni frame: its n items are
+;; evaluated in order onto the wasm operand stack; `vs.core/rt-ds-lit` n takes a run of this thread's data stack; n calls
+;; of `vs.core/rt-ds-put` (item, run) → run store them, the last first; and the kind's row builds the collection from the
+;; run and gives it back (program_runtime.vs THE LITERAL ON THE DATA STACK). Every call is a frame call-direct (u.d1 /
+;; u.d2). n itself is passed raw: a number below 65,536 is no block. The map and set literals arrive as the analyzer's
+;; `(vs.core/rt-kvmap-own [k0 v0 …])` / `(vs.core/rt-setof-own [x0 …])` (lu-literal-form); its output is unchanged.
+(defn w5-dslit-name [node env]                          ;; the building row's name for such a node, else ""
+  (if (= (ir-type-key node) 0x4e564543)                  ;; IRVector
+    (let [n (ir-vec-count node)]
+      (if (and (> n 6) (<= n 64) (w5-lit-items-ok? node env)) "vs.core/rt-vec-ds" ""))
+    (if (= (ir-call-argc node) 1)
+      (let [a (call-arg node 0) nm (uni-callee-name node)
+            r (cond (= nm "vs.core/rt-kvmap-own") "vs.core/rt-kvmap-ds" (= nm "vs.core/rt-setof-own") "vs.core/rt-setof-ds" :else "")]
+        (if (= r "")
+          ""
+          (if (= (ir-type-key a) 0x4e564543)
+            (let [n (ir-vec-count a)]
+              (if (and (>= n (if (= nm "vs.core/rt-kvmap-own") 8 1)) (<= n 64) (w5-lit-items-ok? a env)) r ""))
+            "")))
+      "")))
+(defn w5-dslit? [node env]                              ;; … and its three rows' names intern
+  (let [r (w5-dslit-name node env)]
+    (if (= r "")
+      false
+      (and (>= (wasm-intern-str r) 0) (>= (wasm-intern-str "vs.core/rt-ds-lit") 0) (>= (wasm-intern-str "vs.core/rt-ds-put") 0)))))
+(defn w5-dslit-vec [node] (if (= (ir-type-key node) 0x4e564543) node (call-arg node 0)))
+(defn w5-emit-dslit [mb node env]
+  (let [a (w5-dslit-vec node) n (ir-vec-count a) poff (wasm-intern-str "vs.core/rt-ds-put")]
+    (loop [i 0]
+      (when (< i n)
+        (w6-emit-host-operand mb (vec-item a i) env)
+        (recur (inc i))))
+    (vs.jit.wasm-builder/i32-const mb n)
+    (w5-emit-dcall mb (wasm-intern-str "vs.core/rt-ds-lit") (wu-fi-d1))
+    (loop [i 0]
+      (when (< i n)
+        (w5-emit-dcall mb poff (wu-fi-d2))
+        (recur (inc i))))
+    (w5-emit-dcall mb (wasm-intern-str (w5-dslit-name node env)) (wu-fi-d1))
+    (w6-mt-host)))
+;; ── THE LITERAL ON THE DATA STACK ── end
 ;; wuni-emit-vector — a VECTOR LITERAL [a b …] in a uni body (e.g. emit-new's
 ;; `plan`). vec_create then conj each element (a uni value — w6-emit-host-operand
 ;; boxes a raw scalar / interns a string / passes an offset). Returns the vec ROOT
@@ -14778,19 +14828,21 @@
 ;; coll-layout funcidx 0/1 = vc/vj, which in the uni layout are box_i32/box_f64) —
 ;; so the coll/cfn/w5k frames keep w5-emit-vector untouched, byte-identical.
 (defn wuni-emit-vector [mb node env]
-  (let [vn (w5-vlit-n node)
+  (let [vn (w5-vlit-n node env)
         noff (if (> vn 0) (w5-vlit-off) -1)]
     (if (>= noff 0)
       (w5-emit-vlit mb node env vn noff (w5-vlit-ufi vn))
-      (do
-        (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vc))               ;; vec_create → [root]
-        (let [n (ir-vec-count node)]
-          (loop [i 0]
-            (when (< i n)
-              (w6-emit-host-operand mb (vec-item node i) env)  ;; element → slab offset
-              (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vj))         ;; vec_conj_off → [root]
-              (recur (inc i)))))
-        (w6-mt-host)))))
+      (if (w5-dslit? node env)
+        (w5-emit-dslit mb node env)
+        (do
+          (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vc))               ;; vec_create → [root]
+          (let [n (ir-vec-count node)]
+            (loop [i 0]
+              (when (< i n)
+                (w6-emit-host-operand mb (vec-item node i) env)  ;; element → slab offset
+                (vs.jit.wasm-builder/wasm-buffer-call mb (wu-fi-vj))         ;; vec_conj_off → [root]
+                (recur (inc i)))))
+          (w6-mt-host))))))
 
 ;; wuni-emit-set — a SET LITERAL #{e0 e1 …} in a uni body. The generic w5-emit-set
 ;; hardcodes the coll ABI at (+ cb 2) = hm_create, which in the UNI layout (cb=0)
@@ -14918,19 +14970,18 @@
 ;; fallback — without the vector: no k.vc, no 2k in-place pushes, no retire_drop_nodes of it.
 ;; The items are no more and no less held than in the vector: a vector literal's items are never held (THE CALL-ARGUMENT
 ;; HOLDS, "NOT covered": a value a form keeps only inside a value it builds), a local is held at its binding, a literal is a
-;; constant, and a number the call boxes is never held, as for any call. An item that IS a temporary keeps the vector, which
-;; holds it while the items after it run. The analyzer's output is unchanged, so the REPL's evaluator (vs.repl.eval, which
+;; constant, and a number the call boxes is never held, as for any call. An item that IS a temporary is an argument too in
+;; a frame with scopes (w5-lit-item-ok?, 2026-12-22); without one it keeps the vector. The analyzer's output is unchanged, so the REPL's evaluator (vs.repl.eval, which
 ;; interprets that output by row name, vs.repl.vocab) never meets the 2k-argument call.
 ;; MEASURED on pair 220fc409133a1236 (perf --call-graph dwarf, stored-map2's `(reset! a {:a i :b i})`): the vector's build
 ;; 12.2 % of the loop (k.vc 1.45 %, k.vp 10.72 %), its drop inside rt-kvmap-own 7.1 %.
-(defn w5-kvlit-k [node]                                   ;; k (1 … 3) for such a call, else 0
+(defn w5-kvlit-k [node env]                               ;; k (1 … 3) for such a call, else 0
   (if (= (ir-call-argc node) 1)
     (if (= (uni-callee-name node) "vs.core/rt-kvmap-own")
       (let [a (call-arg node 0)]
         (if (= (ir-type-key a) 0x4e564543)                 ;; IRVector
           (let [n (ir-vec-count a)]
-            (if (and (>= n 2) (<= n 6) (= (bit-and n 1) 0)
-                     (loop [i 0] (if (< i n) (if (w5-ah-cand-kind? (vec-item a i)) false (recur (inc i))) true)))
+            (if (and (>= n 2) (<= n 6) (= (bit-and n 1) 0) (w5-lit-items-ok? a env))
               ;; the halving as nbinds's: the builder serves no `quot` (a compile-time call trips its gap — MEASURED
               ;; on this unit's first landing build, p-stored 1b7d1a89287: the speed probe's compile, "X 4 0 1153 quot")
               (bit-shift-right n 1)
@@ -16500,8 +16551,11 @@
       (some? (w5-typed-site mb node env))
       (let [ts (w5-typed-site mb node env)] (w5-emit-typed-call mb node env (nth ts 0) (nth ts 1) noff))
       ;; THE ARGUMENT LITERAL: a short map literal's 2k items as the arguments of vs.core/rt-kvmap-own/<2k> (u.d<2k>)
-      (> (w5-kvlit-k node) 0)
-      (w5-emit-kvlit mb node env noff (w5-kvlit-ufi (w5-kvlit-k node)) (w5-kvlit-k node))
+      (> (w5-kvlit-k node env) 0)
+      (w5-emit-kvlit mb node env noff (w5-kvlit-ufi (w5-kvlit-k node env)) (w5-kvlit-k node env))
+      ;; THE LITERAL ON THE DATA STACK: a wider map literal, or a set literal
+      (w5-dslit? node env)
+      (w5-emit-dslit mb node env)
       ;; `str` splits into runs only past the direct imports (u.d3–u.d6 always, u.d7/u.d8 when the frame has them); a
       ;; 3–8-operand call is ONE call by name below, as the wext frame emits it (str/3 … str/8: each operand
       ;; rendered once, the pieces joined raw). A wider one is runs of at most 6 operands, each one `str/m` call,

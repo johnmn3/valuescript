@@ -2,22 +2,25 @@ vs-record 1
 name vs.wasm.backend/d-rung-cmp
 source src/vs/wasm/backend.vs
 span sha256:ac257405d77f3ea781ba66550accbf410763e7e9ae641947d7e17241c4b01f06 1121
-module fn fn.wasm sha256:54befe64ba54a806b869f0061897c943ae1cd9ada4a8e8841d36de7470f4007c 2343 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "less-than"
-leaf fn 2 "vs.wasm.backend/d-rung-eq-door"
-leaf fn 3 "vs.wasm.backend/d-emit-rung"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x01wasm\x00<"
-leaf fn 6 "\x01wasm\x00>"
-leaf fn 7 "\x01wasm\x00<="
-leaf fn 8 "\x01wasm\x00>="
-leaf fn 9 "\x01wasm\x00="
-leaf fn 10 "\x01wasm\x00not="
-leaf fn 11 "vs.compiler-utils/dsl-list3"
-leaf fn 12 "\x01wasm\x00f64-convert-i64"
-leaf fn 13 "vs.compiler-utils/dsl-list2"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+module fn fn.wasm sha256:ee64704291ec03b7c3bbf861a52de0d3d243e62c137051949c4564df5f10716d 2395 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "less-than"
+leaf fn 4 "vs.wasm.backend/d-rung-eq-door"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x01wasm\x00<"
+leaf fn 8 "\x01wasm\x00>"
+leaf fn 9 "\x01wasm\x00<="
+leaf fn 10 "\x01wasm\x00>="
+leaf fn 11 "\x01wasm\x00="
+leaf fn 12 "\x01wasm\x00not="
+leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "\x01wasm\x00f64-convert-i64"
+leaf fn 15 "vs.compiler-utils/dsl-list2"
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-rung-cmp" ["cx" "test" "env" "op"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "test"] [4 :const 0]] [5 :let "b" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 1]] [9 :let "ca" [10 :call "vs.jit-wasm/w5-rung-mt" [11 :var "a"] [12 :var "env"]] [13 :let "cb" [14 :call "vs.jit-wasm/w5-rung-mt" [15 :var "b"] [16 :var "env"]] [17 :if [18 :let "or__0" [19 :any "no-axiom <"] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom <"]]] [24 :call "vs.wasm.backend/d-rung-eq-door" [25 :var "cx"] [26 :var "test"] [27 :var "env"] [28 :var "op"]] [29 :let "x" [30 :call "vs.wasm.backend/d-emit-rung" [31 :var "cx"] [32 :var "a"] [33 :var "env"] [34 :var "ca"]] [35 :let "y" [36 :call "vs.wasm.backend/d-emit-rung" [37 :var "cx"] [38 :var "b"] [39 :var "env"] [40 :var "cb"]] [41 :if [42 :let "and__0" [43 :any "no-axiom ="] [44 :if [45 :var "and__0"] [46 :any "no-axiom ="] [47 :var "and__0"]]] [48 :call "vs.compiler-utils/dsl-list3" [49 :if [50 :any "no-axiom ="] [51 :any "op quote"] [52 :if [53 :any "no-axiom ="] [54 :any "op quote"] [55 :if [56 :any "no-axiom ="] [57 :any "op quote"] [58 :if [59 :any "no-axiom ="] [60 :any "op quote"] [61 :if [62 :any "no-axiom ="] [63 :any "op quote"] [64 :if [65 :any "no-axiom ="] [66 :any "op quote"] [67 :any "op quote"]]]]]]] [68 :var "x"] [69 :var "y"]] [70 :call "vs.compiler-utils/dsl-list3" [71 :if [72 :any "no-axiom ="] [73 :any "op quote"] [74 :if [75 :any "no-axiom ="] [76 :any "op quote"] [77 :if [78 :any "no-axiom ="] [79 :any "op quote"] [80 :if [81 :any "no-axiom ="] [82 :any "op quote"] [83 :any "op quote"]]]]] [84 :if [85 :any "no-axiom ="] [86 :call "vs.compiler-utils/dsl-list2" [87 :any "op quote"] [88 :var "x"]] [89 :var "x"]] [90 :if [91 :any "no-axiom ="] [92 :call "vs.compiler-utils/dsl-list2" [93 :any "op quote"] [94 :var "y"]] [95 :var "y"]]]]]]]]]]]]
 cost none :callee 2

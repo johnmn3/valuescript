@@ -1,0 +1,5 @@
+vs.core/prog-h-state-commit-loop!
+vs.core/prog-h-state-known?
+vs.core/prog-h-state-swap-loop!
+vs.core/rt-nil
+vs.macros/defn-core
