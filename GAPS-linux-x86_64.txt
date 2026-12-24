@@ -12,3 +12,31 @@ GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-28926/run-keep/17980525486
 GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-28926/run-keep/1798054651082-9/e.wasm
 GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-28926/run-keep/1798052544141-4/hello.wasm
 GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-28926/run-keep/1798055206409-7/e.wasm
+GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076846349-5/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076839925-4/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076831039-5/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798077062460-7/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076965085-10/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076824952-4/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076947414-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798077114186-7/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798077140716-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076816337-5/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798076956253-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798077149816-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-23109/run-keep/1798077088185-7/e.wasm
+GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080755451-10/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080947423-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080746602-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080884030-7/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080607434-5/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080737799-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080622588-5/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080938332-6/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080637189-5/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080616315-4/hello.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080910578-7/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080857803-7/e.wasm
+GAP: -e tier-up objects: /tmp/engine-prebuilt-compile-11594/run-keep/1798080631184-4/hello.wasm

@@ -19,7 +19,7 @@ engine-prebuilt gate  pass=30 fail=2 skip=1
   PASS  src  exit 0
   FAIL  detranspile  exit 69 (expected 0)
   PASS  dwarf  exit 0
-  FAIL  dist-tool  timed out after 45s
+  FAIL  dist-tool  timed out after 60s
   PASS  test-help  exit 0
   PASS  test-list  exit 0
   PASS  build-help  exit 0
@@ -32,3 +32,11 @@ engine-prebuilt gate  pass=30 fail=2 skip=1
   PASS  vs-aot-toolchain-id  exit 0
   PASS  vs-aot-build-eval-any  exit 0
   PASS  vs-load-help  usage printed
+PASS  define-e: 1. a clean tree: (gate-fib-a 27) in 195 ms (at most 1500), its compile's run 236.6 s
+PASS  define-e: 2. docs/build.md edited and staged: (gate-fib-b 27) in 210 ms (at most 1500), its compile's run 93.3 s
+FAIL  define-e: 3. docs/build.md edited and staged, no Java on PATH: (gate-fib-c 27) in 9215 ms (at most 1500), its compile's run 27.2 s; it said: run interpreted, which is slow: they need compiling and there is no Java on PATH, and this engine pack has no native module compiler for it. They are compiled at the first run after that changes.
+PASS  define-e: 4a. without Java the line says why; it said: run interpreted, which is slow: they need compiling and there is no Java on PATH, and this engine pack has no native module compiler for it. They are compiled at the first run after that changes.
+PASS  define-e: 4b. and does not try the compile again while nothing changed: 0.8 s
+PASS  define-e: 4c. Java back on PATH: the same function: (gate-fib-c 27) in 194 ms (at most 1500), its compile's run 95.9 s
+PASS  define-e: 5a. src/vs/repl/vocab.vs edited: right answer, interpreted, and the file named; it said: run interpreted, which is slow: src/vs/repl/vocab.vs is edited, and compiled code is built from it. Commit the edit or undo it, and they are compiled at the next run.
+PASS  define-e: 5b. the edit undone: the same function: (gate-fib-d 27) in 217 ms (at most 1500), its compile's run 101.1 s
