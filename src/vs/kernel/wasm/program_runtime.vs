@@ -29008,7 +29008,7 @@
          (wasm/set! v (var_lookup name))
          (wasm/when v (wasm/return v))
          (wasm/set! v (fnval name))   ;; one block a name ($fnval)
-         (wasm/when (wasm/zero? (kernel/bnd_n)) (wasm/i32-store (fnv_entry name) g :offset 8))
+         (wasm/when (wasm/zero? (kernel/bnd_slot name)) (wasm/i32-store (fnv_entry name) g :offset 8))
          v))
      ;; THE REGISTRY's answer for a value read of the name, 0 when it has none — $var_or_fnval's own lookup, without its
      ;; special names and its last resort: a VAR derefs through it (UP1 A5). A name a var block holds is no name the
@@ -91590,10 +91590,10 @@
      ;; "user/"+name, vr-get-tail: a key minted, interned and freed each) before $fnval's memo answered. MEASURED before
      ;; (GEOMEAN-LEVERS §6 fnval-read): 431 ns a read; `+` read by name 9 % of atom-swap. The miss is remembered with the
      ;; registry's value it was decided under (vars/vr-gen): while that value is unchanged — no name registered since —
-     ;; and this thread has no binding in force, the memo's fn value is the answer the slow path would give. 0 otherwise
+     ;; and this thread binds no such name (bnd.vs bnd_slot), the memo's fn value is the answer the slow path would give. 0 otherwise
      (wasm/defn- fnv_neg [name]
        (wasm/let [e 0 c 0]
-         (wasm/when (kernel/bnd_n) (wasm/return 0))
+         (wasm/when (kernel/bnd_slot name) (wasm/return 0))
          (wasm/set! e (fnv_entry name))
          (wasm/when (wasm/not= (wasm/i32-load e) name) (wasm/return 0))
          (wasm/when (wasm/not= (wasm/i32-load e :offset 8) (vars/vr-gen)) (wasm/return 0))
@@ -95622,7 +95622,8 @@
      ;; THIS THREAD's table ($tmemo 7, thread_word.vs ThreadUnsafe_THW_MEMO_PTC; rule 12's per-thread memo: made once, read
      ;; and written by this thread only, never published): 512 direct-mapped entries of 32 B on (name leaf, receiver's
      ;; word) — [name:4][word:4][Var:4][table:4][table value:4][impl:4][pad:8]. A HIT, with no pin, no keep, no lookup:
-     ;;   - no binding in force on this thread (a bound table var reads its binding: the slow path's);
+     ;;   - no binding of the table var's name in force on this thread (bnd.vs bnd_slot; a bound one reads its binding: the
+     ;;     slow path's);
      ;;   - the receiver has a WORD ($tw_of: a deftype struct, a record, nil) — any other receiver's call reads its kind
      ;;     through the miss fn as before, so the cache never answers for a fallback (Object / "default", a supertype's
      ;;     impl by prog-h-proto-find, an interface method): only for the exact type's own table entry;
@@ -95651,7 +95652,7 @@
      ;; the entry it overwrites gives its two holds back after
      (wasm/defn- ptc_fill {:return :none} [name w tab]
        (wasm/let [x 0 h 0 g -1 v 0 a 0 impl 0 e 0 otab 0 oval 0 ok 0]
-         (wasm/when (kernel/bnd_n) (wasm/return))
+         (wasm/when (kernel/bnd_slot name) (wasm/return))
          (wasm/set! x (vars/vr-var-leaf name))
          (wasm/when (wasm/zero? x) (wasm/return))
          (wasm/set! h (ptab_handle tab))
@@ -95688,7 +95689,7 @@
      (wasm/defn- ptc_fn [name x]
        (wasm/let [w 0 e 0 r 0 h 0 tab 0 f 0]
          (wasm/set! w (tw_of x))
-         (wasm/when (wasm/bit-and (wasm/not= w 0) (wasm/zero? (kernel/bnd_n)))
+         (wasm/when (wasm/bit-and (wasm/not= w 0) (wasm/zero? (kernel/bnd_slot name)))
            (wasm/set! e (ptc_entry name w))
            (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name) (wasm/= (wasm/i32-load e :offset 4) w))
              (wasm/set! r (wasm/i32-load e :offset 12))
@@ -97101,7 +97102,12 @@
      ;; has the Var key's bytes — checked at every hit ($leafeq: identity, else content), so a name leaf freed and its
      ;; offset reused by other text misses. The root is read live (vars vr-var-word: one word, the read vr-cached gives
      ;; lookup-value — the Var holds the root while it is the root, and a replaced root is permanent, so no pin or keep
-     ;; is owed). A thread with a binding in force never reads the cache (vr-find-str's binding pass first, as before).
+     ;; is owed). A site whose name this thread BINDS never reads the cache (vr-find-str's binding pass first, as before):
+     ;; bnd.vs bnd_slot, whose names' filter answers an unbound name without a walk. MEASURED before (2026-12-24, pair
+     ;; 7f39dc69ba6be0c3, gdb on `(first v)` in a `vs run` on THE DEFAULT CORE): the test was "any binding in force", and
+     ;; cohost's VS host keeps clojure.main's frame of ten vars for the whole run (cohost.hosts.vs root-core-vars!), so
+     ;; bnd_n was 10, no call ever hit, and 19 of 90 samples were the vl: mark built and looked up by content each call;
+     ;; the protocol cache, the no-Var table and the fn-value memo asked the same question and were off the same way
      ;; bare: a bare name THE LINK's order resolves (fn_fi at some arity 0 … 8), which $redef_var answers 0 for —
      ;; fixed for the image. vl: the name's vl: mark ($vl_on) under the registry value at +12, which the entry HOLDS
      ;; (THE TALLY: a counted hold, taken under the pin that read it, dropped when the entry is overwritten), so an equal
@@ -97109,7 +97115,7 @@
      ;; value says no mark was added since. Leaks bounded by the entries: at most 512 registry values a thread holds.
      (wasm/defn- rsc_hit [s]
        (wasm/let [k 0 e 0]
-         (wasm/when (kernel/bnd_n) (wasm/return 0))
+         (wasm/when (kernel/bnd_slot s) (wasm/return 0))
          (wasm/when (wasm/<=u s 65535) (wasm/return 0))
          (wasm/set! k (wasm/bit-or s 2))
          (wasm/set! e (ptc_entry k 1))
@@ -97120,7 +97126,7 @@
      ;; the fill: the name's Var by content (no mint); none — a spread site's "S &N", an unregistered name — fills nothing
      (wasm/defn- rsc_fill {:return :none} [s bare]
        (wasm/let [x 0 e 0 o12 0 o16 0]
-         (wasm/when (kernel/bnd_n) (wasm/return))
+         (wasm/when (kernel/bnd_slot s) (wasm/return))
          (wasm/when (wasm/<=u s 65535) (wasm/return))
          (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return))
          (wasm/set! x (vars/vr-var-of s))
@@ -97183,7 +97189,7 @@
          (wasm/shl (wasm/bit-and (wasm/i32-wrap-i64 (wasm/bit-xor h (wasm/shr-u h (wasm/i64-const "32")))) 4095) 4)))
      (wasm/defn- rsc_none [s]
        (wasm/let [tb 0 e 0 h :- :i64 0]
-         (wasm/when (kernel/bnd_n) (wasm/return 0))
+         (wasm/when (kernel/bnd_slot s) (wasm/return 0))
          (wasm/when (wasm/<=u s 65535) (wasm/return 0))
          (wasm/set! tb (rsc_ntab))
          (wasm/when (wasm/zero? (wasm/i32-load tb)) (wasm/return 0))
@@ -97198,7 +97204,7 @@
      ;; the first may have read an older registry than the one the table now names
      (wasm/defn- rsc_miss {:return :none} [s]
        (wasm/let [tb 0 e 0 r 0 o 0 g -1 ok 0 h :- :i64 0]
-         (wasm/when (kernel/bnd_n) (wasm/return))
+         (wasm/when (kernel/bnd_slot s) (wasm/return))
          (wasm/when (wasm/<=u s 65535) (wasm/return))
          (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return))
          (wasm/set! tb (rsc_ntab))
