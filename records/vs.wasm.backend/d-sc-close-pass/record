@@ -12,9 +12,9 @@ leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2 :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-sc-close-pass" ["cx" "env" "v" "li"] [1 :call "vs.wasm.backend/call-fi" [2 :var "cx"] [3 :call "vs.jit-wasm/w5-sc-fi-close" [4 :var "env"]] [5 :call "vs.compiler-utils/dsl-list2" [6 :var "v"] [7 :call "vs.wasm.backend/lsym" [8 :var "li"]]]]]
 cost none :callee 3
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

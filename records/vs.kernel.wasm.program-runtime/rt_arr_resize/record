@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/rt_arr_resize
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:5a0b3811d58cc40e5e417511cd7cea2a611792fb6c26668498aad5418b2faa31 1608
+module kbody k1.body sha256:6774f524c6e280a16362a78b6b36a10a5bab58fe4b20ba463b9bbd695333f8bc 247 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-arr-resize!"
+layout kernel
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

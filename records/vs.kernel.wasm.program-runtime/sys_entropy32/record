@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sys_entropy32
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a5e1f26a8db2c4bc631168627fb05200f94f91592d624bb84374dce2ccc4b6c2 330
-module kbody k1.body sha256:72fb045339eff2fd1d5ed27240900ece61235a45020e063c7ede80162cc351bb 67 mode=k1
+module kbody k1.body sha256:9ab394b09c5423424a40ed34cf55ca0db35443d5a99317d550e2cb02b8dd13bd 67 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:System/entropy32/0"
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

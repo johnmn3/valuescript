@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ac-plain?
+source src/vs/analyzer.vs
+span sha256:d151025d5aa8a732b816ab2ba45bb3060adbb03fcd275cd3b815f3b726debe71 239
+module fn fn.wasm sha256:3e75ac3f2a4918271c313769108cad9fb9747b305bc7a66fd96a11e962588119 1229 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "string?"
+leaf fn 3 "vs.analyzer/__vs-isNumberForm"
+inline vs.analyzer/ac-lit?
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/ac-plain?" ["x"] [1 :loop [["i" [2 :const 2]]] [3 :if [4 :any "no-axiom <"] [5 :let "a" [6 :any "no-axiom form-nth"] [7 :if [8 :if [9 :any "no-axiom reader-symbol?"] [10 :const :other] [11 :call "vs.analyzer/ac-lit?" [12 :var "a"]]] [13 :recur [14 :any "no-axiom +"]] [15 :const :other]]] [16 :const :other]]]]
+cost none :any 4
+layout value
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

@@ -1,0 +1,7 @@
+vs.core/num-equals
+vs.core/num-long
+vs.core/prog-h-state-commit-loop!
+vs.core/prog-h-state-known4?
+vs.core/prog-h-state-swap-loop!
+vs.core/rt-swap-own-kind
+vs.macros/defn-core

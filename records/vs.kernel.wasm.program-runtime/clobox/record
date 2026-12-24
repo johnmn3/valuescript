@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/clobox
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:810fba18cf2d3334bf92070e795680f797203ca20eaffad4250cbc848cc41bfc 2873
-module kbody k1.body sha256:84f034f5e48ff95209dc25813985badf5dfe892e1968896a827ac7b18583ba2f 277 mode=k1
+module kbody k1.body sha256:c1bb33a884bbc58048a7bd3e6051bb79f105b0589e246a478d4a4563ddc92813 277 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

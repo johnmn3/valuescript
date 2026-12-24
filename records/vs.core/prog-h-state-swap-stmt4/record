@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-state-swap-stmt4
 source src/vs/core.vs
-span sha256:86d47c328ace0703286db2ca79f3b1f639648fbeb964b975096592afcefd2e57 182
-module fn fn.wasm sha256:59ad2b0e1be40818734bd06a23fe09ea76df01bfab255a9609d74baf987133b1 1211 kind=1
+span sha256:8b3019faafaa4ad8f0d9ab262e0b6a58270af1ec5a1d05ebbc85d9e303c04627 229
+module fn fn.wasm sha256:215931ea1f6b9e17c1f6d537996bdf39e491a80928e3923c2caa52b08dc36f59 1251 kind=1
 leaf fn 0 "vs.core/rt-known-swap-fn?"
 leaf fn 1 "vs.core/rt-clo-name"
 leaf fn 2 "vs.core/rt-raw?"
@@ -11,11 +11,12 @@ leaf fn 4 "update"
 leaf fn 5 "values-equal"
 leaf fn 6 "update-in"
 leaf fn 7 "vs.core/prog-h-state-commit-loop-w!"
-leaf fn 8 "vs.core/prog-h-state-swap-loop!"
+leaf fn 8 "vs.core/rt-win-close"
+leaf fn 9 "vs.core/prog-h-state-swap-loop!"
 inline vs.core/prog-h-state-known4?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-state-swap-stmt4" ["q0" "q1" "q2" "a" "f" "x" "y"] [1 :if [2 :any "no-axiom vs.core/prog-h-state-known4?"] [3 :any "no-axiom vs.core/prog-h-state-commit-loop-w!"] [4 :any "no-axiom vs.core/prog-h-state-swap-loop!"]]]
+cost cir [0 :defn "vs.core/prog-h-state-swap-stmt4" ["q0" "q1" "q2" "a" "f" "x" "y"] [1 :if [2 :any "no-axiom vs.core/prog-h-state-known4?"] [3 :let "r" [4 :any "no-axiom vs.core/prog-h-state-commit-loop-w!"] [5 :any "op do"]] [6 :any "op do"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

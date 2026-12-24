@@ -1,0 +1,9 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 41 1 51
+b0+101 2 1 37 1 103
+b0+103 2 1 52 1 77 vs.analyzer/zl-assoc?
+b0+997 2 1 37 1 103
+b0+998 2 1 78 1 102 vs.analyzer/zl-conj?
+b0+1892 2 1 37 1 103
+b0+1893 0 0 0 0 0

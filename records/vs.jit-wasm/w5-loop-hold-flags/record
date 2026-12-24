@@ -1,25 +1,24 @@
 vs-record 1
 name vs.jit-wasm/w5-loop-hold-flags
 source src/vs/jit_wasm.vs
-span sha256:b7079b5a50cd1fe4076ec585ac82b0d3437841cbf0b03ee5ae84953a1873005e 400
-module fn fn.wasm sha256:6c941dfda26b72ed2278861b325a6bb27d64634ab8784f63c255a9106d15cff2 4536 kind=1
+span sha256:9807db79be5754900bd853b5d072729dd568d0790a07fa14ca08a31ee3b07074 417
+module fn fn.wasm sha256:6626461e379e3653425c6b7f36485974f27b793dd7fb76ae41e965787fd6b562 4310 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.jit-wasm/w5-env-get"
-leaf fn 4 "greater-than"
-leaf fn 5 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 6 "vs.jit-wasm/-ACC-CAP0"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.jit-wasm/-ACC-VEC-TK"
-leaf fn 9 "vs.jit-wasm/frame-create"
-leaf fn 10 "vs.jit-wasm/-ACCB-TK"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.jit-wasm/-acc-append"
-leaf fn 13 "conj"
-leaf fn 14 "vs.jit-wasm/w5-hold-scalar-node?"
-leaf fn 15 "body"
-leaf fn 16 "vs.jit-wasm/w5-hold-scan-feeds"
+leaf fn 4 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 5 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 8 "vs.jit-wasm/frame-create"
+leaf fn 9 "vs.jit-wasm/-ACCB-TK"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.jit-wasm/-acc-append"
+leaf fn 12 "conj"
+leaf fn 13 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 14 "body"
+leaf fn 15 "vs.jit-wasm/w5-hold-scan-feeds"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/bind-init
@@ -28,7 +27,7 @@ inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-sc-k
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-loop-hold-flags" ["node" "env" "e2"] [1 :let "nb" [2 :call "vs.jit-wasm/nbinds" [3 :var "node"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :any "no-axiom not"] [10 :var "and__0"]]] [11 :loop [["i" [12 :const 0]] ["f" [13 :call "vs.jit-wasm/-vempty"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom inc"] [18 :call "vs.jit-wasm/-vconj" [19 :var "f"] [20 :const 0]]] [21 :var "f"]]] [22 :let "f0" [23 :loop [["i'1" [24 :const 0]] ["f'1" [25 :call "vs.jit-wasm/-vempty"]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom inc"] [30 :call "vs.jit-wasm/-vconj" [31 :var "f'1"] [32 :if [33 :call "vs.jit-wasm/w5-hold-scalar-node?" [34 :call "vs.jit-wasm/bind-init" [35 :var "node"] [36 :var "i'1"]] [37 :var "env"]] [38 :const 1] [39 :const 0]]]] [40 :var "f'1"]]] [41 :call "vs.jit-wasm/w5-hold-scan-feeds" [42 :call "vs.jit-wasm/ir-body" [43 :var "node"]] [44 :var "nb"] [45 :var "e2"] [46 :var "f0"]]]]]]
+cost cir [0 :defn "vs.jit-wasm/w5-loop-hold-flags" ["node" "env" "e2"] [1 :let "nb" [2 :call "vs.jit-wasm/nbinds" [3 :var "node"]] [4 :if [5 :any "no-axiom >"] [6 :let "fv" [7 :if [8 :call "vs.jit-wasm/w5-sc-elide?" [9 :var "node"] [10 :var "env"]] [11 :const 1] [12 :const 0]] [13 :loop [["i" [14 :const 0]] ["f" [15 :call "vs.jit-wasm/-vempty"]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "no-axiom inc"] [20 :call "vs.jit-wasm/-vconj" [21 :var "f"] [22 :var "fv"]]] [23 :var "f"]]]] [24 :let "f0" [25 :loop [["i'1" [26 :const 0]] ["f'1" [27 :call "vs.jit-wasm/-vempty"]]] [28 :if [29 :any "no-axiom <"] [30 :recur [31 :any "no-axiom inc"] [32 :call "vs.jit-wasm/-vconj" [33 :var "f'1"] [34 :if [35 :call "vs.jit-wasm/w5-hold-scalar-node?" [36 :call "vs.jit-wasm/bind-init" [37 :var "node"] [38 :var "i'1"]] [39 :var "env"]] [40 :const 1] [41 :const 0]]]] [42 :var "f'1"]]] [43 :call "vs.jit-wasm/w5-hold-scan-feeds" [44 :call "vs.jit-wasm/ir-body" [45 :var "node"]] [46 :var "nb"] [47 :var "e2"] [48 :var "f0"]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

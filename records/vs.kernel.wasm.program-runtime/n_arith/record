@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/n_arith
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:92d44954df90ef3b9d18cbdc306c2b413525d36efb8c40d01b24fa54d1dfec3a 1197
-module kbody k1.body sha256:88efda941e5521edc4b393bf658ad29049819d1dde656d9c14cbf5604a9ab453 297 mode=k1
+module kbody k1.body sha256:8103773eb6937b0285190c88ff98bbb3bdc2410dcaec2e703d377a9516756ad9 297 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

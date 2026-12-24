@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/rd-cx" ["ns"] [1 :let "d" [2 :any "no-axiom deref"] [3 :call "vs.analyzer/make-vector" [4 :call "vs.analyzer/accumulator-6" [5 :call "vs.analyzer/make-vector" [6 :call "vs.analyzer/reader-accum-new"]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.analyzer/make-vector" [10 :call "vs.analyzer/reader-accum-new"]] [11 :var "d"]] [12 :any "str of other than a text and a raw number"] [13 :call "vs.analyzer/make-vector" [14 :call "vs.analyzer/reader-accum-new"]] [15 :call "vs.analyzer/make-vector" [16 :call "vs.analyzer/reader-accum-new"]] [17 :var "ns"]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

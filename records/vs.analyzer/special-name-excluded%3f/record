@@ -8,9 +8,9 @@ leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/head-never-shadowed?"
 leaf fn 3 "vs.analyzer-scope/nsc-excluded?"
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-excluded?"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :string] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/special-name-excluded?" ["ns" "nm"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :call "vs.analyzer/special-form-name?" [7 :var "nm"]] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom not"] [12 :if [13 :var "and__2"] [14 :call "vs.analyzer-scope/nsc-excluded?" [15 :var "ns"] [16 :var "nm"]] [17 :var "and__2"]]] [18 :var "and__1"]]] [19 :var "and__0"]]]]
 cost none :any 2
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

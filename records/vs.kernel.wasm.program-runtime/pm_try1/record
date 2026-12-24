@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_try1
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f4f228340fed2dcc84e8099755176d2b89129897331980b9ac2c9d15709ca5c7 348
-module kbody k1.body sha256:dbbb0dd0494656778d6f518cabf8cb480a1ea39ae049098969a0be366335c15a 38 mode=k1
+module kbody k1.body sha256:7e0d22b46fd2e88eeaa67c4c029afa611268df75e6ab72ce501f0b9ebab7df53 38 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-try1"
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

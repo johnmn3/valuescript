@@ -6,6 +6,7 @@ vs.compiler-utils/dsl-list6
 vs.compiler-utils/fresh-label
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
+vs.core/rt-drop-own
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vnth
 vs.jit-wasm/nbinds

@@ -1,0 +1,6 @@
+vs.core/prog--nth--3
+vs.core/prog--vector?--1
+vs.core/prog-h-lbuf-mark
+vs.core/rt-ident?
+vs.core/rt-nil
+vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/meta_noco
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4da96cef3324b8c9bbca811672f1459227f142e16ca6af4f43df1e1e39971233 779
-module kbody k1.body sha256:0bb11308db3d24a03c14347c1431a0fa80c0e216581ac1f9d33d0474f74a083a 201 mode=k1
+module kbody k1.body sha256:8017733727fa87edb6d2661e6055371702fc17107975cb6cb8fd20a99ce4f2a2 201 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

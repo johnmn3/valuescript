@@ -11,9 +11,9 @@ leaf fn 4 "vs.core/prog-h-arr-sized"
 leaf fn 5 "vs.core/rt-seqn"
 leaf fn 6 "vs.core/prog-h-arr-dims"
 leaf fn 7 "vs.core/rt-acc-set"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[[:any :call-any] t0 :none] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]]
+type 1 [:all [t0] [[:Counted t0]] [:fn [[[:any :call-any] t0 :none] [:any [:no-summary "vs.core/rt-arr-zeros"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-arr-dims" ["t" "v" "i"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/prog-h-arr-sized"] [4 :let "a" [5 :any "no-axiom vs.core/prog-h-arr-sized"] [6 :let "n" [7 :any "no-axiom vs.core/rt-seqn"] [8 :loop [["j" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :any "op do"] [13 :var "a"]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

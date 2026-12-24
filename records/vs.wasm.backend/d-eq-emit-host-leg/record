@@ -2,21 +2,24 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-host-leg
 source src/vs/wasm/backend.vs
 span sha256:abe238d5b075bb420b3d7af186111bb41a380801c299e034e3dccec2b411d998 428
-module fn fn.wasm sha256:f750fe8c35c9f2d837a383413d1b5646460f0001152344a00c9378aefd07f9df 849 kind=1
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "vs.compiler-utils/dsl-list2"
-leaf fn 2 "vs.jit-wasm/wu-fi-d2"
-leaf fn 3 "vs.compiler-utils/form-conj"
-leaf fn 4 "vs.wasm.backend/callee"
-leaf fn 5 "vs.compiler-utils/dsl-list*"
-leaf fn 6 "\x01wasm\x00not="
-leaf fn 7 "\x01wasm\x00i32-load"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:4e820550587bf280bf01902d2fc70815616740f74a8314e3d81c528daba084fe 901 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 4 "vs.jit-wasm/wu-fi-d2"
+leaf fn 5 "vs.compiler-utils/form-conj"
+leaf fn 6 "vs.wasm.backend/callee"
+leaf fn 7 "vs.compiler-utils/dsl-list*"
+leaf fn 8 "\x01wasm\x00not="
+leaf fn 9 "\x01wasm\x00i32-load"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-eq-test-name-off"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-eq-emit-host-leg" ["cx" "node" "env" "name-off" "raw?"] [1 :let "c" [2 :call "vs.wasm.backend/dcall-form" [3 :var "cx"] [4 :call "vs.compiler-utils/dsl-list2" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :const 0]] [10 :var "env"]] [11 :call "vs.wasm.backend/d-host-operand" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "node"] [15 :const 1]] [16 :var "env"]]] [17 :var "name-off"] [18 :call "vs.jit-wasm/wu-fi-d2"]] [19 :if [20 :var "raw?"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :var "c"]] [26 :const -2004318072]] [27 :var "c"]]]]
 cost none :callee 7
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

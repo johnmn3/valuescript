@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_rt_cursor_peek_byte
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:69c23e45ca8b41064317a8815640db494f8ce77f79c1b04ff8ea1a3737b95b9d 665
-module kbody k1.body sha256:39cc9e7eca62b066a0ffa28894c060184129f72f2f5f3e2820d37e46dfa972e3 81 mode=k1
+module kbody k1.body sha256:fcb1a6e10ff90704d3ed9f3e1493c4f846bf0df613bf0f1927750bd26368872d 81 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

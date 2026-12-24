@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_crypto_ed25519_public_key
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a0a20b8dfa34ea45bc063351274b2b4ea551ae9c3c3fc2ebb8282e654e2c9bc8 436
-module kbody k1.body sha256:15d8f59529a8b32f03d2bcb6e366332a785c86f5a30f3781432d5a217d5e852c 71 mode=k1
+module kbody k1.body sha256:fd0eebdb38f55aee2bf4b9235558e2d16b6d8b1ba86ac316c46a8436050681db 71 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-crypto-ed25519-public-key"
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/redef_spread_var
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f3249fa3ef86ce2cb7c1bbd6808484c570438fc1fd32f951ed9509a50d7926ae 1629
-module kbody k1.body sha256:6b30124c3e102b4b5bc02503d9dcc0a1c85ec2abdcab0597aa523d7974fe10c6 315 mode=k1
+module kbody k1.body sha256:63028fc2dabbdff81637590690127349b6c7a375fe5c54acc53fb0e420e98b99 315 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

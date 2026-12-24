@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/win_close
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:9e973f78802e5dd9b1bb220b6e88824586d0c3bc2337bc360ddfd0f14d37b862 336
+module kbody k1.body sha256:8fd6d8edb48a7d5291e9477be58f75b36ee61c165d15a3d85f80b58cd6b15952 47 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-win-close"
+layout kernel
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

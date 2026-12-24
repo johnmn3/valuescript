@@ -24,9 +24,9 @@ leaf fn 17 "Can't bind qualified name:"
 leaf fn 18 "Only catch or finally clause can follow catch in try expression"
 inline vs.analyzer/try-op
 inline vs.analyzer/try-show
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :nil :string]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :nil :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/try-refusal" ["form" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]] ["caught" [5 :const :other]] ["fin" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "f" [10 :any "no-axiom form-nth"] [11 :let "op" [12 :call "vs.analyzer/try-op" [13 :var "f"]] [14 :if [15 :var "fin"] [16 :const :other] [17 :if [18 :any "no-axiom ="] [19 :recur [20 :any "no-axiom +"] [21 :var "caught"] [22 :const :other]] [23 :if [24 :any "no-axiom ="] [25 :let "t" [26 :if [27 :any "no-axiom >"] [28 :any "no-axiom form-nth"] [29 :const nil]] [30 :let "b" [31 :if [32 :any "no-axiom >"] [33 :any "no-axiom form-nth"] [34 :const nil]] [35 :if [36 :any "no-axiom not"] [37 :any "str of other than a text and a raw number"] [38 :if [39 :any "no-axiom not"] [40 :any "str of other than a text and a raw number"] [41 :if [42 :any "no-axiom not"] [43 :any "str of other than a text and a raw number"] [44 :recur [45 :any "no-axiom +"] [46 :const :other] [47 :var "fin"]]]]]]] [48 :if [49 :var "caught"] [50 :const :other] [51 :recur [52 :any "no-axiom +"] [53 :var "caught"] [54 :var "fin"]]]]]]]] [55 :const nil]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

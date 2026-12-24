@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fflrreset
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bd5bf104ca089dde74bdbe7e7d878b47743ffb1f6cea195294990a2f392f84db 91
-module kbody k1.body sha256:bd3f822f67b0571399fa30dab51b9e2af1bf8586bb5bba49c5e3de11b247d2cf 5 mode=k1
+module kbody k1.body sha256:f1533321deceb5b360880528bee8a2dc7d26bcf33b65d5bcf469ef9455a9fa2b 5 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-floor-reset"
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

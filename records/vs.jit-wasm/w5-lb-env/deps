@@ -1,4 +1,6 @@
-vs.jit-wasm/w5-env-put
+-
+=
 vs.jit-wasm/w5-env-set
-vs.jit-wasm/w5-t1-frame-key
+vs.jit-wasm/w5-lb-pick
+vs.jit-wasm/w5-lb-taken-key
 vs.macros/defn-core

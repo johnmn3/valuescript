@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/zl-ft-rest
+source src/vs/analyzer.vs
+span sha256:26f5065cf908b8734425d062a84d213805fe6f63b3ec34bf754b4d69feb65dea 262
+module fn fn.wasm sha256:d8606584cf5e4795693ee1923830965a8be2bd2e27e0cb6a5baaa2563a8f0b2c 1350 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "recur"
+leaf fn 3 "vs.analyzer/zh-mentions?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 t2 t4] [:Join t1 t4 t5] [:Join t5 t4 t3]] [:fn [[t0 t1 t2] :long]]]
+typed 0 any,any,long>long fn$t0
+typed 1 any,any,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-ft-rest" ["x" "from" "step"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]] ["all" [5 :const :other]] ["none" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :call "vs.analyzer/zh-mentions?" [11 :any "no-axiom form-nth"] [12 :const :other]] [13 :recur [14 :any "no-axiom +"] [15 :var "all"] [16 :const :other]] [17 :recur [18 :any "no-axiom +"] [19 :const :other] [20 :var "none"]]] [21 :if [22 :var "none"] [23 :const 0] [24 :if [25 :var "all"] [26 :const 1] [27 :const 2]]]]]]]
+cost none :any 2
+layout value
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

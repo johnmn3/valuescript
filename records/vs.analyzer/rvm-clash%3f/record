@@ -17,11 +17,11 @@ leaf fn 10 "vs.core/num-double"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rvm-param?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2] t3 t4 [:any [:no-summary "form-nth"]]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2 t3 [:any [:no-summary "form-nth"]]] :boolean]]]
 typed 0 any,any,any,any,any,long,any>any fn$t0
 typed 1 any,any,any,any,any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rvm-clash?" ["x" "params" "names" "scope" "bv" "j" "inner0"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :if [9 :call "vs.analyzer/rvm-param?" [10 :var "params"] [11 :var "nm"]] [12 :const :other] [13 :any "no-axiom >="]] [14 :const :other] [15 :if [16 :call "vs.analyzer/local-head?" [17 :var "nm"] [18 :var "scope"]] [19 :const :other] [20 :if [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :if [26 :call "vs.analyzer/form-mentions?" [27 :any "no-axiom form-nth"] [28 :var "nm"]] [29 :const :other] [30 :recur [31 :any "no-axiom +"]]] [32 :const :other]]] [33 :const :other] [34 :call "vs.analyzer/rvm-rebinds?" [35 :var "inner0"] [36 :var "nm"]]]]]] [37 :const :other]] [38 :if [39 :let "or__0" [40 :any "no-axiom form-list?"] [41 :if [42 :var "or__0"] [43 :var "or__0"] [44 :let "or__1" [45 :any "no-axiom form-vector?"] [46 :if [47 :var "or__1"] [48 :var "or__1"] [49 :let "or__2" [50 :any "no-axiom form-map?"] [51 :if [52 :var "or__2"] [53 :var "or__2"] [54 :call "vs.analyzer/form-set?" [55 :var "x"]]]]]]]] [56 :let "n" [57 :any "no-axiom form-count"] [58 :loop [["i'1" [59 :const 0]]] [60 :if [61 :any "no-axiom <"] [62 :if [63 :call "vs.analyzer/rvm-clash?" [64 :any "no-axiom form-nth"] [65 :var "params"] [66 :var "names"] [67 :var "scope"] [68 :var "bv"] [69 :var "j"] [70 :var "inner0"]] [71 :const :other] [72 :recur [73 :any "no-axiom +"]]] [74 :const :other]]]] [75 :const :other]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

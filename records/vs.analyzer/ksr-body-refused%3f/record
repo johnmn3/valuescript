@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ksr-body-refused?" ["body" "nm"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "f" [6 :any "no-axiom form-nth"] [7 :if [8 :let "or__0" [9 :call "vs.analyzer/ksr-form-has-sym?" [10 :var "f"] [11 :const :other]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :call "vs.analyzer/ksr-form-has-sym?" [17 :var "f"] [18 :const :other]] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :call "vs.analyzer/ksr-form-has-sym?" [24 :var "f"] [25 :any "no-axiom reader-symbol-name"]] [26 :if [27 :var "or__2"] [28 :var "or__2"] [29 :call "vs.analyzer/ksr-form-has-sym?" [30 :var "f"] [31 :const :other]]]]]]]] [32 :const :other] [33 :recur [34 :any "no-axiom +"]]]] [35 :const :other]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

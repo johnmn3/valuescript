@@ -6,9 +6,9 @@ module fn fn.wasm sha256:113add2c5255f1a03f9a7bbb9db18cc4d1466997523d16a91b136cc
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/prog--conj"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :recursive-type]]]]
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-hash-zipmap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--conj--&" ["v"] [1 :loop [["i" [2 :const 1]] ["c" [3 :any "no-axiom vs.core/rt-seqat"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom vs.core/prog--conj"]] [9 :var "c"]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

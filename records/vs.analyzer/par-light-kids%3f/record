@@ -6,9 +6,9 @@ module fn fn.wasm sha256:63535f6b7c5156de4e60e59fafdef20399120405f5d8dd05fcff7e5
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/par-light-form?"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/par-light-kids?" ["f" "from" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/par-light-form?" [9 :any "no-axiom form-nth"] [10 :var "locals"] [11 :var "ns"]] [12 :recur [13 :any "no-axiom +"]] [14 :const :other]] [15 :const :other]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

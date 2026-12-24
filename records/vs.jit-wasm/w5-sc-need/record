@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-sc-need
 source src/vs/jit_wasm.vs
 span sha256:730dc8b858bbbb26feda087113ba189b22cb0d4ba148cb9fff9c46ba6d0d511a 860
-module fn fn.wasm sha256:f3aff82a7a02b83fe76565eb8db8ee26c43d5c7cd782173b03e21eb7ae07c385 2858 kind=1
+module fn fn.wasm sha256:97f38a5f04278b87264bbf2cce69247fe9664bbb8b67f79a2f68c6972701b315 2883 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -18,8 +18,9 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-lazy-arg-call?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-sc-need" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "no-axiom ="] [9 :const 0] [10 :if [11 :any "no-axiom ="] [12 :const 0] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :any "no-axiom +"] [21 :if [22 :call "vs.jit-wasm/w5-lazy-arg-call?" [23 :var "node"]] [24 :any "no-axiom +"] [25 :call "vs.jit-wasm/w5-sc-need-kids" [26 :var "node"] [27 :var "tk"]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

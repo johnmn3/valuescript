@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/jrec_ifn_p
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9466ae3a8888de1fcc20b95f33f1de0e4ba2606686008810ddebabd3758eb625 749
-module kbody k1.body sha256:e673430dc84bdb7abea1b9d6323e3c9519f1a5c1d6f5adc54da7e65f9141d81f 140 mode=k1
+module kbody k1.body sha256:939d2c1ded56b51ae26d31d2b3619f31a201fc8190953fcc47720de0e0c6e8b5 140 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/zl-shadowed?
+source src/vs/analyzer.vs
+span sha256:6f341368b3aaa1c84cd873374ab911934489f22593f0d281b9ec8b6d174310b9 278
+module fn fn.wasm sha256:10cbe8a266e901e784c86ca8f6e0dc9836a43c12dada313ca4b3f0edf419f50b 1907 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/h8-vec-names"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "count"
+leaf fn 6 "values-equal"
+leaf fn 7 "conj"
+leaf fn 8 "assoc"
+inline vs.analyzer/h8-has?
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-shadowed?" ["f"] [1 :let "names" [2 :call "vs.analyzer/make-vector" [3 :loop [["i" [4 :const 2]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/h8-vec-names" [11 :any "no-axiom form-nth"] [12 :var "acc"]]] [13 :var "acc"]]]] [14 :let "or__0" [15 :call "vs.analyzer/h8-has?" [16 :var "names"] [17 :const :other]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :call "vs.analyzer/h8-has?" [23 :var "names"] [24 :const :other]] [25 :if [26 :var "or__1"] [27 :var "or__1"] [28 :call "vs.analyzer/h8-has?" [29 :var "names"] [30 :const :other]]]]]]]]
+cost none :callee 5
+layout value
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

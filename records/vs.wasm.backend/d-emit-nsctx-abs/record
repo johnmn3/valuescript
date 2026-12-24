@@ -2,20 +2,25 @@ vs-record 1
 name vs.wasm.backend/d-emit-nsctx-abs
 source src/vs/wasm/backend.vs
 span sha256:2386678456d8503cd619f203b42ed8c6626c0d3ae3a56971c6db62d6d7dcd8c1 315
-module fn fn.wasm sha256:be82d290cc6f3997ad969a0f0f82a35f1b87cc225fd12528656c3326f30cc578 701 kind=1
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "vs.compiler-utils/dsl-list1"
-leaf fn 2 "vs.jit-wasm/uni-nsctx-abs-off"
-leaf fn 3 "vs.jit-wasm/wu-fi-d1"
-leaf fn 4 "vs.compiler-utils/form-conj"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.wasm.backend/unbox-int-form"
+module fn fn.wasm sha256:607656ab232b033f00bb486b5b84cbe09d3e0725b57aaadac7a4ec13a9c8f14a 766 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/dsl-list1"
+leaf fn 4 "ns-context-abs"
+leaf fn 5 "vs.jit-wasm/wasm-intern-str"
+leaf fn 6 "vs.jit-wasm/wu-fi-d1"
+leaf fn 7 "vs.compiler-utils/form-conj"
+leaf fn 8 "vs.wasm.backend/callee"
+leaf fn 9 "vs.compiler-utils/dsl-list*"
+leaf fn 10 "vs.wasm.backend/unbox-int-form"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/uni-nsctx-abs-off
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-nsctx-abs" ["cx" "node" "env"] [1 :call "vs.wasm.backend/unbox-int-form" [2 :var "cx"] [3 :call "vs.wasm.backend/dcall-form" [4 :var "cx"] [5 :call "vs.compiler-utils/dsl-list1" [6 :call "vs.wasm.backend/d-host-operand" [7 :var "cx"] [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :const 0]] [11 :var "env"]]] [12 :call "vs.jit-wasm/uni-nsctx-abs-off"] [13 :call "vs.jit-wasm/wu-fi-d1"]] [14 :const :other]]]
 cost none :callee 8
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

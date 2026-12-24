@@ -15,9 +15,9 @@ leaf fn 8 "vs.jit.wasm-builder/f64-lt"
 leaf fn 9 "vs.jit.wasm-builder/f64-gt"
 leaf fn 10 "vs.jit.wasm-builder/f64-le"
 leaf fn 11 "vs.jit.wasm-builder/f64-ge"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/i32-lt-s"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-compare" ["mb" "mt" "name"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :call "vs.jit.wasm-builder/i32-lt-s" [6 :var "mb"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit.wasm-builder/i32-gt-s" [10 :var "mb"]] [11 :if [12 :any "no-axiom ="] [13 :call "vs.jit.wasm-builder/i32-le-s" [14 :var "mb"]] [15 :call "vs.jit.wasm-builder/i32-ge-s" [16 :var "mb"]]]]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.wasm-builder/f64-lt" [20 :var "mb"]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.jit.wasm-builder/f64-gt" [24 :var "mb"]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.jit.wasm-builder/f64-le" [28 :var "mb"]] [29 :call "vs.jit.wasm-builder/f64-ge" [30 :var "mb"]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

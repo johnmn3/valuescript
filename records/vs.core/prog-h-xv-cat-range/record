@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-cat-range
 source src/vs/core.vs
 span sha256:1b84d489c3901c4cf8be85a76840235ebbe422122d44fad2e4f27c0efeb5c579 511
-module fn fn.wasm sha256:698ead89aba1635d70879c46c7f1155bf7aab47cd637a2c2afd6e74ead64b1d2 2937 kind=1
+module fn fn.wasm sha256:45280aeb0012a4da4ab34c726fab71cfbb30886fc7951cb3e6c5e31af9321da8 3032 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-hof-xfstep"
 leaf fn 2 "vs.core/rt-num?"
@@ -13,12 +13,14 @@ leaf fn 6 "vs.core/rt-hof-len"
 leaf fn 7 "vs.core/rt-hof-at"
 leaf fn 8 "greater-or-equal"
 leaf fn 9 "vs.core/rt-acc-set"
+leaf fn 10 "vs.core/rt-lng-bits"
 inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+typed 0 any,long,any,any,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-xv-cat-range" ["r" "i" "acc" "c" "k0" "pc"] [1 :let "a0" [2 :any "no-axiom vs.core/num-long"] [3 :let "s" [4 :any "no-axiom vs.core/num-long"] [5 :let "n" [6 :any "no-axiom vs.core/num-long"] [7 :loop [["k" [8 :any "no-axiom vs.core/num-long"]] ["x" [9 :any "no-axiom +"]] ["a" [10 :var "acc"]]] [11 :if [12 :any "no-axiom <"] [13 :let "a2" [14 :any "no-axiom vs.core/prog-h-hof-xfstep"] [15 :if [16 :any "no-axiom vs.core/prog-h-reduced?"] [17 :var "a2"] [18 :if [19 :any "no-axiom vs.core/prog-h-xv-full?"] [20 :any "op do"] [21 :recur [22 :any "no-axiom inc"] [23 :any "no-axiom +"] [24 :var "a2"]]]]] [25 :var "a"]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

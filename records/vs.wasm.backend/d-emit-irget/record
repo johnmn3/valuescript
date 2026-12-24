@@ -2,15 +2,18 @@ vs-record 1
 name vs.wasm.backend/d-emit-irget
 source src/vs/wasm/backend.vs
 span sha256:e839731b2cc95fa5c18a0c335154160a926273fe1c941089f63944bd6a207912 363
-module fn fn.wasm sha256:2ba86e654c4fdd59adae003dbc45a58086a167f244fe837f07601be74359d179 676 kind=1
+module fn fn.wasm sha256:2c287ba6a50635ba6e9d28a145b0f74f1de463458eeb8e35fce96ca388153080 728 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
-leaf fn 2 "vs.compiler-utils/pair"
-leaf fn 3 "vs.wasm.backend/host-type"
-leaf fn 4 "lookup-value"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
+leaf fn 4 "vs.compiler-utils/pair"
+leaf fn 5 "vs.wasm.backend/host-type"
+leaf fn 6 "lookup-value"
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-irget" ["cx" "node" "env" "off"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/pair" [4 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :var "env"] [10 :const 24]] [11 :const 127]] [12 :call "vs.compiler-utils/pair" [13 :call "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 0]] [18 :var "env"] [19 :var "off"]] [20 :any "op var"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

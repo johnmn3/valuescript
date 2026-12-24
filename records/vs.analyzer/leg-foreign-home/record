@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/leg-foreign-home" ["pkg" "t"] [1 :let "c" [2 :call "vs.analyzer-scope/nsc-registered" [3 :var "pkg"]] [4 :if [5 :let "and__0" [6 :var "c"] [7 :if [8 :var "and__0"] [9 :call "vs.analyzer-scope/nsc-defs-has?" [10 :var "c"] [11 :any "str of other than a text and a raw number"]] [12 :var "and__0"]]] [13 :var "pkg"] [14 :let "u" [15 :call "vs.analyzer/leg-pkg-ns" [16 :var "pkg"]] [17 :let "d" [18 :if [19 :any "no-axiom ="] [20 :const nil] [21 :call "vs.analyzer-scope/nsc-registered" [22 :var "u"]]] [23 :if [24 :let "and__0'1" [25 :var "d"] [26 :if [27 :var "and__0'1"] [28 :call "vs.analyzer-scope/nsc-defs-has?" [29 :var "d"] [30 :any "str of other than a text and a raw number"]] [31 :var "and__0'1"]]] [32 :var "u"] [33 :const nil]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 cutoff=149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

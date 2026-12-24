@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/zl-tail-ok?
+source src/vs/analyzer.vs
+span sha256:01407fc13e02697b5ac94cf69e813aafc8a4634785f85d6d38d26850a1cd5a10 1179
+module fn fn.wasm sha256:78ba5242d8d27d742f16d6b4255b7d81095688d98c909edce310b2423bfecb65 6261 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "recur"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/zl-recur-ok?"
+leaf fn 5 "if"
+leaf fn 6 "vs.analyzer/f1-core-head?"
+leaf fn 7 "vs.analyzer/zl-ok?"
+leaf fn 8 "vs.analyzer/zl-tail-ok?"
+leaf fn 9 "let"
+leaf fn 10 "let*"
+leaf fn 11 "vs.analyzer/zl-let-ok?"
+leaf fn 12 "vs.analyzer/zl-let-L"
+leaf fn 13 "vs.macros/add-binding-locals"
+leaf fn 14 "do"
+leaf fn 15 "cond"
+leaf fn 16 "vs.analyzer/zh-mentions?"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-double"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zl-body-ok?
+inline vs.analyzer/zl-cond-shape?
+inline vs.analyzer/zl-recur?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 t1 t4] [:Arith :add t4 :long t5]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2 [:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] :boolean]]]
+typed 0 any,any,long,any,any,any,any>any fn$t0
+typed 1 any,any,double,any,any,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-tail-ok?" ["x" "a" "j" "bv" "L" "locals" "ns"] [1 :if [2 :call "vs.analyzer/zl-recur?" [3 :var "x"]] [4 :call "vs.analyzer/zl-recur-ok?" [5 :var "x"] [6 :var "a"] [7 :var "j"] [8 :var "bv"] [9 :var "L"] [10 :var "locals"] [11 :var "ns"]] [12 :if [13 :call "vs.analyzer/zh-core?" [14 :var "x"] [15 :const :other] [16 :var "locals"] [17 :var "ns"]] [18 :let "n" [19 :any "no-axiom form-count"] [20 :if [21 :if [22 :let "or__0" [23 :any "no-axiom ="] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :any "no-axiom ="]]] [28 :call "vs.analyzer/zl-ok?" [29 :any "no-axiom form-nth"] [30 :var "a"] [31 :var "locals"] [32 :var "ns"]] [33 :const :other]] [34 :if [35 :call "vs.analyzer/zl-tail-ok?" [36 :any "no-axiom form-nth"] [37 :var "a"] [38 :var "j"] [39 :var "bv"] [40 :var "L"] [41 :var "locals"] [42 :var "ns"]] [43 :if [44 :any "no-axiom ="] [45 :call "vs.analyzer/zl-tail-ok?" [46 :any "no-axiom form-nth"] [47 :var "a"] [48 :var "j"] [49 :var "bv"] [50 :var "L"] [51 :var "locals"] [52 :var "ns"]] [53 :const :other]] [54 :const :other]] [55 :const :other]]] [56 :if [57 :let "or__0'1" [58 :call "vs.analyzer/zh-core?" [59 :var "x"] [60 :const :other] [61 :var "locals"] [62 :var "ns"]] [63 :if [64 :var "or__0'1"] [65 :var "or__0'1"] [66 :call "vs.analyzer/zh-core?" [67 :var "x"] [68 :const :other] [69 :var "locals"] [70 :var "ns"]]]] [71 :if [72 :if [73 :any "no-axiom >"] [74 :call "vs.analyzer/zl-let-ok?" [75 :any "no-axiom form-nth"] [76 :var "a"] [77 :var "locals"] [78 :var "ns"]] [79 :const :other]] [80 :call "vs.analyzer/zl-body-ok?" [81 :var "x"] [82 :const 2] [83 :var "a"] [84 :var "j"] [85 :var "bv"] [86 :call "vs.analyzer/zl-let-L" [87 :any "no-axiom form-nth"] [88 :var "L"] [89 :var "a"] [90 :var "locals"] [91 :var "ns"]] [92 :call "vs.macros/add-binding-locals" [93 :any "no-axiom form-nth"] [94 :var "locals"]] [95 :var "ns"]] [96 :const :other]] [97 :if [98 :call "vs.analyzer/zh-core?" [99 :var "x"] [100 :const :other] [101 :var "locals"] [102 :var "ns"]] [103 :call "vs.analyzer/zl-body-ok?" [104 :var "x"] [105 :const 1] [106 :var "a"] [107 :var "j"] [108 :var "bv"] [109 :var "L"] [110 :var "locals"] [111 :var "ns"]] [112 :if [113 :call "vs.analyzer/zh-core?" [114 :var "x"] [115 :const :other] [116 :var "locals"] [117 :var "ns"]] [118 :if [119 :call "vs.analyzer/zl-cond-shape?" [120 :var "x"]] [121 :let "n'1" [122 :any "no-axiom form-count"] [123 :loop [["i" [124 :const 1]]] [125 :if [126 :any "no-axiom <"] [127 :if [128 :if [129 :call "vs.analyzer/zl-ok?" [130 :any "no-axiom form-nth"] [131 :var "a"] [132 :var "locals"] [133 :var "ns"]] [134 :call "vs.analyzer/zl-tail-ok?" [135 :any "no-axiom form-nth"] [136 :var "a"] [137 :var "j"] [138 :var "bv"] [139 :var "L"] [140 :var "locals"] [141 :var "ns"]] [142 :const :other]] [143 :recur [144 :any "no-axiom +"]] [145 :const :other]] [146 :const :other]]]] [147 :const :other]] [148 :any "no-axiom not"]]]]]]]
+cost none :callee 2
+layout value
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

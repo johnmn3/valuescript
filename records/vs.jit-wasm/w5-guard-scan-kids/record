@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-guard-scan-kids
 source src/vs/jit_wasm.vs
 span sha256:00908e67cdc887e8a36948a395c64b73e6a3be77d9b5974e365a673744d827a8 493
-module fn fn.wasm sha256:969f8568074cd89166e2dd1dbd615217d9b8abae4b021e971d073ea554f3a29c 1456 kind=1
+module fn fn.wasm sha256:27ad0d97c708e17364ae92fa936c861b9b8225c5c9ac8626429b6fa854f25624 1490 kind=1
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.jit-wasm/w7i-node-ref"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -12,8 +12,9 @@ leaf fn 5 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 6 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/w5-guard-scan-seq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t1 :long] :long]]]
+typed 0 any,any,any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-guard-scan-kids" ["node" "tk" "n" "mask"] [1 :let "nn" [2 :call "vs.jit-wasm/w7i-node-ref-count" [3 :var "tk"]] [4 :let "m1" [5 :loop [["i" [6 :const 0]] ["m" [7 :var "mask"]]] [8 :if [9 :any "no-axiom >="] [10 :var "m"] [11 :let "c" [12 :call "vs.jit-wasm/ir-get" [13 :var "node"] [14 :call "vs.jit-wasm/w7i-node-ref" [15 :var "tk"] [16 :var "i"]]] [17 :recur [18 :any "no-axiom inc"] [19 :if [20 :any "no-axiom nil?"] [21 :var "m"] [22 :call "vs.jit-wasm/w5-guard-scan" [23 :var "c"] [24 :const 0] [25 :var "n"] [26 :var "m"]]]]]]] [27 :let "sn" [28 :call "vs.jit-wasm/w7i-seq-ref-count" [29 :var "tk"]] [30 :loop [["i'1" [31 :const 0]] ["m'1" [32 :var "m1"]]] [33 :if [34 :any "no-axiom >="] [35 :var "m'1"] [36 :let "c'1" [37 :call "vs.jit-wasm/ir-get" [38 :var "node"] [39 :call "vs.jit-wasm/w7i-seq-ref" [40 :var "tk"] [41 :var "i'1"]]] [42 :recur [43 :any "no-axiom inc"] [44 :if [45 :any "no-axiom nil?"] [46 :var "m'1"] [47 :call "vs.jit-wasm/w5-guard-scan-seq" [48 :var "c'1"] [49 :var "n"] [50 :var "m'1"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

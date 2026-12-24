@@ -1,0 +1,43 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-ident-kw-miss
+source src/vs/jit_wasm.vs
+span sha256:e41e34e16ad49f652fbf183e338916f291699441a3e69bed429015025a3675ec 1184
+module fn fn.wasm sha256:4c248ea9f220e9d0c69f6cf6446fb8c35ae4220874f4b81d7d58d3e9a64afbe7 2596 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "values-equal"
+leaf fn 3 "kind"
+leaf fn 4 "value"
+leaf fn 5 "vs.jit-wasm/-u5-strget"
+leaf fn 6 "count"
+leaf fn 7 "vs.core/rt-str-byte?"
+leaf fn 8 "identity"
+leaf fn 9 "vs.jit-wasm/rt-pos-enter"
+leaf fn 10 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 11 "vs.jit-wasm/w5-ah-hook"
+leaf fn 12 "vs.jit-wasm/rt-pos-leave"
+leaf fn 13 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 14 "vs.jit.wasm-builder/i32-sub"
+leaf fn 15 "vs.jit.wasm-builder/memory-size"
+leaf fn 16 "vs.jit.wasm-builder/i32-mul"
+leaf fn 17 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 18 "vs.jit.wasm-builder/i32-load"
+leaf fn 19 "vs.jit.wasm-builder/i32-const"
+leaf fn 20 "vs.jit.wasm-builder/i32-eq"
+leaf fn 21 "vs.jit.wasm-builder/i32-and"
+leaf fn 22 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 23 "vs.jit-wasm/w5-emit-ident-kw-ne"
+leaf fn 24 "vs.jit-wasm/w5-emit-ident-kw-ne-lit"
+leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 27 "vs.jit-wasm/w5-emit-test-generic"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-typed
+inline vs.jit-wasm/w5-ident-kw-lit?
+inline vs.jit-wasm/w5-kw-lit-ascii
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :keyword]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-emit-ident-kw-miss" ["mb" "test" "env"] [1 :let "ki" [2 :if [3 :call "vs.jit-wasm/w5-ident-kw-lit?" [4 :call "vs.jit-wasm/call-arg" [5 :var "test"] [6 :const 1]]] [7 :const 1] [8 :const 0]] [9 :let "k" [10 :call "vs.jit-wasm/call-arg" [11 :var "test"] [12 :var "ki"]] [13 :let "x" [14 :call "vs.jit-wasm/call-arg" [15 :var "test"] [16 :any "no-axiom -"]] [17 :let "s" [18 :call "vs.jit-wasm/w5-kw-lit-ascii" [19 :var "k"]] [20 :any "op do"]]]]]]
+cost none :callee 4
+layout value
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

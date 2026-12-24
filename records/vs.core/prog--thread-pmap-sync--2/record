@@ -4,9 +4,9 @@ source src/vs/core.vs
 span sha256:3dddd177a67813935d525fe45feaa593c2821686f3604a44d6e1d777dd3fbb66 62
 module fn fn.wasm sha256:44c9f79074c3297d150313d3ad2f37706e29c38ab136fab07803bd1e33be30de 358 kind=1
 leaf fn 0 "vs.core/prog-h-pmap-eager"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-accvec"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-accvec"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--thread-pmap-sync--2" ["f" "c"] [1 :any "no-axiom vs.core/prog-h-pmap-eager"]]
 cost none :any 1
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd

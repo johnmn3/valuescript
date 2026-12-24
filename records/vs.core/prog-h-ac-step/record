@@ -1,0 +1,28 @@
+vs-record 1
+name vs.core/prog-h-ac-step
+source src/vs/core.vs
+span sha256:f8b76ac605d729061e64d6fd24c6acf78e21746a45fab1f626b51ac14f0c71ff 97
+module fn fn.wasm sha256:8ff11676033823615e36bf1477011cc6a86ef5d97de79bdaf8a8ee4188ec5e3d 1710 kind=1
+leaf fn 0 "vs.core/rt-transient?"
+leaf fn 1 "vs.core/prog-h-assoc!"
+leaf fn 2 "vs.core/rt-map?"
+leaf fn 3 "vs.core/rt-set?"
+leaf fn 4 "vs.core/rt-typed-kind"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-host-obj?"
+leaf fn 7 "vs.core/rt-kroot?"
+leaf fn 8 "vs.core/rt-root-meta"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/prog-h-lin-none"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "vs.core/rt-ident?"
+leaf fn 14 "vs.core/rt-transient"
+leaf fn 15 "vs.core/prog--assoc--3"
+inline vs.core/prog-h-ac-open
+type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any :call-any]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-ac-step" ["t" "k" "v"] [1 :if [2 :any "no-axiom vs.core/rt-transient?"] [3 :any "no-axiom vs.core/prog-h-assoc!"] [4 :any "no-axiom vs.core/prog-h-ac-open"]]]
+cost none :any 2
+layout value
+minter 149fe813939a249f2cb2665a5bebf2e11ca20f79c846da14af11d090f9e4cdfd
