@@ -7,6 +7,7 @@
    eve's byte vector or a binary alike)."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.base.bin :as bytes]
+            [eve.bin]   ; eve.net.bytes reads binaries through the slot eve.bin fills at its load
             [eve.net.graft :as graft]))
 
 (defn- sha [label] (bytes/hex (vs.core/rt-crypto-sha256 (str label))))
