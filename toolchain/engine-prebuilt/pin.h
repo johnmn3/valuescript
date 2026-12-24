@@ -8,24 +8,23 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of e8153743cd (landing #22: E1 window gate, A data stack, C, the counter fix, B assoc chains; pair
- * 779e4339841e6054; source key 6cfd1700626250c4, engine key f4e752b2bd2e7b56), cross-built on Linux 2026-12-23
- * (clang.wasm AArch64; VS_AOT_STALL_S=3600; the modules' cross-pack 7360 s in two runs, the object store mostly cold;
- * 39 of 39 modules, 2827 of 2827 packed objects, all Mach-O arm64), published to
- * r8-artifacts/engine-native a6dbd3d3532; gz and zst re-read from GitHub after the push. Its gate is the first `vs upgrade` on
- * a Mac: not run yet. */
-#define ENGINE_PREBUILT_PIN_COMMIT "a6dbd3d353246ce98477c9eeca88da857176543c"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/a6dbd3d353246ce98477c9eeca88da857176543c"
+/* darwin-aarch64: the pack of b3c93f15bb (the launcher: unrelated edits ignored, the reason a line runs interpreted, a retry once its
+ * cause is fixed; source key 6cfd1700626250c4, engine key 2473959cbdf96987; the compiler pair and front unchanged), cross-built
+ * on Linux 2026-12-24 with warm stores (clang.wasm AArch64; VS_AOT_STALL_S=3600; the modules' cross-pack 406 s; 38 of 38
+ * modules, 2827 of 2827 packed objects, all Mach-O arm64), published to r8-artifacts/engine-native cd2be10c99a; gz and zst
+ * re-read from GitHub after the push. Its gate is the first `vs upgrade` on a Mac: not run yet. */
+#define ENGINE_PREBUILT_PIN_COMMIT "cd2be10c99ad5247900303aaf47118bef71c32f4"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cd2be10c99ad5247900303aaf47118bef71c32f4"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "cc4cf4ef4aaf1fc0313f51e1457dd75e6afd12a7f596a0054103478b3cfe0ec2"
+#define ENGINE_PREBUILT_ZST_SHA256 "a5da63fd8446d8f336be98a96c69178d4e552ddbaab49a1c5d5f26dbe242887a"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "bdca5a99a1809e0df2af559a14a6b5c07ba1917ddc3beeb6ecf06f735af3b859"
+#define ENGINE_PREBUILT_GZ_SHA256 "cdb4cc017727a42af21030c3202149cd46ad7e82e3de1cb78a7c81debe8833b9"
 #define ENGINE_PREBUILT_GZ_PARTS "4"
-#define ENGINE_PREBUILT_SHA256 "16e298994b54fa981788bd4d681b45b42932903c2017ddee99b94b0f3e231aae" /* raw tar 1,260,482,560 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SHA256 "71fa2c23b747312d1c0eb3706cbc0e4b830cea06232b480c8da77729ccb6cbbc" /* raw tar 1,244,672,000 B; fetched as .zst or .gz */
 #define ENGINE_PREBUILT_SOURCE_KEY "6cfd1700626250c4"
-#define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
+#define ENGINE_PREBUILT_ENGINE_KEY "2473959cbdf96987"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -60,23 +59,23 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of e8153743cd (landing #22: E1 window gate, A data stack, C, the counter fix, B assoc chains; pair
- * 779e4339841e6054; source key 6cfd1700626250c4, engine key f4e752b2bd2e7b56), built 2026-12-23 (build-and-pack 6815 s,
- * the pack compiler's object store cold). KNOWN FAILURES (PIN.md, "Known gate failures"): gate-fresh-clone pass=30 fail=2
- * skip=1, detranspile's exit 69 as on the pack of 0a30d4ff7b, and dist-tool over the 45 s limit it then had; 31/1/1 with
- * the limit raised. Published to r8-artifacts/engine-native 68f687d94dc; gz and zst re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "68f687d94dc86f2a9ccf47e52c4486789daff710"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/68f687d94dc86f2a9ccf47e52c4486789daff710"
+/* linux-x86_64: the pack of b3c93f15bb (the launcher: unrelated edits ignored, the reason a line runs interpreted, a retry once its
+ * cause is fixed; source key 6cfd1700626250c4, engine key 2473959cbdf96987; the compiler pair and front unchanged), built
+ * 2026-12-24 with warm stores (build-and-pack 724 s). KNOWN FAILURES (PIN.md, "Known gate failures"): gate-fresh-clone
+ * pass=30 fail=2 skip=1, detranspile's exit 69 and dist-tool over 60 s, and define-e 7 of 8, its row 3 (no Java on PATH).
+ * Published to r8-artifacts/engine-native ade4aab41bc; gz and zst re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "ade4aab41bc9e38c4d1800b619232a42f133280b"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/ade4aab41bc9e38c4d1800b619232a42f133280b"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "cd3c6d77390bfba3f302f77e55042c8ba32ac5ad6b67186e924f5d49b9c8cd67"
+#define ENGINE_PREBUILT_ZST_SHA256 "e7d8a2ef541a07c756c92ffe0d163501ca45dde58ea41b826bc4aa8f07a94d11"
 #define ENGINE_PREBUILT_ZST_PARTS "3"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "7fe09f8c14349a30b2fec2165206e49d9885498b3b892ca3d0f34cdd2d14f885"
+#define ENGINE_PREBUILT_GZ_SHA256 "e63ffa008ac4019dbd8d13e3c8c2e7791ce19f4037cb16c40401656fce053a48"
 #define ENGINE_PREBUILT_GZ_PARTS "4"
-#define ENGINE_PREBUILT_SHA256 "9c9adeeed37976cfb6ca6e5430136601fcef0c5cb023ba9633bd0633663e80a3" /* raw tar 1,320,693,760 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SHA256 "3c6a1527ac0fddbe38fe95f0f4d0c82a3a96a9456dc8484237f547efc23bd5f3" /* raw tar 1,304,637,440 B; fetched as .zst or .gz */
 #define ENGINE_PREBUILT_SOURCE_KEY "6cfd1700626250c4"
-#define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
+#define ENGINE_PREBUILT_ENGINE_KEY "2473959cbdf96987"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
