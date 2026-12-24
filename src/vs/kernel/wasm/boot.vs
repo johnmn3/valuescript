@@ -19970,7 +19970,9 @@
          (wasm/block fd
            (wasm/loop fl
              (wasm/br-if fd (wasm/>=u i nd))
-             (wasm/when (wasm/bit-and (lk_live_f L i) (lk_mesh_other_setter M (wasm/+ i nimp) drv))
+             ;; a RELOCATION CHUNK's sets are the driver's own ($lk_rchunkp): not another setter
+             (wasm/when (wasm/bit-and (wasm/bit-and (lk_live_f L i) (lk_mesh_other_setter M (wasm/+ i nimp) drv))
+                                      (wasm/zero? (lk_rchunkp L (wasm/+ i nimp))))
                (wasm/set! p (lk_optr L i))
                (wasm/set! e (wasm/+ p (lk_olen L i)))
                (wasm/set! x (lk_rdu L p))   ;; past the locals: (count, type) x n
@@ -20129,14 +20131,9 @@
      ;; is function $x one of this link's RELOCATION CHUNKS? then each `call leaf.intern · global.set g` of its body into
      ;; the globals image ($lk_mesh_imgscan's map bm, list arr, count n) -> the count
      (wasm/defn- lk_mesh_imgchunk {:raw-memory true} [L x tbl ng bm arr n]
-       (wasm/let [j 0 a 0 p 0 e 0 q 0 y 0 g 0]
-         (wasm/set! j (wasm/- (wasm/- x (wasm/i32-load L :offset 36)) (wasm/i32-load L :offset 40)))
-         (wasm/when (wasm/bit-or (wasm/< j 0) (wasm/>= j (wasm/i32-load L :offset 60))) (wasm/return n))
-         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 64) (wasm/* j 20)))
-         (wasm/when (wasm/<u (wasm/i32-load a :offset 16) 9) (wasm/return n))
-         (wasm/set! p (wasm/i32-load a :offset 12))
-         (wasm/when (wasm/not= (wasm/i32-load p) 1635021663) (wasm/return n))   ;; "_sta"
-         (wasm/when (wasm/not= (wasm/i32-load p :offset 4) 1915647090) (wasm/return n))   ;; "rt.r"
+       (wasm/let [a 0 p 0 e 0 q 0 y 0 g 0]
+         (wasm/set! a (lk_rchunkp L x))
+         (wasm/when (wasm/zero? a) (wasm/return n))
          (wasm/set! p (wasm/i32-load a :offset 4))
          (wasm/set! e (wasm/+ p (wasm/i32-load a :offset 8)))
          (wasm/block d
@@ -20154,4 +20151,20 @@
              (wasm/set! p (wasm/+ p 1))
              (wasm/br l)))
          n))
+     ;; function $x's L+64 entry when it is one of this link's RELOCATION CHUNKS (`_start.r<k>`), else 0. Appended after
+     ;; every function the module had, so no function index moves. The globals image has two readers of this: the scan
+     ;; ($lk_mesh_imgchunk) and $lk_mesh_image's other-setter pass, which lacked it. MEASURED before (2026-12-23, pair
+     ;; 149fe813939a249f): `(def st [1 2 3]) (println (pmap (fn [i] (nth st i)) [0 1]))` threw "nth: can't apply to
+     ;; function" under `vs run`: `_start.r0` read as another setter of all 33 of a program's own leaves, so the image left
+     ;; them out and a worker read 0 for each. test/vs/worker_constants_test.vs
+     (wasm/defn- lk_rchunkp {:raw-memory true} [L x]
+       (wasm/let [j 0 a 0 p 0]
+         (wasm/set! j (wasm/- (wasm/- x (wasm/i32-load L :offset 36)) (wasm/i32-load L :offset 40)))
+         (wasm/when (wasm/bit-or (wasm/< j 0) (wasm/>= j (wasm/i32-load L :offset 60))) (wasm/return 0))
+         (wasm/set! a (wasm/+ (wasm/i32-load L :offset 64) (wasm/* j 20)))
+         (wasm/when (wasm/<u (wasm/i32-load a :offset 16) 9) (wasm/return 0))
+         (wasm/set! p (wasm/i32-load a :offset 12))
+         (wasm/when (wasm/not= (wasm/i32-load p) 1635021663) (wasm/return 0))   ;; "_sta"
+         (wasm/when (wasm/not= (wasm/i32-load p :offset 4) 1915647090) (wasm/return 0))   ;; "rt.r"
+         a))
      ))
