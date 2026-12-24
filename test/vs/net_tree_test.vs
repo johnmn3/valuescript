@@ -117,7 +117,10 @@
       (is (<= (count (:blobs ls)) 12) "a one-entry change images its changed path, never the tree")
       (is (= (count (:branch ls)) (count (:retired ls))) "the path replaced, block for block")
       (is (pos? (count skel)) "the writer's CAS named a skeleton; the push carries it")
-      (is (= pg hydrated) "every block the push adopts is one GET")
+      ;; MEASURED (2026-12-24, wasmtime): a changed number or 200-character string adopts one block more than it GETs, a
+      ;; 300- or 5,000-character string none: eve.net.route carries a value of at most INLINE-MAX (256) bytes in its
+      ;; parent's blob (kind 5)
+      (is (= (inc pg) hydrated) "every block the push adopts is one GET, but the changed age: it came in its parent's blob")
       (is (= 1001 (:age u)))
       (is (= 0 (+ dg ug)) "the changed path was taken in from the push: the read after it fetches nothing"))))
 
