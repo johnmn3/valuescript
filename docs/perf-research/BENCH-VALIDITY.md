@@ -127,6 +127,102 @@ Gate (`bench/perfc/q6_gates.clj`, `runs-2026-12-02/q6-gates/`; one process an en
 `(keyword (str "a"))`. Both sides now compare. This one makes VS look better (×132 → ×19–22), because the old row
 charged VS for work the JVM had deleted; the three fixes of §3.1 make it look worse by far more.
 
+### 3.2a kw-eq again: JDK 26 deletes the loop. REWRITTEN 2026-12-18.
+
+On an Apple M5 with JDK 26.0.1 the board read `kw-eq 0.590 ns ×7023.8, JVM 0.000 [0.000–0.000]`. The §3.2 row passes
+the keyword as an argument, but it is still the same keyword on every iteration, so the compare does not depend on the
+loop: JDK 26's C2 moves it out and then removes the loop. Measured on one box (a 4-core Xeon VM, 2026-12-18), the row
+as §3.2 left it, n = 1,000,000, ns an iteration:
+
+| JDK | kw-eq as §3.2 left it |
+|---|---|
+| 21.0.13 | 0.29–1.2 |
+| 26.0.2 (Temurin) | 0.0003 |
+
+So ×7023.8 compared VS's loop with no loop. One row at ×7023.8 among 31 moves the geomean by 7023.8^(1/31) = ×1.33:
+the same board without it reads ×0.49 where it printed ×0.648.
+
+**Fix (prim_rows.clj, the row name kept):** the keyword compared is carried by the loop and alternates between two
+keywords made at run time, `(keyword (str "a"))` and `(keyword (str "b"))`, so the compare is needed on every
+iteration on both sides — a hit and a miss in turn. One test an iteration; the answer is the number of hits.
+
+```clojure
+(defn ^:balanced kw-eq [n ka kb]
+  (loop [i 0 k ka acc 0] (if (< i n) (if (= k :a) (recur (inc i) kb (inc acc)) (recur (inc i) ka acc)) acc)))
+```
+
+The JVM runs it in 1.9 ns an iteration on 26.0.2 and 2.5–5 ns on 21.0.13 (the second under a build's load).
+
+This row makes VS look worse, and that part is real. A keyword test that hits is the same word and costs VS under a
+nanosecond; a test that MISSES took the whole generic compare — `identical?` as a call, `eq_raw` down to the keyword
+arm's byte-by-byte text compare, a boxed boolean decoded: 139 ns a miss on pair 84d843e7bb4b9a9b (a loop of 100,000
+tests that all miss; the JVM 2.3–2.5 ns). The row as §3.2 left it never missed, so the board never showed it. The
+new row on that pair, same box: VS 112 ns an iteration (the old row 1.0 ns), the JVM 1.9 ns.
+
+**Both causes fixed in the emitter (2026-12-19, same box, n as the board's, ns an iteration; the JVM column is
+26.0.2).** Two things made the row slow, and neither was the compare itself:
+
+| | shipped 84d843e7bb4b9a9b | pair c2c35328f4eaa665 | pair 66da11c1468db919 | JVM |
+|---|---|---|---|---|
+| the row (a hit and a miss in turn) | 113–117 | 43.9 | 1.9–2.1 | 1.9 |
+| a loop of tests that all miss | 131–137 | 3.1 | 3.4–3.5 | 2.3–2.5 |
+| the row as §3.2 left it (all hits) | 0.97–0.99 | 0.33 | 0.30–0.34 | deleted |
+
+- **The miss** (pair c2c35328f4eaa665, source 2235140137): `(identical? k :a)` against a keyword LITERAL is answered
+  inline — the same word is a hit; another keyword whose byte count or first bytes differ from the literal's is a miss,
+  with no call (any other case is the test as written). 137 → 3.1 ns a miss.
+- **The loop's hold** (pair 66da11c1468db919, `jit_wasm.vs` THE ELIDED LOOP HOLDS NOTHING): the row's loop is pure, so it
+  opens no scope — and a loop with no scope held every loop local that is not a number, taking a counted hold and
+  dropping one (`r.hs` / `r.ls`, two calls) on each `recur` for `k`. The scope the loop sits in already keeps every
+  value its locals can name, exactly as it does for a `let`'s bindings. 43.9 → 1.9–2.1 ns an iteration.
+
+### 3.2b vec-conj, map-assoc, kw-eq: the three worst rows on the operator's M5. FIXED on branch 2026-12-19.
+
+On the operator's Apple M5 (JDK 26.0.1, tree f7957e9f391e, the shipped pair 84d843e7bb4b9a9b) the board read vec-conj
+×12.0, map-assoc ×11.5 and kw-eq ×7023.8 (§3.2a: the JVM deleted that row's loop). Measured on one box, the 4-core
+Xeon VM, 2026-12-19 4:04–4:07 PM ET, interleaved, two runs each, ns an iteration, as `vs bench` runs them (VS at n =
+100,000, the JVM at 1,000,000; JDK 26.0.2, Clojure 1.12.3):
+
+| row | shipped 84d843e7bb4b9a9b | pair 9ff48c81b3ae6314 (build 11) | JVM | build 11 ÷ JVM |
+|---|---|---|---|---|
+| kw-eq | 68.2–68.5 | 0.774 | 1.44–1.53 | ×0.51–0.54 |
+| vec-conj | 274.9–275.1 | 9.48–9.50 | 19.1–22.9 | ×0.41–0.50 |
+| map-assoc | 749.3–750.9 | 22.9–23.2 | 79.9–97.0 | ×0.24–0.29 |
+
+What moved them, all on branch `claude/serene-brahmagupta-l9uphf` (probe pairs; the shipped pair is unchanged):
+
+- **The long buffer** (`analyzer.vs` zl-loop-site; `core.vs` prog-h-lbuf-*, prog-h-lmap-*): a loop that conjes longs onto a
+  `[]` it owns, or assocs long keys and values into a `{}` it owns, carries a raw long array (address, length,
+  capacity) in the accumulator's place, and builds the vector or map only for an exit that reads more than its count.
+- **THE CHUNKS** (build 11, 9995cae832): an array is one block, and the allocator gives back no block past 983,040 B —
+  122,877 longs. Before, a loop that filled it made a vector of it and went on as written: 447 ns an element for 300,000
+  conjs (pair c5e652db6eccf2eb; shipped 455), 4,234 instructions for each element handed over. Now it goes on in
+  more arrays of that size, held by a directory the frame binds, freed with it by the counts. Pair 9ff48c81b3ae6314,
+  unclaimed loop, ns an element: 2.4 at 100,000, 2.6 at 300,000, 1.5 at 1,000,000 (shipped traps at 1,000,000; the last paragraph).
+  The allocator's region count stays flat over 20 calls at each of 122,877, 130,000, 300,000 and 1,000,000.
+- **The keyword miss** (`jit_wasm.vs` w5-emit-ident-kw-ne-lit, `backend.vs` d-ident-kw-ne-lit, 67593d7581): a miss
+  against an ASCII keyword literal of up to four bytes compares the other keyword's type word, byte count and text
+  word against constants, where it re-read the literal's block. A loop of misses 3.1–3.4 → 1.06–1.11 ns (JVM 1.57); the
+  row 1.96–1.99 → 0.774.
+
+**What still costs the claimed rows: the σ meter.** The board's rows carry `^:balanced`, so each is a claimed definition
+whose certificate bounds σ, and `def-meter!` charges every block (docs/metering.md; injector v1, blocks split at
+control flow and at every call), ≈3 ns a charge. The same loops unclaimed, same pair: vec-conj 2.4 ns an element (9.5
+claimed), map-assoc 2.2 (22.9 claimed). Rows whose body is inlined into their caller run unmetered (U7's hole), so
+they look fast for that reason. What is metered is U7 §7 Q1's decision; it is not changed here.
+
+**Still behind the JVM: the generic collection path.** The rows the buffer does not take — a vector returned whole, a
+map with new keys every time, elements that are not longs — still allocate a block per element at ≈1,000 instructions
+and free it at ≈1,400. Pair 9ff48c81b3ae6314 against the JVM (ns an element; the JVM at 1,000,000): a returned
+vector 182 at 100,000, 367 at 300,000, 766 at 1,000,000 (JVM 25.5–26.5; shipped 416 at 300,000); 100,000 new map keys
+4,000 (JVM 188 at 100,000); a vector of keywords 90–110 (JVM 22–24); a keyword-keyed map 390–412 (JVM 27.5–28.8). A
+returned map of long keys is ahead: 5.1–36.6 (JVM 92–94).
+
+**A defect on the shipped pair, found here:** a loop that conjes past 122,877 elements takes blocks past 983,040 B, which
+the allocator never gives back. Over 20 calls the region count grows 96 → 430 at 122,877 and 548 → 1,194 at 300,000,
+and one call of 1,000,000 traps (`unreachable`, memory exhausted). Fixed by THE CHUNKS on the branch; the general fix
+(blocks past 983,040 B freeable) is the allocator's.
+
 ### 3.3 The JVM at n = 1,000,000; its JIT tier; escape analysis
 
 - **Tier.** `-XX:+PrintCompilation` at n = 1e6 (its extract: `bench/research@3a213986aca:bench/perfc/runs-2026-12-02/v1/jvm-printcomp-prim_rows.txt`): every row function

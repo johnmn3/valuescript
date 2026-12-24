@@ -2,27 +2,28 @@ vs-record 1
 name eve.list/__form24
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-module meta meta.wasm sha256:68b54e8f165e83051fc3f3be55201e72360ca08a70608708a7ce85f732fd2b91 916 kind=0
-leaf meta 0 "eve.list/free-list-chain!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.list"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01free-list-chain!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Free all nodes in a list linked-list chain via ISlabIO."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01head-off"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "\x02:private"
-leaf meta 15 "zipmap"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline eve.list/read-node-next
-inline eve.slab-io/free!
+module meta meta.wasm sha256:abcc63615d9b75907533473e2a9b05ea63afc11afff5ca072fbd545475309bf3 578 kind=0
+module meta.1 meta.1.wasm sha256:2320b35db8410bf42abb26d6a49242272e23bbd1b387c77c778b539a5940050f 902 kind=0
+leaf meta 0 "eve.deftype-proto.data/ISabRetirable"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.list/EveList"
+leaf meta 3 "vs.core/prog-h-type-key"
+leaf meta 4 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "eve.list/EveList"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "vs.core/prog-h-type-key"
+leaf meta.1 3 "identity"
+leaf meta.1 4 "clo-3adc1a5d17d8d901"
+leaf meta.1 5 "vs.core/rt-win-open"
+leaf meta.1 6 "vs.core/rt-win-q1"
+leaf meta.1 7 "vs.core/rt-win-q2"
+leaf meta.1 8 "eve.deftype-proto.data/ISabRetirable"
+leaf meta.1 9 "clo-84f5043bb5029108"
+leaf meta.1 10 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 11 "-sab-retire-diff!"
+leaf meta.1 12 "vs.core/prog-h-ptab-put!"
+inline eve.deftype-proto.data/-root-header-off
+inline eve.list/retire-replaced-chain!
+inline eve.slab-io/read-i32
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

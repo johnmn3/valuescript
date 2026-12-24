@@ -93,7 +93,8 @@
    forgotten flush-rounds 0 queue-entries] (:counters), the modes armed at boot (:flush-mode 0 strict · 1 batched,
    from VS_TALLY_FLUSH; :flush-t, VS_TALLY_FLUSH_T; :eek-mode 0 draw · 1 skip while the keystream is off, from VS_EEK)
    and their counters (:flush-calls advancing flushes, :flush-empty of them freeing nothing, :eek-issue,
-   :eek-pool-fill, :eek-ring-busy, :eek-no-key, :eek-skipped), and THE SPIKE's mask (:u1-off, from VS_U1_OFF: the Unit 1
+   :eek-pool-fill, :eek-ring-busy, :eek-no-key, :eek-skipped; :eek-issue and :eek-skipped count until the run's second
+   thread starts, and stop there), and THE SPIKE's mask (:u1-off, from VS_U1_OFF: the Unit 1
    items switched off for the run — lazy 1 · flushgate 2 · handover 4 · logstage 8 · derive 16; 0, every item on, is the
    default). Observation only; not part of `snapshot`, so its output is unchanged"
   []

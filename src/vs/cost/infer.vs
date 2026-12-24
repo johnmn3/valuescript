@@ -898,6 +898,30 @@
     :call (= "str" (second x))
     false))
 
+;; ── THE LONG BUFFER read back (§2.3) ───────────────────────────────────────────────────────────────
+;; In a program namespace of the Clojure dialect the analyzer (analyzer.vs zl-loop-site) builds a loop's owned
+;; accumulator of longs in a raw array where the loop never hands it out: (if <test> (let [a__zlb
+;; (vs.core/rt-arr-zeros 4 N) …] <the loop over the array, and past its last size the loop as written from the state
+;; it reached>) <the loop as written, or ZH's>). The CIR is the else arm — the loop as written, ZH's read back as
+;; above — as the ZH door's is the conj: what runs allocates the array (its handle and one block a doubling, the
+;; blocks past class 14 counted in bytes) where the loop as written allocates a block an iteration, so the
+;; as-written bound is the larger. MEASURED before (2026-12-19, pair 3f989171cb966781): the scoreboard's ^:balanced
+;; map-assoc and vec-conj read `cost none :any 3` ([3 :any "no-axiom clojure.core/deref"], the test's var read, then
+;; [6 :any "no-axiom vs.core/rt-arr-zeros"]) and the board stopped compiling at map-assoc, `does not prove its claim
+;; balanced: any`.
+(defn- zl-site-else
+  "the else arm of a long buffer site — an [:if test [:let [[slot \"<a>__zlb\" type (vs.core/rt-arr-zeros …)] …] …]
+   else] — else nil"
+  [n]
+  (let [th (nth n 2)]
+    (if (and (= :let (first th)) (< 0 (count (second th))))
+      (let [b (first (second th)) nm (nth b 1) init (nth b 3) k (count nm)]
+        (if (and (= :call (first init)) (= "vs.core/rt-arr-zeros" (second init))
+                 (< 5 k) (= "__zlb" (subs nm (- k 5) k)))
+          (nth n 3)
+          nil))
+      nil)))
+
 (defn- vec-exit?
   "true when every value the typed core node n can answer is a vector, a call of the definition q itself counted as
    one: by induction on the calls that return, the definition then answers a vector at each (a call that never returns
@@ -910,7 +934,8 @@
   (case (first n)
     :vector true
     :local (vec-type? (nth n 3))
-    :if (and (vec-exit? q (nth n 2)) (vec-exit? q (nth n 3)))
+    :if (let [zl (zl-site-else n)]   ;; a long buffer site answers what its loop as written does
+          (if (some? zl) (vec-exit? q zl) (and (vec-exit? q (nth n 2)) (vec-exit? q (nth n 3)))))
     (:let :loop) (vec-exit? q (nth n 2))
     (:recur :self) true
     :call (cond (= (nth n 1) q) true
@@ -985,10 +1010,13 @@
                                          [[] env (inc i)] bs2)
                   [cb j2] (cir-walk st env2 (nth n 2) j true)]
               [[i :loop pairs cb] j2])
-      :if (let [[ct j] (cir-walk st env (nth n 1) (inc i) true)
-                [c1 j2] (cir-walk st env (nth n 2) j raw?)
-                [c2 j3] (cir-walk st env (nth n 3) j2 raw?)]
-            [[i :if ct c1 c2] j3])
+      :if (let [zl (zl-site-else n)]
+            (if (some? zl)
+              (cir-walk st env zl i raw?)   ;; the long buffer's site: the loop as written
+              (let [[ct j] (cir-walk st env (nth n 1) (inc i) true)
+                    [c1 j2] (cir-walk st env (nth n 2) j raw?)
+                    [c2 j3] (cir-walk st env (nth n 3) j2 raw?)]
+                [[i :if ct c1 c2] j3])))
       :recur (let [[cs j] (args (second n) (inc i) true)] [(v-cat [i :recur] cs) j])
       :self (let [[cs j] (args (second n) (inc i) false)] [(v-cat [i :call (::self-name @st)] cs) j])
       :vector (if (= 0 (count (second n))) (leaf [i :op "vector" []]) (leaf [i :any "vector-items"]))

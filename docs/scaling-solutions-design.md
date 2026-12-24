@@ -1048,6 +1048,17 @@ tracking wrapper over the dispatch in step 5. Class 15 (risk a) got its owner to
 
 ### 4.4 Bottleneck 4 — the write-window clock: bump only while a window is open
 
+**Built 2026-12-22** (ruled by John's direction of that date; `receipts/2026-12-22-perf-memory-rulings/README.md` §6
+E1). The count is cell 65472, as step 1 proposes. Two things differ from step 2:
+
+- **No try/finally in the entries.** An operand, a validator or a watch that throws leaves the count high, which is the
+  under-close this section already accepts: from there every store advances the clock, as every store did before.
+- **Only a swap that can use the window opens one.** A statement `swap!` opens a window when its fn is the symbol
+  `conj`, `assoc` or `assoc-in`, the fns the window's answer is used for; any other statement `swap!` compiles to
+  `prog-h-state-swap-plain2/3/4`, which reads no clock.
+
+`VS_U1_OFF=wingate` holds the count at 1, so one pair measures both.
+
 **VSv1 precedent.** §2.5: no store clock. Array stores were `a[i] = v`. The invariant the clock serves
 did not exist in VSv1 because its atom commit path retired by epoch and reader count, not by
 freshness-of-written-value.

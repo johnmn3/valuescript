@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/construct*
 source src/vs/interop.vs
 span sha256:2f69c7a10e6c7060530968ec06388c588c50a23d92f4363606502e695a6d9341 1235
-module fn fn.wasm sha256:284298b30f8ed67cbdacc590ada6020607e748f6f7f5ef12b6f70b48463cc841 3283 kind=1 arity=66
+module fn fn.wasm sha256:35b7e7eb2a2a9177b9641bd26932805c99ce66ca336c0f88221170585cb70225 3172 kind=1 arity=66
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,34 +16,28 @@ leaf fn 9 "count"
 leaf fn 10 "apply"
 leaf fn 11 "java.lang.Throwable"
 leaf fn 12 "values-equal"
-leaf fn 13 "vs.interop/-isa"
-leaf fn 14 "vs.interop/linearize"
-leaf fn 15 "set"
-leaf fn 16 "vs.core/rt-win-open"
-leaf fn 17 "vs.core/rt-win-q1"
-leaf fn 18 "vs.core/rt-win-q2"
-leaf fn 19 "assoc"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 21 "contains?"
-leaf fn 22 "\x02:vs-type"
-leaf fn 23 "\x02:message"
-leaf fn 24 "\x02:cause"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "first"
-leaf fn 27 "string?"
-leaf fn 28 "vs.interop/class-name-of"
-leaf fn 29 ""
-leaf fn 30 ": "
-leaf fn 31 "str"
-leaf fn 32 "second"
-leaf fn 33 "No matching ctor found for class "
-leaf fn 34 " taking "
-leaf fn 35 " args"
-leaf fn 36 "java.lang.IllegalArgumentException"
-leaf fn 37 "throw-error"
+leaf fn 13 "vs.interop/linearize"
+leaf fn 14 "empty?"
+leaf fn 15 "first"
+leaf fn 16 "rest"
+leaf fn 17 "\x02:vs-type"
+leaf fn 18 "\x02:message"
+leaf fn 19 "\x02:cause"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "string?"
+leaf fn 22 "vs.interop/class-name-of"
+leaf fn 23 ""
+leaf fn 24 ": "
+leaf fn 25 "str"
+leaf fn 26 "second"
+leaf fn 27 "No matching ctor found for class "
+leaf fn 28 " taking "
+leaf fn 29 " args"
+leaf fn 30 "java.lang.IllegalArgumentException"
+leaf fn 31 "throw-error"
 type 1 [:all [t0 t1] [[:Counted t0] [:Get [:or :nil t1] [:key :message] :string] [:Seqable t0 t1]] [:fn [[:string t0] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/construct*" ["fqcn" "args"] [1 :let "ctor" [2 :any "no-axiom get"] [3 :let "n" [4 :any "no-axiom count"] [5 :if [6 :any "no-axiom not"] [7 :any "no-axiom apply"] [8 :if [9 :call "vs.interop/subclass?" [10 :const :other] [11 :var "fqcn"]] [12 :if [13 :any "no-axiom ="] [14 :call "vs.interop/throwable" [15 :var "fqcn"] [16 :const nil] [17 :const nil]] [18 :if [19 :let "and__0" [20 :any "no-axiom ="] [21 :if [22 :var "and__0"] [23 :any "no-axiom string?"] [24 :var "and__0"]]] [25 :call "vs.interop/throwable" [26 :var "fqcn"] [27 :any "no-axiom first"] [28 :const nil]] [29 :if [30 :let "and__0'1" [31 :any "no-axiom ="] [32 :if [33 :var "and__0'1"] [34 :any "no-axiom nil?"] [35 :var "and__0'1"]]] [36 :call "vs.interop/throwable" [37 :var "fqcn"] [38 :const nil] [39 :const nil]] [40 :if [41 :any "no-axiom ="] [42 :let "c" [43 :any "no-axiom first"] [44 :call "vs.interop/throwable" [45 :var "fqcn"] [46 :any "str of other than a text and a raw number"] [47 :var "c"]]] [48 :call "vs.interop/throwable" [49 :var "fqcn"] [50 :any "no-axiom first"] [51 :any "no-axiom second"]]]]]] [52 :call "vs.interop/throw!" [53 :const :other] [54 :any "no-axiom str"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

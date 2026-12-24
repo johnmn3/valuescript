@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/zl-rw-body
+source src/vs/analyzer.vs
+span sha256:7d2edf0c1301b80ede1bc1b43135f6948f59dac9f8179f774b3b450488c149a0 310
+module fn fn.wasm sha256:dfd288195cf946019b6d5a61130df38e83eb9f0aa395df11af695cda9fa99cda 1252 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "+"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "vs.analyzer/zl-sub"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/zl-rw"
+inline vs.analyzer/zl-cn
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "form-nth"]] :long t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-rw-body" ["acc" "x" "from" "cx" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "a" [4 :any "no-axiom form-nth"] [5 :let "ln" [6 :call "vs.analyzer/zl-cn" [7 :var "cx"]] [8 :loop [["i" [9 :var "from"]] ["acc'1" [10 :var "acc"]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom +"] [15 :call "vs.analyzer/reader-accum-push" [16 :var "acc'1"] [17 :call "vs.analyzer/zl-sub" [18 :any "no-axiom form-nth"] [19 :var "a"] [20 :var "ln"] [21 :var "locals"] [22 :var "ns"]]]] [23 :call "vs.analyzer/reader-accum-push" [24 :var "acc'1"] [25 :call "vs.analyzer/zl-rw" [26 :any "no-axiom form-nth"] [27 :var "cx"] [28 :var "locals"] [29 :var "ns"]]]]]]]]]
+cost none :any 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

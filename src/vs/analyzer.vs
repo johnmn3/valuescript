@@ -696,7 +696,9 @@
 ;; and, in such a position, the tail of a `do` / `let` / `let*` / `loop` / `loop*`, both branches of an `if` and the
 ;; expansion of a `when` / `when-not` — is analyzed as
 ;;   (vs.core/prog-h-state-swap-stmt<N> (vs.core/rt-win-open) (vs.core/rt-win-q1) (vs.core/rt-win-q2) a f …)
-;; core.vs family STATE's statement entry. Its first three operands open the swap's WRITE WINDOW before the swap's
+;; core.vs family STATE's statement entry, when its fn is written `conj`, `assoc` or `assoc-in` — the only swap fns whose
+;; write is judged by a window (stmt-swap-window?). Any other is `(vs.core/prog-h-state-swap-plain<N> a f …)`: the same
+;; swap with no window opened (2026-12-22; before, `(swap! a + i)` opened one that nothing read). The first entry's first three operands open the swap's WRITE WINDOW before the swap's
 ;; own operands are evaluated (program-runtime.wat), so the entry tells a big string the swap made from one the
 ;; program holds; and as nothing takes the swap's value, the version it writes need not be the atom's escape mark
 ;; (retire.vs, THE SWAP PROTOCOL'S OWN TRAFFIC). 2-4 operands, the statement entries' arities (a `swap!` of more is
@@ -718,14 +720,24 @@
 
 ;; the qualified symbols through vs.reader-host/sym, the reader's two-operand ctor (macros.vs -sym): in this namespace
 ;; `reader-symbol` is grounded at one operand only (ground.json, u.f1 sym1)
+(defn stmt-swap-window? [f]
+  (if (reader-symbol? f)
+    (let [m (reader-symbol-name f)]
+      (if (= m "conj") true (if (= m "assoc") true (= m "assoc-in"))))
+    false))
+
 (defn stmt-swap-form [form]
   (let [n (form-count form)
-        acc (accumulator-4 (vs.reader-host/sym (if (= n 3) "prog-h-state-swap-stmt2"
+        acc (if (not (stmt-swap-window? (form-nth form 2)))
+              (accumulator-1 (vs.reader-host/sym (if (= n 3) "prog-h-state-swap-plain2"
+                                                   (if (= n 4) "prog-h-state-swap-plain3" "prog-h-state-swap-plain4"))
+                                                 "vs.core"))
+              (accumulator-4 (vs.reader-host/sym (if (= n 3) "prog-h-state-swap-stmt2"
                                                  (if (= n 4) "prog-h-state-swap-stmt3" "prog-h-state-swap-stmt4"))
                                                "vs.core")
                            (make-list (accumulator-1 (vs.reader-host/sym "rt-win-open" "vs.core")))
                            (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q1" "vs.core")))
-                           (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q2" "vs.core"))))]
+                           (make-list (accumulator-1 (vs.reader-host/sym "rt-win-q2" "vs.core")))))]
     (loop [i 1]
       (if (< i n)
         (do (reader-accum-push acc (form-nth form i))
@@ -5278,6 +5290,62 @@
     (if direct?
       body
       (gd-let (let [b (gd-bind (reader-accum-new) t tn)] (gd-bind (if assoc? (gd-bind b k kn) b) x xn)) body))))
+;; ── THE ASSOC CHAIN AT THE CALL (John, 2026-12-23) ────────────────────────────────────────────────────────────────────
+;; "B proceeds only where the compiler can prove a single-owner assoc chain." The proof is the form: in
+;; (assoc (assoc m k1 v1) k2 v2) — and (-> m (assoc k1 v1) (assoc k2 v2)), which macroexpands to it — the inner answer is
+;; an operand of the outer call and has no name, so no later read, closure, collection or thread can hold it; in
+;; (assoc m k1 v1 k2 v2) the answers between the writes have none either. Two writes or more become
+;; (prog-h-ac-last (prog-h-ac-step … (prog-h-ac-open m k1 v1) …) kn vn) over core.vs's THE ASSOC CHAIN, which writes one
+;; transient in place and seals it once. A single assoc, and any inner answer that is bound to a name, is as it was.
+;; The sites are THE TRANSIENT WRITE DOOR's (td-head?): outside the language's own namespaces, so no corpus form compiles
+;; differently, and never where the namespace defines, excludes or redefines assoc. A nested form's operands keep their
+;; places, so they evaluate where they did. A flat form evaluates every operand before its first write: when one is
+;; neither a name nor a literal, all but the literals are bound first, in order. An even operand count (a dangling key) is
+;; leg-assoc-odd?'s, as before.
+(defn ac-call? [x scope ns]
+  (if (form-list? x)
+    (if (>= (form-count x) 4)
+      (if (= 0 (bit-and (form-count x) 1)) (td-head? (form-nth x 0) "assoc" x (form-count x) scope ns) false)
+      false)
+    false))
+(defn ac-chain? [head form scope ns]
+  (if (ac-call? form scope ns)
+    (if (> (form-count form) 4) true (ac-call? (form-nth form 1) scope ns))
+    false))
+(defn ac-lit? [x] (if (gd-lit? x) true (if (string? x) true (__vs-isNumberForm x))))
+(defn ac-write [fnm t k v] (make-list (accumulator-4 (vs.reader-host/sym fnm "vs.core") t k v)))
+;; x's i-th operand at its write: bound to a local of gensym number g when g > 0 and it is no literal
+(defn ac-opd [x i g] (let [a (form-nth x i)] (if (if (< 0 g) (not (ac-lit? a)) false) (reader-symbol (str "a" i "__ac" g)) a)))
+(defn ac-plain? [x]   ;; every key and value of the flat form x a name or a literal
+  (loop [i 2]
+    (if (< i (form-count x))
+      (let [a (form-nth x i)] (if (if (reader-symbol? a) true (ac-lit? a)) (recur (+ i 1)) false))
+      true)))
+;; x's writes, in order, over its target; last? — x is the chain's outermost call, whose last write seals. A target that
+;; is itself such a call is left open and written on (never bound: an open transient gets no name); where the operands
+;; are bound, the target is bound too, and is then a chain of its own, sealed
+(defn ac-form [x last? scope ns]
+  (let [n (form-count x)
+        g (if (if (= n 4) true (ac-plain? x)) 0 (mx-next-n))
+        in? (if (= g 0) (ac-call? (form-nth x 1) scope ns) false)
+        body (loop [i 2 t (if in? (ac-form (form-nth x 1) false scope ns) (ac-opd x 1 g))]
+               (if (< i n)
+                 (recur (+ i 2)
+                        (ac-write (if (if last? (= (+ i 2) n) false) "prog-h-ac-last"
+                                      (if (if in? true (< 2 i)) "prog-h-ac-step" "prog-h-ac-open"))
+                                  t (ac-opd x i g) (ac-opd x (+ i 1) g)))
+                 t))]
+    (if (= g 0)
+      body
+      (gd-let (loop [i 1 b (reader-accum-new)]
+                (if (< i n)
+                  (recur (+ i 1) (if (ac-lit? (form-nth x i)) b (reader-accum-push (reader-accum-push b (ac-opd x i g)) (form-nth x i))))
+                  b))
+              body))))
+;; the type checker reads a chain's write as the assoc it was written as: its type, and the name in a message
+(defn ac-type-name [nm]
+  (if (= nm "vs.core/prog-h-ac-last") "assoc"
+      (if (= nm "vs.core/prog-h-ac-step") "assoc" (if (= nm "vs.core/prog-h-ac-open") "assoc" nm))))
 ;; ── THE RESET DOOR AT THE CALL (P, 2026-12-09) ───────────────────────────────────────────────────────────────────────
 ;; A program namespace's (reset! a v) asks one kernel row at the site: rt-reset-door (program_runtime $pm_reset_door) runs
 ;; core.vs prog--reset!--2's direct arm itself — an atom or volatile with no meta atom: pin, write, gated flush, the mark
@@ -5366,6 +5434,8 @@
       (vs-analyze (td-form (form-nth form 1) nil (form-nth form 2) false) scope ns opts)
     (td-assoc-call? head form scope ns)                          ;; (assoc! t k v): the same door
       (vs-analyze (td-form (form-nth form 1) (form-nth form 2) (form-nth form 3) true) scope ns opts)
+    (ac-chain? head form scope ns)                               ;; (assoc (assoc m k v) k2 v2): THE ASSOC CHAIN AT THE CALL
+      (vs-analyze (ac-form form true scope ns) scope ns opts)
     (rd-reset-call? head form scope ns)                          ;; (reset! a v): THE RESET DOOR AT THE CALL
       (vs-analyze (rd-reset-form (form-nth form 1) (form-nth form 2)) scope ns opts)
     (reader-keyword? head)
@@ -8976,7 +9046,8 @@
         (= nm "vs.core/rt-clo-name") (= nm "vs.core/rt-aget1")) 2
     (or (= nm (subs "vs.core/rt-xf-new " 0 17)) (= nm (subs "vs.core/rt-vfn " 0 14)) (= nm "vs.core/rt-setof") (= nm "vs.core/rt-vslice")) 3
     (or (= nm "vs.core/rt-map-assoc") (= nm "vs.core/rt-map-dissoc") (= nm "vs.core/rt-set-assoc")
-        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")) 4
+        (= nm "vs.core/rt-vconj-lin") (= nm "vs.core/rt-lconj") (= nm "vs.core/rt-transient")
+        (= nm "vs.core/prog-h-ac-open") (= nm "vs.core/prog-h-ac-step") (= nm "vs.core/prog-h-ac-last")) 4
     (or (= nm (subs "vs.core/rt-xf-new-n " 0 19)) (= nm "vs.core/rt-cs-split") (= nm "vs.core/rt-byte")
         (= nm "vs.core/rt-acc-sized")) 6
     (= nm "vs.core/rt-atom-write!") 13
@@ -11984,9 +12055,10 @@
                 (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
                   (if (nil? acc) nil (make-list acc))))))
             (par-or-emit site locals ns top f)))))))
+    ;; a vector read with metadata is kept as it was read (ksr-walk's note: a rebuilt form has none)
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]
-      (if (nil? acc) nil (make-vector acc)))
+      (if (nil? acc) nil (if (nil? (reader-form-meta-form f)) (make-vector acc) nil)))
     :else nil))
 ;; the top-level form with every site rewritten, arm 1's defns before it: (do h… form); the form itself when no site
 ;; qualified. The defns are top-level forms: a top-level do is unrolled (boot.vs e4_emit), so each is its own def root.
@@ -15537,7 +15609,13 @@
 (defn zh-core? [x nm locals ns]
   (if (form-list? x) (if (> (form-count x) 0) (f1-core-head? (form-nth x 0) nm locals ns) false) false))
 (defn zh-binds? [b a] (f1-local? (vs.macros/add-binding-locals b (f1-locals0)) a))
-(defn zh-empty-lit? [x] (if (or (form-map? x) (form-vector? x) (form-set? x)) (= (form-count x) 0) false))
+;; a literal read with metadata is none: the value as written carries the metadata through every conj / assoc, and a
+;; transient (or the long buffer) keeps none. MEASURED 2026-12-19 (shipped pair 84d843e7bb4b9a9b):
+;; (loop [i 0 v ^{:a 1} []] (if (< i 3) (recur (inc i) (conj v i)) (meta v))) -> nil; Clojure 1.12.3 {:a 1}
+(defn zh-empty-lit? [x]
+  (if (or (form-map? x) (form-vector? x) (form-set? x))
+    (if (= (form-count x) 0) (nil? (reader-form-meta-form x)) false)
+    false))
 ;; a form whose body may run later or keep a name past its own evaluation
 (defn zh-capture-head? [x ns]
   (if (form-list? x)
@@ -15999,11 +16077,20 @@
 ;; a itself → (persistent! a); an exit naming a → (let [a (persistent! a)] exit); any other exit as written. Any other
 ;; mention only reads a. The binding becomes a (transient INIT); a loop whose tails do not all qualify is left as written.
 (declare zh-tail)
-(defn zh-exit [x a]
+;; THE EXIT THAT ONLY READS (2026-12-18; wave8-perf PLAN U5 (b): "an intermediate collection that does not escape is
+;; built as a FLAT value ... never a persistent one"): an exit that names a only as the body may name it while the
+;; builder is live — the first argument of get / count / nth (zh-read-ok?, the rule every argument before a's position
+;; already passes under) — reads the builder and is left as written: no persistent value is built for an answer that
+;; holds none of it. The builder is then a temporary of its scope like any other and is freed with it. MEASURED before
+;; (pair 84d843e7bb4b9a9b, callgrind of the scoreboard's vec-conj, 400,000 conjs, exit (count v)): of 4,514 instructions
+;; a conj, persistent!'s build was 490, the kept vector's publish walk 529 and the vector's share of the final flush
+;; about as much again — a 100,000-element trie made, counted and freed to be asked its count.
+(defn zh-exit [x a locals ns]
   (cond
     (zh-mentions? x "recur") nil
     (zh-is? x a) (zh-l (accumulator-2 (zh-sym "persistent!") x))
     (not (zh-mentions? x a)) x
+    (zh-read-ok? x a locals ns) x
     :else (zh-l (accumulator-3 (zh-sym "let")
                                (make-vector (accumulator-2 (vs.reader-host/sym a nil)
                                                            (zh-l (accumulator-2 (zh-sym "persistent!") (vs.reader-host/sym a nil)))))
@@ -16083,7 +16170,7 @@
     (zh-core? x "do" locals ns) (let [acc (zh-tail-body (accumulator-1 (form-nth x 0)) x 1 a j nb locals ns)]
                                   (if (nil? acc) nil (zh-l acc)))
     (zh-core? x "cond" locals ns) (zh-tail-cond x a j nb locals ns)
-    :else (zh-exit x a)))
+    :else (zh-exit x a locals ns)))
 ;; the loop f with its first owned accumulator in place, nil when it has none that qualifies
 (declare zh-loop-site-at)
 (defn zh-seed-pos [bv locals ns]   ;; the index of the first binding whose init is a fresh call hoistable in front of the loop, else -1
@@ -17325,6 +17412,779 @@
                                 a)))]
                 (zh-sp-l3 (zh-sym "let") (make-vector binds) lp))))))
       nil)))
+;; ── THE LONG BUFFER (zl, 2026-12-19): an owned vector accumulator whose every element is a long keeps its longs RAW.
+;;   (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v)))
+;; ZH's owned accumulator (above) made the vector a builder written in place; each element was still a box, held by the
+;; builder's counted store, under an iteration scope that tossed and flushed. MEASURED (pair c2c35328f4eaa665, callgrind
+;; of the scoreboard's vec-conj, 400,000 conjs): 2,890 instructions a conj — rt-conj-door 1,470 (the counted store 866),
+;; the iteration scope's close 796, the Long's box 450 — 252–265 ns on this box against the JVM's 10.7 on the M5.
+;; Where every element the loop conjes is a long BY ITS FORM — a long literal, a loop local every recur feeds a long, a
+;; local a tail let binds to one, an outer local tested once at entry ((int? k), then bound (long k)), (count v), or
+;; core's inc dec + - * over such, rem / quot of one by a nonzero long literal (VS's long arithmetic wraps: it answers a
+;; long and throws nothing) — the loop carries a long array's data address, the length and the capacity in the
+;; vector's place, the array itself bound around the loop:
+;;   (let [v__zlb (vs.core/rt-arr-zeros 4 32)
+;;         v__zld0 (long (+ 24 (mmap/i32 (+ (vs.core/rt-addr v__zlb) 24))))
+;;         v__zlr (loop [i 0  v__zld v__zld0  v__zln 0  v__zlc 32]
+;;                  (if (< i n)
+;;                    (if (< v__zln v__zlc)
+;;                      (do (mmap/i64! (+ v__zld (bit-shift-left v__zln 3)) i) (recur (inc i) v__zld (inc v__zln) v__zlc))
+;;                      (if (< v__zlc 122877)
+;;                        (let [v__zle (long (vs.core/prog-h-lbuf-grow v__zlb v__zln))]
+;;                          (mmap/i64! (+ v__zle (bit-shift-left v__zln 3)) i)
+;;                          (recur (inc i) v__zle (inc v__zln) (if (< v__zlc 61439) (* 2 v__zlc) 122877)))
+;;                        (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st0) (inc i)) i))))
+;;                    v__zln))]
+;;     (if (vs.core/prog-h-lbuf-st? v__zlr)
+;;       (let [i (long (nth v__zlr 1)) v__zlw (long (nth v__zlr 2))          ;; THE CHUNKS (zl-cont-chunks)
+;;             v__zlq (vs.core/prog-h-lbuf-dir v__zlb) v__zld1 (long (vs.core/prog-h-lbuf-next v__zlq 122877))]
+;;         (mmap/i64! v__zld1 v__zlw)
+;;         (loop [i i  v__zld v__zld1  v__zln 1  v__zlt 122877]
+;;           (if (< i n)
+;;             (if (< v__zln 122877)
+;;               (do (mmap/i64! (+ v__zld (bit-shift-left v__zln 3)) i) (recur (inc i) v__zld (inc v__zln) v__zlt))
+;;               (let [v__zle (long (vs.core/prog-h-lbuf-next v__zlq (+ v__zlt 122877)))]
+;;                 (mmap/i64! v__zle i)
+;;                 (recur (inc i) v__zle 1 (+ v__zlt 122877))))
+;;             (+ v__zlt v__zln))))
+;;       v__zlr))
+;; THE LAST SIZE (2026-12-19): the array is one block, and the allocator gives back no block past 983,040 B
+;; (program_runtime.vs $alloc_sized: a longer one is a run of claimed regions, which nothing frees) — 122,877 longs. A
+;; buffer full at that size is not grown: the loop ends with THE STATE (zl-bail: what its recur was about to hand on,
+;; the element it could not store in the accumulator's place) and goes on over THE CHUNKS — more long arrays of that
+;; size, held by a directory the frame binds (zl-cont-chunks) — so a loop of any length frees what it used. A map's
+;; loop goes on as written from THE STATE (zl-cont-written). MEASURED before (pair 8b2717b7d6ca5bf5, the buffer doubling without a bound, by hand): a loop of
+;; 100,000 conjs took a 1,048,600 B block a call and kept it; and its growth was the row's time (9 ns an element of 9.4,
+;; the fresh regions' first touch).
+;; The loop keeps its shape — its own test where it stood, each conjing recur a store and a recur, the full buffer's arm
+;; beside it — so what the emitter does for the loop as written (THE BOUND EDGE, the rung's longs) it does for this one,
+;; and every loop local it adds is a long: the loop carries no reference, so it holds none.
+;; (count v) is the length. An exit that is v itself is the vector, built once from the longs (prog-h-lbuf-vec) — the
+;; value the loop as written answers; any other exit that names v gets that vector bound to v.
+;; The array is an ordinary long array (THE RAW ARRAY), made by the row long-array's is made by and grown as a builder
+;; grows — the kernel's rt-arr-resize! gives the same handle a longer data block under the store rule, which lets
+;; the old block go (docs/memory-model.md: the writer holds what it stores and drops what it lets go). The frame that
+;; made the array is its only reader until an exit asks for the vector; nothing publishes it.
+;; The loop is the emitter's to keep pure (jit_wasm.vs w5-sc-lbuf-call?): its stores are memory arms over proven longs,
+;; its growth arm runs log2(n) times and its vector is made once, so no iteration opens a scope.
+;; The site is guarded as every zh site is: a with-redefs of conj, or an outer local that is no fixed-width integer at
+;; entry, takes ZH's loop (zh-loop-site), else the loop as written.
+;; Left as written (then ZH's, if it qualifies): a binding or let target that is no plain name; v named any other way
+;; than (conj v X) in its own recur slot, (count v), or an exit; a body that binds the name count or conj anywhere; an
+;; element not a long by its form.
+;; THE LONG MAP (kind 1, 2026-12-19) is the same site over `{}` and `(assoc m K V)`, K and V longs by their form: the
+;; array is an open-addressed table (zm-rw-step), the loop's three names its address, the number of keys and the
+;; entries it has room for; (count m) is the number of keys, and an exit that reads more of m gets the map —
+;; prog-h-lmap-map assocs each key, in the order the keys first came, with the value it ended with, which is the map
+;; the loop as written answers (an assoc of a key the map holds changes its value and nothing else).
+(def zl-mode (atom 0))
+(defn zl-on? []
+  (let [m (deref zl-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_ZL") "0"))]
+        (reset! zl-mode (if b 2 1))
+        b)
+      (= m 2))))
+(defn zl-s [a k] (zh-sp-u (str a "__zl" k)))
+;; an integer token: an INT32 (the kernel's rt-int32?: the box of one in i32 range) or a LONG (rt-litkind 2: one past
+;; it). Not rt-long?, the kernel's lngp, which admits integral doubles and BigInts (macros.vs -agg-helper-defn).
+;; MEASURED 2026-12-19 (pair 8b2717b7d6ca5bf5): the test read rt-litkind 2 alone, so `0` was no long, no loop local
+;; fed from one was, and neither scoreboard row was rewritten (vec-conj 250-269 ns, map-assoc 720-753: the loops as ZH
+;; left them)
+(defn zl-long-lit? [x]
+  (if (number? x) (if (vs.core/rt-int32? x) true (= (vs.core/rt-litkind x) 2)) false))
+(defn zl-plain? [b] (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false))
+(defn zl-count? [x a locals ns]
+  (if (zh-core? x "count" locals ns) (if (= (form-count x) 2) (zh-is? (form-nth x 1) a) false) false))
+(defn zl-conj? [x a locals ns]
+  (if (zh-core? x "conj" locals ns) (if (= (form-count x) 3) (zh-is? (form-nth x 1) a) false) false))
+(defn zl-assoc? [x a locals ns]
+  (if (zh-core? x "assoc" locals ns) (if (= (form-count x) 4) (zh-is? (form-nth x 1) a) false) false))
+;; the accumulator's kind, by the literal its binding holds (slot j of bv): 0 a vector's, 1 a map's
+(defn zl-kind [bv j] (if (form-map? (form-nth bv (+ (+ j j) 1))) 1 0))
+;; a's step: (conj a X) onto the vector, (assoc a K V) into the map; every value it stores a long by its form; the
+;; names of G those values read
+(defn zl-step? [y kind a locals ns] (if (= kind 1) (zl-assoc? y a locals ns) (zl-conj? y a locals ns)))
+(defn zl-recur? [x] (if (form-list? x) (if (> (form-count x) 0) (zh-is? (form-nth x 0) "recur") false) false))
+(defn zl-with [L nm] (if (f1-local? L nm) L (make-vector (reader-accum-push (f1-acc-from L 0 (form-count L)) nm))))
+(defn zl-without [L nm]
+  (let [n (form-count L)]
+    (make-vector (loop [i 0 acc (reader-accum-new)]
+                   (if (< i n) (recur (+ i 1) (if (= (form-nth L i) nm) acc (reader-accum-push acc (form-nth L i)))) acc)))))
+;; x answers a long whatever runs. L: the names that hold one where x stands
+(defn zl-long? [x L a locals ns]
+  (cond
+    (zl-long-lit? x) true
+    (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (f1-local? L (reader-symbol-name x)) false)
+    (not (form-list? x)) false
+    (zl-count? x a locals ns) true
+    :else
+      (let [n (form-count x)]
+        (cond
+          (if (= n 2) (or (zh-core? x "inc" locals ns) (zh-core? x "dec" locals ns)) false)
+            (zl-long? (form-nth x 1) L a locals ns)
+          (if (= n 3) (or (zh-core? x "+" locals ns) (zh-core? x "-" locals ns) (zh-core? x "*" locals ns)) false)
+            (if (zl-long? (form-nth x 1) L a locals ns) (zl-long? (form-nth x 2) L a locals ns) false)
+          (if (= n 3) (or (zh-core? x "rem" locals ns) (zh-core? x "quot" locals ns)) false)
+            (if (zl-long? (form-nth x 1) L a locals ns)
+              (if (zl-long-lit? (form-nth x 2)) (not (= (form-nth x 2) 0)) false)
+              false)
+          :else false))))
+(defn zl-step-long? [y kind L a locals ns]
+  (if (zl-long? (form-nth y 2) L a locals ns) (if (= kind 1) (zl-long? (form-nth y 3) L a locals ns) true) false))
+;; x names a only as (count a)
+(declare zl-ok?)
+(defn zl-kids-ok? [x a locals ns]
+  (let [n (form-count x)]
+    (loop [i 0] (if (< i n) (if (zl-ok? (form-nth x i) a locals ns) (recur (+ i 1)) false) true))))
+(defn zl-ok? [x a locals ns]
+  (cond
+    (not (zh-mentions? x a)) true
+    (reader-symbol? x) false
+    (form-vector? x) (zl-kids-ok? x a locals ns)
+    (not (form-list? x)) false
+    (zl-count? x a locals ns) true
+    (zh-capture-head? x ns) false
+    :else (zl-kids-ok? x a locals ns)))
+;; x (zl-ok? holds of it) with each (count a) the length ln
+(declare zl-sub)
+(defn zl-sub-onto [acc x from a ln locals ns]
+  (let [n (form-count x)]
+    (loop [i from acc acc] (if (< i n) (recur (+ i 1) (reader-accum-push acc (zl-sub (form-nth x i) a ln locals ns))) acc))))
+(defn zl-sub [x a ln locals ns]
+  (cond
+    (not (zh-mentions? x a)) x
+    (form-vector? x) (make-vector (zl-sub-onto (reader-accum-new) x 0 a ln locals ns))
+    (zl-count? x a locals ns) ln
+    :else (zh-l (zl-sub-onto (reader-accum-new) x 0 a ln locals ns))))
+;; a let's binding vector: every target a plain name that is not a, every init reading a only by its count
+(defn zl-let-ok? [bv a locals ns]
+  (if (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false)
+    (let [nv (form-count bv)]
+      (loop [i 0 l locals]
+        (if (< i nv)
+          (let [b (form-nth bv i)]
+            (if (if (zl-plain? b) (if (zh-is? b a) false (zl-ok? (form-nth bv (+ i 1)) a l ns)) false)
+              (recur (+ i 2) (vs.macros/add-binding-locals b l))
+              false))
+          true)))
+    false))
+;; the long names after a let's bindings (zl-let-ok? holds of bv): a name bound to a long joins them, any other leaves
+(defn zl-let-L [bv L a locals ns]
+  (let [nv (form-count bv)]
+    (loop [i 0 L L l locals]
+      (if (< i nv)
+        (let [b (form-nth bv i) nm (reader-symbol-name b)]
+          (recur (+ i 2)
+                 (if (zl-long? (form-nth bv (+ i 1)) L a l ns) (zl-with L nm) (zl-without L nm))
+                 (vs.macros/add-binding-locals b l)))
+        L))))
+(defn zl-cond-shape? [x]
+  (let [n (form-count x)]
+    (if (> n 2) (if (= 0 (bit-and (- n 1) 1)) (reader-keyword? (form-nth x (- n 2))) false) false)))
+;; the walk of the loop's tails (if / let / do / cond with a keyword last test, as zh-tail's), three readings by mode:
+;;   0  the names of L0 some recur feeds a value that is no long by its form (L: the long names where the recur stands)
+;;   1  the names of G (the outer locals) the long values read: a recur's argument for a name of L0, a conjed element,
+;;      a tail let's long init
+;; pushed onto acc; a tail of another shape pushes nothing (zl-tail-ok? refuses it)
+(defn zl-syms [x G acc]
+  (cond
+    (reader-symbol? x) (if (if (nil? (reader-symbol-ns x)) (f1-local? G (reader-symbol-name x)) false)
+                         (reader-accum-push acc (reader-symbol-name x))
+                         acc)
+    (form-list? x) (let [n (form-count x)] (loop [i 1 acc acc] (if (< i n) (recur (+ i 1) (zl-syms (form-nth x i) G acc)) acc)))
+    :else acc))
+;; the names of G a let's long inits read (zl-let-ok? holds of bv), onto acc
+(defn zl-let-syms [bv G L a locals ns acc]
+  (let [nv (form-count bv)]
+    (loop [i 0 L L l locals acc acc]
+      (if (< i nv)
+        (let [b (form-nth bv i)
+              nm (reader-symbol-name b)
+              init (form-nth bv (+ i 1))
+              lg (zl-long? init L a l ns)]
+          (recur (+ i 2) (if lg (zl-with L nm) (zl-without L nm)) (vs.macros/add-binding-locals b l)
+                 (if lg (zl-syms init G acc) acc)))
+        acc))))
+(defn zl-step-syms [y kind G acc]
+  (let [acc (zl-syms (form-nth y 2) G acc)] (if (= kind 1) (zl-syms (form-nth y 3) G acc) acc)))
+(declare zl-scan)
+;; sc: the walk's fixed readings in one vector form, [mode a j bv L0 G] — the compiler's own code calls with eight
+;; arguments at most (a wider call builds a rest list through core's cons-cell, which the compiler's code cannot reach.
+;; MEASURED 2026-12-19, pair 14e0226734a563f1: with zl-scan at eleven parameters every program holding a loop over an
+;; empty literal WALLED at compile, `X 2 0 801 vs.core/cons-cell`)
+(defn zl-sc [mode a j bv L0 G] (make-vector (accumulator-6 mode a j bv L0 G)))
+(defn zl-scan-body [x from sc L locals ns acc]
+  (let [n (form-count x)]
+    (if (< from n) (zl-scan (form-nth x (- n 1)) sc L locals ns acc) acc)))
+(defn zl-scan-recur [x sc L locals ns acc]
+  (let [mode (form-nth sc 0) a (form-nth sc 1) j (form-nth sc 2) bv (form-nth sc 3) L0 (form-nth sc 4) G (form-nth sc 5)
+        nb (zh-half (form-count bv))]
+    (if (= (form-count x) (+ nb 1))
+      (loop [i 0 p 0 acc acc]
+        (if (< i nb)
+          (let [nm (reader-symbol-name (form-nth bv p))
+                y (form-nth x (+ i 1))]
+            (recur (+ i 1) (+ p 2)
+                   (if (= i j)
+                     (if (if (= mode 1) (zl-step? y (zl-kind bv j) a locals ns) false) (zl-step-syms y (zl-kind bv j) G acc) acc)
+                     (if (f1-local? L0 nm)
+                       (if (= mode 0)
+                         (if (zl-long? y L a locals ns) acc (reader-accum-push acc nm))
+                         (zl-syms y G acc))
+                       acc))))
+          acc))
+      acc)))
+(defn zl-scan [x sc L locals ns acc]
+  (let [mode (form-nth sc 0) a (form-nth sc 1) G (form-nth sc 5)]
+    (cond
+      (zl-recur? x) (zl-scan-recur x sc L locals ns acc)
+      (zh-core? x "if" locals ns)
+        (let [n (form-count x)]
+          (if (or (= n 3) (= n 4))
+            (let [acc (zl-scan (form-nth x 2) sc L locals ns acc)]
+              (if (= n 4) (zl-scan (form-nth x 3) sc L locals ns acc) acc))
+            acc))
+      (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns))
+        (if (if (> (form-count x) 2) (zl-let-ok? (form-nth x 1) a locals ns) false)
+          (zl-scan-body x 2 sc (zl-let-L (form-nth x 1) L a locals ns)
+                        (vs.macros/add-binding-locals (form-nth x 1) locals) ns
+                        (if (= mode 1) (zl-let-syms (form-nth x 1) G L a locals ns acc) acc))
+          acc)
+      (zh-core? x "do" locals ns) (zl-scan-body x 1 sc L locals ns acc)
+      (zh-core? x "cond" locals ns)
+        (if (zl-cond-shape? x)
+          (let [n (form-count x)]
+            (loop [i 2 acc acc] (if (< i n) (recur (+ i 2) (zl-scan (form-nth x i) sc L locals ns acc)) acc)))
+          acc)
+      :else acc)))
+;; does every tail qualify: a recur that conjes a long or carries a as it is, a reading a only by its count before a's
+;; slot and never after it; an exit, which holds no recur
+(declare zl-tail-ok?)
+(defn zl-body-ok? [x from a j bv L locals ns]
+  (let [n (form-count x)]
+    (if (< from n)
+      (loop [i from]
+        (if (< i (- n 1))
+          (if (zl-ok? (form-nth x i) a locals ns) (recur (+ i 1)) false)
+          (zl-tail-ok? (form-nth x i) a j bv L locals ns)))
+      false)))
+(defn zl-recur-ok? [x a j bv L locals ns]
+  (let [nb (zh-half (form-count bv))]
+    (if (= (form-count x) (+ nb 1))
+      (loop [i 0]
+        (if (< i nb)
+          (let [y (form-nth x (+ i 1))]
+            (if (cond (< i j) (zl-ok? y a locals ns)
+                      (= i j) (if (zh-is? y a)
+                                true
+                                (if (zl-step? y (zl-kind bv j) a locals ns) (zl-step-long? y (zl-kind bv j) L a locals ns) false))
+                      :else (not (zh-mentions? y a)))
+              (recur (+ i 1))
+              false))
+          true))
+      false)))
+(defn zl-tail-ok? [x a j bv L locals ns]
+  (cond
+    (zl-recur? x) (zl-recur-ok? x a j bv L locals ns)
+    (zh-core? x "if" locals ns)
+      (let [n (form-count x)]
+        (if (if (or (= n 3) (= n 4)) (zl-ok? (form-nth x 1) a locals ns) false)
+          (if (zl-tail-ok? (form-nth x 2) a j bv L locals ns)
+            (if (= n 4) (zl-tail-ok? (form-nth x 3) a j bv L locals ns) true)
+            false)
+          false))
+    (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns))
+      (if (if (> (form-count x) 2) (zl-let-ok? (form-nth x 1) a locals ns) false)
+        (zl-body-ok? x 2 a j bv (zl-let-L (form-nth x 1) L a locals ns) (vs.macros/add-binding-locals (form-nth x 1) locals) ns)
+        false)
+    (zh-core? x "do" locals ns) (zl-body-ok? x 1 a j bv L locals ns)
+    (zh-core? x "cond" locals ns)
+      (if (zl-cond-shape? x)
+        (let [n (form-count x)]
+          (loop [i 1]
+            (if (< i n)
+              (if (if (zl-ok? (form-nth x i) a locals ns) (zl-tail-ok? (form-nth x (+ i 1)) a j bv L locals ns) false)
+                (recur (+ i 2))
+                false)
+              true)))
+        false)
+    :else (not (zh-mentions? x "recur"))))
+;; the tails rewritten (zl-tail-ok? holds). cx: [a j buf d ln cap kind] — the buffer's name (bound around the loop), the
+;; loop's three names in the accumulator's slot, and the accumulator's kind (zl-kind)
+(declare zl-rw)
+;; what (count a) reads: the length — in a loop over THE CHUNKS (kind 2, zl-cont-chunks) the elements of the full
+;; chunks before the current one, then its length
+(defn zl-cn [cx]
+  (if (= (form-nth cx 6) 2) (zh-sp-l3 (zh-sym "+") (form-nth cx 5) (form-nth cx 4)) (form-nth cx 4)))
+(defn zl-rw-body [acc x from cx locals ns]
+  (let [n (form-count x) a (form-nth cx 0) ln (zl-cn cx)]
+    (loop [i from acc acc]
+      (if (< i (- n 1))
+        (recur (+ i 1) (reader-accum-push acc (zl-sub (form-nth x i) a ln locals ns)))
+        (reader-accum-push acc (zl-rw (form-nth x i) cx locals ns))))))
+;; (recur …) with a's slot the three dd nl nc
+(defn zl-rw-args [x cx locals ns dd nl nc]
+  (let [a (form-nth cx 0) j (form-nth cx 1) ln (zl-cn cx) n (- (form-count x) 1)]
+    (zh-l (loop [i 0 acc (accumulator-1 (form-nth x 0))]
+            (if (< i n)
+              (recur (+ i 1)
+                     (cond (= i j) (reader-accum-push (reader-accum-push (reader-accum-push acc dd) nl) nc)
+                           (< i j) (reader-accum-push acc (zl-sub (form-nth x (+ i 1)) a ln locals ns))
+                           :else (reader-accum-push acc (form-nth x (+ i 1)))))
+              acc)))))
+(defn zl-store [dd ln v]
+  (zh-sp-l3 (vs.reader-host/sym "i64!" "mmap") (zh-sp-l3 (zh-sym "+") dd (zh-sp-l3 (zh-sym "bit-shift-left") ln 3)) v))
+;; ── THE LONG MAP's step (kind 1) ── the array is one table: with c the entries it has room for, elements [0, 2c) are
+;; the index (an entry's number + 1 at the slot its key hashes to or the next free one after it; 0 an empty slot) and
+;; elements [2c, 4c) the entries in the order their keys first came, a key and its value each. The hash is the key
+;; times 2^64 / phi, its high half, masked to the index (program_runtime.vs rt-lmap-grow! computes the same)
+(defn zm-call2 [nm x y] (zh-sp-l3 (zh-sym nm) x y))
+(defn zm-shl [x k] (zh-sp-l3 (zh-sym "bit-shift-left") x k))
+(defn zm-rd [addr] (zh-sp-l2 (vs.reader-host/sym "i64" "mmap") addr))
+(defn zm-wr [addr v] (zh-sp-l3 (vs.reader-host/sym "i64!" "mmap") addr v))
+(defn zm-ent [d c j] (zm-call2 "+" d (zm-shl (zm-call2 "+" c j) 4)))   ;; the address of entry j's key
+;; the address of array b's element 0, read in line where the array is made: the handle's address (OP68, a long on the
+;; rung), its data block at +24, the elements at +24 of that. MEASURED 2026-12-19 (pair 8b2717b7d6ca5bf5, a loop of no
+;; iteration, a call): 2,150 ns with the array made and read through core's helpers (callgrind: 23,400 instructions,
+;; the helpers' own boxes and frames 12,500 of them), 680 ns with the kernel's row called and this read in line; the
+;; loop as ZH left it 2,550 ns
+(defn zl-base [b]
+  (zh-sp-l2 (zh-sym "long")
+            (zm-call2 "+" 24 (zh-sp-l2 (vs.reader-host/sym "i32" "mmap") (zm-call2 "+" (zh-sp-l2 (zh-sp-vsq "rt-addr") b) 24)))))
+;; THE FULL ARRAY AT ITS LAST SIZE: the loop ends with THE STATE (core.vs prog-h-lbuf-st0) — the value each binding of
+;; the loop as written has one iteration on: this recur's arguments in order, each run once as the recur would have
+;; run it, the accumulator's `acc1` (the vector or map as written with this step taken). The site hands the state to
+;; the loop as written (zl-loop-site). An array is never grown past the largest block the allocator gives back
+(defn zl-bail [x cx locals ns acc1]
+  (let [a (form-nth cx 0) j (form-nth cx 1) ln (zl-cn cx) n (- (form-count x) 1)]
+    (loop [i 0 st (zh-sp-l1 (zh-sp-vsq "prog-h-lbuf-st0"))]
+      (if (< i n)
+        (recur (+ i 1)
+               (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-st") st
+                         (cond (= i j) acc1
+                               (< i j) (zl-sub (form-nth x (+ i 1)) a ln locals ns)
+                               :else (form-nth x (+ i 1)))))
+        st))))
+(defn zm-mask [c] (zh-sp-l2 (zh-sym "dec") (zm-call2 "*" 2 c)))
+;; the multiplier is read from its text, as the fold's long bounds are (f6-c9's max / min seeds): the form the program
+;; gets is the reader's own long
+(defn zm-hash [k c]
+  (zm-call2 "bit-and"
+            (zm-call2 "unsigned-bit-shift-right" (zm-call2 "*" k (vs.reader/read-string "-7046029254386353131" nil)) 32)
+            (zm-mask c)))
+;; the walk from k's slot: the entry that holds k (its number), else -1 - the empty slot the walk ended at
+(defn zm-probe [a k d c]
+  (let [s (zl-s a "s") x (zl-s a "x")
+        dx (zh-sp-l2 (zh-sym "dec") x)]
+    (zh-sp-l3 (zh-sym "loop") (make-vector (accumulator-2 s (zm-hash k c)))
+              (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 x (zm-rd (zm-call2 "+" d (zm-shl s 3)))))
+                        (zh-sp-l4 (zh-sp-u "if") (zm-call2 "=" x 0)
+                                  (zm-call2 "-" -1 s)
+                                  (zh-sp-l4 (zh-sp-u "if") (zm-call2 "=" (zm-rd (zm-ent d c dx)) k)
+                                            dx
+                                            (zh-sp-l2 (zh-sp-u "recur")
+                                                      (zm-call2 "bit-and" (zh-sp-l2 (zh-sym "inc") s) (zm-mask c)))))))))
+;; (recur … (assoc a K V) …): K and V bound (long arithmetic over locals: they run nothing and throw nothing, so
+;; binding them before the arguments in front of them run moves nothing a program can see), K's entry found or its
+;; empty slot; then one of three recurs — a new entry written where there is room, the table grown with the entry in
+;; it (prog-h-lmap-grow) where there is none, or the found entry's value replaced
+(defn zm-rw-step [x y cx locals ns]
+  (let [a (form-nth cx 0) buf (form-nth cx 2) d (form-nth cx 3) ln (form-nth cx 4) cap (form-nth cx 5)
+        k (zl-s a "k") v (zl-s a "v") p (zl-s a "p") e (zl-s a "e")
+        ln1 (zh-sp-l2 (zh-sym "inc") ln)
+        ins (zh-sp-l5 (zh-sp-u "do")
+                      (zm-wr (zm-call2 "+" d (zm-shl (zm-call2 "-" -1 p) 3)) ln1)
+                      (zm-wr (zm-ent d cap ln) k)
+                      (zm-wr (zm-call2 "+" (zm-ent d cap ln) 8) v)
+                      (zl-rw-args x cx locals ns d ln1 cap))
+        grow (zh-sp-l3 (zh-sym "let")
+                       (make-vector (accumulator-2 e (zh-sp-l2 (zh-sym "long") (zh-sp-l5 (zh-sp-vsq "prog-h-lmap-grow") buf ln k v))))
+                       (zl-rw-args x cx locals ns e ln1 (zm-call2 "*" 2 cap)))
+        upd (zh-sp-l3 (zh-sp-u "do")
+                      (zm-wr (zm-call2 "+" (zm-ent d cap p) 8) v)
+                      (zl-rw-args x cx locals ns d ln cap))]
+    (zh-sp-l3 (zh-sym "let")
+              (make-vector (accumulator-6 k (zl-sub (form-nth y 2) a ln locals ns) v (zl-sub (form-nth y 3) a ln locals ns)
+                                          p (zm-probe a k d cap)))
+              (zh-sp-l4 (zh-sp-u "if") (zm-call2 "<" p 0)
+                        (zh-sp-l4 (zh-sp-u "if") (zm-call2 "<" ln cap)
+                                  ins
+                                  ;; 16,384 entries is the table's last size (core.vs THE LONG MAP's rows)
+                                  (zh-sp-l4 (zh-sp-u "if") (zm-call2 "<" cap 16384)
+                                            grow
+                                            (zl-bail x cx locals ns (zh-sp-l6 (zh-sp-vsq "prog-h-lmap-map1") buf ln cap k v))))
+                        upd))))
+;; (recur … (conj a X) …): the element stored at the length, then the recur with the length one more; a full buffer is
+;; grown first (in place: the same array, twice as long, its new address read back). X is long arithmetic over locals —
+;; it runs nothing and throws nothing — so storing it before the arguments in front of it run, and writing it in both
+;; arms, moves nothing a program can see
+(defn zl-rw-recur [x cx locals ns]
+  (let [a (form-nth cx 0) j (form-nth cx 1) buf (form-nth cx 2) d (form-nth cx 3) ln (form-nth cx 4) cap (form-nth cx 5)
+        y (form-nth x (+ j 1))]
+    (cond
+      (zh-is? y a) (zl-rw-args x cx locals ns d ln cap)
+      (= (form-nth cx 6) 1) (zm-rw-step x y cx locals ns)
+      ;; THE CHUNKS (kind 2; cap names t, the elements of the full chunks before this one): the current chunk takes
+      ;; the element while it has room — every chunk is the last size — and a full one stays where the directory
+      ;; holds it while the next is made (core.vs prog-h-lbuf-next), the element its first
+      (= (form-nth cx 6) 2)
+      (let [v (zl-sub (form-nth y 2) a (zl-cn cx) locals ns)
+            e (zl-s a "e")
+            t1 (zh-sp-l3 (zh-sym "+") cap 122877)]
+        (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") ln 122877)
+                  (zh-sp-l3 (zh-sp-u "do") (zl-store d ln v) (zl-rw-args x cx locals ns d (zh-sp-l2 (zh-sym "inc") ln) cap))
+                  (zh-sp-l4 (zh-sym "let")
+                            (make-vector (accumulator-2 e (zh-sp-l2 (zh-sym "long") (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-next") buf t1))))
+                            (zl-store e 0 v)
+                            (zl-rw-args x cx locals ns e 1 t1))))
+      :else
+      (let [v (zl-sub (form-nth y 2) a ln locals ns)
+            e (zl-s a "e")
+            ln1 (zh-sp-l2 (zh-sym "inc") ln)]
+        (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") ln cap)
+                  (zh-sp-l3 (zh-sp-u "do") (zl-store d ln v) (zl-rw-args x cx locals ns d ln1 cap))
+                  ;; 122,877 elements is the buffer's last size; the capacity after a growth is prog-h-lbuf-grow's
+                  ;; (core.vs THE LONG BUFFER's rows)
+                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") cap 122877)
+                            (zh-sp-l4 (zh-sym "let")
+                                      (make-vector (accumulator-2 e (zh-sp-l2 (zh-sym "long") (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-grow") buf ln))))
+                                      (zl-store e ln v)
+                                      (zl-rw-args x cx locals ns e ln1
+                                                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") cap 61439)
+                                                            (zh-sp-l3 (zh-sym "*") 2 cap)
+                                                            122877)))
+                            ;; THE STATE's accumulator slot is the element this step could not store: the site
+                            ;; goes on over THE CHUNKS (zl-cont-chunks), the element the next chunk's first
+                            (zl-bail x cx locals ns v)))))))
+(defn zl-rw-exit [x cx locals ns]
+  (let [a (form-nth cx 0) ln (form-nth cx 4)]
+    (cond
+      (not (zh-mentions? x a)) x
+      (zl-ok? x a locals ns) (zl-sub x a (zl-cn cx) locals ns)
+      :else (let [v (cond (= (form-nth cx 6) 1) (zh-sp-l4 (zh-sp-vsq "prog-h-lmap-map") (form-nth cx 2) ln (form-nth cx 5))
+                          ;; THE CHUNKS: the vector of every chunk's elements, in order (core.vs prog-h-lbuf-vecs)
+                          (= (form-nth cx 6) 2) (zh-sp-l4 (zh-sp-vsq "prog-h-lbuf-vecs") (form-nth cx 2) (form-nth cx 5) ln)
+                          :else (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-vec") (form-nth cx 2) ln))]
+              (if (zh-is? x a) v (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 (zh-sp-u a) v)) x))))))
+(defn zl-rw [x cx locals ns]
+  (let [a (form-nth cx 0) ln (zl-cn cx)]
+    (cond
+      (zl-recur? x) (zl-rw-recur x cx locals ns)
+      (zh-core? x "if" locals ns)
+        (let [acc (accumulator-3 (form-nth x 0) (zl-sub (form-nth x 1) a ln locals ns) (zl-rw (form-nth x 2) cx locals ns))]
+          (zh-l (if (= (form-count x) 4) (reader-accum-push acc (zl-rw (form-nth x 3) cx locals ns)) acc)))
+      (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns))
+        (let [bv (form-nth x 1)
+              nv (form-count bv)
+              nbv (make-vector (loop [i 0 acc (reader-accum-new)]
+                                 (if (< i nv)
+                                   (recur (+ i 2) (reader-accum-push (reader-accum-push acc (form-nth bv i))
+                                                                     (zl-sub (form-nth bv (+ i 1)) a ln locals ns)))
+                                   acc)))]
+          (zh-l (zl-rw-body (accumulator-2 (form-nth x 0) nbv) x 2 cx (vs.macros/add-binding-locals bv locals) ns)))
+      (zh-core? x "do" locals ns) (zh-l (zl-rw-body (accumulator-1 (form-nth x 0)) x 1 cx locals ns))
+      (zh-core? x "cond" locals ns)
+        (let [n (form-count x)]
+          (zh-l (loop [i 1 acc (accumulator-1 (form-nth x 0))]
+                  (if (< i n)
+                    (recur (+ i 2) (reader-accum-push (reader-accum-push acc (zl-sub (form-nth x i) a ln locals ns))
+                                                      (zl-rw (form-nth x (+ i 1)) cx locals ns)))
+                    acc))))
+      :else (zl-rw-exit x cx locals ns))))
+;; the head of the first step of a in x ((conj a X) / (assoc a K V), by kind), nil when x holds none
+(defn zl-conj-head [x kind a locals ns]
+  (if (or (form-list? x) (form-vector? x))
+    (if (zl-step? x kind a locals ns)
+      (form-nth x 0)
+      (let [n (form-count x)]
+        (loop [i 0] (if (< i n) (let [h (zl-conj-head (form-nth x i) kind a locals ns)] (if (nil? h) (recur (+ i 1)) h)) nil))))
+    nil))
+;; the index in bv of the first binding of an empty vector or map literal, -1 when there is none, a target is no plain name
+;; or two targets share a name
+(defn zl-acc-pos [bv]
+  (let [nv (form-count bv)]
+    (if (loop [i 0]
+          (if (< i nv)
+            (if (zl-plain? (form-nth bv i))
+              (if (loop [q 0]
+                    (if (< q i)
+                      (if (= (reader-symbol-name (form-nth bv q)) (reader-symbol-name (form-nth bv i))) false (recur (+ q 2)))
+                      true))
+                (recur (+ i 2))
+                false)
+              false)
+            true))
+      (loop [p 0]
+        (if (< p nv)
+          (if (if (or (form-vector? (form-nth bv (+ p 1))) (form-map? (form-nth bv (+ p 1))))
+                (if (= (form-count (form-nth bv (+ p 1))) 0) (nil? (reader-form-meta-form (form-nth bv (+ p 1)))) false)
+                false)
+            p
+            (recur (+ p 2)))
+          -1))
+      -1)))
+;; does the body bind the name count, conj or assoc (any symbol inside a vector of it)? (count v) under such a binding is
+;; another fn's call, and the walk of a form that is no tail does not follow its bindings
+(defn zl-shadowed? [f]
+  (let [names (make-vector (loop [i 2 acc (reader-accum-new)]
+                             (if (< i (form-count f)) (recur (+ i 1) (h8-vec-names (form-nth f i) acc)) acc)))]
+    (or (h8-has? names "count") (h8-has? names "conj") (h8-has? names "assoc"))))
+;; THE FIRST TEST (2026-12-19): the buffer is taken only by a run whose loop takes a trip. The site reads the loop's
+;; first test as the entry would run it — the body one form, (if T A B) or a cond whose first test is T, the first arm
+;; alone going round or the first arm alone the exit; T a comparison (< <= > >= = == not=, pos? neg? zero?) of long
+;; literals, outer locals, long arithmetic over those, and loop names begun at a literal or an outer local, each name
+;; as its init — and the guard runs it after the int? tests (its outer locals are among them, so it throws
+;; nothing and runs nothing). A run whose first test sends it to the exit takes the other arm: the loop as written,
+;; ZH's. A loop of another shape gets no site. MEASURED before (pair 79125d533fbccbd4, vs.cost.pin, n = 0): a loop
+;; answering its vector made 7 blocks through the buffer — the array 2, three of the site's frame, the empty vector 2
+;; — against the as-written bound's 13/2 that vs.cost certifies the definition by (it reads a site as its other arm,
+;; infer.vs zl-site-else); its map 7 against 9/2. A loop of no trips now makes the blocks it made as written.
+;; zl-ft-opnd: the operand as the entry reads it, nil when it cannot
+(defn zl-ft-opnd [x a bv G l2 ns]
+  (cond
+    (zl-long-lit? x) x
+    (zl-count? x a l2 ns) 0   ;; (count v): the accumulator begins empty
+    ;; long arithmetic over outer locals alone ((* 2 n), (quot n 2)): it reads no loop name, runs nothing, throws nothing
+    (form-list? x) (if (zh-mentions? x a) nil (if (zl-long? x G a l2 ns) x nil))
+    (reader-symbol? x)
+      (if (nil? (reader-symbol-ns x))
+        (let [nm (reader-symbol-name x) nv (form-count bv)]
+          (if (= nm a)
+            nil
+            (let [q (loop [q 0] (if (< q nv) (if (= (reader-symbol-name (form-nth bv q)) nm) q (recur (+ q 2))) -1))]
+              (if (< q 0)
+                (if (f1-local? G nm) x nil)
+                (let [init (form-nth bv (+ q 1))]
+                  (cond (zl-long-lit? init) init
+                        (reader-symbol? init) (if (if (nil? (reader-symbol-ns init)) (f1-local? G (reader-symbol-name init)) false) init nil)
+                        :else nil))))))
+        nil)
+    :else nil))
+(defn zl-ft-test [t a bv G l2 ns]
+  (cond
+    (not (form-list? t)) nil
+    (if (= (form-count t) 3)
+      (or (zh-core? t "<" l2 ns) (zh-core? t "<=" l2 ns) (zh-core? t ">" l2 ns) (zh-core? t ">=" l2 ns)
+          (zh-core? t "=" l2 ns) (zh-core? t "==" l2 ns) (zh-core? t "not=" l2 ns))
+      false)
+      (let [x (zl-ft-opnd (form-nth t 1) a bv G l2 ns) y (zl-ft-opnd (form-nth t 2) a bv G l2 ns)]
+        (if (nil? x) nil (if (nil? y) nil (zh-sp-l3 (form-nth t 0) x y))))
+    (if (= (form-count t) 2)
+      (or (zh-core? t "pos?" l2 ns) (zh-core? t "neg?" l2 ns) (zh-core? t "zero?" l2 ns))
+      false)
+      (let [x (zl-ft-opnd (form-nth t 1) a bv G l2 ns)]
+        (if (nil? x) nil (zh-sp-l2 (form-nth t 0) x)))
+    :else nil))
+;; the arms x holds at from, from + step, …: 0 none holds a recur, 1 each does, 2 some do
+(defn zl-ft-rest [x from step]
+  (let [n (form-count x)]
+    (loop [i from all true none true]
+      (if (< i n)
+        (if (zh-mentions? (form-nth x i) "recur") (recur (+ i step) all false) (recur (+ i step) false none))
+        (cond none 0 all 1 :else 2)))))
+;; the first test as the guard runs it: t where the first arm alone goes round, its negation where every other arm does
+;; and the first is the exit; nil where the first test does not tell a trip from none
+(defn zl-ft-arms [t ra rs]
+  (cond (nil? t) nil
+        (if ra (= rs 0) false) t
+        (if ra false (= rs 1)) (zh-sp-l4 (zh-sp-u "if") t false true)
+        :else nil))
+(defn zl-first-test [f a bv G l2 ns]
+  (if (= (form-count f) 3)
+    (let [x (form-nth f 2)]
+      (cond
+        (if (zh-core? x "if" l2 ns) (= (form-count x) 4) false)
+          (zl-ft-arms (zl-ft-test (form-nth x 1) a bv G l2 ns) (zh-mentions? (form-nth x 2) "recur") (zl-ft-rest x 3 1))
+        (if (zh-core? x "cond" l2 ns) (if (zl-cond-shape? x) (> (form-count x) 4) false) false)
+          (zl-ft-arms (zl-ft-test (form-nth x 1) a bv G l2 ns) (zh-mentions? (form-nth x 2) "recur") (zl-ft-rest x 4 2))
+        :else nil))
+    nil))
+;; the site's test: each outer local the long values or the first test read is a fixed-width integer (int?: (long g)
+;; is then g itself), the loop's first test sends it on a trip (ft), and conj's var holds the fn the site read — in
+;; that order: the var's check is the one part that makes blocks (two, of class 4), so a run of no trips ends at the
+;; first test without it. MEASURED (2026-12-19, pair 706368961dd8d07d, vs.cost.pin, n = 0, the guard written by hand
+;; over the same two arms): with the var's check before the first test a loop answering its vector made 8 blocks, its
+;; count 6, its map 6 — as the site then did (mk 0: 8, against the bound 13/2); with the first test before it 5, 4
+;; and 3, the loop as written's own
+(defn zl-guard [hd gs ft fast fallback ns]
+  (zh-cap! hd ns)
+  (let [tst (loop [i (- (form-count gs) 1) t (zh-sp-l4 (zh-sp-u "if") ft (zh-var-check hd) false)]
+              (if (>= i 0)
+                (recur (- i 1) (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "int?") (zh-sp-u (form-nth gs i))) t false))
+                t))]
+    (zh-sp-l4 (zh-sp-u "if") tst fast fallback)))
+(defn zl-uniq [v]   ;; a vector form of strings, each once
+  (let [n (form-count v)]
+    (loop [i 0 out (f1-locals0)] (if (< i n) (recur (+ i 1) (zl-with out (form-nth v i))) out))))
+;; THE STATE read back, a map's (kind 1): each name bound to the state's value for it — a name long through the loop as
+;; the long it is — then the loop as written seeded by those locals, which ZH takes as it takes any loop whose
+;; accumulator a local seeds (its transient where the local holds a vector or a plain map).
+;; MEASURED before (pair 3f989171cb966781, 2026-12-19): the continuation began at (nth r k), a
+;; seed ZH does not take, and 100,000 distinct keys ran 19,443 ns a key where ZH's loop ran 5,189
+(defn zl-cont-written [f bv L0 r l2 ns]
+  (let [nv (form-count bv)
+        cbv (make-vector
+              (loop [q 0 acc (reader-accum-new)]
+                (if (< q nv)
+                  (let [g0 (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))]
+                    (recur (+ q 2)
+                           (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                              (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
+                                                (zh-sp-l2 (zh-sym "long") g0)
+                                                g0))))
+                  acc)))
+        lbv (make-vector
+              (loop [q 0 acc (reader-accum-new)]
+                (if (< q nv)
+                  (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv q)))
+                  acc)))
+        cl (zh-l (loop [i 2 acc (accumulator-2 (form-nth f 0) lbv)]
+                   (if (< i (form-count f)) (recur (+ i 1) (reader-accum-push acc (form-nth f i))) acc)))
+        clz (zh-loop-site cl l2 ns)]
+    (zh-sp-l3 (zh-sym "let") cbv (if (nil? clz) cl clz))))
+;; THE CHUNKS (2026-12-19): a vector's loop whose buffer is full at its last size goes on in the same shape, over more
+;; long arrays of that size. THE STATE holds what each binding has one iteration on and, in the accumulator's slot, the
+;; element the full buffer could not take. The site binds each name from it, makes the directory — an object array
+;; whose element 0 is the full buffer (core.vs prog-h-lbuf-dir) — and the next chunk with that element its first, then
+;; runs the loop's body again (zl-rw, kind 2) over the chunk's address, its length and the count of the elements in
+;; the full chunks before it: a store while the chunk has room, the next chunk when it has none (prog-h-lbuf-next),
+;; (count a) the two added, an exit that reads more of a the vector of every chunk (prog-h-lbuf-vecs). Each chunk is
+;; an ordinary long array the directory holds by its counted store, and the directory an ordinary array this frame
+;; binds: when the frame lets it go the chunks go with it, by the counts (docs/memory-model.md: the writer holds what
+;; it stores and drops what it lets go). No chunk is past the largest block the allocator gives back, so a loop of
+;; any length frees what it used. Every loop local is still a long.
+;; MEASURED before (pair c5e652db6eccf2eb, same box): the full buffer was made a vector (prog-h-lbuf-vec1) and the loop
+;; as written went on from it through ZH's transient — callgrind, one element past the last size: 4,234 instructions
+;; for each of the 122,877 elements handed over (the vector 1,955, the transient's copy 3,617); a loop of 300,000 conjs
+;; ran 447 ns an element where 100,000 ran 2.8 (the shipped pair 455), and one answering its vector 605 (shipped 416).
+(defn zl-cont-chunks [f bv cx L0 r l2 ns]
+  (let [a (form-nth cx 0) j (form-nth cx 1) b0 (form-nth cx 2) d (form-nth cx 3) ln (form-nth cx 4)
+        p (+ j j) nv (form-count bv)
+        w (zl-s a "w") qd (zl-s a "q") t (zl-s a "t") d1 (zl-s a "d1")
+        cx2 (make-vector (accumulator-7 a j qd d ln t 2))
+        cb0 (loop [q 0 acc (reader-accum-new)]
+              (if (< q nv)
+                (let [g0 (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))]
+                  (recur (+ q 2)
+                         (if (= q p)
+                           (reader-accum-push (reader-accum-push acc w) (zh-sp-l2 (zh-sym "long") g0))
+                           (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                              (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
+                                                (zh-sp-l2 (zh-sym "long") g0)
+                                                g0)))))
+                acc))
+        cb1 (reader-accum-push (reader-accum-push cb0 qd) (zh-sp-l2 (zh-sp-vsq "prog-h-lbuf-dir") b0))
+        cbv (make-vector
+              (reader-accum-push (reader-accum-push cb1 d1)
+                                 (zh-sp-l2 (zh-sym "long") (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-next") qd 122877))))
+        nbv (make-vector
+              (loop [q 0 acc (reader-accum-new)]
+                (if (< q nv)
+                  (recur (+ q 2)
+                         (if (= q p)
+                           (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                             (reader-accum-push (reader-accum-push acc d) d1) ln) 1) t) 122877)
+                           (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv q))))
+                  acc)))]
+    (zh-sp-l4 (zh-sym "let") cbv
+              (zl-store d1 0 w)
+              (zh-l (zl-rw-body (accumulator-2 (form-nth f 0) nbv) f 2 cx2 l2 ns)))))
+(defn zl-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)
+        ;; a user namespace of the Clojure dialect only: there an integer token is a long and core's arithmetic over
+        ;; longs answers a long (num-literal-node's rule); the CLJS dialect's numbers are JS's
+        p (if (if (zl-on?)
+                (if (if (text-chars-ns? ns) (not (cljs-lowering? ns)) false)
+                  (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
+                  false)
+                false)
+            (zl-acc-pos bv)
+            -1)]
+    (if (< p 0)
+      nil
+      (let [nv (form-count bv)
+            a (reader-symbol-name (form-nth bv p))
+            j (zh-half p)
+            l2 (vs.macros/add-binding-locals bv locals)
+            ;; G: the outer locals no binding of the loop hides
+            G (let [n (form-count locals)]
+                (make-vector (loop [i 0 acc (reader-accum-new)]
+                               (if (< i n)
+                                 (recur (+ i 1) (if (zh-binds? bv (form-nth locals i)) acc (reader-accum-push acc (form-nth locals i))))
+                                 acc))))]
+        (if (if (zl-shadowed? f)
+              false
+              ;; no init names a (each is evaluated where the vector as written is still empty: left to ZH)
+              (loop [q 1] (if (< q nv) (if (zh-mentions? (form-nth bv q) a) false (recur (+ q 2))) true)))
+          (let [;; a loop local is long at entry when its init is, over G and the bindings before it
+                L1 (loop [q 0 L G l locals]
+                     (if (< q nv)
+                       (let [nm (reader-symbol-name (form-nth bv q))]
+                         (recur (+ q 2)
+                                (if (if (= q p) false (zl-long? (form-nth bv (+ q 1)) L a l ns)) (zl-with L nm) (zl-without L nm))
+                                (vs.macros/add-binding-locals (form-nth bv q) l)))
+                       L))
+                ;; … and stays long when every recur feeds it one: a name some recur feeds anything else leaves, until none does
+                L0 (loop [L L1]
+                     (let [bad (make-vector (zl-scan-body f 2 (zl-sc 0 a j bv L G) L l2 ns (reader-accum-new)))]
+                       (if (= (form-count bad) 0)
+                         L
+                         (recur (loop [i 0 L L] (if (< i (form-count bad)) (recur (+ i 1) (zl-without L (form-nth bad i))) L))))))
+                kind (zl-kind bv j)
+                ft (zl-first-test f a bv G l2 ns)   ;; THE FIRST TEST (above zl-guard); none, no site
+                hd (if (nil? ft) nil (if (zl-body-ok? f 2 a j bv L0 l2 ns) (zl-conj-head f kind a l2 ns) nil))]
+            (if (nil? hd)
+              nil
+              (let [d (zl-s a "d") ln (zl-s a "n") cap (zl-s a "c")
+                    b0 (zl-s a "b") d0 (zl-s a "d0")
+                    cx (make-vector (accumulator-7 a j b0 d ln cap kind))
+                    ;; the outer locals the long values read: by the inits of the loop's long names, by their recur
+                    ;; arguments, by a tail let's long inits, by the elements — and those the first test reads
+                    gs (zl-uniq (make-vector
+                                  (zl-scan-body f 2 (zl-sc 1 a j bv L0 G) L0 l2 ns
+                                                (loop [q 0 acc (zl-syms ft G (reader-accum-new))]
+                                                  (if (< q nv)
+                                                    (recur (+ q 2)
+                                                           (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
+                                                             (zl-syms (form-nth bv (+ q 1)) G acc)
+                                                             acc))
+                                                    acc)))))
+                    nbv (make-vector
+                          (loop [q 0 acc (reader-accum-new)]
+                            (if (< q nv)
+                              (recur (+ q 2)
+                                     (if (= q p)
+                                       (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                                         (reader-accum-push (reader-accum-push acc d) d0) ln) 0) cap) (if (= kind 1) 16 32))
+                                       (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv (+ q 1)))))
+                              acc)))
+                    lp0 (zh-l (zl-rw-body (accumulator-2 (form-nth f 0) nbv) f 2 cx l2 ns))
+                    ;; the loop's answer, or THE STATE of a loop whose array was full at its last size: then the loop
+                    ;; as written, each binding begun at the state's value for it
+                    r (zl-s a "r")
+                    ;; past the last size: a vector's loop goes on over THE CHUNKS, a map's as written
+                    cont (if (= kind 1) (zl-cont-written f bv L0 r l2 ns) (zl-cont-chunks f bv cx L0 r l2 ns))
+                    lp (zh-sp-l3 (zh-sym "let")
+                                 (make-vector (accumulator-2 r lp0))
+                                 (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sp-vsq "prog-h-lbuf-st?") r) cont r))
+                    ;; the buffer, its address, and each outer local the long values read as the long the test found
+                    fast (zh-sp-l3 (zh-sym "let")
+                                   (make-vector (loop [i 0 acc (accumulator-4 b0 (zh-sp-l3 (zh-sp-vsq "rt-arr-zeros") 4 (if (= kind 1) 64 32)) d0 (zl-base b0))]
+                                                  (if (< i (form-count gs))
+                                                    (recur (+ i 1) (reader-accum-push (reader-accum-push acc (zh-sp-u (form-nth gs i)))
+                                                                                      (zh-sp-l2 (zh-sym "long") (zh-sp-u (form-nth gs i)))))
+                                                    acc)))
+                                   lp)
+                    ;; the other arm — a run whose outer local is no integer, or one under a rebinding of conj — is
+                    ;; ZH's loop, what the definition compiled to before the long buffer (the loop as written where
+                    ;; ZH takes none). MEASURED before (pair 91a4d72e8b862b93, 2026-12-19): with no outer local to
+                    ;; test the arm was the loop as written, and vs.cost, which reads a site as this arm, found no row
+                    ;; for a map's plain assoc — the board's ^:balanced map-assoc was refused `any` ([112 :any
+                    ;; "no-axiom assoc"]; ZH's assoc! has its row)
+                    z (zh-loop-site f locals ns)]
+                (zl-guard hd gs ft fast (if (nil? z) f z) ns))))
+          nil)))))
 (defn zh-site-or-spine [f locals ns hn]
   (let [s (zh-site f locals ns)]
     (if (not (nil? s))
@@ -17342,12 +18202,13 @@
                 (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
                 (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
           nil
-          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z (zh-loop-site f locals ns) z2 (if (nil? z) (sc-loop-site f locals ns) z) z3 (if (nil? z2) (tc-loop-site f locals ns) z2)] (if (nil? z3) (h8-loop-site f locals ns) z3)) (zh-site-or-spine f locals ns hn))]
+          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z0 (zl-loop-site f locals ns) z (if (nil? z0) (zh-loop-site f locals ns) z0) z2 (if (nil? z) (sc-loop-site f locals ns) z) z3 (if (nil? z2) (tc-loop-site f locals ns) z2)] (if (nil? z3) (h8-loop-site f locals ns) z3)) (zh-site-or-spine f locals ns hn))]
             (if (nil? s)
               (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
               s))))
+    ;; a vector read with metadata is kept as it was read (ksr-walk's note: a rebuilt form has none)
     (form-vector? f)
-      (let [acc (zh-walk-kids f locals ns)] (if (nil? acc) nil (make-vector acc)))
+      (let [acc (zh-walk-kids f locals ns)] (if (nil? acc) nil (if (nil? (reader-form-meta-form f)) (make-vector acc) nil)))
     :else nil))
 (defn zh-has? [form]
   (if (form-list? form)
@@ -19529,18 +20390,28 @@
                 r))
             walked))
         :else (ksr-walk-generic form ns locals redefs)))
+    ;; A LITERAL READ WITH METADATA IS KEPT AS IT WAS READ: the reader keys a form's metadata by the form itself
+    ;; (reader-form-meta-form), so a rebuilt vector or map has none. MEASURED before (shipped pair 84d843e7bb4b9a9b,
+    ;; 2026-12-19): in any top-level form this walk enters — one holding a 3-argument reduce or a loop with a map
+    ;; literal for an init — every vector and map literal lost its metadata:
+    ;;   (defn r1 [xs] (let [v ^{:a 1} [1 2]] [(reduce + 0 xs) (meta v)]))   (r1 [1 2]) -> [3 nil]; Clojure [3 {:a 1}]
+    ;;   (loop [m ^{:a 1} {}] (meta m)) -> nil
     (form-vector? form)
-    (make-vector (loop [i 0
-                        a (reader-accum-new)]
-                   (if (< i (form-count form))
-                     (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
-                     a)))
+    (if (nil? (reader-form-meta-form form))
+      (make-vector (loop [i 0
+                          a (reader-accum-new)]
+                     (if (< i (form-count form))
+                       (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                       a)))
+      form)
     (form-map? form)
-    (reader-map (loop [i 0
-                       a (reader-accum-new)]
-                  (if (< i (form-count form))
-                    (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
-                    a)))
+    (if (nil? (reader-form-meta-form form))
+      (reader-map (loop [i 0
+                         a (reader-accum-new)]
+                    (if (< i (form-count form))
+                      (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                      a)))
+      form)
     :else form))
 
 (defn ksr-walk-top [form ns]
@@ -31726,7 +32597,7 @@
   (let [op (.-op head)]
     (cond
       (= op "var")
-      (let [nm (.-name head)
+      (let [nm (ac-type-name (.-name head))
             k (if (nil? args) 0 (ty-call-kind nm))
             ats (if (nil? args) nil (ty-gen-kids cx args))]
         (cond

@@ -13,9 +13,9 @@ leaf fn 6 "vs.analyzer/mx-special-macro?"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
 inline vs.analyzer/special-name-excluded?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[:string t0 [:or :nil t1]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/special-head-replaced?" ["nm" "head" "ns"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "or__0" [6 :let "and__0'1" [7 :call "vs.analyzer/special-name-excluded?" [8 :var "ns"] [9 :var "nm"]] [10 :if [11 :var "and__0'1"] [12 :let "or__0'1" [13 :call "vs.analyzer-scope/nsc-defs-has?" [14 :var "ns"] [15 :var "nm"]] [16 :if [17 :var "or__0'1"] [18 :var "or__0'1"] [19 :any "no-axiom not"]]] [20 :var "and__0'1"]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "and__0'2" [25 :any "no-axiom deref"] [26 :if [27 :var "and__0'2"] [28 :let "and__1" [29 :any "no-axiom not"] [30 :if [31 :var "and__1"] [32 :any "no-axiom not"] [33 :var "and__1"]]] [34 :var "and__0'2"]]]]] [35 :var "and__0"]]]]
 cost none :any 2
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

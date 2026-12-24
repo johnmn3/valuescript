@@ -13,7 +13,6 @@ vs.core/rt-win-q1
 vs.core/rt-win-q2
 vs.interop/-calls
 vs.interop/-chains
-vs.interop/-isa
 vs.interop/-methods
 vs.interop/registry
 vs.macros/defn-core

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/zl-ft-test
+source src/vs/analyzer.vs
+span sha256:603af88f8b999460a8312e1f90ef0a868979ea8751b7eb74bfb56e4af33109da 733
+module fn fn.wasm sha256:b28f9db65ad543eb63bba3bf8fdb5fee393ee5ee1b631e4dfaa40c6bc2632f8c 5331 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "<"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "<="
+leaf fn 6 ">"
+leaf fn 7 ">="
+leaf fn 8 "="
+leaf fn 9 "=="
+leaf fn 10 "not="
+leaf fn 11 "vs.analyzer/zl-ft-opnd"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "pos?"
+leaf fn 15 "neg?"
+leaf fn 16 "zero?"
+leaf fn 17 "vs.analyzer/accumulator-2"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 [:or :nil t5]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-ft-test" ["t" "a" "bv" "G" "l2" "ns"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :if [5 :if [6 :any "no-axiom ="] [7 :let "or__0" [8 :call "vs.analyzer/zh-core?" [9 :var "t"] [10 :const :other] [11 :var "l2"] [12 :var "ns"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :call "vs.analyzer/zh-core?" [18 :var "t"] [19 :const :other] [20 :var "l2"] [21 :var "ns"]] [22 :if [23 :var "or__1"] [24 :var "or__1"] [25 :let "or__2" [26 :call "vs.analyzer/zh-core?" [27 :var "t"] [28 :const :other] [29 :var "l2"] [30 :var "ns"]] [31 :if [32 :var "or__2"] [33 :var "or__2"] [34 :let "or__3" [35 :call "vs.analyzer/zh-core?" [36 :var "t"] [37 :const :other] [38 :var "l2"] [39 :var "ns"]] [40 :if [41 :var "or__3"] [42 :var "or__3"] [43 :let "or__4" [44 :call "vs.analyzer/zh-core?" [45 :var "t"] [46 :const :other] [47 :var "l2"] [48 :var "ns"]] [49 :if [50 :var "or__4"] [51 :var "or__4"] [52 :let "or__5" [53 :call "vs.analyzer/zh-core?" [54 :var "t"] [55 :const :other] [56 :var "l2"] [57 :var "ns"]] [58 :if [59 :var "or__5"] [60 :var "or__5"] [61 :call "vs.analyzer/zh-core?" [62 :var "t"] [63 :const :other] [64 :var "l2"] [65 :var "ns"]]]]]]]]]]]]]] [66 :const :other]] [67 :let "x" [68 :call "vs.analyzer/zl-ft-opnd" [69 :any "no-axiom form-nth"] [70 :var "a"] [71 :var "bv"] [72 :var "G"] [73 :var "l2"] [74 :var "ns"]] [75 :let "y" [76 :call "vs.analyzer/zl-ft-opnd" [77 :any "no-axiom form-nth"] [78 :var "a"] [79 :var "bv"] [80 :var "G"] [81 :var "l2"] [82 :var "ns"]] [83 :if [84 :any "no-axiom nil?"] [85 :const nil] [86 :if [87 :any "no-axiom nil?"] [88 :const nil] [89 :call "vs.analyzer/zh-sp-l3" [90 :any "no-axiom form-nth"] [91 :var "x"] [92 :var "y"]]]]]] [93 :if [94 :if [95 :any "no-axiom ="] [96 :let "or__0'1" [97 :call "vs.analyzer/zh-core?" [98 :var "t"] [99 :const :other] [100 :var "l2"] [101 :var "ns"]] [102 :if [103 :var "or__0'1"] [104 :var "or__0'1"] [105 :let "or__1'1" [106 :call "vs.analyzer/zh-core?" [107 :var "t"] [108 :const :other] [109 :var "l2"] [110 :var "ns"]] [111 :if [112 :var "or__1'1"] [113 :var "or__1'1"] [114 :call "vs.analyzer/zh-core?" [115 :var "t"] [116 :const :other] [117 :var "l2"] [118 :var "ns"]]]]]] [119 :const :other]] [120 :let "x'1" [121 :call "vs.analyzer/zl-ft-opnd" [122 :any "no-axiom form-nth"] [123 :var "a"] [124 :var "bv"] [125 :var "G"] [126 :var "l2"] [127 :var "ns"]] [128 :if [129 :any "no-axiom nil?"] [130 :const nil] [131 :call "vs.analyzer/zh-sp-l2" [132 :any "no-axiom form-nth"] [133 :var "x'1"]]]] [134 :const nil]]]]]
+cost none :any 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -3,7 +3,7 @@ name vs.wasm.backend/d-emit-ir-ctor
 source src/vs/wasm/backend.vs
 span sha256:94aea8d9cbc8c96015f2b95f6338425f61c544b22d311e2ef4b4055d84731925 2701
 module fn fn.wasm sha256:381a02bdb2781df6701205b72e1307a2f1e62654a1e768718af8fee6006546a2 8787 kind=1
-module clo-94235c47c59115af clo-94235c47c59115af.wasm sha256:a61c71560fda7de353a9ea07895965ec3ec71eeb43a54ec144f9fecbd3d34af3 419 kind=1 cid=clo-94235c47c59115af capc=1 argc=1
+module clo-94235c47c59115af clo-94235c47c59115af.wasm sha256:629e93f0dce50a8dea0321bb486ec3b70d40873d9f732cf00491883913a6f9ad 500 kind=1 cid=clo-94235c47c59115af capc=1 argc=1
 module clo-6ae909aa307c1691 clo-6ae909aa307c1691.wasm sha256:b6a8d8ca4fafb43d10a49229faba79adcb3369dbd6c6638ca0253bb19fd35bfc 423 kind=1 cid=clo-6ae909aa307c1691 capc=3 argc=1
 module clo-7cc50d073704bcc9 clo-7cc50d073704bcc9.wasm sha256:a38d12d99a9c36d84d150b2dca8f5f431155545ea3e00f246e97aced109e7df1 657 kind=1 cid=clo-7cc50d073704bcc9 capc=3 argc=1
 module clo-a99100eb6f1dd3a5 clo-a99100eb6f1dd3a5.wasm sha256:3d994a4216166421c4166129e0773e093827a0ca3cbe52560870ca8ebe0477c1 469 kind=1 cid=clo-a99100eb6f1dd3a5 capc=3 argc=1
@@ -60,6 +60,8 @@ leaf fn 48 "w5-emit-ir-ctor: "
 leaf fn 49 " (unreachable: w5-ir-ctor-callee? gates the arm)"
 leaf fn 50 "str"
 leaf fn 51 "vs.wasm.backend/gap!"
+leaf clo-94235c47c59115af 0 "args"
+leaf clo-94235c47c59115af 1 "vs.jit-wasm/ir-get"
 leaf clo-6ae909aa307c1691 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-7cc50d073704bcc9 0 "vs.jit-wasm/w5-rung-type?"
 leaf clo-7cc50d073704bcc9 1 "vs.wasm.backend/d-emit-rung"
@@ -75,14 +77,15 @@ leaf clo-4f8ea822aca31b75 3 "vs.compiler-utils/dsl-list*"
 leaf clo-4f8ea822aca31b75 4 "vs.wasm.backend/host-type"
 leaf clo-4f8ea822aca31b75 5 "lookup-value"
 leaf clo-4f8ea822aca31b75 6 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-anode-push-field
 inline vs.wasm.backend/d-anode-push-i32
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-ir-ctor" ["cx" "node" "env" "name" "acbase"] [1 :let "ac1" [2 :var "acbase"] [3 :let "ac2" [4 :any "no-axiom +"] [5 :let "ac3" [6 :any "no-axiom +"] [7 :let "ac4" [8 :any "no-axiom +"] [9 :let "arg" [10 :fn []] [11 :let "fld" [12 :fn []] [13 :let "raw" [14 :fn []] [15 :let "ii" [16 :fn []] [17 :let "ctor" [18 :fn []] [19 :if [20 :any "no-axiom ="] [21 :any "op call"] [22 :if [23 :any "no-axiom ="] [24 :any "op call"] [25 :if [26 :any "no-axiom ="] [27 :any "op call"] [28 :if [29 :any "no-axiom ="] [30 :any "op call"] [31 :if [32 :any "no-axiom ="] [33 :any "op call"] [34 :if [35 :any "no-axiom ="] [36 :any "op call"] [37 :if [38 :any "no-axiom ="] [39 :any "op call"] [40 :if [41 :any "no-axiom ="] [42 :any "op call"] [43 :if [44 :any "no-axiom ="] [45 :any "op call"] [46 :if [47 :any "no-axiom ="] [48 :any "op call"] [49 :if [50 :any "no-axiom ="] [51 :any "op call"] [52 :if [53 :any "no-axiom ="] [54 :any "op call"] [55 :if [56 :any "no-axiom ="] [57 :any "op call"] [58 :if [59 :any "no-axiom ="] [60 :any "op call"] [61 :if [62 :any "no-axiom ="] [63 :any "op call"] [64 :if [65 :any "no-axiom ="] [66 :any "op call"] [67 :if [68 :any "no-axiom ="] [69 :any "op call"] [70 :if [71 :any "no-axiom ="] [72 :any "op call"] [73 :if [74 :any "no-axiom ="] [75 :any "op call"] [76 :if [77 :any "no-axiom ="] [78 :any "op call"] [79 :if [80 :any "no-axiom ="] [81 :any "op call"] [82 :if [83 :any "no-axiom ="] [84 :any "op call"] [85 :if [86 :any "no-axiom ="] [87 :any "op call"] [88 :call "vs.wasm.backend/gap!" [89 :any "no-axiom str"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

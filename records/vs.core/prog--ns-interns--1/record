@@ -1,7 +1,7 @@
 vs-record 1
 name vs.core/prog--ns-interns--1
 source src/vs/core.vs
-span sha256:4366c2cc3b4d7c7cabae80f98cc48dcc3ba5c1252f9418ffafb14ac850b346b9 1150
+span sha256:398f41545eb0f545b4f9a5b7e24796e73e5ad390940b618529704591e9d385c6 1147
 module fn fn.wasm sha256:ddfaf0aff1180ed67d11a0bdabf4d2823ae2a58d52b16fe14f241a9682f885ad 3245 kind=1
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
@@ -43,12 +43,12 @@ leaf fn 36 "vs.core/rt-scat"
 leaf fn 37 "vs.core/prog--name--1"
 leaf fn 38 "vs.core/rt-map-dissoc"
 inline vs.core/prog-h-core-map
+inline vs.core/prog-h-has-root?
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-ns-of
-inline vs.core/prog-h-root-stored?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-map0"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog--ns-interns--1" ["x"] [1 :let "nm" [2 :any "no-axiom vs.core/prog-h-ns-of"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/prog-h-core-map"] [6 :let "m" [7 :any "no-axiom vs.core/prog-h-ns-get"] [8 :let "it" [9 :any "no-axiom vs.core/rt-items"] [10 :let "n" [11 :any "no-axiom vs.core/rt-state-fcount"] [12 :loop [["i" [13 :const 0]] ["r" [14 :var "m"]]] [15 :if [16 :any "no-axiom <"] [17 :let "e" [18 :any "no-axiom vs.core/rt-seqat"] [19 :let "s" [20 :any "no-axiom vs.core/rt-seqat"] [21 :let "v" [22 :any "no-axiom vs.core/rt-seqat"] [23 :recur [24 :any "no-axiom +"] [25 :if [26 :let "and__0" [27 :any "no-axiom vs.core/rt-var?"] [28 :if [29 :var "and__0"] [30 :let "and__1" [31 :any "no-axiom vs.core/prog-h-root-stored?"] [32 :if [33 :var "and__1"] [34 :let "root" [35 :any "no-axiom vs.core/rt-var-root"] [36 :let "and__0'1" [37 :any "no-axiom vs.core/rt-str?"] [38 :if [39 :var "and__0'1"] [40 :any "no-axiom ="] [41 :var "and__0'1"]]]] [42 :var "and__1"]]] [43 :var "and__0"]]] [44 :any "no-axiom vs.core/rt-map-dissoc"] [45 :var "r"]]]]]] [46 :var "r"]]]]]]]]]
+cost cir [0 :defn "vs.core/prog--ns-interns--1" ["x"] [1 :let "nm" [2 :any "no-axiom vs.core/prog-h-ns-of"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/prog-h-core-map"] [6 :let "m" [7 :any "no-axiom vs.core/prog-h-ns-get"] [8 :let "it" [9 :any "no-axiom vs.core/rt-items"] [10 :let "n" [11 :any "no-axiom vs.core/rt-state-fcount"] [12 :loop [["i" [13 :const 0]] ["r" [14 :var "m"]]] [15 :if [16 :any "no-axiom <"] [17 :let "e" [18 :any "no-axiom vs.core/rt-seqat"] [19 :let "s" [20 :any "no-axiom vs.core/rt-seqat"] [21 :let "v" [22 :any "no-axiom vs.core/rt-seqat"] [23 :recur [24 :any "no-axiom +"] [25 :if [26 :let "and__0" [27 :any "no-axiom vs.core/rt-var?"] [28 :if [29 :var "and__0"] [30 :let "and__1" [31 :any "no-axiom vs.core/prog-h-has-root?"] [32 :if [33 :var "and__1"] [34 :let "root" [35 :any "no-axiom vs.core/rt-var-root"] [36 :let "and__0'1" [37 :any "no-axiom vs.core/rt-str?"] [38 :if [39 :var "and__0'1"] [40 :any "no-axiom ="] [41 :var "and__0'1"]]]] [42 :var "and__1"]]] [43 :var "and__0"]]] [44 :any "no-axiom vs.core/rt-map-dissoc"] [45 :var "r"]]]]]] [46 :var "r"]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

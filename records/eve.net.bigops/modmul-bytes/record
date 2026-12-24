@@ -3,7 +3,7 @@ name eve.net.bigops/modmul-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:98a22abee2bb936da2741567b66e0766ebc7ffe25322697c958cfa03f782b32e 171
 module meta meta.wasm sha256:81f5b2d7dd9a9d8ce5f0ce32c8034d7c1364c83042afc68b7de8b0679b2d7d93 785 kind=0
-module fn fn.wasm sha256:28ce1efdf863b68fd14ed4f0ae24e3328833513ce0fb50fe84fe3d06add32af9 1142 kind=1 arity=68
+module fn fn.wasm sha256:6c74dbe337225708b9de18acf78d5cbe4b952771195974ffa57bff2324b39d27 1063 kind=1 arity=68
 leaf meta 0 "eve.net.bigops/modmul-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.bigops/modmul-bytes" ["ops" "a" "b" "n"] [1 :let "map__0" [2 :var "ops"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "from-be" [9 :let "r__gdf154513978_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf154513978_0"]]] [15 :let "to-be" [16 :let "r__gdf154513978_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf154513978_1"]]] [22 :let "mul" [23 :let "r__gdf154513978_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf154513978_2"]]] [29 :let "mod" [30 :let "r__gdf154513978_3" [31 :any "no-axiom vs.core/rt-get-door"] [32 :if [33 :any "no-axiom vs.core/rt-same?"] [34 :any "no-axiom vs.core/prog--get--2"] [35 :var "r__gdf154513978_3"]]] [36 :let "n'" [37 :any "op call"] [38 :any "op call"]]]]]]]]]
 cost none :any 5
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

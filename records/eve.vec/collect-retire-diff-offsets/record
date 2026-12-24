@@ -5,7 +5,7 @@ span sha256:d6b358bd485ef29657d82c5afde4988328a4296a0ee932e5efddccae39d840a0 226
 module meta meta.wasm sha256:7807d15ff4bd958e35844db96fcc806e622c0bccd71b60e912e25d7815739e34 1303 kind=0
 module value value.wasm sha256:8b23b3250d16d08795ea513526b95d1e725a1b18182b513b5386b44cbfd6281e 530 kind=2
 module meta.1 meta.1.wasm sha256:4f5b895b88c8c9aa22218147ca4ef10ec748d1c3b94a997e6ce6d07d3f434a44 722 kind=0
-module fn fn.wasm sha256:43ce921318d58abccc7c65f340fe1cdd709d269d5dc77cdda42fcd941f71639f 9377 kind=1 arity=66
+module fn fn.wasm sha256:12b316f6c674fadef1e9bc74c17bb2eef7dccbe1353969f2c354c51e8d23eaa7 9377 kind=1 arity=66
 leaf meta 0 "eve.vec/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,4 +94,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/collect-retire-diff-offsets" ["old-vec" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-vec"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-vec"]] [7 :let "vec__0" [8 :call "eve.vec/vec-shape" [9 :var "sio"] [10 :var "header-off"]] [11 :let "_" [12 :any "no-axiom clojure.core/nth"] [13 :let "shift0" [14 :any "no-axiom clojure.core/nth"] [15 :let "root0" [16 :any "no-axiom clojure.core/nth"] [17 :let "tail0" [18 :any "no-axiom clojure.core/nth"] [19 :let "tl0" [20 :any "no-axiom clojure.core/nth"] [21 :let "toff0" [22 :any "no-axiom clojure.core/nth"] [23 :let "result" [24 :any "no-axiom clojure.core/volatile!"] [25 :any "op do"]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

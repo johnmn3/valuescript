@@ -2,20 +2,25 @@ vs-record 1
 name vs.wasm.backend/d-rung-lng-lit
 source src/vs/wasm/backend.vs
 span sha256:3623623e7320a96abf933c7ec5987ee747b18d3672422253e94ef1c92dcad12a 377
-module fn fn.wasm sha256:9aaec7dd26011ac115a68c61df06676a5e8fc60b3cc9dd8f3ba8258efd32e37a 1502 kind=1
+module fn fn.wasm sha256:53a6efacfb884aec73268e12c88ca060ee72e3fa02628c86223ddd3ef7a6ce3f 1725 kind=1
 leaf fn 0 "\x01wasm\x00bit-or"
 leaf fn 1 "\x01wasm\x00shl"
 leaf fn 2 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-than"
-leaf fn 5 "values-equal"
-leaf fn 6 "\x01wasm\x00bit-xor"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "value"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-than"
+leaf fn 8 "values-equal"
+leaf fn 9 "\x01wasm\x00bit-xor"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 11 "vs.compiler-utils/dsl-list2"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-rung-lng-lit" ["node"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :call "vs.compiler-utils/dsl-list2" [6 :any "op quote"] [7 :call "vs.wasm.backend/int-form" [8 :call "vs.jit-wasm/ir-lit-int" [9 :call "vs.jit-wasm/call-arg" [10 :var "node"] [11 :const 0]]]]] [12 :const 32]] [13 :call "vs.compiler-utils/dsl-list2" [14 :any "op quote"] [15 :call "vs.wasm.backend/int-form" [16 :call "vs.jit-wasm/ir-lit-int" [17 :call "vs.jit-wasm/call-arg" [18 :var "node"] [19 :const 1]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

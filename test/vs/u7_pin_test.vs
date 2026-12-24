@@ -181,9 +181,12 @@
         (is (= shape (:call-shape p)) (str "long-add " n ": the call shape's row, subtracted"))))
     (is (= 4999950000 (long-add 100000)))))
 
+;; measured on `mk`, the loop that answers its vector: 373 blocks at n = 10,000 against the claim's 101. conj-loop
+;; answers only its count, and since THE LONG BUFFER (analyzer.vs zl-loop-site, 2026-12-19) it makes 47 blocks there —
+;; the claim written here as untrue had become true of it (MEASURED, pair 91a4d72e8b862b93: `:measured 47 :failed []`)
 (deftest a-claim-the-measurement-contradicts-fails
   (let [cert (str (infer/certificate cir {}) "\ncost claim alloc 1 n:1/100")   ;; unproved, and untrue
-        p (pin/pin! cert conj-loop [10000])]
+        p (pin/pin! cert mk [10000])]
     (is (not (:ok p)))
     (is (= [:alloc] (:failed p)) (pr-str p))
     (is (not (:ok (check/check cert))) "the checker refuses the claim too")))

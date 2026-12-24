@@ -2,26 +2,29 @@ vs-record 1
 name vs.wasm.backend/d-emit-corename-arm
 source src/vs/wasm/backend.vs
 span sha256:f33d80ddd989b753f486a4e52011f8d6706e466dd76ac5c9937267916106bf6b 351
-module fn fn.wasm sha256:29a5b9c1560b53c286c5a50874edbfae0b1bb1276692d10ebbee74d783660283 1111 kind=1
+module fn fn.wasm sha256:05443d4f26a550a44bae6e73fc8d9eaa7d1f37662608c6bd7b9c3fc804c2c989 1154 kind=1
 leaf fn 0 "core-id?"
 leaf fn 1 "values-equal"
 leaf fn 2 "jit-core-id?"
-leaf fn 3 "vs.wasm.backend/d-host-operand-c"
-leaf fn 4 "vs.compiler-utils/dsl-list1"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.wasm.backend/host-type"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.compiler-utils/pair"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-double"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 6 "vs.compiler-utils/dsl-list1"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "vs.wasm.backend/host-type"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.compiler-utils/pair"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-double"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-wcnm"]] [:any [:no-summary "vs.jit-wasm/corename-fi"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string [:any [:interop "_coreNameFi"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-corename-arm" ["cx" "node" "env" "name" "cnbase"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.wasm.backend/call-fi" [3 :var "cx"] [4 :if [5 :let "or__0" [6 :any "no-axiom ="] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom ="]]] [11 :any "no-axiom +"] [12 :var "cnbase"]] [13 :call "vs.compiler-utils/dsl-list1" [14 :call "vs.wasm.backend/d-host-operand" [15 :var "cx"] [16 :call "vs.jit-wasm/call-arg" [17 :var "node"] [18 :const 0]] [19 :var "env"]]]] [20 :any "op var"]]]
 cost none :any 6
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

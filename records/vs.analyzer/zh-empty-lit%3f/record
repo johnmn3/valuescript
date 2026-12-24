@@ -1,14 +1,15 @@
 vs-record 1
 name vs.analyzer/zh-empty-lit?
 source src/vs/analyzer.vs
-span sha256:85377aa0d777b67df65d80adb0b783112be2fa421ede1c91e611fd24f3963ba0 106
-module fn fn.wasm sha256:d8c59b7864662cf729f93d7c10b4f062cd745cab4a4c29add6a0ab7028de594f 882 kind=1
+span sha256:64467f0364edceb83ab6f56eec0150544b393f1d1509e808807fcae510812317 160
+module fn fn.wasm sha256:b2381defc8561f5272527e82d91846f88489265aaff626d56c958f447572e989 1070 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/reader-form-meta-form"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/zh-empty-lit?" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom form-map?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom form-vector?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :call "vs.analyzer/form-set?" [13 :var "x"]]]]]] [14 :any "no-axiom ="] [15 :const :other]]]
+cost cir [0 :defn "vs.analyzer/zh-empty-lit?" ["x"] [1 :if [2 :let "or__0" [3 :any "no-axiom form-map?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom form-vector?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :call "vs.analyzer/form-set?" [13 :var "x"]]]]]] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom nil?"] [17 :const :other]] [18 :const :other]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

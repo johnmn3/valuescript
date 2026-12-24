@@ -705,6 +705,7 @@
      ;; needs to be correct for nil-valued keys WITHOUT a host-side
      ;; full-key-enumeration workaround (which would leak a whole keys-vec per
      ;; miss — a category-B leak in the get-miss path).
+     ;; (no caller since 2026-12-22, when hm_contains_key_off's staging became the thread's; kept so no function index moves)
      ;; _hm_get_release(root, hash, key, len, buf) — hm_get, releasing hm_contains_key_off's two staging blocks (buf, hash)
      ;; when a page fault (eve.vs, L14 C6) unwinds through it, then re-throwing it as it came: the caller's retry after the
      ;; page is adopted costs no block.
@@ -720,20 +721,12 @@
        (wasm/let [span     :- :i64 (key_canonical_span key_off)
                key_data :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
                key_len  :- :i32 (wasm/i32-wrap-i64 span)
-               buf      :- :i32 (alloc_block 3)
-               hash_off :- :i32 0
-               found    :- :i32 0
-               discard  :- :i32 0]
+               ;; the 8-B cookie @0, the 16-B key hash @32: THIS THREAD's 64-B scratch, as hm_get_or_off takes it (its
+               ;; note holds rule 12's clauses; 2026-12-22 — before, two blocks claimed and freed a probe)
+               buf      :- :i32 (thw_hm_scratch)]
          (wasm/when (wasm/< buf 0) (wasm/return 0))
-         (wasm/set! hash_off (alloc_block 3))
-         (wasm/when (wasm/< hash_off 0)
-           (wasm/set! discard (free_block_off buf))
-           (wasm/return 0))
-         (xxh3_128 key_data key_len hash_off)
-         (wasm/set! found (_hm_get_release root hash_off key_data key_len buf))
-         (wasm/set! discard (free_block_off buf))
-         (wasm/set! discard (free_block_off hash_off))
-         (wasm/return found)
+         (xxh3_128 key_data key_len (wasm/+ buf 32))
+         (wasm/return (hm_get root (wasm/+ buf 32) key_data key_len buf))
          (wasm/unreachable)))
 
      ;; ============================================================
@@ -842,24 +835,19 @@
                key_data :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
                key_len  :- :i32 (wasm/i32-wrap-i64 span)
                hash_off :- :i32 0
-               rmvd     :- :i32 0
-               result   :- :i32 0
-               discard  :- :i32 0]
+               rmvd     :- :i32 0]
          ;; F12: as hm_assoc_off — a negative root is refused with
          ;; the sentinel, never descended into.
          (wasm/when (wasm/< root 0) (wasm/return root))
-         (wasm/set! hash_off (alloc_block 3))
+         ;; the key hash @EXTCID_CORE and the removed flag @EXTCID_CORE+16 of THE ASSOC STAGING (hm_assoc_off's note holds
+         ;; rule 12's clauses; no call under hm_dissoc runs an *_off assoc on this thread; 2026-12-22 — before, two blocks
+         ;; claimed and freed a dissoc)
+         (wasm/set! hash_off (thw_hma_scratch))
          (wasm/when (wasm/< hash_off 0) (wasm/return hash_off))
-         (wasm/set! rmvd (alloc_block 3))
-         (wasm/when (wasm/< rmvd 0)
-           (wasm/set! discard (free_block_off hash_off))
-           (wasm/return rmvd))
+         (wasm/set! hash_off (wasm/+ hash_off (wasm/global-get EXTCID_CORE)))
+         (wasm/set! rmvd (wasm/+ hash_off 16))
          (xxh3_128 key_data key_len hash_off)
-         (wasm/set! result (hm_dissoc root hash_off key_data key_len rmvd))
-         ;; hash_off + rmvd are scratch — dead after hm_dissoc. Free them.
-         (wasm/set! discard (free_block_off hash_off))
-         (wasm/set! discard (free_block_off rmvd))
-         (wasm/return result)
+         (wasm/return (hm_dissoc root hash_off key_data key_len rmvd))
          (wasm/unreachable)))
 
      ;; ============================================================
@@ -2508,10 +2496,15 @@
      ;; release of MASTER-PLAN D55 (STATUS entry 28(a): the transient growth path drops a node, counted unheld).
      ;; A node that was NOT owned (copied on write) belongs to the persistent value and is never freed here; its
      ;; reclamation is the retire walk's when the atom's root moves.
+     ;; OWNED ONCE (2026-12-18): `owned` is the caller's answer for this node — tally_transient_own(node), which every
+     ;; caller already takes BEFORE the descent for D55's release (hm_assoc_mut's old_owned, the child arm's child_owned).
+     ;; Before, this function asked again on entry: the same question of the same block, nothing between the two asks (the
+     ;; caller's ask, then this call), so the same answer and the same trap. A collision bucket never reads it, as before.
+     ;; MEASURED before (pair 84d843e7bb4b9a9b, callgrind of the scoreboard's map-assoc, 400,000 assocs): 6.31
+     ;; tally_transient_own an assoc!, 1,946 of its 9,756 instructions; 2.65 of the 6.31 were this second ask
      (wasm/defn- node_assoc_mut
-         [node kh key_off key_len val_off val_len shift added_flag_off]
+         [node kh key_off key_len val_off val_len shift added_flag_off owned]
        (wasm/let [tag :- :i32 (wasm/i32-load8-u (wasm/+ node 256) :memory data)
-               owned :- :i32 0
                data_bm :- :i32 (read_data_bm node)
                node_bm :- :i32 (read_node_bm node)
                bit :- :i32 (bitpos kh shift)
@@ -2536,7 +2529,7 @@
          (wasm/when (wasm/= tag (wasm/global-get T_HAMT_NODE_COLLISION))
            (wasm/return (collision_assoc node kh key_off key_len val_off
                                       val_len shift added_flag_off)))
-         (wasm/set! owned (tally_transient_own node))   ;; 1 owned · 0 persistent (copy) · another thread's TRANSIENT: trap
+         ;; owned: 1 owned · 0 persistent (copy) — the caller's tally_transient_own(node) (another thread's TRANSIENT trapped there)
          ;; Child subtree: descend; an in-place child needs no parent
          ;; write (its slot's SHA copy is refreshed by hm_persistent).
          (wasm/when (has_bit node_bm bit)
@@ -2547,7 +2540,7 @@
            (wasm/set! new_child
              (node_assoc_mut child_off kh key_off key_len val_off val_len
                              (wasm/+ shift (wasm/global-get SHIFT_STEP))
-                             added_flag_off))
+                             added_flag_off child_owned))
            (wasm/when (wasm/< new_child 0) (wasm/return new_child))
            (wasm/when (wasm/= new_child child_off) (wasm/return node))
            (wasm/when owned
@@ -2674,7 +2667,7 @@
                (node_assoc_mut old_child key_hash_off
                                key_data_off key_data_len
                                val_data_off val_data_len 0
-                               added_flag_off))
+                               added_flag_off old_owned))
              (wasm/when (wasm/< new_child 0) (wasm/return new_child))))
          (wasm/i32-store (wasm/+ root (wasm/global-get ROOT_COUNT_OFF))
                       (wasm/+ (hm_count root)
@@ -2693,33 +2686,41 @@
      ;; value-block assoc (hm_assoc_off's ABI) into the transient root t:
      ;; the key's canonical span hashed by xxh3_128 and the value as a 64-B
      ;; local reference (a slot), exactly as hm_assoc_off writes them, then
-     ;; hm_assoc_mut. The three staging blocks are freed before return.
+     ;; hm_assoc_mut. The staging is the thread's scratch (the note in the body).
      (wasm/defn hm_assoc_mut_off [t key_off val_off]
        (wasm/let [span       :- :i64 (key_canonical_span key_off)
                key_data   :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
                key_len    :- :i32 (wasm/i32-wrap-i64 span)
                val_extcid :- :i32 0
                hash_off   :- :i32 0
-               added_flag :- :i32 0
-               result     :- :i32 0
-               discard    :- :i32 0]
+               added_flag :- :i32 0]
          ;; F12: as hm_assoc_off — a negative transient root (a
          ;; failed hm_transient handed on) is refused with the
          ;; sentinel, never descended into. The guard runs before
          ;; the first allocation: a refused call allocates nothing.
          (wasm/when (wasm/< t 0) (wasm/return t))
-         ;; perf-1brc 2026-10-25: ONE call-local block — the value's ExtCID core @0 (EXTCID_CORE, 64 B), the 16-B key hash
-         ;; past it, the added flag past that — not three allocations and three frees an assoc!
-         (wasm/set! val_extcid (alloc_block (size_to_class (wasm/+ (wasm/global-get EXTCID_CORE) 32))))
+         ;; THE ASSOC STAGING IS THE THREAD'S here too (2026-12-18; hm_assoc_off's wave-8 P1 note above is the rule and
+         ;; its four clauses, read against this call): the value slot @0 (EXTCID_CORE B), the key hash @EXTCID_CORE (16 B)
+         ;; and the added flag @EXTCID_CORE+16 (4 B) are the same three spans of thread_word.vs thw_hma_scratch. (a) its
+         ;; one name is ThreadUnsafe_THW_HMA_SCRATCH; (b) it holds no value — hm_assoc_mut copies the slot IMAGE into the
+         ;; node it writes (the in-place memory-copy, or a rebuild's copy) and tally_store counts the block the image
+         ;; names, never the scratch; (c) every byte read is written first in this call: write_extcid_local the whole
+         ;; slot, xxh3_128 the 16 hash bytes, hm_assoc_mut the flag (its `i32-store added_flag_off 0` before the descent);
+         ;; (d) kept for the instance's life. No call under hm_assoc_mut runs another *_off assoc on this thread (the
+         ;; descent is node code only: no key is compared by a program's function, bytes_equal and the hash are the
+         ;; kernel's), and hm_assoc_off's use ends before it returns, so the two never hold the scratch at once.
+         ;; Before (perf-1brc 2026-10-25 had already made the three blocks one): a block claimed and freed an assoc!, and
+         ;; inside a scope noted by its log and forgotten at the free. MEASURED (pair 84d843e7bb4b9a9b, callgrind of the
+         ;; scoreboard's map-assoc, 400,000 assocs): alloc_block 625 and free_block_off 897 instructions a call, this
+         ;; block's pair about 1,500 of an assoc!'s 9,756
+         (wasm/set! val_extcid (thw_hma_scratch))
          (wasm/when (wasm/< val_extcid 0) (wasm/return val_extcid))
          (wasm/set! hash_off (wasm/+ val_extcid (wasm/global-get EXTCID_CORE)))
-         (wasm/set! added_flag (wasm/+ val_extcid (wasm/+ (wasm/global-get EXTCID_CORE) 16)))
+         (wasm/set! added_flag (wasm/+ hash_off 16))
          (write_extcid_local val_extcid val_off)
          (xxh3_128 key_data key_len hash_off)
-         (wasm/set! result (hm_assoc_mut t hash_off key_data key_len
-                                      val_extcid (wasm/global-get EXTCID_CORE) added_flag))
-         (wasm/set! discard (free_block_off val_extcid))
-         (wasm/return result)
+         (wasm/return (hm_assoc_mut t hash_off key_data key_len
+                                    val_extcid (wasm/global-get EXTCID_CORE) added_flag))
          (wasm/unreachable)))
 
      ;; hm_get_path(root, kh_off, key_off, key_len, out_off) → found

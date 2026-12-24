@@ -8,11 +8,12 @@ vs.core/prog-h-default-imports
 vs.core/prog-h-ns-get
 vs.core/prog-h-ns-known?
 vs.core/prog-h-ns-own
-vs.core/prog-h-refer-var
+vs.core/rt-cs-split
 vs.core/rt-mksym2
 vs.core/rt-nil
 vs.core/rt-nil?
 vs.core/rt-ns-name
+vs.core/rt-seqat
 vs.core/rt-str?
 vs.core/rt-var-named
 vs.macros/defn-core

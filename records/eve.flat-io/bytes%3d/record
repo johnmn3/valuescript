@@ -3,7 +3,7 @@ name eve.flat-io/bytes=
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:466178efe0318e0e0f43552ba7cd9e622d3e9b39023428a5c1b87bedea8a58da 338
 module meta meta.wasm sha256:6b3f645c119de91b1ba8f6e6297af99e374492b1e0882991668eda994dea4983 950 kind=0
-module fn fn.wasm sha256:5e62218a095af941c0989afc4f39abf9920feff7e1ffd1ec6f5b225a6046d5b2 3397 kind=1 arity=69
+module fn fn.wasm sha256:e5c1ac91a2184e8ecae17ad5b493691345af2df9255012c552522bf30595abc1 3304 kind=1 arity=69
 leaf meta 0 "eve.flat-io/bytes="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/bytes=" ["c" "off" "n" "bs" "boff"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-le"] [3 :if [4 :var "and__0"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom =="] [9 :const :other] [10 :if [11 :any "no-axiom =="] [12 :recur [13 :op "inc" ["raw"] [14 :var "i"]]] [15 :const :other]]]] [16 :var "and__0"]]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

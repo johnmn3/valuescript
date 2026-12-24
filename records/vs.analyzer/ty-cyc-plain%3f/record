@@ -25,4 +25,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-cyc-plain?" ["ms" "cvs"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "z" [6 :any "no-axiom nth"] [7 :let "ix" [8 :call "vs.analyzer/ty-out-ix" [9 :any "no-axiom nth"]] [10 :let "o" [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :any "no-axiom nth"]] [15 :if [16 :if [17 :any "no-axiom string?"] [18 :any "no-axiom some?"] [19 :const :other]] [20 :recur [21 :any "no-axiom +"]] [22 :const :other]]]]] [23 :const :other]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

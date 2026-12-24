@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/vs-synth-option-string-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter"] [1 :let "a0" [2 :any "op call"] [3 :let "inst" [4 :any "op call"] [5 :let "mem" [6 :any "op call"] [7 :let "in-ptr" [8 :any "op call"] [9 :let "in-len" [10 :any "op call"] [11 :let "out-ptr" [12 :any "op call"] [13 :let "u" [14 :any "op call"] [15 :let "disc" [16 :any "op call"] [17 :let "str-len" [18 :any "op call"] [19 :let "binds" [20 :any "op call"] [21 :let "if-form" [22 :any "op call"] [23 :let "body" [24 :any "op call"] [25 :any "op call"]]]]]]]]]]]]]]
 cost none :any 2
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

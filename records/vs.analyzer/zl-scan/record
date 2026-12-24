@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/zl-scan
+source src/vs/analyzer.vs
+span sha256:8df7ec0cba56d605c93ed9ec101dffd9000001939ec6204eddc0533800879e81 1163
+module fn fn.wasm sha256:53a2a3b4b5117990609f9f06d3637f9d2363b1471424b2f90e6344638ac48d45 5320 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "recur"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/zl-scan-recur"
+leaf fn 5 "if"
+leaf fn 6 "vs.analyzer/f1-core-head?"
+leaf fn 7 "vs.analyzer/zl-scan"
+leaf fn 8 "let"
+leaf fn 9 "let*"
+leaf fn 10 "vs.analyzer/zl-let-ok?"
+leaf fn 11 "vs.analyzer/zl-let-L"
+leaf fn 12 "vs.macros/add-binding-locals"
+leaf fn 13 "vs.analyzer/zl-let-syms"
+leaf fn 14 "do"
+leaf fn 15 "cond"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zl-cond-shape?
+inline vs.analyzer/zl-recur?
+inline vs.analyzer/zl-scan-body
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-scan" ["x" "sc" "L" "locals" "ns" "acc"] [1 :let "mode" [2 :any "no-axiom form-nth"] [3 :let "a" [4 :any "no-axiom form-nth"] [5 :let "G" [6 :any "no-axiom form-nth"] [7 :if [8 :call "vs.analyzer/zl-recur?" [9 :var "x"]] [10 :call "vs.analyzer/zl-scan-recur" [11 :var "x"] [12 :var "sc"] [13 :var "L"] [14 :var "locals"] [15 :var "ns"] [16 :var "acc"]] [17 :if [18 :call "vs.analyzer/zh-core?" [19 :var "x"] [20 :const :other] [21 :var "locals"] [22 :var "ns"]] [23 :let "n" [24 :any "no-axiom form-count"] [25 :if [26 :let "or__0" [27 :any "no-axiom ="] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :any "no-axiom ="]]] [32 :let "acc'1" [33 :call "vs.analyzer/zl-scan" [34 :any "no-axiom form-nth"] [35 :var "sc"] [36 :var "L"] [37 :var "locals"] [38 :var "ns"] [39 :var "acc"]] [40 :if [41 :any "no-axiom ="] [42 :call "vs.analyzer/zl-scan" [43 :any "no-axiom form-nth"] [44 :var "sc"] [45 :var "L"] [46 :var "locals"] [47 :var "ns"] [48 :var "acc'1"]] [49 :var "acc'1"]]] [50 :var "acc"]]] [51 :if [52 :let "or__0'1" [53 :call "vs.analyzer/zh-core?" [54 :var "x"] [55 :const :other] [56 :var "locals"] [57 :var "ns"]] [58 :if [59 :var "or__0'1"] [60 :var "or__0'1"] [61 :call "vs.analyzer/zh-core?" [62 :var "x"] [63 :const :other] [64 :var "locals"] [65 :var "ns"]]]] [66 :if [67 :if [68 :any "no-axiom >"] [69 :call "vs.analyzer/zl-let-ok?" [70 :any "no-axiom form-nth"] [71 :var "a"] [72 :var "locals"] [73 :var "ns"]] [74 :const :other]] [75 :call "vs.analyzer/zl-scan-body" [76 :var "x"] [77 :const 2] [78 :var "sc"] [79 :call "vs.analyzer/zl-let-L" [80 :any "no-axiom form-nth"] [81 :var "L"] [82 :var "a"] [83 :var "locals"] [84 :var "ns"]] [85 :call "vs.macros/add-binding-locals" [86 :any "no-axiom form-nth"] [87 :var "locals"]] [88 :var "ns"] [89 :if [90 :any "no-axiom ="] [91 :call "vs.analyzer/zl-let-syms" [92 :any "no-axiom form-nth"] [93 :var "G"] [94 :var "L"] [95 :var "a"] [96 :var "locals"] [97 :var "ns"] [98 :var "acc"]] [99 :var "acc"]]] [100 :var "acc"]] [101 :if [102 :call "vs.analyzer/zh-core?" [103 :var "x"] [104 :const :other] [105 :var "locals"] [106 :var "ns"]] [107 :call "vs.analyzer/zl-scan-body" [108 :var "x"] [109 :const 1] [110 :var "sc"] [111 :var "L"] [112 :var "locals"] [113 :var "ns"] [114 :var "acc"]] [115 :if [116 :call "vs.analyzer/zh-core?" [117 :var "x"] [118 :const :other] [119 :var "locals"] [120 :var "ns"]] [121 :if [122 :call "vs.analyzer/zl-cond-shape?" [123 :var "x"]] [124 :let "n'1" [125 :any "no-axiom form-count"] [126 :loop [["i" [127 :const 2]] ["acc'2" [128 :var "acc"]]] [129 :if [130 :any "no-axiom <"] [131 :recur [132 :any "no-axiom +"] [133 :call "vs.analyzer/zl-scan" [134 :any "no-axiom form-nth"] [135 :var "sc"] [136 :var "L"] [137 :var "locals"] [138 :var "ns"] [139 :var "acc'2"]]] [140 :var "acc'2"]]]] [141 :var "acc"]] [142 :var "acc"]]]]]]]]]]
+cost none :any 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

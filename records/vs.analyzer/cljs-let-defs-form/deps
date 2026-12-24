@@ -9,7 +9,6 @@ vs.analyzer-scope/nsc-name
 vs.analyzer/accumulator-3
 vs.analyzer/cljs-def-kind
 vs.analyzer/cljs-def-value
-vs.analyzer/cljs-lowering?
 vs.analyzer/cljs-sym
 vs.analyzer/make-list
 vs.analyzer/reader-accum-new

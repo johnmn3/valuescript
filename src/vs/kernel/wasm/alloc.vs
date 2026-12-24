@@ -322,6 +322,10 @@
      ;; vars.wat vr-set). Every class-15 block is stamped with it when handed out (c15_stamp). Fresh
      ;; memory is zero, so the clock starts at 0; 2^48 stores before it wraps.
      (wasm/global WIN_CLOCK_OFF     53320)
+     ;; THE OPEN WINDOWS (scaling-solutions-design.md §4.4, ruled 2026-12-22) — slab-header cell 65472, an i32: how many
+     ;; windows are open on every thread. The clock is read only to judge a window, so a store advances it only while
+     ;; this count is not 0 (program_runtime.vs $store_bump holds the rule and why it is enough). WIN_OPEN_OFF is read by
+     ;; its number there and in vars.vs, as the clock is: those modules name no kernel global.
 
      (wasm/global STATUS_FREE           0)
      (wasm/global STATUS_ALLOCATED      1)
@@ -368,7 +372,7 @@
      (wasm/global W7DBG_EN   53312)  ;; i32 flag: 0=off (default), 1=on (host-seeded)
      (wasm/global W7DBG_SEQ  53316)  ;; i32 monotonic event counter (atomic slot claim)
      (wasm/global W7DBG_REC0 53328)  ;; ring records base (16 B per record)
-     (wasm/global W7DBG_CAP  760)    ;; ring capacity in records (760*16 = 12160 B, ends 65488)
+     (wasm/global W7DBG_CAP  759)    ;; ring capacity in records (759*16 = 12144 B, ends 65472; the 760th's 16 B: WIN_OPEN below)
 
      ;; ============================================================
      ;; Thread-ownership state (scaling design §4.3, Phase A+B).

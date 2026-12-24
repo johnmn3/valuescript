@@ -1,37 +1,19 @@
 vs-record 1
 name vs.wasm.encode/invoke-packed-body!
 source src/vs/wasm/encode.vs
-span sha256:82e619f230685b3112f022b31b6c8facc7bbc36181b290f4ccc38d717f94c0b3 5361
-module fn fn.wasm sha256:e0b8241670886ccbf7cd056a9973caf9b7c4f10ca74f6a3c5a14d5f27104a7e5 2953 kind=1
+span sha256:b3a3ea219eaba5b5fb5a55a9d0b4ab6311d0c73bd6aef73d50e47e54edf2f56f 3363
+module fn fn.wasm sha256:4a56d5e356bcedec990595346636b39b974ca2add2d4bb4b612fc06506e9d010 1479 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "values-equal"
-leaf fn 5 "invoke.d1's packed body wrote "
-leaf fn 6 "pr-str"
-leaf fn 7 " bytes, not "
-leaf fn 8 "str"
-leaf fn 9 "vs.wasm.backend/gap-mode"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "vs.wasm.backend/gap-why?"
-leaf fn 13 "UNI-GAP vs.wasm.encode:"
-leaf fn 14 "println"
-leaf fn 15 "vs.jit-wasm/emit-gap"
-leaf fn 16 "\x02:encode"
-leaf fn 17 "vs.wasm.encode: "
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "throw-error"
-leaf fn 20 "\x02:ok"
-leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "vs.core/num-double"
-inline vs.wasm.encode/refuse!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t3 :long] [:Arith :mul :long t2 t3] [:Arith :sub t2 :long t4]] [:fn [[t0 t1 t2] :keyword]]]
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "\x02:ok"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add :long t3 t4] [:Arith :mul :long t2 t3] [:Arith :sub t2 :long t5]] [:fn [[t0 t1 t2] :keyword]]]
 typed 0 any,any,long>any fn$t0
 typed 1 any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.encode/invoke-packed-body!" ["mb" "efi" "arity"] [1 :let "size" [2 :any "no-axiom +"] [3 :any "op do"]]]
-cost none :any 2
+cost cir [0 :defn "vs.wasm.encode/invoke-packed-body!" ["mb" "efi" "arity"] [1 :any "op do"]]
+cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_unres_row
 source src/vs/kernel/wasm/boot.vs
 span sha256:3531167c427befc6691f9da8097a51e0f7a6ba49ab4ea032023ddc793ebe7e9b 2272
-module kbody k1.body sha256:0196479c26ef64529d7e71a5c29041063f2769b960f3e180d71b5499f65d9a48 383 mode=k1
+module kbody k1.body sha256:0d7cd050014d612b860a5b4917847d909a18fd2f7e08a02c6f163c71c09a3f1e 383 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,9 +2,8 @@
 <
 >
 vs.core/-c2-get3
-vs.core/rt-call2
+vs.core/prog-h-hof-apply
 vs.core/rt-nil
 vs.core/rt-seqat
-vs.core/rt-var-find
 vs.core/rt-vcount
 vs.macros/defn-core

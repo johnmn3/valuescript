@@ -3,7 +3,7 @@ name eve.digest/digest-verdict
 source vendor/eve/src/eve/digest.cljc
 span sha256:1f2ca289003a606933fcc22579306d65571e78dd3b80352bdf10ba0bf77e4950 571
 module meta meta.wasm sha256:b0d8c17802e3718e4d32b4971f027ea90ec8203fbc9f5362f8d31dde6d5dca54 1209 kind=0
-module fn fn.wasm sha256:4093c38c4313950a4f045b25e6bcf58b0597089151ec128459aad7c0764aa1a0 1245 kind=1 arity=70
+module fn fn.wasm sha256:190d179b41cc9c87da394b8b3aa71be18e3631d3f97364740a9648ce93b2c94e 1138 kind=1 arity=70
 leaf meta 0 "eve.digest/digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.digest/digest-verdict" ["sio-a" "hdr-a" "a" "sio-b" "hdr-b" "b"] [1 :let "da" [2 :call "eve.digest/root-digest" [3 :var "sio-a"] [4 :var "hdr-a"] [5 :var "a"]] [6 :let "db" [7 :call "eve.digest/root-digest" [8 :var "sio-b"] [9 :var "hdr-b"] [10 :var "b"]] [11 :if [12 :let "or__0" [13 :any "no-axiom nil?"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom nil?"]]] [18 :const :other] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :const :other] [22 :const :other]]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

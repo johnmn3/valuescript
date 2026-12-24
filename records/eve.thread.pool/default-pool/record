@@ -3,7 +3,7 @@ name eve.thread.pool/default-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:2ee30a170ad3f5df691b6897e2d7331073ea3c96d10f3e4223ba0327b8e940ff 524
 module meta meta.wasm sha256:bc2f1c28819bb34ddba66967036b65a9660ee5e28a0f91ed07dc6ae979ede42c 947 kind=0
-module fn fn.wasm sha256:8f2565c6a7e0ed6ef08cfde4041720cff8213373d2e2bbfbd4a744bacc7818dc 5016 kind=1 arity=65
+module fn fn.wasm sha256:7fe744bc940815667fccf2803db5814fb8984181330426ec98da60ca96270fb4 4737 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/default-pool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -100,4 +100,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/default-pool" ["kind"] [1 :let "or__0" [2 :let "c__gdf1748105021_0" [3 :any "no-axiom deref"] [4 :let "k__gdf1748105021_0" [5 :var "kind"] [6 :let "r__gdf1748105021_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1748105021_0"]]]]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "p" [16 :let "case__0" [17 :var "kind"] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :call "eve.thread.pool/per-task-pool" [21 :any "op map"]] [22 :if [23 :any "no-axiom vs.core/num-equals"] [24 :call "eve.thread.pool/fixed-pool" [25 :call "eve.thread-host/parallelism"] [26 :any "op map"]] [27 :any "op throw"]]]] [28 :if [29 :call "eve.thread.cell/cas!" [30 :any "op var"] [31 :fn []]] [32 :var "p"] [33 :any "op do"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

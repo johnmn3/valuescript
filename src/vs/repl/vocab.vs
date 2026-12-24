@@ -411,6 +411,9 @@
    "prog-h-rec-shape!" (fn ([a0 a1 a2 a3] (vs.core/prog-h-rec-shape! a0 a1 a2 a3)))
    "prog-h-set-prop!" (fn ([a0 a1 a2] (vs.core/prog-h-set-prop! a0 a1 a2)))
    "prog-h-sr-nokv" (fn ([a0] (vs.core/prog-h-sr-nokv a0)))
+   "prog-h-state-swap-plain2" (fn ([a0 a1] (vs.core/prog-h-state-swap-plain2 a0 a1)))
+   "prog-h-state-swap-plain3" (fn ([a0 a1 a2] (vs.core/prog-h-state-swap-plain3 a0 a1 a2)))
+   "prog-h-state-swap-plain4" (fn ([a0 a1 a2 a3] (vs.core/prog-h-state-swap-plain4 a0 a1 a2 a3)))
    "prog-h-state-swap-stmt2" (fn ([a0 a1 a2 a3 a4] (vs.core/prog-h-state-swap-stmt2 a0 a1 a2 a3 a4)))
    "prog-h-state-swap-stmt3" (fn ([a0 a1 a2 a3 a4 a5] (vs.core/prog-h-state-swap-stmt3 a0 a1 a2 a3 a4 a5)))
    "prog-h-state-swap-stmt4" (fn ([a0 a1 a2 a3 a4 a5 a6] (vs.core/prog-h-state-swap-stmt4 a0 a1 a2 a3 a4 a5 a6)))
@@ -514,6 +517,7 @@
    "rt-var-of-root" (fn ([a0 a1] (vs.core/rt-var-of-root a0 a1)))
    "rt-var-set!" (fn ([a0 a1] (vs.core/rt-var-set! a0 a1)))
    "rt-var?" (fn ([a0] (vs.core/rt-var? a0)))
+   "rt-win-close" (fn ([] (vs.core/rt-win-close)))
    "rt-win-open" (fn ([] (vs.core/rt-win-open)))
    "rt-win-q1" (fn ([] (vs.core/rt-win-q1)))
    "rt-win-q2" (fn ([] (vs.core/rt-win-q2)))
@@ -1229,6 +1233,7 @@
    "rt-var-of-root" {2 (fn [a0 a1] (vs.core/rt-var-of-root a0 a1))}
    "rt-var-set!" {2 (fn [a0 a1] (vs.core/rt-var-set! a0 a1))}
    "rt-var?" {1 (fn [a0] (vs.core/rt-var? a0))}
+   "rt-win-close" {0 (fn [] (vs.core/rt-win-close))}
    "rt-win-open" {0 (fn [] (vs.core/rt-win-open))}
    "rt-win-q1" {0 (fn [] (vs.core/rt-win-q1))}
    "rt-win-q2" {0 (fn [] (vs.core/rt-win-q2))}
@@ -1939,6 +1944,9 @@
    "prog-h-rec-shape!" "([qname names types mk])"
    "prog-h-set-prop!" "([o k v])"
    "prog-h-sr-nokv" "([k])"
+   "prog-h-state-swap-plain2" "([a f])"
+   "prog-h-state-swap-plain3" "([a f x])"
+   "prog-h-state-swap-plain4" "([a f x y])"
    "prog-h-state-swap-stmt2" "([q0 q1 q2 a f])"
    "prog-h-state-swap-stmt3" "([q0 q1 q2 a f x])"
    "prog-h-state-swap-stmt4" "([q0 q1 q2 a f x y])"
@@ -2042,6 +2050,7 @@
    "rt-var-of-root" "([nm root])"
    "rt-var-set!" "([nm v])"
    "rt-var?" "([x])"
+   "rt-win-close" "([])"
    "rt-win-open" "([])"
    "rt-win-q1" "([])"
    "rt-win-q2" "([])"

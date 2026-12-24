@@ -3,7 +3,7 @@ name eve.thread/=>>-step
 source vendor/eve/src/eve/thread.cljc
 span sha256:8dd738f648e441fa4703f931d02323a9c93c5a757ff4114a75f734e3a497a60f 1305
 module meta meta.wasm sha256:d07fc8296c969cf03aee53861420e9a148ece98e1eb110ad4a9aaa5008012ee6 977 kind=0
-module fn fn.wasm sha256:597014f9dd57182e99abea91a58769617e04183ea666ef13b2a3574cf29f1648 3207 kind=1 arity=65
+module fn fn.wasm sha256:92cae5051f29a61ec078d64c11b47ad0cf1e8e1d07d2bbf8cdd0b998cc5ee419 2781 kind=1 arity=65
 leaf meta 0 "eve.thread/=>>-step"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/=>>-step" ["p__0"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "kind" [9 :let "r__gdf1380736317_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1380736317_0"]]] [15 :let "forms" [16 :let "r__gdf1380736317_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1380736317_1"]]] [22 :let "keys" [23 :let "r__gdf1380736317_2" [24 :any "no-axiom vs.core/rt-get-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--get--2"] [28 :var "r__gdf1380736317_2"]]] [29 :let "case__0" [30 :var "kind"] [31 :if [32 :any "no-axiom vs.core/num-equals"] [33 :any "no-axiom first"] [34 :if [35 :any "no-axiom vs.core/num-equals"] [36 :any "no-axiom clojure.core/seq"] [37 :if [38 :any "no-axiom vs.core/num-equals"] [39 :let "in" [40 :any "no-axiom gensym"] [41 :let "chunk" [42 :any "no-axiom gensym"] [43 :let "argsyms" [44 :any "no-axiom mapv"] [45 :let "binds" [46 :any "no-axiom mapcat"] [47 :let "xfs" [48 :any "no-axiom map"] [49 :let "spec" [50 :any "no-axiom mapv"] [51 :any "no-axiom clojure.core/seq"]]]]]]] [52 :any "op throw"]]]]]]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,7 +2,6 @@ vs-record 1
 name java.util.Collections/-through
 source src/java/util/Collections.vs
 span sha256:887f9adf900dcf71c2ada4eb3bf7db3b17e555a1e9d2d0e5de5bf08d6f102255 585
-order 1
 module fn fn.wasm sha256:718e898efb52fef2c746153de0ce8b52d9f1f9f6d0853ef5286b5f84710e10f0 583 kind=1 arity=65
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "clo-56021b982b205445"
@@ -13,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Collections/-through" ["names"] [1 :any "no-axiom into"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

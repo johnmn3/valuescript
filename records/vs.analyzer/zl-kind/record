@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/zl-kind
+source src/vs/analyzer.vs
+span sha256:4329f4d138774d78b603665d4ad2c6627437e2b4d5442bf11304b368122cbe9f 70
+module fn fn.wasm sha256:f4cc2632a3c296b46d21f76ff8594d733039c1898b9e47f74b3dd76f54350508 1026 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 t1 t2] [:Arith :add t2 :long t3]] [:fn [[t0 t1] :long]]]
+typed 0 any,long>long fn$t0
+typed 1 any,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-kind" ["bv" "j"] [1 :if [2 :any "no-axiom form-map?"] [3 :const 1] [4 :const 0]]]
+cost none :any 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

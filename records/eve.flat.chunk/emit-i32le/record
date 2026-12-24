@@ -5,7 +5,7 @@ span sha256:a8d40ee6fc901e4775e15fd3d898da15d586c54606a52a6c4065e0d57779c33d 228
 module meta meta.wasm sha256:b4887224dc2829ffc0553fc746dd7f3bb615258c983d66fa53a869785c6c5b37 816 kind=0
 module value value.wasm sha256:aa8fb81c127a57cdf771d70e226cb14693909306cf642bc80a44c3e60df87fbf 520 kind=2
 module meta.1 meta.1.wasm sha256:3d3ba667a945edb6ae972f56e0382f1a73fff86c6ff73d11b1eea41c8abf05ac 702 kind=0
-module fn fn.wasm sha256:8e2510453090c7bc6165077164c47ce327c0d673828fb261bb598b5b112d7544 15606 kind=1 arity=66
+module fn fn.wasm sha256:9d9db3d5b13af802b3af8586ab98ff10f03b38eb36d89995f4273207979f0114 15606 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-i32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/emit-i32le" ["out" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

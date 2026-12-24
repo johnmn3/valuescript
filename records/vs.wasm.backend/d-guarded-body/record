@@ -19,9 +19,9 @@ leaf fn 12 "vs.compiler-utils/form-conj"
 leaf fn 13 "vs.compiler-utils/dsl-list*"
 leaf fn 14 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-guarded-if
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-guarded-body" ["cx" "irfn" "env"] [1 :call "vs.wasm.backend/d-guarded-if" [2 :var "env"] [3 :call "vs.wasm.backend/d-guarded-parts" [4 :var "cx"] [5 :var "irfn"] [6 :var "env"] [7 :const nil]]]]
 cost none :callee 3
 layout none
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

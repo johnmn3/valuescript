@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ses_execq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1e780ee21072c8ea49539576b9b82f031829817a7f211b3bb10ba9ca0417a175 91
-module kbody k1.body sha256:3b0fc72ccfd3530b553b8abb56083a2e14cfb842adfdaf57e18c3bb52ac9dd5f 8 mode=k1
+module kbody k1.body sha256:aa2f1d7311caa100e4e6ada305f1b848606e155da8d7eb772f5ae9a6b5dd0594 8 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-session-exec?"
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

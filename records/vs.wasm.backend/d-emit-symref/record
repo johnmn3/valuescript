@@ -34,9 +34,9 @@ leaf fn 27 "w5-emit-typed: symref without h.V (the current frame gaps)"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t3]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-symref" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "cm" [5 :call "vs.jit-wasm/symref-const-machine-type" [6 :var "mb"] [7 :var "node"]] [8 :if [9 :any "no-axiom ="] [10 :call "vs.compiler-utils/pair" [11 :call "vs.jit-wasm/symref-const-i32" [12 :var "mb"] [13 :var "node"]] [14 :const 127]] [15 :let "fx" [16 :call "vs.jit-wasm/symref-fnidx" [17 :var "mb"] [18 :var "node"]] [19 :if [20 :any "no-axiom >="] [21 :call "vs.compiler-utils/pair" [22 :var "fx"] [23 :const 127]] [24 :let "gfi" [25 :call "vs.jit-wasm/w5-getvar-fi" [26 :var "env"]] [27 :if [28 :let "and__0" [29 :call "vs.jit-wasm/uni-flag" [30 :var "mb"]] [31 :if [32 :var "and__0"] [33 :any "no-axiom >="] [34 :var "and__0"]]] [35 :let "voff" [36 :call "vs.jit-wasm/callee-off-sym" [37 :var "node"]] [38 :any "op do"]] [39 :if [40 :call "vs.jit-wasm/host-call-abi" [41 :var "mb"]] [42 :call "vs.wasm.backend/gap!" [43 :const :other]] [44 :call "vs.wasm.backend/gap!" [45 :const :other]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -5,8 +5,8 @@ span sha256:7e65f11bc798ac3e15f321a6ec26b931b253ee06b2ea0cc715806ca359927171 305
 module fn fn.wasm sha256:39afb5612aebd9a0960728df24937fc78a5294cba1dbcb0a7031d7280b42db3a 435 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:5ae51fc397ab98ec40185be465205a9ef2ceeb19881cc97f69ed2fd872e386c3 464 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:17b9cffbde3a73a510e8176d3b01fdcce8d886b322455f19925f3661d811b966 501 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:a74b78f98b7c5f95fb05bd54617831c26f3b385437c259f8275259011292c566 656 kind=1 arity=68
-module fn.4 fn.4.wasm sha256:9a185c4669dd14fcdd6b4987beb078379fe2d0ee8ce3d4b27e93ecbd57b2b892 697 kind=1 arity=69
+module fn.3 fn.3.wasm sha256:bdf934654a1ee81ccd2bc7d467acf8a5ed67ea32a3bef2a8213cbf708efd9e51 577 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:5b25e923a07138062d2684a5ec21ceb16cf786d66c13a07a71d59b2c5bc578d3 604 kind=1 arity=69
 leaf fn 0 "format"
 leaf fn.1 0 "format"
 leaf fn.2 0 "format"
@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.String/format" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

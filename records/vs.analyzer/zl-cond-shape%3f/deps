@@ -1,0 +1,8 @@
+-
+=
+>
+bit-and
+form-count
+form-nth
+reader-keyword?
+vs.macros/defn-core

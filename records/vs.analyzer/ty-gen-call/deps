@@ -13,6 +13,7 @@ not
 nth
 reset!
 some?
+vs.analyzer/ac-type-name
 vs.analyzer/ty-any
 vs.analyzer/ty-apply-fn!
 vs.analyzer/ty-call-kind

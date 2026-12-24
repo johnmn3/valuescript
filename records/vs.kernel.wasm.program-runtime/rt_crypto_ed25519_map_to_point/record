@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_crypto_ed25519_map_to_point
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:96a2035ba941f67492b2752bd243f024524733c8dc0926f30534f825c778d6cd 570
-module kbody k1.body sha256:411b24f87e3f78730e21fc8dcf25fd0ca184c245ee940ca3c4e2742f6e2e51bb 104 mode=k1
+module kbody k1.body sha256:aef88fe0f54a42c28ebe32951e11b901695e46fdd39b2e2186c56d3dfbe54498 104 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-crypto-ed25519-map-to-point"
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

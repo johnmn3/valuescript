@@ -9,9 +9,9 @@ leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "vs.analyzer/mx-macro-for-head"
 inline vs.analyzer/rd-name-ok?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:or :nil t0] t1 t2 t3 t4] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string :string :string :string] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rd-ok4?" ["ns" "a" "b" "c" "d"] [1 :if [2 :call "vs.analyzer/rd-name-ok?" [3 :var "ns"] [4 :var "a"]] [5 :if [6 :call "vs.analyzer/rd-name-ok?" [7 :var "ns"] [8 :var "b"]] [9 :if [10 :call "vs.analyzer/rd-name-ok?" [11 :var "ns"] [12 :var "c"]] [13 :call "vs.analyzer/rd-name-ok?" [14 :var "ns"] [15 :var "d"]] [16 :const :other]] [17 :const :other]] [18 :const :other]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

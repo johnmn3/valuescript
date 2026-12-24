@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/rt_arr_vecs
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:1125b470148a2ccb3f641e0999394c56fa95c3ce390679b3c7546f2bdbd0f49e 863
+module kbody k1.body sha256:02065b4f0384194861c32768449047621e463b5ac356780c2345c0afcba5edb6 140 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-arr-vecs"
+layout kernel
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

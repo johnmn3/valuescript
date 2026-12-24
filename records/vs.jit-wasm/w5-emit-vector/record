@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-vector
 source src/vs/jit_wasm.vs
-span sha256:0be03b8889d330f557f97f452558499760e5423e277af6d1f3f9094d0a4ff980 1441
-module fn fn.wasm sha256:0cec2034672955a7d1b88e859c779f9e735f53a50ace33ccd90d504a0b11a1c3 1566 kind=1
+span sha256:e43d7a95161c51244e0b36e8a5e2ee622095b5389402f5c148dbaabe4e1d8c51 1445
+module fn fn.wasm sha256:a5cf69a767234fec1d9d614e59c4e8edf2997b42231cc15e4e006f23b9c27241 1568 kind=1
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"
 leaf fn 2 "values-equal"
@@ -22,7 +22,7 @@ inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-coll-root-mt
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-emit-vector" ["mb" "node" "env"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/host-call-abi" [4 :var "mb"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom ="] [8 :var "and__0"]]] [9 :call "vs.jit-wasm/emit-gap"] [10 :let "vn" [11 :if [12 :call "vs.jit-wasm/host-call-abi" [13 :var "mb"]] [14 :call "vs.jit-wasm/w5-vlit-n" [15 :var "node"]] [16 :const 0]] [17 :let "vfi" [18 :if [19 :any "no-axiom >"] [20 :call "vs.jit-wasm/wext-d-funcidx" [21 :var "vn"]] [22 :const -1]] [23 :let "noff" [24 :if [25 :any "no-axiom >="] [26 :call "vs.jit-wasm/w5-vlit-off"] [27 :const -1]] [28 :if [29 :any "no-axiom >="] [30 :call "vs.jit-wasm/w5-emit-vlit" [31 :var "mb"] [32 :var "node"] [33 :var "env"] [34 :var "vn"] [35 :var "noff"] [36 :var "vfi"]] [37 :any "op do"]]]]]]]
+cost cir [0 :defn "vs.jit-wasm/w5-emit-vector" ["mb" "node" "env"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/host-call-abi" [4 :var "mb"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom ="] [8 :var "and__0"]]] [9 :call "vs.jit-wasm/emit-gap"] [10 :let "vn" [11 :if [12 :call "vs.jit-wasm/host-call-abi" [13 :var "mb"]] [14 :call "vs.jit-wasm/w5-vlit-n" [15 :var "node"] [16 :var "env"]] [17 :const 0]] [18 :let "vfi" [19 :if [20 :any "no-axiom >"] [21 :call "vs.jit-wasm/wext-d-funcidx" [22 :var "vn"]] [23 :const -1]] [24 :let "noff" [25 :if [26 :any "no-axiom >="] [27 :call "vs.jit-wasm/w5-vlit-off"] [28 :const -1]] [29 :if [30 :any "no-axiom >="] [31 :call "vs.jit-wasm/w5-emit-vlit" [32 :var "mb"] [33 :var "node"] [34 :var "env"] [35 :var "vn"] [36 :var "noff"] [37 :var "vfi"]] [38 :any "op do"]]]]]]]
 cost none :callee 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

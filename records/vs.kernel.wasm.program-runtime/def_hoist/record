@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/def_hoist
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5dfc01f13168d09b82f455ca876a553579126a96de5fbc9eb148bdd65e124a11 936
-module kbody k1.body sha256:42daa7927711c84ad0c42e7f2594ef12381eb9cbbe86b1937da6b2005fe3e321 329 mode=k1
+module kbody k1.body sha256:e1bcc63dd594be095495aa51b7405e73d19346465709431fb1ff76e3e9951f2b 329 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

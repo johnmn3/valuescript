@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/zl-cont-written
+source src/vs/analyzer.vs
+span sha256:3d086e07fbd7963d3d8b9201d931a5777c2980bfd1b074624c9378ca094f9225 1132
+module fn fn.wasm sha256:eb54164754308c1db451392fb229d241d12d10d69dc8d317e2763d25ed7b0440 2529 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "nth"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/accumulator-3"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "values-equal"
+leaf fn 10 "long"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/zh-loop-site"
+leaf fn 14 "let"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/zh-half
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sym
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t4]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-cont-written" ["f" "bv" "L0" "r" "l2" "ns"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :let "cbv" [4 :call "vs.analyzer/make-vector" [5 :loop [["q" [6 :const 0]] ["acc" [7 :call "vs.analyzer/reader-accum-new"]]] [8 :if [9 :any "no-axiom <"] [10 :let "g0" [11 :call "vs.analyzer/zh-sp-l3" [12 :call "vs.analyzer/zh-sym" [13 :const :other]] [14 :var "r"] [15 :any "no-axiom +"]] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.analyzer/reader-accum-push" [19 :call "vs.analyzer/reader-accum-push" [20 :var "acc"] [21 :any "no-axiom form-nth"]] [22 :if [23 :call "vs.analyzer/f1-local?" [24 :var "L0"] [25 :any "no-axiom reader-symbol-name"]] [26 :call "vs.analyzer/zh-sp-l2" [27 :call "vs.analyzer/zh-sym" [28 :const :other]] [29 :var "g0"]] [30 :var "g0"]]]]] [31 :var "acc"]]]] [32 :let "lbv" [33 :call "vs.analyzer/make-vector" [34 :loop [["q'1" [35 :const 0]] ["acc'1" [36 :call "vs.analyzer/reader-accum-new"]]] [37 :if [38 :any "no-axiom <"] [39 :recur [40 :any "no-axiom +"] [41 :call "vs.analyzer/reader-accum-push" [42 :call "vs.analyzer/reader-accum-push" [43 :var "acc'1"] [44 :any "no-axiom form-nth"]] [45 :any "no-axiom form-nth"]]] [46 :var "acc'1"]]]] [47 :let "cl" [48 :call "vs.analyzer/zh-l" [49 :loop [["i" [50 :const 2]] ["acc'2" [51 :call "vs.analyzer/accumulator-2" [52 :any "no-axiom form-nth"] [53 :var "lbv"]]]] [54 :if [55 :any "no-axiom <"] [56 :recur [57 :any "no-axiom +"] [58 :call "vs.analyzer/reader-accum-push" [59 :var "acc'2"] [60 :any "no-axiom form-nth"]]] [61 :var "acc'2"]]]] [62 :let "clz" [63 :call "vs.analyzer/zh-loop-site" [64 :var "cl"] [65 :var "l2"] [66 :var "ns"]] [67 :call "vs.analyzer/zh-sp-l3" [68 :call "vs.analyzer/zh-sym" [69 :const :other]] [70 :var "cbv"] [71 :if [72 :any "no-axiom nil?"] [73 :var "cl"] [74 :var "clz"]]]]]]]]]
+cost none :any 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

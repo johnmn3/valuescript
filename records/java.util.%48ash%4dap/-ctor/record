@@ -2,7 +2,6 @@ vs-record 1
 name java.util.HashMap/-ctor
 source src/java/util/HashMap.vs
 span sha256:98336bb12e09830580b299c73b81f369216d4668f1b17016aaa535dd54ace436 498
-order 1
 module fn fn.wasm sha256:d81efbdfb8853243cf8c3eadf93040b81df0910874600bde4e7fb7d48ab34984 759 kind=1 arity=65
 leaf fn 0 "clo-798d2dc6c18c3837"
 leaf fn 1 "clo-6753c943ba6e9316"
@@ -19,4 +18,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

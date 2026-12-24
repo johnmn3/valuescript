@@ -116,8 +116,8 @@ async function supervisor() {
   let mainCode = null;
   const done = new Set();
   // VS_MESH_STATS=1: one line at exit -- wall, each thread's CPU (process.threadCpuUsage, user + system) and the
-  // write window's clock (slab header 53320, i64: every store a program makes into a place bumps it by 65536) as a
-  // count of bumps; vs-mesh prints the same line (L05 C17's measurement)
+  // write window's clock (slab header 53320, i64: a store a program makes into a place bumps it by 65536 while
+  // a write window is open; VS_U1_OFF=wingate counts every store) as a count of bumps; vs-mesh prints the same line (L05 C17's measurement)
   const t0 = Date.now();
   const cpu = {};
   const stats = () => {

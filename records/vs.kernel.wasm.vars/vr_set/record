@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.vars/vr_set
 source src/vs/kernel/wasm/vars.vs
 span sha256:5c0e967f2ec81833fbc4a0bf008bc46e427bf067ddb4dd8a159319a26165bfc8 124
-module kbody k1.body sha256:645425f410af76d1c86e18c106e1c5ca37eeb822f26980cbb23780eeb3e745f8 10 mode=k1
+module kbody k1.body sha256:c95766051d872a7269fb63883fe64d0142a06fd8883849b4f82b1c800be60dfd 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "vr-set"
 layout kernel
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

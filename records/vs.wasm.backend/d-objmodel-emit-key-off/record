@@ -2,14 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-objmodel-emit-key-off
 source src/vs/wasm/backend.vs
 span sha256:b6d1d1a2c6c9ef1526495bc52982d0d8eb9de586598a087bd7278c35c3f949b6 178
-module fn fn.wasm sha256:4d68f1d2791e07e983475540d00c36081ec3e0a22200338d3ea20cf71d62eb10 535 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/objmodel-arm-fi"
-leaf fn 2 "vs.wasm.backend/d-w6k-emit-key-off"
+module fn fn.wasm sha256:6cfbd2a3e8a938f89d881a1c9c3580bdf4c4f30b6dfd74e91cf3955bc93f88ef 578 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 3 "vs.jit-wasm/objmodel-arm-fi"
+leaf fn 4 "vs.wasm.backend/d-w6k-emit-key-off"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-objmodel-emit-key-off" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-w6k-emit-key-off" [2 :var "cx"] [3 :call "vs.jit-wasm/call-arg" [4 :var "node"] [5 :const 1]] [6 :var "env"] [7 :call "vs.jit-wasm/objmodel-arm-fi" [8 :call "vs.wasm.backend/cx-mb" [9 :var "cx"]]]]]
 cost none :callee 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

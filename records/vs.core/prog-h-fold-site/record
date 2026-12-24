@@ -73,9 +73,9 @@ inline vs.core/prog--get--2
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
-type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[[:any :recursive-type] [:any :recursive-type]] [:any :recursive-type]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] [:any :call-any] [:any :recursive-type] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[[:any :call-any] [:any :recursive-type]] [:any :call-any]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]] [:any :call-any] [:any :call-any] [:fn [[] :keyword]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fold-site" ["rf" "slice-fn" "slices" "init" "rerun"] [1 :let "unit" [2 :fn []] [3 :let "runner" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "unit"] [7 :fn []]] [8 :loop [["us" [9 :any "no-axiom vs.core/prog--seq"]] ["acc" [10 :var "init"]]] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :var "acc"] [14 :let "u" [15 :any "no-axiom vs.core/prog--first"] [16 :let "code" [17 :any "no-axiom vs.core/prog--nth--2"] [18 :if [19 :any "no-axiom ="] [20 :any "op call"] [21 :if [22 :any "no-axiom ="] [23 :any "op throw"] [24 :let "r" [25 :any "no-axiom vs.core/rt-call2"] [26 :if [27 :any "no-axiom vs.core/prog-h-reduced?"] [28 :any "no-axiom vs.core/frame-slot-offset"] [29 :recur [30 :any "no-axiom vs.core/prog--next"] [31 :var "r"]]]]]]]]]]]]]
 cost none :any 5
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

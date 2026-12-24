@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/with-facts" ["ctx" "body"] [1 :let "ops" [2 :call "vs.cost.infer/v-filter" [3 :fn []] [4 :call "vs.cost.infer/all-nodes" [5 :var "body"]]] [6 :let "named" [7 :fn []] [8 :let "held" [9 :call "vs.cost.infer/v-cat" [10 :any "op call"] [11 :any "no-axiom get"]] [12 :let "c" [13 :any "no-axiom assoc"] [14 :let "rs" [15 :call "vs.cost.infer/results" [16 :var "body"]] [17 :any "no-axiom assoc"]]]]]]]
 cost none :callee 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

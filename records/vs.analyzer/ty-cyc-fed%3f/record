@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/ty-cyc-fed?" ["ps"] [1 :let "st" [2 :any "no-axiom deref"] [3 :let "sub" [4 :any "no-axiom deref"] [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :let "w" [9 :any "no-axiom nth"] [10 :let "dead" [11 :any "no-axiom nth"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :any "no-axiom some?"] [18 :recur [19 :any "no-axiom +"]] [20 :let "p" [21 :any "no-axiom nth"] [22 :let "ix" [23 :call "vs.analyzer/ty-out-ix" [24 :any "no-axiom nth"]] [25 :if [26 :if [27 :any "no-axiom nil?"] [28 :const :other] [29 :any "no-axiom ="]] [30 :recur [31 :any "no-axiom +"]] [32 :let "o" [33 :call "vs.analyzer/ty-walk-in" [34 :var "sub"] [35 :any "no-axiom nth"]] [36 :if [37 :any "no-axiom string?"] [38 :if [39 :any "no-axiom some?"] [40 :const :other] [41 :recur [42 :any "no-axiom +"]]] [43 :const :other]]]]]]] [44 :const :other]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -8,22 +8,23 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of 41f42cafa21 (landing #20: units 3, 4 and 7 over main 775cfae3270, pair 84d843e7bb4b9a9b;
- * source key 7e6cd14eb228ed6f, engine key f4e752b2bd2e7b56), cross-built on Linux by Agent C 2026-12-17 (clang.wasm
- * AArch64; the cross vs-aot built from 41f42cafa21; VS_AOT_STALL_S=2400, as two module.c files took 900 and 937 s),
- * published to r8-artifacts/engine-native 43f0777d882; gz and zst re-read from GitHub after the push. Its gate is the
- * first `vs upgrade` on a Mac. */
-#define ENGINE_PREBUILT_PIN_COMMIT "43f0777d882fb2c16256346d82c679bb1f1239da"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/43f0777d882fb2c16256346d82c679bb1f1239da"
+/* darwin-aarch64: the pack of e8153743cd (landing #22: E1 window gate, A data stack, C, the counter fix, B assoc chains; pair
+ * 779e4339841e6054; source key 6cfd1700626250c4, engine key f4e752b2bd2e7b56), cross-built on Linux 2026-12-23
+ * (clang.wasm AArch64; VS_AOT_STALL_S=3600; the modules' cross-pack 7360 s in two runs, the object store mostly cold;
+ * 39 of 39 modules, 2827 of 2827 packed objects, all Mach-O arm64), published to
+ * r8-artifacts/engine-native a6dbd3d3532; gz and zst re-read from GitHub after the push. Its gate is the first `vs upgrade` on
+ * a Mac: not run yet. */
+#define ENGINE_PREBUILT_PIN_COMMIT "a6dbd3d353246ce98477c9eeca88da857176543c"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/a6dbd3d353246ce98477c9eeca88da857176543c"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "57c6625a749dd9cd6d935bb3a50df577a8d5e007cc0fcd1fb5b827363844f3a5"
+#define ENGINE_PREBUILT_ZST_SHA256 "cc4cf4ef4aaf1fc0313f51e1457dd75e6afd12a7f596a0054103478b3cfe0ec2"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "7b55a2b67c876becfe454b7e8b807f7ffba73f038050e651f8d1ccd82bf3d02b"
-#define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "add7d0bc8b86f1d24c0d1d25b86f23a015ff1c3d6f527ee239560329a81c9524" /* raw tar 1,188,147,200 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "7e6cd14eb228ed6f"
+#define ENGINE_PREBUILT_GZ_SHA256 "bdca5a99a1809e0df2af559a14a6b5c07ba1917ddc3beeb6ecf06f735af3b859"
+#define ENGINE_PREBUILT_GZ_PARTS "4"
+#define ENGINE_PREBUILT_SHA256 "16e298994b54fa981788bd4d681b45b42932903c2017ddee99b94b0f3e231aae" /* raw tar 1,260,482,560 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "6cfd1700626250c4"
 #define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
@@ -59,20 +60,22 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of 41f42cafa21 (landing #20: units 3, 4 and 7 over main 775cfae3270, pair 84d843e7bb4b9a9b;
- * source key 7e6cd14eb228ed6f, engine key f4e752b2bd2e7b56), built by Agent C 2026-12-17, published to
- * r8-artifacts/engine-native be37d8b3067; gz and zst re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "be37d8b3067f46ba363acbe69eb8f851ad4f70ec"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/be37d8b3067f46ba363acbe69eb8f851ad4f70ec"
+/* linux-x86_64: the pack of e8153743cd (landing #22: E1 window gate, A data stack, C, the counter fix, B assoc chains; pair
+ * 779e4339841e6054; source key 6cfd1700626250c4, engine key f4e752b2bd2e7b56), built 2026-12-23 (build-and-pack 6815 s,
+ * the pack compiler's object store cold). KNOWN FAILURES (PIN.md, "Known gate failures"): gate-fresh-clone pass=30 fail=2
+ * skip=1, detranspile's exit 69 as on the pack of 0a30d4ff7b, and dist-tool over the 45 s limit it then had; 31/1/1 with
+ * the limit raised. Published to r8-artifacts/engine-native 68f687d94dc; gz and zst re-read from GitHub after the push. */
+#define ENGINE_PREBUILT_PIN_COMMIT "68f687d94dc86f2a9ccf47e52c4486789daff710"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/68f687d94dc86f2a9ccf47e52c4486789daff710"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "2f2a54e6284fdfb38f02a5c1be39a4b837b47bf300a86b5dd02f2af2c3e01af7"
-#define ENGINE_PREBUILT_ZST_PARTS "2"
+#define ENGINE_PREBUILT_ZST_SHA256 "cd3c6d77390bfba3f302f77e55042c8ba32ac5ad6b67186e924f5d49b9c8cd67"
+#define ENGINE_PREBUILT_ZST_PARTS "3"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "6df903cb8c3b6c03b9835cb26ec8d1da62b7261793fcdb460841b648ee143747"
+#define ENGINE_PREBUILT_GZ_SHA256 "7fe09f8c14349a30b2fec2165206e49d9885498b3b892ca3d0f34cdd2d14f885"
 #define ENGINE_PREBUILT_GZ_PARTS "4"
-#define ENGINE_PREBUILT_SHA256 "2b24b74cd7f020dd21344d7b70c7829ddbc88327009c9cf933cf84034027526c" /* raw tar 1,252,075,520 B; fetched as .zst or .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "7e6cd14eb228ed6f"
+#define ENGINE_PREBUILT_SHA256 "9c9adeeed37976cfb6ca6e5430136601fcef0c5cb023ba9633bd0633663e80a3" /* raw tar 1,320,693,760 B; fetched as .zst or .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "6cfd1700626250c4"
 #define ENGINE_PREBUILT_ENGINE_KEY "f4e752b2bd2e7b56"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""

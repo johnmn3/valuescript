@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w5-lb-taken-key
+source src/vs/jit_wasm.vs
+span sha256:d867c2ffdf15469b37b162cf6a157efa31c29defcca379c47eff8cca2ab6172c 31
+module fn fn.wasm sha256:ed998a6f6ba4218c4fc35bad7b805226839051b0c8d38e4630099271f256d718 338 kind=1
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-lb-taken-key" [] [1 :const -7055]]
+cost lp c.1 0
+cost lp b.1 0
+cost lp s.1 136
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 136
+cost kept blocks 0
+layout none
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

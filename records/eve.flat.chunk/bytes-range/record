@@ -3,7 +3,7 @@ name eve.flat.chunk/bytes-range
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:edb68f1e079e9d37a75ffc4244b2094e4a220162536d30f04f32a2fd339cede1 177
 module meta meta.wasm sha256:477c9708d5732fcf1ff254d2fa82e97b71c2fbd34fe873a6e8c2808023166bef 915 kind=0
-module fn fn.wasm sha256:94a83d9b5f3bb81090bf16b52d90695bc54513049bad67b3594bba7c96cb8ee4 2952 kind=1 arity=67
+module fn fn.wasm sha256:e4a527213576e6dc21856eccc9abc100a86c0792cec72e1218107474fa91ef76 2952 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/bytes-range"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/bytes-range" ["bs" "start" "end"] [1 :let "n" [2 :op "-" ["raw" "raw"] [3 :var "end"] [4 :var "start"]] [5 :let "out" [6 :call "eve.encoding/make-bytes" [7 :var "n"]] [8 :any "op do"]]]]
 cost none :callee 6
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

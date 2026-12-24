@@ -2,23 +2,29 @@ vs-record 1
 name java.lang.Class/cast!
 source src/java/lang/Class.vs
 span sha256:1f24fda9cfae2128e5327218aff0c7bbc6a13239b24af1618beb342ed77967e6 262
-module fn fn.wasm sha256:2e4bc0553a60f41990904bf585c59bfc73646317c95c441623a3da208aaa13ba 986 kind=1 arity=66
-leaf fn 0 "vs.interop/instance-of?"
-leaf fn 1 "Cannot cast "
-leaf fn 2 "vs.interop/class-name-of"
-leaf fn 3 " to "
-leaf fn 4 "\x02:name"
-leaf fn 5 "get"
-leaf fn 6 "str"
-leaf fn 7 "\x02:vs-type"
-leaf fn 8 "java.lang.ClassCastException"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
+module fn fn.wasm sha256:db7f67caff1bf2399fbc4df3b28a93eb9201a92f4d331344aac7b499203aa641 1800 kind=1 arity=66
+leaf fn 0 "map?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "get"
+leaf fn 3 "java.lang.Class"
+leaf fn 4 "values-equal"
+leaf fn 5 "\x02:name"
+leaf fn 6 "vs.interop/class-name-of"
+leaf fn 7 "vs.interop/linearize"
+leaf fn 8 "empty?"
+leaf fn 9 "first"
+leaf fn 10 "rest"
+leaf fn 11 "Cannot cast "
+leaf fn 12 " to "
+leaf fn 13 "str"
+leaf fn 14 "java.lang.ClassCastException"
+leaf fn 15 "\x02:message"
+leaf fn 16 "\x02:cause"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :name] :string] [:Get t0 [:key :vs-type] t2] [:Join :string t0 t3]] [:fn [[t0 [:or :nil t1]] [:or :nil t1]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Class/cast!" ["c" "obj"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "vs.interop/instance-of?" [8 :var "c"] [9 :var "obj"]]]] [10 :var "obj"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :any "no-axiom str"]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -1,5 +1,4 @@
 =
-nil?
 not
 reader-symbol-name
 reader-symbol-ns
@@ -10,7 +9,6 @@ vs.analyzer-scope/nsc-resolve
 vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer/core-macro-var-name?
 vs.analyzer/core-var?
-vs.analyzer/surface-core-target
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

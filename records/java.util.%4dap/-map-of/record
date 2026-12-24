@@ -2,7 +2,6 @@ vs-record 1
 name java.util.Map/-map-of
 source src/java/util/Map.vs
 span sha256:99f2feb4d0857b35fddebba486a89cbbff6a18b7237598123f17ab0a566b0b44 364
-order 1
 module fn fn.wasm sha256:e8b942a78bc27c2e38dd5fa684ebe8838fa11ad47337be54639c0c10d4ea5503 572 kind=1 arity=65
 leaf fn 0 "clo-93c7984ccaaafd6f"
 leaf fn 1 "vs.core/rt-kvmap-own"
@@ -12,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.Map/-map-of" ["kvs"] [1 :any "no-axiom reduce"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

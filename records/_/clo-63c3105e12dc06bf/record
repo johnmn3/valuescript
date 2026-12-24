@@ -1,0 +1,25 @@
+vs-record 1
+name clo-63c3105e12dc06bf
+source vendor/eve/src/eve/crc32.cljc
+span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
+module clo-63c3105e12dc06bf clo-63c3105e12dc06bf.wasm sha256:a41c8001a06885c5303d505ccccbd0184dd86a928aa035ee739067b5aadafd43 4986 kind=1 cid=clo-63c3105e12dc06bf capc=1 argc=0 arity=65
+leaf clo-63c3105e12dc06bf 0 "vs.core/rt-lng-bits"
+leaf clo-63c3105e12dc06bf 1 "seq"
+leaf clo-63c3105e12dc06bf 2 "chunked-seq?"
+leaf clo-63c3105e12dc06bf 3 "chunk-first"
+leaf clo-63c3105e12dc06bf 4 "vs.core/rt-count-raw"
+leaf clo-63c3105e12dc06bf 5 "vs.core/char-count"
+leaf clo-63c3105e12dc06bf 6 "chunk-buffer"
+leaf clo-63c3105e12dc06bf 7 "vs.core/rt-nth-door"
+leaf clo-63c3105e12dc06bf 8 "vs.core/prog--nth--2"
+leaf clo-63c3105e12dc06bf 9 "vs.core/num-bnot"
+leaf clo-63c3105e12dc06bf 10 "chunk-append"
+leaf clo-63c3105e12dc06bf 11 "chunk"
+leaf clo-63c3105e12dc06bf 12 "chunk-rest"
+leaf clo-63c3105e12dc06bf 13 "clo-7d7bb336f3cbcf6f"
+leaf clo-63c3105e12dc06bf 14 "chunk-cons"
+leaf clo-63c3105e12dc06bf 15 "first"
+leaf clo-63c3105e12dc06bf 16 "rest"
+leaf clo-63c3105e12dc06bf 17 "cons"
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

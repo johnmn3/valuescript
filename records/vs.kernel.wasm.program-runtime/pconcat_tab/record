@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pconcat_tab
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b7d8faa4b7c5768e9c323e2ccc95ccba039cd2248f6362450c65c2f34f963401 1298
-module kbody k1.body sha256:c30986184d8725715db579c044a9c797515623eacdadf5059e2991e32ea99520 244 mode=k1
+module kbody k1.body sha256:2925c475e23bbd5815ab5ed12302f214bdde10d26997612a47b2f80123c0e8a3 244 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -3,7 +3,7 @@ name eve.flat-io/buf-varint
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:efb79fa8a1406ce0a4b7b30359ae6b7d95a221b894b2591759a4cd3dbd6b1029 166
 module meta meta.wasm sha256:4a92306a72124eb531e3f3b41d79861a0ffe6132d31327b0ab784d45ae40c7f4 749 kind=0
-module fn fn.wasm sha256:93fd2f1b1549cab96b4fe878471445d42a1a27fe7925ab05ae0f26d55692f99b 8038 kind=1 arity=66
+module fn fn.wasm sha256:2581b3c884dd71d6c03d8ff3915a31e0eb558fc9f854b6cdf946b86c74fad10f 8046 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-varint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-varint" ["w" "v"] [1 :loop [["v'1" [2 :var "v"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "v'1"] [6 :const 128]] [7 :call "eve.flat-io/buf-u8" [8 :var "w"] [9 :var "v'1"]] [10 :any "op do"]]]]
 cost none :callee 7
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,17 +2,8 @@
 +
 -
 <
-=
-bit-and
-bit-or
 inc
-not
-pr-str
-str
-unsigned-bit-shift-right
 vs.jit.wasm-builder/wasm-buffer-byte
 vs.jit.wasm-builder/wasm-buffer-bytes
-vs.jit.wasm-builder/wasm-buffer-length
 vs.macros/defn-core
 vs.macros/when-core
-vs.wasm.encode/refuse!

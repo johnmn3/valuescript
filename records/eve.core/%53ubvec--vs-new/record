@@ -3,7 +3,7 @@ name eve.core/Subvec--vs-new
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
 order 1000000
-module fn fn.wasm sha256:beeb9ebf0af469e4c19776cb60402199994ff8d75b4a3cfb82ce4b8a1a371154 850 kind=1 arity=68
+module fn fn.wasm sha256:a0da5d35d3e0efd424e4087399f5d43831a1412c588882a2f5cd5704babb773e 771 kind=1 arity=68
 leaf fn 0 "eve.core/Subvec--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--885134282"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/Subvec--vs-new" ["v" "start" "end" "meta"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/do-template-core" ["argv" "expr" "args"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "argv"]] [4 :let "names" [5 :call "vs.macros/m08-arg-names" [6 :var "argv"]] [7 :let "total" [8 :call "vs.form-runtime/formCount" [9 :var "args"]] [10 :loop [["i" [11 :const 0]] ["acc" [12 :call "vs.macros/-acc1" [13 :call "vs.macros/-sym" [14 :const :other]]]]] [15 :if [16 :let "and__0" [17 :any "no-axiom >"] [18 :if [19 :var "and__0"] [20 :any "no-axiom <="] [21 :var "and__0"]]] [22 :recur [23 :any "no-axiom +"] [24 :call "vs.macros/-acc-push" [25 :var "acc"] [26 :call "vs.macros/m08-subst" [27 :var "expr"] [28 :var "names"] [29 :call "vs.macros/m08-row-at" [30 :var "args"] [31 :var "i"] [32 :var "n"]]]]] [33 :call "vs.macros/-make-list" [34 :var "acc"]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

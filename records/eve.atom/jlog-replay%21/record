@@ -3,7 +3,7 @@ name eve.atom/jlog-replay!
 source vendor/eve/src/eve/atom.cljc
 span sha256:decc64601ed05a0eb11c84a203e17075d6941617e1ae6eaa54534bdb679b41fd 2405
 module meta meta.wasm sha256:b70257fac32935bac7e031d019850e6c4351e861f259f4bcd2e746736aebc71d 1411 kind=0
-module fn fn.wasm sha256:b1c62564ba0bef456b5965d789d0915a370432feb8fe7a9c74a46c21fc860ab9 37545 kind=1 arity=67
+module fn fn.wasm sha256:74d858577c1c1682de016f1924f7c1260472f906985f6456ba0d21ffbdade2a9 37545 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-replay!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -160,4 +160,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-replay!" ["root-r" "sio" "log"] [1 :let "vec__0" [2 :call "eve.jlog/recovery-prefix" [3 :var "log"]] [4 :let "seq__0" [5 :any "no-axiom clojure.core/seq"] [6 :let "first__1" [7 :any "no-axiom clojure.core/first"] [8 :let "seq__1" [9 :any "no-axiom clojure.core/next"] [10 :let "anchor" [11 :var "first__1"] [12 :let "recs" [13 :var "seq__1"] [14 :let "e-root" [15 :call "eve.mem/-load-i32" [16 :var "root-r"] [17 :any "op var"]] [18 :any "op do"]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -3,7 +3,7 @@ name eve.encoding/bytes-copy
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:f7381350c49dfabbd668b68bc56788682b963f86f90a9a0bce3f25403fc782d4 192
 module meta meta.wasm sha256:30de61f9c7ed546c5a084888a02463b2e4ef5c67261b08a07841d5c71d60305f 919 kind=0
-module fn fn.wasm sha256:1a26de72423fb532aa6584cdbf877a92e81e68361ee59191abf59dcb9e65eeeb 1845 kind=1 arity=65
+module fn fn.wasm sha256:cfd7594938d0b20c87f1c6d233838129421dca77f9173b10d74915969bdc8aec 1845 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes-copy"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/bytes-copy" ["b"] [1 :call "eve.encoding/copy-of-range" [2 :var "b"] [3 :const 0] [4 :any "no-axiom clojure.core/alength"]]]
 cost none :any 4
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -13,6 +13,7 @@ vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-hold-in?
 vs.jit-wasm/w5-lb-env
 vs.jit-wasm/w5-lb-find
+vs.jit-wasm/w5-lb-pick
 vs.jit-wasm/w5-lb-reads-ok?
 vs.jit-wasm/w5-loop-mts
 vs.jit-wasm/w5-loop-slots

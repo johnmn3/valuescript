@@ -16,9 +16,9 @@ leaf fn 9 "vs.analyzer-scope/bind-scope"
 leaf fn 10 "local"
 leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "reader-symbol-name"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "reader-symbol-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ns-op-name" ["head" "scope" "ns"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom ="]]] [12 :var "and__0"]]] [13 :let "nm" [14 :any "no-axiom reader-symbol-name"] [15 :if [16 :let "and__0'1" [17 :let "or__0'1" [18 :any "no-axiom ="] [19 :if [20 :var "or__0'1"] [21 :var "or__0'1"] [22 :let "or__1" [23 :any "no-axiom ="] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :let "or__2" [28 :any "no-axiom ="] [29 :if [30 :var "or__2"] [31 :var "or__2"] [32 :let "or__3" [33 :any "no-axiom ="] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :let "or__4" [38 :any "no-axiom ="] [39 :if [40 :var "or__4"] [41 :var "or__4"] [42 :any "no-axiom ="]]]]]]]]]]] [43 :if [44 :var "and__0'1"] [45 :let "and__1" [46 :any "no-axiom nil?"] [47 :if [48 :var "and__1"] [49 :any "no-axiom not"] [50 :var "and__1"]]] [51 :var "and__0'1"]]] [52 :var "nm"] [53 :const nil]]] [54 :const nil]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

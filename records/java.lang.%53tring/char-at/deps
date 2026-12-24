@@ -1,7 +1,9 @@
 <
 >=
+char
 count
 java.lang.String/sioobe!
+java.lang.String/units
 nth
 str
 vs.macros/defn-core

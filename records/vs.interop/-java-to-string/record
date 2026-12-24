@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-java-to-string
 source src/vs/interop.vs
 span sha256:719b966302cd27f18a06d6e279bceecc9ae38f184a7967103a10d76cebbfb7b9 845
-module fn fn.wasm sha256:74f13340d9c0a4dcb0dde254b1a6043f39fc5a01bf9c39ac19e81e53a0c509b1 3615 kind=1 arity=65
+module fn fn.wasm sha256:d79a692fa8fd4e96e267a5bf5645937f55b3aeb160be7c1d399a764501ebbe18 3486 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "string?"
 leaf fn 2 "number?"
@@ -19,32 +19,25 @@ leaf fn 12 "vector?"
 leaf fn 13 "set?"
 leaf fn 14 "seq?"
 leaf fn 15 "java.lang.Throwable"
-leaf fn 16 "vs.interop/-isa"
-leaf fn 17 "lookup-value"
-leaf fn 18 "deref"
-leaf fn 19 "vs.interop/linearize"
-leaf fn 20 "set"
-leaf fn 21 "vs.core/rt-win-open"
-leaf fn 22 "vs.core/rt-win-q1"
-leaf fn 23 "vs.core/rt-win-q2"
-leaf fn 24 "assoc"
-leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 26 "contains?"
-leaf fn 27 "\x02:message"
-leaf fn 28 ""
-leaf fn 29 ": "
-leaf fn 30 " "
-leaf fn 31 "\x02:data"
-leaf fn 32 "pr-str"
-leaf fn 33 "@"
-leaf fn 34 "vs.interop/-java-hash"
-leaf fn 35 "number-negative?"
-leaf fn 36 "quot"
-leaf fn 37 "0123456789abcdef"
-leaf fn 38 "subs"
+leaf fn 16 "vs.interop/linearize"
+leaf fn 17 "empty?"
+leaf fn 18 "first"
+leaf fn 19 "rest"
+leaf fn 20 "\x02:message"
+leaf fn 21 ""
+leaf fn 22 ": "
+leaf fn 23 " "
+leaf fn 24 "\x02:data"
+leaf fn 25 "pr-str"
+leaf fn 26 "@"
+leaf fn 27 "vs.interop/-java-hash"
+leaf fn 28 "number-negative?"
+leaf fn 29 "quot"
+leaf fn 30 "0123456789abcdef"
+leaf fn 31 "subs"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t1 :long t2] [:Arith :mul t3 :long t4] [:Arith :quot t5 :long t3] [:Arith :sub :long [:or :nil t0] t6] [:Arith :sub t5 t4 :long] [:Get [:or :nil t0] [:key :data] t7] [:Get [:or :nil t0] [:key :message] [:or :nil :string]] [:Get [:or :nil t0] [:key :vs-type] t8] [:Join :long t10 t11] [:Join :long t11 t1] [:Join :long t9 t10] [:Join t12 :long t9] [:Join t13 t3 t5] [:Join t2 t1 t13] [:Join t6 [:or :nil t0] t12] [:Seqable [:or :nil t0] t14]] [:fn [[[:or :nil t0]] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/-java-to-string" ["x"] [1 :let "cn" [2 :call "vs.interop/class-name-of" [3 :var "x"]] [4 :if [5 :let "or__0" [6 :any "no-axiom string?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom number?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :any "no-axiom boolean?"] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :let "or__3" [21 :any "no-axiom keyword?"] [22 :if [23 :var "or__3"] [24 :var "or__3"] [25 :any "no-axiom symbol?"]]]]]]]]] [26 :any "no-axiom str"] [27 :if [28 :let "and__0" [29 :any "no-axiom map?"] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom not"] [34 :if [35 :var "and__1"] [36 :any "no-axiom not"] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :any "no-axiom str"] [40 :if [41 :let "or__0'1" [42 :any "no-axiom vector?"] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :let "or__1'1" [47 :any "no-axiom set?"] [48 :if [49 :var "or__1'1"] [50 :var "or__1'1"] [51 :any "no-axiom seq?"]]]]] [52 :any "no-axiom str"] [53 :if [54 :call "vs.interop/subclass?" [55 :const :other] [56 :var "cn"]] [57 :let "m" [58 :any "no-axiom get"] [59 :any "no-axiom str"]] [60 :any "no-axiom str"]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

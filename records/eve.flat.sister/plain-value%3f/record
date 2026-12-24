@@ -3,7 +3,7 @@ name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:214d10a293f5c18986917f0f9532b66faccf5ac5d13c015ccd2b803058bc2201 370
 module meta meta.wasm sha256:276fcfc2466c86a49269502d73e12cb05ae0820aaaed6ae4a29dd8724e80e8f9 808 kind=0
-module fn fn.wasm sha256:8b8b9aff7217e54405e996610b8c6ba37fafb14d6bc5d59a9b0c0036c094545f 2625 kind=1 arity=65
+module fn fn.wasm sha256:48e4d8fcd15d43fd5b58378cd96ea11b1d3ccaed90e47b58c62e03749ef0403c 3449 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,30 +28,38 @@ leaf fn 4 "boolean?"
 leaf fn 5 "char?"
 leaf fn 6 "clojure.lang/IPersistentCollection"
 leaf fn 7 "vs.core/prog-h-type-object"
-leaf fn 8 "vs.interop/instance-of?"
-leaf fn 9 "vs.core/prog-h-vs-type"
-leaf fn 10 "/"
-leaf fn 11 "clojure.string/includes?"
-leaf fn 12 "vs.core/rt-typed-kind"
-leaf fn 13 "less-than"
-leaf fn 14 "vs.core/prog-h-struct?"
-leaf fn 15 "vs.interop/class-name-of"
-leaf fn 16 "\x02:vs-type"
-leaf fn 17 "java.lang.Class"
-leaf fn 18 "\x02:name"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "getName"
-leaf fn 21 "vs.interop/invoke"
-leaf fn 22 "vs.core/rt-map?"
-leaf fn 23 "vs.core/rt-get-door"
-leaf fn 24 "vs.core/prog--get--2"
-leaf fn 25 "startsWith"
-leaf fn 26 "clojure.lang."
+leaf fn 8 "map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "java.lang.Class"
+leaf fn 12 "values-equal"
+leaf fn 13 "\x02:name"
+leaf fn 14 "vs.interop/class-name-of"
+leaf fn 15 "vs.interop/linearize"
+leaf fn 16 "empty?"
+leaf fn 17 "first"
+leaf fn 18 "rest"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/prog-h-vs-type"
+leaf fn 21 "/"
+leaf fn 22 "clojure.string/includes?"
+leaf fn 23 "vs.core/rt-typed-kind"
+leaf fn 24 "less-than"
+leaf fn 25 "vs.core/prog-h-struct?"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "getName"
+leaf fn 28 "vs.interop/invoke"
+leaf fn 29 "vs.core/rt-map?"
+leaf fn 30 "vs.core/rt-get-door"
+leaf fn 31 "vs.core/prog--get--2"
+leaf fn 32 "startsWith"
+leaf fn 33 "clojure.lang."
 inline vs.interop/class-of
+inline vs.interop/instance-of?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "startsWith"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.sister/plain-value?" ["x"] [1 :let "or__0" [2 :any "no-axiom nil?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom string?"] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom number?"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom keyword?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom symbol?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom boolean?"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "or__6" [32 :any "no-axiom char?"] [33 :if [34 :var "or__6"] [35 :var "or__6"] [36 :let "and__0" [37 :call "vs.interop/instance-of?" [38 :any "no-axiom vs.core/prog-h-type-object"] [39 :var "x"]] [40 :if [41 :var "and__0"] [42 :let "java-o__" [43 :call "vs.interop/invoke" [44 :call "vs.interop/class-of" [45 :var "x"]] [46 :const :other]] [47 :if [48 :if [49 :any "no-axiom vs.core/rt-map?"] [50 :let "r__gdf1339856549_0" [51 :any "no-axiom vs.core/rt-get-door"] [52 :if [53 :any "no-axiom vs.core/rt-same?"] [54 :any "no-axiom vs.core/prog--get--2"] [55 :var "r__gdf1339856549_0"]]] [56 :const :other]] [57 :call "vs.interop/invoke" [58 :var "java-o__"] [59 :const :other] [60 :const :other]] [61 :any "op interop"]]] [62 :var "and__0"]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

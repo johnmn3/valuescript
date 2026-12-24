@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/coll-keys-vals-heap" ["coll" "col" "who"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :if [7 :any "no-axiom ="] [8 :const nil] [9 :if [10 :any "no-axiom vs.core/coll-jsmap-tagged?"] [11 :any "no-axiom vs.core/-hostless-wall"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom >="] [16 :const nil] [17 :let "e" [18 :any "no-axiom aget"] [19 :if [20 :if [21 :any "op call"] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :const :other]] [26 :const :other]] [27 :any "no-axiom vs.core/-hostless-wall"] [28 :recur [29 :any "no-axiom +"]]]]]]]] [30 :if [31 :any "no-axiom ="] [32 :any "no-axiom vs.core/-hostless-wall"] [33 :any "op throw"]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

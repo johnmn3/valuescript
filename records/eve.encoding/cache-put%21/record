@@ -3,7 +3,7 @@ name eve.encoding/cache-put!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:b1f690be9a60bda38c148fba5c33010ec27e5d7ba57263b3a8f8762504c56da3 94
 module meta meta.wasm sha256:673ce80729000ef598d404b4d81f0f1df4254f5fac65f103042507eb49085af1 777 kind=0
-module fn fn.wasm sha256:0fe024f83ca3700cc133d721de5402a2b06757869ecee22b9b9403bf5cb24d79 870 kind=1 arity=68
+module fn fn.wasm sha256:6e1eced1e06be585debb569f35fc33305a45cf44345541385655e8ac463f549b 791 kind=1 arity=68
 leaf meta 0 "eve.encoding/cache-put!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/cache-put!" ["c" "k" "v" "max"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

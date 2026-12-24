@@ -1,0 +1,11 @@
+*
++
+<
+=
+mmap/i64
+vs.core/prog--persistent!--1
+vs.core/prog--transient--1
+vs.core/prog-h-assoc!
+vs.core/prog-h-lbuf-base
+vs.core/rt-map0
+vs.macros/defn-core

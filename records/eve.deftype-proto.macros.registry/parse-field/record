@@ -3,7 +3,7 @@ name eve.deftype-proto.macros.registry/parse-field
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:ad4dc2e9e0df78dd1b4f2afa85e1d7998d875e1fc9e7aea937fd0edded545d0a 1245
 module meta meta.wasm sha256:e115ff788c24dc2ac6ab441011dc09b8a9c4bb04c905e26e6f12ef1bd0658de5 790 kind=0
-module fn fn.wasm sha256:c2276a39600361db327bd7ee65e1dfb4bdad6c2498146f8251a25f8ef1298497 1842 kind=1 arity=65
+module fn fn.wasm sha256:f293b6bc65df7ddd7f4e3ec1be6d6efe5e4268e6aa605f268a0c77c596f66ef7 1861 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/parse-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 4 "\x02:volatile-mutable"
 leaf fn 5 "\x02:mutable"
 leaf fn 6 "\x02:immutable"
 leaf fn 7 "disj"
-leaf fn 8 "lookup-value"
+leaf fn 8 "make-fn-value"
 leaf fn 9 "keys"
 leaf fn 10 "set"
 leaf fn 11 "\x02:tag"
@@ -41,23 +41,24 @@ leaf fn 19 "apply"
 leaf fn 20 "first"
 leaf fn 21 "\x02:serialized"
 leaf fn 22 "eve.deftype-proto.macros.registry/primitive-types"
-leaf fn 23 "contains?"
-leaf fn 24 "\x02:primitive"
-leaf fn 25 "\x02:eve-type"
-leaf fn 26 "name"
-leaf fn 27 "identity"
-leaf fn 28 "boolean"
-leaf fn 29 "\x02:name"
-leaf fn 30 "\x02:sym"
-leaf fn 31 "\x02:cached?"
-leaf fn 32 "\x02:mutability"
-leaf fn 33 "\x02:type-hint"
-leaf fn 34 "\x02:type-class"
-leaf fn 35 "vs.core/rt-kvmap-own"
+leaf fn 23 "lookup-value"
+leaf fn 24 "contains?"
+leaf fn 25 "\x02:primitive"
+leaf fn 26 "\x02:eve-type"
+leaf fn 27 "name"
+leaf fn 28 "identity"
+leaf fn 29 "boolean"
+leaf fn 30 "\x02:name"
+leaf fn 31 "\x02:sym"
+leaf fn 32 "\x02:cached?"
+leaf fn 33 "\x02:mutability"
+leaf fn 34 "\x02:type-hint"
+leaf fn 35 "\x02:type-class"
+leaf fn 36 "vs.core/rt-kvmap-own"
 inline eve.deftype-proto.macros.registry/primitive-type?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.macros.registry/parse-field" ["field-sym"] [1 :let "m" [2 :any "no-axiom meta"] [3 :let "cached?" [4 :let "r__gdf996056303_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf996056303_0"]]] [10 :let "mutability" [11 :if [12 :let "r__gdf996056303_1" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf996056303_1"]]] [18 :const :other] [19 :if [20 :let "r__gdf996056303_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf996056303_2"]]] [26 :const :other] [27 :const :other]]] [28 :let "hint-keys" [29 :any "no-axiom disj"] [30 :let "type-hint" [31 :any "no-axiom first"] [32 :let "type-class" [33 :if [34 :var "cached?"] [35 :const :other] [36 :if [37 :any "no-axiom nil?"] [38 :const :other] [39 :if [40 :call "eve.deftype-proto.macros.registry/primitive-type?" [41 :var "type-hint"]] [42 :const :other] [43 :const :other]]]] [44 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

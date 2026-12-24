@@ -24,6 +24,7 @@ vs.analyzer-scope/register-refers
 vs.analyzer-scope/spec-opt
 vs.analyzer-scope/string-literal?
 vs.analyzer-scope/sym-or-str
+vs.core/rt-drop-own
 vs.core/rt-str?
 vs.macros/and-core
 vs.macros/cond-core

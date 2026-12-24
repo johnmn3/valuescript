@@ -27,9 +27,9 @@ inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-typed-arg-name
 inline vs.jit-wasm/w5-typed-sigs
-type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil [:tuple :long [:any [:no-summary "vs.analyzer/ty-typed-sigs"]]]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil [:tuple :long [:any :ambiguous]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-typed-sig" ["node" "env"] [1 :if [2 :any "no-axiom not="] [3 :const nil] [4 :let "nm" [5 :call "vs.jit-wasm/uni-callee-name" [6 :var "node"]] [7 :let "sigs" [8 :if [9 :any "no-axiom nil?"] [10 :op "vector" []] [11 :call "vs.jit-wasm/w5-typed-sigs" [12 :var "nm"]]] [13 :let "argc" [14 :call "vs.jit-wasm/ir-call-argc" [15 :var "node"]] [16 :if [17 :any "no-axiom ="] [18 :const nil] [19 :let "as" [20 :loop [["i" [21 :const 0]] ["acc" [22 :op "vector" []]]] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom +"] [27 :any "conj-receiver"]] [28 :var "acc"]]] [29 :loop [["k" [30 :const 0]]] [31 :if [32 :any "no-axiom <"] [33 :let "s" [34 :any "no-axiom nth"] [35 :let "ps" [36 :any "no-axiom nth"] [37 :if [38 :if [39 :any "no-axiom ="] [40 :loop [["i'1" [41 :const 0]]] [42 :if [43 :any "no-axiom <"] [44 :if [45 :let "or__0" [46 :any "no-axiom ="] [47 :if [48 :var "or__0"] [49 :var "or__0"] [50 :any "no-axiom ="]]] [51 :recur [52 :any "no-axiom +"]] [53 :const :other]] [54 :const :other]]] [55 :const :other]] [56 :any "vector-items"] [57 :recur [58 :any "no-axiom +"]]]]] [59 :const nil]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -3,7 +3,7 @@ name eve.thread.descriptor/complete
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:9af124c0b7cbb5e556ae439cb987e18faee039ffc85a39cfcd30763ec158b415 540
 module meta meta.wasm sha256:14712e18a2d8c5a91d707473e1a19e67bb68bd501becf2dd986b72f699605a83 1122 kind=0
-module fn fn.wasm sha256:878b0d201679c1b8ed53ed9fa8c4a6d3de2d77c5138315bb7e7ff597c9bbd85a 1457 kind=1 arity=69
+module fn fn.wasm sha256:f83aa6b714623d5de8436441b4fa67e400aa9a80664740c3a2f7533e501c44be 1364 kind=1 arity=69
 leaf meta 0 "eve.thread.descriptor/complete"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.descriptor/complete" ["d" "token" "ok?" "v" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-equals"] [4 :if [5 :var "and__0"] [6 :let "or__0" [7 :op "identical?" ["any" "any"] [8 :const :other] [9 :let "r__gdf705694356_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf705694356_1"]]]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :op "identical?" ["any" "any"] [19 :const :other] [20 :let "r__gdf705694356_2" [21 :any "no-axiom vs.core/rt-get-door"] [22 :if [23 :any "no-axiom vs.core/rt-same?"] [24 :any "no-axiom vs.core/prog--get--2"] [25 :var "r__gdf705694356_2"]]]]]] [26 :var "and__0"]]] [27 :if [28 :var "ok?"] [29 :any "no-axiom assoc"] [30 :any "no-axiom assoc"]] [31 :var "d"]]]
 cost none :any 3
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

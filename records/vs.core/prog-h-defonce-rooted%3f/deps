@@ -1,6 +1,6 @@
 =
 vs.core/prog--bit-and--2
-vs.core/prog-h-root-stored?
+vs.core/prog-h-has-root?
 vs.core/prog-h-unbound?
 vs.core/rt-fn?
 vs.core/rt-nil?

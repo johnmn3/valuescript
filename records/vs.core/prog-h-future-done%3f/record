@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-future-done?" ["vf"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :let "slot" [4 :any "no-axiom vs.core/prog-h-vfuture-slot"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "st" [8 :any "no-axiom vs.core/prog-h-vfuture-status"] [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom ="] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :any "no-axiom ="]]]]]] [20 :let "st'1" [21 :any "no-axiom vs.core/prog-h-vfuture-slot-poll"] [22 :if [23 :any "no-axiom ="] [24 :let "cst" [25 :any "no-axiom vs.core/prog-h-vfuture-status"] [26 :let "or__0'1" [27 :any "no-axiom ="] [28 :if [29 :var "or__0'1"] [30 :var "or__0'1"] [31 :let "or__1'1" [32 :any "no-axiom ="] [33 :if [34 :var "or__1'1"] [35 :var "or__1'1"] [36 :any "no-axiom ="]]]]]] [37 :any "no-axiom vs.core/prog-h-slot-settled?"]]]]] [38 :const :other]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

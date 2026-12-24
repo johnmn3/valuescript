@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/zl-bail
+source src/vs/analyzer.vs
+span sha256:125786556c6871951291b4aca7ebb91ad682eb30d0e444e783d4c5545d096089 479
+module fn fn.wasm sha256:d4f28b43d15b487918da0ffa3d141271f37af101a6da2c36d679d64e8165fb75 1536 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "values-equal"
+leaf fn 2 "+"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/accumulator-3"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "form-count"
+leaf fn 8 "prog-h-lbuf-st0"
+leaf fn 9 "vs.core"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "prog-h-lbuf-st"
+leaf fn 12 "vs.analyzer/zl-sub"
+inline vs.analyzer/zh-sp-l1
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-vsq
+inline vs.analyzer/zl-cn
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 [:or :nil t3] t4] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-bail" ["x" "cx" "locals" "ns" "acc1"] [1 :let "a" [2 :any "no-axiom form-nth"] [3 :let "j" [4 :any "no-axiom form-nth"] [5 :let "ln" [6 :call "vs.analyzer/zl-cn" [7 :var "cx"]] [8 :let "n" [9 :any "no-axiom -"] [10 :loop [["i" [11 :const 0]] ["st" [12 :call "vs.analyzer/zh-sp-l1" [13 :call "vs.analyzer/zh-sp-vsq" [14 :const :other]]]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom +"] [19 :call "vs.analyzer/zh-sp-l3" [20 :call "vs.analyzer/zh-sp-vsq" [21 :const :other]] [22 :var "st"] [23 :if [24 :any "no-axiom ="] [25 :var "acc1"] [26 :if [27 :any "no-axiom <"] [28 :call "vs.analyzer/zl-sub" [29 :any "no-axiom form-nth"] [30 :var "a"] [31 :var "ln"] [32 :var "locals"] [33 :var "ns"]] [34 :any "no-axiom form-nth"]]]]] [35 :var "st"]]]]]]]]
+cost none :any 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

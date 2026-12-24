@@ -3,7 +3,7 @@ name eve.deftype-proto.macros.registry/field-alignment
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:43980d64dcf8f903730b39634dba1f4ec335491f1271dfcc16d358b0eee63a82 180
 module meta meta.wasm sha256:17240b64b709bd4dc5884e7e66d4d2e1327da51d3bf2ee0436486d32569d85d6 796 kind=0
-module fn fn.wasm sha256:fd18bea6ee36154bccb57aa70f474e11cfb068de64edf79cb2f97601b855084b 1838 kind=1 arity=65
+module fn fn.wasm sha256:19601084e158f918d53d7007d559f044d6b4d0f19fb33f0d5d3fe5d922159be2 1554 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/field-alignment"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.macros.registry/field-alignment" ["type-kw"] [1 :let "case__0" [2 :var "type-kw"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-equals"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom vs.core/num-equals"]]] [10 :const 1] [11 :if [12 :let "or__0'1" [13 :any "no-axiom vs.core/num-equals"] [14 :if [15 :var "or__0'1"] [16 :var "or__0'1"] [17 :any "no-axiom vs.core/num-equals"]]] [18 :const 2] [19 :if [20 :let "or__0'2" [21 :any "no-axiom vs.core/num-equals"] [22 :if [23 :var "or__0'2"] [24 :var "or__0'2"] [25 :any "no-axiom vs.core/num-equals"]]] [26 :const 4] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :const 4] [30 :if [31 :any "no-axiom vs.core/num-equals"] [32 :const 8] [33 :const 4]]]]]]]]
 cost none :any 5
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

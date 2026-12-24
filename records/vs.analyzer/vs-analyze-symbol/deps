@@ -77,7 +77,6 @@ vs.analyzer/reader-symbol
 vs.analyzer/scope-local
 vs.analyzer/starts-with
 vs.analyzer/subs-call-name
-vs.analyzer/surface-core-target
 vs.analyzer/text-core-name
 vs.analyzer/text-full-name
 vs.analyzer/unknown-alias?

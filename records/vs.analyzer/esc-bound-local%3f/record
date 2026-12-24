@@ -4,9 +4,9 @@ source src/vs/analyzer.vs
 span sha256:198571f29d56a9090e4e037f28cc3fc89355e22b1565020efd084f2d80f860a3 144
 module fn fn.wasm sha256:090fe38f09eedd6ecbaa461d83e56df9c8be029ee5512299ef314b2511f0044c 868 kind=1
 leaf fn 0 "vs.analyzer/scope-local"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/esc-bound-local?" ["x" "scope"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :any "no-axiom not"] [10 :var "and__1"]]] [11 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

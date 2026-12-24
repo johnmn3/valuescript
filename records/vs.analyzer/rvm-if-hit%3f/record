@@ -16,9 +16,9 @@ leaf fn 9 "greater-or-equal"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 [:or :nil t4] [:or :nil t5]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t4]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rvm-if-hit?" ["f" "h" "r" "names" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom >"] [5 :let "t" [6 :any "no-axiom form-nth"] [7 :if [8 :if [9 :any "no-axiom form-list?"] [10 :any "no-axiom ="] [11 :const :other]] [12 :let "ih" [13 :any "no-axiom form-nth"] [14 :let "x" [15 :any "no-axiom form-nth"] [16 :let "y" [17 :any "no-axiom form-nth"] [18 :if [19 :if [20 :call "vs.analyzer/rv-usym?" [21 :var "ih"]] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom not"] [25 :const :other]] [26 :const :other]] [27 :if [28 :if [29 :call "vs.analyzer/rv-usym?" [30 :var "x"]] [31 :call "vs.analyzer/rv-usym?" [32 :var "y"]] [33 :const :other]] [34 :if [35 :let "or__0" [36 :any "no-axiom ="] [37 :if [38 :var "or__0"] [39 :var "or__0"] [40 :any "no-axiom ="]]] [41 :if [42 :if [43 :call "vs.analyzer/local-head?" [44 :any "no-axiom reader-symbol-name"] [45 :var "scope"]] [46 :const :other] [47 :any "no-axiom not"]] [48 :any "no-axiom >="] [49 :const :other]] [50 :const :other]] [51 :const :other]] [52 :const :other]]]]] [53 :const :other]]] [54 :const :other]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

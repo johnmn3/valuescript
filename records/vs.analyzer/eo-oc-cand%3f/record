@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer/eo-oc-cand?
 source src/vs/analyzer.vs
 span sha256:a23aa34e474c1ab06be7a69ae9fa6a65bd878b1e56ff6cc244c9ecabca5f50bd 314
-module fn fn.wasm sha256:d62f64574f02bfd827b1460816f79b0a8a873696f7456d7dec248542dab5d921 2046 kind=1
+module fn fn.wasm sha256:1568ff6bdc77c9e4fe1099dd6009519551c8e2efe54e75056d5cd8e53fd1b630 2234 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
 leaf fn 3 "clojure.core"
 leaf fn 4 "volatile!"
 leaf fn 5 "vs.analyzer/form-set?"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "vs.analyzer/zh-fresh-call?"
+leaf fn 6 "vs.analyzer/reader-form-meta-form"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/zh-fresh-call?"
 inline vs.analyzer/eo-core-hn
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/zh-empty-lit?
@@ -20,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/eo-oc-cand?" ["v" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :if [7 :any "no-axiom ="] [8 :let "x" [9 :any "no-axiom form-nth"] [10 :if [11 :call "vs.analyzer/zh-empty-lit?" [12 :var "x"]] [13 :const :other] [14 :call "vs.analyzer/zh-fresh-call?" [15 :var "x"] [16 :call "vs.analyzer/f1-locals0"] [17 :var "ns"]]]] [18 :const :other]] [19 :const :other]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-fmt-bits64" ["v" "k"] [1 :let "hi" [2 :any "no-axiom vs.core/num-ushr"] [3 :let "lo" [4 :op "bit-and" ["raw" "raw"] [5 :var "v"] [6 :const :other]] [7 :let "b" [8 :if [9 :any "no-axiom ="] [10 :const 16] [11 :const 8]] [12 :loop [["h" [13 :var "hi"]] ["l" [14 :var "lo"]] ["out" [15 :const :other]]] [16 :if [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom ="] [20 :const :other]] [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :var "out"]] [25 :let "lq" [26 :any "no-axiom vs.core/rt-floor-div"] [27 :let "d" [28 :any "no-axiom -"] [29 :let "hq" [30 :any "no-axiom vs.core/rt-floor-div"] [31 :let "hr" [32 :any "no-axiom -"] [33 :recur [34 :var "hq"] [35 :any "no-axiom +"] [36 :any "no-axiom vs.core/rt-scat"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

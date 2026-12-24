@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.reader/inst-scan" ["s" "n" "p" "k" "f"] [1 :let "g" [2 :if [3 :any "no-axiom <"] [4 :call "vs.reader/inst-group" [5 :var "s"] [6 :var "n"] [7 :var "p"] [8 :var "k"]] [9 :const nil]] [10 :let "deeper" [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :call "vs.reader/inst-scan" [15 :var "s"] [16 :var "n"] [17 :any "no-axiom nth"] [18 :any "no-axiom +"] [19 :any "conj-receiver"]]] [20 :if [21 :any "no-axiom nil?"] [22 :let "z" [23 :call "vs.reader/inst-zone" [24 :var "s"] [25 :var "n"] [26 :var "p"]] [27 :if [28 :any "no-axiom nil?"] [29 :const nil] [30 :any "vector-items"]]] [31 :var "deeper"]]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

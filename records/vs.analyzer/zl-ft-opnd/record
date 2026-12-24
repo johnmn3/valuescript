@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/zl-ft-opnd
+source src/vs/analyzer.vs
+span sha256:7ce7df85415eec4c24f097a194e255db9227e45b015a39f622a686450a41d717 998
+module fn fn.wasm sha256:c1d089e8eda6870221fa827bcdfb71543330f209b48b7c87680a0277f2551432 4527 kind=1
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-int32?"
+leaf fn 2 "vs.core/rt-litkind"
+leaf fn 3 "values-equal"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "count"
+leaf fn 7 "vs.analyzer/f1-core-head?"
+leaf fn 8 "vs.analyzer/zh-mentions?"
+leaf fn 9 "vs.analyzer/zl-long?"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/zl-count?
+inline vs.analyzer/zl-long-lit?
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2 t3 [:or :nil t4]] [:any [:no-summary "form-nth"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-ft-opnd" ["x" "a" "bv" "G" "l2" "ns"] [1 :if [2 :call "vs.analyzer/zl-long-lit?" [3 :var "x"]] [4 :var "x"] [5 :if [6 :call "vs.analyzer/zl-count?" [7 :var "x"] [8 :var "a"] [9 :var "l2"] [10 :var "ns"]] [11 :const 0] [12 :if [13 :any "no-axiom form-list?"] [14 :if [15 :call "vs.analyzer/zh-mentions?" [16 :var "x"] [17 :var "a"]] [18 :const nil] [19 :if [20 :call "vs.analyzer/zl-long?" [21 :var "x"] [22 :var "G"] [23 :var "a"] [24 :var "l2"] [25 :var "ns"]] [26 :var "x"] [27 :const nil]]] [28 :if [29 :any "no-axiom reader-symbol?"] [30 :if [31 :any "no-axiom nil?"] [32 :let "nm" [33 :any "no-axiom reader-symbol-name"] [34 :let "nv" [35 :any "no-axiom form-count"] [36 :if [37 :any "no-axiom ="] [38 :const nil] [39 :let "q" [40 :loop [["q'1" [41 :const 0]]] [42 :if [43 :any "no-axiom <"] [44 :if [45 :any "no-axiom ="] [46 :var "q'1"] [47 :recur [48 :any "no-axiom +"]]] [49 :const -1]]] [50 :if [51 :any "no-axiom <"] [52 :if [53 :call "vs.analyzer/f1-local?" [54 :var "G"] [55 :var "nm"]] [56 :var "x"] [57 :const nil]] [58 :let "init" [59 :any "no-axiom form-nth"] [60 :if [61 :call "vs.analyzer/zl-long-lit?" [62 :var "init"]] [63 :var "init"] [64 :if [65 :any "no-axiom reader-symbol?"] [66 :if [67 :if [68 :any "no-axiom nil?"] [69 :call "vs.analyzer/f1-local?" [70 :var "G"] [71 :any "no-axiom reader-symbol-name"]] [72 :const :other]] [73 :var "init"] [74 :const nil]] [75 :const nil]]]]]]]]] [76 :const nil]] [77 :const nil]]]]]]
+cost none :callee 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

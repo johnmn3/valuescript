@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/zl-conj?
+source src/vs/analyzer.vs
+span sha256:8eaea4515af4ca09b6f3ecd5b1f56447c2788024ce5436ac524567b929ea365d 132
+module fn fn.wasm sha256:bfd67ecdefa9ed3db2c3e23140fa8fe023ead7cb7af91681ed49af1b506e0d4d 1353 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "conj"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "values-equal"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zh-is?
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-conj?" ["x" "a" "locals" "ns"] [1 :if [2 :call "vs.analyzer/zh-core?" [3 :var "x"] [4 :const :other] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.analyzer/zh-is?" [10 :any "no-axiom form-nth"] [11 :var "a"]] [12 :const :other]] [13 :const :other]]]
+cost none :callee 2
+layout value
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

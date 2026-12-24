@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/wit-parse-alias" ["toks" "pos" "fnm"] [1 :let "name" [2 :call "vs.analyzer/wit-token-text" [3 :call "vs.analyzer/wit-token" [4 :var "toks"] [5 :var "pos"]]] [6 :let "pos1" [7 :call "vs.analyzer/wit-expect" [8 :var "toks"] [9 :call "vs.analyzer/wit-expect" [10 :var "toks"] [11 :var "pos"] [12 :const :other] [13 :const nil] [14 :var "fnm"]] [15 :const :other] [16 :const :other] [17 :var "fnm"]] [18 :let "tp" [19 :call "vs.analyzer/wit-parse-type" [20 :var "toks"] [21 :var "pos1"] [22 :var "fnm"]] [23 :let "pos2" [24 :call "vs.analyzer/wit-match" [25 :var "toks"] [26 :call "vs.analyzer/wit-parse-pos" [27 :var "tp"]] [28 :const :other] [29 :const :other]] [30 :call "vs.analyzer/wit-parse-result" [31 :call "vs.analyzer/accumulator-3" [32 :const :other] [33 :var "name"] [34 :call "vs.analyzer/wit-parse-node" [35 :var "tp"]]] [36 :var "pos2"]]]]]]]
 cost none :callee 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

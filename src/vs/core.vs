@@ -267,6 +267,7 @@
 (declare rt-accpush rt-accvec rt-addr rt-afn rt-aget1 rt-alloc-big rt-alloc-blocks)
 (declare rt-alloc-free-blocks rt-alloc-free-pairs rt-alloc-release-pages rt-alloc-set-id rt-alloc-trace-off rt-alloc-trace-on)
 (declare rt-alloc-trace-read rt-alloc-track-start rt-alloc-track-stop rt-apply rt-arr-kind rt-arr-kind!)
+(declare rt-arr-resize! rt-arr-vec rt-arr-vecs rt-arr-zeros rt-lmap-grow!)
 (declare rt-array-map? rt-array-zipmap rt-atom-mark! rt-atom-meta rt-atom-meta-get rt-atom-meta-set! rt-atom-cas-meta! rt-atom-cas-id!)
 (declare rt-atom-new rt-atom-peek rt-atom-retire! rt-atom-write! rt-bfn-new rt-bigdec?)
 (declare rt-hm-get3)
@@ -279,6 +280,8 @@
 (declare rt-clo? rt-coll-map-dissoc rt-coll-map-has? rt-compare rt-cons-mark! rt-cons?)
 (declare rt-core-var? rt-count rt-cs-split rt-dbl-bits rt-defer-seal! rt-dyn)
 (declare rt-eek-count rt-eek-key-hash rt-epoch-begin rt-epoch-current rt-epoch-end rt-epoch-inc rt-extcid-core rt-extcid-f-active rt-extcid-flags-off rt-extcid-inner-off rt-extcid-sha-off rt-extcid-version rt-extcid-version-off)
+(declare rt-ds-box-i32 rt-ds-escape rt-ds-hits rt-ds-in rt-ds-lit rt-ds-mark rt-ds-misses rt-ds-put rt-ds-release rt-ds-stats)   ;; P4 THE DATA STACK (program_runtime.vs, last rows)
+(declare rt-kvmap-ds rt-setof-ds rt-vec-ds)   ;; THE LITERAL ON THE DATA STACK (the emitter calls these by name)
 (declare rt-epoch-min-safe rt-epoch-pin rt-epoch-readers rt-epoch-swept! rt-epoch-unpin rt-f32)
 (declare rt-fc rt-finite? rt-first-char rt-float? rt-floor-div rt-fn-copy)
 (declare rt-fn? rt-fnth rt-fobj-cst rt-fobj-jxt rt-form-in? rt-form-tag?)
@@ -337,7 +340,7 @@
 (declare rt-var-set! rt-var-set-binding! rt-var-text rt-var? rt-vconj rt-vconj-lin)
 (declare rt-vcount rt-vec-in? rt-vec0 rt-vec? rt-vecform? rt-vfn)
 (declare rt-vfn-call rt-vfn? rt-volatile-new rt-vpop rt-vslice rt-win-fresh?)
-(declare rt-win-open rt-win-q1 rt-win-q2 rt-write rt-xf-arg rt-xf-argn)
+(declare rt-win-close rt-win-open rt-win-q1 rt-win-q2 rt-write rt-xf-arg rt-xf-argn)
 (declare rt-xf-callable rt-xf-kind rt-xf-new rt-xf-new-n rt-xf? rt-xlit rt-xnum-pr)
 (declare rt-xnum? rt-zipmap satisfies seq-chain seq-from seq-from-iterable)
 (declare set-count set-disj-arm set-has-arm shape-registry-from-data shape-registry-to-map slab-struct-alloc)
@@ -6942,6 +6945,110 @@
   (prog--nth--2 s i)
   (throw (prog--ex-info--2 "text cursor: an index inside the text reached the miss" (rt-map0))))
 
+;; THE LONG BUFFER's rows (analyzer.vs zl-loop-site, 2026-12-19): the long array an owned vector accumulator of longs is
+;; built in. It is an ordinary long array (THE RAW ARRAY: 8-byte elements at +24 of the data block its handle names at
+;; +24), made by the row long-array's is made by (the site calls rt-arr-zeros itself: 32 elements, the first capacity it
+;; writes into its loop; a table 64 — 32 index slots, then 16 entries); the frame that made it is its only reader, the loop
+;; writes its elements by address (mmap/i64!) and nothing publishes it. It grows as a builder grows: rt-arr-resize!
+;; gives the SAME handle a longer data block under the store rule (the handle holds the new block and lets the old one
+;; go), and the loop reads the new address back. The emitter names these rows in its purity proof (jit_wasm.vs
+;; w5-sc-lbuf-call?): a loop calls the growth log2(n) times and the vector once, so they cost it no iteration scope.
+;; THE LAST SIZE: 122,877 elements, a data block of 983,040 B — the largest block the allocator gives back
+;; (program_runtime.vs $alloc_sized: a block past it is a run of claimed regions, which nothing frees; MEASURED
+;; 2026-12-19, pair 8b2717b7d6ca5bf5, the buffer doubling without a bound: 100,000 elements took a 1,048,600 B block a
+;; call and kept it). A loop that fills the last size ends with THE STATE (prog-h-lbuf-st0) and the loop as written
+;; goes on from it.
+(defn prog-h-lbuf-base
+  "The address of long buffer b's element 0, as a number."
+  [b]
+  (+ 24 (mmap/i32 (+ (rt-addr b) 24))))
+
+(defn prog-h-lbuf-grow
+  "Long buffer b, full at n elements, made longer in place (its first n elements kept, the rest 0): twice as long, or
+  its last size, 122,877 elements, where twice n would pass that — the two capacities analyzer.vs zl-rw-recur writes
+  into its loop. Answers the address of its element 0, as prog-h-lbuf-base does."
+  [b n]
+  (prog-h-lbuf-base (rt-arr-resize! b (rt-idx (if (< n 61439) (+ n n) 122877)))))
+
+(defn prog-h-lbuf-vec
+  "The vector of long buffer b's first n elements, in order: the value the loop as written answers. An empty buffer's
+  is the empty vector itself, as the loop as written answers its [] untouched — and so that a loop of no trips makes
+  no more blocks than it did as written (MEASURED 2026-12-19, pair 91a4d72e8b862b93, vs.cost.pin: a loop answering
+  its vector at n = 0 made 9 blocks through rt-arr-vec against the as-written bound's 13/2; with none conjed the
+  buffer alone is 5)."
+  [b n]
+  (if (= n 0) (rt-vec0) (rt-arr-vec b (rt-idx n))))
+
+;; THE CHUNKS (analyzer.vs zl-cont-chunks, 2026-12-19): a vector's loop whose buffer is full at its last size goes on
+;; in more long arrays of that size. The directory is an ordinary object array: element 0 the full buffer, each later
+;; element the chunk made when the one before it was full. It holds each by its counted store (prog--aset--3), so when
+;; the loop's frame lets the directory go the chunks go with it, by the counts; no chunk is past the largest block the
+;; allocator gives back. 4,400 slots: a chunk's data block is 983,040 B, so more chunks than that is more than a
+;; 32-bit memory holds.
+(defn prog-h-lbuf-dir
+  "The directory of long buffer b's chunks, b itself its chunk 0."
+  [b]
+  (let [q (prog-h-arr-sized 9 4400)]
+    (prog--aset--3 q 0 b)
+    q))
+
+(defn prog-h-lbuf-next
+  "A fresh chunk — a long array of the last size, 122,877 elements — stored in directory q as the chunk that follows
+  the t elements of the full ones (t a multiple of 122,877). Answers the address of its element 0, as
+  prog-h-lbuf-base does."
+  [q t]
+  (let [c (rt-arr-zeros 4 122877)]
+    (prog--aset--3 q (prog--quot--2 t 122877) c)
+    (prog-h-lbuf-base c)))
+
+(defn prog-h-lbuf-vecs
+  "The vector of every element of directory q's chunks, in order: the t elements of the full ones, then the first n
+  of the chunk after them — the value the loop as written answers."
+  [q t n]
+  (rt-arr-vecs q (rt-idx (prog--quot--2 t 122877)) (rt-idx n)))
+
+;; THE STATE a loop ends with when its buffer is full at its last size: a vector of this mark, then the value each
+;; binding of the loop as written has one iteration on — the recur's arguments, in order; the accumulator's is a
+;; map's with the step taken (prog-h-lmap-map1), a vector's the element the full buffer could not take. The site reads
+;; a map's back into the loop as written and goes on over THE CHUNKS for a vector's (analyzer.vs zl-loop-site). The
+;; mark is this namespace's own atom: no value a program's loop answers holds it first.
+(def prog-h-lbuf-mark (prog--atom--1 (rt-nil)))
+(defn prog-h-lbuf-st0 [] (prog--conj (rt-vec0) prog-h-lbuf-mark))
+(defn prog-h-lbuf-st [s x] (prog--conj s x))
+(defn prog-h-lbuf-st? [r]
+  (if (prog--vector?--1 r) (rt-ident? (prog--nth--3 r 0 (rt-nil)) prog-h-lbuf-mark) false))
+
+;; THE LONG MAP's rows (analyzer.vs zm-rw-step, 2026-12-19): the long array a loop builds an owned long -> long map in —
+;; an open-addressed table whose layout zm-rw-step states and the kernel's rt-lmap-grow! shares. Made, read, grown and
+;; let go as THE LONG BUFFER's array is. Its last size is 16,384 entries (a 524,312 B block; twice that is past the
+;; largest block the allocator gives back), and a loop that fills it ends with THE STATE, as the buffer's does.
+(defn prog-h-lmap-grow
+  "Long table b, full at n entries, made twice as large in place with the entry k -> v added (k is a key it does not
+  hold); answers the address of its element 0, as prog-h-lbuf-base does."
+  [b n k v]
+  (prog-h-lbuf-base (rt-lmap-grow! b (rt-idx n) k v)))
+
+(declare prog-h-assoc! prog--assoc--3)
+(defn prog-h-lmap-map
+  "The map of long table b's n entries (c the entries it has room for): each key assoc'd, in the order the keys first
+  came, with the value it ended with — the value the loop as written answers. Built as ZH builds an owned map: a
+  transient of {} written in place, then persistent! (MEASURED 2026-12-19, pair 8b2717b7d6ca5bf5, with a persistent
+  assoc an entry: 11 us an entry, 1,000 entries 11 ms)."
+  [b n c]
+  (if (= n 0)
+    (rt-map0)   ;; no entry: the empty map itself, no transient made (prog-h-lbuf-vec's rule)
+    (let [e (+ (prog-h-lbuf-base b) (* 16 c))]
+      (loop [j 0 t (prog--transient--1 (rt-map0))]
+        (if (< j n)
+          (recur (+ j 1) (prog-h-assoc! t (mmap/i64 (+ e (* 16 j))) (mmap/i64 (+ e (+ 8 (* 16 j))))))
+          (prog--persistent!--1 t))))))
+
+(defn prog-h-lmap-map1
+  "prog-h-lmap-map's map with k -> v assoc'd: the map the loop as written holds after the step a table full at its
+  last size could not take."
+  [b n c k v]
+  (prog--assoc--3 (prog-h-lmap-map b n c) k v))
+
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:
   (max floor (ceil-div n w)). A K that covers the source (the floor past n included)
@@ -9923,6 +10030,27 @@
           m (prog--meta--1 init)]
       (if (rt-nil? m) p (prog--with-meta--2 p m)))
     r))
+;; THE ASSOC CHAIN (John, 2026-12-23: in-place writes "only where the compiler can prove a single-owner assoc chain";
+;; analyzer.vs ac-* is the compile half, docs/memory-model.md THE ASSOC CHAIN). (assoc (assoc m k1 v1) k2 v2): the inner
+;; answer is an operand of the outer call and has no name, so nothing else can hold it. The site calls prog-h-ac-open for
+;; the first write, prog-h-ac-step for each between and prog-h-ac-last for the last. The first write that changes a
+;; PLAIN map with no metadata takes its transient (prog-h-lin-map?), the rest write that transient in place, and the last
+;; seals it: one map made where each assoc made its own. m itself is never written. As the written calls answer:
+;;   - a write of the value the key already holds answers its map (passoc's rule), so a chain that changes nothing
+;;     answers m, the very object;
+;;   - every other target — nil, a vector, a record, a sorted or flat map, a map with metadata, a set, a deftype, a
+;;     transient the program made — goes through prog--assoc--3, which answers or throws as it always has. A nil's or a
+;;     flat map's first answer is a plain map, and the next write opens it.
+;; Rule 11: the transient is made, written and sealed on one thread and no other frame can name it.
+(defn prog-h-ac-open [m k v]
+  (if (if (prog-h-lin-map? m) (if (rt-kroot? m) (rt-nil? (rt-root-meta m)) false) false)
+    (if (rt-ident? (-c2-get3 m k prog-h-lin-none) v)
+      m
+      (prog-h-assoc! (rt-transient m) k v))
+    (prog--assoc--3 m k v)))
+(defn prog-h-ac-step [t k v] (if (rt-transient? t) (prog-h-assoc! t k v) (prog-h-ac-open t k v)))
+(defn prog-h-ac-last [t k v]
+  (if (rt-transient? t) (prog--persistent!--1 (prog-h-assoc! t k v)) (prog--assoc--3 t k v)))
 (defn prog-h-coll-merge-with [f a0 b0]
   (let [a (if (rt-map? a0) a0 (flat-promote a0)) b (if (rt-map? b0) b0 (flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (rt-nil? b)
@@ -11766,18 +11894,39 @@
 (defn prog--swap!--7 [a f x y z p q] (prog-h-state-swapn a f [x y z p q]))
 (defn prog--swap!--8 [a f x y z p q r] (prog-h-state-swapn a f [x y z p q r]))
 ;; THE STATEMENT ENTRIES — a `swap!` whose value nothing takes (vs.analyzer/vs-stmt-form rewrites it to these): q0 q1 q2
-;; are its WRITE WINDOW (`rt-win-open` `rt-win-q1` `rt-win-q2`, evaluated before the swap's own operands)
+;; are its WRITE WINDOW (`rt-win-open` `rt-win-q1` `rt-win-q2`, evaluated before the swap's own operands). Each closes
+;; the window it was handed (rt-win-close, program_runtime.vs THE WINDOW GATE): the known arm once the write is done, the
+;; others at once, since nothing there reads it. A throw closes nothing, and every later store then advances the clock,
+;; as every store did before the gate.
 (defn prog-h-state-swap-stmt2 [q0 q1 q2 a f]
+  (rt-win-close)
   (if (prog-h-state-known? f)
     (prog-h-state-commit-loop! a f (rt-nil) (rt-nil) 0 true)
     (prog-h-state-swap-loop! a f (rt-nil) (rt-nil) 0 false)))
 (defn prog-h-state-swap-stmt3 [q0 q1 q2 a f x]
   (if (prog-h-state-known? f)
-    (prog-h-state-commit-loop-w! a f x (rt-nil) 1 q0 q1 q2)
-    (prog-h-state-swap-loop! a f x (rt-nil) 1 false)))
+    (let [r (prog-h-state-commit-loop-w! a f x (rt-nil) 1 q0 q1 q2)] (rt-win-close) r)
+    (do (rt-win-close) (prog-h-state-swap-loop! a f x (rt-nil) 1 false))))
 (defn prog-h-state-swap-stmt4 [q0 q1 q2 a f x y]
   (if (prog-h-state-known4? f y)
-    (prog-h-state-commit-loop-w! a f x y 2 q0 q1 q2)
+    (let [r (prog-h-state-commit-loop-w! a f x y 2 q0 q1 q2)] (rt-win-close) r)
+    (do (rt-win-close) (prog-h-state-swap-loop! a f x y 2 false))))
+;; THE STATEMENT ENTRIES WITHOUT A WINDOW (2026-12-22) — a statement `swap!` whose fn the site does not name `conj`,
+;; `assoc` or `assoc-in` (vs.analyzer/stmt-swap-window?): no other known fn writes a value the program handed it
+;; (prog-h-state-own?), so nothing would read a window and none is opened. The test is made again here on the fn's own
+;; name, once: an fn that turns out to be one of the three (a local bound to `conj`) writes its version marked, as a
+;; value-position swap! does.
+(defn prog-h-state-swap-plain2 [a f]
+  (if (prog-h-state-known? f)
+    (prog-h-state-commit-loop! a f (rt-nil) (rt-nil) 0 true)
+    (prog-h-state-swap-loop! a f (rt-nil) (rt-nil) 0 false)))
+(defn prog-h-state-swap-plain3 [a f x]
+  (if (prog-h-state-known? f)
+    (prog-h-state-commit-loop! a f x (rt-nil) 1 (num-equals (num-long (rt-swap-own-kind f)) 0))
+    (prog-h-state-swap-loop! a f x (rt-nil) 1 false)))
+(defn prog-h-state-swap-plain4 [a f x y]
+  (if (prog-h-state-known4? f y)
+    (prog-h-state-commit-loop! a f x y 2 (num-equals (num-long (rt-swap-own-kind f)) 0))
     (prog-h-state-swap-loop! a f x y 2 false)))
 ;; THE DIRECT WRITE (wave 8 paths, reset-direct-write): an ATOM or VOLATILE block whose aux word is empty (rt-atom-meta
 ;; nil: no meta atom yet, or one holding no map) has no validator and no watches, so prog-h-state-aset-body's write
@@ -22401,7 +22550,16 @@
           v
           (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                                    "array element type mismatch")))))))
-(defn prog-h-arr-sized [k n] (rt-arr-kind! (prog-h-coll-mkarr n (prog-h-arr-default k)) k))
+;; a short / int / long / float / double array (kinds 2-6: THE RAW ARRAY) is made raw, its n zeros written once
+;; (rt-arr-zeros, 2026-12-19): MEASURED before, as n pushes of a boxed 0 that rt-arr-kind! then read back, 145 ns an
+;; element (pair 66da11c1468db919). The size is read and refused as prog-h-coll-mkarr reads and refuses it
+(defn prog-h-arr-sized [k n]
+  (if (if (> k 1) (< k 7) false)
+    (let [m (rt-idx n)]
+      (if (< m 0)
+        (throw (prog-h-throwable "java.lang.NegativeArraySizeException" (prog--str--2 "" n)))
+        (rt-arr-zeros k m)))
+    (rt-arr-kind! (prog-h-coll-mkarr n (prog-h-arr-default k)) k)))
 (defn prog-h-arr-from [k s]
   (let [a (rt-accnew)]
     (loop [q (prog--seq s)]
@@ -22830,7 +22988,9 @@
 (defn prog-h-ea-held [h v]
   (if (rt-str? v)
     (let [q0 (rt-win-open) q1 (rt-win-q1) q2 (rt-win-q2)]
-      (if (rt-win-fresh? v q0 q1 q2) v (do (rt-atom-mark! h (js/kr.runtime_deref h)) v)))
+      (let [own (rt-win-fresh? v q0 q1 q2)]
+        (rt-win-close)
+        (if own v (do (rt-atom-mark! h (js/kr.runtime_deref h)) v))))
     v))
 (defn prog-h-ea-aget [h k]
   (let [i (prog-h-int-cast k)   ;; the index cast before the pin: its raise (nil, a non-number, past the int range) holds no pin
@@ -22893,6 +23053,7 @@
   (let [i (rt-idx k)
         q0 (rt-win-open) q1 (rt-win-q1) q2 (rt-win-q2)
         own (rt-win-fresh? v q0 q1 q2)]
+    (rt-win-close)
     (rt-store!)
     (loop []
       (let [e (rt-epoch-pin)

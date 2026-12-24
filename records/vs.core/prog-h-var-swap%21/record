@@ -2,34 +2,26 @@ vs-record 1
 name vs.core/prog-h-var-swap!
 source src/vs/core.vs
 span sha256:52fb0456cc4b9ec428b2087190be43a10837ed4a64db2c147daf64e0691fcf7a 617
-module fn fn.wasm sha256:f0948240c78b8b6ba561c932b90f355648be3542bd608403584eb156a89ad37b 2183 kind=1
+module fn fn.wasm sha256:37bfcf73e53f6f4709b86df6e30dcbcaaaff57bc6027f89e39fb87e565fa8f88 1313 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-var-root"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.core/rt-try1"
-leaf fn 5 "vs.core/rt-swap-add2"
-leaf fn 6 "vs.core/rt-nil?"
-leaf fn 7 "vs.core/rt-try2"
-leaf fn 8 "vs.core/rt-try3"
-leaf fn 9 " vs-try-spread"
-leaf fn 10 "vs.core/rt-var-find"
-leaf fn 11 "vs.core/rt-thrown?"
-leaf fn 12 "vs.core/prog-h-var-validate-fn"
-leaf fn 13 "vs.core/rt-epoch-unpin"
-leaf fn 14 "vs.core/rt-rethrow"
-leaf fn 15 "vs.core/rt-var-cas-root!"
-leaf fn 16 "values-equal"
-leaf fn 17 "vs.core/prog-h-var-notify"
-leaf fn 18 "java.lang.IllegalStateException"
-leaf fn 19 "swap!: CAS retry cap (1000) exhausted"
-leaf fn 20 "vs.core/prog-h-throwable"
-leaf fn 21 "throw-error"
+leaf fn 2 "vs.core/prog-h-state-guarded-apply"
+leaf fn 3 "vs.core/rt-thrown?"
+leaf fn 4 "vs.core/prog-h-var-validate-fn"
+leaf fn 5 "vs.core/rt-try2"
+leaf fn 6 "vs.core/rt-epoch-unpin"
+leaf fn 7 "vs.core/rt-rethrow"
+leaf fn 8 "vs.core/rt-var-cas-root!"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.core/prog-h-var-notify"
+leaf fn 11 "java.lang.IllegalStateException"
+leaf fn 12 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
 inline vs.core/prog-h-state-cap-exhausted
-inline vs.core/prog-h-state-guarded-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-var-swap!" ["v" "f" "x" "y" "n"] [1 :loop [["i" [2 :const 0]]] [3 :let "e" [4 :any "no-axiom vs.core/rt-epoch-pin"] [5 :let "old" [6 :any "no-axiom vs.core/rt-var-root"] [7 :let "r" [8 :any "no-axiom vs.core/prog-h-state-guarded-apply"] [9 :let "nv" [10 :if [11 :any "no-axiom vs.core/rt-thrown?"] [12 :var "r"] [13 :any "no-axiom vs.core/rt-try2"]] [14 :if [15 :any "no-axiom vs.core/rt-thrown?"] [16 :any "op do"] [17 :if [18 :any "no-axiom ="] [19 :any "op do"] [20 :any "op do"]]]]]]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

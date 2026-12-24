@@ -1,24 +1,26 @@
 vs-record 1
 name java.lang.String/char-at
 source src/java/lang/String.vs
-span sha256:42b57aa1b5cc5c315683cffe27840d8e0ae485b8f37223fe422fec407807c31f 254
-module fn fn.wasm sha256:0b35f2939ecb42667d4471cad94b827d15673f4abdf05d82028613c55bf937c8 949 kind=1 arity=66
-leaf fn 0 "count"
-leaf fn 1 "less-than"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "Index "
-leaf fn 4 " out of bounds for length "
-leaf fn 5 "str"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 8 "\x02:message"
-leaf fn 9 "\x02:cause"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "throw-error"
-leaf fn 12 "nth"
-type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0 :string] t1]]]
+span sha256:52418546b27610603b276f76e71f298cb830eec7f8b16f4f67fdaa64c5dee4a3 276
+module fn fn.wasm sha256:ef1ec9bf9bcd0ec85460f7b5306fd61737e34e83090d1a446079470365dfa344 999 kind=1 arity=66
+leaf fn 0 "java.lang.String/units"
+leaf fn 1 "count"
+leaf fn 2 "less-than"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "Index "
+leaf fn 5 " out of bounds for length "
+leaf fn 6 "str"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "nth"
+leaf fn 14 "char"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0 :string] :char]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.lang.String/char-at" ["s" "k"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :let "or__0" [5 :any "no-axiom <"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom >="]]] [10 :call "java.lang.String/sioobe!" [11 :any "no-axiom str"]] [12 :any "no-axiom nth"]]]]
-cost none :any 2
+cost cir [0 :defn "java.lang.String/char-at" ["s" "k"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :any "no-axiom count"] [6 :if [7 :let "or__0" [8 :any "no-axiom <"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom >="]]] [13 :call "java.lang.String/sioobe!" [14 :any "no-axiom str"]] [15 :any "no-axiom char"]]]]]
+cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

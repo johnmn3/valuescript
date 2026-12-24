@@ -3,7 +3,7 @@ name eve.list/list->host-value
 source vendor/eve/src/eve/list.cljc
 span sha256:e2595b85993ad657b6e4bf1c6f621f59991e343eae6c37dfcdc11a8a61fe8755 495
 module meta meta.wasm sha256:a74cf2746e7ea8c2635c2a0a82f782b0afad0c4095ba7bfd2d9d57ad06735ff7 1000 kind=0
-module fn fn.wasm sha256:07c98a9a41d4a0023e0ac112100de2b3c787549ecc54a4623eeb743b882a4831 14171 kind=1 arity=66
+module fn fn.wasm sha256:7f7c5c285cff003008872afbcb269cee5a46a1fbfbdc68204a772ded598da07b 14171 kind=1 arity=66
 leaf meta 0 "eve.list/list->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/list->host-value" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.list/read-list-header" [3 :var "sio"] [4 :var "header-off"]] [5 :let "cnt" [6 :any "no-axiom clojure.core/nth"] [7 :let "head-off" [8 :any "no-axiom clojure.core/nth"] [9 :let "list__h8" [10 :any "op var"] [11 :loop [["off" [12 :var "head-off"]] ["i" [13 :const 0]] ["acc" [14 :op "vector" []]]] [15 :if [16 :let "or__0" [17 :any "no-axiom vs.core/num-ge"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom =="]]] [22 :any "no-axiom apply"] [23 :recur [24 :call "eve.list/read-node-next" [25 :var "sio"] [26 :var "off"]] [27 :op "inc" ["raw"] [28 :var "i"]] [29 :op "conj" ["any" "any"] [30 :var "acc"] [31 :call "eve.list/read-node-value" [32 :var "sio"] [33 :var "off"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

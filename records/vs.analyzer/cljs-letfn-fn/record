@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/cljs-letfn-fn" ["spec"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/__vs-jsConcat" [3 :call "vs.analyzer/accumulator-2" [4 :call "vs.analyzer/reader-symbol" [5 :const :other]] [6 :any "no-axiom form-nth"]] [7 :call "vs.analyzer/form-slice" [8 :var "spec"] [9 :const 1]]]]]
 cost none :callee 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -37,9 +37,9 @@ leaf fn 30 "vs.core/prog-h-doc-meta"
 leaf fn 31 "vs.core/rt-var-cas-meta!"
 inline vs.core/prog--list--1
 inline vs.core/prog-h-doc-meta-of
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-var-meta"]]]]
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-var-root"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-var-meta" ["v"] [1 :let "m" [2 :any "no-axiom vs.core/rt-var-meta"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "t" [6 :any "no-axiom vs.core/rt-var-text"] [7 :let "k" [8 :any "no-axiom vs.core/prog-h-misc-bidx"] [9 :if [10 :any "no-axiom <"] [11 :var "m"] [12 :let "ns" [13 :any "no-axiom vs.core/rt-ssub"] [14 :let "nm" [15 :any "no-axiom vs.core/rt-ssub-r"] [16 :let "m1" [17 :any "no-axiom vs.core/rt-kvmap-own"] [18 :let "m2" [19 :any "no-axiom vs.core/prog-h-doc-meta-of"] [20 :if [21 :any "no-axiom ="] [22 :var "m2"] [23 :any "no-axiom vs.core/rt-var-meta"]]]]]]]]] [24 :var "m"]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -24,6 +24,7 @@ vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-passoc
 vs.core/rt-store!
+vs.core/rt-win-close
 vs.core/rt-win-fresh?
 vs.core/rt-win-open
 vs.core/rt-win-q1

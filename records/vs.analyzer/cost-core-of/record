@@ -46,4 +46,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer/cost-core-of" ["qn" "fnnode"] [1 :let "n" [2 :call "vs.analyzer/cost-anode" [3 :var "fnnode"]] [4 :if [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "op interop-prop"] [9 :const :other] [10 :any "no-axiom not"]] [11 :const :other]] [12 :let "ps0" [13 :call "vs.analyzer/cost-list" [14 :any "op interop-prop"] [15 :fn []]] [16 :let "ts" [17 :call "vs.analyzer/ty-slot-types" [18 :var "qn"] [19 :any "no-axiom count"]] [20 :let "lu__retf458971593_0" [21 :any "vector-items"] [22 :any "op do"]]]] [23 :const nil]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

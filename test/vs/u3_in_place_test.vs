@@ -42,12 +42,30 @@
 (defn keep-seed [n] (let [s (empty-acc) s (conj s :seed)] [(loop [i 0 v s] (if (< i n) (recur (inc i) (conj v i)) (count v))) s]))
 (defn keep-old [] (let [v0 (empty-acc) v1 (conj v0 1)] [v0 v1]))
 
+;; the same loop handing its accumulator out: the result is a persistent vector of its own, the seed as it was
+(defn keep-seed-out [n] (let [s (empty-acc) s (conj s :seed)] [(loop [i 0 v s] (if (< i n) (recur (inc i) (conj v i)) v)) s]))
+
+;; RETIRED 2026-12-18, with THE EXIT THAT ONLY READS (analyzer.vs zh-exit): this test ended
+;;   (let [[_ n0] (allocs #(floor 10000)) [_ n] (allocs #(keep-seed 10000))] (is (> n n0) "the shared seed's loop path-copies"))
+;; and the row never measured a path copy. MEASURED on the shipped pair 84d843e7bb4b9a9b: the warm floor 344 allocations,
+;; keep-seed 350 — the loop already ran in place over a copy of the seed (P9, zh-init-ok?: (transient s) copies s's
+;; items), and the 6 were its exit's (persistent! v) for (count v). A path copy of 10,000 conj is thousands. Now the exit
+;; that only counts builds no persistent vector: 25 allocations, under the floor, and the row read red for doing less
+;; work. What the NEGATIVE promises — the seed the caller still reads is never written, whatever the loop does with its
+;; own copy — is the rows below: the seed after a loop that counts, and after a loop that hands its accumulator out.
 (deftest a-shared-seed-stays-persistent
   (is (= [10001 [:seed]] (keep-seed 10000)) "the seed is unchanged")
   (is (= [[] [1]] (keep-old)) "a value used after it was consumed is not updated in place")
-  (let [[_ n0] (allocs #(floor 10000))
-        [_ n] (allocs #(keep-seed 10000))]
-    (is (> n n0) "the shared seed's loop path-copies")))
+  (let [[r s] (keep-seed-out 3)]
+    (is (= [:seed 0 1 2] r))
+    (is (= [:seed] s) "the seed is unchanged when the loop hands its accumulator out")
+    (is (vector? r))
+    (is (= [:seed 0 1 2 9] (conj r 9)))
+    (is (= [:seed 0 1 2] r) "the result handed out is a persistent value")
+    (is (= [:seed] s)))
+  (let [[r s] (keep-seed-out 10000)]
+    (is (= 10001 (count r)))
+    (is (= [:seed] s))))
 
 ;; ── drops balanced (lu_frees_test's form: lap vs.memstat around n iterations, bound the bytes KEPT per iteration)
 (def n 2000)

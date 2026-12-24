@@ -3,7 +3,7 @@ name eve.hamt-util/bitpos
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:e1f91ed961125927b596f74da08a3105c301b5d07281ad42ae30a8f71eb83068 153
 module meta meta.wasm sha256:06eff177c1652d9368e29666c971f5f0ed5a7f374bf5b0e84d7dfa879e9572e0 999 kind=0
-module fn fn.wasm sha256:e29bd38433946344905c1e7b35c6acc0b8922fcbd9d27685d4c93b92cd25311f 1254 kind=1 arity=66
+module fn fn.wasm sha256:bd02594ae555428ebd9d2814e3daa2e4a5f57bf7af3ba75c443df50d8307dfb9 1232 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/bitpos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.hamt-util/bitpos" ["kh" "shift"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

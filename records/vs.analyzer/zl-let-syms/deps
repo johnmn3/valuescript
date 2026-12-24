@@ -1,0 +1,11 @@
++
+<
+form-count
+form-nth
+reader-symbol-name
+vs.analyzer/zl-long?
+vs.analyzer/zl-syms
+vs.analyzer/zl-with
+vs.analyzer/zl-without
+vs.macros/add-binding-locals
+vs.macros/defn-core

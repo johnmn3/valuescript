@@ -2,22 +2,9 @@ vs-record 1
 name eve.vec/__form48
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-order 1
-module meta meta.wasm sha256:68ecb92afcf4dcd78d748bca47c5b4b4a376bb3240cec846ff3c4c1c2b8b9224 859 kind=0
-leaf meta 0 "eve.vec/->TransientEveVector"
+module meta meta.wasm sha256:03406683d7c194eb2cc4af8fda49b252e901f967b0a22bca038d32b3b01390a2 482 kind=0
+leaf meta 0 "eve.vec/->transient-vec"
 leaf meta 1 "make-fn-value"
-leaf meta 2 "identity"
-leaf meta 3 "eve.vec/TransientEveVector"
-leaf meta 4 "\x01eve.vec\x00TransientEveVector"
-leaf meta 5 "clo-86af846599149ec6"
-leaf meta 6 "\x02:mode"
-leaf meta 7 "\x02:protocol"
-leaf meta 8 "\x02:method"
-leaf meta 9 "\x02:field-map"
-leaf meta 10 "\x01IPrintWithWriter"
-leaf meta 11 "\x01-pr-writer"
-leaf meta 12 "zipmap"
-leaf meta 13 "eve.type-readers/register!"
-inline eve.type-readers/require-fields!
+leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9 diverged=d7b48382e02f9223a1ab9c1c476cfbff14db15d1a6437c0acdfd060a26d29257
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

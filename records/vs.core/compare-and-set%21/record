@@ -7,9 +7,9 @@ leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/prog--compare-and-set!--3"
 leaf fn 2 "compare-and-set!"
 leaf fn 3 "vs.core/prog-h-iatom-cas"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-ssub"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/compare-and-set!" ["atm" "oldval" "newval"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :any "no-axiom vs.core/prog--compare-and-set!--3"] [4 :any "no-axiom vs.core/prog-h-iatom-cas"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

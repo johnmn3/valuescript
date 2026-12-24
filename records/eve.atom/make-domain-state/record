@@ -3,7 +3,7 @@ name eve.atom/make-domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:b67463a5d4a66f544ea28f4fd4cb93bf0de78fc70bf8be542a8a8d3b6fb9637c 1685
 module meta meta.wasm sha256:f3553e46b961b806a27ad426e944237fc3a11ff73fbc0552230e2c6b3e72e68c 900 kind=0
-module fn fn.wasm sha256:beb70d4e5afb248c2548ad6fe01ed066697d2371051b09341b15abe17f0c50d6 1609 kind=1 arity=70
+module fn fn.wasm sha256:5dacaa962995c4d984f04791e6d2ba5eef5c24536ac090bb04dd23aaab9e8e10 1502 kind=1 arity=70
 leaf meta 0 "eve.atom/make-domain-state"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/make-domain-state" ["root-r" "rmap-r" "sio" "base-path" "slot-idx" "heartbeat"] [1 :let "ds" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

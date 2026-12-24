@@ -10,7 +10,6 @@ vs.core/lazy-seq?
 vs.core/print-lazy
 vs.core/prog-h-pr-reduced
 vs.core/prog-h-reduced?
-vs.core/prog-h-var-text
 vs.core/rt-ch-pr
 vs.core/rt-char?
 vs.core/rt-kw-str
@@ -19,6 +18,7 @@ vs.core/rt-mnum-pr
 vs.core/rt-mnum?
 vs.core/rt-ns-text
 vs.core/rt-ns?
+vs.core/rt-var-text
 vs.core/rt-var?
 vs.core/rt-xnum-pr
 vs.core/rt-xnum?

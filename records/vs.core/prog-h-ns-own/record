@@ -1,46 +1,28 @@
 vs-record 1
 name vs.core/prog-h-ns-own
 source src/vs/core.vs
-span sha256:c39b55baee80ceb503443b53466c1436517a71380a40d00ec1294bd66e737dbe 2343
-module fn fn.wasm sha256:20465219494e631a5d3f4b8a2042a03dcda667bc7654eac05606a21f58213710 3985 kind=1
+span sha256:ff6c7dc5a7c14a908830a79507ad2604474ebebe2bd9addcc77e0f1bed31d6dc 353
+module fn fn.wasm sha256:7926e7a58b1e279cbd061f453104accad027b37e9651057562cfca7f58e013b7 1303 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
-leaf fn 2 " vs-core-macro-set"
-leaf fn 3 "vs.core/rt-var-find"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 " vs-core-macros"
-leaf fn 6 "-> ->> .. amap and areduce as-> assert binding bound-fn case comment cond cond-> cond->> condp declare definline definterface defmacro defmethod defmulti defn defn- defonce defprotocol defrecord defstruct deftype delay doseq dosync dotimes doto extend-protocol extend-type fn for future gen-class gen-interface if-let if-not if-some import io! lazy-cat lazy-seq let letfn locking loop memfn ns or proxy proxy-super pvalues refer-clojure reify some-> some->> sync time when when-first when-let when-not when-some while with-bindings with-in-str with-loading-context with-local-vars with-open with-out-str with-precision with-redefs"
-leaf fn 7 " "
-leaf fn 8 "vs.core/rt-cs-split"
-leaf fn 9 "vs.core/rt-var-set!"
-leaf fn 10 "vs.core/rt-setof"
-leaf fn 11 "vs.core/prog--contains?--2"
-leaf fn 12 "vs.core/rt-nil"
-leaf fn 13 "vs.core/prog-h-ns-db"
-leaf fn 14 "nss"
-leaf fn 15 "vs.core/rt-map0"
-leaf fn 16 "vs.core/-c2-get3"
-leaf fn 17 "cohost.core"
-leaf fn 18 "interns"
-leaf fn 19 "vs.core/rt-map?"
-leaf fn 20 "vs.core/rt-mksym2"
-leaf fn 21 "vs.core/rt-var?"
-leaf fn 22 "vs.core/rt-var-name"
-leaf fn 23 " vs-svc-arm"
-leaf fn 24 "vs.core/rt-call1"
-leaf fn 25 "vs.core/prog-h-core-name?"
-leaf fn 26 "vs.core/rt-var-named"
-leaf fn 27 "/"
-leaf fn 28 "vs.core/rt-scat"
-leaf fn 29 "vs.core/prog-h-doc-find"
-leaf fn 30 "unmapped"
-inline vs.core/prog-h-core-macro?
-inline vs.core/prog-h-name-var
+leaf fn 2 "vs.core/prog-h-core-name?"
+leaf fn 3 "vs.core/rt-var-named"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/prog-h-ns-db"
+leaf fn 6 "nss"
+leaf fn 7 "vs.core/rt-map0"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "interns"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "vs.core/rt-mksym2"
+leaf fn 13 "/"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/prog-h-doc-find"
 inline vs.core/prog-h-ns-get
-inline vs.core/prog-h-var-minted
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] t0] [:any [:no-summary "vs.core/rt-var-named"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-ns-own" ["nm" "n"] [1 :if [2 :any "no-axiom ="] [3 :let "cv" [4 :if [5 :any "no-axiom vs.core/prog-h-core-macro?"] [6 :any "no-axiom vs.core/rt-nil"] [7 :let "v" [8 :any "no-axiom vs.core/-c2-get3"] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :any "no-axiom vs.core/rt-nil"] [12 :any "no-axiom vs.core/prog-h-var-minted"]]]] [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :if [16 :any "no-axiom vs.core/prog-h-core-name?"] [17 :any "no-axiom vs.core/rt-var-named"] [18 :any "no-axiom vs.core/rt-nil"]] [19 :var "cv"]]] [20 :let "v'1" [21 :any "no-axiom vs.core/-c2-get3"] [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :let "qn" [25 :any "no-axiom vs.core/rt-scat"] [26 :if [27 :if [28 :if [29 :any "no-axiom vs.core/rt-nil?"] [30 :any "no-axiom vs.core/rt-nil?"] [31 :const :other]] [32 :const :other] [33 :any "no-axiom vs.core/prog--contains?--2"]] [34 :any "no-axiom vs.core/rt-nil"] [35 :any "no-axiom vs.core/prog-h-name-var"]]] [36 :any "no-axiom vs.core/prog-h-var-minted"]]]]]
+cost cir [0 :defn "vs.core/prog-h-ns-own" ["nm" "n"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom vs.core/prog-h-core-name?"] [5 :any "no-axiom vs.core/rt-var-named"] [6 :any "no-axiom vs.core/rt-nil"]] [7 :let "v" [8 :any "no-axiom vs.core/-c2-get3"] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :let "qn" [12 :any "no-axiom vs.core/rt-scat"] [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :any "no-axiom vs.core/rt-nil"] [16 :any "no-axiom vs.core/rt-var-named"]]] [17 :var "v"]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

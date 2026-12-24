@@ -1,10 +1,4 @@
-<
-<=
-nil?
 vs.interop/-own-method
 vs.interop/class-name-of
 vs.interop/subclass?
-vs.macros/and-core
-vs.macros/cond-core
 vs.macros/defn-core
-vs.macros/or-core

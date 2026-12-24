@@ -3,7 +3,7 @@ name eve.vec/dispose!
 source vendor/eve/src/eve/vec.cljc
 span sha256:e05c7dba7a602a0c7a89f1c7a36209dca76abf7ac5a9039efde0e158e0266efb 372
 module meta meta.wasm sha256:d250fd672180ec600825877dc8f99de0b1ccc9059195728d436d4fb1dea38b52 993 kind=0
-module fn fn.wasm sha256:2e33f552c39b12f54d67296023ec4aa858a5219c015a2d978880724e8e3507d7 3731 kind=1 arity=65
+module fn fn.wasm sha256:9002a86b8d5fff28ad66113c88d935ad78cb45868ab9cffa9f573c54af5f18ea 3731 kind=1 arity=65
 leaf meta 0 "eve.vec/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/dispose!" ["eve-vec"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "eve-vec"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

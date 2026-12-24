@@ -116,6 +116,17 @@ Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` 
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
 `-e` forms).
 
+## Known gate failures
+
+A row listed here is red on a pinned pack for the reason given. Any other red row is not pinned.
+
+| row | packs | why it is not the pack | evidence |
+|---|---|---|---|
+| `detranspile` (exit 69) | linux-x86_64 of `41f42cafa21`, `0a30d4ff7b`, `e8153743cd` | the wasm reading is not ported to the native front, and the verb says so | the gate's log |
+| `dist-tool` (timed out after 45 s) | linux-x86_64 of `e8153743cd` | on an empty cache `vs dist` first runs the benchmark board once, about 45 s of fixed work, so the 45 s limit measured the machine; nothing is compiled. Accepted by John, 2026-12-23. The limit is 60 s since that day | same box, 2026-12-23: `vs dist` alone 44.9 s (new) and 48.6 s (the shipped pack of `0a30d4ff7b`); inside the gate with the limit raised 46.8 s and 45.8 s, both packs then 31 pass, 1 fail, 1 skip. At 45 s: the new pack failed the row 3 runs of 3, the shipped pack passed its 1 run |
+
+A cross-built `darwin-aarch64` pack has no gate result until the first `vs upgrade` on a Mac.
+
 ## Every pack ships a .zst (2026-12-13)
 
 `pack.sh` refuses to pack without `zstd`, removes this host's old compressed files and parts from the dest dir, and

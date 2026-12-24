@@ -3,7 +3,7 @@ name eve.flat.chunk/write-typetab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:364a39521a1dcc325c6ca4a64c53c23fa9b42ca4b621fab9b62c730fd9b18b9d 583
 module meta meta.wasm sha256:16044bf9595bcfcc26bddba7657ea9b809c3b3c258eb44c48711156f8f7c09fc 823 kind=0
-module fn fn.wasm sha256:a74d8edb7c16bc513cb5b2b22bae9ef734808babf184c20a4fbd47f0f0582d6a 10949 kind=1 arity=66
+module fn fn.wasm sha256:18271d604d63db1b8181554ea8b467d6c7652249b826bb528094ce88e341ef9a 10523 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/write-typetab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -98,4 +98,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/write-typetab!" ["w" "cx"] [1 :let "types" [2 :let "r__gdf1833541585_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1833541585_0"]]] [8 :any "op do"]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

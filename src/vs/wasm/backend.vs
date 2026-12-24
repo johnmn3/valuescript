@@ -2531,17 +2531,31 @@
   (loop [i 0 acc (call-fi cx (jw/wu-fi-vc) (cu/dsl-list0))]
     (if (< i n) (recur (inc i) (call-fi cx (jw/wu-fi-vj) (cu/dsl-list2 acc (d-host-operand cx (item i) env)))) acc)))
 
+(defn d-emit-dslit
+  "w5-emit-dslit: THE LITERAL ON THE DATA STACK (jit_wasm.vs) — rt-ds-put(x0, rt-ds-put(x1, … rt-ds-put(x_{n-1},
+   rt-ds-lit(n)))), whose evaluation order is the byte emitter's: the items in order, the run, the puts from the last"
+  [cx node env]
+  (let [a (jw/w5-dslit-vec node) n (jw/ir-vec-count a) poff (jw/wasm-intern-str "vs.core/rt-ds-put")
+        items (cu/form-range n (fn [i] (d-host-operand cx (jw/vec-item a i) env)))
+        run (loop [i (dec n) acc (dcall-form cx (cu/dsl-list1 n) (jw/wasm-intern-str "vs.core/rt-ds-lit") (jw/wu-fi-d1))]
+              (if (>= i 0)
+                (recur (dec i) (dcall-form cx (cu/dsl-list2 (cu/form-nth items i) acc) poff (jw/wu-fi-d2)))
+                acc))]
+    (cu/pair (dcall-form cx (cu/dsl-list1 run) (jw/wasm-intern-str (jw/w5-dslit-name node env)) (jw/wu-fi-d1)) host-type)))
+
 (defn d-emit-vector
   "wuni-emit-vector: a vector literal — vec_create, then vec_conj_off per element; THE VECTOR LITERAL IN ONE CALL
    (jit_wasm.vs): one to six items, none a temporary (jw/w5-vlit-n), as the arguments of vs.core/rt-vec-lit/<n> through
    u.d<n>, the name leaf last"
   [cx node env]
-  (let [vn (jw/w5-vlit-n node)
+  (let [vn (jw/w5-vlit-n node env)
         noff (if (> vn 0) (jw/w5-vlit-off) -1)]
     (if (>= noff 0)
       (cu/pair (dcall-form cx (cu/form-range vn (fn [i] (d-host-operand cx (jw/vec-item node i) env))) noff (jw/w5-vlit-ufi vn))
                host-type)
-      (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type))))
+      (if (jw/w5-dslit? node env)
+        (d-emit-dslit cx node env)
+        (cu/pair (conj-all cx env (jw/ir-vec-count node) (fn [i] (jw/vec-item node i))) host-type)))))
 
 (defn d-emit-set
   "wuni-emit-set: a set literal — its element vector, then one u.d1 call of `set` over it (w5-emit-dcall: the name
@@ -3129,7 +3143,7 @@
   [cx node env rt b]
   (let [mb (cx-mb cx)
         rmt (jw/w5-lb-rmt node env rt)
-        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
+        carry (jw/w5-lb-carry mb env)
         lbs (lsym (jw/windex mb b))
         out (cu/fresh-label "B")
         skip (cu/fresh-label "S")
@@ -4779,10 +4793,13 @@
         (some? (jw/w5-typed-site mb node env))
           (let [ts (jw/w5-typed-site mb node env)] (d-emit-typed-call cx node env (nth ts 0) (nth ts 1) noff))
         ;; THE ARGUMENT LITERAL (jw/w5-kvlit-k): a short map literal's 2k items, the arguments of rt-kvmap-own/<2k>
-        (> (jw/w5-kvlit-k node) 0)
-          (let [k (jw/w5-kvlit-k node) a (jw/call-arg node 0)]
+        (> (jw/w5-kvlit-k node env) 0)
+          (let [k (jw/w5-kvlit-k node env) a (jw/call-arg node 0)]
             (cu/pair (dcall-form cx (cu/form-range (* 2 k) (fn [i] (d-host-operand cx (jw/vec-item a i) env)))
                          noff (jw/w5-kvlit-ufi k)) host-type))
+        ;; THE LITERAL ON THE DATA STACK (jw/w5-dslit?): a wider map literal, or a set literal
+        (jw/w5-dslit? node env)
+          (d-emit-dslit cx node env)
         (and (= name "str") (> argc 6) (or (> argc 8) (< (jw/w5-wide-fi-d env) 0)))
           (d-emit-str-runs cx node env noff argc 6)
         (jw/w5-wide-jsobj? node argc)
@@ -4932,6 +4949,59 @@
                                                             (cu/dsl-list4 'wasm/i32-load ts :offset 16) (int-form k))
                                               (d-emit-test-generic cx test env))))))
 
+(defn d-ident-opd "operand i of an identical test, as its DSL form (a local or a keyword literal: re-read freely)"
+  [cx test i env] (cu/pair-form (d-emit-typed cx (jw/call-arg test i) env)))
+
+(defn d-ident-kw-ne
+  "jw/w5-emit-ident-kw-ne: non-zero when x (operand xi) cannot be = the keyword block K (operand ki) — no keyword
+   block, another byte count, or other first min(count, 4) text bytes"
+  [cx test xi ki env]
+  (cu/dsl-list3 'wasm/bit-or
+    (cu/dsl-list3 'wasm/bit-or
+      (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load (d-ident-opd cx test xi env)) 1802988646)
+      (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 16)
+                    (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 16)))
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 16) 4)
+      (cu/dsl-list3 'wasm/shl
+        (cu/dsl-list3 'wasm/shl
+          (cu/dsl-list3 'wasm/bit-xor (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 24)
+                        (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 24))
+          (cu/dsl-list3 'wasm/shl (cu/dsl-list3 'wasm/- 3 (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 16)) 3))
+        8)
+      (cu/dsl-list3 'wasm/bit-xor (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 24)
+                    (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 24)))))
+
+(defn d-ident-kw-ne-lit
+  "jw/w5-emit-ident-kw-ne-lit (THE MISS AGAINST THE LITERAL'S OWN TEXT, 2026-12-19): d-ident-kw-ne with K's byte count
+   and first min(count, 4) bytes as the constants its ASCII text s gives — nothing of K's block is read"
+  [cx test xi s env]
+  (let [n (count s)
+        t (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 24)]
+    (cu/dsl-list3 'wasm/bit-or
+      (cu/dsl-list3 'wasm/bit-or
+        (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load (d-ident-opd cx test xi env)) 1802988646)
+        (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 16) (int-form n)))
+      (cu/dsl-list3 'wasm/not=
+                    (if (< n 4) (cu/dsl-list3 'wasm/bit-and t (int-form (jw/w5-kw-lit-mask n))) t)
+                    (int-form (jw/w5-kw-lit-word s n))))))
+
+(defn d-ident-kw-miss
+  "jw/w5-emit-ident-kw-miss (A KEYWORD LITERAL'S MISS, 2026-12-18): a different word than the keyword literal answers 0
+   inline when the two blocks show it (x a readable block, K a keyword block, and d-ident-kw-ne); else the test as written"
+  [cx test env]
+  (let [ki (if (jw/w5-ident-kw-lit? (jw/call-arg test 1)) 1 0) xi (- 1 ki)
+        s (jw/w5-kw-lit-ascii (jw/call-arg test ki))]
+    (cu/dsl-list6 'wasm/if :- :i32
+      (cu/dsl-list6 'wasm/if :- :i32
+        (cu/dsl-list3 'wasm/bit-and
+          (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/- (d-ident-opd cx test xi env) (int-form 65536))
+                        (cu/dsl-list3 'wasm/- (slab-end) (int-form 65568)))
+          (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load (d-ident-opd cx test ki env)) 1802988646))
+        (if (nil? s) (d-ident-kw-ne cx test xi ki env) (d-ident-kw-ne-lit cx test xi s env))
+        0)
+      0
+      (d-emit-test-generic cx test env))))
+
 (defn d-ident-test
   "jw/w5-emit-ident-test (P10): (identical? a b) / (= x :kw) of two pure operands — the same word below 65536, or a non-
    FLOAT64 block inside the slab, answers 1 inline; any other case the test as written"
@@ -4940,16 +5010,20 @@
         a (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))
         b (cu/pair-form (d-emit-typed cx (jw/call-arg test 1) env))
         a2 (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))]
-    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b)
-                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a2) (int-form 65536))
-                                1
-                                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u ts (cu/dsl-list3 'wasm/- (slab-end) (int-form 24)))
-                                              (cu/dsl-list6 'wasm/if :- :i32
-                                                            (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load ts) -151587082)
-                                                            1
-                                                            (d-emit-test-generic cx test env))
-                                              (d-emit-test-generic cx test env)))
-                  (d-emit-test-generic cx test env))))
+    ;; A KEYWORD LITERAL'S SAME WORD (jw/w5-ident-kw-hit?, 2026-12-18): the same word as a keyword literal is that
+    ;; keyword — the hit answers 1 with no bound and no typekey read
+    (if (jw/w5-ident-kw-hit? test)
+      (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b) 1 (d-ident-kw-miss cx test env))
+      (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b)
+                    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a2) (int-form 65536))
+                                  1
+                                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u ts (cu/dsl-list3 'wasm/- (slab-end) (int-form 24)))
+                                                (cu/dsl-list6 'wasm/if :- :i32
+                                                              (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load ts) -151587082)
+                                                              1
+                                                              (d-emit-test-generic cx test env))
+                                                (d-emit-test-generic cx test env)))
+                    (d-emit-test-generic cx test env)))))
 
 (defn d-same-test
   "jw/w5-emit-same-test (THE DOOR'S SAME WORD): (vs.core/rt-same? r c) of two pure operands — the two words compared, each

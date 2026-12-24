@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.vars/vr-find-str
 source src/vs/kernel/wasm/vars.vs
 span sha256:3f0469025ef45882b005356a51686b81857b243b6da2ccce7f001db30fb1cc6a 270
-module kbody k1.body sha256:85ec77bdac44b0ec24d42ed1f2902b2573a8761fa56beccf9c873f818db16954 51 mode=k1
+module kbody k1.body sha256:2b5f19d3d22ce8f5e19341c5778275f8f3dee64b18204f89ca6e151924676e1c 51 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -15,9 +15,9 @@ leaf fn 8 "deref"
 leaf fn 9 "reset!"
 leaf fn 10 "js-nth"
 leaf fn 11 "vs.analyzer/vs-child-opts"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-if-node"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:or :nil :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-if-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-if" ["form" "scope" "nsc" "opts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :if [4 :any "no-axiom <"] [5 :call "vs.analyzer/vs-analyze" [6 :call "vs.analyzer/ns-op-throw" [7 :const :other] [8 :const :other]] [9 :var "scope"] [10 :var "nsc"] [11 :var "opts"]] [12 :if [13 :any "no-axiom >"] [14 :call "vs.analyzer/vs-analyze" [15 :call "vs.analyzer/ns-op-throw" [16 :const :other] [17 :const :other]] [18 :var "scope"] [19 :var "nsc"] [20 :var "opts"]] [21 :call "vs.analyzer/make-if-node" [22 :let "t" [23 :any "no-axiom deref"] [24 :let "_" [25 :any "no-axiom reset!"] [26 :let "tn" [27 :call "vs.analyzer/vs-analyze" [28 :any "no-axiom polymorphic-nth"] [29 :var "scope"] [30 :var "nsc"] [31 :call "vs.analyzer/vs-child-opts" [32 :var "opts"] [33 :const 1]]] [34 :any "op do"]]]] [35 :call "vs.analyzer/vs-analyze" [36 :any "no-axiom polymorphic-nth"] [37 :var "scope"] [38 :var "nsc"] [39 :call "vs.analyzer/vs-child-opts" [40 :var "opts"] [41 :const 2]]] [42 :if [43 :any "no-axiom >"] [44 :call "vs.analyzer/vs-analyze" [45 :any "no-axiom polymorphic-nth"] [46 :var "scope"] [47 :var "nsc"] [48 :call "vs.analyzer/vs-child-opts" [49 :var "opts"] [50 :const 3]]] [51 :call "vs.analyzer/make-literal-node" [52 :const nil]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

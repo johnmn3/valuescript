@@ -1,0 +1,48 @@
+vs-record 1
+name vs.analyzer/zm-probe
+source src/vs/analyzer.vs
+span sha256:e3ef799cf9a98a2ab8cdcf486faa3acef1f98c7598b6a3b0f1454446ed945ca5 750
+module fn fn.wasm sha256:4e8a03acd98f5d8d7b7bd9c18388db17d0781488bb53ffd02301043e1c4de40d 1435 kind=1
+leaf fn 0 "__zl"
+leaf fn 1 "s"
+leaf fn 2 "str"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "x"
+leaf fn 5 "dec"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "loop"
+leaf fn 10 "vs.analyzer/zm-hash"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "let"
+leaf fn 13 "bit-shift-left"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "+"
+leaf fn 16 "i64"
+leaf fn 17 "mmap"
+leaf fn 18 "if"
+leaf fn 19 "="
+leaf fn 20 "-"
+leaf fn 21 "recur"
+leaf fn 22 "inc"
+leaf fn 23 "*"
+leaf fn 24 "bit-and"
+leaf fn 25 "vs.analyzer/accumulator-4"
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sym
+inline vs.analyzer/zl-s
+inline vs.analyzer/zm-call2
+inline vs.analyzer/zm-ent
+inline vs.analyzer/zm-mask
+inline vs.analyzer/zm-rd
+inline vs.analyzer/zm-shl
+type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zm-probe" ["a" "k" "d" "c"] [1 :let "s" [2 :call "vs.analyzer/zl-s" [3 :var "a"] [4 :const :other]] [5 :let "x" [6 :call "vs.analyzer/zl-s" [7 :var "a"] [8 :const :other]] [9 :let "dx" [10 :call "vs.analyzer/zh-sp-l2" [11 :call "vs.analyzer/zh-sym" [12 :const :other]] [13 :var "x"]] [14 :call "vs.analyzer/zh-sp-l3" [15 :call "vs.analyzer/zh-sym" [16 :const :other]] [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/accumulator-2" [19 :var "s"] [20 :call "vs.analyzer/zm-hash" [21 :var "k"] [22 :var "c"]]]] [23 :call "vs.analyzer/zh-sp-l3" [24 :call "vs.analyzer/zh-sym" [25 :const :other]] [26 :call "vs.analyzer/make-vector" [27 :call "vs.analyzer/accumulator-2" [28 :var "x"] [29 :call "vs.analyzer/zm-rd" [30 :call "vs.analyzer/zm-call2" [31 :const :other] [32 :var "d"] [33 :call "vs.analyzer/zm-shl" [34 :var "s"] [35 :const 3]]]]]] [36 :call "vs.analyzer/zh-sp-l4" [37 :call "vs.analyzer/zh-sp-u" [38 :const :other]] [39 :call "vs.analyzer/zm-call2" [40 :const :other] [41 :var "x"] [42 :const 0]] [43 :call "vs.analyzer/zm-call2" [44 :const :other] [45 :const -1] [46 :var "s"]] [47 :call "vs.analyzer/zh-sp-l4" [48 :call "vs.analyzer/zh-sp-u" [49 :const :other]] [50 :call "vs.analyzer/zm-call2" [51 :const :other] [52 :call "vs.analyzer/zm-rd" [53 :call "vs.analyzer/zm-ent" [54 :var "d"] [55 :var "c"] [56 :var "dx"]]] [57 :var "k"]] [58 :var "dx"] [59 :call "vs.analyzer/zh-sp-l2" [60 :call "vs.analyzer/zh-sp-u" [61 :const :other]] [62 :call "vs.analyzer/zm-call2" [63 :const :other] [64 :call "vs.analyzer/zh-sp-l2" [65 :call "vs.analyzer/zh-sym" [66 :const :other]] [67 :var "s"]] [68 :call "vs.analyzer/zm-mask" [69 :var "c"]]]]]]]]]]]]
+cost none :callee 2
+layout none
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

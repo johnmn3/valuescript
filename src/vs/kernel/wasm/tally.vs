@@ -408,7 +408,8 @@
                mend :- :i32 0
                s :- :i32 0
                mg :- :i64 0]
-         ;; THE DESCRIPTOR MEMO (P, 2026-12-09; tl_dm_fill below the module's last splice): this thread's last four
+         ;; THE DESCRIPTOR MEMO (P, 2026-12-09; tl_dm_fill below the module's last splice): this thread's last eight (four
+         ;; until 2026-12-18, EIGHT PAGES below)
          ;; bitmap-class pages, each as its block span [lo, lo + len), its block size, the size's reciprocal and its STATUS
          ;; column. A v inside a span answers from it with no guard, no header read and no call — (S2) below is why: every
          ;; guard this function reads, and every header word, never moves for a page it accepted, so any v of that page's
@@ -442,6 +443,35 @@
              (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS3))
              (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG3))
              (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL3))
+             (wasm/br m))
+           ;; EIGHT PAGES (2026-12-18; memo-body-2 at this file's end): entries 4-7, the same test on four more spans.
+           ;; MEASURED before (pair 84d843e7bb4b9a9b, callgrind of the scoreboard's map-assoc, 400,000 assocs): an
+           ;; assoc! asks for 15.5 descriptors on more than four pages — the fresh box's, the transient root's, each
+           ;; node's on the key's path, the tally's chunks' — and the four-entry round robin sent 5.4 of them down the
+           ;; guard chain (tl_desc 1,200 of an assoc!'s 9,756 instructions by itself, region_in_foreign_run under it)
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO4)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN4))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS4))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG4))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL4))
+             (wasm/br m))
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO5)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN5))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS5))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG5))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL5))
+             (wasm/br m))
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO6)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN6))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS6))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG6))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL6))
+             (wasm/br m))
+           (wasm/set! rel (wasm/- v (wasm/global-get ThreadUnsafe_TDM_LO7)))
+           (wasm/when (wasm/<u rel (wasm/global-get ThreadUnsafe_TDM_LEN7))
+             (wasm/set! bs (wasm/global-get ThreadUnsafe_TDM_BS7))
+             (wasm/set! mg (wasm/global-get ThreadUnsafe_TDM_MG7))
+             (wasm/set! dt (wasm/global-get ThreadUnsafe_TDM_COL7))
              (wasm/br m)))
          (wasm/when bs                                   ;; a hit: bs >= 4 (a miss leaves the let's 0)
            ;; idx = floor(rel / bs) exactly: mg = ceil(2^38 / bs), and rel < 2^20 (the fill's bound) keeps the error under
@@ -1992,7 +2022,10 @@
          (wasm/when (wasm/not= old new)
            (wasm/when (wasm/= dn -1) (wasm/set! dn (tl_desc new)))
            (wasm/drop (tl_hold_dv new dn))   ;; tally_hold new
-           (wasm/drop (tally_drop old)))
+           ;; a store into an empty slot (old 0: a builder's append, a first child) lets nothing go: tally_drop of 0 answers
+           ;; 0 and does nothing (tl_drop_y: tl_desc(0) is 0, in either derive mode), so it is not called. MEASURED before
+           ;; (pair 84d843e7bb4b9a9b, callgrind of the scoreboard's vec-conj): 73 instructions a conj, every one this call
+           (wasm/when old (wasm/drop (tally_drop old))))
          1))
 
      ;; v is held forever (a table's or a cache's block): counted first (its edges held), then its count all ones —
@@ -4131,10 +4164,23 @@
                f :- :i32 0
                n :- :i32 0
                m :- :i32 0]
+         ;; THE EMPTY CLOSE UNDER AN OUTER MARK (2026-12-19): the toss of a scope that never materialized is, whatever
+         ;; the outer scopes hold, its read-floor block (the closing depths' mark bits cleared; tl_floor_toss only when
+         ;; the chain's newest block is at depth d or deeper) and its depth write — so that is what this answer does,
+         ;; test for test, and a mark or a floor block of an OUTER depth no longer sends the close to the body below.
+         ;; MEASURED before (pair 9ff48c81b3ae6314, callgrind of the scoreboard's rows, 14 calls x 2,000 iterations):
+         ;; one tl_desc, one tally_scope_toss and this body on every iteration of vec-nth, kw-lookup, record-field and
+         ;; map-get-int — 156 instructions an iteration of their 744, 1,199, 717 and 1,884 — because the program's
+         ;; -main had set a mark at its own depth (tally_floor_mark, 7,088 calls a run) and the test read the whole mask
          (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE))
            (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/<= d (wasm/global-get ThreadUnsafe_TALLY_DEPTH)))
                                     (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d))
-             (wasm/when (wasm/zero? (wasm/bit-or (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/global-get ThreadUnsafe_TALLY_FLR)))
+             (wasm/when (wasm/bit-or (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_FLR))
+                                     (wasm/<u (wasm/i32-load (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_FLR) 8) :memory data) d))
+               (wasm/when (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_RMASK) 0)
+                 (wasm/when (wasm/<=u d 31)
+                   (wasm/global-set ThreadUnsafe_TALLY_RMASK
+                     (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/- (wasm/shl 1 d) 1)))))
                (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
                (wasm/return v))))
          ;; the U1_OFF mask, ONE plain load per close: the handover's test here and U1_DERIVE's two choices below (the
@@ -4557,7 +4603,7 @@
      (wasm/global ThreadUnsafe_TDM_BS3  {:mut :i32} 0)
      (wasm/global ThreadUnsafe_TDM_MG3  {:mut :i64} :- :i64 0)
      (wasm/global ThreadUnsafe_TDM_COL3 {:mut :i32} 0)
-     (wasm/global ThreadUnsafe_TDM_NEXT {:mut :i32} 0)   ;; the entry the next fill takes (round robin, 0..3)
+     (wasm/global ThreadUnsafe_TDM_NEXT {:mut :i32} 0)   ;; the entry the next fill takes (round robin, 0..7: memo-body-2)
 
      ;; tl_dm_fill(lo, len, bs, mend, col) — the next entry takes the page whose blocks span [lo, lo + len). Refused, so
      ;; tl_desc keeps its guard chain for the page: an empty span (bs 0 never divides), a span past 2^20 bytes (the
@@ -4572,7 +4618,7 @@
          (wasm/set! mg (wasm/div-u (wasm/+ (wasm/shl (wasm/i64-extend-i32-u 1) 38) (wasm/i64-extend-i32-u (wasm/- bs 1)))
                                    (wasm/i64-extend-i32-u bs)))
          (wasm/set! w (wasm/global-get ThreadUnsafe_TDM_NEXT))
-         (wasm/global-set ThreadUnsafe_TDM_NEXT (wasm/bit-and (wasm/+ w 1) 3))
+         (wasm/global-set ThreadUnsafe_TDM_NEXT (wasm/bit-and (wasm/+ w 1) 7))   ;; EIGHT PAGES (memo-body-2): 0..7
          (wasm/if (wasm/= w 0)
            (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO0 lo) (wasm/global-set ThreadUnsafe_TDM_LEN0 len)
                     (wasm/global-set ThreadUnsafe_TDM_BS0 bs) (wasm/global-set ThreadUnsafe_TDM_MG0 mg)
@@ -4585,9 +4631,25 @@
                (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO2 lo) (wasm/global-set ThreadUnsafe_TDM_LEN2 len)
                         (wasm/global-set ThreadUnsafe_TDM_BS2 bs) (wasm/global-set ThreadUnsafe_TDM_MG2 mg)
                         (wasm/global-set ThreadUnsafe_TDM_COL2 col))
-               (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO3 lo) (wasm/global-set ThreadUnsafe_TDM_LEN3 len)
-                        (wasm/global-set ThreadUnsafe_TDM_BS3 bs) (wasm/global-set ThreadUnsafe_TDM_MG3 mg)
-                        (wasm/global-set ThreadUnsafe_TDM_COL3 col)))))))
+               (wasm/if (wasm/= w 3)
+                 (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO3 lo) (wasm/global-set ThreadUnsafe_TDM_LEN3 len)
+                          (wasm/global-set ThreadUnsafe_TDM_BS3 bs) (wasm/global-set ThreadUnsafe_TDM_MG3 mg)
+                          (wasm/global-set ThreadUnsafe_TDM_COL3 col))
+                 (wasm/if (wasm/= w 4)
+                   (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO4 lo) (wasm/global-set ThreadUnsafe_TDM_LEN4 len)
+                            (wasm/global-set ThreadUnsafe_TDM_BS4 bs) (wasm/global-set ThreadUnsafe_TDM_MG4 mg)
+                            (wasm/global-set ThreadUnsafe_TDM_COL4 col))
+                   (wasm/if (wasm/= w 5)
+                     (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO5 lo) (wasm/global-set ThreadUnsafe_TDM_LEN5 len)
+                              (wasm/global-set ThreadUnsafe_TDM_BS5 bs) (wasm/global-set ThreadUnsafe_TDM_MG5 mg)
+                              (wasm/global-set ThreadUnsafe_TDM_COL5 col))
+                     (wasm/if (wasm/= w 6)
+                       (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO6 lo) (wasm/global-set ThreadUnsafe_TDM_LEN6 len)
+                                (wasm/global-set ThreadUnsafe_TDM_BS6 bs) (wasm/global-set ThreadUnsafe_TDM_MG6 mg)
+                                (wasm/global-set ThreadUnsafe_TDM_COL6 col))
+                       (wasm/do (wasm/global-set ThreadUnsafe_TDM_LO7 lo) (wasm/global-set ThreadUnsafe_TDM_LEN7 len)
+                                (wasm/global-set ThreadUnsafe_TDM_BS7 bs) (wasm/global-set ThreadUnsafe_TDM_MG7 mg)
+                                (wasm/global-set ThreadUnsafe_TDM_COL7 col)))))))))))
    ])
 
 ;; ── THE CLASS-15 MEMO (P, 2026-12-09) — spliced LAST into kernel.vs (after ed25519.vs), so every existing function and
@@ -4602,4 +4664,32 @@
      (wasm/global ThreadUnsafe_TDC_D {:mut :i32} 0)   ;;   its STATUS entry (the answer)
      (wasm/global ThreadUnsafe_TDC_O {:mut :i32} 0)   ;;   its DATA_OFFSET entry
      (wasm/global ThreadUnsafe_TDC_R {:mut :i32} 0)   ;;   v's offset in the page's data (DATA_OFFSET's word for v)
+   ])
+
+;; ── THE DESCRIPTOR MEMO's entries 4-7 (2026-12-18, EIGHT PAGES) — spliced LAST into kernel.vs (after thread_word.vs's
+;; kkl-body), so every existing function and global keeps its index. The same five words an entry as memo-body's four,
+;; read by tl_desc after them and written by tl_dm_fill's round robin (now 0..7); the same rule-12 standing and the same
+;; (S2) soundness: an entry is a page tl_desc's guard chain accepted, and nothing it read there ever moves.
+(def memo-body-2
+  '[
+     (wasm/global ThreadUnsafe_TDM_LO4  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LEN4 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_BS4  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_MG4  {:mut :i64} :- :i64 0)
+     (wasm/global ThreadUnsafe_TDM_COL4 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LO5  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LEN5 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_BS5  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_MG5  {:mut :i64} :- :i64 0)
+     (wasm/global ThreadUnsafe_TDM_COL5 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LO6  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LEN6 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_BS6  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_MG6  {:mut :i64} :- :i64 0)
+     (wasm/global ThreadUnsafe_TDM_COL6 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LO7  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_LEN7 {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_BS7  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_TDM_MG7  {:mut :i64} :- :i64 0)
+     (wasm/global ThreadUnsafe_TDM_COL7 {:mut :i32} 0)
    ])

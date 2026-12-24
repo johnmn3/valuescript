@@ -2,20 +2,28 @@ vs-record 1
 name vs.core/prog-h-place-swap!
 source src/vs/core.vs
 span sha256:f2f41858fe4bfb98a028c3fdc78a0708df7fc033c78f7b3c7fee65532f314c2a 408
-module fn fn.wasm sha256:f0d45fc972c8e1499affe5800c46ae86678f7f4d50f57c31e45decdfce14d5bd 903 kind=1
+module fn fn.wasm sha256:74acb174af93ce9dce5d9408298674d60fc934c84b57928305df4b66829596d1 1391 kind=1
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/rt-atom-mark!"
 leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/prog-h-state-pinned-apply"
-leaf fn 5 "js/kr.runtime_cas_BANG"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-atom-retire!"
-leaf fn 8 "vs.core/prog-h-state-tail"
-leaf fn 9 "vs.core/rt-epoch-unpin"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+leaf fn 4 "vs.core/prog-h-state-guarded-apply"
+leaf fn 5 "vs.core/rt-thrown?"
+leaf fn 6 "validator"
+leaf fn 7 "vs.core/rt-atom-meta-get"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/prog-h-state-validate-fn"
+leaf fn 10 "vs.core/rt-try2"
+leaf fn 11 "vs.core/rt-epoch-unpin"
+leaf fn 12 "vs.core/rt-rethrow"
+leaf fn 13 "js/kr.runtime_cas_BANG"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.core/rt-atom-retire!"
+leaf fn 16 "vs.core/prog-h-state-tail"
+inline vs.core/prog-h-state-pinned-apply
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-passoc"]]]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-place-swap!" ["a" "f"] [1 :loop [] [2 :let "e" [3 :any "no-axiom vs.core/rt-epoch-pin"] [4 :let "old" [5 :any "no-axiom vs.core/rt-atom-peek"] [6 :let "nv" [7 :any "op do"] [8 :if [9 :any "no-axiom ="] [10 :any "op do"] [11 :any "op do"]]]]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

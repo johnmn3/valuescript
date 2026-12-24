@@ -15,9 +15,9 @@ leaf clo-4feb821a98634468 5 "vs.core/prog--rest"
 leaf clo-4feb821a98634468 6 "vs.core/prog-h-lzdedupe"
 leaf clo-4feb821a98634468 7 "vs.core/frame-create"
 inline vs.core/lazy-cell
-type 1 [:fn [[[:any :call-any] [:any :recursive-type] [:or :boolean :nil]] [:any [:no-summary "vs.core/frame-create"]]]]
+type 1 [:fn [[[:any :call-any] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/frame-create"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-lzdedupe" ["x" "prev" "any?"] [1 :any "no-axiom vs.core/lazy-seq*"]]
 cost none :any 1
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

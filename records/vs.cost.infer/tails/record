@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.cost.infer/tails" ["nm" "n"] [1 :let "vec__0" [2 :var "n"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "c" [12 :any "no-axiom clojure.core/nth"] [13 :let "case__0" [14 :var "k"] [15 :if [16 :any "no-axiom ="] [17 :let "x" [18 :call "vs.cost.infer/tails" [19 :var "nm"] [20 :var "b"]] [21 :let "y" [22 :call "vs.cost.infer/tails" [23 :var "nm"] [24 :var "c"]] [25 :if [26 :let "and__0" [27 :var "x"] [28 :if [29 :var "and__0"] [30 :var "y"] [31 :var "and__0"]]] [32 :call "vs.cost.infer/v-cat" [33 :var "x"] [34 :var "y"]] [35 :const nil]]]] [36 :if [37 :any "no-axiom ="] [38 :if [39 :any "no-axiom not="] [40 :call "vs.cost.infer/tails" [41 :var "nm"] [42 :var "c"]] [43 :const nil]] [44 :any "vector-items"]]]]]]]]]]]
 cost none :any 4
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

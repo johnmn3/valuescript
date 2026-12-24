@@ -4,9 +4,9 @@ source src/vs/interop.vs
 span sha256:61a8eeaed6810ade8953e77de21ddaaddef82a5dd8463d5f06f339291ab1d49b 660
 module fn fn.wasm sha256:684ac2a0477d6905e1491f1247aab420ef29ee765a9387871d9f2c75e37364bb 943 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:0e540ea6f94b7bbc809eaff20929c35f8c5861973abf03d5950112b9d1aa51a3 1007 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:5b1fa27a5c991e64d55b9f5b206bcd5371a774f12fa136f289b08ed3f63d710b 1164 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:974b01b24860e2a3f646d01a0e6d93f43b3e4e23151f2405d3975645e295bc2a 1196 kind=1 arity=69
-module fn.4 fn.4.wasm sha256:dc86dfd2f51be97b801f6e1d437a193b1f5721853f3b8f6949ababa4cf285c79 778 kind=1 arity=70
+module fn.2 fn.2.wasm sha256:455bab69990af0f3d097b48d28c8c3b403a33573b3c15fcd28166ec4d1df44d4 1085 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:480854d9841b2ed63894a23fb477a358f5569593163cbbdd4505746b3e70befc 1103 kind=1 arity=69
+module fn.4 fn.4.wasm sha256:38e13b24a0ee3a21786216f31f8caad9356332acc51905a58a4533b97fc89012 671 kind=1 arity=70
 leaf fn 0 "vs.interop/-calls"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.interop/invoke" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

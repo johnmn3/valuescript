@@ -3,7 +3,7 @@ name eve.flat.chunk/pack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:68acff4464a00e84c1a4fd1e1015747419a27e20f04ef01fa5426c12342dba53 761
 module meta meta.wasm sha256:2de8fe164dd2b9df82da4675bb6f29f6bf1b9f4c1668493b238d200c156a1586 1002 kind=0
-module fn fn.wasm sha256:57fd88be589b0a28261d5ef9dfc1558af4ba523946e5a0635e25f489c4059835 1571 kind=1 arity=65
+module fn fn.wasm sha256:9e5847a76ba24f909757f9100064b1f989eb4e4a7d0c264eca7fe8bb6323786a 2455 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,14 +24,24 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "coll?"
 leaf fn 1 "[B"
 leaf fn 2 "vs.interop/for-name"
-leaf fn 3 "vs.interop/instance-of?"
-leaf fn 4 "record?"
-leaf fn 5 "eve.flat.chunk/convert-rep"
-leaf fn 6 "eve.flat.chunk/open"
-leaf fn 7 "lookup-value"
-leaf fn 8 "eve.flat.chunk/to-rep"
-leaf fn 9 "eve.flat.chunk/scan"
-leaf fn 10 "eve.flat.chunk/build-chunk"
+leaf fn 3 "map?"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "get"
+leaf fn 6 "java.lang.Class"
+leaf fn 7 "values-equal"
+leaf fn 8 "\x02:name"
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 "vs.interop/linearize"
+leaf fn 11 "empty?"
+leaf fn 12 "first"
+leaf fn 13 "rest"
+leaf fn 14 "record?"
+leaf fn 15 "eve.flat.chunk/convert-rep"
+leaf fn 16 "eve.flat.chunk/open"
+leaf fn 17 "lookup-value"
+leaf fn 18 "eve.flat.chunk/to-rep"
+leaf fn 19 "eve.flat.chunk/scan"
+leaf fn 20 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/pack-rep
 type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:or :nil t0]] t1]]]
@@ -39,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/pack" ["v"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "and__0" [8 :any "no-axiom not"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :any "no-axiom not"] [17 :if [18 :var "and__2"] [19 :any "no-axiom nil?"] [20 :var "and__2"]]] [21 :var "and__1"]]] [22 :var "and__0"]]]]] [23 :var "v"] [24 :call "eve.flat.chunk/open" [25 :call "eve.flat.chunk/pack-rep" [26 :call "eve.flat.chunk/to-rep" [27 :var "v"]]]]]]
 cost none :any 3
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

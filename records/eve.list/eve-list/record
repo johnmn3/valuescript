@@ -2,7 +2,7 @@ vs-record 1
 name eve.list/eve-list
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-order 10
+order 1
 module fn fn.wasm sha256:6e60bad2992e781cd5161689ee4037fbd2194d45698bc5c7bebb8380bde5cc51 806 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:73db1a6124e0a90b5915cafed2030676a183738094715b092bb1911a915daab0 980 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/eve-list" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

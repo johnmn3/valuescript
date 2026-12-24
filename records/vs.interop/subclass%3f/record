@@ -1,24 +1,16 @@
 vs-record 1
 name vs.interop/subclass?
 source src/vs/interop.vs
-span sha256:26a5e9a37989274cea6d172975a8f8e13f73e32b664bc676e4a06b6ba560c354 696
-module fn fn.wasm sha256:c67942c44b29b1bad86b88c915f7baff1b0dc78cf41050b6b8a98170d50a8674 1061 kind=1 arity=66
+span sha256:f84b5bf6e923f8b272308f49968733776d4b7dbdd103fc6cdab33a1435248347 296
+module fn fn.wasm sha256:255ac8d63298bb6d27171ed69dcd6cb1cd037d4cc0c2dcab5e16282d312963ec 923 kind=1 arity=66
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.interop/-isa"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "get"
-leaf fn 5 "vs.interop/linearize"
-leaf fn 6 "set"
-leaf fn 7 "vs.core/rt-win-open"
-leaf fn 8 "vs.core/rt-win-q1"
-leaf fn 9 "vs.core/rt-win-q2"
-leaf fn 10 "assoc"
-leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 12 "contains?"
+leaf fn 1 "vs.interop/linearize"
+leaf fn 2 "empty?"
+leaf fn 3 "first"
+leaf fn 4 "rest"
 type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple t1] [:vec [:any :ambiguous]] t2] [:Join t2 [:vec [:any :ambiguous]] t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.interop/subclass?" ["parent" "child"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :let "hit" [5 :any "no-axiom get"] [6 :let "isa" [7 :if [8 :any "no-axiom nil?"] [9 :let "s" [10 :any "no-axiom set"] [11 :any "op do"]] [12 :var "hit"]] [13 :any "no-axiom contains?"]]]]]
+cost cir [0 :defn "vs.interop/subclass?" ["parent" "child"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :loop [["cs" [5 :call "vs.interop/linearize" [6 :var "child"]]]] [7 :if [8 :any "no-axiom empty?"] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :recur [14 :any "no-axiom rest"]]]]]]]
 cost none :any 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

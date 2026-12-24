@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/vec-exit?
 source src/vs/cost/infer.vs
-span sha256:8a663f326937c23e9472a576f44ee24b7e2dbd2ef72bfc913cfc74b63338e499 1205
-module fn fn.wasm sha256:b9630bcfd783f7e8a58cfbabd31efb202720e895b949ce77792377e349084624 2293 kind=1
+span sha256:14976c3bfa244d919a2a021047b1bab071c7a3bddc7ce0daef678a5b2441e133 1338
+module fn fn.wasm sha256:6f1cb4542df388a45dc2bea9212e2afbb94abb0f3ea8e3994572fd51ded38074 2442 kind=1
 leaf fn 0 "first"
 leaf fn 1 "\x02:vector"
 leaf fn 2 "values-equal"
@@ -15,17 +15,19 @@ leaf fn 8 "less-or-equal"
 leaf fn 9 "subs"
 leaf fn 10 "[:tuple"
 leaf fn 11 "\x02:if"
-leaf fn 12 "vs.cost.infer/vec-exit?"
-leaf fn 13 "\x02:let"
-leaf fn 14 "\x02:loop"
-leaf fn 15 "\x02:recur"
-leaf fn 16 "\x02:self"
-leaf fn 17 "\x02:call"
-leaf fn 18 "conj"
+leaf fn 12 "vs.cost.infer/zl-site-else"
+leaf fn 13 "some?"
+leaf fn 14 "vs.cost.infer/vec-exit?"
+leaf fn 15 "\x02:let"
+leaf fn 16 "\x02:loop"
+leaf fn 17 "\x02:recur"
+leaf fn 18 "\x02:self"
+leaf fn 19 "\x02:call"
+leaf fn 20 "conj"
 inline vs.cost.infer/vec-type?
 type 1 [:all [t0] [] [:fn [[t0 :none] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.cost.infer/vec-exit?" ["q" "n"] [1 :let "case__0" [2 :any "no-axiom first"] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :if [7 :any "no-axiom ="] [8 :call "vs.cost.infer/vec-type?" [9 :any "no-axiom nth"]] [10 :if [11 :any "no-axiom ="] [12 :let "and__0" [13 :call "vs.cost.infer/vec-exit?" [14 :var "q"] [15 :any "no-axiom nth"]] [16 :if [17 :var "and__0"] [18 :call "vs.cost.infer/vec-exit?" [19 :var "q"] [20 :any "no-axiom nth"]] [21 :var "and__0"]]] [22 :if [23 :let "or__0" [24 :any "no-axiom ="] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom ="]]] [29 :call "vs.cost.infer/vec-exit?" [30 :var "q"] [31 :any "no-axiom nth"]] [32 :if [33 :let "or__0'1" [34 :any "no-axiom ="] [35 :if [36 :var "or__0'1"] [37 :var "or__0'1"] [38 :any "no-axiom ="]]] [39 :const :other] [40 :if [41 :any "no-axiom ="] [42 :if [43 :any "no-axiom ="] [44 :const :other] [45 :if [46 :let "and__0'1" [47 :any "no-axiom ="] [48 :if [49 :var "and__0'1"] [50 :any "no-axiom ="] [51 :var "and__0'1"]]] [52 :call "vs.cost.infer/vec-exit?" [53 :var "q"] [54 :any "no-axiom nth"]] [55 :const :other]]] [56 :const :other]]]]]]]]]
+cost cir [0 :defn "vs.cost.infer/vec-exit?" ["q" "n"] [1 :let "case__0" [2 :any "no-axiom first"] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :if [7 :any "no-axiom ="] [8 :call "vs.cost.infer/vec-type?" [9 :any "no-axiom nth"]] [10 :if [11 :any "no-axiom ="] [12 :let "zl" [13 :call "vs.cost.infer/zl-site-else" [14 :var "n"]] [15 :if [16 :any "no-axiom some?"] [17 :call "vs.cost.infer/vec-exit?" [18 :var "q"] [19 :var "zl"]] [20 :let "and__0" [21 :call "vs.cost.infer/vec-exit?" [22 :var "q"] [23 :any "no-axiom nth"]] [24 :if [25 :var "and__0"] [26 :call "vs.cost.infer/vec-exit?" [27 :var "q"] [28 :any "no-axiom nth"]] [29 :var "and__0"]]]]] [30 :if [31 :let "or__0" [32 :any "no-axiom ="] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :any "no-axiom ="]]] [37 :call "vs.cost.infer/vec-exit?" [38 :var "q"] [39 :any "no-axiom nth"]] [40 :if [41 :let "or__0'1" [42 :any "no-axiom ="] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :any "no-axiom ="]]] [47 :const :other] [48 :if [49 :any "no-axiom ="] [50 :if [51 :any "no-axiom ="] [52 :const :other] [53 :if [54 :let "and__0'1" [55 :any "no-axiom ="] [56 :if [57 :var "and__0'1"] [58 :any "no-axiom ="] [59 :var "and__0'1"]]] [60 :call "vs.cost.infer/vec-exit?" [61 :var "q"] [62 :any "no-axiom nth"]] [63 :const :other]]] [64 :const :other]]]]]]]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

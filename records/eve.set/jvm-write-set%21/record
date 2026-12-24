@@ -2,7 +2,7 @@ vs-record 1
 name eve.set/jvm-write-set!
 source vendor/eve/src/eve/set.cljc
 span sha256:16980c63c0d6e2be19acdfa177f7c9dc2e4708b9ae1c31da9a34085aff7ff35c 555
-order 2
+order 1
 module fn fn.wasm sha256:2e0b37d5a74a41ebfe87592fdcfd343f0b45c97d2daf8bd80002293463d633dc 533 kind=1 arity=67
 leaf fn 0 "\x02:set"
 leaf fn 1 "eve.codec/write-collection!"
@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/jvm-write-set!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const :other] [3 :var "sio"] [4 :var "coll"]]]
 cost none :callee 1
 layout value collection
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-str1
 source src/vs/interop.vs
 span sha256:64b5330d0d9b24b3fff935da17ab54d4dacebf0fd03f0d6e90ca9dfa15bf1803 445
-module fn fn.wasm sha256:90ea5552baad3150a72af2cb5aacfead05142fcc1021ff4b0c0a4acbeb8b8e7c 2031 kind=1 arity=65
+module fn fn.wasm sha256:5ac9e0efd3b500cd8826b7269bf004743b831a54165810b5c633a91b03060229 1902 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"
 leaf fn 2 "map?"
@@ -15,21 +15,14 @@ leaf fn 8 "toString"
 leaf fn 9 "vs.interop/-own-method"
 leaf fn 10 "java.lang.Throwable"
 leaf fn 11 "values-equal"
-leaf fn 12 "vs.interop/-isa"
-leaf fn 13 "lookup-value"
-leaf fn 14 "deref"
-leaf fn 15 "vs.interop/linearize"
-leaf fn 16 "set"
-leaf fn 17 "vs.core/rt-win-open"
-leaf fn 18 "vs.core/rt-win-q1"
-leaf fn 19 "vs.core/rt-win-q2"
-leaf fn 20 "assoc"
-leaf fn 21 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 22 "contains?"
-leaf fn 23 "vs.interop/-java-to-string"
+leaf fn 12 "vs.interop/linearize"
+leaf fn 13 "empty?"
+leaf fn 14 "first"
+leaf fn 15 "rest"
+leaf fn 16 "vs.interop/-java-to-string"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add t1 :long t2] [:Arith :mul t3 :long t4] [:Arith :quot t5 :long t3] [:Arith :sub :long [:or :nil t0] t6] [:Arith :sub t5 t4 :long] [:Get [:or :nil t0] [:key :data] t7] [:Get [:or :nil t0] [:key :message] [:or :nil :string]] [:Get [:or :nil t0] [:key :vs-type] t8] [:Join :long t10 t11] [:Join :long t11 t1] [:Join :long t9 t10] [:Join :string [:or :nil t0] t12] [:Join t13 :long t9] [:Join t14 t3 t5] [:Join t2 t1 t14] [:Join t6 [:or :nil t0] t13] [:Seqable [:or :nil t0] t15]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/-str1" ["x"] [1 :if [2 :call "vs.interop/-object?" [3 :var "x"]] [4 :let "cn" [5 :call "vs.interop/class-name-of" [6 :var "x"]] [7 :let "f" [8 :call "vs.interop/-own-method" [9 :var "cn"] [10 :const :other]] [11 :if [12 :any "no-axiom not"] [13 :any "op call"] [14 :if [15 :call "vs.interop/subclass?" [16 :const :other] [17 :var "cn"]] [18 :call "vs.interop/-java-to-string" [19 :var "x"]] [20 :var "x"]]]]] [21 :var "x"]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -30,9 +30,9 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-sym
 inline vs.analyzer/zh-upd!
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-lin-update" ["x" "a" "locals" "ns"] [1 :let "t2" [2 :call "vs.analyzer/zh-target" [3 :var "x"] [4 :var "a"] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :let "k" [11 :any "no-axiom +"] [12 :let "_" [13 :any "no-axiom reset!"] [14 :let "_'1" [15 :call "vs.analyzer/zh-upd!"] [16 :let "ts" [17 :call "vs.reader-host/sym" [18 :any "str of other than a text and a raw number"] [19 :const nil]] [20 :let "ks" [21 :call "vs.reader-host/sym" [22 :any "str of other than a text and a raw number"] [23 :const nil]] [24 :let "call" [25 :call "vs.analyzer/zh-l" [26 :call "vs.analyzer/zh-onto" [27 :call "vs.analyzer/accumulator-2" [28 :call "vs.analyzer/zh-hoist" [29 :any "no-axiom form-nth"] [30 :var "locals"] [31 :var "ns"]] [32 :call "vs.analyzer/zh-l" [33 :call "vs.analyzer/accumulator-3" [34 :call "vs.analyzer/zh-sym" [35 :const :other]] [36 :var "ts"] [37 :var "ks"]]]] [38 :var "x"] [39 :const 4]]] [40 :call "vs.analyzer/zh-l" [41 :call "vs.analyzer/accumulator-3" [42 :call "vs.analyzer/zh-sym" [43 :const :other]] [44 :call "vs.analyzer/make-vector" [45 :call "vs.analyzer/accumulator-4" [46 :var "ts"] [47 :var "t2"] [48 :var "ks"] [49 :any "no-axiom form-nth"]]] [50 :call "vs.analyzer/zh-l" [51 :call "vs.analyzer/accumulator-4" [52 :call "vs.analyzer/zh-sym" [53 :const :other]] [54 :var "ts"] [55 :var "ks"] [56 :var "call"]]]]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

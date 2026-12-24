@@ -3,7 +3,7 @@ name eve.vec/live-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:61075d0f2c7c60c443c872fee23ae312044dfb7dcd16169bc0c4f5a6ecd071eb 615
 module meta meta.wasm sha256:74aefab954b3c3b6c2f733c2c414979c32a965592dcdf0f1cb502d76318cf89f 953 kind=0
-module fn fn.wasm sha256:6f9c0e7288ad7c9fb77cfd1020ab95158c56514a2a73e94e91cb490f5c19df6e 2013 kind=1 arity=66
+module fn fn.wasm sha256:6a2ba78f8b62035ef5355248562c010a46bfaf0a5e4ceaaed21565991d540923 2013 kind=1 arity=66
 leaf meta 0 "eve.vec/live-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/live-offsets" ["sio" "header-off"] [1 :let "vec__0" [2 :call "eve.vec/vec-shape" [3 :var "sio"] [4 :var "header-off"]] [5 :let "_" [6 :any "no-axiom clojure.core/nth"] [7 :let "shift" [8 :any "no-axiom clojure.core/nth"] [9 :let "root" [10 :any "no-axiom clojure.core/nth"] [11 :let "tail" [12 :any "no-axiom clojure.core/nth"] [13 :let "tail-len" [14 :any "no-axiom clojure.core/nth"] [15 :let "toff" [16 :any "no-axiom clojure.core/nth"] [17 :let "result" [18 :any "no-axiom clojure.core/volatile!"] [19 :any "op do"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

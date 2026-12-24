@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-ns
 source src/vs/core.vs
 span sha256:d92b8eb37e3892f3d6b4114c53e4055ae81eacf267b70c99613c8da3c9301251 107
-module fn fn.wasm sha256:4b7caeb4beac9c1825a560c63d8d3782de4e28548244103cf8e11ec9a27cfd01 1294 kind=1
+module fn fn.wasm sha256:e6d12b5d39f4b059e2b0451c64d1ac9e4a76daf2101d602f337a367281007329 1179 kind=1
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "values-equal"
@@ -14,10 +14,9 @@ leaf fn 7 "vs.core/rt-nil?"
 leaf fn 8 "clojure.core"
 leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 "vs.core/rt-ssub"
-leaf fn 11 "cohost.core"
-leaf fn 12 "vs.core/rt-strlen"
-leaf fn 13 "vs.core/rt-seqat"
-leaf fn 14 "vs.core/rt-ns-of"
+leaf fn 11 "vs.core/rt-strlen"
+leaf fn 12 "vs.core/rt-seqat"
+leaf fn 13 "vs.core/rt-ns-of"
 inline vs.core/prog-h-var-local?
 inline vs.core/prog-h-var-split
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
@@ -25,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-var-ns" ["v"] [1 :if [2 :any "no-axiom vs.core/prog-h-var-local?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :any "no-axiom vs.core/rt-ns-of"]]]
 cost none :any 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -1,19 +1,21 @@
 vs-record 1
 name vs.jit-wasm/w5-vlit-n
 source src/vs/jit_wasm.vs
-span sha256:212bc9f467346e14df586d5709ed5a9ca8c5f2aa9d782f34b42dc07823d2f442 287
-module fn fn.wasm sha256:2cfba7d3c2f5073cd8b371a16ae3d62b45cdc94b30e8a521f63a90bbbcd5c84c 999 kind=1
+span sha256:2773c65ae1236379686bc2d7fd862b35a57c7ac7f57250629b8c165a8ae9efa4 207
+module fn fn.wasm sha256:36f9171a177b24dd906fa1729cdd6f3df20fa6a52b77ec38379b0eb454033e4c 1298 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "greater-or-equal"
 leaf fn 4 "less-or-equal"
 leaf fn 5 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "greater-than"
 inline vs.jit-wasm/ir-vec-count
-inline vs.jit-wasm/vec-item
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
+inline vs.jit-wasm/w5-lit-items-ok?
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.jit-wasm/w5-vlit-n" ["node"] [1 :let "n" [2 :call "vs.jit-wasm/ir-vec-count" [3 :var "node"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom <="] [11 :if [12 :var "and__1"] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.jit-wasm/w5-ah-cand-kind?" [19 :call "vs.jit-wasm/vec-item" [20 :var "node"] [21 :var "i"]]] [22 :const :other] [23 :recur [24 :any "no-axiom inc"]]] [25 :const :other]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :var "n"] [29 :const 0]]]]
+cost cir [0 :defn "vs.jit-wasm/w5-vlit-n" ["node" "env"] [1 :let "n" [2 :call "vs.jit-wasm/ir-vec-count" [3 :var "node"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom <="] [11 :if [12 :var "and__1"] [13 :call "vs.jit-wasm/w5-lit-items-ok?" [14 :var "node"] [15 :var "env"]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :var "n"] [19 :const 0]]]]
 cost none :callee 2
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ovf_throwq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a8499e024c4fb57ab1b257cdfeab1af781c652e8623ed35275eed4fc4abc5d5e 142
-module kbody k1.body sha256:8a6942a1eabe7a31b13d11b470888a39268a5de9e1f4d266f244f466a213bdb9 24 mode=k1
+module kbody k1.body sha256:1c3f2d7240872998e8de04898b56d6a3ea2e0cd423142e48bd36f500bdb6dce0 24 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-long-overflow-throw?"
 layout kernel
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-agg-open-call" ["detail" "tab"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-acc-push" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc-push" [5 :call "vs.macros/-acc-push" [6 :call "vs.macros/-acc-push" [7 :call "vs.macros/-acc1" [8 :call "vs.macros/-agg-pscr" [9 :const :other]]] [10 :call "vs.macros/-fnth" [11 :var "detail"] [12 :const 7]]] [13 :call "vs.macros/-list3" [14 :call "vs.reader-host/sym" [15 :const :other] [16 :const :other]] [17 :call "vs.macros/-fnth" [18 :var "detail"] [19 :const 7]] [20 :const 5]]] [21 :const 2]] [22 :call "vs.macros/-agg-mode-word" [23 :var "detail"] [24 :const 0]]] [25 :call "vs.macros/-agg-mode-word" [26 :var "detail"] [27 :const 1]]]]]
 cost none :callee 8
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

@@ -3,7 +3,7 @@ name eve.thread.pool/pmap-calls
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
 module meta meta.wasm sha256:e0930725d9b7c8dd2b0435c602a6e2b928b6c933fe8ab31facfffb3af1622351 1357 kind=0
-module fn fn.wasm sha256:dfa394c4d857573ef21b5174498141b897849450eab7a878944113224894be4b 1322 kind=1 arity=66
+module fn fn.wasm sha256:233be2abb7860c2efe4dee53dd8897a25132e0a13904de32d180f395df3148ac 1322 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/pmap-calls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,11 +39,11 @@ leaf fn 13 "\x02:futs"
 leaf fn 14 "\x02:more"
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "atom"
-leaf fn 17 "clo-b187dcd64bc569c2"
+leaf fn 17 "clo-c3749d11f7c9c572"
 inline eve.thread.pool/lookahead
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t2 t3] [:Arith :add :long t3 t4] [:Get t0 [:key :kind] t5] [:Get t0 [:key :size] t6] [:Join :long t6 t2]] [:fn [[t0 t1] [:any [:no-summary "lazy-seq*"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/pmap-calls" ["p" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "step" [7 :fn []] [8 :any "op call"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

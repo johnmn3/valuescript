@@ -1,19 +1,19 @@
 vs-record 1
 name vs.analyzer-scope/register-refers
 source src/vs/analyzer_scope.vs
-span sha256:e26e911cf602fccf2776630bf210e81686c1648eec6d964c8b0efda6d9ff739e 449
-module fn fn.wasm sha256:eda541db1ced260aaa255c79900d2f7717b52c9bc3a73e8a490158f4b78ef49a 1513 kind=1
+span sha256:d76f65c5f0beae8531dd6fdff921ee5f1257f726d8dee1a1ed5dd448e6f82221 643
+module fn fn.wasm sha256:62581cbf406de2eab564698154e6ecfbfe6c2ca7078aebce8fc4834d9661549d 1306 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer-scope/nsc-registered"
 leaf fn 2 "vs.analyzer-scope/nsc-private?"
-leaf fn 3 "identity"
-leaf fn 4 "vs.analyzer-scope/nsc-add-refers!"
-leaf fn 5 " does not exist"
-leaf fn 6 "str"
-leaf fn 7 "vs.analyzer-scope/sc-throw!"
+leaf fn 3 " does not exist"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer-scope/sc-throw!"
+leaf fn 6 "/"
+leaf fn 7 "vs.analyzer-scope/nsc-add-refer!"
 type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer-scope/register-refers" ["ctx" "ns" "refers"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "refers"]]] [7 :let "tgt" [8 :call "vs.analyzer-scope/nsc-registered" [9 :var "ns"]] [10 :let "bad" [11 :if [12 :any "no-axiom nil?"] [13 :var "n"] [14 :loop [["k" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :if [19 :call "vs.analyzer-scope/nsc-private?" [20 :var "tgt"] [21 :call "vs.analyzer-scope/frame-slot-string" [22 :var "refers"] [23 :var "k"]]] [24 :var "k"] [25 :recur [26 :any "no-axiom +"]]] [27 :var "n"]]]] [28 :any "op do"]]]]]
+cost cir [0 :defn "vs.analyzer-scope/register-refers" ["ctx" "ns" "refers"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "refers"]]] [7 :let "tgt" [8 :call "vs.analyzer-scope/nsc-registered" [9 :var "ns"]] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :any "op do"] [15 :const nil]]]]]]
 cost none :any 3
 layout value
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

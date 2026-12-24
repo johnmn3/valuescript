@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/scan
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-order 10
-module fn fn.wasm sha256:fa498c017a91aa95ca2871b9d0ba880689ade2de2360f7dee55a846c48a1c051 1522 kind=1 arity=65
+order 1
+module fn fn.wasm sha256:dcacbccb9aabc3678d3a2ba7064cdd8a0d88f515a65e0fa8f058b14705653f0c 1522 kind=1 arity=65
 leaf fn 0 "java.util.HashMap"
 leaf fn 1 "vs.interop/construct"
 leaf fn 2 "identity"
@@ -21,7 +21,7 @@ leaf fn 13 "clo-4bf0cb209d3f1cb1"
 leaf fn 14 "map"
 leaf fn 15 "clo-61d0647af65c7a6f"
 leaf fn 16 "clo-86adaa70eab78ece"
-leaf fn 17 "clo-4acb22c7d33ad465"
+leaf fn 17 "clo-21a6a704a1146b51"
 leaf fn 18 "\x02:sym"
 leaf fn 19 "range"
 leaf fn 20 "zipmap"
@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/scan" ["rep"] [1 :let "counts" [2 :call "vs.interop/construct" [3 :const :other]] [4 :let "shapes" [5 :call "vs.interop/construct" [6 :const :other]] [7 :let "types" [8 :call "vs.interop/construct" [9 :const :other]] [10 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter f5e58ef8e00f64db177c9903b6379c8fd0a3f55f7f283e22ac8220bdf01951fd cutoff=cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

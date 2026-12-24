@@ -5,7 +5,7 @@ span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
 module meta meta.wasm sha256:ba8cf18df0ad1d43cbfb9629113250c433dadebec5c87228706b79064ab7f9a0 1249 kind=0
 module value value.wasm sha256:69ca62f5a4711373d2ecbc52bb08032d1a06f6a72406cec3aff9940d58394f5d 520 kind=2
 module meta.1 meta.1.wasm sha256:8251edc92b9021f59488cc56327a3eb79b64a226903050162ff40b04be7c6428 702 kind=0
-module fn fn.wasm sha256:9d0e0733033656a2abddde7aa634c1e17d5678299de31ada5512adc8ffeedb0d 3032 kind=1 arity=68
+module fn fn.wasm sha256:6cf4d23cbfc7d169739429cdcd1c66450094a9bb2854fb2860f72998eb8d3580 2953 kind=1 arity=68
 leaf meta 0 "eve.atom/notify-watchers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/notify-watchers!" ["ds" "atom-slot-idx" "old-delivered" "new-delivered"] [1 :let "vw--a--domain-state" [2 :var "ds"] [3 :let "vw--a--atom-slot-idx" [4 :var "atom-slot-idx"] [5 :let "a" [6 :call "eve.atom/MmapAtom--vs-new" [7 :var "vw--a--domain-state"] [8 :var "vw--a--atom-slot-idx"]] [9 :any "op do"]]]]]
 cost none :callee 6
 layout value collection
-minter cfceda763b7e73698f41a0e68e33cdba5c987c7dd560bc2113fff6b2932a4da9
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068

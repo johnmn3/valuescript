@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-lbuf-st0
+source src/vs/core.vs
+span sha256:67b3e03b5dc795770fa95afd5b4964ff2e7c6906b610ef3cc6f5096f8e150b37 65
+module fn fn.wasm sha256:3998440a4b0323352bd6181f1825fdb9761c977bb1cdb9a026e93952177b1a9f 426 kind=1
+leaf fn 0 "vs.core/rt-vec0"
+leaf fn 1 "vs.core/prog-h-lbuf-mark"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog--conj"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-hof-at"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-lbuf-st0" [] [1 :any "no-axiom vs.core/prog--conj"]]
+cost none :any 1
+layout none
+minter 3c962a81719309bebb0c525ec148add99c90d99751f67d4e1a2067761ac22068
