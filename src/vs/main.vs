@@ -87,6 +87,9 @@
    "VS_EVE_CLOSURE_STREAM" "VS_COMPOSE_TRACE"
    ;; THE DEFAULT CORE's opt-out (vs.main.compose/core-surface-on?: VS_CORE=vs keeps a program on VS's own core)
    "VS_CORE"
+   ;; THE SEAT's opt-out (vs.main.seat/with-seat). MEASURED absent before (2026-12-25 8:34 AM ET): `VS_SEAT=0 vs run` of
+   ;; usermanager-example built the seat all the same, and fetched for it
+   "VS_SEAT"
    ;; THE RUN ENGINE (vs.main.build/run-engine, program-argv, interp): the tier, the promotion threshold, the
    ;; interpreter. MEASURED absent before (2026-11-24 11:00 AM ET): `VS_RUN_ENGINE=native vs run` ran vs-interp
    ;; (strace: the run's execve), the switch read by build.vs never reaching the front

@@ -41,7 +41,9 @@
 (deftest record-ifn-past-three-args
   (let [r (->WideFn 3)]
     (is (= [:four 3 1 4] (r 1 2 3 4)))
-    (is (= [:four 3 1 4] (apply r [1 2 3 4])))
+    ;; apply calls applyTo, whatever the count: Clojure 1.12.5 answers these two (this file said [:four 3 1 4] and
+    ;; [:nine 3 0 8] until 2026-12-25, VS's own core's answers)
+    (is (= [:apply 3 4] (apply r [1 2 3 4])))
     (is (= [:nine 3 1 9] (r 1 2 3 4 5 6 7 8 9)))
-    (is (= [:nine 3 0 8] (apply r (range 9))))
+    (is (= [:apply 3 9] (apply r (range 9))))
     (is (= [:apply 3 25] (apply r (range 25))))))

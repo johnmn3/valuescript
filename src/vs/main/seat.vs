@@ -65,7 +65,10 @@
                  (reduce (fn [acc l]
                            (let [[k a] (str/split l #" ")]
                              (cond (or (= k "F") (= k "I"))
-                                   (if (or (contains? (:seen acc) a) (str/starts-with? a "vs.")) acc
+                                   ;; clojure.lang is the language's own: VS's values are its classes, and a seat's copy of
+                                   ;; one would know none of them. MEASURED before (2026-12-25): usermanager-example's
+                                   ;; launch set out to compile clojure.lang.IFn, .ILookup, … from the class path's clojure
+                                   (if (or (contains? (:seen acc) a) (str/starts-with? a "vs.") (str/starts-with? a "clojure.")) acc
                                        (let [p (class-file roots a)]
                                          (cond (and (or p (and (= f own) (jdk? a) (not (contains? (:builtin acc) a))))
                                                     (not (vs-class? ctx jroots a)))
@@ -108,6 +111,10 @@
               (fs/rm-rf t)
               (str why "\n(" log ")"))))))))
 
+(defn- failed-lately? [log]
+  (let [m (when (fs/file? log) (fs/mtime log))]
+    (boolean (and m (< (- (System/currentTimeMillis) (/ m 1000000)) 3600000)))))
+
 (defn with-seat
   "`ctx` with the namespaces of the Java classes the program `file` names (this ns's doc) on VS_JAVA_ROOTS: the seat kept
    for them, or built now, saying so. `ctx` itself when it names none; when the seat cannot be built, `ctx` and a line on
@@ -130,8 +137,19 @@
             names (str/join ", " (map first (:classes w)))
             on (fn [] (assoc-in ctx [:env "VS_JAVA_ROOTS"]
                                 (str/join ":" (cons (str d "/seat.vs-src") (roots-of ctx "VS_JAVA_ROOTS")))))]
-        (if (fs/file? (str d "/seat.wasm"))
+        (cond
+          (fs/file? (str d "/seat.wasm"))
           (on)
+          ;; a build that failed is not begun again for an hour: what it could not fetch it would ask for at every launch.
+          ;; MEASURED before (2026-12-25 8:33 and 8:34 AM ET): each launch of a program asked Maven Central, which was
+          ;; refusing this address, for the same jars again
+          (failed-lately? (str d ".log"))
+          (do (b/errln! ctx (str "vs: the Java classes this program names were not compiled (" names "), so a use of one is an error: "
+                                 (or (some (fn [l] (when (str/starts-with? l "SEAT FAIL ") (subs l 10)))
+                                           (str/split-lines (or (fs/read-text (str d ".log")) ""))) "their build failed")
+                                 "\n(" d ".log: tried again an hour after it, or once that file is removed)"))
+              ctx)
+          :else
           (do (b/errln! ctx (str "vs: compiling " (count (:classes w)) " Java classes this program names (once): " names))
               (if-let [why (build! ctx w cp d)]
                 (do (b/errln! ctx (str "vs: the Java classes were not compiled, so a use of one is an error: " why)) ctx)
