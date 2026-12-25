@@ -14379,7 +14379,7 @@
        (wasm/let [il 0 L 0 snap 0 tdir 0 tname 0 fd 0 tlen 0 pages 0 got 0 nr 0 r 0 i 0 mb 0 len 0 m 0 tbl 0
                   ci 0 n 0 d 0 drv 0 t 0 sz 0 x 0 out 0 pl 0 dot 0 a 0 bi 0 ds 0 e 0 img 0
                   sa 0 ss 0 st 0 sal 0 srel 0 p 0 shits 0 mid 0 ax 0 fe -1 ksy 0 rb -1
-                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbn 0 sbp 0 sbl -1 sbx 0 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
+                  xn 0 xsz 0 nfn 0 ngl 0 ntg 0 sbhd 0 sbrb -1 sbr0 0 sbo 0 sbc 0 sbn 0 sbp 0 sbl -1 sbx 0 sbtl 0 rch 0 rcb 0 rcd 0 rcn 0 rck 0 rsv 0]
          ;; L24: `S 0 <the thread's open scope> 0 0` — nonzero: a scope a caught throw left open (a frame attempt's gap)
          (print_x4 stg 83 0 (kernel/tally_scope_current) 0 0)
          ;; the image
@@ -14730,12 +14730,14 @@
              (wasm/set! d (put_u (wasm/+ d 1) rb))
              (wasm/i32-store8 d 26)
              (wasm/set! d (wasm/+ d 1))
-             (wasm/set! sbrb d)))   ;; THE BOOT SNAPSHOT's cut: past run-begin's call · drop
+             (wasm/set! sbrb d)     ;; THE BOOT SNAPSHOT's cut: past run-begin's call · drop
+             (wasm/set! sbr0 d)))
          ;; … and past the served stream's forms and the libraries', when the launcher names the stream's count (`boot <n>`,
          ;; stg+4176 >> 1). A session's dump numbers each unit from 0 and the program's own file is its last: the cut is where
          ;; the numbers last go down. A joined stream numbers the program's forms after its own: the cut is its first form
-         ;; numbered n or more. A unit of one form may leave no fall, and the cut is then earlier. A form that asked the host
-         ;; for anything is the embedder's to see: it keeps no snapshot of such a boot (vs-embed-native-mesh.c mrun_main).
+         ;; numbered n or more. A unit of one form may leave no fall, and the cut is then earlier. A form before the cut that
+         ;; needs the host afresh (a library's random key) is the embedder's to see: it stops the boot before that form
+         ;; ($lk_mesh_snap's vs_forms, which takes each form's bytes from the offsets kept here at sbo, sbc of them).
          ;; MEASURED before (2026-12-24, (println (first [7 8])) on the default core, its snapshot kept): 1.3 s of each
          ;; launch was these 9,512 forms run again; of the host's 22 calls the whole launch made one, the program's own write.
          ;; usermanager-example (2026-12-24): 82% of a launch with nothing to compile was a library's form, clout.core's grammar
@@ -14743,6 +14745,7 @@
          (wasm/when (wasm/< sbrb 0) (wasm/set! sbn 0))
          (wasm/set! i 0)
          (wasm/when sbn
+           (wasm/set! sbo (lk_alloc L (wasm/shl (wasm/+ (wasm/i32-load L :offset 72) 1) 2)))
            (wasm/block sd
              (wasm/loop sl
                (wasm/br-if sd (wasm/>=u i (wasm/i32-load L :offset 72)))
@@ -14757,8 +14760,10 @@
              (wasm/br-if ed (wasm/>=u i (wasm/i32-load L :offset 72)))
              (wasm/set! e (wasm/+ (wasm/i32-load L :offset 68) (wasm/shl i 4)))
              (wasm/when sbn
+               (wasm/i32-store (wasm/+ sbo (wasm/shl i 2)) d)
                (wasm/when (wasm/if :- :i32 (wasm/< sbl 0) (wasm/>=u (wasm/i32-load e :offset 4) sbn) (wasm/= i sbl))
                  (wasm/set! sbrb d)
+                 (wasm/set! sbc i)
                  (wasm/set! sbn 0)))
              (wasm/i32-store8 d 65)   ;; i32.const <form> · local.set 1
              (wasm/set! d (put_s (wasm/+ d 1) (wasm/i32-load e :offset 4)))
@@ -14905,7 +14910,7 @@
          ;; THE BOOT SNAPSHOT (item 9): vs_boot / vs_run / vs_restore beside `_start`, a mesh program link with run-begin
          (wasm/when (wasm/bit-and (wasm/not= (wasm/i32-load L :offset 1004) 0)
                       (wasm/bit-and (wasm/>= sbrb 0) (wasm/zero? (wasm/i32-load stg :offset 4040))))
-           (lk_mesh_snap L (lk_typeidx L a 3) x sbhd sbrb sbtl d))
+           (lk_mesh_snap L (lk_typeidx L a 3) x sbhd sbrb sbtl d sbr0 sbo sbc drv))
          ;; the output: <stem>.wasm beside the source
          (wasm/set! pl (strlen path))
          (wasm/set! dot pl)
@@ -19644,7 +19649,8 @@
      ;; mesh_link_outputs writes <stem>.threads.wasm.tcb.json from it); $sa $ss $st $sal the four setters' exports (-1:
      ;; none), $ksy ks_sync's
      ;; ── THE BOOT SNAPSHOT (docs/mesh-in-the-link.md item 9; transform.py boot_split) ─────────────────────────────────
-     ;; `_start` (the driver, [x, d)) is cut at run-begin: vs_boot = its prologue and boot through run-begin's call · drop,
+     ;; `_start` (the driver, [x, d)) is cut at run-begin (r0), or under `boot <n>` past the forms before the program's own (rb):
+     ;; vs_boot = its prologue and boot through run-begin's call · drop, those forms (vs_forms, below),
      ;; then every mutable global stored at the snapshot area (8 B a slot), `return`, then its tail (end try_table ·
      ;; proc_exit · the handler); vs_run = the prologue, then everything from the cut on; vs_restore loads the globals
      ;; back. The area is the TCB's tail past the globals image — vs_tcb_base + ((IMAGE + 4·vs_image_n + 7) & -8),
@@ -19691,8 +19697,8 @@
            (wasm/i32-store8 q 0x24)
            (wasm/set! q (put_u (wasm/+ q 1) g)))
          q))
-     (wasm/defn- lk_mesh_snap {:return :none :raw-memory true} [L ty x hd rb tl d]
-       (wasm/let [M 0 cnt 0 p 0 i 0 vt 0 kmut 0 ks 0 arr 0 ng 0 gb 0 gn 0 b 0 q 0 lab 0 g 0]
+     (wasm/defn- lk_mesh_snap {:return :none :raw-memory true} [L ty x hd rb tl d r0 offs n drv]
+       (wasm/let [M 0 cnt 0 p 0 i 0 vt 0 kmut 0 ks 0 arr 0 ng 0 gb 0 gn 0 b 0 q 0 lab 0 g 0 w 0 f 0]
          (wasm/set! M (wasm/i32-load L :offset 1004))
          (wasm/set! gb (wasm/i32-load M))
          (wasm/set! gn (wasm/i32-load M :offset 8))
@@ -19729,10 +19735,16 @@
              (wasm/br l2)))
          (wasm/i32-store M ks :offset 76)
          (wasm/i32-store M (wasm/+ kmut 64) :offset 80)
-         ;; vs_boot: [x, rb) · the area · every save · return · [tl, d)
-         (wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/- rb x) (wasm/- d tl)) (wasm/+ 64 (wasm/* ks 24)))))
-         (wasm/memory-copy b x (wasm/- rb x))
-         (wasm/set! q (lk_snap_area (wasm/+ b (wasm/- rb x)) gb gn))
+         (wasm/when n
+           (wasm/set! w (wasm/shl (wasm/+ kmut 62) 3))
+           (wasm/set! f (lk_mesh_forms L ty x hd tl d offs n gb gn w)))
+         ;; vs_boot: [x, r0) · the forms before the cut (vs_forms) · the area · every save · return · [tl, d)
+         (wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/- r0 x) (wasm/- d tl)) (wasm/+ 192 (wasm/* ks 24)))))
+         (wasm/memory-copy b x (wasm/- r0 x))
+         (wasm/set! q (wasm/+ b (wasm/- r0 x)))
+         (wasm/if n
+           (wasm/set! q (lk_snap_forms q gb gn w f 0 0))
+           (wasm/set! q (lk_snap_area q gb gn)))
          (wasm/set! i 0)
          (wasm/block d3
            (wasm/loop l3
@@ -19747,12 +19759,24 @@
          (wasm/set! lab (lk_alloc L 32))
          (wasm/i64-store lab (wasm/i64-const "0x746f6f625f7376"))   ;; "vs_boot"
          (wasm/i32-store M (lk_addf L ty b (wasm/- q b) lab 7) :offset 64)
-         ;; vs_run: [x, hd) · [rb, d)
-         (wasm/set! b (lk_alloc L (wasm/+ (wasm/- hd x) (wasm/- d rb))))
+         ;; vs_run: [x, hd) · the forms from the snapshot's STOP on · [rb, d)
+         (wasm/set! b (lk_alloc L (wasm/+ 128 (wasm/+ (wasm/- hd x) (wasm/- d rb)))))
          (wasm/memory-copy b x (wasm/- hd x))
-         (wasm/memory-copy (wasm/+ b (wasm/- hd x)) rb (wasm/- d rb))
+         (wasm/set! q (wasm/+ b (wasm/- hd x)))
+         (wasm/when n (wasm/set! q (lk_snap_forms q gb gn w f 1 1)))
+         (wasm/memory-copy q rb (wasm/- d rb))
          (wasm/i64-store lab (wasm/i64-const "0x6e75725f7376") :offset 8)   ;; "vs_run"
-         (wasm/i32-store M (lk_addf L ty b (wasm/+ (wasm/- hd x) (wasm/- d rb)) (wasm/+ lab 8) 6) :offset 68)
+         (wasm/i32-store M (lk_addf L ty b (wasm/- (wasm/+ q (wasm/- d rb)) b) (wasm/+ lab 8) 6) :offset 68)
+         ;; `_start`: [x, r0) · every form before the cut · [rb, d), in the driver's own row
+         (wasm/when n
+           (wasm/set! b (lk_alloc L (wasm/+ 128 (wasm/+ (wasm/- r0 x) (wasm/- d rb)))))
+           (wasm/memory-copy b x (wasm/- r0 x))
+           (wasm/set! q (lk_snap_forms (wasm/+ b (wasm/- r0 x)) gb gn w f 0 1))
+           (wasm/memory-copy q rb (wasm/- d rb))
+           (wasm/set! p (wasm/+ (wasm/i32-load L :offset 64)
+                           (wasm/* (wasm/- drv (wasm/+ (wasm/i32-load L :offset 36) (wasm/i32-load L :offset 40))) 20)))
+           (wasm/i32-store p b :offset 4)
+           (wasm/i32-store p (wasm/- (wasm/+ q (wasm/- d rb)) b) :offset 8))
          ;; vs_restore: one i32 local · the area · every load · end
          (wasm/set! b (lk_alloc L (wasm/+ 64 (wasm/* ks 24))))
          (wasm/i32-store8 b 1)
@@ -20201,4 +20225,76 @@
          (wasm/when (wasm/not= (wasm/i32-load p) 1635021663) (wasm/return 0))   ;; "_sta"
          (wasm/when (wasm/not= (wasm/i32-load p :offset 4) 1915647090) (wasm/return 0))   ;; "rt.r"
          a))
+     ;; THE FORMS BEFORE THE CUT are one function, `vs_forms` () -> (): $x's prologue [x, hd) with two more locals, the area
+     ;; into local 0, START and STOP - START into locals 2 and 3, then each form i of the n under
+     ;; `i - START <u STOP - START`, its number + 1 stored at CUR before it runs, `return`, and the driver's tail (so a throw
+     ;; reads the form's own number in local 1, as in the driver). The three words are the area's last two slots, spare
+     ;; (kmut + 64 slots, at most kmut used): STOP @0, CUR @4, START @8 of the TCB's last 16 bytes, where the embedder
+     ;; reads and writes them (vs-embed-native-mesh.c mrun_main). vs_boot calls it with START 0 and the embedder's STOP; the
+     ;; snapshot holds STOP, and vs_run goes on from it. A STOP nobody set is 0: the cut at run-begin, as without `boot <n>`.
+     ;; `_start` and vs_boot call it too, so the forms are in the module once (each had its own copy of them)
+     (wasm/defn- lk_mesh_forms {:raw-memory true} [L ty x hd tl d offs n gb gn w]
+       (wasm/let [b 0 q 0 i 0 e 0 lab 0]
+         (wasm/when (wasm/not= (wasm/bit-and (wasm/i32-load x) 0xffffff) 0x7f0201) (die 79))   ;; the driver's locals: 1 run, 2 x i32
+         (wasm/set! b (lk_alloc L (wasm/+ (wasm/+ (wasm/- hd x) (wasm/- d tl))
+                                    (wasm/+ (wasm/- (wasm/i32-load (wasm/+ offs (wasm/shl n 2))) (wasm/i32-load offs))
+                                      (wasm/+ 128 (wasm/shl n 5))))))
+         (wasm/memory-copy b x (wasm/- hd x))
+         (wasm/i32-store8 b 4 :offset 1)
+         (wasm/set! q (lk_snap_area (wasm/+ b (wasm/- hd x)) gb gn))
+         (wasm/set! q (lk_snap_word q 0x28 (wasm/+ w 8)))   ;; local 2 = START
+         (wasm/i32-store16 q 0x0221)
+         (wasm/set! q (lk_snap_word (wasm/+ q 2) 0x28 w))   ;; local 3 = STOP - START
+         (wasm/i32-store q 0x216b0220)
+         (wasm/i32-store8 q 3 :offset 4)
+         (wasm/set! q (wasm/+ q 5))
+         (wasm/block dn
+           (wasm/loop l
+             (wasm/br-if dn (wasm/>=u i n))
+             (wasm/i32-store8 q 0x41)   ;; i32.const i · local.get 2 · i32.sub · local.get 3 · i32.lt_u · if
+             (wasm/set! q (put_s (wasm/+ q 1) i))
+             (wasm/i32-store q 0x206b0220)
+             (wasm/i32-store q 0x40044903 :offset 4)
+             (wasm/i32-store16 q 0x0020 :offset 8)   ;; local.get 0 · i32.const i + 1 · i32.store CUR
+             (wasm/i32-store8 q 0x41 :offset 10)
+             (wasm/set! q (put_s (wasm/+ q 11) (wasm/+ i 1)))
+             (wasm/i32-store16 q 0x0236)
+             (wasm/set! q (put_u (wasm/+ q 2) (wasm/+ w 4)))
+             (wasm/set! e (wasm/i32-load (wasm/+ offs (wasm/shl i 2))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/memory-copy q e (wasm/- (wasm/i32-load (wasm/+ offs (wasm/shl i 2))) e))
+             (wasm/set! q (wasm/+ q (wasm/- (wasm/i32-load (wasm/+ offs (wasm/shl i 2))) e)))
+             (wasm/i32-store8 q 0x0b)   ;; end if
+             (wasm/set! q (wasm/+ q 1))
+             (wasm/br l)))
+         (wasm/i32-store8 q 0x0f)   ;; return
+         (wasm/memory-copy (wasm/+ q 1) tl (wasm/- d tl))
+         (wasm/set! q (wasm/+ (wasm/+ q 1) (wasm/- d tl)))
+         (wasm/set! lab (lk_alloc L 16))
+         (wasm/i64-store lab (wasm/i64-const "0x6d726f665f7376"))   ;; "vs_form"
+         (wasm/i32-store8 lab 0x73 :offset 7)   ;; "s"
+         (lk_addf L ty b (wasm/- q b) lab 8)))
+     ;; `local.get 0 · i32.load off` (op 0x28), or `i32.store off` alone (op 0x36: its operands are on the stack)
+     (wasm/defn- lk_snap_word {:raw-memory true} [q op off]
+       (wasm/when (wasm/= op 0x28)
+         (wasm/i32-store16 q 0x0020)
+         (wasm/set! q (wasm/+ q 2)))
+       (wasm/i32-store8 q op)
+       (wasm/i32-store8 q 2 :offset 1)
+       (put_u (wasm/+ q 2) off))
+     ;; the call of `vs_forms` f over [START, STOP): START = 0 or, going on, the snapshot's STOP; STOP = the embedder's (all
+     ;; 0) or the last form (all 1). The area is in local 0 after it
+     (wasm/defn- lk_snap_forms {:raw-memory true} [q gb gn w f on all]
+       (wasm/set! q (lk_snap_area q gb gn))
+       (wasm/i32-store16 q 0x0020)
+       (wasm/set! q (wasm/+ q 2))
+       (wasm/if on
+         (wasm/set! q (lk_snap_word q 0x28 w))
+         (wasm/do (wasm/i32-store16 q 0x0041) (wasm/set! q (wasm/+ q 2))))   ;; i32.const 0
+       (wasm/set! q (lk_snap_word q 0x36 (wasm/+ w 8)))
+       (wasm/when all
+         (wasm/i32-store q 0x7f410020)   ;; local.get 0 · i32.const -1
+         (wasm/set! q (lk_snap_word (wasm/+ q 4) 0x36 w)))
+       (wasm/i32-store8 q 0x10)
+       (put_u (wasm/+ q 1) f))
      ))

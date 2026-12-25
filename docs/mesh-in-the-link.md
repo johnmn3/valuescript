@@ -25,6 +25,10 @@ step. It names what the link can do, what it cannot, every edit (rule 22: enumer
    `vs.thread/thread-worker-loop`, `vs.thread/thread-join` with a call of a primitive.
 9. **The boot snapshot** (`boot_split`): `vs_boot` / `vs_run` / `vs_restore` exports cut from `_start` at its
    `run-begin` call, saving every mutable global at the TCB's snapshot area.
+   The link's (`boot.vs` `$lk_mesh_snap`), under `boot <n>`: the forms before the program's own are one function,
+   `vs_forms`, that runs the forms from START to STOP (two words of the snapshot area's spare slots). `vs_boot` runs them
+   to the STOP the embedder set, the image keeps STOP, and `vs_run` runs the rest: a library form that needs the host
+   afresh (a random key) stays out of the image. A STOP nobody set is 0, the cut at `run-begin`.
 10. `wat2wasm`; write the sidecar `<out>.tcb.json` (tcb base/size, the memory limits, image count, the setters present,
     the snapshot entry) that `mesh.c` reads.
 
