@@ -19,7 +19,7 @@
   (:require [vs.http-server :as server]
             [vs.host :as host]
             [vs.region :as mmap]
-            [vs.net.pages :as tier]))
+            [vs.base.net.pages :as tier]))
 
 (defn- want [i] (* 3 i))
 

@@ -1,6 +1,6 @@
 (ns oneshot-literal-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]))
+            [vs.base.bin :as bytes]))
 
 ;; Wave 8, P1 — THE ONE-SHOT LITERAL (program_runtime.vs rk_kvmapown): a map literal of k pairs is one
 ;; kernel/hm_build_entries call, where it was k persistent assocs from {}. The map must be the chain's byte for byte:
@@ -17,8 +17,8 @@
 ;;  - fewer blocks claimed than the chain.
 ;; No Java interop (a bare probe pair resolves no Java shim).
 
-;; the bytes as ints (vs.base.net.bytes/ints: a byte string's elements are not chars to compare)
-(defn- raw [m off n] (bytes/ints (vs.core/rt-block-text (+ (vs.core/rt-addr m) off) n)))
+;; the bytes as ints (vs.base.bin/ints over the kernel's binary row)
+(defn- raw [m off n] (bytes/ints (vs.core/rt-block-text-bin (+ (vs.core/rt-addr m) off) n)))
 (defn- sha [m] (raw m 32 32))
 ;; the ORDER as the kernel reads it (program_runtime.vs $aordp: (+325 & 19) = 16; then +336 the count and +337 three
 ;; fingerprint bytes a key) — the other bits of +325 (a sorted root's class, a transient's state) and the bytes an

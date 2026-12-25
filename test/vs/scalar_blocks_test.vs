@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 600
 (ns ^{:vs/repl true} scalar-blocks-test   ;; R-A4.7's quoted form is evaluated: `vs test` compiles it with the REPL
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]))
+            [vs.base.bin :as bytes]))
 
 ;; ExtCID v3, work A4 — every element a collection holds is a BLOCK the slot names (IMPL-PLAN.md §5 A4: R-A4.1, R-A4.2,
 ;; R-A4.6, R-A4.7; R9 — the INT32 direct path is gone; invariant J). A slot's address band holds an address and nothing
@@ -48,7 +48,7 @@
 (def REGION 1048576)                        ;; alloc.vs REGION_SIZE; regions start at HEADER_SIZE = SLAB-BASE
 
 (defn- le [s o n] (loop [i (dec n) x 0] (if (neg? i) x (recur (dec i) (+ (* x 256) (bytes/at s (+ o i)))))))
-(defn- at [off n] (when (and (number? off) (>= off SLAB-BASE) (< (+ off n) SLAB-END)) (vs.core/rt-block-text off n)))
+(defn- at [off n] (when (and (number? off) (>= off SLAB-BASE) (< (+ off n) SLAB-END)) (vs.core/rt-block-text-bin off n)))   ; a binary (U4)
 (defn- inner "the INNER_OFFSET of the slot at s, as a number (its six bytes: the low four the address, the high two zero;
   -1 when the slot is unreadable or its high bytes are not zero)" [s]
   (let [c (at s EXTCID_CORE)]

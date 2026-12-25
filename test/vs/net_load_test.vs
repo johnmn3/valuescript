@@ -35,8 +35,8 @@
       (is (= [h3] (:branch-shas s)))))
   (testing "the blob is u32be SKEL, version, counts, then 32 bytes a sha"
     (let [blob (c/build-skeleton ["00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"] [])]
-      (is (= (+ 16 32) (.-length blob)))
-      (is (= [83 75 69 76 1 0 0 0 1 0 0 0 0 0 0 0 0 17] (mapv (fn [i] (.charCodeAt blob i)) (range 18))))))
+      (is (= (+ 16 32) (count blob)))   ; a binary: its count is its byte count
+      (is (= [83 75 69 76 1 0 0 0 1 0 0 0 0 0 0 0 0 17] (mapv (fn [i] (binary-ubyte blob i)) (range 18))))))
   (testing "a blob that is not a skeleton parses to nil"
     (is (nil? (c/parse-skeleton "short")))
     (is (nil? (c/parse-skeleton (apply str (repeat 16 "x")))))))

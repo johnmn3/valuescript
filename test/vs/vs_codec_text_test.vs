@@ -19,9 +19,20 @@
   (is (= (vec (range 256)) (codec/base64url-decode-bytes (codec/base64url-encode-bytes (vec (range 256)))))
       "every byte round-trips"))
 
+(deftest base64url-decode-malformed
+  ;; a token off the network can hold anything: what is no base64 character is skipped, never a throw (between U4 and
+  ;; 2026-12-24 base64url-decode threw a NullPointerException on these)
+  (is (= "foobar" (codec/base64url-decode "Zm9v*YmFy")))
+  (is (= "foobar" (codec/base64url-decode "Zm9v\nYmFy")))
+  (is (= [102 111 111 98 97 114] (codec/base64url-decode-bytes " Zm9v YmFy ")))
+  (is (= ["" "" "" ""] (mapv codec/base64url-decode ["%%%" "Z" "=" nil])))
+  (is (= [[] [] []] (mapv codec/base64url-decode-bytes ["%%%" "Z" nil]))))
+
 (deftest hex-encode
   (is (= "00ff10ab" (codec/hex-encode [0 255 16 171])))
-  (is (= "666f6f" (codec/hex-encode "foo"))))
+  (is (= "666f6f" (codec/hex-encode "foo")))
+  (is (= "00ff10ab" (codec/hex-encode (binary 0 255 16 171))) "a binary (U4)")
+  (is (= "_w" (codec/base64url-encode (binary 0xff))) "a binary (U4)"))
 
 (deftest url-encode
   (is (= "a%20b%26c%2F%C3%A9-._~%21%27%28%29%2A" (codec/url-encode "a b&c/é-._~!'()*")))

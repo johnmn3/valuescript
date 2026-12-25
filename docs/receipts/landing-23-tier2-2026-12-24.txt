@@ -1,0 +1,50 @@
+landing #23 tier 2 — commit 155f137c31c, branch claude/zealous-euler-sewqhv (source key 31b477beaecd33f8, engine key 0d69fcf76ba1f467)
+times US Eastern; box: this session's linux-x86_64 container, 4 cores, vm.max_map_count=262144
+
+== gate-battery (scripts/gate-battery, 2026-12-24, ended 10:48 PM ET, nothing else running)
+PASS  2 check-intern-table
+PASS  3 check-imports
+PASS  5 check-abi
+PASS  6 check-symbol-fence
+PASS  8 dsl-port-gate
+PASS  7 check-import-dag
+PASS  9 check-dsl-one-definition
+FAIL  10 check-core-minimal (exit=1)
+PASS  12 check-unresolved-callees
+PASS  13 check-kernel-modules
+PASS  14 check-mesh-hooks
+PASS  15 check-js-roster
+PASS  16 check-scaling
+FAIL  17 check-crypto-smoke (exit=1)
+PASS  18 check-alloc-surface
+PASS  19 scan-reserved-names
+PASS  20 check-header-map --strict
+PASS  21 release-pin check --strict
+PASS  22 check-cost-certs
+PASS  23 cost pins
+ARTIFACT-FRESHNESS-RED: none
+ARTIFACT-FRESHNESS: gen=7e9b17a4a source=23284ea03 2026-12-23 08:47 PM ET corpus-drift files=0 defs=0 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH
+RESULT: RED
+
+The two reds are main's:
+10 on 155f137c31c: core 4,164,416 B · 9,221 functions · hello 2,196,837 B -> FAILED (LINK)
+10 on main 3409d0e2419, same box, same evening: core 4,164,436 B · 9,221 functions · hello 2,196,837 B -> FAILED (LINK)
+17 did not run: it needs babashka on the PATH and an eve checkout beside this one; this box has neither.
+
+== host-smoke (scripts/host-smoke, 2026-12-24, 8:52 PM to 10:26 PM ET, beside other compiles)
+PASS  wasmtime/timers_core_test.py  wasmtime checks=28 pass=28 fail=0  (536s)
+PASS  wasmtime/blob_io_test.py  wasmtime checks=11 pass=11 fail=0  (2241s)
+PASS  wasmtime/fetch_test.py  wasmtime checks=6 pass=6 fail=0  (84s)
+PASS  wasmtime/fetch_on_miss_test.py  wasmtime checks=6 pass=6 fail=0  (1913s)
+PASS  node/timers_core_test.py  node checks=14 pass=14 fail=0  (3s)
+PASS  node/blob_io_test.py  node checks=11 pass=11 fail=0  (3s)
+PASS  node/fetch_test.py  node checks=6 pass=6 fail=0  (1s)
+PASS  node/fetch_on_miss_test.py  node checks=5 pass=5 fail=0  (10s)
+PASS  node/serve_test.py  node checks=9 pass=9 fail=0  (390s)
+PASS  workerd/timers_core_test.py  workerd checks=15 pass=15 fail=0  (180s)
+PASS  workerd/worker_test.py  workerd checks=16 pass=16 fail=0  (182s)
+PASS  browser/timers_core_test.py  browser checks=16 pass=16 fail=0  (136s)
+HOST-SMOKE: GREEN (12 drivers)
+
+== test/vs/interpreted_reason_test.vs (2026-12-24 8:52 PM ET)
+VS-TEST: files=1 pass=1 fail=0 walled=0

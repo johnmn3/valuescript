@@ -258,7 +258,6 @@ src/vs/base/http_server.vs
 src/vs/base/net/blobs.vs
 src/vs/base/net/bytes.vs
 src/vs/base/net/crypto.vs
-src/vs/base/net/graft.vs
 src/vs/base/net/pages.vs
 src/vs/base/net/snapshot.vs
 src/vs/base/net/walk.vs

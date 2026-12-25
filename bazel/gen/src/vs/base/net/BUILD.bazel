@@ -59,22 +59,6 @@ vs_library(
 )
 
 vs_library(
-    name = "vs.base.net.graft",
-    ns = "vs.base.net.graft",
-    srcs = ["//:src/vs/base/net/graft.vs"],
-    deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
-    sisters = [
-        "cloudflare",
-        "eve-mmap",
-        "jvm",
-        "lpy",
-        "teavm-sister",
-        "vs",
-    ],
-    unit = "ns",
-)
-
-vs_library(
     name = "vs.base.net.pages",
     ns = "vs.base.net.pages",
     srcs = ["//:src/vs/base/net/pages.vs"],

@@ -20,7 +20,7 @@
      (zero-at? b off n)          are the n bytes at off all zero
      (hex b) (hex-at b off n)    lower-case hex of b; of the n bytes at off, read in place
      (unhex h)                   the binary of hex text (either case)
-     (to-b64 b) (from-b64 s)     base64 text ⇄ a binary, the kernel's rows
+     (to-b64 b) (from-b64 s)     base64 text ⇄ a binary, the kernel's rows (a character outside the alphabets is skipped)
      (compare a b)               -1 / 0 / 1, unsigned lexicographic, a shorter run first
      (bytes? x)                  is x a binary" {:vs/lang true}
   (:refer-clojure :exclude [compare]))
@@ -96,8 +96,41 @@
         (apply binary (persistent! acc))))))
 
 (defn to-b64 "the base64 text of b (the kernel's row reads the binary in place)" [b] (vs.core/rt-b64-encode (bin b)))
-(defn from-b64 "the binary base64 text names (the kernel's row; nil and \"\" are empty)" [s]
-  (if (or (nil? s) (= s "")) (binary) (vs.core/rt-b64-decode-bin s)))
+
+(defn- b64-body
+  "how many characters of the text s stand before its trailing '=' (two at most) and whitespace"
+  [s]
+  (let [e (loop [e (.-length s)] (if (and (pos? e) (<= (.charCodeAt s (dec e)) 32)) (recur (dec e)) e))]
+    (cond (and (>= e 2) (= 61 (.charCodeAt s (- e 1))) (= 61 (.charCodeAt s (- e 2)))) (- e 2)
+          (and (>= e 1) (= 61 (.charCodeAt s (- e 1)))) (- e 1)
+          :else e)))
+
+(defn- b64-only
+  "the characters of s in base64's two alphabets, in order: '=', whitespace and every other character dropped"
+  [s]
+  (let [n (.-length s)]
+    (loop [i 0 acc (transient [])]
+      (if (< i n)
+        (let [c (.charCodeAt s i)]
+          (recur (inc i) (if (or (and (>= c 97) (<= c 122)) (and (>= c 65) (<= c 90)) (and (>= c 47) (<= c 57))
+                                 (= c 43) (= c 45) (= c 95))
+                           (conj! acc c)
+                           acc)))
+        (vs.core/rt-bin-str (of-ints (persistent! acc)))))))
+
+(defn from-b64
+  "the binary base64 text names (RFC 4648, the standard and the URL alphabets, padded or not; every other character
+   skipped, '=' and whitespace included); nil and \"\" are empty. The kernel's row reads the text in one pass; it answers nil
+   for a character it does not know and stops at the first '=', so its answer is taken when it has the bytes of every
+   character before the trailing '=' and whitespace, and any other text is read again with those characters dropped —
+   vs.base.net.bytes/from-b64's reading, which U4's callers moved here from"
+  [s]
+  (if (or (nil? s) (= s ""))
+    (binary)
+    (let [r (vs.core/rt-b64-decode-bin s)]
+      (if (and (some? r) (= (count r) (quot (* 6 (b64-body s)) 8)))
+        r
+        (let [t (b64-only s)] (if (= t "") (binary) (vs.core/rt-b64-decode-bin t)))))))
 
 (defn compare "-1 / 0 / 1: a against b, unsigned lexicographic, a shorter run first on a common prefix" [a b]
   (let [na (count a) nb (count b) m (min na nb)]

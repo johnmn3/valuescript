@@ -16,10 +16,18 @@
    — up to 32 keys in one presign batch and one round of GETs, straight from the store through the atom's own platform
    (eve.net.blobs/fetch-block-parts: each checked against its key, decrypted under the atom's gak) — and adopts each
    (vs.core/rt-block-adopt!: rebuilt and re-sealed against its key; a RECORD, eve.net.route kind 4, with its attested
-   band through vs.core/rt-block-adopt-record!, its key SHA-256(image ‖ band)). A block's SIBLINGS are the keys named by the blocks
-   adopted in the same batch as its parent, cut in runs of 32: the children of one node are one batch, and the children
-   of a batch of nodes (a vector's elements' maps, then their nodes, then their strings) are read a run at a time —
-   VSv1's phase 2 (sio_net.js _collectUnresolvedSiblings), across the batch. The tier is the slab's block tier
+   band through vs.core/rt-block-adopt-record!, its key SHA-256(image ‖ band)). A block's SIBLINGS are its PARENT
+   block's other children, in slot order: a miss fetches the key and its parent's unresolved children, 32 at most
+   (forward from its slot, then back from it), and nothing another parent names — VSv1's phase 2 (sio_net.js
+   _collectUnresolvedSiblings; atom.broker docs/tiered-atom/README.md constraint 6: \"a single unresolved child triggers
+   fetch of all unresolved slots in its parent node (up to 32) in one parallel round\"). One family is wider: the
+   elements one vector node's batch brought in, whose descendants are read a level at a time across the elements —
+   every element's first child, then every element's second, … (`column`), so a window is one field across the leaf,
+   as mirror9's viewport read a leaf's messages, then their maps, then their data, 32 a round. A family never leaves
+   its vector node. MEASURED before (2026-12-09, live mirror v2): the siblings were the keys named by every block
+   adopted in the same batch, cut in runs of 32, and three channels' message vectors adopted in one batch shared runs —
+   a click on #announcements fetched 244 blocks in 14 rounds, 112 message maps for 32 shown, 54 of them from channels
+   not clicked. The tier is the slab's block tier
    (vs.base.net.pages/block-tier!: the page tier beside it, asked with a page CID's 32 hex digits, is kept); a key the
    registry does not name (no network atom opened a tree reaching it) is not served, and reads as the fault.
 
@@ -35,8 +43,9 @@
    is one) — `ebin` views a B1 (no copy) and `b1` answers the B1 under a Bin (the chunk when the Bin views all of it,
    else the kernel's cut of its bytes) for the kernel's rows. No vector of 0..255 crosses this edge.
 
-   NAMED LIMITS. The registry keeps a key → [atom, run] entry for every key a block adopted here names (a slab atom:
-   every thread's fault reads it); it is never trimmed while the program runs." {:vs/lang true}
+   NAMED LIMITS. The registry keeps a key → {atom, sibling list} entry for every key a block adopted here names (a slab
+   atom: every thread's fault reads it; the tier's side index, never a field of a block); it is never trimmed while the
+   program runs. A key two parents name keeps the first parent's list." {:vs/lang true}
   (:require [vs.base.bin :as bytes]
             [vs.base.net.walk :as walk]
             [vs.base.net.pages :as pages]
@@ -61,7 +70,9 @@
 
 (def RUN "the most keys one fault fetches: the missed block and its unresolved siblings" 32)
 
-;; key → {:at {:cfg :platform} :run [keys]} — the atom whose tree names the key, and the keys fetched with it
+;; key → {:at {:cfg :platform} :sibs [keys] :vec bool :fam bool} — the atom whose tree names the key, and the sibling
+;; list it is fetched from: its parent block's children in slot order (:vec when that parent is a vector node), or a
+;; level of a vector leaf's element family (:fam). A side index of the tier, never a field of a block
 (def -registry (atom {}))
 ;; the receipts: faults served, blocks adopted, batches fetched
 (def -stats (atom {:faults 0 :adopted 0 :batches 0}))
@@ -70,15 +81,41 @@
 
 (defn- resident? [k] (some? (vs.core/rt-block-lookup k)))
 
+(def ^:private VEC-ROOT-LEN "a vector root's wire image: 17 bytes and its root and tail slots" (+ 17 (* 2 (vs.core/rt-extcid-sha-size))))
+
+(defn- vec-node?
+  "a vector's interior or leaf node (eve.net.codec T-VEC, not the root's image): its children are nodes or elements"
+  [img]
+  (let [img (b1 img)]
+    (and (= walk/T-VEC (bytes/at img 0)) (not= VEC-ROOT-LEN (bytes/len img)))))
+
+(defn- column
+  "lists interleaved by position: every list's first key, then every list's second, … — a level of an element family,
+   so a window of it holds one field across the leaf's elements"
+  [lists]
+  (let [n (reduce max 0 (map count lists))]
+    (vec (mapcat (fn [j] (keep (fn [l] (when (< j (count l)) (nth l j))) lists)) (range n)))))
+
+(defn- window
+  "k and the unresolved keys of its sibling list sibs, at most RUN: from k's slot forward, then back from it"
+  [k sibs]
+  (let [i (or (first (keep-indexed (fn [j x] (when (= x k) j)) sibs)) 0)
+        order (concat (subvec sibs i) (reverse (subvec sibs 0 i)))]
+    (vec (take RUN (distinct (cons k (remove (fn [x] (or (= x k) (resident? x))) order)))))))
+
 (defn- note-children!
-  "the keys the blocks of imgs ({key image}, eve's binaries) name, registered in runs of RUN under the atom at"
-  [at imgs]
-  (let [kids (vec (distinct (mapcat (fn [[_ img]] (walk/child-keys (b1 img))) imgs)))
-        runs (partition-all RUN (remove resident? kids))]
+  "the keys the blocks ks (their images imgs, {key image}, eve's binaries) name, registered under the atom at: each block's
+   children as one sibling list, or — fam? — all their children as one family level (column)"
+  [at ks imgs fam?]
+  (let [kids (mapv (fn [k] (walk/child-keys (b1 (get imgs k)))) ks)
+        groups (if fam?
+                 [{:sibs (vec (distinct (column kids))) :vec false :fam true}]
+                 (map (fn [k ck] {:sibs (vec (distinct ck)) :vec (vec-node? (get imgs k)) :fam false}) ks kids))
+        ;; the keys each list names that no block resident here answers and no entry holds yet
+        want (vec (keep (fn [g] (let [ks (vec (remove resident? (:sibs g)))] (when (seq ks) [ks (assoc g :at at)])))
+                        groups))]
     (swap! -registry
-           (fn [r] (reduce (fn [r ks] (let [ks (vec ks)]
-                                         (reduce (fn [r k] (if (contains? r k) r (assoc r k {:at at :run ks}))) r ks)))
-                           r runs)))))
+           (fn [r] (reduce (fn [r [ks e]] (reduce (fn [r k] (if (contains? r k) r (assoc r k e))) r ks)) r want)))))
 
 (defn- adopt!
   "the block under k adopted from its parts ({:body :band}): a RECORD (eve.net.route kind 4, its band beside its image)
@@ -90,8 +127,10 @@
     (vs.core/rt-block-adopt! (b1 body) k)))
 
 (defn- adopt-all!
-  "fetches ks (none resident) from the atom at's store in one batch and adopts each under its key; their children noted"
-  [at ks]
+  "fetches ks (none resident) from the atom at's store in one batch and adopts each under its key; their children noted:
+   as one family level when e (the registry entry ks were drawn from; nil for a hydrate) is a family level, or a vector
+   node's elements; else each block's own"
+  [at ks e]
   (when (seq ks)
     (let [parts (run/run (:platform at) (blobs/fetch-block-parts (:cfg at) ks))
           imgs (into {} (map (fn [[k p]] [k (:body p)])) parts)]
@@ -110,18 +149,19 @@
             (when (< off 0)
               (throw (ex-info (str "inline block " (subs k 0 16) "… not adopted (code " off ")") {:sha k :code off})))))
         (when (seq inl) (swap! -stats update :adopted + (count inl))))
-      (note-children! at imgs)))
+      (note-children! at ks imgs
+                      (and (some? e)
+                           (or (:fam e) (and (:vec e) (not-any? (fn [k] (vec-node? (get imgs k))) ks)))))))
   nil)
 
 (defn serve!
-  "the block tier's answer for key k (64 hex): k and its unresolved siblings, at most RUN, fetched and adopted. true when
-   k is the registry's, nil when not (another tier's)"
+  "the block tier's answer for key k (64 hex): k and its unresolved siblings (window: its parent's children, or its
+   family level), at most RUN, fetched and adopted. true when k is the registry's, nil when not (another tier's)"
   [k]
   (when-let [e (get (deref -registry) k)]
     (swap! -stats update :faults inc)
-    (let [ks (vec (take RUN (cons k (remove (fn [x] (or (= x k) (resident? x))) (:run e)))))]
-      (adopt-all! (:at e) ks)
-      true)))
+    (adopt-all! (:at e) (window k (:sibs e)) e)
+    true))
 
 (def -installed (atom false))
 
@@ -139,7 +179,7 @@
   [platform cfg key]
   (install!)
   (let [at {:cfg cfg :platform platform}]
-    (swap! -registry (fn [r] (if (contains? r key) r (assoc r key {:at at :run [key]}))))
+    (swap! -registry (fn [r] (if (contains? r key) r (assoc r key {:at at :sibs [key] :vec false :fam false}))))
     (vs.core/rt-slot-value (snap/slot key))))
 
 (defn hydrate!
@@ -148,7 +188,7 @@
   (install!)
   (let [at {:cfg cfg :platform platform}
         want (vec (distinct (remove resident? keys)))]
-    (doseq [ks (partition-all RUN want)] (adopt-all! at (vec ks)))
+    (doseq [ks (partition-all RUN want)] (adopt-all! at (vec ks) nil))
     (count want)))
 
 (defn image

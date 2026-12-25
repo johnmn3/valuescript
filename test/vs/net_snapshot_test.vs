@@ -81,3 +81,19 @@
       (is (= {} (snap/snapshot-deserialize "not a snapshot at all")))))
   (testing "the value must be a map"
     (is (thrown? Exception (snap/snapshot-serialize [1 2])))))
+
+(deftest a-damaged-blob-is-refused
+  (let [v (vec (ints (snap/snapshot-serialize {:a 1 "k" "text" :n nil}))) n (count v)
+        refused (fn [f] (try (f) :answered (catch Exception e (if (re-find #"past the end" (ex-message e)) :past-the-end :refused))))]
+    (testing "a length that runs past the blob's end: the last entry's, its last four bytes (nil's: 0)"
+      (is (= [:past-the-end :past-the-end :past-the-end :past-the-end]
+             (mapv (fn [i] (refused (fn [] (snap/snapshot-deserialize (bytes/of-ints (assoc v i 1)))))) (range (- n 4) n)))))
+    (testing "a string form whose length is more than its bytes, short and long"
+      (is (= :past-the-end (refused (fn [] (snap/deserialize-value (bytes/of-ints [0xEE 0xDB 5 4 104 105]))))))
+      (is (= :past-the-end (refused (fn [] (snap/deserialize-value (bytes/of-ints [0xEE 0xDB 6 4 0 0 0 104 105]))))))
+      (is (= "hi" (snap/deserialize-value (bytes/of-ints [0xEE 0xDB 5 2 104 105])))))
+    (testing "a blob cut anywhere after its header throws, never traps"
+      (is (= [] (filterv (fn [k] (= :answered (refused (fn [] (snap/snapshot-deserialize (bytes/of-ints (subvec v 0 k)))))))
+                         (range 8 n)))))
+    (testing "the whole blob answers"
+      (is (= {:a 1 "k" "text" :n nil} (snap/snapshot-deserialize (bytes/of-ints v)))))))

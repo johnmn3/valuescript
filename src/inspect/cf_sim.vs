@@ -31,7 +31,7 @@
    environment variables, as `System/getenv` reads them under workerd."
   (:require [vs.host :as host]
             [vs.http.net :as hn]
-            [vs.base.net.bytes :as b]
+            [vs.base.bin :as bin]
             [vs.cljs.json :as json]
             [clojure.string :as str]))
 
@@ -59,21 +59,26 @@
 ;; ── UTF-8: an HTTP body's bytes and the events' text ────────────────────────────────────────────────────────────
 ;; A string's bytes ARE its UTF-8 on this leg (vs.net.s3-sign: MEASURED (.charCodeAt "é" 0) = 195), so text and the
 ;; bytes of its UTF-8 are the same string: nothing is encoded. What a body needs is the check — bytes that are not UTF-8
-;; cannot be an event's `body` text and go as `body_b64` (src/hosts/cloudflare/wasi.mjs toEvent).
+;; cannot be an event's `body` text and go as `body_b64` (src/hosts/cloudflare/wasi.mjs toEvent). Bytes from a frame are a
+;; binary (vs.base.bin); their text is one string view (rt-bin-str).
 (def -non-ascii #"[^\x00-\x7f]")
 
-(defn- cont? [bs i] (= 0x80 (bit-and (b/at bs i) 0xc0)))
+(defn- cont? [bs i] (= 0x80 (bit-and (bin/at bs i) 0xc0)))
+
+(defn- blen "the byte count of a body: a binary's count, a string's bytes" [x] (if (binary? x) (count x) (.-length x)))
 
 (defn utf8-text
-  "the bytes `bs` (a byte string) as text — themselves — when they are UTF-8, else nil"
-  [bs]
-  (if (nil? (re-find -non-ascii bs))
-    bs
-    (let [n (b/len bs)]
+  "the bytes `x` (a binary, or a byte string) as text when they are UTF-8 — a string as itself, a binary's string
+   view — else nil"
+  [x]
+  (if (and (string? x) (nil? (re-find -non-ascii x)))
+    x
+    (let [bs (bin/bin x)
+          n (bin/len bs)]
       (loop [i 0]
         (if (>= i n)
-          bs
-          (let [x (b/at bs i)
+          (if (string? x) x (vs.core/rt-bin-str bs))
+          (let [x (bin/at bs i)
                 k (cond (< x 0x80) 1 (= 0xc0 (bit-and x 0xe0)) 2 (= 0xe0 (bit-and x 0xf0)) 3 (= 0xf0 (bit-and x 0xf8)) 4
                         :else 0)]
             (if (and (pos? k) (<= (+ i k) n) (every? (fn [j] (cont? bs (+ i j))) (range 1 k)))
@@ -124,25 +129,25 @@
   "answers client connection `c`: status, headers (a map), the body as text or (b64) base64 text of its bytes"
   [c status headers body b64]
   (swap! -bufs dissoc c)
-  (let [bs (if (some? b64) (b/from-b64 b64) (or body ""))
+  (let [bs (if (some? b64) (bin/from-b64 b64) (or body ""))
         hs (into (vec (remove (fn [[k _]] (contains? #{"content-length" "connection"} (str/lower-case (str k))))
                               (or headers {})))
-                 [["Content-Length" (str (b/len bs))] ["Connection" "close"]])
+                 [["Content-Length" (str (blen bs))] ["Connection" "close"]])
         bytes (hn/response-bytes {:status (long status) :headers hs :body bs})]
-    (swap! -closing assoc (host/request! [:net :write c (b/to-b64 bytes) "b64"]) c)))
+    (swap! -closing assoc (host/request! [:net :write c (bin/to-b64 bytes) "b64"]) c)))
 
 (defn- request-event
   "the Worker's `http` event of the request map `req` (vs.http.net/read-request), as src/hosts/cloudflare/wasi.mjs toEvent"
   [id req]
   (let [body (or (:body req) "")
-        txt (if (= 0 (b/len body)) "" (utf8-text body))
+        txt (if (= 0 (blen body)) "" (utf8-text body))
         q (:query-string req)
         u (str (:uri req) (if q (str "?" q) ""))
         hs (:headers req)
         ev {"t" "http" "id" id "method" (str/upper-case (name (:request-method req))) "url" u
             "href" (str "http://" (get hs "host" "127.0.0.1") u) "headers" hs "body" (or txt "")
             "remote" "127.0.0.1" "cf" nil}]
-    (if (nil? txt) (assoc ev "body_b64" (b/to-b64 body)) ev)))
+    (if (nil? txt) (assoc ev "body_b64" (bin/to-b64 body)) ev)))
 
 (defn- on-request! [c req]
   (if (contains? (deref -kids) "worker")
@@ -157,7 +162,7 @@
     (let [v (get m "v")]
       (if (get v "eof")
         (do (swap! -bufs dissoc c) (host/op! [:net :close c]))
-        (let [buf (b/join [(get (deref -bufs) c "") (b/from-b64 (get v "data"))])
+        (let [buf (bin/join [(get (deref -bufs) c (binary)) (bin/from-b64 (get v "data"))])
               r (hn/read-request buf)]
           (cond
             (:request r) (do (swap! -bufs dissoc c) (on-request! c (:request r)))
@@ -170,8 +175,8 @@
   "a do-fetch's answer body: base64 text for enc \"b64\", else text"
   [enc body b64]
   (if (= enc "b64")
-    (or b64 (b/to-b64 (or body "")))
-    (if (some? b64) (or (utf8-text (b/from-b64 b64)) "") (or body ""))))
+    (or b64 (bin/to-b64 (or body "")))
+    (if (some? b64) (or (utf8-text (bin/from-b64 b64)) "") (or body ""))))
 
 (defn- on-respond! [id status headers body b64]
   (let [p (get (deref -pending) id)]

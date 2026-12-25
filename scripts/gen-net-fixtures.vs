@@ -17,7 +17,7 @@
    seal), each parent's band is its child's key, a value blob's canonical bytes hash to its band. A USER namespace on purpose (no marker): the corpus is what a user
    program writes — Clojure's model, whose doubles and longs are the boxed kinds the kernel images as UPA2dbl / UPA2lng —
    and the consumers read each row's printed value in that model."
-  (:require [vs.base.net.bytes :as bytes]
+  (:require [vs.base.bin :as bytes]   ; walk-all's images are binaries (vs.base.net.walk, U1b)
             [vs.net.blobs :as walk]))
 
 (def -where (atom nil))

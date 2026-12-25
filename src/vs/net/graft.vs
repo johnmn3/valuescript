@@ -5,7 +5,7 @@
    onto the binary. A program names this namespace."
   (:refer-clojure :exclude [MAGIC VERSION PREFIX BLOOM-BITS BLOOM-BYTES encode decode bloom might-contain? possible? tracking])
   (:require [eve.net.graft :as e]
-            [vs.base.net.graft :as b0]))
+            [vs.base.bin :as bytes]))
 
 ;; eve.net.graft
 (def MAGIC e/MAGIC)
@@ -19,5 +19,11 @@
 (def might-contain? e/might-contain?)
 (def possible? e/possible?)
 
-;; what the old net.graft offered (its names that eve's do not take), through vs.base.net.graft
-(def tracking b0/tracking)
+;; what the old net.graft offered and eve's does not (vs.base.net.graft, VS's copy of eve's codec, is deleted: U4)
+(defn tracking
+  "calls (thunk) with this thread's read Bloom installed: [its value, the Bloom's 512 bytes (a binary)]. Every kernel map lookup
+   while it runs marks the node it ended in (eve.vs _rb_note); the Bloom is uninstalled when it returns or throws"
+  [thunk]
+  (vs.core/rt-read-tracking! true)
+  (let [v (try (thunk) (catch Exception e (vs.core/rt-read-tracking! false) (throw e)))]
+    [v (bytes/bin (vs.core/rt-read-tracking! false))]))

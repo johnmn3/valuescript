@@ -17,7 +17,7 @@
    would test the runtime's key canonicalization, not the diff."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.merkle :as m]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]
             [vs.net.blobs :as walk]))
 
 ;; ── a seeded generator (MINSTD: s' = 48271 s mod 2^31 - 1, every product under 2^53) ────────────────────────────────
@@ -243,7 +243,7 @@
                  (assoc (vs.core/rt-extcid-version-off) (vs.core/rt-extcid-version))
                  (assoc (vs.core/rt-extcid-flags-off) (vs.core/rt-extcid-f-active)))]
     (is (= cps (+ sha-off (bytes/len (bytes/unhex key)))) "a slot is its head and the SHA")
-    (vs.core/rt-slot-value (vs.core/rt-b64-encode (bytes/join [(bytes/of-ints head) (bytes/unhex key)])))))
+    (vs.core/rt-slot-value (bytes/to-b64 (bytes/join [(bytes/of-ints head) (bytes/unhex key)])))))
 
 (defn- adopted-copy
   "v's every block adopted again under its key, the copy's root read by content"
@@ -253,7 +253,7 @@
     (by-content (:root w))))
 
 (defn- raw-child "the raw INNER_OFFSET of a map root's child slot (@261, hamt.vs ROOT_CHILD_OFF)" [x]
-  (bytes/read-u32le (vs.core/rt-block-text (+ (vs.core/rt-addr x) 261 (vs.core/rt-extcid-inner-off)) 4) 0))
+  (bytes/read-u32le (vs.core/rt-block-text-bin (+ (vs.core/rt-addr x) 261 (vs.core/rt-extcid-inner-off)) 4) 0))
 
 (deftest a-value-adopted-elsewhere-is-walked-as-it-is
   (let [build (fn [ks] (persistent! (reduce (fn [t i] (assoc! t i i)) (transient {}) ks)))
@@ -292,11 +292,11 @@
 ;; in, node by node — the nodes no value names included (a map's HAMT nodes, a vector's tail and trie), read here from
 ;; the slots themselves; a page held? answers true for is neither counted nor entered ──────────────────────────────────
 (defn- page-at "the PAGE_CID (32 hex) of the 64-B slot at x's block + o" [x o]
-  (bytes/hex (vs.core/rt-block-text (+ (vs.core/rt-addr x) o) 16)))
+  (bytes/hex (vs.core/rt-block-text-bin (+ (vs.core/rt-addr x) o) 16)))
 (defn- page-of "the PAGE_CID of x's own block (its reference: vs.core/rt-slot-text)" [x]
   (bytes/hex (bytes/slice (bytes/from-b64 (vs.core/rt-slot-text x)) 0 16)))
 (defn- inner-at "the raw INNER_OFFSET of the slot at x's block + o (a value built here: this slab's offset)" [x o]
-  (bytes/read-u32le (vs.core/rt-block-text (+ (vs.core/rt-addr x) o (vs.core/rt-extcid-inner-off)) 4) 0))
+  (bytes/read-u32le (vs.core/rt-block-text-bin (+ (vs.core/rt-addr x) o (vs.core/rt-extcid-inner-off)) 4) 0))
 
 (deftest block-pages-names-every-block-s-page
   (let [m (persistent! (reduce (fn [t i] (assoc! t i {:i i :s (str "v" i)})) (transient {}) (range 2000)))
@@ -317,7 +317,7 @@
       (is (contains? ps (page-of (get-in x [:n :deep 2]))))
       (let [t (inner-at v 273) tl (- (count v) (* 32 (quot (count v) 32)))]
         (is (= 12 tl))
-        (is (every? (fn [i] (contains? ps (bytes/hex (vs.core/rt-block-text (+ t 265 (* i (vs.core/rt-extcid-core))) 16))))
+        (is (every? (fn [i] (contains? ps (bytes/hex (vs.core/rt-block-text-bin (+ t 265 (* i (vs.core/rt-extcid-core))) 16))))
                     (range tl)))))
     (testing "a page held? answers true for is neither counted nor entered"
       (is (= [] (m/block-pages x (fn [c] (= c (first p))))) "the root's page held: nothing")

@@ -7,10 +7,10 @@
    lengths 0-5000); each also equals eve's portable eve.net.xxh3, which the row replaces on VS (MEASURED 2026-12-08,
    the wasmtime leg: 6.4-7.0 ms a call on 300 bytes)."
   (:require [clojure.test :refer [deftest is]]
-            [vs.base.net.bytes :as nb]
+            [vs.base.bin :as bin]
             [eve.net.xxh3 :as px]))
 
-(defn- hex [x] (nb/hex (if (binary? x) (vs.core/rt-bin-str x) x)))
+(defn- hex [x] (bin/hex x))   ; a binary, or a byte string (taken as one)
 (defn- pattern [n] (map (fn [i] (mod (* 31 i) 256)) (range n)))
 (def BYTES (binary (vs.core/rt-b64-decode "aMOpbGxv/wA=")))   ; 68 c3 a9 6c 6c 6f ff 00
 
@@ -29,6 +29,6 @@
 (deftest the-row-is-eve-portable-xxh3
   (doseq [n [0 1 3 4 8 9 16 17 128 129 240 241 1024 1025 4096]]
     (let [v (vec (pattern n))]
-      ;; px/xxh3-128 answers a vector of 0..255, which nb/hex (a byte string's .charCodeAt) does not read: its hex twin
+      ;; px/xxh3-128 answers a vector of 0..255, which `hex` reads too, but its own hex twin is eve's
       (is (= (px/xxh3-128-hex v) (hex (vs.core/rt-crypto-xxh3-128 (apply binary v))))
           (str n " bytes: the kernel row and eve.net.xxh3")))))

@@ -72,7 +72,7 @@ vs_library(
     name = "vs.net.graft",
     ns = "vs.net.graft",
     srcs = ["//:src/vs/net/graft.vs"],
-    deps = ["//bazel/gen/src/vs/base/net:vs.base.net.graft"],
+    deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
     sisters = [
         "cloudflare",
         "eve-mmap",

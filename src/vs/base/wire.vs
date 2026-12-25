@@ -1,5 +1,5 @@
 (ns vs.base.wire
-  "vs.base.wire (was vs.net.eve-wire; the base — a program names vs.wire, the facade over eve.wire that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.eve-wire — eve's flat EVE form (eve's doc/unification/FORMAT-DECISIONS.md §2-§4) over byte strings: the wire
+  "vs.base.wire (was vs.net.eve-wire; the base — a program names vs.wire, the facade over eve.wire that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.eve-wire — eve's flat EVE form (eve's doc/unification/FORMAT-DECISIONS.md §2-§4) over the binary: the wire
    every aegis body travels in (B2's publication). One value, all
    integers little-endian, every form led by the magic 0xEE 0xDB:
      nil zero bytes · false 01 · true 02 · int32 03 i32 · int64 0F i64 · string 05 u8 length · bytes (≤ 255) or
@@ -13,15 +13,17 @@
    other forms of eve's format (doubles, chars, instants, UUIDs, symbols, big numbers, slab pointers) are refused here
    by name: none of them travels on this wire.
 
-     (encode v)   the bytes of v (a byte string)
-     (decode s)   the value the bytes s encode (one value filling them); throws on bytes that are not this form
+     (encode v)   the bytes of v (a binary)
+     (decode s)   the value the bytes s (a binary, or a byte string) encode (one value filling them); throws on bytes that
+                  are not this form
 
-   Written in-language over vs.net.bytes like vs.net.snapshot: a decoded string is a fresh byte string cut by
-   vs.core/rt-ssub (no per-byte copy), an encoded body one leaf its pieces are copied into once (`(apply bytes pieces)`). The kernel's string form reads a byte string
+   Written in-language over the binary (vs.base.bin) like vs.base.net.snapshot: the bytes decoded are a binary (a byte
+   string handed in is taken as one, one copy at the edge) read in place; a decoded string is its field's bytes cut by
+   the kernel's sub-range row (vs.base.bin/slice) and viewed as text (vs.core/rt-bin-str); an encoded body is one binary
+   its pieces are copied into once (vs.base.bin/join). The kernel's string form reads a byte string
    whose first byte is ':' as a keyword and one whose first byte is 0x01 as a symbol (IMPL-PLAN.md §9 A8): such a
    string decodes typed that way, the kernel form's own ambiguity." {:vs/lang true}
-  (:require [vs.base.bin :as bytes]
-            [vs.base.net.bytes :as nb]))
+  (:require [vs.base.bin :as bytes]))
 
 (def ^:private I32-MIN -2147483648)
 (def ^:private I32-MAX 2147483647)
@@ -46,7 +48,7 @@
       (bytes/join [(head 15) (bytes/u32le lo) (bytes/u32le (if (neg? hi) (+ hi TWO32) hi))]))))
 
 (defn- cmp-bytes
-  "unsigned lexicographic order of two byte strings, a shorter prefix first (eve's d/compare-bytes)"
+  "unsigned lexicographic order of two binaries, a shorter prefix first (eve's d/compare-bytes)"
   [x y]
   (let [n (min (bytes/len x) (bytes/len y))]
     (loop [i 0]
@@ -114,32 +116,34 @@
         :else (refuse v)))
 
 (defn encode
-  "the eve-wire bytes of v (a byte string): nil, booleans, integers, strings, keywords, maps, sets, vectors, lists —
+  "the eve-wire bytes of v (a binary): nil, booleans, integers, strings, keywords, maps, sets, vectors, lists —
    its pieces gathered, then copied once into one leaf"
   [v]
   ;; a binary (U1b: was a byte string): the pieces (binaries and the strings' own bytes) copied once into one
   (if (nil? v) (binary) (bytes/join (persistent! (emit! (transient []) v)))))   ; vs.base.bin/join: one copy
 
 ;; ── decoding ─────────────────────────────────────────────────────────────────────────────────────────────────────
-(defn- sub [s a z]
-  (when (> z (nb/len s)) (throw (ex-info "eve-wire: a length runs past the bytes" {:at a :to z})))
-  (vs.core/rt-ssub s a z))
+(defn- sub
+  "the text of the bytes [a, z) of the binary s: one cut (rt-bin-sub), one string view of it"
+  [s a z]
+  (when (> z (bytes/len s)) (throw (ex-info "eve-wire: a length runs past the bytes" {:at a :to z})))
+  (vs.core/rt-bin-str (bytes/slice s a z)))
 
 (declare decode-at)
 
 (defn- elements
   "the per × count framed values of the form at a (count at a+3, the first frame at a+7), within [a, end)"
   [s a end per]
-  (let [n (* per (nb/read-u32le s (+ a 3)))]
+  (let [n (* per (bytes/read-u32le s (+ a 3)))]
     (loop [p (+ a 7) i 0 acc []]
       (if (>= i n)
         (if (= p end) acc (throw (ex-info "eve-wire: bytes past a collection's last element" {:at p})))
-        (let [len (nb/read-u32le s p) q (+ p 4)]
+        (let [len (bytes/read-u32le s p) q (+ p 4)]
           (when (> (+ q len) end) (throw (ex-info "eve-wire: an element runs past its collection" {:at p})))
           (recur (+ q len) (inc i) (conj acc (decode-at s q len))))))))
 
 (defn- text [s a n-off w]
-  (let [n (if (= w 1) (nb/at s n-off) (nb/read-u32le s n-off)) from (+ n-off w)]
+  (let [n (if (= w 1) (bytes/at s n-off) (bytes/read-u32le s n-off)) from (+ n-off w)]
     [(sub s from (+ from n)) (+ from n)]))
 
 (defn- whole [s a n [v end]]
@@ -150,15 +154,15 @@
   [s a n]
   (cond
     (zero? n) nil
-    (not (and (>= n 3) (= 238 (nb/at s a)) (= 219 (nb/at s (inc a)))))
+    (not (and (>= n 3) (= 238 (bytes/at s a)) (= 219 (bytes/at s (inc a)))))
     (throw (ex-info "eve-wire: no 0xEE 0xDB magic" {:at a}))
     :else
-    (let [tag (nb/at s (+ a 2)) end (+ a n)]
+    (let [tag (bytes/at s (+ a 2)) end (+ a n)]
       (case tag
         1 (whole s a n [false (+ a 3)])
         2 (whole s a n [true (+ a 3)])
-        3 (whole s a n [(nb/read-i32le s (+ a 3)) (+ a 7)])
-        15 (whole s a n [(+ (nb/read-u32le s (+ a 3)) (* TWO32 (nb/read-i32le s (+ a 7)))) (+ a 11)])
+        3 (whole s a n [(bytes/read-i32le s (+ a 3)) (+ a 7)])
+        15 (whole s a n [(+ (bytes/read-u32le s (+ a 3)) (* TWO32 (bytes/read-i32le s (+ a 7)))) (+ a 11)])
         5 (whole s a n (text s a (+ a 3) 1))
         6 (whole s a n (text s a (+ a 3) 4))
         7 (let [[t e] (text s a (+ a 3) 1)] (whole s a n [(keyword t) e]))
@@ -173,8 +177,8 @@
 (defn decode
   "the value the eve-wire bytes s encode (one value filling them)"
   [s]
-  ;; a binary is read through ONE string view of its bytes (rt-bin-str, one copy), then in place as before: the core has
-  ;; no binary sub-range row yet, so cutting each text field from the binary would copy the whole body per field
-  ;; (MEASURED: a 64 MB pages map trapped decoding that way). Text fields are strings, cut by rt-ssub.
-  (let [s (if (binary? s) (vs.core/rt-bin-str s) s)]
-    (decode-at s 0 (nb/len s))))
+  ;; the bytes are read in place as a binary (a byte string handed in: one copy at the edge, vs.base.bin/bin). A text
+  ;; field is cut by the kernel's sub-range row, a copy of that field only (rt-bin-sub, CP31) — before that row, a cut
+  ;; copied the whole body per field (MEASURED: a 64 MB pages map trapped decoding that way), so this read a string view
+  (let [s (bytes/bin s)]
+    (decode-at s 0 (bytes/len s))))

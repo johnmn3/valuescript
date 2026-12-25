@@ -65,13 +65,15 @@ Core and compiler forms are in `records/` (`vs.core`, `vs.wasm.encode`): a chang
 | site | state | evidence |
 |---|---|---|
 | src/vs/net/{coordinator,blob_crypto,blob_io,eve_wire,remote_atom,walk,graft,snapshot}.vs, src/vs/tier.vs | RETIRED / moved | no such files at tip; their codecs live in vs.base.net.* and vs.base.wire (inventory batch 2) |
-| vs.base.net.graft / walk / blobs / pages / crypto, vs.merkle, vs.meter.input, vs.aegis.header, vs.net.s3-sign | FIXED (inventory batch 2 group A/B commits) | none requires vs.base.net.bytes now |
-| vs.base.net.snapshot, vs.base.wire | OPEN — read through vs.base.net.bytes's string view (`at`, `len`, `read-u32le`, `read-i32le`) | src/vs/base/net/snapshot.vs:18 (comment: "no binary sub-range row yet" — `rt-bin-sub` now exists); src/vs/base/wire.vs:24 |
-| vs.http.net | OPEN — byte-string body, `byte-string?`, `join`, `len`, b64 | src/vs/http/net.vs:26 |
-| src/repl/host.vs, src/inspect/cf_sim.vs, src/inspect/blob_broker.vs | OPEN (bridge bodies: b64 KEPT; the joins/len cat 1) | :32, :34, :21 requires |
-| scripts/gen-net-fixtures.vs, test/hosts/progs/page_tier.vs, 12 tests under test/vs | OPEN — follow vs.base.net.bytes | `rg '\[vs\.base\.net\.bytes'` |
-| vendor/eve/adapters/crypto/vs (eve.crypto) | OPEN — sha256 via `vb/of-ints` → row → `vb/ints` | vendor/eve/adapters/crypto/vs/src/eve/crypto.vs:11 (eve repository change) |
-| vs.base.net.bytes itself | OPEN — an eve-closure record (`records/vs.base.net.bytes`) | rides an eve-family mint |
+| vs.base.net.walk / blobs / pages / crypto (vs.base.net.graft was deleted in U4), vs.merkle, vs.meter.input, vs.aegis.header, vs.net.s3-sign | FIXED (inventory batch 2 group A/B commits) | none requires vs.base.net.bytes now |
+| vs.base.net.snapshot, vs.base.wire | FIXED (U4) — decode reads a binary in place; a text field is cut by `rt-bin-sub` (vs.base.bin/slice) and viewed once | src/vs/base/net/snapshot.vs, src/vs/base/wire.vs |
+| vs.http.net | FIXED (U4) — the connection buffer is a binary; head and `:body` stay text for the handler (KEPT: a handler parses them); response-bytes answers a binary | src/vs/http/net.vs |
+| src/repl/host.vs, src/inspect/cf_sim.vs, src/inspect/blob_broker.vs | FIXED (U4) — frames decode to binaries; text read through one string view (KEPT: a terminal stream, an event's text); blob-broker holds binaries | requires are vs.base.bin |
+| vs.codec text codecs, vs.crypto KDFs, vs.browser.serve paths | FIXED (U4) — vs.crypto's MACs and KDFs answer binaries; base64url-decode keeps its string answer (KEPT: a JWT's JSON) | src/vs/codec.vs, src/vs/crypto.vs, src/vs/browser/serve.vs |
+| scripts/gen-net-fixtures.vs, test/hosts/progs/page_tier.vs, 16 tests under test/vs | FIXED (U4) | `git grep '\[vs\.base\.net\.bytes'` answers only src/vs/cohost/leaves.vs |
+| vendor/eve/adapters/crypto/vs (eve.crypto) | FIXED (U8's vendored eve) — bytes are eve.bin binaries in and out, the kernel rows read them in place; vectors only inside the HMAC pads and the BigInt code | vendor/eve/adapters/crypto/vs/src/eve/crypto.vs |
+| vs.base.net.bytes itself | OPEN — an eve-closure record (`records/vs.base.net.bytes`); its last requirers are src/vs/cohost/leaves.vs:20 (byte strings to and from java.nio.charset's byte[] rows) and atom.broker's src/aegis/bytes.vs; the vendored eve's crypto adapter no longer requires it | deleted when both move, with an eve-family mint |
+| src/vs/wasm/encode.vs `od-init-bytes!` (`vs.core/rt-byte`, :1316) | BLOCKED — a corpus file (a landing), and its strleaf writer needs the in-place binary builder row (item 1 below) | |
 
 ## Toolchain (V6)
 
@@ -122,11 +124,11 @@ written over host string methods cannot be handed a binary; it must move to `bin
    `.sources`), the bytes.vs/bake.vs pair edited together.
 4. **eve side**: eve.encoding `make-bytes`, eve.bin's host type, eve.crypto's vector round trip, eve.net.bytes —
    eve-repository changes plus an eve-family mint.
-5. **Lane-sized, no seed/pair**: vs.http.net, src/repl/host.vs, src/inspect/cf_sim.vs, src/inspect/blob_broker.vs,
-   scripts/gen-net-fixtures.vs and 12 tests off vs.base.net.bytes onto vs.base.bin (each reader's `.charCodeAt` /
-   `.indexOf` / `rt-ssub` over the buffer must move with it — see the wall above); vs.base.net.snapshot / vs.base.wire
-   keep one string view on purpose (their text fields are cut as strings; a binary arm would need a binary→text
-   sub-range, i.e. two copies); a `vs.host` `:as :binary` edge decode.
+5. **Lane-sized, no seed/pair**: DONE in U4 (written 2026-12-09, replayed onto 665e058e4ef 2026-12-23) — vs.http.net, src/repl/host.vs,
+   src/inspect/cf_sim.vs, src/inspect/blob_broker.vs, vs.codec, vs.crypto, vs.browser.serve, scripts/gen-net-fixtures.vs
+   and the tests are on vs.base.bin; vs.base.net.snapshot / vs.base.wire read the binary in place and cut a text field
+   with `rt-bin-sub` (one copy of the field, then its string view — two copies of the field, never of the body). Left: a
+   `vs.host` `:as :binary` edge decode (vs.host is another lane's).
 
 ## Zero-copy archaeology
 

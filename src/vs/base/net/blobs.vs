@@ -233,7 +233,7 @@
 
 (defn fetch-raw
   "the bytes of the blob under `sha` (a binary), fetched through a presigned GET and checked against their address —
-   NOT adopted: a blob that is no block (a graft, vs.net.graft) is read this way"
+   NOT adopted: a blob that is no block (a graft, eve.net.graft) is read this way"
   [sha s3-config]
   (let [resp (-http s3-config (-url s3-config "read" sha) {:method "GET" :as :bytes})
         status (:status resp)]

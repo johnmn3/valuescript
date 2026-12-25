@@ -13,7 +13,7 @@
    is parsed and before the keys are compared."
   (:require [clojure.string :as str]
             [vs.cljs.json :as json]
-            [vs.base.net.bytes :refer [to-b64 from-b64]]))
+            [vs.base.bin :refer [to-b64 from-b64]]))   ; an object is held as a binary (U4: was a byte string)
 
 ;; the object store's origin and bucket: a presigned URL is STORE<sha>?<query> (§5: a key is the bare <sha>)
 (def STORE "https://store.test/bucket/")

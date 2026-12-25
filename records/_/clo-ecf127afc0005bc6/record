@@ -1,9 +1,0 @@
-vs-record 1
-name clo-ecf127afc0005bc6
-source src/vs/base/bin.vs
-span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
-module clo-ecf127afc0005bc6 clo-ecf127afc0005bc6.wasm sha256:b3fb12e22d0497f5b428aac25c6379f89f7bb810a74f0a782f4116268a130fe5 570 kind=1 cid=clo-ecf127afc0005bc6 capc=1 argc=1 arity=66
-leaf clo-ecf127afc0005bc6 0 "clo-e39c748af3df999f"
-leaf clo-ecf127afc0005bc6 1 "lazy-seq*"
-layout value
-minter 779e4339841e6054114e7b97142355711f76cd8371c2f8e2174915d623da6314

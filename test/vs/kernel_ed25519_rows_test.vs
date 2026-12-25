@@ -5,10 +5,10 @@
    identities: [1]B = B, [2]B = [1]B + [1]B, [L]B and [L]map(u0, u1) the identity (map-to-point clears the cofactor),
    and the encoding y = 2 is no point (x² = (y² − 1)/(d·y² + 1) is not a square mod p: Python, 2026-12-08)."
   (:require [clojure.test :refer [deftest is]]
-            [vs.base.net.bytes :as nb]))
+            [vs.base.bin :as bin]))
 
 (defn- bin [b64] (binary (vs.core/rt-b64-decode b64)))
-(defn- hex [x] (nb/hex (if (binary? x) (vs.core/rt-bin-str x) x)))
+(defn- hex [x] (bin/hex x))   ; a binary, or a byte string (taken as one)
 
 (def SEED1 (bin "nWGxne/9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A="))
 (def SEED2 (bin "TM0Imyj/ltqdtsNG7BFOD1uKMZ81q6Yk2oz27U+4pvs="))
