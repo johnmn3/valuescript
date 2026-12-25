@@ -489,6 +489,21 @@ takes one of these spellings:
 A site whose neutral spelling would change the file's own answers (a precision fix past 2^53, a printed `"5000000"`
 that becomes `"5000000.0"`) is named in the landing.
 
+**Traps the census does not list** (measured 2026-12-25 on the pair of `30ac5da92f1`, converting the compiler's files):
+
+- **An empty slab slot is not `0`.** `(frame-slot-offset b i)` of an empty slot is a null word. Under the marker
+  `(= 0 (frame-slot-offset b i))` is true; without it the test is false, and a probe loop that waits for an empty slot
+  never ends. Test the slot with `nil?`, or read its word: `(= 0 (long (frame-slot-int b i)))`. The writer must match:
+  `(frame-set-slot-offset b i 0)` stores the number 0's box, which neither test takes for empty; store `nil`, or the
+  word with `(frame-set-slot-int b i 0)`. A function that answers `0` for "none" has the same trap at its callers.
+- **A raw slab word has no number type** in the emitter of that pair: `frame-slot-int` and `frame-count` feed arithmetic
+  as an unclassed operand, and the function gets slower without the marker (`-name-hash` 1,524 ns marked, 3,604 ns
+  dropped). `(long …)` around the read types it (847 ns), at the price of one box a read until the emitter classes the
+  two reads as a long.
+- **`in-ns` drops the marker, and a re-declared `ns` keeps it.** In a session, `(in-ns 'x)` of a marked namespace of the
+  image compiles what follows without the marker; `(ns x)` over a namespace marked earlier in the session stays marked.
+  A comparison of the two models gives each its own namespace name.
+
 ### 2.7 The row set (owner: this unit; new `test/perf/scoreboard/num_rows.clj`, `ns perfc.num-rows`)
 
 The same shape as `prim_rows.clj` (`ROW` lines, a `-main` of n), run by
