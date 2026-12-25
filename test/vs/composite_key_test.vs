@@ -54,12 +54,15 @@
 
 (deftest a-key-only-asked-for-is-not-kept
   (let [m (reduce (fn [m i] (assoc m [i :in] i)) {} (range 20))
-        ask (fn [n]
-              (dotimes [j n]
-                (get m [j :out]) (get m [j :out] :none) (contains? m [j :also-out]) (m [j :called])
-                (dissoc m [j :gone]) (find m [j :found?])))]
-    (ask 20)
-    (let [b0 (live) _ (ask 1000) grew (- (live) b0)]
+        ;; round r asks for a thousand keys no round before asked for, made of the numbers 0 to 99: a number inside a
+        ;; key is kept once for the run (program_runtime.vs $ncanon), and this counts the keys
+        ask (fn [r]
+              (dotimes [i 1000]
+                (let [a (+ (* 10 r) (quot i 100)) b (rem i 100)]
+                  (get m [a b :out]) (get m [a b :out] :none) (contains? m [a b :also-out]) (m [a b :called])
+                  (dissoc m [a b :gone]) (find m [a b :found?]))))]
+    (dotimes [r 8] (ask r))   ;; the first rounds' one-time blocks: the numbers, the free lists' own
+    (let [b0 (live) _ (ask 8) grew (- (live) b0)]
       (is (< grew 200) (str "live blocks grew by " grew " over 6,000 lookups"))))
   (testing "and answers as a stored one does"
     (let [m (reduce (fn [m i] (assoc m [i {:tag :cat :n i}] i)) {} (range 50))]
