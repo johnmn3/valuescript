@@ -254,10 +254,14 @@ static int32_t w_args_sizes_get(vs_inst *I, int32_t argc_p, int32_t size_p) {
  * of a folder) or whose effect it must have again (a write): a snapshot past it would keep the first launch's answer or lose
  * the effect, so the next one stops before the form that made it, HOST_CUT (the module's CUR word at HOST_CUR_AT, boot.vs
  * $lk_mesh_forms; -1: before any form). A file only read is no such call: each path asked and what the file system said of
- * it is a dep, kept in the snapshot and asked again before it is used (hdeps_hold). HOST_GIVEN: the arguments or the
- * environment were read: the snapshot serves only a launch given the same */
+ * it is a dep, kept in the snapshot and asked again before it is used (hdeps_hold). HOST_GIVEN: what of the arguments and
+ * the environment was read, a line each: the snapshot serves only a launch given the same (vs-embed-native-mesh.c
+ * mgiven_key). "NAME" one variable (host_given_env), "*" the whole environment, "=" the arguments; MEASURED before
+ * (2026-12-25): the whole environment was the key of any boot that read one variable, so usermanager-example's launch
+ * with one unrelated variable changed, as a new terminal tab's is, took 10,678 ms against 852 */
 static const char *volatile HOST_TOUCHED;
-static volatile int HOST_GIVEN, HOST_BOOT;
+static volatile int HOST_BOOT;
+static char HOST_GIVEN[4096];
 static uint32_t HOST_CUR_AT;
 static int32_t HOST_CUT = -1;
 static void host_touched(vs_inst *I, const char *who) {
@@ -265,8 +269,22 @@ static void host_touched(vs_inst *I, const char *who) {
   HOST_CUT = HOST_CUR_AT ? (int32_t) get32(I, HOST_CUR_AT) - 1 : -1;
   HOST_TOUCHED = who;
 }
+static int given_has(const char *g, const char *name, size_t n) {
+  for (; *g; g += strcspn(g, "\n") + 1) if (strcspn(g, "\n") == n && !memcmp(g, name, n)) return 1;
+  return 0;
+}
+static void host_given(const char *name, size_t n) {
+  static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
+  pthread_mutex_lock(&mu);
+  size_t k = strlen(HOST_GIVEN);
+  if (!given_has(HOST_GIVEN, "*", 1) || (n == 1 && *name == '=')) {
+    if (k + n + 4 > sizeof HOST_GIVEN) { name = "*"; n = 1; }   /* past the table: every variable */
+    if (!given_has(HOST_GIVEN, name, n)) { memcpy(HOST_GIVEN + k, name, n); memcpy(HOST_GIVEN + k + n, "\n", 2); }
+  }
+  pthread_mutex_unlock(&mu);
+}
 static int32_t w_args_get(vs_inst *I, int32_t argv_p, int32_t buf_p) {
-  HOST_GIVEN = 1;
+  if (HOST_BOOT) host_given("=", 1);
   uint32_t p = (uint32_t) argv_p, b = (uint32_t) buf_p;
   for (int i = 0; i < H.argc; i++) {
     uint32_t n = (uint32_t) strlen(H.argv[i]) + 1;
@@ -291,8 +309,22 @@ static int32_t w_environ_sizes_get(vs_inst *I, int32_t count_p, int32_t size_p) 
   return E_SUCCESS;
 }
 
+/* which variable a boot is after: program_runtime.vs getenv writes "\1getenv=NAME\0" into the buffer it hands over, which
+ * the environment then overwrites (another host just overwrites it). Before the first form the reader is boot.vs's walk for
+ * its switches, each a VS_ name, and mboot_env_key keys every VS_ variable; any other reader reads them all */
+static void host_given_env(vs_inst *I, uint32_t b) {
+  if (!HOST_BOOT || (HOST_CUR_AT && !get32(I, HOST_CUR_AT))) return;
+  uint32_t size = 0;
+  for (int i = 0; i < GENVC; i++) size += (uint32_t) strlen(GENV[i]) + 1;
+  if (span(I, b, size) && size > 8 && !memcmp(I->mem + b, "\1getenv=", 8)) {
+    const char *s = (const char *) I->mem + b + 8;
+    size_t n = strnlen(s, size - 8);
+    if (n && n < size - 8 && !memchr(s, '\n', n) && !memchr(s, '=', n)) { host_given(s, n); return; }
+  }
+  host_given("*", 1);
+}
 static int32_t w_environ_get(vs_inst *I, int32_t env_p, int32_t buf_p) {
-  HOST_GIVEN = 1;
+  host_given_env(I, (uint32_t) buf_p);
   uint32_t p = (uint32_t) env_p, b = (uint32_t) buf_p;
   for (int i = 0; i < GENVC; i++) {
     uint32_t n = (uint32_t) strlen(GENV[i]) + 1;

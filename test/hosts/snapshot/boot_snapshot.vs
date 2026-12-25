@@ -27,7 +27,7 @@
               {:out (str/trim (or (:out r) "")) :err (or (:err r) "")
                :mapped (boolean (re-find #"snap-map [0-9]+\.[0-9]+ ms" (or (:err r) "")))}))
       thrice (fn [n] (vec (repeatedly 3 (fn [] (run n {})))))
-      plain (thrice "plain") rand3 (thrice "rand") says (thrice "says") task (thrice "task")
+      plain (thrice "plain") other (run "plain" {"SNAP_UNREAD" "1"}) rand3 (thrice "rand") says (thrice "says") task (thrice "task")
       env [(run "env" {"SNAP_GIVEN" "a"}) (run "env" {"SNAP_GIVEN" "a"}) (run "env" {"SNAP_GIVEN" "b"}) (run "env" {"SNAP_GIVEN" "a"})]
       file (str tmp "/src/snap-file.txt")
       reads (fn [text] (if text (spit file text) (.delete (java.io.File. file))) (run "file" {"SNAP_FILE" "/snap-file.txt"}))
@@ -37,6 +37,7 @@
       outs (fn [rs] (mapv :out rs))
       checks [["a library's state is its load's, once, each launch" (= (outs plain) (vec (repeat 3 ":plain 2 3996001"))) (outs plain)]
               ["a launch starts from the snapshot" (:mapped (last plain)) (:err (last plain))]
+              ["a variable no library read keeps the snapshot" (and (:mapped other) (= (:out other) (:out (first plain)))) [(:out other) (:err other)]]
               ["an environment a library read is this launch's" (= (outs env) [":env a" ":env a" ":env b" ":env a"]) (outs env)]
               ["random bytes drawn at load are drawn each launch" (= 4 (count (set (outs (conj rand3 rand4))))) (outs (conj rand3 rand4))]
               ["the forms around them run once" (every? (fn [o] (str/starts-with? o ":rand 2002 ")) (outs (conj rand3 rand4))) (outs (conj rand3 rand4))]

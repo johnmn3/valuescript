@@ -787,14 +787,47 @@ static vs_inst *minst_new(thr_t *th, const char *who) {
     mdie(th->host.trapped ? 134 : 1, who, why);
   return I;
 }
-/* the arguments and the whole environment this process gives the guest, in order: the key of a boot that read them */
+/* THE GIVEN: what a program's boots read of the arguments and the environment (HOST_GIVEN's lines), kept beside its
+ * snapshots as <snap>.given and only ever added to, and the key over what this process gives for each. A snapshot is
+ * named by the key over at least all its own boot read, so one found is one this launch would have made */
+static void mgiven_read(const char *snap) {
+  char p[4500], g[sizeof HOST_GIVEN];
+  snprintf(p, sizeof p, "%s.given", snap);
+  FILE *f = fopen(p, "rb");
+  if (!f) return;
+  size_t k = fread(g, 1, sizeof g - 1, f);
+  fclose(f);
+  g[k] = 0;
+  for (char *l = g, *e; (e = strchr(l, '\n')); l = e + 1) host_given(l, (size_t) (e - l));
+}
+static void mgiven_write(const char *snap) {
+  char p[4500], tmp[4600];
+  mgiven_read(snap);   /* another launch's since */
+  snprintf(p, sizeof p, "%s.given", snap);
+  snprintf(tmp, sizeof tmp, "%s.%d.tmp", p, (int) getpid());
+  FILE *f = fopen(tmp, "wb");
+  if (!f) return;
+  fputs(HOST_GIVEN, f);
+  if (fclose(f) || rename(tmp, p)) unlink(tmp);
+}
+static int mgiven_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 static void mgiven_key(char out[17]) {
   sha256_t s;
-  char hex[65];
+  char hex[65], g[sizeof HOST_GIVEN], *v[sizeof HOST_GIVEN / 2];
+  int n = 0;
+  memcpy(g, HOST_GIVEN, sizeof g);
+  for (char *l = g, *e; (e = strchr(l, '\n')); l = e + 1) { *e = 0; v[n++] = l; }
+  qsort(v, (size_t) n, sizeof *v, mgiven_cmp);   /* the order they were read in is not the key's */
   sha_init(&s);
-  for (int i = 0; i < H.argc; i++) sha_add(&s, (const uint8_t *) H.argv[i], strlen(H.argv[i]) + 1);
-  sha_add(&s, (const uint8_t *) "", 1);
-  for (int i = 0; i < GENVC; i++) sha_add(&s, (const uint8_t *) GENV[i], strlen(GENV[i]) + 1);
+  for (int k = 0; k < n; k++) {
+    size_t l = strlen(v[k]);
+    int args = !strcmp(v[k], "="), all = !strcmp(v[k], "*"), set = 0;
+    sha_add(&s, (const uint8_t *) v[k], l + 1);
+    for (int i = 0; args && i < H.argc; i++) sha_add(&s, (const uint8_t *) H.argv[i], strlen(H.argv[i]) + 1);
+    for (int i = 0; !args && i < GENVC; i++)
+      if (all || (!strncmp(GENV[i], v[k], l) && GENV[i][l] == '=')) { set = 1; sha_add(&s, (const uint8_t *) GENV[i], strlen(GENV[i]) + 1); }
+    sha_add(&s, (const uint8_t *) (set ? "1" : "0"), 2);
+  }
   sha_hex(&s, hex);
   memcpy(out, hex, 16);
   out[16] = 0;
@@ -947,8 +980,9 @@ static void *mrun_main(void *arg) {
       snprintf(snapp, sizeof snapp, "%s/%s-snap3-%s.snap", m_dir, m_sha, ek);
       {
         char gk[17];
+        mgiven_read(snapp);
         mgiven_key(gk);
-        snprintf(snapg, sizeof snapg, "%s/%s-snap3-%s-%s.snap", m_dir, m_sha, ek, gk);
+        if (HOST_GIVEN[0]) snprintf(snapg, sizeof snapg, "%s/%s-snap3-%s-%s.snap", m_dir, m_sha, ek, gk);
       }
 #endif
       snap = snapp;
@@ -956,7 +990,7 @@ static void *mrun_main(void *arg) {
   }
   int split = snap && mexported("vs_boot") && mexported("vs_run") && mexported("vs_restore");
   int restored = 0;
-  if (split) { long long a = now_ns(); restored = (snapg[0] && msnap_map(snapg)) || msnap_map(snap); 
+  if (split) { long long a = now_ns(); restored = msnap_map(snapg[0] ? snapg : snap);
     if (restored && salt_fresh(mbase())) mdie(71, "snapshot: no entropy for this launch's salt", strerror(errno));
     if (restored) m_t_snap_ms = (now_ns() - a) / 1e6; }
   if (mcall(th, I, "vs_thread_init", &n, 1, NULL, &why, &code)) mdie(1, "main: vs_thread_init", why);
@@ -981,7 +1015,16 @@ static void *mrun_main(void *arg) {
     if (k == 0 && !restored) {
       const char *no = HOST_TOUCHED ? HOST_TOUCHED : mtasks_posted() ? "a task given to a worker" : hfds_open() ? "a file left open" : NULL;
       HOST_BOOT = 0;
-      if (!no) msnap_write(HOST_GIVEN && snapg[0] ? snapg : snap);
+#ifndef _WIN32
+      if (HOST_GIVEN[0]) {   /* a primed boot, or a second launch's, reads the same: both names are settled here */
+        char gk[17];
+        size_t l = strlen(snap) - 5;   /* less ".snap" */
+        mgiven_write(snap);
+        mgiven_key(gk);
+        snprintf(snapg, sizeof snapg, "%.*s-%s.snap", (int) l, snap, gk);
+      }
+#endif
+      if (!no) msnap_write(snapg[0] ? snapg : snap);
       else if (getenv("VS_MESH_STATS")) fprintf(stderr, "vs-embed-native mesh: no snapshot kept: %s, form %d\n", no, HOST_CUT);
       if (HOST_TOUCHED && HOST_CUT >= 0) { mcut_write(snap, HOST_CUT, HDEP_OFF[0] ? HDEP_OFF : m_changed); mprime(); }
       if (m_prime) _exit(0);
