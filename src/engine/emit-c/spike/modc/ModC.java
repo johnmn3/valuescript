@@ -63,6 +63,7 @@ import run.endive.wasm.types.PassiveElement;
 import run.endive.wasm.types.Import;
 import run.endive.wasm.types.Instruction;
 import run.endive.wasm.types.MemoryLimits;
+import run.endive.wasm.types.MutabilityType;
 import run.endive.wasm.types.OpCode;
 import run.endive.wasm.types.PassiveDataSegment;
 import run.endive.wasm.types.ValType;
@@ -364,27 +365,134 @@ public final class ModC {
         return n;
     }
 
+    // THE OPEN VERSIONS (2026-12-25): the kernel port tests the keystream flag at every load and store of a block (ks.vs:
+    // header word KS_FLAG, or its mirror global), three instructions each time and a third of a stored row. The flag is
+    // written only by ks_enable, ks_disable and ks_sync, so a function that can reach none of them, runs no code it does
+    // not name (no indirect call, no import) and never waits on another thread runs whole under the flag it was entered
+    // with. Such a function gets a second version, X_o, with every test folded to "off", and X_o calls its callees' open
+    // versions, so a call tree tests the flag once. A long X is then the door, X_o or X_k (X's own body); one of
+    // OPEN_SMALL lines or fewer stays its own body, since the C compiler inlines it into its callers whole and a door
+    // there cost more than it saved (map-assoc 179 instructions, 269 with doors everywhere). With the flag on, X_k runs
+    // exactly as before. A program's own functions choose once at entry the same way (the JIT's keyed twin).
+    // MEASURED: docs/receipts/2026-12-24-perf-rows
+    static final int KS_FLAG = 480, OPEN_SMALL = 60; // ks.vs KS_ENABLED_OFF
+    int ksMirror = -1; // KS_ON_G: the global ks_sync sets from the flag; -1: this module has no keystream, nothing to do
+
+    static boolean isLoad(OpCode op) { return op.name().contains("_LOAD"); }
+
+    // this instruction pushes the flag's address: the constant, or an immutable global that holds it
+    boolean flagAddr(AnnotatedInstruction in) {
+        if (in.opcode() == OpCode.I32_CONST) return (int) in.operand(0) == KS_FLAG;
+        if (in.opcode() != OpCode.GLOBAL_GET) return false;
+        int g = (int) in.operand(0) - gimports.size();
+        if (g < 0) return false;
+        Global gl = m.globalSection().getGlobal(g);
+        List<Instruction> init = gl.initInstructions();
+        return gl.mutabilityType() == MutabilityType.Const && init.get(0).opcode() == OpCode.I32_CONST && (int) init.get(0).operand(0) == KS_FLAG;
+    }
+
+    // prev, in: a plain load of the flag from memory 0
+    static boolean flagLoad(AnnotatedInstruction prev, AnnotatedInstruction in) {
+        return prev != null && in.opcode() == OpCode.I32_LOAD && prev.opcode() == OpCode.I32_CONST
+                && (in.operandCount() <= 2 || in.operand(2) == 0) && prev.operand(0) + in.operand(1) == KS_FLAG;
+    }
+
+    void openVersions() {
+        int nfi = fimports.size();
+        for (int i = 0; i < nbodies.size() && ksMirror < 0; i++) {
+            List<AnnotatedInstruction> is = m.codeSection().getFunctionBody(i).instructions();
+            for (int k = 2; k < is.size(); k++) {
+                if (is.get(k).opcode() == OpCode.GLOBAL_SET && is.get(k - 1).opcode().name().equals("I32_ATOMIC_LOAD")
+                        && is.get(k - 1).operand(1) == 0 && flagAddr(is.get(k - 2))) ksMirror = (int) is.get(k).operand(0);
+            }
+        }
+        if (ksMirror < 0) return;
+        Map<Integer, List<Body>> callers = new java.util.HashMap<>();
+        for (int i = 0; i < nbodies.size(); i++) {
+            Body b = nbodies.get(i);
+            for (int f : b.calls) callers.computeIfAbsent(f, k -> new ArrayList<>()).add(b);
+            if (!b.imps.isEmpty()) b.leaves = true;
+            AnnotatedInstruction prev = null;
+            for (AnnotatedInstruction in : m.codeSection().getFunctionBody(i).instructions()) {
+                OpCode op = in.opcode();
+                String n = op.name();
+                if (flagLoad(prev, in) || op == OpCode.GLOBAL_GET && in.operand(0) == ksMirror) b.flagReads++;
+                if (op == OpCode.GLOBAL_SET && in.operand(0) == ksMirror || n.startsWith("CALL_") || n.startsWith("RETURN_CALL")
+                        || n.startsWith("MEM_ATOMIC_WAIT")) b.leaves = true;
+                // the flag's address, or a memory instruction at its offset, for anything but a load
+                if (prev != null && flagAddr(prev) && !isLoad(op)) b.leaves = true;
+                if ((n.contains("_STORE") || n.contains("_RMW")) && in.operand(1) == KS_FLAG) b.leaves = true;
+                prev = in;
+            }
+        }
+        java.util.ArrayDeque<Body> q = new java.util.ArrayDeque<>();
+        for (Body b : nbodies) if (b.leaves) q.add(b);
+        while (!q.isEmpty()) {
+            for (Body c : callers.getOrDefault(q.remove().idx, List.of())) if (!c.leaves) { c.leaves = true; q.add(c); }
+        }
+        for (Body b : nbodies) if (b.flagReads > 0 && opens(b)) { b.open = new Body(b.idx); q.add(b); }
+        while (!q.isEmpty()) {
+            for (Body c : callers.getOrDefault(q.remove().idx, List.of())) if (c.open == null && opens(c)) { c.open = new Body(c.idx); q.add(c); }
+        }
+        for (Body b : nbodies) {
+            if (b.open == null) continue;
+            cur = b.open;
+            cur.isOpen = true;
+            new Fn(b.idx, ftype(b.idx), m.codeSection().getFunctionBody(b.idx - nfi)).emit();
+            cur.text = bodies.remove(bodies.size() - 1);
+            cur = null;
+            if (lines(b.text) > OPEN_SMALL) {
+                FunctionType t = ftype(b.idx);
+                StringBuilder as = new StringBuilder("(I");
+                for (int p = 0; p < t.params().size(); p++) as.append(", l").append(p);
+                String x = fsym[b.idx - nfi], go = t.returns().isEmpty() ? "" : "return ";
+                b.door = "VS_HIDDEN " + decl(b.idx) + " {\n  if (VS_OPEN(I)) { " + go + x + "_o" + as + ");" + (go.isEmpty() ? " return;" : "")
+                        + " }\n  " + go + x + "_k" + as + ");\n}\n\n";
+            }
+        }
+    }
+
+    boolean opens(Body b) { return !b.leaves && copiesInto(nsOf(b)) && !big(b.text); }
+
+    // a declaration of X as X<suffix>
+    String declAs(int idx, String suffix) {
+        String x = fsym[idx - fimports.size()];
+        return decl(idx).replace(x + "(", x + suffix + "(");
+    }
+
     // the kernel's files: the unnamed functions (the linked kernel modules) and the program's exported kernel rows
     static boolean copiesInto(String ns) { return ns.equals("(unnamed)") || ns.equals("program"); }
 
-    // the small functions the file's bodies call and other files define, COPY_DEPTH calls deep, in symbol order
+    // the small functions the file's bodies call and other files define, COPY_DEPTH calls deep, in symbol order: for a
+    // function with a door, the door and its open version (X_k stays a call)
     List<Body> copies(List<Body> bs) {
         TreeSet<Integer> own = new TreeSet<>();
         for (Body b : bs) own.add(b.idx);
         TreeMap<String, Body> got = new TreeMap<>();
-        List<Body> at = bs;
+        List<Body> at = new ArrayList<>(bs);
+        for (Body b : bs) if (b.open != null) at.add(b.open);
         for (int d = 0; d < COPY_DEPTH && !at.isEmpty(); d++) {
             List<Body> next = new ArrayList<>();
             for (Body b : at) {
-                for (int f : b.calls) {
-                    Body c = byIdx.get(f);
-                    if (c == null || c.tries || own.contains(f) || lines(c.text) > COPY_LINES) continue;
-                    if (got.put(fsym[f - fimports.size()], c) == null) next.add(c);
-                }
+                if (b.door == null) for (int f : b.calls) copy(byIdx.get(f), own, got, next); // X_k runs with the flag on
+                for (int f : b.opens) copy(byIdx.get(f).open, own, got, next);
             }
             at = next;
         }
         return new ArrayList<>(got.values());
+    }
+
+    void copy(Body c, TreeSet<Integer> own, TreeMap<String, Body> got, List<Body> next) {
+        if (c == null || c.tries || own.contains(c.idx) || lines(c.text) > COPY_LINES) return;
+        if (got.put(sym(c), c) == null) next.add(c);
+        if (c.door != null) copy(c.open, own, got, next);
+    }
+
+    String sym(Body b) { return fsym[b.idx - fimports.size()] + (b.isOpen ? "_o" : ""); }
+
+    static String asCopy(String text) {
+        if (!text.startsWith("VS_HIDDEN ")) throw new IllegalStateException("a body that does not open with its linkage: " + text.substring(0, 80));
+        return "VS_COPY " + text.substring("VS_HIDDEN ".length());
     }
 
     long writeBundle(Path file, String head, List<Body> bs, boolean giant) throws IOException {
@@ -393,28 +501,42 @@ public final class ModC {
         sorted.sort((x, y) -> fsym[x.idx - nfi].compareTo(fsym[y.idx - nfi]));
         TreeSet<Integer> imps = new TreeSet<>();
         TreeSet<String> consts = new TreeSet<>(), datas = new TreeSet<>();
-        TreeMap<String, Integer> protos = new TreeMap<>();
+        TreeMap<String, String> protos = new TreeMap<>();
         List<Body> copies = giant || !copiesInto(nsOf(sorted.get(0))) ? List.of() : copies(sorted);
         List<Body> all = new ArrayList<>(copies);
-        all.addAll(sorted);
+        for (Body b : sorted) {
+            all.add(b);
+            if (b.open != null) all.add(b.open);
+        }
         for (Body b : all) {
             imps.addAll(b.imps);
             consts.addAll(b.consts);
             for (int d : b.datas) datas.add(dsym[d]);
-            protos.put(fsym[b.idx - nfi], b.idx);
-            for (int f : b.calls) protos.put(fsym[f - nfi], f);
+            protos.put(sym(b), declAs(b.idx, b.isOpen ? "_o" : ""));
+            for (int f : b.calls) protos.put(fsym[f - nfi], decl(f));
+            for (int f : b.opens) protos.put(fsym[f - nfi] + "_o", declAs(f, "_o"));
+            if (b.door != null) {
+                if (gsym[ksMirror - ngi()] != null) consts.add(gsym[ksMirror - ngi()]);
+                protos.put(sym(b) + "_o", declAs(b.idx, "_o"));
+                protos.put(sym(b) + "_k", declAs(b.idx, "_k"));
+            }
         }
         StringBuilder c = new StringBuilder(head).append('\n');
         for (int i : imps) c.append(importMacro(i));
         for (String k : consts) c.append("extern VS_HIDDEN const uint32_t ").append(k).append(";\n");
         for (String d : datas) c.append("extern VS_HIDDEN const uint8_t ").append(d).append("[];\n");
-        for (int f : protos.values()) c.append("VS_HIDDEN ").append(decl(f)).append(";\n");
-        c.append('\n');
-        for (Body b : copies) {
-            if (!b.text.startsWith("VS_HIDDEN ")) throw new IllegalStateException("a body that does not open with its linkage: " + fsym[b.idx - nfi]);
-            c.append("VS_COPY ").append(b.text, "VS_HIDDEN ".length(), b.text.length());
+        for (String d : protos.values()) c.append("VS_HIDDEN ").append(d).append(";\n");
+        if (all.stream().anyMatch(b -> b.door != null)) {
+            c.append("static inline int32_t ks_flag(vs_inst *I) { int32_t v; memcpy(&v, I->mem + ").append(KS_FLAG).append(", 4); return v; }\n");
+            c.append("#define VS_OPEN(I) __builtin_expect(!(ks_flag(I) | gget_i(").append(gslot(ksMirror)).append(")), 1)\n");
         }
-        for (Body b : sorted) c.append(giant ? wrapBig(b.text) : b.text);
+        c.append('\n');
+        for (Body b : copies) c.append(asCopy(b.door != null ? b.door : b.text));
+        for (Body b : sorted) {
+            if (b.open != null) c.append(b.open.text);
+            if (b.door == null) c.append(giant ? wrapBig(b.text) : b.text);
+            else c.append(b.text.replaceFirst(java.util.regex.Pattern.quote(sym(b) + "("), sym(b) + "_k(")).append(b.door);
+        }
         Files.write(file, c.toString().getBytes(StandardCharsets.UTF_8));
         files++;
         return c.length();
@@ -489,6 +611,11 @@ public final class ModC {
 
     String fname(int funcIdx) {
         if (cur != null) (funcIdx < fimports.size() ? cur.imps : cur.calls).add(funcIdx);
+        if (cur != null && cur.isOpen && funcIdx >= fimports.size() && byIdx.get(funcIdx).open != null) {
+            cur.calls.remove(funcIdx);
+            cur.opens.add(funcIdx);
+            return fsym[funcIdx - fimports.size()] + "_o";
+        }
         return named && funcIdx >= fimports.size() ? fsym[funcIdx - fimports.size()] : "f" + funcIdx;
     }
 
@@ -506,6 +633,12 @@ public final class ModC {
         final int idx;
         String text;
         boolean tries; // a try_table: a setjmp, never copied into another file
+        int flagReads;  // its loads of the keystream flag (THE OPEN VERSIONS)
+        boolean leaves; // it may run code that changes the flag, or wait while another thread does
+        Body open;      // its open version, or null
+        String door;    // with an open version, a long function's X: the choice between X_o and X_k (its own body)
+        boolean isOpen; // this is an open version
+        final TreeSet<Integer> opens = new TreeSet<>(); // functions it calls in their open version
         final TreeSet<Integer> calls = new TreeSet<>(), imps = new TreeSet<>(), datas = new TreeSet<>();
         final TreeSet<String> consts = new TreeSet<>();
         Body(int idx) { this.idx = idx; }
@@ -664,6 +797,7 @@ public final class ModC {
                 cur = null;
             }
         }
+        if (named) openVersions();
         // init: globals, then active data segments
         out.append("static void vsmod_init(vs_inst *I) {\n");
         for (int g = 0; g < ng; g++) {
@@ -873,6 +1007,7 @@ public final class ModC {
         final StringBuilder code = new StringBuilder();
         final int[][] maxSlot = new int[1][5];
         int labels;
+        AnnotatedInstruction prev; // the instruction before the one being emitted
         boolean hasTry;
         int handlers;
 
@@ -1069,9 +1204,10 @@ public final class ModC {
             ctrls.add(new Ctrl("func", 0, new ArrayList<>(), letters(type.returns())));
             for (AnnotatedInstruction in : body.instructions()) {
                 step(in);
+                prev = in;
             }
             String vol = hasTry ? "volatile " : ""; // C: locals live across setjmp must be volatile
-            String head = decl(idx);
+            String head = cur != null && cur.isOpen ? declAs(idx, "_o") : decl(idx);
             if (hasTry) {
                 for (int p = 0; p < type.params().size(); p++) head = head.replace(" l" + p + ",", " p" + p + ",").replace(" l" + p + ")", " p" + p + ")");
             }
@@ -1355,7 +1491,8 @@ public final class ModC {
                 case GLOBAL_GET: {
                     int g = (int) in.operand(0);
                     char k = letter(gtype(g));
-                    line(push(k) + " = gget_" + k + "(" + gslot(g) + ");");
+                    if (cur != null && cur.isOpen && g == ksMirror) line(push(k) + " = 0;"); // THE OPEN VERSIONS
+                    else line(push(k) + " = gget_" + k + "(" + gslot(g) + ");");
                     return;
                 }
                 case GLOBAL_SET: {
@@ -1545,7 +1682,8 @@ public final class ModC {
             String a = top(0);
             pop();
             int mem = in.operandCount() > 2 ? (int) in.operand(2) : 0;
-            if (mem == 0) line(push(k) + " = " + fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
+            if (cur != null && cur.isOpen && flagLoad(prev, in)) line(push(k) + " = 0;"); // THE OPEN VERSIONS
+            else if (mem == 0) line(push(k) + " = " + fn + "(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
             else line(push(k) + " = " + fn.replace("ld_", "ldm_") + "(I, I->memories[" + mem + "], (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1)) + "u);");
             return true;
         }

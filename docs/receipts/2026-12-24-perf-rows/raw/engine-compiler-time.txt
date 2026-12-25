@@ -1,0 +1,37 @@
+answers agree: True
+row                       pk       en2  vs first
+long-add                0.60      0.30  -50%
+double-add              0.71      0.71   -0%
+double-mul-add          2.49      2.52   +1%
+double-cmp              2.48      2.47   -1%
+defn-call-long          0.58      0.31  -47%
+defn-call-double        2.43      2.46   +1%
+closure-call            0.87      0.33  -62%
+hof-call                0.60      0.32  -47%
+protocol-mono           0.58      0.31  -47%
+protocol-bi             0.73      0.44  -39%
+multimethod-call      232.47    192.57  -17%
+kw-lookup              60.91     55.85   -8%
+map-get-int           144.82    128.70  -11%
+map-assoc              36.90     21.30  -42%
+vec-nth                30.38     31.20   +3%
+vec-conj               15.29      9.22  -40%
+vec-assoc             223.67    174.39  -22%
+record-field           29.17     29.50   +1%
+record-new              0.35      0.03  -91%
+str-concat            319.19    205.17  -36%
+char-scan               1.27      1.26   -1%
+aget-long               1.38      1.53  +11%
+aset-long               1.41      1.56  +11%
+list-walk               9.38      7.49  -20%
+vec-seq-walk            6.54      6.07   -7%
+vec-reduce              9.51      8.69   -9%
+lazy-map-reduce         0.58      0.83  +42%
+atom-swap               0.35      0.23  -35%
+alloc-vec2              0.35      0.03  -91%
+alloc-map2              0.35      0.04  -89%
+kw-eq                   1.07      0.98   -8%
+stored-record        1624.57   1204.62  -26%
+stored-map2          2613.99   1788.77  -32%
+stored-vec2          2182.15   1553.71  -29%
+geomean pk 1.000 en2 0.654

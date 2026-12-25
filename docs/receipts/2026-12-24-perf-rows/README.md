@@ -1,7 +1,8 @@
-# The slow benchmark rows: where the time goes, and the first fix
+# The slow benchmark rows: where the time goes, and the first two fixes
 
 2026-12-24, ET. Tree `359634db56`, pair `779e4339841e6054`, native mesh engine, a 4-core Linux box. JVM: OpenJDK 21.0.13.1,
-Clojure 1.12.3. The baseline and the attribution come first, then the first fix.
+Clojure 1.12.3. The baseline and the attribution come first, then the two fixes, both in the emitter; §The two fixes together
+holds the numbers from the engine's own compiler, which is what a user runs.
 
 ## The board
 
@@ -116,13 +117,82 @@ file. Two changes, neither touching the compiler pair or the records:
 
 Instructions: 14.0 % fewer over the 19 rows of 20 or more. Time: five interleaved boards at n = 50,000, medians, with a second
 copy of the old binary as the control; the control moved multimethod-call by 28 % and kw-lookup by 9 %, every other row above
-1 ns by 6 % or less. Every answer agrees. The object was built from the emitted C by the box's clang 18, not by the pack's compiler,
-so the pack's own numbers are still to be taken.
+1 ns by 6 % or less. Every answer agrees. The object was built from the emitted C by the box's clang 18. CORRECTED 2026-12-25: with
+the engine's own compiler (`cc-wasm-boot`), which is what a pack holds, the first fix is about 11 % fewer instructions, not 14.
 
 Checks: `aot/test/run` 168 passed, 0 failed, with names files (`VS_TEST_NAMED=1`); an earlier version, which
 copied into every file, passed the same 168 with names files and without. The module's full build takes 89 s against 72 s
 (four cores, clang 18). A program's own file compiles in the time it did (1.9 s with `cc-wasm-boot`); copies in it
 too made that 4.9 s, so they are left out.
+
+## The second fix: test the encryption flag once (`ModC.java`, THE OPEN VERSIONS)
+
+The slab can be encrypted while it runs, so the kernel asks "is encryption on?" at every load and store of a block: three
+instructions each time, in a map write hundreds of times. It is off by default and can only be switched by three functions
+(`ks_enable`, `ks_disable`, `ks_sync`). The emitter now finds the kernel functions that can reach none of the three, make no
+indirect call and no import call, and never wait on another thread: the flag cannot change under them. Each gets a second
+version with the tests folded to "off", which calls the second versions of what it calls. A long function chooses once at
+its entry; one of 60 lines or fewer keeps its own body, because a choice in a helper that small cost more than it saved
+(map-assoc 179 instructions, 269 with a choice everywhere). With encryption on, the original bodies run. 1,163 functions have
+a second version and 517 choose at entry; the board's object is 21.2 MB against 20.6.
+
+## The two fixes together
+
+The shipped object against the new one, both by the engine's own compiler. Instructions: callgrind. Time: five interleaved
+boards at n = 100,000, medians, ns an operation. Every answer agrees. Full tables: `raw/engine-compiler-*.txt`.
+
+| row | instructions before | after | | time before | after | |
+| --- | --- | --- | --- | --- | --- | --- |
+| kw-lookup | 918 | 791 | -14 % | 60.9 | 55.9 | -8 % |
+| map-get-int | 1,578 | 1,142 | -28 % | 144.8 | 128.7 | -11 % |
+| vec-nth | 478 | 467 | -2 % | 30.4 | 31.2 | +3 % |
+| multimethod-call | 1,737 | 1,416 | -18 % | 232.5 | 192.6 | -17 % |
+| record-field | 466 | 460 | -1 % | 29.2 | 29.5 | +1 % |
+| str-concat | 3,720 | 2,669 | -28 % | 319.2 | 205.2 | -36 % |
+| vec-assoc | 1,755 | 1,408 | -20 % | 223.7 | 174.4 | -22 % |
+| map-assoc | 284 | 180 | -37 % | 36.9 | 21.3 | -42 % |
+| vec-conj | 139 | 91 | -34 % | 15.3 | 9.2 | -40 % |
+| vec-reduce | 119 | 104 | -13 % | 9.5 | 8.7 | -9 % |
+| stored-record | 15,471 | 10,943 | -29 % | 1,624.6 | 1,204.6 | -26 % |
+| stored-map2 | 23,948 | 15,668 | -35 % | 2,614.0 | 1,788.8 | -32 % |
+| stored-vec2 | 19,692 | 13,663 | -31 % | 2,182.2 | 1,553.7 | -29 % |
+| aget-long | 25 | 26 | +4 % | 1.4 | 1.5 | +11 % |
+| aset-long | 26 | 27 | +4 % | 1.4 | 1.6 | +11 % |
+
+Instructions: 16.5 % fewer over the 19 rows of 20 or more. What did not get faster: vec-nth and record-field are flat, and
+aget-long and aset-long run one instruction more. Rows under 1 ns are the C compiler's own folding and are not claimed.
+An earlier timing of this fix, built by clang 18, had vec-nth 34 % slower with 11 % fewer instructions; one binary gave 28 and
+47 ns on different runs, the previous one 29 and 49. It does not appear in the engine's build. Its cause was not found.
+
+Checks: `aot/test/run` 172 passed, 0 failed, with names files and without. Four of the 172 are a new case, `flag.wat`: the flag
+switched between and inside calls, directly and through a table. With the analysis broken on purpose it prints the old
+flag, so it does catch the defect it is there for. On the new engine `ks_enable_flip_test`, `ks_migration_test`,
+`ks_enable_fresh_box_test`, `ks_enable_refused_test` and `l04_c19_key_ring_test` pass. `blob_enc_test` was not run to an end (it
+stopped at its compile limit in the last full suite too).
+
+## Found on the way: encryption from boot is broken on main
+
+`VS_SLAB_ENCRYPT=1` with the board (`vs-embed-native mesh r.threads.wasm --workers 4`) ends after 30 to 65 s with exit 1 and
+no output, or with an `unreachable` trap. The shipped object does it (exit 1 twice in two runs), and so does the C of the
+original emitter (one of each), so it is older than both fixes. The CLI itself does not start under it: `vs --help` ends in `trap: unreachable`, the shipped
+engine after 154 and 236 s, the new one after 47 and 63. Its cause was not looked for, and it is not fixed. Switching
+encryption on inside a running program, which the four `ks_*` tests above do, works.
+
+## Measured, not built: one read instead of twenty helpers
+
+What is left in a read is the kernel's own work repeated: each helper checks again that the value is a block, that it is in
+memory, what kind it is. A hand-written C prototype on top of the first fix made each check once:
+
+| row | first fix | prototype | |
+| --- | --- | --- | --- |
+| kw-lookup | 833 | 481 | -42 % |
+| map-get-int | 1,262 | 929 | -26 % |
+| vec-nth | 470 | 346 | -26 % |
+| multimethod-call | | | -10 % |
+| record-field | | | +10 % (it would need its own check first) |
+
+Answers agreed. This one belongs in the kernel's `.vs`, so it needs a new compiler pair and the records re-stamped, eve's
+included. That is John's decision.
 
 ## Tried and dropped
 
