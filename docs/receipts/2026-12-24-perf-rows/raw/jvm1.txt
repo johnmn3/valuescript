@@ -1,0 +1,37 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37799 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+ROW long-add 4999950000 med 3.15402 min 3.05617
+ROW double-add 150000.0 med 0.64861 min 0.64776
+ROW double-mul-add 499.9999999999712 med 2.37378 min 2.33737
+ROW double-cmp 99998 med 2.26161 min 2.06492
+ROW defn-call-long 5000250000 med 4.46753 min 4.23413
+ROW defn-call-double 499.9999999999712 med 4.22272 min 4.1104
+ROW closure-call 5000650000 med 13.784 min 8.2494
+ROW hof-call 5000250000 med 4.26337 min 4.11371
+ROW protocol-mono 5000250000 med 4.51963 min 4.31286
+ROW protocol-bi 4999950000 med 8.29602 min 8.20335
+ROW multimethod-call 150000 med 23.1986 min 17.91598
+ROW kw-lookup 200000 med 22.00526 min 11.41511
+ROW map-get-int 49950000 med 22.87743 min 22.47899
+ROW map-assoc 1000 med 93.8272 min 92.27097
+ROW vec-nth 49950000 med 12.0801 min 11.86597
+ROW vec-conj 100000 med 26.75518 min 26.6772
+ROW vec-assoc 1000 med 67.65676 min 66.44902
+ROW record-field 1000000 med 7.81765 min 7.6268
+ROW record-new 199997 med 16.86542 min 14.46494
+ROW str-concat 588890 med 103.12204 min 54.24977
+ROW char-scan 14300 med 1.35594 min 1.35345
+ROW aget-long 0 med 1.2712 min 1.26411
+ROW aset-long 99999 med 0.89289 min 0.85821
+ROW list-walk 49950000 med 13.59444 min 12.39057
+ROW vec-seq-walk 49950000 med 16.38843 min 15.32846
+ROW vec-reduce 49950000 med 13.23825 min 10.97484
+ROW lazy-map-reduce 5000250000 med 25.54219 min 23.94967
+ROW atom-swap 4999950000 med 16.67557 min 15.54197
+ROW alloc-vec2 199997 med 14.89335 min 14.75656
+ROW alloc-map2 199997 med 36.32832 min 29.80692
+ROW kw-eq 50000 med 2.37213 min 2.36743
+SROW stored-record 99999 med 13.44309 min 12.97913
+SROW stored-map2 99999 med 23.28303 min 22.07666
+SROW stored-vec2 99999 med 20.72615 min 20.12184
+DONE

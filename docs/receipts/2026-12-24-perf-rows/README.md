@@ -1,0 +1,85 @@
+# The slow benchmark rows: where the time goes, before any fix
+
+2026-12-24, ET. Tree `359634db56`, pair `779e4339841e6054`, native mesh engine, a 4-core Linux box. JVM: OpenJDK 21.0.13.1,
+Clojure 1.12.3. Nothing is fixed here; this is the baseline and the attribution.
+
+## The board
+
+`test/perf/scoreboard/prim_rows.clj` at n = 100,000, VS and the JVM in turn, three runs each. A cell is the median of the
+three runs' medians, in ns an operation. Every answer agrees between the two sides.
+
+```
+long-add           vs       0.5 jvm     3.14 x0.2 
+double-add         vs       0.7 jvm     0.65 x1.1 
+double-mul-add     vs       2.3 jvm     2.37 x1.0 
+double-cmp         vs       2.3 jvm     2.29 x1.0 
+defn-call-long     vs       0.5 jvm     4.45 x0.1 
+defn-call-double   vs       2.3 jvm     4.54 x0.5 
+closure-call       vs       0.7 jvm    13.78 x0.0 
+hof-call           vs       0.5 jvm     4.26 x0.1 
+protocol-mono      vs       0.3 jvm     4.52 x0.1 
+protocol-bi        vs       0.4 jvm     8.65 x0.1 
+multimethod-call   vs     139.5 jvm    21.38 x6.5 
+kw-lookup          vs      54.2 jvm    12.28 x4.4 
+map-get-int        vs     128.6 jvm    24.72 x5.2 
+map-assoc          vs      35.2 jvm   104.11 x0.3 
+vec-nth            vs      28.2 jvm    11.79 x2.4 
+vec-conj           vs      13.7 jvm    27.21 x0.5 
+vec-assoc          vs     202.1 jvm    70.71 x2.9 
+record-field       vs      24.3 jvm    13.09 x1.9 
+record-new         vs       0.3 jvm    16.87 x0.0 
+str-concat         vs     285.6 jvm    56.55 x5.1 
+char-scan          vs       1.1 jvm     1.40 x0.8 
+aget-long          vs       1.2 jvm     1.27 x0.9 
+aset-long          vs       1.2 jvm     0.96 x1.3 
+list-walk          vs       8.5 jvm    12.57 x0.7 
+vec-seq-walk       vs       6.0 jvm    23.54 x0.3 
+vec-reduce         vs       8.8 jvm    17.37 x0.5 
+lazy-map-reduce    vs       0.5 jvm    36.07 x0.0 
+atom-swap          vs       0.3 jvm    26.50 x0.0 
+alloc-vec2         vs       0.3 jvm    16.00 x0.0 
+alloc-map2         vs       0.3 jvm    41.57 x0.0 
+kw-eq              vs       1.0 jvm     3.30 x0.3 
+stored-record      vs    1447.8 jvm    15.03 x96.3 
+stored-map2        vs    2338.4 jvm    43.66 x53.6 
+stored-vec2        vs    1929.5 jvm    22.69 x85.1 
+```
+
+A Mac's board (John's, JDK 26) puts the stored rows at ×96.8 to ×109.1. This box's JVM is slower, so its ratios are lower.
+`vec-reduce`, ×1.5 there, is ×0.5 here.
+
+## stored-map2, `(reset! a {:a i :b i})`
+
+A `perf` profile with unwind tables, 3,994 samples in the loop. In a separate run `(reset! a m)` of a map that already
+exists cost 454 ns and stored-map2 2,608 ns: the write alone, with nothing built and nothing freed, is ×10 the JVM's row.
+
+| phase | share |
+| --- | --- |
+| the flush: freeing the map the write replaced (`tally_flush_gated`) | 36 % |
+| building the new map (`rt-kvmap-own/4`) | 30 % |
+| hold, compare-and-set, drop (`kwrite`) | 18 % |
+| closing the scope (`tally_scope_close`) | 7 % |
+| boxing the number | 5 % |
+
+The flush's own hot instructions are the count and flag updates, which stay atomic (ruled 2026-12-23), so do the two-epoch wait
+and the persistent layout. Inside the build, a literal of constant keywords repeats work whose answer cannot change: it
+hashes the keys, sorts them, finds the runs, sizes the node and writes the key slots each time. Read from the profile, that
+is about 10 % of the row. It is a ceiling on the saving, not a measurement of one.
+
+## The read rows
+
+Each row in its own phase of one program, about 1,250 samples a row. `U_<n>` is a function of the linked module whose name
+was not recovered.
+
+| row | what holds the time |
+| --- | --- |
+| vec-nth | one function, `U_5242` (by its body `vnth_fast`, the fused vector read): 52 % |
+| map-get-int | two functions of the map read, `U_5259` 39 % and `U_5257` 19 % |
+| kw-lookup | the same two, 34 % and 13 % |
+| multimethod-call | spread: the largest is 10 %; the same two are 15 % |
+| record-field | `rt-rec-kw-get` 27 %, `rt-get-door` 11 %, `U_5257` 11 % |
+| str-concat | closing the scope, which frees the last string: 42 %; the string itself 49 % |
+| vec-assoc | the write 51 %, boxing 22 %, closing the scope 14 % |
+
+Function names for the kernel come from matching bodies against `kernel.wasm`; a neighbour can be misnamed, so read a single small
+entry with care. The phase totals rest on exported names.
