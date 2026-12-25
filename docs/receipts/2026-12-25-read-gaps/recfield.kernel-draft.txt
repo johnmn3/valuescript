@@ -1,0 +1,103 @@
+;; NOT COMPILED. The C prototype under changed/ is what was measured; this is the same code in the kernel's DSL, for the port.
+;; ═══ program_runtime.vs ═══════════════════════════════════════════════════════════════════════════════════════════════
+;; ── THE FIELD MEMO ── append after the module's last function, so no function index moves.
+;; This thread's table ($tmemo 7, THE PROTOCOL CACHE's: 512 direct-mapped entries of 32 B) gets a third kind of entry:
+;;   [keyword : 4][shape : 4][256 + the field's offset : 4][0 : 4][0 : 4][0 : 12]
+;; A ref field's place in a record is fixed by (shape, name). A shape lives for the run (sstruct.vs shape_register) and only
+;; a keyword whose count is TALLY_PERM is noted ($kw_intern makes every interned one so), so neither address is ever another
+;; block's: an entry holds no block. A keyword's block is no protocol entry's name (a permanent string leaf, another
+;; block) and no method entry's word (odd, b|1); +12 and +16 are 0, so the two other fills drop nothing of it.
+
+;; the note: called by rt_rec_kw_get when it has found keyword k's ref field in shape sh, f the field's 16-B record
+(wasm/defn- rec_note {:return :none} [k sh f]
+  (wasm/let [e 0 o12 0 o16 0]
+    (wasm/when (wasm/not= (kernel/tally_count k) 2147483647) (wasm/return))   ;; TALLY_PERM: held for the run
+    (wasm/set! e (wasm/+ (tmemo 7 16384) (wasm/bit-and (wasm/+ k sh) 16352)))
+    (wasm/set! o12 (wasm/i32-load e :offset 12))
+    (wasm/set! o16 (wasm/i32-load e :offset 16))
+    (wasm/i32-store e k)
+    (wasm/i32-store e sh :offset 4)
+    (wasm/i32-store e (wasm/+ 256 (wasm/i32-load f :offset 12)) :offset 8)
+    (wasm/i32-store e 0 :offset 12)
+    (wasm/i32-store e 0 :offset 16)
+    (wasm/i32-store e 0 :offset 20)
+    (wasm/i32-store e 0 :offset 24)
+    (wasm/when o12 (wasm/drop (kernel/tally_drop o12)))
+    (wasm/when o16 (wasm/drop (kernel/tally_drop o16)))))
+
+;; rt_rec_kw_get: one line added, first in its `(wasm/when (wasm/= t 4) …)` arm (page table and policy already asked)
+;;             (wasm/when (wasm/= t 4)
+;;               (rec_note k sh f)                                  ;; <- added
+;;               (wasm/set! j (wasm/i32-load a :offset 16)) …
+
+;; the slab has a list region (REGION_FL_OFF > 1), so the value's region may be a foreign run's: asked before any load at a
+;; region base, as $slot_fast asks. 0: ask the door as it was
+(wasm/defn- rec_listed {:raw-memory true} [a]
+  (wasm/let [v (wasm/i32-load a :offset 16) p 0]
+    (wasm/when (wasm/<u v 65536) (wasm/return 0))
+    (wasm/when (kernel/region_in_foreign_run v) (wasm/return 0))
+    (wasm/set! p (wasm/+ 65536 (wasm/bit-and (wasm/- v 65536) -1048576)))
+    (wasm/when (wasm/not= (wasm/i32-load p) 1346455365) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i64-load p :offset 4) (wasm/i64-load a)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i64-load p :offset 12) (wasm/i64-load a :offset 8)) (wasm/return 0))
+    v))
+
+;; pm_get_door's body becomes $get_door_k (appended, unchanged, noinline by being too long to copy), and pm_get_door, at its
+;; own index, is the memo's hit. Every exit but the two returns is the old door, whole.
+(wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door" :raw-memory true} [c k nf]
+  (wasm/let [lim 0 s 0 t 0 a 0 v 0 p 0 lo :- :i64 0 hi :- :i64 0]
+    (wasm/block slow
+      ;; the slab's plain state in one test: no keystream (480), no page table (148), no tier policy (164, a block)
+      (wasm/br-if slow (wasm/bit-or (wasm/bit-or (wasm/atomic-load :i32 480) (wasm/atomic-load :i32 148))
+                                    (wasm/shr-u (wasm/atomic-load :i32 164) 16)))
+      (wasm/set! lim (wasm/- (wasm/shl (wasm/memory-size) 16) 65872))
+      (wasm/br-if slow (wasm/>=u (wasm/- c 65536) lim))
+      ;; $recp: typekey 0, the tag 0x1A, the record flag
+      ;; no struct: the old door's other arm, as it was ($get_open, then $get_door_g)
+      (wasm/set! p (wasm/i32-load16-u c :offset 256))
+      (wasm/when (wasm/not= (wasm/bit-and p 255) 26)
+        (wasm/set! v (get_open c k nf))
+        (wasm/return (wasm/if (wasm/>= v 0) v (get_door_g c k nf))))
+      (wasm/br-if slow (wasm/bit-or (wasm/bit-xor (wasm/bit-and p 57344) 8192) (wasm/i32-load c)))
+      (wasm/set! s (wasm/i32-load c :offset 260))
+      (wasm/set! t (kernel/thw_memo 7))   ;; the prototype reads the global itself; with k constant the emitter's copy of thw_memo should fold to that (unmeasured)
+      (wasm/br-if slow (wasm/zero? t))
+      (wasm/set! t (wasm/+ t (wasm/bit-and (wasm/+ k s) 16352)))
+      (wasm/br-if slow (wasm/not= (wasm/i32-load t) k))
+      (wasm/br-if slow (wasm/not= (wasm/i32-load t :offset 4) s))
+      (wasm/set! a (wasm/+ c (wasm/i32-load t :offset 8)))
+      ;; the slot, $slot_fast's two arms
+      (wasm/set! lo (wasm/i64-load a))
+      (wasm/set! hi (wasm/i64-load a :offset 8))
+      (wasm/set! v (wasm/i32-load a :offset 16))
+      (wasm/when (wasm/not= (wasm/bit-or lo hi) 0N)
+        (wasm/br-if slow (wasm/>=u (wasm/- v 65536) lim))
+        (wasm/when (wasm/>u (wasm/atomic-load :i32 176) 1)
+          (wasm/set! v (rec_listed a))
+          (wasm/br-if slow (wasm/zero? v))
+          (wasm/return v))
+        (wasm/set! p (wasm/+ 65536 (wasm/bit-and (wasm/- v 65536) -1048576)))
+        (wasm/br-if slow (wasm/not= (wasm/i32-load p) 1346455365))
+        (wasm/br-if slow (wasm/not= (wasm/i64-load p :offset 4) lo))
+        (wasm/br-if slow (wasm/not= (wasm/i64-load p :offset 12) hi))
+        (wasm/return v))
+      (wasm/when (wasm/<u (wasm/- v 1) 65535) (wasm/return v)))   ;; a raw scalar; 0 goes on, as before
+    (get_door_k c k nf)))
+
+;; the two-argument door, a new row: (vs.core/rt-get-door2 c k) = (vs.core/rt-get-door c k nil). The same body, but nil's block
+;; is made only when it is the answer or the old door needs it: $get_open given nf 0 answers 0 only for a key that is not
+;; there (a found 0 is its -1), so 0 -> nil's block, negative -> ($get_door_g c k <nil's block>); slow -> ($get_door_k c k
+;; <nil's block>). analyzer.vs gd-get-form and core.vs prog--get--2 call it.
+
+;; ═══ tally.vs ═════════════════════════════════════════════════════════════════════════════════════════════════════════
+;; the shared part, if the emitter is to stay free of row names: the close split so its first arm is small enough to copy.
+;; tally_scope_close keeps its index; its body now is this head, and tally_scope_close_body (appended) the old body, whole.
+(wasm/defn tally_scope_close {:export true} [d v]
+  (wasm/when (wasm/<u v 65536)
+    (wasm/when (wasm/<= d (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
+      (wasm/when (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d)          ;; never materialized; SDEPTH >= 0, so d >= 1
+        (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_FLR))         ;; no floor chain
+          (wasm/when (wasm/zero? (wasm/shr-u (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/bit-and d 31)))   ;; no mark at d or deeper
+            (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
+            (wasm/return v))))))
+  (tally_scope_close_body d v))

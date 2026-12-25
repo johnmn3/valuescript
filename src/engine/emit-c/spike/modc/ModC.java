@@ -126,6 +126,20 @@ public final class ModC {
         }
         return g < ngi() ? "I->gimp[" + g + "]" : "(I->globals + " + (g - ngi()) + ")";
     }
+    // An immutable global filled by a constant holds that constant for the instance's life: a read of it is the literal,
+    // which the C compiler can fold, not a load of the instance's slot. null: anything else (mutable, imported, computed).
+    // MEASURED: docs/receipts/2026-12-24-perf-rows (582 of the board's globals)
+    String constGlobal(int g) {
+        if (g < ngi()) return null;
+        Global gl = m.globalSection().getGlobal(g - ngi());
+        List<Instruction> init = gl.initInstructions();
+        if (gl.mutabilityType() != MutabilityType.Const) return null;
+        switch (init.get(0).opcode()) {
+            case I32_CONST: return init.size() == 1 || init.get(1).opcode() == OpCode.END ? lit('i', init.get(0).operand(0)) : null;
+            case I64_CONST: return init.size() == 1 || init.get(1).opcode() == OpCode.END ? lit('l', init.get(0).operand(0)) : null;
+            default: return null;
+        }
+    }
     // a data segment's bytes, and its index in I->dropped (a body's: through the main file's constant)
     String dname(int seg) {
         if (!named) return "data" + seg;
@@ -1492,6 +1506,7 @@ public final class ModC {
                     int g = (int) in.operand(0);
                     char k = letter(gtype(g));
                     if (cur != null && cur.isOpen && g == ksMirror) line(push(k) + " = 0;"); // THE OPEN VERSIONS
+                    else if (constGlobal(g) != null) line(push(k) + " = " + constGlobal(g) + ";");
                     else line(push(k) + " = gget_" + k + "(" + gslot(g) + ");");
                     return;
                 }
@@ -1726,7 +1741,7 @@ public final class ModC {
                 case "LOAD": {
                     String a = top(0);
                     pop();
-                    line(push(rk) + " = " + res + "__atomic_load_n((" + ut + " *) " + ea.apply(a, ws) + ", __ATOMIC_SEQ_CST);");
+                    line(push(rk) + " = " + res + "__atomic_load_n((" + ut + " *) " + (mem == 0 ? "ael" + ea.apply(a, ws).substring(3) : ea.apply(a, ws)) + ", __ATOMIC_SEQ_CST);");
                     return true;
                 }
                 case "STORE": {
@@ -1941,6 +1956,14 @@ public final class ModC {
             "#define VS_NOTAIL __asm__ __volatile__(\"\")",
             "static inline void *aea(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
                     + "VS_BCHECK(I, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return I->mem + e; }",
+            // an atomic LOAD of memory 0: under VS_GUARD the guard pages trap one past the end, as they do a plain load (the
+            // load is seq_cst, so the C compiler never drops it); only the alignment is tested, and aea names the trap
+            "#ifdef VS_GUARD",
+            "static inline void *ael(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
+                    + "if (__builtin_expect((e & (w - 1)) != 0, 0)) return aea(I, a, off, w); return I->mem + e; }",
+            "#else",
+            "#define ael aea",
+            "#endif",
             "static inline void *aeam(vs_inst *I, vs_memory *m, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
                     + "VS_BCHECK_M(I, m, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return m->base + e; }",
             "static inline float f32_bits(uint32_t b) { float f; memcpy(&f, &b, 4); return f; }",

@@ -1,0 +1,244 @@
+;; NOT COMPILED, NOT RUN. Hand-written from changed/door-only.c (the C that was measured and tested); the C is the
+;; reference wherever the two differ. Kernel source only: no corpus form changes.
+
+;; ── thread_word.vs ── one new per-thread global, appended LAST in kernel.vs's splice list (as kkl-body was) ──────────
+;; (def kwh-body '[(wasm/global ThreadUnsafe_THW_MEMO_KWH {:mut :i32} 0)])
+;; and k 9 in thw_memo / thw_memo_set, beside k 8 (THE KEYWORD'S KEY MEMO).
+
+;; ── program_runtime.vs, beside get_open ── THE KEYWORD'S HASH MEMO ───────────────────────────────────────────────────
+;; 128 entries of 128 B, direct-mapped on the keyword's address, told by its BYTES and never by the address:
+;;   +0 i64 the key's hash, low word (xxh3 writes 16 B here, the high half is then overwritten)
+;;   +8 i64 the two bitmaps of the root node the key was last found in (-1 none: no bit is ever in both)
+;;   +16 i64 the mask of the key's last 8-byte word     +24 i32 the key's length, text + 1; 0 void; written last
+;;   +28 i32 the key's entry number in that node        +32 i32 where that node's entries begin
+;;   +40 the key bytes: [1][the text], up to 80 B of text and the slack of its last word
+;; Rule 12's four clauses: (a) a ThreadUnsafe_ global of the instance, never published; (b) hashes, sizes and copied text,
+;; no block's address: nothing in it is a value or keeps one alive; (c) an entry is void (+24 = 0) until every field a read
+;; uses is written; (d) made by keep_alloc under the quiet tally, kept for the run, unknown to the tally's walk.
+(wasm/defn- kwh_fill {:raw-memory true} [k]          ;; -> the entry, or 0: not a keyword this memo takes
+  (wasm/let [n 0 b 0 t 0 e 0 i 0]
+    (wasm/set! n (wasm/i32-load k :offset 16))
+    (wasm/when (wasm/>u (wasm/- n 1) 79) (wasm/return 0))
+    (wasm/set! b (kernel/thw_memo 4))
+    (wasm/when (wasm/zero? b) (wasm/return 0))
+    (wasm/when (wasm/i32-load b :offset 2044) (wasm/return 0))      ;; a read Bloom: the kernel's node_get must note
+    (wasm/set! t (kernel/thw_memo 9))
+    (wasm/when (wasm/zero? t)
+      (wasm/set! t (keep_alloc 16384))
+      (wasm/block d (wasm/loop l
+        (wasm/br-if d (wasm/>= i 16384))
+        (wasm/i32-store (wasm/+ t i) 0 :offset 24)
+        (wasm/set! i (wasm/+ i 128))
+        (wasm/br l)))
+      (kernel/thw_memo_set 9 t))
+    (wasm/set! e (wasm/+ t (wasm/shl (wasm/bit-and k 8128) 1)))
+    (wasm/i32-store e 0 :offset 24)
+    (wasm/i32-store8 e 1 :offset 40)
+    (wasm/set! i 0)
+    (wasm/block d2 (wasm/loop l2
+      (wasm/br-if d2 (wasm/>= i n))
+      (wasm/i64-store (wasm/+ e i) (wasm/i64-load (wasm/+ k i) :offset 24) :offset 41)
+      (wasm/set! i (wasm/+ i 8))
+      (wasm/br l2)))
+    (kernel/xxh3_128 (wasm/+ e 40) (wasm/+ n 1) e)
+    (wasm/i64-store e -1N :offset 8)
+    (wasm/i64-store e (wasm/shr-u -1N (wasm/i64-extend-i32-u (wasm/- 56 (wasm/shl (wasm/bit-and n 7) 3)))) :offset 16)
+    (wasm/i32-store e (wasm/+ n 1) :offset 24)
+    e))
+
+;; the block the slot at s names, checked against its page as get_open checks it: the block; a raw scalar as it is;
+;; -1 ask the guarded path. (The C writes this inline: check the count again if the compiler leaves it a call.)
+(wasm/defn- kw_slot {:raw-memory true} [s lim fl]
+  (wasm/let [nd 0 p 0 lo :- :i64 0 hi :- :i64 0]
+    (wasm/set! lo (wasm/i64-load s))
+    (wasm/set! hi (wasm/i64-load s :offset 8))
+    (wasm/set! nd (wasm/i32-load s :offset 16))
+    (wasm/when (wasm/= (wasm/bit-or lo hi) 0N) (wasm/return (wasm/if nd nd -1)))
+    (wasm/when (wasm/>u (wasm/- nd 65536) lim) (wasm/return -1))
+    (wasm/when (wasm/>u fl 1) (wasm/when (kernel/region_in_foreign_run nd) (wasm/return -1)))
+    (wasm/set! p (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
+    (wasm/when (wasm/not= (wasm/i32-load p) 1346455365) (wasm/return -1))
+    (wasm/when (wasm/not= (wasm/i64-load p :offset 4) lo) (wasm/return -1))
+    (wasm/when (wasm/not= (wasm/i64-load p :offset 12) hi) (wasm/return -1))
+    nd))
+
+;; from the child slot s, h the hash past the sh bits taken above: the value, nf, or -1 ask the guarded path
+(wasm/defn- kw_walk {:raw-memory true} [s :- :i32 h :- :i64 sh :- :i32 e :- :i32 nf :- :i32]
+  (wasm/let [lim 0 n 0 fl 0 nd 0 dbm 0 nbm 0 bit 0 di 0 kv 0 i 0 x :- :i64 0]
+    (wasm/set! lim (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
+    (wasm/set! fl (wasm/atomic-load :i32 176))
+    (wasm/set! n (wasm/i32-load e :offset 24))
+    (wasm/block found (wasm/loop step
+      (wasm/set! nd (kw_slot s lim fl))
+      (wasm/when (wasm/>u (wasm/- nd 65536) lim) (wasm/return -1))
+      (wasm/when (wasm/= (wasm/i32-load8-u nd :offset 256) 3) (wasm/return -1))      ;; a collision bucket
+      (wasm/when (wasm/>u sh 55) (wasm/return -1))
+      (wasm/set! dbm (wasm/i32-load nd :offset 261))
+      (wasm/set! nbm (wasm/i32-load nd :offset 265))
+      (wasm/set! bit (wasm/shl 1 (wasm/bit-and (wasm/i32-wrap-i64 h) 31)))
+      (wasm/br-if found (wasm/zero? (wasm/bit-and nbm bit)))
+      (wasm/set! s (wasm/+ nd (wasm/+ 269 (wasm/shl (wasm/i32-popcnt (wasm/bit-and nbm (wasm/- bit 1))) 6))))
+      (wasm/set! sh (wasm/+ sh 5))
+      (wasm/set! h (wasm/shr-u h 5N))
+      (wasm/br step)))
+    (wasm/when (wasm/zero? (wasm/bit-and dbm bit)) (wasm/return nf))
+    (wasm/set! di (wasm/i32-popcnt (wasm/bit-and dbm (wasm/- bit 1))))
+    (wasm/set! kv (wasm/+ nd (wasm/+ 269 (wasm/+ (wasm/shl (wasm/i32-popcnt nbm) 6) (wasm/shl (wasm/i32-popcnt dbm) 4)))))
+    (wasm/block sk (wasm/loop skip
+      (wasm/br-if sk (wasm/zero? di))
+      (wasm/set! kv (wasm/+ kv (wasm/+ 4 (wasm/i32-load kv))))
+      (wasm/set! kv (wasm/+ kv (wasm/+ 4 (wasm/i32-load kv))))
+      (wasm/set! di (wasm/- di 1))
+      (wasm/br skip)))
+    (wasm/when (wasm/not= (wasm/i32-load kv) n) (wasm/return nf))
+    (wasm/block cmp (wasm/loop words
+      (wasm/set! x (wasm/bit-xor (wasm/i64-load (wasm/+ kv i) :offset 4) (wasm/i64-load (wasm/+ e i) :offset 40)))
+      (wasm/set! i (wasm/+ i 8))
+      (wasm/br-if cmp (wasm/>= i n))
+      (wasm/when (wasm/not= x 0N) (wasm/return nf))
+      (wasm/br words)))
+    (wasm/when (wasm/not= (wasm/bit-and x (wasm/i64-load e :offset 16)) 0N) (wasm/return nf))
+    (kw_slot (wasm/+ (wasm/+ kv 8) n) lim fl)))
+
+;; the general keyword read, any depth: get_open's own tests of the header and the receiver; -1 ask the guarded path.
+;; get_open calls it for its keyword arm (below), so mfn_call's two reads take it too.
+(wasm/defn- kw_open {:raw-memory true} [c k nf]
+  (wasm/let [lim 0 n 0 e 0 s 0 i 0]
+    (wasm/when (wasm/bit-or (wasm/bit-or (wasm/atomic-load :i32 480) (wasm/atomic-load :i32 148)) (wasm/atomic-load :i32 180))
+      (wasm/return -1))
+    (wasm/when (wasm/>u (wasm/atomic-load :i32 164) 65535) (wasm/return -1))
+    (wasm/set! lim (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
+    (wasm/when (wasm/>u (wasm/- c 65536) lim) (wasm/return -1))
+    (wasm/when (wasm/>u (wasm/- k 65536) lim) (wasm/return -1))
+    (wasm/when (wasm/not= (wasm/i32-load8-u c :offset 256) 237) (wasm/return -1))
+    (wasm/when (wasm/not= (wasm/i32-load c) -1717986919) (wasm/return -1))
+    (wasm/when (wasm/bit-and (wasm/i32-load8-u c :offset 325) 3) (wasm/return -1))
+    (wasm/set! s (wasm/i32-load c :offset 332))
+    (wasm/when s (wasm/when (rtypp s) (wasm/return -1)))
+    (wasm/when (wasm/not= (wasm/i32-load k) 1802988646) (wasm/return -1))
+    (wasm/set! n (wasm/i32-load k :offset 16))
+    (wasm/set! e (kernel/thw_memo 9))
+    (wasm/block have
+      (wasm/block fill
+        (wasm/br-if fill (wasm/zero? e))
+        (wasm/set! e (wasm/+ e (wasm/shl (wasm/bit-and k 8128) 1)))
+        (wasm/br-if fill (wasm/not= (wasm/i32-load e :offset 24) (wasm/+ n 1)))
+        ;; whole words: the block's slack may differ from the entry's, and then the entry is written again
+        (wasm/loop l
+          (wasm/br-if fill (wasm/not= (wasm/i64-load (wasm/+ k i) :offset 24) (wasm/i64-load (wasm/+ e i) :offset 41)))
+          (wasm/set! i (wasm/+ i 8))
+          (wasm/br-if have (wasm/>= i n))
+          (wasm/br l)))
+      (wasm/set! e (kwh_fill k))
+      (wasm/when (wasm/zero? e) (wasm/return -1)))
+    (kw_walk (wasm/+ c 261) (wasm/i64-load e) 0 e nf)))
+
+;; get_open: its keyword arm goes; first thing after `top` is set and k is known to be a block inside memory:
+;;   (wasm/when (wasm/= (wasm/i32-load k) 1802988646) (wasm/return (kw_open c k nf)))
+;; its integer arm (the map-get-int agent's) is untouched.
+
+(wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door" :raw-memory true} [c k nf]
+  (wasm/let [r 0 lim 0 tag 0 n 0 e 0 nd 0 p 0 dbm 0 nbm 0 bit 0 di 0 kv 0 s 0 x :- :i64 0 lo :- :i64 0 hi :- :i64 0]
+    (wasm/block guard
+      (wasm/br-if guard (wasm/atomic-load :i32 480))
+      (wasm/set! lim (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
+      (wasm/br-if guard (wasm/>u (wasm/- c 65536) lim))
+      (wasm/set! tag (wasm/i32-load8-u c :offset 256))
+      (wasm/block open
+        (wasm/when (wasm/not= tag 237)
+          (wasm/when (wasm/= tag 26)                                   ;; the record's arm, as it was
+            (wasm/set! r (rt_rec_kw_get c k))
+            (wasm/when r
+              (wasm/when (wasm/<u r 65536) (wasm/return r))
+              (wasm/when (wasm/<u r (wasm/+ lim 67808))
+                (wasm/when (wasm/not= (wasm/i64-load r) (wasm/i64-const "-1519143629599610134")) (wasm/return r)))))
+          (wasm/br guard))
+        (wasm/br-if open (wasm/>u (wasm/- k 65536) lim))
+        (wasm/br-if open (wasm/not= (wasm/i32-load k) 1802988646))     ;; an integer key and the rest: get_open
+        (wasm/br-if guard (wasm/bit-or (wasm/atomic-load :i32 148) (wasm/shr-u (wasm/atomic-load :i32 164) 16)))
+        (wasm/block deep
+          (wasm/br-if deep (wasm/>u (wasm/atomic-load :i64 176) 1N))   ;; 176 a region free list, 180 a SHA table
+          (wasm/br-if guard (wasm/not= (wasm/i32-load c) -1717986919))
+          (wasm/br-if guard (wasm/bit-and (wasm/i32-load8-u c :offset 325) 3))
+          (wasm/br-if deep (wasm/i32-load c :offset 332))
+          (wasm/set! e (kernel/thw_memo 9))
+          (wasm/br-if deep (wasm/zero? e))
+          (wasm/set! e (wasm/+ e (wasm/shl (wasm/bit-and k 8128) 1)))
+          (wasm/set! n (wasm/+ (wasm/i32-load k :offset 16) 1))
+          (wasm/br-if deep (wasm/not= (wasm/i32-load e :offset 24) n))
+          (wasm/br-if deep (wasm/not= (wasm/i64-load k :offset 24) (wasm/i64-load e :offset 41)))
+          (wasm/when (wasm/> n 9)
+            (wasm/br-if deep (wasm/> n 16))
+            (wasm/br-if deep (wasm/not= (wasm/i64-load k :offset 32) (wasm/i64-load e :offset 49))))
+          ;; the root's node, on the page its slot names
+          (wasm/set! lo (wasm/i64-load c :offset 261))
+          (wasm/set! hi (wasm/i64-load c :offset 269))
+          (wasm/set! nd (wasm/i32-load c :offset 277))
+          (wasm/br-if deep (wasm/>u (wasm/- nd 65536) lim))
+          (wasm/set! p (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
+          (wasm/br-if deep (wasm/not= (wasm/i32-load p) 1346455365))
+          (wasm/br-if deep (wasm/not= (wasm/i64-load p :offset 4) lo))
+          (wasm/br-if deep (wasm/not= (wasm/i64-load p :offset 12) hi))
+          (wasm/br-if open (wasm/= (wasm/i32-load8-u nd :offset 256) 3))
+          (wasm/set! x (wasm/i64-load nd :offset 261))
+          (wasm/when (wasm/not= (wasm/i64-load e :offset 8) x)          ;; another shape: the entry's place worked out again
+            (wasm/set! bit (wasm/shl 1 (wasm/bit-and (wasm/i32-wrap-i64 (wasm/i64-load e)) 31)))
+            (wasm/set! dbm (wasm/i32-wrap-i64 x))
+            (wasm/set! nbm (wasm/i32-wrap-i64 (wasm/shr-u x 32N)))
+            (wasm/when (wasm/bit-and nbm bit)
+              (wasm/set! r (kw_walk (wasm/+ nd (wasm/+ 269 (wasm/shl (wasm/i32-popcnt (wasm/bit-and nbm (wasm/- bit 1))) 6)))
+                                    (wasm/shr-u (wasm/i64-load e) 5N) 5 e nf))
+              (wasm/when (wasm/>= r 0) (wasm/return r))
+              (wasm/br guard))
+            (wasm/when (wasm/zero? (wasm/bit-and dbm bit)) (wasm/return nf))
+            (wasm/i32-store e (wasm/i32-popcnt (wasm/bit-and dbm (wasm/- bit 1))) :offset 28)
+            (wasm/i32-store e (wasm/+ 269 (wasm/+ (wasm/shl (wasm/i32-popcnt nbm) 6) (wasm/shl (wasm/i32-popcnt dbm) 4))) :offset 32)
+            (wasm/i64-store e x :offset 8))
+          (wasm/set! di (wasm/i32-load e :offset 28))
+          (wasm/set! kv (wasm/+ nd (wasm/i32-load e :offset 32)))
+          (wasm/block sk (wasm/loop skip
+            (wasm/br-if sk (wasm/zero? di))
+            (wasm/set! kv (wasm/+ kv (wasm/+ 4 (wasm/i32-load kv))))
+            (wasm/set! kv (wasm/+ kv (wasm/+ 4 (wasm/i32-load kv))))
+            (wasm/set! di (wasm/- di 1))
+            (wasm/br skip)))
+          (wasm/when (wasm/not= (wasm/i32-load kv) n) (wasm/return nf))
+          (wasm/set! x (wasm/bit-xor (wasm/i64-load kv :offset 4) (wasm/i64-load e :offset 40)))
+          (wasm/when (wasm/> n 8)
+            (wasm/when (wasm/not= x 0N) (wasm/return nf))
+            (wasm/set! x (wasm/bit-xor (wasm/i64-load kv :offset 12) (wasm/i64-load e :offset 48))))
+          (wasm/when (wasm/not= (wasm/bit-and x (wasm/i64-load e :offset 16)) 0N) (wasm/return nf))
+          ;; the value's slot
+          (wasm/set! s (wasm/+ (wasm/+ kv 8) n))
+          (wasm/set! lo (wasm/i64-load s))
+          (wasm/set! hi (wasm/i64-load s :offset 8))
+          (wasm/set! nd (wasm/i32-load s :offset 16))
+          (wasm/when (wasm/<=u (wasm/- nd 65536) lim)
+            (wasm/set! p (wasm/+ 65536 (wasm/bit-and (wasm/- nd 65536) -1048576)))
+            (wasm/when (wasm/= (wasm/i32-load p) 1346455365)
+              (wasm/when (wasm/= (wasm/i64-load p :offset 4) lo)
+                (wasm/when (wasm/= (wasm/i64-load p :offset 12) hi) (wasm/return nd)))))
+          (wasm/when (wasm/= (wasm/bit-or lo hi) 0N) (wasm/when nd (wasm/return nd)))
+          (wasm/br open))
+        ;; deep
+        (wasm/set! r (kw_open c k nf))
+        (wasm/when (wasm/>= r 0) (wasm/return r))
+        (wasm/br guard))
+      ;; open
+      (wasm/set! r (get_open c k nf))
+      (wasm/when (wasm/>= r 0) (wasm/return r)))
+    ;; guard
+    (get_door_g c k nf)))
+
+;; ── pm_read_tracking ── REQUIRED WITH THE ABOVE, and in no prototype (the board's copy of this function is a stub).
+;; pm_get_door serves a filled entry without looking at the Bloom's mirror word, so turning tracking on must void this
+;; thread's memo; kwh_fill then refuses to fill until it is off. In the (truthy1 on) arm, after the store of 1 at +2044:
+;;   (wasm/set! t (kernel/thw_memo 9))
+;;   (wasm/when t
+;;     (wasm/set! i 0)
+;;     (wasm/block d (wasm/loop l
+;;       (wasm/br-if d (wasm/>= i 16384))
+;;       (wasm/i32-store (wasm/+ t i) 0 :offset 24)
+;;       (wasm/set! i (wasm/+ i 128))
+;;       (wasm/br l))))
+;; pm_read_tracking is eve_read_bloom_swap's only caller, so this one place is enough.

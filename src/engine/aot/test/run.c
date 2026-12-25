@@ -341,7 +341,7 @@ int main(int argc, char **argv) {
     printf("== %s\n", cs);
     if (!strcmp(cs, "traps")) {
       prep("traps");
-      for (char k = 'a'; k <= 't'; k++) {
+      for (char k = 'a'; k <= 'v'; k++) {
         char l[32], arg[2] = {k, 0};
         snprintf(l, sizeof l, "traps-%c", k);
         char *x[] = {arg};

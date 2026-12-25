@@ -1,0 +1,162 @@
+;; NOT COMPILED. The two functions of the map-get-int row in program_runtime.vs's own DSL, transcribed by hand from the
+;; prototype that was measured (changed/src/getint.h, door.c). Names not in the tree today: gl_mulhi, gl_swap, gl_hash,
+;; get_long, get_long_g, pm_get_long_door. `pm_get_door` replaces the one at program_runtime.vs:95732.
+;; New functions are appended at the module's end, so no function index moves.
+
+     ;; the high word of a 64x64 product (cc-wasm-boot, clang 22, makes the four products one `mul`: checked on the C)
+     (wasm/defn- gl_mulhi {:return :i64} [a :- :i64 b :- :i64]
+       (wasm/let [al :- :i64 (wasm/bit-and a 4294967295N) ah :- :i64 (wasm/shr-u a 32N)
+                  bl :- :i64 (wasm/bit-and b 4294967295N) bh :- :i64 (wasm/shr-u b 32N)
+                  x :- :i64 (wasm/* ah bl) y :- :i64 (wasm/* al bh)]
+         (wasm/+ (wasm/+ (wasm/* ah bh) (wasm/+ (wasm/shr-u x 32N) (wasm/shr-u y 32N)))
+                 (wasm/shr-u (wasm/+ (wasm/shr-u (wasm/* al bl) 32N)
+                                     (wasm/+ (wasm/bit-and x 4294967295N) (wasm/bit-and y 4294967295N)))
+                             32N))))
+     (wasm/defn- gl_swap {:return :i64} [x :- :i64]   ;; xxhash.vs swap64
+       (wasm/set! x (wasm/bit-or (wasm/bit-and (wasm/shr-u x 8N) 71777214294589695N)
+                                 (wasm/shl (wasm/bit-and x 71777214294589695N) 8N)))
+       (wasm/set! x (wasm/bit-or (wasm/bit-and (wasm/shr-u x 16N) 281470681808895N)
+                                 (wasm/shl (wasm/bit-and x 281470681808895N) 16N)))
+       (wasm/bit-or (wasm/shr-u x 32N) (wasm/shl x 32N)))
+     ;; xxh3_128 of a number key's nine bytes (0, then the double d), the FIRST eight digest bytes as a loaded i64:
+     ;; xxhash.vs len9to16 at length 9 and seed 0, its two secret words folded, its low half not finished (no reader)
+     (wasm/defn- gl_hash {:return :i64} [d :- :i64]
+       (wasm/let [hi :- :i64 (wasm/bit-xor d (wasm/i64-const "0xc202797692d63d58"))
+                  a :- :i64 (wasm/bit-xor (wasm/bit-xor (wasm/shl d 8N) d) (wasm/i64-const "0x59973f0033362349"))
+                  ml :- :i64 0 mh :- :i64 0 h :- :i64 0]
+         (wasm/set! ml (wasm/+ (wasm/* a (wasm/i64-const "0x9E3779B185EBCA87")) (wasm/i64-const "0x0200000000000000")))
+         (wasm/set! mh (wasm/+ (gl_mulhi a (wasm/i64-const "0x9E3779B185EBCA87"))
+                               (wasm/+ hi (wasm/* (wasm/bit-and hi 4294967295N) 2246822518N))))
+         (wasm/set! ml (wasm/bit-xor ml (gl_swap mh)))
+         (wasm/set! h (wasm/+ (gl_mulhi ml (wasm/i64-const "0xC2B2AE3D27D4EB4F"))
+                              (wasm/* mh (wasm/i64-const "0xC2B2AE3D27D4EB4F"))))
+         (wasm/set! h (wasm/* (wasm/bit-xor h (wasm/shr-u h 37N)) (wasm/i64-const "0x165667919E3779F9")))
+         (gl_swap (wasm/bit-xor h (wasm/shr-u h 32N)))))
+     ;; the guarded path: the key boxed as the site boxed it, then the door's old body
+     (wasm/defn- get_long_g [c :- :i32 v :- :i64 nf :- :i32]
+       (wasm/when (wasm/zero? nf) (wasm/set! nf (box_nil 0)))
+       (get_door_g c
+         (wasm/if (wasm/= (wasm/i64-extend-i32-s (wasm/i32-wrap-i64 v)) v)
+           (cbox_i32 (wasm/i32-wrap-i64 v))
+           (fa2lngbits (cbox_i32 (wasm/i32-wrap-i64 (wasm/shr-u v 32N))) (cbox_i32 (wasm/i32-wrap-i64 v))))
+         nf))
+     ;; get_long(c, v, nf): (get c v nf) for an integer key v, raw. Total: a case that is not the plain one is $get_door_g's,
+     ;; and so is its "no door" answer (c itself). nf 0: the two-argument get, whose nil is made only on a miss.
+     (wasm/defn- get_long {:raw-memory true} [c :- :i32 v :- :i64 nf :- :i32]
+       (wasm/let [top 0 lim 0 r 0 b 0 nd 0 p 0 bit 0 nbm 0 dbm 0 di 0
+                  lo :- :i64 0 hi :- :i64 0 d :- :i64 0 h :- :i64 0 w :- :i64 0]
+         (wasm/block ask
+           (wasm/br-if ask (wasm/bit-or (wasm/bit-or (wasm/atomic-load :i32 480) (wasm/atomic-load :i32 148))   ;; KS_ENABLED_OFF, PAGE_TABLE_ROOT_OFF
+                                        (wasm/shr-u (wasm/atomic-load :i32 164) 16)))                           ;; PR_TIER_POLICY_OFF past 65535
+           (wasm/br-if ask (wasm/not= (wasm/i64-extend-i32-s (wasm/i32-wrap-i64 v)) v))   ;; past i32: its own key text
+           (wasm/set! top (wasm/shl (wasm/memory-size) 16))
+           (wasm/br-if ask (wasm/>=u (wasm/- c 65536) (wasm/- top 65872)))
+           (wasm/br-if ask (wasm/not= (wasm/i32-load8-u c :offset 256) 237))
+           (wasm/br-if ask (wasm/not= (wasm/i32-load c) -1717986919))         ;; MAP_ROOT_CID's low word
+           (wasm/br-if ask (wasm/bit-and (wasm/i32-load8-u c :offset 325) 3))   ;; a set, a sorted map
+           ;; REGION_FL_OFF 176 and SHA_TABLE_ROOT_OFF 180, one aligned word
+           (wasm/set! w (wasm/atomic-load :i64 176))
+           (wasm/set! lim (wasm/- top 67840))
+           (wasm/when (wasm/>u w 1N)
+             (wasm/br-if ask (wasm/not= (wasm/shr-u w 32N) 0N))
+             (wasm/set! lim 0))                             ;; a list region: every slot asks the foreign record
+           (wasm/set! r (wasm/i32-load c :offset 332))
+           (wasm/when r (wasm/br-if ask (rtypp r)))         ;; the prototype writes $rtypp in place
+           (wasm/set! b (kernel/thw_memo 4))                ;; only for its read-Bloom word; nothing is written there
+           (wasm/br-if ask (wasm/zero? b))
+           (wasm/br-if ask (wasm/i32-load b :offset 2044))
+           (wasm/set! d (wasm/i64-reinterpret-f64 (wasm/f64-convert-i32 (wasm/i32-wrap-i64 v))))
+           (wasm/set! h (wasm/bit-and (gl_hash d) (wasm/i64-const "0x0fffffffffffffff")))   ;; twelve levels, then ask
+           (wasm/set! p (wasm/+ c 261))
+           (wasm/block leaf
+             (wasm/loop step
+               ;; the slot at p ($slot_fast): one compare stands for "in the slab, before the last 2304 bytes, no list region"
+               (wasm/set! lo (wasm/i64-load p))
+               (wasm/set! hi (wasm/i64-load p :offset 8))
+               (wasm/set! nd (wasm/i32-load p :offset 16))
+               (wasm/set! r (wasm/- nd 65536))
+               (wasm/when (wasm/>u r lim)
+                 (wasm/br-if ask (wasm/<u nd 65536))
+                 (wasm/br-if ask (wasm/>u nd (wasm/- top 2304)))
+                 (wasm/when (wasm/not= (wasm/bit-or lo hi) 0N)
+                   (wasm/br-if ask (kernel/region_in_foreign_run nd))))
+               (wasm/set! r (wasm/bit-and r -1048576))
+               (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load r :offset 65536) 1346455365)   ;; PAGE_MAGIC
+                                       (wasm/not= (wasm/bit-or (wasm/bit-xor (wasm/i64-load r :offset 65540) lo)
+                                                               (wasm/bit-xor (wasm/i64-load r :offset 65548) hi)) 0N))
+                 (wasm/br-if ask (wasm/not= (wasm/bit-or lo hi) 0N)))
+               (wasm/br-if ask (wasm/= (wasm/i32-load8-u nd :offset 256) 3))   ;; a collision bucket
+               (wasm/set! nbm (wasm/i32-load nd :offset 265))
+               (wasm/set! bit (wasm/shl 1 (wasm/bit-and (wasm/i32-wrap-i64 h) 31)))
+               (wasm/br-if leaf (wasm/zero? (wasm/bit-and nbm bit)))
+               (wasm/set! p (wasm/+ nd (wasm/+ 269 (wasm/shl (wasm/i32-popcnt (wasm/bit-and nbm (wasm/- bit 1))) 6))))
+               (wasm/br-if ask (wasm/<u h 32N))
+               (wasm/set! h (wasm/shr-u h 5N))
+               (wasm/br step)))
+           (wasm/block miss
+             (wasm/set! dbm (wasm/i32-load nd :offset 261))
+             (wasm/br-if miss (wasm/zero? (wasm/bit-and dbm bit)))
+             (wasm/set! di (wasm/i32-popcnt (wasm/bit-and dbm (wasm/- bit 1))))
+             (wasm/set! p (wasm/+ nd (wasm/+ 269 (wasm/+ (wasm/shl (wasm/i32-popcnt nbm) 6) (wasm/shl (wasm/i32-popcnt dbm) 4)))))
+             (wasm/block at
+               (wasm/loop skip
+                 (wasm/br-if at (wasm/zero? di))
+                 ;; an entry of a number key and a 64-byte slot, told by BOTH its lengths, is 81 bytes: the next
+                 ;; entry's address does not wait for the two loads
+                 (wasm/if (wasm/zero? (wasm/bit-or (wasm/bit-xor (wasm/i32-load p) 9) (wasm/bit-xor (wasm/i32-load p :offset 13) 64)))
+                   (wasm/set! p (wasm/+ p 81))
+                   (wasm/do
+                     (wasm/set! p (wasm/+ p (wasm/+ 4 (wasm/i32-load p))))
+                     (wasm/set! p (wasm/+ p (wasm/+ 4 (wasm/i32-load p))))))
+                 (wasm/set! di (wasm/- di 1))
+                 (wasm/br skip)))
+             ;; the key's thirteen bytes: length 9, kind 0, the double. The stored hash says nothing these do not.
+             (wasm/br-if miss (wasm/not= (wasm/i64-load p) (wasm/bit-or (wasm/shl d 40N) 9N)))
+             (wasm/br-if miss (wasm/not= (wasm/i64-load p :offset 5) d))
+             ;; the value's slot at p + 17: the same test, 0 (nil, a by-SHA slot) the guarded path's
+             (wasm/set! lo (wasm/i64-load p :offset 17))
+             (wasm/set! hi (wasm/i64-load p :offset 25))
+             (wasm/set! nd (wasm/i32-load p :offset 33))
+             (wasm/br-if ask (wasm/zero? nd))
+             (wasm/when (wasm/zero? (wasm/bit-or lo hi)) (wasm/return nd))
+             (wasm/set! r (wasm/- nd 65536))
+             (wasm/when (wasm/>u r lim)
+               (wasm/br-if ask (wasm/<u nd 65536))
+               (wasm/br-if ask (wasm/>u nd (wasm/- top 2304)))
+               (wasm/br-if ask (kernel/region_in_foreign_run nd)))
+             (wasm/set! r (wasm/bit-and r -1048576))
+             (wasm/br-if ask (wasm/not= (wasm/i32-load r :offset 65536) 1346455365))
+             (wasm/br-if ask (wasm/not= (wasm/i64-load r :offset 65540) lo))
+             (wasm/br-if ask (wasm/not= (wasm/i64-load r :offset 65548) hi))
+             (wasm/return nd))
+           (wasm/return (wasm/if nf nf (box_nil 0))))
+         (get_long_g c v nf)))
+
+     ;; THE SITE'S ROW (variants c and d): the key a raw long, never boxed. c itself is "no door", as rt-get-door's.
+     ;; Whether a prog:vs.core row may take an i64 at the link is not checked here.
+     (wasm/defn pm_get_long_door {:export "prog:vs.core/rt-get-long-door"} [c :- :i32 v :- :i64 nf :- :i32] (get_long c v nf))
+
+     ;; replaces pm_get_door (95732): the map arm asks the key's kind once; get_open keeps the keyword keys
+     (wasm/defn pm_get_door {:export "prog:vs.core/rt-get-door" :raw-memory true} [c k nf]
+       (wasm/let [r 0 top 0 t 0]
+         (wasm/when (wasm/zero? (wasm/atomic-load :i32 480))   ;; KS_ENABLED_OFF
+           (wasm/when (wasm/>=u c 65536)
+             (wasm/set! top (wasm/shl (wasm/memory-size) 16))
+             (wasm/when (wasm/<u c (wasm/- top 336))
+               (wasm/set! t (wasm/i32-load8-u c :offset 256))
+               (wasm/if (wasm/= t 26)
+                 (wasm/do                                     ;; the record's read, as it was
+                   (wasm/set! r (rt_rec_kw_get c k))
+                   (wasm/when r
+                     (wasm/when (wasm/<u r 65536) (wasm/return r))
+                     (wasm/when (wasm/<u r (wasm/- top 32))
+                       (wasm/when (wasm/not= (wasm/i64-load r) (wasm/i64-const "-1519143629599610134")) (wasm/return r)))))
+                 (wasm/when (wasm/= t 237)
+                   (wasm/when (wasm/> k 0)
+                     (wasm/when (wasm/<u k 65536) (wasm/return (get_long c (wasm/i64-extend-i32-u k) nf)))
+                     (wasm/when (wasm/<u k (wasm/- top 40))
+                       (wasm/when (wasm/= (wasm/i32-load k) -791621423)   ;; INT32
+                         (wasm/return (get_long c (wasm/i64-extend-i32-s (wasm/i32-load k :offset 16)) nf)))
+                       (wasm/set! r (get_open c k nf))
+                       (wasm/when (wasm/>= r 0) (wasm/return r)))))))))
+         (get_door_g c k nf)))

@@ -143,8 +143,9 @@ static inline uint64_t vs_sigcode(const char *s) {
 }
 
 /* Bounds. VS_GUARD (64-bit hosts; the loader reserves VSMOD_WINDOW): loads and stores are unchecked, the guard pages
- * trap. Otherwise every access checks addr + width against the memory's committed size. Bulk operations and atomics
- * always check explicitly (their trap must come before any byte moves, and atomics also check alignment). */
+ * trap. Otherwise every access checks addr + width against the memory's committed size. Bulk operations and atomic
+ * stores and updates always check explicitly (their trap must come before any byte moves); an atomic load is a load
+ * whose alignment is checked (ModC's ael). */
 #define VS_BCHECK_M(I, m, a, w) do { if ((uint64_t) (a) + (w) > (m)->size) vs_trap((I), "out of bounds memory access"); } while (0)
 #define VS_BCHECK(I, a, w) VS_BCHECK_M((I), (I)->memory, (a), (w))
 #ifdef VS_GUARD

@@ -7,6 +7,7 @@
 ;;   m  i64.trunc_f32_u of -1.0          n  table.get past the table      o  an unaligned atomic
 ;;   p  recursion without end            q  an uncaught exception         r  a trap inside a try_table
 ;;   s  proc_exit(3)                     t  falls off _start (exit 0)
+;;   u  i32.atomic.load just past memory, its value dropped      v  i64.atomic.load8_u far past it, through the offset
 ;; wasmtime ends a trap with 134, an uncaught exception with 1, proc_exit with its code.
 (module
   (import "wasi_snapshot_preview1" "args_sizes_get" (func $args_sizes_get (param i32 i32) (result i32)))
@@ -38,9 +39,9 @@
     (drop (call $fd_write (i32.const 1) (i32.const 8) (i32.const 1) (i32.const 2000)))
     (local.set $big (i32.const 65530))
     (block $done
-      (block $t (block $s (block $r (block $q (block $p (block $o (block $n (block $m (block $l (block $k
+      (block $v (block $u (block $t (block $s (block $r (block $q (block $p (block $o (block $n (block $m (block $l (block $k
       (block $j (block $i (block $h (block $g (block $f (block $e (block $d (block $cc (block $b (block $a
-        (br_table $a $b $cc $d $e $f $g $h $i $j $k $l $m $n $o $p $q $r $s $t $t (i32.sub (local.get $c) (i32.const 97))))
+        (br_table $a $b $cc $d $e $f $g $h $i $j $k $l $m $n $o $p $q $r $s $t $u $v $t (i32.sub (local.get $c) (i32.const 97))))
         (drop (call $div (i32.const 1) (i32.const 0))) (br $done))
       (drop (call $div (i32.const 0x80000000) (i32.const -1))) (br $done))
       (unreachable))
@@ -59,4 +60,6 @@
       (drop (call $deep (i32.const 0))) (br $done))
       (throw $e (i32.const 1)))
       (block $h2 (try_table (catch_all $h2) (unreachable))) (br $done))
-      (call $proc_exit (i32.const 3))))))
+      (call $proc_exit (i32.const 3))) (br $done))
+      (drop (i32.atomic.load (i32.add (local.get $big) (i32.const 6)))) (br $done))
+      (drop (i64.atomic.load8_u offset=0xfffffff0 (local.get $big))) (br $done))))

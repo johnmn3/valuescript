@@ -227,7 +227,9 @@ others pass. The rest:
 leaves it out.
 
 `scripts/gate-battery` on this pair: 18 gates pass, 2 fail, so it reads RED. Gate 10: hello-world is over its size bound of
-797,000 B, 2,212,043 B compiled here and 2,210,446 B on the old pair. Gate 17 did not run: babashka is not on this box.
+797,000 B, 2,212,043 B compiled here and 2,210,446 B on the old pair. Gate 17 did not run: babashka was
+not on the path. (It is in `~/.cache/bb-1.13.226`. Run with it on 2026-12-25, beside five other jobs, the check reached its own
+900 s bound with no test failed so far: no verdict yet.)
 
 ## Tried and dropped
 

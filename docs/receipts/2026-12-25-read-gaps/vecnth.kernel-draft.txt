@@ -1,0 +1,126 @@
+;; NOT COMPILED. The C in changed/ is the tested form; this is the same code in program_runtime.vs's own DSL.
+;; ── program_runtime.vs ── $pm_nth_ix and $nth_ix_g are new and go at the module's end (appended: no function index
+;; moves); $vnth_fast (:96173) and $pm_nth_door (:95845) are replaced in place, same names, same exports.
+;; core.vs / the row roster need the new row's name, as vs.core/rt-str2-door-l has.
+
+     ;; ── THE NTH DOOR'S RAW INDEX ──
+     ;; (vs.core/rt-nth-ix v ix): rt-nth-door with the index a raw i32. The answer is the door's: the element, or v itself for
+     ;; "no door" (a negative index, a receiver that is no kernel VEC); past the end it throws as the door does.
+     ;; A slot is 64 bytes: the page CID at 0, INNER_OFFSET at 16. s below is the slot's address less 265 (a node's children
+     ;; start there), so a node's slot k is nd + 64k and the root's tail (273) and trie (337) are c + 8 and c + 72.
+     ;; 176 (REGION_FL_OFF) and 180 (SHA_TABLE_ROOT_OFF) are neighbours: one i64 load, <=u 1, says "no SHA table and no list
+     ;; region". A list region, a keyed slab, a page table or a tier policy takes $nth_ix_g.
+     (wasm/defn pm_nth_ix {:export "prog:vs.core/rt-nth-ix" :raw-memory true} [c ix]
+       (wasm/let [m 0 n 0 sh 0 s 0 nd 0 q 0]
+         (wasm/block slow
+           (wasm/block raw
+             (wasm/br-if slow (wasm/bit-or (wasm/atomic-load :i32 480) (wasm/atomic-load :i32 148)))
+             (wasm/br-if slow (wasm/>u (wasm/atomic-load :i64 176) (wasm/i64-const "1")))
+             (wasm/br-if slow (wasm/>u (wasm/atomic-load :i32 164) 65535))
+             ;; the highest block a slot read may lie in, less 65536: one unsigned compare says 65536 <= p <= top - 2304
+             (wasm/set! m (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
+             (wasm/br-if slow (wasm/>u (wasm/- c 65536) m))
+             (wasm/br-if slow (wasm/not= (wasm/i32-load8-u c :offset 256) 18))
+             (wasm/br-if slow (wasm/not= (wasm/i32-load c) 1431655765))   ;; VEC_ROOT_CID's low word
+             (wasm/set! n (wasm/i32-load c :offset 257))
+             (wasm/br-if slow (wasm/>=u ix n))                            ;; a negative index too
+             (wasm/set! n (wasm/- n (wasm/i32-load c :offset 265)))       ;; the tail's first index, a multiple of 32
+             (wasm/if (wasm/>= ix n)
+               (wasm/set! s (wasm/+ c 8))
+               (wasm/do (wasm/set! s (wasm/+ c 72)) (wasm/set! sh (wasm/i32-load c :offset 261))))
+             (wasm/loop step
+               (wasm/set! nd (wasm/i32-load s :offset 281))
+               (wasm/set! q (wasm/- nd 65536))
+               (wasm/br-if raw (wasm/>u q m))
+               (wasm/set! q (wasm/bit-and q -1048576))
+               (wasm/br-if raw (wasm/not= (wasm/i32-load q :offset 65536) 1346455365))   ;; PAGE_MAGIC
+               (wasm/br-if raw (wasm/not= (wasm/i64-load q :offset 65540) (wasm/i64-load s :offset 265)))
+               (wasm/br-if raw (wasm/not= (wasm/i64-load q :offset 65548) (wasm/i64-load s :offset 273)))
+               (wasm/when (wasm/< sh 0) (wasm/return nd))                 ;; the slot just checked was the element's
+               (wasm/set! s (wasm/+ nd (wasm/shl (wasm/bit-and (wasm/shr-u ix sh) 31) 6)))
+               (wasm/set! sh (wasm/- sh 5))
+               (wasm/br step)))
+           ;; raw: a slot with a zero page CID is an element's raw word (a number under 65536), answered but for 0
+           (wasm/br-if slow (wasm/>= sh 0))
+           (wasm/br-if slow (wasm/zero? nd))
+           (wasm/br-if slow (wasm/not= (wasm/bit-or (wasm/i64-load s :offset 265) (wasm/i64-load s :offset 273)) 0N))
+           (wasm/return nd))
+         (nth_ix_g c ix)))
+     (wasm/defn- nth_ix_g [c ix]
+       (wasm/let [r 0]
+         (wasm/when (wasm/< ix 0) (wasm/return c))
+         (wasm/when (kvecp c)
+           (wasm/set! r (vnth_fast c ix))
+           (wasm/when r (wasm/return r)))
+         (nth_door_g c (cbox_i32 ix))))   ;; the boxed door's own guarded body, its throw included
+
+     ;; the boxed door: the index's test, then the raw door
+     (wasm/defn pm_nth_door {:export "prog:vs.core/rt-nth-door" :raw-memory true} [c i]
+       (wasm/let [ix 0]
+         (wasm/block slow
+           (wasm/br-if slow (wasm/atomic-load :i32 480))
+           (wasm/br-if slow (wasm/<= i 0))
+           (wasm/set! ix i)
+           (wasm/when (wasm/>=u i 65536)
+             (wasm/br-if slow (wasm/>=u i (wasm/- (wasm/shl (wasm/memory-size) 16) 32)))
+             (wasm/br-if slow (wasm/not= (wasm/i32-load i) -791621423))   ;; INT32
+             (wasm/set! ix (wasm/i32-load i :offset 16))
+             (wasm/br-if slow (wasm/< ix 0)))
+           (wasm/return (pm_nth_ix c ix)))
+         (nth_door_g c i)))
+
+     ;; $vnth_fast: the same walk for a known VEC, with the foreign-region question for a slab that has a list region;
+     ;; 0: the guarded path
+     (wasm/defn- vnth_fast {:raw-memory true} [c ix]
+       (wasm/let [m 0 n 0 sh 0 s 0 nd 0 q 0 fl 0]
+         (wasm/when (wasm/bit-or (wasm/bit-or (wasm/atomic-load :i32 480) (wasm/atomic-load :i32 148)) (wasm/atomic-load :i32 180))
+           (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/atomic-load :i32 164) 65535) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load c :offset 257))
+         (wasm/when (wasm/>=u ix n) (wasm/return 0))
+         (wasm/set! m (wasm/- (wasm/shl (wasm/memory-size) 16) 67840))
+         (wasm/set! fl (wasm/atomic-load :i32 176))
+         (wasm/set! n (wasm/- n (wasm/i32-load c :offset 265)))
+         (wasm/if (wasm/>= ix n)
+           (wasm/set! s (wasm/+ c 8))
+           (wasm/do (wasm/set! s (wasm/+ c 72)) (wasm/set! sh (wasm/i32-load c :offset 261))))
+         (wasm/loop step
+           (wasm/set! nd (wasm/i32-load s :offset 281))
+           (wasm/when (wasm/= (wasm/bit-or (wasm/i64-load s :offset 265) (wasm/i64-load s :offset 273)) 0N)
+             (wasm/when (wasm/< sh 0) (wasm/return nd))
+             (wasm/return 0))
+           (wasm/set! q (wasm/- nd 65536))
+           (wasm/when (wasm/>u q m) (wasm/return 0))
+           (wasm/when (wasm/>u fl 1) (wasm/when (kernel/region_in_foreign_run nd) (wasm/return 0)))
+           (wasm/set! q (wasm/bit-and q -1048576))
+           (wasm/when (wasm/not= (wasm/i32-load q :offset 65536) 1346455365) (wasm/return 0))
+           (wasm/when (wasm/not= (wasm/i64-load q :offset 65540) (wasm/i64-load s :offset 265)) (wasm/return 0))
+           (wasm/when (wasm/not= (wasm/i64-load q :offset 65548) (wasm/i64-load s :offset 273)) (wasm/return 0))
+           (wasm/when (wasm/< sh 0) (wasm/return nd))
+           (wasm/set! s (wasm/+ nd (wasm/shl (wasm/bit-and (wasm/shr-u ix sh) 31) 6)))
+           (wasm/set! sh (wasm/- sh 5))
+           (wasm/br step))
+         (wasm/unreachable)))
+
+;; ── jit_wasm.vs ── beside w5-str2-long?, with its arm in w5-emit-uni-call beside THE STR DOOR'S RAW LONG, and the twin
+;; d-emit-nth-ix with its arm in vs.wasm.backend d-emit-uni-call. SKETCH, NOT COMPILED.
+(defn w5-nth-ix? [node env]
+  (and (= (ir-call-argc node) 2)
+       (= (uni-callee-name node) "vs.core/rt-nth-door")
+       (= (ir-type-key (call-arg node 1)) 0x4e4c4f43)          ;; a local, so the miss arm boxes it again itself
+       (= (w5-rung-mt (call-arg node 1) env) 0xF2)))           ;; the rung already holds it as a long
+(defn w5-emit-nth-ix [mb node env]
+  (let [noff (wasm-intern-str "vs.core/rt-nth-ix")]
+    (if (< noff 0)
+      (emit-gap)
+      (let [s (w5-rung-s mb 0)]
+        (w6-emit-host-operand mb (call-arg node 0) env)
+        (w5-emit-rung mb (call-arg node 1) env 0xF2)
+        (vs.jit.wasm-builder/local-set mb s)
+        ;; a long past i32 is -1, "no door": prog--nth--2 answers it over the boxed long as before
+        (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0xa7)                                     ;; i32.wrap_i64
+        (vs.jit.wasm-builder/i32-const mb -1)
+        (vs.jit.wasm-builder/local-get mb s) (vs.jit.wasm-builder/local-get mb s) (w5-op mb 0xc4) (w5-op mb 0x51)   ;; extend32_s, i64.eq
+        (w5-op mb 0x1b)                                                                          ;; select
+        (w5-emit-dcall mb noff (wu-fi-d2))
+        (w6-mt-host)))))

@@ -1,0 +1,145 @@
+;; NOT COMPILED, NOT RUN. The C prototype (changed/) is what was measured; this is the same code in the ports' DSL.
+;; Loads in a {:raw-memory true} function skip the keystream, so each such function reads word 480 first and leaves when
+;; it is nonzero (as get_open does). Old bodies stay whole under a _g name. New functions are appended at the module's end.
+
+;; ═════ A1. vars.vs — vr-cached in one pass (today's body renamed vr_cached_g) ═════
+;; The value word is read under the seqlock ONCE; a writer in progress goes to vr_cached_g, which retries as today.
+(wasm/defn vr-cached {:raw-memory true} [s]
+  (wasm/let [a 0 e 0 x 0 w 0 v 0 k :- :i64 0]
+    (wasm/when (kernel/bnd_n) (wasm/return 0))
+    (wasm/when (wasm/atomic-load :i32 480) (wasm/return (vr_cached_g s)))
+    (wasm/set! a (wasm/atomic-load :i32 272))
+    (wasm/when (wasm/<=u a 65535) (wasm/return (vr_cached_g s)))
+    (wasm/when (wasm/not= (wasm/i64-load a) (wasm/i64-const "0xD6D6D6D6D6D6D6D6")) (wasm/return (vr_cached_g s)))
+    (wasm/set! e (wasm/+ (wasm/i32-load a :offset 40) (wasm/shl (wasm/bit-and (wasm/shr-u s 4) 511) 4)))
+    (wasm/set! k (wasm/atomic-load :i64 e))
+    (wasm/when (wasm/not= (wasm/i32-wrap-i64 k) s) (wasm/return (vr_cached_g s)))
+    (wasm/set! x (wasm/atomic-load :i32 (wasm/+ e 8)))
+    (wasm/when (wasm/not= (wasm/atomic-load :i64 e) k) (wasm/return (vr_cached_g s)))
+    (wasm/set! a (wasm/atomic-load :i32 (wasm/+ x 16)))
+    (wasm/set! w (wasm/atomic-load :i32 (wasm/+ a 16)))
+    (wasm/when (wasm/bit-and w 1) (wasm/return (vr_cached_g s)))
+    (wasm/set! v (wasm/i32-load a :offset 40))
+    (wasm/when (wasm/not= (wasm/atomic-load :i32 (wasm/+ a 16)) w) (wasm/return (vr_cached_g s)))
+    v))
+
+;; ═════ A2. closures.vs — clo-invoke1 in one pass (today's body renamed clo_invoke1_g) ═════
+;; blk > 65535 is the caller's, as today's clo_is test inside it is made here on the tag.
+(wasm/defn clo_invoke1 {:export "clo-invoke1" :raw-memory true} [blk a0]
+  (wasm/let [cid 0]
+    (wasm/when (wasm/<=u blk 65535) (wasm/return (clo_invoke1_g blk a0)))
+    (wasm/when (wasm/atomic-load :i32 480) (wasm/return (clo_invoke1_g blk a0)))
+    (wasm/when (wasm/not= (wasm/i32-load blk) 1668050720) (wasm/return (clo_invoke1_g blk a0)))   ;; 0x636c6f20 'clo '
+    (wasm/set! cid (wasm/i32-load blk :offset 20))
+    (wasm/when (wasm/>=u cid 65536) (wasm/return (clo_invoke1_g blk a0)))
+    (wasm/call-indirect dispatch d1t (wasm/bit-or (wasm/shl cid 2) 1) cid blk a0)))
+
+;; ═════ A3. program_runtime.vs — apply-value-1 reads the tag once (today's body renamed leg_W1_g) ═════
+(wasm/defn leg_W1 {:export "leg:utility.apply-value-1" :raw-memory true} [f a]
+  (wasm/let [t 0]
+    (wasm/when (wasm/<=u f 65535) (wasm/return (leg_W1_g f a)))
+    (wasm/when (wasm/atomic-load :i32 480) (wasm/return (leg_W1_g f a)))
+    (wasm/set! t (wasm/i32-load f))
+    (wasm/when (wasm/= t 1668050720) (wasm/return (closures/clo-invoke1 f a)))
+    (wasm/when (wasm/= t 544106093) (wasm/return (mm_call1 f a)))                                ;; 0x206e666d 'mfn '
+    (leg_W1_g f a)))
+
+;; appended after $get_open. The caller read word 480 as 0. Every refusal starts fobj_call from its beginning: no program
+;; code has run and get_open writes nothing.
+(wasm/defn- mm_call1 {:raw-memory true} [b x]
+  (wasm/let [k 0 tb 0 e 0 kr 0 a 0 w 0 aw 0 dv 0 f 0]
+    (wasm/block old
+      (wasm/br-if old (wasm/not= (wasm/i32-load b :offset 32) 2))
+      (wasm/set! k (wasm/bit-or b 1))
+      (wasm/set! tb (tmemo 7 16384))
+      (wasm/set! e (ptc_at tb k 0))
+      (wasm/br-if old (wasm/not= (wasm/i64-load e) (wasm/i64-extend-i32-u k)))                   ;; [name = k][key = 0]
+      (wasm/set! kr (wasm/i32-load e :offset 24))
+      (wasm/br-if old (wasm/zero? kr))
+      (wasm/set! a (wasm/i32-load b :offset 28))
+      (wasm/set! w (wasm/atomic-load :i32 (wasm/+ a 16)))
+      (wasm/br-if old (wasm/bit-and w 1))
+      (wasm/set! aw (wasm/i32-load a :offset 40))
+      (wasm/br-if old (wasm/not= (wasm/atomic-load :i32 (wasm/+ a 16)) w))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 12) aw))
+      (wasm/set! dv (get_open x kr 0))
+      (wasm/br-if old (wasm/<= dv 65535))                                                        ;; signed: < 0 refused, 0 nil
+      (wasm/set! e (ptc_at tb k dv))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e) k))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 4) dv))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 12) aw))
+      (wasm/set! f (wasm/i32-load e :offset 20))
+      (wasm/br-if old (wasm/not= (wasm/i32-load f) 1668050720))
+      (wasm/return (closures/clo-invoke1 f x)))
+    (fobj_call b 1 x 0 0)))
+
+;; ═════ B. program_runtime.vs — PROPOSED ROW, FOR JOHN: something remembered per call name ═════
+;; (vs.core/rt-vcall1 name x) = (apply-value-1 (lookup-value name) x). rt-ptc-call1's design over a multimethod's Var.
+;; Entry (name, 0) of this thread's table, tmemo 7 ($ptc_fn never asks with word 0, and a multimethod's own name is odd):
+;;   [name][0][Var][state: HELD][0][multimethod b][reader keyword][state atom]
+(wasm/defn vcall1 {:export "prog:vs.core/rt-vcall1" :raw-memory true} [name x]
+  (wasm/let [tb 0 e 0 a 0 w 0 b 0 aw 0 k 0 dv 0 f 0]
+    (wasm/block old
+      (wasm/br-if old (kernel/bnd_n))
+      (wasm/br-if old (wasm/atomic-load :i32 480))
+      (wasm/set! tb (tmemo 7 16384))
+      (wasm/set! e (ptc_at tb name 0))
+      (wasm/br-if old (wasm/not= (wasm/i64-load e) (wasm/i64-extend-i32-u name)))
+      (wasm/set! a (wasm/atomic-load :i32 (wasm/+ (wasm/i32-load e :offset 8) 16)))              ;; the Var's root, now
+      (wasm/set! w (wasm/atomic-load :i32 (wasm/+ a 16)))
+      (wasm/br-if old (wasm/bit-and w 1))
+      (wasm/set! b (wasm/i32-load a :offset 40))
+      (wasm/br-if old (wasm/not= (wasm/atomic-load :i32 (wasm/+ a 16)) w))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 20) b))
+      (wasm/set! a (wasm/i32-load e :offset 28))                                                 ;; the multimethod's state, now
+      (wasm/set! w (wasm/atomic-load :i32 (wasm/+ a 16)))
+      (wasm/br-if old (wasm/bit-and w 1))
+      (wasm/set! aw (wasm/i32-load a :offset 40))
+      (wasm/br-if old (wasm/not= (wasm/atomic-load :i32 (wasm/+ a 16)) w))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 12) aw))
+      (wasm/set! dv (get_open x (wasm/i32-load e :offset 24) 0))
+      (wasm/br-if old (wasm/<= dv 65535))
+      (wasm/set! k (wasm/bit-or b 1))
+      (wasm/set! e (ptc_at tb k dv))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e) k))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 4) dv))
+      (wasm/br-if old (wasm/not= (wasm/i32-load e :offset 12) aw))
+      (wasm/set! f (wasm/i32-load e :offset 20))
+      (wasm/br-if old (wasm/not= (wasm/i32-load f) 1668050720))
+      (wasm/return (closures/clo-invoke1 f x)))
+    (vcall1_miss name x)))
+(wasm/defn- vcall1_miss [name x]
+  (wasm/let [b 0]
+    (wasm/set! b (f1024 name))
+    (vcall1_fill name b)
+    (leg_W1 b x)))
+;; fills only from the multimethod's own entry (b|1, 0) of this thread, which holds the state it names
+(wasm/defn- vcall1_fill {:return :none} [name b]
+  (wasm/let [k 0 e 0 st 0 kr 0 x 0 o12 0 o16 0]
+    (wasm/when (kernel/bnd_n) (wasm/return))
+    (wasm/when (wasm/<=u b 65535) (wasm/return))
+    (wasm/when (wasm/not= (wasm/i32-load b) 544106093) (wasm/return))
+    (wasm/when (wasm/not= (wasm/i32-load b :offset 32) 2) (wasm/return))
+    (wasm/set! k (wasm/bit-or b 1))
+    (wasm/set! e (ptc_entry k 0))
+    (wasm/when (wasm/not= (wasm/i32-load e) k) (wasm/return))
+    (wasm/when (wasm/i32-load e :offset 4) (wasm/return))
+    (wasm/set! st (wasm/i32-load e :offset 12))
+    (wasm/set! kr (wasm/i32-load e :offset 24))
+    (wasm/when (wasm/zero? kr) (wasm/return))
+    (wasm/set! x (vars/vr-var-leaf name))
+    (wasm/when (wasm/zero? x) (wasm/return))
+    (wasm/when (wasm/zero? (kernel/tally_hold st)) (wasm/return))        ;; THE REFUSED HOLD
+    (wasm/set! e (ptc_entry name 0))
+    (wasm/set! o12 (wasm/i32-load e :offset 12))
+    (wasm/set! o16 (wasm/i32-load e :offset 16))
+    (wasm/i32-store e name)
+    (wasm/i32-store e 0 :offset 4)
+    (wasm/i32-store e x :offset 8)
+    (wasm/i32-store e st :offset 12)
+    (wasm/i32-store e 0 :offset 16)
+    (wasm/i32-store e b :offset 20)
+    (wasm/i32-store e kr :offset 24)
+    (wasm/i32-store e (wasm/i32-load b :offset 28) :offset 28)
+    (wasm/when o12 (wasm/drop (kernel/tally_drop o12)))
+    (wasm/when o16 (wasm/drop (kernel/tally_drop o16)))))
